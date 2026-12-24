@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A CSV file has the lines AnimalName,Species,Age and Poppy,Goat,2 and Juno,Dog,3. The first line becomes the field names and each other line becomes a record. The commas split the values</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From a CSV file to a table</text>
+  <rect x="70" y="62" width="500" height="166" rx="8" fill="#fffdf5" stroke="#b45309" stroke-width="3"/>
+  <text x="90" y="92" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">new-animals.csv</text>
+  <text x="90" y="130" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">AnimalName,Species,Age</text>
+  <text x="90" y="168" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Poppy,Goat,2</text>
+  <text x="90" y="206" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Juno,Dog,3</text>
+  <path d="M320 234V276" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <text x="342" y="262" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">import</text>
+  <rect x="70" y="284" width="220" height="42" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="79" y="312.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalName</text>
+  <rect x="290" y="284" width="170" height="42" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="299" y="312.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="460" y="284" width="110" height="42" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="469" y="312.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="70" y="326" width="220" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="79" y="354.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Poppy</text>
+  <rect x="290" y="326" width="170" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="299" y="354.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Goat</text>
+  <rect x="460" y="326" width="110" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="561" y="354.92" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="70" y="368" width="220" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="79" y="396.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Juno</text>
+  <rect x="290" y="368" width="170" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="299" y="396.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <rect x="460" y="368" width="110" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="561" y="396.92" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="320" y="436" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The first line has the names of the fields.</text>
+  <text x="320" y="462" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Each comma starts a new field.</text>
+</svg>

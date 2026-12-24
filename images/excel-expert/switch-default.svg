@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without a default, the code X gives #N/A. With the default Check at the end, the code X gives Check</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The code X is not in the list</text>
+  <rect x="20" y="64" width="600" height="190" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="320" y="104" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No default</text>
+  <rect x="40" y="124" width="560" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="158" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SWITCH(B2, ... "L","Large")</text>
+  <text x="200" y="222" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M232 212H316" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="420" y="223" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ #N/A</text>
+  <rect x="20" y="268" width="600" height="190" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="308" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With a default</text>
+  <rect x="40" y="328" width="560" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="362" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SWITCH(B2, ... "L","Large","Check")</text>
+  <text x="200" y="426" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M232 416H316" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="420" y="427" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ Check</text>
+</svg>

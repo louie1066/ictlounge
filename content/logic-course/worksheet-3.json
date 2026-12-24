@@ -1,0 +1,131 @@
+{
+ "write": [
+  "(A OR B) AND (NOT C)",
+  "(NOT A) OR (NOT B)",
+  "(A AND B) OR (NOT C)"
+ ],
+ "outputs": [
+  [
+   "(1 OR 0) AND (NOT 0)",
+   1
+  ],
+  [
+   "(1 AND 0) OR (NOT 1)",
+   0
+  ],
+  [
+   "(NOT 0) AND (NOT 0)",
+   1
+  ],
+  [
+   "(NOT 1) OR (NOT 0)",
+   1
+  ],
+  [
+   "(1 AND 1) AND (NOT 1)",
+   0
+  ],
+  [
+   "(NOT 0) AND (0 OR 0)",
+   0
+  ]
+ ],
+ "tables": [
+  {
+   "expr": "(NOT A) AND (NOT B)",
+   "work": [
+    "NOT A",
+    "NOT B"
+   ]
+  },
+  {
+   "expr": "(A AND B) OR (NOT C)",
+   "work": [
+    "A AND B",
+    "NOT C"
+   ]
+  },
+  {
+   "expr": "(NOT A) AND (B OR C)",
+   "work": [
+    "NOT A",
+    "B OR C"
+   ]
+  }
+ ],
+ "words": [
+  [
+   "The gate that gives X is the",
+   "gate.",
+   [
+    "last",
+    "first",
+    "NOT"
+   ]
+  ],
+  [
+   "A circuit with three gates needs",
+   "working columns.",
+   [
+    "2",
+    "1",
+    "8"
+   ]
+  ],
+  [
+   "The output that a circuit should give is the",
+   "output.",
+   [
+    "expected",
+    "working",
+    "wrong"
+   ]
+  ],
+  [
+   "The words “but only if” can mean",
+   ".",
+   [
+    "AND",
+    "OR",
+    "NOT"
+   ]
+  ]
+ ],
+ "stories": [
+  [
+   "A shop door opens when the shop is open and someone is near. But it does not open when the door is locked.",
+   [
+    "L = 1 when the door is locked.",
+    "N = 1 when someone is near.",
+    "S = 1 when the shop is open."
+   ],
+   "(S AND N) AND (NOT L)"
+  ],
+  [
+   "A fish tank alarm is on when the heater or the light is broken. It is also on when the pump is not working.",
+   [
+    "G = 1 when the light is broken.",
+    "H = 1 when the heater is broken.",
+    "W = 1 when the pump works."
+   ],
+   "(H OR G) OR (NOT W)"
+  ],
+  [
+   "A “Free” sign is on when there is no car in the space and no cone in the space.",
+   [
+    "C = 1 when a car is in the space.",
+    "N = 1 when a cone is in the space."
+   ],
+   "(NOT C) AND (NOT N)"
+  ]
+ ],
+ "mistake": {
+  "text": "Leo tests a circuit with 8 rows. He writes: “Seven rows are right and one row is wrong. So my circuit is correct.” What is wrong?",
+  "options": [
+   "Every row must be right. One wrong row means that the circuit has a mistake.",
+   "He needs only four rows, because the circuit has three inputs.",
+   "He must change the expected output in the wrong row.",
+   "Nothing is wrong. Most of the rows are right."
+  ]
+ }
+}

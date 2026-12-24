@@ -1,0 +1,2310 @@
+{
+ "lessons": [
+  {
+   "id": "the-small-circle",
+   "title": "AND, OR, NOT and the Small Circle",
+   "summary": "Go over the three basic gates, and find out what a small circle on a gate symbol means.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three gates that you know",
+     "html": "<p>In Logic Gates Basic you met three gates. Here are their rules again.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Gate</th><th scope=\"col\">Rule</th><th scope=\"col\">Column X</th></tr></thead><tbody><tr><td><strong>AND</strong></td><td>Gives 1 only when both inputs are 1</td><td>0, 0, 0, 1</td></tr><tr><td><strong>OR</strong></td><td>Gives 1 when one input is 1, or both are</td><td>0, 1, 1, 1</td></tr><tr><td><strong>NOT</strong></td><td>Gives the opposite of its input</td><td>1, 0</td></tr></tbody></table></div><p>Column X is read from top to bottom. The input rows are 00, 01, 10, 11.</p><p>In this section you meet three more gates: <strong>NAND</strong>, <strong>NOR</strong> and <strong>XOR</strong>.</p>",
+     "cheat": [
+      {
+       "code": "X = A AND B",
+       "say": "1 only when both inputs are 1"
+      },
+      {
+       "code": "X = A OR B",
+       "say": "1 when one input is 1, or both are"
+      },
+      {
+       "code": "X = NOT A",
+       "say": "The opposite of A"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Invert a signal",
+     "html": "<p>A NOT gate changes 0 to 1, and 1 to 0. There is a word for this.</p><!--term--><p>So a NOT gate <strong>inverts</strong> its input.</p>",
+     "terms": [
+      {
+       "word": "Invert",
+       "say": "To change a signal to its opposite.",
+       "eg": "1 becomes 0"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/invert-a-signal.svg",
+      "alt": "Two NOT gates. In the first, 0 goes in and 1 comes out. In the second, 1 goes in and 0 comes out. The words below say: to invert a signal is to change it to its opposite.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Invert",
+       "say": "Change 1 to 0, or 0 to 1"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The small circle",
+     "html": "<p>Look at the tip of the NOT symbol. It has a small circle.</p><!--term--><p>Other gates can have this circle too. It always means the same: the output is <strong>inverted</strong>.</p><p>Three of the six gates have a small circle: NOT, NAND and NOR.</p>",
+     "terms": [
+      {
+       "word": "Small circle",
+       "say": "A circle at the output of a gate symbol. It means that the output is inverted.",
+       "eg": "The circle on a NOT gate"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/small-circle.svg",
+      "alt": "Two symbols with a small circle at the output. The first is a triangle and a circle, which is NOT. The second is the AND shape and a circle, which means AND, then NOT. An arrow points to each circle.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Small circle",
+       "say": "The output is inverted"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Invert the output of AND",
+     "html": "<p>Join a NOT gate to the output of an AND gate. The expression is:<br><code>X = NOT (A AND B)</code></p><ul><li><strong>In words:</strong> X is the opposite of A AND B.</li><li><strong>With numbers:</strong> A is 1 and B is 0. First, 1 AND 0 is 0. Then NOT 0 is 1. So X = 1.</li></ul>",
+     "circuit": {
+      "expr": "NOT (A AND B)",
+      "mode": "plain",
+      "table": false,
+      "work": [
+       "A AND B"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The parts of the expression",
+     "html": "<p>This expression has two gates. The brackets tell you which gate works first.</p><ul><li><strong>First gate:</strong> A AND B, in the brackets. We call its output P.</li><li><strong>Second gate:</strong> NOT. It works on P, not on A or B alone.</li></ul><p>If you move the brackets, you get a different circuit. Try A = 1 and B = 0:</p><ul><li><code>NOT (A AND B)</code><br>1 AND 0 is 0. NOT 0 is <strong>1</strong>.</li><li><code>(NOT A) AND B</code><br>NOT 1 is 0. 0 AND 0 is <strong>0</strong>.</li></ul>",
+     "image": {
+      "src": "logic-course-2/expression-parts-not-and.svg",
+      "alt": "The expression X = NOT (A AND B) with a label for each part. X is the output. The brackets hold the first gate, A AND B. NOT is the second gate. Below: brackets first, P = A AND B. Then invert P, X = NOT P.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "( )",
+       "say": "Do the brackets first"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Write its truth table",
+     "html": "<ol><li><strong>Write the headings:</strong> A, B, P, X. P is the output of the AND gate.</li><li><strong>Write the inputs:</strong> 00, 01, 10, 11.</li><li><strong>Fill in P.</strong> Work out A AND B in each row.</li><li><strong>Fill in X.</strong> Invert P in each row.</li></ol><!--circuit--><p>Read row 3: “When A is 1 and B is 0, X is 1.”</p>",
+     "circuit": {
+      "expr": "NOT (A AND B)",
+      "mode": "table",
+      "work": [
+       "A AND B"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "P",
+       "say": "A working column: the output of a gate in the middle"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: show your working",
+     "html": "<p><strong>Exam-style question (2 marks):</strong> X = NOT (A OR B). A is 0 and B is 1. Work out X. Show your working.</p><ol><li><strong>Do the brackets first.</strong> 0 OR 1 is 1. Write P = 1. (1 mark)</li><li><strong>Invert P.</strong> NOT 1 is 0. Write X = 0. (1 mark)</li></ol><p><strong>Answer:</strong> P = 1, X = 0.</p><p>Always write the middle step. You can get a mark for it, even if X is wrong.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Tap <strong>A</strong> and <strong>B</strong>. Compare columns P and X. They are always opposite.</p><p>Find the only row where the lamp is off.</p>",
+     "circuit": {
+      "expr": "NOT (A AND B)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "A AND B"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A gate symbol has a small circle at its output. What does it mean?",
+     "options": [
+      "The output is inverted",
+      "The output is always 0",
+      "The gate has only one input",
+      "The gate is switched off"
+     ],
+     "answer": 0,
+     "explain": "The small circle inverts the output. A 1 becomes 0, and a 0 becomes 1.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 0 and B is 0. What is X?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "00"
+     ],
+     "answer": 0,
+     "explain": "0 OR 0 is 0. Then NOT inverts it, so X is 1.",
+     "pos": 2,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "NOT (A OR B)",
+      "mode": "predict",
+      "at": {
+       "A": 0,
+       "B": 0
+      }
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "To [[invert]] is to change to the opposite.",
+      "NOT 0 is [[1]].",
+      "A small [[circle]] inverts the output.",
+      "X = NOT ([[A AND B]])"
+     ],
+     "extra": [
+      "square",
+      "0",
+      "NOT"
+     ],
+     "explain": "Invert means: change to the opposite. NOT does it, and so does a small circle."
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p>Start at the inputs. Write one gate at a time.</p><ol><li><strong>Write gate 1.</strong> A and B go into an AND gate. Write A AND B.</li><li><strong>Put it in brackets.</strong> Its output goes into another gate, so keep it together: (A AND B).</li><li><strong>Write gate 2.</strong> NOT has one input, so it goes in front: NOT (A AND B).</li><li><strong>Write the output:</strong><br><code>X = NOT (A AND B)</code></li></ol>",
+     "image": {
+      "src": "logic-course-2/circuit-to-expression.svg",
+      "alt": "A circuit with two gates. Gate 1 is AND, with the inputs A and B. Gate 2 is NOT, and it gives X. Below, three steps: 1, write gate 1, A AND B. 2, put it in brackets. 3, write gate 2 in front, so X = NOT (A AND B).",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Circuit to expression",
+       "say": "Start at the inputs. Put each finished gate in brackets"
+      }
+     ]
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Write the first gate in brackets. Then put the second gate in front.",
+     "write": {
+      "expr": "NOT (A OR B)",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "The first gate has a curved back, so it is OR: (A OR B). The second gate is NOT. So X = NOT (A OR B).",
+     "circuit": {
+      "expr": "NOT (A OR B)",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "table",
+     "ask": "Fill in P and X for X = NOT (A OR B).",
+     "table": {
+      "expr": "NOT (A OR B)",
+      "given": 0,
+      "work": [
+       "A OR B"
+      ]
+     },
+     "explain": "P is A OR B: 0, 1, 1, 1. X is the opposite of P: 1, 0, 0, 0."
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p>Build the circuit for this expression:<br><code>X = A AND (NOT B)</code></p><ol><li><strong>Count the gates.</strong> There are two words for gates: NOT and AND. So you need two gates.</li><li><strong>Do the brackets first.</strong> Add a NOT gate. Join B to it.</li><li><strong>Add the last gate.</strong> It is AND. Join A to one input. Join the NOT gate to the other input.</li><li><strong>Join the last gate to X.</strong></li></ol><p>Check one row. When A is 1 and B is 0, NOT B is 1. Then 1 AND 1 is 1, so X is 1.</p>",
+     "image": {
+      "src": "logic-course-2/expression-to-circuit.svg",
+      "alt": "Three steps to draw the circuit for X = A AND (NOT B). Step 1: do the brackets first, so draw a NOT gate on B. Step 2: draw the last gate, AND. Join A and the NOT gate to it. Step 3: join the AND gate to X.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Expression to circuit",
+       "say": "Build the brackets first. Join the last gate to X"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build it: two gates",
+     "html": "<p>Build the circuit for this expression:<br><code>X = NOT (A OR B)</code></p><ol><li>Which gate is in the brackets? Add it, and join A and B to it.</li><li>Add the other gate. Join the first gate to it.</li><li>Join the last gate to X.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "NOT (A OR B)"
+     },
+     "hint": "The brackets hold OR, so OR is the first gate. NOT is the last gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 2,
+       "label": "Uses 2 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap OR to add an OR gate.",
+      "2. Join A and B to the OR gate.",
+      "3. Tap NOT to add a NOT gate. Join the OR gate to it.",
+      "4. Join the NOT gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Glitch was here",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “I took the NOT gate. Nobody will notice!”</p></div><p>This circuit must do <strong>X = NOT (A AND B)</strong>. But every row is wrong!</p><ol><li>Read the expression. Which gate is missing?</li><li>Add that gate.</li><li>Join it between the AND gate and X.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "NOT (A AND B)",
+      "start": "A AND B"
+     },
+     "hint": "Every output is the opposite of what it should be. Which gate inverts a signal?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 2,
+       "label": "Uses 2 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add a NOT gate.",
+      "2. Join the AND gate to the NOT gate.",
+      "3. Join the NOT gate to X. The old wire goes away."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the drone",
+     "html": "<p>A drone takes off when its battery is charged <strong>and</strong> it has a GPS signal.</p><ul><li><strong>B</strong> = 1 when the battery is charged.</li><li><strong>G</strong> = 1 when there is a GPS signal.</li><li><strong>X</strong> = 1 when the drone takes off.</li></ul><p>Build the circuit. Then tap the switches and fly!</p>",
+     "logic": {
+      "inputs": [
+       "B",
+       "G"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT"
+      ],
+      "answer": "B AND G",
+      "scene": "drone"
+     },
+     "hint": "Both things must be true. Which gate needs both inputs to be 1?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap AND to add an AND gate.",
+      "2. Join the dot of B to the top dot of the AND gate.",
+      "3. Join the dot of G to the bottom dot of the AND gate.",
+      "4. Join the AND gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You are ready for three new gates.</p>",
+     "remember": [
+      "AND needs both inputs to be 1. OR needs only one. NOT gives the opposite.",
+      "A small circle on a gate means that the output is inverted."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-nand-gate",
+   "title": "The NAND Gate",
+   "summary": "Meet the gate that does the opposite of AND, and write its expression and truth table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Is there a space?",
+     "html": "<p>A small car park has two spaces. A sign at the gate says SPACE.</p><p>The sign is on <strong>unless both</strong> spaces are full. So it goes off in only one case.</p><p>A NAND gate works like this.</p><!--term-->",
+     "terms": [
+      {
+       "word": "NAND gate",
+       "say": "Gives 0 only when both inputs are 1. It is AND, then NOT.",
+       "eg": "1 NAND 1 = 0",
+       "mark": "NAND"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/nand-car-park.svg",
+      "alt": "A car park with two spaces, drawn twice. On the left, one space is empty, so the sign shows SPACE and X is 1. On the right, a car is in each space, so the sign is off and X is 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The symbol",
+     "html": "<p>NAND is short for <strong>NOT AND</strong>.</p><p>The symbol is the AND shape with a small circle. The circle inverts the output.</p><p>So one NAND gate does the job of two gates: AND, then NOT.</p>",
+     "image": {
+      "src": "logic-course-2/nand-symbol.svg",
+      "alt": "The NAND symbol with labels. It has a flat back and a round front, like AND. A small circle at the output means that the output is inverted. Below: AND, then NOT.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "NAND symbol",
+       "say": "The AND shape with a small circle"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The expression",
+     "html": "<p>The gate word goes between the two inputs:<br><code>X = A NAND B</code></p><ul><li><strong>Say it:</strong> “X is A NAND B”.</li><li><strong>In words:</strong> X is 0 only when A and B are both 1.</li><li><strong>With numbers:</strong> A is 1 and B is 0. So X = 1 NAND 0. First, 1 AND 0 is 0. Invert it, and X = 1.</li></ul>",
+     "image": {
+      "src": "logic-course-2/expression-parts-nand.svg",
+      "alt": "The expression X = A NAND B with a label for each part. X is the output. The equals sign means: is. A is the first input. NAND is the gate, between the inputs. B is the second input. Below: X is 0 only when A and B are both 1.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "X = A NAND B",
+       "say": "0 only when both inputs are 1"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Write the truth table",
+     "html": "<p>Work out AND first. Then invert it.</p><ol><li><strong>Write the headings:</strong> A, B, P, X.</li><li><strong>Write the inputs:</strong> 00, 01, 10, 11.</li><li><strong>Fill in P.</strong> P is A AND B.</li><li><strong>Fill in X.</strong> X is the opposite of P.</li></ol><p>Column P is only a helper. When you know the rule, you can leave it out.</p>",
+     "image": {
+      "src": "logic-course-2/write-a-table-nand.svg",
+      "alt": "How to write the truth table for X = A NAND B in steps. First the headings A, B, P and X. Then the inputs 00, 01, 10 and 11. Then column P, which is A AND B: 0, 0, 0, 1. Last, column X, the opposite of P: 1, 1, 1, 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Read the truth table",
+     "html": "<!--circuit--><p>X is 0 in only <strong>one</strong> row: the last one. It says: “When A is 1 and B is 1, X is 0.”</p><p>Now read row 3: “When A is 1 and B is 0, X is 1.”</p><p>Read down column X: 1, 1, 1, 0. For AND it is 0, 0, 0, 1. Every row is the opposite.</p>",
+     "circuit": {
+      "expr": "A NAND B",
+      "mode": "plain",
+      "table": true
+     },
+     "cheat": [
+      {
+       "code": "1, 1, 1, 0",
+       "say": "Column X for NAND"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: explain the output",
+     "html": "<p><strong>Exam-style question (2 marks):</strong> A NAND gate has the inputs A = 0 and B = 1. State the output. Give a reason.</p><ol><li><strong>Say the rule.</strong> NAND gives 0 only when both inputs are 1.</li><li><strong>Check the inputs.</strong> A is 0. So they are not both 1.</li><li><strong>Write the output.</strong> X = 1.</li></ol><p><strong>Answer:</strong> The output is 1 (1 mark), because the inputs are not both 1 (1 mark).</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Tap <strong>A</strong> and <strong>B</strong>. The lamp is on most of the time.</p><p>Find the one row that turns it off.</p>",
+     "circuit": {
+      "expr": "A NAND B",
+      "mode": "live",
+      "table": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When does a NAND gate give 0?",
+     "options": [
+      "Only when both inputs are 1",
+      "Only when both inputs are 0",
+      "When the inputs are different",
+      "When one input is 0"
+     ],
+     "answer": 0,
+     "explain": "NAND is the opposite of AND. AND gives 1 for 11, so NAND gives 0 there.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 1 and B is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "11"
+     ],
+     "answer": 0,
+     "explain": "1 AND 1 is 1. The small circle inverts it, so X is 0.",
+     "pos": 0,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "A NAND B",
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 1
+      }
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "NAND is AND, then [[NOT]].",
+      "X = A [[NAND]] B",
+      "0 NAND 0 = [[1]]",
+      "1 NAND 1 = [[0]]"
+     ],
+     "extra": [
+      "OR",
+      "2",
+      "AND"
+     ],
+     "explain": "NAND inverts the output of AND. It gives 0 only when both inputs are 1."
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. The gate has no name, so look for the small circle.",
+     "write": {
+      "expr": "H NAND K",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "A flat back and a small circle mean NAND. The inputs are H and K. So X = H NAND K.",
+     "circuit": {
+      "expr": "H NAND K",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "table",
+     "ask": "Fill in the truth table for X = A NAND B.",
+     "table": {
+      "expr": "A NAND B",
+      "given": 0
+     },
+     "explain": "The first three rows give 1. Only the last row, 11, gives 0."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a missing circle",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “That small circle looked tasty. So I ate it.”</p></div><p>This circuit must do <strong>X = A NAND B</strong>. But its small circle is gone.</p><ol><li>Read the name on the gate. Which gate is it now?</li><li>Tap the gate. Tap <strong>Delete</strong>.</li><li>Add the right gate and join the wires.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND"
+      ],
+      "answer": "A NAND B",
+      "start": "A AND B"
+     },
+     "hint": "The AND shape with a small circle is NAND.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the AND gate, then tap Delete.",
+      "2. Tap NAND to add a NAND gate.",
+      "3. Join A and B to the NAND gate.",
+      "4. Join the NAND gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the submarine",
+     "html": "<p>A submarine has two hatches. The “Do not dive” light is on <strong>unless both</strong> hatches are closed.</p><ul><li><strong>F</strong> = 1 when the front hatch is closed.</li><li><strong>R</strong> = 1 when the rear hatch is closed.</li><li><strong>X</strong> = 1 when the “Do not dive” light is on.</li></ul><p>Build the circuit with one gate. Then close the hatches and dive!</p>",
+     "logic": {
+      "inputs": [
+       "F",
+       "R"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND"
+      ],
+      "answer": "F NAND R",
+      "scene": "submarine"
+     },
+     "hint": "The light goes off in only one row: when F and R are both 1. Which gate does that?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NAND to add a NAND gate.",
+      "2. Join the dot of F to the top dot of the NAND gate.",
+      "3. Join the dot of R to the bottom dot of the NAND gate.",
+      "4. Join the NAND gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can use a NAND gate, and you can write its table.</p>",
+     "remember": [
+      "NAND is the opposite of AND.",
+      "NAND gives 0 in only one row: 11."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-nor-gate",
+   "title": "The NOR Gate",
+   "summary": "Meet the gate that does the opposite of OR, and tell it apart from NAND.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Can the bus leave?",
+     "html": "<p>A bus has a front door and a back door.</p><p>It can leave only when the front door is not open <strong>and</strong> the back door is not open. One open door is enough to stop it.</p><p>A NOR gate works like this.</p><!--term-->",
+     "terms": [
+      {
+       "word": "NOR gate",
+       "say": "Gives 1 only when both inputs are 0. It is OR, then NOT.",
+       "eg": "0 NOR 0 = 1",
+       "mark": "NOR"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/nor-bus.svg",
+      "alt": "Two buses. The first has both doors closed. F is 0 and B is 0, so X is 1 and the bus can leave. The second has its front door open. F is 1 and B is 0, so X is 0 and the bus must wait.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The symbol",
+     "html": "<p>NOR is short for <strong>NOT OR</strong>.</p><p>The symbol is the OR shape with a small circle. The circle inverts the output.</p><p>So one NOR gate does the job of two gates: OR, then NOT.</p>",
+     "image": {
+      "src": "logic-course-2/nor-symbol.svg",
+      "alt": "The NOR symbol with labels. It has a curved back and a pointed front, like OR. A small circle at the output means that the output is inverted. Below: OR, then NOT.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "NOR symbol",
+       "say": "The OR shape with a small circle"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The expression",
+     "html": "<p>The gate word goes between the two inputs:<br><code>X = A NOR B</code></p><ul><li><strong>Say it:</strong> “X is A NOR B”.</li><li><strong>In words:</strong> X is 1 only when A and B are both 0.</li><li><strong>With numbers:</strong> A is 1 and B is 0. So X = 1 NOR 0. First, 1 OR 0 is 1. Invert it, and X = 0.</li></ul>",
+     "image": {
+      "src": "logic-course-2/expression-parts-nor.svg",
+      "alt": "The expression X = A NOR B with a label for each part. X is the output. The equals sign means: is. A is the first input. NOR is the gate, between the inputs. B is the second input. Below: X is 1 only when A and B are both 0.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "X = A NOR B",
+       "say": "1 only when both inputs are 0"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Write the truth table",
+     "html": "<p>Work out OR first. Then invert it.</p><ol><li><strong>Write the headings:</strong> A, B, P, X.</li><li><strong>Write the inputs:</strong> 00, 01, 10, 11.</li><li><strong>Fill in P.</strong> P is A OR B.</li><li><strong>Fill in X.</strong> X is the opposite of P.</li></ol>",
+     "image": {
+      "src": "logic-course-2/write-a-table-nor.svg",
+      "alt": "How to write the truth table for X = A NOR B in steps. First the headings A, B, P and X. Then the inputs 00, 01, 10 and 11. Then column P, which is A OR B: 0, 1, 1, 1. Last, column X, the opposite of P: 1, 0, 0, 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Read the truth table",
+     "html": "<!--circuit--><p>X is 1 in only <strong>one</strong> row: the first one. It says: “When A is 0 and B is 0, X is 1.”</p><p>Now read row 3: “When A is 1 and B is 0, X is 0.”</p><p>Read down column X: 1, 0, 0, 0. For OR it is 0, 1, 1, 1. Every row is the opposite.</p>",
+     "circuit": {
+      "expr": "A NOR B",
+      "mode": "plain",
+      "table": true
+     },
+     "cheat": [
+      {
+       "code": "1, 0, 0, 0",
+       "say": "Column X for NOR"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "NAND or NOR?",
+     "html": "<p>The names sound the same. The tables are not the same.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Gate</th><th scope=\"col\">Column X</th><th scope=\"col\">What to look for</th></tr></thead><tbody><tr><td><strong>NAND</strong></td><td>1, 1, 1, 0</td><td>One 0, in the last row</td></tr><tr><td><strong>NOR</strong></td><td>1, 0, 0, 0</td><td>One 1, in the first row</td></tr></tbody></table></div><p>They agree when both inputs are the same. They are different in two rows: <strong>01</strong> and <strong>10</strong>.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: explain the output",
+     "html": "<p><strong>Exam-style question (2 marks):</strong> A NOR gate has the inputs A = 0 and B = 1. State the output. Give a reason.</p><ol><li><strong>Say the rule.</strong> NOR gives 1 only when both inputs are 0.</li><li><strong>Check the inputs.</strong> B is 1. So they are not both 0.</li><li><strong>Write the output.</strong> X = 0.</li></ol><p><strong>Answer:</strong> The output is 0 (1 mark), because one of the inputs is 1 (1 mark).</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Leave both switches off. The lamp is on!</p><p>Now tap <strong>A</strong> or <strong>B</strong>. One switch is enough to turn the lamp off.</p>",
+     "circuit": {
+      "expr": "A NOR B",
+      "mode": "live",
+      "table": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When does a NOR gate give 1?",
+     "options": [
+      "Only when both inputs are 0",
+      "Only when both inputs are 1",
+      "When the inputs are different",
+      "When one input is 1"
+     ],
+     "answer": 0,
+     "explain": "NOR is the opposite of OR. OR gives 0 for 00, so NOR gives 1 there.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 0 and B is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "01"
+     ],
+     "answer": 0,
+     "explain": "0 OR 1 is 1. The small circle inverts it, so X is 0.",
+     "pos": 2,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "A NOR B",
+      "mode": "predict",
+      "at": {
+       "A": 0,
+       "B": 1
+      }
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "NOR is [[OR]], then NOT.",
+      "X = A [[NOR]] B",
+      "0 NOR 0 = [[1]]",
+      "1 NOR 1 = [[0]]"
+     ],
+     "extra": [
+      "AND",
+      "2",
+      "XOR"
+     ],
+     "explain": "NOR inverts the output of OR. It gives 1 only when both inputs are 0."
+    },
+    {
+     "type": "write",
+     "ask": "A “Room free” sign is on when there is no guest and no cleaner in the room. C = 1 when a cleaner is there. G = 1 when a guest is there. Use one gate. Write the expression.",
+     "write": {
+      "expr": "C NOR G",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "X is 1 only when C and G are both 0. That is the NOR rule. So X = C NOR G."
+    },
+    {
+     "type": "table",
+     "ask": "Fill in the truth table for X = A NOR B.",
+     "table": {
+      "expr": "A NOR B",
+      "given": 0
+     },
+     "explain": "Only the first row, 00, gives 1. Every row with a 1 in it gives 0."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong name",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “NAND, NOR... they sound the same to me!”</p></div><p>This circuit must do <strong>X = A NOR B</strong>. But the lamp is on too often.</p><ol><li>Tap the switches. Find a row that is wrong.</li><li>Tap the gate. Tap <strong>Delete</strong>.</li><li>Add the right gate and join the wires.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR"
+      ],
+      "answer": "A NOR B",
+      "start": "A NAND B"
+     },
+     "hint": "Turn on only one switch. A NOR gate gives 0 there.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the NAND gate, then tap Delete.",
+      "2. Tap NOR to add a NOR gate.",
+      "3. Join A and B to the NOR gate.",
+      "4. Join the NOR gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the sleeping dragon",
+     "html": "<p>A dragon sleeps only when there is <strong>no</strong> light and <strong>no</strong> noise.</p><ul><li><strong>L</strong> = 1 when there is light.</li><li><strong>N</strong> = 1 when there is noise.</li><li><strong>X</strong> = 1 when the dragon sleeps.</li></ul><p>Build the circuit with one gate. Then test every row, very quietly.</p>",
+     "logic": {
+      "inputs": [
+       "L",
+       "N"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR"
+      ],
+      "answer": "L NOR N",
+      "scene": "dragon"
+     },
+     "hint": "The dragon sleeps in only one row: when L and N are both 0. Which gate does that?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOR to add a NOR gate.",
+      "2. Join the dot of L to the top dot of the NOR gate.",
+      "3. Join the dot of N to the bottom dot of the NOR gate.",
+      "4. Join the NOR gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can use a NOR gate, and you did not wake the dragon.</p>",
+     "remember": [
+      "NOR is the opposite of OR.",
+      "NOR gives 1 in only one row: 00."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-xor-gate",
+   "title": "The XOR Gate",
+   "summary": "Meet the gate that looks for a difference, and replace four gates with one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four gates become one",
+     "html": "<p>Think about a light on the stairs. It has a switch at the bottom and a switch at the top.</p><p>The light is on when the two switches are <strong>different</strong>.</p><p>In Logic Gates Basic this needed four gates. An XOR gate does it alone.</p><!--term-->",
+     "terms": [
+      {
+       "word": "XOR gate",
+       "say": "Gives 1 only when the inputs are different.",
+       "eg": "1 XOR 0 = 1",
+       "mark": "XOR"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/four-gates-or-one.svg",
+      "alt": "Two circuits that do the same job. The first, from Logic Gates Basic, has four gates: OR, AND, NOT and AND. The second has only one gate, XOR. Both give the outputs 0, 1, 1, 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The symbol",
+     "html": "<p>XOR is said “ex-or”.</p><p>The symbol is the OR shape with an <strong>extra curved line</strong> at the back.</p><p>There is no small circle, so nothing is inverted.</p>",
+     "image": {
+      "src": "logic-course-2/xor-symbol.svg",
+      "alt": "The XOR symbol with labels. It has a curved back and a pointed front, like OR. There is an extra curved line at the back. There is no small circle at the output.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "XOR symbol",
+       "say": "The OR shape with an extra curved line at the back"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The expression",
+     "html": "<p>The gate word goes between the two inputs:<br><code>X = A XOR B</code></p><ul><li><strong>Say it:</strong> “X is A XOR B”.</li><li><strong>In words:</strong> X is 1 only when A and B are different.</li><li><strong>With numbers:</strong> A is 1 and B is 0. So X = 1 XOR 0. They are different, so X = 1.</li></ul>",
+     "image": {
+      "src": "logic-course-2/expression-parts-xor.svg",
+      "alt": "The expression X = A XOR B with a label for each part. X is the output. The equals sign means: is. A is the first input. XOR is the gate, between the inputs. B is the second input. Below: X is 1 only when A and B are different.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "X = A XOR B",
+       "say": "1 only when the inputs are different"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Write the truth table",
+     "html": "<p>You need no working column. Ask one question in each row: are the inputs different?</p><ol><li><strong>Write the headings:</strong> A, B, X.</li><li><strong>Write the inputs:</strong> 00, 01, 10, 11.</li><li><strong>Fill in X.</strong> Write 1 for different. Write 0 for the same.</li></ol>",
+     "image": {
+      "src": "logic-course-2/write-a-table-xor.svg",
+      "alt": "How to write the truth table for X = A XOR B in three steps. Step 1: write the headings A, B and X. Step 2: write the inputs 00, 01, 10 and 11. Step 3: work out column X, which is 0, 1, 1, 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Read the truth table",
+     "html": "<!--circuit--><p>X is 1 in the two middle rows. Row 3 says: “When A is 1 and B is 0, X is 1.”</p><p>Row 4 says: “When A is 1 and B is 1, X is <strong>0</strong>.” Both inputs are on, but they are the same.</p>",
+     "circuit": {
+      "expr": "A XOR B",
+      "mode": "plain",
+      "table": true
+     },
+     "cheat": [
+      {
+       "code": "0, 1, 1, 0",
+       "say": "Column X for XOR"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: finish the table",
+     "html": "<p><strong>Exam-style question (2 marks):</strong> Complete column X for X = A XOR B.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">A, B</th><th scope=\"col\">Same or different?</th><th scope=\"col\">X</th></tr></thead><tbody><tr><td><strong>0, 0</strong></td><td>Same</td><td>0</td></tr><tr><td><strong>0, 1</strong></td><td>Different</td><td>1</td></tr><tr><td><strong>1, 0</strong></td><td>Different</td><td>1</td></tr><tr><td><strong>1, 1</strong></td><td>Same</td><td>0</td></tr></tbody></table></div><ol><li><strong>Compare A and B</strong> in each row.</li><li><strong>Write 1</strong> if they are different. Write 0 if they are the same.</li></ol><p><strong>Marks:</strong> 1 mark for rows 1 and 2, and 1 mark for rows 3 and 4.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Turn the lamp on with <strong>A</strong>. Now turn it off with <strong>B</strong>.</p><p>Every tap changes the lamp. That is why this gate is so good for lights on stairs.</p>",
+     "circuit": {
+      "expr": "A XOR B",
+      "mode": "live",
+      "table": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When does an XOR gate give 1?",
+     "options": [
+      "Only when the inputs are different",
+      "Only when the inputs are the same",
+      "Only when both inputs are 1",
+      "When one input is 1, or both are"
+     ],
+     "answer": 0,
+     "explain": "XOR looks for a difference. 01 and 10 are different, so they give 1.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 1 and B is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "11"
+     ],
+     "answer": 0,
+     "explain": "Both inputs are 1, so they are the same. XOR gives 0.",
+     "pos": 1,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "A XOR B",
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 1
+      }
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "X = A [[XOR]] B",
+      "XOR gives 1 when the inputs are [[different]].",
+      "0 XOR 1 = [[1]]",
+      "1 XOR 1 = [[0]]"
+     ],
+     "extra": [
+      "OR",
+      "the same",
+      "2"
+     ],
+     "explain": "Ask: are the inputs different? Yes gives 1, and no gives 0."
+    },
+    {
+     "type": "write",
+     "ask": "Two friends each choose heads or tails. A lamp is on when they choose differently. J = 1 when Jo chooses heads. K = 1 when Kai chooses heads. Write the expression.",
+     "write": {
+      "expr": "J XOR K",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "The lamp looks for a difference. That is the XOR rule. So X = J XOR K."
+    },
+    {
+     "type": "table",
+     "ask": "Fill in the truth table for X = A XOR B.",
+     "table": {
+      "expr": "A XOR B",
+      "given": 0
+     },
+     "explain": "Rows 01 and 10 are different, so X is 1. Rows 00 and 11 are the same, so X is 0."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: same or different?",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Same? Different? I mixed them up!”</p></div><p>This circuit must do <strong>X = A XOR B</strong>. But every row is wrong!</p><ol><li>Leave both switches off. The lamp should be off.</li><li>Which gate inverts every output? Tap it, then tap <strong>Delete</strong>.</li><li>Join the wire again.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "A XOR B",
+      "start": "NOT (A XOR B)"
+     },
+     "hint": "The NOT gate changes every output to its opposite. XOR does not need it.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the NOT gate, then tap Delete.",
+      "2. Join the XOR gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tug of war",
+     "html": "<p>Two teams pull a rope. They are equally strong. The rope moves when <strong>only one</strong> team pulls.</p><ul><li><strong>L</strong> = 1 when the left team pulls.</li><li><strong>R</strong> = 1 when the right team pulls.</li><li><strong>X</strong> = 1 when the rope moves.</li></ul><p>Build the circuit with one gate. Then test every row.</p>",
+     "logic": {
+      "inputs": [
+       "L",
+       "R"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "L XOR R",
+      "scene": "tug"
+     },
+     "hint": "When both teams pull, the rope does not move. When nobody pulls, it does not move. So L and R must be different.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap XOR to add an XOR gate.",
+      "2. Join the dot of L to the top dot of the XOR gate.",
+      "3. Join the dot of R to the bottom dot of the XOR gate.",
+      "4. Join the XOR gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can use an XOR gate. It does the work of four gates.</p>",
+     "remember": [
+      "XOR gives 1 when the inputs are different.",
+      "XOR gives 0 when the inputs are the same."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xor-and-or",
+   "title": "XOR and OR Side by Side",
+   "summary": "Find the only row where XOR and OR are different, and choose the right one for a story.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two kinds of “or”",
+     "html": "<p>In a cafe you hear two questions.</p><ul><li><strong>“Milk or sugar?”</strong> You can have both. This is OR.</li><li><strong>“Tea or coffee?”</strong> You choose one, but not both. This is XOR.</li></ul><!--term-->",
+     "terms": [
+      {
+       "word": "Exclusive",
+       "say": "One or the other, but not both. XOR is short for “exclusive OR”.",
+       "eg": "Tea or coffee, but not both"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/tea-or-coffee.svg",
+      "alt": "Two questions in a cafe. On the left: milk or sugar? You can have milk, sugar or both, so this is OR. On the right: tea or coffee? You choose one, but not both, so this is XOR.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Fill in both tables, row by row",
+     "html": "<p>Write the inputs first: 00, 01, 10, 11. Then ask one question for each gate.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">A, B</th><th scope=\"col\">OR: is there a 1?</th><th scope=\"col\">XOR: are they different?</th></tr></thead><tbody><tr><td><strong>0, 0</strong></td><td>No: 0</td><td>No: 0</td></tr><tr><td><strong>0, 1</strong></td><td>Yes: 1</td><td>Yes: 1</td></tr><tr><td><strong>1, 0</strong></td><td>Yes: 1</td><td>Yes: 1</td></tr><tr><td><strong>1, 1</strong></td><td>Yes: 1</td><td>No: 0</td></tr></tbody></table></div><p>Row 4 is the important one. There is a 1, so OR gives 1. But 1 and 1 are the same, so XOR gives 0.</p>",
+     "cheat": [
+      {
+       "code": "OR",
+       "say": "Ask: is there a 1?"
+      },
+      {
+       "code": "XOR",
+       "say": "Ask: are the inputs different?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Only one row is different",
+     "html": "<p>Compare the two tables, row by row.</p><p>Rows 00, 01 and 10 are the same. Only the last row is different.</p><ul><li>1 OR 1 = <strong>1</strong></li><li>1 XOR 1 = <strong>0</strong></li></ul>",
+     "image": {
+      "src": "logic-course-2/or-and-xor-tables.svg",
+      "alt": "The truth tables for OR and XOR side by side. OR gives 0, 1, 1, 1. XOR gives 0, 1, 1, 0. The last row, 11, is marked because it is the only row that is different.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Row 11",
+       "say": "OR gives 1, XOR gives 0"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which gate does the story need?",
+     "html": "<p>Look for small words that tell you about “both”.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Words in the story</th><th scope=\"col\">Gate</th></tr></thead><tbody><tr><td><strong>A or B, or both</strong></td><td>OR</td></tr><tr><td><strong>at least one</strong></td><td>OR</td></tr><tr><td><strong>A or B, but not both</strong></td><td>XOR</td></tr><tr><td><strong>only one of them</strong></td><td>XOR</td></tr><tr><td><strong>they are different</strong></td><td>XOR</td></tr></tbody></table></div><p>Sometimes a story says only “or”, with nothing about “both”. Then use OR.</p>",
+     "cheat": [
+      {
+       "code": "but not both",
+       "say": "Use XOR"
+      },
+      {
+       "code": "or both",
+       "say": "Use OR"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read and write the expressions",
+     "html": "<p>The two expressions look almost the same.</p><ul><li><code>X = A OR B</code><br>X is 1 when A is 1, when B is 1, or both.</li><li><code>X = A XOR B</code><br>X is 1 when A is 1 or B is 1, but not both.</li></ul><p>To see the difference, put 1 in place of both letters. 1 OR 1 is 1. 1 XOR 1 is 0.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from a story",
+     "html": "<p><strong>Exam-style question (2 marks):</strong> A game starts when button P or button T is pressed, but not both. Write the logic expression.</p><ol><li><strong>Find the inputs.</strong> P = 1 when button P is pressed. T = 1 when button T is pressed.</li><li><strong>Find the key words.</strong> “But not both” means XOR.</li><li><strong>Write it in order:</strong> output, equals, input, gate, input.</li></ol><p><strong>Answer:</strong> <code>X = P XOR T</code></p><p>1 mark for the right gate, and 1 mark for the right inputs.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Test the last row",
+     "html": "<p>This is <strong>X = A XOR B</strong>. Turn on <strong>A</strong>. The lamp is on, just like OR.</p><p>Now turn on <strong>B</strong> too. An OR gate would stay on. What does XOR do?</p>",
+     "circuit": {
+      "expr": "A XOR B",
+      "mode": "live",
+      "table": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which row gives different outputs for OR and XOR?",
+     "options": [
+      "11",
+      "00",
+      "01",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "When both inputs are 1, OR gives 1 and XOR gives 0. The other three rows are the same.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 1 and B is 1. What is X?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "11"
+     ],
+     "answer": 0,
+     "explain": "Read the name on the gate. This is OR, and OR gives 1 when both inputs are 1.",
+     "pos": 3,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "A OR B",
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 1
+      }
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A prize is “a book or a pen, but not both”. Which gate is this?",
+     "options": [
+      "XOR",
+      "OR",
+      "AND",
+      "NAND"
+     ],
+     "answer": 0,
+     "explain": "“But not both” means one or the other. This is exclusive, so it is XOR.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "XOR is short for [[exclusive]] OR.",
+      "1 OR 1 = [[1]]",
+      "1 XOR 1 = [[0]]",
+      "“or both” means [[OR]]."
+     ],
+     "extra": [
+      "extra",
+      "XOR",
+      "2"
+     ],
+     "explain": "OR lets both inputs be 1. XOR does not."
+    },
+    {
+     "type": "write",
+     "ask": "A path light comes on when sensor A or sensor B sees someone, or both. Write the expression.",
+     "write": {
+      "expr": "A OR B",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "The story says “or both”. So it is OR, not XOR."
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Look at the back of the gate with care.",
+     "write": {
+      "expr": "D XOR S",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "There is an extra curved line at the back. So this is XOR, and X = D XOR S.",
+     "circuit": {
+      "expr": "D XOR S",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "table",
+     "ask": "Fill in the truth table for X = C XOR M. Take care with the last row.",
+     "table": {
+      "expr": "C XOR M",
+      "given": 0
+     },
+     "explain": "In the last row both inputs are 1. They are the same, so XOR gives 0."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one wrong row",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Only one row is wrong. You will never find it!”</p></div><p>This circuit must do <strong>X = A XOR B</strong>. Three rows are right, and one row is wrong.</p><ol><li>Test all four rows. Which one is wrong?</li><li>Tap the gate. Tap <strong>Delete</strong>.</li><li>Add the right gate and join the wires.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "A XOR B",
+      "start": "A OR B"
+     },
+     "hint": "Turn on both switches. XOR should give 0 there.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the OR gate, then tap Delete.",
+      "2. Tap XOR to add an XOR gate.",
+      "3. Join A and B to the XOR gate.",
+      "4. Join the XOR gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the ice cream machine",
+     "html": "<p>A machine makes chocolate <strong>or</strong> mint ice cream, <strong>but not both</strong>. If you press both buttons, you get nothing.</p><ul><li><strong>C</strong> = 1 when you press chocolate.</li><li><strong>M</strong> = 1 when you press mint.</li><li><strong>X</strong> = 1 when you get an ice cream.</li></ul><p>Build the circuit with one gate. Then get your ice cream!</p>",
+     "logic": {
+      "inputs": [
+       "C",
+       "M"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "C XOR M",
+      "scene": "icecream"
+     },
+     "hint": "Look for the words “but not both”.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap XOR to add an XOR gate.",
+      "2. Join the dot of C to the top dot of the XOR gate.",
+      "3. Join the dot of M to the bottom dot of the XOR gate.",
+      "4. Join the XOR gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can choose between OR and XOR. Look for the word “both”.</p>",
+     "remember": [
+      "OR and XOR differ in only one row: 11.",
+      "OR gives 1 there. XOR gives 0."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "name-the-gate",
+   "title": "Name the Gate",
+   "summary": "Name all six gates from a symbol, a truth table or a description.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Six symbols",
+     "html": "<p>In an exam, the symbols have no names on them. You must know all six shapes.</p><p>Look for pairs. NAND is AND with a circle. NOR is OR with a circle.</p>",
+     "image": {
+      "src": "logic-course-2/six-gate-symbols.svg",
+      "alt": "The symbols of the six gates with their names. AND: flat back, no circle. NAND: flat back and a small circle. OR: curved back, no circle. NOR: curved back and a small circle. XOR: curved back with an extra line. NOT: a triangle and a small circle.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Flat back",
+       "say": "AND, or NAND with a circle"
+      },
+      {
+       "code": "Curved back",
+       "say": "OR, or NOR with a circle"
+      },
+      {
+       "code": "Extra line",
+       "say": "XOR"
+      },
+      {
+       "code": "Triangle",
+       "say": "NOT"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Name a symbol in two steps",
+     "html": "<ol><li><strong>Look at the back.</strong> Is it flat, curved, or a triangle? Is there an extra line?</li><li><strong>Look at the output.</strong> Is there a small circle?</li></ol>",
+     "image": {
+      "src": "logic-course-2/name-a-symbol.svg",
+      "alt": "How to name a symbol. Look at the back. A flat back with no circle is AND, and with a circle is NAND. A curved back with no circle is OR, and with a circle is NOR. A curved back with an extra line is XOR. A triangle is NOT.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Six rules, six tables",
+     "html": "<p>Each gate has its own rule and its own column X.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Gate</th><th scope=\"col\">Rule</th><th scope=\"col\">Column X</th></tr></thead><tbody><tr><td><strong>AND</strong></td><td>1 only when both inputs are 1</td><td>0001</td></tr><tr><td><strong>OR</strong></td><td>1 when one input is 1, or both are</td><td>0111</td></tr><tr><td><strong>NAND</strong></td><td>0 only when both inputs are 1</td><td>1110</td></tr><tr><td><strong>NOR</strong></td><td>1 only when both inputs are 0</td><td>1000</td></tr><tr><td><strong>XOR</strong></td><td>1 only when the inputs are different</td><td>0110</td></tr><tr><td><strong>NOT</strong></td><td>The opposite of its one input</td><td>10</td></tr></tbody></table></div><p>Column X is written from top to bottom, for the rows 00, 01, 10, 11. For example, NOR gives 1 in the first row only.</p>",
+     "cheat": [
+      {
+       "code": "0001, 0111",
+       "say": "Column X for AND, OR"
+      },
+      {
+       "code": "1110, 1000",
+       "say": "Column X for NAND, NOR"
+      },
+      {
+       "code": "0110",
+       "say": "Column X for XOR"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: name the gate from its table",
+     "html": "<p><strong>Exam-style question (1 mark):</strong> Which gate has this truth table?</p><!--circuit--><ol><li><strong>Count the inputs.</strong> There are two, so it is not NOT.</li><li><strong>Look at row 00.</strong> X is 1. So the gate has a small circle: NAND or NOR.</li><li><strong>Look at row 01.</strong> X is 0. NAND gives 1 there, so it is not NAND.</li></ol><p><strong>Answer:</strong> NOR.</p>",
+     "circuit": {
+      "expr": "A NOR B",
+      "mode": "table"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "From a gate to its expression",
+     "html": "<p>When you know the name, you can write the expression.</p><!--circuit--><ol><li><strong>Write the output:</strong> <code>X =</code></li><li><strong>Name the symbol.</strong> A flat back and a small circle mean NAND.</li><li><strong>Put the name between the inputs:</strong><br><code>X = K NAND T</code></li></ol><p>Check it with one row. When K is 1 and T is 1, X is 0. That is right for NAND.</p>",
+     "circuit": {
+      "expr": "K NAND T",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try a gate with no name",
+     "html": "<p>This gate has no name. Name it from its shape first.</p><p>Then tap the switches to check. Is the lamp on only when the inputs are different?</p>",
+     "circuit": {
+      "expr": "A XOR B",
+      "mode": "live",
+      "table": true,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which gate is this?",
+     "options": [
+      "NOR",
+      "NAND",
+      "OR",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "The back is curved, and there is a small circle at the output. This is NOR.",
+     "pos": 2,
+     "title": "Name the symbol",
+     "circuit": {
+      "expr": "A NOR B",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which gate is this?",
+     "options": [
+      "XOR",
+      "OR",
+      "NOR",
+      "AND"
+     ],
+     "answer": 0,
+     "explain": "There is an extra curved line at the back. Only XOR has it.",
+     "pos": 0,
+     "title": "Name the symbol",
+     "circuit": {
+      "expr": "A XOR B",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which gate has this truth table?",
+     "options": [
+      "NAND",
+      "AND",
+      "NOR",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "X is 0 in only one row, 11. That is the NAND rule.",
+     "pos": 3,
+     "title": "Name the table",
+     "circuit": {
+      "expr": "A NAND B",
+      "mode": "table"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "“Its output is 1 only when both inputs are 1.” Which gate is this?",
+     "options": [
+      "AND",
+      "NAND",
+      "OR",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "Both inputs must be 1. That is the AND rule.",
+     "pos": 1,
+     "title": "Name the description"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Match each symbol with its gate.",
+     "code": [
+      "Flat back, small circle: [[NAND]]",
+      "Curved back, small circle: [[NOR]]",
+      "Curved back, extra line: [[XOR]]",
+      "Triangle, small circle: [[NOT]]"
+     ],
+     "extra": [
+      "AND",
+      "OR"
+     ],
+     "explain": "Look at the back first. Then look for a small circle."
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Name the gate from its symbol.",
+     "write": {
+      "expr": "A NOR B",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "A curved back and a small circle mean NOR. So X = A NOR B.",
+     "circuit": {
+      "expr": "A NOR B",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "table",
+     "ask": "Read the symbol. Then fill in its truth table.",
+     "table": {
+      "expr": "A NAND B",
+      "given": 0
+     },
+     "explain": "A flat back and a small circle mean NAND. Only the last row gives 0.",
+     "circuit": {
+      "expr": "A NAND B",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: match the table",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “I swapped the gates while you were reading!”</p></div><p>This circuit must match the truth table. At the moment it does not.</p><ol><li>Read column X. Which gate gives 1, 1, 1, 0?</li><li>Tap the wrong gate. Tap <strong>Delete</strong>.</li><li>Add the right gate and join the wires.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "A NAND B",
+      "start": "A NOR B"
+     },
+     "hint": "Column X has only one 0, in the last row.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. The table is for NAND. Tap the NOR gate, then tap Delete.",
+      "2. Tap NAND to add a NAND gate.",
+      "3. Join A and B to the NAND gate.",
+      "4. Join the NAND gate to X."
+     ],
+     "circuit": {
+      "expr": "A NAND B",
+      "mode": "table"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the night museum",
+     "html": "<p>A museum closes for the night. The doors lock only when the east room and the west room are <strong>both empty</strong>.</p><ul><li><strong>E</strong> = 1 when someone is in the east room.</li><li><strong>W</strong> = 1 when someone is in the west room.</li><li><strong>X</strong> = 1 when the doors lock.</li></ul><p>All six gates are on the buttons. Choose the right one.</p>",
+     "logic": {
+      "inputs": [
+       "E",
+       "W"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "E NOR W",
+      "scene": "museum"
+     },
+     "hint": "Empty means 0. The doors lock in only one row: 00.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOR to add a NOR gate.",
+      "2. Join the dot of E to the top dot of the NOR gate.",
+      "3. Join the dot of W to the bottom dot of the NOR gate.",
+      "4. Join the NOR gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can name all six gates. The museum is safe.</p>",
+     "remember": [
+      "Look at the back of the symbol first, then look for a small circle.",
+      "An extra curved line at the back means XOR."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gate-detective",
+   "title": "Quiz and Project: Gate Detective",
+   "summary": "Answer ten questions, then test six hidden gates, name each one and set a trap for Glitch.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which gate gives 0 only when both inputs are 1?",
+     "options": [
+      "NAND",
+      "AND",
+      "NOR",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "NAND is the opposite of AND. It gives 0 only for 11.",
+     "pos": 1,
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the small circle on a gate do?",
+     "options": [
+      "It inverts the output",
+      "It joins two wires",
+      "It adds an extra input",
+      "It turns the gate off"
+     ],
+     "answer": 0,
+     "explain": "The small circle changes 1 to 0, and 0 to 1.",
+     "pos": 3,
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which gate is this?",
+     "options": [
+      "NAND",
+      "NOR",
+      "AND",
+      "NOT"
+     ],
+     "answer": 0,
+     "explain": "It has the AND shape and a small circle. So it is NAND.",
+     "pos": 0,
+     "title": "Question 3 of 10",
+     "circuit": {
+      "expr": "A NAND B",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "X = A XOR B. Which inputs make X = 1?",
+     "options": [
+      "A = 1 and B = 0",
+      "A = 1 and B = 1",
+      "A = 0 and B = 0",
+      "No inputs make X = 1"
+     ],
+     "answer": 0,
+     "explain": "XOR needs different inputs. 1 and 0 are different.",
+     "pos": 2,
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which gate has this truth table?",
+     "options": [
+      "NOR",
+      "NAND",
+      "OR",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "X is 1 in only one row, 00. That is the NOR rule.",
+     "pos": 1,
+     "title": "Question 5 of 10",
+     "circuit": {
+      "expr": "A NOR B",
+      "mode": "table"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "OR and XOR give the same output when both inputs are 1.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "1 OR 1 is 1, but 1 XOR 1 is 0. This is the only row that is different.",
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is 1 NOR 0?",
+     "options": [
+      "0",
+      "1",
+      "10",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "1 OR 0 is 1. Invert it, and you get 0.",
+     "pos": 3,
+     "title": "Question 7 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Two lamps should never be on together. An alarm rings when both are on. Which gate is this?",
+     "options": [
+      "AND",
+      "NAND",
+      "NOR",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "The alarm gives 1 only when both inputs are 1. So it is AND.",
+     "pos": 0,
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "title": "Question 9 of 10: fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "AND, then NOT is [[NAND]].",
+      "OR, then NOT is [[NOR]].",
+      "Different inputs give 1: [[XOR]]."
+     ],
+     "extra": [
+      "AND",
+      "OR"
+     ],
+     "explain": "NAND and NOR invert the output. XOR looks for a difference."
+    },
+    {
+     "type": "fill",
+     "title": "Question 10 of 10: fill in the blanks",
+     "ask": "Tap the words to finish the table for X = A NAND B.",
+     "code": [
+      "A = 0, B = 0, X = [[1]]",
+      "A = 0, B = 1, X = [[1]]",
+      "A = 1, B = 0, X = [[1]]",
+      "A = 1, B = 1, X = [[0]]"
+     ],
+     "extra": [
+      "0"
+     ],
+     "explain": "Only the last row gives 0, because both inputs are 1."
+    },
+    {
+     "type": "learn",
+     "title": "The case of the six boxes",
+     "html": "<p>Glitch has taken six gates. He has hidden each one in a box!</p><p>You cannot see inside. But you can tap the switches and watch the lamp.</p><p>You are the gate detective. Test each box, and name its gate. Then set a trap for Glitch. You have nine jobs.</p>",
+     "image": {
+      "src": "logic-course-2/six-hidden-gates.svg",
+      "alt": "Six closed boxes with question marks. The first box has one switch. The other five boxes have two switches each. Every box has a lamp. Glitch the gremlin stands on top and grins.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "One box has only one switch, so it is easy. The other boxes have two. Which tests are enough to name their gates?",
+     "options": [
+      "00, 01 and 11",
+      "Only 11",
+      "01 and 10",
+      "Only 00"
+     ],
+     "answer": 0,
+     "explain": "Each gate gives a different answer. AND gives 001 and OR gives 011. NAND gives 110, NOR gives 100 and XOR gives 010.",
+     "pos": 2,
+     "title": "Job 1 of 9: make a plan",
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "This box has one switch. Tap it twice. Which gate is inside?",
+     "options": [
+      "NOT",
+      "Only a wire, with no gate",
+      "AND",
+      "OR"
+     ],
+     "answer": 0,
+     "explain": "There is one switch. The lamp always does the opposite. So the gate is NOT.",
+     "pos": 1,
+     "title": "Job 2 of 9: open box 1",
+     "circuit": {
+      "expr": "NOT A",
+      "mode": "live",
+      "table": false,
+      "mystery": true
+     },
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Test 00, 01 and 11. Write down the lamp each time. Which gate is inside?",
+     "options": [
+      "AND",
+      "OR",
+      "XOR",
+      "NOR"
+     ],
+     "answer": 0,
+     "explain": "The tests 00, 01 and 11 give 0, 0, 1. The lamp needs both switches. So it is AND.",
+     "pos": 3,
+     "title": "Job 3 of 9: open box 2",
+     "circuit": {
+      "expr": "A AND B",
+      "mode": "live",
+      "table": false,
+      "mystery": true
+     },
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Test 00, 01 and 11. Take care with 11. Which gate is inside?",
+     "options": [
+      "XOR",
+      "OR",
+      "NAND",
+      "AND"
+     ],
+     "answer": 0,
+     "explain": "The tests 00, 01 and 11 give 0, 1, 0. The lamp is on only when the switches are different. So it is XOR.",
+     "pos": 0,
+     "title": "Job 4 of 9: open box 3",
+     "circuit": {
+      "expr": "A XOR B",
+      "mode": "live",
+      "table": false,
+      "mystery": true
+     },
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "The lamp is already on! Test 00, 01 and 11. Which gate is inside?",
+     "options": [
+      "NOR",
+      "NAND",
+      "NOT",
+      "OR"
+     ],
+     "answer": 0,
+     "explain": "The tests 00, 01 and 11 give 1, 0, 0. The lamp is on only when both switches are off. So it is NOR.",
+     "pos": 2,
+     "title": "Job 5 of 9: open box 4",
+     "circuit": {
+      "expr": "A NOR B",
+      "mode": "live",
+      "table": false,
+      "mystery": true
+     },
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Test 00, 01 and 11. Which gate is inside?",
+     "options": [
+      "OR",
+      "XOR",
+      "AND",
+      "NAND"
+     ],
+     "answer": 0,
+     "explain": "The tests 00, 01 and 11 give 0, 1, 1. One switch is enough, and both work too. So it is OR.",
+     "pos": 1,
+     "title": "Job 6 of 9: open box 5",
+     "circuit": {
+      "expr": "A OR B",
+      "mode": "live",
+      "table": false,
+      "mystery": true
+     },
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "This is the last box. Test 00, 01 and 11. Which gate is inside?",
+     "options": [
+      "NAND",
+      "NOR",
+      "AND",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "The tests 00, 01 and 11 give 1, 1, 0. The lamp goes off only when both switches are on. So it is NAND.",
+     "pos": 3,
+     "title": "Job 7 of 9: open box 6",
+     "circuit": {
+      "expr": "A NAND B",
+      "mode": "live",
+      "table": false,
+      "mystery": true
+     },
+     "project": true
+    },
+    {
+     "type": "write",
+     "ask": "Now write the case file for box 6. It had a NAND gate with the inputs A and B. Write its expression.",
+     "write": {
+      "expr": "A NAND B",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "The gate word goes between the two inputs. So X = A NAND B.",
+     "title": "Job 8 of 9: the case file, part 1",
+     "project": true
+    },
+    {
+     "type": "table",
+     "ask": "Finish the case file. Fill in the truth table for box 6.",
+     "table": {
+      "expr": "A NAND B",
+      "given": 0
+     },
+     "explain": "Your tests gave rows 1, 2 and 4. Row 3 is 1 NAND 0, which is 1.",
+     "title": "Job 8 of 9: the case file, part 2",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Job 9 of 9: set the trap",
+     "html": "<p>Glitch loves chocolate. Two bars sit on a trap. It must shut when he takes one bar, or both.</p><ul><li><strong>L</strong> = 1 when the left bar is there.</li><li><strong>R</strong> = 1 when the right bar is there.</li><li><strong>X</strong> = 1 when the trap shuts.</li></ul><p>So the trap stays open only when both bars are there. Build the circuit with one gate.</p>",
+     "logic": {
+      "inputs": [
+       "L",
+       "R"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "L NAND R",
+      "scene": "trap"
+     },
+     "hint": "X is 0 in only one row: when L and R are both 1. Which gate does that?",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 1,
+       "label": "Uses 1 gate",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NAND to add a NAND gate.",
+      "2. Join the dot of L to the top dot of the NAND gate.",
+      "3. Join the dot of R to the bottom dot of the NAND gate.",
+      "4. Join the NAND gate to X."
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Case closed! You found six gates and caught Glitch.</p>",
+     "remember": [
+      "NOT has one input. The other five gates have two.",
+      "Three tests are enough to name a gate with two inputs: 00, 01 and 11."
+     ]
+    }
+   ]
+  }
+ ]
+}

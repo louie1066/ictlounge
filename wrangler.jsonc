@@ -1,0 +1,28 @@
+{
+  // Cloudflare settings for computelounge.com. Published by the "cloudflare" job in .github/workflows/pages.yml.
+  "name": "computelounge",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true, // test address: computelounge.<account>.workers.dev
+  "assets": {
+    "directory": "./build",
+    "html_handling": "none", // keep every address exactly as it is now (/news/2026-11-15.html); folders are handled by build/_redirects
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"] // only the view counter, the live quiz and the saved quizzes run code; everything else is a free static file
+  },
+  "d1_databases": [
+    // The workflow finds (or creates) this database by name and fills in its id.
+    { "binding": "DB", "database_name": "computelounge-views", "database_id": "DATABASE_ID" }
+  ],
+  // Blast Off Quiz: questions from the teacher's notes (worker/quiz-ai.js), only after signing in. Free up to 10,000 Neurons a day.
+  "ai": { "binding": "AI" },
+  // Blast Off Quiz: each live game is one QuizRoom (worker/quiz-room.js). One connection can start 10 games a minute at most.
+  "durable_objects": { "bindings": [{ "name": "QUIZ_ROOM", "class_name": "QuizRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QuizRoom"] }],
+  // Teacher sign in (worker/teacher.js): one connection can try 5 passwords a minute. The password itself is the secret
+  // TEACHER_PASSWORD, typed in the Cloudflare dashboard. It is never written in this file or anywhere else in the repository.
+  "ratelimits": [
+    { "name": "GAME_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "TEACHER_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }
+  ]
+}

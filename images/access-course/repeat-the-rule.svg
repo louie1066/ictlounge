@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two design grids. On the left, less than 5 is only in the row with Dog, so the or row finds cats of any age, and Smudge of 9 is in the result. On the right, less than 5 is in both rows, so only young dogs and young cats are in the result</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Dogs or cats, younger than 5</text>
+  <text x="156" y="82" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Wrong</text>
+  <rect x="8" y="96" width="88" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="17" y="126.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Field:</text>
+  <rect x="8" y="142" width="88" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="17" y="172.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Criteria:</text>
+  <rect x="8" y="188" width="88" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="17" y="218.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">or:</text>
+  <rect x="96" y="96" width="106" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="105" y="126.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Species</text>
+  <rect x="96" y="142" width="106" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="105" y="172.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">“Dog”</text>
+  <rect x="96" y="188" width="106" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="105" y="218.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">“Cat”</text>
+  <rect x="202" y="96" width="98" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="211" y="126.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Age</text>
+  <rect x="202" y="142" width="98" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="211" y="172.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;5</text>
+  <rect x="202" y="188" width="98" height="46" rx="0" fill="#fee2e2" stroke="#64748b" stroke-width="2"/>
+  <text x="484" y="82" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Right</text>
+  <rect x="336" y="96" width="88" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="345" y="126.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Field:</text>
+  <rect x="336" y="142" width="88" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="345" y="172.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Criteria:</text>
+  <rect x="336" y="188" width="88" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="345" y="218.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">or:</text>
+  <rect x="424" y="96" width="106" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="433" y="126.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Species</text>
+  <rect x="424" y="142" width="106" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="433" y="172.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">“Dog”</text>
+  <rect x="424" y="188" width="106" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="433" y="218.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">“Cat”</text>
+  <rect x="530" y="96" width="98" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="539" y="126.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Age</text>
+  <rect x="530" y="142" width="98" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="539" y="172.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;5</text>
+  <rect x="530" y="188" width="98" height="46" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="539" y="218.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;5</text>
+  <rect x="8" y="254" width="292" height="118" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="154" y="290" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The or row says: cats.</text>
+  <text x="154" y="322" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">So Smudge is in the</text>
+  <text x="154" y="350" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">result, and he is 9.</text>
+  <rect x="336" y="254" width="292" height="118" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="482" y="290" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both rows test the age.</text>
+  <text x="482" y="322" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Smudge is left out.</text>
+  <text x="482" y="350" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Misty, who is 2, stays.</text>
+  <text x="320" y="418" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each row works on its own.</text>
+  <text x="320" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Repeat every rule that both rows need.</text>
+</svg>

@@ -1,0 +1,1583 @@
+{
+ "title": "Section 5 Notes: Find and Fix Errors",
+ "summary": "Notes for Excel Expert Section 5: tracer arrows, Evaluate Formula, green triangles, the Watch Window and circular references.",
+ "concepts": [
+  {
+   "id": "trace-precedents-and-dependents",
+   "lesson": "trace-precedents-and-dependents",
+   "title": "Trace Precedents and Dependents",
+   "intro": "<p>Arrows show how the cells on a sheet work together. Use them before you change or delete something.</p>",
+   "terms": [
+    {
+     "term": "Precedent",
+     "say": "A cell that a formula uses.",
+     "eg": "=B2*C2 uses B2 and C2"
+    },
+    {
+     "term": "Dependent",
+     "say": "A cell with a formula that uses this cell.",
+     "eg": "D2 depends on B2"
+    },
+    {
+     "term": "Tracer arrow",
+     "say": "A line that shows which cells feed a formula. Blue is fine, red leads to an error.",
+     "eg": "Formulas > Trace Precedents"
+    },
+    {
+     "term": "Remove Arrows",
+     "say": "Clears all the arrows from the sheet.",
+     "eg": "Formulas > Remove Arrows"
+    }
+   ],
+   "steps": [
+    "Click the cell you want to know about.",
+    "Click Trace Precedents to see the cells that it uses.",
+    "Click Trace Dependents to see the formulas that need it.",
+    "Click the same button again for one more level.",
+    "Click Remove Arrows when you have finished."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/trace-precedents-arrows.svg",
+     "alt": "Arrows go from the cells B2, C2 and D2 to the formula in E2. These three cells are the precedents of E2",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/precedents-or-dependents.svg",
+     "alt": "One cell in the middle, E2. On the left are its precedents B2 and C2. On the right are its dependents F2 and E7",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/follow-the-red-arrow.svg",
+     "alt": "B7 shows #DIV/0!. A red arrow leads back to B5, which has the same error. B5 divides by B4, and B4 is empty",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Formula Auditing > Trace Precedents",
+    "note": "In Excel, you can double-click an arrow to jump to the cell at the other end."
+   },
+   "example": {
+    "title": "A city car park",
+    "intro": "<p>Click <strong>D6</strong> and click <strong>Trace Precedents</strong> two times. Then click <strong>C3</strong> and click <strong>Trace Dependents</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Cars",
+      "C1": "Price",
+      "A2": "Mon",
+      "B2": "40",
+      "C2": "5",
+      "A3": "Tue",
+      "B3": "30",
+      "C3": "5",
+      "A4": "Wed",
+      "B4": "50",
+      "C4": "4",
+      "A5": "Thu",
+      "B5": "20",
+      "C5": "6",
+      "D1": "Income",
+      "A6": "All",
+      "D6": "=SUM(D2:D5)",
+      "D2": "=B2*C2",
+      "D3": "=B3*C3",
+      "D4": "=B4*C4",
+      "D5": "=B5*C5"
+     },
+     "cols": 5,
+     "rows": 7,
+     "widths": {
+      "A": 82,
+      "B": 62,
+      "C": 62,
+      "D": 66,
+      "E": 74
+     },
+     "adv": [
+      "trace"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "target": [
+      "D6",
+      "C3"
+     ]
+    },
+    "explain": [
+     "D6 uses D2:D5, and these cells use the cars and the prices.",
+     "Only D3 uses C3. The total in D6 needs D3, so it needs C3 too."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You delete a cell because it looks old.",
+     "why": "A formula on the sheet can still need it.",
+     "right": "Click it and use Trace Dependents first."
+    },
+    {
+     "wrong": "You trace the cell that shows #DIV/0! only one time.",
+     "why": "The error can start one level further back.",
+     "right": "Click Trace Precedents again and follow the red arrow."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two levels",
+     "task": "<p>Show <strong>two levels</strong> of precedents for <strong>D6</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "trace"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "target": [
+       "D6"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "trace"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "explain": "<p>The first click shows D2:D5. The second click shows columns B and C.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Where does the error start?",
+     "task": "<p>B6 shows an error. Follow the red arrow. Type <strong>7</strong> in the cell that is empty.</p>",
+     "starter": {
+      "cells": {
+       "A1": "One week",
+       "B1": "Value",
+       "A2": "Income",
+       "B2": "840",
+       "A3": "Days",
+       "A4": "Income a day",
+       "B4": "=B2/B3",
+       "A5": "Costs a day",
+       "B5": "45",
+       "A6": "Profit a day",
+       "B6": "=B4-B5"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 120,
+       "B": 74,
+       "C": 40
+      },
+      "adv": [
+       "trace"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B6"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "One week",
+       "B1": "Value",
+       "A2": "Income",
+       "B2": "840",
+       "A3": "Days",
+       "A4": "Income a day",
+       "B4": "=B2/B3",
+       "A5": "Costs a day",
+       "B5": "45",
+       "A6": "Profit a day",
+       "B6": "=B4-B5",
+       "B3": "7"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 120,
+       "B": 74,
+       "C": 40
+      },
+      "adv": [
+       "trace"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "explain": "<p>The red arrow goes from B4 to B6. B4 divides by B3, and B3 was empty.</p>"
+    }
+   ],
+   "remember": [
+    "Precedents come before the formula. Dependents come after it.",
+    "Click Trace Precedents again to go one level further back.",
+    "Arrows disappear when you change the formula. Trace it again to check your work.",
+    "Before you delete a cell, use Trace Dependents to see which formulas need it."
+   ]
+  },
+  {
+   "id": "evaluate-formula",
+   "lesson": "evaluate-formula",
+   "title": "Evaluate Formula",
+   "intro": "<p>Evaluate Formula is like a slow-motion film of a formula. You see every step.</p>",
+   "terms": [
+    {
+     "term": "Evaluate Formula",
+     "say": "Works out a formula one step at a time.",
+     "eg": "Formulas > Evaluate Formula"
+    },
+    {
+     "term": "Underlined part",
+     "say": "The part that Excel works out next.",
+     "eg": "(B2+C2)*D2",
+     "mark": "(B2+C2)"
+    },
+    {
+     "term": "Step In",
+     "say": "Opens the formula inside the underlined cell. Step Out goes back.",
+     "eg": "Step In"
+    },
+    {
+     "term": "Restart",
+     "say": "Starts the steps again from the beginning.",
+     "eg": "Restart"
+    }
+   ],
+   "steps": [
+    "Click a cell with a formula.",
+    "Click Evaluate Formula.",
+    "Look at the underlined part. It is next.",
+    "Click Evaluate again and again, and stop when a result looks wrong.",
+    "Use Step In to look inside a cell."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/evaluate-step-by-step.svg",
+     "alt": "The formula (B2+C2)*D2 in steps. First (3+2)*D2, then 5*D2, then 5*4, and the answer is 20",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/order-of-calculation.svg",
+     "alt": "With brackets, (3+2)*4 gives 5*4, which is 20. Without brackets, 3+2*4 gives 3+8, which is 11",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/step-in-step-out.svg",
+     "alt": "The formula of B7 is B4*B5-B6. Step In opens the formula of B4, which is B2+B3. Step Out goes back with the answer 10",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/if-goes-one-way.svg",
+     "alt": "IF asks if B2 is more than 5. If TRUE, Excel works out B2*3. If FALSE, it works out B2*4. It never does both",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "On a Mac, copy one part of the formula, such as <strong>=B2+B3</strong>, into an empty cell. Look at the answer, and then clear the cell again.",
+    "note": "Trace Precedents, green triangles and the Watch Window do work in Excel for Mac."
+   },
+   "example": {
+    "title": "Day tickets and night tickets",
+    "intro": "<p>Evaluate <strong>B5</strong>. Which sum does Excel do first?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "One day",
+      "B1": "Value",
+      "A2": "Day cars",
+      "B2": "30",
+      "A3": "Night cars",
+      "B3": "10",
+      "A4": "Ticket",
+      "B4": "6",
+      "A5": "Income",
+      "B5": "=(B2+B3)*B4"
+     },
+     "cols": 3,
+     "rows": 6,
+     "widths": {
+      "A": 120,
+      "B": 74,
+      "C": 40
+     },
+     "adv": [
+      "steps"
+     ],
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "target": [
+      "B5"
+     ]
+    },
+    "explain": [
+     "The brackets come first: 30+10 is 40.",
+     "Then 40*6 is 240."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=B2+B3*B4",
+     "why": "Excel multiplies first, so only the night cars pay.",
+     "right": "=(B2+B3)*B4"
+    },
+    {
+     "wrong": "=B2-B3/2 for half of the difference",
+     "why": "Excel divides B3 by 2 first.",
+     "right": "=(B2-B3)/2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Go to the end",
+     "task": "<p>Evaluate <strong>D2</strong> to the end. What is the last sum before the answer?</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "D1": "Income",
+       "A2": "Fri",
+       "B2": "60",
+       "C2": "5",
+       "D2": "=B2*C2-20"
+      },
+      "cols": 5,
+      "rows": 4,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "steps"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "D1": "Income",
+       "A2": "Fri",
+       "B2": "60",
+       "C2": "5",
+       "D2": "=B2*C2-20"
+      },
+      "cols": 5,
+      "rows": 4,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "steps"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "explain": "<p>60*5 gives 300. The last sum is 300-20.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The tax goes wrong",
+     "task": "<p>The price with tax should be (income + fee) × 1.2. Evaluate <strong>B5</strong> and fix the formula.</p>",
+     "starter": {
+      "cells": {
+       "A1": "One car",
+       "B1": "Value",
+       "A2": "Income",
+       "B2": "10",
+       "A3": "Fee",
+       "B3": "2",
+       "A4": "Tax",
+       "B4": "1.2",
+       "A5": "With tax",
+       "B5": "=B2+B3*B4"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 120,
+       "B": 74,
+       "C": 40
+      },
+      "adv": [
+       "steps"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "open": [
+       "B5"
+      ],
+      "target": [
+       "B5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "One car",
+       "B1": "Value",
+       "A2": "Income",
+       "B2": "10",
+       "A3": "Fee",
+       "B3": "2",
+       "A4": "Tax",
+       "B4": "1.2",
+       "A5": "With tax",
+       "B5": "=(B2+B3)*B4"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 120,
+       "B": 74,
+       "C": 40
+      },
+      "adv": [
+       "steps"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "explain": "<p>Without brackets, Excel works out 2*1.2 first. The right answer is 12*1.2 = 14.4.</p>"
+    }
+   ],
+   "remember": [
+    "Evaluate Formula works on one cell at a time.",
+    "It only shows the steps. It does not change your formula.",
+    "Watch the order: brackets first, then * and /, then + and -.",
+    "Excel for Mac does not have Evaluate Formula. Work out one part of the formula in an empty cell instead."
+   ]
+  },
+  {
+   "id": "error-checking-rules",
+   "lesson": "error-checking-rules",
+   "title": "Error Checking Rules",
+   "intro": "<p>Excel checks your formulas all the time. A green triangle asks you to look again.</p>",
+   "terms": [
+    {
+     "term": "Green triangle",
+     "say": "A small mark in the top left corner of a cell. Excel thinks something may be wrong.",
+     "eg": "Click the cell, then the warning sign"
+    },
+    {
+     "term": "Inconsistent formula",
+     "say": "A formula that does not match the ones beside it.",
+     "eg": "=B3*C3, =B4+C4, =B5*C5",
+     "mark": "=B4+C4"
+    },
+    {
+     "term": "Omits adjacent cells",
+     "say": "A total that misses a number next to its range.",
+     "eg": "=SUM(B2:B8) when B9 has a number"
+    },
+    {
+     "term": "Number stored as text",
+     "say": "Digits that Excel treats as a word.",
+     "eg": "Convert to Number"
+    },
+    {
+     "term": "Ignore Error",
+     "say": "Removes the triangle when the cell is right.",
+     "eg": "Ignore Error"
+    }
+   ],
+   "steps": [
+    "Click a cell with a green triangle.",
+    "Click the warning sign and read the first line.",
+    "Read the formula, and compare it with its neighbours.",
+    "Choose the fix, or choose Ignore Error if the cell is right.",
+    "Check the total after each fix."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/green-triangle-and-sign.svg",
+     "alt": "A cell with 5 and a green triangle in its top left corner. The warning sign opens a menu: Number Stored as Text, Convert to Number, Ignore Error",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/inconsistent-formula.svg",
+     "alt": "Three formulas in a column. The first and the last are B3*C3+D3 and B5*C5+D5. The one in the middle is B4*C4, so it does not match",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/total-misses-a-cell.svg",
+     "alt": "The total adds up only the first four numbers. The fifth number is next to the range but outside it",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/fix-it-or-ignore-it.svg",
+     "alt": "A green triangle leads to a question: is the formula right? If yes, choose Ignore Error. If no, fix it",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/what-excel-checks.svg",
+     "alt": "Excel checks for text numbers, different neighbours, short totals and error codes. It does not see a typed number over a formula, a wrong price or a wrong cell",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Formula Auditing > Error Checking",
+    "note": "Error Checking goes from one triangle to the next, like a spelling check."
+   },
+   "example": {
+    "title": "Three triangles",
+    "intro": "<p>Click each cell with a green triangle, and then the warning sign. What is wrong?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Cars",
+      "C1": "Price",
+      "A2": "Mon",
+      "B2": "40",
+      "C2": "5",
+      "A3": "Tue",
+      "B3": "'30",
+      "C3": "5",
+      "A4": "Wed",
+      "B4": "50",
+      "C4": "4",
+      "A5": "Thu",
+      "B5": "20",
+      "C5": "6",
+      "D1": "Income",
+      "A6": "All",
+      "D6": "=SUM(D2:D4)",
+      "D2": "=B2*C2",
+      "D3": "=B3*C3",
+      "D4": "=B4+C4",
+      "D5": "=B5*C5"
+     },
+     "cols": 5,
+     "rows": 7,
+     "widths": {
+      "A": 82,
+      "B": 62,
+      "C": 62,
+      "D": 66,
+      "E": 74
+     },
+     "adv": [
+      "errors"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "open": [
+      "B3",
+      "D4",
+      "D6"
+     ],
+     "target": [
+      "B3",
+      "D4",
+      "D6"
+     ]
+    },
+    "explain": [
+     "B3 holds a number stored as text.",
+     "D4 adds, but the formulas above and below multiply.",
+     "D6 misses D5."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You choose Ignore Error for every triangle.",
+     "why": "Real mistakes stay in the workbook.",
+     "right": "Read the formula first."
+    },
+    {
+     "wrong": "You think a sheet with no triangles has no mistakes.",
+     "why": "Excel does not see a typed number or a wrong price.",
+     "right": "Check a few answers yourself."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Text numbers",
+     "task": "<p>The total in <strong>B6</strong> is too low. Change the numbers in <strong>B2 to B5</strong> that are stored as text.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "A2": "Mon",
+       "B2": "40",
+       "A3": "Tue",
+       "B3": "'30",
+       "A4": "Wed",
+       "B4": "50",
+       "A5": "Thu",
+       "B5": "'20",
+       "A6": "All",
+       "B6": "=SUM(B2:B5)"
+      },
+      "cols": 4,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "errors"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "target": [
+       "B3",
+       "B5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "A2": "Mon",
+       "B2": "40",
+       "A3": "Tue",
+       "B3": "30",
+       "A4": "Wed",
+       "B4": "50",
+       "A5": "Thu",
+       "B5": "20",
+       "A6": "All",
+       "B6": "=SUM(B2:B5)"
+      },
+      "cols": 4,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "errors"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "explain": "<p>B3 and B5 were text, so SUM left them out: 90 becomes 140.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix two formulas",
+     "task": "<p>Fix the two cells with a green triangle in column D.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D4)",
+       "D2": "=B2*C2",
+       "D3": "=B3*5+C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "errors"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D3",
+       "D6"
+      ],
+      "target": [
+       "D3",
+       "D6"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "errors"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "explain": "<p>D3 must match D2 and D4. D6 must go down to D5.</p>"
+    }
+   ],
+   "remember": [
+    "A green triangle is a warning. The cell can still be right.",
+    "No triangle does not mean no mistake. Excel only checks its own rules.",
+    "SUM leaves out numbers in cells that are stored as text.",
+    "Read the formula before you choose Ignore Error."
+   ]
+  },
+  {
+   "id": "watch-window",
+   "lesson": "watch-window",
+   "title": "Watch Window",
+   "intro": "<p>The Watch Window shows important cells while you work on another part of the workbook.</p>",
+   "terms": [
+    {
+     "term": "Watch Window",
+     "say": "A small box that shows chosen cells while you work somewhere else.",
+     "eg": "Formulas > Watch Window"
+    },
+    {
+     "term": "Watch",
+     "say": "One line in the box: the sheet, cell, value and formula.",
+     "eg": "Orders, D20, 164.50, =SUM(D2:D19)"
+    },
+    {
+     "term": "Add Watch",
+     "say": "Puts the cells you choose in the box.",
+     "eg": "Add Watch > Add"
+    },
+    {
+     "term": "Delete Watch",
+     "say": "Takes a line out of the box. The cell does not change.",
+     "eg": "Delete Watch"
+    }
+   ],
+   "steps": [
+    "Click the cell that matters, such as a total.",
+    "Click Watch Window and then Add Watch.",
+    "Check the cell and click Add.",
+    "Go to another place and change a number.",
+    "Look at the value in the box."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/watch-window-box.svg",
+     "alt": "You change a number at the top of a long sheet. The Watch Window shows the total in D20, far down the same sheet, and its new value",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/watch-another-sheet.svg",
+     "alt": "You type on the Prices sheet. The Watch Window shows the total on the Orders sheet at the same time",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/watch-with-a-name.svg",
+     "alt": "Two lines in a Watch Window. The first says only D8. The second says Big_total, D8, so you know what it is",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Formula Auditing > Watch Window",
+    "note": "In Excel, the box floats over the sheet, and you can drag it to an edge of the window. On our page, it is under the sheet."
+   },
+   "example": {
+    "title": "What if the price goes up?",
+    "intro": "<p>The total in D6 is in the Watch Window. Change <strong>C2</strong> to <strong>6</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Cars",
+      "C1": "Price",
+      "A2": "Mon",
+      "B2": "40",
+      "C2": "5",
+      "A3": "Tue",
+      "B3": "30",
+      "C3": "5",
+      "A4": "Wed",
+      "B4": "50",
+      "C4": "4",
+      "A5": "Thu",
+      "B5": "20",
+      "C5": "6",
+      "D1": "Income",
+      "A6": "All",
+      "D6": "=SUM(D2:D5)",
+      "D2": "=B2*C2",
+      "D3": "=B3*C3",
+      "D4": "=B4*C4",
+      "D5": "=B5*C5"
+     },
+     "cols": 5,
+     "rows": 7,
+     "widths": {
+      "A": 82,
+      "B": 62,
+      "C": 62,
+      "D": 66,
+      "E": 74
+     },
+     "adv": [
+      "watch"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "open": [
+      "C2"
+     ],
+     "target": [
+      "C2"
+     ],
+     "state": {
+      "tab": "Orders",
+      "watch": [
+       "D6"
+      ]
+     }
+    },
+    "explain": [
+     "At first, the total is 670.",
+     "With a price of 6 on Monday, it is 710."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You watch twenty cells.",
+     "why": "You cannot see which one matters.",
+     "right": "Watch only the totals."
+    },
+    {
+     "wrong": "You think Delete Watch deletes the cell.",
+     "why": "It takes out only the line in the box.",
+     "right": "Use the Delete key to clear a cell."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Your first watch",
+     "task": "<p>Add a watch for <strong>D6</strong>. Then change the cars on Thursday in <strong>B5</strong> to <strong>45</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "watch"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "B5"
+      ],
+      "target": [
+       "D6",
+       "B5"
+      ],
+      "state": {
+       "tab": "Orders"
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "45",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "watch"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "state": {
+       "tab": "Orders",
+       "watch": [
+        "D6"
+       ]
+      }
+     },
+     "explain": "<p>25 more cars at a price of 6 bring in 150 more.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A clear name",
+     "task": "<p>Give <strong>D6</strong> the name <strong>Week_income</strong> in the Name Box. Add a watch for it. Then delete the watch for <strong>D2</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "watch"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "names": true,
+      "target": [
+       "D6"
+      ],
+      "state": {
+       "watch": [
+        "D2"
+       ]
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "watch"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "names": true,
+      "state": {
+       "watch": [
+        "D6"
+       ]
+      },
+      "named": {
+       "Week_income": "D6"
+      }
+     },
+     "explain": "<p>The Watch Window has one line, and its name says what it is.</p>"
+    }
+   ],
+   "remember": [
+    "Watch the totals that matter most, then change the numbers.",
+    "Each cell can have only one watch.",
+    "The Watch Window can show cells from different sheets together.",
+    "Give important cells a name. The Watch Window shows it."
+   ]
+  },
+  {
+   "id": "circular-references",
+   "lesson": "circular-references",
+   "title": "Circular References",
+   "intro": "<p><span class=\"xl-beyond\">Beyond the exam</span> A formula in a loop needs its own answer, so Excel can never finish it.</p>",
+   "terms": [
+    {
+     "term": "Circular reference",
+     "say": "A formula that uses its own cell.",
+     "eg": "=SUM(B2:B10) typed in B10"
+    },
+    {
+     "term": "Indirect loop",
+     "say": "Two or more formulas that need each other.",
+     "eg": "A1: =B1 and B1: =A1"
+    },
+    {
+     "term": "Status bar",
+     "say": "The strip at the bottom of the window. It names a cell in the loop.",
+     "eg": "Circular References: B10"
+    },
+    {
+     "term": "Iterative calculation",
+     "say": "A setting that lets Excel repeat a loop. It is off unless you turn it on.",
+     "eg": "File > Options > Formulas"
+    }
+   ],
+   "steps": [
+    "Read the warning and click OK.",
+    "Look at the status bar. It names a cell in the loop.",
+    "Read the formula in that cell. Does it use its own cell?",
+    "If not, use Trace Precedents to follow the loop.",
+    "Change one formula so that the circle is broken."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/total-uses-itself.svg",
+     "alt": "The total in B10 adds up B2 to B10, so it needs its own answer. The right range stops at B9",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/indirect-loop.svg",
+     "alt": "Profit needs Bonus, and Bonus needs Profit. The arrows make a circle",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/iterative-calculation-off.svg",
+     "alt": "With iterative calculation off, Excel warns you about a loop. With it on, there is no warning, and a mistake can hide",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Error Checking > Circular References",
+    "note": "This list shows the cells in the loop. Click one to go to it."
+   },
+   "example": {
+    "title": "The total that shows 0",
+    "intro": "<p>Look at the status bar. Then change <strong>B6</strong> to <strong>=SUM(B2:B5)</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Cars",
+      "A2": "Mon",
+      "B2": "40",
+      "A3": "Tue",
+      "B3": "30",
+      "A4": "Wed",
+      "B4": "50",
+      "A5": "Thu",
+      "B5": "20",
+      "A6": "All",
+      "B6": "=SUM(B2:B6)"
+     },
+     "cols": 4,
+     "rows": 7,
+     "widths": {
+      "A": 82,
+      "B": 62,
+      "C": 62,
+      "D": 66,
+      "E": 74
+     },
+     "adv": [
+      "loops"
+     ],
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "open": [
+      "B6"
+     ],
+     "target": [
+      "B6"
+     ]
+    },
+    "explain": [
+     "At first, B6 uses its own cell.",
+     "With the right range, it shows 140."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=SUM(D2:D6) in D6",
+     "why": "The total includes its own cell.",
+     "right": "=SUM(D2:D5)"
+    },
+    {
+     "wrong": "You turn on iterative calculation to stop the warning.",
+     "why": "The mistake is still there, but you cannot see it.",
+     "right": "Fix the formula."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A row that uses itself",
+     "task": "<p>One income uses its own cell. Find it and fix it. The income is cars × price.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*D3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "loops"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Cars",
+       "C1": "Price",
+       "A2": "Mon",
+       "B2": "40",
+       "C2": "5",
+       "A3": "Tue",
+       "B3": "30",
+       "C3": "5",
+       "A4": "Wed",
+       "B4": "50",
+       "C4": "4",
+       "A5": "Thu",
+       "B5": "20",
+       "C5": "6",
+       "D1": "Income",
+       "A6": "All",
+       "D6": "=SUM(D2:D5)",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 82,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 74
+      },
+      "adv": [
+       "loops"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "explain": "<p>D3 used D3. The price is in C3.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The gift to the school",
+     "task": "<p>The car park gives <strong>20%</strong> of its profit to a school. The profit is the income minus the costs. The money that is left is the profit minus the gift.</p><p>Fix <strong>B5</strong>, so that the loop is broken.</p>",
+     "starter": {
+      "cells": {
+       "A1": "One month",
+       "B1": "Value",
+       "A2": "Income",
+       "B2": "3000",
+       "A3": "Costs",
+       "B3": "1000",
+       "A4": "Profit",
+       "B4": "=B2-B3",
+       "A5": "Gift",
+       "B5": "=B6*20%",
+       "A6": "Left",
+       "B6": "=B4-B5"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 120,
+       "B": 74,
+       "C": 40
+      },
+      "adv": [
+       "trace",
+       "loops"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "open": [
+       "B5"
+      ],
+      "target": [
+       "B5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "One month",
+       "B1": "Value",
+       "A2": "Income",
+       "B2": "3000",
+       "A3": "Costs",
+       "B3": "1000",
+       "A4": "Profit",
+       "B4": "=B2-B3",
+       "A5": "Gift",
+       "B5": "=B4*20%",
+       "A6": "Left",
+       "B6": "=B4-B5"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 120,
+       "B": 74,
+       "C": 40
+      },
+      "adv": [
+       "trace",
+       "loops"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "explain": "<p>The gift needs the profit in B4, not the money that is left in B6.</p>"
+    }
+   ],
+   "remember": [
+    "A total must never include its own cell.",
+    "The cell often shows 0, but it can also show an old answer. Do not trust it.",
+    "The warning may appear only once. After that, look at the status bar.",
+    "Leave iterative calculation off, or Excel will not warn you about loops."
+   ]
+  }
+ ]
+}

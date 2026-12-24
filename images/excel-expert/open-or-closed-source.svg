@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same link twice. With the file open, it starts with [Costs.xlsx]. With the file closed, it starts with the folder C:\Team</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One link, two looks</text>
+  <rect x="20" y="66" width="600" height="176" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="106" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Costs.xlsx is open</text>
+  <rect x="34" y="126" width="572" height="56" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="163" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=[Costs.xlsx]June!$B$6</text>
+  <text x="320" y="218" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">only the file name</text>
+  <rect x="20" y="266" width="600" height="176" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="306" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Costs.xlsx is closed</text>
+  <rect x="34" y="326" width="572" height="56" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="363" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">='C:\Team\[Costs.xlsx]June'!$B$6</text>
+  <text x="320" y="418" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">the folder comes first: the full path</text>
+</svg>

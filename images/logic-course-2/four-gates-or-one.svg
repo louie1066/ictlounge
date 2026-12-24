@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two circuits that do the same job. The first, from Logic Gates Basic, has four gates: OR, AND, NOT and AND. The second has only one gate, XOR. Both give the outputs 0, 1, 1, 0.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four gates, or only one</text>
+  <rect x="16" y="60" width="608" height="220" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="36" y="94" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Logic Gates Basic: four gates</text>
+  <path d="M95.0 121.2H114.8V149.8H124.7" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M95.0 121.2H114.8V229.0H124.7" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M95.0 200.4H104.9V171.8H124.7" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M95.0 200.4H104.9V251.0H124.7" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M206.1 160.8H311.7H321.6V189.4H341.4" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M206.1 240.0H230.3" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M311.7 240.0H331.5V211.4H341.4" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M422.8 200.4H447.0" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <circle cx="114.8" cy="149.8" r="6.1" fill="#1e293b"/>
+  <circle cx="104.9" cy="200.4" r="6.1" fill="#1e293b"/>
+  <text x="77.4" y="130.9" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="77.4" y="210.1" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="464.6" y="210.1" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M124.7 147.6H135.9" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M124.7 174.0H135.9" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M198.6 160.8H206.5" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(116.8 127.8) scale(1.32)" fill="#ffffff" stroke="#1e293b" stroke-width="2.42" stroke-linejoin="round"/>
+  <text x="162.98000000000002" y="165.288" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <path d="M124.7 226.8H132.6" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M124.7 253.2H132.6" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M196.0 240.0H206.5" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(116.8 207.0) scale(1.32)" fill="#ffffff" stroke="#1e293b" stroke-width="2.42" stroke-linejoin="round"/>
+  <text x="161.66" y="244.488" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <path d="M230.3 240.0H240.9" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M301.6 240.0H312.1" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(222.4 207.0) scale(1.32)" fill="#ffffff" stroke="#1e293b" stroke-width="2.42" stroke-linejoin="round"/>
+  <circle cx="296.3" cy="240.0" r="5.3" fill="#ffffff" stroke="#1e293b" stroke-width="3.2"/>
+  <text x="258.02000000000004" y="244.488" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <path d="M341.4 187.2H349.3" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M341.4 213.6H349.3" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M412.7 200.4H423.2" stroke="#1e293b" stroke-width="3.2" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(333.5 167.4) scale(1.32)" fill="#ffffff" stroke="#1e293b" stroke-width="2.42" stroke-linejoin="round"/>
+  <text x="378.36" y="204.888" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <rect x="16" y="296" width="430" height="160" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="330" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Now: one XOR gate</text>
+  <path d="M90.0 377.0H121.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M90.0 415.0H121.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M215.4 396.0H238.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(93.8 348.5) scale(1.9)" fill="#ffffff" stroke="#1e293b" stroke-width="1.84" stroke-linejoin="round"/>
+  <text x="169.8" y="402.46" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <text x="72" y="386.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="72" y="424.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="258.2" y="405" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="462" y="296" width="162" height="160" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="543" y="334" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both give</text>
+  <text x="543" y="378" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0, 1, 1, 0</text>
+  <text x="543" y="420" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">in column X</text>
+</svg>

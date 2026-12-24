@@ -1,0 +1,1106 @@
+{
+ "title": "Pairs: Notes",
+ "summary": "Detailed notes on joining two logic gates, working columns, brackets and three-input truth tables, with worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "two-gates",
+   "lesson": "join-two-gates",
+   "title": "Two gates and column P",
+   "intro": "<p>The output of one gate can be the input of the next gate. In X = NOT (A AND B), the AND gate comes first. Its output goes into the NOT gate.</p><p>We call the wire in the middle <strong>P</strong>. In the truth table, P gets its own column.</p>",
+   "terms": [
+    {
+     "term": "Working column",
+     "say": "An extra column in a truth table. It holds the output of a gate in the middle of the circuit. We call it P.",
+     "eg": "P = A AND B"
+    }
+   ],
+   "circuit": {
+    "expr": "NOT (A AND B)",
+    "mode": "plain",
+    "table": true,
+    "work": [
+     "A AND B"
+    ]
+   },
+   "steps": [
+    "Write the inputs in binary order.",
+    "Find the first gate. Fill in column P for every row.",
+    "Use P as the input of the next gate.",
+    "Write the answer in column X."
+   ],
+   "images": [
+    {
+     "src": "logic-course/car-door-beep.svg",
+     "alt": "A car seen from above with its left door closed and its right door open. L is 1 and R is 0. An AND gate gives 0, because both doors are not closed. A NOT gate changes the 0 to 1, so the car beeps and X is 1."
+    },
+    {
+     "src": "logic-course/join-two-gates.svg",
+     "alt": "The circuit for X = NOT (A AND B). A and B go into an AND gate. The wire that leaves the AND gate is called P. P goes into a NOT gate, and the NOT gate gives X."
+    },
+    {
+     "src": "logic-course/working-column.svg",
+     "alt": "A truth table with columns A, B, P and X. P is A AND B, and it gives 0, 0, 0, 1. X is NOT P, and it gives 1, 1, 1, 0. Step 1 is to fill in P from A and B. Step 2 is to fill in X from P."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 1 and B = 0",
+    "intro": "<p><strong>Question:</strong> X = NOT (A AND B). A is 1 and B is 0. What is X?</p>",
+    "circuit": {
+     "expr": "NOT (A AND B)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A AND B"
+     ]
+    },
+    "explain": [
+     "P = A AND B. That is 1 AND 0, so P is 0.",
+     "X = NOT P. That is NOT 0.",
+     "So <strong>X = 1</strong>. Tap the switches to check it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "X = 0, 0, 0, 1",
+     "why": "This is column P. The NOT gate is still to come.",
+     "right": "X = 1, 1, 1, 0"
+    },
+    {
+     "wrong": "X = A AND B NOT",
+     "why": "NOT goes before the part that it changes.",
+     "right": "X = NOT (A AND B)"
+    }
+   ],
+   "remember": [
+    "The output of one gate can be the input of the next gate.",
+    "Fill in column P first. Then use P to find X."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fill in P and X",
+     "task": "<p>Fill in both columns for X = NOT (A AND B).</p>",
+     "starter": {
+      "table": {
+       "expr": "NOT (A AND B)",
+       "work": [
+        "A AND B"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "NOT (A AND B)",
+      "mode": "table",
+      "work": [
+       "A AND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 1 only in the last row.</li><li>X is the opposite of P.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The lunch box",
+     "task": "<p>A warning is on when the lunch and the water are <strong>not both</strong> packed. L = 1 when the lunch is packed. W = 1 when the water is packed. Build the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "L",
+        "W"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "NOT (L AND W)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "NOT (L AND W)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "L AND W"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The AND gate checks that both are packed.</li><li>The NOT gate gives the opposite.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One gate too many",
+     "task": "<p>This circuit must do X = NOT (A AND B). It has two NOT gates at the end. Fix it and use only two gates.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "NOT (A AND B)",
+       "start": "NOT (NOT (A AND B))"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "NOT (A AND B)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A AND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The second NOT turned the signal back again.</li><li>Delete one NOT gate and join the wires.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "brackets",
+   "lesson": "where-the-not-goes",
+   "title": "Brackets and the place of NOT",
+   "intro": "<p>Brackets show which part to work out first. That part is the gate nearest to the inputs.</p><p>NOT (A AND B) puts the NOT gate <strong>after</strong> the AND gate. (NOT A) AND B puts the NOT gate on input A, <strong>before</strong> the AND gate.</p>",
+   "terms": [
+    {
+     "term": "Brackets",
+     "say": "Marks that show which part to work out first.",
+     "eg": "NOT (A AND B): do A AND B first",
+     "mark": "(A AND B)"
+    }
+   ],
+   "circuit": {
+    "expr": "(NOT A) AND B",
+    "mode": "plain",
+    "table": true,
+    "work": [
+     "NOT A"
+    ]
+   },
+   "steps": [
+    "Find the brackets.",
+    "Work out the part inside them. This is P.",
+    "Put P in place of the brackets.",
+    "Work out the last gate. This is X."
+   ],
+   "images": [
+    {
+     "src": "logic-course/brackets-first.svg",
+     "alt": "Two expressions with the bracket part marked. In NOT (A AND B), do A AND B first and then NOT. In (NOT A) AND B, do NOT A first and then AND."
+    },
+    {
+     "src": "logic-course/not-in-two-places.svg",
+     "alt": "Two circuits side by side. In NOT (A AND B), the NOT gate is after the AND gate, and X gives 1, 1, 1, 0. In (NOT A) AND B, the NOT gate is on input A only, and X gives 0, 1, 0, 0."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 0 and B = 1",
+    "intro": "<p><strong>Question:</strong> X = (NOT A) AND B. A is 0 and B is 1. What is X?</p>",
+    "circuit": {
+     "expr": "(NOT A) AND B",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "NOT A"
+     ]
+    },
+    "explain": [
+     "The brackets hold NOT A. That is NOT 0, so P is 1.",
+     "X = P AND B. That is 1 AND 1.",
+     "So <strong>X = 1</strong>. Tap the switches to check it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "(NOT A) AND B = NOT (A AND B)",
+     "why": "They use the same gates, but they give different outputs.",
+     "right": "They are two different circuits"
+    },
+    {
+     "wrong": "NOT A AND B",
+     "why": "Without brackets, it is hard to see what comes first.",
+     "right": "(NOT A) AND B"
+    }
+   ],
+   "remember": [
+    "Work out the brackets first.",
+    "NOT (A AND B) and (NOT A) AND B give different outputs."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "NOT on one input",
+     "task": "<p>Fill in both columns for X = (NOT A) AND B.</p>",
+     "starter": {
+      "table": {
+       "expr": "(NOT A) AND B",
+       "work": [
+        "NOT A"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(NOT A) AND B",
+      "mode": "table",
+      "work": [
+       "NOT A"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is the opposite of A.</li><li>X is 1 only when P and B are both 1.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The night bus",
+     "task": "<p>A bus light is on when it is <strong>not</strong> day <strong>and</strong> the bus moves. D = 1 when it is day. M = 1 when the bus moves. Build the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "D",
+        "M"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "(NOT D) AND M"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(NOT D) AND M",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "NOT D"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The word “not” is about the day only.</li><li>So only D goes through a NOT gate.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "From table to circuit",
+     "task": "<p>Build a circuit with this truth table. Use one NOT gate and one AND gate.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "A AND (NOT B)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ],
+      "circuit": {
+       "expr": "A AND (NOT B)",
+       "mode": "table"
+      }
+     },
+     "solution": {
+      "expr": "A AND (NOT B)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "NOT B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>X is 1 only when A is 1 and B is 0.</li><li>So the NOT gate goes on B.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "or-and-not",
+   "lesson": "or-with-not",
+   "title": "OR with NOT",
+   "intro": "<p>NOT (A OR B) gives 1 only when both inputs are 0. The OR gate comes first, and NOT gives the opposite.</p><p>A OR (NOT B) is different. The NOT gate changes B only. A goes straight to the OR gate.</p>",
+   "circuit": {
+    "expr": "A OR (NOT B)",
+    "mode": "plain",
+    "table": true,
+    "work": [
+     "NOT B"
+    ]
+   },
+   "steps": [
+    "Look at the brackets. Is it OR or NOT inside?",
+    "Fill in column P for that part.",
+    "Then work out the other gate.",
+    "Check the row 00. It is easy to get wrong."
+   ],
+   "images": [
+    {
+     "src": "logic-course/hotel-free-sign.svg",
+     "alt": "Two hotel room doors. In the first room there is no guest and no cleaner, so G is 0 and C is 0, and the Free sign is on. In the second room there is a guest, so G is 1 and C is 0, and the sign is off."
+    },
+    {
+     "src": "logic-course/not-on-one-input.svg",
+     "alt": "The circuit for X = A OR (NOT B). Input A goes straight to the OR gate and does not change. Input B goes through a NOT gate first, so it becomes the opposite."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 0 and B = 0",
+    "intro": "<p><strong>Question:</strong> X = NOT (A OR B). A is 0 and B is 0. What is X?</p>",
+    "circuit": {
+     "expr": "NOT (A OR B)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A OR B"
+     ]
+    },
+    "explain": [
+     "P = A OR B. That is 0 OR 0, so P is 0.",
+     "X = NOT P. That is NOT 0.",
+     "So <strong>X = 1</strong>. This is the only row that gives 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "NOT (0 OR 0) = 0",
+     "why": "0 OR 0 is 0. Then NOT changes it to 1.",
+     "right": "NOT (0 OR 0) = 1"
+    },
+    {
+     "wrong": "0 OR (NOT 0) = 0",
+     "why": "NOT 0 is 1. Then 0 OR 1 is 1.",
+     "right": "0 OR (NOT 0) = 1"
+    }
+   ],
+   "remember": [
+    "NOT (A OR B) gives 1 only when both inputs are 0.",
+    "In A OR (NOT B), the NOT changes B only."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "NOT after OR",
+     "task": "<p>Fill in both columns for X = NOT (A OR B).</p>",
+     "starter": {
+      "table": {
+       "expr": "NOT (A OR B)",
+       "work": [
+        "A OR B"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "NOT (A OR B)",
+      "mode": "table",
+      "work": [
+       "A OR B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 0 only in the first row.</li><li>So X is 1 only in the first row.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The porch light",
+     "task": "<p>A porch light is on when the button is pressed <strong>or</strong> it is <strong>not</strong> day. B = 1 when the button is pressed. D = 1 when it is day. Build the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "B",
+        "D"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "B OR (NOT D)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "B OR (NOT D)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "NOT D"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The word “not” is about the day only.</li><li>The button goes straight to the OR gate.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The quiet room",
+     "task": "<p>A “Quiet” sign is on when there is no music and no talking. M = 1 when there is music. T = 1 when someone talks. Use an OR gate and a NOT gate.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "M",
+        "T"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "OR",
+        "NOT"
+       ],
+       "answer": "NOT (M OR T)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "NOT (M OR T)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "M OR T"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>First ask: is there music or talking?</li><li>Then NOT gives the opposite.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "three-inputs-eight-rows",
+   "lesson": "three-inputs",
+   "title": "Three inputs and eight rows",
+   "intro": "<p>Three inputs can be set in eight ways, so the truth table has <strong>8 rows</strong>. Each new input doubles the number of rows: 2, 4, 8.</p><p>In this course, AND and OR gates have two inputs. So three inputs need two gates. (A AND B) AND C gives 1 only when all three inputs are 1.</p>",
+   "terms": [
+    {
+     "term": "Binary order",
+     "say": "The order we list the rows in. Count up in binary, so no row is missed.",
+     "eg": "000, 001, 010, 011"
+    }
+   ],
+   "circuit": {
+    "expr": "(A AND B) AND C",
+    "mode": "plain",
+    "table": true,
+    "work": [
+     "A AND B"
+    ]
+   },
+   "steps": [
+    "Column A: write 0 four times, then 1 four times.",
+    "Column B: write 0, 0, 1, 1. Then do it again.",
+    "Column C: write 0, 1, 0, 1. Then do it again.",
+    "Check that the last row is 111."
+   ],
+   "images": [
+    {
+     "src": "logic-course/coaster-three-checks.svg",
+     "alt": "A roller coaster with three checks. The belt is closed, so B is 1. The bar is down, so D is 1. Start is pressed, so S is 1. All three are 1, so the ride starts and X is 1."
+    },
+    {
+     "src": "logic-course/eight-rows.svg",
+     "alt": "How to list three inputs. Column A is 0 four times and then 1 four times. Column B is 0, 0, 1, 1, 0, 0, 1, 1. Column C is 0, 1, 0, 1, 0, 1, 0, 1. The eight rows count in binary from 0 to 7."
+    },
+    {
+     "src": "logic-course/rows-double.svg",
+     "alt": "The number of rows doubles with each new input. One input makes 2 rows, two inputs make 4 rows, and three inputs make 8 rows."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 1, B = 1 and C = 0",
+    "intro": "<p><strong>Question:</strong> X = (A AND B) AND C. A is 1, B is 1 and C is 0. What is X?</p>",
+    "circuit": {
+     "expr": "(A AND B) AND C",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A AND B"
+     ]
+    },
+    "explain": [
+     "P = A AND B. That is 1 AND 1, so P is 1.",
+     "X = P AND C. That is 1 AND 0.",
+     "So <strong>X = 0</strong>. Tap the switches to check it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "3 inputs = 6 rows",
+     "why": "The rows double each time. They do not go up by 2.",
+     "right": "3 inputs = 8 rows"
+    },
+    {
+     "wrong": "000, 001, 011, 010",
+     "why": "Count in binary. 2 is 010 and 3 is 011.",
+     "right": "000, 001, 010, 011"
+    }
+   ],
+   "remember": [
+    "Three inputs make 8 rows.",
+    "Each new input doubles the number of rows.",
+    "Three inputs joined with AND give 1 only when all three are 1."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "All three",
+     "task": "<p>Fill in both columns for X = (A AND B) AND C.</p>",
+     "starter": {
+      "table": {
+       "expr": "(A AND B) AND C",
+       "work": [
+        "A AND B"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(A AND B) AND C",
+      "mode": "table",
+      "work": [
+       "A AND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 1 in the last two rows.</li><li>X is 1 only in the last row.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Any window",
+     "task": "<p>An alarm is on when window A, window B <strong>or</strong> window C is open. 1 means open. Build the circuit with two gates.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "(A OR B) OR C"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(A OR B) OR C",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A OR B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>One open window is enough.</li><li>Three inputs need two OR gates.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The wrong gate",
+     "task": "<p>This circuit must give 1 only when all three inputs are 1. Find the wrong gate and fix it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "(A AND B) AND C",
+       "start": "(A OR B) AND C"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(A AND B) AND C",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A AND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The first gate was OR. Rows 011 and 101 were wrong.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "and-with-or-notes",
+   "lesson": "and-with-or",
+   "title": "AND with OR",
+   "intro": "<p>When a circuit mixes AND and OR, the brackets matter. (A AND B) OR C does AND first. A AND (B OR C) does OR first.</p><p>They use the same letters and the same gates. But their outputs are different.</p>",
+   "circuit": {
+    "expr": "(A AND B) OR C",
+    "mode": "plain",
+    "table": true,
+    "work": [
+     "A AND B"
+    ]
+   },
+   "steps": [
+    "Find the part in brackets and fill in column P.",
+    "Cross out the brackets and write P in their place.",
+    "Use P and the letter that is left to fill in X.",
+    "In a story, put the part that belongs together in brackets."
+   ],
+   "images": [
+    {
+     "src": "logic-course/move-the-brackets.svg",
+     "alt": "Two circuits that use the same gates. In (A AND B) OR C, the AND gate comes first and five rows give 1. In A AND (B OR C), the OR gate comes first and only three rows give 1."
+    },
+    {
+     "src": "logic-course/story-with-brackets.svg",
+     "alt": "A story turned into an expression. The chest opens with the key or the code, but only if the guard is away. The part key or code is marked, because it belongs together. It becomes K OR C in brackets. Then AND G is added, so X = (K OR C) AND G."
+    }
+   ],
+   "example": {
+    "title": "the same inputs, other brackets",
+    "intro": "<p><strong>Question:</strong> X = A AND (B OR C). A is 0, B is 1 and C is 1. What is X?</p>",
+    "circuit": {
+     "expr": "A AND (B OR C)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "B OR C"
+     ]
+    },
+    "explain": [
+     "P = B OR C. That is 1 OR 1, so P is 1.",
+     "X = A AND P. That is 0 AND 1.",
+     "So <strong>X = 0</strong>. With (A AND B) OR C, the answer is 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "(A AND B) OR C = A AND (B OR C)",
+     "why": "In row 001, the first gives 1 and the second gives 0.",
+     "right": "They are two different circuits"
+    },
+    {
+     "wrong": "A AND B OR C",
+     "why": "Without brackets, a reader can choose the wrong gate first.",
+     "right": "(A AND B) OR C"
+    }
+   ],
+   "remember": [
+    "Moving the brackets can change the output.",
+    "Work out the brackets first and write the answer in column P."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "AND first",
+     "task": "<p>Fill in both columns for X = (A AND B) OR C.</p>",
+     "starter": {
+      "table": {
+       "expr": "(A AND B) OR C",
+       "work": [
+        "A AND B"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(A AND B) OR C",
+      "mode": "table",
+      "work": [
+       "A AND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 1 in the last two rows.</li><li>X is 1 when P is 1, when C is 1, or both.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The pet door",
+     "task": "<p>A pet door opens for the cat <strong>or</strong> the dog. It works only when it is day. C = 1 for the cat. D = 1 for the dog. L = 1 when it is day. Build the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "C",
+        "D",
+        "L"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "(C OR D) AND L"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(C OR D) AND L",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "C OR D"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The cat and the dog belong together, so they go in brackets.</li><li>Then AND joins them with L.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "From table to circuit",
+     "task": "<p>Build a circuit with this truth table. Use one AND gate and one OR gate.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT"
+       ],
+       "answer": "(A OR B) AND C"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 2,
+        "label": "Uses 2 gates",
+        "fail": "There are too many gates."
+       }
+      ],
+      "circuit": {
+       "expr": "(A OR B) AND C",
+       "mode": "table"
+      }
+     },
+     "solution": {
+      "expr": "(A OR B) AND C",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A OR B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>X can be 1 only when C is 1. So C goes into the AND gate.</li><li>A or B is enough for the other part.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "write-two-gates",
+   "lesson": "and-with-or",
+   "title": "Write expressions and tables for two gates",
+   "intro": "<p><strong>To write an expression with two gates</strong>, start at the gate next to the inputs. Write it in brackets. Then add the next gate. For example, A and B go into an OR gate: (A OR B). Then AND joins it with C: X = (A OR B) AND C.</p><p><strong>To write its truth table</strong>, use the headings A, B, C, P and X. P is the part in brackets. Finish one column before you start the next. For P, look at the inputs. For X, look at P and the input that is left.</p>",
+   "steps": [
+    "Write the first gate and its inputs: A OR B",
+    "Put brackets around it: (A OR B)",
+    "Add the next gate and its other input: (A OR B) AND C",
+    "Write the output in front: X = (A OR B) AND C",
+    "For the table, fill in the inputs, then P, then X."
+   ],
+   "images": [
+    {
+     "src": "logic-course/expression-parts-two-gates.svg",
+     "alt": "The expression X = NOT (A AND B) with labels. X is the output. NOT is the second gate. A AND B is in brackets, and it is the first gate. Below: do the brackets first, then NOT."
+    },
+    {
+     "src": "logic-course/write-a-table-p.svg",
+     "alt": "How to write the truth table for X = NOT (A AND B) in three steps. Step 1: write the headings A, B, P, X and the four input rows. Step 2: fill in P, which is A AND B: 0, 0, 0, 1. Step 3: fill in X, which is NOT P: 1, 1, 1, 0."
+    },
+    {
+     "src": "logic-course/write-eight-rows.svg",
+     "alt": "How to write the inputs of a table with eight rows. Column A is four 0s, then four 1s. Column B is two 0s, then two 1s, and again. Column C is 0, 1, 0, 1 all the way down."
+    },
+    {
+     "src": "logic-course/write-a-table-eight.svg",
+     "alt": "How to write the truth table for X = (A AND B) OR C when the eight input rows are there. Step 2: fill in P, which is A AND B. It is 1 in the last two rows. Step 3: fill in X, which is P OR C: 0, 1, 0, 1, 0, 1, 1, 1."
+    }
+   ],
+   "example": {
+    "title": "from a circuit to an expression",
+    "intro": "<p><strong>Question:</strong> Write the expression for this circuit.</p>",
+    "circuit": {
+     "expr": "A AND (NOT B)",
+     "mode": "plain",
+     "table": true,
+     "work": [
+      "NOT B"
+     ]
+    },
+    "explain": [
+     "B goes into the NOT gate first. Write (NOT B).",
+     "A and (NOT B) go into the AND gate. Write A AND (NOT B).",
+     "So the answer is <strong>X = A AND (NOT B)</strong>.",
+     "In the table, P is NOT B. Then X is A AND P."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "X = NOT A AND B",
+     "why": "A reader cannot see what NOT changes. Use brackets.",
+     "right": "X = (NOT A) AND B, or X = NOT (A AND B)"
+    },
+    {
+     "wrong": "Headings: A, B, X, P",
+     "why": "You need P before you can work out X.",
+     "right": "Headings: A, B, P, X"
+    }
+   ],
+   "remember": [
+    "Moving the brackets can change the output.",
+    "Work out the brackets first and write the answer in column P."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "NOT at the end",
+     "task": "<p>Write the expression for this circuit.</p>",
+     "starter": {
+      "write": {
+       "expr": "NOT (A OR B)"
+      },
+      "circuit": {
+       "expr": "NOT (A OR B)",
+       "mode": "plain",
+       "table": false
+      }
+     },
+     "solution": {
+      "expr": "NOT (A OR B)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A OR B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = NOT (A OR B)</li><li>The OR gate is first, so A OR B goes in brackets.</li><li>NOT changes the whole part.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three inputs",
+     "task": "<p>Write the expression for this circuit.</p>",
+     "starter": {
+      "write": {
+       "expr": "(A AND B) OR C"
+      },
+      "circuit": {
+       "expr": "(A AND B) OR C",
+       "mode": "plain",
+       "table": false
+      }
+     },
+     "solution": {
+      "expr": "(A AND B) OR C",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A AND B"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = (A AND B) OR C</li><li>The AND gate is first, so A AND B goes in brackets.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The whole table",
+     "task": "<p>Write columns P and X for X = A OR (B AND C). P is B AND C.</p>",
+     "starter": {
+      "table": {
+       "expr": "A OR (B AND C)",
+       "work": [
+        "B AND C"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "A OR (B AND C)",
+      "mode": "table",
+      "work": [
+       "B AND C"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 1 only when B and C are both 1.</li><li>X is 1 when A is 1, when P is 1, or both.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

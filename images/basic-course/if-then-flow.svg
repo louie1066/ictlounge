@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The line IF s&gt;10 THEN PRINT "Win!". BASIC checks if s is greater than 10. If it is true, the screen shows Win!, then BASIC goes to the next line. If it is false, BASIC goes straight to the next line.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">IF checks, then THEN acts</text>
+  <rect x="100" y="58" width="440" height="63" rx="8" fill="#0b1220"/>
+  <text x="114" y="96.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20 </tspan><tspan fill="#f0abfc">IF</tspan><tspan fill="#f8fafc"> s&gt;10 </tspan><tspan fill="#f0abfc">THEN</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"Win!"</tspan></text>
+  <path d="M210 140L350 220L210 300L70 220Z" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="210" y="214" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is s</text>
+  <text x="210" y="244" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">more than 10?</text>
+  <path d="M352 220H424" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="386" y="206" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="434" y="184" width="190" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="529" y="229" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PRINT "Win!"</text>
+  <path d="M210 302V376" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="176" y="342" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <path d="M529 258V410H366" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="66" y="384" width="290" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="211" y="420" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Go to the next line</text>
+</svg>

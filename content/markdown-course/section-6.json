@@ -1,0 +1,1235 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-readme-is",
+   "title": "What a README Is",
+   "summary": "Find out what a README is for and who reads it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The front page of a project",
+     "html": "<p>A <strong>project</strong> is something you make, such as a game or an app.</p><!--term--><p>A <strong>README</strong> is the page that says what the project is and how to use it. It is usually a file called <code>README.md</code>.</p><!--term--><p>On websites such as GitHub, the README shows on the project's front page.</p>",
+     "terms": [
+      {
+       "word": "Project",
+       "say": "Something you make, such as a game, an app or a club.",
+       "eg": "# Dice Quest",
+       "mark": "# Dice Quest"
+      },
+      {
+       "word": "README",
+       "say": "A page that tells people what a project is and how to use it.",
+       "eg": "README.md",
+       "mark": "README"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-readme-parts.svg",
+      "alt": "A labelled README. The title is Dice Quest. Under it is a short description, A board game for two players. Then a heading, How to play, with two numbered steps, and a heading, Help, with a link. Labels name the title, description, heading, steps and link.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Dice Quest",
+      "",
+      "A board game for two players.",
+      "",
+      "## How to play",
+      "",
+      "1. Roll the dice.",
+      "2. Move your counter."
+     ],
+     "after": "<ul><li>Try it. This is a small README.</li><li>Add step 3 and press Run.</li></ul>",
+     "cheat": [
+      {
+       "code": "# Name\n\nWhat it is.",
+       "say": "The top of a README."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a README for?",
+     "options": [
+      "To say what a project is and how to use it",
+      "To hide the project's secrets",
+      "To save passwords",
+      "To make the project run faster"
+     ],
+     "answer": 0,
+     "explain": "A README helps a new person understand and use the project.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Think of your reader",
+     "html": "<p>Your <strong>reader</strong> may know nothing about your project.</p><!--term--><p>Answer two questions first: <strong>What is it?</strong> and <strong>How do I use it?</strong></p>",
+     "terms": [
+      {
+       "word": "Reader",
+       "say": "The person who uses your README. They may know nothing about your project.",
+       "eg": "A game for two players.",
+       "mark": "A game for two players."
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-readme-reader.svg",
+      "alt": "A reader has two questions. What is it? The title and description answer this. How do I use it? The steps answer this.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Quest",
+      "",
+      "It is the one from last week."
+     ],
+     "after": "<ul><li>Try it. A new reader cannot tell what Quest is.</li><li>Change the sentence so that it says what Quest is.</li></ul>",
+     "remember": [
+      "A README says what your project is and how to use it.",
+      "Write for someone who has never seen it.",
+      "The file is usually called README.md."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Who should you write a README for?",
+     "options": [
+      "Someone who has never seen the project",
+      "Only yourself",
+      "Only your teacher",
+      "Someone who made it with you"
+     ],
+     "answer": 0,
+     "explain": "A new reader needs the most help.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the top of the README.",
+     "code": [
+      "[[#]] Star Map",
+      "",
+      "An app that helps you find [[stars]]."
+     ],
+     "extra": [
+      "##",
+      "-",
+      "passwords"
+     ],
+     "explain": "The title starts with one #. The sentence under it says what the app does."
+    },
+    {
+     "type": "quiz",
+     "ask": "A README is usually a file called README.md.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Websites such as GitHub look for that name and show the page."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the top of the page",
+     "html": "<p>The name should be the <strong>title</strong>, and the sentence should be normal text. Fix it.</p>",
+     "starter": [
+      "Chess Club",
+      "",
+      "# We play chess on Fridays."
+     ],
+     "hint": "The # is on the wrong line.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "Chess Club",
+       "label": "Chess Club is the title",
+       "fail": "Put <code>#</code> and a space before Chess Club."
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "text": "We play chess",
+       "label": "The sentence is normal text",
+       "fail": "Delete the <code>#</code> before the sentence."
+      },
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Chess Club",
+      "",
+      "We play chess on Fridays."
+     ],
+     "save_as": "README.md"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what is it?",
+     "html": "<p>Think of a game, app or club. You can make it up. Write its <strong>title</strong> and <strong>one sentence</strong> that says what it is.</p>",
+     "starter": [
+      ""
+     ],
+     "hint": "Type # and the name. Leave a blank line, then write your sentence.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}#[ \\t]+.*\\n\\s*(?![#>|!\\[]|[-+*][ \\t]|\\d+[.)][ \\t])\\S+[ \\t]+\\S+[ \\t]+\\S+",
+       "flags": "im",
+       "label": "Has a sentence under the title",
+       "fail": "Leave a blank line under the title, then write a sentence of at least three words."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Moon Garden",
+      "",
+      "A game about growing plants."
+     ],
+     "save_as": "README.md"
+    }
+   ]
+  },
+  {
+   "id": "plan-the-headings",
+   "title": "Plan the Headings",
+   "summary": "Choose your headings before you write the words.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Make an outline",
+     "html": "<p>An <strong>outline</strong> is the list of your headings, in order. It is your plan.</p><!--term--><p>Each <strong>section</strong> starts with <code>##</code>. A smaller part inside it starts with <code>###</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Outline",
+       "say": "The list of headings, in order. It is the plan of your page.",
+       "eg": "# Dice Quest\n## How to play\n## Rules",
+       "mark": [
+        "# Dice Quest",
+        "## How to play",
+        "## Rules"
+       ]
+      },
+      {
+       "word": "Section",
+       "say": "A part of the page that starts with a ## heading.",
+       "eg": "## How to play",
+       "mark": "## How to play"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-readme-outline.svg",
+      "alt": "The outline of a README. The title, # Dice Quest, has two sections under it, ## How to play and ## Help. How to play has one smaller part, ### Winning.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Dice Quest",
+      "",
+      "## How to play",
+      "",
+      "### Winning",
+      "",
+      "## Help"
+     ],
+     "after": "<ul><li>Try it. You see the plan with no words yet.</li><li>Add a section called <strong>Rules</strong>.</li></ul>",
+     "cheat": [
+      {
+       "code": "# Name\n## Section\n### Part",
+       "say": "A README outline."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line starts a new section?",
+     "options": [
+      "## Setup",
+      "# Setup",
+      "### Setup",
+      "Setup:"
+     ],
+     "answer": 0,
+     "explain": "## starts a section. # is only for the title.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Turn questions into headings",
+     "html": "<p>Think about what your reader will ask. Each question can become a section, such as <strong>Getting started</strong> or <strong>Help</strong>.</p>",
+     "image": {
+      "src": "markdown-course/md-readme-questions.svg",
+      "alt": "Three questions turned into headings. What do I need? becomes ## What you need. How do I start? becomes ## Getting started. Where can I get help? becomes ## Help.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Star Map",
+      "",
+      "### Getting started",
+      "",
+      "### Help"
+     ],
+     "after": "<ul><li>Try it. Read the yellow box. The page jumps a level.</li><li>Fix both headings and press Run.</li></ul>",
+     "remember": [
+      "Start with one <code>#</code> title.",
+      "Use <code>##</code> for sections and <code>###</code> for parts inside them.",
+      "Plan the headings before you write."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "A big title and a smaller heading",
+      "Two titles of the same size",
+      "Two lines of normal text",
+      "A title and the marks ##"
+     ],
+     "answer": 0,
+     "explain": "# makes the title and ## makes a smaller section heading.",
+     "predict": true,
+     "code": [
+      "# Robot Club",
+      "",
+      "## Meetings"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the outline.",
+     "code": [
+      "[[#]] Star Map",
+      "",
+      "[[##]] Getting started",
+      "",
+      "[[###]] On a phone"
+     ],
+     "extra": [
+      "####",
+      "-",
+      ">"
+     ],
+     "explain": "One title, then a section, then a smaller part inside the section."
+    },
+    {
+     "type": "quiz",
+     "ask": "It helps to plan the headings before you write.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "A plan stops you from missing something."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the outline",
+     "html": "<p>This page should have one title, <strong>Pet Diary</strong>, and two sections: <strong>Getting started</strong> and <strong>Help</strong>. Fix it.</p>",
+     "starter": [
+      "# Pet Diary",
+      "",
+      "#### Getting started",
+      "",
+      "# Help"
+     ],
+     "hint": "Both sections need exactly two # signs.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Getting started",
+       "label": "Getting started is a section",
+       "fail": "Use <code>##</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Help",
+       "label": "Help is a section",
+       "fail": "Use <code>##</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Pet Diary",
+      "",
+      "## Getting started",
+      "",
+      "## Help"
+     ],
+     "save_as": "README.md"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: plan it",
+     "html": "<p>Plan a README for your idea: a <strong>title</strong> and at least <strong>three</strong> sections. No other words yet.</p>",
+     "starter": [
+      ""
+     ],
+     "hint": "Type # and the name, then three lines that start with ##.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Has one title, made with one #",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "count",
+       "selector": "h2",
+       "min": 3,
+       "label": "Has at least three sections",
+       "fail": "Write three lines that start with <code>##</code> and a space."
+      },
+      {
+       "type": "count",
+       "selector": "h3:not(h2 ~ h3), h4:not(h3 ~ h4), h5:not(h4 ~ h5), h6:not(h5 ~ h6), h2 ~ h1",
+       "min": 0,
+       "label": "The headings are in order",
+       "fail": "Go down one level at a time: <code>#</code>, then <code>##</code>, then <code>###</code>.",
+       "max": 0
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Moon Garden",
+      "",
+      "## Getting started",
+      "",
+      "## Features",
+      "",
+      "## Help"
+     ],
+     "save_as": "README.md"
+    }
+   ]
+  },
+  {
+   "id": "write-it",
+   "title": "Write It",
+   "summary": "Add a description, steps, facts, a picture and a link.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Description and steps",
+     "html": "<p>Put the <strong>description</strong> straight under the title. It says what the project is.</p><!--term--><p>Write <strong>steps</strong> as a numbered list, one action on each line.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Description",
+       "say": "One or two sentences under the title that say what the project is.",
+       "eg": "A board game for two players.",
+       "mark": "A board game for two players."
+      },
+      {
+       "word": "Steps",
+       "say": "Instructions in order. Use a numbered list.",
+       "eg": "1. Set up the board.",
+       "mark": "1. "
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-readme-top.svg",
+      "alt": "The top of a README. A title, # Dice Quest, a blank line, then one sentence that says what the project is, A board game for two players.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "# Dice Quest",
+      "",
+      "A board game for two players.",
+      "",
+      "## Getting started",
+      "",
+      "1. Set up the board.",
+      "2. Roll to go first."
+     ],
+     "after": "<ul><li>Try it. Then add step 3.</li></ul>",
+     "cheat": [
+      {
+       "code": "## Getting started\n\n1. First step.",
+       "say": "Steps in a numbered list."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best way to show steps?",
+     "options": [
+      "A numbered list",
+      "One long paragraph",
+      "A dividing line",
+      "A very big heading"
+     ],
+     "answer": 0,
+     "explain": "Numbers show the order.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Facts, pictures and links",
+     "html": "<p>Use a table for facts and a picture to show what something looks like. Give the picture alt text.</p><p>If you did not make the picture, give <strong>credit</strong>. Only use pictures that you are allowed to use.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Credit",
+       "say": "Words that say who made something you used.",
+       "eg": "Dice picture by Sam.",
+       "mark": "by Sam"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-readme-choose.svg",
+      "alt": "Three ways to show facts. Use a numbered list for steps in order, a table for facts in rows, and a picture with alt text to show what something looks like.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "![A rocket flying up](rocket.png)",
+      "",
+      "| Part | Number |",
+      "|---|---|",
+      "| Dice | 2 |",
+      "",
+      "[Read the rules](https://example.com/rules)"
+     ],
+     "after": "<ul><li>Try it. Add one more row to the table.</li></ul>",
+     "cheat": [
+      {
+       "code": "![Words](rocket.png)\n[Words](https://example.com)",
+       "say": "A picture and a link."
+      }
+     ],
+     "remember": [
+      "Say what the project is straight under the title.",
+      "Use numbers for steps and a table for facts.",
+      "Give every picture alt text.",
+      "Use link words that say where the link goes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what this page shows. Choose your answer, then run it to check.",
+     "options": [
+      "A numbered list: 1 and 2",
+      "Two bullets",
+      "One paragraph of text",
+      "A table with two rows"
+     ],
+     "answer": 0,
+     "explain": "Lines that start with a number, a full stop and a space make a numbered list.",
+     "predict": true,
+     "code": [
+      "1. Open the app.",
+      "2. Tap Start."
+     ],
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the picture and the link.",
+     "code": [
+      "[[!]][A silver robot](robot.png)",
+      "",
+      "[Read the guide][[(]]https://example.com)"
+     ],
+     "extra": [
+      "#",
+      "[",
+      "{"
+     ],
+     "explain": "A picture starts with !. A link's address goes in round brackets."
+    },
+    {
+     "type": "quiz",
+     "ask": "You can copy any picture from the web into your README.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Use your own pictures, or ones you are allowed to use, and give credit."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: hard to follow",
+     "html": "<p>Make the two actions a <strong>numbered list</strong>, and make <strong>this guide</strong> a working link.</p>",
+     "starter": [
+      "# Kite Kit",
+      "",
+      "Open the box. Tie the string.",
+      "",
+      "(this guide)[https://example.com]"
+     ],
+     "hint": "Put each action on its own numbered line. Link words go in square brackets.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "ol > li",
+       "min": 2,
+       "label": "Has two numbered steps",
+       "fail": "Start each action with <code>1.</code> or <code>2.</code> on its own line."
+      },
+      {
+       "type": "count",
+       "selector": "a[href=\"https://example.com\"]",
+       "min": 1,
+       "label": "The link works",
+       "fail": "Write <code>[this guide](https://example.com)</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Kite Kit",
+      "",
+      "1. Open the box.",
+      "2. Tie the string.",
+      "",
+      "[this guide](https://example.com)"
+     ],
+     "save_as": "README.md"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how to start",
+     "html": "<p>Add a section called <strong>Getting started</strong> with at least <strong>three</strong> numbered steps, then <strong>one picture</strong> with alt text.</p>",
+     "starter": [
+      "# Moon Garden",
+      "",
+      "A game about growing plants.",
+      ""
+     ],
+     "hint": "Use ## Getting started, then 1. 2. 3. A picture looks like ![A red flower](star.svg).",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Getting started",
+       "label": "Has a Getting started section",
+       "fail": "Add the line <code>## Getting started</code>."
+      },
+      {
+       "type": "count",
+       "selector": "ol > li",
+       "min": 3,
+       "label": "Has at least three steps",
+       "fail": "Write lines that start with <code>1.</code>, <code>2.</code> and <code>3.</code>"
+      },
+      {
+       "type": "count",
+       "selector": "img[alt]:not([alt=''])",
+       "min": 1,
+       "label": "Has a picture with alt text",
+       "fail": "Write <code>![words](star.svg)</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Moon Garden",
+      "",
+      "A game about growing plants.",
+      "",
+      "## Getting started",
+      "",
+      "1. Pick a seed.",
+      "2. Plant it.",
+      "3. Water it.",
+      "",
+      "![A gold star](star.svg)"
+     ],
+     "save_as": "README.md",
+     "pictures": true
+    }
+   ]
+  },
+  {
+   "id": "check-it",
+   "title": "Check It",
+   "summary": "Find spelling mistakes, broken links and other problems before you share.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Read it slowly",
+     "html": "<p>To <strong>proofread</strong> is to read your work slowly to find mistakes.</p><!--term--><p>The yellow box finds marks that did not work. It does <strong>not</strong> find spelling mistakes.</p>",
+     "terms": [
+      {
+       "word": "Proofread",
+       "say": "To read your work slowly to find mistakes.",
+       "eg": "Roll the dice too start.",
+       "mark": "too"
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-readme-checks.svg",
+      "alt": "Four checks before you share a README. Headings go down one level at a time. Pictures have alt text. Every link goes to the right place. The spelling is correct.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "Role the dice too start."
+     ],
+     "after": "<ul><li>Try it. No yellow box shows, but two words are wrong.</li><li>Fix both words.</li></ul>",
+     "cheat": [
+      {
+       "code": "Check:\nheadings, alt text,\nlinks, spelling",
+       "say": "Check before you share."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What can the yellow box NOT find?",
+     "options": [
+      "A spelling mistake",
+      "A jump link with no heading",
+      "A picture with no alt text",
+      "A table with no dash row"
+     ],
+     "answer": 0,
+     "explain": "Spelling is your job. Read slowly.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Click and test",
+     "html": "<p>A <strong>broken link</strong> goes nowhere or to the wrong place. Click every link.</p><!--term--><p>Then ask a <strong>test reader</strong> to follow your steps. Watch where they get stuck.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Broken link",
+       "say": "A link that goes nowhere, or to the wrong place.",
+       "eg": "[Rules](#rule)\n\n## Rules",
+       "mark": "#rule"
+      },
+      {
+       "word": "Test reader",
+       "say": "A person who tries your steps to see if they work.",
+       "eg": "1. Set up the board.",
+       "mark": "1. Set up the board."
+      }
+     ],
+     "image": {
+      "src": "markdown-course/md-readme-broken.svg",
+      "alt": "A broken jump link. The link [Rules](#rule) points to #rule, but the heading ## Rules has the address #rules. Adding the s fixes the link.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "[Rules](#rule)",
+      "",
+      "## Rules",
+      "",
+      "Take turns."
+     ],
+     "after": "<ul><li>Try it. Read the yellow box.</li><li>Fix the link and press Run.</li></ul>",
+     "remember": [
+      "Check heading order, alt text and every link.",
+      "Ask a friend to follow your steps.",
+      "The yellow box does not find spelling mistakes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How can you find out if your steps work?",
+     "options": [
+      "Ask someone to follow them",
+      "Count the words",
+      "Make the title bigger",
+      "Add more pictures"
+     ],
+     "answer": 0,
+     "explain": "A test reader finds missing or unclear steps.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the jump link to the heading.",
+     "code": [
+      "[Get help]([[#get-help]])",
+      "",
+      "## Get help"
+     ],
+     "extra": [
+      "#Get help",
+      "get-help",
+      "#gethelp"
+     ],
+     "explain": "A heading address is # then small letters, with - for each space."
+    },
+    {
+     "type": "quiz",
+     "ask": "If there is no yellow box, the page has no mistakes at all.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Spelling, facts and missing steps need your own check."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: check the page",
+     "html": "<p>Fix <strong>three</strong> problems: a spelling mistake, a broken jump link and a heading at the wrong level.</p>",
+     "starter": [
+      "# Card Game",
+      "",
+      "[Rules](#rule)",
+      "",
+      "### Rules",
+      "",
+      "Shufle the cards."
+     ],
+     "hint": "Read each line slowly. Check the address, the number of # signs and the spelling.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "a[href=\"#rules\"]",
+       "min": 1,
+       "label": "The jump link works",
+       "fail": "The address is <code>#rules</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Rules",
+       "label": "Rules is a section",
+       "fail": "Use <code>##</code>."
+      },
+      {
+       "type": "has",
+       "selector": "p",
+       "text": "Shuffle",
+       "label": "Shuffle is spelled correctly",
+       "fail": "Shuffle has two f letters."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Card Game",
+      "",
+      "[Rules](#rules)",
+      "",
+      "## Rules",
+      "",
+      "Shuffle the cards."
+     ],
+     "save_as": "README.md"
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: before you share",
+     "html": "<p>Give the picture <strong>alt text</strong>, and change <strong>click here</strong> to words that say where the link goes.</p>",
+     "starter": [
+      "![](robot.png)",
+      "",
+      "[click here](https://example.com/help)"
+     ],
+     "hint": "Write what the picture shows in the square brackets. Use link words such as Robot help page.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "img[alt]:not([alt=''])",
+       "min": 1,
+       "label": "The picture has alt text",
+       "fail": "Describe the picture between the square brackets."
+      },
+      {
+       "type": "count",
+       "selector": "a[href=\"https://example.com/help\"]",
+       "min": 1,
+       "label": "The link is still there",
+       "fail": "Keep the address."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\[[ \\t]*(click here|here)[ \\t]*\\]",
+       "flags": "im",
+       "label": "The link words say where it goes",
+       "fail": "Change <code>click here</code> to words such as <code>Robot help page</code>."
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "![A friendly robot](robot.png)",
+      "",
+      "[Robot help page](https://example.com/help)"
+     ],
+     "save_as": "README.md",
+     "pictures": true
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Final Quiz and Project: Your README",
+   "summary": "Answer questions from the whole course, write a README and print your certificate.",
+   "certificate": true,
+   "certificate_text": "and wrote a README in Markdown.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which line is a title?",
+     "options": [
+      "# Star Map",
+      "#Star Map",
+      "Star Map #",
+      "- Star Map"
+     ],
+     "answer": 0,
+     "explain": "One #, a space, then the words.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which makes bold text on this site?",
+     "options": [
+      "**Stop**",
+      "*Stop*",
+      "~~Stop~~",
+      "`Stop`"
+     ],
+     "answer": 0,
+     "explain": "Two stars at each end.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a link?",
+     "options": [
+      "[Help](https://example.com)",
+      "(Help)[https://example.com]",
+      "![Help](help.png)",
+      "[Help] https://example.com"
+     ],
+     "answer": 0,
+     "explain": "Words in square brackets, then the address in round brackets.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What makes a table work?",
+     "options": [
+      "A row of dashes under the headings",
+      "A blank line between rows",
+      "A # before each row",
+      "Two stars in each cell"
+     ],
+     "answer": 0,
+     "explain": "The dash row turns the text into a table.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line makes a ticked box?",
+     "options": [
+      "- [x] Done",
+      "- [] Done",
+      "[x] Done",
+      "-[x]Done"
+     ],
+     "answer": 0,
+     "explain": "A dash, a space, [x], a space.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you start a new paragraph?",
+     "options": [
+      "Leave a blank line",
+      "Press the space bar twice",
+      "Type a # sign",
+      "Type a dash"
+     ],
+     "answer": 0,
+     "explain": "A blank line ends one paragraph.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the description go?",
+     "options": [
+      "Straight under the title",
+      "At the very bottom",
+      "Inside a table",
+      "In a hidden comment"
+     ],
+     "answer": 0,
+     "explain": "The reader needs it first.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A code block starts and ends with three backticks.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Those lines are the fences."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the README lines.",
+     "code": [
+      "[[##]] Help",
+      "",
+      "[[[Email the club]]](mailto:club@example.com)"
+     ],
+     "extra": [
+      "#",
+      "(Email the club)",
+      "###"
+     ],
+     "explain": "A section starts with ##. Link words go in square brackets."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the table and the picture.",
+     "code": [
+      "| Key | Action |",
+      "|[[---]]|---|",
+      "| Up | Jump |",
+      "",
+      "![[[A gold star]]](star.svg)"
+     ],
+     "extra": [
+      "___",
+      "===",
+      "star.svg"
+     ],
+     "explain": "Use dashes under the headings, and alt text in the square brackets."
+    },
+    {
+     "type": "learn",
+     "title": "Plan your README",
+     "html": "<p>Your project is a <strong>README</strong> for a game, app or club. You can make it up.</p><p><strong>Stay safe:</strong> do not type your real full name, address, email or any password.</p>",
+     "image": {
+      "src": "markdown-course/md-readme-project.svg",
+      "alt": "The plan for your README. A title and a description, a picture and a contents list, then ## Getting started with numbered steps, ## Features with a table and ## Help with a link.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Plan, write, then check.",
+      "Ask: could a new person use my project from this page?"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project: README for my project",
+     "html": "<p>Write your README. Do one job at a time, and press Run after each one.</p><ol><li>Change the title to your project's name, and write one sentence under it.</li><li>Add three sections: <strong>Getting started</strong>, <strong>Features</strong> and <strong>Help</strong>. Above them, add a contents list with a jump link to each.</li><li>Add a <strong>picture</strong> with alt text of at least two words. Use <code>rocket.png</code>, <code>robot.png</code>, <code>star.svg</code> or your own.</li><li>In Getting started, write at least <strong>three</strong> numbered steps.</li><li>In Features, make a table with the headings <strong>Feature</strong> and <strong>What it does</strong>, and at least <strong>two</strong> rows.</li><li>In Help, add a link with words that say where it goes.</li></ol>",
+     "starter": [
+      "# Name of my project"
+     ],
+     "hint": "A jump link is - [Help](#help). A table needs | Feature | What it does | then |---|---| then your rows.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "h1",
+       "min": 1,
+       "label": "Job 1: Has one title",
+       "fail": "Make one title. Type <code>#</code>, a space, then the words. Use one <code>#</code> only once.",
+       "max": 1
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "name of my project",
+       "flags": "im",
+       "label": "Job 1: The title has your project's name",
+       "fail": "Change <code>Name of my project</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}#[ \\t]+.*\\n\\s*(?![#>|!\\[]|[-+*][ \\t]|\\d+[.)][ \\t])\\S+[ \\t]+\\S+[ \\t]+\\S+",
+       "flags": "im",
+       "label": "Job 1: Has a description under the title",
+       "fail": "Under the title, write a sentence of at least three words."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Getting started",
+       "label": "Job 2: Has a section called Getting started",
+       "fail": "Add the line <code>## Getting started</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Features",
+       "label": "Job 2: Has a section called Features",
+       "fail": "Add the line <code>## Features</code>."
+      },
+      {
+       "type": "has",
+       "selector": "h2",
+       "text": "Help",
+       "label": "Job 2: Has a section called Help",
+       "fail": "Add the line <code>## Help</code>."
+      },
+      {
+       "type": "count",
+       "selector": "h1 ~ :is(ul, ol) a[href=\"#getting-started\"]",
+       "min": 1,
+       "label": "Job 2: The contents list has a jump link to Getting started",
+       "fail": "In a list under the title, add <code>- [Getting started](#getting-started)</code>."
+      },
+      {
+       "type": "count",
+       "selector": "h1 ~ :is(ul, ol) a[href=\"#features\"]",
+       "min": 1,
+       "label": "Job 2: The contents list has a jump link to Features",
+       "fail": "In a list under the title, add <code>- [Features](#features)</code>."
+      },
+      {
+       "type": "count",
+       "selector": "h1 ~ :is(ul, ol) a[href=\"#help\"]",
+       "min": 1,
+       "label": "Job 2: The contents list has a jump link to Help",
+       "fail": "In a list under the title, add <code>- [Help](#help)</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "!\\[\\s*[^\\[\\]\\s]+\\s+[^\\[\\]\\s][^\\[\\]]*\\][(\\[]",
+       "flags": "im",
+       "label": "Job 3: Has a picture with alt text",
+       "fail": "Write <code>!</code>, at least two words in square brackets, then the file name in round brackets."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Getting started.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*\\d+[.)][ \\t]+\\S.*(?:\\n|$)(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*\\d+[.)][ \\t]+\\S.*(?:\\n|$)(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*\\d+[.)][ \\t]+\\S.*(?:\\n|$)",
+       "flags": "im",
+       "label": "Job 4: Getting started has three numbered steps",
+       "fail": "Under <code>## Getting started</code>, write three numbered lines."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Features.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?[ \\t]*\\|?[ \\t]*Feature[ \\t]*\\|[ \\t]*What it does[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[ \\t]*:?-+:?[ \\t]*\\|[ \\t]*:?-+:?[ \\t]*\\|?[ \\t]*\\n[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)[ \\t]*\\|?[^|\\n]*[^|\\s][^|\\n]*\\|[^|\\n]*[^|\\s].*(?:\\n|$)",
+       "flags": "im",
+       "label": "Job 5: Features has a table with two rows",
+       "fail": "Under <code>## Features</code>, write the headings, the dash row and two full rows."
+      },
+      {
+       "type": "code_has",
+       "pattern": "^ {0,3}##[ \\t]+Help.*\\n(?:(?! {0,3}##[ \\t]).*\\n)*?.*(?<!!)\\[[^\\[\\]]*[^\\[\\]\\s][^\\[\\]]*\\][(\\[]",
+       "flags": "im",
+       "label": "Job 6: Help has a link",
+       "fail": "Under <code>## Help</code>, write <code>[words](https://example.com)</code>."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\[[ \\t]*(click here|here)[ \\t]*\\]",
+       "flags": "im",
+       "label": "Job 6: The link words say where it goes",
+       "fail": "Use words such as <code>Read the guide</code>, not <code>click here</code>."
+      },
+      {
+       "type": "count",
+       "selector": "h3:not(h2 ~ h3), h4:not(h3 ~ h4), h5:not(h4 ~ h5), h6:not(h5 ~ h6), h2 ~ h1",
+       "min": 0,
+       "label": "The headings are in order",
+       "fail": "Go down one level at a time: <code>#</code>, then <code>##</code>, then <code>###</code>.",
+       "max": 0
+      },
+      {
+       "type": "valid",
+       "label": "Has no mistakes for Check your Markdown to point out",
+       "fail": "Check your Markdown found a mark that did not work. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "# Star Map",
+      "",
+      "An app that helps you find stars.",
+      "",
+      "![A rocket in the sky](rocket.png)",
+      "",
+      "- [Getting started](#getting-started)",
+      "- [Features](#features)",
+      "- [Help](#help)",
+      "",
+      "## Getting started",
+      "",
+      "1. Open the app.",
+      "2. Point it at the sky.",
+      "3. Tap a star.",
+      "",
+      "## Features",
+      "",
+      "| Feature | What it does |",
+      "|---|---|",
+      "| Search | Finds a star |",
+      "| Night | Dims the screen |",
+      "",
+      "## Help",
+      "",
+      "[Read the star guide](https://example.com/guide)"
+     ],
+     "save_as": "README.md",
+     "project": true,
+     "pictures": true
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! You finished Markdown Basic. You can now write a README that helps other people.</p><ul><li>Go on to <a href=\"../html-course/index.html\">HTML Basic</a> to build web pages.</li><li>Try <a href=\"../python-course/index.html\">Python Basic</a> to start coding.</li><li>Write your own notes and README files in the <a href=\"../tools/markdown-editor.html\">Markdown Editor</a>.</li><li>Use the <a href=\"../tools/html-css-js-editor.html\">HTML, CSS and JavaScript Editor</a> to make your own pages.</li></ul><p>Press <strong>Finish lesson</strong> to print your certificate.</p>"
+    }
+   ]
+  }
+ ]
+}

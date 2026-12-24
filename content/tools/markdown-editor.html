@@ -1,0 +1,114 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="ce me ce--wrap" data-mdeditor hidden>
+<div class="ce-toolbar">
+<div class="ce-group ce-runrow">
+<button type="button" class="quiz-button ce-run" data-run>&#9654; Run</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear>Clear</button>
+</div>
+<div class="ce-group ce-start">
+<label class="ce-samplelabel" for="me-samples">Sample page</label>
+<select id="me-samples" class="ce-select" data-samples>
+<option value="" selected>Choose a sample&hellip;</option>
+</select>
+<input type="file" id="me-open" class="visually-hidden ce-zipinput" data-open accept=".md,.markdown,.txt,text/markdown,text/plain">
+<label class="quiz-button pdf-secondary ce-open" for="me-open">Open .md</label>
+</div>
+<div class="ce-group ce-filebar">
+<span class="me-name"><label for="me-filename">File name</label> <input type="text" id="me-filename" data-filename value="notes.md" spellcheck="false" autocomplete="off"></span>
+<button type="button" class="quiz-button pdf-secondary" data-savemd>Download .md</button>
+<button type="button" class="quiz-button pdf-secondary" data-copyhtml>Copy HTML</button>
+<button type="button" class="quiz-button pdf-secondary" data-copyrich>Copy for Word or Docs</button>
+<button type="button" class="quiz-button pdf-secondary" data-savehtml>Download web page</button>
+<span class="py-size" role="group" aria-label="Text size">
+<button type="button" class="quiz-button pdf-secondary py-size-btn" data-smaller aria-label="Smaller text">A&minus;</button>
+<button type="button" class="quiz-button pdf-secondary py-size-btn" data-bigger aria-label="Larger text">A+</button>
+</span>
+<button type="button" class="quiz-button pdf-secondary" data-spaces aria-pressed="false">Show spaces</button>
+<button type="button" class="quiz-button pdf-secondary ce-fullbtn" data-full aria-pressed="false">Full screen</button>
+</div>
+</div>
+<p class="pdf-status ce-status" data-status role="status" aria-live="polite"></p>
+<div class="ce-workspace">
+<div class="ce-codecol">
+<h2 class="ce-label" id="me-code-label">Your Markdown</h2>
+<div class="me-format" role="group" aria-label="Add a mark">
+<button type="button" data-format="heading">Heading</button>
+<button type="button" data-format="bold"><strong>Bold</strong></button>
+<button type="button" data-format="italic"><em>Italic</em></button>
+<button type="button" data-format="link">Link</button>
+<button type="button" data-format="picture">Picture</button>
+<button type="button" data-format="bullets">Bullets</button>
+<button type="button" data-format="numbers">Numbers</button>
+<button type="button" data-format="tasks">Tasks</button>
+<button type="button" data-format="quote">Quote</button>
+<button type="button" data-format="code">Code</button>
+<button type="button" data-format="table">Table</button>
+</div>
+<div class="ce-panel">
+<pre class="ce-gutter" data-gutter aria-hidden="true"></pre>
+<div class="ce-codewrap">
+<pre class="ce-highlight" data-highlight aria-hidden="true"></pre>
+<textarea class="ce-area" data-area aria-labelledby="me-code-label" aria-describedby="me-keynote" wrap="soft" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Type here, or choose a sample page."></textarea>
+</div>
+</div>
+<div class="py-help" data-help hidden>
+<h3 class="py-help-title">Check your Markdown</h3>
+<ul class="hc-help-list" data-helplist></ul>
+<button type="button" class="quiz-button pdf-secondary" data-goto>Show me the line</button>
+</div>
+<p class="ce-keynote" id="me-keynote">Keyboard users: the Tab key adds two spaces inside the box. To move to the next control instead, press Esc, then Tab.</p>
+</div>
+<div class="ce-previewcol">
+<div class="me-previewhead" data-previewhead>
+<h2 class="ce-label">Preview</h2>
+<div class="hc-filetabs hc-mdviews" role="tablist" aria-label="What the preview shows">
+<button type="button" class="hc-filetab" role="tab" id="me-tab-page" aria-controls="me-view-page" aria-selected="true" data-viewtab="page">Page</button>
+<button type="button" class="hc-filetab" role="tab" id="me-tab-html" aria-controls="me-view-html" aria-selected="false" tabindex="-1" data-viewtab="html">HTML</button>
+</div>
+</div>
+<div class="hc-framewrap me-view" data-view>
+<iframe class="ce-preview" id="me-view-page" data-preview title="Preview of your page" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+<pre class="hc-mdhtml" id="me-view-html" role="tabpanel" aria-labelledby="me-tab-html" tabindex="0" data-htmlview hidden></pre>
+<p class="hc-cover" data-cover hidden></p>
+</div>
+</div>
+</div>
+</div>
+
+<h2>How to use the Markdown Editor</h2>
+<ol>
+<li>Type in the <strong>Your Markdown</strong> box, or choose a <strong>Sample page</strong> to start from.</li>
+<li>Use the buttons above the box to add marks. Select some words first, then press <strong>Bold</strong>, <strong>Italic</strong> or <strong>Link</strong>.</li>
+<li>Press <strong>Run</strong> to see the finished page. The preview only changes when you press Run.</li>
+<li>Read the yellow box. Markdown never shows an error, so this box points out marks that did not work, with the line number.</li>
+<li>Choose the <strong>HTML</strong> tab to see the web page code your Markdown made.</li>
+<li>Press <strong>Download .md</strong> to keep your text. <strong>Open .md</strong> brings it back.</li>
+<li>To use your page somewhere else, choose <strong>Copy for Word or Docs</strong>, <strong>Copy HTML</strong> or <strong>Download web page</strong>.</li>
+</ol>
+
+<h2>Markdown marks</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>You type</th><th>You get</th></tr></thead>
+<tbody>
+<tr><td><code># Title</code></td><td>A large heading. Use <code>##</code> for a smaller one.</td></tr>
+<tr><td><code>**bold**</code></td><td><strong>bold</strong></td></tr>
+<tr><td><code>*italic*</code></td><td><em>italic</em></td></tr>
+<tr><td><code>- item</code></td><td>A bullet list</td></tr>
+<tr><td><code>1. item</code></td><td>A numbered list</td></tr>
+<tr><td><code>- [ ] job</code></td><td>A task list with tick boxes</td></tr>
+<tr><td><code>[words](https://example.com)</code></td><td>A link</td></tr>
+<tr><td><code>![description](web address)</code></td><td>A picture from the web</td></tr>
+<tr><td><code>&gt; words</code></td><td>A quote</td></tr>
+<tr><td><code>`code`</code></td><td>Code inside a sentence</td></tr>
+<tr><td><code>---</code> on its own line</td><td>A dividing line (leave a blank line above it)</td></tr>
+</tbody>
+</table></div>
+
+<h2>Good to know</h2>
+<ul>
+<li>Your text is saved in this browser only, and it is never uploaded. On a shared computer, press <strong>Clear</strong> when you finish.</li>
+<li>Pictures need a web address. A picture file on your device cannot be added here. Only use pictures that you are allowed to use.</li>
+<li>Scripts do not run in the preview. They are also taken out of <strong>Download web page</strong> and <strong>Copy for Word or Docs</strong>.</li>
+<li>Some apps use their own version of Markdown, so a table or tick box may look different there.</li>
+<li>New to Markdown? Try the free <a href="../markdown-course/index.html">Markdown Basic course</a>.</li>
+</ul>

@@ -1,0 +1,1767 @@
+{
+ "title": "Section 2 Notes: Build a Table",
+ "summary": "Detailed notes for Access Basic Section 2: planning the fields, data types, Design View, primary key and AutoNumber, field size and format, and adding, renaming and deleting fields, with diagrams, databases to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-the-fields",
+   "lesson": "plan-the-fields",
+   "title": "Planning the fields",
+   "intro": "<p>A good table starts with a plan. Write down the questions that the table must answer. Each answer is one fact, and each fact gets its own field.</p>",
+   "terms": [
+    {
+     "term": "Field name",
+     "say": "The name at the top of a column, such as Species."
+    }
+   ],
+   "steps": [
+    "Say what the table is about: one kind of thing, such as books.",
+    "List the facts that you need about each one.",
+    "Split a fact that has two parts, such as a full name.",
+    "Give each field a short, clear name with no spaces.",
+    "Leave out facts that nobody will use."
+   ],
+   "access": {
+    "mouse": "in Datasheet View, double-click a field name at the top of a column to change it.",
+    "note": "A field name can have up to 64 characters. Do not use only <strong>Name</strong> or <strong>Date</strong>: Access uses these words itself. AnimalName or ArrivalDate is better."
+   },
+   "images": [
+    {
+     "src": "access-course/plan-the-fields.svg",
+     "alt": "A plan on paper for a table of supplies. Three questions: what is it, how many are there, what does it cost. Each question becomes one field: ItemName, Packs and Price",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/split-the-field.svg",
+     "alt": "The field FullName with Ines Costa becomes two fields: FirstName with Ines and LastName with Costa. Then you can sort by last name",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The members of a book club",
+    "intro": "<p>Look at the fields. Each one answers one question about a member.</p>",
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Members",
+       "fields": [
+        [
+         "MemberID",
+         "auto"
+        ],
+        [
+         "FirstName",
+         "text"
+        ],
+        [
+         "LastName",
+         "text"
+        ],
+        [
+         "Phone",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Ada",
+         "Lind",
+         "0555 0121"
+        ],
+        [
+         2,
+         "Bilal",
+         "Noor",
+         "0555 0146"
+        ],
+        [
+         3,
+         "Chen",
+         "Wu",
+         "0555 0163"
+        ]
+       ],
+       "lock": true
+      }
+     ]
+    },
+    "explain": [
+     "FirstName and LastName are two fields, so the club can sort by either one.",
+     "Phone is about how to contact the member.",
+     "The books are not here. They are a different kind of thing, so they go in a table of their own."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Field1, Field2, Field3",
+     "why": "Nobody knows what is in them.",
+     "right": "Title, Author, Pages"
+    },
+    {
+     "wrong": "Name",
+     "why": "Access uses this word itself, and it does not say whose name it is.",
+     "right": "FirstName or AuthorName"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What is missing?",
+     "task": "<p>The club wants to know how long each book is. Is there a field for this? What is a good name for it?</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt"
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara"
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt"
+         ]
+        ],
+        "lock": true
+       }
+      ]
+     },
+     "explain": "<p>There is no field for it yet. <strong>Pages</strong> is a good name: short and clear.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Split the names",
+     "task": "<p>In one record both names are in FirstName. Put each name in its own field.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "LastName",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ada",
+          "Lind",
+          "0555 0121"
+         ],
+         [
+          2,
+          "Bilal Noor",
+          null,
+          "0555 0146"
+         ],
+         [
+          3,
+          "Chen",
+          "Wu",
+          "0555 0163"
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is record 2. FirstName is Bilal and LastName is Noor.</p>",
+     "do": [
+      "Record 2: FirstName = Bilal, LastName = Noor"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "LastName",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ada",
+          "Lind",
+          "0555 0121"
+         ],
+         [
+          2,
+          "Bilal",
+          "Noor",
+          "0555 0146"
+         ],
+         [
+          3,
+          "Chen",
+          "Wu",
+          "0555 0163"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Plan your fields before you make the table.",
+    "Put one fact in each field."
+   ]
+  },
+  {
+   "id": "data-types",
+   "lesson": "data-types",
+   "title": "Data types",
+   "intro": "<p>The data type tells Access what kind of facts a field holds. With the right type, Access can stop wrong data, sort in the right order and do maths.</p><ul><li><strong>Short Text:</strong> words and codes</li><li><strong>Long Text:</strong> notes of more than 255 characters</li><li><strong>Number:</strong> numbers for maths</li><li><strong>Currency:</strong> money</li><li><strong>Date/Time:</strong> dates and times</li><li><strong>Yes/No:</strong> a tick box</li><li><strong>AutoNumber:</strong> a number that Access gives</li></ul>",
+   "terms": [
+    {
+     "term": "Data type",
+     "say": "The kind of data a field holds, such as text, a number or a date."
+    },
+    {
+     "term": "Short Text",
+     "say": "Letters, numbers and symbols, up to 255 characters."
+    },
+    {
+     "term": "Number",
+     "say": "A number you can do maths with, such as an age."
+    },
+    {
+     "term": "Currency",
+     "say": "An amount of money."
+    },
+    {
+     "term": "Date/Time",
+     "say": "A date, a time, or both."
+    },
+    {
+     "term": "Yes/No",
+     "say": "One of two answers, shown as a tick box."
+    }
+   ],
+   "steps": [
+    "Ask: is it money? Then choose Currency.",
+    "Is it a day or a time? Choose Date/Time.",
+    "Is the answer only yes or no? Choose Yes/No.",
+    "Do you do maths with it? Choose Number.",
+    "For everything else, choose Short Text, or Long Text for long notes."
+   ],
+   "access": {
+    "mouse": "in Design View, click the box in the <strong>Data Type</strong> column, then the arrow, and choose a type.",
+    "note": "The list in Access is longer than the one here. The seven types on this page are enough for this course."
+   },
+   "images": [
+    {
+     "src": "access-course/which-data-type.svg",
+     "alt": "Six questions and the data type for each. Words or codes: Short Text. A long note: Long Text. Do you do maths with it: Number. Is it money: Currency. When: Date/Time. Yes or no: Yes/No, shown as a tick box",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/phone-number-as-text.svg",
+     "alt": "The phone number 05550134 in a Number field becomes 5550134, because the zero at the front is lost. In a Short Text field it stays 05550134",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The right type for each fact",
+    "intro": "<p>This is the design of a table. Read the type of each field. Can you say why it fits?</p>",
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Pages",
+         "number"
+        ],
+        [
+         "Price",
+         "money"
+        ],
+        [
+         "DateBought",
+         "date"
+        ],
+        [
+         "OnLoan",
+         "yesno"
+        ]
+       ],
+       "rows": [],
+       "view": "design"
+      }
+     ],
+     "design": true
+    },
+    "explain": [
+     "Pages is Number, because the club can add up the pages.",
+     "Price is Currency, so it shows with a money sign.",
+     "OnLoan is Yes/No: a book is on loan or it is not."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A phone number as Number",
+     "why": "Access drops the zero at the start, and you cannot type spaces.",
+     "right": "Short Text"
+    },
+    {
+     "wrong": "Pages as Short Text",
+     "why": "Access sorts 1000 before 96, because 1 comes before 9.",
+     "right": "Number"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A price as text",
+     "task": "<p>The field Price has the wrong type. Change it to Currency and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Price",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "8.5"
+         ],
+         [
+          2,
+          "Night Train North",
+          "6"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>The prices were good numbers, so nothing is lost. Now they show as $8.50 and $6.00.</p>",
+     "do": [
+      "Field Price: Data Type = Currency",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          8.5
+         ],
+         [
+          2,
+          "Night Train North",
+          6
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Two types to change",
+     "task": "<p>Two fields have the wrong type. Change them and save the table. <strong>JoinDate</strong> is a day, and <strong>HasPaid</strong> has the answer yes or no.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "auto"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "JoinDate",
+          "text"
+         ],
+         [
+          "HasPaid",
+          "text"
+         ]
+        ],
+        "rows": [],
+        "view": "design"
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>JoinDate is Date/Time and HasPaid is Yes/No. Phone stays Short Text.</p>",
+     "do": [
+      "Field JoinDate: Data Type = Date/Time",
+      "Field HasPaid: Data Type = Yes/No",
+      "[Save Members]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "auto"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "JoinDate",
+          "date"
+         ],
+         [
+          "HasPaid",
+          "yesno"
+         ]
+        ],
+        "rows": [],
+        "view": "design"
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Choose the data type that fits the data.",
+    "A phone number is Short Text, because you do not do maths with it."
+   ]
+  },
+  {
+   "id": "make-a-table-in-design-view",
+   "lesson": "make-a-table-in-design-view",
+   "title": "Making a table in Design View",
+   "intro": "<p>A table has two views. In <strong>Datasheet View</strong> each row is a record. In <strong>Design View</strong> each row is a field.</p><p>You make a new table in Design View and then type the records in Datasheet View.</p>",
+   "terms": [
+    {
+     "term": "Design View",
+     "say": "The view where you set up the fields of a table."
+    },
+    {
+     "term": "Description",
+     "say": "A short note about a field. You can leave it empty."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Create</strong> &gt; <strong>Table Design</strong>.",
+    "Type a field name and press <kbd>Tab</kbd>.",
+    "Choose the data type from the list.",
+    "Type a description if the name needs one.",
+    "Go to the next row for the next field.",
+    "Press <kbd>Ctrl</kbd> + <kbd>S</kbd>, type a table name and click OK."
+   ],
+   "access": {
+    "path": "Create > Table Design",
+    "win": "Ctrl + S (save the table)",
+    "note": "<kbd>Tab</kbd> goes to the next box in the design. On the first save, Access asks for a table name."
+   },
+   "images": [
+    {
+     "src": "access-course/two-views-of-a-table.svg",
+     "alt": "The same table in two views. Design View has one row for each field: AnimalName is Short Text and Age is Number. Datasheet View has one row for each record: Biscuit 4 and Misty 2",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/make-a-table-in-four-steps.svg",
+     "alt": "Four steps. One: click Create, then Table Design. Two: type a field name. Three: choose a data type from the list. Four: press Ctrl and S and type a name for the table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From design to records",
+    "intro": "<p>Look at the design, then click <strong>Datasheet View</strong>. Click a box in the Pages column and look at the bar at the bottom of the window.</p>",
+    "access": {
+     "path": "Home > View > Design View",
+     "mouse": "right-click the table in the Navigation Pane and choose <strong>Design View</strong>.",
+     "note": "To go back to the records, choose <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Datasheet View</strong>."
+    },
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Author",
+         "text"
+        ],
+        [
+         "Pages",
+         "number",
+         {
+          "desc": "The number of the last page"
+         }
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Mina Holt",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Joe Abara",
+         184
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mina Holt",
+         96
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "design": true
+    },
+    "explain": [
+     "The four rows of the design are the four columns of the table.",
+     "The bar at the bottom shows the description of the field that you are in.",
+     "The key shows that BookID is the primary key."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing a book title in the Field Name column",
+     "why": "Design View is for the fields, not for the records.",
+     "right": "Type titles in Datasheet View"
+    },
+    {
+     "wrong": "Closing the new table and clicking No",
+     "why": "Then Access does not keep your design.",
+     "right": "Click Yes, or press Ctrl + S before you close it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Explain a field",
+     "task": "<p>Give the field Pages the description <strong>The number of the last page</strong> and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>Type it in the third column, in the row for Pages. Then click Save.</p>",
+     "do": [
+      "Field Pages: Description = The number of the last page",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number",
+          {
+           "desc": "The number of the last page"
+          }
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "A table for meetings",
+     "task": "<p>Make a new table with two fields: <strong>MeetingDate</strong> (Date/Time) and <strong>Place</strong> (Short Text). Save it as <strong>Meetings</strong>. If Access asks about a primary key, click No.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ]
+        ]
+       }
+      ],
+      "create": true,
+      "open": ""
+     },
+     "explain": "<p>Click Table Design to start. The new table shows in the Navigation Pane after you save it.</p>",
+     "do": [
+      "[Create a table in Design View]",
+      "New field: Field Name = MeetingDate, Data Type = Date/Time",
+      "New field: Field Name = Place, Data Type = Short Text",
+      "[Save Table1 as Meetings]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Meetings",
+        "fields": [
+         [
+          "MeetingDate",
+          "date"
+         ],
+         [
+          "Place",
+          "text"
+         ]
+        ],
+        "rows": [],
+        "view": "design",
+        "key": ""
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "In Design View, each row is one field.",
+    "Press Ctrl + S to save the table and give it a name."
+   ]
+  },
+  {
+   "id": "primary-key-and-autonumber",
+   "lesson": "primary-key-and-autonumber",
+   "title": "Primary key and AutoNumber",
+   "intro": "<p>Two people can have the same name, and two books can have the same title. The primary key tells them apart. It is different in every record and never empty.</p><p>An AutoNumber field is an easy primary key: Access fills it in.</p>",
+   "terms": [
+    {
+     "term": "Primary key",
+     "say": "A field with a different value in every record, so each record can be found."
+    },
+    {
+     "term": "AutoNumber",
+     "say": "A data type that gives each new record its own number."
+    }
+   ],
+   "steps": [
+    "Open the table in Design View.",
+    "Is there a field that is always different, such as a student number? Click it.",
+    "If not, add a field such as BookID with the type AutoNumber.",
+    "Click <strong>Primary Key</strong>. A small key shows beside the field.",
+    "Save the table."
+   ],
+   "access": {
+    "path": "Table Design > Primary Key",
+    "mouse": "right-click the field in Design View and choose <strong>Primary Key</strong>.",
+    "note": "A small key shows beside the field. If you save a table with no primary key, Access offers to make one for you."
+   },
+   "images": [
+    {
+     "src": "access-course/primary-key-two-rolos.svg",
+     "alt": "A table with two dogs called Rolo. Their names are the same, but the field AnimalID says 4 and 9, so you can tell them apart. A key marks AnimalID",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/autonumber-gives-numbers.svg",
+     "alt": "Three records get the numbers 1, 2 and 3 by themselves. Record 2 is deleted. The next new record gets 4, not 2",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The same code twice",
+    "intro": "<p>ShelfCode is the primary key here. Add a book with the code <strong>A1</strong> and see what happens. Then change the code to <strong>A3</strong>.</p>",
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "ShelfCode",
+         "text"
+        ],
+        [
+         "Title",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         "A1",
+         "The Glass Boat"
+        ],
+        [
+         "A2",
+         "Night Train North"
+        ]
+       ],
+       "key": "ShelfCode"
+      }
+     ]
+    },
+    "explain": [
+     "Access does not save a second A1.",
+     "With A3, the record is saved.",
+     "Press <kbd>Esc</kbd> twice if you want to take the new record away."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "FirstName as the primary key",
+     "why": "The second Ada cannot join the club.",
+     "right": "MemberID, an AutoNumber field"
+    },
+    {
+     "wrong": "Trying to fill the gaps in an AutoNumber field",
+     "why": "The numbers only tell records apart. They do not count them.",
+     "right": "Leave the gaps"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Set the key",
+     "task": "<p>MemberID is different for every member, but it is not the primary key yet. Set it and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "LastName",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ada",
+          "Lind",
+          "0555 0121"
+         ],
+         [
+          2,
+          "Bilal",
+          "Noor",
+          "0555 0146"
+         ],
+         [
+          3,
+          "Chen",
+          "Wu",
+          "0555 0163"
+         ]
+        ],
+        "view": "design",
+        "key": ""
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>Click MemberID, then Primary Key, then Save.</p>",
+     "do": [
+      "[Primary Key: MemberID]",
+      "[Save Members]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "LastName",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ada",
+          "Lind",
+          "0555 0121"
+         ],
+         [
+          2,
+          "Bilal",
+          "Noor",
+          "0555 0146"
+         ],
+         [
+          3,
+          "Chen",
+          "Wu",
+          "0555 0163"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Add a number",
+     "task": "<p>This table has no field that is always different. Add <strong>BookID</strong> with the type AutoNumber, make it the primary key and save.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>Access gives the books the numbers 1, 2 and 3. The new field is at the end, and that is fine.</p>",
+     "do": [
+      "New field: Field Name = BookID, Data Type = AutoNumber",
+      "[Primary Key: BookID]",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ],
+         [
+          "BookID",
+          "auto"
+         ]
+        ],
+        "rows": [
+         [
+          "The Glass Boat",
+          "Mina Holt",
+          210,
+          1
+         ],
+         [
+          "Night Train North",
+          "Joe Abara",
+          184,
+          2
+         ],
+         [
+          "Seven Small Keys",
+          "Mina Holt",
+          96,
+          3
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Give every table a primary key.",
+    "Two records can never have the same one."
+   ]
+  },
+  {
+   "id": "field-size-and-format",
+   "lesson": "field-size-and-format",
+   "title": "Field size and format",
+   "intro": "<p>Each field has properties, in the lower part of Design View.</p><ul><li><strong>Field Size</strong> of Short Text: the most characters, from 1 to 255.</li><li><strong>Field Size</strong> of Number: Long Integer for whole numbers, Double for decimals.</li><li><strong>Format</strong>: how a date, a number or money looks.</li></ul>",
+   "terms": [
+    {
+     "term": "Field Properties",
+     "say": "The settings of a field, in the lower part of Design View."
+    },
+    {
+     "term": "Field size",
+     "say": "The limit on what a field can hold, such as 30 characters."
+    },
+    {
+     "term": "Format",
+     "say": "How a value looks on the screen and on paper."
+    }
+   ],
+   "steps": [
+    "Click the field in the top part of Design View.",
+    "Change its Field Size or Format in the part below.",
+    "Save the table.",
+    "Go to Datasheet View and check how it looks."
+   ],
+   "access": {
+    "win": "F6 (go to the Field Properties and back)",
+    "mouse": "click the field in the top part, then change <strong>Field Size</strong> on the General tab below.",
+    "note": "Access has more number sizes. Long Integer and Double are the two you need most."
+   },
+   "images": [
+    {
+     "src": "access-course/field-size.svg",
+     "alt": "Top: Field Size 10 is a row of ten boxes. Blankets fits, with two boxes empty. Dog biscuits does not fit: the last two letters have no box. Bottom: Long Integer holds whole numbers such as 3, and Double holds decimals such as 2.5",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/format-changes-the-look.svg",
+     "alt": "One stored date, 5 March 2026, is shown in two ways. Long Date shows Thursday, 5 March 2026. Medium Date shows 05-Mar-26. The data stays the same",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try the formats",
+    "intro": "<p>Click DateBought and choose a Format. Save, then look in Datasheet View. Try a second one.</p>",
+    "access": {
+     "mouse": "click the field, then click <strong>Format</strong> on the General tab and choose from the list.",
+     "note": "Long Date and the money sign follow the settings of your Windows computer, so yours may look different. When Format is empty, dates also look the way Windows shows them."
+    },
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Kilos",
+         "number"
+        ],
+        [
+         "DateBought",
+         "date"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         1,
+         "2026-01-12"
+        ],
+        [
+         2,
+         "Night Train North",
+         1,
+         "2026-02-03"
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "design": true
+    },
+    "explain": [
+     "Long Date shows 12 January 2026 with the name of the day.",
+     "Medium Date shows 12-Jan-26.",
+     "The date in the table is the same each time."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Field Size 5 for a first name",
+     "why": "Sebastian does not fit.",
+     "right": "A size with enough room, such as 30"
+    },
+    {
+     "wrong": "Long Integer for a weight of 0.4 kilos",
+     "why": "Access keeps only whole numbers, so it becomes 0.",
+     "right": "Double"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A limit for titles",
+     "task": "<p>Give Title the Field Size <strong>60</strong> and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Kilos",
+          "number"
+         ],
+         [
+          "DateBought",
+          "date"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          1,
+          "2026-01-12"
+         ],
+         [
+          2,
+          "Night Train North",
+          1,
+          "2026-02-03"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>All the titles are shorter than 60 characters, so nothing is lost.</p>",
+     "do": [
+      "Field Title: Field Size = 60",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text",
+          {
+           "size": 60
+          }
+         ],
+         [
+          "Kilos",
+          "number"
+         ],
+         [
+          "DateBought",
+          "date"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          1,
+          "2026-01-12"
+         ],
+         [
+          2,
+          "Night Train North",
+          1,
+          "2026-02-03"
+         ]
+        ],
+        "view": "design"
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Decimals and dates",
+     "task": "<p>Kilos must hold decimals, and DateBought must look like 12-Jan-26. Change both fields, save, and type the weight <strong>0.4</strong> for The Glass Boat.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Kilos",
+          "number"
+         ],
+         [
+          "DateBought",
+          "date"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          1,
+          "2026-01-12"
+         ],
+         [
+          2,
+          "Night Train North",
+          1,
+          "2026-02-03"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>Kilos gets the Field Size Double. DateBought gets the Format Medium Date. Then type 0.4 in Datasheet View.</p>",
+     "do": [
+      "Field Kilos: Field Size = Double",
+      "Field DateBought: Format = Medium Date",
+      "[Save Books]",
+      "[Go to Datasheet View]",
+      "Record 1: Kilos = 0.4"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Kilos",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "DateBought",
+          "date",
+          {
+           "format": "Medium Date"
+          }
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          0.4,
+          "2026-01-12"
+         ],
+         [
+          2,
+          "Night Train North",
+          1,
+          "2026-02-03"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Field size limits what you can type.",
+    "Format only changes how the data looks."
+   ]
+  },
+  {
+   "id": "change-the-fields-of-a-table",
+   "lesson": "change-the-fields-of-a-table",
+   "title": "Adding, renaming and deleting a field",
+   "intro": "<p>You can change a table that has data in it. Renaming and adding are safe. Deleting a field, making it smaller or changing its type can lose data.</p>",
+   "terms": [
+    {
+     "term": "Backup",
+     "say": "A copy of a file, kept in case something goes wrong."
+    }
+   ],
+   "steps": [
+    "Make a backup of the database.",
+    "Open the table in Design View.",
+    "<strong>Rename:</strong> type a new name over the old one.",
+    "<strong>Add:</strong> type in the empty row at the end, or use Insert Rows.",
+    "<strong>Delete:</strong> click the field, then Delete Rows. Read the question.",
+    "Save the table, and read any warning before you go on."
+   ],
+   "access": {
+    "path": "Table Design > Insert Rows",
+    "mouse": "right-click a field in Design View and choose <strong>Insert Rows</strong> or <strong>Delete Rows</strong>.",
+    "note": "Insert Rows puts an empty row above the field that you clicked. You can also type in the first empty row at the end."
+   },
+   "images": [
+    {
+     "src": "access-course/add-or-rename-a-field.svg",
+     "alt": "Top: the field Nmae is renamed to ItemName and its data Hay and Cat food stays. Bottom: a new field, BoughtOn, is added and it is empty at first",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/what-can-be-lost.svg",
+     "alt": "Three changes that lose data. Delete a field: all its data goes. Make the size smaller: Guinea pig in size 6 becomes Guinea. Change the data type: about 4 cannot be a number, so the box is empty. Make a backup first",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Read the warning",
+    "intro": "<p>Make the Field Size of Title <strong>10</strong> and click Save. What does the warning say? Click Cancel.</p>",
+    "access": {
+     "path": "File > Save As > Save Database As > Back Up Database",
+     "note": "Then click <strong>Save As</strong>. Access puts today's date in the file name. You go on working in the first file, not in the backup."
+    },
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Author",
+         "text"
+        ],
+        [
+         "Pages",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Mina Holt",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Joe Abara",
+         184
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mina Holt",
+         96
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "design": true
+    },
+    "explain": [
+     "All three titles are longer than 10 characters, so all three would be cut.",
+     "Cancel keeps the data. You can set a bigger size or click Undo.",
+     "If you go on, The Glass Boat becomes The Glass."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting a field to change its name",
+     "why": "You lose the data in every record.",
+     "right": "Type the new name over the old one"
+    },
+    {
+     "wrong": "Clicking Yes before you read the question",
+     "why": "You cannot get a deleted field back.",
+     "right": "Read it, and make a backup first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Rename a field",
+     "task": "<p>Change the field name <strong>Pgs</strong> to <strong>Pages</strong> and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pgs",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>The numbers are still there. Only the name changed.</p>",
+     "do": [
+      "Field Pgs: Field Name = Pages",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "One out, one in",
+     "task": "<p>The club does not use the field <strong>Colour</strong>. Delete it. Then add the field <strong>OnLoan</strong> with the type Yes/No, and save.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Blue"
+         ],
+         [
+          2,
+          "Night Train North",
+          "Red"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>OnLoan is a new field, so none of its boxes are ticked yet.</p>",
+     "do": [
+      "Delete field Colour",
+      "New field: Field Name = OnLoan, Data Type = Yes/No",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "OnLoan",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          false
+         ],
+         [
+          2,
+          "Night Train North",
+          false
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "When you delete a field, you also delete its data, and you cannot get it back.",
+    "Make a backup first."
+   ]
+  }
+ ]
+}

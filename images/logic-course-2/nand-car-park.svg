@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A car park with two spaces, drawn twice. On the left, one space is empty, so the sign shows SPACE and X is 1. On the right, a car is in each space, so the sign is off and X is 0.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The sign is on unless both spaces are full</text>
+  <rect x="20" y="62" width="290" height="398" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="65" y="78" width="200" height="52" rx="8" fill="#16a34a" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="165" y="115" font-size="31" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">SPACE</text>
+  <rect x="50" y="146" width="230" height="142" fill="#64748b"/><path d="M54 288V150M165 288V150M276 288V150" stroke="#ffffff" stroke-width="6"/>
+  <rect x="74" y="164" width="70" height="112" rx="20" fill="#60a5fa" stroke="#1e293b" stroke-width="3"/><path d="M85 200q24 -12 48 0l-6 14h-36zM88 252h42l4 11q-25 8 -50 0z" fill="#475569"/><circle cx="88" cy="173" r="5" fill="#fef9c3"/><circle cx="130" cy="173" r="5" fill="#fef9c3"/>
+  <text x="246" y="332" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Car in space A?</text>
+  <circle cx="276" cy="324" r="18" fill="#15803d"/><text x="276" y="330.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="246" y="378" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Car in space B?</text>
+  <circle cx="276" cy="370" r="18" fill="#475569"/><text x="276" y="376.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="246" y="424" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Sign on?  X</text>
+  <circle cx="276" cy="416" r="18" fill="#15803d"/><text x="276" y="422.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="330" y="62" width="290" height="398" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="375" y="78" width="200" height="52" rx="8" fill="#475569" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="475" y="115" font-size="31" text-anchor="middle" fill="#94a3b8" font-weight="700" xml:space="preserve">SPACE</text>
+  <rect x="360" y="146" width="230" height="142" fill="#64748b"/><path d="M364 288V150M475 288V150M586 288V150" stroke="#ffffff" stroke-width="6"/>
+  <rect x="384" y="164" width="70" height="112" rx="20" fill="#60a5fa" stroke="#1e293b" stroke-width="3"/><path d="M395 200q24 -12 48 0l-6 14h-36zM398 252h42l4 11q-25 8 -50 0z" fill="#475569"/><circle cx="398" cy="173" r="5" fill="#fef9c3"/><circle cx="440" cy="173" r="5" fill="#fef9c3"/>
+  <rect x="496" y="164" width="70" height="112" rx="20" fill="#f97316" stroke="#1e293b" stroke-width="3"/><path d="M507 200q24 -12 48 0l-6 14h-36zM510 252h42l4 11q-25 8 -50 0z" fill="#475569"/><circle cx="510" cy="173" r="5" fill="#fef9c3"/><circle cx="552" cy="173" r="5" fill="#fef9c3"/>
+  <text x="556" y="332" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Car in space A?</text>
+  <circle cx="586" cy="324" r="18" fill="#15803d"/><text x="586" y="330.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="556" y="378" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">Car in space B?</text>
+  <circle cx="586" cy="370" r="18" fill="#15803d"/><text x="586" y="376.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="556" y="424" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Sign on?  X</text>
+  <circle cx="586" cy="416" r="18" fill="#475569"/><text x="586" y="422.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+</svg>

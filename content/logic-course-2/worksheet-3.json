@@ -1,0 +1,140 @@
+{
+ "gates": [
+  "AND",
+  "OR",
+  "NOT",
+  "NAND",
+  "NOR",
+  "XOR"
+ ],
+ "write": [
+  "(A NOR B) OR (NOT C)",
+  "(A NAND B) AND (NOT C)",
+  "(A XOR B) NOR (A AND C)"
+ ],
+ "outputs": [
+  [
+   "(1 NAND 1) XOR (NOT 0)",
+   1
+  ],
+  [
+   "(0 NOR 1) OR (NOT 1)",
+   0
+  ],
+  [
+   "(1 XOR 0) NAND (NOT 0)",
+   0
+  ],
+  [
+   "(NOT 1) NOR (1 AND 0)",
+   1
+  ],
+  [
+   "((NOT 0) AND 1) OR (0 AND 1)",
+   1
+  ],
+  [
+   "(0 NOR 0) AND (1 XOR 1)",
+   0
+  ]
+ ],
+ "tables": [
+  {
+   "expr": "(A OR B) XOR (NOT C)",
+   "work": [
+    "A OR B",
+    "NOT C"
+   ]
+  },
+  {
+   "expr": "(A NAND B) NOR (NOT C)",
+   "work": [
+    "A NAND B",
+    "NOT C"
+   ]
+  },
+  {
+   "expr": "(A NOR B) OR (A AND C)",
+   "work": [
+    "A NOR B",
+    "A AND C"
+   ]
+  }
+ ],
+ "words": [
+  [
+   "To draw every gate in the expression, and not simplify it, is to draw it",
+   ".",
+   [
+    "as given",
+    "as a table",
+    "in binary"
+   ]
+  ],
+  [
+   "X is 1 only in the row A = 0, B = 1. One expression for X is",
+   ".",
+   [
+    "(NOT A) AND B",
+    "A AND (NOT B)",
+    "(NOT A) OR B"
+   ]
+  ],
+  [
+   "“Neither A nor B” means",
+   ".",
+   [
+    "A NOR B",
+    "A NAND B",
+    "A XOR B"
+   ]
+  ],
+  [
+   "When a truth table has two rows with X = 1, join the two ANDs with",
+   ".",
+   [
+    "OR",
+    "AND",
+    "NOR"
+   ]
+  ]
+ ],
+ "stories": [
+  [
+   "A robot goalkeeper dives when only one of two players runs at the goal, and the ball is not in the net.",
+   [
+    "B = 1 when the ball is in the net.",
+    "J = 1 when Jo runs at the goal.",
+    "K = 1 when Kai runs at the goal."
+   ],
+   "(J XOR K) AND (NOT B)"
+  ],
+  [
+   "A museum robot rests when neither the east room nor the west room is dirty, or when its battery is not charged.",
+   [
+    "C = 1 when the battery is charged.",
+    "E = 1 when the east room is dirty.",
+    "W = 1 when the west room is dirty."
+   ],
+   "(E NOR W) OR (NOT C)"
+  ],
+  [
+   "A magic hat makes a rabbit when the wand and the hat are not both broken, and it is not raining.",
+   [
+    "H = 1 when the hat is broken.",
+    "R = 1 when it is raining.",
+    "W = 1 when the wand is broken."
+   ],
+   "(H NAND W) AND (NOT R)"
+  ]
+ ],
+ "mistake": {
+  "text": "The question says: draw the circuit for X = (A OR B) NAND (NOT C), and do not simplify it. Max draws an AND gate and a NOT gate in place of the NAND gate. He writes: “Every row is right, so I get full marks.” What is wrong?",
+  "options": [
+   "The circuit is not as given. The expression has a NAND gate, so he must draw a NAND gate.",
+   "The output is not the same. AND and then NOT gives a different output from NAND.",
+   "He must take out the NOT gate on C. A circuit can have only two gates.",
+   "Nothing is wrong. Only the truth table gets marks."
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>AND looks at all eight rows and gives one answer, FALSE. The star gives eight answers, one for each row, so FILTER can use them</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One answer or eight?</text>
+  <rect x="20" y="60" width="290" height="402" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="165" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AND( ... , ... )</text>
+  <text x="165" y="416" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">one answer for</text>
+  <text x="165" y="445" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the whole list</text>
+  <rect x="50" y="122" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="143" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 2</text>
+  <rect x="50" y="154" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="175" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 3</text>
+  <rect x="50" y="186" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="207" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 4</text>
+  <rect x="50" y="218" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="239" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 5</text>
+  <rect x="50" y="250" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="271" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 6</text>
+  <rect x="50" y="282" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="303" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 7</text>
+  <rect x="50" y="314" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="335" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 8</text>
+  <rect x="50" y="346" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="90" y="367" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 9</text>
+  <rect x="330" y="60" width="290" height="402" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="475" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">( ... ) * ( ... )</text>
+  <text x="475" y="416" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">one answer for</text>
+  <text x="475" y="445" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">each row</text>
+  <rect x="360" y="122" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="143" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 2</text>
+  <rect x="360" y="154" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="175" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 3</text>
+  <rect x="360" y="186" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="207" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 4</text>
+  <rect x="360" y="218" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="239" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 5</text>
+  <rect x="360" y="250" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="271" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 6</text>
+  <rect x="360" y="282" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="303" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 7</text>
+  <rect x="360" y="314" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="335" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 8</text>
+  <rect x="360" y="346" width="80" height="28" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="400" y="367" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">row 9</text>
+  <path d="M136 126q16 0 16 24v78q0 20 16 20q-16 0-16 20v78q0 24-16 24" fill="none" stroke="#475569" stroke-width="4"/>
+  <rect x="182" y="218" width="106" height="60" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="235.0" y="257.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">FALSE</text>
+  <path d="M446 136H494" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="122" width="70" height="28" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="543.0" y="143.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <path d="M446 168H494" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="154" width="70" height="28" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="543.0" y="175.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M446 200H494" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="186" width="70" height="28" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="543.0" y="207.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M446 232H494" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="218" width="70" height="28" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="543.0" y="239.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M446 264H494" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="250" width="70" height="28" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="543.0" y="271.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M446 296H494" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="282" width="70" height="28" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="543.0" y="303.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M446 328H494" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="314" width="70" height="28" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="543.0" y="335.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <path d="M446 360H494" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="508" y="346" width="70" height="28" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="543.0" y="367.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+</svg>

@@ -1,0 +1,182 @@
+{
+ "title": "Access Basic: Databases for Beginners",
+ "page_title": "Learn Microsoft Access: Free Database Course for Beginners",
+ "intro": "New to databases? Start here. You work in tables like the ones in Microsoft Access right here in your browser, with instant checks, and each section ends with a practice file to try in Access. Start with reading and changing records, then build your own tables, ask questions with queries, make forms and reports, and finish with a whole database. You do not need to write any code.",
+ "description": "A free beginner Microsoft Access course for ages 12 and up and adults. Work in practice databases with instant checks, then try each section in Access with a practice file and model answer.",
+ "level": "Beginner",
+ "teaches": "Microsoft Access: tables, records and fields, data types, primary keys, validation, sorting and filtering, queries, forms, reports, relationships",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "trademark": "Microsoft and Access are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.",
+ "before": "No experience needed. Access runs on Windows only. You can do every lesson and get the certificate on this page without it. The lessons use Microsoft 365 Access. Would you like to ask questions by typing code? Try <a href=\"../sql-course/index.html\">SQL Basic</a>.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram. Many steps have a small database to try.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what will happen and fill in the gaps as you go.",
+  "<strong>Practise:</strong> each task gives you a database to work in, with buttons and keys like the ones in Access. <strong>Submit</strong> checks your data and tells you what to fix. Capital letters and extra spaces do not matter unless the task says so.",
+  "<strong>In Access:</strong> red <strong>In Access</strong> boxes show where to click on the ribbon and which keys to press. Each section has a practice file and a model answer to try in Access itself.",
+  "<strong>Save:</strong> your progress and your databases are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset database</strong> brings back the starting data."
+ ],
+ "next_course": {
+  "href": "../sql-course/index.html",
+  "label": "Next: SQL Basic",
+  "also": {
+   "href": "../excel-course/index.html",
+   "label": "Or go to Excel Basic"
+  }
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Meet Access",
+   "summary": "Find out what a database is, find your way around the Access window, move around a table, and add, change, delete and save records.",
+   "picture": {
+    "src": "access-course/section-1-meet-access.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "An Access window with a list of objects on the left and a table of rescued animals: Biscuit, Misty and Pepper"
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "file": "access-course/section-1-practice.accdb",
+    "answer": "access-course/section-1-model-answer.accdb"
+   }
+  },
+  {
+   "number": 2,
+   "title": "Build a Table",
+   "summary": "Plan the fields, choose data types, and make a table of your own with a primary key.",
+   "picture": {
+    "src": "access-course/section-2-build-a-table.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "The design of a table called Games: the fields GameID, GameName, Price and Lent with their data types. A key marks GameID"
+   },
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "practice": {
+    "file": "access-course/section-2-practice.accdb",
+    "answer": "access-course/section-2-model-answer.accdb",
+    "text": "First mend the table Friends, then build the table Games."
+   }
+  },
+  {
+   "number": 3,
+   "title": "Keep Data Correct",
+   "summary": "Stop mistakes before they get in, with required fields, rules, helpful messages and drop-down lists.",
+   "picture": {
+    "src": "access-course/section-3-keep-data-correct.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A table of club members. The Club field has an open list with Art, Chess and Coding. The age 61 is stopped, with the message: Type an age from 11 to 16"
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "access-course/section-3-practice.accdb",
+    "answer": "access-course/section-3-model-answer.accdb",
+    "text": "Add rules, a list and messages to the table Members, then import the text file.",
+    "data": "access-course/new-members.csv"
+   }
+  },
+  {
+   "number": 4,
+   "title": "Find, Sort and Filter",
+   "summary": "Put records in order, find one record fast, and show only the records you need.",
+   "picture": {
+    "src": "access-course/section-4-find-sort-and-filter.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A table of animals with a filter on Species. Only the dogs Biscuit, Bruno and Rolo show, in the order A to Z. A magnifying glass lies beside the table"
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "access-course/section-4-practice.accdb",
+    "answer": "access-course/section-4-model-answer.accdb",
+    "text": "Sort, find and filter the table Plants, then type what you found in the table Answers."
+   }
+  },
+  {
+   "number": 5,
+   "title": "Your First Queries",
+   "summary": "Ask your data a question, choose what to show, and save the question to use again.",
+   "picture": {
+    "src": "access-course/section-5-your-first-queries.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A question goes into a query, Which animals are dogs? The design grid has the criteria Dog under Species, and the result shows Biscuit, Rolo and Bruno"
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "access-course/section-5-practice.accdb",
+    "answer": "access-course/section-5-model-answer.pdf",
+    "text": "Make three queries on the table Bikes. The model answer is a PDF with the design grid and the result of each query."
+   }
+  },
+  {
+   "number": 6,
+   "title": "Better Questions",
+   "summary": "Use AND, OR, wildcards, dates and Yes/No fields to ask exactly what you mean.",
+   "picture": {
+    "src": "access-course/section-6-better-questions.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A query with two rules. The design grid has Cat under Species and No under Adopted, in the same row. Smudge and Dusty pass both rules"
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "access-course/section-6-practice.accdb",
+    "answer": "access-course/section-6-model-answer.pdf",
+    "text": "Make four queries on the table Volunteers. The model answer is a PDF with the design grid and the result of each query."
+   }
+  },
+  {
+   "number": 7,
+   "title": "Forms",
+   "summary": "Make a clear screen for adding and finding records, one at a time.",
+   "picture": {
+    "src": "access-course/section-7-forms.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A form with the title Our animals. It shows one record in big boxes: Name Biscuit, Species Dog, Age 4"
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "practice": {
+    "file": "access-course/section-7-practice.accdb",
+    "answer": "access-course/section-7-model-answer.pdf",
+    "text": "Make a form for the table Bookings, change its layout, and use it to add and change bookings. The model answer is a PDF with the finished form."
+   }
+  },
+  {
+   "number": 8,
+   "title": "Reports",
+   "summary": "Turn records into a neat list to print, with groups, counts and totals.",
+   "picture": {
+    "src": "access-course/section-8-reports.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A printed report with the title Our animals. The records are in two groups, Cat and Dog, and each group has a count"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "access-course/section-8-practice.accdb",
+    "answer": "access-course/section-8-model-answer.pdf",
+    "text": "Make a report from the table Sales with groups, a count and a sum, fit it on one page, and save it as a PDF. The model answer is a PDF with the finished report."
+   }
+  },
+  {
+   "number": 9,
+   "title": "Two Tables",
+   "summary": "Link two tables, so you type each fact only once."
+  },
+  {
+   "number": 10,
+   "title": "Final Project: Toy Library",
+   "summary": "Plan and build a whole database with two tables, queries, a form and a report, then print your certificate."
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+/* The BASIC course (/basic-course/): the BASIC screen and its buttons (js/basic-screen.js). Colours come from css/styles.css. */
+
+.bs { display: flex; flex-direction: column; gap: 10px; }
+.bs [hidden] { display: none; }
+.bs-view { position: relative; width: 100%; max-width: 816px; margin: 0 auto; }              /* 816 = 3 screen dots for each picture dot */
+.bs-canvas { display: block; width: 100%; aspect-ratio: 272 / 208; border-radius: 8px; background: #000; touch-action: manipulation; }
+.bs-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.is-busy .bs-canvas:focus-visible { outline: none; }                                         /* no ring round a running game */
+
+.bs-start {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 28px;
+  border: 2px solid #ffffff; border-radius: 999px; background: #1b5e20; color: #ffffff; font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer;
+}
+.bs--poster .bs-start { top: 86.5%; min-height: 50px; min-width: 40%; justify-content: center; }                                                          /* below the big title */
+.bs-start:hover { background: #2e7d32; }
+.bs svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.bs svg .line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.bs-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; order: 2; }
+.bs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+@media (max-width: 479px) { .bs-bar { flex-wrap: nowrap; gap: 6px; } .bs-bar .bs-btn { padding: 0 9px; font-size: 0.9rem; gap: 4px; } }
+.bs-btn:hover:not(:disabled) { border-color: var(--link); color: var(--link); }
+.bs-btn:disabled { opacity: 0.5; cursor: default; }
+.bs-btn:focus-visible, .bs-start:focus-visible, .bs-field:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bs-status { order: 3; min-height: 1.5em; margin: 0; text-align: center; color: var(--text); }
+.bs-status.is-error { padding: 8px 12px; border: 1px solid var(--warn-border); border-radius: 8px; background: var(--warn-bg); color: var(--warn-text); }
+
+/* The answer box for INPUT */
+.bs-ask { display: flex; flex-wrap: wrap; gap: 8px; max-width: 420px; width: 100%; margin: 0 auto; }
+.bs-field { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 2px solid var(--link); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+.bs-hint { flex-basis: 100%; margin: 0; }
+.bs-hint:empty { display: none; }
+/* Phones: the round Cheat sheet button would cover Enter, so it steps aside while a program waits for an answer */
+@media (max-width: 767px) { body:has(.bs-ask:not([hidden])) .pc-cheat-fab { visibility: hidden; } }
+
+/* Left, right and fire: only on touch screens */
+.bs-pad { display: none; }
+@media (any-pointer: coarse) {
+  .bs-pad { display: flex; justify-content: space-between; gap: 16px; order: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+}
+.bs-move { display: flex; flex: 1.5; gap: 8px; touch-action: none; }
+.bs-fire { display: flex; flex: 1; touch-action: none; }
+.bs-key {
+  display: flex; flex: 1; align-items: center; justify-content: center; min-height: 92px; border-radius: 14px;
+  border: 2px solid #64748b; background: #1e293b; color: #ffffff; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em;
+}
+.bs-key svg { width: 40px; height: 40px; }
+.bs-fire .bs-key { background: #b71c1c; border-color: #ef9a9a; }
+.bs-key.is-down { background: #1565c0; border-color: #ffffff; transform: translateY(2px); }
+.bs-fire .bs-key.is-down { background: #ef5350; color: #000000; }
+
+/* Full screen. Upright: picture on top, buttons under it. Sideways or on a computer: the picture is as tall as the screen allows */
+.bs-noscroll { overflow: hidden; }
+.bs--full {
+  position: fixed; inset: 0; z-index: 2000; width: 100%; height: 100%; box-sizing: border-box; background: #000000;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  justify-content: center;
+}
+.bs--full .bs-bar { order: 0; }
+.bs--full .bs-view { order: 1; max-width: min(100%, calc((100dvh - 110px) * 272 / 208)); }
+.bs--full .bs-ask { order: 2; }
+.bs--full .bs-pad { order: 3; }
+.bs--full .bs-status { order: 4; color: #ffffff; }
+.bs--full .bs-status:empty { display: none; }
+.bs--full .bs-btn { background: #1e293b; border-color: #64748b; color: #ffffff; }
+.bs--full .bs-canvas { border-radius: 0; }
+@media (any-pointer: coarse) and (orientation: portrait) {
+  .bs--full.bs--pad { justify-content: flex-start; }
+  .bs--full .bs-pad { flex: 1; align-items: center; padding: 0 4px; }
+  .bs--full .bs-key { min-height: min(170px, 24dvh); }
+}
+@media (any-pointer: coarse) and (orientation: landscape) {      /* phone held sideways: a thumb on each side of the picture */
+  .bs--full.bs--pad { display: grid; grid-template-columns: minmax(120px, 1fr) auto minmax(120px, 1fr); grid-template-rows: auto 1fr; gap: 6px 10px; align-items: center; }
+  .bs--full.bs--pad .bs-view { grid-column: 2; grid-row: 1 / 3; width: min(calc((100dvh - 20px) * 272 / 208), calc(100vw - 290px)); max-width: none; }
+  .bs--full.bs--pad .bs-bar { grid-column: 3; grid-row: 1; gap: 6px; }
+  .bs--full.bs--pad .bs-bar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bs--full.bs--pad .bs-btn { padding: 0 10px; min-width: 44px; }
+  .bs--full.bs--pad .bs-pad { display: contents; }
+  .bs--full.bs--pad .bs-move { grid-column: 1; grid-row: 2; align-self: end; height: 55%; }
+  .bs--full.bs--pad .bs-fire { grid-column: 3; grid-row: 2; align-self: end; height: 55%; }
+  .bs--full.bs--pad .bs-key { min-height: 0; }
+  .bs--full.bs--pad .bs-status { grid-column: 2; grid-row: 2; align-self: end; background: #000000; }
+}
+
+/* ---------- Lessons: the editor (js/basic-course.js). The layout is the HTML course's (.pc-editor--html in styles.css) ---------- */
+.bs--embed .bs-view { max-width: 544px; }                                                     /* 2 screen dots for each picture dot */
+.bs--embed .bs-canvas { border: 2px solid var(--border); box-sizing: border-box; border-radius: 6px; }
+.bs--embed .bs-status { min-height: 0; } .bs--embed .bs-status:empty, .bs--embed .bs-status.is-error { display: none; }
+.bs--embed .bs-bar { justify-content: flex-start; max-width: 544px; width: 100%; margin: 0 auto; }
+.lesson .bsc-cover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84%; margin: 0; text-align: center; font-weight: 700; color: #1e293b; }
+.lesson .bsc-cover[hidden] { display: none; }
+.pc-editor--basic .ce-panel { grid-template-columns: minmax(0, 1fr); }                    /* no column of row numbers */
+.bsc-typein .ce-area { cursor: default; }
+.bsc-typein .bs-status { display: none; }                                                     /* after a typed command, "the program has finished" is wrong */
+.bsc-type { max-width: 544px; margin: 10px auto 0; padding: 10px 12px; background: var(--py-help-bg); border-left: 5px solid var(--py-help-line); border-radius: 0 6px 6px 0; }
+.bsc-type-label { display: block; margin: 0 0 6px; font-weight: 700; }
+.bsc-type-row { display: flex; gap: 8px; }
+.bsc-type-row .quiz-button { flex: none; margin: 0; }
+.bsc-type-box { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+.lesson .bsc-type-note { min-height: 1.5em; margin: 6px 0 0; }
+.hc-full .bs--embed .bs-view { max-width: min(100%, calc((100dvh - var(--hc-chrome)) * 272 / 208)); }
+
+/* The finished game on the course start page */
+.bsc-game { margin: 0 0 24px; }
+.bsc-game .bs-view { max-width: 544px; }
+.bsc-game .bs--full .bs-view { max-width: min(100%, calc((100dvh - 110px) * 272 / 208)); }

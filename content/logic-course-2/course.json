@@ -1,0 +1,220 @@
+{
+ "title": "Logic Gates Advanced: GCSE Computer Science",
+ "page_title": "Logic Gates Advanced: AND, OR, NOT, NAND, NOR, XOR",
+ "intro": "Learn all six logic gates: AND, OR, NOT, NAND, NOR and XOR. You test each gate, write its expression and truth table, and use it in a circuit. This course follows the logic gates topic in Cambridge IGCSE Computer Science, and it is just as useful for GCSE students and curious adults.",
+ "description": "A free logic gates course for GCSE and IGCSE Computer Science. Learn AND, OR, NOT, NAND, NOR and XOR with symbols, truth tables, expressions and circuits.",
+ "level": "GCSE and IGCSE",
+ "teaches": "Logic gates for GCSE and IGCSE Computer Science: AND, OR, NOT, NAND, NOR and XOR gates, gate symbols, truth tables, logic expressions and logic circuits",
+ "before": "Best after Logic Gates Basic. You should know AND, OR and NOT, and be able to read a truth table. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea with a story, a picture and an exam-style example. The marks are explained.",
+  "<strong>Try:</strong> tap the switches in a real circuit. The lamp and the truth table change at once.",
+  "<strong>Check:</strong> answer quick quiz questions, fill in truth tables and write expressions.",
+  "<strong>Build:</strong> tap a gate to add it. Tap a dot, then another dot, to join them with a wire. <strong>Submit</strong> tests every row. If a row is wrong, it shows you which one.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the board.",
+  "<strong>Save:</strong> your progress and your circuits are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
+  "<strong>Links to your exam:</strong> the symbols, words and tables match <a href=\"../igcse-cs/boolean-logic.html\">Unit 10 Boolean Logic</a> of Cambridge IGCSE Computer Science. You can also build freely in the <a href=\"../tools/logic-gate-simulator.html\">Logic Gate Simulator</a>."
+ ],
+ "should_know": {
+  "intro": "This course builds on Logic Gates Basic. You should be able to:",
+  "items": [
+   {
+    "text": "say what AND, OR and NOT do, and name their symbols;",
+    "link": "Logic Gates Basic, Section 1",
+    "href": "../logic-course/index.html#section-1"
+   },
+   {
+    "text": "use brackets, and write a truth table with three inputs;",
+    "link": "Logic Gates Basic, Section 2",
+    "href": "../logic-course/index.html#section-2"
+   },
+   {
+    "text": "write an expression from a circuit or a story.",
+    "link": "Logic Gates Basic, Section 3",
+    "href": "../logic-course/index.html#section-3"
+   }
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions about AND, OR and NOT. Answer them all, then click the button. Each wrong answer links to the Logic Gates Basic lesson that teaches it.",
+  "questions": [
+   {
+    "ask": "When does an AND gate give 1?",
+    "options": [
+     "Only when both inputs are 1",
+     "When one input is 1, or both are",
+     "Only when both inputs are 0",
+     "When the inputs are different"
+    ],
+    "skill": "The AND Gate",
+    "href": "../logic-course/the-and-gate.html"
+   },
+   {
+    "ask": "X = A OR (NOT B). A is 0 and B is 0. What is X?",
+    "options": [
+     "1",
+     "0",
+     "2",
+     "00"
+    ],
+    "skill": "OR with NOT",
+    "href": "../logic-course/or-with-not.html"
+   },
+   {
+    "ask": "Which gate is this?",
+    "options": [
+     "OR",
+     "AND",
+     "NOT",
+     "It is only a wire"
+    ],
+    "skill": "Which Gate Is It?",
+    "href": "../logic-course/which-gate-is-it.html",
+    "circuit": {
+     "expr": "A OR B",
+     "mode": "plain",
+     "unnamed": true
+    }
+   },
+   {
+    "ask": "How many rows does a truth table with three inputs have?",
+    "options": [
+     "8",
+     "3",
+     "4",
+     "6"
+    ],
+    "skill": "Three Inputs, Eight Rows",
+    "href": "../logic-course/three-inputs.html"
+   },
+   {
+    "ask": "Which expression has this truth table?",
+    "options": [
+     "A AND B",
+     "A OR B",
+     "NOT A",
+     "NOT (A AND B)"
+    ],
+    "skill": "Read and Write Truth Tables",
+    "href": "../logic-course/read-and-write-truth-tables.html",
+    "circuit": {
+     "expr": "A AND B",
+     "mode": "table"
+    }
+   },
+   {
+    "ask": "X = A AND (B OR C). What do you work out first?",
+    "options": [
+     "B OR C",
+     "A AND B",
+     "A AND C",
+     "X"
+    ],
+    "skill": "AND with OR",
+    "href": "../logic-course/and-with-or.html"
+   },
+   {
+    "ask": "Which expression matches this circuit?",
+    "options": [
+     "NOT (A OR B)",
+     "(NOT A) OR B",
+     "NOT (A AND B)",
+     "A OR (NOT B)"
+    ],
+    "skill": "From Circuit to Expression",
+    "href": "../logic-course/circuit-to-expression.html",
+    "circuit": {
+     "expr": "NOT (A OR B)",
+     "mode": "plain"
+    }
+   },
+   {
+    "ask": "A fan is on when it is hot and the window is not open. H = 1 hot. W = 1 window open. Which expression is right?",
+    "options": [
+     "H AND (NOT W)",
+     "H OR (NOT W)",
+     "NOT (H AND W)",
+     "(NOT H) AND W"
+    ],
+    "skill": "From Story to Circuit",
+    "href": "../logic-course/story-to-circuit.html"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+     "picture": {"src": "logic-course-2/section-1-six-gates.svg", "width": 480, "height": 340,
+                 "alt": "Glitch the gremlin looks over a board with the symbols of the six gates: AND, OR, NOT, NAND, NOR and XOR"},
+   "title": "Six Gates, One at a Time",
+   "summary": "Meet NAND, NOR and XOR. Write their expressions and truth tables, then name six hidden gates.",
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "worksheet": {
+    "online": "worksheet-1.json",
+    "file": "logic-course-2/section-1-worksheet.pdf",
+    "answer": "logic-course-2/section-1-answers.pdf"
+   }
+  },
+  {
+   "number": 2,
+     "picture": {"src": "logic-course-2/section-2-pairs.svg", "width": 480, "height": 340,
+                 "alt": "A NAND gate joined to an XOR gate, with the inputs A, B and C and a lamp. Below, two striped socks match, and Glitch the gremlin has a plain sock with no partner"},
+   "title": "Pairs",
+   "summary": "Join two gates, use three inputs, and find out when brackets change the answer.",
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "worksheet": {
+    "online": "worksheet-2.json",
+    "file": "logic-course-2/section-2-worksheet.pdf",
+    "answer": "logic-course-2/section-2-answers.pdf"
+   }
+  },
+  {
+   "number": 3,
+     "picture": {"src": "logic-course-2/section-3-threes.svg", "width": 480, "height": 340,
+                 "alt": "A circuit with three gates: XOR and NOT join to an AND gate, with the inputs A, B and S and a lamp. Below, Glitch the gremlin wears a mask and holds a key next to a safe with two keys"},
+   "title": "Threes: the Exam Skills",
+   "summary": "Go between circuits, expressions, truth tables and problem statements, just as in the exam. Then build the warning light of a two-key safe.",
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "worksheet": {
+    "online": "worksheet-3.json",
+    "file": "logic-course-2/section-3-worksheet.pdf",
+    "answer": "logic-course-2/section-3-answers.pdf"
+   }
+  },
+  {
+   "number": 4,
+     "picture": {"src": "logic-course-2/section-4-bigger-circuits.svg", "width": 480, "height": 340,
+                 "alt": "A circuit with two gates and two lamps: AND goes to lamp C and XOR goes to lamp S. Below, two monsters bring cookies to a red till, and Glitch the gremlin sits on it"},
+   "title": "Bigger Circuits",
+   "summary": "Use four gates and more. Find mistakes in big circuits, and build every gate from NAND. Then build a machine that adds.",
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "worksheet": {
+    "online": "worksheet-4.json",
+    "file": "logic-course-2/section-4-worksheet.pdf",
+    "answer": "logic-course-2/section-4-answers.pdf"
+   }
+  },
+  {
+   "number": 5,
+     "picture": {"src": "logic-course-2/section-5-exam-practice.svg", "width": 480, "height": 340,
+                 "alt": "An exam paper with a circuit of two gates, a truth table and a tick. Beside it, a certificate with a gold star, and Glitch the gremlin holds a paper with the mark 3 of 4"},
+   "title": "Exam Practice",
+   "summary": "Avoid the mistakes that lose marks. Answer two sets of exam-style questions, with mark schemes. Then take the final quiz and get your certificate.",
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "worksheet": {
+    "online": "worksheet-5.json",
+    "file": "logic-course-2/section-5-worksheet.pdf",
+    "answer": "logic-course-2/section-5-answers.pdf"
+   }
+  }
+ ],
+ "next_course": {
+  "href": "../python-course-2/logic-gates-as-functions.html",
+  "label": "Next: Logic Gates as Functions in Python"
+ }
+}

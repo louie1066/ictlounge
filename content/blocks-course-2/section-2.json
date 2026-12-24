@@ -1,6 +1,239 @@
 {
  "puzzles": [
   {
+   "id": "loop-1a",
+   "cols": 5,
+   "rows": 1,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "blocks": [
+    "right",
+    "gift",
+    "repeat"
+   ],
+   "start": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 2,
+       "do": [
+        "right"
+       ]
+      }
+     ]
+    }
+   ],
+   "into": 0,
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 2,
+       "do": [
+        "right"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "say": "The small repeat block walks 2 steps. What must Tobbo do after the steps? Add it to the big repeat block.",
+   "tip": "Tobbo needs to pick up after the 2 steps. Pick up goes in the big repeat block, so Tobbo does it every time.",
+   "win": "2 steps, pick up. 2 steps, pick up! A repeat inside a repeat!",
+   "lesson": {
+    "title": "A repeat inside a repeat",
+    "tell": "count",
+    "cols": 7,
+    "rows": 1,
+    "pip": [
+     6,
+     0
+    ],
+    "boards": [
+     {
+      "presents": [
+       [
+        3,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     },
+     {
+      "presents": [
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "program": [
+     {
+      "repeat": 2,
+      "do": [
+       {
+        "repeat": 3,
+        "do": [
+         "left"
+        ]
+       },
+       "gift"
+      ]
+     }
+    ],
+    "steps": [
+     {
+      "say": "3 steps, pick up. Then all of it again! First, the long way.",
+      "program": [
+       {
+        "repeat": 3,
+        "do": [
+         "left"
+        ]
+       },
+       "gift",
+       {
+        "repeat": 3,
+        "do": [
+         "left"
+        ]
+       },
+       "gift"
+      ],
+      "run": true,
+      "end": "Look at the code. The same blocks are there twice!"
+     },
+     {
+      "say": "So we put them in one big repeat block. Its number is 2. Tobbo does it all 2 times.",
+      "point": "0:times"
+     },
+     {
+      "say": "The small repeat block is inside the big one. It does the 3 steps.",
+      "point": "0.0"
+     },
+     {
+      "say": "Watch! 3 steps, then pick up. That is one round. Then the big repeat block starts again.",
+      "run": true,
+      "end": "The same walk, with fewer blocks!"
+     },
+     {
+      "say": "The numbers are new. How many times will Tobbo pick up?",
+      "program": [
+       {
+        "repeat": 3,
+        "do": [
+         {
+          "repeat": 2,
+          "do": [
+           "left"
+          ]
+         },
+         "gift"
+        ]
+       }
+      ],
+      "map": 1,
+      "ask": [
+       {
+        "dots": 2
+       },
+       {
+        "dots": 6
+       },
+       {
+        "dots": 3
+       }
+      ],
+      "right": 2,
+      "no": "Pick up is in the big repeat block, not in the small one. Look at the big one's number.",
+      "yes": "Yes! The big number is 3, so Tobbo picks up 3 times. Watch!",
+      "end": "3 rounds, and 3 pick ups. Now you try!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-1b",
+   "cols": 3,
+   "rows": 7,
+   "pip": [
+    1,
+    0
+   ],
+   "presents": [
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ]
+   ],
+   "blocks": [
+    "down",
+    "gift",
+    "repeat"
+   ],
+   "start": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 2,
+       "do": [
+        "down"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 3,
+       "do": [
+        "down"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "say": "Oops! Tobbo tries to pick up too soon. Which number is wrong, the big one or the small one? Fix it!",
+   "tip": "The small repeat block does the steps. The big one does it all again. Tobbo needs more steps, so change the small number.",
+   "win": "You changed the small number. Now Tobbo walks far enough!"
+  },
+  {
    "id": "loop-1",
    "cols": 7,
    "rows": 2,
@@ -37,8 +270,9 @@
      ]
     }
    ],
-   "say": "New idea! Put a repeat inside a repeat. Pip walks 3 steps and picks up a {gift}. Pip does that two times. Tap the inside of a repeat to put blocks in it.",
-   "win": "A repeat inside a repeat! Pip picked up both. Brilliant!"
+   "say": "Now you build it! Tap repeat two times, so one is inside the other. Walk 3 steps, then pick up. Do it all 2 times.",
+   "tip": "First fill the small repeat block: 3 steps. Then tap the big plus inside the big repeat block, and tap pick up.",
+   "win": "A repeat inside a repeat! Tobbo picked up both. Brilliant!"
   },
   {
    "id": "loop-2",
@@ -80,6 +314,7 @@
     }
    ],
    "say": "Big stairs! Go right 3 steps. Go up 1. Pick up the {gift}. Do all that two times.",
+   "tip": "The small repeat block walks right 3 steps. Up and pick up go after it, but still inside the big repeat block.",
    "win": "Two big steps up. Great stair climbing!"
   },
   {
@@ -133,8 +368,93 @@
      ]
     }
    ],
-   "say": "Oh no! Pip walks off the top of the map. Press Go and watch. Which number is too big? Fix it!",
+   "say": "Oh no! Tobbo walks off the top of the map. Press Go and watch. Which number is too big? Fix it!",
+   "tip": "The small number is fine: 3 steps each time. How many times does Tobbo need to pick up? That is the big number.",
    "win": "You fixed the number. Good debugging!"
+  },
+  {
+   "id": "loop-4a",
+   "cols": 5,
+   "rows": 2,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     2,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "blocks": [
+    "right",
+    "left",
+    "down",
+    "gift",
+    "repeat"
+   ],
+   "start": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 2,
+       "do": [
+        "right"
+       ]
+      },
+      "gift"
+     ]
+    },
+    "down",
+    {
+     "repeat": 2,
+     "do": []
+    }
+   ],
+   "into": 2,
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 2,
+       "do": [
+        "right"
+       ]
+      },
+      "gift"
+     ]
+    },
+    "down",
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 2,
+       "do": [
+        "left"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "say": "Tobbo walks right, then goes down. But the last repeat block is empty! Fill it, so Tobbo walks back left and picks up.",
+   "tip": "Look at the first big repeat block. The last one is the same, but Tobbo walks left. Start with a small repeat block.",
+   "win": "There and back! You finished the code!"
   },
   {
    "id": "loop-4",
@@ -196,8 +516,71 @@
      ]
     }
    ],
-   "say": "There and back! Walk right 3 and pick up. Do that two times. Go down. Then walk back left the same way. Tap the empty snow in Pip's code to start a new repeat.",
+   "say": "There and back! Walk right 3 and pick up. Do that two times. Go down. Then walk back left the same way. Tap the big plus at the end to get out of a repeat.",
+   "tip": "Make three parts: walk right, go down, walk back. The last part is like the first part, but with the left arrow.",
    "win": "There and back again. Two loops inside loops!"
+  },
+  {
+   "id": "loop-5a",
+   "cols": 7,
+   "rows": 5,
+   "pip": [
+    0,
+    4
+   ],
+   "presents": [
+    [
+     3,
+     2
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "blocks": [
+    "up",
+    "right",
+    "gift",
+    "repeat"
+   ],
+   "start": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 2,
+       "do": [
+        "up"
+       ]
+      }
+     ]
+    }
+   ],
+   "into": 0,
+   "solution": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 2,
+       "do": [
+        "up"
+       ]
+      },
+      {
+       "repeat": 3,
+       "do": [
+        "right"
+       ]
+      },
+      "gift"
+     ]
+    }
+   ],
+   "say": "The small repeat block walks up 2. Add another small one, to walk right 3. Then pick up.",
+   "tip": "Two small repeat blocks can go in one big one. After the second one, tap the big plus inside the big repeat block. Then tap pick up.",
+   "win": "Two small repeats in one big repeat. Well done!"
   },
   {
    "id": "loop-5",
@@ -243,7 +626,8 @@
      ]
     }
    ],
-   "say": "Pip starts at the top right. Go left 3. Go down 2. Pick up the {gift}. Do that two times. Use a repeat inside a repeat!",
+   "say": "Tobbo starts at the top right. Go left 3. Go down 2. Pick up the {gift}. Do that two times. Use a repeat inside a repeat!",
+   "tip": "Three things go in the big repeat block: a small repeat for left, a small repeat for down, and pick up.",
    "win": "Down the big stairs, and everything picked up. Well done!"
   },
   {
@@ -279,6 +663,22 @@
     "gift",
     "repeat"
    ],
+   "start": [
+    {
+     "repeat": 2,
+     "do": [
+      {
+       "repeat": 5,
+       "do": [
+        "right"
+       ]
+      },
+      "gift",
+      "down"
+     ]
+    }
+   ],
+   "into": 0,
    "solution": [
     {
      "repeat": 2,
@@ -302,7 +702,8 @@
      ]
     }
    ],
-   "say": "A snowy snake! Walk right 5 and pick up. Go down. Walk left 5 and pick up. Go down. The snake does this two times.",
+   "say": "A snowy snake! The way right is ready. Now add the way back: walk left 5, pick up and go down.",
+   "tip": "The way back is the same as the way right, but with the left arrow. It goes in the big repeat block too.",
    "win": "You made a snake with a few blocks. Super coding!"
   },
   {
@@ -371,11 +772,12 @@
     "right"
    ],
    "say": "The big finish! Go right 3. Go down 3. Pick up the {gift}. Do that two times. Then take one step right to the {home}.",
+   "tip": "Right 3, down 3 and pick up all go in the big repeat block. The last step right comes after it, so tap the big plus at the end first.",
    "win": "You did it! Loops inside loops are no problem for you!"
   }
  ],
  "grownups": {
-  "learn": "In Section 1 your child used one repeat at a time. Now a repeat goes inside another repeat. The inside repeat makes a small pattern, such as \"walk 3 steps\". The outside repeat does that pattern again and again. Coders call this a nested loop. Nested loops make big patterns with only a few blocks, like the rows of a picture or the steps of a dance.",
+  "learn": "In Section 1 your child used one repeat at a time. Now a repeat goes inside another repeat. The inside repeat makes a small pattern, such as \"walk 3 steps\". The outside repeat does that pattern again and again. Coders call this a nested loop. Nested loops make big patterns with only a few blocks, like the rows of a picture or the steps of a dance. The section starts with a short \"Watch Tobbo\" lesson: the same blocks are written twice first, then a big repeat block does them 2 times.",
   "words": [
    [
     "Nested loop",
@@ -383,11 +785,11 @@
    ],
    [
     "Inner loop",
-    "the repeat on the inside. It runs all its times each time the outer loop goes round."
+    "the repeat on the inside. It runs all its times each time the outer loop goes round. Tobbo calls it the small repeat block."
    ],
    [
     "Outer loop",
-    "the big repeat that holds the other one."
+    "the big repeat that holds the other one. Tobbo calls it the big repeat block."
    ],
    [
     "Pattern",
@@ -395,10 +797,11 @@
    ]
   ],
   "help": [
+   "Watch the lesson together. Ask \"Which blocks are there twice?\" To see it again, tap \"What do these blocks do?\"",
    "Before tapping, say the pattern out loud: \"3 steps, pick up, 3 steps, pick up.\" Ask \"What is the small part that repeats?\"",
    "Build the inside first. Tap the outer repeat, tap the inner repeat inside it, then put the move blocks in the inner repeat.",
-   "To get back out of a repeat, tap the empty snow in the code box. To put a block in the outer repeat, tap its edge, not the inner one.",
-   "If Pip goes wrong, ask \"Was the inside number wrong or the outside number?\"",
+   "To get out of the small repeat, tap the big plus inside the big repeat. To get out of both, tap the big plus at the end of the code.",
+   "If Tobbo goes wrong, ask \"Was the inside number wrong or the outside number?\"",
    "Stop after 15 to 20 minutes, while it is still fun."
   ],
   "activity": {

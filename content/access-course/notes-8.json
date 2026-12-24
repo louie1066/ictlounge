@@ -1,0 +1,4035 @@
+{
+ "title": "Section 8 Notes: Reports",
+ "summary": "Detailed notes for Access Basic Section 8: what a report is for, the Report tool, the Report Wizard, groups, counts and totals, Print Preview and PDF, with diagrams, databases to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-report-is-for",
+   "lesson": "what-a-report-is-for",
+   "title": "What a report is for",
+   "intro": "<p>A <strong>report</strong> shows data on a neat page, with a title. You read it, print it or send it. You cannot type in it.</p><p>The data comes from the <strong>record source</strong>: a table or a query. So a wrong value is mended in the table, not in the report.</p><p>These notes use the jobs of a repair cafe, where helpers mend broken things.</p>",
+   "terms": [
+    {
+     "term": "Report",
+     "say": "A neat page made from the data in a table or query. Use it to read, print or share the data."
+    },
+    {
+     "term": "Record source",
+     "say": "The table or query that a report gets its data from."
+    }
+   ],
+   "steps": [
+    "Open the report from the Navigation Pane and read it.",
+    "Is a value wrong? Open the table and change it there.",
+    "Go to another record, so that the change is saved.",
+    "Open the report again."
+   ],
+   "access": {
+    "mouse": "double-click a report in the Navigation Pane to open it.",
+    "note": "It opens in Report View. If the report was already open when you changed the data, close it and open it again."
+   },
+   "images": [
+    {
+     "src": "access-course/table-form-or-report.svg",
+     "alt": "Three pictures of the same data. A table with small rows stores the data. A form with big boxes is for typing in one record. A report on a sheet of paper is for reading and printing",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/a-report-shows-the-newest-data.svg",
+     "alt": "The table Animals is the record source of a report. The fee for Rolo changes from $70 to $60 in the table. When you open the report again, it shows $60 too",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The same data, a neat page",
+    "intro": "<p>Read the report <strong>Cost list</strong>. Then open the table <strong>Repairs</strong>. What is different?</p>",
+    "base": {
+     "file": "repair-cafe",
+     "report": true,
+     "tables": [
+      {
+       "name": "Repairs",
+       "fields": [
+        [
+         "RepairID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Kind",
+         "text"
+        ],
+        [
+         "Helper",
+         "text"
+        ],
+        [
+         "RepairDay",
+         "date"
+        ],
+        [
+         "Cost",
+         "money"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Desk lamp",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         4
+        ],
+        [
+         2,
+         "Kitchen chair",
+         "Wood",
+         "Noah",
+         "2026-10-03",
+         6
+        ],
+        [
+         3,
+         "Toaster",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         9.5
+        ],
+        [
+         4,
+         "Winter coat",
+         "Clothes",
+         "Sara",
+         "2026-10-10",
+         3
+        ],
+        [
+         5,
+         "Picture frame",
+         "Wood",
+         "Noah",
+         "2026-10-10",
+         2.5
+        ],
+        [
+         6,
+         "Radio",
+         "Electric",
+         "Ivy",
+         "2026-10-17",
+         12
+        ],
+        [
+         7,
+         "Jeans",
+         "Clothes",
+         "Sara",
+         "2026-10-17",
+         2
+        ]
+       ]
+      }
+     ],
+     "reports": [
+      {
+       "name": "Cost list",
+       "of": "Repairs",
+       "columns": [
+        "Item",
+        "Kind",
+        "Cost"
+       ],
+       "title": "What the repairs cost",
+       "sort": [
+        [
+         "Item"
+        ]
+       ]
+      }
+     ],
+     "open": "Cost list"
+    },
+    "explain": [
+     "The report shows only three of the six fields.",
+     "The items go from A to Z in the report. In the table, they are in order of RepairID.",
+     "The costs are the same, because there is only one copy of the data."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Trying to type in a report",
+     "why": "A report is only for reading.",
+     "right": "Change the data in the table or in a form"
+    },
+    {
+     "wrong": "Printing an old report after you change the data",
+     "why": "The paper shows the old data.",
+     "right": "Open the report again, then print it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The toaster",
+     "task": "<p>The report <strong>Cost list</strong> says that the toaster cost $9.50. That is wrong. It was <strong>$8.50</strong>. Mend it in the right place.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Cost list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         "Kind",
+         "Cost"
+        ],
+        "title": "What the repairs cost",
+        "sort": [
+         [
+          "Item"
+         ]
+        ]
+       }
+      ],
+      "open": "Cost list"
+     },
+     "explain": "<p>Open the table Repairs. The toaster is record 3. Open the report again to see $8.50.</p>",
+     "do": [
+      "[Open Repairs]",
+      "Record 3 (Toaster): Cost = 8.50"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          8.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Cost list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         "Kind",
+         "Cost"
+        ],
+        "title": "What the repairs cost",
+        "sort": [
+         [
+          "Item"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Two mistakes",
+     "task": "<p>Compare the report <strong>Cost list</strong> with these notes from Sara: <em>Jeans, Clothes, $2.50. Radio, Electric, $11.</em> Mend the two costs.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Cost list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         "Kind",
+         "Cost"
+        ],
+        "title": "What the repairs cost",
+        "sort": [
+         [
+          "Item"
+         ]
+        ]
+       }
+      ],
+      "open": "Cost list"
+     },
+     "explain": "<p>Radio is record 6 and Jeans is record 7 in the table.</p>",
+     "do": [
+      "[Open Repairs]",
+      "Record 6 (Radio): Cost = 11",
+      "Record 7 (Jeans): Cost = 2.50"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          11
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2.5
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Cost list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         "Kind",
+         "Cost"
+        ],
+        "title": "What the repairs cost",
+        "sort": [
+         [
+          "Item"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "A report does not keep its own copy of the data.",
+    "Open it again to see the newest data."
+   ]
+  },
+  {
+   "id": "make-a-report-with-one-click",
+   "lesson": "make-a-report-with-one-click",
+   "title": "Make a report with one click",
+   "intro": "<p>The button <strong>Report</strong> makes a report with all the fields of a table or query. It opens in Layout View. To read it, change to <strong>Report View</strong>.</p><p>A new report is not saved yet. Give it a name.</p>",
+   "terms": [
+    {
+     "term": "Report tool",
+     "say": "The Report button on the Create tab. It makes a report with all the fields of the table or query you chose."
+    },
+    {
+     "term": "Report View",
+     "say": "The view where you read a report on the screen. You cannot change the data here."
+    }
+   ],
+   "steps": [
+    "Click the table or query in the Navigation Pane.",
+    "Choose <strong>Create</strong> &gt; <strong>Report</strong>.",
+    "Press <kbd>Ctrl</kbd> + <kbd>S</kbd> and type a name.",
+    "Click <strong>Report View</strong> to read the report."
+   ],
+   "access": {
+    "path": "Create > Report",
+    "mouse": "click the table or query in the Navigation Pane first. Click it once. You do not need to open it.",
+    "note": "The report opens in Layout View. To read it, choose <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Report View</strong>. Access may also put the date, the time and a page number on the report."
+   },
+   "images": [
+    {
+     "src": "access-course/report-in-one-click.svg",
+     "alt": "Step 1: click the table Animals in the Navigation Pane. Step 2: click Report on the Create tab. Step 3: Access makes a report with a column for each field and a line for each record",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/three-views-of-a-report.svg",
+     "alt": "Report View: read the report on the screen, you cannot change the data. Layout View: change how it looks, such as the title, headings, widths and groups. Print Preview: see the pages as they look on paper",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A table and a query",
+    "intro": "<p>Click the table <strong>Repairs</strong>, and then <strong>Report</strong>. Then do the same with the query <strong>Wood jobs</strong>. Compare the two reports.</p>",
+    "base": {
+     "file": "repair-cafe",
+     "report": true,
+     "tables": [
+      {
+       "name": "Repairs",
+       "fields": [
+        [
+         "RepairID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Kind",
+         "text"
+        ],
+        [
+         "Helper",
+         "text"
+        ],
+        [
+         "RepairDay",
+         "date"
+        ],
+        [
+         "Cost",
+         "money"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Desk lamp",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         4
+        ],
+        [
+         2,
+         "Kitchen chair",
+         "Wood",
+         "Noah",
+         "2026-10-03",
+         6
+        ],
+        [
+         3,
+         "Toaster",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         9.5
+        ],
+        [
+         4,
+         "Winter coat",
+         "Clothes",
+         "Sara",
+         "2026-10-10",
+         3
+        ],
+        [
+         5,
+         "Picture frame",
+         "Wood",
+         "Noah",
+         "2026-10-10",
+         2.5
+        ],
+        [
+         6,
+         "Radio",
+         "Electric",
+         "Ivy",
+         "2026-10-17",
+         12
+        ],
+        [
+         7,
+         "Jeans",
+         "Clothes",
+         "Sara",
+         "2026-10-17",
+         2
+        ]
+       ]
+      }
+     ],
+     "open": "",
+     "query": true,
+     "queries": [
+      {
+       "name": "Wood jobs",
+       "of": "Repairs",
+       "grid": [
+        [
+         "Item"
+        ],
+        [
+         "Kind",
+         {
+          "criteria": "\"Wood\"",
+          "show": false
+         }
+        ],
+        [
+         "Helper"
+        ],
+        [
+         "Cost"
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "The first report has 6 columns and 7 lines of data.",
+     "The second report has 3 columns and 2 lines, because the query finds only the wood jobs.",
+     "The title is the name of the table or query. You can change it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Clicking Report with the wrong table selected",
+     "why": "The report shows the wrong data.",
+     "right": "Close it, choose No, and click the right table first"
+    },
+    {
+     "wrong": "Closing the report and choosing No",
+     "why": "Then the new report is lost.",
+     "right": "Press Ctrl + S and type a name"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Every job",
+     "task": "<p>Make a report with all the fields of the table <strong>Repairs</strong>. Save it as <strong>All repairs</strong>.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     },
+     "explain": "<p>Click Repairs, click Report, and press Ctrl + S.</p>",
+     "do": [
+      "[Create a report for Repairs]",
+      "[Save Report1 as All repairs]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "All repairs",
+        "of": "Repairs",
+        "columns": [
+         [
+          "RepairID",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Item",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Kind",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Helper",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "RepairDay",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 12
+          }
+         ]
+        ],
+        "title": "Repairs"
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Only the wood jobs",
+     "task": "<p>Noah wants a report about the wood jobs. Use the query <strong>Wood jobs</strong>. Save the report as <strong>Wood report</strong>.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "queries": [
+       {
+        "name": "Wood jobs",
+        "of": "Repairs",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Kind",
+          {
+           "criteria": "\"Wood\"",
+           "show": false
+          }
+         ],
+         [
+          "Helper"
+         ],
+         [
+          "Cost"
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click the query, not the table. The report has the fields Item, Helper and Cost.</p>",
+     "do": [
+      "[Create a report for Wood jobs]",
+      "[Save Report1 as Wood report]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Wood report",
+        "of": "Wood jobs",
+        "columns": [
+         [
+          "Item",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Helper",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 12
+          }
+         ]
+        ],
+        "title": "Wood jobs"
+       }
+      ],
+      "open": "",
+      "query": true,
+      "queries": [
+       {
+        "name": "Wood jobs",
+        "of": "Repairs",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Kind",
+          {
+           "criteria": "\"Wood\"",
+           "show": false
+          }
+         ],
+         [
+          "Helper"
+         ],
+         [
+          "Cost"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Click the table or query first, then click Create &gt; Report.",
+    "Press Ctrl + S to save the report."
+   ]
+  },
+  {
+   "id": "report-wizard",
+   "lesson": "report-wizard",
+   "title": "Report Wizard: fields and sort order",
+   "intro": "<p>The <strong>Report Wizard</strong> asks five questions: which fields, which groups, which order, which layout and which title. It saves the report for you.</p><p>A report has its own order. The table stays as it is.</p>",
+   "terms": [
+    {
+     "term": "Report Wizard",
+     "say": "A set of steps that makes a report. You choose the fields, the groups, the sort order and the title."
+    },
+    {
+     "term": "Report title",
+     "say": "The words at the top of a report that say what it is about. In the Report Wizard, the title is also the name of the saved report."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Create</strong> &gt; <strong>Report Wizard</strong>.",
+    "Double-click the fields in the order that you want.",
+    "Leave the groups empty for one long list.",
+    "Choose the sort order.",
+    "Choose Portrait or Landscape.",
+    "Type a clear title and click <strong>Finish</strong>."
+   ],
+   "access": {
+    "path": "Create > Report Wizard",
+    "mouse": "double-click a field to put it on the report, or use the button <strong>&gt;</strong>.",
+    "note": "Access also asks for a layout. You can leave the one that is chosen. After Finish, the report is in Print Preview. Click <strong>Close Print Preview</strong>. If Access then shows Design View, choose <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Report View</strong>."
+   },
+   "images": [
+    {
+     "src": "access-course/report-wizard-steps.svg",
+     "alt": "The Report Wizard asks five questions. 1: which fields? 2: any groups? 3: which sort order? 4: which layout, Portrait or Landscape? 5: what title? Then you click Finish, and the report is saved",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/a-report-has-its-own-order.svg",
+     "alt": "The table has the animals in the order of their ID: Biscuit $90, Misty $60, Pepper $25, Rolo $70. The report has the same animals sorted by fee: Pepper $25, Misty $60, Rolo $70, Biscuit $90. The table does not change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From cheap to expensive",
+    "intro": "<p>This report is in Layout View. Click <strong>Group &amp; Sort</strong> and sort it by <strong>Cost</strong>, Smallest to Largest. Then try Largest to Smallest.</p>",
+    "base": {
+     "file": "repair-cafe",
+     "report": true,
+     "tables": [
+      {
+       "name": "Repairs",
+       "fields": [
+        [
+         "RepairID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Kind",
+         "text"
+        ],
+        [
+         "Helper",
+         "text"
+        ],
+        [
+         "RepairDay",
+         "date"
+        ],
+        [
+         "Cost",
+         "money"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Desk lamp",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         4
+        ],
+        [
+         2,
+         "Kitchen chair",
+         "Wood",
+         "Noah",
+         "2026-10-03",
+         6
+        ],
+        [
+         3,
+         "Toaster",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         9.5
+        ],
+        [
+         4,
+         "Winter coat",
+         "Clothes",
+         "Sara",
+         "2026-10-10",
+         3
+        ],
+        [
+         5,
+         "Picture frame",
+         "Wood",
+         "Noah",
+         "2026-10-10",
+         2.5
+        ],
+        [
+         6,
+         "Radio",
+         "Electric",
+         "Ivy",
+         "2026-10-17",
+         12
+        ],
+        [
+         7,
+         "Jeans",
+         "Clothes",
+         "Sara",
+         "2026-10-17",
+         2
+        ]
+       ]
+      }
+     ],
+     "reports": [
+      {
+       "name": "Cost list",
+       "of": "Repairs",
+       "columns": [
+        "Item",
+        "Cost"
+       ],
+       "title": "What the repairs cost",
+       "view": "layout"
+      }
+     ],
+     "open": "Cost list"
+    },
+    "explain": [
+     "From small to large, the jeans are at the top, with $2.00.",
+     "From large to small, the radio is at the top, with $12.00.",
+     "Look at the table: its order did not change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A title such as Report1",
+     "why": "Nobody knows what the page is about.",
+     "right": "A title such as What the repairs cost"
+    },
+    {
+     "wrong": "Sorting the table to change a report",
+     "why": "A report has an order of its own.",
+     "right": "Use Group & Sort in the report"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "From A to Z",
+     "task": "<p>Sort this report by <strong>Item</strong>, A to Z, and give it the title <strong>Repairs from A to Z</strong>. Save it.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Item list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         "Kind",
+         "Helper"
+        ],
+        "title": "Report1",
+        "view": "layout"
+       }
+      ],
+      "open": "Item list"
+     },
+     "explain": "<p>Desk lamp is at the top now, and Winter coat is at the end.</p>",
+     "do": [
+      "Report title: Repairs from A to Z",
+      "[Sort by Item]",
+      "[Save Item list]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Item list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         "Kind",
+         "Helper"
+        ],
+        "title": "Repairs from A to Z",
+        "sort": [
+         [
+          "Item"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The big jobs first",
+     "task": "<p>Use the Report Wizard. Choose <strong>Item</strong>, <strong>Helper</strong> and <strong>Cost</strong>, with no groups. Sort by <strong>Cost</strong>, Largest to Smallest. Leave Portrait. The title is <strong>The most expensive repairs</strong>.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "open": "Repairs"
+     },
+     "explain": "<p>The radio is at the top, with $12.00. Change the second list beside Sort by.</p>",
+     "do": [
+      "[Report Wizard: Repairs; Item, Helper, Cost; Sort = Cost (desc); Portrait; The most expensive repairs]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "The most expensive repairs",
+        "of": "Repairs",
+        "columns": [
+         [
+          "Item",
+          {
+           "width": 13
+          }
+         ],
+         [
+          "Helper",
+          {
+           "width": 6
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 6
+          }
+         ]
+        ],
+        "sort": [
+         [
+          "Cost",
+          "desc"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "The Report Wizard asks for groups first, then for the sort order.",
+    "The records in each group are sorted."
+   ]
+  },
+  {
+   "id": "group-records",
+   "lesson": "group-records",
+   "title": "Group records",
+   "intro": "<p>A <strong>group</strong> puts records with the same value together. The <strong>group header</strong> above it shows the value.</p><p>Choose a field with only a few different values, such as a kind, a class or a town.</p>",
+   "terms": [
+    {
+     "term": "Group",
+     "say": "Records put together because they have the same value in one field, such as all the dogs."
+    },
+    {
+     "term": "Group header",
+     "say": "The line above a group that shows what the group is, such as Dog."
+    }
+   ],
+   "steps": [
+    "Open the report in <strong>Layout View</strong>.",
+    "Right-click a value in the column for the groups.",
+    "Choose <strong>Group On</strong>.",
+    "Click <strong>Group &amp; Sort</strong> to put the records in each group in order.",
+    "Save the report."
+   ],
+   "access": {
+    "path": "Report Layout Design > Group & Sort",
+    "mouse": "in Layout View, right-click a value in the column and choose <strong>Group On</strong>.",
+    "note": "Access puts a pane for groups under the report: click <strong>Add a group</strong> or <strong>Add a sort</strong>. On this page, <strong>Group &amp; Sort</strong> opens a small box. The names of the tabs can be a little different in your version."
+   },
+   "images": [
+    {
+     "src": "access-course/put-the-records-in-groups.svg",
+     "alt": "On the left, one long list: Biscuit Dog, Misty Cat, Rolo Dog, Smudge Cat, Bruno Dog. On the right, the same animals in two groups. The group header Cat is above Misty and Smudge, and the group header Dog is above Biscuit, Bruno and Rolo",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/which-field-makes-good-groups.svg",
+     "alt": "Species is a good field for groups: Dog has 3 animals, Cat has 2 and Rabbit has 2. AnimalName is a bad field for groups: Biscuit, Misty and Rolo are groups of 1",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three ways to group",
+    "intro": "<p>Group this report by <strong>Kind</strong>. Then try <strong>Helper</strong>, and then <strong>Item</strong>. Which one is not helpful?</p>",
+    "base": {
+     "file": "repair-cafe",
+     "report": true,
+     "tables": [
+      {
+       "name": "Repairs",
+       "fields": [
+        [
+         "RepairID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Kind",
+         "text"
+        ],
+        [
+         "Helper",
+         "text"
+        ],
+        [
+         "RepairDay",
+         "date"
+        ],
+        [
+         "Cost",
+         "money"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Desk lamp",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         4
+        ],
+        [
+         2,
+         "Kitchen chair",
+         "Wood",
+         "Noah",
+         "2026-10-03",
+         6
+        ],
+        [
+         3,
+         "Toaster",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         9.5
+        ],
+        [
+         4,
+         "Winter coat",
+         "Clothes",
+         "Sara",
+         "2026-10-10",
+         3
+        ],
+        [
+         5,
+         "Picture frame",
+         "Wood",
+         "Noah",
+         "2026-10-10",
+         2.5
+        ],
+        [
+         6,
+         "Radio",
+         "Electric",
+         "Ivy",
+         "2026-10-17",
+         12
+        ],
+        [
+         7,
+         "Jeans",
+         "Clothes",
+         "Sara",
+         "2026-10-17",
+         2
+        ]
+       ]
+      }
+     ],
+     "reports": [
+      {
+       "name": "Job list",
+       "of": "Repairs",
+       "columns": [
+        "Item",
+        "Kind",
+        "Helper"
+       ],
+       "title": "Jobs",
+       "view": "layout"
+      }
+     ],
+     "open": "Job list"
+    },
+    "explain": [
+     "Kind makes 3 groups: Clothes, Electric and Wood.",
+     "Helper makes 3 groups too: Ivy, Noah and Sara.",
+     "Item makes 7 groups with one record each. That does not help anyone."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Groups by an ID field",
+     "why": "Every ID is different, so each group has only one record.",
+     "right": "Group by a field with the same value in many records"
+    },
+    {
+     "wrong": "Dog, dog and Dogs in the same field",
+     "why": "Dogs is a different value, so it gets its own group.",
+     "right": "Use a drop-down list in the table"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Jobs for each helper",
+     "task": "<p>Group this report by <strong>Helper</strong>. Save it.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Job list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         "Helper",
+         "Cost"
+        ],
+        "title": "Jobs for each helper",
+        "view": "layout"
+       }
+      ],
+      "open": "Job list"
+     },
+     "explain": "<p>Helper moves to the left. Ivy has 3 jobs, Noah has 2 and Sara has 2.</p>",
+     "do": [
+      "[Group On Helper]",
+      "[Save Job list]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Job list",
+        "of": "Repairs",
+        "columns": [
+         "Helper",
+         "Item",
+         "Cost"
+        ],
+        "title": "Jobs for each helper",
+        "group": "Helper"
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Kinds of jobs",
+     "task": "<p>Use the Report Wizard. Choose <strong>Kind</strong>, <strong>Item</strong> and <strong>Cost</strong>. Group on <strong>Kind</strong>, and sort by <strong>Item</strong>, A to Z. Leave Portrait. The title is <strong>Repairs by kind</strong>.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "open": "Repairs"
+     },
+     "explain": "<p>The groups are Clothes, Electric and Wood. In Electric, the order is Desk lamp, Radio, Toaster.</p>",
+     "do": [
+      "[Report Wizard: Repairs; Kind, Item, Cost; Group = Kind; Sort = Item; Portrait; Repairs by kind]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Repairs by kind",
+        "of": "Repairs",
+        "columns": [
+         [
+          "Kind",
+          {
+           "width": 8
+          }
+         ],
+         [
+          "Item",
+          {
+           "width": 13
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 6
+          }
+         ]
+        ],
+        "group": "Kind",
+        "sort": [
+         [
+          "Item"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "Group by a field that has the same value in many records, such as Species.",
+    "Do not group by a field that is different in every record, such as AnimalID."
+   ]
+  },
+  {
+   "id": "count-and-total",
+   "lesson": "count-and-total",
+   "title": "Count and total",
+   "intro": "<p><strong>Count Records</strong> tells you how many records there are. <strong>Sum</strong> adds up the numbers in a field.</p><p>With groups, you get a <strong>group total</strong> under each group and a <strong>grand total</strong> at the end.</p>",
+   "terms": [
+    {
+     "term": "Count Records",
+     "say": "Counts how many records there are."
+    },
+    {
+     "term": "Sum",
+     "say": "Adds up the numbers in a field."
+    },
+    {
+     "term": "Group total",
+     "say": "A count or sum for one group. It is shown under the group."
+    },
+    {
+     "term": "Grand total",
+     "say": "A count or sum for all the records. It is shown at the end of the report."
+    }
+   ],
+   "steps": [
+    "Open the report in <strong>Layout View</strong>.",
+    "Click a value in the column.",
+    "Click <strong>Totals</strong>. Choose <strong>Sum</strong> for how much, or <strong>Count Records</strong> for how many.",
+    "Check the grand total. Is it possible?",
+    "Save the report."
+   ],
+   "access": {
+    "path": "Report Layout Design > Totals",
+    "mouse": "in Layout View, right-click a value in the column, point to <strong>Total</strong> and choose <strong>Sum</strong> or <strong>Count Records</strong>.",
+    "note": "Access also has Average, Max and Min. It shows only the number. On this page, the word Count or Sum is above it."
+   },
+   "images": [
+    {
+     "src": "access-course/count-or-sum.svg",
+     "alt": "Three fees: $25, $60 and $70. Count Records gives 3, because there are three records. Sum gives $155, because it adds up the numbers",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/group-totals-and-the-grand-total.svg",
+     "alt": "A report with fees in two groups. Under the group Cat there is a group total of $100. Under the group Dog there is a group total of $250. At the end there is the grand total of $350",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "How much for each kind?",
+    "intro": "<p>Add a <strong>Sum</strong> of <strong>Cost</strong> to this report. Then add <strong>Count Records</strong> on Item.</p>",
+    "base": {
+     "file": "repair-cafe",
+     "report": true,
+     "tables": [
+      {
+       "name": "Repairs",
+       "fields": [
+        [
+         "RepairID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Kind",
+         "text"
+        ],
+        [
+         "Helper",
+         "text"
+        ],
+        [
+         "RepairDay",
+         "date"
+        ],
+        [
+         "Cost",
+         "money"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Desk lamp",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         4
+        ],
+        [
+         2,
+         "Kitchen chair",
+         "Wood",
+         "Noah",
+         "2026-10-03",
+         6
+        ],
+        [
+         3,
+         "Toaster",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         9.5
+        ],
+        [
+         4,
+         "Winter coat",
+         "Clothes",
+         "Sara",
+         "2026-10-10",
+         3
+        ],
+        [
+         5,
+         "Picture frame",
+         "Wood",
+         "Noah",
+         "2026-10-10",
+         2.5
+        ],
+        [
+         6,
+         "Radio",
+         "Electric",
+         "Ivy",
+         "2026-10-17",
+         12
+        ],
+        [
+         7,
+         "Jeans",
+         "Clothes",
+         "Sara",
+         "2026-10-17",
+         2
+        ]
+       ]
+      }
+     ],
+     "reports": [
+      {
+       "name": "Kind report",
+       "of": "Repairs",
+       "columns": [
+        "Kind",
+        "Item",
+        "Cost"
+       ],
+       "title": "Repairs by kind",
+       "group": "Kind",
+       "sort": [
+        [
+         "Item"
+        ]
+       ],
+       "view": "layout"
+      }
+     ],
+     "open": "Kind report"
+    },
+    "explain": [
+     "Clothes cost $5.00, Electric $25.50 and Wood $8.50.",
+     "The grand total is $39.00.",
+     "There are 7 repairs: 2, 3 and 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A sum of RepairID",
+     "why": "An ID is a name, not an amount. The answer means nothing.",
+     "right": "Count Records to know how many"
+    },
+    {
+     "wrong": "Looking for Sum in a text field",
+     "why": "You cannot add up words.",
+     "right": "Sum works on numbers and money"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How many jobs?",
+     "task": "<p>Add a <strong>count</strong> of the records on <strong>Item</strong>. Save the report.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Helper report",
+        "of": "Repairs",
+        "columns": [
+         "Helper",
+         "Item"
+        ],
+        "title": "Who mends what?",
+        "group": "Helper",
+        "view": "layout"
+       }
+      ],
+      "open": "Helper report"
+     },
+     "explain": "<p>Ivy 3, Noah 2, Sara 2, and 7 in all.</p>",
+     "do": [
+      "[Total Item: Count Records]",
+      "[Save Helper report]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Helper report",
+        "of": "Repairs",
+        "columns": [
+         "Helper",
+         "Item"
+        ],
+        "title": "Who mends what?",
+        "group": "Helper",
+        "totals": [
+         [
+          "Item",
+          "Count Records"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The wrong total",
+     "task": "<p>This report adds up the numbers of the repairs. Take that sum away. Add a <strong>sum</strong> of <strong>Cost</strong>, and save the report.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Money report",
+        "of": "Repairs",
+        "columns": [
+         "RepairID",
+         "Item",
+         "Cost"
+        ],
+        "title": "What did we pay?",
+        "totals": [
+         [
+          "RepairID",
+          "Sum"
+         ]
+        ],
+        "view": "layout"
+       }
+      ],
+      "open": "Money report"
+     },
+     "explain": "<p>28 was the sum of 1 to 7, and it means nothing. The cafe paid $39.00.</p>",
+     "do": [
+      "[Take away total RepairID: Sum]",
+      "[Total Cost: Sum]",
+      "[Save Money report]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Money report",
+        "of": "Repairs",
+        "columns": [
+         "RepairID",
+         "Item",
+         "Cost"
+        ],
+        "title": "What did we pay?",
+        "totals": [
+         [
+          "Cost",
+          "Sum"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "Count Records tells you how many. Sum adds up numbers.",
+    "Do not add up ID numbers: the answer means nothing."
+   ]
+  },
+  {
+   "id": "make-it-fit-the-page",
+   "lesson": "make-it-fit-the-page",
+   "title": "Make it fit the page",
+   "intro": "<p><strong>Print Preview</strong> shows the pages as they look on paper. Look at them before you print.</p><p>Cut-off words and <strong>####</strong> mean that a column is too narrow. An extra page with one column means that the report is too wide.</p>",
+   "terms": [
+    {
+     "term": "Print Preview",
+     "say": "The view that shows how a report will look on paper, page by page."
+    },
+    {
+     "term": "Portrait and landscape",
+     "say": "The two ways to turn a page. Portrait is tall. Landscape is wide."
+    },
+    {
+     "term": "PDF",
+     "say": "A file that looks the same on every computer. People can read it without Access."
+    }
+   ],
+   "steps": [
+    "Click <strong>Print Preview</strong> and look at every page.",
+    "Is a column too narrow? Make it wider in Layout View.",
+    "Is the report too wide? Make other columns narrower, or click <strong>Landscape</strong>.",
+    "Save the report.",
+    "Click <strong>PDF or XPS</strong>, type a name and click <strong>Publish</strong>."
+   ],
+   "access": {
+    "path": "Home > View > Print Preview",
+    "mouse": "or right-click the report in the Navigation Pane and choose <strong>Print Preview</strong>. To change a width, go to Layout View and drag the edge of the column.",
+    "note": "To make a PDF, choose <strong>External Data</strong> &gt; <strong>PDF or XPS</strong>, type a file name and click <strong>Publish</strong>. To print on paper, press <kbd>Ctrl</kbd> + <kbd>P</kbd>."
+   },
+   "images": [
+    {
+     "src": "access-course/print-preview-finds-problems.svg",
+     "alt": "Three problems that you can see in Print Preview. A cut-off word: Guinea pig shows only Guine. A column that is too narrow for its numbers shows number signs. A report that is too wide puts its last column on a second page",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/portrait-or-landscape.svg",
+     "alt": "A tall page is portrait and a wide page is landscape. Four columns fit on the portrait page. Seven columns need the landscape page",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/a-pdf-for-people-without-access.svg",
+     "alt": "A database file opens only in Access. A PDF of the report opens on a phone, a tablet and any computer",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One page or two?",
+    "intro": "<p>This report is open in Print Preview. How many pages are there? Click <strong>Landscape</strong>, and look again.</p>",
+    "base": {
+     "file": "repair-cafe",
+     "report": true,
+     "tables": [
+      {
+       "name": "Repairs",
+       "fields": [
+        [
+         "RepairID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Kind",
+         "text"
+        ],
+        [
+         "Helper",
+         "text"
+        ],
+        [
+         "RepairDay",
+         "date"
+        ],
+        [
+         "Cost",
+         "money"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Desk lamp",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         4
+        ],
+        [
+         2,
+         "Kitchen chair",
+         "Wood",
+         "Noah",
+         "2026-10-03",
+         6
+        ],
+        [
+         3,
+         "Toaster",
+         "Electric",
+         "Ivy",
+         "2026-10-03",
+         9.5
+        ],
+        [
+         4,
+         "Winter coat",
+         "Clothes",
+         "Sara",
+         "2026-10-10",
+         3
+        ],
+        [
+         5,
+         "Picture frame",
+         "Wood",
+         "Noah",
+         "2026-10-10",
+         2.5
+        ],
+        [
+         6,
+         "Radio",
+         "Electric",
+         "Ivy",
+         "2026-10-17",
+         12
+        ],
+        [
+         7,
+         "Jeans",
+         "Clothes",
+         "Sara",
+         "2026-10-17",
+         2
+        ]
+       ]
+      }
+     ],
+     "reports": [
+      {
+       "name": "All repairs",
+       "of": "Repairs",
+       "columns": [
+        [
+         "RepairID",
+         {
+          "width": 12
+         }
+        ],
+        [
+         "Item",
+         {
+          "width": 12
+         }
+        ],
+        [
+         "Kind",
+         {
+          "width": 12
+         }
+        ],
+        [
+         "Helper",
+         {
+          "width": 12
+         }
+        ],
+        [
+         "RepairDay",
+         {
+          "width": 12
+         }
+        ],
+        [
+         "Cost",
+         {
+          "width": 12
+         }
+        ]
+       ],
+       "title": "All the repairs",
+       "view": "preview"
+      }
+     ],
+     "open": "All repairs"
+    },
+    "explain": [
+     "In portrait, the last column is on page 2.",
+     "In landscape, everything is on one page.",
+     "You can also go to Layout View and make some columns narrower."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting a date because it shows ####",
+     "why": "The date is fine. The column is too narrow.",
+     "right": "Make the column wider"
+    },
+    {
+     "wrong": "Sending the .accdb file to everybody",
+     "why": "People need Access to open it, and they get all your data.",
+     "right": "Send a PDF of the report"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Turn the page",
+     "task": "<p>Turn this report to <strong>Landscape</strong>, so that it fits on one page. Save it.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "All repairs",
+        "of": "Repairs",
+        "columns": [
+         [
+          "RepairID",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Item",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Kind",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Helper",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "RepairDay",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 12
+          }
+         ]
+        ],
+        "title": "All the repairs",
+        "view": "preview"
+       }
+      ],
+      "open": "All repairs"
+     },
+     "explain": "<p>Click Landscape and then Save. There is one page now.</p>",
+     "do": [
+      "[Landscape]",
+      "[Save All repairs]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "All repairs",
+        "of": "Repairs",
+        "columns": [
+         [
+          "RepairID",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Item",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Kind",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Helper",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "RepairDay",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 12
+          }
+         ]
+        ],
+        "title": "All the repairs",
+        "landscape": true
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Only #### signs",
+     "task": "<p>Nobody can read the days and the costs. Make <strong>RepairDay</strong> 12 characters wide and <strong>Cost</strong> 8 characters wide: click <strong>Wider</strong> until every value is there. Then save the report.</p>",
+     "starter": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Day list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         [
+          "RepairDay",
+          {
+           "width": 6
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 4
+          }
+         ]
+        ],
+        "title": "Repairs by day",
+        "sort": [
+         [
+          "RepairDay"
+         ]
+        ],
+        "view": "layout"
+       }
+      ],
+      "open": "Day list"
+     },
+     "explain": "<p>Three clicks on Wider for RepairDay and two for Cost are enough. A date such as 10-Oct-2026 needs 11 characters.</p>",
+     "do": [
+      "Column RepairDay: Width = 12",
+      "Column Cost: Width = 8",
+      "[Save Day list]"
+     ],
+     "solution": {
+      "file": "repair-cafe",
+      "report": true,
+      "tables": [
+       {
+        "name": "Repairs",
+        "fields": [
+         [
+          "RepairID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Helper",
+          "text"
+         ],
+         [
+          "RepairDay",
+          "date"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Desk lamp",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          4
+         ],
+         [
+          2,
+          "Kitchen chair",
+          "Wood",
+          "Noah",
+          "2026-10-03",
+          6
+         ],
+         [
+          3,
+          "Toaster",
+          "Electric",
+          "Ivy",
+          "2026-10-03",
+          9.5
+         ],
+         [
+          4,
+          "Winter coat",
+          "Clothes",
+          "Sara",
+          "2026-10-10",
+          3
+         ],
+         [
+          5,
+          "Picture frame",
+          "Wood",
+          "Noah",
+          "2026-10-10",
+          2.5
+         ],
+         [
+          6,
+          "Radio",
+          "Electric",
+          "Ivy",
+          "2026-10-17",
+          12
+         ],
+         [
+          7,
+          "Jeans",
+          "Clothes",
+          "Sara",
+          "2026-10-17",
+          2
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Day list",
+        "of": "Repairs",
+        "columns": [
+         "Item",
+         [
+          "RepairDay",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 8
+          }
+         ]
+        ],
+        "title": "Repairs by day",
+        "sort": [
+         [
+          "RepairDay"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "Check Print Preview before you print or make a PDF.",
+    "Look for cut-off words, ##### and empty pages."
+   ]
+  }
+ ]
+}

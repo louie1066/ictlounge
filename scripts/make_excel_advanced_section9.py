@@ -605,7 +605,7 @@ def lessons():
              "explain": "You used all four of these tools in this course."},
             {"type": "learn", "title": "What next?",
              "html": "<p>Well done! You can now work with big, messy data and build a model that other people can trust. Choose what to learn next:</p>"
-                     "<ul><li><a href=\"../sql-course/index.html\"><strong>SQL Basic</strong></a>: ask questions about data in a database. It is a good next step after lookups and pivot tables.</li><li><strong>Excel Expert (for Professionals)</strong>: <em>Coming soon.</em></li></ul>"
+                     "<ul><li><a href=\"../sql-course/index.html\"><strong>SQL Basic</strong></a>: ask questions about data in a database. It is a good next step after lookups and pivot tables.</li><li><a href=\"../excel-expert/index.html\"><strong>Excel Expert (for Professionals)</strong></a>: Excel Tables, automation and more tools for work. New sections are added often.</li></ul>"
                      "<p>Click <strong>Finish lesson</strong> to get your certificate.</p>"},
         ]})
     return out

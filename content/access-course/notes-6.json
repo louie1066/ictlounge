@@ -1,0 +1,4579 @@
+{
+ "title": "Section 6 Notes: Better Questions",
+ "summary": "Detailed notes for Access Basic Section 6: AND, OR, NOT, empty fields, wildcards, dates, Between and Yes/No fields in query criteria, with diagrams, databases to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "and-both-must-be-true",
+   "lesson": "and-both-must-be-true",
+   "title": "AND: both must be true",
+   "intro": "<p>With <strong>AND</strong>, a record must pass every rule. Type the rules in the same row of the grid.</p><p>Are both rules about one field? Then type the word And between them, in one box.</p><p>These notes use the lost property list of a swimming pool.</p>",
+   "terms": [
+    {
+     "term": "AND",
+     "say": "Joins two rules. A record must pass both rules to be in the result."
+    },
+    {
+     "term": "Criteria row",
+     "say": "The row where you type your rules. Rules in the same row are joined with AND."
+    }
+   ],
+   "steps": [
+    "Say the question in words. Must all the rules be true?",
+    "Type the first rule in the <strong>Criteria</strong> row, under its field.",
+    "Type the next rule in the <strong>same row</strong>, under its field.",
+    "Click <strong>Run</strong>."
+   ],
+   "access": {
+    "mouse": "click the <strong>Criteria</strong> row under each field and type a rule in the same row.",
+    "note": "For two rules in one box, type the word <strong>And</strong> between them, such as <strong>&gt;=2 And &lt;=5</strong>."
+   },
+   "images": [
+    {
+     "src": "access-course/and-both-must-be-true.svg",
+     "alt": "The rules Dog and less than 5 are in the same Criteria row. Biscuit is a dog of 4, so he passes both. Rolo is a dog of 7 and Misty is a cat of 2. They pass only one rule, so they are left out",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/two-rules-in-one-box.svg",
+     "alt": "The ages 1 to 7. The rule 2 or more finds 2 to 7. The rule 5 or less finds 1 to 5. Joined with And, they find only 2, 3, 4 and 5",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Blue things on shelf 1 or 2",
+    "intro": "<p>Run this query. Then take the rule under Shelf away and run it again.</p>",
+    "base": {
+     "file": "swimming-pool",
+     "query": true,
+     "tables": [
+      {
+       "name": "LostItems",
+       "fields": [
+        [
+         "ItemID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Colour",
+         "text"
+        ],
+        [
+         "Shelf",
+         "number"
+        ],
+        [
+         "FoundOn",
+         "date"
+        ],
+        [
+         "Returned",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Towel",
+         "Blue",
+         1,
+         "2026-05-02",
+         false
+        ],
+        [
+         2,
+         "Goggles",
+         "Black",
+         2,
+         "2026-05-03",
+         true
+        ],
+        [
+         3,
+         "Swim cap",
+         null,
+         2,
+         "2026-05-09",
+         false
+        ],
+        [
+         4,
+         "Water bottle",
+         "Green",
+         3,
+         "2026-05-16",
+         false
+        ],
+        [
+         5,
+         "Beach towel",
+         "Red",
+         1,
+         "2026-05-23",
+         true
+        ],
+        [
+         6,
+         "Flip-flops",
+         "Blue",
+         4,
+         "2026-05-31",
+         false
+        ],
+        [
+         7,
+         "Goggles",
+         "Blue",
+         2,
+         "2026-06-01",
+         false
+        ],
+        [
+         8,
+         "Towel",
+         null,
+         1,
+         "2026-06-06",
+         false
+        ],
+        [
+         9,
+         "Umbrella",
+         "Black",
+         5,
+         "2026-06-13",
+         true
+        ],
+        [
+         10,
+         "Watch",
+         null,
+         3,
+         "2026-06-20",
+         false
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "tools": [],
+     "queries": [
+      {
+       "name": "Blue, low shelf",
+       "of": "LostItems",
+       "grid": [
+        [
+         "Item"
+        ],
+        [
+         "Colour",
+         {
+          "criteria": "\"Blue\""
+         }
+        ],
+        [
+         "Shelf",
+         {
+          "criteria": "<=2"
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Blue, low shelf"
+    },
+    "explain": [
+     "With both rules you see 2 items: a towel and goggles.",
+     "With only the rule Blue you see 3 items. The flip-flops are on shelf 4.",
+     "A new rule in the same row can only make the result smaller."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One rule in the Criteria row and one in the row or",
+     "why": "Then one rule is enough, and you get too many records.",
+     "right": "Both rules in the Criteria row"
+    },
+    {
+     "wrong": ">=2 <=5",
+     "why": "There is no word between the two rules.",
+     "right": ">=2 And <=5"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Blue goggles",
+     "task": "<p>A girl lost her <strong>blue goggles</strong>. Change this query, so that it finds only those.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "queries": [
+       {
+        "name": "Blue goggles",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Colour"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Blue goggles"
+     },
+     "explain": "<p>Type Goggles under Item and Blue under Colour, in the same row. You see 1 record.</p>",
+     "do": [
+      "Column Item: Criteria = Goggles",
+      "Column Colour: Criteria = Blue",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Blue goggles",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item",
+          {
+           "criteria": "\"Goggles\""
+          }
+         ],
+         [
+          "Colour",
+          {
+           "criteria": "\"Blue\""
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The middle shelves",
+     "task": "<p>Make a new query with <strong>Item</strong> and <strong>Shelf</strong>. It finds the items with a shelf number of <strong>3 or more</strong> and <strong>4 or less</strong>. Use the word And.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "open": "LostItems"
+     },
+     "explain": "<p>Type &gt;=3 And &lt;=4 under Shelf. You see Water bottle, Flip-flops and Watch.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table LostItems]",
+      "[Add field Item]",
+      "[Add field Shelf]",
+      "Column Shelf: Criteria = >=3 And <=4",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Shelf",
+          {
+           "criteria": ">=3 And <=4"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Rules in the same row must all be true.",
+    "Each rule you add with AND can make the result smaller, never bigger."
+   ]
+  },
+  {
+   "id": "or-either-can-be-true",
+   "lesson": "or-either-can-be-true",
+   "title": "OR: either can be true",
+   "intro": "<p>With <strong>OR</strong>, one of the rules is enough. Type the second rule in the row <strong>or</strong>.</p><p>Be careful with the word “and”. In words you say “the towels <strong>and</strong> the goggles”. But one item is never both, so the query needs OR.</p>",
+   "terms": [
+    {
+     "term": "OR",
+     "say": "Joins two rules. A record must pass at least one of them."
+    },
+    {
+     "term": "or row",
+     "say": "The row under Criteria. A record can pass the rules in this row instead."
+    }
+   ],
+   "steps": [
+    "Type the first value in the <strong>Criteria</strong> row.",
+    "Type the second value in the row <strong>or</strong>, under the same field.",
+    "Is there another rule, such as a colour? Type it in <strong>both</strong> rows.",
+    "Click <strong>Run</strong>."
+   ],
+   "access": {
+    "mouse": "type the first value in the <strong>Criteria</strong> row and the second one in the row <strong>or</strong>.",
+    "note": "Three values? Use the empty row under <strong>or</strong>. Access has more rows there. You can also type all of them in one box: <strong>Dog Or Cat Or Rabbit</strong>."
+   },
+   "images": [
+    {
+     "src": "access-course/or-one-is-enough.svg",
+     "alt": "Cat is in the Criteria row and Rabbit is in the or row, both under Species. Misty the cat and Pepper the rabbit are in the result. Biscuit and Rolo are dogs, so they are left out",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/repeat-the-rule.svg",
+     "alt": "Two design grids. On the left, less than 5 is only in the row with Dog, so the or row finds cats of any age, and Smudge of 9 is in the result. On the right, less than 5 is in both rows, so only young dogs and young cats are in the result",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Blue goggles or blue towels",
+    "intro": "<p>Run this query. Then take Blue out of the row <strong>or</strong> and run it again. What is new in the result?</p>",
+    "base": {
+     "file": "swimming-pool",
+     "query": true,
+     "tables": [
+      {
+       "name": "LostItems",
+       "fields": [
+        [
+         "ItemID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Colour",
+         "text"
+        ],
+        [
+         "Shelf",
+         "number"
+        ],
+        [
+         "FoundOn",
+         "date"
+        ],
+        [
+         "Returned",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Towel",
+         "Blue",
+         1,
+         "2026-05-02",
+         false
+        ],
+        [
+         2,
+         "Goggles",
+         "Black",
+         2,
+         "2026-05-03",
+         true
+        ],
+        [
+         3,
+         "Swim cap",
+         null,
+         2,
+         "2026-05-09",
+         false
+        ],
+        [
+         4,
+         "Water bottle",
+         "Green",
+         3,
+         "2026-05-16",
+         false
+        ],
+        [
+         5,
+         "Beach towel",
+         "Red",
+         1,
+         "2026-05-23",
+         true
+        ],
+        [
+         6,
+         "Flip-flops",
+         "Blue",
+         4,
+         "2026-05-31",
+         false
+        ],
+        [
+         7,
+         "Goggles",
+         "Blue",
+         2,
+         "2026-06-01",
+         false
+        ],
+        [
+         8,
+         "Towel",
+         null,
+         1,
+         "2026-06-06",
+         false
+        ],
+        [
+         9,
+         "Umbrella",
+         "Black",
+         5,
+         "2026-06-13",
+         true
+        ],
+        [
+         10,
+         "Watch",
+         null,
+         3,
+         "2026-06-20",
+         false
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "tools": [],
+     "queries": [
+      {
+       "name": "Blue goggles or towels",
+       "of": "LostItems",
+       "grid": [
+        [
+         "Item",
+         {
+          "criteria": "\"Goggles\"",
+          "or": "\"Towel\""
+         }
+        ],
+        [
+         "Colour",
+         {
+          "criteria": "\"Blue\"",
+          "or": "\"Blue\""
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Blue goggles or towels"
+    },
+    "explain": [
+     "With Blue in both rows you see 2 items.",
+     "With Blue only in the first row, the or row finds every towel, of any colour.",
+     "Each row works on its own."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\"Towel\" And \"Goggles\"",
+     "why": "No item is a towel and goggles at the same time, so you find nothing.",
+     "right": "\"Towel\" Or \"Goggles\""
+    },
+    {
+     "wrong": "Typing the second rule only in the first row",
+     "why": "The or row does not know that rule.",
+     "right": "Repeat the rule in the or row"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Black or red",
+     "task": "<p>Change this query, so that it finds items that are <strong>Black</strong> or <strong>Red</strong>. Use the row or.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "queries": [
+       {
+        "name": "Black or red",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Colour"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Black or red"
+     },
+     "explain": "<p>Type Black in the Criteria row and Red in the row or. You see 3 items.</p>",
+     "do": [
+      "Column Colour: Criteria = Black, or = Red",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Black or red",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Colour",
+          {
+           "criteria": "\"Black\"",
+           "or": "\"Red\""
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Low or high",
+     "task": "<p>Make a new query with <strong>Item</strong> and <strong>Shelf</strong>. It finds what is on shelf <strong>1</strong>, or on shelf <strong>4 or higher</strong>. Use the row or.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "open": "LostItems"
+     },
+     "explain": "<p>Type 1 in the Criteria row and &gt;=4 in the row or. You see 5 items.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table LostItems]",
+      "[Add field Item]",
+      "[Add field Shelf]",
+      "Column Shelf: Criteria = 1, or = >=4",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Shelf",
+          {
+           "criteria": "1",
+           "or": ">=4"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Use OR to find dogs and cats together, because no animal is both.",
+    "Each row works on its own, so repeat any rule that both rows need."
+   ]
+  },
+  {
+   "id": "not-and-empty-fields",
+   "lesson": "not-and-empty-fields",
+   "title": "NOT and empty fields",
+   "intro": "<p><strong>Not</strong> finds everything that does not match. It needs a value to compare, so it leaves out empty fields.</p><p><strong>Is Null</strong> finds the empty fields. That is useful when you want to see which facts are missing.</p>",
+   "terms": [
+    {
+     "term": "Not",
+     "say": "Finds the records that do not match, such as Not \"Dog\"."
+    },
+    {
+     "term": "Empty field",
+     "say": "A field with nothing typed in it. Access calls this null."
+    },
+    {
+     "term": "Is Null",
+     "say": "Finds records where the field is empty. Is Not Null finds records where it is filled in."
+    }
+   ],
+   "steps": [
+    "Type <strong>Not</strong> and the value that you want to leave out.",
+    "Run the query. Are records missing? Maybe the field is empty there.",
+    "Do you want the empty ones too? Type <strong>Is Null</strong> in the row <strong>or</strong>."
+   ],
+   "access": {
+    "mouse": "type <strong>Is Null</strong> or <strong>Is Not Null</strong> in the <strong>Criteria</strong> row, with no quotation marks.",
+    "note": "Capital letters do not matter. If you see \"Is Null\" with quotation marks, Access is looking for that text. Take the marks away."
+   },
+   "images": [
+    {
+     "src": "access-course/not-finds-the-others.svg",
+     "alt": "The criteria are Not Dog. Misty the cat, Pepper the rabbit and Hazel the guinea pig are in the result. Biscuit and Rolo are dogs, so they are left out",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/not-skips-empty-fields.svg",
+     "alt": "Four animals and their carers. Ana cares for Biscuit, Ben for Misty, and Pepper has no carer. Not Ana finds only Misty. Is Null finds only Pepper, because the field Carer is empty",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Not blue",
+    "intro": "<p>Run this query. Then type <strong>Is Null</strong> in the row or, under Colour, and run it again.</p>",
+    "base": {
+     "file": "swimming-pool",
+     "query": true,
+     "tables": [
+      {
+       "name": "LostItems",
+       "fields": [
+        [
+         "ItemID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Colour",
+         "text"
+        ],
+        [
+         "Shelf",
+         "number"
+        ],
+        [
+         "FoundOn",
+         "date"
+        ],
+        [
+         "Returned",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Towel",
+         "Blue",
+         1,
+         "2026-05-02",
+         false
+        ],
+        [
+         2,
+         "Goggles",
+         "Black",
+         2,
+         "2026-05-03",
+         true
+        ],
+        [
+         3,
+         "Swim cap",
+         null,
+         2,
+         "2026-05-09",
+         false
+        ],
+        [
+         4,
+         "Water bottle",
+         "Green",
+         3,
+         "2026-05-16",
+         false
+        ],
+        [
+         5,
+         "Beach towel",
+         "Red",
+         1,
+         "2026-05-23",
+         true
+        ],
+        [
+         6,
+         "Flip-flops",
+         "Blue",
+         4,
+         "2026-05-31",
+         false
+        ],
+        [
+         7,
+         "Goggles",
+         "Blue",
+         2,
+         "2026-06-01",
+         false
+        ],
+        [
+         8,
+         "Towel",
+         null,
+         1,
+         "2026-06-06",
+         false
+        ],
+        [
+         9,
+         "Umbrella",
+         "Black",
+         5,
+         "2026-06-13",
+         true
+        ],
+        [
+         10,
+         "Watch",
+         null,
+         3,
+         "2026-06-20",
+         false
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "tools": [],
+     "queries": [
+      {
+       "name": "Not blue",
+       "of": "LostItems",
+       "grid": [
+        [
+         "Item"
+        ],
+        [
+         "Colour",
+         {
+          "criteria": "Not \"Blue\""
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Not blue"
+    },
+    "explain": [
+     "First you see 4 items: they have a colour, and it is not blue.",
+     "With Is Null you see 3 more. Nobody wrote down their colour.",
+     "Is Not Null finds the 7 items that have a colour."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\"Is Null\"",
+     "why": "With quotation marks, Access looks for that text.",
+     "right": "Is Null"
+    },
+    {
+     "wrong": "Not \"Blue\", when you want the unknown colours too",
+     "why": "Not leaves out the empty fields.",
+     "right": "Not \"Blue\" Or Is Null"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Which colour is missing?",
+     "task": "<p>Change this query, so that it finds the items with <strong>no colour</strong>. Then somebody can look at them and fill it in.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "queries": [
+       {
+        "name": "No colour",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Colour"
+         ],
+         [
+          "Shelf"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "No colour"
+     },
+     "explain": "<p>Type Is Null under Colour. You see Swim cap, Towel and Watch.</p>",
+     "do": [
+      "Column Colour: Criteria = Is Null",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "No colour",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Colour",
+          {
+           "criteria": "Is Null"
+          }
+         ],
+         [
+          "Shelf"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Maybe not black",
+     "task": "<p>A man lost something. He does not know the colour, but it was <strong>not black</strong>. Make a new query with <strong>Item</strong> and <strong>Colour</strong>. It finds what is not black, and also the items with <strong>no colour</strong>. Use the row or.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "open": "LostItems"
+     },
+     "explain": "<p>Type Not Black in the Criteria row and Is Null in the row or. You see 8 items.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table LostItems]",
+      "[Add field Item]",
+      "[Add field Colour]",
+      "Column Colour: Criteria = Not Black, or = Is Null",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Colour",
+          {
+           "criteria": "Not \"Black\"",
+           "or": "Is Null"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Not does not find empty fields.",
+    "Use Is Null to find them."
+   ]
+  },
+  {
+   "id": "wildcards",
+   "lesson": "wildcards",
+   "title": "Wildcards",
+   "intro": "<p>A <strong>wildcard</strong> stands for letters that you do not know.</p><ul><li><strong>*</strong> stands for any number of characters</li><li><strong>?</strong> stands for exactly one character</li></ul><p>Access puts the word <strong>Like</strong> before the pattern.</p>",
+   "terms": [
+    {
+     "term": "Wildcard",
+     "say": "A sign that stands for letters you do not know."
+    },
+    {
+     "term": "Asterisk (*)",
+     "say": "Stands for any number of characters, even none. B* finds Bruno and Biscuit."
+    },
+    {
+     "term": "Question mark (?)",
+     "say": "Stands for exactly one character. R?lo finds Rolo."
+    },
+    {
+     "term": "Like",
+     "say": "The word that goes before a pattern with wildcards, such as Like \"B*\"."
+    }
+   ],
+   "steps": [
+    "Write down the letters that you know.",
+    "Put a <strong>*</strong> where any number of letters can be missing.",
+    "Put a <strong>?</strong> for each single letter that you cannot read.",
+    "Run the query. Too many records? Add more letters to the pattern."
+   ],
+   "access": {
+    "mouse": "type the pattern in the <strong>Criteria</strong> row, such as <strong>B*</strong>.",
+    "note": "When you leave the box, Access writes <strong>Like \"B*\"</strong>. You can also type all of it yourself."
+   },
+   "images": [
+    {
+     "src": "access-course/asterisk-patterns.svg",
+     "alt": "B and an asterisk finds names that start with B, such as Biscuit and Bruno. An asterisk and o finds names that end in o, such as Rolo and Bruno. An e between two asterisks finds names with an e in them, such as Pepper and Hazel",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/question-mark-one-character.svg",
+     "alt": "The pattern is R, question mark, l, o. It finds Rolo and Rilo. It does not find Rollo, which has two letters there, or Rlo, which has no letter there",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "All kinds of towels",
+    "intro": "<p>Run this query. Then try <strong>Towel*</strong> in place of <strong>*towel*</strong>. Which item goes away?</p>",
+    "base": {
+     "file": "swimming-pool",
+     "query": true,
+     "tables": [
+      {
+       "name": "LostItems",
+       "fields": [
+        [
+         "ItemID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Colour",
+         "text"
+        ],
+        [
+         "Shelf",
+         "number"
+        ],
+        [
+         "FoundOn",
+         "date"
+        ],
+        [
+         "Returned",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Towel",
+         "Blue",
+         1,
+         "2026-05-02",
+         false
+        ],
+        [
+         2,
+         "Goggles",
+         "Black",
+         2,
+         "2026-05-03",
+         true
+        ],
+        [
+         3,
+         "Swim cap",
+         null,
+         2,
+         "2026-05-09",
+         false
+        ],
+        [
+         4,
+         "Water bottle",
+         "Green",
+         3,
+         "2026-05-16",
+         false
+        ],
+        [
+         5,
+         "Beach towel",
+         "Red",
+         1,
+         "2026-05-23",
+         true
+        ],
+        [
+         6,
+         "Flip-flops",
+         "Blue",
+         4,
+         "2026-05-31",
+         false
+        ],
+        [
+         7,
+         "Goggles",
+         "Blue",
+         2,
+         "2026-06-01",
+         false
+        ],
+        [
+         8,
+         "Towel",
+         null,
+         1,
+         "2026-06-06",
+         false
+        ],
+        [
+         9,
+         "Umbrella",
+         "Black",
+         5,
+         "2026-06-13",
+         true
+        ],
+        [
+         10,
+         "Watch",
+         null,
+         3,
+         "2026-06-20",
+         false
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "tools": [],
+     "queries": [
+      {
+       "name": "Towels",
+       "of": "LostItems",
+       "grid": [
+        [
+         "Item",
+         {
+          "criteria": "Like \"*towel*\""
+         }
+        ],
+        [
+         "Colour"
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Towels"
+    },
+    "explain": [
+     "*towel* finds 3 items, and one of them is Beach towel.",
+     "Towel* finds only items that start with Towel.",
+     "Capital letters do not matter here."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "*W for words that start with W",
+     "why": "The * stands for letters before the W, so it finds words that end in W.",
+     "right": "W*"
+    },
+    {
+     "wrong": "= \"W*\"",
+     "why": "With = in place of Like, the * is a normal star.",
+     "right": "Like \"W*\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "It starts with W",
+     "task": "<p>The note says that the item starts with <strong>W</strong>, but the rest is wet and nobody can read it. Change this query, so that it finds these items.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "queries": [
+       {
+        "name": "Starts with W",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Shelf"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Starts with W"
+     },
+     "explain": "<p>Type W* under Item. You see Water bottle and Watch.</p>",
+     "do": [
+      "Column Item: Criteria = W*",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Starts with W",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item",
+          {
+           "criteria": "Like \"W*\""
+          }
+         ],
+         [
+          "Shelf"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "One letter is gone",
+     "task": "<p>The first letter of a label is gone, and the rest says <strong>atch</strong>. Make a new query with <strong>Item</strong> and <strong>FoundOn</strong>. It finds items with exactly <strong>one character</strong> before atch.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "open": "LostItems"
+     },
+     "explain": "<p>Type ?atch under Item. You see Watch.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table LostItems]",
+      "[Add field Item]",
+      "[Add field FoundOn]",
+      "Column Item: Criteria = ?atch",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item",
+          {
+           "criteria": "Like \"?atch\""
+          }
+         ],
+         [
+          "FoundOn"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Use * for any number of characters and ? for exactly one."
+   ]
+  },
+  {
+   "id": "dates-and-between",
+   "lesson": "dates-and-between",
+   "title": "Dates and Between",
+   "intro": "<p><strong>Between</strong> finds everything from one value to another, with both ends. It works with numbers, prices and dates.</p><p>A date in criteria has a <strong>#</strong> before and after it. Before a date is &lt;, and after a date is &gt;.</p>",
+   "terms": [
+    {
+     "term": "Between ... And ...",
+     "say": "Finds values from the first one to the last one, and includes both."
+    },
+    {
+     "term": "Number signs (#)",
+     "say": "The marks # # around a date in criteria, such as #5-Mar-2026#."
+    }
+   ],
+   "steps": [
+    "Write down the first and the last value that you want.",
+    "Type <strong>Between</strong>, the first value, <strong>And</strong>, the last value.",
+    "Type the month of a date in letters, such as 5-Mar-2026.",
+    "Run the query and check both ends."
+   ],
+   "access": {
+    "mouse": "type the date in the <strong>Criteria</strong> row, such as <strong>5-Mar-2026</strong>.",
+    "note": "When you leave the box, Access puts the # signs around the date. It may also show the date in the style of your computer, such as #05/03/2026#."
+   },
+   "images": [
+    {
+     "src": "access-course/between-includes-both-ends.svg",
+     "alt": "The ages 1 to 7. Between 2 And 5 finds 2, 3, 4 and 5. The first value, 2, and the last value, 5, are both in the result",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/dates-with-number-signs.svg",
+     "alt": "The criteria are Between 1 March 2026 And 31 March 2026, with number signs around each date. Biscuit came on 5 March and Smudge on 31 March, so they are in the result. Bruno came on 28 February and Dusty on 1 April, so they are left out",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Found in May",
+    "intro": "<p>Run this query. Then change <strong>31</strong> to <strong>30</strong> and run it again. Which item goes away?</p>",
+    "base": {
+     "file": "swimming-pool",
+     "query": true,
+     "tables": [
+      {
+       "name": "LostItems",
+       "fields": [
+        [
+         "ItemID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Colour",
+         "text"
+        ],
+        [
+         "Shelf",
+         "number"
+        ],
+        [
+         "FoundOn",
+         "date"
+        ],
+        [
+         "Returned",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Towel",
+         "Blue",
+         1,
+         "2026-05-02",
+         false
+        ],
+        [
+         2,
+         "Goggles",
+         "Black",
+         2,
+         "2026-05-03",
+         true
+        ],
+        [
+         3,
+         "Swim cap",
+         null,
+         2,
+         "2026-05-09",
+         false
+        ],
+        [
+         4,
+         "Water bottle",
+         "Green",
+         3,
+         "2026-05-16",
+         false
+        ],
+        [
+         5,
+         "Beach towel",
+         "Red",
+         1,
+         "2026-05-23",
+         true
+        ],
+        [
+         6,
+         "Flip-flops",
+         "Blue",
+         4,
+         "2026-05-31",
+         false
+        ],
+        [
+         7,
+         "Goggles",
+         "Blue",
+         2,
+         "2026-06-01",
+         false
+        ],
+        [
+         8,
+         "Towel",
+         null,
+         1,
+         "2026-06-06",
+         false
+        ],
+        [
+         9,
+         "Umbrella",
+         "Black",
+         5,
+         "2026-06-13",
+         true
+        ],
+        [
+         10,
+         "Watch",
+         null,
+         3,
+         "2026-06-20",
+         false
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "tools": [],
+     "queries": [
+      {
+       "name": "Found in May",
+       "of": "LostItems",
+       "grid": [
+        [
+         "Item"
+        ],
+        [
+         "FoundOn",
+         {
+          "criteria": "Between #1-May-2026# And #31-May-2026#"
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Found in May"
+    },
+    "explain": [
+     "You see 6 items. Somebody found the flip-flops on 31 May, the last day.",
+     "With 30 May as the last date, the flip-flops are not in the result.",
+     "&lt;#1-Jun-2026# finds the same 6 items here, because there is nothing older than May."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Between 1-May-2026 Or 31-May-2026",
+     "why": "Between always goes with And.",
+     "right": "Between 1-May-2026 And 31-May-2026"
+    },
+    {
+     "wrong": "5/3/2026",
+     "why": "It can be 5 March or 3 May.",
+     "right": "5-Mar-2026"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Shelves 2 to 4",
+     "task": "<p>Change this query, so that it finds what is on shelf <strong>2, 3 or 4</strong>. Use Between.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "queries": [
+       {
+        "name": "Shelves 2 to 4",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Shelf"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Shelves 2 to 4"
+     },
+     "explain": "<p>Type Between 2 And 4 under Shelf. You see 6 items.</p>",
+     "do": [
+      "Column Shelf: Criteria = Between 2 And 4",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Shelves 2 to 4",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Shelf",
+          {
+           "criteria": "Between 2 And 4"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The first half of June",
+     "task": "<p>Make a new query with <strong>Item</strong> and <strong>FoundOn</strong>. It finds what came in <strong>from 1 June 2026 to 15 June 2026</strong>. Use Between.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "open": "LostItems"
+     },
+     "explain": "<p>Type Between 1-Jun-2026 And 15-Jun-2026 under FoundOn. You see Goggles, Towel and Umbrella.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table LostItems]",
+      "[Add field Item]",
+      "[Add field FoundOn]",
+      "Column FoundOn: Criteria = Between 1-Jun-2026 And 15-Jun-2026",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "FoundOn",
+          {
+           "criteria": "Between #1-Jun-2026# And #15-Jun-2026#"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Between includes the first and the last value.",
+    "Put # signs around dates."
+   ]
+  },
+  {
+   "id": "yes-no-and-the-right-criteria",
+   "lesson": "yes-no-and-the-right-criteria",
+   "title": "Yes/No fields and the right criteria",
+   "intro": "<p>In a Yes/No field, a tick is <strong>Yes</strong> and an empty box is <strong>No</strong>. Type the word with no quotation marks.</p><p>For a longer question, take the sentence apart. Each part becomes one rule under one field.</p>",
+   "terms": [
+    {
+     "term": "Yes/No criteria",
+     "say": "Type Yes to find ticked boxes, or No to find boxes with no tick. Do not use quotation marks."
+    }
+   ],
+   "steps": [
+    "Say the question in words.",
+    "Take it apart: which field does each part talk about?",
+    "Type a rule for each part. The same row for AND, the row or for OR.",
+    "Run the query.",
+    "Check one record that should be in the result, and one that should not."
+   ],
+   "access": {
+    "mouse": "type <strong>Yes</strong> or <strong>No</strong> in the <strong>Criteria</strong> row under the field with the tick boxes.",
+    "note": "True and False work too."
+   },
+   "images": [
+    {
+     "src": "access-course/yes-no-criteria.svg",
+     "alt": "Adopted is a Yes/No field with tick boxes. The criteria Yes find Misty and Clover, who have a tick. The criteria No find Biscuit and Pepper, who have no tick",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/say-it-in-words-first.svg",
+     "alt": "The question is: young cats that still need a home. Cats becomes Species, Cat. Young becomes Age, less than 5. Need a home becomes Adopted, No. Then check the result: Dusty is a cat of 3 with no home, so he should be in it. Misty has a home, so she should not",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/which-criteria-do-i-need.svg",
+     "alt": "Both must be true: the same row. Either one: the or row. Anything but this: Not Dog. Nothing typed in: Is Null. Only a part of the word: Like B and an asterisk. From here to there: Between 2 And 5. A date: number signs around it. A tick box: Yes or No",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Blue things that are still here",
+    "intro": "<p>“Which blue things did nobody pick up yet?” Run this query. Then change <strong>No</strong> to <strong>Yes</strong>.</p>",
+    "base": {
+     "file": "swimming-pool",
+     "query": true,
+     "tables": [
+      {
+       "name": "LostItems",
+       "fields": [
+        [
+         "ItemID",
+         "auto"
+        ],
+        [
+         "Item",
+         "text"
+        ],
+        [
+         "Colour",
+         "text"
+        ],
+        [
+         "Shelf",
+         "number"
+        ],
+        [
+         "FoundOn",
+         "date"
+        ],
+        [
+         "Returned",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Towel",
+         "Blue",
+         1,
+         "2026-05-02",
+         false
+        ],
+        [
+         2,
+         "Goggles",
+         "Black",
+         2,
+         "2026-05-03",
+         true
+        ],
+        [
+         3,
+         "Swim cap",
+         null,
+         2,
+         "2026-05-09",
+         false
+        ],
+        [
+         4,
+         "Water bottle",
+         "Green",
+         3,
+         "2026-05-16",
+         false
+        ],
+        [
+         5,
+         "Beach towel",
+         "Red",
+         1,
+         "2026-05-23",
+         true
+        ],
+        [
+         6,
+         "Flip-flops",
+         "Blue",
+         4,
+         "2026-05-31",
+         false
+        ],
+        [
+         7,
+         "Goggles",
+         "Blue",
+         2,
+         "2026-06-01",
+         false
+        ],
+        [
+         8,
+         "Towel",
+         null,
+         1,
+         "2026-06-06",
+         false
+        ],
+        [
+         9,
+         "Umbrella",
+         "Black",
+         5,
+         "2026-06-13",
+         true
+        ],
+        [
+         10,
+         "Watch",
+         null,
+         3,
+         "2026-06-20",
+         false
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "tools": [],
+     "queries": [
+      {
+       "name": "Blue and still here",
+       "of": "LostItems",
+       "grid": [
+        [
+         "Item"
+        ],
+        [
+         "Colour",
+         {
+          "criteria": "\"Blue\""
+         }
+        ],
+        [
+         "Returned",
+         {
+          "criteria": "No"
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Blue and still here"
+    },
+    "explain": [
+     "With No you see 3 items: they have no tick in Returned.",
+     "With Yes you see nothing, because no blue item went back to its owner.",
+     "An empty result can be right. Look in the table to be sure."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\"No\"",
+     "why": "The field does not hold text, so Access says: Data type mismatch.",
+     "right": "No"
+    },
+    {
+     "wrong": "Is Null for a box with no tick",
+     "why": "A Yes/No field is never empty.",
+     "right": "No"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Back with the owner",
+     "task": "<p>Change this query, so that it finds the items that <strong>went back</strong> to their owners.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "queries": [
+       {
+        "name": "Went back",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Colour"
+         ],
+         [
+          "Returned"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Went back"
+     },
+     "explain": "<p>Type Yes under Returned. You see 3 items: Goggles, Beach towel and Umbrella.</p>",
+     "do": [
+      "Column Returned: Criteria = Yes",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Went back",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item"
+         ],
+         [
+          "Colour"
+         ],
+         [
+          "Returned",
+          {
+           "criteria": "Yes"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Three rules",
+     "task": "<p>“Do you have a towel of any kind from May that nobody picked up?” Make a new query with <strong>Item</strong>, <strong>FoundOn</strong> and <strong>Returned</strong>, in this order. The item has the word <strong>towel</strong> in it, and it came in <strong>from 1 to 31 May 2026</strong>.</p>",
+     "starter": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "tools": [],
+      "open": "LostItems"
+     },
+     "explain": "<p>Type *towel* under Item, Between 1-May-2026 And 31-May-2026 under FoundOn, and No under Returned, all in one row. You see 1 item, a towel from 2 May.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table LostItems]",
+      "[Add field Item]",
+      "[Add field FoundOn]",
+      "[Add field Returned]",
+      "Column Item: Criteria = *towel*",
+      "Column FoundOn: Criteria = Between 1-May-2026 And 31-May-2026",
+      "Column Returned: Criteria = No",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "swimming-pool",
+      "query": true,
+      "tables": [
+       {
+        "name": "LostItems",
+        "fields": [
+         [
+          "ItemID",
+          "auto"
+         ],
+         [
+          "Item",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Shelf",
+          "number"
+         ],
+         [
+          "FoundOn",
+          "date"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Towel",
+          "Blue",
+          1,
+          "2026-05-02",
+          false
+         ],
+         [
+          2,
+          "Goggles",
+          "Black",
+          2,
+          "2026-05-03",
+          true
+         ],
+         [
+          3,
+          "Swim cap",
+          null,
+          2,
+          "2026-05-09",
+          false
+         ],
+         [
+          4,
+          "Water bottle",
+          "Green",
+          3,
+          "2026-05-16",
+          false
+         ],
+         [
+          5,
+          "Beach towel",
+          "Red",
+          1,
+          "2026-05-23",
+          true
+         ],
+         [
+          6,
+          "Flip-flops",
+          "Blue",
+          4,
+          "2026-05-31",
+          false
+         ],
+         [
+          7,
+          "Goggles",
+          "Blue",
+          2,
+          "2026-06-01",
+          false
+         ],
+         [
+          8,
+          "Towel",
+          null,
+          1,
+          "2026-06-06",
+          false
+         ],
+         [
+          9,
+          "Umbrella",
+          "Black",
+          5,
+          "2026-06-13",
+          true
+         ],
+         [
+          10,
+          "Watch",
+          null,
+          3,
+          "2026-06-20",
+          false
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "LostItems",
+        "grid": [
+         [
+          "Item",
+          {
+           "criteria": "Like \"*towel*\""
+          }
+         ],
+         [
+          "FoundOn",
+          {
+           "criteria": "Between #1-May-2026# And #31-May-2026#"
+          }
+         ],
+         [
+          "Returned",
+          {
+           "criteria": "No"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Say your question in words first.",
+    "Then check a few records to see that the result is right."
+   ]
+  }
+ ]
+}

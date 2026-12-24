@@ -1,0 +1,587 @@
+{
+ "title": "Section 5 Notes: Extras and Different Apps",
+ "summary": "Detailed notes for Section 5 of Markdown Basic: task lists, footnotes, alert boxes, a little HTML and how Markdown differs between apps, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "task-lists",
+   "lesson": "task-lists",
+   "title": "Task lists",
+   "intro": "<p>A <strong>task list</strong> shows a tick box beside each job. Type a dash, a space, <code>[ ]</code>, another space and the job. An <code>x</code> between the brackets gives a <strong>ticked box</strong>. Not every app has task lists.</p>",
+   "terms": [
+    {
+     "term": "Task list",
+     "say": "A list with a box for each job. Start each line with - [ ] and a space."
+    },
+    {
+     "term": "Ticked box",
+     "say": "A box that shows a job is done. Type x between the brackets."
+    }
+   ],
+   "steps": [
+    "Type a dash and a space.",
+    "Type <code>[ ]</code> with one space inside.",
+    "Type a space, then the job.",
+    "When the job is done, change <code>[ ]</code> to <code>[x]</code>."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-task-list.svg",
+     "alt": "A task list. You type - [x] Maths, - [ ] Science and - [ ] Art. The page shows three tick boxes beside the jobs. Only the box beside Maths is ticked."
+    },
+    {
+     "src": "markdown-course/md-task-box.svg",
+     "alt": "Four ways to type a task box. - [ ] gives an empty box and - [x] gives a ticked box. - [] and -[ ] are wrong, and no box shows."
+    }
+   ],
+   "example": {
+    "title": "a packing list",
+    "intro": "<p>Click <strong>Try it</strong>. Add one more thing to pack.</p>",
+    "code": [
+     "## Pack",
+     "",
+     "- [x] Water bottle",
+     "- [ ] Sun hat",
+     "- [ ] Map"
+    ],
+    "explain": [
+     "The water bottle is packed, so its box is ticked.",
+     "The other two boxes are empty."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "- [] Sun hat",
+     "why": "There is no space inside the box.",
+     "right": "- [ ] Sun hat"
+    },
+    {
+     "wrong": "- [x]Sun hat",
+     "why": "There is no space after the box.",
+     "right": "- [x] Sun hat"
+    },
+    {
+     "wrong": "[ ] Sun hat",
+     "why": "There is no dash before the box.",
+     "right": "- [ ] Sun hat"
+    }
+   ],
+   "remember": [
+    "Type <code>- [ ]</code> with a space between the brackets.",
+    "Type <code>- [x]</code> for a job that is done.",
+    "Not every app has task lists."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Tick it",
+     "task": "<p>Tick the box for <strong>Sleep early</strong>.</p>",
+     "starter": [
+      "- [ ] Sleep early"
+     ],
+     "solution": [
+      "- [x] Sleep early"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put x in place of the space.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the boxes",
+     "task": "<p>Make both lines into empty boxes.</p>",
+     "starter": [
+      "- [] Walk",
+      "-[ ] Swim"
+     ],
+     "solution": [
+      "- [ ] Walk",
+      "- [ ] Swim"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One space goes inside the box, and one after the dash.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Boxes inside boxes",
+     "task": "<p>Put <strong>Flour</strong> inside <strong>Shop</strong>, as a smaller job with its own box.</p>",
+     "starter": [
+      "- [ ] Shop",
+      "Flour"
+     ],
+     "solution": [
+      "- [ ] Shop",
+      "  - [ ] Flour"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two spaces put the second item inside the first.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "footnotes",
+   "lesson": "footnotes",
+   "title": "Footnotes",
+   "intro": "<p>A <strong>footnote</strong> gives an extra fact without breaking up a sentence. Put a mark such as <code>[^1]</code> after the words, and a <strong>note line</strong> with the same label at the bottom.</p>",
+   "terms": [
+    {
+     "term": "Footnote",
+     "say": "An extra note that shows at the bottom of the page."
+    },
+    {
+     "term": "Note line",
+     "say": "The line that holds the words of a footnote."
+    }
+   ],
+   "steps": [
+    "Straight after the words, type <code>[^1]</code>.",
+    "Leave a blank line at the bottom of the page.",
+    "Type <code>[^1]:</code>, a space and the note.",
+    "Press Run and click the small number."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-footnote.svg",
+     "alt": "A footnote. You type The Nile is long.[^1] and, at the bottom, [^1]: From my atlas. The page shows a small number 1 after the sentence, and the note From my atlas at the bottom, under a line."
+    },
+    {
+     "src": "markdown-course/md-footnote-order.svg",
+     "alt": "Footnote numbers follow the order in the text. The text uses [^bee] first and [^ant] second. The page numbers the bee note 1 and the ant note 2, whatever the labels say."
+    }
+   ],
+   "example": {
+    "title": "two notes",
+    "intro": "<p>Click <strong>Try it</strong>. Swap the two sentences and see the numbers change.</p>",
+    "code": [
+     "Our club is new.[^new]",
+     "",
+     "It meets in the hall.[^hall]",
+     "",
+     "[^new]: It began in May.",
+     "[^hall]: Use the side door."
+    ],
+    "explain": [
+     "Each label matches its note line.",
+     "The page shows numbers in place of the words."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A fact.[^1]\n\n[^1] From a book.",
+     "why": "The colon is missing.",
+     "right": "A fact.[^1]\n\n[^1]: From a book."
+    },
+    {
+     "wrong": "A fact.[^my note]\n\n[^my note]: From a book.",
+     "why": "A label cannot have a space.",
+     "right": "A fact.[^my-note]\n\n[^my-note]: From a book."
+    },
+    {
+     "wrong": "A fact.\n\n[^1]: From a book.",
+     "why": "Nothing in the text points to the note, so it does not show.",
+     "right": "A fact.[^1]\n\n[^1]: From a book."
+    }
+   ],
+   "remember": [
+    "Use the same label in the text and in the note line.",
+    "Put a colon after the label in the note line.",
+    "The page numbers footnotes in the order you use them."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the mark",
+     "task": "<p>Add the mark so that the note shows.</p>",
+     "starter": [
+      "Owls turn their heads.",
+      "",
+      "[^1]: From a bird book."
+     ],
+     "solution": [
+      "Owls turn their heads.[^1]",
+      "",
+      "[^1]: From a bird book."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The mark goes straight after the sentence.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Match the labels",
+     "task": "<p>Fix the page so that the note shows.</p>",
+     "starter": [
+      "We won.[^game]",
+      "",
+      "[^match]: It was in June."
+     ],
+     "solution": [
+      "We won.[^game]",
+      "",
+      "[^game]: It was in June."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both labels must be the same.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One note, two places",
+     "task": "<p>Make both sentences point to the same note.</p>",
+     "starter": [
+      "Red is warm.[^art]",
+      "",
+      "Blue is cool.",
+      "",
+      "[^art]: From art class."
+     ],
+     "solution": [
+      "Red is warm.[^art]",
+      "",
+      "Blue is cool.[^art]",
+      "",
+      "[^art]: From art class."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can use a label more than once.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "alert-boxes",
+   "lesson": "alert-boxes",
+   "title": "Alert boxes",
+   "intro": "<p>An <strong>alert box</strong> is a quote with the <strong>alert type</strong> alone on its first line. It makes a point stand out. GitHub has five types: NOTE, TIP, IMPORTANT, WARNING and CAUTION.</p>",
+   "terms": [
+    {
+     "term": "Alert box",
+     "say": "A coloured box that makes an important point stand out."
+    },
+    {
+     "term": "Alert type",
+     "say": "The word in capitals that sets the kind of box, such as NOTE, TIP or WARNING."
+    }
+   ],
+   "steps": [
+    "Leave a blank line.",
+    "Type <code>&gt; [!TIP]</code> and press Enter.",
+    "Type <code>&gt;</code>, a space and your words.",
+    "Press Run and check the colour of the box."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-alert.svg",
+     "alt": "An alert box. You type > [!TIP] on the first line and > Start early. on the second. The page shows a green box with the word Tip and the words Start early."
+    },
+    {
+     "src": "markdown-course/md-alert-types.svg",
+     "alt": "Three kinds of alert box. NOTE makes a blue box for something useful to know. TIP makes a green box for a good idea. WARNING makes an orange box for a danger."
+    }
+   ],
+   "example": {
+    "title": "a note and a warning",
+    "intro": "<p>Click <strong>Try it</strong>. Change the NOTE to a TIP.</p>",
+    "code": [
+     "> [!NOTE]",
+     "> Club starts at four.",
+     "",
+     "> [!WARNING]",
+     "> Do not run indoors."
+    ],
+    "explain": [
+     "The blank line keeps the two boxes apart.",
+     "Each type has its own colour and title."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "> [!TIP] Drink water.",
+     "why": "The words are on the same line as the type.",
+     "right": "> [!TIP]\n> Drink water."
+    },
+    {
+     "wrong": "[!TIP]\nDrink water.",
+     "why": "There is no > at the start of the lines.",
+     "right": "> [!TIP]\n> Drink water."
+    },
+    {
+     "wrong": "> [! TIP]\n> Drink water.",
+     "why": "There is a space inside the brackets.",
+     "right": "> [!TIP]\n> Drink water."
+    }
+   ],
+   "remember": [
+    "Put <code>[!NOTE]</code>, <code>[!TIP]</code> or <code>[!WARNING]</code> alone on the first line of a quote.",
+    "Start every line of the box with <code>&gt;</code>.",
+    "Keep alert boxes for points that matter."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it a tip",
+     "task": "<p>Turn this quote into a tip box.</p>",
+     "starter": [
+      "> Label your bag."
+     ],
+     "solution": [
+      "> [!TIP]",
+      "> Label your bag."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add the type on a new first line.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the warning",
+     "task": "<p>Make this into a warning box.</p>",
+     "starter": [
+      "> [!WARNING] Wet paint."
+     ],
+     "solution": [
+      "> [!WARNING]",
+      "> Wet paint."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The words move to the next line.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A list in a box",
+     "task": "<p>Put both items in one note box, as bullets.</p>",
+     "starter": [
+      "- Pens",
+      "- Ruler"
+     ],
+     "solution": [
+      "> [!NOTE]",
+      "> - Pens",
+      "> - Ruler"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Every line of the box starts with &gt;.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "a-little-html",
+   "lesson": "a-little-html",
+   "title": "A little HTML",
+   "intro": "<p>A few <strong>HTML tags</strong> work inside Markdown on many websites, such as GitHub. <code>&lt;br&gt;</code> makes a new line, a <strong>comment</strong> is hidden, and a <strong>fold-out box</strong> hides words until you click.</p>",
+   "terms": [
+    {
+     "term": "HTML tag",
+     "say": "A word in angle brackets that tells a web page what to do."
+    },
+    {
+     "term": "Comment",
+     "say": "Words for the writer. They do not show on the page."
+    },
+    {
+     "term": "Fold-out box",
+     "say": "A box that opens when you click its title."
+    }
+   ],
+   "steps": [
+    "For a new line in a table cell, type <code>&lt;br&gt;</code>.",
+    "For a hidden note, type <code>&lt;!--</code>, your words and <code>--&gt;</code>.",
+    "For a fold-out box, type <code>&lt;details&gt;</code> and a <code>&lt;summary&gt;</code> title.",
+    "Leave a blank line, add your Markdown, leave a blank line and close with <code>&lt;/details&gt;</code>."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-br-comment.svg",
+     "alt": "Two pieces of HTML in Markdown. Maths<br>Art in a table cell shows Maths and Art on two lines. A comment, <!-- check this -->, does not show on the page at all."
+    },
+    {
+     "src": "markdown-course/md-fold-out.svg",
+     "alt": "A fold-out box. The Markdown has <details>, then <summary>Answer</summary>, a blank line, It is **7**., a blank line and </details>. The page shows only the title Answer until you click it. Then it shows It is 7, with 7 in bold."
+    }
+   ],
+   "example": {
+    "title": "a hint to open",
+    "intro": "<p>Click <strong>Try it</strong>. Open the hint in the preview.</p>",
+    "code": [
+     "<details>",
+     "<summary>Hint</summary>",
+     "",
+     "- It is a bird.",
+     "- It cannot fly.",
+     "",
+     "</details>"
+    ],
+    "explain": [
+     "Only the word Hint shows at first.",
+     "The blank lines let Markdown make the bullets."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<details>\n<summary>Hint</summary>\n**Look up.**\n</details>",
+     "why": "There is no blank line, so the stars show.",
+     "right": "<details>\n<summary>Hint</summary>\n\n**Look up.**\n\n</details>"
+    },
+    {
+     "wrong": "<! remember >",
+     "why": "A comment needs two dashes at each end.",
+     "right": "<!-- remember -->"
+    },
+    {
+     "wrong": "Red\\\n| A | B<br |",
+     "why": "The br tag is not closed with >.",
+     "right": "Red\\\n| A | B |"
+    }
+   ],
+   "remember": [
+    "Use <code>&lt;br&gt;</code> for a new line inside a table cell.",
+    "A comment is hidden on the page, but people who open your file can read it.",
+    "Leave a blank line under <code>&lt;/summary&gt;</code> and above <code>&lt;/details&gt;</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hide a note",
+     "task": "<p>Hide the words <strong>check this</strong>.</p>",
+     "starter": [
+      "Home time.",
+      "",
+      "check this"
+     ],
+     "solution": [
+      "Home time.",
+      "",
+      "<!-- check this -->"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put &lt;!-- before and --&gt; after.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two lines in a cell",
+     "task": "<p>Show Red and Blue on two lines in one cell.</p>",
+     "starter": [
+      "| Colours |",
+      "|---|",
+      "| Red Blue |"
+     ],
+     "solution": [
+      "| Colours |",
+      "|---|",
+      "| Red<br>Blue |"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The tag goes between the two words.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Build a fold-out box",
+     "task": "<p>Put the answer in a box with the title <strong>Answer</strong>.</p>",
+     "starter": [
+      "Paris"
+     ],
+     "solution": [
+      "<details>",
+      "<summary>Answer</summary>",
+      "",
+      "Paris",
+      "",
+      "</details>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The title goes in summary, inside details.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "different-apps",
+   "lesson": "different-apps",
+   "title": "Same idea, different app",
+   "intro": "<p>Each app has its own <strong>flavour</strong> of Markdown. This table shows what each app's help page listed.</p><div class=\"table-wrap\"><table class=\"lesson-table md-apps\"><thead><tr><th scope=\"col\">Format</th><th scope=\"col\">GitHub</th><th scope=\"col\">Google Docs</th><th scope=\"col\">Discord</th><th scope=\"col\">WhatsApp</th></tr></thead><tbody><tr><th scope=\"row\">Bold</th><td><code>**a**</code> or <code>__a__</code></td><td><code>**a**</code> or <code>__a__</code></td><td><code>**a**</code></td><td><code>*a*</code></td></tr><tr><th scope=\"row\">Italic</th><td><code>*a*</code> or <code>_a_</code></td><td><code>*a*</code> or <code>_a_</code></td><td><code>*a*</code> or <code>_a_</code></td><td><code>_a_</code></td></tr><tr><th scope=\"row\">Crossed out</th><td><code>~~a~~</code> or <code>~a~</code></td><td><code>~a~</code></td><td><code>~~a~~</code></td><td><code>~a~</code></td></tr><tr><th scope=\"row\">Headings</th><td><code>#</code> to <code>######</code></td><td><code>#</code> to <code>######</code></td><td><code>#</code> to <code>###</code></td><td>–</td></tr><tr><th scope=\"row\">Bullet list</th><td>Yes</td><td>–</td><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\">Numbered list</th><td>Yes</td><td>–</td><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\">Link with words</th><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td></tr><tr><th scope=\"row\">Code in backticks</th><td>Yes</td><td>–</td><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\">Quote with &gt;</th><td>Yes</td><td>–</td><td>Yes</td><td>Yes</td></tr><tr><th scope=\"row\">Tables</th><td>Yes</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope=\"row\">Task lists</th><td>Yes</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope=\"row\">Footnotes</th><td>Yes, not in wikis</td><td>–</td><td>–</td><td>–</td></tr><tr><th scope=\"row\">Alert boxes</th><td>Yes</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div><p><strong>–</strong> means that the app's Markdown help page did not list it when we checked (December 2026). The app may still do it in another way, such as with a button. Apps change, so check again.</p>",
+   "terms": [
+    {
+     "term": "Flavour",
+     "say": "One app's own version of Markdown."
+    }
+   ],
+   "steps": [
+    "Find out which app will show your words.",
+    "Check its help page.",
+    "Send a short test to yourself.",
+    "Send the real message."
+   ],
+   "images": [
+    {
+     "src": "markdown-course/md-app-bold.svg",
+     "alt": "Bold in different apps. In GitHub, Google Docs and Discord, two stars at each end make bold. In WhatsApp, one star at each end makes bold."
+    },
+    {
+     "src": "markdown-course/md-app-test.svg",
+     "alt": "Three steps before you send a message with marks. 1, check the app's help page. 2, send a short test to yourself. 3, send the real message."
+    }
+   ],
+   "example": {
+    "title": "a message that travels well",
+    "intro": "<p>Click <strong>Try it</strong>. These marks are in many apps. Still, test before you send.</p>",
+    "code": [
+     "_Sports day_ is soon.",
+     "",
+     "- Bring water",
+     "- Wear trainers",
+     "",
+     "> See you there!"
+    ],
+    "explain": [
+     "<code>_</code> at both ends makes italic text in all four apps.",
+     "Check bullets and quotes in the app that you use."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Come at *noon*.",
+     "why": "In GitHub, one star makes italic, not bold.",
+     "right": "Come at **noon**."
+    },
+    {
+     "wrong": "~old~ new",
+     "why": "This preview needs two ~ signs, although some apps use one.",
+     "right": "~~old~~ new"
+    },
+    {
+     "wrong": "__Stop__ here",
+     "why": "This is bold on GitHub but underlined in Discord. Stars are safer there.",
+     "right": "Stop here"
+    }
+   ],
+   "remember": [
+    "Apps do not all use the same marks.",
+    "Send a short test first.",
+    "Check the app's help page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "GitHub bold",
+     "task": "<p>Make <strong>now</strong> bold for GitHub.</p>",
+     "starter": [
+      "Go *now*."
+     ],
+     "solution": [
+      "Go **now**."
+     ],
+     "explain": "<ul class=\"pc-points\"><li>GitHub uses two stars.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Cross it out",
+     "task": "<p>Cross out <strong>Room 2</strong> for this page.</p>",
+     "starter": [
+      "Room 2 Room 5"
+     ],
+     "solution": [
+      "~~Room 2~~ Room 5"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use two ~ signs at each end.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A plan with a table",
+     "task": "<p>GitHub listed tables. Turn these lines into a table.</p>",
+     "starter": [
+      "Day: Friday",
+      "",
+      "Time: 4 pm"
+     ],
+     "solution": [
+      "| Day | Time |",
+      "|---|---|",
+      "| Friday | 4 pm |"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start with the headings, then the dash row.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

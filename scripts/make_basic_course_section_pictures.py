@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Section pictures for Code Like It's 1982 (images/basic-course/section-N-*.svg). Edit and re-run; never hand-edit the SVGs.
+Add one picture with each new section."""
+from section_pics_lib import *
+
+c = Course("basic-course")
+
+# 1 Meet BASIC: a program on the left, the screen of a 1980s home computer on the right
+p = Pic("A BASIC program with the lines 10 REM Hi, 20 CLS, 30 PRINT \"Hello\" and 40 PRINT 2+2, and a TV above a 1980s home computer that shows Hello and 4")
+p.rect(14, 60, 212, 170, ("#0b1220", "#334155"), 8, 2)
+for y, n, word, rest, col in ((98, "10", "REM Hi", "", "#94a3b8"), (134, "20", "CLS", "", "#f0abfc"), (170, "30", "PRINT", ' "Hello"', "#f0abfc"), (206, "40", "PRINT", " 2+2", "#f0abfc")):
+    p.text(26, y, n, 19, mono=True, anchor="start", fill="#93c5fd")
+    p.text(26 + 3 * 11.2, y, word, 19, mono=True, anchor="start", fill=col)
+    p.text(26 + (3 + len(word)) * 11.2, y, rest, 19, mono=True, anchor="start", fill="#86efac")
+p.line("M232 145H262")
+p.rect(272, 28, 194, 158, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(284, 40, 170, 134, ("#ffffff", "#ffffff"), 4, 1)
+p.text(296, 78, "Hello", 28, True, mono=True, anchor="start")
+p.text(296, 116, "4", 28, True, mono=True, anchor="start")
+p.rect(262, 212, 214, 104, ("#334155", "#0f172a"), 10, 3)
+for r in range(4):
+    for k in range(10):
+        p.rect(272 + k * 19.6, 222 + r * 21.5, 15, 16, ("#cbd5e1", "#cbd5e1"), 3, 1)
+p.line("M369 210V190", arrow=False)
+c.add(1, "section-1-meet-basic.svg", p)
+
+# 2 Talk to the Computer: the game from the project, and the secret number in a box
+p = Pic("A TV screen that shows I chose 1 to 10, Too low, Too high, Yes! and the question Guess 3? with the answer 7, beside a box labelled n that holds 7 and a dice")
+p.rect(14, 40, 262, 236, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(26, 52, 238, 212, ("#ffffff", "#ffffff"), 4, 1)
+for k, (s, col) in enumerate((("I chose 1 to 10.", "#1e293b"), ("Too low", "#b91c1c"), ("Too high", "#b91c1c"), ("Yes!", "#15803d"), ("Guess 3? 7", "#6d28d9"))):
+    p.text(38, 88 + k * 38, s, 22, True, mono=True, anchor="start", fill=col)
+p.rect(322, 62, 130, 104, BLUE, 10, 4)
+p.rect(362, 42, 50, 38, ("#ffffff", "#1d4ed8"), 8, 3)
+p.text(387, 69, "n", 24, True, mono=True, fill="#1d4ed8")
+p.text(387, 140, "7", 50, True, mono=True)
+p.rect(338, 206, 98, 98, ("#ffffff", "#475569"), 16, 4)
+for x, y in ((362, 230), (412, 230), (387, 255), (362, 280), (412, 280)):
+    p.circle(x, y, 8, ("#b45309", "#b45309"), 1)
+c.add(2, "section-2-talk-to-the-computer.svg", p)
+
+c.patch()

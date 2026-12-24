@@ -1,0 +1,149 @@
+<link rel="stylesheet" href="../css/quiz-game.css?v={{version}}">
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="bb" data-blastoff hidden>
+
+<button type="button" class="quiz-button" data-resume hidden>Go back to the game you were running</button>
+
+<section class="bb-panel" data-mine aria-labelledby="bb-mine" tabindex="-1" hidden>
+<div class="bb-mine-top"><h3 id="bb-mine">My quizzes</h3><button type="button" class="pdf-small" data-signout>Sign out</button></div>
+<p data-mine-note role="status" aria-live="polite"></p>
+<button type="button" class="quiz-button pdf-secondary bb-start" data-mine-undo hidden>Bring back the deleted quiz</button>
+<ul class="bb-mine-list" data-mine-list></ul>
+</section>
+
+<div class="np-field"><label for="bb-title">Quiz name</label>
+<input type="text" id="bb-title" class="pdf-text" data-title maxlength="80" placeholder="For example, Storage devices" autocomplete="off"></div>
+
+<div class="bb-panel">
+<h3>Add questions quickly</h3>
+<div class="bb-row">
+<div class="np-field"><label for="bb-ready">Ready-made questions from</label>
+<select id="bb-ready" class="pdf-text" data-ready-part><option value="">Choose a part of the site</option>{{quiz_sets}}</select></div>
+<div class="np-field"><label for="bb-ready-unit">Unit, lesson or section</label>
+<select id="bb-ready-unit" class="pdf-text" data-ready-pick disabled><option value="">Choose a part of the site first</option></select></div>
+<div class="np-field bb-time"><label for="bb-ready-n">How many?</label>
+<select id="bb-ready-n" class="pdf-text" data-ready-count><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+<button type="button" class="quiz-button" data-ready>Add these questions</button>
+</div>
+<div class="nt-buttons">
+<button type="button" class="quiz-button" data-csv>Import a CSV file</button>
+<button type="button" class="quiz-button pdf-secondary" data-template>Download the CSV template</button>
+<button type="button" class="quiz-button pdf-secondary" data-open>Open a saved quiz</button>
+</div>
+<input type="file" data-csv-file accept=".csv,.tsv,.txt,.xls,.xlsx,text/csv,text/plain" hidden aria-label="Import questions from a CSV file">
+<input type="file" data-open-file accept=".json,application/json" hidden aria-label="Open a saved quiz file">
+<input type="file" data-pic-file accept="image/*" hidden aria-label="Choose a picture for this question">
+</div>
+
+<section class="bb-panel" data-notes aria-labelledby="bb-notes" hidden>
+<h3 id="bb-notes">Make questions from notes</h3>
+<p>Choose a PDF or paste some text, and AI writes the questions. Use notes you wrote yourself, with no student names. Only the text in the box is sent to Cloudflare, which runs the AI.</p>
+<div class="bb-row">
+<button type="button" class="quiz-button pdf-secondary" data-notes-pdf>Choose a PDF</button>
+<div class="bb-row" data-notes-pages hidden>
+<div class="np-field bb-page"><label for="bb-notes-from">From page</label><input type="number" id="bb-notes-from" class="pdf-text" data-notes-from min="1" inputmode="numeric"></div>
+<div class="np-field bb-page"><label for="bb-notes-to">To page</label><input type="number" id="bb-notes-to" class="pdf-text" data-notes-to min="1" inputmode="numeric"></div>
+</div>
+</div>
+<input type="file" data-notes-file accept=".pdf,application/pdf" hidden aria-label="Choose a PDF of your notes">
+<div class="np-field"><label for="bb-notes-text">Notes</label>
+<textarea id="bb-notes-text" class="pdf-text" data-notes-text rows="7" placeholder="Paste your notes here, or choose a PDF"></textarea></div>
+<p class="bb-size" data-notes-size></p>
+<div class="bb-row">
+<div class="np-field bb-time"><label for="bb-notes-n">How many?</label>
+<select id="bb-notes-n" class="pdf-text" data-notes-count><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+<button type="button" class="quiz-button" data-notes-make>Make the questions</button>
+</div>
+<div class="bb-bar" data-notes-bar hidden></div>
+<p data-notes-note role="status" aria-live="polite"></p>
+</section>
+
+<p class="bb-message" data-message role="status" aria-live="polite"></p>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-undo hidden>Put the question back</button><button type="button" class="quiz-button pdf-secondary" data-undo-all hidden>Bring back my last quiz</button></div>
+
+<button type="button" class="quiz-button pdf-secondary bb-start" data-select hidden>Select questions to delete</button>
+<div class="bb-listbox">
+<ol class="bb-list" data-list></ol>
+<div class="bb-pickbar" data-pick-bar role="group" aria-label="Selected questions" hidden><strong data-pick-count role="status"></strong><button type="button" class="pdf-small" data-pick-all>Select all</button><button type="button" class="pdf-small bb-pick-delete" data-pick-delete>Delete selected</button><button type="button" class="pdf-small" data-pick-done>Cancel</button></div>
+</div>
+<p class="bb-count" data-count></p>
+<div class="nt-buttons">
+<button type="button" class="quiz-button" data-add>Add a question</button>
+<button type="button" class="quiz-button pdf-secondary" data-save>Save the quiz to my computer</button>
+<button type="button" class="quiz-button pdf-secondary" data-clear>Start a new quiz</button>
+</div>
+<div class="bb-panel" data-mine-save hidden>
+<div class="nt-buttons">
+<button type="button" class="quiz-button" data-mine-put>Save to My quizzes</button>
+<button type="button" class="quiz-button pdf-secondary" data-mine-copy>Save as a copy</button>
+</div>
+<p class="bb-saved" data-mine-state role="status" aria-live="polite"></p>
+</div>
+
+<div class="bb-panel">
+<h3>Game settings</h3>
+<div class="np-field bb-time"><label for="bb-secs">Time for every question</label>
+<select id="bb-secs" class="pdf-text" data-secs><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20" selected>20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option><option value="120">120 seconds</option></select></div>
+<div>
+<label class="bb-check"><input type="checkbox" data-mix-q> Mix up the order of the questions</label>
+<label class="bb-check"><input type="checkbox" data-mix-a checked> Mix up the answers, so the right ones are spread evenly from A to D</label>
+<label class="bb-check"><input type="checkbox" data-made-up> Give players made-up names, such as Turbo Otter</label>
+</div>
+<button type="button" class="bb-launch" data-launch>Launch the game</button>
+</div>
+
+<button type="button" class="bb-signin-link" data-signin-open aria-expanded="false">Teacher sign in</button>
+<form class="bb-panel" data-signin hidden>
+<h3>Teacher sign in</h3>
+<p>This is only for the teacher who runs ComputeLounge. Everyone else can keep a quiz with <strong>Save the quiz to my computer</strong>.</p>
+<div class="np-field"><label for="bb-pass">Password</label>
+<input type="password" id="bb-pass" class="pdf-text" data-pass autocomplete="current-password" maxlength="200" required></div>
+<label class="bb-check"><input type="checkbox" data-stay> Keep me signed in for 30 days (only on your own computer)</label>
+<p class="bb-signin-note" data-signin-note role="status" aria-live="polite"></p>
+<div class="nt-buttons"><button type="submit" class="quiz-button">Sign in</button><button type="button" class="quiz-button pdf-secondary" data-signin-close>Cancel</button></div>
+</form>
+
+</div>
+
+<h2>How to play</h2>
+<ol>
+<li>Make your questions, or add some with the buttons above. Each question needs 2 to 4 answers, with one marked as right.</li>
+<li>Press <strong>Launch the game</strong> and show your screen to the class. It shows a 6-number code and a QR code.</li>
+<li>Players go to <strong>computelounge.com/play</strong> on a phone, tablet or computer, type the code and choose a nickname and a ship. Up to 50 can play.</li>
+<li>Press <strong>Start the countdown</strong>. Everyone gets 4 seconds to read each question before the answers appear.</li>
+<li>After each question, the big screen shows the right answer and how many people chose each one. The flight map then shows the leading ships climbing.</li>
+<li>At the end you see the top three, the questions worth going over again, and a button to download the results as a CSV file.</li>
+</ol>
+
+<h2>How scoring works</h2>
+<ul>
+<li><strong>Right answer:</strong> 1,000 points, plus up to 500 for speed. Knowing the answer is always worth more than being quick.</li>
+<li><strong>Boosters:</strong> each player gets a few, about one for every four questions. A booster on a right answer earns 1,000 extra points, but a wrong answer loses 1,000. Players have to think about how sure they are.</li>
+<li><strong>Class fuel:</strong> every right answer adds fuel to one shared tank. If 60% of all answers are right, the whole class reaches the Moon together.</li>
+</ul>
+
+<h2>Importing from a CSV file</h2>
+<p>Download the template, fill it in with Excel or Google Sheets and save it as CSV. Use one row for each question, with these columns:</p>
+<table class="lesson-table">
+<thead><tr><th>Column</th><th>What to put in it</th></tr></thead>
+<tbody>
+<tr><td>Question</td><td>The question, up to 240 characters</td></tr>
+<tr><td>Answer 1 to Answer 4</td><td>The answers. Leave Answer 3 and Answer 4 empty if you do not need them</td></tr>
+<tr><td>Correct</td><td>The number (1 to 4), the letter (A to D) or the exact words of the right answer</td></tr>
+<tr><td>Time</td><td>Seconds to answer, from 5 to 120. This can be empty</td></tr>
+<tr><td>Explanation</td><td>Why the answer is right. This can be empty</td></tr>
+</tbody>
+</table>
+
+<h2>Good to know</h2>
+<ul>
+<li>Your quiz stays in your browser until you launch it. Press <strong>Save the quiz to my computer</strong> to keep a copy, including its pictures.</li>
+<li>While a game is running, the questions, nicknames and answers are held on our game server so every screen stays in step. They are deleted when you close the game, or after 2 hours at the latest. Download the results first if you want them.</li>
+<li>Players do not need an account or an email address. Ask them to use a first name or nickname, or turn on made-up names.</li>
+<li>The answers are mixed every time you launch, so the letters change from game to game. True or false questions, and answers such as "All of the above", keep their order. Untick <strong>Mix up the answers</strong> to keep your own order.</li>
+<li>To delete several questions at once, press <strong>Select questions to delete</strong>, tick the ones you do not want and press <strong>Delete selected</strong>. A button then lets you put them back.</li>
+<li>To remove a player before the game starts, click their ship. To stop anyone else joining, press <strong>Close the doors</strong>.</li>
+<li>The speaker button turns the music and sounds off or on. Players' phones start silent.</li>
+<li>Only add pictures you made or have permission to use, and avoid photos of students.</li>
+<li>If your device is set to reduce motion, the animations are turned off.</li>
+</ul>

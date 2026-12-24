@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A story turned into a circuit in three steps. 1, underline the key word: the light is on when it is dark and someone moves. 2, give each input a letter: D is dark, M is someone moves. 3, pick the gate: the word and means the AND gate, so X = D AND M.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From a story to a circuit</text>
+  <rect x="20" y="64" width="600" height="108" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="40" y="98" font-size="23" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">1. Underline the key word</text>
+  <text x="40" y="144" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">The light is on when it is dark</text>
+  <text x="388" y="144" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">and</text>
+  <path d="M364 153H412" stroke="#b91c1c" stroke-width="4"/>
+  <text x="424" y="144" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">someone moves.</text>
+  <rect x="20" y="186" width="600" height="128" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="220" font-size="23" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">2. Give each input a letter</text>
+  <text x="40" y="260" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">D = 1 when it is dark</text>
+  <text x="40" y="294" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">M = 1 when someone moves</text>
+  <rect x="20" y="328" width="600" height="138" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="362" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">3. Pick the gate</text>
+  <text x="40" y="404" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">“and” means AND</text>
+  <text x="40" y="444" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = D AND M</text>
+  <path d="M340.0 389.0H366.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M340.0 427.0H366.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M457.8 408.0H488.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(343.8 360.5) scale(1.9)" fill="#ffffff" stroke="#1e293b" stroke-width="1.84" stroke-linejoin="round"/>
+  <text x="408.4" y="414.46" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="322" y="398.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">D</text>
+  <text x="322" y="436.0" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">M</text>
+  <text x="506.20000000000005" y="417" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+</svg>

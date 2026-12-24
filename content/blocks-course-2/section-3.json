@@ -43,8 +43,161 @@
     "right",
     "gift"
    ],
-   "say": "New block! This is Pip's magic move. Look in the pink box: right, right, pick up. Tap the magic move block 3 times to put it in Pip's code. Then press Go.",
-   "win": "Magic! One move, used 3 times. Well done!"
+   "say": "Look in the pink box: right, right, pick up. That is one magic move. How many does Tobbo need? Tap the magic move block, then press Go.",
+   "tip": "One magic move walks 2 steps and picks up. Count what Tobbo must pick up. That is how many magic moves you need.",
+   "win": "Magic! One move, used 3 times. Well done!",
+   "lesson": {
+    "title": "The magic move",
+    "tell": "count",
+    "cols": 3,
+    "rows": 2,
+    "pip": [
+     0,
+     1
+    ],
+    "boards": [
+     {
+      "presents": [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     },
+     {
+      "presents": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    ],
+    "program": [
+     "magic",
+     "right",
+     "right",
+     "magic"
+    ],
+    "routine": [
+     "up",
+     "gift",
+     "down"
+    ],
+    "steps": [
+     {
+      "say": "Up, pick up, down. Then do it again over there! First, the long way.",
+      "program": [
+       "up",
+       "gift",
+       "down",
+       "right",
+       "right",
+       "up",
+       "gift",
+       "down"
+      ],
+      "run": true,
+      "end": "Look at the code. Up, pick up, down is there twice!"
+     },
+     {
+      "say": "So we put those 3 blocks in the pink box. We only do it once.",
+      "point": "m"
+     },
+     {
+      "say": "Now one magic move block does all 3 blocks in the pink box.",
+      "point": "0"
+     },
+     {
+      "say": "Watch! At each magic move, Tobbo does the pink box.",
+      "run": true,
+      "end": "We made the move once, and used it 2 times!"
+     },
+     {
+      "say": "The code is new, but the pink box is the same. How many times will Tobbo pick up?",
+      "program": [
+       "magic",
+       "right",
+       "magic",
+       "right",
+       "magic"
+      ],
+      "map": 1,
+      "ask": [
+       {
+        "dots": 1
+       },
+       {
+        "dots": 3
+       },
+       {
+        "dots": 2
+       }
+      ],
+      "right": 1,
+      "no": "Each magic move picks up 1 time. Count the magic move blocks.",
+      "yes": "Yes! There are 3 magic moves, so Tobbo picks up 3 times. Watch!",
+      "end": "One pink box, used 3 times. Now you try!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "move-2a",
+   "cols": 3,
+   "rows": 5,
+   "pip": [
+    1,
+    0
+   ],
+   "presents": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "blocks": [
+    "down",
+    "gift",
+    "magic"
+   ],
+   "solution": [
+    "magic",
+    "magic"
+   ],
+   "routine": [
+    "down",
+    "down",
+    "gift"
+   ],
+   "start": [
+    "magic",
+    "magic"
+   ],
+   "start_routine": [
+    "down",
+    "down"
+   ],
+   "into": "routine",
+   "say": "The magic move is not finished! Tobbo walks 2 steps, but does not pick up. Add one block to the pink box.",
+   "tip": "Add pick up to the pink box one time. Then Tobbo does it in every magic move.",
+   "win": "You added one block, and Tobbo picked up 2 times!"
   },
   {
    "id": "move-2",
@@ -88,8 +241,71 @@
     "magic",
     "magic"
    ],
-   "say": "Now you make the magic move. Pip's code uses it 3 times. Make a move that climbs one step. Tap the pink box at the top, then put the arrows in it.",
-   "win": "You made your own magic move! Pip climbed all the steps."
+   "say": "Now you make all of the magic move. Tobbo's code uses it 3 times. Tap the pink box at the top. Then put in the arrows to climb one step.",
+   "tip": "Look at the first step only. Tobbo goes up 1, then right 2. The next steps are the same, so the magic move works again.",
+   "win": "You made your own magic move! Tobbo climbed all the steps."
+  },
+  {
+   "id": "move-3a",
+   "cols": 6,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "presents": [
+    [
+     2,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "things": [
+    {
+     "type": "snowman",
+     "at": [
+      1,
+      1
+     ]
+    },
+    {
+     "type": "snowman",
+     "at": [
+      4,
+      1
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "magic"
+   ],
+   "solution": [
+    "magic",
+    "right",
+    "magic"
+   ],
+   "routine": [
+    "up",
+    "right",
+    "right",
+    "down"
+   ],
+   "start": [],
+   "start_routine": [
+    "up",
+    "right",
+    "right",
+    "down"
+   ],
+   "say": "This magic move hops over a snowman. Now you make Tobbo's code: hop, walk 1 step, then hop again.",
+   "tip": "You can use arrows and magic moves together. After the first hop, Tobbo is not next to a snowman yet. Walk 1 step right first.",
+   "win": "Hop, step, hop! Magic moves and arrows work together."
   },
   {
    "id": "move-3",
@@ -150,7 +366,8 @@
     "right",
     "down"
    ],
-   "say": "Make a magic move that hops over a snowman: up, right, right, down. Then use it in Pip's code. Pip must pick up everything on the way.",
+   "say": "Now you make it all! Make a magic move that hops over a snowman: up, right, right, down. Then use it in Tobbo's code. Pick up everything on the way.",
+   "tip": "Make the hop in the pink box first. Then look at the map. When is Tobbo next to a snowman? Hop! When is there a gap? Walk 1 step.",
    "win": "Hop, hop, hop! Your magic move worked 3 times."
   },
   {
@@ -201,8 +418,75 @@
     "right",
     "up"
    ],
-   "say": "Oh no! The magic move goes the wrong way. Press Go to see. Then fix the magic move so Pip goes down the steps.",
+   "say": "Oh no! The magic move goes the wrong way. Press Go to see. Then fix the magic move so Tobbo goes down the steps.",
+   "tip": "Tobbo's code is fine. The mistake is in the pink box, so you only fix it once. Which arrow goes the wrong way?",
    "win": "You fixed it! One fix made all 3 steps right."
+  },
+  {
+   "id": "move-5a",
+   "cols": 4,
+   "rows": 2,
+   "pip": [
+    0,
+    1
+   ],
+   "presents": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "things": [
+    {
+     "type": "ice",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      2,
+      0
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "gift",
+    "magic"
+   ],
+   "solution": [
+    "right",
+    "magic",
+    "right",
+    "right",
+    "magic"
+   ],
+   "routine": [
+    "up",
+    "gift",
+    "down"
+   ],
+   "start": [
+    "right",
+    "magic",
+    "right",
+    "right",
+    "magic"
+   ],
+   "start_routine": [],
+   "into": "routine",
+   "say": "Tobbo's code is ready, but the pink box is empty! Each {gift} is in a little gap above Tobbo. Make the magic move.",
+   "tip": "What must Tobbo do at each gap? Go up, pick up, then come back down. Tobbo must be back on the path to walk on.",
+   "win": "Up, pick up, down. Your magic move works at every gap!"
   },
   {
    "id": "move-5",
@@ -278,8 +562,124 @@
     "gift",
     "down"
    ],
-   "say": "Each {gift} is in a little gap above Pip. Make a magic move: up, pick up, down. Pip walks 1 step, then 2 steps, again and again. Use a repeat too.",
-   "win": "A magic move inside a repeat! Pip got everything."
+   "say": "A longer path! The magic move is ready. Tobbo walks 1 step, then uses it. Tobbo walks 2 steps, then uses it. Do all that 2 times. Use a repeat!",
+   "start_routine": [
+    "up",
+    "gift",
+    "down"
+   ],
+   "tip": "A magic move can go inside a repeat block, just like an arrow. Put all of this in the repeat: right, magic move, right, right, magic move.",
+   "win": "A magic move inside a repeat! Tobbo got everything."
+  },
+  {
+   "id": "move-6a",
+   "cols": 5,
+   "rows": 3,
+   "pip": [
+    0,
+    0
+   ],
+   "presents": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ],
+   "things": [
+    {
+     "type": "ice",
+     "at": [
+      0,
+      1
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      0,
+      2
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      2,
+      1
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      2,
+      2
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      4,
+      1
+     ]
+    },
+    {
+     "type": "ice",
+     "at": [
+      4,
+      2
+     ]
+    }
+   ],
+   "blocks": [
+    "up",
+    "down",
+    "right",
+    "repeat",
+    "magic"
+   ],
+   "solution": [
+    "right",
+    "magic",
+    "right",
+    "right",
+    "magic"
+   ],
+   "routine": [
+    {
+     "repeat": 2,
+     "do": [
+      "down"
+     ]
+    },
+    {
+     "repeat": 2,
+     "do": [
+      "up"
+     ]
+    }
+   ],
+   "start": [
+    "right",
+    "magic",
+    "right",
+    "right",
+    "magic"
+   ],
+   "start_routine": [
+    {
+     "repeat": 2,
+     "do": [
+      "down"
+     ]
+    }
+   ],
+   "into": "routine",
+   "say": "A magic move can have a repeat inside it. This one goes down 2 steps, but Tobbo gets stuck! Add a repeat to come back up.",
+   "tip": "Down 2, then up 2. Tap repeat to put a new one in the pink box, then tap the up arrow.",
+   "win": "Down 2 and up 2, in one magic move!"
   },
   {
    "id": "move-6",
@@ -400,7 +800,8 @@
      ]
     }
    ],
-   "say": "A magic move can have a repeat inside it. Each {gift} is at the bottom of a deep path. Make a move that goes down 2 and up 2, then use it at each path.",
+   "say": "Now you make it all! Each {gift} is at the bottom of a deep path. Make a move that goes down 2 and up 2. Then use it at each path.",
+   "tip": "Make the pink box first. Then count the steps to each path: 1 step, then 3 steps, then 2 steps.",
    "win": "Down and up, down and up! What a great magic move."
   },
   {
@@ -510,12 +911,13 @@
      ]
     }
    ],
-   "say": "Big finish! Pip must climb over each tall stack of snowmen to get to the {home}. Make a magic move with repeats inside it. Then use it again and again.",
-   "win": "You did it! Pip is at the {home}. You are a magic move star!"
+   "say": "Big finish! Tobbo must climb over each tall stack of snowmen to get to the {home}. Make a magic move with repeats inside it. Then use it again and again.",
+   "tip": "Make the pink box first: up 2, right 2, down 2. That goes over one stack. Then look for the place where Tobbo walks 1 step between two stacks.",
+   "win": "You did it! Tobbo is at the {home}. You are a magic move star!"
   }
  ],
  "grownups": {
-  "learn": "Now your child makes a move of their own. They build it once in the pink \"My magic move\" box, then put the magic move block in Pip's code again and again. When Pip gets to a magic move block, Pip does every block in the move, then carries on. Coders call this a routine, a function or a procedure. It is like learning \"how to brush your teeth\" once and then doing it every morning without learning it again.",
+  "learn": "Now your child makes a move of their own. They build it once in the pink \"My magic move\" box, then put the magic move block in Tobbo's code again and again. When Tobbo gets to a magic move block, Tobbo does every block in the move, then carries on. Coders call this a routine, a function or a procedure. It is like learning \"how to brush your teeth\" once and then doing it every morning without learning it again. The section starts with a short \"Watch Tobbo\" lesson: Tobbo does the job the long way first, with the same three blocks written twice. Then those blocks go in the pink box, and one magic move block does them all.",
   "words": [
    [
     "Routine (function)",
@@ -527,18 +929,19 @@
    ],
    [
     "Call",
-    "to use the routine. Each magic move block in Pip's code calls the move."
+    "to use the routine. Each magic move block in Tobbo's code calls the move."
    ],
    [
     "Debug",
-    "to find and fix a mistake. In puzzle 4, one fix in the move fixes every place it is used."
+    "to find and fix a mistake. In puzzle 6, one fix in the move fixes every place it is used."
    ]
   ],
   "help": [
-   "Before building, look at the board together and find the part Pip does again and again. Point at it and give it a name, such as \"hop over\".",
-   "Tap the pink \"My magic move\" box to put blocks in the move. Tap the \"Pip's code\" box to put blocks in Pip's code.",
-   "Watch the lights when Pip runs: the magic move block lights up, then each block in the move lights up in turn.",
-   "If Pip goes wrong, ask \"Is the mistake in the move or in Pip's code?\" A fix in the move changes every place it is used.",
+   "Watch the lesson together. Ask \"Which blocks are there twice?\" To see it again, tap \"What do these blocks do?\"",
+   "Before building, look at the board together and find the part Tobbo does again and again. Point at it and give it a name, such as \"hop over\".",
+   "Tap the pink \"My magic move\" box to put blocks in the move. Tap the \"Tobbo's code\" box to put blocks in Tobbo's code.",
+   "Watch the lights when Tobbo runs: the magic move block lights up, then each block in the move lights up in turn.",
+   "If Tobbo goes wrong, ask \"Is the mistake in the move or in Tobbo's code?\" A fix in the move changes every place it is used.",
    "Stop after 15 to 20 minutes, while it is still fun."
   ],
   "activity": {

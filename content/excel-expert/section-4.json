@@ -1,0 +1,5143 @@
+{
+ "lessons": [
+  {
+   "id": "switch-function",
+   "title": "SWITCH",
+   "summary": "Turn codes into words or prices with one short formula, and show a clear word when a code is wrong.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From codes to words",
+     "html": "<p>A picture framing shop writes a short code for the size of each frame: S, M or L. The customer wants to read a word. You could put one IF inside another IF, but that is hard to read. SWITCH is made for this job.</p><!--term--><!--term--><!--term--><ol><li>In <strong>C2</strong>, type <strong>=SWITCH(B2,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\")</strong> and press <kbd>Enter</kbd>.</li><li>Fill the formula down to <strong>C6</strong>.</li><li>Look at order 804. The code is a small s.</li></ol>",
+     "terms": [
+      {
+       "word": "SWITCH",
+       "say": "Compares one value with a list and gives the matching answer.",
+       "eg": "=SWITCH(B2,\"S\",\"Small\",\"L\",\"Large\")",
+       "mark": "SWITCH"
+      },
+      {
+       "word": "Expression",
+       "say": "The first part: the value to check.",
+       "eg": "=SWITCH(B2,\"S\",\"Small\",\"L\",\"Large\")",
+       "mark": "B2"
+      },
+      {
+       "word": "Value and result",
+       "say": "A pair: what to look for, then what to show.",
+       "eg": "=SWITCH(B2,\"S\",\"Small\",\"L\",\"Large\")",
+       "mark": "\"S\",\"Small\""
+      }
+     ],
+     "image": {
+      "src": "excel-expert/switch-matches-a-code.svg",
+      "alt": "The code M goes into SWITCH. SWITCH goes down a list: S gives Small, M gives Medium, L gives Large. M matches, so the answer is Medium",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Code",
+       "C1": "Size",
+       "A2": "801",
+       "B2": "S",
+       "A3": "802",
+       "B3": "L",
+       "A4": "803",
+       "B4": "M",
+       "A5": "804",
+       "B5": "s",
+       "A6": "805",
+       "B6": "X"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 58,
+       "C": 84,
+       "D": 70,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Logical > SWITCH",
+      "note": "You need Excel 2019 or newer, Microsoft 365 or Excel for the web."
+     },
+     "after": "<p>Read the formula as a list: look at B2. If it is S, show Small. If it is M, show Medium. If it is L, show Large. Order 805 shows <strong>#N/A</strong>. The next step puts that right.</p>",
+     "cheat": [
+      {
+       "code": "=SWITCH(B2,\"S\",\"Small\",\"L\",\"Large\")",
+       "say": "Shows the word that goes with the code in B2"
+      }
+     ],
+     "remember": [
+      "Capital letters do not matter: \"s\" matches \"S\"."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When nothing matches",
+     "html": "<p>Order 805 has the code X. X is not in the list, so SWITCH has no answer.</p><!--term--><ol><li>Click <strong>C2</strong>. Add <strong>,\"Check\"</strong> before the last bracket.</li><li>Fill the formula down to C6 again.</li><li>Look at C6. Now everybody can see that this order needs a check.</li></ol>",
+     "terms": [
+      {
+       "word": "Default",
+       "say": "The last part: what to show when nothing matches.",
+       "eg": "\"Check\""
+      }
+     ],
+     "image": {
+      "src": "excel-expert/switch-default.svg",
+      "alt": "Without a default, the code X gives #N/A. With the default Check at the end, the code X gives Check",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Code",
+       "C1": "Size",
+       "A2": "801",
+       "B2": "S",
+       "A3": "802",
+       "B3": "L",
+       "A4": "803",
+       "B4": "M",
+       "A5": "804",
+       "B5": "s",
+       "A6": "805",
+       "B6": "X",
+       "C2": "=SWITCH(B2,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\")",
+       "C3": "=SWITCH(B3,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\")",
+       "C4": "=SWITCH(B4,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\")",
+       "C5": "=SWITCH(B5,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\")",
+       "C6": "=SWITCH(B6,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\")"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 58,
+       "C": 84,
+       "D": 70,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ],
+      "target": [
+       "C2"
+      ]
+     },
+     "excel": {
+      "mouse": "Click the cell with #N/A. The warning sign beside it says <strong>Value Not Available</strong>.",
+      "note": "A good default is a word such as <strong>Check</strong>. Then people see at once that a code is wrong."
+     },
+     "after": "<p>The default stands alone at the end. It has no value in front of it, because it is for everything else.</p>",
+     "cheat": [
+      {
+       "code": "=SWITCH(B2,\"S\",\"Small\",\"Check\")",
+       "say": "Small for S, and Check for everything else"
+      }
+     ],
+     "remember": [
+      "Add a default, so you never see #N/A."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "=SWITCH(B2,\"A\",\"Adult\",\"C\",\"Child\",\"Ask\") is in C2. What is \"Ask\"?",
+     "options": [
+      "What to show for every other code",
+      "The value that goes with Child",
+      "The name of the function",
+      "A code to look for"
+     ],
+     "answer": 0,
+     "explain": "The last part has no partner, so it is the default. It shows when B2 is not A and not C.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Results can be numbers",
+     "html": "<p>The price of a frame depends on the kind of glass. SWITCH can give a number, and you can calculate with it.</p><ol><li>In <strong>C2</strong>, type <strong>=SWITCH(B2,\"Plain\",8,\"Matt\",14,\"Museum\",30,0)</strong> and fill it down to C6.</li><li>Now change C2 to <strong>=SWITCH(B2,\"Plain\",8,\"Plain\",99,\"Matt\",14,\"Museum\",30,0)</strong>. Plain is there two times. Which price do you see?</li></ol>",
+     "image": {
+      "src": "excel-expert/switch-first-match.svg",
+      "alt": "A list with Plain 8, Plain 99 and Matt 14. SWITCH stops at the first Plain and gives 8. It never gets to 99",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Glass",
+       "C1": "Price",
+       "A2": "811",
+       "B2": "Plain",
+       "A3": "812",
+       "B3": "Matt",
+       "A4": "813",
+       "B4": "Museum",
+       "A5": "814",
+       "B5": "Plain",
+       "A6": "815",
+       "B6": "Matt"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 78,
+       "C": 70,
+       "D": 70,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     },
+     "excel": {
+      "mouse": "A result can be text, a number, a cell or another formula.",
+      "note": "Put text in quotation marks. Do not put them around numbers."
+     },
+     "after": "<p>C2 still shows <strong>8</strong>. SWITCH found the first Plain and did not look any further.</p>",
+     "remember": [
+      "SWITCH stops at the first match."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "SWITCH or IFS?",
+     "html": "<p>Here are two different questions about the same frames.</p><ul><li><strong>Which code is it?</strong> The code is exactly P or V. Use SWITCH.</li><li><strong>How wide is it?</strong> \"More than 50\" is not one exact value. Use IFS.</li></ul><ol><li>D2 to D6 use IFS already. Click <strong>D2</strong> and read the formula.</li><li>In <strong>E2</strong>, type <strong>=SWITCH(C2,\"P\",\"Post\",\"V\",\"Van\",\"Check\")</strong> and fill it down.</li></ol>",
+     "image": {
+      "src": "excel-expert/switch-or-ifs.svg",
+      "alt": "Two questions. Is it exactly this code? Use SWITCH. Is it more or less than a number? Use IFS",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Send",
+       "A2": "811",
+       "B2": "40",
+       "C2": "P",
+       "A3": "812",
+       "B3": "30",
+       "C3": "P",
+       "A4": "813",
+       "B4": "60",
+       "C4": "V",
+       "A5": "814",
+       "B5": "70",
+       "C5": "V",
+       "A6": "815",
+       "B6": "20",
+       "C6": "P",
+       "D1": "Box",
+       "E1": "How",
+       "D2": "=IFS(B2>50,\"Large\",B2>25,\"Medium\",TRUE,\"Small\")",
+       "D3": "=IFS(B3>50,\"Large\",B3>25,\"Medium\",TRUE,\"Small\")",
+       "D4": "=IFS(B4>50,\"Large\",B4>25,\"Medium\",TRUE,\"Small\")",
+       "D5": "=IFS(B5>50,\"Large\",B5>25,\"Medium\",TRUE,\"Small\")",
+       "D6": "=IFS(B6>50,\"Large\",B6>25,\"Medium\",TRUE,\"Small\")"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "fill": true,
+      "target": [
+       "E2",
+       "E3",
+       "E4",
+       "E5",
+       "E6"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Logical > IFS",
+      "note": "You may see <strong>=SWITCH(TRUE,B2&gt;50,\"Large\",\"Small\")</strong> in other people's files. It works, but IFS is easier to read."
+     },
+     "after": "<p>With SWITCH, you write C2 only once. With IFS, you write B2 again in every test.</p>",
+     "remember": [
+      "SWITCH finds exact matches only. Use IFS for tests such as \"more than 50\"."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2 holds the number 3. What does =SWITCH(B2,1,\"Gold\",2,\"Silver\",\"No medal\") show?",
+     "options": [
+      "No medal",
+      "Silver",
+      "#N/A",
+      "Gold"
+     ],
+     "answer": 0,
+     "explain": "3 is not in the list, so SWITCH shows the default.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "B2 holds a day code: Sa or Su. Fill in the gaps.",
+     "code": [
+      "=[[SWITCH]]([[B2]],",
+      "\"Sa\",[[\"Saturday\"]],",
+      "[[\"Su\"]],\"Sunday\",",
+      "[[\"Weekday\"]])"
+     ],
+     "extra": [
+      "\"Sa\"",
+      "IFS"
+     ],
+     "explain": "First the cell to check, then the pairs, and the default at the end."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the wood",
+     "html": "<p>The shop uses three kinds of wood: <strong>OA</strong> is Oak, <strong>PI</strong> is Pine and <strong>WA</strong> is Walnut.</p><p>In <strong>C2</strong>, show the name of the wood. For any other code, show <strong>Ask</strong>. Fill the formula down to C7.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Code",
+       "C1": "Wood",
+       "A2": "821",
+       "B2": "OA",
+       "A3": "822",
+       "B3": "PI",
+       "A4": "823",
+       "B4": "WA",
+       "A5": "824",
+       "B5": "OA",
+       "A6": "825",
+       "B6": "BE",
+       "A7": "826",
+       "B7": "PI"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 62,
+       "B": 58,
+       "C": 84,
+       "D": 70,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ]
+     },
+     "hint": "Start with =SWITCH(B2, and then write the pairs, such as \"OA\",\"Oak\".",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses SWITCH",
+       "fail": "C2 should use SWITCH. It shows {got}.",
+       "name": "SWITCH"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C7",
+       "label": "Every order shows the right wood, and order 825 shows Ask",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Oak"
+        ],
+        [
+         "Pine"
+        ],
+        [
+         "Walnut"
+        ],
+        [
+         "Oak"
+        ],
+        [
+         "Ask"
+        ],
+        [
+         "Pine"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =SWITCH(B2,\"OA\",\"Oak\",\"PI\",\"Pine\",\"WA\",\"Walnut\",\"Ask\")",
+      "C3: =SWITCH(B3,\"OA\",\"Oak\",\"PI\",\"Pine\",\"WA\",\"Walnut\",\"Ask\")",
+      "C4: =SWITCH(B4,\"OA\",\"Oak\",\"PI\",\"Pine\",\"WA\",\"Walnut\",\"Ask\")",
+      "C5: =SWITCH(B5,\"OA\",\"Oak\",\"PI\",\"Pine\",\"WA\",\"Walnut\",\"Ask\")",
+      "C6: =SWITCH(B6,\"OA\",\"Oak\",\"PI\",\"Pine\",\"WA\",\"Walnut\",\"Ask\")",
+      "C7: =SWITCH(B7,\"OA\",\"Oak\",\"PI\",\"Pine\",\"WA\",\"Walnut\",\"Ask\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add the delivery",
+     "html": "<p>Post costs <strong>6</strong> and the van costs <strong>15</strong>. If customers come to the shop, delivery costs <strong>0</strong>.</p><p>In <strong>D2</strong>, work out the total: the price <strong>plus</strong> the delivery. Use SWITCH for the delivery, and fill the formula down to D6.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "How",
+       "C1": "Price",
+       "D1": "Total",
+       "A2": "831",
+       "B2": "Post",
+       "C2": "24",
+       "A3": "832",
+       "B3": "Van",
+       "C3": "96",
+       "A4": "833",
+       "B4": "Shop",
+       "C4": "40",
+       "A5": "834",
+       "B5": "Post",
+       "C5": "70",
+       "A6": "835",
+       "B6": "Van",
+       "C6": "38"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 62,
+       "C": 62,
+       "D": 66,
+       "E": 50
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "hint": "=C2+SWITCH(B2, ... ). Shop does not need a pair if the default is 0.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses SWITCH",
+       "fail": "D2 should use SWITCH. It shows {got}.",
+       "name": "SWITCH"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "Every total has the right delivery price",
+       "fail": "{got}.",
+       "is": [
+        [
+         30
+        ],
+        [
+         111
+        ],
+        [
+         40
+        ],
+        [
+         76
+        ],
+        [
+         53
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =C2+SWITCH(B2,\"Post\",6,\"Van\",15,0)",
+      "D3: =C3+SWITCH(B3,\"Post\",6,\"Van\",15,0)",
+      "D4: =C4+SWITCH(B4,\"Post\",6,\"Van\",15,0)",
+      "D5: =C5+SWITCH(B5,\"Post\",6,\"Van\",15,0)",
+      "D6: =C6+SWITCH(B6,\"Post\",6,\"Van\",15,0)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Medium is missing",
+     "html": "<p>Order 803 has the code M, but it shows a strange answer. The person who wrote the formula forgot one part. Fix <strong>C2</strong> and fill it down to C6.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Code",
+       "C1": "Size",
+       "A2": "801",
+       "B2": "S",
+       "A3": "802",
+       "B3": "L",
+       "A4": "803",
+       "B4": "M",
+       "A5": "804",
+       "B5": "s",
+       "A6": "805",
+       "B6": "X",
+       "C2": "=SWITCH(B2,\"S\",\"Small\",\"M\",\"L\",\"Large\",\"Check\")",
+       "C3": "=SWITCH(B3,\"S\",\"Small\",\"M\",\"L\",\"Large\",\"Check\")",
+       "C4": "=SWITCH(B4,\"S\",\"Small\",\"M\",\"L\",\"Large\",\"Check\")",
+       "C5": "=SWITCH(B5,\"S\",\"Small\",\"M\",\"L\",\"Large\",\"Check\")",
+       "C6": "=SWITCH(B6,\"S\",\"Small\",\"M\",\"L\",\"Large\",\"Check\")"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 58,
+       "C": 84,
+       "D": 70,
+       "E": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ],
+      "target": [
+       "C2"
+      ]
+     },
+     "hint": "Read the pairs. What goes with \"M\"?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses SWITCH",
+       "fail": "C2 should use SWITCH. It shows {got}.",
+       "name": "SWITCH"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C6",
+       "label": "The sizes are Small, Large, Medium, Small and Check",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Small"
+        ],
+        [
+         "Large"
+        ],
+        [
+         "Medium"
+        ],
+        [
+         "Small"
+        ],
+        [
+         "Check"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =SWITCH(B2,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\",\"Check\")",
+      "C3: =SWITCH(B3,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\",\"Check\")",
+      "C4: =SWITCH(B4,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\",\"Check\")",
+      "C5: =SWITCH(B5,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\",\"Check\")",
+      "C6: =SWITCH(B6,\"S\",\"Small\",\"M\",\"Medium\",\"L\",\"Large\",\"Check\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "let-function",
+   "title": "LET",
+   "summary": "Give names to the parts of a formula, so that it is shorter, easier to read and quicker to change.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A name for one part",
+     "html": "<p>The price of a frame is its area multiplied by 0.02. The formula =B2*C2*0.02 works, but it does not say what B2*C2 is. LET gives that part a name.</p><!--term--><!--term--><!--term--><!--term--><ol><li>In <strong>D2</strong>, type <strong>=LET(area,B2*C2,area*0.02)</strong> and press <kbd>Enter</kbd>.</li><li>Fill the formula down to <strong>D6</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "LET",
+       "say": "Gives names to parts of a formula.",
+       "eg": "=LET(area,B2*C2,area*0.02)",
+       "mark": "LET"
+      },
+      {
+       "word": "Name",
+       "say": "A word you choose for one part.",
+       "eg": "=LET(area,B2*C2,area*0.02)",
+       "mark": "area"
+      },
+      {
+       "word": "Name value",
+       "say": "What the name stands for.",
+       "eg": "=LET(area,B2*C2,area*0.02)",
+       "mark": "B2*C2"
+      },
+      {
+       "word": "Calculation",
+       "say": "The last part: the answer to show.",
+       "eg": "=LET(area,B2*C2,area*0.02)",
+       "mark": "area*0.02"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/let-three-parts.svg",
+      "alt": "The formula =LET(area,B2*C2,area*0.02) in three parts: the name area, its value B2*C2, and the calculation area*0.02",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Price",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "excel": {
+      "win": "Alt + Enter for a new line",
+      "mac": "Control + Option + Return",
+      "note": "Put each name on its own line in the formula bar. Excel does not mind, and people can read it better. LET needs Microsoft 365, Excel 2021, Excel 2024 or Excel for the web."
+     },
+     "after": "<p>Read it aloud: let area be B2 times C2, then show area times 0.02. Do not put the name in quotation marks.</p>",
+     "cheat": [
+      {
+       "code": "=LET(area,B2*C2,area*0.02)",
+       "say": "Calls B2*C2 area, then multiplies it by 0.02"
+      }
+     ],
+     "remember": [
+      "In LET, write each name first, then its value. The calculation goes last."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Write it once",
+     "html": "<p>If a frame costs more than 50, the customer gets 10% off. Look at <strong>D2</strong>: the same sum, B2*C2*0.02, is there <strong>three</strong> times.</p><ol><li>In <strong>E2</strong>, type <strong>=LET(price,B2*C2*0.02,IF(price&gt;50,price*0.9,price))</strong> and fill it down to E6.</li><li>Compare columns D and E. The answers are the same.</li><li>The price goes up to <strong>0.03</strong>. Change it in <strong>E2</strong>. How many places do you need to change?</li></ol>",
+     "image": {
+      "src": "excel-expert/let-write-it-once.svg",
+      "alt": "Without LET, B2*C2*0.02 is in the formula three times. With LET, it is there once and has the name price",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Long",
+       "E1": "LET",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30",
+       "D2": "=IF(B2*C2*0.02>50,B2*C2*0.02*0.9,B2*C2*0.02)",
+       "D3": "=IF(B3*C3*0.02>50,B3*C3*0.02*0.9,B3*C3*0.02)",
+       "D4": "=IF(B4*C4*0.02>50,B4*C4*0.02*0.9,B4*C4*0.02)",
+       "D5": "=IF(B5*C5*0.02>50,B5*C5*0.02*0.9,B5*C5*0.02)",
+       "D6": "=IF(B6*C6*0.02>50,B6*C6*0.02*0.9,B6*C6*0.02)"
+      },
+      "cols": 6,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "fill": true,
+      "target": [
+       "E2",
+       "E3",
+       "E4",
+       "E5",
+       "E6"
+      ]
+     },
+     "excel": {
+      "mouse": "Click the edge of the formula bar and drag it down to see more lines.",
+      "note": "A name can use the names before it, but not the names after it."
+     },
+     "after": "<p>In E2 you change one number. In D2 you would need to change three, and it is easy to forget one.</p>",
+     "cheat": [
+      {
+       "code": "=LET(price,B2*C2*0.02,IF(price>50,price*0.9,price))",
+       "say": "Works out the price once and uses it three times"
+      }
+     ],
+     "remember": [
+      "If you use the same sum twice, give it a name. You then change it in one place only."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the calculation in =LET(hours,C2-B2,hours*15)?",
+     "options": [
+      "hours*15",
+      "C2-B2",
+      "hours",
+      "15"
+     ],
+     "answer": 0,
+     "explain": "The calculation is always the last part. C2-B2 is the value of the name hours.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Good names and bad names",
+     "html": "<p>Some names do not work. Try three of them.</p><ol><li>In <strong>D2</strong>, type <strong>=LET(tax1,B2*0.2,B2+tax1)</strong> and press <kbd>Enter</kbd>. Read the message under the sheet. TAX1 is a real cell, far to the right!</li><li>Change <strong>tax1</strong> to <strong>tax</strong> in both places. Now it works.</li><li>In <strong>D3</strong>, type <strong>=LET(tax,B3*0.2,B3+tax)+tax</strong>. The last tax is outside the brackets.</li></ol>",
+     "image": {
+      "src": "excel-expert/let-good-names.svg",
+      "alt": "Good names: area, price, tax, total_cost. Names that do not work: tax1 looks like a cell, 2nd starts with a number, unit price has a space",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Price",
+       "A2": "811",
+       "B2": "40",
+       "A3": "812",
+       "B3": "25",
+       "A4": "813",
+       "B4": "90",
+       "D1": "With tax"
+      },
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3"
+      ]
+     },
+     "excel": {
+      "note": "Excel does not accept <strong>c</strong> and <strong>r</strong> as names, because it uses them for column and row. Choose real words.",
+      "mouse": "Excel does not mind capital letters: Area and area are the same name."
+     },
+     "after": "<p>D2 shows <strong>48</strong>. D3 shows <strong>#NAME?</strong>, because after the last bracket Excel does not know the name tax any more.</p>",
+     "remember": [
+      "A name works only inside its own LET.",
+      "A name must start with a letter and must not look like a cell. Use tax, not tax1."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two names",
+     "html": "<p>A frame needs glass and wood. The glass depends on the area. The wood depends on all four sides.</p><ol><li>In <strong>D2</strong>, type<br><strong>=LET(glass,B2*C2*0.01,wood,(B2+C2)*0.2,glass+wood)</strong></li><li>Fill it down to D6.</li></ol>",
+     "image": {
+      "src": "excel-expert/let-two-names.svg",
+      "alt": "A LET formula on three lines. Line 1: glass is B2*C2*0.01. Line 2: wood is (B2+C2)*0.2. Line 3: show glass+wood",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Cost",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "after": "<p>For order 811, the glass costs 20 and the wood costs 18, so D2 shows <strong>38</strong>. The end of the formula, <strong>glass+wood</strong>, tells you the idea at once.</p>",
+     "cheat": [
+      {
+       "code": "=LET(glass,B2*C2*0.01,wood,(B2+C2)*0.2,glass+wood)",
+       "say": "Two names, each with its value, then the calculation"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "What does =LET(a,4,b,a+1,a*b) show?",
+     "options": [
+      "20",
+      "4",
+      "5",
+      "#NAME?"
+     ],
+     "answer": 0,
+     "explain": "a is 4. b is a+1, so b is 5. The calculation is 4 × 5 = 20.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "B2 holds the price and C2 the number of frames. Orders over 200 get 5% off. Fill in the gaps.",
+     "code": [
+      "=LET([[total]],[[B2*C2]],",
+      "IF(total>[[200]],",
+      "total*0.95,[[total]]))"
+     ],
+     "extra": [
+      "\"total\"",
+      "C2"
+     ],
+     "explain": "First the name and its value, then the calculation. Names have no quotation marks."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the border",
+     "html": "<p>A frame has a card border of 5 cm on every side. The card must be 10 cm wider and 10 cm higher than the picture.</p><p>In <strong>D2</strong>, work out the area of the card with LET. Use the names <strong>wide</strong> and <strong>high</strong>. Fill it down to D6.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Card",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "hint": "wide is B2+10 and high is C2+10. The calculation is wide*high.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses LET",
+       "fail": "D2 should use LET. It shows {got}.",
+       "name": "LET"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "Every order has the right area",
+       "fail": "{got}.",
+       "is": [
+        [
+         3000
+        ],
+        [
+         2000
+        ],
+        [
+         6300
+        ],
+        [
+         4800
+        ],
+        [
+         1200
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =LET(wide,B2+10,high,C2+10,wide*high)",
+      "D3: =LET(wide,B3+10,high,C3+10,wide*high)",
+      "D4: =LET(wide,B4+10,high,C4+10,wide*high)",
+      "D5: =LET(wide,B5+10,high,C5+10,wide*high)",
+      "D6: =LET(wide,B6+10,high,C6+10,wide*high)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: prints with a discount",
+     "html": "<p>The shop also sells prints. If an order costs <strong>more than 25</strong>, the customer pays <strong>4 less</strong>.</p><p>In <strong>D2</strong>, work out what each customer pays. Write B2*C2 only <strong>once</strong>. Fill the formula down to D6.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Prints",
+       "C1": "Each",
+       "D1": "To pay",
+       "A2": "841",
+       "B2": "10",
+       "C2": "3",
+       "A3": "842",
+       "B3": "4",
+       "C3": "5",
+       "A4": "843",
+       "B4": "20",
+       "C4": "4",
+       "A5": "844",
+       "B5": "2",
+       "C5": "8",
+       "A6": "845",
+       "B6": "15",
+       "C6": "2"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "hint": "Give B2*C2 the name total. Then use IF: is total more than 25?",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses LET",
+       "fail": "D2 should use LET. It shows {got}.",
+       "name": "LET"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "Every customer pays the right price",
+       "fail": "{got}.",
+       "is": [
+        [
+         26
+        ],
+        [
+         20
+        ],
+        [
+         76
+        ],
+        [
+         16
+        ],
+        [
+         26
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =LET(total,B2*C2,IF(total>25,total-4,total))",
+      "D3: =LET(total,B3*C3,IF(total>25,total-4,total))",
+      "D4: =LET(total,B4*C4,IF(total>25,total-4,total))",
+      "D5: =LET(total,B5*C5,IF(total>25,total-4,total))",
+      "D6: =LET(total,B6*C6,IF(total>25,total-4,total))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong order",
+     "html": "<p>D2 should show the area multiplied by 0.02, but it shows <strong>#NAME?</strong>. A name is used <strong>before</strong> it gets its value. Fix <strong>D2</strong>: it should show 40.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Price",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "D2": "=LET(price,area*0.02,area,B2*C2,price)"
+      },
+      "cols": 5,
+      "rows": 5,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "open": [
+       "D2"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "hint": "Put area and its value first. Then price can use it.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses LET",
+       "fail": "D2 should use LET. It shows {got}.",
+       "name": "LET"
+      },
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows 40",
+       "fail": "D2 should show 40. It shows {got}.",
+       "formula": true,
+       "is": 40
+      }
+     ],
+     "solution": [
+      "D2: =LET(area,B2*C2,price,area*0.02,price)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lambda-function",
+   "title": "LAMBDA",
+   "summary": "Write your own function, test it with real values, and fix the #CALC! and #VALUE! errors.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your own function",
+     "html": "<p><span class=\"xl-beyond\">Beyond the exam</span> LAMBDA is not in the list of MO-211 exam topics. At work, it saves a lot of copying.</p><p>SUM and MAX came with Excel. With LAMBDA, you make a function that Excel does not have. It is like a small machine: you put values in, and one answer comes out.</p><!--term--><!--term--><!--term--><ol><li>In <strong>B2</strong>, type <strong>=LAMBDA(width,height,width*height)(40,50)</strong> and press <kbd>Enter</kbd>.</li><li>Change <strong>(40,50)</strong> to <strong>(30,40)</strong>. The machine is the same, but the values are new.</li></ol>",
+     "terms": [
+      {
+       "word": "LAMBDA",
+       "say": "Makes your own function.",
+       "eg": "=LAMBDA(width,height,width*height)",
+       "mark": "LAMBDA"
+      },
+      {
+       "word": "Parameter",
+       "say": "A name for a value that you will give the function.",
+       "eg": "=LAMBDA(width,height,width*height)",
+       "mark": "width"
+      },
+      {
+       "word": "Call",
+       "say": "Runs the function with real values, in brackets at the end.",
+       "eg": "(40,50)"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/lambda-machine.svg",
+      "alt": "A machine called LAMBDA. The values 40 and 50 go in as width and height. The machine works out width*height, and 2000 comes out",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Test",
+       "A2": "Area"
+      },
+      "cols": 4,
+      "rows": 5,
+      "widths": {
+       "A": 74,
+       "B": 90,
+       "C": 66,
+       "D": 74,
+       "E": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false,
+      "target": [
+       "B2"
+      ]
+     },
+     "excel": {
+      "mouse": "Type the LAMBDA in a cell, with the values in brackets at the end.",
+      "note": "In older versions, such as Excel 2021, a LAMBDA shows <strong>#NAME?</strong>."
+     },
+     "after": "<p>Excel puts 40 in the place of width and 50 in the place of height. The answer is <strong>2000</strong>. With the new values, it is <strong>1200</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=LAMBDA(width,height,width*height)(40,50)",
+       "say": "Makes a function and runs it with 40 and 50"
+      }
+     ],
+     "remember": [
+      "The calculation is always the last part of a LAMBDA.",
+      "LAMBDA needs Microsoft 365, Excel 2024 or Excel for the web."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Do not forget the call",
+     "html": "<p>What happens when you make the machine, but put nothing in?</p><!--term--><ol><li>In <strong>D2</strong>, type <strong>=LAMBDA(width,height,width*height)</strong> with no call. You see an error.</li><li>Add <strong>(B2,C2)</strong> at the end. A call can use cells too.</li><li>Fill the formula down to <strong>D6</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "#CALC!",
+       "say": "The error you see when a LAMBDA in a cell has no call.",
+       "eg": "Add (40,50)"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/lambda-needs-a-call.svg",
+      "alt": "Without a call, the LAMBDA shows #CALC!. With the call (40,50) at the end, it shows 2000",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Area",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "after": "<p>When you copy the formula, B2 and C2 change, but the LAMBDA stays the same.</p>",
+     "cheat": [
+      {
+       "code": "=LAMBDA(width,height,width*height)(B2,C2)",
+       "say": "Runs the function with the values in two cells"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of =LAMBDA(price,price*1.2)(50) is the parameter?",
+     "options": [
+      "price, the first part",
+      "50",
+      "price*1.2",
+      "LAMBDA"
+     ],
+     "answer": 0,
+     "explain": "The parameter is the name price. 50 is the value that you give it, and price*1.2 is the calculation.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "The right values in the right order",
+     "html": "<p>This function works out how much bigger a frame is than its picture.</p><ol><li>In <strong>B2</strong>, type <strong>=LAMBDA(frame,picture,frame-picture)(50,40)</strong>.</li><li>In <strong>B3</strong>, type it again, but with <strong>(40,50)</strong> at the end.</li><li>In <strong>B4</strong>, type it again, with only <strong>(50)</strong> at the end.</li></ol>",
+     "image": {
+      "src": "excel-expert/lambda-order-matters.svg",
+      "alt": "The first value goes to the first parameter and the second value to the second. (50,40) gives 10. (40,50) gives -10. (50) gives #VALUE!",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Values",
+       "B1": "Answer",
+       "A2": "50, 40",
+       "A3": "40, 50",
+       "A4": "only 50"
+      },
+      "cols": 4,
+      "rows": 6,
+      "widths": {
+       "A": 74,
+       "B": 90,
+       "C": 66,
+       "D": 74,
+       "E": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": false,
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ]
+     },
+     "excel": {
+      "note": "A LAMBDA can have up to 253 parameters. Two or three are enough for most jobs.",
+      "mouse": "Do not use a full stop in the name of a parameter."
+     },
+     "after": "<p>B2 shows <strong>10</strong>. B3 shows <strong>-10</strong>: Excel does not know that you mixed up the values. B4 shows <strong>#VALUE!</strong>, because picture has no value.</p>",
+     "remember": [
+      "Give one value for each parameter, in the same order.",
+      "Too many or too few values give #VALUE!."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "LET inside LAMBDA",
+     "html": "<p>Put the two ideas together. The price rule from the last lesson becomes a function: area times 0.02, with 10% off when the price is over 50.</p><ol><li>In <strong>D2</strong>, type<br><strong>=LAMBDA(width,height,LET(price,width*height*0.02,IF(price&gt;50,price*0.9,price)))(B2,C2)</strong></li><li>Fill it down to D6. Which two orders get 10% off?</li></ol>",
+     "image": {
+      "src": "excel-expert/let-inside-lambda.svg",
+      "alt": "A LAMBDA with a LET inside. LAMBDA names the values that come from outside: width and height. LET names a step on the way: price",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Price",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "after": "<p>Orders 813 and 814 get 10% off: <strong>86.4</strong> and <strong>63</strong>. This formula is long. In the next lesson, you save it once and give it a short name.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "What does =LAMBDA(a,b,a*10+b)(3,4) show?",
+     "options": [
+      "34",
+      "43",
+      "70",
+      "#CALC!"
+     ],
+     "answer": 0,
+     "explain": "a is 3 and b is 4, so 3 × 10 + 4 = 34. The call is there, so there is no #CALC!.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Make a function that takes 15% off a price. Test it with 80. Fill in the gaps.",
+     "code": [
+      "=[[LAMBDA]]([[price]],",
+      "[[price*0.85]])",
+      "([[80]])"
+     ],
+     "extra": [
+      "80*0.85",
+      "LET"
+     ],
+     "explain": "The parameter first, then the calculation, and the call in its own brackets at the end."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the outside of the frame",
+     "html": "<p>The wood of a frame goes on both sides of the picture. The outside width is the <strong>size</strong> plus <strong>two times</strong> the <strong>wood</strong>.</p><p>In <strong>D2</strong>, write a LAMBDA with two parameters, <strong>size</strong> and <strong>wood</strong>. Call it with B2 and C2, and fill it down to D5.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Size",
+       "C1": "Wood",
+       "D1": "Outside",
+       "A2": "851",
+       "B2": "40",
+       "C2": "3",
+       "A3": "852",
+       "B3": "30",
+       "C3": "5",
+       "A4": "853",
+       "B4": "60",
+       "C4": "4",
+       "A5": "854",
+       "B5": "25",
+       "C5": "2"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ]
+     },
+     "hint": "The calculation is size+wood*2. The call is (B2,C2).",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses LAMBDA",
+       "fail": "D2 should use LAMBDA. It shows {got}.",
+       "name": "LAMBDA"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D5",
+       "label": "The outside sizes are 46, 40, 68 and 29",
+       "fail": "{got}.",
+       "is": [
+        [
+         46
+        ],
+        [
+         40
+        ],
+        [
+         68
+        ],
+        [
+         29
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =LAMBDA(size,wood,size+wood*2)(B2,C2)",
+      "D3: =LAMBDA(size,wood,size+wood*2)(B3,C3)",
+      "D4: =LAMBDA(size,wood,size+wood*2)(B4,C4)",
+      "D5: =LAMBDA(size,wood,size+wood*2)(B5,C5)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: from inches to centimetres",
+     "html": "<p>Some customers measure their pictures in inches. One inch is 2.54 cm.</p><p>In <strong>B2</strong>, write a LAMBDA with <strong>one</strong> parameter, <strong>inches</strong>. Call it with A2 and fill it down to B5.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Inches",
+       "B1": "Cm",
+       "A2": "10",
+       "A3": "20",
+       "A4": "50",
+       "A5": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "widths": {
+       "A": 74,
+       "B": 90,
+       "C": 66,
+       "D": 74,
+       "E": 60
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "hint": "=LAMBDA(inches, the calculation )(A2)",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses LAMBDA",
+       "fail": "B2 should use LAMBDA. It shows {got}.",
+       "name": "LAMBDA"
+      },
+      {
+       "type": "values",
+       "cell": "B2:B5",
+       "label": "The sizes are 25.4, 50.8, 127 and 20.32 cm",
+       "fail": "{got}.",
+       "is": [
+        [
+         25.4
+        ],
+        [
+         50.8
+        ],
+        [
+         127
+        ],
+        [
+         20.32
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B2: =LAMBDA(inches,inches*2.54)(A2)",
+      "B3: =LAMBDA(inches,inches*2.54)(A3)",
+      "B4: =LAMBDA(inches,inches*2.54)(A4)",
+      "B5: =LAMBDA(inches,inches*2.54)(A5)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: #VALUE!",
+     "html": "<p>This function adds up all four sides of a frame, but it shows <strong>#VALUE!</strong>. Fix <strong>D2</strong> and fill it down to D6.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Sides",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30",
+       "D2": "=LAMBDA(width,height,(width+height)*2)(B2)",
+       "D3": "=LAMBDA(width,height,(width+height)*2)(B3)",
+       "D4": "=LAMBDA(width,height,(width+height)*2)(B4)",
+       "D5": "=LAMBDA(width,height,(width+height)*2)(B5)",
+       "D6": "=LAMBDA(width,height,(width+height)*2)(B6)"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 74,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "hint": "Count the parameters. Then count the values in the call.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses LAMBDA",
+       "fail": "D2 should use LAMBDA. It shows {got}.",
+       "name": "LAMBDA"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "Every order shows the length of its four sides",
+       "fail": "{got}.",
+       "is": [
+        [
+         180
+        ],
+        [
+         140
+        ],
+        [
+         280
+        ],
+        [
+         240
+        ],
+        [
+         100
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =LAMBDA(width,height,(width+height)*2)(B2,C2)",
+      "D3: =LAMBDA(width,height,(width+height)*2)(B3,C3)",
+      "D4: =LAMBDA(width,height,(width+height)*2)(B4,C4)",
+      "D5: =LAMBDA(width,height,(width+height)*2)(B5,C5)",
+      "D6: =LAMBDA(width,height,(width+height)*2)(B6,C6)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "name-your-own-function",
+   "title": "Name Your Own Function",
+   "summary": "Save a LAMBDA in the Name Manager, use it like SUM in any cell, and change it everywhere at once.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Give it a name",
+     "html": "<p><span class=\"xl-beyond\">Beyond the exam</span> Named functions are not in the list of MO-211 exam topics. They are very useful in a big workbook.</p><p>D2 has a LAMBDA that works. Now you save it, so that nobody has to type it again.</p><!--term--><!--term--><!--term--><ol><li>Click <strong>Define Name</strong>.</li><li>Name: <strong>FRAMEPRICE</strong>. Comment: <strong>Price from width and height in cm</strong>.</li><li>Refers to: delete what is there and type <strong>=LAMBDA(width,height,width*height*0.02)</strong>. Leave out the call. Click <strong>OK</strong>.</li><li>In <strong>E2</strong>, type <strong>=FRAMEPRICE(B2,C2)</strong> and fill it down to E6.</li></ol>",
+     "terms": [
+      {
+       "word": "Named function",
+       "say": "A LAMBDA saved with a name, so you can use it in any cell.",
+       "eg": "=FRAMEPRICE(B2,C2)",
+       "mark": "FRAMEPRICE"
+      },
+      {
+       "word": "Refers to",
+       "say": "The box where the LAMBDA goes.",
+       "eg": "=LAMBDA(width,height,width*height*0.02)"
+      },
+      {
+       "word": "Comment",
+       "say": "A note that tells people what the function does.",
+       "eg": "Price from width and height in cm"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/save-a-function.svg",
+      "alt": "The New Name box. Name: FRAMEPRICE. Comment: Price from width and height in cm. Refers to: the LAMBDA with no call at the end",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Test",
+       "E1": "Price",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30",
+       "D2": "=LAMBDA(width,height,width*height*0.02)(B2,C2)"
+      },
+      "cols": 6,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 64,
+       "E": 74,
+       "F": 70
+      },
+      "adv": [
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "fill": true,
+      "target": [
+       "E2",
+       "E3",
+       "E4",
+       "E5",
+       "E6"
+      ],
+      "names": true
+     },
+     "excel": {
+      "path": "Formulas > Defined Names > Define Name",
+      "win": "Ctrl + F3 opens the Name Manager",
+      "note": "In real Excel, <strong>Scope</strong> shows Workbook. Leave it like that, so that every sheet can use the function."
+     },
+     "after": "<p>FRAMEPRICE now works like SUM. In real Excel, it even shows in the list while you type its name, with your comment beside it. Capital letters make it easy to see, but you can choose small letters too.</p>",
+     "cheat": [
+      {
+       "code": "=FRAMEPRICE(B2,C2)",
+       "say": "Your own function, saved in the Name Manager"
+      }
+     ],
+     "remember": [
+      "Test the LAMBDA in a cell first. Then save it in the Name Manager.",
+      "When you save it, leave out the call at the end."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Change it once",
+     "html": "<p>Wood costs more this year. The price goes from 0.02 to <strong>0.03</strong>. There are five formulas on this sheet, and you do not need to change any of them.</p><!--term--><ol><li>Click <strong>Name Manager</strong>.</li><li>Click <strong>Edit</strong> beside FRAMEPRICE.</li><li>In Refers to, change <strong>0.02</strong> to <strong>0.03</strong>. Click <strong>OK</strong> and look at column D.</li></ol>",
+     "terms": [
+      {
+       "word": "Name Manager",
+       "say": "The box where you add, change or delete names.",
+       "eg": "Formulas > Name Manager"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/change-it-once.svg",
+      "alt": "One change in the Name Manager, from 0.02 to 0.03. Arrows go to five cells, and all of them show the new price",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Price",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30",
+       "D2": "=FRAMEPRICE(B2,C2)",
+       "D3": "=FRAMEPRICE(B3,C3)",
+       "D4": "=FRAMEPRICE(B4,C4)",
+       "D5": "=FRAMEPRICE(B5,C5)",
+       "D6": "=FRAMEPRICE(B6,C6)"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 84,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "named": {
+       "FRAMEPRICE": "=LAMBDA(width,height,width*height*0.02)\nPrice from width and height in cm"
+      },
+      "names": true
+     },
+     "excel": {
+      "path": "Formulas > Name Manager > Edit",
+      "note": "On a Mac, use Formulas > <strong>Define Name</strong> to add or change a name."
+     },
+     "after": "<p>All five prices changed at once. Order 811 went from 40 to <strong>60</strong>.</p>",
+     "remember": [
+      "To change the function everywhere, edit it once in the Name Manager."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You typed =LAMBDA(a,b,a+b)(2,3) in a cell to test it. What do you put in Refers to?",
+     "options": [
+      "=LAMBDA(a,b,a+b)",
+      "=LAMBDA(a,b,a+b)(2,3)",
+      "=LAMBDA",
+      "(2,3)"
+     ],
+     "answer": 0,
+     "explain": "Leave out the call. You give the values later, each time you use the function.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Fill a whole column",
+     "html": "<p>Your own function can spill too. Do you remember this from Section 3?</p><ol><li>In <strong>D2</strong>, type <strong>=FRAMEPRICE(B2:B6,C2:C6)</strong> and press <kbd>Enter</kbd>. Do not fill it down.</li><li>In <strong>F2</strong>, type <strong>=SUM(FRAMEPRICE(B2:B6,C2:C6))</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/own-function-spills.svg",
+      "alt": "One formula, =FRAMEPRICE(B2:B6,C2:C6), fills five cells with 40, 24, 96, 70 and 12",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Price",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30",
+       "F1": "Total"
+      },
+      "cols": 6,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 84,
+       "E": 24,
+       "F": 70
+      },
+      "adv": [
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "fill": true,
+      "named": {
+       "FRAMEPRICE": "=LAMBDA(width,height,width*height*0.02)"
+      },
+      "target": [
+       "D2",
+       "F2"
+      ],
+      "names": true
+     },
+     "excel": {
+      "mouse": "Do you want the function in another workbook too? Open the Name Manager, copy the text in Refers to, and make the name again there.",
+      "note": "If you type a named function with a wrong name, you see <strong>#NAME?</strong>."
+     },
+     "after": "<p>The total is <strong>242</strong>. You can put your function inside SUM, IF or any other function.</p>",
+     "remember": [
+      "A named function works only in the workbook where you saved it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "=FRAMEPRICE(B2,C2) shows #NAME? in a new workbook. Why?",
+     "options": [
+      "The function is saved in another workbook",
+      "The call is missing",
+      "B2 and C2 are empty",
+      "The formula needs F9"
+     ],
+     "answer": 0,
+     "explain": "A named function lives in one workbook. In the new one, Excel does not know the name.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in the right order.",
+     "code": [
+      "1. Write the LAMBDA in a cell and [[test]] it with real values.",
+      "2. Copy it, but leave out the [[call]].",
+      "3. Click Formulas > [[Define Name]].",
+      "4. Paste the LAMBDA in [[Refers to]] and click OK."
+     ],
+     "extra": [
+      "Fill Down",
+      "Comment"
+     ],
+     "explain": "A test in a cell shows you mistakes at once. In the Name Manager, you do not see the answer."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the glass",
+     "html": "<p>Glass costs the <strong>area multiplied by 0.01, plus 5</strong> for cutting.</p><ol><li>Make a named function called <strong>GLASSPRICE</strong>. It has two parameters: <strong>width</strong> and <strong>height</strong>.</li><li>Use it in <strong>D2</strong> with B2 and C2, and fill it down to D6.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Width",
+       "C1": "Height",
+       "D1": "Glass",
+       "A2": "811",
+       "B2": "40",
+       "C2": "50",
+       "A3": "812",
+       "B3": "30",
+       "C3": "40",
+       "A4": "813",
+       "B4": "60",
+       "C4": "80",
+       "A5": "814",
+       "B5": "50",
+       "C5": "70",
+       "A6": "815",
+       "B6": "20",
+       "C6": "30"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 84,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ],
+      "names": true
+     },
+     "hint": "Refers to is =LAMBDA(width,height,width*height*0.01+5). Test it in an empty cell first if you like.",
+     "checks": [
+      {
+       "type": "named_function",
+       "cell": "A1",
+       "label": "GLASSPRICE gives the right price",
+       "fail": "{got}.",
+       "name": "GLASSPRICE",
+       "tests": [
+        [
+         [
+          40,
+          50
+         ],
+         25
+        ],
+        [
+         [
+          10,
+          10
+         ],
+         6
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses GLASSPRICE",
+       "fail": "D2 should use GLASSPRICE. It shows {got}.",
+       "name": "GLASSPRICE"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "Every order has the right glass price",
+       "fail": "{got}.",
+       "is": [
+        [
+         25
+        ],
+        [
+         17
+        ],
+        [
+         53
+        ],
+        [
+         40
+        ],
+        [
+         11
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Define GLASSPRICE: =LAMBDA(width,height,width*height*0.01+5)",
+      "D2: =GLASSPRICE(B2,C2)",
+      "D3: =GLASSPRICE(B3,C3)",
+      "D4: =GLASSPRICE(B4,C4)",
+      "D5: =GLASSPRICE(B5,C5)",
+      "D6: =GLASSPRICE(B6,C6)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new tax rate",
+     "html": "<p>The function <strong>WITHTAX</strong> adds 10% tax to a price. The tax is now <strong>15%</strong>.</p><p>Change the function in the <strong>Name Manager</strong>. Do not change the formulas in column C.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Price",
+       "C1": "With tax",
+       "A2": "811",
+       "B2": "40",
+       "A3": "812",
+       "B3": "24",
+       "A4": "813",
+       "B4": "96",
+       "A5": "814",
+       "B5": "70",
+       "C2": "=WITHTAX(B2)",
+       "C3": "=WITHTAX(B3)",
+       "C4": "=WITHTAX(B4)",
+       "C5": "=WITHTAX(B5)"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 78,
+       "D": 84,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "named": {
+       "WITHTAX": "=LAMBDA(price,price*1.1)\nAdds the tax to a price"
+      },
+      "names": true
+     },
+     "hint": "Click Name Manager, then Edit. 10% tax is 1.1. What is 15% tax?",
+     "checks": [
+      {
+       "type": "named_function",
+       "cell": "A1",
+       "label": "WITHTAX adds 15%",
+       "fail": "{got}.",
+       "name": "WITHTAX",
+       "tests": [
+        [
+         [
+          100
+         ],
+         115
+        ],
+        [
+         [
+          20
+         ],
+         23
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses WITHTAX",
+       "fail": "C2 should use WITHTAX. It shows {got}.",
+       "name": "WITHTAX"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C5",
+       "label": "Every price in column C has 15% tax",
+       "fail": "{got}.",
+       "is": [
+        [
+         46
+        ],
+        [
+         27.6
+        ],
+        [
+         110.4
+        ],
+        [
+         80.5
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Define WITHTAX: =LAMBDA(price,price*1.15)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too cheap",
+     "html": "<p><strong>POSTPRICE</strong> should be <strong>3, plus 2 for each kilo</strong>. A parcel of 4 kilos should cost 11, but the sheet shows 9. Find the mistake in the <strong>Name Manager</strong> and fix it there.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Kilos",
+       "C1": "Post",
+       "A2": "811",
+       "B2": "4",
+       "A3": "812",
+       "B3": "1",
+       "A4": "813",
+       "B4": "6",
+       "C2": "=POSTPRICE(B2)",
+       "C3": "=POSTPRICE(B3)",
+       "C4": "=POSTPRICE(B4)"
+      },
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 62,
+       "B": 64,
+       "C": 66,
+       "D": 84,
+       "E": 70,
+       "F": 70
+      },
+      "adv": [
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "named": {
+       "POSTPRICE": "=LAMBDA(kilos,3+2+kilos)\nPrice of the post from the weight in kilos"
+      },
+      "names": true
+     },
+     "hint": "Read the calculation: 3+2+kilos. Which sign should be different?",
+     "checks": [
+      {
+       "type": "named_function",
+       "cell": "A1",
+       "label": "POSTPRICE gives 11 for 4 kilos",
+       "fail": "{got}.",
+       "name": "POSTPRICE",
+       "tests": [
+        [
+         [
+          4
+         ],
+         11
+        ],
+        [
+         [
+          10
+         ],
+         23
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C2:C4",
+       "label": "The post costs 11, 5 and 15",
+       "fail": "{got}.",
+       "is": [
+        [
+         11
+        ],
+        [
+         5
+        ],
+        [
+         15
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Define POSTPRICE: =LAMBDA(kilos,3+2*kilos)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "today-and-now",
+   "title": "TODAY and NOW",
+   "summary": "Use today's date in your formulas, know when it changes, and type a date that must stay the same.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What day is it?",
+     "html": "<p>Two functions read the clock of your computer.</p><!--term--><!--term--><p><strong>On this page, the date never changes:</strong> it is always Wednesday 17 March 2027. In your own Excel, you see the real date.</p><ol><li>In <strong>B1</strong>, type <strong>=TODAY()</strong> and press <kbd>Enter</kbd>.</li><li>In <strong>B2</strong>, type <strong>=NOW()</strong>.</li><li>In <strong>B3</strong>, type <strong>=TODAY()+7</strong> for the date one week from now.</li></ol>",
+     "terms": [
+      {
+       "word": "TODAY",
+       "say": "Gives today's date.",
+       "eg": "=TODAY()",
+       "mark": "TODAY"
+      },
+      {
+       "word": "NOW",
+       "say": "Gives today's date and the time.",
+       "eg": "=NOW()",
+       "mark": "NOW"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/today-or-now.svg",
+      "alt": "TODAY gives the date only: 17/03/2027. NOW gives the date and the time: 17/03/2027 10:30",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Today",
+       "A2": "Now",
+       "A3": "Next week"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 84,
+       "B": 124,
+       "C": 80,
+       "D": 24,
+       "E": 100,
+       "F": 60
+      },
+      "adv": [
+       "dates",
+       "clock",
+       "arrays"
+      ],
+      "bold": [],
+      "fill": false,
+      "target": [
+       "B1",
+       "B2",
+       "B3"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Date & Time > TODAY",
+      "note": "Excel takes the date and the time from your computer. If the clock of the computer is wrong, the answer is wrong too."
+     },
+     "after": "<p>There is nothing between the brackets, because these functions need nothing from you. Without the brackets, you see #NAME?.</p><p>New to dates in Excel? See <a href=\"../excel-advanced/how-excel-stores-dates.html\">How Excel Stores Dates</a> in Excel Advanced first.</p>",
+     "cheat": [
+      {
+       "code": "=TODAY()",
+       "say": "The date today"
+      },
+      {
+       "code": "=NOW()",
+       "say": "The date and the time now"
+      }
+     ],
+     "remember": [
+      "TODAY and NOW need empty brackets."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When do they change?",
+     "html": "<p>NOW shows the time of the last calculation. It does not tick like a clock.</p><!--term--><ol><li>Look at the time in <strong>B2</strong>. Wait a few seconds. Nothing happens.</li><li>Click <strong>Calculate Now</strong> or press <kbd>F9</kbd>. On this page, the clock then goes on by 5 minutes.</li><li>Look at <strong>B1</strong>. The day is still the same, so TODAY does not change.</li></ol>",
+     "terms": [
+      {
+       "word": "Recalculate",
+       "say": "Excel works out the formulas again.",
+       "eg": "Press F9"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/now-is-not-a-clock.svg",
+      "alt": "NOW shows 10:30 and stays like that. After F9 it shows 10:35. The same file, opened the next day, shows a new date",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Today",
+       "A2": "Now",
+       "B1": "=TODAY()",
+       "B2": "=NOW()"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 84,
+       "B": 124,
+       "C": 80,
+       "D": 24,
+       "E": 100,
+       "F": 60
+      },
+      "adv": [
+       "dates",
+       "calc",
+       "clock",
+       "arrays"
+      ],
+      "bold": [],
+      "fill": false,
+      "fmt": {
+       "B1": {
+        "nf": "shortdate"
+       },
+       "B2": {
+        "nf": "custom",
+        "code": "dd/mm/yyyy hh:mm"
+       }
+      }
+     },
+     "excel": {
+      "path": "Formulas > Calculation > Calculate Now",
+      "win": "F9",
+      "mac": "F9, or Fn + F9",
+      "note": "Excel also calculates again when you change a cell, so NOW gets the new time then too."
+     },
+     "after": "<p>If you open the file tomorrow, both cells show tomorrow's date. That is good for a report, but bad for an order date.</p>",
+     "remember": [
+      "TODAY and NOW change when Excel recalculates or you open the file. NOW is not a ticking clock."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You open a workbook with =NOW() at 9:00 and read it for an hour. You change nothing. What time does the cell show at 10:00?",
+     "options": [
+      "9:00",
+      "10:00",
+      "0:00",
+      "#NAME?"
+     ],
+     "answer": 0,
+     "explain": "NOW changes only when Excel calculates. You changed nothing, so it still shows the time when the file was opened.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "How many days to go?",
+     "html": "<p>Customers want to know when their frames are ready. The date minus today gives the number of days.</p><ol><li>In <strong>E2</strong>, type <strong>=TODAY()</strong>.</li><li>In <strong>C2</strong>, type <strong>=B2-$E$2</strong>. The $ signs keep E2 in its place.</li><li>Fill it down to C5.</li><li>Now type <strong>20/3/2027</strong> in E2 to see how the sheet will look on that day.</li></ol>",
+     "image": {
+      "src": "excel-expert/today-in-one-cell.svg",
+      "alt": "TODAY is in one cell, E2. Three formulas use $E$2. To try another day, you change only E2",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Ready on",
+       "C1": "Days",
+       "A2": "811",
+       "B2": "19/3/2027",
+       "A3": "812",
+       "B3": "24/3/2027",
+       "A4": "813",
+       "B4": "2/4/2027",
+       "A5": "814",
+       "B5": "17/3/2027",
+       "E1": "Today"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 62,
+       "B": 98,
+       "C": 80,
+       "D": 24,
+       "E": 98
+      },
+      "adv": [
+       "dates",
+       "clock",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "fill": true,
+      "target": [
+       "E2",
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ]
+     },
+     "after": "<p>On 17 March, the answers are 2, 7, 16 and 0. On 20 March, two of them are below 0: those frames are ready. With TODAY() in every formula, you could not try another day so easily.</p>",
+     "cheat": [
+      {
+       "code": "=B2-$E$2",
+       "say": "The days from today (E2) to the date in B2"
+      }
+     ],
+     "remember": [
+      "Put TODAY in one cell, and use that cell in your other formulas."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A date that must stay",
+     "html": "<p>Somebody typed =TODAY() as the <strong>order date</strong>. Today it looks fine. Tomorrow it will be wrong!</p><!--term--><ol><li>Click <strong>B2</strong> and look at the formula bar. It holds a formula.</li><li>Type the date <strong>17/3/2027</strong> in B2 and press <kbd>Enter</kbd>.</li><li>Click B2 again. The formula is gone, so the date stays.</li></ol>",
+     "terms": [
+      {
+       "word": "Date stamp",
+       "say": "A typed date that never changes.",
+       "eg": "Ctrl + ;"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/stamp-or-formula.svg",
+      "alt": "An order on 17 March. With =TODAY(), the sheet shows 18 March the next day, which is wrong. With a typed date, it still shows 17 March",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Ordered",
+       "A2": "816",
+       "B2": "=TODAY()"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 84,
+       "B": 124,
+       "C": 80,
+       "D": 24,
+       "E": 100,
+       "F": 60
+      },
+      "adv": [
+       "dates",
+       "clock",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": false,
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "B2"
+      ],
+      "fmt": {
+       "B2": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "excel": {
+      "win": "Ctrl + ; for the date, Ctrl + Shift + ; for the time",
+      "mac": "Control + ; for the date, Command + ; for the time",
+      "note": "The shortcut types the date for you. It is not a formula, so it stays the same."
+     },
+     "after": "<p>Ask yourself: should this date move with the calendar? If yes, use TODAY. If no, type it.</p>",
+     "remember": [
+      "For a date that must not change, such as an order date, type it or press Ctrl + ;."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which cell needs =TODAY() and not a typed date?",
+     "options": [
+      "The date at the top of a daily stock report",
+      "The date on a bill",
+      "The birthday of a customer",
+      "The day when a parcel was sent"
+     ],
+     "answer": 0,
+     "explain": "The report should always show the current day. The other dates happened once, and they must not change.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "E2 holds today's date. Fill in the gaps.",
+     "code": [
+      "Today's date in E2: =[[TODAY()]]",
+      "Days until the date in B2: =[[B2-$E$2]]",
+      "The date in 30 days: =[[$E$2+30]]",
+      "The date and the time: =[[NOW()]]"
+     ],
+     "extra": [
+      "$E$2-B2",
+      "TODAY"
+     ],
+     "explain": "The later date goes first, so that the answer is not below 0."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how long ago?",
+     "html": "<p>Four people borrowed a sample frame.</p><ol><li>In <strong>E2</strong>, show today's date with a function.</li><li>In <strong>C2</strong>, work out how many days ago each person took a frame. Use E2 with $ signs, and fill it down to C5.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Taken",
+       "C1": "Days",
+       "A2": "Ana",
+       "B2": "1/3/2027",
+       "A3": "Ben",
+       "B3": "10/3/2027",
+       "A4": "Chloe",
+       "B4": "15/2/2027",
+       "A5": "Dev",
+       "B5": "16/3/2027",
+       "E1": "Today"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 62,
+       "B": 98,
+       "C": 80,
+       "D": 24,
+       "E": 98
+      },
+      "adv": [
+       "dates",
+       "clock",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "fill": true,
+      "target": [
+       "E2",
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ]
+     },
+     "hint": "Today is the later date, so it goes first: $E$2-B2.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses TODAY",
+       "fail": "E2 should use TODAY. It shows {got}.",
+       "name": "TODAY"
+      },
+      {
+       "type": "absolute_ref",
+       "cell": "C2",
+       "label": "C2 uses $E$2",
+       "fail": "C2 should use $E$2, with two $ signs. It shows {got}.",
+       "ref": "E2"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C5",
+       "label": "The days are 16, 7, 30 and 1",
+       "fail": "{got}.",
+       "is": [
+        [
+         16
+        ],
+        [
+         7
+        ],
+        [
+         30
+        ],
+        [
+         1
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "E2: =TODAY()",
+      "C2: =$E$2-B2",
+      "C3: =$E$2-B3",
+      "C4: =$E$2-B4",
+      "C5: =$E$2-B5"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who is late?",
+     "html": "<p>A frame must come back after <strong>14 days</strong>. Today is in E2.</p><p>In <strong>C2</strong>, show <strong>Late</strong> if the person has had the frame for <strong>more than 14 days</strong>. If not, show <strong>OK</strong>. Fill it down to C5.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Taken",
+       "C1": "Late?",
+       "A2": "Ana",
+       "B2": "1/3/2027",
+       "A3": "Ben",
+       "B3": "10/3/2027",
+       "A4": "Chloe",
+       "B4": "15/2/2027",
+       "A5": "Dev",
+       "B5": "16/3/2027",
+       "E1": "Today",
+       "E2": "=TODAY()"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 62,
+       "B": 98,
+       "C": 80,
+       "D": 24,
+       "E": 98
+      },
+      "adv": [
+       "dates",
+       "clock",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "fmt": {
+       "E2": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "hint": "Use IF. The test is $E$2-B2>14.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "C2:C5",
+       "label": "Ana and Chloe are late",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Late"
+        ],
+        [
+         "OK"
+        ],
+        [
+         "Late"
+        ],
+        [
+         "OK"
+        ]
+       ]
+      },
+      {
+       "type": "absolute_ref",
+       "cell": "C2",
+       "label": "C2 uses $E$2",
+       "fail": "C2 should use $E$2, with two $ signs. It shows {got}.",
+       "ref": "E2"
+      }
+     ],
+     "solution": [
+      "C2: =IF($E$2-B2>14,\"Late\",\"OK\")",
+      "C3: =IF($E$2-B3>14,\"Late\",\"OK\")",
+      "C4: =IF($E$2-B4>14,\"Late\",\"OK\")",
+      "C5: =IF($E$2-B5>14,\"Late\",\"OK\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the moving bill",
+     "html": "<p>This bill was sent on <strong>17 March 2027</strong>. The customer has 30 days to pay. The date in <strong>B2</strong> will move every day, so the customer never has to pay! Fix it.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Bill",
+       "B1": "901",
+       "A2": "Sent",
+       "B2": "=TODAY()",
+       "A3": "Pay before",
+       "B3": "=B2+30"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 94,
+       "B": 124,
+       "C": 80,
+       "D": 24,
+       "E": 100,
+       "F": 60
+      },
+      "adv": [
+       "dates",
+       "clock",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "A2",
+       "A3"
+      ],
+      "fill": false,
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "B2"
+      ],
+      "fmt": {
+       "B2": {
+        "nf": "shortdate"
+       },
+       "B3": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "hint": "Type the date in B2, in place of the formula.",
+     "checks": [
+      {
+       "type": "no_formulas",
+       "cell": "B2",
+       "label": "B2 holds a typed date, not a formula",
+       "fail": "B2 still holds a formula. Type the date 17/3/2027."
+      },
+      {
+       "type": "shown",
+       "cell": "B2:B3",
+       "label": "The bill was sent on 17/03/2027, and the last day to pay is 16/04/2027",
+       "fail": "{got}.",
+       "is": [
+        [
+         "17/03/2027"
+        ],
+        [
+         "16/04/2027"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B2: 17/3/2027"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workday-and-networkdays",
+   "title": "WORKDAY and NETWORKDAYS",
+   "summary": "Find a date that is some working days away, count working days, and leave out weekends and holidays.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three working days later",
+     "html": "<p>A frame takes 3 days to make, but nobody works at the weekend. B2+3 counts Saturday and Sunday too. WORKDAY leaves them out.</p><!--term--><!--term--><ol><li>In <strong>D2</strong>, type <strong>=WORKDAY(B2,C2)</strong> and fill it down to D5.</li><li>You see numbers such as 46464. Do not worry!</li><li>Select <strong>D2:D5</strong>. In the <strong>Number format</strong> list, choose <strong>Short date</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Working day",
+       "say": "Monday to Friday, but not a holiday.",
+       "eg": "Wed 17 Mar 2027"
+      },
+      {
+       "word": "WORKDAY",
+       "say": "Gives the date a number of working days later.",
+       "eg": "=WORKDAY(B2,5)",
+       "mark": "WORKDAY"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/workday-jumps-the-weekend.svg",
+      "alt": "A calendar from Wednesday 17 to Monday 22 March. Thursday is day 1, Friday is day 2. Saturday and Sunday are left out. Monday is day 3",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Start",
+       "C1": "Days",
+       "D1": "Ready",
+       "A2": "811",
+       "B2": "15/3/2027",
+       "C2": "3",
+       "A3": "812",
+       "B3": "17/3/2027",
+       "C3": "3",
+       "A4": "813",
+       "B4": "18/3/2027",
+       "C4": "5",
+       "A5": "814",
+       "B5": "19/3/2027",
+       "C5": "10"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 58,
+       "B": 96,
+       "C": 56,
+       "D": 96,
+       "E": 24,
+       "F": 98
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ]
+     },
+     "excel": {
+      "path": "Home > Number > Short Date",
+      "win": "Ctrl + 1 for more formats",
+      "mac": "Command + 1 for more formats",
+      "note": "The number is not a mistake. Excel stores every date as a number."
+     },
+     "after": "<p>Order 812 starts on Wednesday 17 March. Three working days later is Monday <strong>22/03/2027</strong>, not Saturday 20 March.</p>",
+     "cheat": [
+      {
+       "code": "=WORKDAY(B2,5)",
+       "say": "The date five working days after B2"
+      }
+     ],
+     "remember": [
+      "If WORKDAY shows a number such as 46463, change the format to Date."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Today is Friday. What does =WORKDAY(today,1) give?",
+     "options": [
+      "Monday",
+      "Saturday",
+      "Friday",
+      "Tuesday"
+     ],
+     "answer": 0,
+     "explain": "The next working day after Friday is Monday. The start date itself is not counted.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Count the working days",
+     "html": "<p>Now the other way round: you know both dates, and you want the number of working days between them.</p><!--term--><ol><li>In <strong>D2</strong>, type <strong>=NETWORKDAYS(B2,C2)</strong> and fill it down to D5.</li><li>Look at Ben. He works on one day only, and Excel counts it.</li><li>Look at Chloe. She starts on a Friday and stops on the next Monday.</li></ol>",
+     "terms": [
+      {
+       "word": "NETWORKDAYS",
+       "say": "Counts the working days from one date to another.",
+       "eg": "=NETWORKDAYS(B2,C2)",
+       "mark": "NETWORKDAYS"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/workday-or-networkdays.svg",
+      "alt": "The week from Monday to Friday. WORKDAY from Monday with 4 gives Friday: Monday is not counted. NETWORKDAYS from Monday to Friday gives 5: both days are counted",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "From",
+       "C1": "To",
+       "D1": "Days",
+       "A2": "Ana",
+       "B2": "15/3/2027",
+       "C2": "19/3/2027",
+       "A3": "Ben",
+       "B3": "17/3/2027",
+       "C3": "17/3/2027",
+       "A4": "Chloe",
+       "B4": "12/3/2027",
+       "C4": "15/3/2027",
+       "A5": "Dev",
+       "B5": "22/3/2027",
+       "C5": "31/3/2027"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 66,
+       "B": 96,
+       "C": 96,
+       "D": 60,
+       "E": 24,
+       "F": 98
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Date & Time > NETWORKDAYS",
+      "note": "<span class=\"xl-beyond\">Beyond the exam</span> The exam asks about WORKDAY. NETWORKDAYS is its partner, and you will need it at work."
+     },
+     "after": "<p>Ana works from Monday to Friday: <strong>5</strong> days. C2-B2 would give 4, because it leaves out the first day.</p>",
+     "cheat": [
+      {
+       "code": "=NETWORKDAYS(B2,C2)",
+       "say": "Counts the working days from B2 to C2, with both dates"
+      }
+     ],
+     "remember": [
+      "WORKDAY starts counting on the next working day. NETWORKDAYS counts the first and last days too."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Leave out the holidays",
+     "html": "<p>The shop is closed on Friday 26 and Monday 29 March. Excel does not know that, so you tell it.</p><!--term--><ol><li>Look at the dates in <strong>F2</strong> and <strong>F3</strong>. These are the holidays.</li><li>Change <strong>D2</strong> to <strong>=WORKDAY(B2,C2,$F$2:$F$3)</strong>. Tip: type F2:F3 and add the $ signs.</li><li>Fill it down to D5. Which order is ready later now?</li></ol>",
+     "terms": [
+      {
+       "word": "Holidays",
+       "say": "The last part: a list of dates to leave out.",
+       "eg": "=WORKDAY(B2,5,$F$2:$F$3)",
+       "mark": "$F$2:$F$3"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/list-your-holidays.svg",
+      "alt": "A calendar with the weekend and two holidays, 26 and 29 March, crossed out. The holidays are in the cells F2 and F3, and the formula uses $F$2:$F$3",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Start",
+       "C1": "Days",
+       "D1": "Ready",
+       "A2": "811",
+       "B2": "15/3/2027",
+       "C2": "3",
+       "A3": "812",
+       "B3": "17/3/2027",
+       "C3": "3",
+       "A4": "813",
+       "B4": "18/3/2027",
+       "C4": "5",
+       "A5": "814",
+       "B5": "19/3/2027",
+       "C5": "10",
+       "F1": "Holidays",
+       "F2": "26/3/2027",
+       "F3": "29/3/2027",
+       "D2": "=WORKDAY(B2,C2)",
+       "D3": "=WORKDAY(B3,C3)",
+       "D4": "=WORKDAY(B4,C4)",
+       "D5": "=WORKDAY(B5,C5)"
+      },
+      "cols": 6,
+      "rows": 7,
+      "widths": {
+       "A": 58,
+       "B": 96,
+       "C": 56,
+       "D": 96,
+       "E": 24,
+       "F": 98
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "fill": true,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "target": [
+       "D2"
+      ],
+      "fmt": {
+       "D2": {
+        "nf": "shortdate"
+       },
+       "D3": {
+        "nf": "shortdate"
+       },
+       "D4": {
+        "nf": "shortdate"
+       },
+       "D5": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "excel": {
+      "note": "Is your weekend not Saturday and Sunday? Use <strong>WORKDAY.INTL</strong> and <strong>NETWORKDAYS.INTL</strong>. They have one more part that says which days are the weekend. For example, 7 means Friday and Saturday: <strong>=WORKDAY.INTL(B2,5,7)</strong>.",
+      "path": "Formulas > Date & Time"
+     },
+     "after": "<p>Order 814 moved from 02/04/2027 to <strong>06/04/2027</strong>. The holidays go in the third place in NETWORKDAYS too.</p>",
+     "cheat": [
+      {
+       "code": "=WORKDAY(B2,C2,$F$2:$F$3)",
+       "say": "Leaves out weekends and the holidays in F2 and F3"
+      }
+     ],
+     "remember": [
+      "Excel does not know your holidays. List them in cells, and use $ signs before you copy the formula."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "B2 is a Monday and C2 is the Friday of the same week. The Wednesday is a holiday, and its date is in F2. What does =NETWORKDAYS(B2,C2,F2) show?",
+     "options": [
+      "4",
+      "5",
+      "3",
+      "#VALUE!"
+     ],
+     "answer": 0,
+     "explain": "Monday to Friday is 5 days with both ends. Take away the holiday, and 4 are left.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "The start date is in B2, and the holidays are in F2 and F3. Fill in the gaps.",
+     "code": [
+      "The date 10 working days after B2: =[[WORKDAY]](B2,10,$F$2:$F$3)",
+      "The working days from B2 to C2: =[[NETWORKDAYS]](B2,C2,[[$F$2:$F$3]])",
+      "The date 2 working days before B2: =WORKDAY(B2,[[-2]])"
+     ],
+     "extra": [
+      "F2:F3",
+      "2"
+     ],
+     "explain": "WORKDAY gives a date. NETWORKDAYS gives a number of days."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: when does the paper come?",
+     "html": "<p>The shop orders new paper. The holidays are in <strong>F2</strong> and <strong>F3</strong>.</p><ol><li>In <strong>D2</strong>, find the date when each order comes. Column C has the working days. Leave out the holidays.</li><li>Fill it down to D4, and show the answers as <strong>short dates</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Ordered",
+       "C1": "Days",
+       "D1": "Comes",
+       "A2": "861",
+       "B2": "18/3/2027",
+       "C2": "4",
+       "A3": "862",
+       "B3": "22/3/2027",
+       "C3": "5",
+       "A4": "863",
+       "B4": "24/3/2027",
+       "C4": "3",
+       "F1": "Holidays",
+       "F2": "26/3/2027",
+       "F3": "29/3/2027"
+      },
+      "cols": 6,
+      "rows": 6,
+      "widths": {
+       "A": 58,
+       "B": 96,
+       "C": 56,
+       "D": 96,
+       "E": 24,
+       "F": 98
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ]
+     },
+     "hint": "Use WORKDAY with three parts. Put $ signs in $F$2:$F$3. Then choose Short date from the Number format list.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses WORKDAY",
+       "fail": "D2 should use WORKDAY. It shows {got}.",
+       "name": "WORKDAY"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D4",
+       "label": "Every order has the right date",
+       "fail": "{got}.",
+       "is": [
+        [
+         46470
+        ],
+        [
+         46477
+        ],
+        [
+         46477
+        ]
+       ],
+       "show": "dd/mm/yyyy"
+      },
+      {
+       "type": "shown",
+       "cell": "D2:D4",
+       "label": "The answers look like dates",
+       "fail": "{got}.",
+       "is": [
+        [
+         "24/03/2027"
+        ],
+        [
+         "31/03/2027"
+        ],
+        [
+         "31/03/2027"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =WORKDAY(B2,C2,$F$2:$F$3)",
+      "D3: =WORKDAY(B3,C3,$F$2:$F$3)",
+      "D4: =WORKDAY(B4,C4,$F$2:$F$3)",
+      "Format D2:D4: Short date"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how many days did they work?",
+     "html": "<p>Three people help in the shop in March. They do not work at weekends or on the two holidays.</p><p>In <strong>D2</strong>, count the days for each person, and fill the formula down to D4.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "From",
+       "C1": "To",
+       "D1": "Days",
+       "A2": "Ela",
+       "B2": "1/3/2027",
+       "C2": "31/3/2027",
+       "A3": "Finn",
+       "B3": "8/3/2027",
+       "C3": "26/3/2027",
+       "A4": "Gia",
+       "B4": "25/3/2027",
+       "C4": "30/3/2027",
+       "F1": "Holidays",
+       "F2": "26/3/2027",
+       "F3": "29/3/2027"
+      },
+      "cols": 6,
+      "rows": 6,
+      "widths": {
+       "A": 66,
+       "B": 96,
+       "C": 96,
+       "D": 60,
+       "E": 24,
+       "F": 98
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ]
+     },
+     "hint": "NETWORKDAYS has the same three parts: start, end, holidays.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses NETWORKDAYS",
+       "fail": "D2 should use NETWORKDAYS. It shows {got}.",
+       "name": "NETWORKDAYS"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D4",
+       "label": "The days are 21, 14 and 2",
+       "fail": "{got}.",
+       "is": [
+        [
+         21
+        ],
+        [
+         14
+        ],
+        [
+         2
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D2: =NETWORKDAYS(B2,C2,$F$2:$F$3)",
+      "D3: =NETWORKDAYS(B3,C3,$F$2:$F$3)",
+      "D4: =NETWORKDAYS(B4,C4,$F$2:$F$3)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the holidays move",
+     "html": "<p>The first date is right, but the other three are wrong. The formula was filled down, and the holidays moved with it. Fix <strong>D2</strong> and fill it down to D5.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Start",
+       "C1": "Days",
+       "D1": "Ready",
+       "A2": "871",
+       "B2": "22/3/2027",
+       "C2": "5",
+       "A3": "872",
+       "B3": "23/3/2027",
+       "C3": "5",
+       "A4": "873",
+       "B4": "24/3/2027",
+       "C4": "5",
+       "A5": "874",
+       "B5": "25/3/2027",
+       "C5": "5",
+       "F1": "Holidays",
+       "F2": "26/3/2027",
+       "F3": "29/3/2027",
+       "D2": "=WORKDAY(B2,C2,F2:F3)",
+       "D3": "=WORKDAY(B3,C3,F3:F4)",
+       "D4": "=WORKDAY(B4,C4,F4:F5)",
+       "D5": "=WORKDAY(B5,C5,F5:F6)"
+      },
+      "cols": 6,
+      "rows": 7,
+      "widths": {
+       "A": 58,
+       "B": 96,
+       "C": 56,
+       "D": 96,
+       "E": 24,
+       "F": 98
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "fill": true,
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "target": [
+       "D2"
+      ],
+      "fmt": {
+       "D2": {
+        "nf": "shortdate"
+       },
+       "D3": {
+        "nf": "shortdate"
+       },
+       "D4": {
+        "nf": "shortdate"
+       },
+       "D5": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "hint": "Click D3 and look at the last part. It should still be F2:F3.",
+     "checks": [
+      {
+       "type": "uses_ref",
+       "cell": "D2",
+       "label": "D2 uses $F$2:$F$3",
+       "fail": "{got}.",
+       "refs": [
+        "$F$2",
+        "$F$3"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D2:D5",
+       "label": "All four dates leave out both holidays",
+       "fail": "{got}.",
+       "is": [
+        [
+         46477
+        ],
+        [
+         46478
+        ],
+        [
+         46479
+        ],
+        [
+         46482
+        ]
+       ],
+       "show": "dd/mm/yyyy"
+      }
+     ],
+     "solution": [
+      "D2: =WORKDAY(B2,C2,$F$2:$F$3)",
+      "D3: =WORKDAY(B3,C3,$F$2:$F$3)",
+      "D4: =WORKDAY(B4,C4,$F$2:$F$3)",
+      "D5: =WORKDAY(B5,C5,$F$2:$F$3)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oak-lane-furniture-repairs",
+   "title": "Quiz and Project: Oak Lane Furniture Repairs",
+   "summary": "Check the whole section with a quiz, then build a job list for a furniture shop with your own price function.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 in a nutshell",
+     "html": "<ul><li><strong>SWITCH</strong> turns a code into an answer. The default is for everything else.</li><li><strong>LET</strong> gives names to parts of a formula.</li><li><strong>LAMBDA</strong> makes your own function. Save it in the <strong>Name Manager</strong> to use it everywhere.</li><li><strong>TODAY</strong> and <strong>NOW</strong> change when Excel calculates. A typed date does not.</li><li><strong>WORKDAY</strong> gives a date, and <strong>NETWORKDAYS</strong> counts days. Both leave out weekends and your list of holidays.</li></ul>",
+     "remember": [
+      "Choose clear names. A good formula tells the reader what it does."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question can SWITCH answer best?",
+     "options": [
+      "Which country goes with the code FR?",
+      "Is the price more than 100?",
+      "Is the date before today?",
+      "How many names are in the list?"
+     ],
+     "answer": 0,
+     "explain": "FR is one exact value. For more than and before, use IF or IFS.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does Excel not accept =LET(q1,B2,q2,C2,q1+q2)?",
+     "options": [
+      "q1 and q2 look like cells",
+      "The names are too short",
+      "LET can have only one name",
+      "There is no call at the end"
+     ],
+     "answer": 0,
+     "explain": "Q1 and Q2 are real cells. Names such as first and second work well.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A cell with a LAMBDA shows #CALC!. What is missing?",
+     "options": [
+      "The values in brackets at the end",
+      "The default",
+      "The name of the function",
+      "The $ signs"
+     ],
+     "answer": 0,
+     "explain": "The function is there, but nobody called it. Add the values, such as (40,50).",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "ADDPOST is =LAMBDA(price,price+6). What does =ADDPOST(ADDPOST(10)) show?",
+     "options": [
+      "22",
+      "16",
+      "26",
+      "#VALUE!"
+     ],
+     "answer": 0,
+     "explain": "The inside works first: 10 + 6 = 16. Then 16 + 6 = 22.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A shop writes =TODAY() on every bill as the date of sale. What goes wrong?",
+     "options": [
+      "Old bills show a new date each day",
+      "The bill shows the time too",
+      "The bill shows #NAME?",
+      "Nothing, this is the best way"
+     ],
+     "answer": 0,
+     "explain": "TODAY changes with the calendar. The date of sale must be typed, or made with Ctrl + ;.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A job starts on Monday and takes until Friday of the same week. Which formula gives 5?",
+     "options": [
+      "=NETWORKDAYS(Monday,Friday)",
+      "=Friday-Monday",
+      "=WORKDAY(Monday,5)",
+      "=WORKDAY(Monday,Friday)"
+     ],
+     "answer": 0,
+     "explain": "NETWORKDAYS counts both ends. Friday minus Monday is 4, and WORKDAY gives a date.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: what is it?",
+     "html": "<p><strong>Oak Lane Furniture Repairs.</strong> The shop writes a code for each job: <strong>C</strong> is Chair, <strong>T</strong> is Table and <strong>B</strong> is Bookcase.</p><p>In <strong>H2</strong>, show the item. For any other code, show <strong>Check</strong>. Fill the formula down to H9.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "Code",
+       "D1": "Start",
+       "E1": "Days",
+       "F1": "Hours",
+       "G1": "Materials",
+       "A2": "701",
+       "B2": "Adeyemi",
+       "C2": "C",
+       "D2": "1/3/2027",
+       "E2": "5",
+       "F2": "4",
+       "G2": "18",
+       "A3": "702",
+       "B3": "Bruno",
+       "C3": "T",
+       "D3": "3/3/2027",
+       "E3": "8",
+       "F3": "9",
+       "G3": "35",
+       "A4": "703",
+       "B4": "Costa",
+       "C4": "B",
+       "D4": "8/3/2027",
+       "E4": "10",
+       "F4": "12",
+       "G4": "60",
+       "A5": "704",
+       "B5": "Duval",
+       "C5": "C",
+       "D5": "9/3/2027",
+       "E5": "6",
+       "F5": "3",
+       "G5": "12",
+       "A6": "705",
+       "B6": "Eriksen",
+       "C6": "T",
+       "D6": "12/3/2027",
+       "E6": "10",
+       "F6": "8",
+       "G6": "40",
+       "A7": "706",
+       "B7": "Fraser",
+       "C7": "D",
+       "D7": "15/3/2027",
+       "E7": "4",
+       "F7": "5",
+       "G7": "20",
+       "A8": "707",
+       "B8": "Gupta",
+       "C8": "B",
+       "D8": "16/3/2027",
+       "E8": "12",
+       "F8": "10",
+       "G8": "75",
+       "A9": "708",
+       "B9": "Hughes",
+       "C9": "C",
+       "D9": "17/3/2027",
+       "E9": "7",
+       "F9": "6",
+       "G9": "25",
+       "H1": "Item"
+      },
+      "cols": 8,
+      "rows": 11,
+      "widths": {
+       "A": 46,
+       "B": 80,
+       "C": 50,
+       "D": 92,
+       "E": 48,
+       "F": 54,
+       "G": 80,
+       "H": 82,
+       "I": 74,
+       "J": 92,
+       "K": 76,
+       "L": 92
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1"
+      ],
+      "fill": true,
+      "target": [
+       "H2",
+       "H3",
+       "H4",
+       "H5",
+       "H6",
+       "H7",
+       "H8",
+       "H9"
+      ]
+     },
+     "hint": "=SWITCH(C2, three pairs, and the default.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "H2",
+       "label": "H2 uses SWITCH",
+       "fail": "H2 should use SWITCH. It shows {got}.",
+       "name": "SWITCH"
+      },
+      {
+       "type": "values",
+       "cell": "H2:H9",
+       "label": "Every job shows its item, and job 706 shows Check",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Chair"
+        ],
+        [
+         "Table"
+        ],
+        [
+         "Bookcase"
+        ],
+        [
+         "Chair"
+        ],
+        [
+         "Table"
+        ],
+        [
+         "Check"
+        ],
+        [
+         "Bookcase"
+        ],
+        [
+         "Chair"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "H2: =SWITCH(C2,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+      "H3: =SWITCH(C3,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+      "H4: =SWITCH(C4,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+      "H5: =SWITCH(C5,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+      "H6: =SWITCH(C6,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+      "H7: =SWITCH(C7,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+      "H8: =SWITCH(C8,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+      "H9: =SWITCH(C9,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: the price of one job",
+     "html": "<p>One hour of work costs <strong>25</strong>. The customer also pays for the materials. If the total is <strong>more than 250</strong>, the customer gets <strong>10% off</strong>.</p><p>In <strong>I2</strong>, work out the price of job 701 with <strong>LET</strong>. Use the name <strong>total</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "Code",
+       "D1": "Start",
+       "E1": "Days",
+       "F1": "Hours",
+       "G1": "Materials",
+       "A2": "701",
+       "B2": "Adeyemi",
+       "C2": "C",
+       "D2": "1/3/2027",
+       "E2": "5",
+       "F2": "4",
+       "G2": "18",
+       "A3": "702",
+       "B3": "Bruno",
+       "C3": "T",
+       "D3": "3/3/2027",
+       "E3": "8",
+       "F3": "9",
+       "G3": "35",
+       "A4": "703",
+       "B4": "Costa",
+       "C4": "B",
+       "D4": "8/3/2027",
+       "E4": "10",
+       "F4": "12",
+       "G4": "60",
+       "A5": "704",
+       "B5": "Duval",
+       "C5": "C",
+       "D5": "9/3/2027",
+       "E5": "6",
+       "F5": "3",
+       "G5": "12",
+       "A6": "705",
+       "B6": "Eriksen",
+       "C6": "T",
+       "D6": "12/3/2027",
+       "E6": "10",
+       "F6": "8",
+       "G6": "40",
+       "A7": "706",
+       "B7": "Fraser",
+       "C7": "D",
+       "D7": "15/3/2027",
+       "E7": "4",
+       "F7": "5",
+       "G7": "20",
+       "A8": "707",
+       "B8": "Gupta",
+       "C8": "B",
+       "D8": "16/3/2027",
+       "E8": "12",
+       "F8": "10",
+       "G8": "75",
+       "A9": "708",
+       "B9": "Hughes",
+       "C9": "C",
+       "D9": "17/3/2027",
+       "E9": "7",
+       "F9": "6",
+       "G9": "25",
+       "H1": "Item",
+       "I1": "Price",
+       "H2": "=SWITCH(C2,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H3": "=SWITCH(C3,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H4": "=SWITCH(C4,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H5": "=SWITCH(C5,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H6": "=SWITCH(C6,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H7": "=SWITCH(C7,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H8": "=SWITCH(C8,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H9": "=SWITCH(C9,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")"
+      },
+      "cols": 9,
+      "rows": 11,
+      "widths": {
+       "A": 46,
+       "B": 80,
+       "C": 50,
+       "D": 92,
+       "E": 48,
+       "F": 54,
+       "G": 80,
+       "H": 82,
+       "I": 74,
+       "J": 92,
+       "K": 76,
+       "L": 92
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1",
+       "I1"
+      ],
+      "fill": true,
+      "target": [
+       "I2"
+      ]
+     },
+     "hint": "total is F2*25+G2. The calculation is an IF. For 10% off, multiply by 0.9.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "I2",
+       "label": "I2 uses LET",
+       "fail": "I2 should use LET. It shows {got}.",
+       "name": "LET"
+      },
+      {
+       "type": "value",
+       "cell": "I2",
+       "label": "I2 shows 118",
+       "fail": "I2 should show 118. It shows {got}.",
+       "formula": true,
+       "is": 118
+      }
+     ],
+     "solution": [
+      "I2: =LET(total,F2*25+G2,IF(total>250,total*0.9,total))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: test your own function",
+     "html": "<p>Now make a function from the same rule. It has two parameters: <strong>hours</strong> and <strong>materials</strong>.</p><p>In <strong>I2</strong>, write the <strong>LAMBDA</strong> and test it with <strong>12</strong> hours and <strong>60</strong> of materials. The answer should be 324.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "Code",
+       "D1": "Start",
+       "E1": "Days",
+       "F1": "Hours",
+       "G1": "Materials",
+       "A2": "701",
+       "B2": "Adeyemi",
+       "C2": "C",
+       "D2": "1/3/2027",
+       "E2": "5",
+       "F2": "4",
+       "G2": "18",
+       "A3": "702",
+       "B3": "Bruno",
+       "C3": "T",
+       "D3": "3/3/2027",
+       "E3": "8",
+       "F3": "9",
+       "G3": "35",
+       "A4": "703",
+       "B4": "Costa",
+       "C4": "B",
+       "D4": "8/3/2027",
+       "E4": "10",
+       "F4": "12",
+       "G4": "60",
+       "A5": "704",
+       "B5": "Duval",
+       "C5": "C",
+       "D5": "9/3/2027",
+       "E5": "6",
+       "F5": "3",
+       "G5": "12",
+       "A6": "705",
+       "B6": "Eriksen",
+       "C6": "T",
+       "D6": "12/3/2027",
+       "E6": "10",
+       "F6": "8",
+       "G6": "40",
+       "A7": "706",
+       "B7": "Fraser",
+       "C7": "D",
+       "D7": "15/3/2027",
+       "E7": "4",
+       "F7": "5",
+       "G7": "20",
+       "A8": "707",
+       "B8": "Gupta",
+       "C8": "B",
+       "D8": "16/3/2027",
+       "E8": "12",
+       "F8": "10",
+       "G8": "75",
+       "A9": "708",
+       "B9": "Hughes",
+       "C9": "C",
+       "D9": "17/3/2027",
+       "E9": "7",
+       "F9": "6",
+       "G9": "25",
+       "H1": "Item",
+       "I1": "Test",
+       "H2": "=SWITCH(C2,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H3": "=SWITCH(C3,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H4": "=SWITCH(C4,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H5": "=SWITCH(C5,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H6": "=SWITCH(C6,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H7": "=SWITCH(C7,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H8": "=SWITCH(C8,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H9": "=SWITCH(C9,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")"
+      },
+      "cols": 9,
+      "rows": 11,
+      "widths": {
+       "A": 46,
+       "B": 80,
+       "C": 50,
+       "D": 92,
+       "E": 48,
+       "F": 54,
+       "G": 80,
+       "H": 82,
+       "I": 74,
+       "J": 92,
+       "K": 76,
+       "L": 92
+      },
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1",
+       "I1"
+      ],
+      "fill": true,
+      "target": [
+       "I2"
+      ]
+     },
+     "hint": "Start with =LAMBDA(hours,materials,LET(total,hours*25+materials, ... and end with (12,60).",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "I2",
+       "label": "I2 uses LAMBDA",
+       "fail": "I2 should use LAMBDA. It shows {got}.",
+       "name": "LAMBDA"
+      },
+      {
+       "type": "value",
+       "cell": "I2",
+       "label": "I2 shows 324",
+       "fail": "I2 should show 324. It shows {got}.",
+       "formula": true,
+       "is": 324
+      }
+     ],
+     "solution": [
+      "I2: =LAMBDA(hours,materials,LET(total,hours*25+materials,IF(total>250,total*0.9,total)))(12,60)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 4: save it and use it",
+     "html": "<p>Your test in <strong>I2</strong> works.</p><ol><li>Save the function with the name <strong>REPAIRPRICE</strong>. Leave out the call (12,60).</li><li>In <strong>I2</strong>, use it with the hours and the materials of job 701. Fill it down to I9.</li><li>In <strong>I11</strong>, add up all the prices.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "Code",
+       "D1": "Start",
+       "E1": "Days",
+       "F1": "Hours",
+       "G1": "Materials",
+       "A2": "701",
+       "B2": "Adeyemi",
+       "C2": "C",
+       "D2": "1/3/2027",
+       "E2": "5",
+       "F2": "4",
+       "G2": "18",
+       "A3": "702",
+       "B3": "Bruno",
+       "C3": "T",
+       "D3": "3/3/2027",
+       "E3": "8",
+       "F3": "9",
+       "G3": "35",
+       "A4": "703",
+       "B4": "Costa",
+       "C4": "B",
+       "D4": "8/3/2027",
+       "E4": "10",
+       "F4": "12",
+       "G4": "60",
+       "A5": "704",
+       "B5": "Duval",
+       "C5": "C",
+       "D5": "9/3/2027",
+       "E5": "6",
+       "F5": "3",
+       "G5": "12",
+       "A6": "705",
+       "B6": "Eriksen",
+       "C6": "T",
+       "D6": "12/3/2027",
+       "E6": "10",
+       "F6": "8",
+       "G6": "40",
+       "A7": "706",
+       "B7": "Fraser",
+       "C7": "D",
+       "D7": "15/3/2027",
+       "E7": "4",
+       "F7": "5",
+       "G7": "20",
+       "A8": "707",
+       "B8": "Gupta",
+       "C8": "B",
+       "D8": "16/3/2027",
+       "E8": "12",
+       "F8": "10",
+       "G8": "75",
+       "A9": "708",
+       "B9": "Hughes",
+       "C9": "C",
+       "D9": "17/3/2027",
+       "E9": "7",
+       "F9": "6",
+       "G9": "25",
+       "H1": "Item",
+       "I1": "Price",
+       "H11": "Total",
+       "I2": "=LAMBDA(hours,materials,LET(total,hours*25+materials,IF(total>250,total*0.9,total)))(12,60)",
+       "H2": "=SWITCH(C2,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H3": "=SWITCH(C3,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H4": "=SWITCH(C4,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H5": "=SWITCH(C5,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H6": "=SWITCH(C6,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H7": "=SWITCH(C7,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H8": "=SWITCH(C8,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H9": "=SWITCH(C9,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")"
+      },
+      "cols": 9,
+      "rows": 11,
+      "widths": {
+       "A": 46,
+       "B": 80,
+       "C": 50,
+       "D": 92,
+       "E": 48,
+       "F": 54,
+       "G": 80,
+       "H": 82,
+       "I": 74,
+       "J": 92,
+       "K": 76,
+       "L": 92
+      },
+      "adv": [
+       "dates",
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1",
+       "I1"
+      ],
+      "fill": true,
+      "target": [
+       "I2",
+       "I3",
+       "I4",
+       "I5",
+       "I6",
+       "I7",
+       "I8",
+       "I9",
+       "I11"
+      ],
+      "open": [
+       "I2"
+      ],
+      "names": true
+     },
+     "hint": "Copy the LAMBDA from the formula bar before you click Define Name. The formula in I2 is =REPAIRPRICE(F2,G2).",
+     "checks": [
+      {
+       "type": "named_function",
+       "cell": "A1",
+       "label": "REPAIRPRICE gives the right price",
+       "fail": "{got}.",
+       "name": "REPAIRPRICE",
+       "tests": [
+        [
+         [
+          4,
+          18
+         ],
+         118
+        ],
+        [
+         [
+          12,
+          60
+         ],
+         324
+        ],
+        [
+         [
+          10,
+          0
+         ],
+         250
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "I2",
+       "label": "I2 uses REPAIRPRICE",
+       "fail": "I2 should use REPAIRPRICE. It shows {got}.",
+       "name": "REPAIRPRICE"
+      },
+      {
+       "type": "values",
+       "cell": "I2:I9",
+       "label": "Every job has the right price",
+       "fail": "{got}.",
+       "is": [
+        [
+         118
+        ],
+        [
+         234
+        ],
+        [
+         324
+        ],
+        [
+         87
+        ],
+        [
+         240
+        ],
+        [
+         145
+        ],
+        [
+         292.5
+        ],
+        [
+         175
+        ]
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "I11",
+       "label": "I11 shows 1615.5",
+       "fail": "I11 should show 1615.5. It shows {got}.",
+       "formula": true,
+       "is": 1615.5
+      }
+     ],
+     "solution": [
+      "Define REPAIRPRICE: =LAMBDA(hours,materials,LET(total,hours*25+materials,IF(total>250,total*0.9,total)))",
+      "I2: =REPAIRPRICE(F2,G2)",
+      "I3: =REPAIRPRICE(F3,G3)",
+      "I4: =REPAIRPRICE(F4,G4)",
+      "I5: =REPAIRPRICE(F5,G5)",
+      "I6: =REPAIRPRICE(F6,G6)",
+      "I7: =REPAIRPRICE(F7,G7)",
+      "I8: =REPAIRPRICE(F8,G8)",
+      "I9: =REPAIRPRICE(F9,G9)",
+      "I11: =SUM(I2:I9)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 5: when is it ready?",
+     "html": "<p>Column E has the number of <strong>working days</strong> for each job. The shop is closed at weekends and on the two holidays in <strong>L4</strong> and <strong>L5</strong>.</p><p>In <strong>J2</strong>, find the date when the job is ready. Fill it down to J9, and show <strong>short dates</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "Code",
+       "D1": "Start",
+       "E1": "Days",
+       "F1": "Hours",
+       "G1": "Materials",
+       "A2": "701",
+       "B2": "Adeyemi",
+       "C2": "C",
+       "D2": "1/3/2027",
+       "E2": "5",
+       "F2": "4",
+       "G2": "18",
+       "A3": "702",
+       "B3": "Bruno",
+       "C3": "T",
+       "D3": "3/3/2027",
+       "E3": "8",
+       "F3": "9",
+       "G3": "35",
+       "A4": "703",
+       "B4": "Costa",
+       "C4": "B",
+       "D4": "8/3/2027",
+       "E4": "10",
+       "F4": "12",
+       "G4": "60",
+       "A5": "704",
+       "B5": "Duval",
+       "C5": "C",
+       "D5": "9/3/2027",
+       "E5": "6",
+       "F5": "3",
+       "G5": "12",
+       "A6": "705",
+       "B6": "Eriksen",
+       "C6": "T",
+       "D6": "12/3/2027",
+       "E6": "10",
+       "F6": "8",
+       "G6": "40",
+       "A7": "706",
+       "B7": "Fraser",
+       "C7": "D",
+       "D7": "15/3/2027",
+       "E7": "4",
+       "F7": "5",
+       "G7": "20",
+       "A8": "707",
+       "B8": "Gupta",
+       "C8": "B",
+       "D8": "16/3/2027",
+       "E8": "12",
+       "F8": "10",
+       "G8": "75",
+       "A9": "708",
+       "B9": "Hughes",
+       "C9": "C",
+       "D9": "17/3/2027",
+       "E9": "7",
+       "F9": "6",
+       "G9": "25",
+       "H2": "=SWITCH(C2,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H3": "=SWITCH(C3,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H4": "=SWITCH(C4,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H5": "=SWITCH(C5,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H6": "=SWITCH(C6,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H7": "=SWITCH(C7,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H8": "=SWITCH(C8,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H9": "=SWITCH(C9,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H1": "Item",
+       "I2": "=REPAIRPRICE(F2,G2)",
+       "I3": "=REPAIRPRICE(F3,G3)",
+       "I4": "=REPAIRPRICE(F4,G4)",
+       "I5": "=REPAIRPRICE(F5,G5)",
+       "I6": "=REPAIRPRICE(F6,G6)",
+       "I7": "=REPAIRPRICE(F7,G7)",
+       "I8": "=REPAIRPRICE(F8,G8)",
+       "I9": "=REPAIRPRICE(F9,G9)",
+       "I1": "Price",
+       "J1": "Due",
+       "L1": "Today",
+       "L2": "17/3/2027",
+       "L3": "Holidays",
+       "L4": "26/3/2027",
+       "L5": "29/3/2027"
+      },
+      "cols": 12,
+      "rows": 11,
+      "widths": {
+       "A": 46,
+       "B": 80,
+       "C": 50,
+       "D": 92,
+       "E": 48,
+       "F": 54,
+       "G": 80,
+       "H": 82,
+       "I": 74,
+       "J": 92,
+       "K": 76,
+       "L": 92
+      },
+      "adv": [
+       "dates",
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1",
+       "I1",
+       "J1",
+       "L1",
+       "L3"
+      ],
+      "fill": true,
+      "target": [
+       "J2",
+       "J3",
+       "J4",
+       "J5",
+       "J6",
+       "J7",
+       "J8",
+       "J9"
+      ],
+      "named": {
+       "REPAIRPRICE": "=LAMBDA(hours,materials,LET(total,hours*25+materials,IF(total>250,total*0.9,total)))\nPrice from hours and materials, with 10% off over 250"
+      },
+      "names": true
+     },
+     "hint": "=WORKDAY(start, days, holidays). Lock the holidays with $ signs.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "J2",
+       "label": "J2 uses WORKDAY",
+       "fail": "J2 should use WORKDAY. It shows {got}.",
+       "name": "WORKDAY"
+      },
+      {
+       "type": "values",
+       "cell": "J2:J9",
+       "label": "Every job has the right date",
+       "fail": "{got}.",
+       "is": [
+        [
+         46454
+        ],
+        [
+         46461
+        ],
+        [
+         46468
+        ],
+        [
+         46463
+        ],
+        [
+         46476
+        ],
+        [
+         46465
+        ],
+        [
+         46482
+        ],
+        [
+         46476
+        ]
+       ],
+       "show": "dd/mm/yyyy"
+      },
+      {
+       "type": "shown",
+       "cell": "J2:J9",
+       "label": "The answers look like dates",
+       "fail": "{got}.",
+       "is": [
+        [
+         "08/03/2027"
+        ],
+        [
+         "15/03/2027"
+        ],
+        [
+         "22/03/2027"
+        ],
+        [
+         "17/03/2027"
+        ],
+        [
+         "30/03/2027"
+        ],
+        [
+         "19/03/2027"
+        ],
+        [
+         "05/04/2027"
+        ],
+        [
+         "30/03/2027"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "J2: =WORKDAY(D2,E2,$L$4:$L$5)",
+      "J3: =WORKDAY(D3,E3,$L$4:$L$5)",
+      "J4: =WORKDAY(D4,E4,$L$4:$L$5)",
+      "J5: =WORKDAY(D5,E5,$L$4:$L$5)",
+      "J6: =WORKDAY(D6,E6,$L$4:$L$5)",
+      "J7: =WORKDAY(D7,E7,$L$4:$L$5)",
+      "J8: =WORKDAY(D8,E8,$L$4:$L$5)",
+      "J9: =WORKDAY(D9,E9,$L$4:$L$5)",
+      "Format J2:J9: Short date"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 6: how many days are left?",
+     "html": "<p>Today is in <strong>L2</strong>. It is a typed date, so your answers will match ours.</p><p>In <strong>K2</strong>, count the working days from today to the due date. Leave out the holidays. If the due date is <strong>before</strong> today, show <strong>Passed</strong>. Fill it down to K9.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "Code",
+       "D1": "Start",
+       "E1": "Days",
+       "F1": "Hours",
+       "G1": "Materials",
+       "A2": "701",
+       "B2": "Adeyemi",
+       "C2": "C",
+       "D2": "1/3/2027",
+       "E2": "5",
+       "F2": "4",
+       "G2": "18",
+       "A3": "702",
+       "B3": "Bruno",
+       "C3": "T",
+       "D3": "3/3/2027",
+       "E3": "8",
+       "F3": "9",
+       "G3": "35",
+       "A4": "703",
+       "B4": "Costa",
+       "C4": "B",
+       "D4": "8/3/2027",
+       "E4": "10",
+       "F4": "12",
+       "G4": "60",
+       "A5": "704",
+       "B5": "Duval",
+       "C5": "C",
+       "D5": "9/3/2027",
+       "E5": "6",
+       "F5": "3",
+       "G5": "12",
+       "A6": "705",
+       "B6": "Eriksen",
+       "C6": "T",
+       "D6": "12/3/2027",
+       "E6": "10",
+       "F6": "8",
+       "G6": "40",
+       "A7": "706",
+       "B7": "Fraser",
+       "C7": "D",
+       "D7": "15/3/2027",
+       "E7": "4",
+       "F7": "5",
+       "G7": "20",
+       "A8": "707",
+       "B8": "Gupta",
+       "C8": "B",
+       "D8": "16/3/2027",
+       "E8": "12",
+       "F8": "10",
+       "G8": "75",
+       "A9": "708",
+       "B9": "Hughes",
+       "C9": "C",
+       "D9": "17/3/2027",
+       "E9": "7",
+       "F9": "6",
+       "G9": "25",
+       "H2": "=SWITCH(C2,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H3": "=SWITCH(C3,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H4": "=SWITCH(C4,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H5": "=SWITCH(C5,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H6": "=SWITCH(C6,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H7": "=SWITCH(C7,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H8": "=SWITCH(C8,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H9": "=SWITCH(C9,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H1": "Item",
+       "I2": "=REPAIRPRICE(F2,G2)",
+       "I3": "=REPAIRPRICE(F3,G3)",
+       "I4": "=REPAIRPRICE(F4,G4)",
+       "I5": "=REPAIRPRICE(F5,G5)",
+       "I6": "=REPAIRPRICE(F6,G6)",
+       "I7": "=REPAIRPRICE(F7,G7)",
+       "I8": "=REPAIRPRICE(F8,G8)",
+       "I9": "=REPAIRPRICE(F9,G9)",
+       "I1": "Price",
+       "J2": "=WORKDAY(D2,E2,$L$4:$L$5)",
+       "J3": "=WORKDAY(D3,E3,$L$4:$L$5)",
+       "J4": "=WORKDAY(D4,E4,$L$4:$L$5)",
+       "J5": "=WORKDAY(D5,E5,$L$4:$L$5)",
+       "J6": "=WORKDAY(D6,E6,$L$4:$L$5)",
+       "J7": "=WORKDAY(D7,E7,$L$4:$L$5)",
+       "J8": "=WORKDAY(D8,E8,$L$4:$L$5)",
+       "J9": "=WORKDAY(D9,E9,$L$4:$L$5)",
+       "J1": "Due",
+       "K1": "Days left",
+       "L1": "Today",
+       "L2": "17/3/2027",
+       "L3": "Holidays",
+       "L4": "26/3/2027",
+       "L5": "29/3/2027"
+      },
+      "cols": 12,
+      "rows": 11,
+      "widths": {
+       "A": 46,
+       "B": 80,
+       "C": 50,
+       "D": 92,
+       "E": 48,
+       "F": 54,
+       "G": 80,
+       "H": 82,
+       "I": 74,
+       "J": 92,
+       "K": 76,
+       "L": 92
+      },
+      "adv": [
+       "dates",
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1",
+       "I1",
+       "J1",
+       "K1",
+       "L1",
+       "L3"
+      ],
+      "fill": true,
+      "target": [
+       "K2",
+       "K3",
+       "K4",
+       "K5",
+       "K6",
+       "K7",
+       "K8",
+       "K9"
+      ],
+      "named": {
+       "REPAIRPRICE": "=LAMBDA(hours,materials,LET(total,hours*25+materials,IF(total>250,total*0.9,total)))\nPrice from hours and materials, with 10% off over 250"
+      },
+      "names": true,
+      "fmt": {
+       "J2": {
+        "nf": "shortdate"
+       },
+       "J3": {
+        "nf": "shortdate"
+       },
+       "J4": {
+        "nf": "shortdate"
+       },
+       "J5": {
+        "nf": "shortdate"
+       },
+       "J6": {
+        "nf": "shortdate"
+       },
+       "J7": {
+        "nf": "shortdate"
+       },
+       "J8": {
+        "nf": "shortdate"
+       },
+       "J9": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "hint": "Start with =IF(J2<$L$2,\"Passed\", and then use NETWORKDAYS.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "K2",
+       "label": "K2 uses NETWORKDAYS",
+       "fail": "K2 should use NETWORKDAYS. It shows {got}.",
+       "name": "NETWORKDAYS"
+      },
+      {
+       "type": "values",
+       "cell": "K2:K9",
+       "label": "Jobs 701 and 702 show Passed, and the other jobs show the days left",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Passed"
+        ],
+        [
+         "Passed"
+        ],
+        [
+         4
+        ],
+        [
+         1
+        ],
+        [
+         8
+        ],
+        [
+         3
+        ],
+        [
+         12
+        ],
+        [
+         8
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "K2: =IF(J2<$L$2,\"Passed\",NETWORKDAYS($L$2,J2,$L$4:$L$5))",
+      "K3: =IF(J3<$L$2,\"Passed\",NETWORKDAYS($L$2,J3,$L$4:$L$5))",
+      "K4: =IF(J4<$L$2,\"Passed\",NETWORKDAYS($L$2,J4,$L$4:$L$5))",
+      "K5: =IF(J5<$L$2,\"Passed\",NETWORKDAYS($L$2,J5,$L$4:$L$5))",
+      "K6: =IF(J6<$L$2,\"Passed\",NETWORKDAYS($L$2,J6,$L$4:$L$5))",
+      "K7: =IF(J7<$L$2,\"Passed\",NETWORKDAYS($L$2,J7,$L$4:$L$5))",
+      "K8: =IF(J8<$L$2,\"Passed\",NETWORKDAYS($L$2,J8,$L$4:$L$5))",
+      "K9: =IF(J9<$L$2,\"Passed\",NETWORKDAYS($L$2,J9,$L$4:$L$5))"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 7: some changes",
+     "html": "<p>All your formulas are on this sheet. Two things change.</p><ol><li>The shop now repairs <strong>desks</strong> too. Add <strong>D</strong> and <strong>Desk</strong> to the formula in <strong>H2</strong>, and fill it down to H9. Keep the default.</li><li>It is now <strong>Monday 22 March 2027</strong>. Change the date in <strong>L2</strong>. Look at the last column.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "Code",
+       "D1": "Start",
+       "E1": "Days",
+       "F1": "Hours",
+       "G1": "Materials",
+       "A2": "701",
+       "B2": "Adeyemi",
+       "C2": "C",
+       "D2": "1/3/2027",
+       "E2": "5",
+       "F2": "4",
+       "G2": "18",
+       "A3": "702",
+       "B3": "Bruno",
+       "C3": "T",
+       "D3": "3/3/2027",
+       "E3": "8",
+       "F3": "9",
+       "G3": "35",
+       "A4": "703",
+       "B4": "Costa",
+       "C4": "B",
+       "D4": "8/3/2027",
+       "E4": "10",
+       "F4": "12",
+       "G4": "60",
+       "A5": "704",
+       "B5": "Duval",
+       "C5": "C",
+       "D5": "9/3/2027",
+       "E5": "6",
+       "F5": "3",
+       "G5": "12",
+       "A6": "705",
+       "B6": "Eriksen",
+       "C6": "T",
+       "D6": "12/3/2027",
+       "E6": "10",
+       "F6": "8",
+       "G6": "40",
+       "A7": "706",
+       "B7": "Fraser",
+       "C7": "D",
+       "D7": "15/3/2027",
+       "E7": "4",
+       "F7": "5",
+       "G7": "20",
+       "A8": "707",
+       "B8": "Gupta",
+       "C8": "B",
+       "D8": "16/3/2027",
+       "E8": "12",
+       "F8": "10",
+       "G8": "75",
+       "A9": "708",
+       "B9": "Hughes",
+       "C9": "C",
+       "D9": "17/3/2027",
+       "E9": "7",
+       "F9": "6",
+       "G9": "25",
+       "H2": "=SWITCH(C2,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H3": "=SWITCH(C3,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H4": "=SWITCH(C4,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H5": "=SWITCH(C5,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H6": "=SWITCH(C6,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H7": "=SWITCH(C7,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H8": "=SWITCH(C8,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H9": "=SWITCH(C9,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"Check\")",
+       "H1": "Item",
+       "I2": "=REPAIRPRICE(F2,G2)",
+       "I3": "=REPAIRPRICE(F3,G3)",
+       "I4": "=REPAIRPRICE(F4,G4)",
+       "I5": "=REPAIRPRICE(F5,G5)",
+       "I6": "=REPAIRPRICE(F6,G6)",
+       "I7": "=REPAIRPRICE(F7,G7)",
+       "I8": "=REPAIRPRICE(F8,G8)",
+       "I9": "=REPAIRPRICE(F9,G9)",
+       "I1": "Price",
+       "J2": "=WORKDAY(D2,E2,$L$4:$L$5)",
+       "J3": "=WORKDAY(D3,E3,$L$4:$L$5)",
+       "J4": "=WORKDAY(D4,E4,$L$4:$L$5)",
+       "J5": "=WORKDAY(D5,E5,$L$4:$L$5)",
+       "J6": "=WORKDAY(D6,E6,$L$4:$L$5)",
+       "J7": "=WORKDAY(D7,E7,$L$4:$L$5)",
+       "J8": "=WORKDAY(D8,E8,$L$4:$L$5)",
+       "J9": "=WORKDAY(D9,E9,$L$4:$L$5)",
+       "J1": "Due",
+       "K2": "=IF(J2<$L$2,\"Passed\",NETWORKDAYS($L$2,J2,$L$4:$L$5))",
+       "K3": "=IF(J3<$L$2,\"Passed\",NETWORKDAYS($L$2,J3,$L$4:$L$5))",
+       "K4": "=IF(J4<$L$2,\"Passed\",NETWORKDAYS($L$2,J4,$L$4:$L$5))",
+       "K5": "=IF(J5<$L$2,\"Passed\",NETWORKDAYS($L$2,J5,$L$4:$L$5))",
+       "K6": "=IF(J6<$L$2,\"Passed\",NETWORKDAYS($L$2,J6,$L$4:$L$5))",
+       "K7": "=IF(J7<$L$2,\"Passed\",NETWORKDAYS($L$2,J7,$L$4:$L$5))",
+       "K8": "=IF(J8<$L$2,\"Passed\",NETWORKDAYS($L$2,J8,$L$4:$L$5))",
+       "K9": "=IF(J9<$L$2,\"Passed\",NETWORKDAYS($L$2,J9,$L$4:$L$5))",
+       "K1": "Days left",
+       "L1": "Today",
+       "L2": "17/3/2027",
+       "L3": "Holidays",
+       "L4": "26/3/2027",
+       "L5": "29/3/2027"
+      },
+      "cols": 12,
+      "rows": 11,
+      "widths": {
+       "A": 46,
+       "B": 80,
+       "C": 50,
+       "D": 92,
+       "E": 48,
+       "F": 54,
+       "G": 80,
+       "H": 82,
+       "I": 74,
+       "J": 92,
+       "K": 76,
+       "L": 92
+      },
+      "adv": [
+       "dates",
+       "functions",
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "G1",
+       "H1",
+       "I1",
+       "J1",
+       "K1",
+       "L1",
+       "L3"
+      ],
+      "fill": true,
+      "target": [
+       "H2",
+       "L2"
+      ],
+      "open": [
+       "H2",
+       "H3",
+       "H4",
+       "H5",
+       "H6",
+       "H7",
+       "H8",
+       "H9",
+       "L2"
+      ],
+      "named": {
+       "REPAIRPRICE": "=LAMBDA(hours,materials,LET(total,hours*25+materials,IF(total>250,total*0.9,total)))\nPrice from hours and materials, with 10% off over 250"
+      },
+      "names": true,
+      "fmt": {
+       "J2": {
+        "nf": "shortdate"
+       },
+       "J3": {
+        "nf": "shortdate"
+       },
+       "J4": {
+        "nf": "shortdate"
+       },
+       "J5": {
+        "nf": "shortdate"
+       },
+       "J6": {
+        "nf": "shortdate"
+       },
+       "J7": {
+        "nf": "shortdate"
+       },
+       "J8": {
+        "nf": "shortdate"
+       },
+       "J9": {
+        "nf": "shortdate"
+       }
+      }
+     },
+     "hint": "Put \"D\",\"Desk\", in front of \"Check\". Type the date as 22/3/2027.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "H2:H9",
+       "label": "Job 706 is a Desk",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Chair"
+        ],
+        [
+         "Table"
+        ],
+        [
+         "Bookcase"
+        ],
+        [
+         "Chair"
+        ],
+        [
+         "Table"
+        ],
+        [
+         "Desk"
+        ],
+        [
+         "Bookcase"
+        ],
+        [
+         "Chair"
+        ]
+       ]
+      },
+      {
+       "type": "uses_function",
+       "cell": "H9",
+       "label": "H9 uses SWITCH",
+       "fail": "Fill the formula down to H9.",
+       "name": "SWITCH"
+      },
+      {
+       "type": "values",
+       "cell": "K2:K9",
+       "label": "Four jobs show Passed, and the others show fewer days",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Passed"
+        ],
+        [
+         "Passed"
+        ],
+        [
+         1
+        ],
+        [
+         "Passed"
+        ],
+        [
+         5
+        ],
+        [
+         "Passed"
+        ],
+        [
+         9
+        ],
+        [
+         5
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "H2: =SWITCH(C2,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"D\",\"Desk\",\"Check\")",
+      "H3: =SWITCH(C3,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"D\",\"Desk\",\"Check\")",
+      "H4: =SWITCH(C4,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"D\",\"Desk\",\"Check\")",
+      "H5: =SWITCH(C5,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"D\",\"Desk\",\"Check\")",
+      "H6: =SWITCH(C6,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"D\",\"Desk\",\"Check\")",
+      "H7: =SWITCH(C7,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"D\",\"Desk\",\"Check\")",
+      "H8: =SWITCH(C8,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"D\",\"Desk\",\"Check\")",
+      "H9: =SWITCH(C9,\"C\",\"Chair\",\"T\",\"Table\",\"B\",\"Bookcase\",\"D\",\"Desk\",\"Check\")",
+      "L2: 22/3/2027"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do the whole project again in Excel. You need Microsoft 365, Excel 2024 or Excel for the web.</li><li>Save your file and compare it with the model answer.</li></ol>"
+    }
+   ]
+  }
+ ]
+}

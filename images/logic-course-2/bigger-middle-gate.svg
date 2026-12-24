@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The circuit for X = ((A XOR B) NAND C) XOR (NOT B). The XOR gate on the left and the NOT gate are first gates: their inputs come only from the letters. The NAND gate has a yellow box. It is the middle gate: its inputs come from the first XOR gate and from C. The last XOR gate gives X.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where does each gate get its inputs?</text>
+  <rect x="16" y="58" width="608" height="252" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="256" y="194" width="90" height="76" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M84.6 100.0H95.6V131.7H117.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M84.6 187.8H106.6V156.1H117.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M84.6 187.8H106.6V231.8H117.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M84.6 275.7H207.9H218.8V244.0H251.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M207.9 143.9H229.8V219.6H251.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M342.1 231.8H353.0V219.6H375.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M207.9 231.8H240.8V275.7H342.1H364.0V244.0H375.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M465.3 231.8H492.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="106.6" cy="187.8" r="7" fill="#1e293b"/>
+  <text x="61" y="112" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="61" y="199" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="61" y="287" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="511" y="243" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M117.6 129.3H130.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M117.6 158.6H130.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M202.5 143.9H208.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(108.8 107.3) scale(1.464)" fill="#ffffff" stroke="#1e293b" stroke-width="2.39" stroke-linejoin="round"/>
+  <text x="167.356" y="148.8976" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <path d="M251.8 217.1H257.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M251.8 246.4H257.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M336.7 231.8H342.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(243.0 195.2) scale(1.464)" fill="#ffffff" stroke="#1e293b" stroke-width="2.39" stroke-linejoin="round"/>
+  <circle cx="330.8" cy="231.76" r="5.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="288.38" y="236.7376" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <path d="M117.6 231.8H129.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M196.6 231.8H208.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(108.8 195.2) scale(1.464)" fill="#ffffff" stroke="#1e293b" stroke-width="2.39" stroke-linejoin="round"/>
+  <circle cx="190.8" cy="231.76" r="5.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="148.32399999999998" y="236.7376" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <path d="M375.0 217.1H387.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M375.0 246.4H387.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M459.9 231.8H465.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(366.2 195.2) scale(1.464)" fill="#ffffff" stroke="#1e293b" stroke-width="2.39" stroke-linejoin="round"/>
+  <text x="424.776" y="236.7376" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <rect x="16" y="320" width="608" height="44" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="34" y="350" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">First gates: XOR and NOT</text>
+  <text x="608" y="350" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">Only from the letters</text>
+  <rect x="16" y="370" width="608" height="44" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="400" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Middle gate: NAND</text>
+  <text x="608" y="400" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">From another gate, and C</text>
+  <rect x="16" y="420" width="608" height="44" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="450" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Last gate: XOR</text>
+  <text x="608" y="450" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">From gates. It gives X</text>
+</svg>

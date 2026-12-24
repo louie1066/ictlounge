@@ -1,46 +1,49 @@
-/* Code with Pip (/blocks-course/): block coding for children aged 4 to 5, played with a grown-up.
-   Section pages hold their puzzles as JSON in <script data-bc-data>. The child taps picture blocks to build Pip's code,
-   then presses Go; Pip walks the grid one block at a time. Every instruction is spoken (the browser's own voice), sounds
-   are made with Web Audio (no sound files) and Pip, the presents and the stickers are drawn here as SVG.
+/* Code with Tobbo (/blocks-course/): block coding for children aged 4 to 5, played with a grown-up.
+   Section pages hold their puzzles as JSON in <script data-bc-data>. The child taps picture blocks to build Tobbo's code,
+   then presses Go; Tobbo walks the grid one block at a time. Every instruction is spoken (the browser's own voice), sounds
+   are made with Web Audio (no sound files) and Tobbo, the presents and the stickers are drawn here as SVG.
    Progress (stars, stickers, settings, where the child got to and the code in each puzzle) is saved in localStorage as the
    child plays, like the other courses; grown-ups can also save and load it as a file.
    simulate() is the rule book: generate.py has the same rules (bc_simulate) and checks every puzzle at build time.
-   Styles: "Code with Pip" block at the end of css/styles.css. */
+   Styles: "Code with Tobbo" block at the end of css/styles.css. */
 (function () {
   "use strict";
 
   // ---------- Rules (no page needed: node can load this file to test puzzles) ----------
   var MOVES = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-  // Pip's Polar Expedition: a puzzle with "facing" ("up", "right", "down" or "left") is a turning puzzle. Pip has a front:
-  // "forward" goes one square the way Pip faces, "turn-left" and "turn-right" turn Pip a quarter turn on the spot.
+  // Tobbo's Polar Expedition: a puzzle with "facing" ("up", "right", "down" or "left") is a turning puzzle. Tobbo has a front:
+  // "forward" goes one square the way Tobbo faces, "turn-left" and "turn-right" turn Tobbo a quarter turn on the spot.
   var CLOCK = ["up", "right", "down", "left"];
   var TURNS = { "turn-left": 3, "turn-right": 1 };
   var POWER = { "power-up": 1, "power-down": -1 }, MOST_POWER = 9;      // same in generate.py
   function turned(face, op) { return CLOCK[(CLOCK.indexOf(face) + TURNS[op]) % 4]; }
 
   // Puzzle JSON writes a repeat as {"repeat": 3, "do": [...]}; the game uses {op: "repeat", n: 3, body: [...]}.
-  // Pip's Coding Quest Section 4: {"if": "right", "see": "snowman", "do": [...]} becomes {op: "if", dir, see, body}.
+  // Tobbo's Coding Quest Section 4: {"if": "right", "see": "snowman", "do": [...]} becomes {op: "if", dir, see, body}.
   // Section 5: {"repeat": "counter", "do": [...]} becomes {op: "repeat", n: "counter", body}: repeat as many times as the counter says.
-  // Pip's Polar Expedition Section 2: {"until": "snowman", "do": [...]} becomes {op: "until", see, body}: do the inside again and
-  // again until there is a snowman ahead ("edge": the edge of the snow is ahead; "tree": Pip is at the tree).
+  // Tobbo's Polar Expedition Section 2: {"until": "snowman", "do": [...]} becomes {op: "until", see, body}: do the inside again and
+  // again until there is a snowman ahead ("edge": the edge of the snow is ahead; "tree": Tobbo is at the tree).
   // {"if": "ahead", "see": ..., "do": [...], "else": [...]} becomes {op: "if", dir: "ahead", see, body, not: {op: "else", body}}.
   // Section 4: {"magic": 3} becomes {op: "magic", n: 3}: the magic move with a number. In the move, {"repeat": "number", "do": [...]}
   // becomes {op: "repeat", n: "number", body}: repeat as many times as the number the move was given.
   // Section 5: a puzzle (or each of its maps) with "power": 3 has a power number that starts at 3. "power-up" adds one, "power-down"
   // takes one away (0 to MOST_POWER). {"until": "zero"} and {"if": "ahead", "see": "zero"} ask "is the power 0?" instead of looking ahead.
+  // Tobbo's Game Workshop Section 3: {"if": "number", "see": "score", "n": 4, "do": [...]} asks "is the score more than 4?", and
+  // "see": "lives" asks "is lives n?". Only js/blocks-game.js runs these ("n" is undefined in every other if block).
+  // Section 5: "see": "and" (or "or") asks two questions: "ask": ["score", "dice"], "n": [4, 3]. "not" has one: "ask": ["dice"], "n": [3].
   function fromJSON(list) {
     return (list || []).map(function (b) {
       if (typeof b === "string") return { op: b };
       if (b.magic) return { op: "magic", n: b.magic };
       if (b.until) return { op: "until", see: b.until, body: fromJSON(b["do"]) };
       if (b["if"] === "ahead") return { op: "if", dir: "ahead", see: b.see, body: fromJSON(b["do"]), not: { op: "else", body: fromJSON(b["else"]) } };
-      if (b["if"]) return { op: "if", dir: b["if"], see: b.see, body: fromJSON(b["do"]) };
+      if (b["if"]) return { op: "if", dir: b["if"], see: b.see, n: b.n && b.n.slice ? b.n.slice() : b.n, ask: b.ask, body: fromJSON(b["do"]) };
       return { op: "repeat", n: b.repeat, body: fromJSON(b["do"]) };
     });
   }
 
   // The blocks in the order they run. path is where the block sits in the code ("2" or "2.0"), so it can light up.
-  // routine: the blocks of the magic move (Pip's Coding Quest Section 3). A magic block runs them; their paths start
+  // routine: the blocks of the magic move (Tobbo's Coding Quest Section 3). A magic block runs them; their paths start
   // with "m" ("m.0") and step.call is the path of the magic block that ran them.
   // num: the number the magic move was given. A magic block with a number is a step too (op "call"), so the page can show the number.
   function flatten(program, prefix, routine, num) {
@@ -68,11 +71,14 @@
     return program.reduce(function (n, b) { return n + 1 + countBlocks(kids(b)); }, 0);   // a repeat or an if counts its inside too
   }
 
+  // True when a program has this block, in its boxes too.
+  function hasOp(program, op) { return program.some(function (b) { return b.op === op || hasOp(kids(b), op); }); }
+
   function usesMagic(program) {
     return program.some(function (b) { return b.op === "magic" || ((b.op === "repeat" || b.op === "until" || b.not) && usesMagic(kids(b))); });
   }
 
-  // Programs that ask a question as Pip goes: an if block or a repeat until block.
+  // Programs that ask a question as Tobbo goes: an if block or a repeat until block.
   function usesIf(program) {
     return program.some(function (b) { return b.op === "if" || b.op === "until" || (b.body && usesIf(b.body)); });
   }
@@ -82,7 +88,7 @@
     return program.some(function (b) { return b.n === "counter" || usesCounter(kids(b)); });
   }
 
-  // Pip's Polar Expedition Section 4: Pip's code gives the magic move a number ("my move 3").
+  // Tobbo's Polar Expedition Section 4: Tobbo's code gives the magic move a number ("my move 3").
   function givesNumber(program) {
     return program.some(function (b) { return (b.op === "magic" && !!b.n) || givesNumber(kids(b)); });
   }
@@ -105,7 +111,7 @@
   function key(x, y) { return x + "," + y; }
   var MOST_CHECKS = 1000;      // repeat until: a run that asks its question more often than this counts as "never stops" (same in generate.py)
 
-  // Runs a program without drawing anything. Returns {ok, reason, steps, failAt}: steps are the squares Pip visits.
+  // Runs a program without drawing anything. Returns {ok, reason, steps, failAt}: steps are the squares Tobbo visits.
   function simulate(puzzle, program, routine) {
     var x = puzzle.pip[0], y = puzzle.pip[1], face = puzzle.facing;
     var presents = {}, blocked = {}, total = 0, got = 0;
@@ -117,7 +123,7 @@
     if (usesMagic(program) && !(routine && routine.length)) return { ok: false, reason: "nomagic", steps: [], failAt: -1 };
     var checks = 0;
     var taken = {}, steps = [], counter = puzzle.power || 0, num = 0;    // num: the number the magic move was given; Section 5: the counter (add one blocks make it go up)
-    // One block: returns "" when it worked, else why Pip stopped (the failing step is the last one in steps).
+    // One block: returns "" when it worked, else why Tobbo stopped (the failing step is the last one in steps).
     function doStep(s) {
       var step = { op: s.op, path: s.path, outer: s.outer, call: s.call, x: x, y: y, pick: false };
       if (s.op === "count") { counter++; step.count = counter; }
@@ -132,7 +138,7 @@
       else if (TURNS[s.op]) { face = turned(face, s.op); step.face = face; }
       else if (MOVES[s.op] || s.op === "forward") {
         var way = s.op === "forward" ? face : s.op;
-        if (face) step.face = face;                // turning puzzles only: which way Pip looks on this step
+        if (face) step.face = face;                // turning puzzles only: which way Tobbo looks on this step
         var nx = x + MOVES[way][0], ny = y + MOVES[way][1];
         if (nx < 0 || ny < 0 || nx >= puzzle.cols || ny >= puzzle.rows) {
           step.fail = "edge"; step.tx = nx; step.ty = ny; steps.push(step);
@@ -154,7 +160,7 @@
       steps.push(step);
       return "";
     }
-    // One question about the square at lx, ly ("tree" asks about Pip's own square).
+    // One question about the square at lx, ly ("tree" asks about Tobbo's own square).
     function sees(see, lx, ly) {
       var look = key(lx, ly);
       if (see === "edge") return lx < 0 || ly < 0 || lx >= puzzle.cols || ly >= puzzle.rows;
@@ -162,13 +168,13 @@
       if (see === "tree") return !!puzzle.tree && x === puzzle.tree[0] && y === puzzle.tree[1];
       return see === "snowman" ? blocked[look] === "snowman" : !!presents[look] && !taken[look];
     }
-    // Repeat until: ask, then do the inside, then ask again. If Pip is ever back in exactly the same place, facing the same
+    // Repeat until: ask, then do the inside, then ask again. If Tobbo is ever back in exactly the same place, facing the same
     // way with nothing new picked up, the loop can never stop: "forever". Each question is a step (yes = time to stop).
     function until(b, path, outer, call) {
       var seen = {};
       for (;;) {
         var here = b.see === "tree", lx = here ? x : x + MOVES[face][0], ly = here ? y : y + MOVES[face][1], yes = sees(b.see, lx, ly);
-        if (yes && b.see === "edge") { lx = x; ly = y; }        // nothing to show past the edge: the ring goes round Pip
+        if (yes && b.see === "edge") { lx = x; ly = y; }        // nothing to show past the edge: the ring goes round Tobbo
         steps.push({ op: "until", path: path, outer: outer, call: call, x: x, y: y, lx: lx, ly: ly, yes: yes, power: b.see === "zero" || undefined, pick: false });
         if (yes) return "";
         var now = [x, y, face, got, counter].join();
@@ -178,9 +184,9 @@
         if (why) return why;
       }
     }
-    // Section 4: programs with an if block run block by block, because the answer depends on where Pip is then.
-    // Section 5: so do programs with a repeat counter block (the counter changes as Pip goes).
-    // The if block is a step too (op "if", yes = what Pip saw), so it lights up and the board shows where Pip looked.
+    // Section 4: programs with an if block run block by block, because the answer depends on where Tobbo is then.
+    // Section 5: so do programs with a repeat counter block (the counter changes as Tobbo goes).
+    // The if block is a step too (op "if", yes = what Tobbo saw), so it lights up and the board shows where Tobbo looked.
     function walk(list, prefix, outer, call) {
       for (var i = 0; i < list.length; i++) {
         var b = list[i], path = prefix === undefined ? String(i) : prefix + "." + i, why = "";
@@ -192,7 +198,7 @@
           }
           for (var k = 0; k < times && !why; k++) why = walk(b.body, path, outer || path, call);
         } else if (b.op === "if") {
-          var way = b.dir === "ahead" ? face : b.dir;                // turning puzzles look the way Pip faces
+          var way = b.dir === "ahead" ? face : b.dir;                // turning puzzles look the way Tobbo faces
           var lx = x + MOVES[way][0], ly = y + MOVES[way][1], yes = sees(b.see, lx, ly);
           if (yes && b.see === "edge") { lx = x; ly = y; }
           steps.push({ op: "if", path: path, outer: outer, call: call, x: x, y: y, lx: lx, ly: ly, yes: yes, power: b.see === "zero" || undefined, pick: false });
@@ -221,7 +227,7 @@
       }
     }
     if (got < total) return { ok: false, reason: "notyet", steps: steps, failAt: -1 };
-    // Section 5: "count": "gift" means the counter must say how many Pip picked up
+    // Section 5: "count": "gift" means the counter must say how many Tobbo picked up
     if (puzzle.count === "gift" && counter !== got) return { ok: false, reason: "miscount", steps: steps, failAt: -1, got: got, counter: counter };
     if (puzzle.tree && (x !== puzzle.tree[0] || y !== puzzle.tree[1])) return { ok: false, reason: "notree", steps: steps, failAt: -1 };
     return { ok: true, reason: "", steps: steps, failAt: -1 };
@@ -277,9 +283,9 @@
   }
 
   // ---------- Section 6: free path, build your own puzzle, real code ----------
-  // "kind": "path": any arrows win, as long as Pip stays on the snow (simulate() with no presents does exactly that).
+  // "kind": "path": any arrows win, as long as Tobbo stays on the snow (simulate() with no presents does exactly that).
   // "kind": "build": the child puts one present and some snowmen on the snow, then a grown-up writes the code.
-  // canReach() checks that Pip can walk to every present (and the tree, if there is one) before the grown-up starts.
+  // canReach() checks that Tobbo can walk to every present (and the tree, if there is one) before the grown-up starts.
   function canReach(puzzle) {
     var blocked = {}, seen = {}, queue = [puzzle.pip];
     (puzzle.things || []).forEach(function (t) { if (t.type === "snowman" || t.type === "ice") blocked[key(t.at[0], t.at[1])] = true; });
@@ -299,15 +305,19 @@
   // Blocks written as real code words. codeWords: one line (Grown-up peek). codeLines: one block per line (the reveal).
   var CODE_WORD = { gift: "pick up", ring: "ring bell", lights: "lights on", snow: "make it snow", magic: "my move", count: "counter = counter + 1",
     "turn-left": "turn left", "turn-right": "turn right", "power-up": "power = power + 1", "power-down": "power = power - 1" };
-  // Section 4: where an if block looks, and the question Pip asks ("Is there a snowman to the right?").
+  // Section 4: where an if block looks, and the question Tobbo asks ("Is there a snowman to the right?").
   var WAY = { right: "to the right", left: "to the left", up: "above", down: "below", ahead: "ahead" };
   var SEE_WORD = { snowman: "snowman", gift: "{gift}", edge: "edge" };
   // Repeat until: the question in code words, and in a spoken sentence.
   var UNTIL_WORD = { snowman: "snowman ahead", edge: "edge ahead", tree: "at the {home}", zero: "power is 0" };
-  var UNTIL_SAY = { snowman: "there is a snowman ahead", edge: "the edge is ahead", tree: "Pip is at the {home}", zero: "the power is 0" };
+  var UNTIL_SAY = { snowman: "there is a snowman ahead", edge: "the edge is ahead", tree: "Tobbo is at the {home}", zero: "the power is 0" };
   function blockWord(b) { return b.op === "magic" && b.n ? "my move " + b.n : CODE_WORD[b.op] || b.op; }
   function ifSay(b) { return b.see === "gift" ? "there is a {gift} ahead" : UNTIL_SAY[b.see]; }      // the question of an if / else block, spoken
-  function ifWords(b) { return b.see === "zero" ? "if power is 0" : "if " + SEE_WORD[b.see] + " " + WAY[b.dir]; }
+  function numWords(b) {
+    if (b.ask) return b.ask.map(function (s, i) { return numWords({ see: s, n: b.n[i] }).replace(" is ", b.see === "not" ? " is not " : " is "); }).join(" " + b.see + " ");
+    return b.see === "lives" ? "lives is " + b.n : b.see + " is more than " + b.n;      // the question of an if block with a number
+  }
+  function ifWords(b) { return b.n !== undefined ? "if " + numWords(b) : b.see === "zero" ? "if power is 0" : "if " + SEE_WORD[b.see] + " " + WAY[b.dir]; }
   function codeWords(list) {
     return list.map(function (b) {
       return b.op === "repeat" ? "repeat " + b.n + " times { " + codeWords(b.body) + " }"     // n can be "counter" (Section 5) or "number"
@@ -328,9 +338,9 @@
     return out;
   }
 
-  // Pip's Coding Quest Section 6: real code with the magic move written out first ("my move is { ... }").
+  // Tobbo's Coding Quest Section 6: real code with the magic move written out first ("my move is { ... }").
   // Each row has the path of its block (so it can light up when the block runs) and the block's op. The move's rows
-  // have paths "m.0" like flatten(). A program with no magic move gives exactly codeLines() (Code with Pip has none).
+  // have paths "m.0" like flatten(). A program with no magic move gives exactly codeLines() (Code with Tobbo has none).
   function codeRows(list, prefix, pad) {
     var out = [];
     pad = pad || "";
@@ -348,8 +358,8 @@
     return head.concat(codeRows(program));
   }
   function realLines(program, routine) { return realRows(program, routine).map(function (r) { return r.text; }); }
-  // The way Pip goes first: the reveal step asks the child to find the line that makes Pip go that way.
-  // Turning puzzles: the first turn, or forward when Pip never turns.
+  // The way Tobbo goes first: the reveal step asks the child to find the line that makes Tobbo go that way.
+  // Turning puzzles: the first turn, or forward when Tobbo never turns.
   function askOp(program, routine) {
     var ran = flatten(program, undefined, routine).filter(function (s) { return MOVES[s.op] || TURNS[s.op] || s.op === "forward"; });
     var first = ran.filter(function (s) { return TURNS[s.op]; })[0] || ran[0];
@@ -366,22 +376,27 @@
   window.BlocksCourse = API;
 
   // ---------- Progress and settings ----------
-  // Each course saves on its own. The page wrapper (generate.py bc_page_open) names the course; Code with Pip keeps its
-  // first key and file name, so progress saved before Pip's Coding Quest still loads.
+  // Each course saves on its own. The page wrapper (generate.py bc_page_open) names the course; Code with Tobbo keeps its
+  // first key and file name, so progress saved before Tobbo's Coding Quest still loads.
   var PAGE = document.querySelector("[data-bc-course]");
   var COURSE = PAGE ? PAGE.getAttribute("data-bc-course") : "blocks-course";
-  var COURSE_NAME = (PAGE && PAGE.getAttribute("data-bc-name")) || "Code with Pip";
+  var COURSE_NAME = (PAGE && PAGE.getAttribute("data-bc-name")) || "Code with Tobbo";
   var FIRST = COURSE === "blocks-course";
   var STORE = FIRST ? "computelounge-blockscourse-v1" : "computelounge-" + COURSE.replace(/-/g, "") + "-v1";
-  var APP = FIRST ? "computelounge-code-with-pip" : "computelounge-" + COURSE;
+  var APP = FIRST ? "computelounge-code-with-pip" : "computelounge-" + COURSE;      // the old name stays here (never shown), so old progress files still load
   var FILE = COURSE_NAME.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-");
   var state = load();
 
   function blank() { return { v: 1, puzzles: {}, stickers: {}, code: {}, last: null, xmas: "auto", voice: true, sound: true, peek: false }; }
+  // Progress saved before the penguin was renamed (23 Dec 2026) may name an old section page: point it at the new one.
+  function newPage(s) {
+    if (s.last && s.last.page) s.last.page = s.last.page.replace(/-pip\.html$/, "-tobbo.html").replace(/^pips-/, "tobbos-");
+    return s;
+  }
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(STORE) || "null");
-      if (s && s.v === 1 && typeof s.puzzles === "object") return Object.assign(blank(), s);
+      if (s && s.v === 1 && typeof s.puzzles === "object") return newPage(Object.assign(blank(), s));
     } catch (e) { /* private browsing or bad data: start fresh */ }
     return blank();
   }
@@ -401,7 +416,7 @@
   }
 
   // ---------- Pictures (SVG drawn in code) ----------
-  // face (turning puzzles): "up" shows Pip's back, "left" and "right" a side view; "down" or nothing is the front view.
+  // face (turning puzzles): "up" shows Tobbo's back, "left" and "right" a side view; "down" or nothing is the front view.
   function pipSVG(face) {
     var hat = xmasOn()
       ? '<g class="bc-pip-hat"><path d="M30 30 Q52 -6 74 26 Z" fill="#d93636"/><circle cx="74" cy="22" r="7" fill="#fff" stroke="#111" stroke-width="1.6"/>' +
@@ -426,7 +441,7 @@
       hat + '</g></svg>';
   }
 
-  // Pip from behind, or from the side (drawn looking right; left is the same picture flipped).
+  // Tobbo from behind, or from the side (drawn looking right; left is the same picture flipped).
   function pipTurned(face, hat) {
     var back = face === "up";
     return '<svg class="bc-pip-svg" viewBox="0 0 104 110" aria-hidden="true" focusable="false">' +
@@ -487,7 +502,7 @@
       '<circle cx="50" cy="76" r="7" fill="#b45309"/><path d="M38 14 Q50 4 62 14" stroke="#d93636" stroke-width="5" fill="none"/>',
     medal: '<path d="M34 8 L50 40 L66 8" stroke="#d93636" stroke-width="10" fill="none"/><circle cx="50" cy="62" r="24" fill="#fbbf24" stroke="#b45309" stroke-width="4"/>' +
       '<path d="M50 48 L54 58 L65 58 L56 65 L59 76 L50 69 L41 76 L44 65 L35 58 L46 58Z" fill="#fff"/>',
-    // Pip's Coding Quest: compass (Bigger Board), loops, magic wand (Make a Move), signpost, counting beads, sleigh.
+    // Tobbo's Coding Quest: compass (Bigger Board), loops, magic wand (Make a Move), signpost, counting beads, sleigh.
     compass: '<circle cx="50" cy="50" r="30" fill="#fff" stroke="#2f7fd8" stroke-width="6"/><path d="M50 24 L58 50 L50 76 L42 50Z" fill="#d93636"/>' +
       '<path d="M50 50 L58 50 L50 76 L42 50Z" fill="#94a3b8"/><circle cx="50" cy="50" r="4" fill="#1f2937"/>',
     loops: '<circle cx="38" cy="50" r="20" fill="none" stroke="#f59e0b" stroke-width="8"/><circle cx="62" cy="50" r="20" fill="none" stroke="#2f7fd8" stroke-width="8"/>' +
@@ -502,7 +517,7 @@
       '<circle cx="32" cy="60" r="7" fill="#2f7fd8"/><circle cx="54" cy="60" r="7" fill="#2f7fd8"/><circle cx="69" cy="60" r="7" fill="#2f7fd8"/>',
     sleigh: '<path d="M18 46 H70 Q78 46 78 56 Q78 66 66 66 H26 Q18 66 18 56Z" fill="#d93636"/><path d="M14 74 H80 Q90 74 88 64" stroke="#b45309" stroke-width="5" fill="none" stroke-linecap="round"/>' +
       '<path d="M30 66 V74 M64 66 V74" stroke="#b45309" stroke-width="5"/><rect x="28" y="32" width="18" height="16" rx="2" fill="#2b8a45"/><rect x="50" y="36" width="14" height="12" rx="2" fill="#fbbf24"/>',
-    // Pip's Polar Expedition: turn arrow (Which Way, Pip?), finish flag, forked path, number dial, snow power, mountain.
+    // Tobbo's Polar Expedition: turn arrow (Which Way, Tobbo?), finish flag, forked path, number dial, snow power, mountain.
     turn: '<path d="M32 82 V52 Q32 34 50 34 H62" stroke="#0f766e" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M58 16 L84 34 L58 52Z" fill="#0f766e"/>',
     flag: '<rect x="26" y="16" width="7" height="68" rx="3" fill="#92400e"/><path d="M33 20 H78 V52 H33Z" fill="#fff" stroke="#1f2937" stroke-width="3"/>' +
       '<path d="M33 20 H48 V36 H33Z M63 20 H78 V36 H63Z M48 36 H63 V52 H48Z" fill="#1f2937"/>',
@@ -513,7 +528,19 @@
     power: '<rect x="20" y="30" width="54" height="40" rx="7" fill="#fff" stroke="#6d28d9" stroke-width="6"/><rect x="76" y="42" width="8" height="16" rx="3" fill="#6d28d9"/>' +
       '<path d="M50 32 L34 54 H46 L42 69 L60 46 H48Z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>',
     mountain: '<path d="M10 80 L40 28 L58 58 L66 46 L90 80Z" fill="#5b8fc9"/><path d="M40 28 L51 47 L43 44 L37 50 L30 45Z" fill="#fff"/>' +
-      '<rect x="38.5" y="10" width="4" height="20" rx="2" fill="#92400e"/><path d="M42 10 L58 16 L42 22Z" fill="#d93636"/>'
+      '<rect x="38.5" y="10" width="4" height="20" rx="2" fill="#92400e"/><path d="M42 10 L58 16 L42 22Z" fill="#d93636"/>',
+    // Tobbo's Game Workshop: gamepad (You Are in Control), seal, trophy, dice, two switches, toolbox.
+    gamepad: '<path d="M28 34 H72 Q88 34 90 56 Q91 74 80 74 Q74 74 66 62 H34 Q26 74 20 74 Q9 74 10 56 Q12 34 28 34Z" fill="#5b21b6"/>' +
+      '<path d="M27 42 H34 V48 H40 V55 H34 V61 H27 V55 H21 V48 H27Z" fill="#fff"/><circle cx="66" cy="54" r="5" fill="#facc15"/><circle cx="77" cy="46" r="5" fill="#4ade80"/>',
+    seal: '<path d="M8 66 Q14 58 26 62 Q42 64 52 48 Q54 26 70 24 Q86 24 87 38 Q88 50 80 62 Q74 78 52 78 Q30 79 20 72 Q12 78 6 76 Q4 70 8 66Z" fill="#64748b"/>' +
+      '<path d="M58 68 L50 86 Q62 88 70 72Z" fill="#475569"/><path d="M62 46 Q66 62 78 60 Q86 50 87 40 Q78 50 62 46Z" fill="#cbd5e1"/>' +
+      '<circle cx="73" cy="34" r="3.5" fill="#0f172a"/><ellipse cx="86" cy="38" rx="4.5" ry="3.5" fill="#0f172a"/><path d="M80 43 L70 45 M80 46 L71 50" stroke="#0f172a" stroke-width="1.5"/>',
+    trophy: '<path d="M30 18 H70 V40 Q70 60 50 60 Q30 60 30 40Z" fill="#fbbf24" stroke="#b45309" stroke-width="3"/><path d="M30 24 H18 Q18 44 33 46 M70 24 H82 Q82 44 67 46" stroke="#b45309" stroke-width="5" fill="none"/>' +
+      '<rect x="46" y="60" width="8" height="12" fill="#b45309"/><rect x="32" y="72" width="36" height="10" rx="3" fill="#92400e"/>',
+    dice: '<rect x="22" y="22" width="56" height="56" rx="11" fill="#fff" stroke="#be185d" stroke-width="6"/><g fill="#be185d"><circle cx="37" cy="37" r="5.5"/><circle cx="63" cy="37" r="5.5"/><circle cx="50" cy="50" r="5.5"/>' +
+      '<circle cx="37" cy="63" r="5.5"/><circle cx="63" cy="63" r="5.5"/></g>',
+    switches: '<rect x="18" y="26" width="64" height="20" rx="10" fill="#15803d"/><circle cx="71" cy="36" r="8" fill="#fff"/><rect x="18" y="54" width="64" height="20" rx="10" fill="#64748b"/><circle cx="29" cy="64" r="8" fill="#fff"/>',
+    toolbox: '<path d="M38 36 V26 H62 V36" stroke="#1f2937" stroke-width="6" fill="none"/><rect x="16" y="36" width="68" height="40" rx="5" fill="#d93636"/><rect x="16" y="50" width="68" height="6" fill="#8f1f28"/><rect x="44" y="46" width="12" height="14" rx="2" fill="#fbbf24"/>'
   };
   function stickerSVG(name) {
     return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#fff8e1" stroke="#f59e0b" stroke-width="3"/>' +
@@ -529,7 +556,7 @@
       '<path d="M30 17 Q18 5 16 13 Q16 18 30 17 Q42 18 44 13 Q42 5 30 17Z"/>',
     repeat: '<path d="M14 26 A16 16 0 0 1 44 20 L50 14 V32 H32 L38 26 A9 9 0 0 0 21 28Z"/><path d="M46 34 A16 16 0 0 1 16 40 L10 46 V28 H28 L22 34 A9 9 0 0 0 39 32Z"/>'
   };
-  // Section 5 action blocks: purple ones are things Pip does, teal ones are things the world does.
+  // Section 5 action blocks: purple ones are things Tobbo does, teal ones are things the world does.
   BLOCK_ICON.jump = '<rect x="12" y="50" width="36" height="5" rx="2.5"/><circle cx="30" cy="19" r="10"/>' +
     '<rect x="19" y="34" width="4" height="9" rx="2"/><rect x="28" y="33" width="4" height="12" rx="2"/><rect x="37" y="34" width="4" height="9" rx="2"/>';
   BLOCK_ICON.dance = '<circle cx="30" cy="12" r="7"/><ellipse cx="30" cy="32" rx="9" ry="12"/>' +
@@ -539,14 +566,14 @@
   BLOCK_ICON.lights = '<path d="M25 5 L30 21 L46 26 L30 31 L25 47 L20 31 L4 26 L20 21Z"/><path d="M46 37 L48.5 45.5 L57 48 L48.5 50.5 L46 59 L43.5 50.5 L35 48 L43.5 45.5Z"/>';
   BLOCK_ICON.snow = '<path d="M14 31 Q7 31 7 24 Q7 16 16 17 Q18 8 28 9 Q37 9 40 17 Q51 15 52 24 Q53 31 45 31Z"/>' +
     '<circle cx="17" cy="41" r="3.5"/><circle cx="31" cy="45" r="3.5"/><circle cx="45" cy="40" r="3.5"/><circle cx="23" cy="54" r="3.5"/><circle cx="39" cy="54" r="3.5"/>';
-  // Pip's Coding Quest Section 3: the magic move block (a wand with a star) runs the child's own move.
+  // Tobbo's Coding Quest Section 3: the magic move block (a wand with a star) runs the child's own move.
   BLOCK_ICON.magic = '<path d="M8 52 L34 26" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/>' +
     '<path d="M42 4 L46 15 L57 18 L46 22 L42 33 L38 22 L27 18 L38 15Z"/><circle cx="20" cy="16" r="3.5"/><circle cx="52" cy="44" r="3.5"/>';
-  // Pip's Coding Quest Section 4: the if blocks (a question mark and the thing Pip looks for).
+  // Tobbo's Coding Quest Section 4: the if blocks (a question mark and the thing Tobbo looks for).
   var ASK = '<path d="M7 19 Q7 6 18 6 Q29 6 29 16 Q29 23 20 27 L20 34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="45" r="4.5"/>';
   BLOCK_ICON["if-snowman"] = ASK + '<circle cx="44" cy="44" r="11"/><circle cx="44" cy="24" r="8"/>';
   BLOCK_ICON["if-gift"] = ASK + '<rect x="33" y="30" width="22" height="20" rx="2"/><rect x="31" y="24" width="26" height="7" rx="2"/><path d="M44 24 Q36 14 35 20 Q35 24 44 24 Q53 24 53 20 Q52 14 44 24Z"/>';
-  // Pip's Coding Quest Section 5: the counter is an abacus (the counter box, and the "counter" in a repeat counter block).
+  // Tobbo's Coding Quest Section 5: the counter is an abacus (the counter box, and the "counter" in a repeat counter block).
   // Add one is a big "+1"; repeat counter is the repeat arrows with a purple abacus badge.
   function abacus(c) {
     return '<rect x="6" y="10" width="48" height="40" rx="5" fill="none" stroke="' + c + '" stroke-width="4"/>' +
@@ -558,11 +585,11 @@
     '<path d="M37 21 L46 13 H51 V47 H44 V24 L37 29Z"/>';
   BLOCK_ICON["repeat-counter"] = '<g transform="scale(.78)">' + BLOCK_ICON.repeat + '</g>' +
     '<g transform="translate(29 29) scale(.52)"><rect x="-2" y="-2" width="64" height="64" rx="12" fill="#6d28d9" stroke="#fff" stroke-width="4"/>' + abacus("#fff") + '</g>';
-  // Pip's Polar Expedition Section 1: forward has the same arrowheads as the one that shows the way Pip faces; turns are quarter-turn arrows.
+  // Tobbo's Polar Expedition Section 1: forward has the same arrowheads as the one that shows the way Tobbo faces; turns are quarter-turn arrows.
   BLOCK_ICON.forward = '<path d="M13 31 L30 14 L47 31 M13 49 L30 32 L47 49" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
   BLOCK_ICON["turn-right"] = '<path d="M16 52 V34 Q16 21 29 21 H36" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" fill="none"/><path d="M34 6 L54 21 L34 36Z"/>';
   BLOCK_ICON["turn-left"] = '<path d="M44 52 V34 Q44 21 31 21 H24" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" fill="none"/><path d="M26 6 L6 21 L26 36Z"/>';
-  // Section 2: repeat until is the repeat arrows with a badge that shows what Pip waits for (snowman, edge of the snow, tree or igloo).
+  // Section 2: repeat until is the repeat arrows with a badge that shows what Tobbo waits for (snowman, edge of the snow, tree or igloo).
   // The if / else blocks of turning puzzles use the same edge shape.
   var EDGE_SHAPE = '<path d="M8 30 H34 M24 18 L36 30 L24 42" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M47 8 V52" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 11"/>';
   [["snowman", '<circle cx="30" cy="41" r="15"/><circle cx="30" cy="17" r="11"/>'], ["edge", EDGE_SHAPE],
@@ -599,65 +626,110 @@
     "power-up": "Power up", "power-down": "Power down", "until-zero": "Until power", "if-zero": "If power" };
   // "What do these blocks do?" ("guide" in the course's course.json): one plain sentence or two for each block.
   var BLOCK_HELP = {
-    forward: "Pip walks one square, the way Pip is facing.",
-    "turn-left": "Pip turns left on the spot. Pip stays on the same square.",
-    "turn-right": "Pip turns right on the spot. Pip stays on the same square.",
-    gift: "Pip picks up the {gift} on Pip's square.",
-    repeat: "Pip does the blocks inside again and again. You choose how many times.",
-    "until-snowman": "Pip does the blocks inside again and again, and stops when there is a snowman ahead.",
-    "until-edge": "Pip does the blocks inside again and again, and stops when the edge of the snow is ahead.",
-    "until-tree": "Pip does the blocks inside again and again, and stops at the {home}.",
-    "if-snowman": "Pip looks one square ahead. Is there a snowman? If yes, Pip does the yes box. If no, Pip does the else box.",
-    "if-gift": "Pip looks one square ahead. Is there a {gift}? If yes, Pip does the yes box. If no, Pip does the else box.",
-    "if-edge": "Pip looks ahead. Is it the edge of the snow? If yes, Pip does the yes box. If no, Pip does the else box.",
-    "magic-number": "Pip does all the blocks in the pink box. The number tells the pink box how many.",
+    up: "Tobbo walks one square up.", down: "Tobbo walks one square down.", left: "Tobbo walks one square left.", right: "Tobbo walks one square right.",
+    jump: "Tobbo jumps.", dance: "Tobbo dances.", sing: "Tobbo sings a song.", ring: "The bell rings.", lights: "The lights come on.", snow: "Snow falls.",
+    forward: "Tobbo walks one square, the way Tobbo is facing.",
+    "turn-left": "Tobbo turns left on the spot. Tobbo stays on the same square.",
+    "turn-right": "Tobbo turns right on the spot. Tobbo stays on the same square.",
+    gift: "Tobbo picks up the {gift} on Tobbo's square.",
+    repeat: "Tobbo does the blocks inside again and again. You choose how many times.",
+    "until-snowman": "Tobbo does the blocks inside again and again, and stops when there is a snowman ahead.",
+    "until-edge": "Tobbo does the blocks inside again and again, and stops when the edge of the snow is ahead.",
+    "until-tree": "Tobbo does the blocks inside again and again, and stops at the {home}.",
+    "if-snowman": "Tobbo looks one square ahead. Is there a snowman? If yes, Tobbo does the yes box. If no, Tobbo does the else box.",
+    "if-gift": "Tobbo looks one square ahead. Is there a {gift}? If yes, Tobbo does the yes box. If no, Tobbo does the else box.",
+    "if-edge": "Tobbo looks ahead. Is it the edge of the snow? If yes, Tobbo does the yes box. If no, Tobbo does the else box.",
+    "magic-number": "Tobbo does all the blocks in the pink box. The number tells the pink box how many.",
     "repeat-number": "This goes in the pink box. It repeats as many times as the number you give my move.",
+    magic: "Tobbo does all the blocks in the pink box.",
+    count: "The counter goes up by one.",
+    "repeat-counter": "Tobbo does the blocks inside again and again. The counter says how many times.",
     "power-up": "The power goes up by one.",
     "power-down": "The power goes down by one.",
-    "until-zero": "Pip does the blocks inside again and again, and stops when the power is 0.",
-    "if-zero": "Pip checks the power. Is it 0? If yes, Pip does the yes box. If no, Pip does the else box."
+    "until-zero": "Tobbo does the blocks inside again and again, and stops when the power is 0.",
+    "if-zero": "Tobbo checks the power. Is it 0? If yes, Tobbo does the yes box. If no, Tobbo does the else box."
   };
-  // Section 6 free path: Pip's footprints (two little three-toed feet), turned to the way Pip walked.
+  // Tobbo's Coding Quest: the if block has an arrow that shows where Tobbo looks, and no else box.
+  var IF_HELP = {
+    "if-snowman": "Tobbo looks the way the arrow points. If there is a snowman, Tobbo does the blocks inside.",
+    "if-gift": "Tobbo looks the way the arrow points. If there is a {gift}, Tobbo does the blocks inside."
+  };
+  // Section 6 free path: Tobbo's footprints (two little three-toed feet), turned to the way Tobbo walked.
   var FOOT = '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="#5b8fc9">' +
     '<path d="M17 46 L11 33 L17 36 L19 27 L22 36 L28 33 L23 46Z"/><path d="M37 33 L31 20 L37 23 L39 14 L42 23 L48 20 L43 33Z"/></g></svg>';
-  var SRC_NAME = { pip: "Pip", bell: "the bell", tree: "the {home}", snowman: "the snowman" };
+  var SRC_NAME = { pip: "Tobbo", bell: "the bell", tree: "the {home}", snowman: "the snowman" };
   function blockIcon(op) {
     if (op === "until-tree" && !xmasOn()) op = "until-igloo";
     return '<svg class="bc-block-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON[op] + '</g></svg>';
   }
 
-  // A course with "words" (Pip's Polar Expedition) writes the block's name under its picture.
+  // A course with "words" (Tobbo's Polar Expedition) writes the block's name under its picture.
   function blockFace(op, withWords) {
     return blockIcon(op) + (withWords ? '<span class="bc-block-word">' + words(BLOCK_NAME[op]) + '</span>' : "");
   }
 
   // ---------- Voice and sounds ----------
-  var voice = null;
+  // Tobbo speaks with a voice from the device or browser. Every English voice gets a score, so the most natural one is used:
+  // a natural child's voice, then other natural voices, then Google and downloaded voices, then the rest. British English wins a tie.
+  var voice = null, talking = 0, talkId = 0, VOICE_KEY = "computelounge-pip-voice";      // one choice for all the Tobbo courses, on this device
+  var CHILD = /\b(maisie|ana)\b/i, NATURAL = /natural|neural|premium|siri/i;
+  var ROBOT = /compact|espeak|eloquence|\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph)\b/i;
+  function voiceScore(v) {
+    var name = v.name + " " + v.voiceURI, lang = v.lang.replace("_", "-").toLowerCase();
+    return (NATURAL.test(name) ? (CHILD.test(name) ? 60 : 50) : /enhanced/i.test(name) ? 40 : /google/i.test(name) ? 35 : ROBOT.test(name) ? 0 : 20) +
+      (lang === "en-gb" ? 5 : /^en-(au|ie|nz)/.test(lang) ? 3 : lang === "en-us" ? 2 : 0);
+  }
+  function voiceList() {      // the English voices, best first
+    if (!("speechSynthesis" in window)) return [];
+    return window.speechSynthesis.getVoices().filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ""); })
+      .map(function (v, i) { return { v: v, i: i, s: voiceScore(v) }; })
+      .sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (x) { return x.v; });
+  }
+  function chosenVoice() { try { return localStorage.getItem(VOICE_KEY) || ""; } catch (e) { return ""; } }
   function pickVoice() {
-    if (!("speechSynthesis" in window)) return;
-    var list = window.speechSynthesis.getVoices();
-    var pref = ["en-GB", "en-AU", "en-US", "en"];
-    for (var p = 0; p < pref.length && !voice; p++) {
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].lang && list[i].lang.replace("_", "-").indexOf(pref[p]) === 0) { voice = list[i]; break; }
-      }
-    }
+    var list = voiceList(), mine = chosenVoice();
+    voice = list.filter(function (v) { return v.voiceURI === mine; })[0] || list[0] || null;
+    document.querySelectorAll("[data-bc-voice]").forEach(fillVoices);
+  }
+  // The "Tobbo's voice" list in the Grown-ups menu. Hidden when there is nothing to choose.
+  function fillVoices(select) {
+    var list = voiceList(), mine = chosenVoice();
+    select.innerHTML = "";
+    select.appendChild(new Option("Best voice on this device", ""));
+    list.forEach(function (v) { select.appendChild(new Option(v.name.replace(/^Microsoft /, "") + " (" + v.lang.replace("_", "-") + ")", v.voiceURI)); });
+    select.value = list.some(function (v) { return v.voiceURI === mine; }) ? mine : "";
+    select.closest(".bc-setting").hidden = list.length < 2;
   }
   if ("speechSynthesis" in window) {
     pickVoice();
-    window.speechSynthesis.onvoiceschanged = pickVoice;
+    window.speechSynthesis.onvoiceschanged = pickVoice;      // some browsers find their best voices a moment later
   }
+  function hush() { talkId++; talking = 0; try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ } }
+  // One sentence at a time: a short natural pause between them, and Chrome does not cut off long text.
   function speak(text) {
     if (!state.voice || !("speechSynthesis" in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(words(text));
-      if (voice) u.voice = voice;
-      u.lang = voice ? voice.lang : "en-GB";
-      u.rate = 0.88;
-      u.pitch = 1.15;
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* no voice on this device */ }
+    hush();
+    var id = talkId, parts = words(text).match(/[^.!?]+[.!?]*["']?\s*/g) || [];
+    function say(from, v) {
+      parts.slice(from).forEach(function (part, k) {
+        var u = new SpeechSynthesisUtterance(part.trim()), natural = v && NATURAL.test(v.name + " " + v.voiceURI);
+        if (v) u.voice = v;
+        u.lang = v ? v.lang.replace("_", "-") : "en-GB";
+        u.rate = natural ? 0.95 : 0.9;
+        u.pitch = natural ? (CHILD.test(v.name) ? 1 : 1.08) : 1.12;      // a big pitch change makes a natural voice sound like a robot
+        u.onend = function () { if (id === talkId) talking = Math.max(0, talking - 1); };
+        u.onerror = function () {
+          if (id !== talkId) return;
+          var spare = v && !v.localService && voiceList().filter(function (x) { return x.localService; })[0];
+          if (!spare) { talking = 0; return; }
+          hush(); id = talkId; talking = parts.length - from - k;      // an online voice with no internet: go on with a voice on the device
+          say(from + k, spare);
+        };
+        window.speechSynthesis.speak(u);
+      });
+    }
+    talking = parts.length;
+    try { say(0, voice); } catch (e) { talking = 0; /* no voice on this device */ }
   }
 
   var audio = null;
@@ -702,7 +774,7 @@
     return e;
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? Math.min(ms, 250) : ms); }); }
-  // A soft, endless snowfall for the first screen and the course page: little flakes drifting down around Pip.
+  // A soft, endless snowfall for the first screen and the course page: little flakes drifting down around Tobbo.
   // Pure decoration (aria-hidden, no clicks); the CSS stops the movement when reduced motion is on.
   function snowLayer(front, calm) {
     var layer = el("div", "bc-snowdrift" + (front ? " bc-snowdrift--front" : "") + (calm ? " bc-snowdrift--calm" : ""));
@@ -712,7 +784,7 @@
       f.style.left = ((i * 37) % 96 + 2) + "%";
       f.style.setProperty("--size", (5 + (i * 5) % 7) + "px");
       f.style.setProperty("--top", ((i * 53) % 90 + 4) + "%");       // where a flake rests when motion is reduced
-      if (calm) {                                  // Pip's Coding Quest: all flakes fall at nearly the same speed, and every one sways (8 to 10 seconds)
+      if (calm) {                                  // Tobbo's Coding Quest: all flakes fall at nearly the same speed, and every one sways (8 to 10 seconds)
         f.style.setProperty("--fall", (8 + (i * 7) % 3) + "s");
         f.style.setProperty("--sway", (6 + (i * 5) % 7) + "px");
         f.style.setProperty("--sway-time", (2.5 + (i * 7) % 5 / 4) + "s");
@@ -751,12 +823,13 @@
     this.mapsDone = {};      // ... and the maps the last run got right (a tick on the map button)
     this.running = false;
     this.started = false;
-    this.runId = 0;          // Stop (Pip's Coding Quest): a run that is not the latest one has been stopped and must do nothing more
+    this.runId = 0;          // Stop (Tobbo's Coding Quest): a run that is not the latest one has been stopped and must do nothing more
     this.sleepers = [];      // the pauses of the run on screen, so Stop can end them at once
     this.hintLevel = 0;      // 0 none, 1 first block, 2 the whole plan
     this.shown = false;      // the child tapped "Show me the answer": that puzzle gives 1 star
     if (data.help) root.classList.add("bc-app--help");
     if (data.words) root.classList.add("bc-app--words");
+    if (FIRST) root.classList.add("bc-app--young");         // Code with Tobbo: bigger lesson buttons with pictures (children who cannot read yet)
     this.build();
   }
 
@@ -772,7 +845,7 @@
     g.hear.type = "button";
     g.hear.setAttribute("aria-label", "Hear it again");
     g.hear.addEventListener("click", function () { speak(g.instruction()); });
-    if (g.data.help) {      // Pip's Coding Quest: a Menu button (back to the course page), above the puzzle numbers
+    if (g.data.help) {      // Tobbo's Coding Quest: a Menu button (back to the course page), above the puzzle numbers
       g.back = el("button", "bc-small-button bc-back", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span>');
       g.back.type = "button";
       g.back.setAttribute("aria-label", "Back to the menu");
@@ -797,13 +870,13 @@
     g.stage.appendChild(g.board);
 
     g.strip = el("div", "bc-strip");
-    g.strip.setAttribute("aria-label", "Pip's code");
+    g.strip.setAttribute("aria-label", "Tobbo's code");
     g.strip.addEventListener("click", function (e) { if (e.target === g.strip || e.target.classList.contains("bc-strip-end")) { g.target = null; g.drawStrip(); } });
     g.palette = el("div", "bc-palette");
     g.palette.setAttribute("aria-label", "Blocks");
     g.go = el("button", "bc-go", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span>Go</span>');
     g.go.type = "button";
-    if (g.data.help) {      // while Pip runs, the Go button becomes a Stop button (the code can then be fixed)
+    if (g.data.help) {      // while Tobbo runs, the Go button becomes a Stop button (the code can then be fixed)
       g.go.classList.add("bc-go--help");
       g.go.innerHTML = '<svg class="bc-go-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg><span class="bc-go-play">Go</span>' +
         '<svg class="bc-go-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg><span class="bc-go-stop">Stop</span>';
@@ -811,7 +884,7 @@
     g.go.addEventListener("click", function () { if (g.running && g.data.help) g.stop(); else g.run(); });
     g.clear = el("button", "bc-icon-btn bc-clear", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
     g.clear.type = "button";
-    g.clear.setAttribute("aria-label", "Clear Pip's code");
+    g.clear.setAttribute("aria-label", "Clear Tobbo's code");
     g.clear.addEventListener("click", function () {
       if (g.running) return;
       SOUND.tap();
@@ -823,13 +896,13 @@
       g.target = null; g.keep(); g.drawStrip(); g.placePip(g.puzzle().pip, true);
     });
 
-    // Restart: puts this puzzle back to how it began (the starter code, Pip and the board). Stars and the other puzzles stay.
+    // Restart: puts this puzzle back to how it began (the starter code, Tobbo and the board). Stars and the other puzzles stay.
     g.restart = el("button", "bc-icon-btn bc-restart", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');
     g.restart.type = "button";
     g.restart.setAttribute("aria-label", "Start this puzzle again");
     g.restart.addEventListener("click", function () { g.restartPuzzle(); });
 
-    var codeHead = el("div", "bc-code-head", '<span class="bc-code-label">Pip\'s code</span>');
+    var codeHead = el("div", "bc-code-head", '<span class="bc-code-label">Tobbo\'s code</span>');
     // Build-your-own puzzle: go back and move the present or the snowmen.
     g.remake = el("button", "bc-small-button bc-remake", "Change my puzzle");
     g.remake.type = "button";
@@ -890,7 +963,7 @@
     if (g.back) g.root.appendChild(g.back);
     g.root.appendChild(g.dots);
     g.root.appendChild(g.top);
-    g.teach = el("div", "bc-teach");         // a "Watch Pip" lesson: its buttons, between the words and the snow
+    g.teach = el("div", "bc-teach");         // a "Watch Tobbo" lesson: its buttons, between the words and the snow
     g.teach.hidden = true;
     g.root.appendChild(g.teach);
     g.root.appendChild(g.play);
@@ -914,7 +987,7 @@
     var p = this.data.puzzles[this.index];
     if (p.kind === "build") {
       state.code[p.id] = { presents: this.custom.presents, things: this.custom.things, ready: !this.making, program: this.program };
-      if (this.magic) state.code[p.id].routine = this.routine;      // Pip's Coding Quest: the grown-up may make a magic move too
+      if (this.magic) state.code[p.id].routine = this.routine;      // Tobbo's Coding Quest: the grown-up may make a magic move too
     } else if (this.reveal) return;                                 // the reveal step only shows code: nothing to keep
     else if (this.event) state.code[p.id] = this.scripts;
     else if (this.magic) state.code[p.id] = { main: this.program, routine: this.routine };
@@ -952,11 +1025,11 @@
     var g = this;
     g.load(first, true);
     g.showOverlay('<div class="bc-pip-big">' + pipSVG() + '</div>' +
-      '<p class="bc-overlay-title">' + (first ? "Welcome back!" : "Let's play with Pip!") + '</p>' +
+      '<p class="bc-overlay-title">' + (first ? "Welcome back!" : "Let's play with Tobbo!") + '</p>' +
       '<button type="button" class="bc-big-button" data-bc-start><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg> Play</button>' +
       (g.data.help ? '<p class="bc-overlay-buttons"><a class="bc-small-button" href="' + g.data.home + '">Back</a></p>' : ''));
-    g.overlay.querySelector(".bc-pip-big").appendChild(snowLayer(true, g.data.calm_snow));     // some flakes fall in front of Pip
-    g.overlay.insertBefore(snowLayer(false, g.data.calm_snow), g.overlay.firstChild);     // snow around Pip on the first screen and "Welcome back"
+    g.overlay.querySelector(".bc-pip-big").appendChild(snowLayer(true, g.data.calm_snow));     // some flakes fall in front of Tobbo
+    g.overlay.insertBefore(snowLayer(false, g.data.calm_snow), g.overlay.firstChild);     // snow around Tobbo on the first screen and "Welcome back"
     g.overlay.querySelector("[data-bc-start]").addEventListener("click", function () {
       unlockAudio(); SOUND.tap();
       g.started = true;
@@ -1006,15 +1079,15 @@
     g.tool = "gift";
     g.hintLevel = 0; g.shown = false; g.tipped = false;
     g.hintBox.hidden = true; g.hintBox.innerHTML = "";
-    if (g.hintBtn) g.hintBtn.hidden = !(p.solution && !p.kind);       // only puzzles with a worked answer (not the hello, free path and build puzzles)
-    g.program = fromJSON(p.start);
+    if (g.hintBtn) g.hintBtn.hidden = !(p.tip || p.solution && !p.kind);       // only puzzles with a tip or a worked answer (not the hello, free path and build puzzles)
+    g.program = fromJSON(Array.isArray(p.start) ? p.start : []);      // cards: a starter for each card (below)
     g.target = null;
-    // a puzzle with a magic move of the child's own (Pip's Coding Quest Section 6: the free path and build-your-own too)
+    // a puzzle with a magic move of the child's own (Tobbo's Coding Quest Section 6: the free path and build-your-own too)
     g.magic = (!p.kind || p.kind === "path" || p.kind === "build") && (p.blocks || []).some(function (b) { return b.indexOf("magic") === 0; });
     g.numbered = g.magic && p.blocks.indexOf("magic-number") >= 0;      // Polar Expedition Section 4: the move takes a number
     g.routine = fromJSON(p.start_routine);
     g.into = "main";
-    g.event = p.kind === "event";
+    g.event = p.kind === "event" || p.kind === "game";      // a game (js/blocks-game.js) has "When I tap" cards too
     g.done = {}; g.ranAs = {};             // event puzzles: which things already did the right thing, and with which code
     if (g.event) {
       g.scripts = scriptsFromJSON(p.start, p.events);
@@ -1023,17 +1096,20 @@
     }
     var saved = state.code[p.id];           // the code the child left in this puzzle
     if (saved) g.restore(saved);
+    var box = g.program[p.into];             // "into": 0 = the first block of the starter is a repeat, and new blocks go straight into it
+    if (box && box.body) g.target = box;
+    if (p.into === "routine") g.into = "routine";      // new blocks go into the pink box first
     if (g.reveal) g.useMine(p);
     state.last = { page: pageName(), index: i, id: p.id };
     save();
     g.root.classList.toggle("bc-app--event", g.event);
-    g.code.querySelector(".bc-code-label").textContent = g.event || g.magic ? "My code" : "Pip's code";
+    g.code.querySelector(".bc-code-label").textContent = g.event || g.magic ? "My code" : "Tobbo's code";
     g.go.hidden = g.event;
     g.say.textContent = words(p.say);
     g.drawDots();
     g.drawBoard();
     g.drawMaps();
-    g.power = p.power !== undefined;                                    // Polar Expedition Section 5: the box shows Pip's power
+    g.power = p.power !== undefined;                                    // Polar Expedition Section 5: the box shows Tobbo's power
     g.counter.hidden = !g.power && (p.blocks || []).indexOf("count") < 0;
     if (g.power) {
       g.counter.classList.add("bc-counter--power");
@@ -1089,7 +1165,7 @@
     if (g.event) {
       p.events.forEach(function (src) {
         var t = g.srcEl[src];
-        if (src === "pip" || !t) return;
+        if (src === "pip" || !t || g.lesson && src !== g.childTaps) return;      // a lesson: only the thing the child is asked to tap
         t.classList.add("bc-tappable");
         t.setAttribute("role", "button");
         t.tabIndex = 0;
@@ -1098,17 +1174,17 @@
         t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.fire(src); } });
       });
     }
-    g.pip = el("button", "bc-pip", pipSVG(p.facing) + (p.facing ? WAY_MARK : ""));     // turning puzzles: an arrowhead shows the way Pip faces
+    g.pip = el("button", "bc-pip", pipSVG(p.facing) + (p.facing ? WAY_MARK : ""));     // turning puzzles: an arrowhead shows the way Tobbo faces
     g.angle = CLOCK.indexOf(p.facing) * 90;
     g.face = p.facing;
     if (p.facing) g.pip.style.setProperty("--turn", g.angle + "deg");
     g.pip.type = "button";
-    g.pip.setAttribute("aria-label", "Pip the Penguin");
+    g.pip.setAttribute("aria-label", "Tobbo the Penguin");
     g.srcEl.pip = g.pip;
-    var tapPip = p.kind === "hello" || (g.event && p.events.indexOf("pip") >= 0);
+    var tapPip = p.kind === "hello" || (g.event && (g.lesson ? g.childTaps === "pip" : p.events.indexOf("pip") >= 0));
     g.pip.tabIndex = tapPip ? 0 : -1;
     g.pip.classList.toggle("bc-tappable", g.event && tapPip);
-    if (g.event && tapPip) g.pip.setAttribute("aria-label", "Pip the Penguin. Tap to run Pip's code.");
+    if (g.event && tapPip) g.pip.setAttribute("aria-label", "Tobbo the Penguin. Tap to run Tobbo's code.");
     g.pip.addEventListener("click", function () { g.tapPip(); });
     g.board.appendChild(g.pip);
     g.placePip(p.pip, true);
@@ -1117,7 +1193,7 @@
   Game.prototype.describe = function () {
     var p = this.puzzle();
     var at = function (a) { return "row " + (a[1] + 1) + ", square " + (a[0] + 1); };
-    var parts = [(p.boards ? "Map " + (this.map + 1) + " of " + p.boards.length + ". " : "") + "A snowy grid " + p.cols + " squares wide and " + p.rows + " squares high. Pip is at " + at(p.pip) + (p.facing ? ", facing " + p.facing : "") + "." + (p.power === undefined ? "" : " The power starts at " + p.power + ".")];
+    var parts = [(p.boards ? "Map " + (this.map + 1) + " of " + p.boards.length + ". " : "") + "A snowy grid " + p.cols + " squares wide and " + p.rows + " squares high. Tobbo is at " + at(p.pip) + (p.facing ? ", facing " + p.facing : "") + "." + (p.power === undefined ? "" : " The power starts at " + p.power + ".")];
     (p.presents || []).forEach(function (a) { parts.push(words("A {gift} is at ") + at(a) + "."); });
     if (p.tree) parts.push(words("The {home} is at ") + at(p.tree) + ".");
     (p.things || []).forEach(function (t) { parts.push("A " + (t.type === "ice" ? "hole in the ice" : t.type) + " is at " + at(t.at) + "."); });
@@ -1169,13 +1245,13 @@
     if (!step) return;
     if (step.op !== "until" || step.yes) (step.yes ? SOUND.yes : SOUND.no)();      // repeat until asks before every step: quiet until it is time to stop
     var cell = !step.power && g.cells[key(step.lx, step.ly)];
-    if (!cell) return;                       // Pip looked past the edge of the snow: nothing there
+    if (!cell) return;                       // Tobbo looked past the edge of the snow: nothing there
     var ring = el("span", "bc-look" + (step.yes ? " is-yes" : ""), step.yes ? '<span class="bc-look-tick">&#10003;</span>' : "");
     ring.setAttribute("aria-hidden", "true");
     cell.appendChild(ring);
   };
 
-  // Turning puzzles: show Pip looking this way (the picture changes and the arrowhead swings round the short way).
+  // Turning puzzles: show Tobbo looking this way (the picture changes and the arrowhead swings round the short way).
   Game.prototype.turnPip = function (face) {
     var g = this;
     if (!face || face === g.face) return;
@@ -1235,7 +1311,7 @@
     if (!g.making || g.running) return;
     unlockAudio();
     function here(a) { return a[0] === x && a[1] === y; }
-    if (here(p.pip)) { SOUND.oops(); g.tell("That is Pip's square. Tap another square."); return; }
+    if (here(p.pip)) { SOUND.oops(); g.tell("That is Tobbo's square. Tap another square."); return; }
     var had = p.presents.some(here) || p.things.some(function (t) { return here(t.at); });
     p.presents = p.presents.filter(function (a) { return !here(a); });
     p.things = p.things.filter(function (t) { return !here(t.at); });
@@ -1256,7 +1332,7 @@
     if (!g.making || g.running) return;
     unlockAudio();
     if (!p.presents.length) { SOUND.oops(); g.tell("First put a {gift} on the snow."); return; }
-    if (!canReach(p)) { SOUND.oops(); g.tell("Oops! Pip can't get to the {gift}. Move a snowman."); return; }
+    if (!canReach(p)) { SOUND.oops(); g.tell("Oops! Tobbo can't get to the {gift}. Move a snowman."); return; }
     SOUND.pick();
     g.making = false;
     g.program = [];
@@ -1287,7 +1363,7 @@
     var g = this, p = g.puzzle();
     unlockAudio();
     if (g.event) { g.fire("pip"); return; }
-    if (g.making) { g.place(p.pip[0], p.pip[1]); return; }    // build your own puzzle: Pip's square stays empty
+    if (g.making) { g.place(p.pip[0], p.pip[1]); return; }    // build your own puzzle: Tobbo's square stays empty
     if (p.kind !== "hello" || g.running) return;
     g.running = true;
     g.pip.classList.add("bc-wave");
@@ -1333,9 +1409,9 @@
       SOUND.oops(); g.tell("Repeat number only works inside my magic move. Tap the pink box first."); return;
     }
     if (op.indexOf("magic") === 0 && g.into === "routine") {
-      SOUND.oops(); g.tell("The magic move can't go inside itself. Tap Pip's code first."); return;
+      SOUND.oops(); g.tell("The magic move can't go inside itself. Tap Tobbo's code first."); return;
     }
-    // "nest" (a course setting): how many repeats (and if blocks) may sit inside each other. Code with Pip has no limit.
+    // "nest" (a course setting): how many repeats (and if blocks) may sit inside each other. Code with Tobbo has no limit.
     var isIf = op.indexOf("if-") === 0;      // Section 4: "if-snowman" or "if-gift" makes an if block that looks to the right
     var isUntil = op.indexOf("until-") === 0;
     var box = op === "repeat" || op === "repeat-counter" || op === "repeat-number" || isIf || isUntil;      // blocks that hold other blocks
@@ -1348,6 +1424,8 @@
     var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : op === "repeat-counter" ? { op: "repeat", n: "counter", body: [] }
       : op === "repeat-number" ? { op: "repeat", n: "number", body: [] } : op === "magic-number" ? { op: "magic", n: 2 }
       : isUntil ? { op: "until", see: op.slice(6), body: [] }
+      : isIf && (op === "if-score" || op === "if-lives" || op === "if-dice") ? { op: "if", dir: "number", see: op.slice(3), n: 1, body: [] }     // js/blocks-game.js
+      : isIf && (op === "if-and" || op === "if-or" || op === "if-not") ? { op: "if", dir: "number", see: op.slice(3), ask: g.puzzle().ask[op === "if-not" ? "not" : "two"], n: op === "if-not" ? [1] : [1, 1], body: [] }
       : isIf && g.puzzle().facing ? { op: "if", see: op.slice(3), dir: "ahead", body: [], not: { op: "else", body: [] } }     // turning puzzles: if / else
       : isIf ? { op: "if", see: op.slice(3), dir: "right", body: [] } : { op: op };
     (g.target ? g.target.body : card).push(block);
@@ -1368,7 +1446,7 @@
     g.drawStrip();
   };
 
-  // Drag a placed block out of Pip's code to take it away. Let go inside the code area and it stays where it was.
+  // Drag a placed block out of Tobbo's code to take it away. Let go inside the code area and it stays where it was.
   // A tap (no drag) still takes the block away, so both ways work. Works with finger, pen and mouse.
   Game.prototype.dragOut = function (node, list, i) {
     var g = this;
@@ -1419,7 +1497,7 @@
     });
   };
 
-  // Reorder (a course with "reorder": true in its course.json). Every list of blocks on the screen is a "zone": Pip's code,
+  // Reorder (a course with "reorder": true in its course.json). Every list of blocks on the screen is a "zone": Tobbo's code,
   // the inside of each repeat or if box, each card. A block can be dropped in any zone of its own code, never inside itself.
   function height(b) { return b.body ? 1 + Math.max.apply(null, [0].concat(kids(b).map(height))) : 0; }     // boxes inside boxes: a lone repeat is 1
 
@@ -1512,8 +1590,9 @@
           rm.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
           g.dragOut(rm, list, i);
           head.appendChild(rm);
-          if (isUntil || b.not) head.appendChild(g.asks(b));       // turning puzzles: what Pip looks for, ahead (tap to hear the question)
-          else if (isIf) {                         // the thing Pip looks for and the way Pip looks: tap to turn the arrow
+          if (isIf && b.n !== undefined) head.appendChild(g.askNumber(b, path));      // js/blocks-game.js: a question about the score or the lives
+          else if (isUntil || b.not) head.appendChild(g.asks(b));       // turning puzzles: what Tobbo looks for, ahead (tap to hear the question)
+          else if (isIf) {                         // the thing Tobbo looks for and the way Tobbo looks: tap to turn the arrow
             var pic = b.see === "snowman" ? ART.snowman : xmasOn() ? ART.present : ART.fish;
             var look = el("button", "bc-if-look", '<span class="bc-if-pic">' + pic + '</span>' +
               '<svg class="bc-if-way" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON[b.dir] + '</g></svg>');
@@ -1562,7 +1641,7 @@
           });
           if (!b.body.length) body.appendChild(el("span", "bc-loop-hint", "+"));
           draw(b.body, body, path, b, root);
-          // Repeats inside repeats (Pip's Coding Quest): a big "+" to tap to go back to this repeat; the gutter around the inner repeat is too small for a finger
+          // Repeats inside repeats (Tobbo's Coding Quest): a big "+" to tap to go back to this repeat; the gutter around the inner repeat is too small for a finger
           if (g.data.nest && b.body.some(function (x) { return x.body; })) body.appendChild(el("span", "bc-loop-hint bc-loop-hint--end", "+")).setAttribute("aria-hidden", "true");
           box.appendChild(head);
           if (b.not) box.appendChild(elseBox(b, body, path, root)); else box.appendChild(body);
@@ -1597,12 +1676,12 @@
     if (g.event) g.drawEvents(draw);
     else if (g.magic) g.drawMagic(draw);
     else draw(g.program, g.strip);
-    // Same big "+" at the end of Pip's code, to go back out of every repeat
-    if (g.data.nest && !g.event && !g.magic && g.program.some(function (x) { return x.body; })) g.strip.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-strip-end", "+")).setAttribute("aria-hidden", "true");
+    // Same big "+" at the end of Tobbo's code, to go back out of every repeat
+    if ((g.data.nest || FIRST) && !g.event && !g.magic && g.program.some(function (x) { return x.body; })) g.strip.appendChild(el("span", "bc-loop-hint bc-loop-hint--end bc-strip-end", "+")).setAttribute("aria-hidden", "true");
     g.drawPeek();
   };
 
-  // Turning puzzles: the picture of what Pip looks for in a repeat until or an if / else block. Tap it to hear the question.
+  // Turning puzzles: the picture of what Tobbo looks for in a repeat until or an if / else block. Tap it to hear the question.
   Game.prototype.asks = function (b) {
     var g = this, until = b.op === "until", home = b.see === "tree";
     var pic = home ? (xmasOn() ? ART.tree : ART.igloo) : b.see === "gift" ? (xmasOn() ? ART.present : ART.fish) : ART[b.see];
@@ -1621,10 +1700,10 @@
     return rows.join("<br>");
   }
 
-  // The biggest number for this block: a repeat goes up to the course's "repeat_max" (Pip's Coding Quest: 10), my move up to 8 (the widest board).
+  // The biggest number for this block: a repeat goes up to the course's "repeat_max" (Tobbo's Coding Quest: 10), my move up to 8 (the widest board).
   function mostFor(g, b) { return b.op === "magic" ? 8 : g.data.repeat_max || 5; }
 
-  // Change a repeat number. Pip's Coding Quest says the number out loud (big numbers are hard to count from dots).
+  // Change a repeat number. Tobbo's Coding Quest says the number out loud (big numbers are hard to count from dots).
   Game.prototype.setRepeat = function (b, n) {
     var g = this, most = mostFor(g, b);
     if (g.running || n < 2 || n > most) return;
@@ -1632,7 +1711,7 @@
     if (most > 5) speak(String(n));
   };
 
-  // Section 4: tap the arrow in an if block to turn it (right, down, left, up). Pip asks the new question out loud.
+  // Section 4: tap the arrow in an if block to turn it (right, down, left, up). Tobbo asks the new question out loud.
   var TURN = { right: "down", down: "left", left: "up", up: "right" };
   Game.prototype.turnIf = function (b, path) {
     var g = this;
@@ -1667,12 +1746,12 @@
     });
   };
 
-  // Magic move puzzles: a card for the child's own move ("My magic move"), then a card for Pip's code.
+  // Magic move puzzles: a card for the child's own move ("My magic move"), then a card for Tobbo's code.
   // Tap a card to put new blocks in it. Paths in the move start with "m", so its blocks light up when it runs.
   Game.prototype.drawMagic = function (draw) {
     var g = this;
     [["routine", g.routine, "m", '<svg class="bc-block-ico" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g fill="currentColor">' + BLOCK_ICON.magic + '</g></svg>', "My magic move"],
-     ["main", g.program, undefined, pipSVG(), "Pip's code"]].forEach(function (c) {
+     ["main", g.program, undefined, pipSVG(), "Tobbo's code"]].forEach(function (c) {
       var card = el("div", "bc-event bc-magic-card bc-magic-card--" + c[0] + (g.into === c[0] && !g.target ? " is-target" : ""));
       card.dataset.card = c[0];
       var head = el("button", "bc-event-head", '<span class="bc-event-pic">' + c[3] + '</span><span class="bc-event-when">' + c[4] + '</span>' +
@@ -1701,9 +1780,9 @@
     chip.classList.toggle("is-lit", !!n);
   };
 
-  // ---------- Section 6 reveal step (Pip's Coding Quest): "kind": "reveal" ----------
+  // ---------- Section 6 reveal step (Tobbo's Coding Quest): "kind": "reveal" ----------
   // Shows the child's own snow picture code (saved when the free path puzzle was won) as small blocks and as real code,
-  // one line per block. Go: Pip walks it and each line lights up. Then Pip asks which line makes Pip go one way, and the
+  // one line per block. Go: Tobbo walks it and each line lights up. Then Tobbo asks which line makes Tobbo go one way, and the
   // child taps that line to win. If there is no saved code, or it does not fit this board, the puzzle's own code is used.
   Game.prototype.useMine = function (p) {
     var g = this, mine = state.myProg;
@@ -1720,11 +1799,11 @@
     var g = this, box = g.revealBox;
     box.innerHTML = "";
     var blocks = el("div", "bc-reveal-blocks");
-    blocks.appendChild(el("p", "bc-reveal-title", g.mine ? "My blocks" : "Pip's blocks"));
+    blocks.appendChild(el("p", "bc-reveal-title", g.mine ? "My blocks" : "Tobbo's blocks"));
     if (usesMagic(g.program) && g.routine.length) {
       blocks.appendChild(el("p", "bc-hint-small", "My magic move"));
       blocks.appendChild(hintChips(g.routine));
-      blocks.appendChild(el("p", "bc-hint-small", "Pip's code"));
+      blocks.appendChild(el("p", "bc-hint-small", "Tobbo's code"));
     }
     blocks.appendChild(hintChips(g.program));
     var code = el("div", "bc-reveal-code");
@@ -1764,7 +1843,7 @@
     SOUND.pick();
     // when that way is only inside the magic move, say where to look (the "my move" line runs the whole move)
     g.askInMove = !realRows(g.program, g.routine).some(function (r) { return r.op === g.ask && r.path.charAt(0) !== "m"; });
-    g.tell((g.askInMove ? "Look in my magic move. Tap" : "Now tap") + " the line of real code that makes Pip " + askSay(g.ask) + ".");
+    g.tell((g.askInMove ? "Look in my magic move. Tap" : "Now tap") + " the line of real code that makes Tobbo " + askSay(g.ask) + ".");
     return Promise.resolve();
   };
 
@@ -1787,8 +1866,8 @@
     SOUND.oops();
     line.classList.add("bc-wiggle");
     setTimeout(function () { line.classList.remove("bc-wiggle"); }, 900);
-    g.tell(r.op === "magic" ? "That line runs the whole magic move. Find the line inside the move that makes Pip " + askSay(g.ask) + "."
-      : "Not that one. " + lineSay(r) + " Find the line that makes Pip " + askSay(g.ask) + ".");
+    g.tell(r.op === "magic" ? "That line runs the whole magic move. Find the line inside the move that makes Tobbo " + askSay(g.ask) + "."
+      : "Not that one. " + lineSay(r) + " Find the line that makes Tobbo " + askSay(g.ask) + ".");
   };
 
   Game.prototype.pick = function (src) {
@@ -1799,7 +1878,7 @@
     g.drawStrip();
   };
 
-  // Grown-up peek: Pip's blocks written as words. Shown only when the grown-ups menu switches it on.
+  // Grown-up peek: Tobbo's blocks written as words. Shown only when the grown-ups menu switches it on.
   Game.prototype.drawPeek = function () {
     var g = this;
     g.peek.hidden = !state.peek;
@@ -1812,7 +1891,7 @@
       return;
     }
     if (g.magic) {
-      g.peek.textContent = "Grown-up peek: my move = { " + asWords(g.routine) + " }; Pip's code: " + (g.program.length ? asWords(g.program) : "no blocks yet");
+      g.peek.textContent = "Grown-up peek: my move = { " + asWords(g.routine) + " }; Tobbo's code: " + (g.program.length ? asWords(g.program) : "no blocks yet");
       return;
     }
     g.peek.textContent = words("Grown-up peek: " + (g.program.length ? asWords(g.program) : "no blocks yet"));
@@ -1835,25 +1914,25 @@
   };
 
   var OOPS = {
-    empty: "Tap the arrow blocks to make Pip's code first.",
-    edge: "Oops! Pip can't go that way. Let's try again.",
+    empty: "Tap the arrow blocks to make Tobbo's code first.",
+    edge: "Oops! Tobbo can't go that way. Let's try again.",
     bump: "Oops! Something is in the way. Let's try again.",
     nogift: "Oops! There is no {gift} there. Let's try again.",
-    notyet: "Pip didn't get the {gift} yet. Let's try again.",
-    notree: "Pip needs to go to the {home}. Let's try again.",
+    notyet: "Tobbo didn't get the {gift} yet. Let's try again.",
+    notree: "Tobbo needs to go to the {home}. Let's try again.",
     nopower: "Oops! The power is 0, so it can't go down.",
     full: "Oops! The power is full. It can't go past " + MOST_POWER + ".",
-    forever: "Oops! This repeat would never stop. Check the blocks inside it, and what Pip is looking for.",
+    forever: "Oops! This repeat would never stop. Check the blocks inside it, and what Tobbo is looking for.",
     nomagic: "The magic move is empty. Put some blocks in it first."
   };
   // Section 5: the counter does not match (never "3 {gift}": the number stands alone).
   function miscount(result) {
-    return "Pip picked up " + result.got + ". The counter says " + result.counter + ". Add one each time Pip picks one up.";
+    return "Tobbo picked up " + result.got + ". The counter says " + result.counter + ". Add one each time Tobbo picks one up.";
   }
 
-  // Pip's Coding Quest ("scroll_to_board" in its course.json): pressing Go scrolls smoothly up to the snow, because on a phone the
-  // Go button is below the board and Pip would walk out of sight. Does nothing when the whole stage is already on screen.
-  // ---------- Stop, Back and hints (Pip's Coding Quest: "help" in its course.json) ----------
+  // Tobbo's Coding Quest ("scroll_to_board" in its course.json): pressing Go scrolls smoothly up to the snow, because on a phone the
+  // Go button is below the board and Tobbo would walk out of sight. Does nothing when the whole stage is already on screen.
+  // ---------- Stop, Back and hints (Tobbo's Coding Quest: "help" in its course.json) ----------
   // A pause that Stop can end early.
   Game.prototype.pause = function (ms) {
     var g = this;
@@ -1864,13 +1943,13 @@
     });
   };
 
-  // Stop: ends the run on screen, puts Pip and the presents back, and leaves the code as it was, ready to be fixed.
+  // Stop: ends the run on screen, puts Tobbo and the presents back, and leaves the code as it was, ready to be fixed.
   Game.prototype.stop = function () {
     var g = this;
     if (!g.running) return;
     g.runId++;
     g.sleepers.slice().forEach(function (wake) { wake(); });
-    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+    hush();
     g.pip.classList.remove("bc-oops", "bc-happy");
     g.counter.classList.remove("is-pop");
     g.light(null);
@@ -1880,11 +1959,11 @@
     g.mapsDone = {};
     if (g.mapCount() > 1) g.showMap(0); else { g.placePip(g.puzzle().pip, true); g.setCounter(g.puzzle().power || 0); }
     g.drawMaps();
-    g.tell("Stopped! Change Pip's code, then tap Go.");
+    g.tell("Stopped! Change Tobbo's code, then tap Go.");
     g.go.focus({ preventScroll: true });
   };
 
-  // Restart: forget the saved code for this puzzle and load it again from its starter (Pip's Coding Quest stops a run first).
+  // Restart: forget the saved code for this puzzle and load it again from its starter (Tobbo's Coding Quest stops a run first).
   Game.prototype.restartPuzzle = function () {
     var g = this;
     if (g.running) { if (g.data.help) g.stop(); else return; }
@@ -1904,7 +1983,7 @@
 
   // The block in the palette that matches a block of the answer.
   function paletteOp(b) { return b.op === "until" ? "until-" + b.see : b.op === "if" ? "if-" + b.see : b.op === "repeat" && b.n === "counter" ? "repeat-counter" : b.n === "number" ? "repeat-number" : b.op === "magic" && b.n ? "magic-number" : b.op; }
-  function sameKind(a, b) { return a.op === b.op && (a.op === "if" ? a.dir === b.dir && a.see === b.see : a.op === "until" ? a.see === b.see : (a.n === "number") === (b.n === "number")); }     // a repeat counts even when its number is different
+  function sameKind(a, b) { return a.op === b.op && (a.op === "if" ? a.dir === b.dir && a.see === b.see : a.op === "until" ? a.see === b.see : ["number", "counter"].every(function (w) { return (a.n === w) === (b.n === w); })); }     // a repeat counts even when its number is different
 
   // Pictures of the answer, small and not tappable.
   function hintChips(list) {
@@ -1913,7 +1992,7 @@
       if (b.body) {
         var box = el("span", "bc-chip-loop" + (b.op === "if" ? " bc-chip-loop--if" : ""));
         box.appendChild(el("span", "bc-block bc-block--mini bc-block--" + paletteOp(b), blockIcon(paletteOp(b))));
-        box.appendChild(el("span", "bc-chip-note", b.op === "until" ? words(UNTIL_WORD[b.see]).replace("Christmas ", "") : b.op === "if" ? (b.see === "zero" ? UNTIL_WORD.zero : WAY[b.dir]) : b.n === "counter" || b.n === "number" ? b.n : "&times;" + b.n));
+        box.appendChild(el("span", "bc-chip-note", b.op === "until" ? words(UNTIL_WORD[b.see]).replace("Christmas ", "") : b.op === "if" ? (b.n !== undefined ? numWords(b) : b.see === "zero" ? UNTIL_WORD.zero : WAY[b.dir]) : b.n === "counter" || b.n === "number" ? b.n : "&times;" + b.n));
         box.appendChild(hintChips(b.body));
         if (b.not && b.not.body.length) { box.appendChild(el("span", "bc-chip-note", "else")); box.appendChild(hintChips(b.not.body)); }
         wrap.appendChild(box);
@@ -1925,8 +2004,14 @@
     return wrap;
   }
 
+  // Tobbo's Coding Quest: the right if block, but its arrow points the wrong way.
+  function arrowHint(have, want) {
+    return have && want && have.op === "if" && want.op === "if" && have.see === want.see && have.dir !== want.dir
+      ? "Look at the " + words(BLOCK_NAME[paletteOp(want)]) + " block. Tap its arrow until it points " + want.dir + "." : "";
+  }
+
   // The first box whose blocks are not right yet, in words ("" when every box is right).
-  function boxHint(have, list) {
+  function boxHint(have, list, inner) {
     for (var i = 0; i < list.length; i++) {
       var b = list[i], h = have[i];
       if (!b.body || !h || !sameKind(h, b)) continue;
@@ -1934,12 +2019,15 @@
       for (var j = 0; j < pairs.length; j++) {
         var got = pairs[j][0], want = pairs[j][1], k = 0;
         while (k < got.length && k < want.length && sameKind(got[k], want[k])) k++;
-        var box = pairs[j][2] + words(BLOCK_NAME[paletteOp(b)]) + " block";
-        if (k < want.length) return "Look in " + box + ". " + (k < got.length ? "Block " + (k + 1) + " in there is not right yet." : "It needs the " + words(BLOCK_NAME[paletteOp(want[k])]) + " block" + (k ? " next." : "."));
+        var rep = function (x) { return x.op === "repeat" && x.n > 1; };      // a repeat inside a repeat: "big" and "small", as in the lesson
+        var box = pairs[j][2] + (rep(b) ? inner ? "small " : b.body.some(rep) ? "big " : "" : "") + words(BLOCK_NAME[paletteOp(b)]) + " block";
+        if (arrowHint(got[k], want[k])) return arrowHint(got[k], want[k]);
+        if (k < want.length) return "Look in " + box + ". " + (k < got.length ? "Block " + (k + 1) + " in there is not right yet." : "It needs the " + (rep(b) && rep(want[k]) ? "small " : "") + words(BLOCK_NAME[paletteOp(want[k])]) + " block" + (k ? " next." : "."));
         if (got.length > want.length) return "Look in " + box + ". There are too many blocks in there.";
-        var deeper = boxHint(got, want);
+        var deeper = boxHint(got, want, true);
         if (deeper) return deeper;
       }
+      if (inner && b.op === "repeat" && b.n > 1 && h.n > 1 && h.n !== b.n) return "Look at the small Repeat block. Change its number to " + b.n + ".";      // a repeat inside a repeat
     }
     return "";
   }
@@ -1950,26 +2038,28 @@
       if (b.op === "repeat") return "repeat " + (b.n === "counter" ? "as many times as the counter says" : b.n === "number" ? "number times" : b.n + " times") + ": " + planWords(b.body);
       if (b.op === "until") return "repeat until " + UNTIL_SAY[b.see] + ": " + planWords(b.body);
       if (b.not) return "if " + ifSay(b) + ": " + (planWords(b.body) || "do nothing") + (b.not.body.length ? ", else: " + planWords(b.not.body) : "");
-      if (b.op === "if") return "if Pip sees a " + SEE_WORD[b.see] + " " + WAY[b.dir] + ": " + planWords(b.body);
+      if (b.n !== undefined && b.op === "if") return "if " + numWords(b) + ": " + planWords(b.body);
+      if (b.op === "if") return "if Tobbo sees a " + SEE_WORD[b.see] + " " + WAY[b.dir] + ": " + planWords(b.body);
       if (b.op === "magic" && b.n) return "my move " + b.n;
       return (BLOCK_NAME[b.op] || b.op).toLowerCase();
     }).join(", then ");
   }
 
   // Hint 1: the next block to use (and that block in the palette wiggles). Hint 2: the whole plan in pictures and words.
-  // Then the box offers "Show me the answer", which puts the answer in Pip's code for 1 star.
+  // Then the box offers "Show me the answer", which puts the answer in Tobbo's code for 1 star.
   Game.prototype.hint = function () {
-    var g = this, p = g.puzzle(), answer = fromJSON(p.solution), mine = fromJSON(p.routine);
-    var own = g.magic && (!g.routine.length || (g.numbered && JSON.stringify(g.routine) !== JSON.stringify(mine)));     // a magic move puzzle: the move comes first
+    var g = this, p = g.puzzle(), answer = g.event ? [] : fromJSON(p.solution), mine = fromJSON(p.routine);
+    var own = g.magic && (!g.routine.length || (g.numbered ? JSON.stringify(g.routine) !== JSON.stringify(mine)
+      : !simulateAll(g.data.puzzles[g.index], answer, g.routine).ok));     // a magic move puzzle: the move comes first, until it works
     var list = own ? mine : answer, have = own ? g.routine : g.program, k = 0;
     SOUND.tap();
     if (g.running) return;
     g.hintBox.innerHTML = "";
-    if (p.tip && !g.tipped) {                // a puzzle with a "tip": the idea first (why, not which block)
+    if (p.tip && (p.kind || !g.tipped)) {    // a puzzle with a "tip": the idea first (why, not which block). Free path, build and real code: only the tip
       g.tipped = true;
       g.hintBox.appendChild(el("p", "bc-hint-text", words(p.tip)));
-      g.hintBox.appendChild(el("p", "bc-hint-small", "Still stuck? Tap Hint again."));
-      g.tell(p.tip);
+      if (!p.kind) g.hintBox.appendChild(el("p", "bc-hint-small", "Still stuck? Tap Hint again."));
+      if (p.kind) speak(p.tip); else g.tell(p.tip);      // the real code question stays on screen
       g.hintBox.hidden = false;
       g.showHint();
       return;
@@ -1983,19 +2073,22 @@
       }
       var next = list[Math.min(k, list.length - 1)], msg;
       if (wrong) { msg = "Good start! Change the " + (wrong.op === "magic" ? "My move" : "Repeat") + " number to " + wrong.n + "."; next = wrong; }
-      else if (k >= list.length && g.data.guide && (msg = boxHint(have, list))) next = null;      // the big blocks are right: name the box to look in
+      else if (arrowHint(have[k], list[k])) { msg = arrowHint(have[k], list[k]); next = null; }
+      else if (own && !g.numbered && have.length > k) { msg = "Block " + (k + 1) + " in the pink box is not right. Tap it to take it away."; next = null; }
+      else if ((k >= list.length ? g.data.guide : !p.facing && k) && (msg = boxHint(have, list))) next = null;      // the big blocks are right: name the box to look in (levels 1 and 2: before the next big block)
+      else if (FIRST && have.length > k && (p.start || k >= list.length)) { msg = "Look at block " + (k + 1) + " in Tobbo's code. Tap it to take it away."; next = null; }      // Code with Tobbo: a wrong or extra block goes first
       else if (k >= list.length) msg = "All the big blocks are there. Check the numbers and the blocks inside, then tap Go.";
-      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" && !g.data.guide ? "If" : next.op === "if" || next.op === "until" || next.n === "number" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
-        (next.n && next.n !== "counter" && next.n !== "number" ? " Make it " + next.n + "." : "") + (next.op !== "if" || g.data.guide ? "" : next.see === "zero" ? " It asks if the power is 0." : " Pip looks " + WAY[next.dir] + ".");
-      if (own) msg = "First make your own move. " + msg;
+      else msg = (k ? "Good start! Next, use the " : "Start with the ") + (next.op === "if" && !g.data.guide ? "If" : next.op === "if" || next.op === "until" || typeof next.n === "string" || next.n && next.op === "magic" ? words(BLOCK_NAME[paletteOp(next)]) : BLOCK_NAME[next.op] || next.op) + " block." +
+        (next.n && next.n !== "counter" && next.n !== "number" ? " Make it " + next.n + "." : "") + (next.op !== "if" || p.facing ? "" : next.see === "zero" ? " It asks if the power is 0." : " Tobbo looks " + WAY[next.dir] + ".");
+      if (own && (next || g.numbered)) msg = (g.routine.length && !g.numbered ? "Finish the pink box first. " : "First make your own move. ") + msg;
       g.hintBox.appendChild(el("p", "bc-hint-text", msg));
       g.tell(msg);
-      var btn = wrong || k >= list.length ? null : g.palette.querySelector(".bc-block--" + paletteOp(next));
+      var btn = wrong || !next || k >= list.length ? null : g.palette.querySelector(".bc-block--" + paletteOp(next));
       if (btn) { btn.classList.add("bc-hint-pulse"); setTimeout(function () { btn.classList.remove("bc-hint-pulse"); }, 3500); }
     } else {
-      var plan = (g.magic ? "My move: " + planWords(mine) + ". Then Pip: " : "") + planWords(answer) + ".";
+      var plan = (g.magic ? "My move: " + planWords(mine) + ". Then Tobbo: " : "") + planWords(answer) + ".";
       g.hintBox.appendChild(el("p", "bc-hint-text", "Here is the plan:"));
-      if (g.magic) { g.hintBox.appendChild(el("p", "bc-hint-small", "My move")); g.hintBox.appendChild(hintChips(mine)); g.hintBox.appendChild(el("p", "bc-hint-small", "Pip's code")); }
+      if (g.magic) { g.hintBox.appendChild(el("p", "bc-hint-small", "My move")); g.hintBox.appendChild(hintChips(mine)); g.hintBox.appendChild(el("p", "bc-hint-small", "Tobbo's code")); }
       g.hintBox.appendChild(hintChips(answer));
       var show = el("button", "bc-small-button bc-show-me", "Show me the answer");
       show.type = "button";
@@ -2008,24 +2101,29 @@
     g.showHint();
   };
 
-  // ---------- "Watch Pip" lessons and the block guide ----------
+  // ---------- "Watch Tobbo" lessons and the block guide ----------
   // A puzzle's "lesson" is shown before the puzzle the first time: a small map, a finished program and some steps. Each step says
-  // something and can point at a part of the code ("point"), run the program on one of the lesson's maps ("run") or ask what Pip
-  // will do ("ask", with the answers, then Pip shows it). It uses the same board and code box as the puzzles; the code is not tappable.
+  // something and can point at a part of the code ("point"), run the program on one of the lesson's maps ("run") or ask what Tobbo
+  // will do ("ask", with the answers, then Tobbo shows it). It uses the same board and code box as the puzzles; the code is not tappable.
   Game.prototype.startLesson = function (i) {
     var g = this;
     g.load(i, true);
-    g.lesson = Object.assign({ blocks: [] }, g.data.puzzles[i].lesson);
+    var own = g.data.puzzles[i].lesson, picks = !own.events && hasOp(fromJSON(own.program).concat(fromJSON(own.routine)), "gift");
+    g.lesson = Object.assign({ blocks: picks ? ["gift"] : [] }, own);       // a lesson with the pick up block: Tobbo only picks up when told
     g.root.classList.add("bc-app--lesson");
     g.strip.setAttribute("inert", "");
     g.teach.hidden = false;
-    g.magic = g.event = g.path = g.reveal = false;
-    g.target = null;
-    g.program = fromJSON(g.lesson.program);
+    g.event = !!own.events;                              // a lesson about "When I tap" cards has its own cards
+    g.path = g.reveal = false;
+    g.magic = !!g.lesson.routine;                        // a lesson about my move shows the pink box too
+    g.numbered = g.magic && givesNumber(fromJSON(own.program));
+    g.root.classList.toggle("bc-app--lesson-small", g.magic || g.power || FIRST || g.lesson.tell === "count");      // CSS: tighter boxes and a smaller map on phones, so all of it is on screen
+    g.root.classList.toggle("bc-app--lesson-row", g.lesson.rows === 1);       // a map of one row can be as wide as the screen
+    g.target = null; g.into = "";
+    g.routine = fromJSON(g.lesson.routine);
     g.code.hidden = false;
-    g.code.querySelector(".bc-code-label").textContent = "Pip's code";
+    g.code.querySelector(".bc-code-label").textContent = g.magic ? "My code" : "Tobbo's code";
     g.drawMaps();
-    g.drawStrip();
     g.lessonStep(0);
     g.root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
@@ -2034,8 +2132,9 @@
   Game.prototype.closeLesson = function () {
     var g = this;
     g.quiet();
-    g.lesson = null;
-    g.root.classList.remove("bc-app--lesson");
+    g.point("");
+    g.lesson = null; g.childTaps = "";
+    g.root.classList.remove("bc-app--lesson", "bc-app--lesson-small", "bc-app--lesson-row");
     g.strip.removeAttribute("inert");
     g.teach.hidden = true;
     g.teach.innerHTML = "";
@@ -2052,7 +2151,7 @@
   Game.prototype.quiet = function () {
     this.runId++;
     this.sleepers.slice().forEach(function (wake) { wake(); });
-    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+    hush();
     this.light(null);
     this.look(null);
   };
@@ -2062,57 +2161,100 @@
   Game.prototype.read = function (msg) {
     var g = this;
     return new Promise(function (resolve) {
-      var t = setTimeout(done, 1000 + words(msg).length * 62);
+      var more = 40, t = setTimeout(check, 1000 + words(msg).length * 62);
+      function check() { if (talking && more--) t = setTimeout(check, 150); else done(); }      // still speaking: wait for the end (6 seconds at most)
       function done() { clearTimeout(t); var i = g.sleepers.indexOf(done); if (i >= 0) g.sleepers.splice(i, 1); resolve(); }
       g.sleepers.push(done);
     });
   };
 
-  // What Pip decides at an if / else block, in words: the question, the answer and the box Pip does.
+  // What Tobbo decides at an if / else block, in words: the question, the answer and the box Tobbo does.
   Game.prototype.ifTell = function (step) {
     var list = this.program, b = null, parts = step.path.split(".");
     for (var k = 0; k < parts.length; k++) {
       if (parts[k] === "e") list = b.not.body; else { b = list[+parts[k]]; list = b.body || []; }
     }
+    if (!b.not && this.lesson.brief) return step.yes ? "A " + SEE_WORD[b.see] + " " + WAY[b.dir] + "? Yes!" : "";
+    if (!b.not) return "A " + SEE_WORD[b.see] + " " + WAY[b.dir] + "? " + (step.yes ? "Yes! Do the blocks inside." : "No.");      // Tobbo's Coding Quest: an arrow and no else box
     var box = step.yes ? b.body : b.not.body;
-    if (this.lesson.brief) return (b.see === "gift" ? "{gift}" : b.see === "edge" ? "Edge" : "Snowman") + " ahead? " + (step.yes ? "Yes! " : "No. ") + (box.length ? "So " + planWords(box) + "." : "");
+    if (this.lesson.brief) return (b.see === "zero" ? "Is the power 0? " : (b.see === "gift" ? "{gift}" : b.see === "edge" ? "Edge" : "Snowman") + " ahead? ") + (step.yes ? "Yes! " : "No. ") + (box.length ? "So " + planWords(box) + "." : "");
     var ask = b.see === "zero" ? "Is the power 0?" : b.see === "edge" ? "Is the edge ahead?" : "Is there a " + SEE_WORD[b.see] + " ahead?";
-    return ask + (step.yes ? " Yes! Pip does the yes box" : " No. Pip does the else box") + (box.length ? ": " + planWords(box) + "." : ". It is empty, so Pip does nothing.");
+    return ask + (step.yes ? " Yes! Tobbo does the yes box" : " No. Tobbo does the else box") + (box.length ? ": " + planWords(box) + "." : ". It is empty, so Tobbo does nothing.");
   };
 
-  // What Pip says at a turn, a repeat or a repeat until block, for a lesson with "tell": "turns", "repeat" or
+  // What Tobbo says at a turn, a repeat or a repeat until block, for a lesson with "tell": "turns", "repeat", "move" (the number my move
+  // was given, then each time round its repeat number), "count" (every block; in a repeat the number of the step, and the round of a big repeat), "power" (every new power, and the until questions) or
   // "until" (one repeat or until block, not one inside another). "" = say nothing. time: how many times the first block of the repeat has started.
   Game.prototype.stepTell = function (step, time) {
     var tell = this.lesson && this.lesson.tell;
-    if (tell === "turns" && TURNS[step.op]) return BLOCK_NAME[step.op] + ". Now Pip is facing " + step.face + ".";
+    if (tell === "turns" && TURNS[step.op]) return BLOCK_NAME[step.op] + ". Now Tobbo is facing " + step.face + ".";
+    if (step.op === "counter") return "";      // the repeat counter block says its number itself (animate)
+    if (tell === "repeat" && FIRST) return time ? time + "." : /\./.test(step.path) ? "" : BLOCK_NAME[step.op] + ".";      // "Right. Right." the long way, "1. 2." in a repeat
     if (tell === "repeat" && time) return "Time " + time + " of " + this.program[+step.path.split(".")[0]].n + ".";
-    if (tell === "until" && step.op === "until") {
+    if (tell === "count") {
+      if (step.op === "if") return "";      // ifTell says the question
+      if (step.call) return (step.path === "m.0" ? "Magic move! " : "") + BLOCK_NAME[step.op] + ".";
+      if (step.op === "count") return "Add one. The counter says " + step.count + ".";
+      var at = step.path.split("."), box = this.program[+at[0]], big = at.length > 2;
+      if (this.lesson.brief && hasOp(this.program, "count") && box.n !== "counter") return "";      // only the counting is said, not every step
+      if (at.length < 2 || box.op === "if" || hasOp(box.body, "count") || +at[at.length - 1]) return BLOCK_NAME[step.op] + ".";      // not in a repeat, or not the first block in it
+      this.lap = this.lapOf === at[0] ? this.lap + 1 : 1;      // the next repeat block starts at 1 again
+      this.lapOf = at[0];
+      if (!big) return this.lap + ".";
+      var small = box.body[+at[1]].n, k = (this.lap - 1) % small;
+      return (k ? "" : "Round " + ((this.lap - 1) / small + 1) + ". ") + "Step " + (k + 1) + ".";
+    }
+    if (tell === "move" && step.op === "call") {
+      this.given = step.n; this.lap = 0;
+      return "My move " + step.n + "." + (this.lesson.brief ? "" : " The number is " + step.n + ".");
+    }
+    if (tell === "move" && step.path === "m.0.0" && !this.lesson.brief) return ++this.lap + " of " + this.given + ".";
+    if (tell === "power" && step.count !== undefined) return "Now the power is " + step.count + ".";
+    if ((tell === "until" || tell === "power") && step.op === "until") {
       var see = this.program[+step.path].see;
-      return (see === "tree" ? "At the {home}? " : see === "edge" ? "Edge ahead? " : "Snowman ahead? ") + (step.yes ? "Yes! Stop repeating." : "No. Pip does the box.");
+      return (see === "zero" ? "Is the power 0? " : see === "tree" ? "At the {home}? " : see === "edge" ? "Edge ahead? " : "Snowman ahead? ") + (step.yes ? "Yes! Stop repeating." : "No. Tobbo does the box.");
     }
     return "";
   };
 
   // The part of the code a step points at: "0" is the block at path 0, "0:ask" its question, "0:times" its number, "0:yes" and "0:no" its boxes.
+  // "pip" or "bell" is that thing's card ("pip.0" its first block).
+  // "m" is the pink box ("m.0" its first block, "m:number" its number), "main" is Tobbo's code box, "power" is the power box and "counter" is the counter box.
   Game.prototype.point = function (where) {
     var g = this;
-    g.strip.querySelectorAll(".bc-point").forEach(function (n) { n.classList.remove("bc-point"); });
+    g.root.querySelectorAll(".bc-point").forEach(function (n) { n.classList.remove("bc-point"); });
     if (!where) return;
-    var bit = where.split(":"), box = g.strip.querySelector('[data-path="' + bit[0] + '"]');
-    var part = { ask: ".bc-asks", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
+    if (where === "power" || where === "counter") { g.counter.classList.add("bc-point"); return; }
+    var bit = where.split(":"), card = { m: "routine", main: "main" }[bit[0]];
+    var box = g.strip.querySelector(card ? '[data-card="' + card + '"]' : '[data-path="' + bit[0] + '"], .bc-event[data-src="' + bit[0] + '"]');
+    var part = { number: ".bc-move-num", ask: ".bc-asks, .bc-if-look", times: ".bc-loop-count", yes: ".bc-if-bodies > .bc-loop-body", no: ".bc-if-bodies > .bc-else-body" }[bit[1]];
     if (box && part) box = box.querySelector(part);
     if (box) box.classList.add("bc-point");
   };
+
+  // Answers as pictures (Code with Tobbo, for children who cannot read): {"dots": 3} is three dots and the number, {"block": "up"} is that block.
+  function answerName(a) { return typeof a === "string" ? "" : a.block ? BLOCK_NAME[a.block] : String(a.dots); }
+  function answerPic(a) {
+    return a.block ? '<span class="bc-block bc-block--mini bc-block--' + a.block + '">' + blockIcon(a.block) + '</span>'
+      : '<span class="bc-loop-dots">' + loopDots(a.dots) + '</span><span class="bc-loop-num">' + a.dots + '</span>';
+  }
+  var NEXT_ICON = ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l9 8-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var AGAIN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> ';
 
   Game.prototype.lessonStep = function (n) {
     var g = this, L = g.lesson, s = L.steps[n], last = n === L.steps.length - 1;
     g.quiet();
     g.map = s.map || 0;
+    g.childTaps = s["try"] ? s.tap : "";                 // "try": the child taps this thing ("tap") on the snow
     g.drawBoard();
     g.setCounter(g.puzzle().power || 0);
+    if (g.event) { g.scripts = scriptsFromJSON(s.program || L.program, L.events); g.done = {}; g.current = ""; }
+    g.program = g.event ? [] : fromJSON(s.program || L.program);        // a step can show another program: the long way first, then the short way
+    if (L.routine) g.magic = usesMagic(g.program);       // the long way has no pink box
+    g.drawStrip();
     g.point(s.point);
     g.teach.innerHTML = "";
-    g.teach.appendChild(el("p", "bc-teach-title", "Watch Pip: " + words(L.title) + ' <span class="bc-teach-count">' + (n + 1) + " of " + L.steps.length + "</span>"));
+    g.teach.appendChild(el("p", "bc-teach-title", "Watch Tobbo: " + words(L.title) + ' <span class="bc-teach-count">' + (n + 1) + " of " + L.steps.length + "</span>"));
     var answers = el("div", "bc-teach-answers"), row = el("div", "bc-teach-row");
     function button(cls, label, then) {
       var b = el("button", cls, label);
@@ -2120,12 +2262,12 @@
       b.addEventListener("click", function () { unlockAudio(); SOUND.tap(); then(b); });
       return b;
     }
-    var next = button("bc-big-button bc-teach-next", last ? "Let's try!" : "Next", function () { if (last) g.endLesson(); else g.lessonStep(n + 1); });
+    var next = button("bc-big-button bc-teach-next", (last ? "Let's try!" : "Next") + (FIRST ? NEXT_ICON : ""), function () { if (last) g.endLesson(); else g.lessonStep(n + 1); });
     if (n) row.appendChild(button("bc-small-button", "Back", function () { g.lessonStep(n - 1); }));
-    if (s.run) row.appendChild(button("bc-small-button", "Again", function () { show(s.say); }));
-    if (!last) row.appendChild(button("bc-small-button", "Skip", function () { g.endLesson(); }));
+    if (s.run) row.appendChild(button("bc-small-button", (FIRST ? AGAIN_ICON : "") + "Again", function () { show(s.say); }));
+    if (!last) row.appendChild(button("bc-small-button bc-teach-skip", "Skip", function () { g.endLesson(); }));
     row.appendChild(next);
-    // Say the words, then Pip runs the program on this step's map.
+    // Say the words, then Tobbo runs the program on this step's map.
     function show(msg, after) {
       g.quiet();
       g.point(s.point);
@@ -2135,36 +2277,78 @@
       return g.read(msg).then(function () {
         if (id !== g.runId) return;
         g.point("");
-        return g.animate(p, simulate(p, g.program, []));
+        return g.event ? g.tapCard(s.tap) : g.animate(p, simulate(p, g.program, g.routine));
       }).then(function () {
         if (id !== g.runId) return;
         g.light(null);
-        SOUND.pick();
+        (s.oops ? SOUND.oops : SOUND.pick)();        // "oops": this step's program goes wrong on purpose, to show why
         if (after || s.end) g.lessonTell(after || s.end);
       });
     }
     if (s.ask) {
       next.hidden = true;
       s.ask.forEach(function (label, k) {
-        answers.appendChild(button("bc-small-button bc-teach-answer", words(label), function (b) {
+        var name = answerName(label), b = button("bc-small-button bc-teach-answer" + (name ? " bc-teach-answer--pic" : ""), name ? answerPic(label) : words(label), function (b) {
           if (k !== s.right) {
             b.disabled = true;
             SOUND.oops();
-            g.lessonTell(s.no);
+            g.lessonTell((name ? name + ". " : "") + s.no);         // a picture answer is said out loud first
             return;
           }
           answers.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
           b.classList.add("is-right");
           next.hidden = false;
           show(s.yes);
-        }));
+        });
+        if (name) b.setAttribute("aria-label", name);
+        answers.appendChild(b);
       });
       g.teach.appendChild(answers);
       g.lessonTell(s.say);
+    } else if (s["try"]) {                               // the child taps; Next comes after the first tap, and more taps are fine
+      next.hidden = true;
+      g.srcEl[s.tap].classList.add("bc-point");
+      g.lessonTell(s.say);
+      var busy = false;
+      g.onTap = function () {
+        if (busy) return;
+        busy = true;
+        g.quiet();
+        var id = g.runId;
+        g.tapCard(s.tap).then(function () {
+          busy = false;
+          if (id !== g.runId) return;
+          g.light(null);
+          SOUND.pick();
+          next.hidden = false;
+          g.lessonTell(s.end);
+        });
+      };
     } else if (s.run) show(s.say);
     else g.lessonTell(s.say);
     g.teach.appendChild(row);
     if (!next.hidden) next.focus({ preventScroll: true });
+  };
+
+  // A lesson about "When I tap" cards: a ring shows the tap, then that thing's card lights up and runs. Tobbo says each block.
+  Game.prototype.tapCard = function (src) {
+    var g = this, id = g.runId, ring = el("span", "bc-tap-ring", TAP_ICON), chain;
+    g.srcEl[src].appendChild(ring);
+    if (g.childTaps) chain = g.pause(300);               // the child's own tap: no need to say it
+    else { SOUND.tap(); g.lessonTell("Tap!"); chain = g.read("Tap!"); }
+    chain = chain.then(function () {
+      ring.remove();
+      if (id === g.runId) g.strip.querySelector('[data-src="' + src + '"]').classList.add("is-target");
+    });
+    flatten(g.scripts[src], src).forEach(function (step) {
+      chain = chain.then(function () {
+        if (id !== g.runId) return;
+        g.light(step);
+        g.lessonTell(BLOCK_NAME[step.op] + ".");
+        return g.act(step.op);
+      });
+    });
+    return chain;
   };
 
   // "What do these blocks do?": every block of this puzzle with its meaning (tap one to hear it), and the lessons so far.
@@ -2176,16 +2360,17 @@
     g.overlay.firstChild.classList.add("bc-overlay-card--guide");
     var list = g.overlay.querySelector(".bc-guide"), buttons = g.overlay.querySelector(".bc-overlay-buttons");
     g.data.puzzles[g.index].blocks.forEach(function (op) {
+      var help = !g.data.puzzles[g.index].facing && IF_HELP[op] || BLOCK_HELP[op];
       var li = el("li"), b = el("button", "bc-guide-row", '<span class="bc-block bc-block--mini bc-block--' + op + '" aria-hidden="true">' + blockIcon(op) + '</span>' +
-        '<span><strong>' + words(BLOCK_NAME[op]) + ':</strong> ' + words(BLOCK_HELP[op]) + '</span>');
+        '<span><strong>' + words(BLOCK_NAME[op]) + ':</strong> ' + words(help) + '</span>');
       b.type = "button";
-      b.addEventListener("click", function () { speak(BLOCK_NAME[op] + ". " + BLOCK_HELP[op]); });
+      b.addEventListener("click", function () { speak(BLOCK_NAME[op] + ". " + help); });
       li.appendChild(b);
       list.appendChild(li);
     });
     g.data.puzzles.forEach(function (q, i) {
       if (!q.lesson || i > g.index) return;
-      var b = el("button", "bc-small-button", "Watch Pip: " + words(q.lesson.title));
+      var b = el("button", "bc-small-button", "Watch Tobbo: " + words(q.lesson.title));
       b.type = "button";
       b.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.startLesson(i); });
       buttons.insertBefore(b, buttons.lastChild);
@@ -2193,7 +2378,7 @@
     g.root.style.minHeight = g.overlay.firstChild.offsetHeight + 72 + "px";      // a long list may be taller than the game (hideOverlay puts it back)
     g.overlay.querySelector(".bc-big-button").addEventListener("click", function () {
       SOUND.tap(); g.hideOverlay();
-      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) { /* no voice */ }
+      hush();
       g.guideBtn.focus({ preventScroll: true });
     });
   };
@@ -2219,7 +2404,7 @@
     g.keep(); g.drawStrip();
     g.placePip(p.pip, true);
     g.hintBox.hidden = true; g.hintBox.innerHTML = "";
-    g.tell("Here is one way. Tap Go to watch Pip.");
+    g.tell("Here is one way. Tap Go to watch Tobbo.");
   };
 
   Game.prototype.showBoard = function () {
@@ -2240,7 +2425,7 @@
     if (maps > 1 && g.map !== 0) g.showMap(0);
     var p = g.puzzle(), result = simulate(p, g.program, g.routine);
     if (result.reason === "empty" || result.reason === "nomagic") {
-      var why = result.reason === "nomagic" ? OOPS.nomagic : g.magic ? "Put some blocks in Pip's code first." : OOPS.empty;
+      var why = result.reason === "nomagic" ? OOPS.nomagic : g.magic ? "Put some blocks in Tobbo's code first." : OOPS.empty;
       SOUND.oops(); speak(why); g.say.textContent = words(why); return;
     }
     if (g.reveal) { g.asking = false; g.revealBox.classList.remove("is-asking"); }     // Go again: watch first, then the question
@@ -2268,34 +2453,36 @@
     next();
   };
 
-  // Pip walks the steps of one run on the board on screen. The promise ends when the last step is done.
+  // Tobbo walks the steps of one run on the board on screen. The promise ends when the last step is done.
   Game.prototype.animate = function (p, result) {
     var g = this, id = g.runId;
     g.placePip(p.pip, true);
     g.setCounter(p.power || 0);
     var chain = g.pause(250), from = p.pip, times = 0;
+    g.lapOf = "";
     result.steps.forEach(function (step) {
       chain = chain.then(function () {
         if (id !== g.runId) return;              // stopped
         g.light(step);
-        var told = g.stepTell(step, /^\d+\.0$/.test(step.path) ? ++times : 0), heard = null;      // a lesson: Pip says what this block does
+        var told = g.stepTell(step, /^\d+\.0$/.test(step.path) ? ++times : 0), heard = null;      // a lesson: Tobbo says what this block does
         if (told) { g.lessonTell(told); heard = g.read(told); }
-        if (step.count !== undefined) {          // Section 5: the counter goes up (or the power goes up or down) and Pip says the number
-          g.setCounter(step.count); g.counter.classList.add("is-pop"); SOUND.yes(); speak(String(step.count));
-          return g.pause(g.power ? 450 : 700).then(function () { g.counter.classList.remove("is-pop"); });
+        if (step.count !== undefined) {          // Section 5: the counter goes up (or the power goes up or down) and Tobbo says the number
+          g.setCounter(step.count); g.counter.classList.add("is-pop"); SOUND.yes(); if (!told) speak(String(step.count));
+          return (heard || g.pause(g.power ? 450 : 700)).then(function () { g.counter.classList.remove("is-pop"); });
         }
-        if (step.op === "call") {                // my move starts: its number goes into the pink card, and Pip says it
-          g.setNumber(step.n); SOUND.yes(); speak("My move " + step.n);
-          return g.pause(900);
+        if (step.op === "call") {                // my move starts: its number goes into the pink card, and Tobbo says it
+          g.setNumber(step.n); SOUND.yes(); if (!told) speak("My move " + step.n);
+          return heard || g.pause(900);
         }
         if (step.op === "counter") {             // a repeat counter block starts: it reads the counter
           g.setCounter(step.n, true);
-          g.tell("The counter says " + step.n + ". Repeat " + step.n + (step.n === 1 ? " time." : " times."));
-          return g.pause(2200).then(function () { g.setCounter(step.n); });
+          var now = "The counter says " + step.n + ". Repeat " + step.n + (step.n === 1 ? " time." : " times.");
+          if (g.lesson) g.lessonTell(now); else g.tell(now);
+          return (g.lesson ? g.read(now) : g.pause(2200)).then(function () { g.setCounter(step.n); });
         }
-        if (step.op === "if") {                  // Section 4: show where Pip looks, and what Pip sees
+        if (step.op === "if") {                  // Section 4: show where Tobbo looks, and what Tobbo sees
           g.look(step);
-          if (g.lesson) { var why = g.ifTell(step); g.lessonTell(why); return g.read(why).then(function () { g.look(null); }); }
+          if (g.lesson) { var why = g.ifTell(step); if (why) g.lessonTell(why); return (why ? g.read(why) : g.pause(700)).then(function () { g.look(null); }); }
           return g.pause(700).then(function () { g.look(null); });
         }
         if (step.op === "until") {               // repeat until: a quick look before each go, and a longer one when it is time to stop
@@ -2309,7 +2496,7 @@
           return g.pause(260);
         }
         if (MOVES[step.op] || step.op === "forward") {
-          if (g.path) {                            // free path: Pip leaves footprints in the snow behind it
+          if (g.path) {                            // free path: Tobbo leaves footprints in the snow behind it
             var foot = el("span", "bc-foot bc-foot--" + (step.face || step.op), FOOT);
             g.cells[key(from[0], from[1])].appendChild(foot);
             from = [step.x, step.y];
@@ -2329,7 +2516,7 @@
 
   Game.prototype.won = function (p) {
     var g = this, id = g.runId;
-    if (g.reveal) return g.askLine();         // Section 6 reveal: Pip has walked the code; now the child finds a line
+    if (g.reveal) return g.askLine();         // Section 6 reveal: Tobbo has walked the code; now the child finds a line
     g.light(null);
     g.running = false;
     g.root.classList.remove("is-running");
@@ -2344,7 +2531,7 @@
     });
   };
 
-  // map: the map that went wrong (Section 4), or -1. Pip stays on that map, so the child can see what happened.
+  // map: the map that went wrong (Section 4), or -1. Tobbo stays on that map, so the child can see what happened.
   Game.prototype.failed = function (p, result, map) {
     var g = this, id = g.runId;
     SOUND.oops();
@@ -2355,7 +2542,7 @@
     var bad = result.failAt >= 0 ? g.strip.querySelector('[data-path="' + result.steps[result.failAt].path + '"]') : null;
     if (bad) bad.classList.add("bc-wiggle");
     return g.pause(1600).then(function () {
-      if (id !== g.runId) return;              // Stop was tapped while Pip was saying oops
+      if (id !== g.runId) return;              // Stop was tapped while Tobbo was saying oops
       g.pip.classList.remove("bc-oops");
       if (bad) bad.classList.remove("bc-wiggle");
       g.light(null);
@@ -2377,6 +2564,7 @@
   Game.prototype.fire = function (src) {
     var g = this, p = g.puzzle();
     unlockAudio();
+    if (g.lesson) { if (src === g.childTaps) g.onTap(); return; }
     if (g.running || !g.event || p.events.indexOf(src) < 0) return;
     if (g.current !== src || g.target) { g.current = src; g.program = g.scripts[src]; g.target = null; g.drawStrip(); }
     var script = g.scripts[src], result = simulateEvent(p, src, script);
@@ -2458,7 +2646,7 @@
     state.puzzles[p.id] = Math.max(stars, state.puzzles[p.id] || 0);
     if (p.kind === "path") {                                       // the child's own code, for the certificate
       state.myCode = realLines(g.program, g.routine);              // same as codeLines() when there is no magic move
-      if (g.data.puzzles.some(function (q) { return q.kind === "reveal"; }))       // ... and for the reveal step (Pip's Coding Quest)
+      if (g.data.puzzles.some(function (q) { return q.kind === "reveal"; }))       // ... and for the reveal step (Tobbo's Coding Quest)
         state.myProg = JSON.parse(JSON.stringify({ main: g.program, routine: g.routine }));
     }
     delete state.code[p.id];                    // finished: the next visit starts from the starter again
@@ -2546,8 +2734,9 @@
     }
     body.innerHTML =
       row("Voice", "voice", [["true", "On"], ["false", "Off"]]) +
+      '<p class="bc-setting"><label><strong>Tobbo\'s voice</strong> <select data-bc-voice></select></label> <button type="button" class="quiz-button pdf-secondary" data-bc-voice-try>Hear Tobbo</button></p>' +
       row("Sounds", "sound", [["true", "On"], ["false", "Off"]]) +
-      row("Grown-up peek (show Pip's code as words under the blocks)", "peek", [["true", "On"], ["false", "Off"]]) +
+      row("Grown-up peek (show Tobbo's code as words under the blocks)", "peek", [["true", "On"], ["false", "Off"]]) +
       row("Christmas extras (hat, presents, tree)", "xmas", [["auto", "December to mid January"], ["on", "Always"], ["off", "Never (fish and igloo)"]]) +
       '<p class="quiz-buttons"><button type="button" class="quiz-button" data-bc-save>Save progress</button>' +
       '<input type="file" id="bc-load-' + Math.random().toString(36).slice(2, 7) + '" class="visually-hidden" accept=".json,application/json" data-bc-load>' +
@@ -2556,11 +2745,21 @@
       '<p class="pc-status" role="status" aria-live="polite" data-bc-status></p>';
     var input = body.querySelector("[data-bc-load]"), status = body.querySelector("[data-bc-status]");
     body.querySelector("[data-bc-load-label]").setAttribute("for", input.id);
+    var voices = body.querySelector("[data-bc-voice]");
+    fillVoices(voices);
+    function hearPip() { speak("Hello! I am Tobbo the Penguin. Let's go and find the {gift}!"); }
+    body.querySelector("[data-bc-voice-try]").addEventListener("click", hearPip);
     body.addEventListener("change", function (e) {
       var t = e.target;
+      if (t === voices) {
+        try { if (t.value) localStorage.setItem(VOICE_KEY, t.value); else localStorage.removeItem(VOICE_KEY); } catch (err) { /* not saved */ }
+        var picked = voiceList().filter(function (v) { return v.voiceURI === t.value; })[0];
+        voice = picked || voiceList()[0] || null;
+        hearPip();
+      }
       if (t.type === "radio") {
         state[t.name] = t.name === "xmas" ? t.value : t.value === "true";
-        if (t.name === "voice" && !state.voice && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (t.name === "voice" && !state.voice) hush();
         save(); onChange();
       }
     });
@@ -2579,7 +2778,7 @@
       file.text().then(function (text) {
         var data = JSON.parse(text);
         if (!data || data.app !== APP || !data.progress || data.progress.v !== 1) throw new Error("bad");
-        state = Object.assign(blank(), data.progress);
+        state = newPage(Object.assign(blank(), data.progress));
         save();
         status.textContent = "Progress loaded.";
         onChange(true);
@@ -2600,7 +2799,7 @@
     });
   }
 
-  // ---------- Landing page: Pip, the sticker book and progress per section ----------
+  // ---------- Landing page: Tobbo, the sticker book and progress per section ----------
   // Section 6 certificate: locked until the section's sticker is won; shows the child's own snow path as real code.
   function drawCert() {
     document.querySelectorAll("[data-bc-cert]").forEach(function (box) {
@@ -2647,6 +2846,11 @@
     setTimeout(function () { document.documentElement.classList.remove(cls); }, 500);
   });
   window.addEventListener("afterprint", function () { document.documentElement.classList.remove("bc-printing", "bc-printing-cert"); });
+
+  // Tobbo's Game Workshop: js/blocks-game.js (level 4 pages only) adds game puzzles to the class above.
+  if (window.BlocksGame) window.BlocksGame.install({ Game: Game, rules: API, el: el, wait: wait, words: words, speak: speak, unlockAudio: unlockAudio, SOUND: SOUND,
+    ART: ART, BLOCK_ICON: BLOCK_ICON, BLOCK_NAME: BLOCK_NAME, BLOCK_HELP: BLOCK_HELP, SRC_NAME: SRC_NAME, sameKind: sameKind, hintChips: hintChips, planWords: planWords,
+    save: save, store: function () { return state; } });
 
   // ---------- Start ----------
   function start() {

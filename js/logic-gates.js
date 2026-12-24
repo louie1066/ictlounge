@@ -2,7 +2,9 @@
    Build a logic circuit from input switches, gates (AND, OR, NOT, NAND, NOR, XOR) and output lamps, joined by wires.
    Tap a switch to change it between 0 and 1; wires carrying 1 turn green and lamps light up. The truth table and the
    expression for each output update as the circuit changes. A circuit can also be drawn from an expression.
-   Mouse and touch both work: drag a part to move it, tap a pin and then another pin to join them with a wire. */
+   Mouse and touch both work: drag a part to move it, tap a pin and then another pin to join them with a wire.
+   The 1s and 0s going into and out of each gate are shown beside its pins. The board can be zoomed, made taller
+   or shown full screen, and a drop-down explains why each gate gives 1 or 0. */
 (function () {
   "use strict";
 
@@ -35,7 +37,7 @@
     OR:   { body: "M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z", inX: 16, outX: 62 },
     NOR:  { body: "M8 5Q22 25 8 45Q38 45 56 25Q38 5 8 5Z", inX: 14, outX: 64, bubble: 60 },
     XOR:  { body: "M16 5Q30 25 16 45Q46 45 64 25Q46 5 16 5Z", extra: "M9 5Q23 25 9 45", inX: 14, outX: 64 },
-    NOT:  { body: "M14 8L52 25L14 42Z", inX: 14, outX: 64, bubble: 56 }
+    NOT:  { body: "M14 8L52 25L14 42Z", inX: 14, outX: 60, bubble: 56 }
   };
 
   function gateValue(type, a, b) {
@@ -48,6 +50,34 @@
       case "NOT": return 1 - a;
     }
     return 0;
+  }
+
+  // Why a gate gives its output, in one or two short sentences. a and b are { name, value }.
+  function reason(type, a, b) {
+    if (type === "NOT") { return "NOT gives the opposite of its input. The input is " + a.value + ", so the output is " + (1 - a.value) + "."; }
+    var ones = a.value + b.value, zero = a.value ? b : a, one = a.value ? a : b;
+    var both = ones === 2 ? "Both inputs are 1" : ones === 0 ? "Both inputs are 0" : "";
+    switch (type) {
+      case "AND": return both ? (ones ? both + ", so the output is 1." : both + ". AND needs both to be 1, so the output is 0.")
+        : "Only " + one.name + " is 1. AND needs both inputs to be 1, so the output is 0.";
+      case "OR": return ones === 0 ? both + ". OR needs at least one 1, so the output is 0."
+        : (both || one.name + " is 1") + ". OR needs at least one 1, so the output is 1.";
+      case "XOR": return both ? both + ". XOR gives 1 only when the inputs are different, so the output is 0."
+        : "The inputs are different, so XOR gives 1.";
+      case "NAND": return "NAND is the opposite of AND. " + (ones === 2 ? "Both inputs are 1, so AND would give 1. NAND flips it to 0."
+        : (both || zero.name + " is 0") + ", so AND would give 0. NAND flips it to 1.");
+      case "NOR": return "NOR is the opposite of OR. " + (ones === 0 ? "Both inputs are 0, so OR would give 0. NOR flips it to 1."
+        : (both || one.name + " is 1") + ", so OR would give 1. NOR flips it to 0.");
+    }
+    return "";
+  }
+
+  // The same in a few words, for the popup shown when the mouse is over a gate.
+  function shortReason(type, a, b) {
+    var ones = a + b, zeroMeans = ones < 2 ? "at least one input is 0" : "both inputs are 1", oneMeans = ones ? "at least one input is 1" : "both inputs are 0";
+    return gateValue(type, a, b) + ": " + (type === "NOT" ? "the input is " + a
+      : type === "XOR" ? "the inputs are " + (a === b ? "the same" : "different")
+      : type === "AND" || type === "NAND" ? zeroMeans : oneMeans) + ".";
   }
 
   function svg(tag, attrs, parent) {
@@ -70,11 +100,20 @@
     var exprBox = root.querySelector("[data-expression]");
     var example = root.querySelector("[data-example]");
     var results = root.querySelector("[data-results]");
+    var stage = root.querySelector("[data-stage]");       // everything shown in full screen
+    var frame = root.querySelector("[data-frame]");       // the box around the board; it scrolls when the board is bigger
+    var zoomText = root.querySelector("[data-zoom-level]");
+    var bitsChoice = root.querySelector("[data-bits]");
+    var fullButton = root.querySelector("[data-full]");
+    var whyBox = root.querySelector("[data-why]"), whyBody = root.querySelector("[data-why-body]");
 
     var items = [], wires = [], nextId = 1;
     var selected = null;       // { kind: "item" | "wire", id }
     var pending = null;        // a pin tapped first, waiting for the second: { id, pin } (pin -1 = output pin)
     var drag = null;
+    var zoom = 1, autoFit = true;      // autoFit: keep the whole circuit in view until the visitor zooms
+    var fitHeight = 300, chosenHeight = 0;   // board height in pixels: worked out from the circuit, or chosen with the buttons
+    var lastWidth = 0;
 
     function find(id) { for (var i = 0; i < items.length; i++) { if (items[i].id === id) { return items[i]; } } return null; }
     function say(text, isError) { message.textContent = text || ""; message.classList.toggle("nt-error", !!isError); }
@@ -119,15 +158,90 @@
 
     // ---------- Drawing ----------
 
+    // ---------- Zoom and board size ----------
+
+    var ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 2.5, 3];
+    function isFull() { return stage.classList.contains("lg--full"); }
+
+    // The space the circuit needs, before zooming.
+    function contentSize() {
+      var w = 0, h = 0;
+      items.forEach(function (it) { var s = sizeOf(it); w = Math.max(w, it.x + s[0] + 24); h = Math.max(h, it.y + s[1] + 24); });
+      return { w: w, h: h };
+    }
+
+    // The board always fills its frame. Zoomed out, that gives more room for parts; zoomed in, the frame scrolls.
+    function sizeBoard() {
+      var c = contentSize();
+      frame.style.height = isFull() ? "" : (chosenHeight || fitHeight) + "px";
+      board.style.width = Math.floor(c.w * zoom) + "px";
+      board.style.height = Math.floor(c.h * zoom) + "px";
+      board.style.backgroundSize = 20 * zoom + "px " + 20 * zoom + "px";
+      var box = board.getBoundingClientRect();
+      board.setAttribute("viewBox", "0 0 " + (box.width || 320) / zoom + " " + (box.height || 300) / zoom);
+      zoomText.textContent = Math.round(zoom * 100) + "%";
+      root.querySelector('[data-zoom="out"]').disabled = zoom <= ZOOMS[0];
+      root.querySelector('[data-zoom="in"]').disabled = zoom >= ZOOMS[ZOOMS.length - 1];
+    }
+
+    // Choose the zoom that shows the whole circuit. Full screen may enlarge it; on the page it is never above 100%.
+    function fit() {
+      var c = contentSize(), w = frame.clientWidth || 320;
+      zoom = Math.min(isFull() ? 2 : 1, c.w ? w / c.w : 1);
+      if (isFull() && c.h) { zoom = Math.min(zoom, frame.clientHeight / c.h); }
+      zoom = Math.max(ZOOMS[0], zoom);
+      fitHeight = Math.min(700, Math.max(300, Math.ceil(c.h * zoom)));
+      autoFit = true;
+    }
+
+    // Change the zoom and keep the same spot of the circuit under the point (cx, cy) of the frame (its middle by default).
+    function setZoom(z, cx, cy) {
+      if (cx === undefined) { cx = frame.clientWidth / 2; cy = frame.clientHeight / 2; }
+      var x = (frame.scrollLeft + cx) / zoom, y = (frame.scrollTop + cy) / zoom;
+      zoom = Math.min(ZOOMS[ZOOMS.length - 1], Math.max(ZOOMS[0], z));
+      autoFit = false;
+      render();
+      frame.scrollLeft = x * zoom - cx;
+      frame.scrollTop = y * zoom - cy;
+    }
+    function stepZoom(up) {
+      var next = ZOOMS.filter(function (z) { return up ? z > zoom + 0.01 : z < zoom - 0.01; });
+      if (next.length) { setZoom(up ? next[0] : next[next.length - 1]); }
+    }
+
+    // Scroll the frame just enough to show a part (at most "limit" pixels at a time, so dragging to an edge scrolls gently).
+    function reveal(it, limit) {
+      var s = sizeOf(it), gap = 12;
+      function shift(start, size, scroll, view) {
+        var from = start * zoom - gap, to = (start + size) * zoom + gap;
+        var by = to > scroll + view ? to - scroll - view : from < scroll ? from - scroll : 0;
+        return Math.max(-limit, Math.min(limit, by));
+      }
+      frame.scrollLeft += shift(it.x, s[0], frame.scrollLeft, frame.clientWidth);
+      frame.scrollTop += shift(it.y, s[1], frame.scrollTop, frame.clientHeight);
+    }
+
+    function setHeight(change) {
+      chosenHeight = Math.min(1400, Math.max(240, (chosenHeight || fitHeight) + change));
+      render();
+    }
+
+    // Full screen covers the page with CSS as well, because iPhones do not allow real full screen for this.
+    function setFull(on) {
+      stage.classList.toggle("lg--full", on);
+      document.documentElement.classList.toggle("lg-no-scroll", on);
+      fullButton.textContent = on ? "Exit full screen" : "Full screen";
+      if (on && stage.requestFullscreen) { stage.requestFullscreen().catch(function () { /* the page cover is enough */ }); }
+      if (!on && document.fullscreenElement) { document.exitFullscreen().catch(function () {}); }
+      frame.style.height = "";
+      fit();
+      render();
+    }
+
+    // ---------- Putting it on the screen ----------
+
     function render() {
-      var width = Math.max(board.clientWidth || 320, 300), height = 300;   // at least 300 high, so there is room to add parts
-      items.forEach(function (it) {
-        var s = sizeOf(it);
-        width = Math.max(width, it.x + s[0] + 24);
-        height = Math.max(height, it.y + s[1] + 24);
-      });
-      board.setAttribute("viewBox", "0 0 " + width + " " + height);
-      board.style.height = "auto";
+      sizeBoard();
       board.classList.toggle("lg-wiring", !!pending);
       while (board.firstChild) { board.removeChild(board.firstChild); }
 
@@ -161,6 +275,8 @@
       if (visiting.loop) { say("This circuit has a loop: a wire goes back into an earlier gate. Parts in the loop are shown as 0.", true); }
       delButton.disabled = !selected;
       showResults();
+      showWhy();
+      showTip();
     }
 
     function isSelected(kind, id) { return selected && selected.kind === kind && selected.id === id; }
@@ -170,6 +286,14 @@
       var pin = svg("g", { "data-pin": index, "class": "lg-pin" + (isPending ? " lg-pending" : "") + (index === -1 ? " lg-pin-out" : " lg-pin-in") }, g);
       svg("circle", { cx: p[0], cy: p[1], r: 13, "class": "lg-pin-hit" }, pin);
       svg("circle", { cx: p[0], cy: p[1], r: isPending ? 6 : 4, "class": "lg-pin-dot" + (joined ? "" : " lg-free") }, pin);
+    }
+
+    // A 1 or 0 in a small circle.
+    function drawBit(parent, x, y, value) {
+      var b = svg("g", { "class": "lg-bit" + (value ? " lg-on" : ""), "aria-hidden": "true" }, parent);
+      svg("circle", { cx: x, cy: y, r: 8 }, b);
+      svg("text", { x: x, y: y + 4 }, b).textContent = value;
+      return b;
     }
 
     function drawSwitch(g, it) {
@@ -199,7 +323,63 @@
       if (sh.bubble) { svg("circle", { cx: sh.bubble, cy: 25, r: 4, "class": "lg-gate" }, g); }
       var t = svg("text", { x: it.type === "NOT" ? 28 : 33, y: 29, "class": "lg-gate-label" }, g);
       t.textContent = it.type;
+      if (bitsChoice.checked) {
+        // Beside each pin: the first input above its line, the second below, the output above.
+        inPins(it).forEach(function (p, i) {
+          var w = wireInto(it.id, i);
+          drawBit(g, -2, i ? p[1] + 13 : p[1] - 13, w ? valueOf(w.from, null, {}) : 0);
+        });
+        drawBit(g, 73, 9, value);
+      }
       g.setAttribute("aria-label", it.type + " gate, output " + value);
+    }
+
+    // ---------- Why each gate gives 1 or 0 ----------
+
+    // One entry for each gate, in the order the signals reach them. Only worked out while the drop-down is open.
+    function showWhy() {
+      if (!whyBox.open) { return; }
+      whyBody.innerHTML = "";
+      var gates = items.filter(function (i) { return GATES.indexOf(i.type) !== -1; });
+      if (!gates.length) { whyBody.appendChild(el("p", "nt-note", "Add a gate to see why its output is 1 or 0.")); return; }
+      function depth(id, seen) {
+        if (seen[id]) { return 0; }
+        seen[id] = true;
+        var most = 0;
+        wires.forEach(function (w) { if (w.to === id) { most = Math.max(most, 1 + depth(w.from, seen)); } });
+        delete seen[id];
+        return most;
+      }
+      var order = gates.map(function (g) { return { gate: g, depth: depth(g.id, {}) }; })
+        .sort(function (a, b) { return a.depth - b.depth || a.gate.y - b.gate.y; });
+      var list = el("ol", "lg-why-list");
+      order.forEach(function (o) {
+        var g = o.gate, check = {}, missing = false;
+        var tree = treeOf(g.id, check);
+        var li = el("li", isSelected("item", g.id) ? "lg-why-now" : "");
+        if (check.loop) {
+          li.appendChild(el("strong", "", g.type + " gate"));
+          li.appendChild(el("p", "", "This gate is part of a loop, so its output cannot be worked out here."));
+          list.appendChild(li);
+          return;
+        }
+        var inputs = inPins(g).map(function (p, i) {
+          var w = wireInto(g.id, i);
+          if (!w) { missing = true; }
+          return { name: w ? LE.describe(treeOf(w.from, {}), true) : "The input with no wire", value: w ? valueOf(w.from, null, {}) : 0, wire: !!w };
+        });
+        var value = valueOf(g.id, null, {});
+        li.appendChild(el("code", "", LE.describe(tree, false)));
+        li.appendChild(document.createTextNode(" "));
+        li.appendChild(el("strong", "lg-why-value" + (value ? " lg-on" : ""), "Output " + value));
+        li.appendChild(el("p", "nt-note", (inputs.length > 1 ? "Inputs: " : "Input: ") + inputs.map(function (i) {
+          return i.wire ? i.name + " = " + i.value : "no wire (counts as 0)";
+        }).join(", ")));
+        li.appendChild(el("p", "", reason(g.type, inputs[0], inputs[1])));
+        list.appendChild(li);
+      });
+      whyBody.appendChild(el("p", "nt-note", "Tap a switch and this list changes. Tap a gate on the board to highlight it here."));
+      whyBody.appendChild(list);
     }
 
     // ---------- Truth table and expressions ----------
@@ -283,7 +463,7 @@
         if (type === "in") { item.value = 0; }
       }
       // Inputs go on the left, outputs on the right, gates in between: the first free spot from the top.
-      var s = sizeOf(item), width = Math.max(board.clientWidth || 320, 300);
+      var s = sizeOf(item), width = Math.max(frame.clientWidth || 320, contentSize().w, 300);
       var columns = type === "in" ? [16] : type === "out" ? [Math.max(width - s[0] - 16, 220)] : [];
       if (!columns.length) { for (var x = 110; x + s[0] < width - 70; x += 100) { columns.push(x); } if (!columns.length) { columns = [110]; } }
       placing:
@@ -298,7 +478,9 @@
       say(type === "in" ? "Input " + item.name + " added. Tap it to change it between 0 and 1."
         : type === "out" ? "Output " + item.name + " added. Join a wire to its pin on the left."
         : type + " gate added. Drag it where you want it, then join its pins with wires.");
+      if (autoFit) { fit(); }
       render();
+      reveal(item, Infinity);
     }
 
     // Join two pins: one output pin (-1) and one input pin. A wire already going into that input pin is replaced.
@@ -410,12 +592,46 @@
       try {
         build(exprBox.value);
         say("Circuit drawn. Tap the switches to try every input.");
+        fit();
         render();
       } catch (err) {
         if (err instanceof LE.Problem) { say(err.text, true); return; }
         throw err;
       }
     }
+
+    // ---------- Popup when the mouse is over a gate (never for touch) ----------
+
+    var tip = el("div", "lg-tip"), tipGate = null;
+    tip.hidden = true;
+    tip.setAttribute("aria-hidden", "true");   // the drop-down under the board gives the same information to screen readers
+    stage.appendChild(tip);
+
+    function showTip() {
+      var g = tipGate && find(tipGate), box = g && board.querySelector('[data-item="' + g.id + '"] .lg-gate');
+      tip.hidden = !box || !!(drag && drag.moved);
+      if (tip.hidden) { return; }
+      var check = {};
+      treeOf(g.id, check);
+      var v = inPins(g).map(function (p, i) { var w = wireInto(g.id, i); return w ? valueOf(w.from, null, {}) : 0; });
+      tip.textContent = check.loop ? "This gate is part of a loop." : shortReason(g.type, v[0], v[1] || 0);
+      // Above the gate, or below it when there is no room; always inside the window.
+      var r = box.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      var above = r.top - h - 14;
+      tip.style.left = Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+      tip.style.top = (above > 8 ? above : r.bottom + 14) + "px";
+    }
+    function hideTip() { tipGate = null; tip.hidden = true; }
+
+    board.addEventListener("pointerover", function (evt) {
+      if (evt.pointerType !== "mouse" || drag) { return; }
+      var itemEl = evt.target.closest("[data-item]"), it = itemEl && find(Number(itemEl.getAttribute("data-item")));
+      if (it && GATES.indexOf(it.type) !== -1) { tipGate = it.id; showTip(); } else { hideTip(); }
+    });
+    board.addEventListener("pointerleave", function () { if (!drag) { hideTip(); } });
+    frame.addEventListener("scroll", hideTip);
+    window.addEventListener("scroll", hideTip, { passive: true });
+    document.addEventListener("keydown", function (evt) { if (evt.key === "Escape") { hideTip(); } });
 
     // ---------- Mouse and touch ----------
 
@@ -440,13 +656,19 @@
         drag = { wire: Number(wireEl.getAttribute("data-wire")), sx: p.x, sy: p.y };
       } else {
         drag = { empty: true, sx: p.x, sy: p.y };
-        return;   // let the page scroll when the background is dragged
+        if (evt.pointerType !== "mouse") { return; }   // a finger on the background scrolls the board or the page by itself
+        drag.pan = { x: evt.clientX, y: evt.clientY, left: frame.scrollLeft, top: frame.scrollTop };
       }
       board.setPointerCapture(evt.pointerId);
       evt.preventDefault();
     });
 
     board.addEventListener("pointermove", function (evt) {
+      if (drag && drag.pan) {   // the mouse drags the background: move around a zoomed-in board
+        frame.scrollLeft = drag.pan.left - (evt.clientX - drag.pan.x);
+        frame.scrollTop = drag.pan.top - (evt.clientY - drag.pan.y);
+        return;
+      }
       if (!drag || !drag.item) { return; }
       var p = point(evt);
       var dx = p.x - drag.sx, dy = p.y - drag.sy;
@@ -455,6 +677,7 @@
       drag.item.x = Math.max(4, Math.round(drag.ox + dx));
       drag.item.y = Math.max(4, Math.round(drag.oy + dy));
       render();
+      reveal(drag.item, 10);
     });
 
     board.addEventListener("pointerup", function () {
@@ -512,6 +735,7 @@
     root.querySelector("[data-clear]").addEventListener("click", function () {
       items = []; wires = []; selected = null; pending = null;
       say("The board is empty. Add inputs, gates and outputs, or draw a circuit from an expression.");
+      fit();
       render();
     });
     root.querySelector("[data-build]").addEventListener("click", buildFromBox);
@@ -522,10 +746,53 @@
       buildFromBox();
       example.value = "";
     });
-    window.addEventListener("resize", function () { render(); });
+    root.querySelectorAll("[data-zoom]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var what = b.getAttribute("data-zoom");
+        if (what === "fit") { fit(); render(); frame.scrollLeft = 0; frame.scrollTop = 0; } else { stepZoom(what === "in"); }
+      });
+    });
+    root.querySelectorAll("[data-height]").forEach(function (b) {
+      b.addEventListener("click", function () { setHeight(Number(b.getAttribute("data-height"))); });
+    });
+    fullButton.addEventListener("click", function () { setFull(!isFull()); });
+    document.addEventListener("fullscreenchange", function () {
+      if (!document.fullscreenElement && isFull()) { setFull(false); } else if (isFull()) { fit(); render(); }
+    });
+    document.addEventListener("keydown", function (evt) {
+      if (evt.key === "Escape" && isFull() && !document.fullscreenElement) { setFull(false); }
+    });
+    // Ctrl + mouse wheel (or a pinch on a laptop touchpad) zooms at the pointer.
+    frame.addEventListener("wheel", function (evt) {
+      if (!evt.ctrlKey) { return; }
+      evt.preventDefault();
+      var box = frame.getBoundingClientRect();
+      setZoom(zoom * Math.exp(-Math.max(-50, Math.min(50, evt.deltaY)) / 200), evt.clientX - box.left, evt.clientY - box.top);
+    }, { passive: false });
+    bitsChoice.addEventListener("change", render);
+    whyBox.addEventListener("toggle", showWhy);
+    // Fit the circuit again when the frame changes width (turning a phone, leaving full screen), unless the visitor has zoomed.
+    function widthChanged() {
+      if (frame.offsetWidth === lastWidth) { return; }
+      lastWidth = frame.offsetWidth;
+      if (autoFit) { fit(); }
+      render();
+    }
+    if (window.ResizeObserver) { new ResizeObserver(widthChanged).observe(frame); } else { window.addEventListener("resize", widthChanged); }
+
 
     buildFromBox();   // start with the example already in the box
   }
+
+  // The gate symbols in the "What each gate does" drop-down use the same shapes as the board.
+  document.querySelectorAll("[data-gate-symbol]").forEach(function (box) {
+    var type = box.getAttribute("data-gate-symbol"), sh = SHAPES[type];
+    inPins({ type: type }).forEach(function (p) { svg("line", { x1: 0, y1: p[1], x2: sh.inX, y2: p[1], "class": "lg-line" }, box); });
+    svg("line", { x1: sh.outX, y1: 25, x2: 74, y2: 25, "class": "lg-line" }, box);
+    if (sh.extra) { svg("path", { d: sh.extra, "class": "lg-gate-extra" }, box); }
+    svg("path", { d: sh.body, "class": "lg-gate" }, box);
+    if (sh.bubble) { svg("circle", { cx: sh.bubble, cy: 25, r: 4, "class": "lg-gate" }, box); }
+  });
 
   document.querySelectorAll("[data-logicgates]").forEach(function (root) {
     if (!window.LogicExpression) { return; }

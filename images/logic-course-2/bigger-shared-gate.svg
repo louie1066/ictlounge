@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The XOR circuit made of four NAND gates. The first gate, A NAND B, is purple. A red ring shows the dot where its output splits and goes to two gates. Below, the expression has A NAND B in it twice. Both are the same gate.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Written twice, drawn once</text>
+  <rect x="16" y="56" width="608" height="244" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="138" y="108" width="88" height="74" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M104.2 102.5H114.8V133.2H136.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M104.2 102.5H114.8V102.5H223.3H234.0V133.2H265.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M104.2 187.4H125.4V156.8H136.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M104.2 187.4H125.4V187.4H223.3H244.6V218.1H265.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M223.3 145.0H255.2V156.8H265.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M223.3 145.0H255.2V241.7H265.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M353.1 145.0H363.8V175.6H385.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M353.1 229.9H374.4V199.2H385.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M472.3 187.4H498.3" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="114.8" cy="102.5" r="7" fill="#1e293b"/>
+  <circle cx="125.4" cy="187.4" r="7" fill="#1e293b"/>
+  <circle cx="255.2" cy="156.8" r="7" fill="#1e293b"/>
+  <text x="82" y="114" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="82" y="199" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="517" y="199" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M136.0 130.8H141.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M136.0 159.1H141.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M218.1 145.0H223.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(127.5 109.6) scale(1.416)" fill="#ffffff" stroke="#1e293b" stroke-width="2.47" stroke-linejoin="round"/>
+  <circle cx="212.5" cy="144.95999999999998" r="5.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="171.42" y="149.77439999999999" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <path d="M265.8 130.8H271.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M265.8 159.1H271.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M347.9 145.0H353.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(257.3 109.6) scale(1.416)" fill="#ffffff" stroke="#1e293b" stroke-width="2.47" stroke-linejoin="round"/>
+  <circle cx="342.3" cy="144.95999999999998" r="5.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="301.22" y="149.77439999999999" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <path d="M265.8 215.8H271.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M265.8 244.1H271.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M347.9 229.9H353.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(257.3 194.5) scale(1.416)" fill="#ffffff" stroke="#1e293b" stroke-width="2.47" stroke-linejoin="round"/>
+  <circle cx="342.3" cy="229.92" r="5.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="301.22" y="234.7344" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <path d="M385.0 173.3H390.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M385.0 201.6H390.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M467.1 187.4H472.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(376.5 152.0) scale(1.416)" fill="#ffffff" stroke="#1e293b" stroke-width="2.47" stroke-linejoin="round"/>
+  <circle cx="461.5" cy="187.44" r="5.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="420.40000000000003" y="192.2544" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <circle cx="255" cy="157" r="17" fill="none" stroke="#b91c1c" stroke-width="4" stroke-dasharray="7 5"/>
+  <rect x="276" y="316" width="210" height="46" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="34.4" y="350" font-size="34" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="469" xml:space="preserve">X = (A NAND (A NAND B))</text>
+  <rect x="378" y="370" width="210" height="46" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="116.0" y="404" font-size="34" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="490" xml:space="preserve">NAND (B NAND (A NAND B))</text>
+  <text x="320" y="456" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Both purple parts are the same gate.</text>
+</svg>

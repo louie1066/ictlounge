@@ -48,7 +48,7 @@ course = {
         "<strong>Save:</strong> your progress and your slides are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset slides</strong> brings back the starting slides.",
     ],
     # The gold button at the end of the last lesson, and a second course to try
-    "next_course": {"href": "../word-course/index.html", "label": "Next: Word Basic", "also": {"href": "../excel-course/index.html", "label": "Or go to Excel Basic"}},
+    "next_course": {"href": "../access-course/index.html", "label": "Next: Access Basic", "also": {"href": "../word-course/index.html", "label": "Or go to Word Basic"}},
     "sections": [],
 }
 for n, (title, summary) in enumerate(SECTIONS, 1):

@@ -1,0 +1,4579 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-report-is-for",
+   "title": "What a Report Is For",
+   "summary": "See how a report shows data on a neat page, and where the data comes from.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A page for other people",
+     "html": "<p>A table is good for you, but it is not nice to hang on a wall. A report shows the same data on a neat page, with a title.</p><!--term--><p>Try it:</p><ol><li>Look at the table <strong>Animals</strong>.</li><li>Open the report <strong>Fee list</strong> under Reports in the Navigation Pane.</li><li>Click a fee and try to type. What happens?</li></ol>",
+     "terms": [
+      {
+       "word": "Report",
+       "say": "A neat page made from the data in a table or query. Use it to read, print or share the data."
+      }
+     ],
+     "image": {
+      "src": "access-course/table-form-or-report.svg",
+      "alt": "Three pictures of the same data. A table with small rows stores the data. A form with big boxes is for typing in one record. A report on a sheet of paper is for reading and printing",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Fee list",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Fee"
+        ],
+        "title": "Fees at Willow Lane",
+        "sort": [
+         [
+          "AnimalName"
+         ]
+        ]
+       }
+      ],
+      "open": "Animals"
+     },
+     "after": "<p>Nothing happens. A report is for reading and printing. The order is different too: this report is sorted by name.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job is a report made for?",
+     "options": [
+      "Printing a price list for visitors",
+      "Typing in a new animal",
+      "Choosing a data type",
+      "Correcting a wrong age"
+     ],
+     "answer": 0,
+     "explain": "A report is for reading, printing and sharing. For typing, use a table or a form.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Where the data comes from",
+     "html": "<p>Every report has a record source. It can be a table, or a query.</p><!--term--><p>Try it:</p><ol><li>Open the report <strong>Fee list</strong>. What does Rolo cost?</li><li>Open the table <strong>Animals</strong>. Change the fee of <strong>Rolo</strong> to <strong>60</strong> and go to another record.</li><li>Close the report with the × on its tab, and open it again. What does Rolo cost now?</li><li>Open <strong>Dog fees</strong>. Its record source is the query <strong>Dogs</strong>. Which animals do you see?</li></ol>",
+     "terms": [
+      {
+       "word": "Record source",
+       "say": "The table or query that a report gets its data from."
+      }
+     ],
+     "image": {
+      "src": "access-course/a-report-shows-the-newest-data.svg",
+      "alt": "The table Animals is the record source of a report. The fee for Rolo changes from $70 to $60 in the table. When you open the report again, it shows $60 too",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Fee list",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Fee"
+        ],
+        "title": "Fees at Willow Lane",
+        "sort": [
+         [
+          "AnimalName"
+         ]
+        ]
+       },
+       {
+        "name": "Dog fees",
+        "of": "Dogs",
+        "columns": [
+         "AnimalName",
+         "Fee"
+        ],
+        "title": "Fees for our dogs"
+       }
+      ],
+      "open": "Fee list",
+      "query": true,
+      "queries": [
+       {
+        "name": "Dogs",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Dog\"",
+           "show": false
+          }
+         ],
+         [
+          "Fee"
+         ]
+        ]
+       }
+      ]
+     },
+     "after": "<p>Both reports show $60 for Rolo. Dog fees shows only the dogs, because the query finds only the dogs.</p>",
+     "access": {
+      "mouse": "double-click a report in the Navigation Pane to open it.",
+      "note": "It opens in Report View. If the report was already open when you changed the data, close it and open it again."
+     },
+     "cheat": [
+      {
+       "code": "Report",
+       "say": "Shows data on a neat page to read or print"
+      },
+      {
+       "code": "Record source",
+       "say": "The table or query under the report"
+      },
+      {
+       "code": "Double-click",
+       "say": "Opens a report from the Navigation Pane"
+      }
+     ],
+     "remember": [
+      "A report does not keep its own copy of the data.",
+      "Open it again to see the newest data."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The record source of a report is this table. You delete the record of Misty in the table, and open the report again. How many animals does it show?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog"
+         ],
+         [
+          2,
+          "Misty",
+          "Cat"
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit"
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog"
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": ""
+     },
+     "options": [
+      "3",
+      "4",
+      "1",
+      "0, the report is empty"
+     ],
+     "answer": 0,
+     "explain": "The report reads the table again. There are only 3 records now.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about reports.",
+     "code": [
+      "A report gets its data",
+      "from its record [[source]].",
+      "That is a table or a [[query]].",
+      "To change the data,",
+      "open the [[table]]."
+     ],
+     "extra": [
+      "title",
+      "ribbon"
+     ],
+     "explain": "A report only shows the data. The data stays in the table."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a very expensive cat",
+     "html": "<p>A visitor looks at the report <strong>Fee list</strong> and laughs: <strong>Misty</strong> costs <strong>$6,000</strong>! The right fee is <strong>$60</strong>.</p><p>You cannot type in the report. Mend the fee where the data is kept.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          6000
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Fee list",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Fee"
+        ],
+        "title": "Fees at Willow Lane",
+        "sort": [
+         [
+          "AnimalName"
+         ]
+        ]
+       }
+      ],
+      "open": "Fee list"
+     },
+     "hint": "Open the table Animals. Misty is record 2. Type 60 in Fee.",
+     "checks": [
+      {
+       "type": "record",
+       "label": "The fee for Misty is $60",
+       "fail": "Misty: Fee should be 60. Now it is: {got}.",
+       "find": {
+        "AnimalName": "Misty"
+       },
+       "is": {
+        "Fee": 60
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The other records are the same as before",
+       "fail": "Something else changed too: look at {got}. Press Ctrl + Z to undo, or click Reset database to start again.",
+       "except": [
+        {
+         "AnimalID": 2
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Open Animals]",
+      "Record 2 (Misty): Fee = 60"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two new fees",
+     "html": "<p>There are two new fees. Change them in the table:</p><ul><li><strong>Bruno</strong>: <strong>$75</strong></li><li><strong>Hazel</strong>: <strong>$15</strong></li></ul><p>Then open the report <strong>Fee list</strong> and check that it shows the new fees. Leave the report open.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Fee list",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Fee"
+        ],
+        "title": "Fees at Willow Lane",
+        "sort": [
+         [
+          "AnimalName"
+         ]
+        ]
+       }
+      ],
+      "open": "Animals"
+     },
+     "hint": "Bruno is record 8 and Hazel is record 7. Then double-click Fee list in the Navigation Pane.",
+     "checks": [
+      {
+       "type": "record",
+       "label": "The fee for Bruno is $75",
+       "fail": "Bruno: Fee should be 75. Now it is: {got}.",
+       "find": {
+        "AnimalName": "Bruno"
+       },
+       "is": {
+        "Fee": 75
+       }
+      },
+      {
+       "type": "record",
+       "label": "The fee for Hazel is $15",
+       "fail": "Hazel: Fee should be 15. Now it is: {got}.",
+       "find": {
+        "AnimalName": "Hazel"
+       },
+       "is": {
+        "Fee": 15
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The other records are the same as before",
+       "fail": "Something else changed too: look at {got}. Press Ctrl + Z to undo, or click Reset database to start again.",
+       "except": [
+        {
+         "AnimalID": 7
+        },
+        {
+         "AnimalID": 8
+        }
+       ]
+      },
+      {
+       "type": "report_view",
+       "label": "The report Fee list is open",
+       "fail": "The report Fee list is {got}. Open it from the Navigation Pane.",
+       "is": "report",
+       "name": "Fee list"
+      }
+     ],
+     "solution": [
+      "Record 8 (Bruno): Fee = 75",
+      "Record 7 (Hazel): Fee = 15",
+      "[Open Fee list]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-a-report-with-one-click",
+   "title": "Make a Report with One Click",
+   "summary": "Turn a table or a query into a report with the Report button, then save it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Click the table, then click Report",
+     "html": "<p>The quickest report takes two clicks.</p><!--term--><p>Try it:</p><ol><li>Click the table <strong>Animals</strong> in the Navigation Pane. (On a phone, tap it. It opens, and that is fine.)</li><li>Click the button <strong>Report</strong>.</li><li>Scroll to the right. Do you see a dashed line?</li></ol>",
+     "terms": [
+      {
+       "word": "Report tool",
+       "say": "The Report button on the Create tab. It makes a report with all the fields of the table or query you chose."
+      }
+     ],
+     "image": {
+      "src": "access-course/report-in-one-click.svg",
+      "alt": "Step 1: click the table Animals in the Navigation Pane. Step 2: click Report on the Create tab. Step 3: Access makes a report with a column for each field and a line for each record",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Arrived",
+          "date"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90,
+          "2026-03-05",
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60,
+          "2026-01-19",
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25,
+          "2026-03-12",
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70,
+          "2025-11-02",
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25,
+          "2026-02-14",
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40,
+          "2026-03-31",
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20,
+          "2026-04-08",
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90,
+          "2026-02-28",
+          true
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": ""
+     },
+     "after": "<p>There is a column for each of the 7 fields, and a line for each of the 8 records. The dashed line is the edge of the page. This report is too wide for the paper. You will mend that in Lesson 6.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do before you click Report?",
+     "options": [
+      "Click the table or query you want",
+      "Open Print Preview",
+      "Type the title",
+      "Delete the old form"
+     ],
+     "answer": 0,
+     "explain": "Access makes the report for the table or query that you clicked in the Navigation Pane.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Read it, then save it",
+     "html": "<p>A new report opens in Layout View, the view for changing how it looks. To read it, use a different view.</p><!--term--><p>Try it:</p><ol><li>Click <strong>Report View</strong>. The boxes around the headings are gone.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> or click <strong>Save</strong>. Type the name <strong>Animal report</strong>.</li><li>Close the report, and open it again from the Navigation Pane.</li></ol>",
+     "terms": [
+      {
+       "word": "Report View",
+       "say": "The view where you read a report on the screen. You cannot change the data here."
+      }
+     ],
+     "image": {
+      "src": "access-course/three-views-of-a-report.svg",
+      "alt": "Report View: read the report on the screen, you cannot change the data. Layout View: change how it looks, such as the title, headings, widths and groups. Print Preview: see the pages as they look on paper",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Report1",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Age"
+        ],
+        "title": "Animals",
+        "view": "layout",
+        "unsaved": true
+       }
+      ],
+      "open": "Report1"
+     },
+     "after": "<p>If you close a new report and choose No, the report is gone. The records are safe in the table.</p>",
+     "access": {
+      "path": "Create > Report",
+      "mouse": "click the table or query in the Navigation Pane first. Click it once. You do not need to open it.",
+      "note": "The report opens in Layout View. To read it, choose <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Report View</strong>. Access may also put the date, the time and a page number on the report."
+     },
+     "cheat": [
+      {
+       "code": "Create > Report",
+       "say": "Makes a report with all the fields"
+      },
+      {
+       "code": "Report View",
+       "say": "Read the report"
+      },
+      {
+       "code": "Layout View",
+       "say": "Change how the report looks"
+      },
+      {
+       "code": "Ctrl + S",
+       "say": "Saves the report with a name"
+      }
+     ],
+     "remember": [
+      "Click the table or query first, then click Create &gt; Report.",
+      "Press Ctrl + S to save the report."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The table Volunteers has 3 fields and 3 records. You click it, and then you click Report. What do you see?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Volunteers",
+        "fields": [
+         [
+          "VolunteerID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "Job",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ana",
+          "Shop"
+         ],
+         [
+          2,
+          "Ben",
+          "Dog walker"
+         ],
+         [
+          3,
+          "Cara",
+          "Kitchen"
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "3 columns and 3 lines of data",
+      "1 column and 3 lines of data",
+      "3 columns and 1 line of data",
+      "Only the headings"
+     ],
+     "answer": 0,
+     "explain": "The Report tool uses all the fields and all the records.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Which view is it?",
+     "code": [
+      "read the report:",
+      "[[Report]] View",
+      "change its look:",
+      "[[Layout]] View",
+      "see the paper pages:",
+      "Print [[Preview]]"
+     ],
+     "extra": [
+      "Datasheet",
+      "Record"
+     ],
+     "explain": "A new report opens in Layout View."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a report about the wrong thing",
+     "html": "<p>Ana wants a report about the <strong>animals</strong>. But she clicked the wrong table first. Her new report shows the volunteers.</p><p>Close her report <strong>without</strong> saving it. Then make a report for the table <strong>Animals</strong> and save it as <strong>Animal report</strong>.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5
+         ]
+        ]
+       },
+       {
+        "name": "Volunteers",
+        "fields": [
+         [
+          "VolunteerID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "Job",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ana",
+          "Shop"
+         ],
+         [
+          2,
+          "Ben",
+          "Dog walker"
+         ],
+         [
+          3,
+          "Cara",
+          "Kitchen"
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Report1",
+        "of": "Volunteers",
+        "title": "Volunteers",
+        "view": "layout",
+        "unsaved": true
+       }
+      ],
+      "open": "Report1"
+     },
+     "hint": "Click the × on the tab Report1 and choose No. Click Animals in the Navigation Pane, click Report, and save.",
+     "checks": [
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Animal report",
+       "fail": "There should be a saved report with the name Animal report. Now it is: {got}.",
+       "name": "Animal report"
+      },
+      {
+       "type": "report_of",
+       "label": "The report shows the table Animals",
+       "fail": "The report should show the table Animals. Now it shows {got}.",
+       "is": "Animals",
+       "name": "Animal report"
+      }
+     ],
+     "solution": [
+      "[Close Report1]",
+      "[Create a report for Animals]",
+      "[Save Report1 as Animal report]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only the cats",
+     "html": "<p>A family wants to read about the cats, and only the cats. The query <strong>Cats</strong> finds them.</p><ul><li>Make a report for the <strong>query Cats</strong> with one click.</li><li>Save it as <strong>Cat report</strong>.</li><li>Leave it open in <strong>Report View</strong>.</li></ul>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": "",
+      "query": true,
+      "queries": [
+       {
+        "name": "Cats",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Cat\"",
+           "show": false
+          }
+         ],
+         [
+          "Age"
+         ],
+         [
+          "Fee"
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "Click Cats under Queries, not the table. Then click Report, save, and click Report View.",
+     "checks": [
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Cat report",
+       "fail": "There should be a saved report with the name Cat report. Now it is: {got}.",
+       "name": "Cat report"
+      },
+      {
+       "type": "report_of",
+       "label": "The record source is the query Cats",
+       "fail": "The record source should be the query Cats. Now it is {got}.",
+       "is": "Cats",
+       "name": "Cat report"
+      },
+      {
+       "type": "report_view",
+       "label": "The report is open in Report View",
+       "fail": "The report is {got}. Click Report View.",
+       "is": "report",
+       "name": "Cat report"
+      }
+     ],
+     "solution": [
+      "[Create a report for Cats]",
+      "[Save Report1 as Cat report]",
+      "[Go to Report View]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "report-wizard",
+   "title": "Report Wizard: Fields and Sort Order",
+   "summary": "Choose the fields for a report, put the records in order, and give it a clear title.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Answer five questions",
+     "html": "<p>Visitors do not need every field. In the wizard, you choose.</p><!--term--><p>Try it:</p><ol><li>Click <strong>Report Wizard</strong>. Double-click <strong>AnimalName</strong>, <strong>Species</strong> and <strong>Age</strong>. (On a phone, tap them.) Click <strong>Next</strong>.</li><li>Leave <strong>(no groups)</strong>. Click <strong>Next</strong>.</li><li>In <strong>Sort by</strong>, choose <strong>AnimalName</strong>, A to Z. Click <strong>Next</strong>.</li><li>Leave <strong>Portrait</strong>. Click <strong>Next</strong>.</li><li>Type the title <strong>Meet our animals</strong> and click <strong>Finish</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Report Wizard",
+       "say": "A set of steps that makes a report. You choose the fields, the groups, the sort order and the title."
+      }
+     ],
+     "image": {
+      "src": "access-course/report-wizard-steps.svg",
+      "alt": "The Report Wizard asks five questions. 1: which fields? 2: any groups? 3: which sort order? 4: which layout, Portrait or Landscape? 5: what title? Then you click Finish, and the report is saved",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Arrived",
+          "date"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90,
+          "2026-03-05",
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60,
+          "2026-01-19",
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25,
+          "2026-03-12",
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70,
+          "2025-11-02",
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25,
+          "2026-02-14",
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40,
+          "2026-03-31",
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20,
+          "2026-04-08",
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90,
+          "2026-02-28",
+          true
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": "Animals"
+     },
+     "after": "<p>You see the page as it looks on paper. The report is saved already. Click <strong>Close Print Preview</strong> to go back.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a report with 3 of the 7 fields. Which button is the quickest?",
+     "options": [
+      "Report Wizard",
+      "Report",
+      "Form Wizard",
+      "Table Design"
+     ],
+     "answer": 0,
+     "explain": "The Report tool takes all 7 fields. In the Report Wizard you choose 3.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A good title and a good order",
+     "html": "<p>A title such as Animals does not say much. And a list with no order is hard to read. You can change both in Layout View.</p><!--term--><p>Try it:</p><ol><li>Click the title and type <strong>Animals from low to high fee</strong>.</li><li>Click <strong>Group &amp; Sort</strong>. In <strong>Sort by</strong>, choose <strong>Fee</strong> and <strong>Smallest to Largest</strong>. Click <strong>OK</strong>.</li><li>Save the report. Then open the table. Did its order change?</li></ol>",
+     "terms": [
+      {
+       "word": "Report title",
+       "say": "The words at the top of a report that say what it is about. In the Report Wizard, the title is also the name of the saved report."
+      }
+     ],
+     "image": {
+      "src": "access-course/a-report-has-its-own-order.svg",
+      "alt": "The table has the animals in the order of their ID: Biscuit $90, Misty $60, Pepper $25, Rolo $70. The report has the same animals sorted by fee: Pepper $25, Misty $60, Rolo $70, Biscuit $90. The table does not change",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Animal report",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Fee"
+        ],
+        "title": "Animals",
+        "view": "layout"
+       }
+      ],
+      "open": "Animal report"
+     },
+     "after": "<p>The table has the same order as before. Only the report is sorted. The name of the report did not change either: it is still Animal report in the Navigation Pane.</p>",
+     "access": {
+      "path": "Create > Report Wizard",
+      "mouse": "double-click a field to put it on the report, or use the button <strong>&gt;</strong>.",
+      "note": "Access also asks for a layout. You can leave the one that is chosen. After Finish, the report is in Print Preview. Click <strong>Close Print Preview</strong>. If Access then shows Design View, choose <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Report View</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Report Wizard",
+       "say": "You choose the fields, groups, order and title"
+      },
+      {
+       "code": "Group & Sort",
+       "say": "Changes the groups and the order in Layout View"
+      }
+     ],
+     "remember": [
+      "The Report Wizard asks for groups first, then for the sort order.",
+      "The records in each group are sorted."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "In the Report Wizard you sort this table by Age, Largest to Smallest. Which animal is at the top of the report?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": ""
+     },
+     "options": [
+      "Rolo",
+      "Biscuit",
+      "Pepper",
+      "Misty"
+     ],
+     "answer": 0,
+     "explain": "Rolo is 7, and that is the largest age here.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Put the questions of the wizard in order.",
+     "code": [
+      "1. Which [[fields]]?",
+      "2. Any [[groups]]?",
+      "3. Which [[sort order]]?",
+      "4. Portrait or landscape?",
+      "5. What [[title]]?"
+     ],
+     "extra": [
+      "password",
+      "macro"
+     ],
+     "explain": "Groups come before the sort order, because the records are sorted in each group."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a list that nobody can use",
+     "html": "<p>This report has the title <strong>Untitled</strong>, and its names go from <strong>Z to A</strong>. Mend it in Layout View:</p><ul><li>the title is <strong>Animals from A to Z</strong></li><li>the records are sorted by <strong>AnimalName</strong>, <strong>A to Z</strong></li></ul><p>Then <strong>save</strong> the report.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Name list",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Age"
+        ],
+        "title": "Untitled",
+        "sort": [
+         [
+          "AnimalName",
+          "desc"
+         ]
+        ]
+       }
+      ],
+      "open": "Name list"
+     },
+     "hint": "Click Layout View first. The order is in Group & Sort.",
+     "checks": [
+      {
+       "type": "report_title",
+       "label": "The title of the report is Animals from A to Z",
+       "fail": "The title should be Animals from A to Z. Now it is {got}.",
+       "is": "Animals from A to Z",
+       "name": "Name list"
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by AnimalName, A to Z",
+       "fail": "The records should be sorted by AnimalName, A to Z. Now the report is {got}.",
+       "by": [
+        [
+         "AnimalName"
+        ]
+       ],
+       "name": "Name list"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Name list",
+       "fail": "There should be a saved report with the name Name list. Now it is: {got}.",
+       "name": "Name list"
+      }
+     ],
+     "solution": [
+      "[Go to Layout View]",
+      "Report title: Animals from A to Z",
+      "[Sort by AnimalName]",
+      "[Save Name list]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the oldest animals first",
+     "html": "<p>Old animals often wait a long time for a home. Make a report that shows them first. Use the <strong>Report Wizard</strong>:</p><ul><li>the fields <strong>AnimalName</strong>, <strong>Age</strong> and <strong>Species</strong>, in this order</li><li>no groups</li><li>sorted by <strong>Age</strong>, <strong>Largest to Smallest</strong></li><li>the title <strong>Oldest animals first</strong></li></ul>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": "Animals"
+     },
+     "hint": "The columns are in the order in which you choose the fields. Change the second list beside Sort by to Largest to Smallest.",
+     "checks": [
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Oldest animals first",
+       "fail": "There should be a saved report with the name Oldest animals first. Now it is: {got}.",
+       "name": "Oldest animals first"
+      },
+      {
+       "type": "report_fields",
+       "label": "The report has AnimalName, Age and Species, in this order",
+       "fail": "The report should have AnimalName, Age and Species, in this order. Now it has: {got}.",
+       "is": [
+        "AnimalName",
+        "Age",
+        "Species"
+       ],
+       "name": "Oldest animals first",
+       "order": true
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by Age, Largest to Smallest",
+       "fail": "The records should be sorted by Age, Largest to Smallest. Now the report is {got}.",
+       "by": [
+        [
+         "Age",
+         "desc"
+        ]
+       ],
+       "name": "Oldest animals first"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Animals; AnimalName, Age, Species; Sort = Age (desc); Portrait; Oldest animals first]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group-records",
+   "title": "Group Records",
+   "summary": "Put records with the same value together, such as all the dogs, and choose a field that makes good groups.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "All the dogs together",
+     "html": "<p>In a long list, the dogs and the cats are mixed. A report can put them in groups.</p><!--term--><p>Try it with the <strong>Report Wizard</strong>:</p><ol><li>Choose <strong>AnimalName</strong>, <strong>Species</strong> and <strong>Age</strong>.</li><li>In <strong>Group on</strong>, choose <strong>Species</strong>.</li><li>Sort by <strong>AnimalName</strong>, A to Z.</li><li>Leave Portrait. Type the title <strong>Animals by species</strong> and click <strong>Finish</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Group",
+       "say": "Records put together because they have the same value in one field, such as all the dogs."
+      }
+     ],
+     "image": {
+      "src": "access-course/put-the-records-in-groups.svg",
+      "alt": "On the left, one long list: Biscuit Dog, Misty Cat, Rolo Dog, Smudge Cat, Bruno Dog. On the right, the same animals in two groups. The group header Cat is above Misty and Smudge, and the group header Dog is above Biscuit, Bruno and Rolo",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": "Animals"
+     },
+     "after": "<p>There are four groups: Cat, Dog, Guinea pig and Rabbit. In each group, the names go from A to Z. Species is on the left now, and it is written only once for each group.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A school has a table of 300 students. Which field makes the best groups?",
+     "options": [
+      "Class",
+      "StudentID",
+      "Email",
+      "Phone"
+     ],
+     "answer": 0,
+     "explain": "Many students are in the same class. An ID, an email and a phone number are different for each student, so each group would have only one record.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Group a report that you have",
+     "html": "<p>You do not need the wizard. You can add groups to a report in Layout View.</p><!--term--><p>Try it:</p><ol><li>Right-click a species in the report and choose <strong>Group On Species</strong>. (On a phone, use <strong>Group &amp; Sort</strong>.)</li><li>Find the group header <strong>Dog</strong>. How many dogs are under it?</li><li>Now group on <strong>AnimalName</strong>. Is that a good idea?</li><li>Click <strong>Undo</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Group header",
+       "say": "The line above a group that shows what the group is, such as Dog."
+      }
+     ],
+     "image": {
+      "src": "access-course/which-field-makes-good-groups.svg",
+      "alt": "Species is a good field for groups: Dog has 3 animals, Cat has 2 and Rabbit has 2. AnimalName is a bad field for groups: Biscuit, Misty and Rolo are groups of 1",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Animal report",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Age"
+        ],
+        "title": "Our animals",
+        "view": "layout"
+       }
+      ],
+      "open": "Animal report"
+     },
+     "after": "<p>There are 3 dogs. Groups by name are not helpful: every group has only one animal.</p>",
+     "access": {
+      "path": "Report Layout Design > Group & Sort",
+      "mouse": "in Layout View, right-click a value in the column and choose <strong>Group On</strong>.",
+      "note": "Access puts a pane for groups under the report: click <strong>Add a group</strong> or <strong>Add a sort</strong>. On this page, <strong>Group &amp; Sort</strong> opens a small box. The names of the tabs can be a little different in your version."
+     },
+     "cheat": [
+      {
+       "code": "Group On",
+       "say": "Puts records with the same value together"
+      },
+      {
+       "code": "Group header",
+       "say": "Shows the name of the group"
+      }
+     ],
+     "remember": [
+      "Group by a field that has the same value in many records, such as Species.",
+      "Do not group by a field that is different in every record, such as AnimalID."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make a report of this table with groups by Job. How many groups are there?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Volunteers",
+        "fields": [
+         [
+          "VolunteerID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "Job",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ana",
+          "Shop"
+         ],
+         [
+          2,
+          "Ben",
+          "Dog walker"
+         ],
+         [
+          3,
+          "Cara",
+          "Kitchen"
+         ],
+         [
+          4,
+          "Dina",
+          "Shop"
+         ],
+         [
+          5,
+          "Eric",
+          "Dog walker"
+         ],
+         [
+          6,
+          "Farah",
+          "Shop"
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "3",
+      "6",
+      "2",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "There are three different jobs: Dog walker, Kitchen and Shop. Each one is a group.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about groups.",
+     "code": [
+      "Records in a [[group]] have",
+      "the [[same]] value in one field.",
+      "The line above it is",
+      "the group [[header]]."
+     ],
+     "extra": [
+      "different",
+      "footer"
+     ],
+     "explain": "Without groups, a report is one long list."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: eight little groups",
+     "html": "<p>Ben wanted to see the dogs together and the cats together. But he grouped the report by the wrong field. Now every animal has its own group.</p><p>In Layout View, change the groups to <strong>Species</strong>. Then <strong>save</strong> the report.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Species report",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Age"
+        ],
+        "title": "Animals by species",
+        "group": "AnimalName"
+       }
+      ],
+      "open": "Species report"
+     },
+     "hint": "Click Layout View. Then click Group & Sort and choose Species in the list Group on.",
+     "checks": [
+      {
+       "type": "report_group",
+       "label": "The records are in groups by Species",
+       "fail": "The report should have groups by Species. Now it is {got}.",
+       "is": "Species",
+       "name": "Species report"
+      },
+      {
+       "type": "report_fields",
+       "label": "The report has Species, AnimalName and Age",
+       "fail": "The report should have Species, AnimalName and Age, and no other field. Now it has: {got}.",
+       "is": [
+        "Species",
+        "AnimalName",
+        "Age"
+       ],
+       "name": "Species report"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Species report",
+       "fail": "There should be a saved report with the name Species report. Now it is: {got}.",
+       "name": "Species report"
+      }
+     ],
+     "solution": [
+      "[Go to Layout View]",
+      "[Group On Species]",
+      "[Save Species report]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who does what?",
+     "html": "<p>Make a report about the helpers with the <strong>Report Wizard</strong>. The table is <strong>Volunteers</strong>.</p><ul><li>the fields <strong>FirstName</strong> and <strong>Job</strong></li><li>groups by <strong>Job</strong></li><li>in each group, sorted by <strong>FirstName</strong>, A to Z</li><li>the title <strong>Volunteers by job</strong></li></ul>",
+     "base": {
+      "file": "willow-lane",
+      "report": true,
+      "tables": [
+       {
+        "name": "Volunteers",
+        "fields": [
+         [
+          "VolunteerID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "Job",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ana",
+          "Shop"
+         ],
+         [
+          2,
+          "Ben",
+          "Dog walker"
+         ],
+         [
+          3,
+          "Cara",
+          "Kitchen"
+         ],
+         [
+          4,
+          "Dina",
+          "Shop"
+         ],
+         [
+          5,
+          "Eric",
+          "Dog walker"
+         ],
+         [
+          6,
+          "Farah",
+          "Shop"
+         ]
+        ]
+       }
+      ],
+      "open": "Volunteers"
+     },
+     "hint": "Choose both fields on the first page. The second page asks for the groups, and the third page for the order.",
+     "checks": [
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Volunteers by job",
+       "fail": "There should be a saved report with the name Volunteers by job. Now it is: {got}.",
+       "name": "Volunteers by job"
+      },
+      {
+       "type": "report_fields",
+       "label": "The report has Job and FirstName",
+       "fail": "The report should have Job and FirstName, and no other field. Now it has: {got}.",
+       "is": [
+        "Job",
+        "FirstName"
+       ],
+       "name": "Volunteers by job"
+      },
+      {
+       "type": "report_group",
+       "label": "The records are in groups by Job",
+       "fail": "The report should have groups by Job. Now it is {got}.",
+       "is": "Job",
+       "name": "Volunteers by job"
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by FirstName, A to Z",
+       "fail": "The records should be sorted by FirstName, A to Z. Now the report is {got}.",
+       "by": [
+        [
+         "FirstName"
+        ]
+       ],
+       "name": "Volunteers by job"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Volunteers; FirstName, Job; Group = Job; Sort = FirstName; Portrait; Volunteers by job]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "count-and-total",
+   "title": "Count and Total",
+   "summary": "Let the report count the records and add up the numbers, for each group and for the whole list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How many?",
+     "html": "<p>How many cats are there? And how many animals in all? The report can count for you.</p><!--term--><p>Try it:</p><ol><li>Click a name in the column <strong>AnimalName</strong>.</li><li>Click <strong>Totals</strong>, and then <strong>Total AnimalName: Count Records</strong>.</li><li>Look under each group, and at the end of the report.</li></ol>",
+     "terms": [
+      {
+       "word": "Count Records",
+       "say": "Counts how many records there are."
+      }
+     ],
+     "image": {
+      "src": "access-course/count-or-sum.svg",
+      "alt": "Three fees: $25, $60 and $70. Count Records gives 3, because there are three records. Sum gives $155, because it adds up the numbers",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Fees by species",
+        "of": "Animals",
+        "columns": [
+         "Species",
+         "AnimalName",
+         "Fee"
+        ],
+        "title": "Fees by species",
+        "group": "Species",
+        "sort": [
+         [
+          "AnimalName"
+         ]
+        ],
+        "view": "layout"
+       }
+      ],
+      "open": "Fees by species"
+     },
+     "after": "<p>There are 2 cats, 3 dogs, 1 guinea pig and 2 rabbits. That makes 8 animals.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Five people order lunch. You want to know how much money they pay all together. What do you need?",
+     "options": [
+      "Sum of the prices",
+      "Count Records",
+      "Groups by price",
+      "Sum of the order numbers"
+     ],
+     "answer": 0,
+     "explain": "Sum adds up the prices. Count Records would only tell you that there are 5 orders.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "How much?",
+     "html": "<p>Sum works only on fields with numbers or money.</p><!--term--><!--term--><!--term--><p>Try it:</p><ol><li>Click a fee in the column <strong>Fee</strong>.</li><li>Click <strong>Totals</strong>, and then <strong>Total Fee: Sum</strong>.</li><li>Find the group total for the dogs, and the grand total.</li><li>Click a name and open <strong>Totals</strong> again. Why is there no Sum?</li></ol>",
+     "terms": [
+      {
+       "word": "Sum",
+       "say": "Adds up the numbers in a field."
+      },
+      {
+       "word": "Group total",
+       "say": "A count or sum for one group. It is shown under the group."
+      },
+      {
+       "word": "Grand total",
+       "say": "A count or sum for all the records. It is shown at the end of the report."
+      }
+     ],
+     "image": {
+      "src": "access-course/group-totals-and-the-grand-total.svg",
+      "alt": "A report with fees in two groups. Under the group Cat there is a group total of $100. Under the group Dog there is a group total of $250. At the end there is the grand total of $350",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Fees by species",
+        "of": "Animals",
+        "columns": [
+         "Species",
+         "AnimalName",
+         "Fee"
+        ],
+        "title": "Fees by species",
+        "group": "Species",
+        "sort": [
+         [
+          "AnimalName"
+         ]
+        ],
+        "view": "layout"
+       }
+      ],
+      "open": "Fees by species"
+     },
+     "after": "<p>The dogs cost $250 all together, and the grand total is $420. A name is text, so there is nothing to add up. To take a total away, click it again in Totals.</p>",
+     "access": {
+      "path": "Report Layout Design > Totals",
+      "mouse": "in Layout View, right-click a value in the column, point to <strong>Total</strong> and choose <strong>Sum</strong> or <strong>Count Records</strong>.",
+      "note": "Access also has Average, Max and Min. It may show only the number. On this page, the word Count or Sum is above it."
+     },
+     "cheat": [
+      {
+       "code": "Count Records",
+       "say": "How many records?"
+      },
+      {
+       "code": "Sum",
+       "say": "How much all together?"
+      },
+      {
+       "code": "Group total",
+       "say": "Under each group"
+      },
+      {
+       "code": "Grand total",
+       "say": "At the end of the report"
+      }
+     ],
+     "remember": [
+      "Count Records tells you how many. Sum adds up numbers.",
+      "Do not add up ID numbers: the answer means nothing."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A report of this table has groups by Species and a sum of Fee. What is the group total for the rabbits?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          25
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": ""
+     },
+     "options": [
+      "$50.00",
+      "$25.00",
+      "2",
+      "$210.00"
+     ],
+     "answer": 0,
+     "explain": "Pepper and Clover are the rabbits: $25 and $25 make $50. The grand total of all four animals is $210.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Which word is it?",
+     "code": [
+      "how many records:",
+      "[[Count]] Records",
+      "add up the numbers:",
+      "[[Sum]]",
+      "for one group:",
+      "[[group]] total",
+      "for all the records:",
+      "[[grand]] total"
+     ],
+     "extra": [
+      "Sort",
+      "header"
+     ],
+     "explain": "If a report has no groups, there is only a grand total."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: 36 animals?",
+     "html": "<p>The boss asks: “How many animals do we have?” Omar looks at his report and says “36”. But there are only 8! He added up the numbers in <strong>AnimalID</strong>.</p><p>In Layout View, take away the wrong total, and add a <strong>count</strong> of the records. Then <strong>save</strong> the report.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "How many",
+        "of": "Animals",
+        "columns": [
+         "AnimalID",
+         "AnimalName",
+         "Species"
+        ],
+        "title": "How many animals?",
+        "totals": [
+         [
+          "AnimalID",
+          "Sum"
+         ]
+        ]
+       }
+      ],
+      "open": "How many"
+     },
+     "hint": "Click a number in AnimalID and click Totals. The first line takes the sum away. You can put the count on any column.",
+     "checks": [
+      {
+       "type": "report_total",
+       "label": "There is no sum of AnimalID",
+       "fail": "The report should not have a sum of AnimalID. Now it has: {got}.",
+       "how": "Sum",
+       "field": "AnimalID",
+       "gone": true,
+       "name": "How many"
+      },
+      {
+       "type": "report_total",
+       "label": "There is a count of the records",
+       "fail": "The report should have a count of the records. Now it has: {got}.",
+       "how": "Count Records",
+       "name": "How many"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name How many",
+       "fail": "There should be a saved report with the name How many. Now it is: {got}.",
+       "name": "How many"
+      }
+     ],
+     "solution": [
+      "[Go to Layout View]",
+      "[Take away total AnimalID: Sum]",
+      "[Total AnimalName: Count Records]",
+      "[Save How many]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a report for the boss",
+     "html": "<p>The boss wants to know two things about each species: <strong>how many</strong> animals there are, and <strong>how much</strong> the fees make all together.</p><p>Change this report in Layout View:</p><ol><li>Group it by <strong>Species</strong>.</li><li>Add a <strong>count</strong> of the records.</li><li>Add a <strong>sum</strong> of <strong>Fee</strong>.</li><li>Save the report.</li></ol>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Boss report",
+        "of": "Animals",
+        "columns": [
+         "AnimalName",
+         "Species",
+         "Fee"
+        ],
+        "title": "Animals and fees",
+        "view": "layout"
+       }
+      ],
+      "open": "Boss report"
+     },
+     "hint": "Make the groups first. Then click a name, and Totals. Then click a fee, and Totals.",
+     "checks": [
+      {
+       "type": "report_group",
+       "label": "The records are in groups by Species",
+       "fail": "The report should have groups by Species. Now it is {got}.",
+       "is": "Species",
+       "name": "Boss report"
+      },
+      {
+       "type": "report_total",
+       "label": "There is a count of the records",
+       "fail": "The report should have a count of the records. Now it has: {got}.",
+       "how": "Count Records",
+       "name": "Boss report"
+      },
+      {
+       "type": "report_total",
+       "label": "There is a sum of Fee",
+       "fail": "The report should have a sum of Fee. Now it has: {got}.",
+       "how": "Sum",
+       "field": "Fee",
+       "name": "Boss report"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Boss report",
+       "fail": "There should be a saved report with the name Boss report. Now it is: {got}.",
+       "name": "Boss report"
+      }
+     ],
+     "solution": [
+      "[Group On Species]",
+      "[Total AnimalName: Count Records]",
+      "[Total Fee: Sum]",
+      "[Save Boss report]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-it-fit-the-page",
+   "title": "Make It Fit the Page",
+   "summary": "Look at the pages before you print, mend widths, turn the page, and make a PDF.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look before you print",
+     "html": "<p>A report can look fine on the screen and bad on paper. So look at the pages first.</p><!--term--><!--term--><p>Try it:</p><ol><li>Click <strong>Print Preview</strong>. How many pages are there? What is on page 2?</li><li>Click <strong>Landscape</strong>. How many pages are there now?</li><li>Click <strong>Zoom</strong> to make the page bigger, and again to see all of it.</li></ol>",
+     "terms": [
+      {
+       "word": "Print Preview",
+       "say": "The view that shows how a report will look on paper, page by page."
+      },
+      {
+       "word": "Portrait and landscape",
+       "say": "The two ways to turn a page. Portrait is tall. Landscape is wide."
+      }
+     ],
+     "image": {
+      "src": "access-course/portrait-or-landscape.svg",
+      "alt": "A tall page is portrait and a wide page is landscape. Four columns fit on the portrait page. Seven columns need the landscape page",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Arrived",
+          "date"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90,
+          "2026-03-05",
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60,
+          "2026-01-19",
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25,
+          "2026-03-12",
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70,
+          "2025-11-02",
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25,
+          "2026-02-14",
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40,
+          "2026-03-31",
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20,
+          "2026-04-08",
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90,
+          "2026-02-28",
+          true
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Animal report",
+        "of": "Animals",
+        "columns": [
+         [
+          "AnimalID",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "AnimalName",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Species",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Age",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Fee",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Arrived",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Adopted",
+          {
+           "width": 12
+          }
+         ]
+        ],
+        "title": "Our animals"
+       }
+      ],
+      "open": "Animal report"
+     },
+     "after": "<p>In portrait, the last columns do not fit, so they go on a second page. In landscape, all 7 columns fit on one page.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Page 2 of a report shows only the last column, and nothing else. What is wrong?",
+     "options": [
+      "The report is too wide for the page",
+      "The report has too many records",
+      "The printer has no ink",
+      "The report has no title"
+     ],
+     "answer": 0,
+     "explain": "The columns are wider than the page. Make some columns narrower, or turn the page to landscape.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Mend it, then make a PDF",
+     "html": "<p>Two columns in this report are too narrow. And your friends do not have Access, so you want to send them a file that they can open.</p><!--term--><p>Try it:</p><ol><li>Look at the columns Species and Fee. What is wrong with them?</li><li>Click <strong>Layout View</strong>. Click a fee, and click <strong>Wider</strong> until you see the money. Do the same for Species.</li><li>Click <strong>Print Preview</strong>, and then <strong>PDF or XPS</strong>. Type a file name and click <strong>Publish</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "PDF",
+       "say": "A file that looks the same on every computer. People can read it without Access."
+      }
+     ],
+     "image": {
+      "src": "access-course/print-preview-finds-problems.svg",
+      "alt": "Three problems that you can see in Print Preview. A cut-off word: Guinea pig shows only Guine. A column that is too narrow for its numbers shows number signs. A report that is too wide puts its last column on a second page",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Arrived",
+          "date"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90,
+          "2026-03-05",
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60,
+          "2026-01-19",
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25,
+          "2026-03-12",
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70,
+          "2025-11-02",
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25,
+          "2026-02-14",
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40,
+          "2026-03-31",
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20,
+          "2026-04-08",
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90,
+          "2026-02-28",
+          true
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Fee list",
+        "of": "Animals",
+        "columns": [
+         [
+          "AnimalName",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Species",
+          {
+           "width": 6
+          }
+         ],
+         [
+          "Fee",
+          {
+           "width": 4
+          }
+         ],
+         [
+          "Arrived",
+          {
+           "width": 12
+          }
+         ]
+        ],
+        "title": "Fees",
+        "sort": [
+         [
+          "AnimalName"
+         ]
+        ]
+       }
+      ],
+      "open": "Fee list"
+     },
+     "after": "<p>Words that do not fit are cut off. Numbers and dates that do not fit turn into <strong>####</strong>. The data is not gone: the column is only too narrow. This page does not make a real file, but Access does.</p>",
+     "access": {
+      "path": "Home > View > Print Preview",
+      "mouse": "or right-click the report in the Navigation Pane and choose <strong>Print Preview</strong>. To change a width, go to Layout View and drag the edge of the column.",
+      "note": "To make a PDF, choose <strong>External Data</strong> &gt; <strong>PDF or XPS</strong>, type a file name and click <strong>Publish</strong>. To print on paper, press <kbd>Ctrl</kbd> + <kbd>P</kbd>."
+     },
+     "cheat": [
+      {
+       "code": "Print Preview",
+       "say": "Shows the pages as they look on paper"
+      },
+      {
+       "code": "Landscape",
+       "say": "Turns the page on its side"
+      },
+      {
+       "code": "####",
+       "say": "The column is too narrow for the number"
+      },
+      {
+       "code": "PDF or XPS",
+       "say": "Makes a file that people can read without Access"
+      }
+     ],
+     "remember": [
+      "Check Print Preview before you print or make a PDF.",
+      "Look for cut-off words, ##### and empty pages."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make a PDF of a report. Then you change a fee in the table. What does the PDF show?",
+     "options": [
+      "The old fee",
+      "The new fee",
+      "####",
+      "An empty box"
+     ],
+     "answer": 0,
+     "explain": "A PDF is like a photo: it does not change any more. Make a new PDF after you change the data.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "What can you do?",
+     "code": [
+      "you see ####:",
+      "make the column [[wider]]",
+      "too many columns:",
+      "turn to [[landscape]]",
+      "no Access:",
+      "send a [[PDF]]"
+     ],
+     "extra": [
+      "query",
+      "shorter"
+     ],
+     "explain": "Check Print Preview again after every change."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: What does ### mean?",
+     "html": "<p>This report is ready to print, or is it? The <strong>dates</strong> and the <strong>fees</strong> show only # signs, and one <strong>species</strong> is cut off.</p><p>Make these three columns wide enough. The report must still fit across <strong>one page</strong>. Then <strong>save</strong> it.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Arrived",
+          "date"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90,
+          "2026-03-05",
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60,
+          "2026-01-19",
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25,
+          "2026-03-12",
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70,
+          "2025-11-02",
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25,
+          "2026-02-14",
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40,
+          "2026-03-31",
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20,
+          "2026-04-08",
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90,
+          "2026-02-28",
+          true
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Arrivals",
+        "of": "Animals",
+        "columns": [
+         [
+          "AnimalName",
+          {
+           "width": 14
+          }
+         ],
+         [
+          "Species",
+          {
+           "width": 5
+          }
+         ],
+         [
+          "Arrived",
+          {
+           "width": 6
+          }
+         ],
+         [
+          "Fee",
+          {
+           "width": 3
+          }
+         ]
+        ],
+        "title": "New arrivals",
+        "sort": [
+         [
+          "Arrived"
+         ]
+        ]
+       }
+      ],
+      "open": "Arrivals"
+     },
+     "hint": "Click Layout View, click a column, and click Wider. The line under the report tells you when it is wide enough.",
+     "checks": [
+      {
+       "type": "report_size",
+       "label": "You can read everything in Species, Arrived and Fee",
+       "fail": "Look again: {got}. Make it wider.",
+       "fields": [
+        "Species",
+        "Arrived",
+        "Fee"
+       ],
+       "name": "Arrivals"
+      },
+      {
+       "type": "report_fits",
+       "label": "All the columns fit across one page",
+       "fail": "The report is {got}. Make a column narrower, or turn the page.",
+       "name": "Arrivals"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Arrivals",
+       "fail": "There should be a saved report with the name Arrivals. Now it is: {got}.",
+       "name": "Arrivals"
+      }
+     ],
+     "solution": [
+      "[Go to Layout View]",
+      "Column Species: Width = 11",
+      "Column Arrived: Width = 12",
+      "Column Fee: Width = 7",
+      "[Save Arrivals]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready to send",
+     "html": "<p>The town office wants a list of <strong>all</strong> the animals with <strong>all</strong> the fields. This report has them, but it is two pages wide.</p><ol><li>In Print Preview, turn the page so that all the columns fit across <strong>one page</strong>.</li><li><strong>Save</strong> the report.</li><li>Make a PDF with the name <strong>all-animals</strong>.</li></ol>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Arrived",
+          "date"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90,
+          "2026-03-05",
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60,
+          "2026-01-19",
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25,
+          "2026-03-12",
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70,
+          "2025-11-02",
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25,
+          "2026-02-14",
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40,
+          "2026-03-31",
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20,
+          "2026-04-08",
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90,
+          "2026-02-28",
+          true
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reports": [
+       {
+        "name": "Full list",
+        "of": "Animals",
+        "columns": [
+         [
+          "AnimalID",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "AnimalName",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Species",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Age",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Fee",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Arrived",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Adopted",
+          {
+           "width": 12
+          }
+         ]
+        ],
+        "title": "All the animals at Willow Lane"
+       }
+      ],
+      "open": "Full list"
+     },
+     "hint": "Print Preview, Landscape, Save, and then PDF or XPS. Take away the old file name and type all-animals.",
+     "checks": [
+      {
+       "type": "report_fields",
+       "label": "The report has AnimalID, AnimalName, Species, Age, Fee, Arrived and Adopted",
+       "fail": "The report should have AnimalID, AnimalName, Species, Age, Fee, Arrived and Adopted, and no other field. Now it has: {got}.",
+       "is": [
+        "AnimalID",
+        "AnimalName",
+        "Species",
+        "Age",
+        "Fee",
+        "Arrived",
+        "Adopted"
+       ],
+       "name": "Full list"
+      },
+      {
+       "type": "report_fits",
+       "label": "All the columns fit across one page",
+       "fail": "The report is {got}. Make a column narrower, or turn the page.",
+       "name": "Full list"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Full list",
+       "fail": "There should be a saved report with the name Full list. Now it is: {got}.",
+       "name": "Full list"
+      },
+      {
+       "type": "report_pdf",
+       "label": "There is a PDF with the name all-animals",
+       "fail": "There should be a PDF of this report with the name all-animals. Now there is {got}.",
+       "name": "all-animals",
+       "of": "Full list"
+      }
+     ],
+     "solution": [
+      "[Go to Print Preview]",
+      "[Landscape]",
+      "[Save Full list]",
+      "[Publish PDF: all-animals]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know about reports, then make a report for a plant sale.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which button do I need?",
+     "html": "<p>Before you start, ask yourself:</p><ul><li>Do you want <strong>all</strong> the fields? Use <strong>Report</strong>.</li><li>Do you want to <strong>choose</strong> fields and groups? Use the <strong>Report Wizard</strong>.</li><li>Do you want to <strong>change</strong> widths, headings, groups or totals? Use <strong>Layout View</strong>.</li><li>Do you want to <strong>see the pages</strong>? Use <strong>Print Preview</strong>.</li></ul>",
+     "image": {
+      "src": "access-course/which-report-button-do-i-need.svg",
+      "alt": "Every field, fast: Report. Choose the fields and groups: Report Wizard. Groups and order: Group and Sort. How many, how much: Totals. Wider columns or a new title: Layout View. Does it fit the page: Print Preview",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Arrived",
+          "date"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90,
+          "2026-03-05",
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60,
+          "2026-01-19",
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25,
+          "2026-03-12",
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70,
+          "2025-11-02",
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25,
+          "2026-02-14",
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40,
+          "2026-03-31",
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20,
+          "2026-04-08",
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90,
+          "2026-02-28",
+          true
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "open": "Animals"
+     },
+     "after": "<p>Try each button once here before you start the quiz.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the record source of a report?",
+     "options": [
+      "The table or query with its data",
+      "The person who made it",
+      "The title at the top",
+      "The printer it uses"
+     ],
+     "answer": 0,
+     "explain": "The report reads its data from the record source each time you open it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You see a wrong price in a report. Where do you mend it?",
+     "options": [
+      "In the table",
+      "In Report View",
+      "In Print Preview",
+      "In the PDF"
+     ],
+     "answer": 0,
+     "explain": "The data is in the table. Open the report again to see the right price.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Sorting a report also changes the order of the records in the table.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A report has its own order."
+    },
+    {
+     "type": "quiz",
+     "ask": "A shop has a table of 500 sales. Which field makes good groups?",
+     "options": [
+      "Month",
+      "SaleID",
+      "ReceiptNumber",
+      "ExactTime"
+     ],
+     "answer": 0,
+     "explain": "Many sales are in the same month. The other three are different for each sale.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which total tells you how many records are in each group?",
+     "options": [
+      "Count Records",
+      "Sum",
+      "Average",
+      "Max"
+     ],
+     "answer": 0,
+     "explain": "Count Records counts. Sum adds up the numbers in a field.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A column shows #### where a date should be. What does that mean?",
+     "options": [
+      "The column is too narrow",
+      "The date is wrong",
+      "The record is deleted",
+      "The field is empty"
+     ],
+     "answer": 0,
+     "explain": "The date is fine. Make the column wider in Layout View.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Your aunt does not have Access. How can she read your report?",
+     "options": [
+      "Send her a PDF",
+      "Send her the .accdb file",
+      "Send her the query",
+      "She cannot read it"
+     ],
+     "answer": 0,
+     "explain": "A PDF opens on almost every phone, tablet and computer.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "see the pages: Print [[Preview]]",
+      "a tall page: [[portrait]]",
+      "total for one group:",
+      "[[group]] total",
+      "total at the end:",
+      "[[grand]] total"
+     ],
+     "extra": [
+      "Layout",
+      "landscape"
+     ],
+     "explain": "To save the report after a change, press Ctrl + S."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Plant sale report",
+     "html": "<p>A school garden club sold plants on two days. The head teacher wants one neat page: what did they sell, and how much money did they make? The sales are in the table <strong>Sales</strong>.</p><ol><li>Use the <strong>Report Wizard</strong> with the fields <strong>PlantType</strong>, <strong>Plant</strong>, <strong>SaleDate</strong>, <strong>Pots</strong> and <strong>Amount</strong>. Group on <strong>PlantType</strong>, and sort by <strong>Plant</strong>, A to Z. Leave Portrait. The title is <strong>Plant sale report</strong>.</li><li>In Layout View, change the heading SaleDate to <strong>Date</strong> and the heading Amount to <strong>Money</strong>.</li><li>Add a <strong>count</strong> of the sales.</li><li>Add a <strong>sum</strong> of <strong>Amount</strong>.</li><li>Look at the grand total of the money. If you see # signs, make the column wider. All the columns must still fit across one page.</li><li><strong>Save</strong> the report.</li><li>Make a PDF with the name <strong>plant-sale</strong>.</li></ol>",
+     "base": {
+      "file": "garden-club",
+      "report": true,
+      "tables": [
+       {
+        "name": "Sales",
+        "fields": [
+         [
+          "SaleID",
+          "auto"
+         ],
+         [
+          "SaleDate",
+          "date"
+         ],
+         [
+          "Plant",
+          "text"
+         ],
+         [
+          "PlantType",
+          "text"
+         ],
+         [
+          "Pots",
+          "number"
+         ],
+         [
+          "Amount",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "2026-05-16",
+          "Lavender",
+          "Flower",
+          3,
+          13.5
+         ],
+         [
+          2,
+          "2026-05-16",
+          "Tomato",
+          "Vegetable",
+          6,
+          12
+         ],
+         [
+          3,
+          "2026-05-16",
+          "Basil",
+          "Herb",
+          4,
+          8
+         ],
+         [
+          4,
+          "2026-05-16",
+          "Strawberry",
+          "Fruit",
+          5,
+          15
+         ],
+         [
+          5,
+          "2026-05-16",
+          "Mint",
+          "Herb",
+          2,
+          5
+         ],
+         [
+          6,
+          "2026-05-17",
+          "Marigold",
+          "Flower",
+          8,
+          16
+         ],
+         [
+          7,
+          "2026-05-17",
+          "Courgette",
+          "Vegetable",
+          2,
+          5
+         ],
+         [
+          8,
+          "2026-05-17",
+          "Rosemary",
+          "Herb",
+          3,
+          10.5
+         ],
+         [
+          9,
+          "2026-05-17",
+          "Thyme",
+          "Herb",
+          1,
+          2.5
+         ],
+         [
+          10,
+          "2026-05-17",
+          "Sunflower",
+          "Flower",
+          4,
+          8
+         ],
+         [
+          11,
+          "2026-05-17",
+          "Pepper",
+          "Vegetable",
+          3,
+          9.5
+         ],
+         [
+          12,
+          "2026-05-17",
+          "Raspberry",
+          "Fruit",
+          2,
+          14
+         ]
+        ]
+       }
+      ],
+      "open": "Sales"
+     },
+     "hint": "Do the wizard first, and click Close Print Preview and Layout View after it. For the count, click a plant and then Totals. Make the PDF last, after you save.",
+     "checks": [
+      {
+       "type": "report_saved",
+       "label": "The report is saved with the name Plant sale report",
+       "fail": "There should be a saved report with the name Plant sale report. Now it is: {got}.",
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_fields",
+       "label": "The report has PlantType, Plant, SaleDate, Pots and Amount",
+       "fail": "The report should have PlantType, Plant, SaleDate, Pots and Amount, and no other field. Now it has: {got}.",
+       "is": [
+        "PlantType",
+        "Plant",
+        "SaleDate",
+        "Pots",
+        "Amount"
+       ],
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_group",
+       "label": "The records are in groups by PlantType",
+       "fail": "The report should have groups by PlantType. Now it is {got}.",
+       "is": "PlantType",
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by Plant, A to Z",
+       "fail": "The records should be sorted by Plant, A to Z. Now the report is {got}.",
+       "by": [
+        [
+         "Plant"
+        ]
+       ],
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_title",
+       "label": "The title of the report is Plant sale report",
+       "fail": "The title should be Plant sale report. Now it is {got}.",
+       "is": "Plant sale report",
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_labels",
+       "label": "The headings are right: Date and Money",
+       "fail": "One heading is not right yet: {got}.",
+       "is": {
+        "SaleDate": "Date",
+        "Amount": "Money"
+       },
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_total",
+       "label": "There is a count of the records",
+       "fail": "The report should have a count of the records. Now it has: {got}.",
+       "how": "Count Records",
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_total",
+       "label": "There is a sum of Amount",
+       "fail": "The report should have a sum of Amount. Now it has: {got}.",
+       "how": "Sum",
+       "field": "Amount",
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_size",
+       "label": "You can read everything in PlantType, Plant, SaleDate, Pots and Amount",
+       "fail": "Look again: {got}. Make it wider.",
+       "fields": [
+        "PlantType",
+        "Plant",
+        "SaleDate",
+        "Pots",
+        "Amount"
+       ],
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_fits",
+       "label": "All the columns fit across one page",
+       "fail": "The report is {got}. Make a column narrower, or turn the page.",
+       "name": "Plant sale report"
+      },
+      {
+       "type": "report_pdf",
+       "label": "There is a PDF with the name plant-sale",
+       "fail": "There should be a PDF of this report with the name plant-sale. Now there is {got}.",
+       "name": "plant-sale",
+       "of": "Plant sale report"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Sales; PlantType, Plant, SaleDate, Pots, Amount; Group = PlantType; Sort = Plant; Portrait; Plant sale report]",
+      "[Go to Layout View]",
+      "Column SaleDate: Heading = Date",
+      "Column Amount: Heading = Money",
+      "[Total Plant: Count Records]",
+      "[Total Amount: Sum]",
+      "Column Amount: Width = 8",
+      "[Save Plant sale report]",
+      "[Go to Print Preview]",
+      "[Publish PDF: plant-sale]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Access",
+     "practice": true,
+     "html": "<p>Now make the same report in the real program. You need a Windows computer with Access. If you do not have one, you can go on to the next section.</p><p><strong>Start:</strong> open the practice file in Access. If a yellow bar says that macros are blocked, click <strong>Enable Content</strong>, or close the bar. There are no macros in this file. Choose <strong>File</strong> &gt; <strong>Save As</strong> &gt; <strong>Save Database As</strong>, click <strong>Save As</strong> and give the copy the name <strong>my-plant-sale</strong>.</p><p><strong>Part 1: the wizard</strong></p><ol><li>Click the table <strong>Sales</strong> once. Choose <strong>Create</strong> &gt; <strong>Report Wizard</strong>.</li><li>Choose <strong>PlantType</strong>, <strong>Plant</strong>, <strong>SaleDate</strong>, <strong>Pots</strong> and <strong>Amount</strong>.</li><li>Make groups by <strong>PlantType</strong>, and sort by <strong>Plant</strong>.</li><li>Leave the layout and Portrait. Type the title <strong>Plant sale report</strong> and click <strong>Finish</strong>.</li></ol><p><strong>Part 2: headings and totals</strong></p><ol><li>Click <strong>Close Print Preview</strong>. Choose <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Layout View</strong>.</li><li>Double-click the headings and type <strong>Date</strong> and <strong>Money</strong>.</li><li>Right-click a plant, point to <strong>Total</strong>, and choose <strong>Count Records</strong>.</li><li>Right-click an amount, point to <strong>Total</strong>, and choose <strong>Sum</strong>.</li><li>Make every column wide enough. Drag its right edge.</li><li>Save the report.</li></ol><p><strong>Part 3: the page</strong></p><ol><li>Right-click the report in the Navigation Pane and choose <strong>Print Preview</strong>. Check every page.</li><li>Close Print Preview. Choose <strong>External Data</strong> &gt; <strong>PDF or XPS</strong>. Type the name <strong>plant-sale</strong> and click <strong>Publish</strong>.</li><li>Open your PDF. Is the grand total $119.00?</li></ol><p>The model answer is a PDF. It shows the finished report. Your colours, and the lines in the report, can be different.</p>"
+    }
+   ]
+  }
+ ]
+}

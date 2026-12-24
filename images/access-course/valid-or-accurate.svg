@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Biscuit is 4 years old and the rule is 0 to 30. If you type 4, it is valid and accurate. If you type 14, it is valid but not accurate, and the rule cannot see this. If you type 400, it is not valid and the rule stops it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Biscuit is 4 years old. The rule: 0 to 30</text>
+  <rect x="16" y="100" width="608" height="90" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="90" y="158" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <path transform="translate(190 134) scale(1.0)" d="M-11 1L-3 9L12 -9" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(318 134) scale(1.0)" d="M-11 1L-3 9L12 -9" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="190" y="172" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">valid</text>
+  <text x="318" y="172" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">accurate</text>
+  <text x="412" y="138" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Right.</text>
+  <text x="412" y="166" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Nothing to do.</text>
+  <rect x="16" y="204" width="608" height="90" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="90" y="262" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">14</text>
+  <path transform="translate(190 238) scale(1.0)" d="M-11 1L-3 9L12 -9" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path transform="translate(318 238) scale(1.0)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="190" y="276" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">valid</text>
+  <text x="318" y="276" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">not accurate</text>
+  <text x="412" y="242" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The rule</text>
+  <text x="412" y="270" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">cannot see this.</text>
+  <rect x="16" y="308" width="608" height="90" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="90" y="366" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">400</text>
+  <path transform="translate(190 342) scale(1.0)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <path transform="translate(318 342) scale(1.0)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="190" y="380" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">not valid</text>
+  <text x="318" y="380" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">not accurate</text>
+  <text x="412" y="346" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The rule</text>
+  <text x="412" y="374" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">stops it.</text>
+  <text x="90" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You type</text>
+  <text x="320" y="444" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Valid: it follows the rules. Accurate: it is true.</text>
+</svg>

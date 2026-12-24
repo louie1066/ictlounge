@@ -11,7 +11,7 @@
   "<strong>Check:</strong> answer quick quiz questions, predict what a page will show, spot the bug and fill in the gaps as you go.",
   "<strong>Write:</strong> type your Markdown and press <strong>Run</strong> to see the finished page. <strong>Submit</strong> checks your work. Markdown never shows an error, so a yellow box points out any mark that did not work, and the line it is on.",
   "<strong>Look closer:</strong> <strong>Show spaces</strong> shows every space as a dot. <strong>See the HTML</strong> shows the web page code your Markdown made. You do not need to read it.",
-  "<strong>Save:</strong> your progress and your text are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your page as a .md file, and <strong>Upload</strong> opens it again. <strong>Reset code</strong> brings back the starter text."
+  "<strong>Save:</strong> your progress and your text are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your page as a .md file, and <strong>Upload</strong> opens it again. <strong>Reset code</strong> brings back the starter text.", "<strong>Use it:</strong> write your own notes in the free <a href=\"../tools/markdown-editor.html\">Markdown Editor</a>."
  ],
  "sections": [
   {"number": 1,
@@ -34,7 +34,20 @@
                  "alt": "A finished page with a grey code box and a table of keys and actions, next to the marks that make them: three backticks for the code box, and pipes and dashes for the table"}, "title": "Code and Tables", "summary": "Show code exactly as it is typed, and line up facts in a table.",
    "file": "section-4.json",
    "notes": "notes-4.json"},
-  {"number": 5, "title": "Extras and Different Apps", "summary": "Add tick lists, footnotes and alert boxes, and see what works in GitHub, Google Docs, Discord and WhatsApp."},
-  {"number": 6, "title": "Final Project: Write a README", "summary": "Plan, write and check a README, the page that tells people what a project is and how to use it."}
- ]
+  {"number": 5,
+     "picture": {"src": "markdown-course/section-5-extras.svg", "width": 480, "height": 340,
+                 "alt": "A finished page with a ticked box, an empty box and a green tip box, next to the marks that make them: square brackets for the boxes and an exclamation mark for the tip box"}, "title": "Extras and Different Apps", "summary": "Add tick lists, footnotes and alert boxes, and see what works in GitHub, Google Docs, Discord and WhatsApp.",
+   "file": "section-5.json",
+   "notes": "notes-5.json"},
+  {"number": 6,
+     "picture": {"src": "markdown-course/section-6-readme.svg", "width": 480, "height": 340,
+                 "alt": "A finished README page with a title, a description, numbered steps and a link, next to the marks #, ##, 1. and [ ]( ) that make them"}, "title": "Final Project: Write a README", "summary": "Plan, write and check a README, the page that tells people what a project is and how to use it.",
+   "file": "section-6.json",
+   "notes": "notes-6.json"}
+ ],
+ "next_course": {
+  "href": "../html-course/index.html",
+  "label": "Next: HTML Basic",
+  "also": {"href": "../python-course/index.html", "label": "Try Python Basic"}
+ }
 }

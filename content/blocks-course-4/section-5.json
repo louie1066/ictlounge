@@ -1,0 +1,128 @@
+{
+ "puzzles": [
+  {"id": "logic-1", "kind": "game", "cols": 5, "rows": 2, "pip": [0, 1], "score": 0, "dice": 0, "presents": [[1, 1], [2, 1], [3, 0], [4, 1], [4, 0]],
+   "events": ["key-star", "get", "key-up", "key-left", "key-right", "key-down"], "ready": ["get", "key-up", "key-left", "key-right", "key-down"], "into": "key-star", "blocks": ["roll", "if-and", "win"], "ask": {"two": ["score", "dice"]}, "solution": {"key-star": ["roll", {"if": "number", "see": "and", "ask": ["score", "dice"], "n": [2, 3], "do": ["win"]}], "get": ["score-up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"key-star": ["roll", {"if": "number", "see": "and", "ask": ["score", "dice"], "n": [2, 3], "do": []}], "get": ["score-up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "The star opens the way out! The player needs more than 2 points and a dice of more than 3. But the box is empty. What should happen?",
+   "tip": "The block asks two questions. When both answers are yes, the player should win. Put that block inside the box.",
+   "play": "Get 3 points. Then tap the star until you are lucky!",
+   "win": "Points and luck! Your game checked two things at the same time.",
+   "lesson": {"title": "Two questions: and", "cols": 4, "rows": 1, "pip": [0, 0], "score": 0, "dice": 0,
+   "events": ["key-star"], "seed": 0, "program": {"key-star": ["score-up", "roll", {"if": "number", "see": "and", "ask": ["score", "dice"], "n": [1, 3], "do": ["right"]}]}, "steps": [
+     {"say": "A new block! It asks two questions. Look at the word between them: and.", "point": "key-star.2"}, 
+     {"say": "Each tap gives 1 point and rolls the dice. Watch both answers!", "run": true, "tap": ["key-star", "key-star"], "end": "Each time, only one answer was yes. And needs two, so Tobbo waits.", "seed": 1806}, 
+     {"say": "How many times yes does the word and need?", "tap": ["key-star", "key-star"], "ask": ["None", "One", "Two"], "right": 2, "no": "Tobbo had that before, and Tobbo did not go. Try again.", "yes": "Yes, two! Watch the second tap.", "end": "2 points and a 5: two times yes. Now Tobbo goes right!", "seed": 897}, 
+     {"say": "Your turn. Tap the star a few times!", "try": true, "tap": "key-star", "end": "Tap again! Look at both answers each time."}]},
+   "plays": [["key-right", "key-right", "key-right", "key-up", "key-right", "key-down", "key-star", "key-left"], ["key-right", "key-right", "key-star", "key-up", "key-right", "key-star"]], "seeds": [49923, 26405]},
+  {"id": "logic-2", "kind": "game", "cols": 5, "rows": 3, "pip": [2, 1], "score": 0, "dice": 0, "presents": [[1, 1], [3, 1], [2, 0], [2, 2], [0, 0], [4, 2]],
+   "events": ["key-star", "get", "key-up", "key-left", "key-right", "key-down"], "ready": ["get", "key-up", "key-left", "key-right", "key-down"], "into": "key-star", "blocks": ["roll", "if-and", "win"], "ask": {"two": ["score", "dice"]}, "solution": {"key-star": ["roll", {"if": "number", "see": "and", "ask": ["score", "dice"], "n": [3, 2], "do": ["win"]}], "get": ["score-up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"key-star": ["roll", {"if": "number", "see": "and", "ask": ["score", "dice"], "n": [1, 1], "do": ["win"]}], "get": ["score-up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "This game is too easy to win! The player should need 4 points and a dice of 3 or more. Change the two numbers.",
+   "tip": "The questions say more than. 4 should be a yes, and 3 should be a no. So the score is more than which number? Now do the same for the dice.",
+   "play": "Get 4 points. Then try your luck with the star!",
+   "win": "Two questions, two numbers. Now the game is just right!",
+   "plays": [["key-right", "key-left", "key-down", "key-left", "key-up", "key-star"], ["key-left", "key-left", "key-up", "key-right", "key-right", "key-down", "key-right", "key-star", "key-star"]], "seeds": [45024, 62084]},
+  {"id": "logic-3", "kind": "game", "cols": 5, "rows": 3, "pip": [0, 2], "score": 0, "dice": 0, "presents": [[2, 2]],
+   "events": ["get", "key-up", "key-left", "key-right", "key-down"], "ready": ["key-up", "key-left", "key-right", "key-down"], "into": "get", "blocks": ["score-up", "new-gift", "roll", "if-or", "win"], "ask": {"two": ["score", "dice"]}, "solution": {"get": ["score-up", "new-gift", "roll", {"if": "number", "see": "or", "ask": ["score", "dice"], "n": [4, 5], "do": ["win"]}], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"get": ["score-up", "new-gift", "roll", {"if": "number", "see": "or", "ask": ["score", "dice"], "n": [4, 5], "do": []}], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "Two ways to win! The player wins with more than 4 points, or when the dice says 6. The question is there, but its box is empty.",
+   "tip": "Look at the word: or. One yes is enough to win. Which block goes inside the box?",
+   "play": "Get 5 points, or be lucky and roll a 6!",
+   "win": "You won! Was it the points or the dice?",
+   "lesson": {"title": "One yes is enough: or", "cols": 4, "rows": 1, "pip": [0, 0], "score": 0, "dice": 0,
+   "events": ["key-star"], "seed": 0, "program": {"key-star": ["score-up", "roll", {"if": "number", "see": "or", "ask": ["score", "dice"], "n": [1, 3], "do": ["right"]}]}, "steps": [
+     {"say": "The same two questions, but now the word is or.", "point": "key-star.2"}, 
+     {"say": "Watch both answers. When does Tobbo go?", "run": true, "tap": ["key-star", "key-star"], "end": "First no and no: Tobbo waits. Then one yes, and Tobbo goes!", "seed": 1759}, 
+     {"say": "We start again with 1 point. The dice says 6. What will Tobbo do?", "tap": "key-star", "ask": ["Go left", "Go right", "Wait"], "right": 1, "no": "6 is more than 3. That is one yes. How many does or need?", "yes": "Yes! One yes is enough. Watch!", "end": "The score said no, but the dice said yes. Tobbo goes right.", "seed": 1}, 
+     {"say": "Your turn. Tap the star a few times!", "try": true, "tap": "key-star", "end": "Tap again! Two times yes is fine too. Only no and no makes Tobbo wait."}]},
+   "plays": [["key-right", "key-right"], ["key-right", "key-right", "key-up", "key-right", "key-down", "key-up", "key-left"]], "seeds": [60666, 40373]},
+  {"id": "logic-4", "kind": "game", "cols": 6, "rows": 2, "pip": [0, 1], "score": 0, "dice": 0, "presents": [[1, 1], [2, 1], [3, 1], [5, 0]],
+   "events": ["key-star", "get", "key-up"], "ready": ["get", "key-up"], "into": "key-star", "blocks": ["roll", "if-and", "if-or", "right"], "ask": {"two": ["score", "dice"]}, "solution": {"key-star": ["roll", {"if": "number", "see": "or", "ask": ["score", "dice"], "n": [2, 4], "do": ["right"]}], "get": ["score-up"], "key-up": ["up"]},
+   "start": {"key-star": ["roll", {"if": "number", "see": "and", "ask": ["score", "dice"], "n": [2, 4], "do": ["right"]}], "get": ["score-up"], "key-up": ["up"]},
+   "say": "This game is stuck! Tobbo should walk when the dice is lucky. With more than 2 points, Tobbo should always walk. But Tobbo never moves! Which word is wrong?",
+   "tip": "At the start there are 0 points, so that answer is no. Does Tobbo need two times yes, or is one enough? Tap the word in the question to change it.",
+   "play": "Tap the star and walk to every {gift}!",
+   "win": "One little word, and the game works. Well found!",
+   "plays": [["key-star", "key-star", "key-star", "key-star", "key-star", "key-star", "key-up"]], "seeds": [17650]},
+  {"id": "logic-5", "kind": "game", "cols": 5, "rows": 3, "pip": [0, 1], "seal": [3, 0], "score": 0, "dice": 0, "presents": [[1, 1], [2, 1], [2, 0], [2, 2], [4, 1]],
+   "events": ["meet", "get", "beat", "key-up", "key-left", "key-right", "key-down"], "ready": ["get", "beat", "key-up", "key-left", "key-right", "key-down"], "into": "meet", "blocks": ["roll", "if-and", "if-or", "back-to-start"], "ask": {"two": ["score", "dice"]}, "solution": {"meet": ["roll", {"if": "number", "see": "and", "ask": ["score", "dice"], "n": [2, 3], "do": ["back-to-start"]}], "get": ["score-up"], "beat": ["down", "down", "up", "up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"get": ["score-up"], "beat": ["down", "down", "up", "up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "The seal is hungry! When they meet, roll the dice. If the score is more than 2 and the dice is more than 3, Tobbo goes back to the start. Build the card!",
+   "tip": "First roll, then ask. Which word do you need: and, or or? Set the two numbers, and put Back to start inside the box.",
+   "play": "Get every {gift}. The more you have, the more the seal wants it!",
+   "win": "The seal only cares when Tobbo has a lot. What a clever seal!",
+   "plays": [["key-right", "key-right", "key-up", "key-right"], ["key-right", "key-right", "key-right", "beat", "key-left"], ["key-right", "key-right", "key-down", "key-up", "key-up", "key-right", "key-down", "key-right"]], "seeds": [29755, 45653, 42748]},
+  {"id": "logic-6", "kind": "game", "cols": 5, "rows": 3, "pip": [0, 1], "seal": [3, 0], "score": 0, "presents": [[1, 1], [2, 1], [2, 0], [4, 1]],
+   "events": ["meet", "get", "beat", "key-up", "key-left", "key-right", "key-down"], "ready": ["get", "beat", "key-up", "key-left", "key-right", "key-down"], "into": "meet", "blocks": ["if-not", "back-to-start"], "ask": {"not": ["score"]}, "solution": {"meet": [{"if": "number", "see": "not", "ask": ["score"], "n": [2], "do": ["back-to-start"]}], "get": ["score-up"], "beat": ["down", "down", "up", "up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"meet": [{"if": "number", "see": "not", "ask": ["score"], "n": [2], "do": []}], "get": ["score-up"], "beat": ["down", "down", "up", "up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "The seal is a guard. With more than 2 points, Tobbo may pass. If the score is not more than 2, Tobbo goes back to the start. The box is empty. Finish it!",
+   "tip": "If not runs its box when the answer is no. Tobbo does not have enough points then. Where should Tobbo go?",
+   "play": "Get 3 points first. Then the guard lets you pass!",
+   "win": "The guard let you pass! Not is a small word with a big job.",
+   "lesson": {"title": "The word not", "cols": 4, "rows": 1, "pip": [0, 0], "dice": 0,
+   "events": ["key-star"], "seed": 0, "program": {"key-star": ["roll", {"if": "number", "see": "not", "ask": ["dice"], "n": [3], "do": ["right"]}]}, "steps": [
+     {"say": "A new word: not. It turns the answer round. No becomes yes, and yes becomes no.", "point": "key-star.1"}, 
+     {"say": "Watch! Is the dice more than 3?", "run": true, "tap": "key-star", "end": "2 is not more than 3. So the box runs, and Tobbo goes right.", "seed": 1747}, 
+     {"say": "Now the dice says 5. What will Tobbo do?", "tap": "key-star", "ask": ["Go right", "Go back", "Wait"], "right": 2, "no": "Is 5 more than 3? Yes. Now turn that answer round.", "yes": "Yes, Tobbo waits. Watch!", "end": "5 is more than 3. Not turns yes into no, so Tobbo waits.", "seed": 1748}, 
+     {"say": "Your turn. Tap the star!", "try": true, "tap": "key-star", "end": "Tap again! Which numbers make Tobbo go?"}]},
+   "plays": [["beat", "key-right", "key-left", "key-right", "key-right", "key-right"], ["key-right", "key-right", "key-up", "key-right", "key-right", "key-down"]]},
+  {"id": "logic-7", "kind": "game", "cols": 6, "rows": 3, "pip": [0, 2], "dice": 0, "presents": [[2, 2], [3, 1], [5, 0]],
+   "events": ["key-star", "key-up"], "ready": ["key-up"], "into": "key-star", "blocks": ["roll", "if-dice", "if-not", "right"], "ask": {"not": ["dice"]}, "solution": {"key-star": ["roll", {"if": "number", "see": "not", "ask": ["dice"], "n": [4], "do": ["right"]}], "key-up": ["up"]},
+   "start": {"key-star": ["roll", {"if": "number", "see": "dice", "n": 4, "do": ["right"]}], "key-up": ["up"]},
+   "say": "Slippery ice! When the dice is more than 4, Tobbo should wait. With all the other numbers, Tobbo should go right. But this game does the opposite. Fix it!",
+   "tip": "Take the old question away. If not turns the answer round, so it is right for 1, 2, 3 and 4. Which number goes in the question?",
+   "play": "Get every {gift}. A 5 or a 6 makes you wait!",
+   "win": "The opposite question was the answer. Clever!",
+   "plays": [["key-star", "key-star", "key-star", "key-star", "key-up", "key-up", "key-star", "key-star"]], "seeds": [40953]},
+  {"id": "logic-8", "kind": "game", "cols": 6, "rows": 3, "pip": [0, 1], "seal": [3, 0], "score": 0, "lives": 2, "dice": 0, "presents": [[2, 1]],
+   "events": ["get", "meet", "beat", "key-up", "key-left", "key-right", "key-down"], "ready": ["beat", "key-up", "key-left", "key-right", "key-down"], "into": "get", "blocks": ["score-up", "new-gift", "roll", "if-and", "if-or", "win", "if-not", "lose-life", "back-to-start", "if-lives", "game-over"], "ask": {"two": ["score", "dice"], "not": ["score"]}, "solution": {"get": ["score-up", "new-gift", "roll", {"if": "number", "see": "or", "ask": ["score", "dice"], "n": [4, 5], "do": ["win"]}], "meet": [{"if": "number", "see": "not", "ask": ["score"], "n": [2], "do": ["lose-life", "back-to-start"]}, {"if": "number", "see": "lives", "n": 0, "do": ["game-over"]}], "beat": ["down", "down", "up", "up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"get": ["score-up", "new-gift"], "beat": ["down", "down", "up", "up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "Build it all! For each {gift}, roll the dice too. More than 4 points or a 6 wins. If the score is not more than 2, the seal takes a life and sends Tobbo back. At 0 lives: Game over.",
+   "tip": "Do one card at a time. A 6 is more than 5. In the card for the meeting, put two blocks inside If not. The question about the lives comes last.",
+   "play": "Win with 5 points or a 6. Watch out for the seal!",
+   "win": "And, or, not: you can use them all. Your games can think now!",
+   "plays": [["key-right", "key-right", "key-up", "key-right", "beat", "key-right", "key-right", "key-right"], ["key-right", "key-right"], ["key-right", "key-right", "key-left", "key-right", "key-right", "key-up", "key-right", "key-down"]], "seeds": [61588, 60544, 25117]}
+ ],
+ "grownups": {
+  "learn": "In this section one if block asks two questions, and the word between them decides. With \"and\", both answers must be yes. With \"or\", one yes is enough. With \"not\", the answer is turned round: no becomes yes. Your child uses these words to make the rules of a game, like \"you win with more than 2 points and a dice of more than 3\". Programmers use the same three words every day, and so do the chips inside a computer.",
+  "words": [
+   [
+    "And",
+    "both answers must be yes. \"You need a ticket and a coat.\""
+   ],
+   [
+    "Or",
+    "one yes is enough, and two are fine too. \"You can pay with coins or a card.\""
+   ],
+   [
+    "Not",
+    "turns the answer round. \"Not more than 3\" means 3 or less."
+   ],
+   [
+    "Condition",
+    "a question in the code with the answer yes or no. Programmers call yes \"true\" and no \"false\"."
+   ]
+  ],
+  "help": [
+   "Watch the small Yes and No labels when the block runs. Each question has its own answer, and the big label shows the answer of the whole block.",
+   "If a game is too easy to win, there may be an \"or\" where an \"and\" should be. If it never ends or never moves, it may be the other way round. Puzzle 4 is about this.",
+   "In daily life, \"tea or juice?\" means only one of them. In code, \"or\" is also yes when both answers are yes.",
+   "\"Not more than 2\" is hard to read. Ask your child to say the numbers: 0, 1 and 2 are not more than 2.",
+   "To change \"and\" to \"or\", tap the word. To change a number, use the plus and minus buttons beside that question.",
+   "After the last puzzle, open it again and change \"or\" to \"and\" in the first card. Is the game still fun, or is it too hard now?"
+  ],
+  "activity": {
+   "title": "Stand Up If",
+   "need": "Two or more players and a chair for each one.",
+   "steps": [
+    "Everyone sits down. One player is the computer and calls out the rules.",
+    "The computer starts with one question: \"Stand up if you are wearing something blue.\" Then everyone sits down again.",
+    "Now use and: \"Stand up if you are wearing something blue and you have a pet.\" Who stands up? Who had only one yes?",
+    "Use the same two questions with or: \"Stand up if you are wearing something blue or you have a pet.\" Count again. Are there more people now?",
+    "Now use not: \"Stand up if you are not wearing something blue.\" The people who stayed on their chairs in the first round should stand now.",
+    "Take turns to be the computer. Can you make a rule that makes everyone stand up? And a rule that nobody can say yes to?"
+   ],
+   "why": "Each rule is an if block, and every player works out the answer. Your child sees that \"and\" makes a group smaller, \"or\" makes it bigger, and \"not\" picks everyone else."
+  }
+ }
+}

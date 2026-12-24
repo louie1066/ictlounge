@@ -1,0 +1,77 @@
+/* Tests js/excel-pivot-plus.js in node: groups, Show Values As, custom names and calculated fields. Run: node scripts/test_excel_pivot_plus.js
+   The numbers are from the Moonlight Mini Golf project (claude/excel-expert-section7-proposal.md), worked out in Python and LibreOffice. */
+"use strict";
+const path = require("path"), J = (f) => path.join(__dirname, "..", "js", f);
+globalThis.ExcelPivotPlus = require(J("excel-pivot-plus.js"));
+const PV = require(J("excel-pivot.js")); const A = globalThis.ExcelAdvanced = require(J("excel-advanced.js")); require(J("excel-course.js"));
+let n = 0, bad = 0;
+const is = (name, got, want) => { n++; if (JSON.stringify(got) !== JSON.stringify(want)) { bad++; console.log("FAIL", name, "\n  got ", JSON.stringify(got), "\n  want", JSON.stringify(want)); } };
+const LIST = `4/4 Jungle 4 48 20|11/4 Pirate 6 72 30|18/4 Space 2 28 15|25/4 Jungle 8 96 38|2/5 Pirate 5 60 27|9/5 Space 7 98 40|16/5 Jungle 3 36 18|30/5 Pirate 10 120 45|6/6 Space 4 56 25|13/6 Jungle 6 72 28|20/6 Pirate 2 24 16|27/6 Space 9 126 50|4/7 Jungle 12 144 52|11/7 Pirate 8 96 38|18/7 Space 6 84 34|25/7 Jungle 5 60 24|1/8 Pirate 11 132 50|8/8 Space 10 140 54|15/8 Jungle 7 84 32|29/8 Pirate 4 48 24|5/9 Space 3 42 21|12/9 Jungle 10 120 44|19/9 Pirate 7 84 34|26/9 Space 8 112 45`.split("|").map((r) => r.split(" "));
+const cells = {}; ["Date", "Course", "Players", "Takings", "Costs"].forEach((h, i) => { cells["ABCDE"[i] + 1] = h; });
+LIST.forEach((r, y) => r.forEach((v, i) => { cells["ABCDE"[i] + (y + 2)] = i ? v : v + "/2026"; }));
+const mk = (state, extra) => A.start({ cells: Object.assign({}, cells, extra), cols: 6, rows: 26, adv: ["pivot"], state: { pivot: Object.assign({ from: "A1:E25" }, state) } });
+const go = (d, line) => { const p = A.parseLine(line); return p ? A.applyOp(d, p) : "NOT READ"; };
+const rows = (d) => PV.layout(d.sheets[0].pv).filter((r) => r.length).map((r) => r.map((c) => c.t));
+const col = (d, k) => rows(d).slice(1).map((r) => r[k]);
+
+let d = mk({ rows: ["Date"], values: ["Sum of Takings"] });
+is("a date shows as a date", rows(d)[1], ["04/04/2026", "48"]);
+is("group by months", go(d, "Group Date by Months"), "");
+is("months", rows(d).slice(1), [["Apr", "244"], ["May", "314"], ["Jun", "278"], ["Jul", "384"], ["Aug", "404"], ["Sep", "358"], ["Grand Total", "1982"]]);
+is("twice in Values", go(d, "Pivot values: Sum of Takings, Sum of Takings, Sum of Takings"), "");
+is("names", rows(d)[0], ["Row Labels", "Sum of Takings", "Sum of Takings2", "Sum of Takings3"]);
+is("as %", go(d, "Show Sum of Takings2 as % of Grand Total") + go(d, "Show Sum of Takings3 as Running Total In Date"), "");
+is("shares", col(d, 2), ["12.31%", "15.84%", "14.03%", "19.37%", "20.38%", "18.06%", "100.00%"]);
+is("running", col(d, 3), ["244", "558", "836", "1220", "1624", "1982", ""]);
+is("difference", go(d, "Show Sum of Takings3 as Difference From Date: (previous)"), "");
+is("differences", col(d, 3), ["", "70", "-36", "106", "20", "-46", ""]);
+is("from an item", go(d, "Show Sum of Takings3 as Difference From Date: May") + col(d, 3).join(), "-70,,-36,70,90,44,");
+is("% difference", go(d, "Show Sum of Takings3 as % Difference From Date: (previous)") + col(d, 3)[1], "28.69%");
+is("no such item", go(d, "Show Sum of Takings3 as Difference From Date: Dec"), "There is no item called Dec in Date.");
+is("rename", go(d, "Pivot value name Sum of Takings2: Share") + rows(d)[0][2], "Share");
+is("rename to a field", go(d, "Pivot value name Share: Takings"), "PivotTable field name already exists. Choose a name that is not a field name.");
+is("a named value stays when the fields change", go(d, "Pivot values: Share, Sum of Takings") + col(d, 1)[0], "12.31%");
+is("months and quarters", go(d, "Group Date by Months, Quarters") + d.sheets[0].pv.rows.join(), "Quarters (Date),Date");
+is("quarters", rows(d).filter((r) => /Qtr/.test(r[0])).map((r) => r[2]), ["836", "1146"]);
+is("only May", go(d, "Show only Date: May") + rows(d).pop()[2], "314");
+is("ungroup", go(d, "Ungroup Date") + d.sheets[0].pv.rows.join() + rows(d).length, "Date26");
+is("not grouped", go(d, "Ungroup Date"), "Date is not grouped.");
+is("group text", go(mk({ rows: ["Course"] }), "Group Course by Months"), "Cannot group that selection. Course holds text, not dates or numbers.");
+
+d = mk({ rows: ["Players"], values: ["Sum of Takings"] });
+is("group by 4", go(d, "Group Players from 1 to 12 by 4"), "");
+is("sizes", rows(d).slice(1), [["1-4", "282"], ["5-8", "918"], ["9-12", "782"], ["Grand Total", "1982"]]);
+is("the grouped field still adds up", go(d, "Pivot values: Sum of Players") + col(d, 1).join(), "22,73,62,157");
+is("profit", go(d, "Pivot values: none") + go(d, "Calculated field Profit = Takings-Costs") + col(d, 1).join(), "143,548,487,1178");
+is("margin", go(d, "Calculated field Margin = Profit/Takings") + go(d, "Pivot value format Sum of Margin: Percentage") + col(d, 2).join(), "50.71%,59.69%,62.28%,59.43%");
+is("cell reference", go(d, "Calculated field Bad = D2-E2"), "You cannot use cell references such as D2 in a calculated field. Use field names.");
+is("no field", go(d, "Calculated field Bad = Takings-Cost"), "There is no field called Cost.");
+is("function", go(d, "Calculated field Bad = SUM(Takings)"), "On this page, a field formula can use + - * / and brackets, but no functions.");
+is("loop", go(d, "Calculated field Profit = Margin*2"), "A calculated field cannot use itself.");
+is("used by another", go(d, "Delete calculated field Profit"), "Another calculated field uses Profit. Delete that one first.");
+is("not in Rows", go(d, "Pivot rows: Profit"), "A calculated field can only go in Values.");
+is("division by zero", go(d, "Calculated field Margin = Profit/0") + col(d, 2)[0], "#DIV/0!");
+is("signs", go(d, "Calculated field Margin = -(Takings-Costs)*2^2+10%") + col(d, 2)[3], "-471190.00%");
+is("ends of the groups", go(d, "Group Players from 3 to 8 by 3") + col(d, 0).join(), "<3,3-5,6-8,>9,Grand Total".replace(">9", ">9"));
+is("bad size", go(d, "Group Players from 1 to 8 by 0"), "By must be bigger than 0.");
+
+d = mk({ rows: ["Date"], columns: undefined, cols: ["Course"], values: ["Sum of Takings"], then: ["Group Date by Quarters"] });
+is("quarter and course", rows(d).slice(2), [["Qtr2", "252", "276", "308", "836"], ["Qtr3", "408", "360", "378", "1146"], ["Grand Total", "660", "636", "686", "1982"]]);
+is("% of row", go(d, "Show Sum of Takings as % of Row Total") + rows(d)[2].join(), "Qtr2,30.14%,33.01%,36.84%,100.00%");
+is("% of column", go(d, "Show Sum of Takings as % of Column Total") + rows(d)[2].join(), "Qtr2,38.18%,43.40%,44.90%,42.18%");
+is("the chart shows it too", PV.chartData(d.sheets[0].pv).series[0].vals.map((x) => Math.round(x * 1e4)), [3818, 6182]);
+
+d = mk({ rows: ["Date"], values: ["Sum of Takings"] }, { A5: "31/04/2026" });
+is("a date typed as text", go(d, "Group Date by Months"), "Cannot group that selection. One of the dates in the Date column is text. Fix it in the list, then refresh.");
+d.sheets[0].cells.A5 = "25/04/2026"; go(d, "Refresh the pivot table");
+is("mended", go(d, "Group Date by Months") + col(d, 1)[0], "244");
+d.sheets[0].cells.D2 = "100"; is("groups stay after a refresh", go(d, "Refresh the pivot table") + col(d, 1)[0], "296");
+d = mk({ rows: ["Date"], values: ["Sum of Takings"] }, { A25: "26/04/2027" }); go(d, "Group Date by Months");
+is("two Aprils in one row", col(d, 1)[0], "356");
+is("with years", go(d, "Group Date by Years, Months") + rows(d).filter((r) => /Apr|202/.test(r[0])).map((r) => r.join(" ")).join("|"), "2026 1870|Apr 244|2027 112|Apr 112");
+d = mk({ rows: ["Course"], values: [] }, { D1: "Money in" });
+is("quotes", go(d, "Calculated field Net = Money in-Costs"), "Put single quotes around a field name that has a space: 'Money in'.");
+is("with quotes", go(d, "Calculated field Net = 'Money in'-Costs") + col(d, 1)[0], "404");
+is("clear all keeps the calculated field", go(d, "Pivot rows: none") + d.sheets[0].pv.calc.length, "1");
+console.log(n + " tests, " + bad + " failed");
+process.exit(bad ? 1 : 0);

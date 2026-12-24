@@ -236,7 +236,8 @@
     });
   }
 
-  // 1b4. Phone drawer: the category groups are <details> elements. Opening one closes the others,
+  // 1b4. Phone drawer: the category groups are <details> elements (and so are the lists inside them,
+  //      which slide too but do not close each other). Opening one group closes the others,
   //      so only one group is expanded at a time, and each one slides open or shut. A <details>
   //      element cannot animate by itself, so the click is taken over: the element keeps its
   //      "open" attribute while its height is animated, and the attribute is removed at the end of
@@ -244,10 +245,16 @@
   var drawerGroups = Array.prototype.slice.call(document.querySelectorAll(".drawer-group"));
   var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
+  // Brings an opened row back into view when a longer list closing above it has pushed it under the header.
+  function keepInView(summary) {
+    if (summary && summary.scrollIntoView) summary.scrollIntoView({ block: "nearest" });
+  }
+
   function slideGroup(group, open) {
-    var summary = group.querySelector(".drawer-group-summary");
+    var summary = group.querySelector("summary");
     if (!summary || !group.animate || (motionQuery && motionQuery.matches)) {
       group.open = open;
+      if (open) keepInView(summary);
       return;
     }
     var startHeight = group.offsetHeight;
@@ -270,6 +277,7 @@
       group.style.overflow = "";
       group.classList.remove("is-closing");
       if (!open) group.open = false;
+      else keepInView(summary);
     }
     slide.onfinish = done;
     slide.oncancel = function () {
@@ -292,6 +300,79 @@
       slideGroup(group, willOpen);
     });
   });
+
+  // The lists inside a group (Web Coding, PDF Tools, Theory...) use the same slide.
+  Array.prototype.forEach.call(document.querySelectorAll(".drawer-section"), function (section) {
+    section.querySelector("summary").addEventListener("click", function (event) {
+      event.preventDefault();
+      slideGroup(section, !section.open || section.classList.contains("is-closing"));
+    });
+  });
+
+  // Explore the Site card (right-hand menu): the same slide, and opening one group closes the others.
+  var exploreGroups = Array.prototype.slice.call(document.querySelectorAll(".explore-group"));
+  exploreGroups.forEach(function (group) {
+    group.querySelector("summary").addEventListener("click", function (event) {
+      event.preventDefault();
+      var willOpen = !group.open || group.classList.contains("is-closing");
+      if (willOpen) {
+        exploreGroups.forEach(function (other) {
+          if (other !== group && other.open) slideGroup(other, false);
+        });
+      }
+      slideGroup(group, willOpen);
+    });
+  });
+
+  // The closed "Explore the Site" row at the top of a right-hand column uses the same slide.
+  Array.prototype.forEach.call(document.querySelectorAll(".explore-row"), function (row) {
+    row.querySelector("summary").addEventListener("click", function (event) {
+      event.preventDefault();
+      slideGroup(row, !row.open || row.classList.contains("is-closing"));
+    });
+  });
+
+  // Right-hand cards that scroll inside: start with the current page's row in the middle of the card, so it is in view.
+  // Only the card moves, never the page. Cards that show their whole list are left alone.
+  Array.prototype.forEach.call(document.querySelectorAll(".lesson-side > .unit-box, .lesson-side > .quick-links"), function (card) {
+    var row = card.querySelector('[aria-current="page"], .unit-current');
+    if (!row || card.scrollHeight <= card.clientHeight) return;
+    var cardBox = card.getBoundingClientRect();
+    var rowBox = row.getBoundingClientRect();
+    if (rowBox.top >= cardBox.top && rowBox.bottom <= cardBox.bottom) return;
+    card.scrollTop += rowBox.top - cardBox.top - (card.clientHeight - rowBox.height) / 2;
+  });
+
+  // "On this page" card (IGCSE lessons, desktop): marks the section being read, and keeps its row in view when the card scrolls.
+  var onPage = document.querySelector(".onpage-box");
+  if (onPage) {
+    var pageLinks = Array.prototype.slice.call(onPage.querySelectorAll('a[href^="#"]'));
+    var pageHeads = pageLinks.map(function (link) { return document.getElementById(link.getAttribute("href").slice(1)); });
+    var readingLink = null, onPageWaiting = false, clickedLink = null, clickedAt = 0;
+    var markSection = function () {
+      onPageWaiting = false;
+      if (!onPage.offsetParent) return;   // hidden on phones and tablets
+      // The last heading above a line 40% of the way down the window is the section being read.
+      var line = window.innerHeight * 0.4, now = null;
+      pageHeads.forEach(function (head, i) { if (head && head.getBoundingClientRect().top <= line) now = pageLinks[i]; });
+      // Just after a click, the clicked section is the one being read, even when it is so short that the next heading is close behind.
+      if (clickedLink && Date.now() - clickedAt < 800) now = clickedLink;
+      if (now === readingLink) return;
+      if (readingLink) readingLink.removeAttribute("aria-current");
+      if (now) now.setAttribute("aria-current", "location");
+      readingLink = now;
+      if (!now || onPage.scrollHeight <= onPage.clientHeight) return;
+      var box = onPage.getBoundingClientRect(), row = now.getBoundingClientRect();
+      if (row.top < box.top || row.bottom > box.bottom) onPage.scrollTop += row.top - box.top - (onPage.clientHeight - row.height) / 2;
+    };
+    var queueMark = function () { if (!onPageWaiting) { onPageWaiting = true; requestAnimationFrame(markSection); } };
+    window.addEventListener("scroll", queueMark, { passive: true });
+    window.addEventListener("resize", queueMark);
+    pageLinks.forEach(function (link) {
+      link.addEventListener("click", function () { clickedLink = link; clickedAt = Date.now(); queueMark(); });
+    });
+    markSection();
+  }
 
   // 1c. Phone menu: the hamburger opens a panel that slides in from the left (the CSS does the
   //     sliding; this only toggles a class on <html>). Tablet and up use the category row instead.
@@ -933,7 +1014,6 @@ document.addEventListener("click", function (event) {
     button.type = "button";
     button.className = "clamp-toggle";
     button.hidden = true;
-    button.textContent = "+";
     button.setAttribute("aria-label", "Show more");
     button.setAttribute("aria-expanded", "false");
     lead.parentNode.insertBefore(button, lead.nextSibling);
@@ -956,7 +1036,6 @@ document.addEventListener("click", function (event) {
     };
     button.addEventListener("click", function () {
       expanded = !expanded;
-      button.textContent = expanded ? "\u2212" : "+";
       button.setAttribute("aria-label", expanded ? "Show less" : "Show more");
       button.setAttribute("aria-expanded", expanded ? "true" : "false");
       updateLead();
@@ -1025,30 +1104,6 @@ document.addEventListener("click", function (event) {
     if ("ResizeObserver" in window) new ResizeObserver(update).observe(wrap);
     update();
   });
-})();
-
-
-// Course landing pages: the Explore the Site list shows 16 links, then scrolls. The CSS max-height (--rows-h) is set to the
-// bottom edge of the 16th link, so the cut falls exactly between two links. Lists with 16 links or fewer do not scroll.
-(function () {
-  var lists = document.querySelectorAll("ul[data-max-rows]");
-  if (!lists.length) return;
-  function fit() {
-    Array.prototype.forEach.call(lists, function (list) {
-      var rows = parseInt(list.getAttribute("data-max-rows"), 10);
-      var items = list.children;
-      list.classList.remove("is-capped");
-      list.style.removeProperty("--rows-h");
-      if (items.length <= rows) return;
-      var last = items[rows - 1];
-      var height = last.getBoundingClientRect().bottom - list.getBoundingClientRect().top + list.scrollTop;
-      list.style.setProperty("--rows-h", Math.ceil(height) + "px");
-      list.classList.add("is-capped");
-    });
-  }
-  fit();
-  window.addEventListener("resize", fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 
 

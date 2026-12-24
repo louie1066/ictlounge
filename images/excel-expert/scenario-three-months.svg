@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three cards: Quiet month with 40 dogs at 28, Normal month with 60 dogs at 30, and Busy month with 80 dogs at 32. All three fill the same two cells, B11 and B12</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three scenarios, two cells</text>
+  <rect x="20" y="62" width="192" height="172" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="116" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Quiet month</text>
+  <text x="116" y="156" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">40 dogs</text>
+  <text x="116" y="204" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">28 each</text>
+  <rect x="224" y="62" width="192" height="172" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal month</text>
+  <text x="320" y="156" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">60 dogs</text>
+  <text x="320" y="204" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">30 each</text>
+  <rect x="428" y="62" width="192" height="172" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="524" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Busy month</text>
+  <text x="524" y="156" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">80 dogs</text>
+  <text x="524" y="204" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">32 each</text>
+  <path d="M116 240L236 284" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M320 240V282" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M524 240L404 284" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="150" y="292" width="220" height="48" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="159" y="324.75" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">B11: Dogs</text>
+  <rect x="370" y="292" width="120" height="48" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="481" y="324.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">60</text>
+  <rect x="150" y="340" width="220" height="48" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="159" y="372.75" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">B12: Price</text>
+  <rect x="370" y="340" width="120" height="48" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="481" y="372.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">30</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One scenario at a time fills the cells</text>
+</svg>

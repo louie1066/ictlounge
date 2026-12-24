@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same table in two views. Design View has one row for each field: AnimalName is Short Text and Age is Number. Datasheet View has one row for each record: Biscuit 4 and Misty 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One table, two views</text>
+  <rect x="16" y="60" width="608" height="192" rx="10" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <text x="34" y="94" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Design View</text>
+  <text x="606" y="94" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">each row is a field</text>
+  <rect x="34" y="110" width="190" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="43" y="138.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Field Name</text>
+  <rect x="224" y="110" width="160" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="233" y="138.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Data Type</text>
+  <rect x="384" y="110" width="220" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="393" y="138.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Description</text>
+  <rect x="34" y="152" width="190" height="42" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="43" y="180.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">AnimalName</text>
+  <rect x="224" y="152" width="160" height="42" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="233" y="180.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Short Text</text>
+  <rect x="384" y="152" width="220" height="42" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <rect x="34" y="194" width="190" height="42" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="43" y="222.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Age</text>
+  <rect x="224" y="194" width="160" height="42" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="233" y="222.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Number</text>
+  <rect x="384" y="194" width="220" height="42" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="393" y="222.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">In years</text>
+  <rect x="16" y="270" width="608" height="192" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="304" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Datasheet View</text>
+  <text x="606" y="304" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">each row is a record</text>
+  <rect x="34" y="320" width="190" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="43" y="348.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalName</text>
+  <rect x="224" y="320" width="160" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="233" y="348.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="34" y="362" width="190" height="42" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="43" y="390.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <rect x="224" y="362" width="160" height="42" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="375" y="390.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="34" y="404" width="190" height="42" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="43" y="432.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <rect x="224" y="404" width="160" height="42" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="375" y="432.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="500" y="380" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The View button</text>
+  <text x="500" y="406" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">changes the view.</text>
+</svg>

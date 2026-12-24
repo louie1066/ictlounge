@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A labelled README. The title is Dice Quest. Under it is a short description, A board game for two players. Then a heading, How to play, with two numbered steps, and a heading, Help, with a link. Labels name the title, description, heading, steps and link.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a README</text>
+  <rect x="30" y="62" width="390" height="400" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="54" y="112" font-size="34" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dice Quest</text>
+  <text x="54" y="160" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">A board game for two players.</text>
+  <text x="54" y="228" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">How to play</text>
+  <text x="54" y="272" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1. Set up the board.</text>
+  <text x="54" y="308" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2. Roll the dice.</text>
+  <text x="54" y="374" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Help</text>
+  <text x="54" y="420" font-size="20" text-anchor="start" fill="#1d4ed8" xml:space="preserve">Read the rules</text>
+  <path d="M54 426H188" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M462 102H432" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="470" y="78" width="150" height="48" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="545" y="110" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">title</text>
+  <path d="M462 154H432" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="470" y="130" width="150" height="48" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="545" y="162" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">description</text>
+  <path d="M462 220H432" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="470" y="196" width="150" height="48" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="545" y="228" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">heading</text>
+  <path d="M462 290H432" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="470" y="266" width="150" height="48" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="545" y="298" font-size="21" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">steps</text>
+  <path d="M462 414H432" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="470" y="390" width="150" height="48" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="545" y="422" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">link</text>
+</svg>

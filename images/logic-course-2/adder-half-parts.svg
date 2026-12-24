@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two expressions, one for each lamp. C = A AND B: C is the carry, and AND is the gate. S = A XOR B: S is the sum, and XOR is the gate. A and B are the same two inputs in both.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two outputs, two expressions</text>
+  <rect x="16" y="62" width="608" height="190" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="149.0" y="108" width="42" height="62" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="3"/><rect x="329.0" y="108" width="102" height="62" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+  <text x="155" y="157" font-size="50" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="330" xml:space="preserve">C = A AND B</text>
+  <text x="170" y="96" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Lamp</text>
+  <text x="380" y="96" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Gate</text>
+  <path d="M290.0 174v14H470.0v-14" fill="none" stroke="#1e293b" stroke-width="3"/>
+  <text x="380" y="212" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">The same two inputs</text>
+  <text x="320" y="241" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C is the carry</text>
+  <rect x="16" y="264" width="608" height="190" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="149.0" y="310" width="42" height="62" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/><rect x="329.0" y="310" width="102" height="62" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="155" y="359" font-size="50" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="330" xml:space="preserve">S = A XOR B</text>
+  <text x="170" y="298" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Lamp</text>
+  <text x="380" y="298" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Gate</text>
+  <path d="M290.0 376v14H470.0v-14" fill="none" stroke="#1e293b" stroke-width="3"/>
+  <text x="380" y="414" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">The same two inputs</text>
+  <text x="320" y="443" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">S is the sum</text>
+</svg>

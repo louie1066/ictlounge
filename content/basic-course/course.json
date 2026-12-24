@@ -1,0 +1,97 @@
+{
+ "title": "Code Like It's 1982: Build an 8-bit Game in BASIC",
+ "page_title": "Learn BASIC: Build an 8-bit Space Game Online",
+ "intro": "Learn BASIC, the language of 1980s home computers, and use it to build your own space shooter. Every program runs here in your browser, on a screen like the ones people had in 1982. You need no old computer and no coding experience.",
+ "description": "A free BASIC course for beginners aged 12 and up. Learn the language of 1980s home computers step by step in your browser, and build an 8-bit space shooter.",
+ "level": "Beginner",
+ "teaches": "BASIC as used on 1980s home computers: PRINT, line numbers, variables, INPUT, IF, loops, colour, sound, user-defined graphics, arrays, subroutines and game design",
+ "before": "You do not need to know any coding. If you can type, you can start.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example and run it.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a program will show, spot the bug and fill in the gaps as you go.",
+  "<strong>Code:</strong> type your program and press <strong>▶ Run</strong>. The screen shows what it does, and <strong>Stop</strong> always ends it. <strong>Submit</strong> checks your program, and the yellow <strong>Fix this</strong> box explains any mistake and its line.",
+  "<strong>Build:</strong> Sections 1 to 3 teach the commands. Sections 4 to 9 use them to build Star Rescue, one part at a time.",
+  "<strong>Save:</strong> your progress and your programs are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads a program as a .bas file, and <strong>Upload</strong> opens it again. <strong>Reset code</strong> brings back the starter code."
+ ],
+ "game": {
+  "title": "Play the finished game",
+  "text": "This is <strong>Star Rescue</strong>, the game you will build. It is written only in BASIC. Shoot the meteors and aliens, but catch the astronauts!",
+  "keys": [
+   "<strong>Computer:</strong> use the left and right arrow keys to move, and the space bar to fire. Esc stops the game.",
+   "<strong>Phone or tablet:</strong> use the buttons under the picture. <strong>Full screen</strong> makes them bigger."
+  ],
+  "file": "star-rescue.bas"
+ },
+ "trademark": "ZX80, ZX81 and ZX Spectrum are the names of computers made by Sinclair Research. Compute Lounge is not connected with the owners of these names.",
+ "next_course": {
+  "href": "../python-course/index.html",
+  "label": "Next: Python Basic"
+ },
+ "sections": [
+  {
+   "number": 1,
+     "picture": {"src": "basic-course/section-1-meet-basic.svg", "width": 480, "height": 340,
+                 "alt": "A BASIC program with the lines 10 REM Hi, 20 CLS, 30 PRINT \"Hello\" and 40 PRINT 2+2, and a TV above a 1980s home computer that shows Hello and 4"},
+   "title": "Meet BASIC",
+   "summary": "Find out where BASIC came from, run a program from 1964, and write your own programs with PRINT, RUN, LIST, REM and CLS.",
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "picture": {
+    "src": "basic-course/section-1-meet-basic.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A BASIC program with the lines 10 REM Hi, 20 CLS, 30 PRINT \"Hello\" and 40 PRINT 2+2, and a TV above a 1980s home computer that shows Hello and 4"
+   }
+  },
+  {
+   "number": 2,
+     "picture": {"src": "basic-course/section-2-talk-to-the-computer.svg", "width": 480, "height": 340,
+                 "alt": "A TV screen that shows I chose 1 to 10, Too low, Too high, Yes! and the question Guess 3? with the answer 7, beside a box labelled n that holds 7 and a dice"},
+   "title": "Talk to the Computer",
+   "summary": "Store numbers and words, ask the player a question, make decisions and use random numbers. Ends with a guessing game.",
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "picture": {
+    "src": "basic-course/section-2-talk-to-the-computer.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A TV screen that shows I chose 1 to 10, then Guess? 3, Too low, Guess? 7 and Yes!, beside a box labelled n that holds 7 and a dice"
+   }
+  },
+  {
+   "number": 3,
+   "title": "Repeat, Colour and Sound",
+   "summary": "Repeat lines, change the colours, place text anywhere on the screen and play notes. Ends with a moving title screen."
+  },
+  {
+   "number": 4,
+   "title": "Draw Your Ship",
+   "summary": "Draw your own pictures on a grid of 8 x 8 dots, and turn them into letters that BASIC can print."
+  },
+  {
+   "number": 5,
+   "title": "Move and Fire",
+   "summary": "Read the keys, move the ship left and right, keep it on the screen and fire a laser."
+  },
+  {
+   "number": 6,
+   "title": "Things That Fall",
+   "summary": "Use an array to move several meteors, aliens and astronauts at the same time."
+  },
+  {
+   "number": 7,
+   "title": "Hit or Catch",
+   "summary": "Check what the laser and the ship touch, catch the astronauts and count the lives."
+  },
+  {
+   "number": 8,
+   "title": "Score, Sound and Power-ups",
+   "summary": "Add a score, explosions, a double laser and a shield, and keep the program tidy with GO SUB."
+  },
+  {
+   "number": 9,
+   "title": "Waves and the Boss",
+   "summary": "Add faster waves, a boss ship and a game over screen. Test the game, change it to make it yours, and print your certificate."
+  }
+ ]
+}

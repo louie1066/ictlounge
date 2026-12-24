@@ -1,0 +1,3248 @@
+{
+ "title": "Section 5 Notes: Your First Queries",
+ "summary": "Detailed notes for Access Basic Section 5: what a query is, choosing fields, criteria, comparing numbers, sorting and hiding fields, and saving a query, with diagrams, databases to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-query-is",
+   "lesson": "what-a-query-is",
+   "title": "What a query is",
+   "intro": "<p>A table holds all the data. A query shows only the part that answers your question.</p><p>Every query has three parts: a <strong>table</strong>, the <strong>fields</strong> that you want to see, and the <strong>records</strong> that you want.</p><p>These notes use the table of a music school that hires out instruments.</p>",
+   "terms": [
+    {
+     "term": "Query",
+     "say": "A question you ask the database, such as “Which animals are dogs?”"
+    },
+    {
+     "term": "Query result",
+     "say": "The records and fields that answer the question."
+    }
+   ],
+   "steps": [
+    "Say your question in words.",
+    "Decide which table has the data.",
+    "Choose the fields that you want to see.",
+    "Decide which records you want."
+   ],
+   "access": {
+    "mouse": "double-click a query in the Navigation Pane to see its result.",
+    "path": "Home > View > Design View",
+    "note": "The same button takes you back: <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Datasheet View</strong>."
+   },
+   "images": [
+    {
+     "src": "access-course/table-question-result.svg",
+     "alt": "The table Animals has five records. The query asks: Which animals are dogs? The result has two records, Biscuit and Rolo. The table does not change",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/three-parts-of-a-question.svg",
+     "alt": "The question, What are the names and ages of the dogs, has three parts. Which table? Animals. Which fields? AnimalName and Age. Which records? Those where Species is Dog",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Which instruments have strings?",
+    "intro": "<p>This is the result of the query Strings. Click <strong>Design View</strong> to see the question, and <strong>Datasheet View</strong> to go back.</p>",
+    "base": {
+     "file": "music-school",
+     "query": true,
+     "tables": [
+      {
+       "name": "Instruments",
+       "fields": [
+        [
+         "InstrumentID",
+         "auto"
+        ],
+        [
+         "Instrument",
+         "text"
+        ],
+        [
+         "Family",
+         "text"
+        ],
+        [
+         "MonthPrice",
+         "money"
+        ],
+        [
+         "Stock",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Violin",
+         "Strings",
+         15,
+         6
+        ],
+        [
+         2,
+         "Flute",
+         "Wind",
+         12,
+         4
+        ],
+        [
+         3,
+         "Guitar",
+         "Strings",
+         10,
+         9
+        ],
+        [
+         4,
+         "Drum kit",
+         "Percussion",
+         30,
+         1
+        ],
+        [
+         5,
+         "Trumpet",
+         "Wind",
+         18,
+         3
+        ],
+        [
+         6,
+         "Cello",
+         "Strings",
+         25,
+         2
+        ],
+        [
+         7,
+         "Keyboard",
+         "Keys",
+         20,
+         5
+        ],
+        [
+         8,
+         "Triangle",
+         "Percussion",
+         2,
+         12
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "queries": [
+      {
+       "name": "Strings",
+       "of": "Instruments",
+       "grid": [
+        [
+         "Instrument"
+        ],
+        [
+         "Family",
+         {
+          "criteria": "\"Strings\""
+         }
+        ]
+       ]
+      }
+     ],
+     "open": "Strings",
+     "tools": []
+    },
+    "explain": [
+     "The table has 8 instruments. The result has 3.",
+     "The query shows 2 of the 5 fields.",
+     "The other instruments are still in the table."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Thinking that a query deletes the other records",
+     "why": "A query only shows data.",
+     "right": "Open the table: everything is there"
+    },
+    {
+     "wrong": "Making a new table for every question",
+     "why": "Then you have the same data in many places.",
+     "right": "One table, and a query for each question"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the three parts",
+     "task": "<p>“What are the names and prices of the wind instruments?” Which table, which fields and which records do you need?</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "open": "Instruments",
+      "tools": []
+     },
+     "explain": "<p>Table: Instruments. Fields: Instrument and MonthPrice. Records: those with Wind in Family.</p>"
+    }
+   ],
+   "remember": [
+    "A table holds the data.",
+    "A query asks the data a question."
+   ]
+  },
+  {
+   "id": "choose-the-fields",
+   "lesson": "choose-the-fields",
+   "title": "Making a query and choosing the fields",
+   "intro": "<p>You build a query in the <strong>design grid</strong>. Each column of the grid holds one field. When you run the query, you see the result.</p>",
+   "terms": [
+    {
+     "term": "Query Design",
+     "say": "The button on the Create tab that starts a new query."
+    },
+    {
+     "term": "Design grid",
+     "say": "The rows and columns where you build a query. Each column holds one field."
+    },
+    {
+     "term": "Run",
+     "say": "To ask the question and see the result."
+    }
+   ],
+   "steps": [
+    "Click <strong>Query Design</strong>.",
+    "Choose the table and click <strong>Add Selected Tables</strong>.",
+    "Double-click each field that you need, in the order that you want.",
+    "Click <strong>Run</strong>.",
+    "Click <strong>Design View</strong> if you want to change something."
+   ],
+   "access": {
+    "path": "Create > Query Design",
+    "mouse": "double-click the table in the list of tables, then double-click each field that you need.",
+    "note": "You can also drag a field to the grid. The <strong>Query Wizard</strong>, beside Query Design, makes a query with a few questions, but it has no step for criteria."
+   },
+   "images": [
+    {
+     "src": "access-course/fields-go-in-the-grid.svg",
+     "alt": "At the top is the list of fields of the table Animals: AnimalID, AnimalName, Species and Age. Arrows go from AnimalName and Age down to the design grid, where each one has its own column",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/run-shows-the-result.svg",
+     "alt": "In Design View, the grid has the fields AnimalName and Age. Click Run, and Datasheet View shows the result: Biscuit 4, Misty 2 and Pepper 1. Click Design View to go back",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A list for the front desk",
+    "intro": "<p>This query has two fields. Click <strong>Run</strong>, then go back and add <strong>Stock</strong>.</p>",
+    "access": {
+     "path": "Query Design > Run",
+     "mouse": "to take a field out, click the thin grey bar over its column and press <kbd>Delete</kbd>.",
+     "note": "Go back to the grid with <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Design View</strong>."
+    },
+    "base": {
+     "file": "music-school",
+     "query": true,
+     "tables": [
+      {
+       "name": "Instruments",
+       "fields": [
+        [
+         "InstrumentID",
+         "auto"
+        ],
+        [
+         "Instrument",
+         "text"
+        ],
+        [
+         "Family",
+         "text"
+        ],
+        [
+         "MonthPrice",
+         "money"
+        ],
+        [
+         "Stock",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Violin",
+         "Strings",
+         15,
+         6
+        ],
+        [
+         2,
+         "Flute",
+         "Wind",
+         12,
+         4
+        ],
+        [
+         3,
+         "Guitar",
+         "Strings",
+         10,
+         9
+        ],
+        [
+         4,
+         "Drum kit",
+         "Percussion",
+         30,
+         1
+        ],
+        [
+         5,
+         "Trumpet",
+         "Wind",
+         18,
+         3
+        ],
+        [
+         6,
+         "Cello",
+         "Strings",
+         25,
+         2
+        ],
+        [
+         7,
+         "Keyboard",
+         "Keys",
+         20,
+         5
+        ],
+        [
+         8,
+         "Triangle",
+         "Percussion",
+         2,
+         12
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "queries": [
+      {
+       "name": "Prices",
+       "of": "Instruments",
+       "grid": [
+        [
+         "Instrument"
+        ],
+        [
+         "MonthPrice"
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Prices",
+     "tools": []
+    },
+    "explain": [
+     "The result has the same fields as the grid, in the same order.",
+     "There are no criteria, so you see all 8 records.",
+     "Delete Columns takes a field out of the query, not out of the table."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Adding every field",
+     "why": "The result is as hard to read as the table.",
+     "right": "Only the fields that answer the question"
+    },
+    {
+     "wrong": "Waiting for the result in Design View",
+     "why": "The grid shows only the question.",
+     "right": "Click Run"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two fields",
+     "task": "<p>Make a new query on Instruments that shows <strong>Instrument</strong> and <strong>Stock</strong>. Run it.</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "open": "Instruments",
+      "tools": []
+     },
+     "explain": "<p>Click Query Design, add the table, and double-click the two fields. You see 8 records.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field Instrument]",
+      "[Add field Stock]",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "Stock"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The wrong order",
+     "task": "<p>This query shows the price first and the name last. Put <strong>Instrument</strong> first.</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "queries": [
+       {
+        "name": "Names first",
+        "of": "Instruments",
+        "grid": [
+         [
+          "MonthPrice"
+         ],
+         [
+          "Instrument"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Names first",
+      "tools": []
+     },
+     "explain": "<p>Click the small arrow over Instrument. It moves the column to the left. In Access, you drag the grey bar.</p>",
+     "do": [
+      "[Move column Instrument to 1]",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Names first",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "MonthPrice"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Add only the fields you need.",
+    "Click Run to see the result."
+   ]
+  },
+  {
+   "id": "find-an-exact-match",
+   "lesson": "find-an-exact-match",
+   "title": "Criteria for an exact match",
+   "intro": "<p>Criteria are the rules for the records. You type them in the row <strong>Criteria</strong>, under the field that you want to test.</p><ul><li><strong>Text</strong> has quotation marks: \"Wind\"</li><li><strong>Numbers</strong> have none: 12</li></ul>",
+   "terms": [
+    {
+     "term": "Criteria",
+     "say": "The rules a record must pass to be in the result."
+    },
+    {
+     "term": "Quotation marks",
+     "say": "The marks \" \" around text in criteria, such as \"Dog\". Numbers do not need them."
+    }
+   ],
+   "steps": [
+    "Find the field that holds the value.",
+    "Click the row <strong>Criteria</strong> in that column.",
+    "Type the whole value. Access puts the quotation marks around text.",
+    "Click <strong>Run</strong> and read the result: is it what you asked for?"
+   ],
+   "access": {
+    "mouse": "click the <strong>Criteria</strong> row under the field and type the value.",
+    "note": "You can type Dog with no quotation marks. When you leave the box, Access adds them for you. The row <strong>or</strong> is for a second value. You learn that in Section 6."
+   },
+   "images": [
+    {
+     "src": "access-course/criteria-choose-the-records.svg",
+     "alt": "The word Dog is in the Criteria row, under the field Species. Biscuit and Rolo pass the test. Misty is a cat and Pepper is a rabbit, so they are not in the result",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/quotation-marks-for-text.svg",
+     "alt": "Text criteria have quotation marks, such as Dog in quotation marks. Number criteria are digits only, such as 4. Currency criteria are digits only too, such as 25 with no dollar sign",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Only the wind instruments",
+    "intro": "<p>Run this query. Then go back and change the criteria to <strong>Strings</strong>.</p>",
+    "base": {
+     "file": "music-school",
+     "query": true,
+     "tables": [
+      {
+       "name": "Instruments",
+       "fields": [
+        [
+         "InstrumentID",
+         "auto"
+        ],
+        [
+         "Instrument",
+         "text"
+        ],
+        [
+         "Family",
+         "text"
+        ],
+        [
+         "MonthPrice",
+         "money"
+        ],
+        [
+         "Stock",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Violin",
+         "Strings",
+         15,
+         6
+        ],
+        [
+         2,
+         "Flute",
+         "Wind",
+         12,
+         4
+        ],
+        [
+         3,
+         "Guitar",
+         "Strings",
+         10,
+         9
+        ],
+        [
+         4,
+         "Drum kit",
+         "Percussion",
+         30,
+         1
+        ],
+        [
+         5,
+         "Trumpet",
+         "Wind",
+         18,
+         3
+        ],
+        [
+         6,
+         "Cello",
+         "Strings",
+         25,
+         2
+        ],
+        [
+         7,
+         "Keyboard",
+         "Keys",
+         20,
+         5
+        ],
+        [
+         8,
+         "Triangle",
+         "Percussion",
+         2,
+         12
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "queries": [
+      {
+       "name": "By family",
+       "of": "Instruments",
+       "grid": [
+        [
+         "Instrument"
+        ],
+        [
+         "Family",
+         {
+          "criteria": "\"Wind\""
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "By family",
+     "tools": []
+    },
+    "explain": [
+     "With \"Wind\" you see Flute and Trumpet.",
+     "With \"Strings\" you see Violin, Guitar and Cello.",
+     "\"String\" finds nothing, because the value must match the whole field."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\"Wind\" under Instrument",
+     "why": "No instrument has the name Wind.",
+     "right": "\"Wind\" under Family"
+    },
+    {
+     "wrong": "\"12\" under MonthPrice",
+     "why": "Quotation marks are for text, and a price is a number.",
+     "right": "12"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Percussion",
+     "task": "<p>Change this query, so that it finds only the <strong>Percussion</strong> instruments.</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "queries": [
+       {
+        "name": "Percussion",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "Family"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Percussion",
+      "tools": []
+     },
+     "explain": "<p>Type Percussion in the Criteria row under Family. You see Drum kit and Triangle.</p>",
+     "do": [
+      "Column Family: Criteria = Percussion",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Percussion",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "Family",
+          {
+           "criteria": "\"Percussion\""
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Exactly $20",
+     "task": "<p>A parent has $20 a month. Make a new query with <strong>Instrument</strong> and <strong>MonthPrice</strong> that finds what costs exactly <strong>20</strong>.</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "open": "Instruments",
+      "tools": []
+     },
+     "explain": "<p>Type 20 under MonthPrice, with no quotation marks and no $ sign. The answer is Keyboard.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field Instrument]",
+      "[Add field MonthPrice]",
+      "Column MonthPrice: Criteria = 20",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "MonthPrice",
+          {
+           "criteria": "20"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Type the criteria under the field you want to test.",
+    "The value must match the whole field."
+   ]
+  },
+  {
+   "id": "compare-numbers",
+   "lesson": "compare-numbers",
+   "title": "Comparing numbers",
+   "intro": "<p>With a <strong>comparison operator</strong> you ask for a range of values.</p><ul><li><strong>&gt;</strong> more than</li><li><strong>&gt;=</strong> this or more</li><li><strong>&lt;</strong> less than</li><li><strong>&lt;=</strong> this or less</li><li><strong>&lt;&gt;</strong> not equal to</li></ul>",
+   "terms": [
+    {
+     "term": "Comparison operator",
+     "say": "A sign that compares two values, such as &gt; (more than) or &lt; (less than)."
+    },
+    {
+     "term": "Not equal to (<>)",
+     "say": "A sign that finds every value except the one you type."
+    }
+   ],
+   "steps": [
+    "Say the question in words: is it “more than” or “this or more”?",
+    "Choose the sign.",
+    "Type the sign and then the number, with the = at the end: &gt;= and &lt;=.",
+    "Run the query, and look at the records with exactly that number. Should they be there?"
+   ],
+   "access": {
+    "mouse": "type the sign and the number in the <strong>Criteria</strong> row, with no space, such as <strong>&gt;=5</strong>.",
+    "note": "For money, type only the number. Leave out the money sign."
+   },
+   "images": [
+    {
+     "src": "access-course/four-comparison-signs.svg",
+     "alt": "The ages 3, 4, 5, 6 and 7. More than 5 finds 6 and 7. More than or equal to 5 finds 5, 6 and 7. Less than 5 finds 3 and 4. Less than or equal to 5 finds 3, 4 and 5",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/not-equal-to.svg",
+     "alt": "The criteria are not equal to Dog. Misty the cat, Pepper the rabbit and Hazel the guinea pig are in the result. Biscuit and Rolo are dogs, so they are left out",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Up to $15 a month",
+    "intro": "<p>Run this query. Then change <strong>&lt;=15</strong> to <strong>&lt;15</strong> and run it again. Which instrument goes away?</p>",
+    "base": {
+     "file": "music-school",
+     "query": true,
+     "tables": [
+      {
+       "name": "Instruments",
+       "fields": [
+        [
+         "InstrumentID",
+         "auto"
+        ],
+        [
+         "Instrument",
+         "text"
+        ],
+        [
+         "Family",
+         "text"
+        ],
+        [
+         "MonthPrice",
+         "money"
+        ],
+        [
+         "Stock",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Violin",
+         "Strings",
+         15,
+         6
+        ],
+        [
+         2,
+         "Flute",
+         "Wind",
+         12,
+         4
+        ],
+        [
+         3,
+         "Guitar",
+         "Strings",
+         10,
+         9
+        ],
+        [
+         4,
+         "Drum kit",
+         "Percussion",
+         30,
+         1
+        ],
+        [
+         5,
+         "Trumpet",
+         "Wind",
+         18,
+         3
+        ],
+        [
+         6,
+         "Cello",
+         "Strings",
+         25,
+         2
+        ],
+        [
+         7,
+         "Keyboard",
+         "Keys",
+         20,
+         5
+        ],
+        [
+         8,
+         "Triangle",
+         "Percussion",
+         2,
+         12
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "queries": [
+      {
+       "name": "Up to 15",
+       "of": "Instruments",
+       "grid": [
+        [
+         "Instrument"
+        ],
+        [
+         "MonthPrice",
+         {
+          "criteria": "<=15"
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Up to 15",
+     "tools": []
+    },
+    "explain": [
+     "&lt;=15 finds Violin, Flute, Guitar and Triangle.",
+     "&lt;15 leaves out Violin, because it costs exactly 15.",
+     "“Up to 15” includes 15, so &lt;=15 is right here."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=>5",
+     "why": "The signs are the wrong way round.",
+     "right": ">=5"
+    },
+    {
+     "wrong": ">$20",
+     "why": "Criteria for money have no money sign.",
+     "right": ">20"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "More than 5 in stock",
+     "task": "<p>Change this query, so that it finds instruments with <strong>more than 5</strong> in stock.</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "queries": [
+       {
+        "name": "Many",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "Stock"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Many",
+      "tools": []
+     },
+     "explain": "<p>Type &gt;5 under Stock. You see Violin, Guitar and Triangle. Keyboard has exactly 5, so it is not there.</p>",
+     "do": [
+      "Column Stock: Criteria = >5",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Many",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "Stock",
+          {
+           "criteria": ">5"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "No strings",
+     "task": "<p>A pupil does not want an instrument with strings. Make a new query with <strong>Instrument</strong> and <strong>Family</strong> that finds everything <strong>but</strong> the family Strings.</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "open": "Instruments",
+      "tools": []
+     },
+     "explain": "<p>Type &lt;&gt;Strings under Family. You see 5 instruments.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field Instrument]",
+      "[Add field Family]",
+      "Column Family: Criteria = <>Strings",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "Family",
+          {
+           "criteria": "<>\"Strings\""
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "&gt; and &lt; leave out the number you type.",
+    "&gt;= and &lt;= include it."
+   ]
+  },
+  {
+   "id": "sort-a-query-and-hide-a-field",
+   "lesson": "sort-a-query-and-hide-a-field",
+   "title": "Sorting a query and hiding a field",
+   "intro": "<p>The row <strong>Sort</strong> puts the result in order. With two sorts, the field on the <strong>left</strong> is the main one.</p><p>The box <strong>Show</strong> decides if you see a field in the result. A hidden field still does its work.</p>",
+   "terms": [
+    {
+     "term": "Sort row",
+     "say": "The row of the design grid where you choose Ascending or Descending."
+    },
+    {
+     "term": "Show box",
+     "say": "A tick box in the design grid. Clear the tick to hide the field in the result."
+    }
+   ],
+   "steps": [
+    "Put the main sort field on the left, and the second one to the right of it.",
+    "Choose <strong>Ascending</strong> or <strong>Descending</strong> under each one.",
+    "Take the tick out of <strong>Show</strong> under a field that you do not want to see.",
+    "Run the query."
+   ],
+   "access": {
+    "mouse": "click the <strong>Sort</strong> row under a field and choose <strong>Ascending</strong> or <strong>Descending</strong>.",
+    "note": "To move a field, click the thin grey bar over its column. Then drag the bar to the left or to the right. On this page, use the small arrows on the bar."
+   },
+   "images": [
+    {
+     "src": "access-course/sort-from-the-left.svg",
+     "alt": "The grid has Species on the left and Age on the right, both ascending. The result is in order of Species first: Cat 2, Cat 9, Dog 4, Dog 5, Dog 7. Inside each species, the youngest is first",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/hide-a-field.svg",
+     "alt": "Species has the criteria Dog, but its Show box is empty. The result shows only the names and ages of the dogs. The field Species still chooses the records",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The wind instruments, cheapest first",
+    "intro": "<p>Run this query. You do not see the field Family, but it chooses the records.</p>",
+    "access": {
+     "mouse": "click the box in the <strong>Show</strong> row to take the tick away.",
+     "note": "When you save and close a query, Access may move a hidden field to the right side of the grid. The result stays the same."
+    },
+    "base": {
+     "file": "music-school",
+     "query": true,
+     "tables": [
+      {
+       "name": "Instruments",
+       "fields": [
+        [
+         "InstrumentID",
+         "auto"
+        ],
+        [
+         "Instrument",
+         "text"
+        ],
+        [
+         "Family",
+         "text"
+        ],
+        [
+         "MonthPrice",
+         "money"
+        ],
+        [
+         "Stock",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Violin",
+         "Strings",
+         15,
+         6
+        ],
+        [
+         2,
+         "Flute",
+         "Wind",
+         12,
+         4
+        ],
+        [
+         3,
+         "Guitar",
+         "Strings",
+         10,
+         9
+        ],
+        [
+         4,
+         "Drum kit",
+         "Percussion",
+         30,
+         1
+        ],
+        [
+         5,
+         "Trumpet",
+         "Wind",
+         18,
+         3
+        ],
+        [
+         6,
+         "Cello",
+         "Strings",
+         25,
+         2
+        ],
+        [
+         7,
+         "Keyboard",
+         "Keys",
+         20,
+         5
+        ],
+        [
+         8,
+         "Triangle",
+         "Percussion",
+         2,
+         12
+        ]
+       ],
+       "lock": true
+      }
+     ],
+     "queries": [
+      {
+       "name": "Wind",
+       "of": "Instruments",
+       "grid": [
+        [
+         "Instrument"
+        ],
+        [
+         "MonthPrice",
+         {
+          "sort": "Ascending"
+         }
+        ],
+        [
+         "Family",
+         {
+          "criteria": "\"Wind\"",
+          "show": false
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ],
+     "open": "Wind",
+     "tools": []
+    },
+    "explain": [
+     "The result has Flute for $12 and Trumpet for $18.",
+     "MonthPrice has an ascending sort, so the lowest price comes first.",
+     "Family is hidden: there is no tick in Show."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting the column of a field that you do not want to see",
+     "why": "Its criteria and its sort are gone too.",
+     "right": "Take the tick out of Show"
+    },
+    {
+     "wrong": "The main sort field on the right",
+     "why": "A query sorts from left to right.",
+     "right": "Move it to the left"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The dearest first",
+     "task": "<p>Change this query, so that the instrument with the <strong>highest</strong> price comes first.</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "queries": [
+       {
+        "name": "Dearest first",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "MonthPrice"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Dearest first",
+      "tools": []
+     },
+     "explain": "<p>Choose Descending under MonthPrice. Drum kit is first.</p>",
+     "do": [
+      "Column MonthPrice: Sort = Descending",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Dearest first",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "MonthPrice",
+          {
+           "sort": "Descending"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "By family, then by price",
+     "task": "<p>Make a new query with <strong>Family</strong>, <strong>MonthPrice</strong> and <strong>Instrument</strong>, in this order. Sort by Family (A to Z), and in each family by MonthPrice (lowest first).</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "open": "Instruments",
+      "tools": []
+     },
+     "explain": "<p>Both sorts are Ascending. Family is on the left, so it is the main one. Keyboard is first, because Keys comes first in A to Z.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field Family]",
+      "[Add field MonthPrice]",
+      "[Add field Instrument]",
+      "Column Family: Sort = Ascending",
+      "Column MonthPrice: Sort = Ascending",
+      "[Run]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Family",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "MonthPrice",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "Instrument"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "A query sorts by the field on the left first.",
+    "A hidden field can still have criteria or a sort."
+   ]
+  },
+  {
+   "id": "save-and-run-again",
+   "lesson": "save-and-run-again",
+   "title": "Saving a query and running it again",
+   "intro": "<p>A saved query keeps the <strong>question</strong>. The data stays in the table. So the same query can give a new answer tomorrow.</p>",
+   "terms": [
+    {
+     "term": "Saved query",
+     "say": "A query kept in the Navigation Pane. It keeps the question, not the answer."
+    }
+   ],
+   "steps": [
+    "Click <strong>Save</strong>, or press <kbd>Ctrl</kbd> + <kbd>S</kbd>.",
+    "Type a name that says what the query finds.",
+    "Later, double-click the query in the Navigation Pane to run it.",
+    "Is it open already? Close it and open it again."
+   ],
+   "access": {
+    "path": "File > Save",
+    "win": "Ctrl + S",
+    "note": "Access asks for a name the first time. A table and a query cannot have the same name."
+   },
+   "images": [
+    {
+     "src": "access-course/a-query-keeps-the-question.svg",
+     "alt": "The saved query Dogs keeps the question: Species is Dog. On Monday the table has 3 dogs, and the result has 3 records. On Friday the table has 4 dogs, and the same query gives 4 records",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/result-and-table-share-the-data.svg",
+     "alt": "In the result of a query, the age of Rolo changes from 7 to 8. The same record in the table Animals changes to 8 too, because there is only one copy of the data",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Nearly gone",
+    "intro": "<p>The query <strong>Nearly gone</strong> finds a stock of 3 or less. In the table, change the stock of <strong>Flute</strong> to <strong>3</strong>. Then open the query.</p>",
+    "base": {
+     "file": "music-school",
+     "query": true,
+     "tables": [
+      {
+       "name": "Instruments",
+       "fields": [
+        [
+         "InstrumentID",
+         "auto"
+        ],
+        [
+         "Instrument",
+         "text"
+        ],
+        [
+         "Family",
+         "text"
+        ],
+        [
+         "MonthPrice",
+         "money"
+        ],
+        [
+         "Stock",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Violin",
+         "Strings",
+         15,
+         6
+        ],
+        [
+         2,
+         "Flute",
+         "Wind",
+         12,
+         4
+        ],
+        [
+         3,
+         "Guitar",
+         "Strings",
+         10,
+         9
+        ],
+        [
+         4,
+         "Drum kit",
+         "Percussion",
+         30,
+         1
+        ],
+        [
+         5,
+         "Trumpet",
+         "Wind",
+         18,
+         3
+        ],
+        [
+         6,
+         "Cello",
+         "Strings",
+         25,
+         2
+        ],
+        [
+         7,
+         "Keyboard",
+         "Keys",
+         20,
+         5
+        ],
+        [
+         8,
+         "Triangle",
+         "Percussion",
+         2,
+         12
+        ]
+       ]
+      }
+     ],
+     "queries": [
+      {
+       "name": "Nearly gone",
+       "of": "Instruments",
+       "grid": [
+        [
+         "Instrument"
+        ],
+        [
+         "Stock",
+         {
+          "criteria": "<=3"
+         }
+        ]
+       ]
+      }
+     ],
+     "open": "Instruments",
+     "tools": []
+    },
+    "explain": [
+     "Before the change, the query finds 3 instruments.",
+     "After the change, Flute is in the result too.",
+     "If you change a stock in the result, the table changes as well."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Keeping the name Query1",
+     "why": "Nobody knows what it finds.",
+     "right": "A name such as Nearly gone"
+    },
+    {
+     "wrong": "Thinking that the result is a copy",
+     "why": "A change in the result goes to the table.",
+     "right": "Type in a result only when you want to change the data"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What does it show?",
+     "task": "<p>The saved query Wind shows 2 records today. Tomorrow, the school buys a clarinet and adds it to the table. How many records does the query show then?</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "queries": [
+       {
+        "name": "Wind",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "Family",
+          {
+           "criteria": "\"Wind\""
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "Wind",
+      "tools": []
+     },
+     "explain": "<p>3. A clarinet is a wind instrument, and the query looks in the table each time that you run it.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Save it",
+     "task": "<p>Make a new query with <strong>Instrument</strong> and <strong>MonthPrice</strong> for everything that costs <strong>less than $15</strong>. Save it with the name <strong>Under 15</strong>.</p>",
+     "starter": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "open": "Instruments",
+      "tools": []
+     },
+     "explain": "<p>Type &lt;15 under MonthPrice, then click Save. You find the query in the Navigation Pane.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field Instrument]",
+      "[Add field MonthPrice]",
+      "Column MonthPrice: Criteria = <15",
+      "[Save Query1 as Under 15]"
+     ],
+     "solution": {
+      "file": "music-school",
+      "query": true,
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "auto"
+         ],
+         [
+          "Instrument",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "MonthPrice",
+          "money"
+         ],
+         [
+          "Stock",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Violin",
+          "Strings",
+          15,
+          6
+         ],
+         [
+          2,
+          "Flute",
+          "Wind",
+          12,
+          4
+         ],
+         [
+          3,
+          "Guitar",
+          "Strings",
+          10,
+          9
+         ],
+         [
+          4,
+          "Drum kit",
+          "Percussion",
+          30,
+          1
+         ],
+         [
+          5,
+          "Trumpet",
+          "Wind",
+          18,
+          3
+         ],
+         [
+          6,
+          "Cello",
+          "Strings",
+          25,
+          2
+         ],
+         [
+          7,
+          "Keyboard",
+          "Keys",
+          20,
+          5
+         ],
+         [
+          8,
+          "Triangle",
+          "Percussion",
+          2,
+          12
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Under 15",
+        "of": "Instruments",
+        "grid": [
+         [
+          "Instrument"
+         ],
+         [
+          "MonthPrice",
+          {
+           "criteria": "<15"
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Run a saved query again to get an answer from the data as it is now.",
+    "If you change data in the result, you change the table too."
+   ]
+  }
+ ]
+}

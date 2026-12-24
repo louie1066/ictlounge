@@ -1,0 +1,96 @@
+{
+ "title": "Logic Gates Basic: Build Circuits That Decide",
+ "page_title": "Learn Logic Gates: Free Course on AND, OR and NOT",
+ "intro": "Find out how a computer makes decisions. A logic gate looks at 1s and 0s and gives an answer: 1 or 0. In this course you learn three gates, AND, OR and NOT. You join them with wires, tap the switches and watch the lamp.",
+ "description": "A free logic gates course for beginners aged 11 and up. Learn AND, OR and NOT with truth tables, symbols and expressions, and build circuits in your browser.",
+ "level": "Beginner",
+ "teaches": "Logic gates: inputs and outputs, NOT, AND and OR gates, gate symbols, truth tables, logic expressions and logic circuits",
+ "before": "You do not need to know anything first. If you know that a light can be on or off, you can start.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea with a story, a picture and a worked example.",
+  "<strong>Try:</strong> tap the switches in a real circuit. The lamp and the truth table change at once.",
+  "<strong>Check:</strong> answer quick quiz questions, fill in the blanks, fill in truth tables and write expressions.",
+  "<strong>Build:</strong> tap a gate to add it. Tap a dot, then another dot, to join them with a wire. <strong>Submit</strong> tests every row. If a row is wrong, it shows you which one.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the board.",
+  "<strong>Save:</strong> your progress and your circuits are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
+  "<strong>Links to your exam:</strong> the symbols, words and tables match <a href=\"../igcse-cs/boolean-logic.html\">Unit 10 Boolean Logic</a> of Cambridge IGCSE Computer Science. You can also build freely in the <a href=\"../tools/logic-gate-simulator.html\">Logic Gate Simulator</a>."
+ ],
+ "sections": [
+  {
+   "number": 1,
+   "picture": {
+    "src": "logic-course/section-1-one-gate.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Three small circuits. An AND gate with inputs 1 and 1 turns its lamp on. An OR gate with inputs 1 and 0 turns its lamp on. A NOT gate with input 1 turns its lamp off"
+   },
+   "title": "One Gate at a Time",
+   "summary": "Learn what 1 and 0 mean, then meet the NOT, AND and OR gates one by one. Learn to read and write logic expressions and truth tables.",
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "worksheet": {
+    "online": "worksheet-1.json",
+    "file": "logic-course/section-1-worksheet.pdf",
+    "answer": "logic-course/section-1-answers.pdf"
+   }
+  },
+  {
+   "number": 2,
+   "picture": {
+    "src": "logic-course/section-2-treasure-chest.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "An open treasure chest full of gold coins. Below it is its lock: K and C go into an OR gate, and the result and G go into an AND gate that gives X"
+   },
+   "title": "Pairs",
+   "summary": "Join two gates together, use three inputs and learn why brackets matter.",
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "worksheet": {
+    "online": "worksheet-2.json",
+    "file": "logic-course/section-2-worksheet.pdf",
+    "answer": "logic-course/section-2-answers.pdf"
+   }
+  },
+  {
+   "number": 3,
+   "picture": {
+    "src": "logic-course/section-3-rocket.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A rocket lifting off. Below it is its launch circuit: C and W go into an AND gate, L goes into a NOT gate, and a second AND gate joins them to give X"
+   },
+   "title": "Threes",
+   "summary": "Build circuits with three gates, and turn stories and expressions into circuits.",
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "worksheet": {
+    "online": "worksheet-3.json",
+    "file": "logic-course/section-3-worksheet.pdf",
+    "answer": "logic-course/section-3-answers.pdf"
+   }
+  },
+  {
+   "number": 4,
+   "picture": {
+    "src": "logic-course/section-4-escape-door.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A lab door that swings open to a sunny garden, with a red alarm light and a lever. Below it is its lock: L and NOT A go into an AND gate, A and C go into another AND gate, and an OR gate joins them to give X"
+   },
+   "title": "Bigger Circuits",
+   "summary": "Use four and five gates, wake a ghost, count votes and escape from a locked lab.",
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "worksheet": {
+    "online": "worksheet-4.json",
+    "file": "logic-course/section-4-worksheet.pdf",
+    "answer": "logic-course/section-4-answers.pdf"
+   }
+  }
+ ],
+ "next_course": {
+  "href": "../logic-course-2/index.html",
+  "label": "Next: Logic Gates Advanced"
+ }
+}

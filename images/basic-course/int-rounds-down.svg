@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>INT rounds down. INT 3.1 gives 3, INT 3.9 also gives 3, and INT 7 gives 7.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">INT rounds down</text>
+  <rect x="50" y="90" width="200" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="150" y="138" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INT 3.1</text>
+  <path d="M262 127H376" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="390" y="90" width="200" height="74" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490" y="140" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="50" y="186" width="200" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="150" y="234" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INT 3.9</text>
+  <path d="M262 223H376" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="390" y="186" width="200" height="74" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490" y="236" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="50" y="282" width="200" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="150" y="330" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INT 7</text>
+  <path d="M262 319H376" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="390" y="282" width="200" height="74" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490" y="332" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7</text>
+  <text x="320" y="412" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3.9 is close to 4, but INT still gives 3.</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A LAMBDA with a LET inside. LAMBDA names the values that come from outside: width and height. LET names a step on the way: price</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">LET inside LAMBDA</text>
+  <rect x="20" y="62" width="600" height="296" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="104" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LAMBDA(width,height,</text>
+  <text x="40" y="140" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">names the values from outside</text>
+  <rect x="60" y="162" width="530" height="176" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="80" y="204" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LET(price,width*height*0.02,</text>
+  <text x="80" y="238" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">names a step on the way</text>
+  <text x="80" y="284" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">IF(price&gt;50,</text>
+  <text x="80" y="320" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price*0.9,price)))</text>
+  <path d="M320 364V396" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="180" y="404" width="280" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">(60,80) gives 86.4</text>
+</svg>

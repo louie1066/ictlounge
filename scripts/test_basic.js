@@ -1,0 +1,82 @@
+/* Tests for the BASIC course: the language (js/basic-run.js) and the Star Rescue game (content/basic-course/star-rescue.bas).
+   Run: node scripts/test_basic.js            (add --play for a longer run of 300 games) */
+"use strict";
+const fs = require("fs"), path = require("path");
+const { Machine, SPEED } = require("../js/basic-run.js");
+let good = 0, bad = 0;
+function ok(name, yes, extra) { if (yes) { good++; } else { bad++; console.log("FAIL " + name + (extra === undefined ? "" : "  got: " + JSON.stringify(extra))); } }
+function run(src, frames, opts) {
+  const m = new Machine(Object.assign({ seed: 1 }, opts)), errors = m.load(src);
+  if (errors.length) { return { m, error: errors[0].message, text: "" }; }
+  m.start();
+  for (let i = 0; i < (frames || 200) && m.state === "running"; i++) { m.frame(); }
+  return { m, error: m.error && m.error.message, text: m.text() };
+}
+const out = (src, want) => { const r = run(src); ok(src, r.text === want && !r.error, r.error || r.text); };
+const err = (src, part) => { const r = run(src); ok(src, r.error && r.error.includes(part), r.error || r.text); };
+
+// Numbers, text and the order of sums
+out('10 PRINT 2+3*4', "14"); out('10 PRINT (2+3)*4', "20"); out('10 PRINT -2^2', "-4"); out('10 PRINT 2^3^2', "64");
+out('10 PRINT 7/2;" ";1/3', "3.5 0.33333333"); out('10 PRINT 100000000', "1E+8"); out('10 PRINT 0.5;" ";INT -2.5', "0.5 -3");
+out('10 PRINT NOT 1=2', "1"); out('10 PRINT 5 AND 0;5 AND 1;0 OR 3', "051"); out('10 PRINT "yes" AND 1>0', "yes"); out('10 PRINT ABS -5+1', "6");
+out('10 PRINT SQR 9^2', "9"); out('10 PRINT 1<2;1>2;1<>2;2<=2;2>=3', "10110"); out('10 PRINT "a"<"b";"a"="a"', "11");
+out('10 LET a$="HELLO": PRINT a$(2);a$(2 TO 4);a$(TO 2);a$(4 TO);"[";a$(3 TO 2);"]"', "EELLHELO[]");
+out('10 LET a$="HELLO"\n20 LET a$(2 TO 3)="ipx"\n30 PRINT a$;LEN a$', "HipLO5");
+out('10 PRINT CHR$ 65;CODE "A";STR$ 12+"3";VAL "2*3"', "A651236"); out('10 PRINT BIN 00011000;" ";BIN 11', "24 3"); out('10 PRINT "say ""hi"""', 'say "hi"');
+out('10 let Score=5: print SCORE', "5"); out('10 PRINT \u201Chi\u201D', "hi"); out('10 PRINT "\u00A35"', "`5");
+// PRINT layout
+out('10 PRINT "a","b"', "a               b"); out('10 PRINT "a"\'"b"', "a\nb"); out('10 PRINT AT 1,2;"x";AT 0,0;"y"', "y\n  x"); out('10 PRINT TAB 3;"x"', "   x");
+out('10 PRINT "a";\n20 PRINT "b"\n30 PRINT\n40 PRINT "c"', "ab\n\nc");
+out('10 FOR n=1 TO 24\n20 PRINT n\n30 NEXT n', Array.from({ length: 22 }, (_, i) => i + 3).join("\n"));
+// Loops, jumps, arrays, data
+out('10 FOR n=1 TO 3: PRINT n;: NEXT n: PRINT n', "1234"); out('10 FOR n=9 TO 1 STEP -4: PRINT n;: NEXT n', "951"); out('10 FOR n=5 TO 1: PRINT "no": NEXT n: PRINT "ok"', "ok");
+out('10 FOR a=1 TO 2\n20 FOR b=1 TO 2\n30 PRINT a;b;" ";\n40 NEXT b\n50 NEXT a', "11 12 21 22");
+out('10 IF 1=2 THEN PRINT "a": PRINT "b"\n20 IF 1=1 THEN PRINT "c": PRINT "d"', "c\nd"); out('10 GO TO 25\n20 PRINT "a"\n30 PRINT "b"', "b"); out('10 GOTO 9000\n20 PRINT 1', "");
+out('10 GO SUB 100: PRINT "b"\n20 STOP\n100 PRINT "a";: RETURN', "ab"); out('10 IF 1 THEN GO SUB 100: PRINT "x"\n20 STOP\n100 PRINT "a";: RETURN', "ax");
+out('10 DIM a(3): LET a(2)=7: PRINT a(1);a(2)', "07"); out('10 DIM a(2,3): LET a(2,3)=5: PRINT a(2,3)', "5"); out('10 DIM a$(2,4): LET a$(1)="abcdef": LET a$(2)="x": PRINT a$(1);a$(2);"|";a$(1,2 TO 3)', "abcdx   |bc");
+out('10 READ a,b$: PRINT a;b$\n20 RESTORE 50: READ a: PRINT a\n40 DATA 1,"z"\n50 DATA 2*4', "1z\n8"); out('10 LET a=1: DIM a(2): PRINT a;a(1)', "10");
+out('30 PRINT "c"\n10 PRINT "a"\n20 PRINT "b"', "a\nb\nc"); out('10 PRINT "a": STOP: PRINT "b"', "a"); out('10 REM PRINT 1: PRINT 2', "");
+out('10 PRINT "old": CLS: PRINT "new"', "new"); out('10 PRINT INK 2;PAPER 6;BRIGHT 1;"x";ATTR (0,0)', "x114"); out('10 PRINT "Q";SCREEN$ (0,0)', "QQ");
+out('10 POKE USR "a",BIN 11110000: PRINT CHR$ 144', "?"); out('10 PRINT CHR$ 144', "A");
+// Clear messages with the line number
+err('10 PRINT x', "Line 10: There is no variable called x"); err('10 PRIMT "a"', "Did you mean PRINT?"); err('10 x=5', "Start with LET"); err('10 LET a$=5', "holds text"); err('10 LET a="x"', "ends in $");
+err('10 PRINT "a', "quote mark is missing"); err('10 PRINT 1/0', "divide by 0"); err('10 GO SUB 10', "without a RETURN"); err('10 RETURN', "nowhere to go back"); err('10 NEXT n', "has no FOR"); err('10 FOR n=2 TO 1', "has no NEXT");
+err('10 DIM a(3)\n20 LET a(4)=1', "Line 20: a(4) does not exist"); err('10 READ a', "no DATA left"); err('10 READ a\n20 DATA "x"', "DATA in line 20 is text"); err('10 PRINT AT 22,0;"x"', "off the screen"); err('10 INK 12', "0 to 9");
+err('10 IF 1=1 PRINT 2', "needs THEN"); err('10 IF 1=1 THEN 50', "THEN GO TO 50"); err('10 PRINT "a"+1', "STR$"); err('10 LET name$="x"', "one letter and $"); err('10 PLOT 1,1', "real Spectrum command"); err('PRINT 1', "line number"); err('10 PRINT (1+2', "closing bracket"); err('10 PRINT 1\n10 PRINT 2', "two lines"); err('10 LET a$="abc": PRINT a$(5)', "3 characters"); err('10 IF 1=1 THEN', "after THEN"); err('10 CLS 5', "does not need");
+
+// The clock: an endless loop never freezes, and time is the same on every device
+{
+  const m = new Machine(); m.load("10 LET n=0\n20 LET n=n+1\n30 GO TO 20"); m.start(); for (let i = 0; i < 50; i++) { m.frame(); }
+  ok("endless loop keeps running", m.state === "running" && Math.abs(m.vars.n - 25 * SPEED) < 5, m.vars.n); m.stop(); ok("stop works", m.state === "done");
+  const t = (src) => { const x = new Machine(); x.load(src); x.start(); let n = 0; while (x.state === "running" && n < 999) { x.frame(); n++; } return n; };
+  ok("PAUSE 50 is one second", t("10 PAUSE 50") === 51, t("10 PAUSE 50")); ok("BEEP takes its time", t("10 BEEP 1,0") >= 50 && t("10 BEEP 1,0") <= 52, t("10 BEEP 1,0"));
+  ok("BEEP .04 and PAUSE 1 fit in 3 frames", t("10 FOR n=1 TO 10: BEEP .04,1: PAUSE 1: NEXT n") <= 32 && t("10 FOR n=1 TO 10: PAUSE 3: NEXT n") === 31);
+}
+// Keys: two at once, a quick tap, PAUSE 0
+{
+  const m = new Machine(), src = '10 LET a=0: LET b=0\n20 IF INKEY$="o" THEN LET a=a+1\n30 IF INKEY$=" " THEN LET b=b+1\n40 PAUSE 3: GO TO 20';
+  m.load(src); m.start(); m.frame(); m.keyDown("o"); m.keyDown(" "); for (let i = 0; i < 30; i++) { m.frame(); }
+  ok("two keys held together", m.vars.a >= 9 && m.vars.b === m.vars.a, m.vars); m.keyUp("o"); m.keyUp(" "); m.frame(); m.frame(); m.frame(); m.frame();
+  const a = m.vars.a; for (let i = 0; i < 9; i++) { m.frame(); } ok("keys let go", m.vars.a === a);
+  for (let d = 0; d < 3; d++) { const before = m.vars.a; for (let i = 0; i < d; i++) { m.frame(); } m.keyDown("o"); m.keyUp("o"); for (let i = 0; i < 12; i++) { m.frame(); } ok("a quick tap counts once " + d, m.vars.a === before + 1, m.vars.a - before); }
+  const p = new Machine(); p.load("10 PAUSE 0\n20 PRINT INKEY$"); p.start(); for (let i = 0; i < 99; i++) { p.frame(); } ok("PAUSE 0 waits", p.state === "running"); p.keyDown("k"); p.frame(); p.frame(); ok("PAUSE 0 ends with a key", p.text() === "k", p.text());
+}
+// INPUT, typed lines, saving
+{
+  const m = new Machine(); m.load('10 INPUT "Name? ";n$;"Age? ";a\n20 PRINT n$;a'); m.start(); m.frame();
+  ok("INPUT waits", m.state === "asking" && m.text().includes("Name? ")); m.answer("Ann"); ok("INPUT number check", m.answer("x") !== "" && m.answer("12") === ""); m.frame(); m.frame(); ok("INPUT", m.text().startsWith("Ann12"), m.text());
+  const e = new Machine(); ok("enter", e.enter('20 PRINT "b"') === "" && e.enter('10 PRINT "a"') === "" && e.lines.length === 2); e.enter("RUN"); e.frame(); e.frame(); ok("typed RUN", e.text() === "a\nb", e.text());
+  e.enter("CLS"); e.frame(); e.enter("LIST"); e.frame(); ok("LIST", e.text() === '  10 PRINT "a"\n  20 PRINT "b"', e.text()); e.enter("20"); ok("a number alone removes the line", e.lines.length === 1); ok("typed mistake", e.enter("PRNT 1").includes("PRINT"));
+  const d = {}, store = { get: (k) => d[k] || null, set: (k, v) => { d[k] = v; } }, prog = '10 DIM b(1): LOAD "best" DATA b()\n20 PRINT b(1)\n30 LET b(1)=b(1)+5: SAVE "best" DATA b()';
+  ok("nothing saved yet", run(prog, 9, { store }).text === "0"); ok("saved for next time", run(prog, 9, { store }).text === "5");
+}
+// Submit: "again" checks, seeds and typed answers (js/basic-course.js)
+{
+  const { mark } = require("../js/basic-course.js"), dice = '10 INPUT "Add? ";a\n20 PRINT "Sum ";INT (RND*6)+1+a';
+  const again = (inputs, seed, text) => mark([{ type: "again", inputs, seed, checks: [{ type: "output_has", text }] }], dice, ["0"]).marks[0].ok;
+  ok("again: seeds 1, 524 and 786 give 1, 4 and 6", again(["0"], 1, "Sum 1") && again(["0"], 524, "Sum 4") && again(["0"], 786, "Sum 6"));
+  ok("again types its own answers", again(["10"], 786, "Sum 16") && !again(["10"], 786, "Sum 6")); ok("again without an answer fails", !again([], 1, "Sum 1"));
+}
+module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
+const game = path.join(__dirname, "test_basic_game.js");
+if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }

@@ -1,0 +1,1989 @@
+{
+ "title": "Section 3 Notes: Dynamic Arrays",
+ "summary": "Notes for Excel Expert Section 3: formulas that spill, the # sign, FILTER, SORT, SORTBY, UNIQUE, SEQUENCE and RANDARRAY.",
+ "concepts": [
+  {
+   "id": "one-formula-many-cells",
+   "lesson": "one-formula-many-cells",
+   "title": "One Formula, Many Cells",
+   "intro": "<p>One formula can work on a whole column and fill all the cells it needs. You never fill it down.</p>",
+   "terms": [
+    {
+     "term": "Array",
+     "say": "A block of values that Excel works on together.",
+     "eg": "B2:B6"
+    },
+    {
+     "term": "Dynamic array formula",
+     "say": "One formula that can give many answers.",
+     "eg": "=B2:B6*C2:C6"
+    },
+    {
+     "term": "Spill",
+     "say": "The answers fill the empty cells next to the formula.",
+     "eg": "Type in D2, fills D2:D6"
+    },
+    {
+     "term": "Spill range",
+     "say": "All the cells that the answers fill.",
+     "eg": "D2:D6"
+    },
+    {
+     "term": "# (spill sign)",
+     "say": "Means the whole spill range, whatever its size.",
+     "eg": "=SUM(D2#)",
+     "mark": "#"
+    },
+    {
+     "term": "#SPILL!",
+     "say": "The error you see when something is in the way.",
+     "eg": "Clear the cell in the way"
+    }
+   ],
+   "steps": [
+    "Click the first cell and check that the cells under it are empty.",
+    "Type = and drag over the whole column, not just one cell.",
+    "Press Enter once. The answers spill down.",
+    "To use all of them in another formula, write the first cell and #, such as D2#.",
+    "To change or delete the answers, go to the first cell."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/one-formula-many-cells.svg",
+     "alt": "The formula =B2:B6*C2:C6 is typed in D2 only. An arrow shows that it fills all five cells from D2 to D6 with 36, 30, 40, 10 and 80",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/the-spill-range.svg",
+     "alt": "D2 holds the formula. D3 to D6 only show its answers. A blue line goes around D2 to D6, with the words: edit here beside D2",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/something-in-the-way.svg",
+     "alt": "Before and after. The word ask is in D5, so D2 shows #SPILL!. When D5 is empty, the answers fill D2 to D6",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/the-spill-sign.svg",
+     "alt": "The formula =SUM(D2#) in parts. D2 is the cell with the formula and # means all of its answers. An arrow goes to a blue line around D2 to D6",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/beside-a-table.svg",
+     "alt": "Two places for a spilling formula. Inside the table it shows #SPILL!. Beside the table it works, and it grows when the table gets a new row",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "While you type a formula, drag across all the answers. Excel writes D2# for you.",
+    "note": "D2# works only when D2 holds the formula that spills."
+   },
+   "example": {
+    "title": "A music school",
+    "intro": "<p>D2 multiplies the lessons by the price. Change <strong>B3</strong> to <strong>10</strong>. Which cells change?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Class",
+      "B1": "Lessons",
+      "C1": "Price",
+      "D1": "Cost",
+      "A2": "Guitar",
+      "B2": "6",
+      "C2": "20",
+      "A3": "Piano",
+      "B3": "4",
+      "C3": "25",
+      "A4": "Drums",
+      "B4": "3",
+      "C4": "22",
+      "A5": "Flute",
+      "B5": "5",
+      "C5": "18",
+      "D2": "=B2:B5*C2:C5",
+      "F1": "Total",
+      "F2": "=SUM(D2#)"
+     },
+     "cols": 6,
+     "rows": 7,
+     "widths": {
+      "A": 72,
+      "B": 78,
+      "C": 74,
+      "D": 78,
+      "E": 78,
+      "F": 78,
+      "G": 70
+     },
+     "adv": [
+      "arrays"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "F1"
+     ],
+     "open": [
+      "B3"
+     ],
+     "target": [
+      "B3"
+     ]
+    },
+    "explain": [
+     "At first, the piano costs 4 × 25 = 100 and the total is 376.",
+     "With 10 lessons, D3 shows 250 and F2 shows 526."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=B2*C2 when you want the whole list",
+     "why": "This gives only one answer.",
+     "right": "=B2:B5*C2:C5"
+    },
+    {
+     "wrong": "Typing in D4 to correct one answer",
+     "why": "Something is in the way then, so D2 shows #SPILL!.",
+     "right": "Change the formula in D2 or the numbers in the list"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Shorter lessons",
+     "task": "<p>Each price goes down by 3. In <strong>D2</strong>, show all the new prices with one formula.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Class",
+       "B1": "Lessons",
+       "C1": "Price",
+       "D1": "New",
+       "A2": "Guitar",
+       "B2": "6",
+       "C2": "20",
+       "A3": "Piano",
+       "B3": "4",
+       "C3": "25",
+       "A4": "Drums",
+       "B4": "3",
+       "C4": "22",
+       "A5": "Flute",
+       "B5": "5",
+       "C5": "18"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Class",
+       "B1": "Lessons",
+       "C1": "Price",
+       "D1": "New",
+       "A2": "Guitar",
+       "B2": "6",
+       "C2": "20",
+       "A3": "Piano",
+       "B3": "4",
+       "C3": "25",
+       "A4": "Drums",
+       "B4": "3",
+       "C4": "22",
+       "A5": "Flute",
+       "B5": "5",
+       "C5": "18",
+       "D2": "=C2:C5-3"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "explain": "<p>The range C2:C5 has four cells, so there are four answers.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The cheapest class",
+     "task": "<p>In <strong>F2</strong>, show the smallest cost. Use the <strong>#</strong> sign.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Class",
+       "B1": "Lessons",
+       "C1": "Price",
+       "D1": "Cost",
+       "A2": "Guitar",
+       "B2": "6",
+       "C2": "20",
+       "A3": "Piano",
+       "B3": "4",
+       "C3": "25",
+       "A4": "Drums",
+       "B4": "3",
+       "C4": "22",
+       "A5": "Flute",
+       "B5": "5",
+       "C5": "18",
+       "D2": "=B2:B5*C2:C5",
+       "F1": "Smallest"
+      },
+      "cols": 6,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "target": [
+       "F2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Class",
+       "B1": "Lessons",
+       "C1": "Price",
+       "D1": "Cost",
+       "A2": "Guitar",
+       "B2": "6",
+       "C2": "20",
+       "A3": "Piano",
+       "B3": "4",
+       "C3": "25",
+       "A4": "Drums",
+       "B4": "3",
+       "C4": "22",
+       "A5": "Flute",
+       "B5": "5",
+       "C5": "18",
+       "D2": "=B2:B5*C2:C5",
+       "F1": "Smallest",
+       "F2": "=MIN(D2#)"
+      },
+      "cols": 6,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ]
+     },
+     "explain": "<p>D2# means D2:D5. The drums cost 66.</p>"
+    }
+   ],
+   "remember": [
+    "Type the formula in one cell only. Excel fills the rest.",
+    "To change the answers, edit the first cell. You cannot edit the others.",
+    "If you see #SPILL!, clear or move what is in the way.",
+    "A formula cannot spill inside an Excel table. Put it outside the table."
+   ]
+  },
+  {
+   "id": "filter-function",
+   "lesson": "filter-function",
+   "title": "FILTER",
+   "intro": "<p>FILTER copies the rows that pass a test to a new place. When the data changes, the result changes too.</p>",
+   "terms": [
+    {
+     "term": "FILTER",
+     "say": "Shows only the rows that pass a test.",
+     "eg": "=FILTER(A2:C9,C2:C9=\"Out\")",
+     "mark": "FILTER"
+    },
+    {
+     "term": "Array",
+     "say": "The first part: the cells you want to show.",
+     "eg": "=FILTER(A2:C9,C2:C9=\"Out\")",
+     "mark": "A2:C9"
+    },
+    {
+     "term": "Include",
+     "say": "The second part: the test for each row.",
+     "eg": "=FILTER(A2:C9,C2:C9=\"Out\")",
+     "mark": "C2:C9=\"Out\""
+    },
+    {
+     "term": "If empty",
+     "say": "The third part: what to show when no row passes.",
+     "eg": "\"None\""
+    },
+    {
+     "term": "#CALC!",
+     "say": "The error you see when no row passes and If empty is missing.",
+     "eg": "Add \"None\""
+    }
+   ],
+   "steps": [
+    "Type =FILTER( and select the cells to show, without the headings.",
+    "Type a comma and write the test for one column, with the same rows.",
+    "Put text in quotation marks. Do not put them around numbers.",
+    "Type a comma and what to show when there is nothing, such as \"None\".",
+    "Close the bracket and press Enter."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/filter-takes-some-rows.svg",
+     "alt": "A list of eight tools. The five rows that say Out are yellow. Arrows go to a new list with only those five rows",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/filter-keeps-up.svg",
+     "alt": "Two ways to filter. The FILTER function updates at once when a tool comes back. The filter buttons still show the old rows until you click Reapply",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/filter-if-empty.svg",
+     "alt": "Two formulas that look for an axe. Without the third part, FILTER shows #CALC!. With None as the third part, it shows None",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Lookup & Reference > FILTER",
+    "note": "FILTER copies the values, not the colours or number formats. Format the result cells yourself."
+   },
+   "example": {
+    "title": "Who comes on Monday?",
+    "intro": "<p>Change <strong>C3</strong> to <strong>Mon</strong>. Who joins the list?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Class",
+      "C1": "Day",
+      "A2": "Aya",
+      "B2": "Guitar",
+      "C2": "Mon",
+      "A3": "Bo",
+      "B3": "Piano",
+      "C3": "Tue",
+      "A4": "Cleo",
+      "B4": "Guitar",
+      "C4": "Thu",
+      "A5": "Dan",
+      "B5": "Drums",
+      "C5": "Mon",
+      "A6": "Eli",
+      "B6": "Piano",
+      "C6": "Mon",
+      "A7": "Fay",
+      "B7": "Flute",
+      "C7": "Thu",
+      "E1": "Monday",
+      "E2": "=FILTER(A2:A7,C2:C7=\"Mon\",\"None\")"
+     },
+     "cols": 5,
+     "rows": 9,
+     "widths": {
+      "A": 72,
+      "B": 78,
+      "C": 74,
+      "D": 78,
+      "E": 78,
+      "F": 78,
+      "G": 70
+     },
+     "adv": [
+      "arrays"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "E1"
+     ],
+     "open": [
+      "C3"
+     ],
+     "target": [
+      "C3"
+     ]
+    },
+    "explain": [
+     "At first, the list shows Aya, Dan and Eli.",
+     "After the change, Bo is in the list too."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=FILTER(A2:A7,C2:C6=\"Mon\")",
+     "why": "The test has five rows, but the list has six.",
+     "right": "=FILTER(A2:A7,C2:C7=\"Mon\")"
+    },
+    {
+     "wrong": "=FILTER(A2:A7,C2:C7=Mon)",
+     "why": "Excel thinks that Mon is a name.",
+     "right": "Write \"Mon\" in quotation marks"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Guitar players",
+     "task": "<p>In <strong>E2</strong>, list the names and the days of the guitar players. Tip: show columns A to C. If there are none, show None.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Day",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "Mon",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "Tue",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "Thu",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "Mon",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "Mon",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "Thu",
+       "E1": "Name",
+       "F1": "Class",
+       "G1": "Day"
+      },
+      "cols": 7,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Day",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "Mon",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "Tue",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "Thu",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "Mon",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "Mon",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "Thu",
+       "E1": "Name",
+       "F1": "Class",
+       "G1": "Day",
+       "E2": "=FILTER(A2:C7,B2:B7=\"Guitar\",\"None\")"
+      },
+      "cols": 7,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "F1",
+       "G1"
+      ]
+     },
+     "explain": "<p>Aya comes on Monday and Cleo on Thursday.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A class with nobody in it",
+     "task": "<p><strong>E2</strong> looks for people who play the harp and shows an error. Change the formula, so that it shows <strong>Nobody</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Day",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "Mon",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "Tue",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "Thu",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "Mon",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "Mon",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "Thu",
+       "E1": "Harp",
+       "E2": "=FILTER(A2:A7,B2:B7=\"Harp\")"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "open": [
+       "E2"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Day",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "Mon",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "Tue",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "Thu",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "Mon",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "Mon",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "Thu",
+       "E1": "Harp",
+       "E2": "=FILTER(A2:A7,B2:B7=\"Harp\",\"Nobody\")"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ]
+     },
+     "explain": "<p>#CALC! means that no row passes and that If empty is missing.</p>"
+    }
+   ],
+   "remember": [
+    "The test must have the same number of rows as the data.",
+    "Put text in quotation marks, as in \"Out\". Do not put them around numbers.",
+    "Always add If empty, so you never see #CALC!.",
+    "FILTER updates when the data changes. The filter buttons do not until you reapply them."
+   ]
+  },
+  {
+   "id": "filter-with-two-conditions",
+   "lesson": "filter-with-two-conditions",
+   "title": "FILTER with Two Conditions",
+   "intro": "<p>Join two tests with * when both must be true. Use + when one is enough.</p>",
+   "terms": [
+    {
+     "term": "* (and)",
+     "say": "Both tests must be true.",
+     "eg": "(B2:B9=\"Drill\")*(C2:C9=\"Out\")",
+     "mark": "*"
+    },
+    {
+     "term": "+ (or)",
+     "say": "One test or both must be true.",
+     "eg": "(B2:B9=\"Drill\")+(B2:B9=\"Saw\")",
+     "mark": "+"
+    },
+    {
+     "term": "1 and 0",
+     "say": "Excel counts TRUE as 1 and FALSE as 0.",
+     "eg": "1*0 = 0, so the row is hidden"
+    },
+    {
+     "term": "Test in brackets",
+     "say": "Each test needs its own pair of brackets.",
+     "eg": "(D2:D9>20)"
+    }
+   ],
+   "steps": [
+    "Write each test in its own brackets.",
+    "Ask yourself: must both be true, or is one enough?",
+    "Put * between the tests for and.",
+    "Put + between the tests for or.",
+    "Add If empty at the end."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/and-with-ones-and-zeros.svg",
+     "alt": "Three tools and two tests. A drill that is out gives 1 times 1, which is 1, so it shows. A drill that is in gives 1 times 0, and a saw that is out gives 0 times 1. Both are 0, so they are hidden",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/or-adds-the-tests.svg",
+     "alt": "Two circles, Drill and Saw. With plus, everything in the two circles shows: one test is enough. Any answer that is not 0 counts as true",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/and-gives-one-answer.svg",
+     "alt": "AND looks at all eight rows and gives one answer, FALSE. The star gives eight answers, one for each row, so FILTER can use them",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "You can use + and * together: ((B2:B9=\"Drill\") + (B2:B9=\"Saw\")) * (C2:C9=\"Out\").",
+    "note": "This finds the drills and saws that are out. Put the <strong>or</strong> part in an extra pair of brackets, because Excel multiplies before it adds."
+   },
+   "example": {
+    "title": "Level 3 or higher in guitar",
+    "intro": "<p>Change the <strong>*</strong> in <strong>E2</strong> to <strong>+</strong>. Why does the list get longer?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Class",
+      "C1": "Level",
+      "A2": "Aya",
+      "B2": "Guitar",
+      "C2": "5",
+      "A3": "Bo",
+      "B3": "Piano",
+      "C3": "2",
+      "A4": "Cleo",
+      "B4": "Guitar",
+      "C4": "1",
+      "A5": "Dan",
+      "B5": "Drums",
+      "C5": "4",
+      "A6": "Eli",
+      "B6": "Piano",
+      "C6": "6",
+      "A7": "Fay",
+      "B7": "Flute",
+      "C7": "3",
+      "E1": "Names",
+      "E2": "=FILTER(A2:A7,(B2:B7=\"Guitar\")*(C2:C7>=3),\"None\")"
+     },
+     "cols": 5,
+     "rows": 9,
+     "widths": {
+      "A": 72,
+      "B": 78,
+      "C": 74,
+      "D": 78,
+      "E": 78,
+      "F": 78,
+      "G": 70
+     },
+     "adv": [
+      "arrays"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "E1"
+     ],
+     "open": [
+      "E2"
+     ],
+     "target": [
+      "E2"
+     ]
+    },
+    "explain": [
+     "With *, only Aya plays the guitar and has level 3 or higher.",
+     "With +, everybody who plays the guitar <strong>or</strong> has level 3 or higher is in the list. Only Bo is not."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "B2:B7=\"Guitar\"*C2:C7>=3",
+     "why": "Excel multiplies before it compares.",
+     "right": "(B2:B7=\"Guitar\")*(C2:C7>=3)"
+    },
+    {
+     "wrong": "AND(B2:B7=\"Guitar\",C2:C7>=3)",
+     "why": "AND gives one answer for the whole list.",
+     "right": "Use * between the tests"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Two classes together",
+     "task": "<p>The drums and the flute share a concert. In <strong>E2</strong>, list the names of everybody in these two classes.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Level",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "5",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "2",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "1",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "4",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "6",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "3",
+       "E1": "Concert"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Level",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "5",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "2",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "1",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "4",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "6",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "3",
+       "E1": "Concert",
+       "E2": "=FILTER(A2:A7,(B2:B7=\"Drums\")+(B2:B7=\"Flute\"),\"None\")"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ]
+     },
+     "explain": "<p>Nobody is in both classes, so use +. The list shows Dan and Fay.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "In the middle",
+     "task": "<p>In <strong>E2</strong>, list the names of the people with a level <strong>from 2 to 4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Level",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "5",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "2",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "1",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "4",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "6",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "3",
+       "E1": "Middle"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Level",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "5",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "2",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "1",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "4",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "6",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "3",
+       "E1": "Middle",
+       "E2": "=FILTER(A2:A7,(C2:C7>=2)*(C2:C7<=4),\"None\")"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ]
+     },
+     "explain": "<p>The level must be 2 or more <strong>and</strong> 4 or less.</p>"
+    }
+   ],
+   "remember": [
+    "Use * for \"and\". Use + for \"or\".",
+    "Put each test in its own brackets.",
+    "Do not use AND or OR here. They give one answer for the whole list, not one for each row."
+   ]
+  },
+  {
+   "id": "sort-and-sortby",
+   "lesson": "sort-and-sortby",
+   "title": "SORT and SORTBY",
+   "intro": "<p>Both put a list in order in new cells. SORT uses the number of a column. SORTBY uses another list.</p>",
+   "terms": [
+    {
+     "term": "SORT",
+     "say": "Puts a list in order in new cells.",
+     "eg": "=SORT(A2:C9,3)",
+     "mark": "SORT"
+    },
+    {
+     "term": "Sort index",
+     "say": "The number of the column to sort by.",
+     "eg": "3 = third column"
+    },
+    {
+     "term": "Sort order",
+     "say": "1 is smallest first or A to Z. -1 is the opposite.",
+     "eg": "=SORT(A2:C9,3,-1)",
+     "mark": "-1"
+    },
+    {
+     "term": "SORTBY",
+     "say": "Sorts one list by the values in another list.",
+     "eg": "=SORTBY(A2:A9,D2:D9,-1)",
+     "mark": "SORTBY"
+    }
+   ],
+   "steps": [
+    "Decide what you want to see: the whole list, or only one column?",
+    "For the whole list, use SORT with the number of the column.",
+    "To show one column in the order of another column, use SORTBY.",
+    "Add -1 for largest first or Z to A.",
+    "Leave empty cells under the formula for the answers."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/sort-makes-a-new-list.svg",
+     "alt": "A list in code order on the left. The formula =SORT(A2:C6,3) makes a new list on the right, from the lowest price to the highest. The first list does not change",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/sort-order-one-or-minus-one.svg",
+     "alt": "Two lists with the same prices. With 1 they go up from 8 to 25. With -1 they go down from 25 to 8",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/sortby-uses-two-lists.svg",
+     "alt": "The formula =SORTBY(A2:A9,D2:D9,-1) in parts: the list to show, the list that decides the order, and -1 for largest first",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/a-new-column.svg",
+     "alt": "Somebody adds a column before the price. SORT still uses column 2, which is now the wrong column. SORTBY still uses the price column",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Lookup & Reference > SORTBY",
+    "note": "You can sort by two lists: <strong>=SORTBY(A2:D9,B2:B9,1,D2:D9,-1)</strong> sorts by tool from A to Z, and then by price, highest first."
+   },
+   "example": {
+    "title": "Hours of practice",
+    "intro": "<p>D2 lists the names, with the most hours first. Change <strong>B4</strong> to <strong>20</strong>. Where does Cleo go?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Hours",
+      "A2": "Aya",
+      "B2": "7",
+      "A3": "Bo",
+      "B3": "12",
+      "A4": "Cleo",
+      "B4": "4",
+      "A5": "Dan",
+      "B5": "9",
+      "A6": "Eli",
+      "B6": "15",
+      "D1": "Most first",
+      "D2": "=SORTBY(A2:A6,B2:B6,-1)"
+     },
+     "cols": 5,
+     "rows": 8,
+     "widths": {
+      "A": 72,
+      "B": 78,
+      "C": 74,
+      "D": 78,
+      "E": 78,
+      "F": 78,
+      "G": 70
+     },
+     "adv": [
+      "arrays"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "D1"
+     ],
+     "open": [
+      "B4"
+     ],
+     "target": [
+      "B4"
+     ]
+    },
+    "explain": [
+     "At first, Eli is at the top with 15 hours and Cleo is last.",
+     "With 20 hours, Cleo goes to the top."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=SORT(A2:B6,-1)",
+     "why": "The second part is the column, so Excel looks for column -1.",
+     "right": "=SORT(A2:B6,2,-1)"
+    },
+    {
+     "wrong": "=SORTBY(A2:A6,B2:B5,-1)",
+     "why": "The lists have different lengths, so you see #VALUE!.",
+     "right": "=SORTBY(A2:A6,B2:B6,-1)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The whole list",
+     "task": "<p>In <strong>D2</strong>, show the names <strong>and</strong> the hours, with the fewest hours first. Use SORT.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Hours",
+       "A2": "Aya",
+       "B2": "7",
+       "A3": "Bo",
+       "B3": "12",
+       "A4": "Cleo",
+       "B4": "4",
+       "A5": "Dan",
+       "B5": "9",
+       "A6": "Eli",
+       "B6": "15",
+       "D1": "Name",
+       "E1": "Hours"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ],
+      "target": [
+       "D2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Hours",
+       "A2": "Aya",
+       "B2": "7",
+       "A3": "Bo",
+       "B3": "12",
+       "A4": "Cleo",
+       "B4": "4",
+       "A5": "Dan",
+       "B5": "9",
+       "A6": "Eli",
+       "B6": "15",
+       "D1": "Name",
+       "E1": "Hours",
+       "D2": "=SORT(A2:B6,2)"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "D1",
+       "E1"
+      ]
+     },
+     "explain": "<p>The hours are in column 2. Smallest first is normal, so you can leave out the 1.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Beginners first",
+     "task": "<p>In <strong>E2</strong>, list only the <strong>classes</strong> (column B), in the order of the level, lowest first.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Level",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "5",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "2",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "1",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "4",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "6",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "3",
+       "E1": "Class"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Level",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "5",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "2",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "1",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "4",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "6",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "3",
+       "E1": "Class",
+       "E2": "=SORTBY(B2:B7,C2:C7)"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ]
+     },
+     "explain": "<p>The levels 1 to 6 decide the order, but you do not see them.</p>"
+    }
+   ],
+   "remember": [
+    "SORT does not change the original list.",
+    "SORT uses a column number. SORTBY uses the column itself, so it still works if you add a column.",
+    "Use -1 for largest first.",
+    "In SORTBY, both lists must be the same length."
+   ]
+  },
+  {
+   "id": "unique-function",
+   "lesson": "unique-function",
+   "title": "UNIQUE",
+   "intro": "<p>UNIQUE takes the repeats out of a list. With SORT and SUMIFS, it makes a report that grows by itself.</p>",
+   "terms": [
+    {
+     "term": "UNIQUE",
+     "say": "Lists each different value once.",
+     "eg": "=UNIQUE(B2:B9)",
+     "mark": "UNIQUE"
+    },
+    {
+     "term": "Exactly once",
+     "say": "Shows only the values that appear one time.",
+     "eg": "=UNIQUE(B2:B9,,TRUE)",
+     "mark": "TRUE"
+    },
+    {
+     "term": "Nested functions",
+     "say": "One function inside another.",
+     "eg": "=SORT(UNIQUE(B2:B9))",
+     "mark": "UNIQUE(B2:B9)"
+    }
+   ],
+   "steps": [
+    "Type =UNIQUE( and select one column, without the heading.",
+    "Put SORT around it for A to Z.",
+    "For values with no repeat at all, add ,,TRUE.",
+    "To add up the numbers for each value, use SUMIFS with the # sign.",
+    "Do you see a value twice? Look for extra spaces."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/unique-each-value-once.svg",
+     "alt": "A list with Drill three times, Saw two times and three other tools. UNIQUE makes a list of five different tools",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/nested-functions-inside-first.svg",
+     "alt": "The formula =SORT(UNIQUE(B2:B9)). Step 1: UNIQUE, on the inside, makes a list. Step 2: SORT, on the outside, puts it in order from A to Z",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/an-extra-space.svg",
+     "alt": "Drill has 5 characters. Drill with an extra space has 6. For UNIQUE, they are two different values",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/once-or-exactly-once.svg",
+     "alt": "Two ways to use UNIQUE on Drill, Drill, Saw and Mixer. The normal way shows Drill, Saw and Mixer. Exactly once shows only Saw and Mixer",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/a-report-with-two-formulas.svg",
+     "alt": "A report made by two formulas. SORT and UNIQUE make the list of tools. SUMIFS with E2# gives a total for each one: Drill 72, Ladder 40, Mixer 125, Saw 45",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Lookup & Reference > UNIQUE",
+    "note": "Data > Remove Duplicates deletes rows for good. UNIQUE leaves your list as it is."
+   },
+   "example": {
+    "title": "The school shop",
+    "intro": "<p>D2 lists each product once, and E2 adds up its sales. Change <strong>A3</strong> to <strong>Picks</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Item",
+      "B1": "Paid",
+      "A2": "Strings",
+      "B2": "30",
+      "A3": "Sticks",
+      "B3": "18",
+      "A4": "Strings",
+      "B4": "24",
+      "A5": "Books",
+      "B5": "45",
+      "A6": "Strings",
+      "B6": "12",
+      "A7": "Books",
+      "B7": "20",
+      "D1": "Item",
+      "E1": "Total",
+      "D2": "=SORT(UNIQUE(A2:A7))",
+      "E2": "=SUMIFS(B2:B7,A2:A7,D2#)"
+     },
+     "cols": 5,
+     "rows": 9,
+     "widths": {
+      "A": 72,
+      "B": 78,
+      "C": 74,
+      "D": 78,
+      "E": 78,
+      "F": 78,
+      "G": 70
+     },
+     "adv": [
+      "arrays"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "D1",
+      "E1"
+     ],
+     "open": [
+      "A3"
+     ],
+     "target": [
+      "A3"
+     ]
+    },
+    "explain": [
+     "At first: Books 65, Sticks 18 and Strings 66.",
+     "Picks takes the place of Sticks, with the same 18. Both formulas change at once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=UNIQUE(A2:A7,TRUE)",
+     "why": "TRUE is in the second place, so Excel compares columns.",
+     "right": "=UNIQUE(A2:A7,,TRUE)"
+    },
+    {
+     "wrong": "=UNIQUE(SORT(A2:A7)",
+     "why": "One bracket is missing at the end.",
+     "right": "Count the brackets: every ( needs one )"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How many classes?",
+     "task": "<p>In <strong>E2</strong>, count how many <strong>different</strong> classes there are. Use one formula.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Day",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "Mon",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "Tue",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "Thu",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "Mon",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "Mon",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "Thu",
+       "E1": "Classes"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Day",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "Mon",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "Tue",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "Thu",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "Mon",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "Mon",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "Thu",
+       "E1": "Classes",
+       "E2": "=COUNTA(UNIQUE(B2:B7))"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ]
+     },
+     "explain": "<p>UNIQUE works first and makes a list of four classes. COUNTA counts them.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Classes with one person",
+     "task": "<p>In <strong>E2</strong>, list the classes that have only <strong>one</strong> person.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Day",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "Mon",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "Tue",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "Thu",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "Mon",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "Mon",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "Thu",
+       "E1": "One person"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Class",
+       "C1": "Day",
+       "A2": "Aya",
+       "B2": "Guitar",
+       "C2": "Mon",
+       "A3": "Bo",
+       "B3": "Piano",
+       "C3": "Tue",
+       "A4": "Cleo",
+       "B4": "Guitar",
+       "C4": "Thu",
+       "A5": "Dan",
+       "B5": "Drums",
+       "C5": "Mon",
+       "A6": "Eli",
+       "B6": "Piano",
+       "C6": "Mon",
+       "A7": "Fay",
+       "B7": "Flute",
+       "C7": "Thu",
+       "E1": "One person",
+       "E2": "=UNIQUE(B2:B7,,TRUE)"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1"
+      ]
+     },
+     "explain": "<p>Guitar and Piano appear two times, so they are left out.</p>"
+    }
+   ],
+   "remember": [
+    "UNIQUE keeps the order of the list. Put SORT around it for A to Z.",
+    "\"Drill\" and \"Drill \" with an extra space are two different values. Clean the data first.",
+    "\"Exactly once\" leaves out every value that is repeated.",
+    "Use table names in your formulas, and the answers grow when you add a row."
+   ]
+  },
+  {
+   "id": "sequence-and-randarray",
+   "lesson": "sequence-and-randarray",
+   "title": "SEQUENCE and RANDARRAY",
+   "intro": "<p>SEQUENCE makes numbers in order. RANDARRAY makes random numbers for games, test data and prize draws.</p>",
+   "terms": [
+    {
+     "term": "SEQUENCE",
+     "say": "Makes a list of numbers that follow a rule.",
+     "eg": "=SEQUENCE(5)",
+     "mark": "SEQUENCE"
+    },
+    {
+     "term": "Rows and columns",
+     "say": "The size of the block to fill.",
+     "eg": "=SEQUENCE(3,4)",
+     "mark": "3,4"
+    },
+    {
+     "term": "Start and step",
+     "say": "The first number, and how much to add each time.",
+     "eg": "=SEQUENCE(5,1,10,10)",
+     "mark": "10,10"
+    },
+    {
+     "term": "RANDARRAY",
+     "say": "Fills cells with random numbers.",
+     "eg": "=RANDARRAY(5,1,1,6,TRUE)",
+     "mark": "RANDARRAY"
+    },
+    {
+     "term": "Whole number",
+     "say": "TRUE gives whole numbers. FALSE gives decimals.",
+     "eg": "TRUE"
+    }
+   ],
+   "steps": [
+    "For numbers in order: =SEQUENCE(rows, columns, start, step).",
+    "For random numbers: =RANDARRAY(rows, columns, smallest, biggest, TRUE).",
+    "Press F9 for new random numbers.",
+    "To keep them, copy the cells and paste them as values in the same place.",
+    "For a random order of names, put RANDARRAY inside SORTBY."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/sequence-across-then-down.svg",
+     "alt": "The block of =SEQUENCE(3,4). An arrow goes across the first row, 1 to 4, then to the next row, 5 to 8, and then to 9 to 12",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/sequence-four-parts.svg",
+     "alt": "The formula =SEQUENCE(5,1,10,10) in four parts: 5 rows, 1 column, start at 10, add 10 each time. The answers are 10, 20, 30, 40 and 50",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/randarray-five-parts.svg",
+     "alt": "The formula =RANDARRAY(5,1,1,6,TRUE) in five parts: 5 rows, 1 column, smallest 1, biggest 6, and TRUE for whole numbers. Five dice show the results",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/keep-random-numbers.svg",
+     "alt": "Before: a formula in B2, and the numbers change all the time. After copy and Paste Values: plain numbers that stay the same",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/random-order-of-names.svg",
+     "alt": "Each name gets a random number: Ana 0.71, Ben 0.12, Chloe 0.48. Sorted by these numbers, the order is Ben, Chloe, Ana",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Paste > Values",
+    "win": "Ctrl + C, then Ctrl + Shift + V",
+    "mac": "Command + C, then Command + Shift + V",
+    "note": "Copy <strong>all</strong> the cells of the spill and paste in the same place."
+   },
+   "example": {
+    "title": "Who plays first?",
+    "intro": "<p>Four people play in a concert. C2 gives the places and D2 gives a random order. Click <strong>Calculate Now</strong> a few times.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "A2": "Aya",
+      "A3": "Bo",
+      "A4": "Cleo",
+      "A5": "Dan",
+      "C1": "Place",
+      "D1": "Player",
+      "C2": "=SEQUENCE(4)",
+      "D2": "=SORTBY(A2:A5,RANDARRAY(4))"
+     },
+     "cols": 4,
+     "rows": 7,
+     "widths": {
+      "A": 72,
+      "B": 78,
+      "C": 74,
+      "D": 78,
+      "E": 78,
+      "F": 78,
+      "G": 70
+     },
+     "adv": [
+      "calc",
+      "arrays"
+     ],
+     "bold": [
+      "A1",
+      "C1",
+      "D1"
+     ]
+    },
+    "explain": [
+     "The places are always 1 to 4.",
+     "The order of the names changes every time, but each name is there once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=SEQUENCE(1,5) for a list that goes down",
+     "why": "This makes 1 row and 5 columns.",
+     "right": "=SEQUENCE(5)"
+    },
+    {
+     "wrong": "Showing the winner while the formula is still there",
+     "why": "The next change on the sheet picks a new winner.",
+     "right": "Paste the result as values first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Room numbers",
+     "task": "<p>The music rooms are 210, 220, 230 and 240. In <strong>A2</strong>, make this list with one formula.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Room"
+      },
+      "cols": 4,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "target": [
+       "A2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Room",
+       "A2": "=SEQUENCE(4,1,210,10)"
+      },
+      "cols": 4,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1"
+      ]
+     },
+     "explain": "<p>4 rows, 1 column, start at 210 and add 10 each time.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A block of seats",
+     "task": "<p>In <strong>A2</strong>, number the seats in the hall: <strong>3 rows</strong> with <strong>5 seats</strong> each, from 1 to 15.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Seats"
+      },
+      "cols": 6,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "target": [
+       "A2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Seats",
+       "A2": "=SEQUENCE(3,5)"
+      },
+      "cols": 6,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 78,
+       "C": 74,
+       "D": 78,
+       "E": 78,
+       "F": 78,
+       "G": 70
+      },
+      "adv": [
+       "arrays"
+      ],
+      "bold": [
+       "A1"
+      ]
+     },
+     "explain": "<p>The first row is 1 to 5, the next row is 6 to 10, and the last row is 11 to 15.</p>"
+    }
+   ],
+   "remember": [
+    "If you leave out columns, start or step, Excel uses 1.",
+    "SEQUENCE fills across each row first, then goes down.",
+    "Random numbers change every time Excel calculates.",
+    "To keep random numbers, copy them and paste them as values.",
+    "Without TRUE at the end, RANDARRAY gives decimals."
+   ]
+  }
+ ]
+}

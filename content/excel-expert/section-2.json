@@ -1,0 +1,3599 @@
+{
+ "lessons": [
+  {
+   "id": "links-to-other-workbooks",
+   "title": "Links to Other Workbooks",
+   "summary": "Read a cell from another file, refresh the link, and break it when you send the file to someone.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Read a cell in another file",
+     "html": "<p>A phone repair desk keeps its costs in one file and its summary in another. You need the total cost in the summary. Do not type the number again. Link to it.</p><!--term--><!--term--><!--term--><ol><li>Click <strong>B3</strong> and type <strong>=</strong>.</li><li>Click the tab <strong>[Costs.xlsx]June</strong> under the grid, then click <strong>B6</strong>.</li><li>Press <kbd>Enter</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "Source workbook",
+       "say": "The file that the data comes from.",
+       "eg": "Costs.xlsx"
+      },
+      {
+       "word": "Destination workbook",
+       "say": "The file that has the link in it.",
+       "eg": "Summary.xlsx"
+      },
+      {
+       "word": "Workbook link",
+       "say": "A formula that reads a cell in another workbook. Its other name is external reference.",
+       "eg": "=[Costs.xlsx]June!$B$6",
+       "mark": "[Costs.xlsx]June!"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/parts-of-a-workbook-link.svg",
+      "alt": "The link =[Costs.xlsx]June!$B$6 in three parts: the file in square brackets, the sheet with an exclamation mark, and the cell",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "June",
+       "B1": "Amount",
+       "A2": "Sales",
+       "B2": "1400",
+       "A3": "Costs",
+       "A4": "Profit",
+       "B4": "=B2-B3"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "links"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A2",
+       "A3",
+       "A4"
+      ],
+      "target": [
+       "B3"
+      ],
+      "other": {
+       "name": "[Costs.xlsx]June",
+       "tab": "Summary.xlsx",
+       "cells": {
+        "A1": "Cost",
+        "B1": "Amount",
+        "A2": "Parts",
+        "B2": "420",
+        "A3": "Rent",
+        "B3": "250",
+        "A4": "Power",
+        "B4": "60",
+        "A5": "Phone",
+        "B5": "120",
+        "A6": "Total",
+        "B6": "850"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1",
+        "A6",
+        "B6"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      },
+      "links": {
+       "open": true
+      }
+     },
+     "excel": {
+      "mouse": "Open both files. Type =, go to the other file with <strong>View > Switch Windows</strong>, click the cell and press Enter.",
+      "note": "You can also copy the cell, then use <strong>Home > Paste > Paste Link</strong>."
+     },
+     "after": "<p>B3 shows <strong>850</strong>, and the profit is <strong>550</strong>. When the costs change, the summary can change too.</p>",
+     "cheat": [
+      {
+       "code": "=[Costs.xlsx]June!$B$6",
+       "say": "Reads B6 on the June sheet of the file Costs.xlsx"
+      }
+     ],
+     "remember": [
+      "Put the file name in square brackets, then the sheet name, then ! and the cell."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Team.xlsx has the formula =[Hours.xlsx]May!C9. Which file is the source?",
+     "options": [
+      "Hours.xlsx",
+      "Team.xlsx",
+      "May",
+      "C9"
+     ],
+     "answer": 0,
+     "explain": "The data comes from Hours.xlsx, so it is the source. Team.xlsx has the link, so it is the destination. May is only a sheet.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Close the source file",
+     "html": "<p>Most of the time, the source file is not open. What happens to the link then?</p><!--term--><ol><li>Click <strong>B3</strong> and read the formula.</li><li>Click <strong>Close Costs.xlsx</strong>. Look at the formula again.</li><li>Click <strong>Open Costs.xlsx</strong> and look once more.</li></ol>",
+     "terms": [
+      {
+       "word": "Full path",
+       "say": "The folders and the file name. Excel shows it when the source is closed.",
+       "eg": "'C:\\Team\\[Costs.xlsx]June'!$B$6",
+       "mark": "C:\\Team\\[Costs.xlsx]"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/open-or-closed-source.svg",
+      "alt": "The same link twice. With the file open, it starts with [Costs.xlsx]. With the file closed, it starts with the folder C:\\Team",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "June",
+       "B1": "Amount",
+       "A2": "Sales",
+       "B2": "1400",
+       "A3": "Costs",
+       "A4": "Profit",
+       "B4": "=B2-B3",
+       "B3": "=[Costs.xlsx]June!$B$6"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "links"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A2",
+       "A3",
+       "A4"
+      ],
+      "other": {
+       "name": "[Costs.xlsx]June",
+       "tab": "Summary.xlsx",
+       "cells": {
+        "A1": "Cost",
+        "B1": "Amount",
+        "A2": "Parts",
+        "B2": "420",
+        "A3": "Rent",
+        "B3": "250",
+        "A4": "Power",
+        "B4": "60",
+        "A5": "Phone",
+        "B5": "120",
+        "A6": "Total",
+        "B6": "850"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1",
+        "A6",
+        "B6"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      },
+      "links": {
+       "open": true
+      }
+     },
+     "after": "<p>The answer is still <strong>850</strong>, because Excel remembers the last value. The path tells Excel where to find the file later. If you move or rename the file, the link can stop working.</p>",
+     "remember": [
+      "When the source is closed, Excel shows the full path as well."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Get the newest values",
+     "html": "<p>Costs.xlsx is closed. A colleague opened it on another computer and changed the rent from 250 to 300. Your summary does not know that yet.</p><!--term--><ol><li>Look at B3. It still shows <strong>850</strong>.</li><li>Click <strong>Refresh all</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Refresh",
+       "say": "Gets the newest values from the source.",
+       "eg": "Data > Workbook Links"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "June",
+       "B1": "Amount",
+       "A2": "Sales",
+       "B2": "1400",
+       "A3": "Costs",
+       "A4": "Profit",
+       "B4": "=B2-B3",
+       "B3": "='C:\\Team\\[Costs.xlsx]June'!$B$6"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "links"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A2",
+       "A3",
+       "A4"
+      ],
+      "other": {
+       "name": "[Costs.xlsx]June",
+       "tab": "Summary.xlsx",
+       "cells": {
+        "A1": "Cost",
+        "B1": "Amount",
+        "A2": "Parts",
+        "B2": "420",
+        "A3": "Rent",
+        "B3": "250",
+        "A4": "Power",
+        "B4": "60",
+        "A5": "Phone",
+        "B5": "120",
+        "A6": "Total",
+        "B6": "850"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1",
+        "A6",
+        "B6"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      },
+      "links": {
+       "open": false,
+       "new": {
+        "B3": "300",
+        "B6": "900"
+       }
+      }
+     },
+     "excel": {
+      "path": "Data > Queries & Connections > Workbook Links",
+      "note": "When you open a file with links, Excel can ask if you want to update them. Click <strong>Update</strong> only if you trust the source file."
+     },
+     "after": "<p>The costs are <strong>900</strong> now, and the profit is <strong>500</strong>. While the source file is open, you do not need Refresh: Excel shows every change at once.</p>",
+     "cheat": [
+      {
+       "code": "Data > Workbook Links > Refresh all",
+       "say": "Gets the newest values from closed files"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The source file is closed. Someone changed a cell in it from 40 to 70. You have not refreshed the link. What does your link show?",
+     "options": [
+      "40",
+      "70",
+      "#REF!",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "Excel keeps the last value that it read. After Refresh, it shows 70.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Watch the $ signs",
+     "html": "<p>You want the price of every part from <strong>Prices.xlsx</strong>. You make one link by clicking, then fill it down.</p><ol><li>Click <strong>B2</strong>. Drag down to <strong>B5</strong> and click <strong>Fill down</strong>, or press <kbd>Ctrl</kbd> + <kbd>D</kbd>. Every row shows 45, which is wrong.</li><li>Click <strong>B2</strong> again. In the formula bar, delete the two <strong>$</strong> signs and press <kbd>Enter</kbd>.</li><li>Select <strong>B2:B5</strong> and fill down again.</li></ol>",
+     "image": {
+      "src": "excel-expert/dollar-signs-in-a-link.svg",
+      "alt": "Fill down with $B$2 gives 45 in every row. Fill down with B2 gives 45, 20 and 35, because the row number changes",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Price",
+       "A2": "Screen",
+       "A3": "Battery",
+       "A4": "Camera",
+       "A5": "Speaker",
+       "B2": "=[Prices.xlsx]Parts!$B$2"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fill": true,
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "other": {
+       "name": "[Prices.xlsx]Parts",
+       "tab": "Repairs.xlsx",
+       "cells": {
+        "A1": "Part",
+        "B1": "Price",
+        "A2": "Screen",
+        "B2": "45",
+        "A3": "Battery",
+        "B3": "20",
+        "A4": "Camera",
+        "B4": "35",
+        "A5": "Speaker",
+        "B5": "15"
+       },
+       "cols": 2,
+       "rows": 5,
+       "bold": [
+        "A1",
+        "B1",
+        "A5",
+        "B5"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      }
+     },
+     "after": "<p>Without the $ signs, the row changes: B2, B3, B4, B5. Each part gets its own price.</p>",
+     "remember": [
+      "A link that you make by clicking has $ signs. Remove them before you fill down."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Break the link",
+     "html": "<p>You want to email the summary to your boss, who does not have Costs.xlsx. A broken link keeps the number, but it does not need the other file.</p><!--term--><ol><li>Click <strong>Break all</strong>. Read the warning, then click <strong>Break Links</strong>.</li><li>Click <strong>B3</strong> and look at the formula bar.</li></ol>",
+     "terms": [
+      {
+       "word": "Break link",
+       "say": "Changes the link into its value.",
+       "eg": "=[Costs.xlsx]June!$B$6 becomes 850",
+       "mark": "850"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/break-a-link.svg",
+      "alt": "Before, the cell holds a link and shows 850. After Break link, the cell holds only the number 850",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "June",
+       "B1": "Amount",
+       "A2": "Sales",
+       "B2": "1400",
+       "A3": "Costs",
+       "A4": "Profit",
+       "B4": "=B2-B3",
+       "B3": "=[Costs.xlsx]June!$B$6"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "links"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A2",
+       "A3",
+       "A4"
+      ],
+      "other": {
+       "name": "[Costs.xlsx]June",
+       "tab": "Summary.xlsx",
+       "cells": {
+        "A1": "Cost",
+        "B1": "Amount",
+        "A2": "Parts",
+        "B2": "420",
+        "A3": "Rent",
+        "B3": "250",
+        "A4": "Power",
+        "B4": "60",
+        "A5": "Phone",
+        "B5": "120",
+        "A6": "Total",
+        "B6": "850"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1",
+        "A6",
+        "B6"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      },
+      "links": {
+       "open": true
+      }
+     },
+     "excel": {
+      "path": "Data > Queries & Connections > Workbook Links > Break all",
+      "note": "Older versions have <strong>Data > Edit Links > Break Link</strong>."
+     },
+     "after": "<p>B3 is a typed number now: <strong>850</strong>. The formula for the profit still works, because it uses only cells in this file.</p>",
+     "remember": [
+      "You cannot undo Break Link, so save a copy of the file first."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the link to cell D4 on the sheet Stock in the file Shop.xlsx.",
+     "code": [
+      "=[[ [Shop.xlsx] ]][[Stock]][[!]]D4"
+     ],
+     "extra": [
+      "Shop.xlsx",
+      ":"
+     ],
+     "explain": "The file name goes in square brackets, then comes the sheet name, then an exclamation mark and the cell."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the July summary",
+     "html": "<ol><li>In <strong>B3</strong>, make a link to the total cost in <strong>[Costs.xlsx]July</strong>.</li><li>In <strong>B4</strong>, work out the profit: sales minus costs.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "July",
+       "B1": "Amount",
+       "A2": "Sales",
+       "B2": "1750",
+       "A3": "Costs",
+       "A4": "Profit"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "links"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A2",
+       "A3",
+       "A4"
+      ],
+      "target": [
+       "B3",
+       "B4"
+      ],
+      "other": {
+       "name": "[Costs.xlsx]July",
+       "tab": "Summary.xlsx",
+       "cells": {
+        "A1": "Cost",
+        "B1": "Amount",
+        "A2": "Parts",
+        "B2": "510",
+        "A3": "Rent",
+        "B3": "300",
+        "A4": "Power",
+        "B4": "55",
+        "A5": "Phone",
+        "B5": "115",
+        "A6": "Total",
+        "B6": "980"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1",
+        "A6",
+        "B6"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      },
+      "links": {
+       "open": true
+      }
+     },
+     "hint": "Type = in B3, click the other tab and click the cell beside Total. For the profit, subtract B3 from B2.",
+     "checks": [
+      {
+       "type": "uses_link",
+       "cell": "B3",
+       "label": "B3 has a link to the total in Costs.xlsx",
+       "fail": "{got}.",
+       "ref": "[Costs.xlsx]July!B6"
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows 980",
+       "fail": "B3 should show 980. It shows {got}.",
+       "is": 980
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows 770",
+       "fail": "B4 should show 770. It shows {got}.",
+       "formula": true,
+       "is": 770
+      }
+     ],
+     "solution": [
+      "B3: =[Costs.xlsx]July!$B$6",
+      "B4: =B2-B3"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: price the parts",
+     "html": "<p>Fill <strong>C2:C5</strong> with the prices from <strong>[Prices.xlsx]Parts</strong>. The parts are in the same order in both files. Then work out quantity times price in <strong>D2:D5</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Qty",
+       "C1": "Price",
+       "D1": "Cost",
+       "A2": "Screen",
+       "B2": "3",
+       "A3": "Battery",
+       "B3": "6",
+       "A4": "Camera",
+       "B4": "2",
+       "A5": "Speaker",
+       "B5": "4"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "f4"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 56,
+       "C": 72,
+       "D": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "C2",
+       "D2",
+       "C3",
+       "D3",
+       "C4",
+       "D4",
+       "C5",
+       "D5"
+      ],
+      "other": {
+       "name": "[Prices.xlsx]Parts",
+       "tab": "Repairs.xlsx",
+       "cells": {
+        "A1": "Part",
+        "B1": "Price",
+        "A2": "Screen",
+        "B2": "45",
+        "A3": "Battery",
+        "B3": "20",
+        "A4": "Camera",
+        "B4": "35",
+        "A5": "Speaker",
+        "B5": "15"
+       },
+       "cols": 2,
+       "rows": 5,
+       "bold": [
+        "A1",
+        "B1",
+        "A5",
+        "B5"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      }
+     },
+     "hint": "Make the first link by clicking, delete its $ signs, then fill down. D2 is =B2*C2.",
+     "checks": [
+      {
+       "type": "uses_link",
+       "cell": "C2",
+       "label": "C2 has a link to [Prices.xlsx]Parts!B2",
+       "fail": "{got}.",
+       "ref": "[Prices.xlsx]Parts!B2"
+      },
+      {
+       "type": "uses_link",
+       "cell": "C5",
+       "label": "C5 has a link to [Prices.xlsx]Parts!B5",
+       "fail": "{got}.",
+       "ref": "[Prices.xlsx]Parts!B5"
+      },
+      {
+       "type": "values",
+       "cell": "C2:C5",
+       "label": "Every part has the right price",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         45
+        ],
+        [
+         20
+        ],
+        [
+         35
+        ],
+        [
+         15
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D2:D5",
+       "label": "Every row has the right cost",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         135
+        ],
+        [
+         120
+        ],
+        [
+         70
+        ],
+        [
+         60
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "C2: =[Prices.xlsx]Parts!B2",
+      "C3: =[Prices.xlsx]Parts!B3",
+      "C4: =[Prices.xlsx]Parts!B4",
+      "C5: =[Prices.xlsx]Parts!B5",
+      "D2: =B2*C2",
+      "D3: =B3*C3",
+      "D4: =B4*C4",
+      "D5: =B5*C5"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready to send",
+     "html": "<p>Costs.xlsx is closed, and somebody has changed it. You want to send this summary to a person who does not have that file.</p><ol><li>Get the newest values.</li><li>Then break the link.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "June",
+       "B1": "Amount",
+       "A2": "Sales",
+       "B2": "1400",
+       "A3": "Costs",
+       "A4": "Profit",
+       "B4": "=B2-B3",
+       "B3": "='C:\\Team\\[Costs.xlsx]June'!$B$6"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "links"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A2",
+       "A3",
+       "A4"
+      ],
+      "other": {
+       "name": "[Costs.xlsx]June",
+       "tab": "Summary.xlsx",
+       "cells": {
+        "A1": "Cost",
+        "B1": "Amount",
+        "A2": "Parts",
+        "B2": "420",
+        "A3": "Rent",
+        "B3": "250",
+        "A4": "Power",
+        "B4": "60",
+        "A5": "Phone",
+        "B5": "120",
+        "A6": "Total",
+        "B6": "850"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1",
+        "A6",
+        "B6"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      },
+      "links": {
+       "open": false,
+       "new": {
+        "B3": "300",
+        "B6": "900"
+       }
+      }
+     },
+     "hint": "Use Refresh all first. If you break the link first, the old value stays for ever. Use Reset sheet to start again.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 has the newest total, 900",
+       "fail": "B3 should show 900. It shows {got}.",
+       "is": 900
+      },
+      {
+       "type": "no_formulas",
+       "cell": "B3",
+       "label": "B3 has no link any more",
+       "fail": "{got}."
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows 500",
+       "fail": "B4 should show 500. It shows {got}.",
+       "formula": true,
+       "is": 500
+      }
+     ],
+     "solution": [
+      "Links: refresh",
+      "Links: break"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calculation-options",
+   "title": "Calculation Options",
+   "summary": "Choose when Excel works out the answers, and find out why a total does not change.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tell Excel to wait",
+     "html": "<p>Excel normally works out every formula after each change. In a very big workbook, this can make you wait. You can switch it off for a time.</p><!--term--><!--term--><!--term--><ol><li>Under <strong>Calculation Options</strong>, choose <strong>Manual</strong>.</li><li>Change <strong>B2</strong> from 3 to <strong>10</strong>. Look at D2 and D5.</li><li>Click <strong>Calculate Now</strong>, or press <kbd>F9</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "Automatic",
+       "say": "Excel works out the answers after every change.",
+       "eg": "Formulas > Calculation Options"
+      },
+      {
+       "word": "Manual",
+       "say": "Excel waits until you tell it to calculate.",
+       "eg": "Calculation Options > Manual"
+      },
+      {
+       "word": "Calculate Now",
+       "say": "Works out every open workbook.",
+       "eg": "F9"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/manual-keeps-old-answers.svg",
+      "alt": "Three steps in Manual. B2 is 3 and the income is 270. B2 changes to 10, but the income is still 270. After F9, the income is 900",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Repair",
+       "B1": "Jobs",
+       "C1": "Price",
+       "D1": "Income",
+       "A2": "Screens",
+       "B2": "3",
+       "C2": "90",
+       "A3": "Batteries",
+       "B3": "5",
+       "C3": "40",
+       "A4": "Cameras",
+       "B4": "2",
+       "C4": "70",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "A5": "Total",
+       "D5": "=SUM(D2:D4)"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "calc"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 60,
+       "C": 64,
+       "D": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A5",
+       "D5"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "excel": {
+      "path": "Formulas > Calculation > Calculation Options",
+      "win": "F9",
+      "mac": "F9 or Fn + F9",
+      "note": "In Manual, the word <strong>Calculate</strong> at the bottom of the window means that some answers are old. Excel also calculates when you save, unless you turn that off."
+     },
+     "after": "<p>D2 stayed at <strong>270</strong> until you calculated. Then it became <strong>900</strong>, and the total went from 610 to <strong>1240</strong>. Under the grid, <strong>Calculate</strong> tells you that some answers are old.</p>",
+     "cheat": [
+      {
+       "code": "F9",
+       "say": "Calculate Now: works out every open workbook"
+      }
+     ],
+     "remember": [
+      "In Manual, old answers stay on the sheet until you press F9."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Calculation is set to Manual. A1 holds 4, and B1 holds =A1*5 and shows 20. You change A1 to 6. What does B1 show now?",
+     "options": [
+      "20",
+      "30",
+      "0",
+      "#VALUE!"
+     ],
+     "answer": 0,
+     "explain": "In Manual, the old answer stays. B1 shows 30 only after you press F9.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "This sheet, or everything?",
+     "html": "<p>There are two ways to calculate. This workbook has two sheets, and it is in Manual.</p><!--term--><ol><li>On the <strong>Desk</strong> sheet, change <strong>B2</strong> from 12 to <strong>20</strong>.</li><li>Click <strong>Calculate Sheet</strong>. B4 changes to 600.</li><li>Go to the <strong>Report</strong> sheet. B2 is still 360.</li><li>Click <strong>Calculate Now</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Calculate Sheet",
+       "say": "Works out only the sheet you are on.",
+       "eg": "Shift + F9"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/f9-or-shift-f9.svg",
+      "alt": "F9 works out all the sheets in all the open files. Shift + F9 works out only the sheet you are on",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Desk",
+       "A2": "Repairs",
+       "B2": "12",
+       "A3": "Price",
+       "B3": "30",
+       "A4": "Income",
+       "B4": "=B2*B3"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "calc"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "A4",
+       "B4"
+      ],
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "B2"
+      ],
+      "state": {
+       "calc": "manual"
+      },
+      "other": {
+       "name": "Report",
+       "tab": "Desk",
+       "edit": true,
+       "cells": {
+        "A1": "Report",
+        "A2": "Income",
+        "B2": "=Desk!B4"
+       },
+       "bold": [
+        "A1"
+       ],
+       "widths": {
+        "A": 92,
+        "B": 92,
+        "C": 92
+       }
+      }
+     },
+     "excel": {
+      "path": "Formulas > Calculation > Calculate Sheet",
+      "win": "Shift + F9",
+      "mac": "Shift + F9",
+      "note": "The mode comes from the first workbook that you open. If that file was saved in Manual, the next files are in Manual too."
+     },
+     "after": "<p>Calculate Sheet left the Report sheet as it was. Calculate Now worked out both sheets, so the report shows <strong>600</strong>.</p>",
+     "cheat": [
+      {
+       "code": "Shift + F9",
+       "say": "Calculate Sheet: works out only this sheet"
+      }
+     ],
+     "remember": [
+      "The setting changes every open workbook, not only this one."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The third choice: Partial",
+     "html": "<p>There is one more choice in the list.</p><!--term--><p>A <strong>Data Table</strong> here is not an Excel Table. It is a special tool that tries many numbers in one formula, so it can be slow. You will use it in Section 6. Everything else works as in Automatic.</p>",
+     "terms": [
+      {
+       "word": "Partial",
+       "say": "Automatic, but Data Tables wait. Older versions call it Automatic Except for Data Tables.",
+       "eg": "Calculation Options > Partial"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You open a colleague's file first, and it was saved in Manual. Then you open your own file. How does your file calculate?",
+     "options": [
+      "In Manual too",
+      "In Automatic, as always",
+      "Only when you save it",
+      "Not at all, because Excel locks it"
+     ],
+     "answer": 0,
+     "explain": "All open workbooks share one setting, and the first file sets it. Look at Calculation Options when your totals do not change.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Why is my total wrong?",
+     "html": "<p>Someone sent you this file. The formulas look right, but the answers are wrong: 3 × 90 is not 180.</p><ol><li>Look at the <strong>Calculation Options</strong> list.</li><li>Choose <strong>Automatic</strong> and watch column D.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Repair",
+       "B1": "Jobs",
+       "C1": "Price",
+       "D1": "Income",
+       "A2": "Screens",
+       "B2": "3",
+       "C2": "90",
+       "A3": "Batteries",
+       "B3": "5",
+       "C3": "40",
+       "A4": "Cameras",
+       "B4": "2",
+       "C4": "70",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "calc"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 60,
+       "C": 64,
+       "D": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "state": {
+       "calc": "manual",
+       "old": {
+        "D2": "180",
+        "D3": "160",
+        "D4": "140"
+       }
+      }
+     },
+     "after": "<p>Nothing was wrong with the formulas. The file was in Manual, and nobody had calculated it. In Automatic, D2 is <strong>270</strong> and D3 is <strong>200</strong>.</p>",
+     "remember": [
+      "If an answer does not change, check Formulas > Calculation Options.",
+      "Go back to Automatic when you finish."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Which key or setting do you need?",
+     "code": [
+      "Calculate every open file: [[F9]]",
+      "Calculate only this sheet: [[Shift + F9]]",
+      "Calculate after every change: [[Automatic]]",
+      "Wait until I say so: [[Manual]]"
+     ],
+     "extra": [
+      "F4",
+      "Ctrl + E"
+     ],
+     "explain": "F4 changes the $ signs in a reference, and Ctrl + E is Flash Fill."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three changes, one calculation",
+     "html": "<ol><li>Set calculation to <strong>Manual</strong>.</li><li>Change the jobs: Screens <strong>6</strong>, Batteries <strong>9</strong>, Cameras <strong>4</strong>.</li><li>Then calculate <strong>once</strong>. Leave the setting on Manual.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Repair",
+       "B1": "Jobs",
+       "C1": "Price",
+       "D1": "Income",
+       "A2": "Screens",
+       "B2": "3",
+       "C2": "90",
+       "A3": "Batteries",
+       "B3": "5",
+       "C3": "40",
+       "A4": "Cameras",
+       "B4": "2",
+       "C4": "70",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "calc"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 60,
+       "C": 64,
+       "D": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ]
+     },
+     "hint": "Choose Manual in the list first. After the third change, press F9 or click Calculate Now.",
+     "checks": [
+      {
+       "type": "calc_mode",
+       "cell": "A1",
+       "label": "Calculation is set to Manual",
+       "fail": "{got}.",
+       "is": "manual"
+      },
+      {
+       "type": "values",
+       "cell": "B2:B4",
+       "label": "The new numbers of jobs are in B2:B4",
+       "fail": "{got}.",
+       "is": [
+        [
+         6
+        ],
+        [
+         9
+        ],
+        [
+         4
+        ]
+       ]
+      },
+      {
+       "type": "calculated",
+       "cell": "D2:D4",
+       "label": "Column D shows the new answers",
+       "fail": "{got}.",
+       "is": [
+        [
+         540
+        ],
+        [
+         360
+        ],
+        [
+         280
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Calculation manual",
+      "B2: 6",
+      "B3: 9",
+      "B4: 4",
+      "Calculate now"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a total from old answers",
+     "html": "<p>This file is in Manual, and some of its answers are old.</p><ol><li>In <strong>D5</strong>, add up <strong>D2:D4</strong>.</li><li>The total uses the old answers. Make all the answers new.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Repair",
+       "B1": "Jobs",
+       "C1": "Price",
+       "D1": "Income",
+       "A2": "Screens",
+       "B2": "3",
+       "C2": "90",
+       "A3": "Batteries",
+       "B3": "5",
+       "C3": "40",
+       "A4": "Cameras",
+       "B4": "2",
+       "C4": "70",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "A5": "Total"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "calc"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 60,
+       "C": 64,
+       "D": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A5"
+      ],
+      "open": [
+       "D5"
+      ],
+      "state": {
+       "calc": "manual",
+       "old": {
+        "D2": "180",
+        "D3": "160"
+       }
+      },
+      "target": [
+       "D5"
+      ]
+     },
+     "hint": "Type =SUM(D2:D4) in D5. It shows 480 at first. Press F9, or choose Automatic.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "D5 has a formula for the total",
+       "fail": "D5 should show 610. It shows {got}.",
+       "formula": true,
+       "is": 610
+      },
+      {
+       "type": "calculated",
+       "cell": "D2:D5",
+       "label": "Every answer in column D is up to date",
+       "fail": "{got}.",
+       "is": [
+        [
+         270
+        ],
+        [
+         200
+        ],
+        [
+         140
+        ],
+        [
+         610
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "D5: =SUM(D2:D4)",
+      "Calculate now"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the total that never changes",
+     "html": "<p>A colleague says: \"I change the jobs, but the income stays the same. The formulas are broken.\" The formulas are fine. Change one setting, so that this never happens again.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Repair",
+       "B1": "Jobs",
+       "C1": "Price",
+       "D1": "Income",
+       "A2": "Screens",
+       "B2": "3",
+       "C2": "90",
+       "A3": "Batteries",
+       "B3": "5",
+       "C3": "40",
+       "A4": "Cameras",
+       "B4": "2",
+       "C4": "70",
+       "D2": "=B2*C2",
+       "D3": "=B3*C3",
+       "D4": "=B4*C4",
+       "A5": "Total",
+       "D5": "=SUM(D2:D4)"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "calc"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 60,
+       "C": 64,
+       "D": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A5",
+       "D5"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "state": {
+       "calc": "manual",
+       "old": {
+        "D2": "90",
+        "D5": "430"
+       }
+      }
+     },
+     "hint": "Calculate Now helps only once. Look at the Calculation Options list.",
+     "checks": [
+      {
+       "type": "calc_mode",
+       "cell": "A1",
+       "label": "Calculation is set to Automatic",
+       "fail": "{got}.",
+       "is": "automatic"
+      },
+      {
+       "type": "calculated",
+       "cell": "D2:D5",
+       "label": "Every answer is up to date",
+       "fail": "{got}.",
+       "is": [
+        [
+         270
+        ],
+        [
+         200
+        ],
+        [
+         140
+        ],
+        [
+         610
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Calculation automatic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ranges-that-others-can-edit",
+   "title": "Ranges That Others Can Edit",
+   "summary": "Protect a sheet, but let each team change its own cells with its own password.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One sheet, three teams",
+     "html": "<p>Three repair desks count their parts in one sheet. Each desk should change only its own column. This sheet is protected already. You work at <strong>Central</strong>, and your password is <strong>central1</strong>.</p><!--term--><!--term--><ol><li>Click <strong>B2</strong> and type <strong>9</strong>. Excel asks for a password. Type <strong>central1</strong> and click <strong>OK</strong>.</li><li>Type <strong>9</strong> in B2 again. Now it works.</li><li>Try to change <strong>C2</strong> with your password.</li></ol><p>Use only the practice passwords from this page. Never type a real password here.</p>",
+     "terms": [
+      {
+       "word": "Allow Edit Ranges",
+       "say": "Lets people change some locked cells on a protected sheet.",
+       "eg": "Review > Allow Edit Ranges"
+      },
+      {
+       "word": "Range password",
+       "say": "Opens only that range.",
+       "eg": "One for each team"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/a-range-for-each-team.svg",
+      "alt": "A protected sheet with three coloured columns, Central, Airport and Mall. Each column has its own key. The headings and the parts are locked for everyone",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Central",
+       "C1": "Airport",
+       "D1": "Mall",
+       "A2": "Screens",
+       "B2": "8",
+       "C2": "5",
+       "D2": "6",
+       "A3": "Batteries",
+       "B3": "12",
+       "C3": "9",
+       "D3": "7",
+       "A4": "Cameras",
+       "B4": "4",
+       "C4": "3",
+       "D4": "5"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "ranges"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 74,
+       "C": 74,
+       "D": 66
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "A4",
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "words": [
+       "central1",
+       "airport1",
+       "mall1",
+       "owner1"
+      ],
+      "state": {
+       "prot": true,
+       "spw": "owner1",
+       "ranges": [
+        {
+         "title": "Central",
+         "box": "B2:B4",
+         "pw": "central1"
+        },
+        {
+         "title": "Airport",
+         "box": "C2:C4",
+         "pw": "airport1"
+        },
+        {
+         "title": "Mall",
+         "box": "D2:D4",
+         "pw": "mall1"
+        }
+       ]
+      }
+     },
+     "excel": {
+      "path": "Review > Protect > Allow Edit Ranges > New",
+      "note": "Excel asks you to type each password twice. In a company, <strong>Permissions</strong> can let named people edit a range without a password."
+     },
+     "after": "<p>Your password opened only the Central column. C2 needs the password of the Airport desk. The headings and column A are not in any range, so nobody can change them.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Make a range yourself",
+     "html": "<p>Now you are the owner of the sheet. It is not protected yet.</p><!--term--><!--term--><ol><li>Select <strong>B2:B4</strong> and click <strong>Allow Edit Ranges</strong>.</li><li>Type the title <strong>Central</strong> and the range password <strong>central1</strong>. Click <strong>Add range</strong>.</li><li>Click <strong>Protect Sheet</strong> in the same box. Type the sheet password <strong>owner1</strong> and click <strong>OK</strong>.</li><li>Try to change B2, then C2.</li></ol><p>Use only the practice passwords from this page. Never type a real password here.</p>",
+     "terms": [
+      {
+       "word": "Range title",
+       "say": "The name you give to the range.",
+       "eg": "Harbour"
+      },
+      {
+       "word": "Sheet password",
+       "say": "Turns off the protection for the whole sheet.",
+       "eg": "Only the owner has it"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Central",
+       "C1": "Airport",
+       "D1": "Mall",
+       "A2": "Screens",
+       "B2": "8",
+       "C2": "5",
+       "D2": "6",
+       "A3": "Batteries",
+       "B3": "12",
+       "C3": "9",
+       "D3": "7",
+       "A4": "Cameras",
+       "B4": "4",
+       "C4": "3",
+       "D4": "5"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "ranges"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 74,
+       "C": 74,
+       "D": 66
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "A4",
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "words": [
+       "central1",
+       "airport1",
+       "mall1",
+       "owner1"
+      ]
+     },
+     "excel": {
+      "path": "Review > Protect > Allow Edit Ranges > New",
+      "note": "Excel asks you to type each password twice. In a company, <strong>Permissions</strong> can let named people edit a range without a password."
+     },
+     "after": "<p>B2 asks for the range password. C2 is locked, and no range opens it. The range did nothing before you protected the sheet.</p>",
+     "cheat": [
+      {
+       "code": "Review > Allow Edit Ranges > New",
+       "say": "Choose cells that people can change on a protected sheet"
+      }
+     ],
+     "remember": [
+      "Set up the ranges first, then protect the sheet.",
+      "Give each team its own range password. Keep the sheet password to yourself."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The Allow Edit Ranges button is grey, and you cannot click it. Why?",
+     "options": [
+      "The sheet is protected already",
+      "The sheet has no formulas",
+      "The file is in OneDrive",
+      "You have not saved the file"
+     ],
+     "answer": 0,
+     "explain": "You can set up ranges only while the sheet is not protected. Click Unprotect Sheet, change the ranges, then protect it again.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Locked is right",
+     "html": "<p>This is a common mistake. Somebody made a range with a password for the Mall desk. But they also <strong>unlocked</strong> the same cells.</p><ol><li>Change <strong>D2</strong> to <strong>1</strong>. Does Excel ask for a password?</li><li>Click <strong>Unprotect Sheet</strong>. Does Excel ask for a password?</li></ol>",
+     "image": {
+      "src": "excel-expert/locked-cells-and-ranges.svg",
+      "alt": "Two ways. A locked cell in a range asks for the password. An unlocked cell in a range does not ask, so anyone can change it",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Central",
+       "C1": "Airport",
+       "D1": "Mall",
+       "A2": "Screens",
+       "B2": "8",
+       "C2": "5",
+       "D2": "6",
+       "A3": "Batteries",
+       "B3": "12",
+       "C3": "9",
+       "D3": "7",
+       "A4": "Cameras",
+       "B4": "4",
+       "C4": "3",
+       "D4": "5"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "ranges"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 74,
+       "C": 74,
+       "D": 66
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "A4",
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "words": [
+       "central1",
+       "airport1",
+       "mall1",
+       "owner1"
+      ],
+      "state": {
+       "prot": true,
+       "unlocked": [
+        "D2:D4"
+       ],
+       "ranges": [
+        {
+         "title": "Mall",
+         "box": "D2:D4",
+         "pw": "mall1"
+        }
+       ]
+      }
+     },
+     "after": "<p>Excel did not ask, both times. The cells were unlocked, so the range password had no effect. And the sheet had no password, so you could turn the protection off. To repair the cells, use <strong>Format Cells > Protection</strong> and tick <strong>Locked</strong>.</p>",
+     "remember": [
+      "Leave the cells in the range locked. Anyone can change an unlocked cell.",
+      "Without a sheet password, anyone can turn the protection off."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A protected sheet has a range called Team A with a password. Its cells are locked. You type in one of them. What happens?",
+     "options": [
+      "Excel asks for the password of Team A",
+      "Excel changes the cell at once",
+      "Excel asks for the sheet password",
+      "Excel unprotects the whole sheet"
+     ],
+     "answer": 0,
+     "explain": "The range password opens only that range. The sheet password turns off the protection for the whole sheet, and only the owner needs it.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in the right order.",
+     "code": [
+      "1. [[Unprotect the sheet]]",
+      "2. [[Add the ranges]]",
+      "3. [[Protect the sheet]]",
+      "4. [[Give each team its password]]"
+     ],
+     "extra": [
+      "Unlock all the cells",
+      "Give everyone the sheet password"
+     ],
+     "explain": "The cells stay locked. Keep the sheet password to yourself, or anyone could change everything."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two desks",
+     "html": "<ol><li>Make a range called <strong>Airport</strong> for <strong>C2:C4</strong>, with the password <strong>airport1</strong>.</li><li>Make a range called <strong>Mall</strong> for <strong>D2:D4</strong>, with the password <strong>mall1</strong>.</li><li>Protect the sheet with the password <strong>owner1</strong>.</li></ol><p>Use only the practice passwords from this page. Never type a real password here.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Central",
+       "C1": "Airport",
+       "D1": "Mall",
+       "A2": "Screens",
+       "B2": "8",
+       "C2": "5",
+       "D2": "6",
+       "A3": "Batteries",
+       "B3": "12",
+       "C3": "9",
+       "D3": "7",
+       "A4": "Cameras",
+       "B4": "4",
+       "C4": "3",
+       "D4": "5"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "ranges"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 74,
+       "C": 74,
+       "D": 66
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "A4",
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "words": [
+       "central1",
+       "airport1",
+       "mall1",
+       "owner1"
+      ]
+     },
+     "hint": "Select the cells before you open Allow Edit Ranges. Add both ranges first, then click Protect Sheet.",
+     "checks": [
+      {
+       "type": "edit_ranges",
+       "cell": "A1",
+       "label": "Airport can edit C2:C4 and Mall can edit D2:D4",
+       "fail": "{got}.",
+       "is": [
+        {
+         "title": "Airport",
+         "box": "C2:C4",
+         "pw": "airport1"
+        },
+        {
+         "title": "Mall",
+         "box": "D2:D4",
+         "pw": "mall1"
+        }
+       ]
+      },
+      {
+       "type": "sheet_password",
+       "cell": "A1",
+       "label": "The sheet is protected with owner1",
+       "fail": "{got}.",
+       "is": "owner1"
+      }
+     ],
+     "solution": [
+      "Edit range C2:C4 as Airport (airport1)",
+      "Edit range D2:D4 as Mall (mall1)",
+      "Protect sheet (owner1)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a column for everyone",
+     "html": "<p>Everyone can write a note in column E, without a password. All the other cells must stay locked.</p><ol><li>Make a range called <strong>Notes</strong> for <strong>E2:E4</strong>. Leave its password empty.</li><li>Protect the sheet with the password <strong>owner1</strong>.</li><li>In <strong>E3</strong>, type <strong>Order more</strong>.</li></ol><p>Use only the practice passwords from this page. Never type a real password here.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Central",
+       "C1": "Airport",
+       "D1": "Mall",
+       "A2": "Screens",
+       "B2": "8",
+       "C2": "5",
+       "D2": "6",
+       "A3": "Batteries",
+       "B3": "12",
+       "C3": "9",
+       "D3": "7",
+       "A4": "Cameras",
+       "B4": "4",
+       "C4": "3",
+       "D4": "5",
+       "E1": "Note"
+      },
+      "cols": 5,
+      "rows": 6,
+      "adv": [
+       "ranges"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 74,
+       "C": 74,
+       "D": 66,
+       "E": 100
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "A4",
+       "B4",
+       "C4",
+       "D4",
+       "E1"
+      ],
+      "words": [
+       "central1",
+       "airport1",
+       "mall1",
+       "owner1"
+      ],
+      "target": [
+       "E3"
+      ]
+     },
+     "hint": "A range without a password is open to all. Only the sheet needs a password here.",
+     "checks": [
+      {
+       "type": "edit_ranges",
+       "cell": "A1",
+       "label": "Notes is for E2:E4 and has no password",
+       "fail": "{got}.",
+       "is": [
+        {
+         "title": "Notes",
+         "box": "E2:E4",
+         "pw": false
+        }
+       ]
+      },
+      {
+       "type": "sheet_password",
+       "cell": "A1",
+       "label": "The sheet is protected with owner1",
+       "fail": "{got}.",
+       "is": "owner1"
+      },
+      {
+       "type": "values",
+       "cell": "E3:E3",
+       "label": "E3 says Order more",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Order more"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Edit range E2:E4 as Notes",
+      "Protect sheet (owner1)",
+      "E3: Order more"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the forgotten row",
+     "html": "<p>The Airport desk (password <strong>airport1</strong>) says: \"We cannot change our cameras.\" The sheet is not protected at the moment, so that you can repair it.</p><ol><li>Find the mistake in the list of ranges. Delete the wrong range and make it again.</li><li>Protect the sheet with <strong>owner1</strong>.</li></ol><p>Use only the practice passwords from this page. Never type a real password here.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "Central",
+       "C1": "Airport",
+       "D1": "Mall",
+       "A2": "Screens",
+       "B2": "8",
+       "C2": "5",
+       "D2": "6",
+       "A3": "Batteries",
+       "B3": "12",
+       "C3": "9",
+       "D3": "7",
+       "A4": "Cameras",
+       "B4": "4",
+       "C4": "3",
+       "D4": "5"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "ranges"
+      ],
+      "widths": {
+       "A": 88,
+       "B": 74,
+       "C": 74,
+       "D": 66
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "A4",
+       "B4",
+       "C4",
+       "D4"
+      ],
+      "words": [
+       "central1",
+       "airport1",
+       "mall1",
+       "owner1"
+      ],
+      "state": {
+       "ranges": [
+        {
+         "title": "Central",
+         "box": "B2:B4",
+         "pw": "central1"
+        },
+        {
+         "title": "Airport",
+         "box": "C2:C3",
+         "pw": "airport1"
+        }
+       ]
+      }
+     },
+     "hint": "The cameras are in row 4. Which cells does the Airport range have?",
+     "checks": [
+      {
+       "type": "edit_ranges",
+       "cell": "A1",
+       "label": "Airport can edit C2:C4, and Central is as before",
+       "fail": "{got}.",
+       "is": [
+        {
+         "title": "Central",
+         "box": "B2:B4",
+         "pw": "central1"
+        },
+        {
+         "title": "Airport",
+         "box": "C2:C4",
+         "pw": "airport1"
+        }
+       ]
+      },
+      {
+       "type": "sheet_password",
+       "cell": "A1",
+       "label": "The sheet is protected with owner1",
+       "fail": "{got}.",
+       "is": "owner1"
+      }
+     ],
+     "solution": [
+      "Delete edit range Airport",
+      "Edit range C2:C4 as Airport (airport1)",
+      "Protect sheet (owner1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "versions-and-read-only-files",
+   "title": "Versions and Read-only Files",
+   "summary": "Go back to an earlier copy of a file, and ask people not to change it. You need Excel for this lesson.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Go back in time",
+     "html": "<p><strong>What you need:</strong> Excel on a computer. For Version History you also need a Microsoft account with <strong>OneDrive</strong>, or <strong>SharePoint</strong> at work or school. Our practice sheet cannot do these jobs, so you do them in Excel and type your result here.</p><p>Somebody deleted half of the shared stock list yesterday. If the file is in OneDrive, Excel has kept earlier copies.</p><!--term--><!--term--><ol><li>Open the file and click <strong>File > Info > Version History</strong>.</li><li>Click a version in the list. It opens as a separate copy, so you can look at it safely.</li><li>Is it the right one? Click <strong>Restore</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Version History",
+       "say": "A list of earlier copies of your file.",
+       "eg": "File > Info > Version History"
+      },
+      {
+       "word": "Restore",
+       "say": "Makes an earlier version the current one.",
+       "eg": "Version History > Restore"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/version-history.svg",
+      "alt": "A list of three versions of Stock.xlsx: today 10:40 with half the list gone, yesterday 16:05 with the full list, and Monday 09:12. An arrow shows that Restore brings back the version from yesterday",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "File > Info > Version History",
+      "mac": "File > Browse Version History",
+      "note": "You can also click the file name at the top of the window. On the web, use File > Info."
+     },
+     "after": "<p>The date and the name beside each version help you to choose. If you need only a few cells, copy them from the old version. Then you do not need to restore the whole file.</p>",
+     "cheat": [
+      {
+       "code": "File > Info > Version History",
+       "say": "Shows earlier versions of a file in OneDrive or SharePoint"
+      }
+     ],
+     "remember": [
+      "Version History works only for files in OneDrive or SharePoint."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A file is saved only on the desktop of your computer, not in OneDrive. Which tool will not work?",
+     "options": [
+      "Version History",
+      "Mark as Final",
+      "Protect Sheet",
+      "Consolidate"
+     ],
+     "answer": 0,
+     "explain": "Version History needs a file in OneDrive or SharePoint. The other tools work with any Excel file.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "You closed it without saving",
+     "html": "<p>What if you click <strong>Don't Save</strong> by mistake? On Windows, there is a second place to look.</p><!--term--><p>Look there soon, because Excel keeps these copies only for a short time. If you find your file, save it at once.</p>",
+     "terms": [
+      {
+       "word": "Recover Unsaved Workbooks",
+       "say": "Finds a file that you closed without saving.",
+       "eg": "File > Info > Manage Workbook"
+      }
+     ],
+     "excel": {
+      "path": "File > Info > Manage Workbook > Recover Unsaved Workbooks",
+      "note": "It works only if AutoRecover is on: <strong>File > Options > Save</strong>. On a Mac, Excel opens recovered files by itself after a crash."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Please do not change this",
+     "html": "<p>You finished a price list. People should read it, but not change it by accident. There are two polite ways to ask.</p><!--term--><!--term--><p>With <strong>Always Open Read-Only</strong>, Excel asks a question when the file opens. With <strong>Mark as Final</strong>, a yellow bar says that the file is final, and it has an <strong>Edit Anyway</strong> button.</p>",
+     "terms": [
+      {
+       "word": "Always Open Read-Only",
+       "say": "Asks readers to open the file without changing it.",
+       "eg": "File > Info > Protect Workbook"
+      },
+      {
+       "word": "Mark as Final",
+       "say": "Tells readers that the file is finished.",
+       "eg": "File > Info > Protect Workbook"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/ask-or-lock.svg",
+      "alt": "Three signs. Always Open Read-Only asks a question. Mark as Final shows a message. A password to open is a real lock",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "File > Info > Protect Workbook > Always Open Read-Only",
+      "note": "Click it again to turn it off."
+     },
+     "after": "<p>Neither of them is a lock. To keep people out, use <strong>File > Info > Protect Workbook > Encrypt with Password</strong>, which you met in Excel Advanced. Keep that password safe, because Microsoft cannot find it for you.</p>",
+     "remember": [
+      "Always Open Read-Only asks. It does not stop people editing.",
+      "Mark as Final is a message, not a lock.",
+      "For real security, use a password to open."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The file has the pay of every worker. Nobody else may read it. What do you use?",
+     "options": [
+      "A password to open",
+      "Mark as Final",
+      "Always Open Read-Only",
+      "Protect Sheet"
+     ],
+     "answer": 0,
+     "explain": "Only a password to open stops other people from reading the file. The others are for people who may read it but should not change it.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Which tool does each job?",
+     "code": [
+      "See how the file was last week: [[Version History]]",
+      "Bring back last week's file: [[Restore]]",
+      "Ask people to only read it: [[Always Open Read-Only]]",
+      "Say that it is finished: [[Mark as Final]]"
+     ],
+     "extra": [
+      "Break Link",
+      "Allow Edit Ranges"
+     ],
+     "explain": "Break Link is for links to other files, and Allow Edit Ranges is for cells on a protected sheet."
+    },
+    {
+     "type": "learn",
+     "title": "Get the practice file",
+     "practice": true,
+     "html": "<p>Download the practice file. Open the sheet called <strong>Lesson 4</strong>. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>. You need this file for the next two tasks.</p>"
+    },
+    {
+     "type": "code",
+     "title": "In Excel: always open read-only",
+     "html": "<ol><li>In Excel, click <strong>File > Info > Protect Workbook > Always Open Read-Only</strong>. Save the file and close it.</li><li>Open it again. Excel asks if you want to open it as read-only. Click <strong>Yes</strong>.</li><li>On the <strong>Lesson 4</strong> sheet, change <strong>B2</strong> from 25 to <strong>40</strong>. Look at the total in B5.</li><li>Try to save. Excel asks for a new name, because the file is read-only. Click <strong>Cancel</strong>, then close the file and do not save it.</li></ol><p>Type the total that you saw in <strong>B2</strong> below.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "Total with B2 = 40"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 172,
+       "B": 84,
+       "C": 40
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "hint": "The total adds up B2, B3 and B4. You can change cells in a read-only file, but you cannot save over it.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "The total from Excel is right",
+       "fail": "That is not the total. It shows {got}. Check that B2 is 40 and that you did not change the other cells.",
+       "is": 100
+      }
+     ],
+     "solution": [
+      "B2: 100"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In Excel: look at an old version",
+     "html": "<p>This task needs OneDrive or SharePoint. If you do not have it, open the help under the task and choose <strong>Skip this task</strong>.</p><ol><li>Save the practice file in OneDrive. When Excel asks about read-only, click <strong>No</strong>. Close the file.</li><li>Open it again. On <strong>Lesson 4</strong>, change <strong>B3</strong> from 20 to <strong>50</strong>. Save and close the file.</li><li>Open it once more and go to <strong>File > Info > Version History</strong>.</li><li>Open the older version. Look at the total in both versions.</li></ol><p>Type both totals below.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Version",
+       "B1": "Total",
+       "A2": "The newest version",
+       "A3": "The older version"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 172,
+       "B": 84,
+       "C": 40
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3"
+      ]
+     },
+     "hint": "Is there no older version yet? Wait a few minutes, make one more small change in an empty cell, and save again.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "The newest total is right",
+       "fail": "That is not the newest total. It shows {got}. Check that B3 is 50 and B2 is 25.",
+       "is": 115
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "The older total is right",
+       "fail": "That is not the older total. It shows {got}. In the older version, B2 is 25 and B3 is 20.",
+       "is": 85
+      }
+     ],
+     "solution": [
+      "B2: 115",
+      "B3: 85"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consolidate",
+   "title": "Consolidate",
+   "summary": "Bring the numbers from several sheets into one summary, without writing a formula.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Same layout: by position",
+     "html": "<p>Each repair desk filled in the same form, on its own sheet. You want one total for each part. The three sheets are under the grid.</p><!--term--><!--term--><!--term--><ol><li>Click <strong>B2</strong> on the summary, then click <strong>Consolidate</strong>.</li><li>In the box, on the <strong>Central</strong> sheet, drag over <strong>B2:B4</strong>. Click <strong>Add</strong>.</li><li>Do the same on <strong>Airport</strong> and <strong>Mall</strong>.</li><li>Leave the two label boxes empty and click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Consolidate",
+       "say": "Puts numbers from several ranges into one summary.",
+       "eg": "Data > Consolidate"
+      },
+      {
+       "word": "By position",
+       "say": "Combines cells that are in the same place on every sheet.",
+       "eg": "B2 + B2 + B2"
+      },
+      {
+       "word": "All references",
+       "say": "The list of ranges to combine.",
+       "eg": "Harbour!$A$1:$C$4"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/consolidate-by-position.svg",
+      "alt": "Three sheets on top of each other. B2 on every sheet goes into B2 of the summary: 5 + 3 + 4 = 12",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "All desks",
+       "A2": "Screens",
+       "A3": "Batteries",
+       "A4": "Cameras"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 96,
+       "B": 84,
+       "C": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "sources": [
+       {
+        "name": "Central",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "A2": "Screens",
+         "B2": "5",
+         "A3": "Batteries",
+         "B3": "8",
+         "A4": "Cameras",
+         "B4": "2"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Airport",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "A2": "Screens",
+         "B2": "3",
+         "A3": "Batteries",
+         "B3": "6",
+         "A4": "Cameras",
+         "B4": "1"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Mall",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "A2": "Screens",
+         "B2": "4",
+         "A3": "Batteries",
+         "B3": "2",
+         "A4": "Cameras",
+         "B4": "3"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       }
+      ],
+      "adv": [
+       "consol"
+      ]
+     },
+     "excel": {
+      "path": "Data > Data Tools > Consolidate",
+      "note": "Click the arrow at the end of the Reference box, drag over the cells on the other sheet, then click <strong>Add</strong>. Excel for the web does not have Consolidate."
+     },
+     "after": "<p>Excel added the cells in the same place: 5 + 3 + 4 = <strong>12</strong> screens. It did not look at the names of the parts.</p>",
+     "cheat": [
+      {
+       "code": "Data > Consolidate",
+       "say": "Combines ranges from several sheets into one summary"
+      }
+     ],
+     "remember": [
+      "Click an empty cell with space below it and to its right, then open Consolidate."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You consolidate by position. On one sheet, the first two rows are in a different order. What happens?",
+     "options": [
+      "Excel adds up numbers that do not belong together",
+      "Excel puts the rows in the right order first",
+      "Excel shows an error in both rows",
+      "Excel leaves that sheet out"
+     ],
+     "answer": 0,
+     "explain": "By position, Excel looks only at the place of each cell. It gives no warning, so the wrong totals are easy to miss.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Different order: by category",
+     "html": "<p>These two desks wrote their parts in a different order, and only one desk has cameras. Excel can use the <strong>labels</strong> to match them.</p><!--term--><ol><li>Click <strong>A1</strong> on the empty sheet, then click <strong>Consolidate</strong>.</li><li>On <strong>Central</strong>, drag over the whole list, <strong>A1:C3</strong>, with its labels. Click <strong>Add</strong>.</li><li>On <strong>Airport</strong>, drag over <strong>A1:C4</strong>. Click <strong>Add</strong>.</li><li>Tick <strong>Top row</strong> and <strong>Left column</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "By category",
+       "say": "Combines rows and columns that have the same labels.",
+       "eg": "Drinks + Drinks + Drinks"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/consolidate-by-category.svg",
+      "alt": "Two lists in a different order. Lines join the same labels, so Batteries 8 and Batteries 6 give 14 in the summary",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {},
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 96,
+       "B": 84,
+       "C": 84
+      },
+      "target": [
+       "A1"
+      ],
+      "sources": [
+       {
+        "name": "Central",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "C1": "Income",
+         "A2": "Screens",
+         "B2": "5",
+         "C2": "450",
+         "A3": "Batteries",
+         "B3": "8",
+         "C3": "320"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Airport",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "C1": "Income",
+         "A2": "Batteries",
+         "B2": "6",
+         "C2": "240",
+         "A3": "Cameras",
+         "B3": "2",
+         "C3": "140",
+         "A4": "Screens",
+         "B4": "3",
+         "C4": "270"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       }
+      ],
+      "adv": [
+       "consol"
+      ]
+     },
+     "excel": {
+      "path": "Data > Data Tools > Consolidate",
+      "note": "Click the arrow at the end of the Reference box, drag over the cells on the other sheet, then click <strong>Add</strong>. Excel for the web does not have Consolidate."
+     },
+     "after": "<p>Excel found Batteries on both sheets: 8 + 6 = <strong>14</strong>. Cameras are on one sheet only, so they have one number. The top left cell stays empty. In Excel, the rows can be in another order.</p>",
+     "remember": [
+      "Same layout on every sheet: use position. Same labels in a different order: use category.",
+      "For category, include the labels in each range and tick Top row and Left column."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One letter can spoil it",
+     "html": "<p>Here one desk wrote <strong>Batteries</strong> and the other desk wrote <strong>Battery</strong>.</p><ol><li>Consolidate <strong>Central A1:C3</strong> and <strong>Airport A1:C4</strong> at <strong>A1</strong>, with both label boxes ticked.</li><li>How many battery rows are there?</li></ol>",
+     "image": {
+      "src": "excel-expert/labels-must-match.svg",
+      "alt": "Batteries and Batteries make one row with 14. Batteries and Battery make two rows, with 8 and 6",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {},
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 96,
+       "B": 84,
+       "C": 84
+      },
+      "target": [
+       "A1"
+      ],
+      "sources": [
+       {
+        "name": "Central",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "C1": "Income",
+         "A2": "Screens",
+         "B2": "5",
+         "C2": "450",
+         "A3": "Batteries",
+         "B3": "8",
+         "C3": "320"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Airport",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "C1": "Income",
+         "A2": "Battery",
+         "B2": "6",
+         "C2": "240",
+         "A3": "Cameras",
+         "B3": "2",
+         "C3": "140",
+         "A4": "Screens",
+         "B4": "3",
+         "C4": "270"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       }
+      ],
+      "adv": [
+       "consol"
+      ]
+     },
+     "after": "<p>There are two rows, with 8 and 6. For Excel, these are different labels. Correct the label on the source sheet, then consolidate again.</p>",
+     "remember": [
+      "Labels must match. Drink and Drinks make two rows."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You consolidate two lists by category. One has Tea and Milk. The other has Milk, Juice and Tea. How many rows of data does the summary have?",
+     "options": [
+      "3",
+      "5",
+      "2",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "Tea and Milk are in both lists, so they join. Juice has its own row. That makes three rows.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Values, or links?",
+     "html": "<p>The summary that you made holds typed numbers. If a desk changes its sheet tomorrow, your summary will not change. In Excel, there is one more tick box for this.</p><!--term--><p>Our practice sheet does not have this box. Try it in Excel with the practice file at the end of this section.</p>",
+     "terms": [
+      {
+       "word": "Create links to source data",
+       "say": "The summary changes when the source data changes.",
+       "eg": "tick box"
+      }
+     ],
+     "excel": {
+      "path": "Data > Data Tools > Consolidate > Create links to source data",
+      "note": "Excel then writes formulas and puts the details in groups that you can open and close. It cannot do this when the source and the summary are on the same sheet."
+     },
+     "remember": [
+      "Without Create links to source data, run Consolidate again after a change."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Position or category?",
+     "code": [
+      "Every sheet has the same form: [[position]]",
+      "The rows are in a different order: [[category]]",
+      "You select only the numbers: [[position]]",
+      "You tick Top row and Left column: [[category]]"
+     ],
+     "extra": [],
+     "explain": "By position, only the place counts. By category, the labels count, so they must be in the ranges."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the average score",
+     "html": "<p>Customers gave each desk a score from 1 to 5. The three sheets have the same layout.</p><p>In <strong>B2:B4</strong>, show the <strong>average</strong> score for each question. Use Consolidate.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Question",
+       "B1": "Average",
+       "A2": "Speed",
+       "A3": "Price",
+       "A4": "Staff"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 96,
+       "B": 84,
+       "C": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "sources": [
+       {
+        "name": "Central",
+        "cells": {
+         "A1": "Question",
+         "B1": "Score",
+         "A2": "Speed",
+         "B2": "4",
+         "A3": "Price",
+         "B3": "3",
+         "A4": "Staff",
+         "B4": "5"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Airport",
+        "cells": {
+         "A1": "Question",
+         "B1": "Score",
+         "A2": "Speed",
+         "B2": "5",
+         "A3": "Price",
+         "B3": "2",
+         "A4": "Staff",
+         "B4": "4"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Mall",
+        "cells": {
+         "A1": "Question",
+         "B1": "Score",
+         "A2": "Speed",
+         "B2": "3",
+         "A3": "Price",
+         "B3": "4",
+         "A4": "Staff",
+         "B4": "3"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       }
+      ],
+      "adv": [
+       "consol"
+      ]
+     },
+     "hint": "Click B2 first. Change the function from Sum to Average. Add B2:B4 from each sheet, and leave the label boxes empty.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B4",
+       "label": "Each question has its average score",
+       "fail": "{got}.",
+       "is": [
+        [
+         4
+        ],
+        [
+         3
+        ],
+        [
+         4
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Consolidate to B2: Average of Central!B2:B4, Airport!B2:B4, Mall!B2:B4"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: hours at the desk",
+     "html": "<p>Three week sheets show the hours of each worker and how many times they were late. The names are in a different order each week.</p><p>Starting at <strong>A1</strong>, make one summary with the <strong>sum</strong> for each person.</p>",
+     "sheet": {
+      "cells": {},
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 96,
+       "B": 84,
+       "C": 84
+      },
+      "target": [
+       "A1"
+      ],
+      "sources": [
+       {
+        "name": "Week 1",
+        "cells": {
+         "A1": "Name",
+         "B1": "Hours",
+         "C1": "Late",
+         "A2": "Ola",
+         "B2": "12",
+         "C2": "3",
+         "A3": "Raj",
+         "B3": "20",
+         "C3": "4"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Week 2",
+        "cells": {
+         "A1": "Name",
+         "B1": "Hours",
+         "C1": "Late",
+         "A2": "Raj",
+         "B2": "18",
+         "C2": "1",
+         "A3": "Mei",
+         "B3": "15",
+         "C3": "2",
+         "A4": "Ola",
+         "B4": "10",
+         "C4": "5"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Week 3",
+        "cells": {
+         "A1": "Name",
+         "B1": "Hours",
+         "C1": "Late",
+         "A2": "Mei",
+         "B2": "14",
+         "C2": "3",
+         "A3": "Ola",
+         "B3": "16",
+         "C3": "2"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       }
+      ],
+      "adv": [
+       "consol"
+      ]
+     },
+     "hint": "Use the labels: include row 1 and column A in each range, and tick both boxes. The lists do not all have the same number of rows.",
+     "checks": [
+      {
+       "type": "consolidated",
+       "cell": "A1",
+       "label": "Every person has the right totals",
+       "fail": "{got}.",
+       "cols": [
+        "Hours",
+        "Late"
+       ],
+       "rows": {
+        "Ola": [
+         38,
+         10
+        ],
+        "Raj": [
+         38,
+         5
+        ],
+        "Mei": [
+         29,
+         5
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Consolidate to A1: Sum of 'Week 1'!A1:C3, 'Week 2'!A1:C4, 'Week 3'!A1:C3; top row, left column"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too few batteries",
+     "html": "<p>This summary should show how many parts <strong>all three</strong> desks sold. The numbers are much too small. Compare them with the sheets, then make the summary again at <strong>B2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Part",
+       "B1": "All desks",
+       "A2": "Screens",
+       "B2": "3",
+       "A3": "Batteries",
+       "B3": "3",
+       "A4": "Cameras",
+       "B4": "3"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 96,
+       "B": 84,
+       "C": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "sources": [
+       {
+        "name": "Central",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "A2": "Screens",
+         "B2": "5",
+         "A3": "Batteries",
+         "B3": "8",
+         "A4": "Cameras",
+         "B4": "2"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Airport",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "A2": "Screens",
+         "B2": "3",
+         "A3": "Batteries",
+         "B3": "6",
+         "A4": "Cameras",
+         "B4": "1"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Mall",
+        "cells": {
+         "A1": "Part",
+         "B1": "Sold",
+         "A2": "Screens",
+         "B2": "4",
+         "A3": "Batteries",
+         "B3": "2",
+         "A4": "Cameras",
+         "B4": "3"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       }
+      ],
+      "adv": [
+       "consol"
+      ]
+     },
+     "hint": "Every answer is 3, and there are three sheets. Which function counts instead of adding?",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B4",
+       "label": "Each part has the right total",
+       "fail": "{got}.",
+       "is": [
+        [
+         12
+        ],
+        [
+         16
+        ],
+        [
+         6
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Consolidate to B2: Sum of Central!B2:B4, Airport!B2:B4, Mall!B2:B4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "street-food-vans",
+   "title": "Quiz and Project: Street Food Vans",
+   "summary": "Check the whole section with a quiz, then build a weekend summary for three food vans.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 2 in a nutshell",
+     "html": "<ul><li>A <strong>workbook link</strong> reads a cell in another file. <strong>Refresh</strong> brings new values, and <strong>Break link</strong> keeps only the value.</li><li>In <strong>Manual</strong>, answers wait for <strong>F9</strong>. The setting is for all open files.</li><li><strong>Allow Edit Ranges</strong> gives each team its own cells on a protected sheet.</li><li><strong>Version History</strong> brings back an earlier file. <strong>Read-only</strong> and <strong>Final</strong> only ask.</li><li><strong>Consolidate</strong> combines sheets by position or by category.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula reads C3 on the sheet Trips in the file Vans.xlsx?",
+     "options": [
+      "=[Vans.xlsx]Trips!C3",
+      "=Vans.xlsx[Trips]C3",
+      "=[Trips]Vans.xlsx!C3",
+      "=Trips![Vans.xlsx]C3"
+     ],
+     "answer": 0,
+     "explain": "The file goes first, in square brackets. Then come the sheet, an exclamation mark and the cell.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You break a link that shows 320. What does the cell hold after that?",
+     "options": [
+      "The number 320",
+      "Nothing",
+      "#REF!",
+      "The same formula"
+     ],
+     "answer": 0,
+     "explain": "The formula becomes its value. The cell does not change any more when the source file changes.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Your totals stay the same after you change the numbers. What do you check first?",
+     "options": [
+      "Calculation Options",
+      "Version History",
+      "Mark as Final",
+      "Number Format"
+     ],
+     "answer": 0,
+     "explain": "Excel is probably in Manual. Press F9 for new answers, or go back to Automatic.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Who should know the sheet password of a shared sheet?",
+     "options": [
+      "Only the owner",
+      "Every team",
+      "Each person who opens the file",
+      "Nobody, because it is not needed"
+     ],
+     "answer": 0,
+     "explain": "The sheet password turns off all the protection. The teams need only the password of their own range.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to read last Tuesday's copy of a file in OneDrive. Where do you look?",
+     "options": [
+      "Version History",
+      "Workbook Links",
+      "Allow Edit Ranges",
+      "Consolidate"
+     ],
+     "answer": 0,
+     "explain": "Version History lists earlier versions with their dates. You can open one without changing the current file.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Four shops have the same products in a different order. How do you consolidate their sheets?",
+     "options": [
+      "By category, with the labels in the ranges",
+      "By position, with only the numbers",
+      "By category, with only the numbers",
+      "By position, in Manual calculation"
+     ],
+     "answer": 0,
+     "explain": "When the order is different, Excel needs the labels to match the rows.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: one summary for three vans",
+     "html": "<p><strong>Street Food Vans.</strong> Three vans sold food at a weekend festival. Each driver filled in a sheet, but the items are in a different order.</p><p>Starting at <strong>A1</strong>, combine <strong>Harbour</strong>, <strong>Park</strong> and <strong>Station</strong> into one summary with the sum of Sold and Takings.</p>",
+     "sheet": {
+      "cells": {},
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 96,
+       "B": 84,
+       "C": 84
+      },
+      "target": [
+       "A1"
+      ],
+      "sources": [
+       {
+        "name": "Harbour",
+        "cells": {
+         "A1": "Item",
+         "B1": "Sold",
+         "C1": "Takings",
+         "A2": "Wraps",
+         "B2": "40",
+         "C2": "240",
+         "A3": "Noodles",
+         "B3": "32",
+         "C3": "240",
+         "A4": "Drinks",
+         "B4": "60",
+         "C4": "120"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Park",
+        "cells": {
+         "A1": "Item",
+         "B1": "Sold",
+         "C1": "Takings",
+         "A2": "Drinks",
+         "B2": "75",
+         "C2": "150",
+         "A3": "Wraps",
+         "B3": "35",
+         "C3": "210",
+         "A4": "Cakes",
+         "B4": "30",
+         "C4": "90"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       },
+       {
+        "name": "Station",
+        "cells": {
+         "A1": "Item",
+         "B1": "Sold",
+         "C1": "Takings",
+         "A2": "Noodles",
+         "B2": "28",
+         "C2": "210",
+         "A3": "Drinks",
+         "B3": "45",
+         "C3": "90",
+         "A4": "Wraps",
+         "B4": "50",
+         "C4": "300"
+        },
+        "bold": [
+         "A1",
+         "B1",
+         "C1"
+        ],
+        "widths": {
+         "A": 96,
+         "B": 84,
+         "C": 84
+        }
+       }
+      ],
+      "adv": [
+       "consol"
+      ]
+     },
+     "hint": "Use category. Each list is A1:C4, and both label boxes need a tick.",
+     "checks": [
+      {
+       "type": "consolidated",
+       "cell": "A1",
+       "label": "Every item has the right number sold and takings",
+       "fail": "{got}.",
+       "cols": [
+        "Sold",
+        "Takings"
+       ],
+       "rows": {
+        "Wraps": [
+         125,
+         750
+        ],
+        "Noodles": [
+         60,
+         450
+        ],
+        "Drinks": [
+         180,
+         360
+        ],
+        "Cakes": [
+         30,
+         90
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Consolidate to A1: Sum of Harbour!A1:C4, Park!A1:C4, Station!A1:C4; top row, left column"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: the profit",
+     "html": "<p>The costs of the weekend are in another file, <strong>Costs.xlsx</strong>.</p><ol><li>In <strong>B2</strong>, make a link to the total cost in <strong>[Costs.xlsx]June</strong>.</li><li>In <strong>B3</strong>, work out the profit: takings minus costs.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Takings",
+       "B1": "1650",
+       "A2": "Costs",
+       "A3": "Profit"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "links"
+      ],
+      "widths": {
+       "A": 92,
+       "B": 92,
+       "C": 92
+      },
+      "bold": [
+       "A1",
+       "A2",
+       "A3"
+      ],
+      "target": [
+       "B2",
+       "B3"
+      ],
+      "other": {
+       "name": "[Costs.xlsx]June",
+       "tab": "Vans.xlsx",
+       "cells": {
+        "A1": "Cost",
+        "B1": "Amount",
+        "A2": "Food",
+        "B2": "520",
+        "A3": "Fuel",
+        "B3": "90",
+        "A4": "Pitch fees",
+        "B4": "240",
+        "A6": "Total",
+        "B6": "850"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1",
+        "A6",
+        "B6"
+       ],
+       "widths": {
+        "A": 104,
+        "B": 92
+       }
+      },
+      "links": {
+       "open": true
+      }
+     },
+     "hint": "The total is in B6 of the June sheet. The profit is B1 minus B2.",
+     "checks": [
+      {
+       "type": "uses_link",
+       "cell": "B2",
+       "label": "B2 has a link to the total in Costs.xlsx",
+       "fail": "{got}.",
+       "ref": "[Costs.xlsx]June!B6"
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 shows 850",
+       "fail": "B2 should show 850. It shows {got}.",
+       "is": 850
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows 800",
+       "fail": "B3 should show 800. It shows {got}.",
+       "formula": true,
+       "is": 800
+      }
+     ],
+     "solution": [
+      "B2: =[Costs.xlsx]June!$B$6",
+      "B3: =B1-B2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: a new savings rate",
+     "html": "<p>The team saves a part of the profit. This file is in <strong>Manual</strong>.</p><ol><li>Change the savings rate in <strong>B2</strong> to <strong>15%</strong>. The savings stay at 80.</li><li>Press <kbd>F9</kbd> or click <strong>Calculate Now</strong>. Now they are 120.</li><li>Set calculation back to <strong>Automatic</strong> for the next person.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Profit",
+       "B1": "800",
+       "A2": "Savings rate",
+       "B2": "10%",
+       "A3": "Savings",
+       "B3": "=B1*B2"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "calc"
+      ],
+      "widths": {
+       "A": 112,
+       "B": 92,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "A2",
+       "A3"
+      ],
+      "open": [
+       "B2"
+      ],
+      "target": [
+       "B2"
+      ],
+      "state": {
+       "calc": "manual"
+      }
+     },
+     "hint": "Type 15% with the percent sign. The Calculation Options list is above the sheet.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "The savings rate is 15%",
+       "fail": "The savings rate should be 15%. The cell holds {got}.",
+       "is": 0.15
+      },
+      {
+       "type": "calculated",
+       "cell": "B3",
+       "label": "The savings show 120",
+       "fail": "{got}.",
+       "is": [
+        [
+         120
+        ]
+       ]
+      },
+      {
+       "type": "calc_mode",
+       "cell": "A1",
+       "label": "Calculation is set to Automatic",
+       "fail": "{got}.",
+       "is": "automatic"
+      }
+     ],
+     "solution": [
+      "B2: 15%",
+      "Calculate now",
+      "Calculation automatic"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 4: a plan for next weekend",
+     "html": "<p>Each van plans how much to take next weekend. Give every van its own column.</p><ul><li><strong>Harbour</strong>: B2:B5, password <strong>harbour1</strong></li><li><strong>Park</strong>: C2:C5, password <strong>park1</strong></li><li><strong>Station</strong>: D2:D5, password <strong>station1</strong></li></ul><p>Then protect the sheet with the password <strong>owner1</strong>.</p><p>Use only the practice passwords from this page. Never type a real password here.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Harbour",
+       "C1": "Park",
+       "D1": "Station",
+       "A2": "Wraps",
+       "B2": "45",
+       "C2": "40",
+       "D2": "50",
+       "A3": "Noodles",
+       "B3": "35",
+       "C3": "0",
+       "D3": "30",
+       "A4": "Drinks",
+       "B4": "60",
+       "C4": "80",
+       "D4": "50",
+       "A5": "Cakes",
+       "B5": "0",
+       "C5": "35",
+       "D5": "0"
+      },
+      "cols": 4,
+      "rows": 7,
+      "adv": [
+       "ranges"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 64,
+       "D": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "A3",
+       "B3",
+       "C3",
+       "D3",
+       "A4",
+       "B4",
+       "C4",
+       "D4",
+       "A5",
+       "B5",
+       "C5",
+       "D5"
+      ],
+      "words": [
+       "harbour1",
+       "park1",
+       "station1",
+       "owner1"
+      ]
+     },
+     "hint": "Select B2:B5, open Allow Edit Ranges and add the first range. Do the same for the other two before you protect the sheet.",
+     "checks": [
+      {
+       "type": "edit_ranges",
+       "cell": "A1",
+       "label": "Each van has its own range and password",
+       "fail": "{got}.",
+       "is": [
+        {
+         "title": "Harbour",
+         "box": "B2:B5",
+         "pw": "harbour1"
+        },
+        {
+         "title": "Park",
+         "box": "C2:C5",
+         "pw": "park1"
+        },
+        {
+         "title": "Station",
+         "box": "D2:D5",
+         "pw": "station1"
+        }
+       ]
+      },
+      {
+       "type": "sheet_password",
+       "cell": "A1",
+       "label": "The sheet is protected with owner1",
+       "fail": "{got}.",
+       "is": "owner1"
+      }
+     ],
+     "solution": [
+      "Edit range B2:B5 as Harbour (harbour1)",
+      "Edit range C2:C5 as Park (park1)",
+      "Edit range D2:D5 as Station (station1)",
+      "Protect sheet (owner1)"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the practice file and <strong>Costs.xlsx</strong> below. Save them in the same folder and open both. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do the whole project again in Excel.</li><li>At the end, set <strong>Always Open Read-Only</strong>, save the file and compare it with the model answer.</li></ol>"
+    }
+   ]
+  }
+ ]
+}

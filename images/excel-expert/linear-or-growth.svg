@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two rows of bars that both start at 2. Linear goes 2, 4, 6, 8, 10. Growth goes 2, 4, 8, 16, 32 and gets tall quickly</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same start and the same step</text>
+  <rect x="20" y="58" width="290" height="66" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="165" y="86" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Linear</text>
+  <text x="165" y="113" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">+ 2 each time</text>
+  <rect x="32" y="414" width="42" height="16" fill="#7fb2d6" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="53" y="406" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="86" y="398" width="42" height="32" fill="#7fb2d6" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="107" y="390" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="140" y="382" width="42" height="48" fill="#7fb2d6" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="161" y="374" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <rect x="194" y="366" width="42" height="64" fill="#7fb2d6" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="215" y="358" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <rect x="248" y="350" width="42" height="80" fill="#7fb2d6" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="269" y="342" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <path d="M20 430H310" stroke="#1e293b" stroke-width="3"/>
+  <rect x="330" y="58" width="290" height="66" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="475" y="86" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Growth</text>
+  <text x="475" y="113" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">× 2 each time</text>
+  <rect x="342" y="414" width="42" height="16" fill="#e0a44a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="363" y="406" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="396" y="398" width="42" height="32" fill="#e0a44a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="417" y="390" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="450" y="366" width="42" height="64" fill="#e0a44a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="471" y="358" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <rect x="504" y="302" width="42" height="128" fill="#e0a44a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="525" y="294" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">16</text>
+  <rect x="558" y="174" width="42" height="256" fill="#e0a44a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="579" y="166" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">32</text>
+  <path d="M330 430H620" stroke="#1e293b" stroke-width="3"/>
+  <text x="165" y="460" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">2 + 2 + 2 + 2 + 2</text>
+  <text x="475" y="460" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">2 × 2 × 2 × 2 × 2</text>
+</svg>

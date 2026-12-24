@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two fridges. The first has its door closed, so the door is 1 and the light is 0. The second has its door open, so the door is 0 and the light is 1. The light is always the opposite of the door.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The light does the opposite of the door</text>
+  <rect x="20" y="64" width="290" height="396" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="100" y="84" width="130" height="210" rx="10" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/>
+  <path d="M100 154H230" stroke="#1e293b" stroke-width="3"/><path d="M116 110V138M116 172V220" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+  <text x="38" y="362" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Door closed?</text>
+  <text x="226" y="362" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes</text>
+  <circle cx="276" cy="355" r="20" fill="#15803d"/><text x="276" y="362.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="38" y="424" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Light on?</text>
+  <text x="226" y="424" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No</text>
+  <circle cx="276" cy="417" r="20" fill="#475569"/><text x="276" y="424.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <rect x="330" y="64" width="290" height="396" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="380" y="84" width="130" height="210" rx="10" fill="#fef9c3" stroke="#1e293b" stroke-width="3"/>
+  <path d="M388 164H502" stroke="#94a3b8" stroke-width="4"/>
+  <path d="M388 224H502" stroke="#94a3b8" stroke-width="4"/>
+  <rect x="402" y="136" width="18" height="26" rx="3" fill="#60a5fa"/><circle cx="464" cy="210" r="12" fill="#ef4444"/><rect x="408" y="254" width="60" height="28" rx="4" fill="#86efac"/>
+  <circle cx="445" cy="106" r="13" fill="#facc15" stroke="#a16207" stroke-width="3"/>
+  <path d="M510 84L564 108V318L510 294Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <text x="348" y="362" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Door closed?</text>
+  <text x="536" y="362" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No</text>
+  <circle cx="586" cy="355" r="20" fill="#475569"/><text x="586" y="362.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
+  <text x="348" y="424" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Light on?</text>
+  <text x="536" y="424" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes</text>
+  <circle cx="586" cy="417" r="20" fill="#15803d"/><text x="586" y="424.6" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+</svg>

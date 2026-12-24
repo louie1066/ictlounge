@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three steps. One: click a value in the table, such as Dog. Two: click Selection on the Home tab. Three: choose Equals Dog. The choice Does Not Equal Dog shows all the other animals</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Filter by selection</text>
+  <rect x="16" y="62" width="608" height="82" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="60" cy="103" r="25" fill="#a4373a"/>
+  <text x="60" y="112" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="104" y="97" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Click a value in the table</text>
+  <text x="104" y="126" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">For example, Dog.</text>
+  <rect x="16" y="158" width="608" height="82" rx="10" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <circle cx="60" cy="199" r="25" fill="#a4373a"/>
+  <text x="60" y="208" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="104" y="193" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Click Selection on the Home tab</text>
+  <text x="104" y="222" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">A short menu opens.</text>
+  <rect x="16" y="254" width="608" height="82" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="60" cy="295" r="25" fill="#a4373a"/>
+  <text x="60" y="304" font-size="26" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="104" y="289" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Choose Equals “Dog”</text>
+  <text x="104" y="318" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Only the dogs show.</text>
+  <rect x="16" y="358" width="608" height="102" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="394" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Does Not Equal “Dog”</text>
+  <text x="320" y="428" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">shows every animal that is not a dog.</text>
+</svg>

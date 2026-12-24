@@ -1,0 +1,6066 @@
+{
+ "lessons": [
+  {
+   "id": "group-dates-and-numbers",
+   "title": "Group Dates and Numbers",
+   "summary": "Turn a long column of dates into months, quarters or years, and put numbers into size groups.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Too many dates",
+     "html": "<p>Odd Socks is a small online shop. Every order has its own date, so the pivot table has one row for each order. That does not help. How much did the shop sell each <strong>month</strong>?</p><!--term--><!--term--><ol><li>In the pivot table, right-click the date <strong>04/09/2026</strong> and choose <strong>Group</strong>. On a phone, tap the date and then the <strong>Group Selection</strong> button.</li><li>Tick only <strong>Months</strong> and click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Group",
+       "say": "Puts many dates or numbers into a few bigger rows.",
+       "eg": "24 dates become 6 months"
+      },
+      {
+       "word": "By",
+       "say": "The size of each group.",
+       "eg": "Months, Quarters, Years, or 5"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/group-dates-into-months.svg",
+      "alt": "Ten order dates go into three groups. The pivot table then has one row for each month: Sep 95, Oct 143 and Nov 219",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "PivotTable Analyze > Group Selection",
+      "mouse": "Right-click a date in the pivot table &gt; <strong>Group</strong>. On a phone, tap the date and then <strong>Group Selection</strong>.",
+      "note": "Excel may group the dates by itself when you add them. Then you see months at once, with a small + in front."
+     },
+     "after": "<p>Ten rows become three: September <strong>95</strong>, October <strong>143</strong> and November <strong>219</strong>. The grand total is still 457, and the list above has not changed.</p>",
+     "cheat": [
+      {
+       "code": "Right-click a date > Group",
+       "say": "Put the dates into months, quarters or years"
+      }
+     ],
+     "remember": [
+      "Right-click one date or number in the pivot table, then choose Group."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You group 90 order dates by month. The orders are from April, May and June of one year. How many rows are there above the grand total?",
+     "options": [
+      "3",
+      "90",
+      "12",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "There is one row for each month that has orders: April, May and June.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Two years, one January?",
+     "html": "<p>This list goes from December 2025 to February 2027. The dates are grouped by <strong>Months</strong> only. Look at <strong>Jan</strong>: it shows 80. But no January had sales of 80!</p><ol><li>Click <strong>Jan</strong> in the pivot table, then <strong>Group Selection</strong>.</li><li>Tick <strong>Years</strong> as well as Months. Click <strong>OK</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/group-months-and-years.svg",
+      "alt": "With only Months, January 2026 and January 2027 share one row that says 80. With Months and Years, January 2026 shows 45 and January 2027 shows 35",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sales",
+       "A2": "12/12/2025",
+       "B2": "30",
+       "A3": "09/01/2026",
+       "B3": "45",
+       "A4": "24/02/2026",
+       "B4": "20",
+       "A5": "08/12/2026",
+       "B5": "60",
+       "A6": "15/01/2027",
+       "B6": "35",
+       "A7": "20/02/2027",
+       "B7": "25"
+      },
+      "cols": 3,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B7",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "In the Grouping box, a click turns a unit on, and another click turns it off. Excel also has Days, Hours, Minutes and Seconds.",
+      "note": "The new fields can have other names in your version, such as Months (Date) or just Years."
+     },
+     "after": "<p>Now each year has its own January: <strong>45</strong> in 2026 and <strong>35</strong> in 2027. Excel added a new field for the years, and you can move it like any other field.</p>",
+     "remember": [
+      "If your list covers more than one year, choose Months and Years. If you choose only Months, both Januaries go in one row."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Groups of numbers",
+     "html": "<p>Are most orders small or big? This pivot table counts the orders for each number of packs. The rows are too short to show a pattern. Make groups of 5.</p><!--term--><!--term--><ol><li>Click the number <strong>1</strong> under Row Labels, then <strong>Group Selection</strong>.</li><li>Starting at <strong>1</strong>, Ending at <strong>20</strong>, By <strong>5</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Starting at",
+       "say": "The first date or number in the groups.",
+       "eg": "1"
+      },
+      {
+       "word": "Ending at",
+       "say": "The last date or number in the groups.",
+       "eg": "20"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/group-numbers-by-five.svg",
+      "alt": "The Grouping box says Starting at 1, Ending at 20, By 5. The four groups are 1-5 with 6 orders, 6-10 with 3, 11-15 with 2 and 16-20 with 1",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Packs",
+       "A2": "S1",
+       "B2": "2",
+       "A3": "S2",
+       "B3": "4",
+       "A4": "S3",
+       "B4": "1",
+       "A5": "S4",
+       "B5": "7",
+       "A6": "S5",
+       "B6": "9",
+       "A7": "S6",
+       "B7": "3",
+       "A8": "S7",
+       "B8": "12",
+       "A9": "S8",
+       "B9": "15",
+       "A10": "S9",
+       "B10": "5",
+       "A11": "S10",
+       "B11": "20",
+       "A12": "S11",
+       "B12": "6",
+       "A13": "S12",
+       "B13": "2"
+      },
+      "cols": 3,
+      "rows": 15,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 62
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B13",
+        "rows": [
+         "Packs"
+        ],
+        "values": [
+         "Count of Order"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Excel fills in the smallest number, the biggest number and a size for you. Change them if you want tidier groups.",
+      "note": "Numbers outside the groups are not lost. They go in a row such as &lt;1 or &gt;21."
+     },
+     "after": "<p>Now you can see it: <strong>6</strong> of the 12 orders have 1 to 5 packs, and only <strong>1</strong> order has more than 15.</p>",
+     "cheat": [
+      {
+       "code": "Group: 1 to 20 by 5",
+       "say": "Make the groups 1-5, 6-10, 11-15 and 16-20"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The numbers go from 1 to 30. You group them with Starting at 1, Ending at 30 and By 10. What is the second group?",
+     "options": [
+      "11-20",
+      "10-20",
+      "2-12",
+      "10-19"
+     ],
+     "answer": 0,
+     "explain": "Each group has 10 numbers. The first is 1-10, so the next one starts at 11.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Quarters, and back again",
+     "html": "<p>A quarter is three months. Quarter 1 is January to March. You can show quarters and months together, and you can always go back to the dates.</p><!--term--><ol><li>Click a date, then <strong>Group Selection</strong>. Tick <strong>Months</strong> and <strong>Quarters</strong>. Click <strong>OK</strong>.</li><li>Look at the rows. Each quarter has its months under it.</li><li>Click <strong>Jan</strong>, then <strong>Ungroup</strong>. All the dates are back.</li></ol>",
+     "terms": [
+      {
+       "word": "Ungroup",
+       "say": "Shows the separate dates or numbers again.",
+       "eg": "Right-click > Ungroup"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/group-quarters-and-months.svg",
+      "alt": "Quarter 1 holds January, February and March and has sales of 210. Quarter 2 holds April, May and June and has sales of 298",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "08/01/2026",
+       "B2": "Knee",
+       "C2": "4",
+       "D2": "44",
+       "E2": "18",
+       "A3": "26/01/2026",
+       "B3": "Ankle",
+       "C3": "5",
+       "D3": "45",
+       "E3": "19",
+       "A4": "13/02/2026",
+       "B4": "Sport",
+       "C4": "3",
+       "D4": "36",
+       "E4": "15",
+       "A5": "03/03/2026",
+       "B5": "Ankle",
+       "C5": "7",
+       "D5": "63",
+       "E5": "26",
+       "A6": "21/03/2026",
+       "B6": "Knee",
+       "C6": "2",
+       "D6": "22",
+       "E6": "11",
+       "A7": "09/04/2026",
+       "B7": "Sport",
+       "C7": "6",
+       "D7": "72",
+       "E7": "30",
+       "A8": "28/04/2026",
+       "B8": "Ankle",
+       "C8": "4",
+       "D8": "36",
+       "E8": "15",
+       "A9": "16/05/2026",
+       "B9": "Knee",
+       "C9": "5",
+       "D9": "55",
+       "E9": "23",
+       "A10": "02/06/2026",
+       "B10": "Sport",
+       "C10": "9",
+       "D10": "108",
+       "E10": "41",
+       "A11": "24/06/2026",
+       "B11": "Ankle",
+       "C11": "3",
+       "D11": "27",
+       "E11": "13"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Do you want different groups in two pivot tables? Then they need separate copies of the data. Microsoft calls this <strong>unsharing the data cache</strong>.",
+      "note": "On this page there is only one pivot table, so you cannot see this here."
+     },
+     "after": "<p>Quarter 1 sold <strong>210</strong> and Quarter 2 sold <strong>298</strong>. After Ungroup, the pivot table shows one row for each date again.</p>",
+     "remember": [
+      "Two pivot tables made from the same list can share their groups. Change one and the other can change too."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When Excel says no",
+     "html": "<p>These are the socks that customers sent back. Try to group the dates by month.</p><ol><li>Click <strong>03/07/2026</strong> in the pivot table, then <strong>Group Selection</strong>. Read the message.</li><li>Look at the dates in the list. One of them is on the <strong>left</strong> side of its cell. June has only 30 days!</li><li>Change <strong>A6</strong> to <strong>30/06/2026</strong>. Click <strong>Refresh</strong>.</li><li>Now group the dates by <strong>Months</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/group-text-date.svg",
+      "alt": "A list of dates. Real dates are on the right side of the cell. The date 31/06/2026 is on the left side, because June has 30 days, so Excel keeps it as text",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Returns",
+       "A2": "03/07/2026",
+       "B2": "2",
+       "A3": "17/07/2026",
+       "B3": "1",
+       "A4": "31/07/2026",
+       "B4": "3",
+       "A5": "08/08/2026",
+       "B5": "4",
+       "A6": "31/06/2026",
+       "B6": "2",
+       "A7": "22/08/2026",
+       "B7": "1",
+       "A8": "05/09/2026",
+       "B8": "5"
+      },
+      "cols": 3,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 76
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B8",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Returns"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Look at the left and right edges of the cells. Real dates sit on the <strong>right</strong>. Text sits on the <strong>left</strong>.",
+      "note": "Excel's message is short: \"Cannot group that selection.\" It does not tell you which cell is wrong."
+     },
+     "after": "<p>June has <strong>2</strong> returns, July <strong>6</strong>, August <strong>5</strong> and September <strong>5</strong>. One bad date stopped the whole column.</p>",
+     "remember": [
+      "One date typed as text can stop the grouping. Fix it in the list, then refresh."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Your list has orders from 2025 and 2026. Put the steps in order to show the sales for every month.",
+     "code": [
+      "1. Put Date in [[Rows]] and Sales in [[Values]]",
+      "2. Right-click a [[date]] and choose [[Group]]",
+      "3. Choose Months and [[Years]]"
+     ],
+     "extra": [
+      "Filters",
+      "Days"
+     ],
+     "explain": "Without Years, the months of 2025 and 2026 share the same rows."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sales by quarter",
+     "html": "<p>Make a pivot table that shows the total <strong>Sales</strong> for each <strong>quarter</strong>. Do not show the months.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "08/01/2026",
+       "B2": "Knee",
+       "C2": "4",
+       "D2": "44",
+       "E2": "18",
+       "A3": "26/01/2026",
+       "B3": "Ankle",
+       "C3": "5",
+       "D3": "45",
+       "E3": "19",
+       "A4": "13/02/2026",
+       "B4": "Sport",
+       "C4": "3",
+       "D4": "36",
+       "E4": "15",
+       "A5": "03/03/2026",
+       "B5": "Ankle",
+       "C5": "7",
+       "D5": "63",
+       "E5": "26",
+       "A6": "21/03/2026",
+       "B6": "Knee",
+       "C6": "2",
+       "D6": "22",
+       "E6": "11",
+       "A7": "09/04/2026",
+       "B7": "Sport",
+       "C7": "6",
+       "D7": "72",
+       "E7": "30",
+       "A8": "28/04/2026",
+       "B8": "Ankle",
+       "C8": "4",
+       "D8": "36",
+       "E8": "15",
+       "A9": "16/05/2026",
+       "B9": "Knee",
+       "C9": "5",
+       "D9": "55",
+       "E9": "23",
+       "A10": "02/06/2026",
+       "B10": "Sport",
+       "C10": "9",
+       "D10": "108",
+       "E10": "41",
+       "A11": "24/06/2026",
+       "B11": "Ankle",
+       "C11": "3",
+       "D11": "27",
+       "E11": "13"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ]
+     },
+     "hint": "Click a cell in the list, then PivotTable and OK. Tick Date and Sales. Then group the dates by Quarters only.",
+     "checks": [
+      {
+       "type": "pivot_group",
+       "cell": "A1",
+       "label": "The dates are grouped by Quarters only",
+       "fail": "{got}.",
+       "field": "Date",
+       "is": [
+        "Quarters"
+       ]
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Sum of Sales",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Sales"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The sales for Quarter 2 are right",
+       "fail": "{got}.",
+       "at": {
+        "Date": "Qtr2"
+       },
+       "val": "Sum of Sales",
+       "is": 298.0
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:E11",
+      "Pivot rows: Date",
+      "Pivot values: Sum of Sales",
+      "Group Date by Quarters"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how old are the customers?",
+     "html": "<p>Odd Socks asked 12 customers for their age. The pivot table shows how much each of them spent. Group the ages from <strong>18</strong> to <strong>57</strong>, in groups of <strong>10</strong> years.</p><p>Which age group spends the most?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Age",
+       "B1": "Spent",
+       "A2": "18",
+       "B2": "27",
+       "A3": "24",
+       "B3": "36",
+       "A4": "31",
+       "B4": "18",
+       "A5": "35",
+       "B5": "44",
+       "A6": "22",
+       "B6": "12",
+       "A7": "47",
+       "B7": "33",
+       "A8": "52",
+       "B8": "24",
+       "A9": "39",
+       "B9": "9",
+       "A10": "28",
+       "B10": "48",
+       "A11": "55",
+       "B11": "22",
+       "A12": "41",
+       "B12": "36",
+       "A13": "33",
+       "B13": "11"
+      },
+      "cols": 3,
+      "rows": 15,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 60,
+       "B": 68
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B13",
+        "rows": [
+         "Age"
+        ],
+        "values": [
+         "Sum of Spent"
+        ]
+       }
+      }
+     },
+     "hint": "Click an age in the pivot table, then Group Selection. Starting at 18, Ending at 57, By 10.",
+     "checks": [
+      {
+       "type": "pivot_group",
+       "cell": "A1",
+       "label": "The ages are grouped from 18 to 57 by 10",
+       "fail": "{got}.",
+       "field": "Age",
+       "is": {
+        "from": 18,
+        "to": 57,
+        "by": 10
+       }
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The group 28-37 spent 121",
+       "fail": "{got}.",
+       "at": {
+        "Age": "28-37"
+       },
+       "val": "Sum of Spent",
+       "is": 121.0
+      }
+     ],
+     "solution": [
+      "Group Age from 18 to 57 by 10"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a very good December",
+     "html": "<p>The owner says: \"December was amazing! We sold 223.\" But the list has two Decembers. Change the groups so that every month has its own year.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Sales",
+       "A2": "15/11/2025",
+       "B2": "Ankle",
+       "C2": "54",
+       "A3": "03/12/2025",
+       "B3": "Sport",
+       "C3": "72",
+       "A4": "19/01/2026",
+       "B4": "Knee",
+       "C4": "33",
+       "A5": "08/03/2026",
+       "B5": "Ankle",
+       "C5": "45",
+       "A6": "22/11/2026",
+       "B6": "Sport",
+       "C6": "96",
+       "A7": "11/12/2026",
+       "B7": "Knee",
+       "C7": "88",
+       "A8": "27/12/2026",
+       "B8": "Ankle",
+       "C8": "63"
+      },
+      "cols": 4,
+      "rows": 10,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C8",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "hint": "Click a month in the pivot table, then Group Selection. Tick Months and Years.",
+     "checks": [
+      {
+       "type": "pivot_group",
+       "cell": "A1",
+       "label": "The dates are grouped by Months and Years",
+       "fail": "{got}.",
+       "field": "Date",
+       "is": [
+        "Months",
+        "Years"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "December 2026 has its own number",
+       "fail": "{got}.",
+       "at": {
+        "Years (Date)": "2026",
+        "Date": "Dec"
+       },
+       "val": "Sum of Sales",
+       "is": 151.0
+      }
+     ],
+     "solution": [
+      "Group Date by Months, Years"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "value-field-settings",
+   "title": "Value Field Settings",
+   "summary": "Show a total as a percentage, a running total or a change from the month before, and give it a clear name.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same number, shown another way",
+     "html": "<p>Ankle socks sold 189. Is that a lot? It is easier to say with a percentage. In Excel, the box with these choices is called <strong>Value Field Settings</strong>.</p><!--term--><!--term--><!--term--><ol><li>In the PivotTable Fields list, use the arrow beside <strong>Sales</strong> and choose <strong>Add to Values</strong>. Now Sales is there twice.</li><li>In the Values area, click <strong>Sum of Sales2</strong>, then <strong>Value Field Settings</strong>.</li><li>For Show values as, choose <strong>% of Grand Total</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Summarize Values By",
+       "say": "Picks the calculation.",
+       "eg": "Sum, Count, Average, Max, Min"
+      },
+      {
+       "word": "Show Values As",
+       "say": "Shows the same answer in another way, such as a percentage.",
+       "eg": "250 of 1,000 shows as 25%"
+      },
+      {
+       "word": "% of Grand Total",
+       "say": "Each number as a part of the whole table.",
+       "eg": "25%"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/show-values-as.svg",
+      "alt": "The sales of 189, 88 and 180 make a grand total of 457. As percentages of the grand total they are 41.36%, 19.26% and 39.39%",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "Right-click a number > Show Values As",
+      "mouse": "Or right-click &gt; <strong>Value Field Settings</strong>, and use the two tabs.",
+      "note": "On this page, both tabs are in one box."
+     },
+     "after": "<p>Ankle socks make <strong>41.36%</strong> of the sales, and knee socks only <strong>19.26%</strong>. The sum did not change. Excel only shows it in another way.</p>",
+     "cheat": [
+      {
+       "code": "Show Values As > % of Grand Total",
+       "say": "Each number as a part of the whole table"
+      }
+     ],
+     "remember": [
+      "Summarize Values By changes the calculation. Show Values As changes only how the answer is shown.",
+      "Add the same field to Values twice to see the number and its percentage side by side."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A better name",
+     "html": "<p>Nobody understands the heading <strong>Sum of Sales2</strong>. Give it your own name.</p><!--term--><ol><li>In the Values area, click <strong>Sum of Sales2</strong>, then <strong>Value Field Settings</strong>.</li><li>In Custom Name, type <strong>Share of sales</strong>. Click <strong>OK</strong>.</li><li>Now try to change the name to <strong>Sales</strong>. What does the page say?</li></ol>",
+     "terms": [
+      {
+       "word": "Custom name",
+       "say": "Your own heading for a value field.",
+       "eg": "Share of sales"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/custom-name.svg",
+      "alt": "The heading Sum of Sales2 changes to Share of sales. The name Sales is not allowed, because the list has a field with that name",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales",
+         "Sum of Sales"
+        ],
+        "then": [
+         "Show Sum of Sales2 as % of Grand Total"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "You can also click the heading in the pivot table and type a new name.",
+      "note": "Do you really want the field name? Type it with a space at the end. To Excel, that is a different name."
+     },
+     "after": "<p>Excel says <strong>PivotTable field name already exists</strong>. The list has a field called Sales, so you need a different name.</p>",
+     "remember": [
+      "A custom name cannot be the same as a field name."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the average sale, not the total. What do you change?",
+     "options": [
+      "Summarize Values By",
+      "Show Values As",
+      "The custom name",
+      "The number format"
+     ],
+     "answer": 0,
+     "explain": "Average is another calculation. Show Values As only shows the same answer in another way.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Running total",
+     "html": "<p>The shop wants to reach sales of <strong>350</strong> as early as possible. In which month does that happen? Add up the months one by one.</p><!--term--><ol><li>In the Values area, click <strong>Sum of Sales2</strong>, then <strong>Value Field Settings</strong>.</li><li>For Show values as, choose <strong>Running Total In</strong>. The base field is <strong>Date</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Running total",
+       "say": "Adds each row to the rows above it.",
+       "eg": "100, 250, 450"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/running-total.svg",
+      "alt": "Six bars get taller from January to June, because each bar adds its month to the months before. The bar for May is the first one over the line at 350",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "08/01/2026",
+       "B2": "Knee",
+       "C2": "4",
+       "D2": "44",
+       "E2": "18",
+       "A3": "26/01/2026",
+       "B3": "Ankle",
+       "C3": "5",
+       "D3": "45",
+       "E3": "19",
+       "A4": "13/02/2026",
+       "B4": "Sport",
+       "C4": "3",
+       "D4": "36",
+       "E4": "15",
+       "A5": "03/03/2026",
+       "B5": "Ankle",
+       "C5": "7",
+       "D5": "63",
+       "E5": "26",
+       "A6": "21/03/2026",
+       "B6": "Knee",
+       "C6": "2",
+       "D6": "22",
+       "E6": "11",
+       "A7": "09/04/2026",
+       "B7": "Sport",
+       "C7": "6",
+       "D7": "72",
+       "E7": "30",
+       "A8": "28/04/2026",
+       "B8": "Ankle",
+       "C8": "4",
+       "D8": "36",
+       "E8": "15",
+       "A9": "16/05/2026",
+       "B9": "Knee",
+       "C9": "5",
+       "D9": "55",
+       "E9": "23",
+       "A10": "02/06/2026",
+       "B10": "Sport",
+       "C10": "9",
+       "D10": "108",
+       "E10": "41",
+       "A11": "24/06/2026",
+       "B11": "Ankle",
+       "C11": "3",
+       "D11": "27",
+       "E11": "13"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales",
+         "Sum of Sales"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "Show Values As > Running Total In",
+      "note": "<strong>% Running Total In</strong> shows the same steps as a percentage. The last one is always 100%."
+     },
+     "after": "<p>At the end of April the shop has <strong>318</strong>. At the end of May it has <strong>373</strong>, so it reaches 350 in <strong>May</strong>. The Grand Total row is empty, because the last month already shows the full total.</p>",
+     "cheat": [
+      {
+       "code": "Show Values As > Running Total In",
+       "say": "Add each row to the rows above it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Better or worse than last month?",
+     "html": "<p>Now compare each month with the month before it.</p><!--term--><ol><li>In the Values area, click <strong>Sum of Sales2</strong>, then <strong>Value Field Settings</strong>.</li><li>Choose <strong>Difference From</strong>. The base field is <strong>Date</strong> and the base item is <strong>(previous)</strong>. Click <strong>OK</strong>.</li><li>Open the box again. Change the base item to <strong>Jan</strong>. Now every month is compared with January.</li></ol>",
+     "terms": [
+      {
+       "word": "Difference From",
+       "say": "How much a number is above or below another item.",
+       "eg": "July is 40 more than June"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/difference-from.svg",
+      "alt": "The sales of each month from September to November, with the change from the month before: nothing for Sep, 48 more in Oct and 76 more in Nov",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "08/01/2026",
+       "B2": "Knee",
+       "C2": "4",
+       "D2": "44",
+       "E2": "18",
+       "A3": "26/01/2026",
+       "B3": "Ankle",
+       "C3": "5",
+       "D3": "45",
+       "E3": "19",
+       "A4": "13/02/2026",
+       "B4": "Sport",
+       "C4": "3",
+       "D4": "36",
+       "E4": "15",
+       "A5": "03/03/2026",
+       "B5": "Ankle",
+       "C5": "7",
+       "D5": "63",
+       "E5": "26",
+       "A6": "21/03/2026",
+       "B6": "Knee",
+       "C6": "2",
+       "D6": "22",
+       "E6": "11",
+       "A7": "09/04/2026",
+       "B7": "Sport",
+       "C7": "6",
+       "D7": "72",
+       "E7": "30",
+       "A8": "28/04/2026",
+       "B8": "Ankle",
+       "C8": "4",
+       "D8": "36",
+       "E8": "15",
+       "A9": "16/05/2026",
+       "B9": "Knee",
+       "C9": "5",
+       "D9": "55",
+       "E9": "23",
+       "A10": "02/06/2026",
+       "B10": "Sport",
+       "C10": "9",
+       "D10": "108",
+       "E10": "41",
+       "A11": "24/06/2026",
+       "B11": "Ankle",
+       "C11": "3",
+       "D11": "27",
+       "E11": "13"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales",
+         "Sum of Sales"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "Show Values As > Difference From",
+      "note": "<strong>% Difference From</strong> shows the change as a percentage of the other item."
+     },
+     "after": "<p>With (previous), February shows <strong>-53</strong> and March shows <strong>49</strong>. A minus means that the shop sold less. January is empty, because there is no month before it.</p>",
+     "remember": [
+      "Difference From needs something to compare with, such as the month before."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "March sold 200, April sold 260 and May sold 240. What does May show with Difference From, base item (previous)?",
+     "options": [
+      "-20",
+      "20",
+      "40",
+      "240"
+     ],
+     "answer": 0,
+     "explain": "240 - 260 = -20. May is compared with April, the month before it.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Match each question with the right choice in Show Values As.",
+     "code": [
+      "What part of all the sales is this? [[% of Grand Total]]",
+      "How much did we sell up to now? [[Running Total In]]",
+      "How much more than last month? [[Difference From]]"
+     ],
+     "extra": [
+      "No Calculation",
+      "Average"
+     ],
+     "explain": "A part of the whole is a percentage, \"up to now\" is a running total, and \"more than\" is a difference."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: where do the customers live?",
+     "html": "<p>Show the sales of each town and its part of all the sales.</p><ol><li>Add <strong>Sales</strong> to Values a second time.</li><li>Show the second one as <strong>% of Grand Total</strong>.</li><li>Give the second one the custom name <strong>Share</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Sock",
+       "C1": "Sales",
+       "A2": "Leeds",
+       "B2": "Ankle",
+       "C2": "72",
+       "A3": "York",
+       "B3": "Sport",
+       "C3": "48",
+       "A4": "Hull",
+       "B4": "Knee",
+       "C4": "55",
+       "A5": "Leeds",
+       "B5": "Sport",
+       "C5": "84",
+       "A6": "York",
+       "B6": "Ankle",
+       "C6": "27",
+       "A7": "Hull",
+       "B7": "Ankle",
+       "C7": "36",
+       "A8": "Leeds",
+       "B8": "Knee",
+       "C8": "44",
+       "A9": "York",
+       "B9": "Knee",
+       "C9": "33"
+      },
+      "cols": 4,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 68,
+       "C": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Town"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "hint": "Use the arrow beside Sales in the field list, then Add to Values. Everything else is in Value Field Settings.",
+     "checks": [
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The first value still shows the sales",
+       "fail": "{got}.",
+       "at": {
+        "Town": "Leeds"
+       },
+       "val": "Sum of Sales",
+       "is": 200.0
+      },
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "The second value shows the % of Grand Total",
+       "fail": "{got}.",
+       "val": "Sum of Sales2",
+       "is": "% of Grand Total"
+      },
+      {
+       "type": "pivot_name",
+       "cell": "A1",
+       "label": "Its custom name is Share",
+       "fail": "{got}.",
+       "val": "Sum of Sales2",
+       "is": "Share"
+      }
+     ],
+     "solution": [
+      "Pivot values: Sum of Sales, Sum of Sales",
+      "Show Sum of Sales2 as % of Grand Total",
+      "Pivot value name Sum of Sales2: Share"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: more visitors or fewer?",
+     "html": "<p>The list shows how many people visited the website. Show how much each <strong>month</strong> changed from the month before.</p><ol><li>Group the dates by <strong>Months</strong>.</li><li>Change <strong>Sum of Visits2</strong> to the difference from the previous month.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Visits",
+       "A2": "05/03/2026",
+       "B2": "310",
+       "A3": "19/03/2026",
+       "B3": "290",
+       "A4": "04/04/2026",
+       "B4": "350",
+       "A5": "22/04/2026",
+       "B5": "330",
+       "A6": "09/05/2026",
+       "B6": "280",
+       "A7": "25/05/2026",
+       "B7": "300",
+       "A8": "13/06/2026",
+       "B8": "420",
+       "A9": "28/06/2026",
+       "B9": "390"
+      },
+      "cols": 3,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 64
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B9",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Visits",
+         "Sum of Visits"
+        ]
+       }
+      }
+     },
+     "hint": "Group first. Then open Value Field Settings for Sum of Visits2. The base field is Date and the base item is (previous).",
+     "checks": [
+      {
+       "type": "pivot_group",
+       "cell": "A1",
+       "label": "The dates are grouped by Months",
+       "fail": "{got}.",
+       "field": "Date",
+       "is": [
+        "Months"
+       ]
+      },
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "The second value shows the difference from the previous month",
+       "fail": "{got}.",
+       "val": "Sum of Visits2",
+       "base": "Date",
+       "item": "(previous)",
+       "is": "Difference From"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "May had 100 visits fewer than April",
+       "fail": "{got}.",
+       "at": {
+        "Date": "May"
+       },
+       "val": "Sum of Visits2",
+       "is": -100.0
+      }
+     ],
+     "solution": [
+      "Group Date by Months",
+      "Show Sum of Visits2 as Difference From Date: (previous)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the average order",
+     "html": "<p>The owner asked: \"What is the <strong>average</strong> order for each way that people found us?\" This table shows percentages of the total. Fix the value: use <strong>Average</strong>, with <strong>no calculation</strong> in Show values as.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Found us",
+       "B1": "Spent",
+       "A2": "Email",
+       "B2": "14",
+       "A3": "Advert",
+       "B3": "22",
+       "A4": "Friend",
+       "B4": "9",
+       "A5": "Email",
+       "B5": "18",
+       "A6": "Advert",
+       "B6": "13",
+       "A7": "Friend",
+       "B7": "4"
+      },
+      "cols": 3,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 64
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B7",
+        "rows": [
+         "Found us"
+        ],
+        "values": [
+         "Sum of Spent"
+        ],
+        "then": [
+         "Show Sum of Spent as % of Grand Total"
+        ]
+       }
+      }
+     },
+     "hint": "Open Value Field Settings. Two things must change: Summarize value field by, and Show values as.",
+     "checks": [
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Average of Spent",
+       "fail": "{got}.",
+       "is": [
+        "Average of Spent"
+       ]
+      },
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "Show values as is No Calculation",
+       "fail": "{got}.",
+       "val": "Average of Spent",
+       "is": "No Calculation"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The average for Advert is 17.5",
+       "fail": "{got}.",
+       "at": {
+        "Found us": "Advert"
+       },
+       "val": "Average of Spent",
+       "is": 17.5
+      }
+     ],
+     "solution": [
+      "Pivot values: Average of Spent",
+      "Show Average of Spent as No Calculation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calculated-fields",
+   "title": "Calculated Fields",
+   "summary": "Make a new field with a formula, such as profit or margin, without a new column in your list.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A field that is not in the list",
+     "html": "<p>The list has Sales and Costs, but no Profit. You do not need a new column. The pivot table can work it out: <strong>Profit = Sales - Costs</strong>.</p><!--term--><!--term--><!--term--><ol><li>Click <strong>Calculated Field</strong> above the sheet.</li><li>In Name, type <strong>Profit</strong>.</li><li>In Formula, type <strong>=Sales-Costs</strong>. You can click the field names under the box.</li><li>Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Calculated field",
+       "say": "A new field that you make with a formula.",
+       "eg": "Profit"
+      },
+      {
+       "word": "Field formula",
+       "say": "A formula that uses field names, not cells.",
+       "eg": "=Sales-Costs"
+      },
+      {
+       "word": "Insert Calculated Field",
+       "say": "The box where you type the name and the formula.",
+       "eg": "PivotTable Analyze > Fields, Items, & Sets"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/calculated-field-profit.svg",
+      "alt": "The Insert Calculated Field box has the name Profit and the formula =Sales-Costs. The pivot table gets a new column: Ankle 111, Knee 45 and Sport 106",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "PivotTable Analyze > Fields, Items, & Sets > Calculated Field",
+      "note": "The list does not get a new column. The field lives only in the pivot table."
+     },
+     "after": "<p>Ankle socks made a profit of <strong>111</strong>, and all the socks together made <strong>262</strong>. Profit is now in the field list too, so you can use it again.</p>",
+     "cheat": [
+      {
+       "code": "=Sales-Costs",
+       "say": "A field formula: field names, not cells"
+      }
+     ],
+     "remember": [
+      "Use field names in the formula. You cannot use cell references."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "First the totals, then the formula",
+     "html": "<p>The <strong>margin</strong> is the part of the sales that is profit. Profit 25 on sales of 100 is a margin of 25%.</p><ol><li>Click <strong>Calculated Field</strong>. Make a new field called <strong>Margin</strong> with the formula <strong>=Profit/Sales</strong>.</li><li>In the Values area, click <strong>Sum of Margin</strong>, then <strong>Value Field Settings</strong>. Change the number format to <strong>Percentage</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/calculated-field-totals.svg",
+      "alt": "For ankle socks, Excel first adds up the sales, 189, and the profit, 111. Then it divides 111 by 189 and shows 58.73%",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Calculated field Profit = Sales-Costs"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Right-click a number &gt; <strong>Number Format</strong> &gt; <strong>Percentage</strong>.",
+      "note": "A calculated field always uses Sum. You cannot change it to Average or Count."
+     },
+     "after": "<p>Ankle socks have a margin of <strong>58.73%</strong>. Excel added up four orders to get 189 and 111, and only then did it divide.</p>",
+     "remember": [
+      "A calculated field adds up each field first. Then it does the formula."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Sales are in column D and costs are in column E. Which formula works in a calculated field?",
+     "options": [
+      "=Sales-Costs",
+      "=D2-E2",
+      "=D:D-E:E",
+      "=SUM(D2:D9)-SUM(E2:E9)"
+     ],
+     "answer": 0,
+     "explain": "A calculated field knows only field names. It adds up the numbers by itself.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "The average of percentages is wrong",
+     "html": "<p>This list has a margin in every row. The web shop had one big order with a small margin, <strong>10%</strong>, and one tiny order with a big margin, <strong>60%</strong>. What is the margin of the web shop?</p><ol><li>Look at the pivot table. <strong>Average of Margin</strong> says 35% for the web shop.</li><li>Make a calculated field called <strong>Real margin</strong> with the formula <strong>=(Sales-Costs)/Sales</strong>.</li><li>Change its number format to <strong>Percentage</strong>. Compare the two columns.</li></ol>",
+     "image": {
+      "src": "excel-expert/average-of-percentages.svg",
+      "alt": "A big order of 900 with a margin of 10% and a tiny order of 20 with a margin of 60%. The average of 10% and 60% is 35%, but the real margin is 102 divided by 920, which is 11.09%",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Shop",
+       "B1": "Sales",
+       "C1": "Costs",
+       "D1": "Margin",
+       "A2": "Web shop",
+       "B2": "900",
+       "C2": "810",
+       "A3": "Web shop",
+       "B3": "20",
+       "C3": "8",
+       "A4": "Market",
+       "B4": "60",
+       "C4": "30",
+       "A5": "Market",
+       "B5": "40",
+       "C5": "18",
+       "D2": "=(B2-C2)/B2",
+       "D3": "=(B3-C3)/B3",
+       "D4": "=(B4-C4)/B4",
+       "D5": "=(B5-C5)/B5"
+      },
+      "cols": 5,
+      "rows": 7,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 90,
+       "B": 62,
+       "C": 62,
+       "D": 68
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D5",
+        "rows": [
+         "Shop"
+        ],
+        "values": [
+         "Average of Margin"
+        ],
+        "then": [
+         "Pivot value format Average of Margin: Percentage"
+        ]
+       }
+      },
+      "fmt": {
+       "D2": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D3": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D4": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D5": {
+        "nf": "percent",
+        "dp": 0
+       }
+      }
+     },
+     "excel": {
+      "mouse": "A percentage column in the list is fine for one row. For a total, always use a calculated field."
+     },
+     "after": "<p>The real margin is only <strong>11.09%</strong>: a profit of 102 on sales of 920. The average says <strong>35.00%</strong>, because it counts the tiny order as much as the big one.</p>",
+     "remember": [
+      "For a percentage, divide the totals. Do not average the percentages."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Names with a space",
+     "html": "<p>One of these fields is called <strong>Packs sold</strong>. What does one pack cost the shop?</p><ol><li>Click <strong>Calculated Field</strong>. The name is <strong>Cost of one</strong>.</li><li>Type <strong>=Costs/Packs sold</strong> and click <strong>OK</strong>. Read the message.</li><li>Change the formula to <strong>=Costs/'Packs sold'</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/field-name-quotes.svg",
+      "alt": "The formula =Costs/Packs sold does not work, because Excel reads two words. With single quotes, =Costs/'Packs sold', it works",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Sock",
+       "B1": "Packs sold",
+       "C1": "Costs",
+       "A2": "Ankle",
+       "B2": "12",
+       "C2": "30",
+       "A3": "Knee",
+       "B3": "5",
+       "C3": "21",
+       "A4": "Sport",
+       "B4": "8",
+       "C4": "28",
+       "A5": "Ankle",
+       "B5": "9",
+       "C5": "27",
+       "A6": "Knee",
+       "B6": "7",
+       "C6": "27",
+       "A7": "Sport",
+       "B7": "4",
+       "C7": "14"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 92,
+       "C": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Packs sold"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "In the Fields list of the box, <strong>double-click</strong> a name. Excel puts it in the formula, with the quotes if it needs them."
+     },
+     "after": "<p>A pack of ankle socks costs <strong>2.714285714</strong>, or about <strong>2.71</strong>. A pack of knee socks costs <strong>4</strong>. The quotes tell Excel where the name starts and ends.</p>",
+     "cheat": [
+      {
+       "code": "='Packs sold'*2",
+       "say": "Single quotes around a field name with a space"
+      }
+     ],
+     "remember": [
+      "Put single quotes around a field name that has a space, such as 'Tickets sold'."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Two orders have sales of 100 and 300. Their profits are 50 and 30. A calculated field is =Profit/Sales. What is the grand total?",
+     "options": [
+      "20%",
+      "30%",
+      "60%",
+      "80%"
+     ],
+     "answer": 0,
+     "explain": "First the totals: a profit of 80 and sales of 400. Then the formula: 80 / 400 = 20%. The average of 50% and 10% is 30%, but that is not the real answer.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "The list has the fields Tickets sold, Income and Costs. Fill in the formula for the profit of each ticket: the profit divided by the tickets.",
+     "code": [
+      "=([[Income]]-[[Costs]])/[['Tickets sold']]"
+     ],
+     "extra": [
+      "B2",
+      "Tickets sold"
+     ],
+     "explain": "Income and Costs are one word each. Tickets sold has a space, so it needs single quotes."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: profit by town",
+     "html": "<p>Make a calculated field called <strong>Profit</strong>: the sales minus the costs. The pivot table then shows the profit for each town.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Sales",
+       "C1": "Costs",
+       "A2": "Hull",
+       "B2": "48",
+       "C2": "40",
+       "A3": "Leeds",
+       "B3": "72",
+       "C3": "51",
+       "A4": "York",
+       "B4": "36",
+       "C4": "33",
+       "A5": "Hull",
+       "B5": "60",
+       "C5": "44",
+       "A6": "Leeds",
+       "B6": "90",
+       "C6": "66",
+       "A7": "York",
+       "B7": "54",
+       "C7": "42"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 62,
+       "C": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Town"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "hint": "Click Calculated Field. The formula uses the names Sales and Costs.",
+     "checks": [
+      {
+       "type": "pivot_calc",
+       "cell": "A1",
+       "label": "Profit is the sales minus the costs",
+       "fail": "{got}.",
+       "name": "Profit",
+       "same": "Sales-Costs"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The profit for Leeds is 45",
+       "fail": "{got}.",
+       "at": {
+        "Town": "Leeds"
+       },
+       "val": "Sum of Profit",
+       "is": 45.0
+      }
+     ],
+     "solution": [
+      "Calculated field Profit = Sales-Costs"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which advert works best?",
+     "html": "<p>Odd Socks pays for three kinds of adverts. How much does the shop <strong>sell</strong> for each 1 that an advert <strong>costs</strong>?</p><p>Make a calculated field called <strong>Return</strong>: the sales divided by the <strong>Ad cost</strong>. Look at the name of that field!</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Advert",
+       "B1": "Sales",
+       "C1": "Ad cost",
+       "A2": "Email",
+       "B2": "96",
+       "C2": "12",
+       "A3": "Poster",
+       "B3": "54",
+       "C3": "30",
+       "A4": "Email",
+       "B4": "120",
+       "C4": "15",
+       "A5": "Video",
+       "B5": "210",
+       "C5": "90",
+       "A6": "Poster",
+       "B6": "38",
+       "C6": "20",
+       "A7": "Video",
+       "B7": "150",
+       "C7": "60"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 62,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Advert"
+        ],
+        "values": []
+       }
+      }
+     },
+     "hint": "Ad cost has a space, so it needs single quotes: 'Ad cost'.",
+     "checks": [
+      {
+       "type": "pivot_calc",
+       "cell": "A1",
+       "label": "Return is the sales divided by the ad cost",
+       "fail": "{got}.",
+       "name": "Return",
+       "same": "Sales/'Ad cost'"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Email brings in 8 for each 1 that it costs",
+       "fail": "{got}.",
+       "at": {
+        "Advert": "Email"
+       },
+       "val": "Sum of Return",
+       "is": 8.0
+      }
+     ],
+     "solution": [
+      "Calculated field Return = Sales/'Ad cost'"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a loss everywhere",
+     "html": "<p>This table says that Odd Socks lost money on every kind of sock. That is not true! The shop pays a <strong>10%</strong> fee on its sales, so it should keep <strong>90%</strong>. Fix the formula of the field <strong>Kept</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Sock",
+       "B1": "Packs",
+       "C1": "Sales",
+       "A2": "Ankle",
+       "B2": "4",
+       "C2": "36",
+       "A3": "Sport",
+       "B3": "3",
+       "C3": "36",
+       "A4": "Knee",
+       "B4": "2",
+       "C4": "22",
+       "A5": "Ankle",
+       "B5": "6",
+       "C5": "54",
+       "A6": "Knee",
+       "B6": "5",
+       "C6": "55",
+       "A7": "Sport",
+       "B7": "1",
+       "C7": "12"
+      },
+      "cols": 4,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 62,
+       "C": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C7",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Calculated field Kept = Sales*10%-Sales"
+        ]
+       }
+      }
+     },
+     "hint": "Click Calculated Field and choose Kept in the Field list. The sales come first. Then take away the fee: Sales*10%.",
+     "checks": [
+      {
+       "type": "pivot_calc",
+       "cell": "A1",
+       "label": "Kept is the sales minus the fee",
+       "fail": "{got}.",
+       "name": "Kept",
+       "same": "Sales-Sales*10%"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The shop keeps 81 from the ankle socks",
+       "fail": "{got}.",
+       "at": {
+        "Sock": "Ankle"
+       },
+       "val": "Sum of Kept",
+       "is": 81.0
+      }
+     ],
+     "solution": [
+      "Calculated field Kept = Sales-Sales*10%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slicers",
+   "title": "Slicers",
+   "summary": "Filter pivot tables with big, clear buttons, and control two pivot tables with one slicer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A filter that you can see",
+     "html": "<p>A filter works well, but it hides in a small menu. Other people do not notice it. A <strong>slicer</strong> puts the choices on the sheet as buttons.</p><!--term--><ol><li>Click <strong>Slicer</strong> above the sheet. Tick <strong>Sock</strong> and click <strong>OK</strong>.</li><li>In the slicer, click <strong>Ankle</strong>. Look at the pivot table.</li><li>Click <strong>Sport</strong>. The numbers change at once.</li></ol>",
+     "terms": [
+      {
+       "word": "Slicer",
+       "say": "A box of buttons that filters a pivot table.",
+       "eg": "Insert > Slicer"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/slicer-buttons.svg",
+      "alt": "A slicer called Sock has three buttons. Ankle is blue, so the pivot table shows only the ankle socks: Jan 45, Mar 63, Apr 36, Jun 27 and a total of 171",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "08/01/2026",
+       "B2": "Knee",
+       "C2": "4",
+       "D2": "44",
+       "E2": "18",
+       "A3": "26/01/2026",
+       "B3": "Ankle",
+       "C3": "5",
+       "D3": "45",
+       "E3": "19",
+       "A4": "13/02/2026",
+       "B4": "Sport",
+       "C4": "3",
+       "D4": "36",
+       "E4": "15",
+       "A5": "03/03/2026",
+       "B5": "Ankle",
+       "C5": "7",
+       "D5": "63",
+       "E5": "26",
+       "A6": "21/03/2026",
+       "B6": "Knee",
+       "C6": "2",
+       "D6": "22",
+       "E6": "11",
+       "A7": "09/04/2026",
+       "B7": "Sport",
+       "C7": "6",
+       "D7": "72",
+       "E7": "30",
+       "A8": "28/04/2026",
+       "B8": "Ankle",
+       "C8": "4",
+       "D8": "36",
+       "E8": "15",
+       "A9": "16/05/2026",
+       "B9": "Knee",
+       "C9": "5",
+       "D9": "55",
+       "E9": "23",
+       "A10": "02/06/2026",
+       "B10": "Sport",
+       "C10": "9",
+       "D10": "108",
+       "E10": "41",
+       "A11": "24/06/2026",
+       "B11": "Ankle",
+       "C11": "3",
+       "D11": "27",
+       "E11": "13"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "Insert > Slicer",
+      "note": "Excel also has a <strong>timeline</strong>: a slicer for dates only. Choose PivotTable Analyze &gt; Insert Timeline, then drag over the months that you want."
+     },
+     "after": "<p>Ankle socks sold <strong>171</strong> and sport socks sold <strong>216</strong>. Some months are gone, because nobody bought that kind of sock then.</p>",
+     "cheat": [
+      {
+       "code": "Insert > Slicer",
+       "say": "Add a box of buttons that filters a pivot table"
+      }
+     ],
+     "remember": [
+      "A slicer does the same job as a filter, but you can see what is chosen."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two buttons, or all of them",
+     "html": "<p>One click chooses one button. Do you want two? Use the small buttons at the top of the slicer.</p><!--term--><!--term--><ol><li>The slicer shows only <strong>Ankle</strong>. Click <strong>Multi-Select</strong>, the button with two ticks.</li><li>Click <strong>Knee</strong>. Now both are blue.</li><li>Click <strong>Clear Filter</strong>, the button with the red cross. Everything is back.</li></ol>",
+     "terms": [
+      {
+       "word": "Multi-Select",
+       "say": "Lets you choose more than one button.",
+       "eg": "Ctrl + click also works"
+      },
+      {
+       "word": "Clear Filter",
+       "say": "Shows everything again.",
+       "eg": "The button at the top of the slicer"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/slicer-multi-select.svg",
+      "alt": "Two slicers. In the first one, Multi-Select is on, and Ankle and Knee are blue: 171 + 121 = 292. In the second one, Clear Filter was clicked, so all three buttons are blue: 508",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "08/01/2026",
+       "B2": "Knee",
+       "C2": "4",
+       "D2": "44",
+       "E2": "18",
+       "A3": "26/01/2026",
+       "B3": "Ankle",
+       "C3": "5",
+       "D3": "45",
+       "E3": "19",
+       "A4": "13/02/2026",
+       "B4": "Sport",
+       "C4": "3",
+       "D4": "36",
+       "E4": "15",
+       "A5": "03/03/2026",
+       "B5": "Ankle",
+       "C5": "7",
+       "D5": "63",
+       "E5": "26",
+       "A6": "21/03/2026",
+       "B6": "Knee",
+       "C6": "2",
+       "D6": "22",
+       "E6": "11",
+       "A7": "09/04/2026",
+       "B7": "Sport",
+       "C7": "6",
+       "D7": "72",
+       "E7": "30",
+       "A8": "28/04/2026",
+       "B8": "Ankle",
+       "C8": "4",
+       "D8": "36",
+       "E8": "15",
+       "A9": "16/05/2026",
+       "B9": "Knee",
+       "C9": "5",
+       "D9": "55",
+       "E9": "23",
+       "A10": "02/06/2026",
+       "B10": "Sport",
+       "C10": "9",
+       "D10": "108",
+       "E10": "41",
+       "A11": "24/06/2026",
+       "B11": "Ankle",
+       "C11": "3",
+       "D11": "27",
+       "E11": "13"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Slicer Sock",
+         "Slicer Sock shows Ankle"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Hold <strong>Ctrl</strong> (Mac: <strong>Command</strong>) and click the buttons, or turn on <strong>Multi-Select</strong>.",
+      "note": "Click the slicer, then press <strong>Alt + C</strong> to clear the filter."
+     },
+     "after": "<p>Ankle and knee socks together sold <strong>292</strong>. After Clear Filter, the total is <strong>508</strong> again.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A slicer has the buttons Red, Blue and Green. Only Blue is coloured in. What does the pivot table show?",
+     "options": [
+      "Only the rows for Blue",
+      "Everything except Blue",
+      "Red, Blue and Green",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The coloured buttons are the ones that are chosen.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "One slicer, two pivot tables",
+     "html": "<p>There are two pivot tables under this list. The first one shows the sales of each <strong>sock</strong>. The second one shows how people <strong>paid</strong>. The slicer <strong>Town</strong> controls only the first one.</p><!--term--><ol><li>In the slicer, click <strong>Leeds</strong>. Only PivotTable1 changes.</li><li>Click <strong>Report Connections</strong> under the slicer. Tick <strong>PivotTable2</strong> as well. Click <strong>OK</strong>.</li><li>Look at PivotTable2. Now it shows Leeds too.</li></ol>",
+     "terms": [
+      {
+       "word": "Report Connections",
+       "say": "Links one slicer to more than one pivot table.",
+       "eg": "Slicer > Report Connections"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/slicer-two-tables.svg",
+      "alt": "One slicer called Town with arrows to two pivot tables. Leeds is chosen, and both pivot tables have a grand total of 200",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Sock",
+       "C1": "Paid",
+       "D1": "Sales",
+       "A2": "Leeds",
+       "B2": "Ankle",
+       "C2": "Card",
+       "D2": "72",
+       "A3": "York",
+       "B3": "Sport",
+       "C3": "Cash",
+       "D3": "48",
+       "A4": "Hull",
+       "B4": "Knee",
+       "C4": "Card",
+       "D4": "55",
+       "A5": "Leeds",
+       "B5": "Sport",
+       "C5": "Card",
+       "D5": "84",
+       "A6": "York",
+       "B6": "Ankle",
+       "C6": "Card",
+       "D6": "27",
+       "A7": "Hull",
+       "B7": "Ankle",
+       "C7": "Cash",
+       "D7": "36",
+       "A8": "Leeds",
+       "B8": "Knee",
+       "C8": "Cash",
+       "D8": "44",
+       "A9": "York",
+       "B9": "Knee",
+       "C9": "Card",
+       "D9": "33",
+       "A10": "Hull",
+       "B10": "Sport",
+       "C10": "Card",
+       "D10": "60"
+      },
+      "cols": 5,
+      "rows": 12,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 68,
+       "C": 62,
+       "D": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D10",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Pivot table 2 from A1:D10",
+         "Pivot table 2: Pivot rows: Paid",
+         "Pivot table 2: Pivot values: Sum of Sales",
+         "Slicer Town"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "Slicer > Report Connections",
+      "note": "You can also right-click the slicer. The list shows the pivot tables on every sheet, so check their names."
+     },
+     "after": "<p>Both grand totals are <strong>200</strong>. In Leeds, <strong>156</strong> was paid by card and <strong>44</strong> in cash. If the two totals are different, one table is not connected.</p>",
+     "remember": [
+      "One slicer can control many pivot tables, if they all use the same source data."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A sheet has three pivot tables. One slicer is connected to two of them. You click a button in the slicer. How many pivot tables change?",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "A slicer filters only the pivot tables that are ticked in Report Connections.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The slicer is gone, but the filter is not",
+     "html": "<p>The slicer shows only <strong>Knee</strong>, and the total is 88. Somebody does not like the slicer and deletes it. What happens to the total?</p><ol><li>Click <strong>Delete slicer</strong>. The total is still 88!</li><li>Click <strong>Slicer</strong>, tick <strong>Sock</strong> and click <strong>OK</strong>. The slicer still shows only Knee.</li><li>Click <strong>Clear Filter</strong> first. Then click <strong>Delete slicer</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/slicer-delete-filter-stays.svg",
+      "alt": "Two ways to take away a slicer. Delete it at once: the total stays 88, which is wrong. Clear the filter first and then delete it: the total is 457",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Slicer Sock",
+         "Slicer Sock shows Knee"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Click the edge of the slicer and press <strong>Delete</strong>.",
+      "note": "To clear the filters without a slicer, choose <strong>PivotTable Analyze &gt; Clear &gt; Clear Filters</strong>."
+     },
+     "after": "<p>The real total is <strong>457</strong>. A hidden filter is dangerous: the table looks complete, but it is not.</p>",
+     "remember": [
+      "Deleting a slicer and clearing its filter are different. Clear the filter first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your manager says: \"Half of the sales are missing in this pivot table!\" The list is complete. What do you check first?",
+     "options": [
+      "Is a slicer button still on?",
+      "Is the printer on?",
+      "Is the chart too small?",
+      "Is the font too big?"
+     ],
+     "answer": 0,
+     "explain": "A slicer hides numbers, but it never deletes them. Click Clear Filter and look again.",
+     "remember": [
+      "If numbers seem to be missing, check the slicers."
+     ],
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Match each job with the right button.",
+     "code": [
+      "Choose two towns: [[Multi-Select]]",
+      "Show every town again: [[Clear Filter]]",
+      "Control another pivot table: [[Report Connections]]"
+     ],
+     "extra": [
+      "Refresh",
+      "Ungroup"
+     ],
+     "explain": "Refresh reads the list again, and Ungroup is for dates and numbers."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: why did the socks come back?",
+     "html": "<p>The pivot table shows how many packs customers sent back. Add a slicer for <strong>Reason</strong>. Then show only the packs that were <strong>Too small</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Reason",
+       "B1": "Sock",
+       "C1": "Packs",
+       "A2": "Too small",
+       "B2": "Ankle",
+       "C2": "4",
+       "A3": "Colour",
+       "B3": "Knee",
+       "C3": "2",
+       "A4": "Too small",
+       "B4": "Sport",
+       "C4": "3",
+       "A5": "Late",
+       "B5": "Ankle",
+       "C5": "1",
+       "A6": "Too small",
+       "B6": "Ankle",
+       "C6": "5",
+       "A7": "Late",
+       "B7": "Knee",
+       "C7": "2",
+       "A8": "Colour",
+       "B8": "Sport",
+       "C8": "1",
+       "A9": "Too small",
+       "B9": "Knee",
+       "C9": "2"
+      },
+      "cols": 4,
+      "rows": 11,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 68,
+       "C": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Packs"
+        ]
+       }
+      }
+     },
+     "hint": "Click Slicer and tick Reason. Then click the button Too small in the slicer.",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "There is a slicer for Reason, and it shows only Too small",
+       "fail": "{got}.",
+       "field": "Reason",
+       "is": [
+        "Too small"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The grand total is 14",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Packs",
+       "is": 14.0
+      }
+     ],
+     "solution": [
+      "Slicer Reason",
+      "Slicer Reason shows Too small"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two towns, two tables",
+     "html": "<p>Here are the two pivot tables again. The slicer controls only PivotTable1.</p><ol><li>Connect the slicer to <strong>both</strong> pivot tables.</li><li>Show <strong>Hull</strong> and <strong>York</strong> together.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Sock",
+       "C1": "Paid",
+       "D1": "Sales",
+       "A2": "Leeds",
+       "B2": "Ankle",
+       "C2": "Card",
+       "D2": "72",
+       "A3": "York",
+       "B3": "Sport",
+       "C3": "Cash",
+       "D3": "48",
+       "A4": "Hull",
+       "B4": "Knee",
+       "C4": "Card",
+       "D4": "55",
+       "A5": "Leeds",
+       "B5": "Sport",
+       "C5": "Card",
+       "D5": "84",
+       "A6": "York",
+       "B6": "Ankle",
+       "C6": "Card",
+       "D6": "27",
+       "A7": "Hull",
+       "B7": "Ankle",
+       "C7": "Cash",
+       "D7": "36",
+       "A8": "Leeds",
+       "B8": "Knee",
+       "C8": "Cash",
+       "D8": "44",
+       "A9": "York",
+       "B9": "Knee",
+       "C9": "Card",
+       "D9": "33",
+       "A10": "Hull",
+       "B10": "Sport",
+       "C10": "Card",
+       "D10": "60"
+      },
+      "cols": 5,
+      "rows": 12,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 68,
+       "C": 62,
+       "D": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D10",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Pivot table 2 from A1:D10",
+         "Pivot table 2: Pivot rows: Paid",
+         "Pivot table 2: Pivot values: Sum of Sales",
+         "Slicer Town"
+        ]
+       }
+      }
+     },
+     "hint": "Use Report Connections first. Then turn on Multi-Select and turn off Leeds.",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer controls both pivot tables",
+       "fail": "{got}.",
+       "field": "Town",
+       "to": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer shows Hull and York",
+       "fail": "{got}.",
+       "field": "Town",
+       "is": [
+        "Hull",
+        "York"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The total of PivotTable2 is 259",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Sales",
+       "is": 259.0,
+       "table": 2
+      }
+     ],
+     "solution": [
+      "Connect slicer Town to 1, 2",
+      "Slicer Town shows Hull, York"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the missing sales",
+     "html": "<p>The owner knows that the shop sold <strong>457</strong> in the autumn. This pivot table says <strong>277</strong>. Nothing is wrong with the list. Fix the total, but <strong>keep</strong> the slicer.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Slicer Sock",
+         "Slicer Sock shows Ankle, Knee"
+        ]
+       }
+      }
+     },
+     "hint": "Look at the buttons in the slicer. One of them is white. Which small button shows everything again?",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer is still there and shows everything",
+       "fail": "{got}.",
+       "field": "Sock",
+       "is": "all"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The grand total is 457",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Sales",
+       "is": 457.0
+      }
+     ],
+     "solution": [
+      "Slicer Sock shows all"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pivot-chart-styles-and-drill-down",
+   "title": "Pivot Chart Styles and Drill Down",
+   "summary": "Give a pivot chart a clean look, open and close the detail, and see the rows behind any number.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A new look with one click",
+     "html": "<p>You do not have to colour a chart piece by piece. A <strong>chart style</strong> changes the background, the lines and the colours together.</p><!--term--><ol><li>Under the pivot table, find <strong>Chart Styles</strong>. Click <strong>Style 2</strong>.</li><li>Try Style 3 and Style 4 as well. The numbers never change.</li><li>Which one is easy to read on paper? A dark background uses a lot of ink.</li></ol>",
+     "terms": [
+      {
+       "word": "Chart style",
+       "say": "A ready-made look for the whole chart.",
+       "eg": "Design > Chart Styles"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/chart-style-same-numbers.svg",
+      "alt": "The same column chart with sales of 95, 143 and 219, in a light style and in a dark style",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "chart": {
+         "type": "column",
+         "title": "Autumn sales"
+        },
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "Design > Chart Styles",
+      "note": "Excel has more styles than this page. <strong>Change Colors</strong> is beside them, for a new set of colours with the same style."
+     },
+     "after": "<p>A style changes only the look. Choose one style and use it for every chart in the same report.</p>",
+     "cheat": [
+      {
+       "code": "Design > Chart Styles",
+       "say": "Change the look of the whole chart"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The grey buttons",
+     "html": "<p>A pivot chart has a button for each of its fields. You can filter with them, but on paper they are only in the way.</p><!--term--><ol><li>Next to <strong>Field buttons</strong>, click <strong>Sock</strong>. Leave only <strong>Sport</strong> ticked and click <strong>OK</strong>.</li><li>Look at the chart and at the pivot table. Both show only sport socks.</li><li>Now click <strong>Field Buttons</strong> to hide the grey buttons. The filter still works.</li></ol>",
+     "terms": [
+      {
+       "word": "Field buttons",
+       "say": "The grey buttons on a pivot chart. Use them to filter, or hide them.",
+       "eg": "PivotChart Analyze > Field Buttons"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/field-buttons-hide.svg",
+      "alt": "On the left, a chart with grey field buttons on it. On the right, the same chart without the buttons. It is ready to print",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "filters": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "chart": {
+         "type": "column",
+         "title": "Autumn sales"
+        },
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "PivotChart Analyze > Field Buttons",
+      "mouse": "Or right-click a field button on the chart &gt; <strong>Hide All Field Buttons on Chart</strong>.",
+      "note": "On this page, the field buttons are above the chart. In Excel, they are on it."
+     },
+     "after": "<p>Sport socks sold <strong>24</strong>, <strong>60</strong> and <strong>96</strong>. The title still says \"Autumn sales\", so tell your reader that a filter is on.</p>",
+     "remember": [
+      "A pivot chart always shows what its pivot table shows.",
+      "Hide the field buttons before you print or share the chart."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You filter a pivot table so that it shows only 2026. What does its pivot chart show?",
+     "options": [
+      "Only 2026",
+      "Every year",
+      "An error",
+      "The last chart that you saved"
+     ],
+     "answer": 0,
+     "explain": "The chart draws the pivot table. It cannot show anything else.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Open and close",
+     "html": "<p>This pivot table has quarters, with the months under them. Your manager wants the short version. You want the long version. You can have both!</p><!--term--><!--term--><ol><li>Click the small <strong>−</strong> in front of <strong>Qtr1</strong>. Its three months are hidden.</li><li>Click <strong>Collapse Field</strong>. Now both quarters are closed, and the chart has only two columns.</li><li>Click the <strong>+</strong> in front of <strong>Qtr2</strong>. Its months are back, in the chart too.</li></ol>",
+     "terms": [
+      {
+       "word": "Expand",
+       "say": "Shows the next level of detail.",
+       "eg": "Quarter 3 opens to July, August, September"
+      },
+      {
+       "word": "Collapse",
+       "say": "Hides the detail again.",
+       "eg": "Back to Quarter 3"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/expand-and-collapse.svg",
+      "alt": "On the left, both quarters are closed: Qtr1 210 and Qtr2 298. On the right, Qtr2 is open and shows April 108, May 55 and June 135",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "08/01/2026",
+       "B2": "Knee",
+       "C2": "4",
+       "D2": "44",
+       "E2": "18",
+       "A3": "26/01/2026",
+       "B3": "Ankle",
+       "C3": "5",
+       "D3": "45",
+       "E3": "19",
+       "A4": "13/02/2026",
+       "B4": "Sport",
+       "C4": "3",
+       "D4": "36",
+       "E4": "15",
+       "A5": "03/03/2026",
+       "B5": "Ankle",
+       "C5": "7",
+       "D5": "63",
+       "E5": "26",
+       "A6": "21/03/2026",
+       "B6": "Knee",
+       "C6": "2",
+       "D6": "22",
+       "E6": "11",
+       "A7": "09/04/2026",
+       "B7": "Sport",
+       "C7": "6",
+       "D7": "72",
+       "E7": "30",
+       "A8": "28/04/2026",
+       "B8": "Ankle",
+       "C8": "4",
+       "D8": "36",
+       "E8": "15",
+       "A9": "16/05/2026",
+       "B9": "Knee",
+       "C9": "5",
+       "D9": "55",
+       "E9": "23",
+       "A10": "02/06/2026",
+       "B10": "Sport",
+       "C10": "9",
+       "D10": "108",
+       "E10": "41",
+       "A11": "24/06/2026",
+       "B11": "Ankle",
+       "C11": "3",
+       "D11": "27",
+       "E11": "13"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Sales"
+        ],
+        "chart": {
+         "type": "column",
+         "title": "Sales by quarter"
+        },
+        "then": [
+         "Group Date by Months, Quarters"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "path": "PivotTable Analyze > Expand Field or Collapse Field",
+      "mouse": "Click the small <strong>+</strong> or <strong>−</strong> in front of a row, or double-click its name."
+     },
+     "after": "<p>Quarter 1 stays <strong>210</strong> and Quarter 2 stays <strong>298</strong>. You hide only the detail, and the totals do not change.</p>",
+     "remember": [
+      "You need two fields in Rows before you can expand or collapse."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What is behind this number?",
+     "html": "<p>Knee socks sold 88. Which orders make that number? Ask the pivot table.</p><!--term--><ol><li>Double-click the number <strong>88</strong>. On a phone, tap 88 and then <strong>Show Details</strong>.</li><li>A new sheet opens at the bottom. It lists the orders for knee socks.</li><li>Now change <strong>D4</strong> in your list from 44 to <strong>50</strong>. Look at the new sheet: it still says 44.</li></ol>",
+     "terms": [
+      {
+       "word": "Show Details",
+       "say": "Lists the rows behind one number on a new sheet.",
+       "eg": "Double-click the number"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/show-details.svg",
+      "alt": "A double-click on the number 88 opens a new sheet with three orders for knee socks: 44, 11 and 33",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Sock",
+       "C1": "Packs",
+       "D1": "Sales",
+       "E1": "Costs",
+       "A2": "04/09/2026",
+       "B2": "Ankle",
+       "C2": "3",
+       "D2": "27",
+       "E2": "12",
+       "A3": "11/09/2026",
+       "B3": "Sport",
+       "C3": "2",
+       "D3": "24",
+       "E3": "11",
+       "A4": "19/09/2026",
+       "B4": "Knee",
+       "C4": "4",
+       "D4": "44",
+       "E4": "20",
+       "A5": "02/10/2026",
+       "B5": "Ankle",
+       "C5": "6",
+       "D5": "54",
+       "E5": "22",
+       "A6": "10/10/2026",
+       "B6": "Knee",
+       "C6": "1",
+       "D6": "11",
+       "E6": "7",
+       "A7": "23/10/2026",
+       "B7": "Sport",
+       "C7": "5",
+       "D7": "60",
+       "E7": "25",
+       "A8": "31/10/2026",
+       "B8": "Ankle",
+       "C8": "2",
+       "D8": "18",
+       "E8": "9",
+       "A9": "06/11/2026",
+       "B9": "Sport",
+       "C9": "8",
+       "D9": "96",
+       "E9": "38",
+       "A10": "14/11/2026",
+       "B10": "Knee",
+       "C10": "3",
+       "D10": "33",
+       "E10": "16",
+       "A11": "27/11/2026",
+       "B11": "Ankle",
+       "C11": "10",
+       "D11": "90",
+       "E11": "35"
+      },
+      "cols": 5,
+      "rows": 13,
+      "adv": [
+       "pivot",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 68,
+       "C": 62,
+       "D": 62,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E11",
+        "rows": [
+         "Sock"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "excel": {
+      "mouse": "Double-click the number, or right-click it &gt; <strong>Show Details</strong>.",
+      "note": "Every double-click makes one more sheet. Delete the sheets that you do not need. Excel can also add columns for your groups, such as Months."
+     },
+     "after": "<p>Three orders make the number: 44 + 11 + 33 = <strong>88</strong>. The new sheet is a copy of those rows. It has no link to your list.</p>",
+     "cheat": [
+      {
+       "code": "Double-click a number",
+       "say": "Show Details: list the rows behind it on a new sheet"
+      }
+     ],
+     "remember": [
+      "Show Details makes a copy. Changing the copy does not change your list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A pivot table counts the orders. It shows Hull 4, Leeds 6 and a grand total of 10. You double-click the 6. How many orders are on the new sheet?",
+     "options": [
+      "6",
+      "10",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Show Details lists only the rows behind the number that you double-click.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Which tool do you need for each job?",
+     "code": [
+      "Hide the months under every quarter: [[Collapse Field]]",
+      "List the orders behind one number: [[Show Details]]",
+      "Give the whole chart new colours: [[Chart Styles]]"
+     ],
+     "extra": [
+      "Field Buttons",
+      "Expand Field"
+     ],
+     "explain": "Expand Field shows the months again. Field Buttons are for filters on the chart."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a chart for the wall",
+     "html": "<p>Odd Socks wants to print a chart of its adverts.</p><ol><li>Make a <strong>column</strong> pivot chart from the pivot table.</li><li>Give it the title <strong>Sales by advert</strong>.</li><li>Choose any style <strong>except Style 1</strong>.</li><li>Hide the field buttons.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Advert",
+       "B1": "Sales",
+       "A2": "Email",
+       "B2": "96",
+       "A3": "Poster",
+       "B3": "54",
+       "A4": "Email",
+       "B4": "120",
+       "A5": "Video",
+       "B5": "210",
+       "A6": "Poster",
+       "B6": "38",
+       "A7": "Video",
+       "B7": "150"
+      },
+      "cols": 3,
+      "rows": 9,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 62
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B7",
+        "rows": [
+         "Advert"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "hint": "Click PivotChart first. The title is in + Elements. Chart Styles and Field Buttons are above the chart.",
+     "checks": [
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "There is a column chart with the title Sales by advert",
+       "fail": "{got}.",
+       "kind": "column",
+       "title": "Sales by advert"
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "The chart has a new style",
+       "fail": "{got}.",
+       "style": "new"
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "The field buttons are hidden",
+       "fail": "{got}.",
+       "buttons": false
+      }
+     ],
+     "solution": [
+      "Pivot chart: Column",
+      "Pivot chart title: Sales by advert",
+      "Pivot chart style 3",
+      "Pivot chart field buttons: off"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only the last quarter",
+     "html": "<p>The table shows the visits to the website. The owner wants <strong>one</strong> row for each quarter, but the months of <strong>Quarter 4</strong> must show.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Visits",
+       "A2": "15/01/2026",
+       "B2": "120",
+       "A3": "20/02/2026",
+       "B3": "90",
+       "A4": "11/04/2026",
+       "B4": "150",
+       "A5": "06/05/2026",
+       "B5": "110",
+       "A6": "08/07/2026",
+       "B6": "95",
+       "A7": "19/08/2026",
+       "B7": "130",
+       "A8": "02/10/2026",
+       "B8": "160",
+       "A9": "14/11/2026",
+       "B9": "210",
+       "A10": "05/12/2026",
+       "B10": "240"
+      },
+      "cols": 3,
+      "rows": 12,
+      "adv": [
+       "pivot",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 64
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B10",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Visits"
+        ],
+        "then": [
+         "Group Date by Months, Quarters"
+        ]
+       }
+      }
+     },
+     "hint": "Click Collapse Field to close every quarter. Then click the + in front of Qtr4.",
+     "checks": [
+      {
+       "type": "pivot_open",
+       "cell": "A1",
+       "label": "Quarters 1, 2 and 3 are closed, and Quarter 4 is open",
+       "fail": "{got}.",
+       "field": "Quarters (Date)",
+       "open": [
+        "Qtr4"
+       ],
+       "shut": [
+        "Qtr1",
+        "Qtr2",
+        "Qtr3"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Quarter 4 has 610 visits",
+       "fail": "{got}.",
+       "at": {
+        "Quarters (Date)": "Qtr4"
+       },
+       "val": "Sum of Visits",
+       "is": 610.0
+      }
+     ],
+     "solution": [
+      "Collapse Quarters (Date)",
+      "Expand Quarters (Date): Qtr4"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: expensive York",
+     "html": "<p>Sending parcels to York cost <strong>71</strong>. That is much more than the other towns. Somebody typed one cost wrong.</p><ol><li>Use <strong>Show Details</strong> on the York number to see its parcels.</li><li>One cost is almost ten times too big: it should be <strong>5</strong>. Correct it in the <strong>list</strong>, not in the copy.</li><li>Click <strong>Refresh</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Parcel",
+       "C1": "Cost",
+       "A2": "Hull",
+       "B2": "P1",
+       "C2": "6",
+       "A3": "York",
+       "B3": "P2",
+       "C3": "7",
+       "A4": "Leeds",
+       "B4": "P3",
+       "C4": "5",
+       "A5": "York",
+       "B5": "P4",
+       "C5": "58",
+       "A6": "Hull",
+       "B6": "P5",
+       "C6": "8",
+       "A7": "Leeds",
+       "B7": "P6",
+       "C7": "6",
+       "A8": "York",
+       "B8": "P7",
+       "C8": "6",
+       "A9": "Hull",
+       "B9": "P8",
+       "C9": "7"
+      },
+      "cols": 4,
+      "rows": 11,
+      "adv": [
+       "pivot",
+       "drill"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 68,
+       "C": 58
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Town"
+        ],
+        "values": [
+         "Sum of Cost"
+        ]
+       }
+      }
+     },
+     "hint": "Parcel P4 is in row 5 of the list, so change C5.",
+     "checks": [
+      {
+       "type": "pivot_details",
+       "cell": "A1",
+       "label": "The new sheet lists the 3 parcels for York",
+       "fail": "{got}.",
+       "at": {
+        "Town": "York"
+       },
+       "rows": 3
+      },
+      {
+       "type": "pivot_fresh",
+       "cell": "A1",
+       "label": "The pivot table is up to date",
+       "fail": "{got}."
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "York costs 18 now",
+       "fail": "{got}.",
+       "at": {
+        "Town": "York"
+       },
+       "val": "Sum of Cost",
+       "is": 18.0
+      }
+     ],
+     "solution": [
+      "Show Details of Sum of Cost: Town = York",
+      "C5: 5",
+      "Refresh the pivot table"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "moonlight-mini-golf",
+   "title": "Quiz and Project: Moonlight Mini Golf",
+   "summary": "Check the whole section with a quiz, then build a dashboard for the manager of a mini golf centre.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 in a nutshell",
+     "html": "<ul><li><strong>Group</strong> turns many dates or numbers into a few rows.</li><li><strong>Show Values As</strong> shows a percentage, a running total or a difference.</li><li>A <strong>calculated field</strong> makes a new field from a formula.</li><li>A <strong>slicer</strong> filters one or more pivot tables with buttons.</li><li><strong>Expand</strong>, <strong>Collapse</strong> and <strong>Show Details</strong> take you from the total to the detail.</li></ul><p>Put these tools together, and you have a dashboard.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Dashboard",
+       "say": "One sheet that shows the most important numbers and charts together.",
+       "eg": "2 pivot tables, 1 chart, 1 slicer"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/dashboard-parts.svg",
+      "alt": "A dashboard on one sheet: a slicer at the top left, two pivot tables beside it and a chart under them. Each part answers one question",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Start with the questions the reader wants answered. Then choose the tables and charts."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A list has orders from three years. You want one row for each month of each year. How do you group the dates?",
+     "options": [
+      "By Months and Years",
+      "By Months only",
+      "By Years only",
+      "By Quarters only"
+     ],
+     "answer": 0,
+     "explain": "With Months only, the same month of all three years goes in one row.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to see each town's sales as a part of all the sales. What do you change?",
+     "options": [
+      "Show Values As",
+      "Summarize Values By",
+      "The chart style",
+      "The slicer"
+     ],
+     "answer": 0,
+     "explain": "Choose % of Grand Total in Show Values As. The calculation is still Sum.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A calculated field is =Profit/Sales. Row 1 has a profit of 20 and sales of 100. Row 2 has a profit of 30 and sales of 400. What does the grand total show?",
+     "options": [
+      "10%",
+      "13.75%",
+      "27.5%",
+      "50%"
+     ],
+     "answer": 0,
+     "explain": "Excel adds first: a profit of 50 and sales of 500. Then it divides: 50 / 500 = 10%.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You click a slicer button. One pivot table changes, and the other one does not. Both use the same list. What do you do?",
+     "options": [
+      "Tick both in Report Connections",
+      "Refresh the second pivot table",
+      "Delete the slicer",
+      "Group the dates again"
+     ],
+     "answer": 0,
+     "explain": "A slicer controls only the pivot tables that it is connected to.",
+     "remember": [
+      "Test the slicer before you share the dashboard. Every table and chart should change."
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You double-click a number in a pivot table and correct a mistake on the new sheet. What happens to the pivot table?",
+     "options": [
+      "Nothing, because the sheet is a copy",
+      "It changes at once",
+      "It changes after Refresh",
+      "It shows an error"
+     ],
+     "answer": 0,
+     "explain": "Correct the mistake in the list. Then refresh.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best first step when you plan a dashboard?",
+     "options": [
+      "Ask what the reader wants to know",
+      "Choose the colours",
+      "Make as many charts as you can",
+      "Hide the field buttons"
+     ],
+     "answer": 0,
+     "explain": "The questions tell you which tables and charts you need.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: takings by month",
+     "html": "<p><strong>Moonlight Mini Golf.</strong> A mini golf centre has 3 courses. The manager wants one sheet that shows which course and which group size make the most money. The list has 24 group bookings, from April to September 2026.</p><p>Make a pivot table that shows the total <strong>Takings</strong> for each <strong>month</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ]
+     },
+     "hint": "Click a cell in the list, then PivotTable and OK. Put Date in Rows and Takings in Values. Then group the dates by Months.",
+     "checks": [
+      {
+       "type": "pivot_group",
+       "cell": "A1",
+       "label": "The dates are grouped by Months",
+       "fail": "{got}.",
+       "field": "Date",
+       "is": [
+        "Months"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "August has takings of 404",
+       "fail": "{got}.",
+       "at": {
+        "Date": "Aug"
+       },
+       "val": "Sum of Takings",
+       "is": 404.0
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The grand total is 1982",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Takings",
+       "is": 1982.0
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:E25",
+      "Pivot rows: Date",
+      "Pivot values: Sum of Takings",
+      "Group Date by Months"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: shares and a running total",
+     "html": "<p>Which month was the best, and how fast did the money come in?</p><ol><li>Add <strong>Takings</strong> to Values two more times.</li><li>Show <strong>Sum of Takings2</strong> as <strong>% of Grand Total</strong>.</li><li>Show <strong>Sum of Takings3</strong> as a <strong>running total</strong> in Date.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E25",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Takings"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "hint": "Use the arrow beside Takings in the field list, then Add to Values. The other two steps are in Value Field Settings.",
+     "checks": [
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "The second value is the share of each month",
+       "fail": "{got}.",
+       "val": "Sum of Takings2",
+       "is": "% of Grand Total"
+      },
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "The third value is a running total",
+       "fail": "{got}.",
+       "val": "Sum of Takings3",
+       "base": "Date",
+       "is": "Running Total In"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "In September, the running total is 1982",
+       "fail": "{got}.",
+       "at": {
+        "Date": "Sep"
+       },
+       "val": "Sum of Takings3",
+       "is": 1982.0
+      }
+     ],
+     "solution": [
+      "Pivot values: Sum of Takings, Sum of Takings, Sum of Takings",
+      "Show Sum of Takings2 as % of Grand Total",
+      "Show Sum of Takings3 as Running Total In Date"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: small, medium and big groups",
+     "html": "<p>Now a <strong>second</strong> pivot table. It goes under the first one.</p><ol><li>Click a cell in the list, then <strong>PivotTable</strong> and <strong>OK</strong>.</li><li>Put <strong>Players</strong> in <strong>Rows</strong> and <strong>Takings</strong> in <strong>Values</strong>.</li><li>Group the players from <strong>1</strong> to <strong>12</strong>, by <strong>4</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E25",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Takings",
+         "Sum of Takings",
+         "Sum of Takings"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Show Sum of Takings2 as % of Grand Total",
+         "Show Sum of Takings3 as Running Total In Date"
+        ]
+       }
+      }
+     },
+     "hint": "Players is a number, so the tick puts it in Values. Use its arrow and choose Add to Rows. Then click a number of players, and Group Selection.",
+     "checks": [
+      {
+       "type": "pivot_group",
+       "cell": "A1",
+       "label": "PivotTable2 groups the players from 1 to 12 by 4",
+       "fail": "{got}.",
+       "field": "Players",
+       "is": {
+        "from": 1,
+        "to": 12,
+        "by": 4
+       },
+       "table": 2
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Groups of 1-4 players: 282",
+       "fail": "{got}.",
+       "at": {
+        "Players": "1-4"
+       },
+       "val": "Sum of Takings",
+       "is": 282.0,
+       "table": 2
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Groups of 5-8 players: 918",
+       "fail": "{got}.",
+       "at": {
+        "Players": "5-8"
+       },
+       "val": "Sum of Takings",
+       "is": 918.0,
+       "table": 2
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Groups of 9-12 players: 782",
+       "fail": "{got}.",
+       "at": {
+        "Players": "9-12"
+       },
+       "val": "Sum of Takings",
+       "is": 782.0,
+       "table": 2
+      }
+     ],
+     "solution": [
+      "Pivot table 2 from A1:E25",
+      "Pivot table 2: Pivot rows: Players",
+      "Pivot table 2: Pivot values: Sum of Takings",
+      "Pivot table 2: Group Players from 1 to 12 by 4"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 4: profit",
+     "html": "<p>Big takings are good, but the manager wants to know the <strong>profit</strong>. In <strong>PivotTable2</strong>, make a calculated field called <strong>Profit</strong>: the takings minus the costs.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E25",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Takings",
+         "Sum of Takings",
+         "Sum of Takings"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Show Sum of Takings2 as % of Grand Total",
+         "Show Sum of Takings3 as Running Total In Date",
+         "Pivot table 2 from A1:E25",
+         "Pivot table 2: Pivot rows: Players",
+         "Pivot table 2: Pivot values: Sum of Takings",
+         "Pivot table 2: Group Players from 1 to 12 by 4"
+        ]
+       }
+      }
+     },
+     "hint": "Click a number in PivotTable2 first. Then click Calculated Field. The formula is =Takings-Costs.",
+     "checks": [
+      {
+       "type": "pivot_calc",
+       "cell": "A1",
+       "label": "Profit is the takings minus the costs",
+       "fail": "{got}.",
+       "name": "Profit",
+       "same": "Takings-Costs",
+       "table": 2
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "PivotTable2 shows a total profit of 1,178",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Profit",
+       "is": 1178.0,
+       "table": 2
+      }
+     ],
+     "solution": [
+      "Pivot table 2: Calculated field Profit = Takings-Costs"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 5: margin",
+     "html": "<p>What part of the takings is profit? In <strong>PivotTable2</strong>, make a calculated field called <strong>Margin</strong>: the profit divided by the takings. Show it as a <strong>percentage</strong>.</p><p>Then look at the grand total. It is not the average of the three rows!</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E25",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Takings",
+         "Sum of Takings",
+         "Sum of Takings"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Show Sum of Takings2 as % of Grand Total",
+         "Show Sum of Takings3 as Running Total In Date",
+         "Pivot table 2 from A1:E25",
+         "Pivot table 2: Pivot rows: Players",
+         "Pivot table 2: Pivot values: Sum of Takings",
+         "Pivot table 2: Group Players from 1 to 12 by 4",
+         "Pivot table 2: Calculated field Profit = Takings-Costs"
+        ]
+       }
+      }
+     },
+     "hint": "Click a number in PivotTable2, then Calculated Field: =Profit/Takings. The number format is in Value Field Settings.",
+     "checks": [
+      {
+       "type": "pivot_calc",
+       "cell": "A1",
+       "label": "Margin is the profit divided by the takings",
+       "fail": "{got}.",
+       "name": "Margin",
+       "same": "Profit/Takings",
+       "table": 2
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The biggest groups have the best margin: 62.28%",
+       "fail": "{got}.",
+       "at": {
+        "Players": "9-12"
+       },
+       "val": "Sum of Margin",
+       "is": 0.6227621483375959,
+       "table": 2
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The margin of all the bookings is 59.43%",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Margin",
+       "is": 0.5943491422805247,
+       "table": 2
+      }
+     ],
+     "solution": [
+      "Pivot table 2: Calculated field Margin = Profit/Takings",
+      "Pivot table 2: Pivot value format Sum of Margin: Percentage"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 6: one slicer for everything",
+     "html": "<p>The manager wants to look at one course at a time.</p><ol><li>Add a slicer for <strong>Course</strong>.</li><li>Connect it to <strong>both</strong> pivot tables.</li><li>Show only <strong>Space</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E25",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Takings",
+         "Sum of Takings",
+         "Sum of Takings"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Show Sum of Takings2 as % of Grand Total",
+         "Show Sum of Takings3 as Running Total In Date",
+         "Pivot table 2 from A1:E25",
+         "Pivot table 2: Pivot rows: Players",
+         "Pivot table 2: Pivot values: Sum of Takings",
+         "Pivot table 2: Group Players from 1 to 12 by 4",
+         "Pivot table 2: Calculated field Profit = Takings-Costs",
+         "Pivot table 2: Calculated field Margin = Profit/Takings",
+         "Pivot table 2: Pivot value format Sum of Margin: Percentage"
+        ]
+       }
+      }
+     },
+     "hint": "Click Slicer and tick Course. Then use Report Connections under the slicer.",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer controls both pivot tables",
+       "fail": "{got}.",
+       "field": "Course",
+       "to": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer shows only Space",
+       "fail": "{got}.",
+       "field": "Course",
+       "is": [
+        "Space"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "PivotTable1: Space has takings of 686",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Takings",
+       "is": 686.0
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "PivotTable2: Space has a profit of 402",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Profit",
+       "is": 402.0,
+       "table": 2
+      }
+     ],
+     "solution": [
+      "Slicer Course",
+      "Connect slicer Course to 1, 2",
+      "Slicer Course shows Space"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 7: the chart",
+     "html": "<p>A picture is faster than a table. PivotTable1 shows only the takings now, so the chart stays simple.</p><ol><li>Clear the filter of the slicer.</li><li>In PivotTable1, group the dates by <strong>Months</strong> and <strong>Quarters</strong>. Then <strong>collapse</strong> the quarters.</li><li>Make a <strong>column</strong> pivot chart with the title <strong>Takings by quarter</strong>.</li><li>Choose a new style and hide the field buttons.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E25",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Takings"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Pivot table 2 from A1:E25",
+         "Pivot table 2: Pivot rows: Players",
+         "Pivot table 2: Pivot values: Sum of Takings",
+         "Pivot table 2: Group Players from 1 to 12 by 4",
+         "Pivot table 2: Calculated field Profit = Takings-Costs",
+         "Pivot table 2: Calculated field Margin = Profit/Takings",
+         "Pivot table 2: Pivot value format Sum of Margin: Percentage",
+         "Slicer Course",
+         "Connect slicer Course to 1, 2",
+         "Slicer Course shows Space"
+        ]
+       }
+      }
+     },
+     "hint": "Click a month in PivotTable1 before you use Group Selection, Collapse Field and PivotChart. The buttons work for the pivot table that you clicked last.",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer shows every course",
+       "fail": "{got}.",
+       "field": "Course",
+       "is": "all"
+      },
+      {
+       "type": "pivot_open",
+       "cell": "A1",
+       "label": "Both quarters are closed",
+       "fail": "{got}.",
+       "field": "Quarters (Date)",
+       "shut": [
+        "Qtr2",
+        "Qtr3"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Quarter 3 has takings of 1146",
+       "fail": "{got}.",
+       "at": {
+        "Quarters (Date)": "Qtr3"
+       },
+       "val": "Sum of Takings",
+       "is": 1146.0
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "The chart is a column chart with the title Takings by quarter",
+       "fail": "{got}.",
+       "kind": "column",
+       "title": "Takings by quarter"
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "The chart has a new style and no field buttons",
+       "fail": "{got}.",
+       "style": "new",
+       "buttons": false
+      }
+     ],
+     "solution": [
+      "Slicer Course shows all",
+      "Group Date by Months, Quarters",
+      "Collapse Quarters (Date)",
+      "Pivot chart: Column",
+      "Pivot chart title: Takings by quarter",
+      "Pivot chart style 3",
+      "Pivot chart field buttons: off"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 8: open Quarter 3",
+     "html": "<p>Quarter 3 was the better one. The manager asks: \"Which month was the best?\" Open <strong>Quarter 3</strong> to see its months, but keep Quarter 2 closed. The chart changes too.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E25",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Takings"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Pivot table 2 from A1:E25",
+         "Pivot table 2: Pivot rows: Players",
+         "Pivot table 2: Pivot values: Sum of Takings",
+         "Pivot table 2: Group Players from 1 to 12 by 4",
+         "Pivot table 2: Calculated field Profit = Takings-Costs",
+         "Pivot table 2: Calculated field Margin = Profit/Takings",
+         "Pivot table 2: Pivot value format Sum of Margin: Percentage",
+         "Slicer Course",
+         "Connect slicer Course to 1, 2",
+         "Slicer Course shows all",
+         "Group Date by Months, Quarters",
+         "Collapse Quarters (Date)",
+         "Pivot chart: Column",
+         "Pivot chart title: Takings by quarter",
+         "Pivot chart style 3",
+         "Pivot chart field buttons: off"
+        ]
+       }
+      }
+     },
+     "hint": "Click the + in front of Qtr3 in PivotTable1.",
+     "checks": [
+      {
+       "type": "pivot_open",
+       "cell": "A1",
+       "label": "Quarter 3 is open, and Quarter 2 is closed",
+       "fail": "{got}.",
+       "field": "Quarters (Date)",
+       "open": [
+        "Qtr3"
+       ],
+       "shut": [
+        "Qtr2"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "August is the best month: 404",
+       "fail": "{got}.",
+       "at": {
+        "Quarters (Date)": "Qtr3",
+        "Date": "Aug"
+       },
+       "val": "Sum of Takings",
+       "is": 404.0
+      }
+     ],
+     "solution": [
+      "Expand Quarters (Date): Qtr3"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 9: the rows behind the number",
+     "html": "<p>Last question: which bookings make the number for the Space course in Quarter 3?</p><ol><li>In the slicer, choose <strong>Space</strong>.</li><li>In PivotTable1, use <strong>Show Details</strong> on the number beside <strong>Qtr3</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Course",
+       "C1": "Players",
+       "D1": "Takings",
+       "E1": "Costs",
+       "A2": "04/04/2026",
+       "B2": "Jungle",
+       "C2": "4",
+       "D2": "48",
+       "E2": "20",
+       "A3": "11/04/2026",
+       "B3": "Pirate",
+       "C3": "6",
+       "D3": "72",
+       "E3": "30",
+       "A4": "18/04/2026",
+       "B4": "Space",
+       "C4": "2",
+       "D4": "28",
+       "E4": "15",
+       "A5": "25/04/2026",
+       "B5": "Jungle",
+       "C5": "8",
+       "D5": "96",
+       "E5": "38",
+       "A6": "02/05/2026",
+       "B6": "Pirate",
+       "C6": "5",
+       "D6": "60",
+       "E6": "27",
+       "A7": "09/05/2026",
+       "B7": "Space",
+       "C7": "7",
+       "D7": "98",
+       "E7": "40",
+       "A8": "16/05/2026",
+       "B8": "Jungle",
+       "C8": "3",
+       "D8": "36",
+       "E8": "18",
+       "A9": "30/05/2026",
+       "B9": "Pirate",
+       "C9": "10",
+       "D9": "120",
+       "E9": "45",
+       "A10": "06/06/2026",
+       "B10": "Space",
+       "C10": "4",
+       "D10": "56",
+       "E10": "25",
+       "A11": "13/06/2026",
+       "B11": "Jungle",
+       "C11": "6",
+       "D11": "72",
+       "E11": "28",
+       "A12": "20/06/2026",
+       "B12": "Pirate",
+       "C12": "2",
+       "D12": "24",
+       "E12": "16",
+       "A13": "27/06/2026",
+       "B13": "Space",
+       "C13": "9",
+       "D13": "126",
+       "E13": "50",
+       "A14": "04/07/2026",
+       "B14": "Jungle",
+       "C14": "12",
+       "D14": "144",
+       "E14": "52",
+       "A15": "11/07/2026",
+       "B15": "Pirate",
+       "C15": "8",
+       "D15": "96",
+       "E15": "38",
+       "A16": "18/07/2026",
+       "B16": "Space",
+       "C16": "6",
+       "D16": "84",
+       "E16": "34",
+       "A17": "25/07/2026",
+       "B17": "Jungle",
+       "C17": "5",
+       "D17": "60",
+       "E17": "24",
+       "A18": "01/08/2026",
+       "B18": "Pirate",
+       "C18": "11",
+       "D18": "132",
+       "E18": "50",
+       "A19": "08/08/2026",
+       "B19": "Space",
+       "C19": "10",
+       "D19": "140",
+       "E19": "54",
+       "A20": "15/08/2026",
+       "B20": "Jungle",
+       "C20": "7",
+       "D20": "84",
+       "E20": "32",
+       "A21": "29/08/2026",
+       "B21": "Pirate",
+       "C21": "4",
+       "D21": "48",
+       "E21": "24",
+       "A22": "05/09/2026",
+       "B22": "Space",
+       "C22": "3",
+       "D22": "42",
+       "E22": "21",
+       "A23": "12/09/2026",
+       "B23": "Jungle",
+       "C23": "10",
+       "D23": "120",
+       "E23": "44",
+       "A24": "19/09/2026",
+       "B24": "Pirate",
+       "C24": "7",
+       "D24": "84",
+       "E24": "34",
+       "A25": "26/09/2026",
+       "B25": "Space",
+       "C25": "8",
+       "D25": "112",
+       "E25": "45"
+      },
+      "cols": 5,
+      "rows": 26,
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 70,
+       "C": 68,
+       "D": 72,
+       "E": 62
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E25",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Takings"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Pivot table 2 from A1:E25",
+         "Pivot table 2: Pivot rows: Players",
+         "Pivot table 2: Pivot values: Sum of Takings",
+         "Pivot table 2: Group Players from 1 to 12 by 4",
+         "Pivot table 2: Calculated field Profit = Takings-Costs",
+         "Pivot table 2: Calculated field Margin = Profit/Takings",
+         "Pivot table 2: Pivot value format Sum of Margin: Percentage",
+         "Slicer Course",
+         "Connect slicer Course to 1, 2",
+         "Slicer Course shows all",
+         "Group Date by Months, Quarters",
+         "Collapse Quarters (Date)",
+         "Pivot chart: Column",
+         "Pivot chart title: Takings by quarter",
+         "Pivot chart style 3",
+         "Pivot chart field buttons: off",
+         "Expand Quarters (Date): Qtr3"
+        ]
+       }
+      }
+     },
+     "hint": "Double-click the number beside Qtr3. On a phone, tap it and then Show Details.",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer shows only Space",
+       "fail": "{got}.",
+       "field": "Course",
+       "is": [
+        "Space"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Space has takings of 378 in Quarter 3",
+       "fail": "{got}.",
+       "at": {
+        "Quarters (Date)": "Qtr3"
+       },
+       "val": "Sum of Takings",
+       "is": 378.0
+      },
+      {
+       "type": "pivot_details",
+       "cell": "A1",
+       "label": "The new sheet lists the 4 bookings: 84, 140, 42 and 112",
+       "fail": "{got}.",
+       "at": {
+        "Quarters (Date)": "Qtr3"
+       },
+       "rows": 4
+      }
+     ],
+     "solution": [
+      "Slicer Course shows Space",
+      "Show Details of Sum of Takings: Quarters (Date) = Qtr3"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+"""Makes the model answer PDFs of Access Basic for sections with queries, forms or reports (files/access-course/section-N-model-answer.pdf, A4): the design grid of each query and the
+result that you should get. The results come from the same code as the practice window (runQuery in js/access-course.js), so they cannot be different.
+Needs Node, Playwright and Chrome. Run: python3 scripts/make_access_answer_pdf.py [section numbers]"""
+import html
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from make_access_section5 import BIKES, BIKES_DONE, QUERIES
+from make_access_section6 import VOL_QUERIES, VOLUNTEERS
+from make_access_section7 import BOOKING_FORM, BOOKINGS_DONE
+from make_access_section8 import SALE_REPORT, SALES
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "files" / "access-course"
+CSS = """@page { size: A4; margin: 15mm 16mm; } body { font: 11.5pt/1.45 Arial, sans-serif; color: #1f2937; margin: 0; } h1 { font-size: 20pt; margin: 0 0 2mm; color: #8f2f33; } h2 { font-size: 14.5pt; margin: 0 0 2mm; color: #8f2f33; }
+section { break-inside: avoid; margin: 0 0 8mm; } p { margin: 0 0 3mm; } table { border-collapse: collapse; margin: 0 0 4mm; } th, td { border: 1px solid #64748b; padding: 1.4mm 3mm; text-align: left; min-width: 22mm; } th { background: #e2e8f0; }
+tbody th { text-align: right; min-width: 0; } .num { text-align: right; } .new td { background: #fff1b8; } .pair { display: flex; flex-wrap: wrap; gap: 0 10mm; align-items: flex-start; } .cap { font-weight: 700; margin: 0 0 1mm; } .box { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1px solid #475569; text-align: center; line-height: 3.6mm; font-size: 9pt; }
+.foot { margin-top: 6mm; font-size: 9.5pt; color: #475569; }"""
+
+
+def run(table, query):
+    """The result of a query: (field names, [(type, text)] for each record)."""
+    js = ("const A=require('./js/access-course.js'),[t,q]=JSON.parse(require('fs').readFileSync(0,'utf8')),st=A.startState({query:true,tables:[t]}),r=A.runQuery(st,A.readQuery(q));"
+          "if(r.bad){throw new Error(r.bad)}console.log(JSON.stringify([r.fields.map(f=>f.n),r.rows.map(x=>x.v.map((v,i)=>[r.fields[i].t,A.showValue(r.fields[i].t,v,r.fields[i].f)]))]))")
+    return json.loads(subprocess.run(["node", "-e", js], input=json.dumps([table, query]), check=True, capture_output=True, text=True, cwd=ROOT).stdout)
+
+
+def grid(query):
+    cols = [(c[0], c[1] if len(c) > 1 else {}) for c in query["grid"]]
+    lines = [("Field", lambda f, x: f), ("Table", lambda f, x: query["of"]), ("Sort", lambda f, x: x.get("sort", "")), ("Show", lambda f, x: x.get("show", True)), ("Criteria", lambda f, x: x.get("criteria", "")), ("or", lambda f, x: x.get("or", ""))]
+    cell = lambda v: f'<td><span class="box">{"&#10003;" if v else "&nbsp;"}</span> {"" if v else "(no tick)"}</td>' if isinstance(v, bool) else f"<td>{html.escape(v)}</td>"
+    return "<table><tbody>" + "".join(f'<tr><th scope="row">{n}:</th>{"".join(cell(get(f, x)) for f, x in cols)}</tr>' for n, get in lines) + "</tbody></table>"
+
+
+def result(table, query, new=""):
+    names, rows = run(table, query)
+    body = "".join(f'<tr{" class=new" if new and any(v == new for _, v in r) else ""}>' + "".join(f'<td class="{"num" if k in ("number", "money", "auto") else ""}">{html.escape(v)}</td>' for k, v in r) + "</tr>" for r in rows)
+    return len(rows), f'<table><thead><tr>{"".join(f"<th scope=col>{n}</th>" for n in names)}</tr></thead><tbody>{body}</tbody></table>'
+
+
+def block(title, words, query, *tables):   # tables: (caption, table, the new value to mark)
+    out = f"<section><h2>{html.escape(title)}</h2><p>{words}</p><p class=cap>Design View</p>{grid(query)}<div class=pair>"
+    for cap, table, new in tables:
+        n, t = result(table, query, new)
+        out += f"<div><p class=cap>{cap}: {n} records</p>{t}</div>"
+    return out + "</div></section>"
+
+
+def section_5():
+    road, under, price = QUERIES
+    return "Section 5: Your First Queries", "Second-hand bikes. Compare your three queries with these.", [
+        block("1. Road bikes", "Which road bikes do you have?", road, ("Result", BIKES, "")),
+        block("2. Under 100", "What costs less than $100? The two results are from the same query, before and after you change the price of Night Owl to 95.", under, ("Before", BIKES, ""), ("After", BIKES_DONE, "Night Owl")),
+        block("3. Price list", "All the bikes, by type and then by price. Type is on the left of Price, because it is the main sort field. It has no tick in Show, so you do not see it in the result.", price, ("Result, with the new price of Night Owl", BIKES_DONE, ""))]
+
+
+def section_6():
+    words = ["Who works in the kitchen or in the shop? One of the two is enough, so the second job is in the row or.",
+             "Who can drive, and started from 1 March 2026 to 31 May 2026? Both rules are in the same row. Between includes both dates. CanDrive has no tick in Show.",
+             "Who has a job with the word garden in it? The * stands for the letters before and after it.",
+             "Who has no job yet? The field Job is empty, so the criteria are Is Null. It has no tick in Show."]
+    return "Section 6: Better Questions", "Weekend volunteers. Compare your four queries with these. Access may show the dates in the style of your computer.", [
+        block(f"{i}. {x['name']}", w, x, ("Result", VOLUNTEERS, "")) for i, (x, w) in enumerate(zip(VOL_QUERIES, words), 1)]
+
+
+def drawn_form(form, table, record):
+    """A form in Form View, with one record of the table (record: its number)."""
+    names = [f[0] for f in table["fields"]]
+    row, out = table["rows"][record - 1], f'<div class=form><p class=ft>{html.escape(form["title"])}</p>'
+    for b in form["boxes"]:
+        name, x = (b, {}) if isinstance(b, str) else b
+        i = names.index(name)
+        out += f'<p class=fr><b>{html.escape(x.get("label", name))}</b><span style="width:{70 if name == "Owner" else 45}mm">{html.escape(drawn_date(row[i]) if table["fields"][i][1] == "date" else str(row[i]))}</span></p>'
+    return out + f'<p class=fb>Record: {record} of {len(table["rows"])}</p></div>'
+
+
+def section_7():
+    t = BOOKINGS_DONE
+    body = "".join(f'<tr{" class=new" if r[0] in (6, 9) else ""}>' + "".join(f'<td class="{"num" if f[1] in ("auto", "number") else ""}">{html.escape(v)}</td>' for f, v in zip(t["fields"], [str(r[0]), *r[1:4], drawn_date(r[4]), str(r[5])])) + "</tr>" for r in t["rows"])
+    grid_ = f'<table><thead><tr>{"".join(f"<th scope=col>{f[0]}</th>" for f in t["fields"])}</tr></thead><tbody>{body}</tbody></table>'
+    return "Section 7: Forms", "Pet sitter bookings. Your colours, and the sizes of your boxes, can be different. Access may show the dates in the style of your computer.", [
+        f"<section><h2>1. The finished form</h2><p>Look at record 4: you can read the whole name of the owner, with 28 letters and signs. Owner is above PetName, and three texts are new: the title, Name of pet and First day.</p>{drawn_form(BOOKING_FORM, t, 4)}</section>",
+        f"<section><h2>2. The new booking</h2><p>Luna is a new record, number 9. Access fills in the BookingID.</p>{drawn_form(BOOKING_FORM, t, 9)}</section>",
+        f"<section><h2>3. The table Bookings</h2><p>The form writes in the table. Record 6 has 6 days now, and record 9 is new. The field names are the same as before: a label on a form does not change them.</p>{grid_}</section>"]
+
+
+def drawn_date(v):
+    return f"{int(v[8:])}-{('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')[int(v[5:7]) - 1]}-{v[:4]}"
+
+
+def section_8():   # the page comes from repHtml in js/access-course.js, the same code as Print Preview on the website
+    js = ("const A=require('./js/access-course.js'),b=JSON.parse(process.argv[1]),s=A.startState(b);process.stdout.write(A.repHtml(s,s.rs[0],'preview'))")
+    page = subprocess.run(["node", "-e", js, json.dumps({"report": True, "tables": [SALES], "reports": [SALE_REPORT]})], check=True, capture_output=True, text=True, cwd=ROOT).stdout
+    return "Section 8: Reports", "Plant sale report. Your colours, the lines, and the sizes of your columns can be different. Access may show the totals with no word above them, and the dates in the style of your computer.", [
+        f"<section class=paper>{page}</section>",
+        "<section><h2>Check your report</h2><ul><li>There are 4 groups, in this order: Flower, Fruit, Herb and Vegetable. In each group, the plants go from A to Z.</li><li>The heading of SaleDate is Date, and the heading of Amount is Money.</li><li>The counts are 3, 2, 4 and 3. The grand total is 12 sales.</li>"
+        "<li>The sums are $37.50, $29.00, $26.00 and $26.50. The grand total is $119.00.</li><li>You can read every word and every number, and all the columns are on one page.</li></ul></section>"]
+
+
+SECTIONS = {5: section_5, 6: section_6, 7: section_7, 8: section_8}
+TIGHT = {6: "th, td { padding: .7mm 3mm; } table { margin-bottom: 2.5mm; } section { margin-bottom: 5mm; }",
+         7: "th, td { padding: .8mm 3mm; min-width: 0; white-space: nowrap; } .form { width: 130mm; margin: 0 0 4mm; border: 1.5px solid #475569; border-radius: 2mm; } .ft { margin: 0 0 2mm; padding: 2mm 4mm; font-size: 14pt; font-weight: 700; color: #fff; background: #8f2f33; } .fr { display: flex; align-items: center; margin: 0; padding: .8mm 4mm; } .fr b { width: 38mm; } .fr span { border: 1px solid #64748b; padding: 1mm 2mm; } .fb { margin: 2mm 0 0; padding: 1.5mm 4mm; background: #e2e8f0; }",
+         8: "section { margin: 0 0 4mm; } .foot { margin-top: 3mm; } ul { font-size: 10.5pt; line-height: 1.35; } li { margin: 0; } ul { margin: 0; padding-left: 6mm; } .acc-page { box-sizing: border-box; width: 178mm; padding: 4mm 8mm 3mm; border: 1.5px solid #475569; font-size: 10pt; line-height: 1.3; } .acc-rtitle { margin: 0 0 3mm; font-size: 16pt; font-weight: 700; color: #8f2f33; } .acc-rt { table-layout: fixed; margin: 0; } .acc-rt :is(th, td) { min-width: 0; padding: .4mm 1ch; border: 0; background: none; text-align: left; white-space: nowrap; } "
+            ".acc-rt th { border-bottom: 2px solid #8f2f33; } .acc-rt .is-num { text-align: right; } .acc-r-group td { padding-top: 1.2mm; font-weight: 700; color: #8f2f33; } .acc-r-sub td { border-top: 1px solid #94a3b8; } .acc-r-end td { border-top: 3px double #1f2937; } .acc-rword { display: block; font-size: 8.5pt; } .acc-rsum { display: block; font-weight: 700; } .acc-pageno { margin: 2mm 0 0; text-align: right; }"}   # four queries on three pages
+if __name__ == "__main__":
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        g = b.new_page()
+        for n in [int(x) for x in sys.argv[1:]] or SECTIONS:
+            title, intro, parts = SECTIONS[n]()
+            g.set_content(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Access Basic, {title}. Model answer</title><style>{CSS}{TIGHT.get(n, "")}</style></head><body><h1>{title}. Model answer</h1><p>Access Basic. {intro}</p>{"".join(parts)}'
+                          '<p class="foot">Compute Lounge, computelounge.com. Microsoft and Access are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.</p></body></html>')
+            g.pdf(path=str(OUT / f"section-{n}-model-answer.pdf"), prefer_css_page_size=True, print_background=True, tagged=True)
+            print("wrote", f"section-{n}-model-answer.pdf")
+        b.close()

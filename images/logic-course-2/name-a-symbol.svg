@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>How to name a symbol. Look at the back. A flat back with no circle is AND, and with a circle is NAND. A curved back with no circle is OR, and with a circle is NOR. A curved back with an extra line is XOR. A triangle is NOT.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Name a symbol in two steps</text>
+  <rect x="16" y="58" width="196" height="40" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="114" y="86" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. The back</text>
+  <rect x="226" y="58" width="398" height="40" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="425" y="86" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. The output</text>
+  <rect x="16" y="108" width="196" height="80" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="114" y="157" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Flat</text>
+  <rect x="226" y="108" width="194" height="80" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M230.0 138.0H244.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M230.0 158.0H244.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M292.0 148.0H308.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(232.0 123.0) scale(1.0)" fill="#ffffff" stroke="#1e293b" stroke-width="3.00" stroke-linejoin="round"/>
+  <text x="363" y="145" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="363" y="171" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">no circle</text>
+  <rect x="430" y="108" width="194" height="80" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <path d="M434.0 138.0H446.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M434.0 158.0H446.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M500.0 148.0H512.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(436.0 123.0) scale(1.0)" fill="#ffffff" stroke="#1e293b" stroke-width="3.00" stroke-linejoin="round"/>
+  <circle cx="496.0" cy="148" r="4.0" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="567" y="145" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <text x="567" y="171" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">small circle</text>
+  <rect x="16" y="198" width="196" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="114" y="247" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Curved</text>
+  <rect x="226" y="198" width="194" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M230.0 228.0H246.5" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M230.0 248.0H246.5" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M294.0 238.0H308.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(232.0 213.0) scale(1.0)" fill="#ffffff" stroke="#1e293b" stroke-width="3.00" stroke-linejoin="round"/>
+  <text x="363" y="235" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="363" y="261" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">no circle</text>
+  <rect x="430" y="198" width="194" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M434.0 228.0H449.5" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M434.0 248.0H449.5" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M500.0 238.0H512.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M9 5C17 16 17 34 9 45H24C39 45 50 37 56 25C50 13 39 5 24 5Z" transform="translate(436.0 213.0) scale(1.0)" fill="#ffffff" stroke="#1e293b" stroke-width="3.00" stroke-linejoin="round"/>
+  <circle cx="496.0" cy="238" r="4.0" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="567" y="235" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOR</text>
+  <text x="567" y="261" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">small circle</text>
+  <rect x="16" y="288" width="196" height="80" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="114" y="337" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Extra line</text>
+  <rect x="226" y="288" width="194" height="80" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <path d="M230.0 318.0H246.5" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M230.0 338.0H246.5" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M296.0 328.0H308.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(232.0 303.0) scale(1.0)" fill="#ffffff" stroke="#1e293b" stroke-width="3.00" stroke-linejoin="round"/>
+  <text x="363" y="325" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <text x="363" y="351" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">no circle</text>
+  <rect x="16" y="378" width="196" height="80" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="114" y="427" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Triangle</text>
+  <rect x="430" y="378" width="194" height="80" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <path d="M434.0 418.0H450.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M496.0 418.0H512.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(436.0 393.0) scale(1.0)" fill="#ffffff" stroke="#1e293b" stroke-width="3.00" stroke-linejoin="round"/>
+  <circle cx="492.0" cy="418" r="4.0" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="567" y="415" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="567" y="441" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">small circle</text>
+</svg>

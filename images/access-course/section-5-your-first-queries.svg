@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A question goes into a query, Which animals are dogs? The design grid has the criteria Dog under Species, and the result shows Biscuit, Rolo and Bruno</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="24" width="440" height="292" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M20 60V34a10 10 0 0 1 10-10h420a10 10 0 0 1 10 10v26z" fill="#a4373a"/>
+  <text x="38" y="49" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Which animals are dogs?</text>
+  <rect x="36" y="74" width="92" height="36" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="45" y="98.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Field:</text>
+  <rect x="36" y="110" width="92" height="36" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="45" y="134.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Criteria:</text>
+  <rect x="128" y="74" width="130" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="137" y="98.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Name</text>
+  <rect x="128" y="110" width="130" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="258" y="74" width="110" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="267" y="98.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Species</text>
+  <rect x="258" y="110" width="110" height="36" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="267" y="134.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">“Dog”</text>
+  <path d="M202 154V178" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="92" y="186" width="130" height="31" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="101" y="208.34" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="222" y="186" width="110" height="31" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="231" y="208.34" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="92" y="217" width="130" height="31" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="101" y="239.34" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <rect x="222" y="217" width="110" height="31" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="231" y="239.34" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <rect x="92" y="248" width="130" height="31" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="101" y="270.34" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo</text>
+  <rect x="222" y="248" width="110" height="31" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="231" y="270.34" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <rect x="92" y="279" width="130" height="31" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="101" y="301.34" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Bruno</text>
+  <rect x="222" y="279" width="110" height="31" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="231" y="301.34" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <text x="408" y="260" font-size="110" text-anchor="middle" fill="#a4373a" font-weight="700" xml:space="preserve">?</text>
+</svg>

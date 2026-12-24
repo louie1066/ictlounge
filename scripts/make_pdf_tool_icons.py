@@ -330,6 +330,28 @@ def _(i):
     ])
 
 
+@tool("markdown-editor")              # a code window with "M" and a down arrow, the usual Markdown sign
+def _(i):
+    art(i, [
+        "................",
+        ".LLLLLLLLLLLLLL.",
+        ".LRLALNLLLLLLLL.",
+        ".KKKKKKKKKKKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".KSKKKSKKKAKKKK.",
+        ".KSSKSSKKKAKKKK.",
+        ".KSKSKSKKKAKKKK.",
+        ".KSKKKSKAKAKAKK.",
+        ".KSKKKSKKAAAKKK.",
+        ".KSKKKSKKKAKKKK.",
+        ".KKKKKKKKKKKKKK.",
+        ".LLLLLLLLLLLLLL.",
+        "................",
+        "................",
+        "................",
+    ])
+
+
 @tool("colour-converter")             # four colour swatches in a 2 x 2 grid
 def _(i):
     art(i, [
@@ -414,6 +436,28 @@ def _(i):
         ".WGGGWW..WGGGWW.",
         ".WWWWWW..WWWWWW.",
         ".WGGGGW..WGGGGW.",
+        "................",
+    ])
+
+
+@tool("blast-off-quiz")               # a rocket with a flame, flying between stars
+def _(i):
+    art(i, [
+        "................",
+        ".A.....WW.......",
+        "......WWWW....A.",
+        "......WGGW......",
+        ".....WWWWWW.....",
+        "..A..WNNNNW.....",
+        ".....WNSSNW...A.",
+        ".....WNNNNW.....",
+        ".....WWWWWW.....",
+        "....RWWWWWWR....",
+        "...RRWWWWWWRR...",
+        "...RRWGGGGWRR...",
+        "...R..OOOO..R...",
+        ".A....OAAO......",
+        ".......AA....A..",
         "................",
     ])
 
@@ -533,6 +577,50 @@ def _(i):
         "..WWWWWWNWNNWW..",
         "..WGGGGWNNNWWW..",
         "..WWWWWWWNWWWW..",
+        "................",
+    ])
+
+
+@tool("3d-designer")                  # a cube with a lit top, a blue side, a dark side and a hole in the front
+def _(i):
+    art(i, [
+        "................",
+        ".......SS.......",
+        ".....SSSSSS.....",
+        "...SSSSSSSSSS...",
+        ".SSSSSSSSSSSSSS.",
+        ".AASSSSSSSSSSBB.",
+        ".AAAASSSSSSBBBB.",
+        ".AAAAAASSBBBBBB.",
+        ".AAAAAAABBBBBBB.",
+        ".AAKKAAABBBBBBB.",
+        ".AAKKKAABBBBBBB.",
+        ".AAAKKAABBBBBBB.",
+        "...AAAAABBBBB...",
+        ".....AAABBB.....",
+        ".......AB.......",
+        "................",
+    ])
+
+
+@tool("flowchart-creator")            # a small flowchart: a green start, a yellow decision, two white steps
+def _(i):
+    art(i, [
+        "................",
+        "....NNNNNNNN....",
+        "...NNNNNNNNNN...",
+        "....NNNNNNNN....",
+        ".......KK.......",
+        ".......AA.......",
+        ".....AAAAAA.....",
+        "...AAAAAAAAAAKK.",
+        ".....AAAAAA...K.",
+        ".......AA.....K.",
+        ".......KK.....K.",
+        ".......KK.....K.",
+        ".WWWWWWWW..WWWWW",
+        ".WGGGGGGW..WGGGW",
+        ".WWWWWWWW..WWWWW",
         "................",
     ])
 

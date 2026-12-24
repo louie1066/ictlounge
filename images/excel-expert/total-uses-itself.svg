@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The total in B10 adds up B2 to B10, so it needs its own answer. The right range stops at B9</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A total must not add itself</text>
+  <rect x="20" y="62" width="290" height="326" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="165" y="100" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(B2:B10)</text>
+  <text x="110" y="145" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">B2</text>
+  <rect x="124" y="118" width="110" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="179.0" y="147.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="110" y="187" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">B3</text>
+  <rect x="124" y="160" width="110" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="179.0" y="189.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <text x="110" y="229" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">...</text>
+  <rect x="124" y="202" width="110" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="179.0" y="231.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">...</text>
+  <text x="110" y="271" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">B9</text>
+  <rect x="124" y="244" width="110" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="179.0" y="273.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="110" y="313" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">B10</text>
+  <rect x="124" y="286" width="110" height="42" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="179.0" y="315.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="121" y="115" width="116" height="216" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="165" y="366" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✗ B10 needs B10</text>
+  <rect x="330" y="62" width="290" height="326" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="475" y="100" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(B2:B9)</text>
+  <text x="420" y="145" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">B2</text>
+  <rect x="434" y="118" width="110" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="489.0" y="147.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="420" y="187" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">B3</text>
+  <rect x="434" y="160" width="110" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="489.0" y="189.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6</text>
+  <text x="420" y="229" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">...</text>
+  <rect x="434" y="202" width="110" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="489.0" y="231.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">...</text>
+  <text x="420" y="271" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">B9</text>
+  <rect x="434" y="244" width="110" height="42" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="489.0" y="273.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="420" y="313" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">B10</text>
+  <rect x="434" y="286" width="110" height="42" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="489.0" y="315.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">40</text>
+  <rect x="431" y="115" width="116" height="174" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="475" y="366" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓ stops at B9</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The range must end above the total</text>
+</svg>

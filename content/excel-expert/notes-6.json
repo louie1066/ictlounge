@@ -1,0 +1,3183 @@
+{
+ "title": "Section 6 Notes: Money and Forecasts",
+ "summary": "Notes for Excel Expert Section 6: PMT, NPER, forecasts with IF and AND, loan tables, Scenario Manager and Data Tables.",
+ "concepts": [
+  {
+   "id": "pmt-loan-payments",
+   "lesson": "pmt-loan-payments",
+   "title": "PMT: Loan Payments",
+   "intro": "<p>PMT answers the question \"How much do I pay each month?\". Use it when every payment is the same.</p>",
+   "terms": [
+    {
+     "term": "PMT",
+     "say": "Works out the payment for a loan when every payment is the same.",
+     "eg": "=PMT(6%/12,5*12,-18000)",
+     "mark": "PMT"
+    },
+    {
+     "term": "Rate",
+     "say": "The interest for one payment period. For monthly payments, divide the yearly rate by 12.",
+     "eg": "6%/12"
+    },
+    {
+     "term": "Number of payments",
+     "say": "How many times you pay. For monthly payments, multiply the years by 12.",
+     "eg": "5*12"
+    },
+    {
+     "term": "Present value",
+     "say": "The amount you borrow today. Excel calls it pv.",
+     "eg": "18000"
+    },
+    {
+     "term": "Interest",
+     "say": "The extra money you pay for borrowing.",
+     "eg": "Borrow 18,000, pay back 20,879"
+    }
+   ],
+   "steps": [
+    "Put the loan, the yearly rate and the years in their own cells.",
+    "Divide the yearly rate by 12.",
+    "Multiply the years by 12.",
+    "Put a minus before the loan, so that the payment is positive.",
+    "For the interest, take all the payments and subtract the loan."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/pmt-three-parts.svg",
+     "alt": "The formula =PMT(B2/12,B3*12,B1) in three parts: the rate for one month, the number of monthly payments, and the loan",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/pmt-minus-sign.svg",
+     "alt": "With B1 in the formula, the payment is -347.99. With -B1, the payment is 347.99",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/pmt-match-the-time.svg",
+     "alt": "Monthly rate with months is right. Yearly rate with years is right. Yearly rate with months is wrong",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/pmt-total-interest.svg",
+     "alt": "A long bar of 20,879.43 is all the payments. It has two parts: the loan of 18,000 and the interest of 2,879.43",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Financial > PMT",
+    "note": "Excel can show the answer in red with a currency sign, such as $ or £. The number is the same."
+   },
+   "example": {
+    "title": "A cold room for flowers",
+    "intro": "<p>A flower shop borrows <strong>6,000</strong> at 5% for 2 years. Click <strong>B4</strong> and <strong>B5</strong> and read the formulas.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Loan",
+      "B1": "6000",
+      "A2": "Yearly rate",
+      "B2": "5%",
+      "A3": "Years",
+      "B3": "2",
+      "A4": "Monthly payment",
+      "B4": "=PMT(B2/12,B3*12,-B1)",
+      "A5": "Total interest",
+      "B5": "=B4*B3*12-B1"
+     },
+     "cols": 3,
+     "rows": 7,
+     "widths": {
+      "A": 142,
+      "B": 92,
+      "C": 60
+     },
+     "fmt": {
+      "B4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B5": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      }
+     },
+     "adv": [
+      "f4"
+     ],
+     "bold": [],
+     "fill": false,
+     "target": [
+      "B4",
+      "B5"
+     ]
+    },
+    "explain": [
+     "The payment is 263.23 a month.",
+     "The interest is 24 payments minus the loan: 317.48."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=PMT(B2,B3*12,-B1)",
+     "why": "The rate is yearly, but the payments are monthly.",
+     "right": "=PMT(B2/12,B3*12,-B1)"
+    },
+    {
+     "wrong": "=PMT(B2/12,B3*12,B1)",
+     "why": "The answer is negative, because Excel sees money that you pay.",
+     "right": "=PMT(B2/12,B3*12,-B1)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A delivery bike",
+     "task": "<p>The shop borrows <strong>4,500</strong> at 6% for 3 years. In <strong>B4</strong>, work out the monthly payment as a positive number.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Loan",
+       "B1": "4500",
+       "A2": "Yearly rate",
+       "B2": "6%",
+       "A3": "Years",
+       "B3": "3",
+       "A4": "Monthly payment"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 60
+      },
+      "fmt": {
+       "B4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [],
+      "fill": false,
+      "target": [
+       "B4"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Loan",
+       "B1": "4500",
+       "A2": "Yearly rate",
+       "B2": "6%",
+       "A3": "Years",
+       "B3": "3",
+       "A4": "Monthly payment",
+       "B4": "=PMT(B2/12,B3*12,-B1)"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 60
+      },
+      "fmt": {
+       "B4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [],
+      "fill": false
+     },
+     "explain": "<p>There are 36 payments of 136.90.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two years or three?",
+     "task": "<p>The bike loan can take 2 years or 3 years. Work out the payment in <strong>B4 and C4</strong> and the interest in <strong>B5 and C5</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Loan",
+       "B1": "4500",
+       "C1": "4500",
+       "A2": "Yearly rate",
+       "B2": "6%",
+       "C2": "6%",
+       "A3": "Years",
+       "B3": "2",
+       "C3": "3",
+       "A4": "Monthly payment",
+       "A5": "Total interest"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 142,
+       "B": 82,
+       "C": 82
+      },
+      "fmt": {
+       "B4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [],
+      "fill": true,
+      "target": [
+       "B4",
+       "C4",
+       "B5",
+       "C5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Loan",
+       "B1": "4500",
+       "C1": "4500",
+       "A2": "Yearly rate",
+       "B2": "6%",
+       "C2": "6%",
+       "A3": "Years",
+       "B3": "2",
+       "C3": "3",
+       "A4": "Monthly payment",
+       "A5": "Total interest",
+       "B4": "=PMT(B2/12,B3*12,-B1)",
+       "C4": "=PMT(C2/12,C3*12,-C1)",
+       "B5": "=B4*B3*12-B1",
+       "C5": "=C4*C3*12-C1"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 142,
+       "B": 82,
+       "C": 82
+      },
+      "fmt": {
+       "B4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [],
+      "fill": true
+     },
+     "explain": "<p>With 3 years, the shop pays less each month, but the interest is higher.</p>"
+    }
+   ],
+   "remember": [
+    "Rate and number of payments must match: both monthly or both yearly.",
+    "PMT gives a negative number, because you pay the money. Put a minus before the loan to get a positive answer.",
+    "Total interest = payment * number of payments - loan.",
+    "PMT does not include fees or taxes."
+   ]
+  },
+  {
+   "id": "nper-how-long-will-it-take",
+   "lesson": "nper-how-long-will-it-take",
+   "title": "NPER: How Long Will It Take?",
+   "intro": "<p>NPER answers the question \"How many payments do I need?\". It works for a loan and for savings.</p>",
+   "terms": [
+    {
+     "term": "NPER",
+     "say": "Works out how many payments you need.",
+     "eg": "=NPER(6%/12,-450,18000)",
+     "mark": "NPER"
+    },
+    {
+     "term": "Money out",
+     "say": "Money you pay or save. Type it with a minus sign.",
+     "eg": "-450"
+    },
+    {
+     "term": "ROUNDUP",
+     "say": "Rounds a number up. Use 0 to get a whole number.",
+     "eg": "=ROUNDUP(44.7,0) gives 45",
+     "mark": "ROUNDUP"
+    },
+    {
+     "term": "Future value",
+     "say": "The amount you want at the end. Excel calls it fv. For a loan it is 0.",
+     "eg": "=NPER(3%/12,-250,0,4000)",
+     "mark": "4000"
+    }
+   ],
+   "steps": [
+    "Divide the yearly rate by 12.",
+    "Type the monthly payment with a minus sign.",
+    "For a loan, type the loan as the third part.",
+    "For savings, type 0 as the third part and the goal as the fourth part.",
+    "Round the answer up to a whole number."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/nper-three-parts.svg",
+     "alt": "The formula =NPER(B2/12,-B3,B1) in three parts: the rate for one month, the payment with a minus, and the loan",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/nper-round-up.svg",
+     "alt": "After payment 44 there is still money to pay. Payment 45 is smaller, and then the loan is finished. 44.74 rounds up to 45",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/nper-save-for-a-goal.svg",
+     "alt": "Coins grow from 0 to 4,000 in 16 months. The present value is 0 and the future value is 4,000",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/pmt-or-nper.svg",
+     "alt": "Do you know how long? PMT tells you how much. Do you know how much? NPER tells you how long",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Financial > NPER",
+    "note": "NPER is short for <strong>number of periods</strong>. A period is the time between two payments."
+   },
+   "example": {
+    "title": "Pay back the cold room",
+    "intro": "<p>The flower shop can pay <strong>200</strong> a month for the loan of 6,000. Look at <strong>B4</strong> and <strong>B5</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Loan",
+      "B1": "6000",
+      "A2": "Yearly rate",
+      "B2": "5%",
+      "A3": "A month",
+      "B3": "200",
+      "A4": "Months",
+      "B4": "=NPER(B2/12,-B3,B1)",
+      "A5": "Payments",
+      "B5": "=ROUNDUP(B4,0)"
+     },
+     "cols": 3,
+     "rows": 7,
+     "widths": {
+      "A": 142,
+      "B": 92,
+      "C": 60
+     },
+     "fmt": {
+      "B4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      }
+     },
+     "adv": [
+      "f4"
+     ],
+     "bold": [],
+     "fill": false,
+     "target": [
+      "B4",
+      "B5"
+     ]
+    },
+    "explain": [
+     "NPER gives 32.11 months.",
+     "The shop needs 33 payments. The last one is smaller."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=NPER(B2/12,B3,B1)",
+     "why": "The payment and the loan have the same sign, so the answer is wrong.",
+     "right": "=NPER(B2/12,-B3,B1)"
+    },
+    {
+     "wrong": "You read 32.1 as 32 payments.",
+     "why": "After 32 payments, there is still some money to pay.",
+     "right": "Use ROUNDUP: 33 payments."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Save for new shelves",
+     "task": "<p>The shelves cost <strong>2,000</strong>. The shop saves <strong>150</strong> a month at 2% a year and starts with nothing. In <strong>B4</strong>, show the months as a whole number.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Goal",
+       "B1": "2000",
+       "A2": "Yearly rate",
+       "B2": "2%",
+       "A3": "Save a month",
+       "B3": "150",
+       "A4": "Months"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 60
+      },
+      "fmt": {},
+      "adv": [
+       "f4"
+      ],
+      "bold": [],
+      "fill": false,
+      "target": [
+       "B4"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Goal",
+       "B1": "2000",
+       "A2": "Yearly rate",
+       "B2": "2%",
+       "A3": "Save a month",
+       "B3": "150",
+       "A4": "Months",
+       "B4": "=ROUNDUP(NPER(B2/12,-B3,0,B1),0)"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 60
+      },
+      "fmt": {},
+      "adv": [
+       "f4"
+      ],
+      "bold": [],
+      "fill": false
+     },
+     "explain": "<p>NPER gives 13.20, so the shop needs 14 months.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "How many years?",
+     "task": "<p>The shop saves <strong>300</strong> a month at 4% a year for a new shop window. It costs <strong>5,000</strong>. Show the months in <strong>B4</strong> as a whole number, and the years in <strong>B5</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Goal",
+       "B1": "5000",
+       "A2": "Yearly rate",
+       "B2": "4%",
+       "A3": "Save a month",
+       "B3": "300",
+       "A4": "Months",
+       "A5": "Years"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 60
+      },
+      "fmt": {
+       "B5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [],
+      "fill": false,
+      "target": [
+       "B4",
+       "B5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Goal",
+       "B1": "5000",
+       "A2": "Yearly rate",
+       "B2": "4%",
+       "A3": "Save a month",
+       "B3": "300",
+       "A4": "Months",
+       "A5": "Years",
+       "B4": "=ROUNDUP(NPER(B2/12,-B3,0,B1),0)",
+       "B5": "=B4/12"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 60
+      },
+      "fmt": {
+       "B5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [],
+      "fill": false
+     },
+     "explain": "<p>NPER gives 16.25, so 17 months. That is about 1.42 years.</p>"
+    }
+   ],
+   "remember": [
+    "In NPER, the payment and the loan need opposite signs.",
+    "NPER gives payments, not years. Divide by 12 to change months to years.",
+    "You cannot make part of a payment. Round the answer up.",
+    "For savings, the present value is 0 if you start with nothing."
+   ]
+  },
+  {
+   "id": "forecast-with-if-and-nper",
+   "lesson": "forecast-with-if-and-nper",
+   "title": "Forecast with IF, AND and NPER",
+   "intro": "<p>A forecast tells you before you sign: is this plan OK for us? Put the limits in cells and let Excel answer Yes or No.</p>",
+   "terms": [
+    {
+     "term": "Forecast",
+     "say": "A careful guess about the future, made with numbers.",
+     "eg": "Paid off in 45 months"
+    },
+    {
+     "term": "Limit",
+     "say": "The most you can accept. Keep it in its own cell.",
+     "eg": "Most a month: 520"
+    },
+    {
+     "term": "Never paid off",
+     "say": "The payment does not cover the interest, so the loan never ends. NPER gives #NUM!.",
+     "eg": "510 a month, but the interest is 600"
+    }
+   ],
+   "steps": [
+    "Put each limit in its own cell.",
+    "Compare the payment with the first month's interest. If it is too small, show Never.",
+    "If not, work out the months with NPER and ROUNDUP.",
+    "Use AND to test the payment and the months.",
+    "Put AND inside IF to show Yes or No."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/forecast-three-plans.svg",
+     "alt": "Three bars show how long each plan takes: plan A 52 months, plan B 46 months, plan C 41 months. A line shows the limit of 48 months. Only plan A goes over it",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/forecast-and-two-tests.svg",
+     "alt": "Plan A is cheap enough but too long, so No. Plan B passes both tests, so Yes. Plan C is short enough but costs too much, so No",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/nper-never-ends.svg",
+     "alt": "The interest is 450, but the payment is 440. The loan grows from 18,000 to 18,010 in the first month, and then it keeps growing",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/forecast-one-formula.svg",
+     "alt": "The formula has three layers. NPER gives the months, AND joins the two tests, and IF shows Yes or No",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "In a comparison, Excel counts every word as bigger than every number. So \"Never\" is not less than or equal to 48, and the last column shows No."
+   },
+   "example": {
+    "title": "Three offers for 3,600",
+    "intro": "<p>The flower shop looks at three loans. Click <strong>D4</strong> and <strong>E4</strong> and read the formulas.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Offer",
+      "B1": "Rate",
+      "C1": "A month",
+      "D1": "Months",
+      "E1": "OK?",
+      "A2": "Oak",
+      "B2": "8%",
+      "C2": "130",
+      "A3": "Elm",
+      "B3": "7%",
+      "C3": "180",
+      "A4": "Ash",
+      "B4": "50%",
+      "C4": "140",
+      "G1": "Limits",
+      "G2": "Loan",
+      "H2": "3600",
+      "G3": "Most a month",
+      "H3": "150",
+      "G4": "Most months",
+      "H4": "36",
+      "D2": "=IF(C2<=$H$2*B2/12,\"Never\",ROUNDUP(NPER(B2/12,-C2,$H$2),0))",
+      "D3": "=IF(C3<=$H$2*B3/12,\"Never\",ROUNDUP(NPER(B3/12,-C3,$H$2),0))",
+      "D4": "=IF(C4<=$H$2*B4/12,\"Never\",ROUNDUP(NPER(B4/12,-C4,$H$2),0))",
+      "E2": "=IF(AND(C2<=$H$3,D2<=$H$4),\"Yes\",\"No\")",
+      "E3": "=IF(AND(C3<=$H$3,D3<=$H$4),\"Yes\",\"No\")",
+      "E4": "=IF(AND(C4<=$H$3,D4<=$H$4),\"Yes\",\"No\")"
+     },
+     "cols": 8,
+     "rows": 6,
+     "widths": {
+      "A": 58,
+      "B": 54,
+      "C": 82,
+      "D": 74,
+      "E": 50,
+      "F": 18,
+      "G": 118,
+      "H": 68
+     },
+     "fmt": {},
+     "adv": [
+      "f4"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1",
+      "G1"
+     ],
+     "fill": true,
+     "target": [
+      "D4",
+      "E4"
+     ]
+    },
+    "explain": [
+     "Oak takes 31 months and costs 130 a month, so it is OK.",
+     "Elm is fast, but 180 is more than the limit of 150.",
+     "Ash never ends: the first month's interest is 150, and the payment is only 140."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=IF(OR(C2<=$H$3,D2<=$H$4),\"Yes\",\"No\")",
+     "why": "OR says Yes when only one test is true.",
+     "right": "=IF(AND(C2<=$H$3,D2<=$H$4),\"Yes\",\"No\")"
+    },
+    {
+     "wrong": "You type 150 and 36 in every formula.",
+     "why": "A new limit means that you must change every formula.",
+     "right": "Put the limits in cells and lock them: $H$3, $H$4."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Yes or No?",
+     "task": "<p>The months are ready. In <strong>E2</strong>, show <strong>Yes</strong> if the offer fits both limits, or <strong>No</strong>. Fill it down to E3.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Offer",
+       "B1": "Rate",
+       "C1": "A month",
+       "D1": "Months",
+       "E1": "OK?",
+       "A2": "Oak",
+       "B2": "8%",
+       "C2": "130",
+       "A3": "Elm",
+       "B3": "7%",
+       "C3": "180",
+       "G1": "Limits",
+       "G2": "Loan",
+       "H2": "3600",
+       "G3": "Most a month",
+       "H3": "150",
+       "G4": "Most months",
+       "H4": "36",
+       "D2": "=ROUNDUP(NPER(B2/12,-C2,$H$2),0)",
+       "D3": "=ROUNDUP(NPER(B3/12,-C3,$H$2),0)"
+      },
+      "cols": 8,
+      "rows": 5,
+      "widths": {
+       "A": 58,
+       "B": 54,
+       "C": 82,
+       "D": 74,
+       "E": 50,
+       "F": 18,
+       "G": 118,
+       "H": 68
+      },
+      "fmt": {},
+      "adv": [
+       "f4"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "G1"
+      ],
+      "fill": true,
+      "target": [
+       "E2",
+       "E3"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Offer",
+       "B1": "Rate",
+       "C1": "A month",
+       "D1": "Months",
+       "E1": "OK?",
+       "A2": "Oak",
+       "B2": "8%",
+       "C2": "130",
+       "A3": "Elm",
+       "B3": "7%",
+       "C3": "180",
+       "G1": "Limits",
+       "G2": "Loan",
+       "H2": "3600",
+       "G3": "Most a month",
+       "H3": "150",
+       "G4": "Most months",
+       "H4": "36",
+       "D2": "=ROUNDUP(NPER(B2/12,-C2,$H$2),0)",
+       "D3": "=ROUNDUP(NPER(B3/12,-C3,$H$2),0)",
+       "E2": "=IF(AND(C2<=$H$3,D2<=$H$4),\"Yes\",\"No\")",
+       "E3": "=IF(AND(C3<=$H$3,D3<=$H$4),\"Yes\",\"No\")"
+      },
+      "cols": 8,
+      "rows": 5,
+      "widths": {
+       "A": 58,
+       "B": 54,
+       "C": 82,
+       "D": 74,
+       "E": 50,
+       "F": 18,
+       "G": 118,
+       "H": 68
+      },
+      "fmt": {},
+      "adv": [
+       "f4"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "G1"
+      ],
+      "fill": true
+     },
+     "explain": "<p>Oak passes both tests. Elm costs too much each month.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Never",
+     "task": "<p>One offer never ends, so D4 shows #NUM!. Change <strong>D2</strong> so that it shows <strong>Never</strong> when the payment does not cover the interest. Fill it down to D4.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Offer",
+       "B1": "Rate",
+       "C1": "A month",
+       "D1": "Months",
+       "A2": "Oak",
+       "B2": "8%",
+       "C2": "130",
+       "A3": "Elm",
+       "B3": "7%",
+       "C3": "180",
+       "A4": "Ash",
+       "B4": "50%",
+       "C4": "140",
+       "G2": "Loan",
+       "H2": "3600",
+       "D2": "=ROUNDUP(NPER(B2/12,-C2,$H$2),0)",
+       "D3": "=ROUNDUP(NPER(B3/12,-C3,$H$2),0)",
+       "D4": "=ROUNDUP(NPER(B4/12,-C4,$H$2),0)"
+      },
+      "cols": 8,
+      "rows": 6,
+      "widths": {
+       "A": 58,
+       "B": 54,
+       "C": 82,
+       "D": 74,
+       "E": 50,
+       "F": 18,
+       "G": 118,
+       "H": 68
+      },
+      "fmt": {},
+      "adv": [
+       "f4"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "target": [
+       "D2"
+      ],
+      "open": [
+       "D2",
+       "D3",
+       "D4"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Offer",
+       "B1": "Rate",
+       "C1": "A month",
+       "D1": "Months",
+       "A2": "Oak",
+       "B2": "8%",
+       "C2": "130",
+       "A3": "Elm",
+       "B3": "7%",
+       "C3": "180",
+       "A4": "Ash",
+       "B4": "50%",
+       "C4": "140",
+       "G2": "Loan",
+       "H2": "3600",
+       "D2": "=IF(C2<=$H$2*B2/12,\"Never\",ROUNDUP(NPER(B2/12,-C2,$H$2),0))",
+       "D3": "=IF(C3<=$H$2*B3/12,\"Never\",ROUNDUP(NPER(B3/12,-C3,$H$2),0))",
+       "D4": "=IF(C4<=$H$2*B4/12,\"Never\",ROUNDUP(NPER(B4/12,-C4,$H$2),0))"
+      },
+      "cols": 8,
+      "rows": 6,
+      "widths": {
+       "A": 58,
+       "B": 54,
+       "C": 82,
+       "D": 74,
+       "E": 50,
+       "F": 18,
+       "G": 118,
+       "H": 68
+      },
+      "fmt": {},
+      "adv": [
+       "f4"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true
+     },
+     "explain": "<p>The first month's interest is $H$2*B2/12. For Ash, this is 150.</p>"
+    }
+   ],
+   "remember": [
+    "AND gives TRUE only when every test is true.",
+    "Check first that the payment is bigger than the first month's interest. If it is not, the loan never ends.",
+    "Put the limits in cells, so you can change them without changing the formula.",
+    "A forecast is only right if the rate and the payments stay the same."
+   ]
+  },
+  {
+   "id": "a-loan-table",
+   "lesson": "a-loan-table",
+   "title": "A Loan Table",
+   "intro": "<p>A loan table shows what happens after every payment. You can see how the interest falls.</p>",
+   "terms": [
+    {
+     "term": "Loan table",
+     "say": "A list of every payment. It shows what you still owe after each one.",
+     "eg": "Month, Start, Interest, Loan repaid, End"
+    },
+    {
+     "term": "Interest part",
+     "say": "The part of a payment that pays for borrowing.",
+     "eg": "=B2*$H$2/12"
+    },
+    {
+     "term": "Loan repaid",
+     "say": "The part of a payment that makes the loan smaller.",
+     "eg": "=$H$3-C2"
+    },
+    {
+     "term": "End balance",
+     "say": "What you still owe after the payment. It starts the next row.",
+     "eg": "=B2-D2"
+    }
+   ],
+   "steps": [
+    "Work out the payment with PMT.",
+    "Start the first row with the loan.",
+    "Interest: the start times the yearly rate, divided by 12.",
+    "Loan repaid: the payment minus the interest.",
+    "End: the start minus the loan repaid. The next row starts with this number."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/loan-table-one-payment.svg",
+     "alt": "The payment of 205.28 splits into 9.00 interest and 196.28 loan repaid. The loan goes from 1,200.00 to 1,003.72",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/loan-table-next-row.svg",
+     "alt": "An arrow goes from the end balance of month 1, 1,003.72, to the start of month 2",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/loan-table-two-parts.svg",
+     "alt": "Six bars of the same height, one for each month. The interest part at the top gets smaller and the loan repaid gets bigger. The size of the interest is drawn bigger than it really is",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/loan-table-check.svg",
+     "alt": "Two checks. The last end balance is 0.00. The sum of the interest column is 31.70, the same as payment times months minus loan",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Sometimes the last cell shows <strong>-0.00</strong> or a strange number such as <strong>1.1E-13</strong>. That is 0 with a tiny calculation error, not a mistake.",
+    "note": "A real bank rounds every payment to whole cents, so its last payment can be a few cents different."
+   },
+   "example": {
+    "title": "Vases for the shop",
+    "intro": "<p>The flower shop borrows <strong>800</strong> for vases and pays it back in 4 months. Compare <strong>C2</strong> with <strong>C5</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Month",
+      "B1": "Start",
+      "C1": "Interest",
+      "D1": "Loan repaid",
+      "E1": "End",
+      "A2": "1",
+      "A3": "2",
+      "A4": "3",
+      "A5": "4",
+      "G1": "Loan",
+      "H1": "800",
+      "G2": "Yearly rate",
+      "H2": "9%",
+      "G3": "A month",
+      "H3": "=PMT(H2/12,H4,-H1)",
+      "G4": "Months",
+      "H4": "4",
+      "B2": "=H1",
+      "C2": "=B2*$H$2/12",
+      "D2": "=$H$3-C2",
+      "E2": "=B2-D2",
+      "B3": "=E2",
+      "C3": "=B3*$H$2/12",
+      "D3": "=$H$3-C3",
+      "E3": "=B3-D3",
+      "B4": "=E3",
+      "C4": "=B4*$H$2/12",
+      "D4": "=$H$3-C4",
+      "E4": "=B4-D4",
+      "B5": "=E4",
+      "C5": "=B5*$H$2/12",
+      "D5": "=$H$3-C5",
+      "E5": "=B5-D5"
+     },
+     "cols": 8,
+     "rows": 7,
+     "widths": {
+      "A": 66,
+      "B": 80,
+      "C": 78,
+      "D": 106,
+      "E": 80,
+      "F": 18,
+      "G": 86,
+      "H": 76
+     },
+     "fmt": {
+      "B2": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B3": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B5": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B6": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "C2": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "C3": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "C4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "C5": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "C6": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "D2": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "D3": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "D4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "D5": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "D6": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "E2": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "E3": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "E4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "E5": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "E6": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "H3": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      }
+     },
+     "adv": [
+      "f4"
+     ],
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1"
+     ],
+     "fill": true,
+     "target": [
+      "C2",
+      "C5"
+     ]
+    },
+    "explain": [
+     "The interest falls from 6.00 to 1.52.",
+     "The last end balance is 0.00, so the table is right."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=B2*H2/12",
+     "why": "When you fill it down, H2 becomes H3.",
+     "right": "=B2*$H$2/12"
+    },
+    {
+     "wrong": "=B2-$H$3 for the end balance",
+     "why": "The whole payment does not repay the loan. One part is interest.",
+     "right": "=B2-D2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One row",
+     "task": "<p>Finish the first month: type the formulas in <strong>C2, D2 and E2</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Start",
+       "C1": "Interest",
+       "D1": "Loan repaid",
+       "E1": "End",
+       "A2": "1",
+       "A3": "2",
+       "A4": "3",
+       "A5": "4",
+       "G1": "Loan",
+       "H1": "800",
+       "G2": "Yearly rate",
+       "H2": "9%",
+       "G3": "A month",
+       "H3": "=PMT(H2/12,H4,-H1)",
+       "G4": "Months",
+       "H4": "4",
+       "B2": "=H1"
+      },
+      "cols": 8,
+      "rows": 7,
+      "widths": {
+       "A": 66,
+       "B": 80,
+       "C": 78,
+       "D": 106,
+       "E": 80,
+       "F": 18,
+       "G": 86,
+       "H": 76
+      },
+      "fmt": {
+       "B2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "H3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "fill": true,
+      "target": [
+       "C2",
+       "D2",
+       "E2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Start",
+       "C1": "Interest",
+       "D1": "Loan repaid",
+       "E1": "End",
+       "A2": "1",
+       "A3": "2",
+       "A4": "3",
+       "A5": "4",
+       "G1": "Loan",
+       "H1": "800",
+       "G2": "Yearly rate",
+       "H2": "9%",
+       "G3": "A month",
+       "H3": "=PMT(H2/12,H4,-H1)",
+       "G4": "Months",
+       "H4": "4",
+       "B2": "=H1",
+       "C2": "=B2*$H$2/12",
+       "D2": "=$H$3-C2",
+       "E2": "=B2-D2"
+      },
+      "cols": 8,
+      "rows": 7,
+      "widths": {
+       "A": 66,
+       "B": 80,
+       "C": 78,
+       "D": 106,
+       "E": 80,
+       "F": 18,
+       "G": 86,
+       "H": 76
+      },
+      "fmt": {
+       "B2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "H3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "fill": true
+     },
+     "explain": "<p>The payment is 203.76. The interest is 6.00, and the rest repays the loan.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The whole table",
+     "task": "<p>A loan of <strong>1,500</strong> takes 5 months. Build the table in <strong>B2 to E6</strong>. In <strong>C7</strong>, add up the interest.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Start",
+       "C1": "Interest",
+       "D1": "Loan repaid",
+       "E1": "End",
+       "A2": "1",
+       "A3": "2",
+       "A4": "3",
+       "A5": "4",
+       "A6": "5",
+       "G1": "Loan",
+       "H1": "1500",
+       "G2": "Yearly rate",
+       "H2": "12%",
+       "G3": "A month",
+       "H3": "=PMT(H2/12,H4,-H1)",
+       "G4": "Months",
+       "H4": "5",
+       "B2": "=H1",
+       "A7": "Total"
+      },
+      "cols": 8,
+      "rows": 8,
+      "widths": {
+       "A": 66,
+       "B": 80,
+       "C": 78,
+       "D": 106,
+       "E": 80,
+       "F": 18,
+       "G": 86,
+       "H": 76
+      },
+      "fmt": {
+       "B2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B7": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C7": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D7": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E7": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "H3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "fill": true,
+      "target": [
+       "C2",
+       "D2",
+       "E2",
+       "B3",
+       "C3",
+       "D3",
+       "E3",
+       "B4",
+       "C4",
+       "D4",
+       "E4",
+       "B5",
+       "C5",
+       "D5",
+       "E5",
+       "B6",
+       "C6",
+       "D6",
+       "E6",
+       "C7"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Start",
+       "C1": "Interest",
+       "D1": "Loan repaid",
+       "E1": "End",
+       "A2": "1",
+       "A3": "2",
+       "A4": "3",
+       "A5": "4",
+       "A6": "5",
+       "G1": "Loan",
+       "H1": "1500",
+       "G2": "Yearly rate",
+       "H2": "12%",
+       "G3": "A month",
+       "H3": "=PMT(H2/12,H4,-H1)",
+       "G4": "Months",
+       "H4": "5",
+       "B2": "=H1",
+       "A7": "Total",
+       "C2": "=B2*$H$2/12",
+       "D2": "=$H$3-C2",
+       "E2": "=B2-D2",
+       "B3": "=E2",
+       "C3": "=B3*$H$2/12",
+       "D3": "=$H$3-C3",
+       "E3": "=B3-D3",
+       "B4": "=E3",
+       "C4": "=B4*$H$2/12",
+       "D4": "=$H$3-C4",
+       "E4": "=B4-D4",
+       "B5": "=E4",
+       "C5": "=B5*$H$2/12",
+       "D5": "=$H$3-C5",
+       "E5": "=B5-D5",
+       "B6": "=E5",
+       "C6": "=B6*$H$2/12",
+       "D6": "=$H$3-C6",
+       "E6": "=B6-D6",
+       "C7": "=SUM(C2:C6)"
+      },
+      "cols": 8,
+      "rows": 8,
+      "widths": {
+       "A": 66,
+       "B": 80,
+       "C": 78,
+       "D": 106,
+       "E": 80,
+       "F": 18,
+       "G": 86,
+       "H": 76
+      },
+      "fmt": {
+       "B2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B7": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "C7": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D7": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E6": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E7": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "H3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "fill": true
+     },
+     "explain": "<p>The last end balance is 0.00. The total is all the interest that the shop pays.</p>"
+    }
+   ],
+   "remember": [
+    "Each month starts with the end balance of the month before.",
+    "At first, more of each payment is interest. Later, more of it repays the loan.",
+    "The last end balance must be 0. If it is not, look for a mistake."
+   ]
+  },
+  {
+   "id": "scenario-manager",
+   "lesson": "scenario-manager",
+   "title": "Scenario Manager",
+   "intro": "<p>A scenario is a set of input values with a name. You can save many sets and show them one at a time.</p>",
+   "terms": [
+    {
+     "term": "Scenario Manager",
+     "say": "Saves sets of input values and puts them in the sheet for you.",
+     "eg": "Data > What-If Analysis > Scenario Manager"
+    },
+    {
+     "term": "Changing cells",
+     "say": "The input cells that a scenario fills in.",
+     "eg": "B11:B12"
+    },
+    {
+     "term": "Show",
+     "say": "Puts the chosen scenario's values in the sheet.",
+     "eg": "Quiet month > Show"
+    },
+    {
+     "term": "Scenario summary",
+     "say": "A report on a new sheet that compares all the scenarios.",
+     "eg": "Summary > Result cells: B14"
+    }
+   ],
+   "steps": [
+    "Give names to the input cells and to the result.",
+    "Click Scenario Manager and Add. Save the starting numbers first.",
+    "Add the other scenarios, with a name and values for each one.",
+    "Select a scenario and click Show to see it in the sheet.",
+    "Click Summary to compare them all."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/scenario-three-months.svg",
+     "alt": "Three cards: Quiet month with 40 dogs at 28, Normal month with 60 dogs at 30, and Busy month with 80 dogs at 32. All three fill the same two cells, B11 and B12",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/scenario-show.svg",
+     "alt": "The Scenario Manager has a list: Normal month and Quiet month. Show puts 40 and 28 in the cells B11 and B12, and B14 changes to -127.99",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/scenario-summary-report.svg",
+     "alt": "A scenario summary. The changing cells B11 and B12 and the result B14 are in rows, and each scenario has its own column: -127.99, 552.01 and 1,312.01",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/scenario-names.svg",
+     "alt": "Two summaries. The first shows $B$11 and $B$14. The second shows the names Dogs and Money_left, so it is easy to read",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > What-If Analysis > Scenario Manager",
+    "note": "Excel for the web does not have What-If Analysis. You need Excel for Windows or Mac."
+   },
+   "example": {
+    "title": "Spring and winter",
+    "intro": "<p>The flower shop has two scenarios. Look at the summary under the sheet.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Flower shop",
+      "A3": "Car",
+      "A4": "Deposit",
+      "A5": "Loan",
+      "A6": "Yearly rate",
+      "A7": "Years",
+      "A8": "Monthly payment",
+      "A9": "Total interest",
+      "A11": "Flower orders",
+      "A12": "Price",
+      "A13": "Running costs",
+      "A14": "Money left",
+      "B3": "9000",
+      "B4": "1000",
+      "B6": "7%",
+      "B7": "4",
+      "B11": "120",
+      "B12": "15",
+      "B13": "1300",
+      "B5": "=B3-B4",
+      "B8": "=PMT(B6/12,B7*12,-B5)",
+      "B9": "=B8*B7*12-B5",
+      "B14": "=B11*B12-B13-B8"
+     },
+     "cols": 2,
+     "rows": 15,
+     "widths": {
+      "A": 142,
+      "B": 92
+     },
+     "fmt": {
+      "B8": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B9": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B14": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      }
+     },
+     "adv": [
+      "f4",
+      "scen"
+     ],
+     "bold": [
+      "A1"
+     ],
+     "fill": false,
+     "target": [
+      "B14"
+     ],
+     "open": [
+      "B11",
+      "B12"
+     ],
+     "state": {
+      "wi": {
+       "scen": [
+        {
+         "n": "Normal",
+         "by": "B11:B12",
+         "v": [
+          "120",
+          "15"
+         ]
+        },
+        {
+         "n": "Spring",
+         "by": "B11:B12",
+         "v": [
+          "160",
+          "16"
+         ]
+        },
+        {
+         "n": "Winter",
+         "by": "B11:B12",
+         "v": [
+          "90",
+          "14"
+         ]
+        }
+       ],
+       "sum": [
+        "B14"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "In spring, 1,068.43 is left.",
+     "In winter, the shop loses money: -231.57."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You show a scenario, but you did not save the starting numbers.",
+     "why": "The starting numbers are gone.",
+     "right": "Save them as the first scenario."
+    },
+    {
+     "wrong": "You use an old summary after you change the costs.",
+     "why": "The summary holds typed numbers.",
+     "right": "Make a new summary."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A slow winter",
+     "task": "<p>Save the numbers in the sheet as <strong>Normal</strong>. Then add <strong>Winter</strong> with 90 orders at 14 and show it. The changing cells are <strong>B11:B12</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Flower shop",
+       "A3": "Car",
+       "A4": "Deposit",
+       "A5": "Loan",
+       "A6": "Yearly rate",
+       "A7": "Years",
+       "A8": "Monthly payment",
+       "A9": "Total interest",
+       "A11": "Flower orders",
+       "A12": "Price",
+       "A13": "Running costs",
+       "A14": "Money left",
+       "B3": "9000",
+       "B4": "1000",
+       "B6": "7%",
+       "B7": "4",
+       "B11": "120",
+       "B12": "15",
+       "B13": "1300",
+       "B5": "=B3-B4",
+       "B8": "=PMT(B6/12,B7*12,-B5)",
+       "B9": "=B8*B7*12-B5",
+       "B14": "=B11*B12-B13-B8"
+      },
+      "cols": 2,
+      "rows": 15,
+      "widths": {
+       "A": 142,
+       "B": 92
+      },
+      "fmt": {
+       "B8": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B9": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B14": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4",
+       "scen"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false,
+      "target": [
+       "B11",
+       "B12"
+      ],
+      "open": [
+       "B11",
+       "B12"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Flower shop",
+       "A3": "Car",
+       "A4": "Deposit",
+       "A5": "Loan",
+       "A6": "Yearly rate",
+       "A7": "Years",
+       "A8": "Monthly payment",
+       "A9": "Total interest",
+       "A11": "Flower orders",
+       "A12": "Price",
+       "A13": "Running costs",
+       "A14": "Money left",
+       "B3": "9000",
+       "B4": "1000",
+       "B6": "7%",
+       "B7": "4",
+       "B11": "90",
+       "B12": "14",
+       "B13": "1300",
+       "B5": "=B3-B4",
+       "B8": "=PMT(B6/12,B7*12,-B5)",
+       "B9": "=B8*B7*12-B5",
+       "B14": "=B11*B12-B13-B8"
+      },
+      "cols": 2,
+      "rows": 15,
+      "widths": {
+       "A": 142,
+       "B": 92
+      },
+      "fmt": {
+       "B8": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B9": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B14": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4",
+       "scen"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false,
+      "state": {
+       "wi": {
+        "scen": [
+         {
+          "n": "Normal",
+          "by": "B11,B12",
+          "v": [
+           "120",
+           "15"
+          ]
+         },
+         {
+          "n": "Winter",
+          "by": "B11,B12",
+          "v": [
+           "90",
+           "14"
+          ]
+         }
+        ],
+        "sum": []
+       }
+      }
+     },
+     "explain": "<p>In winter, B14 is negative. The shop needs some savings from the spring.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A summary with names",
+     "task": "<p>Name <strong>B11</strong> <strong>Orders</strong> and <strong>B14</strong> <strong>Money_left</strong>. Then make a scenario summary of <strong>B14</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Flower shop",
+       "A3": "Car",
+       "A4": "Deposit",
+       "A5": "Loan",
+       "A6": "Yearly rate",
+       "A7": "Years",
+       "A8": "Monthly payment",
+       "A9": "Total interest",
+       "A11": "Flower orders",
+       "A12": "Price",
+       "A13": "Running costs",
+       "A14": "Money left",
+       "B3": "9000",
+       "B4": "1000",
+       "B6": "7%",
+       "B7": "4",
+       "B11": "120",
+       "B12": "15",
+       "B13": "1300",
+       "B5": "=B3-B4",
+       "B8": "=PMT(B6/12,B7*12,-B5)",
+       "B9": "=B8*B7*12-B5",
+       "B14": "=B11*B12-B13-B8"
+      },
+      "cols": 2,
+      "rows": 15,
+      "widths": {
+       "A": 142,
+       "B": 92
+      },
+      "fmt": {
+       "B8": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B9": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B14": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4",
+       "scen"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false,
+      "names": true,
+      "target": [
+       "B11",
+       "B14"
+      ],
+      "open": [
+       "B11",
+       "B12"
+      ],
+      "state": {
+       "wi": {
+        "scen": [
+         {
+          "n": "Spring",
+          "by": "B11:B12",
+          "v": [
+           "160",
+           "16"
+          ]
+         },
+         {
+          "n": "Winter",
+          "by": "B11:B12",
+          "v": [
+           "90",
+           "14"
+          ]
+         }
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Flower shop",
+       "A3": "Car",
+       "A4": "Deposit",
+       "A5": "Loan",
+       "A6": "Yearly rate",
+       "A7": "Years",
+       "A8": "Monthly payment",
+       "A9": "Total interest",
+       "A11": "Flower orders",
+       "A12": "Price",
+       "A13": "Running costs",
+       "A14": "Money left",
+       "B3": "9000",
+       "B4": "1000",
+       "B6": "7%",
+       "B7": "4",
+       "B11": "120",
+       "B12": "15",
+       "B13": "1300",
+       "B5": "=B3-B4",
+       "B8": "=PMT(B6/12,B7*12,-B5)",
+       "B9": "=B8*B7*12-B5",
+       "B14": "=B11*B12-B13-B8"
+      },
+      "cols": 2,
+      "rows": 15,
+      "widths": {
+       "A": 142,
+       "B": 92
+      },
+      "fmt": {
+       "B8": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B9": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B14": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4",
+       "scen"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false,
+      "names": true,
+      "state": {
+       "wi": {
+        "scen": [
+         {
+          "n": "Spring",
+          "by": "B11,B12",
+          "v": [
+           "160",
+           "16"
+          ]
+         },
+         {
+          "n": "Winter",
+          "by": "B11,B12",
+          "v": [
+           "90",
+           "14"
+          ]
+         }
+        ],
+        "sum": [
+         {
+          "res": [
+           "B14"
+          ],
+          "heads": [
+           "Spring",
+           "Winter"
+          ],
+          "rows": [
+           {
+            "k": "B11",
+            "lab": "Orders",
+            "out": false,
+            "now": "120",
+            "vals": [
+             "160",
+             "90"
+            ],
+            "nums": [
+             160,
+             90
+            ]
+           },
+           {
+            "k": "B12",
+            "lab": "$B$12",
+            "out": false,
+            "now": "15",
+            "vals": [
+             "16",
+             "14"
+            ],
+            "nums": [
+             16,
+             14
+            ]
+           },
+           {
+            "k": "B14",
+            "lab": "Money_left",
+            "out": true,
+            "now": "308.43",
+            "vals": [
+             "1,068.43",
+             "-231.57"
+            ],
+            "nums": [
+             1068.4300427004573,
+             -231.56995729954266
+            ]
+           }
+          ],
+          "t": "Scenario Summary"
+         }
+        ]
+       }
+      }
+     },
+     "explain": "<p>The summary shows the names in place of $B$11 and $B$14.</p>"
+    }
+   ],
+   "remember": [
+    "Save your starting numbers as a scenario first. Show replaces the numbers in the sheet.",
+    "A scenario can change up to 32 cells.",
+    "The summary does not update. Make a new one after you change a number.",
+    "Name the cells first. The summary then shows names, not cell references."
+   ]
+  },
+  {
+   "id": "data-tables",
+   "lesson": "data-tables",
+   "title": "Data Tables",
+   "intro": "<p><span class=\"xl-beyond\">Beyond the exam</span> A Data Table tries a whole list of values in one formula. You see all the answers together.</p>",
+   "terms": [
+    {
+     "term": "Data Table",
+     "say": "Tries many values in one formula and shows all the answers.",
+     "eg": "Data > What-If Analysis > Data Table"
+    },
+    {
+     "term": "Column input cell",
+     "say": "The input that the values down the left side replace.",
+     "eg": "Rates down the side: B6"
+    },
+    {
+     "term": "Row input cell",
+     "say": "The input that the values along the top replace.",
+     "eg": "Years along the top: B7"
+    },
+    {
+     "term": "Corner cell",
+     "say": "The top left cell of a table with two inputs. It holds the formula.",
+     "eg": "=B8"
+    }
+   ],
+   "steps": [
+    "Type the values down the left side, and along the top if you have two inputs.",
+    "Put the formula in the corner. With one input in a column, put it one cell above the answers.",
+    "Select the whole table, with the formula and the empty cells.",
+    "Click Data Table and type the input cells.",
+    "Check one answer that you know already."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/data-table-one-input.svg",
+     "alt": "Four rates in a column. Excel puts each one in B6, reads the payment and writes it beside the rate: 339.68, 347.99, 356.42 and 364.98",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/data-table-two-inputs.svg",
+     "alt": "A table with years along the top and rates down the side. The corner holds =B8. The years go to B7, the row input cell, and the rates go to B6, the column input cell",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/data-table-all-together.svg",
+     "alt": "You cannot change one answer in a Data Table. When you select all nine answers and press Delete, they all go",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > What-If Analysis > Data Table",
+    "note": "Excel for the web does not have What-If Analysis. You need Excel for Windows or Mac."
+   },
+   "example": {
+    "title": "The delivery car",
+    "intro": "<p>The shop borrows 8,000 for a car. The Data Table shows the payment for three rates and three loan lengths. Click <strong>F4</strong> and read the formula bar.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Flower shop",
+      "A3": "Car",
+      "A4": "Deposit",
+      "A5": "Loan",
+      "A6": "Yearly rate",
+      "A7": "Years",
+      "A8": "Monthly payment",
+      "A9": "Total interest",
+      "A11": "Flower orders",
+      "A12": "Price",
+      "A13": "Running costs",
+      "A14": "Money left",
+      "B3": "9000",
+      "B4": "1000",
+      "B6": "7%",
+      "B7": "4",
+      "B11": "120",
+      "B12": "15",
+      "B13": "1300",
+      "B5": "=B3-B4",
+      "B8": "=PMT(B6/12,B7*12,-B5)",
+      "B9": "=B8*B7*12-B5",
+      "B14": "=B11*B12-B13-B8",
+      "D2": "=B8",
+      "E2": "2",
+      "F2": "3",
+      "G2": "4",
+      "D3": "6%",
+      "D4": "7%",
+      "D5": "8%",
+      "E3": "=TABLE(B7,B6)",
+      "E4": "=TABLE(B7,B6)",
+      "E5": "=TABLE(B7,B6)",
+      "F3": "=TABLE(B7,B6)",
+      "F4": "=TABLE(B7,B6)",
+      "F5": "=TABLE(B7,B6)",
+      "G3": "=TABLE(B7,B6)",
+      "G4": "=TABLE(B7,B6)",
+      "G5": "=TABLE(B7,B6)"
+     },
+     "cols": 7,
+     "rows": 15,
+     "widths": {
+      "A": 142,
+      "B": 92,
+      "C": 18,
+      "D": 62,
+      "E": 86,
+      "F": 86,
+      "G": 86
+     },
+     "fmt": {
+      "B8": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B9": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "B14": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "D2": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "E3": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "E4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "E5": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "F3": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "F4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "F5": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "G3": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "G4": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      },
+      "G5": {
+       "nf": "number",
+       "dp": 2,
+       "sep": true
+      }
+     },
+     "adv": [
+      "f4",
+      "dtable"
+     ],
+     "bold": [
+      "A1"
+     ],
+     "fill": false,
+     "target": [
+      "F4"
+     ]
+    },
+    "explain": [
+     "For 7% and 4 years, the answer is 191.57, the same as in B8.",
+     "For 7% and 3 years, it is 247.02."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You type the years in the column input cell, but they are along the top.",
+     "why": "Excel puts the years in the rate cell, and the answers are far too big.",
+     "right": "Values along the top go to the row input cell."
+    },
+    {
+     "wrong": "You select only the empty cells.",
+     "why": "Excel does not see the formula and the values.",
+     "right": "Select the whole table, with the corner."
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three prices",
+     "task": "<p>What is left at a price of 14, 15 or 16? In <strong>E2</strong>, type <strong>=B14</strong>. Then make a Data Table in <strong>D2 to E5</strong>. The price is in B12.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Flower shop",
+       "A3": "Car",
+       "A4": "Deposit",
+       "A5": "Loan",
+       "A6": "Yearly rate",
+       "A7": "Years",
+       "A8": "Monthly payment",
+       "A9": "Total interest",
+       "A11": "Flower orders",
+       "A12": "Price",
+       "A13": "Running costs",
+       "A14": "Money left",
+       "B3": "9000",
+       "B4": "1000",
+       "B6": "7%",
+       "B7": "4",
+       "B11": "120",
+       "B12": "15",
+       "B13": "1300",
+       "B5": "=B3-B4",
+       "B8": "=PMT(B6/12,B7*12,-B5)",
+       "B9": "=B8*B7*12-B5",
+       "B14": "=B11*B12-B13-B8",
+       "D3": "14",
+       "D4": "15",
+       "D5": "16"
+      },
+      "cols": 7,
+      "rows": 15,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 18,
+       "D": 62,
+       "E": 86,
+       "F": 86,
+       "G": 86
+      },
+      "fmt": {
+       "B8": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B9": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B14": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4",
+       "dtable"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false,
+      "target": [
+       "E2",
+       "E3",
+       "E4",
+       "E5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Flower shop",
+       "A3": "Car",
+       "A4": "Deposit",
+       "A5": "Loan",
+       "A6": "Yearly rate",
+       "A7": "Years",
+       "A8": "Monthly payment",
+       "A9": "Total interest",
+       "A11": "Flower orders",
+       "A12": "Price",
+       "A13": "Running costs",
+       "A14": "Money left",
+       "B3": "9000",
+       "B4": "1000",
+       "B6": "7%",
+       "B7": "4",
+       "B11": "120",
+       "B12": "15",
+       "B13": "1300",
+       "B5": "=B3-B4",
+       "B8": "=PMT(B6/12,B7*12,-B5)",
+       "B9": "=B8*B7*12-B5",
+       "B14": "=B11*B12-B13-B8",
+       "D3": "14",
+       "D4": "15",
+       "D5": "16",
+       "E2": "=B14",
+       "E3": "=TABLE(,B12)",
+       "E4": "=TABLE(,B12)",
+       "E5": "=TABLE(,B12)"
+      },
+      "cols": 7,
+      "rows": 15,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 18,
+       "D": 62,
+       "E": 86,
+       "F": 86,
+       "G": 86
+      },
+      "fmt": {
+       "B8": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B9": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B14": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4",
+       "dtable"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false
+     },
+     "explain": "<p>The prices are in a column, so you need only the column input cell.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Orders and prices",
+     "task": "<p>The orders are down the side, and the prices are along the top. Show the money left. Type the formula in <strong>D2</strong> and make the Data Table in <strong>D2 to G5</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Flower shop",
+       "A3": "Car",
+       "A4": "Deposit",
+       "A5": "Loan",
+       "A6": "Yearly rate",
+       "A7": "Years",
+       "A8": "Monthly payment",
+       "A9": "Total interest",
+       "A11": "Flower orders",
+       "A12": "Price",
+       "A13": "Running costs",
+       "A14": "Money left",
+       "B3": "9000",
+       "B4": "1000",
+       "B6": "7%",
+       "B7": "4",
+       "B11": "120",
+       "B12": "15",
+       "B13": "1300",
+       "B5": "=B3-B4",
+       "B8": "=PMT(B6/12,B7*12,-B5)",
+       "B9": "=B8*B7*12-B5",
+       "B14": "=B11*B12-B13-B8",
+       "E2": "14",
+       "F2": "15",
+       "G2": "16",
+       "D3": "90",
+       "D4": "120",
+       "D5": "160"
+      },
+      "cols": 7,
+      "rows": 15,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 18,
+       "D": 62,
+       "E": 86,
+       "F": 86,
+       "G": 86
+      },
+      "fmt": {
+       "B8": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B9": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B14": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "F3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "F4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "F5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "G3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "G4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "G5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4",
+       "dtable"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false,
+      "target": [
+       "D2",
+       "E3",
+       "F3",
+       "G3",
+       "E4",
+       "F4",
+       "G4",
+       "E5",
+       "F5",
+       "G5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Flower shop",
+       "A3": "Car",
+       "A4": "Deposit",
+       "A5": "Loan",
+       "A6": "Yearly rate",
+       "A7": "Years",
+       "A8": "Monthly payment",
+       "A9": "Total interest",
+       "A11": "Flower orders",
+       "A12": "Price",
+       "A13": "Running costs",
+       "A14": "Money left",
+       "B3": "9000",
+       "B4": "1000",
+       "B6": "7%",
+       "B7": "4",
+       "B11": "120",
+       "B12": "15",
+       "B13": "1300",
+       "B5": "=B3-B4",
+       "B8": "=PMT(B6/12,B7*12,-B5)",
+       "B9": "=B8*B7*12-B5",
+       "B14": "=B11*B12-B13-B8",
+       "E2": "14",
+       "F2": "15",
+       "G2": "16",
+       "D3": "90",
+       "D4": "120",
+       "D5": "160",
+       "D2": "=B14",
+       "E3": "=TABLE(B12,B11)",
+       "F3": "=TABLE(B12,B11)",
+       "G3": "=TABLE(B12,B11)",
+       "E4": "=TABLE(B12,B11)",
+       "F4": "=TABLE(B12,B11)",
+       "G4": "=TABLE(B12,B11)",
+       "E5": "=TABLE(B12,B11)",
+       "F5": "=TABLE(B12,B11)",
+       "G5": "=TABLE(B12,B11)"
+      },
+      "cols": 7,
+      "rows": 15,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 18,
+       "D": 62,
+       "E": 86,
+       "F": 86,
+       "G": 86
+      },
+      "fmt": {
+       "B8": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B9": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "B14": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "D2": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "E5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "F3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "F4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "F5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "G3": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "G4": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       },
+       "G5": {
+        "nf": "number",
+        "dp": 2,
+        "sep": true
+       }
+      },
+      "adv": [
+       "f4",
+       "dtable"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "fill": false
+     },
+     "explain": "<p>The prices go to B12 and the orders go to B11. The answer for 120 orders at 15 is the same as in B14.</p>"
+    }
+   ],
+   "remember": [
+    "The input cells must be on the same sheet as the Data Table.",
+    "A Data Table can change one or two inputs. For more, use Scenario Manager.",
+    "You cannot change one answer inside a Data Table. Delete all the answers together."
+   ]
+  }
+ ]
+}

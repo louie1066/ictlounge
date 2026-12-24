@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Species is a good field for groups: Dog has 3 animals, Cat has 2 and Rabbit has 2. AnimalName is a bad field for groups: Biscuit, Misty and Rolo are groups of 1</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which field makes good groups?</text>
+  <rect x="16" y="60" width="296" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="96" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <text x="36" y="154" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dog</text>
+  <rect x="128" y="126" width="46" height="44" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <rect x="184" y="126" width="46" height="44" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <rect x="240" y="126" width="46" height="44" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="228" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Cat</text>
+  <rect x="128" y="200" width="46" height="44" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <rect x="184" y="200" width="46" height="44" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="302" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Rabbit</text>
+  <rect x="128" y="274" width="46" height="44" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <rect x="184" y="274" width="46" height="44" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="164" y="366" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A few big groups</text>
+  <rect x="328" y="60" width="296" height="330" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="476" y="96" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalName</text>
+  <text x="348" y="154" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Biscuit</text>
+  <rect x="446" y="126" width="46" height="44" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="348" y="228" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Misty</text>
+  <rect x="446" y="200" width="46" height="44" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="348" y="302" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Rolo</text>
+  <rect x="446" y="274" width="46" height="44" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="476" y="366" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Groups of only 1</text>
+  <text x="320" y="428" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Choose a field that has the same value</text>
+  <text x="320" y="458" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">in many records.</text>
+</svg>

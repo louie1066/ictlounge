@@ -1,0 +1,4088 @@
+{
+ "lessons": [
+  {
+   "id": "excel-tables",
+   "title": "Excel Tables",
+   "summary": "Turn a list into a table that grows by itself, fills in its own formulas and adds up its own totals.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Turn a list into a table",
+     "html": "<p><span class=\"xl-beyond\">Beyond the exam</span> This lesson is not in the list of MO-211 exam topics, but people use it at work every day.</p><p>This is a list of orders at a pottery studio. To you it is one list, but to Excel it is only separate cells. Make it a table, and Excel knows that the rows belong together.</p><!--term--><!--term--><!--term--><ol><li>Click <strong>A2</strong>, then the <strong>Table</strong> button.</li><li>Excel has found the range <strong>A1:C6</strong>. Click <strong>OK</strong>.</li><li>In the <strong>Table Name</strong> box, change Table1 to <strong>Orders</strong> and press <kbd>Enter</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "Excel table",
+       "say": "A list that Excel treats as one block, with its own name and filter buttons.",
+       "eg": "Insert > Table"
+      },
+      {
+       "word": "Table name",
+       "say": "The name that formulas use for the table.",
+       "eg": "Orders"
+      },
+      {
+       "word": "Banded rows",
+       "say": "Rows with light and dark shading in turn, so they are easier to read.",
+       "eg": "light, dark, light, dark"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/parts-of-an-excel-table.svg",
+      "alt": "An Excel Table with its parts named: the blue heading row with filter buttons, banded rows with light and dark shading, and the name Orders in the Table Name box",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Price",
+       "A2": "Mug",
+       "B2": "4",
+       "C2": "12",
+       "A3": "Bowl",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Vase",
+       "B4": "1",
+       "C4": "30",
+       "A5": "Plate",
+       "B5": "6",
+       "C5": "10",
+       "A6": "Teapot",
+       "B6": "1",
+       "C6": "45"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 76,
+       "D": 76
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": true
+     },
+     "excel": {
+      "path": "Insert > Tables > Table",
+      "win": "Ctrl + T",
+      "mac": "Command + T",
+      "note": "On this page, use the <strong>Table</strong> button, because your browser opens a new tab when you press Ctrl + T. To change the colours, go to <strong>Table Design > Table Styles</strong>."
+     },
+     "after": "<p>The headings are blue with filter arrows, and the rows are banded. The table has a name, so formulas can use it. You will do that in the next lesson.</p>",
+     "cheat": [
+      {
+       "code": "Insert > Table",
+       "say": "Turns a list into an Excel table (Ctrl + T)"
+      },
+      {
+       "code": "Table Design > Table Name",
+       "say": "Gives the table a clear name"
+      }
+     ],
+     "remember": [
+      "Click one cell in your list and press Ctrl + T to make a table.",
+      "Give the table a clear name with no spaces, such as Orders."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these can be the name of a table?",
+     "options": [
+      "Shop_orders",
+      "Shop orders",
+      "2027orders",
+      "B12"
+     ],
+     "answer": 0,
+     "explain": "A table name starts with a letter or an underscore and has no spaces. It cannot look like a cell reference, such as B12.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "The table grows by itself",
+     "html": "<p>Now the studio wants the total for each order, and there is a new order to add.</p><!--term--><ol><li>In <strong>D2</strong>, type <strong>=B2*C2</strong> and press <kbd>Enter</kbd>. Look at the whole column.</li><li>In <strong>A7</strong>, type <strong>Jug</strong>. Look at the colours in row 7.</li><li>Type <strong>3</strong> in B7 and <strong>18</strong> in C7. Look at D7.</li></ol>",
+     "terms": [
+      {
+       "word": "Calculated column",
+       "say": "A table column where one formula fills every row.",
+       "eg": "Type it once in D2",
+       "mark": "once"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/the-table-grows.svg",
+      "alt": "Before and after. Jug is typed in the row under a table. Then the table includes the new row, with the same colours and the formula already filled in",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Price",
+       "D1": "Total",
+       "A2": "Mug",
+       "B2": "4",
+       "C2": "12",
+       "A3": "Bowl",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Vase",
+       "B4": "1",
+       "C4": "30",
+       "A5": "Plate",
+       "B5": "6",
+       "C5": "10",
+       "A6": "Teapot",
+       "B6": "1",
+       "C6": "45"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 76,
+       "D": 76
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Orders": {
+        "box": "A1:D6",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:D6"
+      }
+     },
+     "excel": {
+      "mouse": "Type in the row under the table, or drag the small corner mark at the bottom right of the table.",
+      "note": "Did the table not grow? Look for the <strong>AutoCorrect Options</strong> button beside the cell. You can also use <strong>Table Design > Resize Table</strong>."
+     },
+     "after": "<p>You typed one formula, and Excel filled the column. Row 7 joined the table when you typed Jug, and D7 worked out <strong>54</strong> without your help. Did you click the cells instead of typing B2? Then Excel wrote names such as <strong>[@Sold]</strong>. The next lesson explains them.</p>",
+     "remember": [
+      "Type in the row just under the table, and the table grows to include it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A table covers A1:D9 and has no Total Row. Column D is a calculated column. You type a new item in A10. What happens?",
+     "options": [
+      "Row 10 joins the table, and D10 gets the formula",
+      "Only A10 changes, because row 10 is outside the table",
+      "Excel shows an error, because the table is full",
+      "Row 10 joins the table, but you must copy the formula to D10"
+     ],
+     "answer": 0,
+     "explain": "Typing just under a table makes it grow. A calculated column fills in the new row too.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Add a Total Row",
+     "html": "<p>A table can add up its own columns. This one also shows where each item was sold.</p><!--term--><ol><li>Click <strong>A2</strong>, then <strong>Total Row</strong>. Look at row 8.</li><li>Click <strong>C8</strong>. In the list <strong>Total Row cell</strong>, choose <strong>Average</strong>, then <strong>Sum</strong> again.</li><li>Click the filter arrow beside <strong>Where</strong> and leave a tick only on <strong>Shop</strong>. Click <strong>OK</strong> and look at C8.</li></ol>",
+     "terms": [
+      {
+       "word": "Total Row",
+       "say": "An extra row at the bottom that can add up, count or average a column.",
+       "eg": "Table Design > Total Row"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/total-row-and-filter.svg",
+      "alt": "The same table twice. With every row on show, the Total Row says 273. With a filter that shows only Shop, the Total Row says 129",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Where",
+       "C1": "Paid",
+       "A2": "Mug",
+       "B2": "Shop",
+       "C2": "48",
+       "A3": "Bowl",
+       "B3": "Online",
+       "C3": "30",
+       "A4": "Vase",
+       "B4": "Shop",
+       "C4": "36",
+       "A5": "Plate",
+       "B5": "Online",
+       "C5": "60",
+       "A6": "Teapot",
+       "B6": "Shop",
+       "C6": "45",
+       "A7": "Jug",
+       "B7": "Online",
+       "C7": "54"
+      },
+      "cols": 4,
+      "rows": 10,
+      "widths": {
+       "A": 80,
+       "B": 86,
+       "C": 80,
+       "D": 60
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Orders": {
+        "box": "A1:C7",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:C7"
+      }
+     },
+     "excel": {
+      "path": "Table Design > Table Style Options > Total Row",
+      "win": "Ctrl + Shift + T",
+      "note": "Click a cell in the Total Row and use the arrow beside it to choose Sum, Average, Count and more. To add a row while the Total Row is on, click the last cell above it and press <strong>Tab</strong>."
+     },
+     "after": "<p>With every row on show, the total is <strong>273</strong>. With only the shop rows, it is <strong>129</strong>. The formula in C8 is <strong>=SUBTOTAL(109,[Paid])</strong>: the same SUBTOTAL that you know from Excel Advanced.</p>",
+     "cheat": [
+      {
+       "code": "Table Design > Total Row",
+       "say": "Adds a row with a total, average or count"
+      }
+     ],
+     "remember": [
+      "The Total Row leaves out rows that a filter hides."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Back to ordinary cells",
+     "html": "<p>Sometimes you do not want a table any more.</p><!--term--><ol><li>Click <strong>A2</strong>, then <strong>Convert to Range</strong>, then <strong>Yes</strong>.</li><li>Type <strong>Jug</strong> in <strong>A7</strong>. Look at the colours in row 7.</li></ol>",
+     "terms": [
+      {
+       "word": "Convert to Range",
+       "say": "Turns a table back into ordinary cells.",
+       "eg": "Table Design > Convert to Range"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/table-or-range.svg",
+      "alt": "A list of differences. A table has a name, grows by itself and fills its formulas. A range keeps the colours but does none of these",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Price",
+       "A2": "Mug",
+       "B2": "4",
+       "C2": "12",
+       "A3": "Bowl",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Vase",
+       "B4": "1",
+       "C4": "30",
+       "A5": "Plate",
+       "B5": "6",
+       "C5": "10",
+       "A6": "Teapot",
+       "B6": "1",
+       "C6": "45"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 76,
+       "D": 76
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Orders": {
+        "box": "A1:C6",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:C6"
+      }
+     },
+     "excel": {
+      "path": "Table Design > Tools > Convert to Range",
+      "note": "Excel cannot add subtotals (Data > Subtotal) to a table. Convert the table to a range first."
+     },
+     "after": "<p>The colours stay, so it still <strong>looks</strong> like a table. But the filter arrows are gone, and row 7 does not join in. To check if a list is a real table, click a cell in it: in Excel, the <strong>Table Design</strong> tab shows only for a real table.</p>"
+    },
+    {
+     "type": "fill",
+     "ask": "What does each tool do?",
+     "code": [
+      "Make a list into a table: Insert > [[Table]]",
+      "Add up a column at the bottom: [[Total Row]]",
+      "Make the rows easier to read: [[Banded Rows]]",
+      "Go back to ordinary cells: [[Convert to Range]]"
+     ],
+     "extra": [
+      "Freeze Panes",
+      "Text to Columns"
+     ],
+     "explain": "Total Row, Banded Rows and Convert to Range are all on the Table Design tab."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: things to buy for the kiln",
+     "html": "<p>The studio keeps a list of things to buy.</p><ol><li>Make the list a table, and name it <strong>Kiln</strong>.</li><li>In <strong>D1</strong>, type the heading <strong>Cost</strong>.</li><li>Fill the Cost column with Packs multiplied by Price.</li><li>Add a new row to the table: <strong>Apron</strong>, <strong>2</strong> packs, price <strong>11</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Thing",
+       "B1": "Packs",
+       "C1": "Price",
+       "A2": "Glaze",
+       "B2": "3",
+       "C2": "14",
+       "A3": "Clay",
+       "B3": "5",
+       "C3": "9",
+       "A4": "Brush",
+       "B4": "4",
+       "C4": "6",
+       "A5": "Sponge",
+       "B5": "8",
+       "C5": "2"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 76,
+       "D": 76
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": true
+     },
+     "hint": "Click a cell in the list, then Table. A heading typed just beside the table joins the table too. Type the new row just under the last one.",
+     "checks": [
+      {
+       "type": "table",
+       "cell": "A1",
+       "label": "The table is called Kiln and covers A1:D6",
+       "fail": "{got}.",
+       "name": "Kiln",
+       "box": "A1:D6"
+      },
+      {
+       "type": "text",
+       "cell": "D1",
+       "label": "D1 has the heading Cost",
+       "fail": "D1 should say Cost. It has {got}.",
+       "is": "Cost"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D6",
+       "label": "Every row works out its own cost",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         42
+        ],
+        [
+         45
+        ],
+        [
+         24
+        ],
+        [
+         16
+        ],
+        [
+         22
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A6:C6",
+       "label": "The new row holds Apron, 2 and 11",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Apron",
+         2,
+         11
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Table A1:C5 as Kiln",
+      "D1: Cost",
+      "D2: =B2*C2",
+      "A6: Apron",
+      "B6: 2",
+      "C6: 11"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the kids' classes",
+     "html": "<p>This table shows how many people came to each class.</p><ol><li>Turn on the <strong>Total Row</strong>.</li><li>Change the total for People to the <strong>average</strong>.</li><li>Filter the table to show only the <strong>Kids</strong> classes.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Class",
+       "C1": "People",
+       "A2": "Mon",
+       "B2": "Adults",
+       "C2": "8",
+       "A3": "Tue",
+       "B3": "Kids",
+       "C3": "12",
+       "A4": "Wed",
+       "B4": "Adults",
+       "C4": "6",
+       "A5": "Thu",
+       "B5": "Kids",
+       "C5": "10",
+       "A6": "Sat",
+       "B6": "Kids",
+       "C6": "14",
+       "A7": "Sun",
+       "B7": "Adults",
+       "C7": "10"
+      },
+      "cols": 4,
+      "rows": 10,
+      "widths": {
+       "A": 72,
+       "B": 84,
+       "C": 90,
+       "D": 56
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Classes": {
+        "box": "A1:C7",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:C7"
+      }
+     },
+     "hint": "Click a cell in the table first. For the average, click C8, then use the Total Row cell list.",
+     "checks": [
+      {
+       "type": "table",
+       "cell": "A1",
+       "label": "The Total Row is on",
+       "fail": "{got}.",
+       "name": "Classes",
+       "total": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "C8",
+       "label": "C8 uses SUBTOTAL",
+       "fail": "C8 should use SUBTOTAL. It shows {got}.",
+       "name": "SUBTOTAL"
+      },
+      {
+       "type": "filtered",
+       "cell": "A1:C7",
+       "label": "The table shows only the Kids classes",
+       "fail": "{got}.",
+       "where": {
+        "col": "B",
+        "in": [
+         "Kids"
+        ]
+       }
+      },
+      {
+       "type": "value",
+       "cell": "C8",
+       "label": "C8 shows the average for Kids, 12",
+       "fail": "C8 should show 12. It shows {got}.",
+       "formula": true,
+       "is": 12
+      }
+     ],
+     "solution": [
+      "Total row on",
+      "Total row C: Average",
+      "Filter A1:C7 by B: Kids"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one wrong total",
+     "html": "<p>Someone changed the number of vases from 1 to 2, but the total for the vases did not change. Click the cells in column D and look at the formula bar. Then put the right thing in the wrong cell.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Price",
+       "D1": "Total",
+       "A2": "Mug",
+       "B2": "4",
+       "C2": "12",
+       "D2": "=B2*C2",
+       "A3": "Bowl",
+       "B3": "3",
+       "C3": "15",
+       "D3": "=B3*C3",
+       "A4": "Vase",
+       "B4": "2",
+       "C4": "30",
+       "D4": "30",
+       "A5": "Plate",
+       "B5": "6",
+       "C5": "10",
+       "D5": "=B5*C5"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 76,
+       "D": 76
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Orders": {
+        "box": "A1:D5",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:D5"
+      }
+     },
+     "hint": "One cell in column D holds a typed number, not a formula. It needs the same formula as the other rows.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "D2:D5",
+       "label": "Every total is a formula with the right answer",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         48
+        ],
+        [
+         45
+        ],
+        [
+         60
+        ],
+        [
+         60
+        ]
+       ]
+      },
+      {
+       "type": "table",
+       "cell": "A1",
+       "label": "The table is still called Orders",
+       "fail": "{got}.",
+       "name": "Orders",
+       "box": "A1:D5"
+      }
+     ],
+     "solution": [
+      "D4: =B4*C4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structured-references",
+   "title": "Structured References",
+   "summary": "Use table and column names in formulas, so that anyone can read them and new rows are always included.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Names instead of cells",
+     "html": "<p><span class=\"xl-beyond\">Beyond the exam</span> This lesson is not in the list of MO-211 exam topics, but people use it at work every day.</p><p>What does <strong>=SUM(D2:D6)</strong> add up? You have to look at column D to find out. With a table, the formula can tell you.</p><!--term--><!--term--><ol><li>In <strong>G1</strong>, type <strong>=SUM(Orders[Total])</strong> and press <kbd>Enter</kbd>.</li><li>In <strong>G2</strong>, type <strong>=MAX(</strong>, then drag from D2 to D6. Excel writes the names for you. Press <kbd>Enter</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "Structured reference",
+       "say": "A reference that uses table and column names instead of cells such as D2:D6.",
+       "eg": "Orders[Total]"
+      },
+      {
+       "word": "Column specifier",
+       "say": "The column heading in square brackets.",
+       "eg": "Orders[Total]",
+       "mark": "[Total]"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/structured-reference-parts.svg",
+      "alt": "The formula =SUM(Orders[Total]) in parts: Orders is the table name and Total in square brackets is the column. An arrow goes to the Total column of the table",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Unit price",
+       "D1": "Total",
+       "A2": "Mug",
+       "B2": "4",
+       "C2": "12",
+       "D2": "=[@Sold]*[@[Unit price]]",
+       "A3": "Bowl",
+       "B3": "2",
+       "C3": "15",
+       "D3": "=[@Sold]*[@[Unit price]]",
+       "A4": "Vase",
+       "B4": "1",
+       "C4": "30",
+       "D4": "=[@Sold]*[@[Unit price]]",
+       "A5": "Plate",
+       "B5": "6",
+       "C5": "10",
+       "D5": "=[@Sold]*[@[Unit price]]",
+       "A6": "Teapot",
+       "B6": "1",
+       "C6": "45",
+       "D6": "=[@Sold]*[@[Unit price]]",
+       "F1": "All orders",
+       "F2": "Biggest"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 108,
+       "D": 76,
+       "E": 28,
+       "F": 100,
+       "G": 72
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Orders": {
+        "box": "A1:D6",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:D6"
+      },
+      "target": [
+       "G1",
+       "G2"
+      ]
+     },
+     "excel": {
+      "path": "Table Design > Properties > Table Name",
+      "note": "When you type <strong>=SUM(Or</strong>, Excel suggests the table name. Press <strong>Tab</strong> to accept it, then type <strong>[</strong> to see the list of columns."
+     },
+     "after": "<p>G1 shows <strong>213</strong> and G2 shows <strong>60</strong>. There are no $ signs to worry about, and you can read the formula like a sentence: add up the Total column of Orders.</p>",
+     "cheat": [
+      {
+       "code": "=SUM(Orders[Total])",
+       "say": "Add up the Total column of the table Orders"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Only this row: @",
+     "html": "<p>Inside the table, each row needs its <strong>own</strong> number sold and price, not the whole column.</p><!--term--><ol><li>Click <strong>D2</strong> and type <strong>=</strong></li><li>Click <strong>B2</strong>, type <strong>*</strong>, then click <strong>C2</strong>.</li><li>Look at the formula bar, then press <kbd>Enter</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "@ (this row)",
+       "say": "Takes only the value on the same row as the formula.",
+       "eg": "[@Price]",
+       "mark": "@"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/this-row-or-the-column.svg",
+      "alt": "Two copies of a table. Orders[Total] colours all the cells in the Total column. [@Total] colours only one cell, on the same row as the formula",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Unit price",
+       "D1": "Total",
+       "A2": "Mug",
+       "B2": "4",
+       "C2": "12",
+       "A3": "Bowl",
+       "B3": "2",
+       "C3": "15",
+       "A4": "Vase",
+       "B4": "1",
+       "C4": "30",
+       "A5": "Plate",
+       "B5": "6",
+       "C5": "10",
+       "A6": "Teapot",
+       "B6": "1",
+       "C6": "45"
+      },
+      "cols": 5,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 108,
+       "D": 76
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Orders": {
+        "box": "A1:D6",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:D6"
+      },
+      "target": [
+       "D2"
+      ]
+     },
+     "excel": {
+      "mouse": "Type =, then click a cell in the same row. Excel writes the column name for you.",
+      "note": "A name with a sign in it, such as [Price ($)], needs an extra pair of brackets too. Clicking the cells is the easy way to get them right."
+     },
+     "after": "<p>Excel wrote <strong>=[@Sold]*[@[Unit price]]</strong> and filled the column. The formula is the same in every row, because @ always means \"this row\". <strong>Unit price</strong> has a space, so it has its own brackets.</p>",
+     "cheat": [
+      {
+       "code": "[@Sold]",
+       "say": "The Sold on this row"
+      },
+      {
+       "code": "[@[Unit price]]",
+       "say": "This row, for a heading with a space"
+      }
+     ],
+     "remember": [
+      "Orders[Total] means the whole Total column. [@Total] means only this row.",
+      "If a heading has a space, use two pairs of brackets after @, as in [@[Unit price]]."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A table has the columns Hours and Pay rate. Which formula works out the pay on each row?",
+     "options": [
+      "=[@Hours]*[@[Pay rate]]",
+      "=[Hours]*[Pay rate]",
+      "=SUM(Hours*Pay rate)",
+      "=[@Hours*Pay rate]"
+     ],
+     "answer": 0,
+     "explain": "Each part needs @ for this row. Pay rate has a space, so it needs an extra pair of brackets.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The formulas keep up",
+     "html": "<p>G1 and G2 use names. See what happens when the table changes.</p><ol><li>In row 7, type <strong>Jug</strong>, <strong>3</strong> and <strong>18</strong>. Look at G1.</li><li>Change the heading in <strong>C1</strong> to <strong>Price</strong>. Then click <strong>D2</strong> and look at the formula bar.</li><li>In the <strong>Table Name</strong> box, change Orders to <strong>Sales</strong> and press <kbd>Enter</kbd>. Then click <strong>G1</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/the-names-follow-the-table.svg",
+      "alt": "The formula =SUM(Orders[Total]) gives 213. After a new row it gives 267. After the table gets the name Sales, the formula says =SUM(Sales[Total])",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Unit price",
+       "D1": "Total",
+       "A2": "Mug",
+       "B2": "4",
+       "C2": "12",
+       "D2": "=[@Sold]*[@[Unit price]]",
+       "A3": "Bowl",
+       "B3": "2",
+       "C3": "15",
+       "D3": "=[@Sold]*[@[Unit price]]",
+       "A4": "Vase",
+       "B4": "1",
+       "C4": "30",
+       "D4": "=[@Sold]*[@[Unit price]]",
+       "A5": "Plate",
+       "B5": "6",
+       "C5": "10",
+       "D5": "=[@Sold]*[@[Unit price]]",
+       "A6": "Teapot",
+       "B6": "1",
+       "C6": "45",
+       "D6": "=[@Sold]*[@[Unit price]]",
+       "F1": "All orders",
+       "G1": "=SUM(Orders[Total])",
+       "F2": "Average",
+       "G2": "=AVERAGE(Orders[Sold])"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 108,
+       "D": 76,
+       "E": 28,
+       "F": 100,
+       "G": 72
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Orders": {
+        "box": "A1:D6",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:D6"
+      }
+     },
+     "excel": {
+      "path": "Formulas > Defined Names > Name Manager",
+      "note": "Every table is in this list, with its name and its cells."
+     },
+     "after": "<p>G1 went from <strong>213</strong> to <strong>267</strong> when the new row joined the table. The new heading and the new table name are in every formula, and you did not edit any of them.</p>",
+     "remember": [
+      "When the table grows, formulas that use its names include the new rows.",
+      "If you rename the table or a heading, Excel updates the formulas for you."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "G1 holds =SUM(Orders[Total]) and shows 100. You type a new order just under the table, and its total is 20. What does G1 show?",
+     "options": [
+      "120",
+      "100",
+      "20",
+      "#REF!"
+     ],
+     "answer": 0,
+     "explain": "The new row joins the table, so Orders[Total] now includes it: 100 + 20 = 120.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Other parts of the table",
+     "html": "<p>A # in the brackets picks a special part of the table: <strong>#Headers</strong>, <strong>#Totals</strong> or <strong>#All</strong>.</p><!--term--><ol><li>In <strong>G1</strong>, type <strong>=</strong>, then click <strong>D7</strong> in the Total Row. Press <kbd>Enter</kbd>.</li><li>In <strong>G2</strong>, type <strong>=COUNTA(Orders[#Headers])</strong> to count the headings.</li></ol>",
+     "terms": [
+      {
+       "word": "Item specifier",
+       "say": "Picks one part of the table, such as the headings or the Total Row.",
+       "eg": "Orders[#Totals]",
+       "mark": "#Totals"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/parts-with-a-hash.svg",
+      "alt": "A table with three brackets beside it. #Headers is the heading row, #Totals is the Total Row, and #All is everything",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Unit price",
+       "D1": "Total",
+       "A2": "Mug",
+       "B2": "4",
+       "C2": "12",
+       "D2": "=[@Sold]*[@[Unit price]]",
+       "A3": "Bowl",
+       "B3": "2",
+       "C3": "15",
+       "D3": "=[@Sold]*[@[Unit price]]",
+       "A4": "Vase",
+       "B4": "1",
+       "C4": "30",
+       "D4": "=[@Sold]*[@[Unit price]]",
+       "A5": "Plate",
+       "B5": "6",
+       "C5": "10",
+       "D5": "=[@Sold]*[@[Unit price]]",
+       "A6": "Teapot",
+       "B6": "1",
+       "C6": "45",
+       "D6": "=[@Sold]*[@[Unit price]]",
+       "A7": "Total",
+       "D7": "=SUBTOTAL(109,[Total])",
+       "F1": "Order total",
+       "F2": "Columns"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 74,
+       "C": 108,
+       "D": 76,
+       "E": 28,
+       "F": 100,
+       "G": 72
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Orders": {
+        "box": "A1:D6",
+        "total": true
+       }
+      },
+      "filter": {
+       "box": "A1:D6"
+      },
+      "target": [
+       "G1",
+       "G2"
+      ]
+     },
+     "excel": {
+      "mouse": "While you type a formula, click a heading or a Total Row cell. Excel writes the #Headers or #Totals part for you.",
+      "note": "In Excel, <strong>#Data</strong> means only the data rows. You need it less often, because Orders[Total] already means the data."
+     },
+     "after": "<p>G1 holds <strong>=Orders[[#Totals],[Total]]</strong> and shows <strong>213</strong>. It names two things: the part and the column. If the table grows, the Total Row moves down, and G1 still finds it.</p>",
+     "cheat": [
+      {
+       "code": "Orders[[#Totals],[Total]]",
+       "say": "The Total column in the Total Row"
+      },
+      {
+       "code": "Orders[#Headers]",
+       "say": "All the headings"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "What does each one mean?",
+     "code": [
+      "Orders[Total] = [[the whole column]]",
+      "[@Total] = [[this row only]]",
+      "Orders[#Headers] = [[the headings]]",
+      "Orders[#Totals] = [[the Total Row]]"
+     ],
+     "extra": [
+      "the whole sheet",
+      "the next row"
+     ],
+     "explain": "@ means this row. # picks a special part of the table. A heading on its own means all the data in that column."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: clay lessons",
+     "html": "<p>The table <strong>Lessons</strong> shows how many lessons each person booked.</p><ol><li>Fill the <strong>To pay</strong> column with <strong>Booked</strong> multiplied by <strong>Fee</strong>. Use names with <strong>@</strong>.</li><li>In <strong>G1</strong>, add up the whole To pay column.</li><li>In <strong>G2</strong>, find the average of the <strong>Booked</strong> column.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Booked",
+       "C1": "Fee",
+       "D1": "To pay",
+       "A2": "Ana",
+       "B2": "3",
+       "C2": "14",
+       "A3": "Ben",
+       "B3": "2",
+       "C3": "20",
+       "A4": "Chloe",
+       "B4": "5",
+       "C4": "12",
+       "A5": "Dev",
+       "B5": "4",
+       "C5": "15",
+       "F1": "Total",
+       "F2": "Average"
+      },
+      "cols": 7,
+      "rows": 8,
+      "widths": {
+       "A": 86,
+       "B": 102,
+       "C": 68,
+       "D": 90,
+       "E": 28,
+       "F": 100,
+       "G": 72
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Lessons": {
+        "box": "A1:D5",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:D5"
+      },
+      "target": [
+       "D2",
+       "G1",
+       "G2"
+      ]
+     },
+     "hint": "In D2, type = and click B2 and C2, or type [@Booked]. In G1, the table name comes first: Lessons[To pay].",
+     "checks": [
+      {
+       "type": "uses_table",
+       "cell": "D2:D5",
+       "label": "D2 to D5 uses [@Booked] and [@Fee]",
+       "fail": "{got}.",
+       "refs": [
+        "[@Booked]",
+        "[@Fee]"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "D2:D5",
+       "label": "Every row shows the right amount to pay",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         42
+        ],
+        [
+         40
+        ],
+        [
+         60
+        ],
+        [
+         60
+        ]
+       ]
+      },
+      {
+       "type": "uses_table",
+       "cell": "G1",
+       "label": "G1 uses Lessons[To pay]",
+       "fail": "{got}.",
+       "refs": [
+        "Lessons[To pay]"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "G1",
+       "label": "G1 shows 202",
+       "fail": "G1 should show 202. It shows {got}.",
+       "formula": true,
+       "is": 202
+      },
+      {
+       "type": "uses_table",
+       "cell": "G2",
+       "label": "G2 uses Lessons[Booked]",
+       "fail": "{got}.",
+       "refs": [
+        "Lessons[Booked]"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "G2",
+       "label": "G2 shows 3.5",
+       "fail": "G2 should show 3.5. It shows {got}.",
+       "formula": true,
+       "is": 3.5
+      }
+     ],
+     "solution": [
+      "D2: =[@Booked]*[@Fee]",
+      "G1: =SUM(Lessons[To pay])",
+      "G2: =AVERAGE(Lessons[Booked])"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: names inside SUMIFS and XLOOKUP",
+     "html": "<p>Names work in every function. The table <strong>Glazes</strong> shows how many pots of glaze were sold, and who bought them.</p><ol><li>In <strong>F1</strong>, use SUMIFS to add up the pots for <strong>Shop</strong>.</li><li>In <strong>F2</strong>, use XLOOKUP to find the pots for the colour <strong>Red</strong>.</li></ol><p>Use names, not cells such as C2:C6.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Colour",
+       "B1": "Buyer",
+       "C1": "Pots",
+       "A2": "Blue",
+       "B2": "Shop",
+       "C2": "40",
+       "A3": "Green",
+       "B3": "School",
+       "C3": "25",
+       "A4": "White",
+       "B4": "Shop",
+       "C4": "35",
+       "A5": "Red",
+       "B5": "School",
+       "C5": "30",
+       "A6": "Black",
+       "B6": "Shop",
+       "C6": "15",
+       "E1": "Shop pots",
+       "E2": "Red pots"
+      },
+      "cols": 6,
+      "rows": 8,
+      "widths": {
+       "A": 90,
+       "B": 82,
+       "C": 72,
+       "D": 28,
+       "E": 92,
+       "F": 76
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Glazes": {
+        "box": "A1:C6",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:C6"
+      },
+      "target": [
+       "F1",
+       "F2"
+      ]
+     },
+     "hint": "SUMIFS starts with the column to add up: Glazes[Pots]. Then comes the column to test, Glazes[Buyer], and the word in quotes.",
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "F1",
+       "label": "F1 uses SUMIFS",
+       "fail": "F1 should use SUMIFS. It shows {got}.",
+       "name": "SUMIFS"
+      },
+      {
+       "type": "uses_table",
+       "cell": "F1",
+       "label": "F1 uses Glazes[Pots] and Glazes[Buyer]",
+       "fail": "{got}.",
+       "refs": [
+        "Glazes[Pots]",
+        "Glazes[Buyer]"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "F1",
+       "label": "F1 shows 90",
+       "fail": "F1 should show 90. It shows {got}.",
+       "formula": true,
+       "is": 90
+      },
+      {
+       "type": "uses_function",
+       "cell": "F2",
+       "label": "F2 uses XLOOKUP",
+       "fail": "F2 should use XLOOKUP. It shows {got}.",
+       "name": "XLOOKUP"
+      },
+      {
+       "type": "uses_table",
+       "cell": "F2",
+       "label": "F2 uses Glazes[Colour] and Glazes[Pots]",
+       "fail": "{got}.",
+       "refs": [
+        "Glazes[Colour]",
+        "Glazes[Pots]"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "F2",
+       "label": "F2 shows 30",
+       "fail": "F2 should show 30. It shows {got}.",
+       "formula": true,
+       "is": 30
+      }
+     ],
+     "solution": [
+      "F1: =SUMIFS(Glazes[Pots],Glazes[Buyer],\"Shop\")",
+      "F2: =XLOOKUP(\"Red\",Glazes[Colour],Glazes[Pots])"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the potter's wheel",
+     "html": "<p>People pay to use the wheel by the hour. The two answers in <strong>G1</strong> and <strong>G2</strong> are wrong.</p><ul><li><strong>G1</strong> should be all the money: the whole Paid column.</li><li><strong>G2</strong> should be the longest time: the biggest number of hours.</li></ul><p>Correct both formulas. Use table names, so that new rows are always included.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Hours",
+       "C1": "Rate",
+       "D1": "Paid",
+       "A2": "Mon",
+       "B2": "3",
+       "C2": "8",
+       "D2": "=[@Hours]*[@Rate]",
+       "A3": "Tue",
+       "B3": "5",
+       "C3": "8",
+       "D3": "=[@Hours]*[@Rate]",
+       "A4": "Wed",
+       "B4": "2",
+       "C4": "10",
+       "D4": "=[@Hours]*[@Rate]",
+       "A5": "Thu",
+       "B5": "4",
+       "C5": "10",
+       "D5": "=[@Hours]*[@Rate]",
+       "A6": "Fri",
+       "B6": "6",
+       "C6": "9",
+       "D6": "=[@Hours]*[@Rate]",
+       "F1": "All the money",
+       "G1": "=SUM(Wheel[Rate])",
+       "F2": "Longest time",
+       "G2": "=MAX(B2:B4)"
+      },
+      "cols": 7,
+      "rows": 8,
+      "widths": {
+       "A": 76,
+       "B": 90,
+       "C": 76,
+       "D": 76,
+       "E": 28,
+       "F": 116,
+       "G": 72
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [],
+      "sort": true,
+      "tables": {
+       "Wheel": {
+        "box": "A1:D6",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:D6"
+      },
+      "target": [
+       "G1",
+       "G2"
+      ]
+     },
+     "hint": "G1 adds up the wrong column. G2 stops at row 4, so it misses two days.",
+     "checks": [
+      {
+       "type": "uses_table",
+       "cell": "G1",
+       "label": "G1 uses Wheel[Paid]",
+       "fail": "{got}.",
+       "refs": [
+        "Wheel[Paid]"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "G1",
+       "label": "G1 shows 178",
+       "fail": "G1 should show 178. It shows {got}.",
+       "formula": true,
+       "is": 178
+      },
+      {
+       "type": "uses_table",
+       "cell": "G2",
+       "label": "G2 uses Wheel[Hours]",
+       "fail": "{got}.",
+       "refs": [
+        "Wheel[Hours]"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "G2",
+       "label": "G2 shows 6",
+       "fail": "G2 should show 6. It shows {got}.",
+       "formula": true,
+       "is": 6
+      }
+     ],
+     "solution": [
+      "G1: =SUM(Wheel[Paid])",
+      "G2: =MAX(Wheel[Hours])"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fill-series",
+   "title": "Fill Series",
+   "summary": "Fill a row or a column with numbers or dates that follow a rule, without typing each one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Give Excel the rule",
+     "html": "<p>A swimming club puts a marker at every 5 metres of a 50-metre pool. You need the numbers 5, 10, 15 and so on, up to 50. Type only the first one.</p><!--term--><!--term--><!--term--><ol><li>Click <strong>A2</strong>, then <strong>Fill > Series</strong>.</li><li>Choose <strong>Columns</strong>, so that the numbers go down.</li><li>Type <strong>5</strong> for the step value and <strong>50</strong> for the stop value. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Number series",
+       "say": "Numbers that follow a rule.",
+       "eg": "5, 10, 15, 20"
+      },
+      {
+       "word": "Step value",
+       "say": "How much the series changes each time.",
+       "eg": "5"
+      },
+      {
+       "word": "Stop value",
+       "say": "The number where the series must stop.",
+       "eg": "100"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/step-and-stop.svg",
+      "alt": "The numbers 5, 10, 15 and 20 in a row, with an arrow marked + 5 between each pair. The first number is the start and the last one is the stop value",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Marker (m)",
+       "A2": "5"
+      },
+      "cols": 3,
+      "rows": 12,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "series"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "sort": false,
+      "target": [
+       "A2"
+      ]
+     },
+     "excel": {
+      "path": "Home > Editing > Fill > Series",
+      "note": "When only one cell is selected, Excel chooses <strong>Rows</strong>, which goes across the sheet. Click <strong>Columns</strong> to go down."
+     },
+     "after": "<p>Excel filled nine cells and stopped at <strong>50</strong>. You did not count the rows or drag anything. For a list of 1,000 numbers, the steps are the same.</p>",
+     "cheat": [
+      {
+       "code": "Home > Fill > Series",
+       "say": "Fills cells with numbers or dates that follow a rule"
+      }
+     ],
+     "remember": [
+      "Type the first number, then choose Home > Fill > Series."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A series starts at 3. The type is Linear, the step value is 4 and the stop value is 20. What is the last number?",
+     "options": [
+      "19",
+      "20",
+      "23",
+      "15"
+     ],
+     "answer": 0,
+     "explain": "The numbers are 3, 7, 11, 15 and 19. The next one, 23, is past the stop value, so Excel leaves it out.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Add or multiply?",
+     "html": "<p>The step can work in two ways. Try both with the same step and see how different the results are.</p><!--term--><!--term--><ol><li>Select <strong>A2:A7</strong> and open <strong>Fill > Series</strong>. Keep <strong>Linear</strong>, type the step <strong>2</strong> and click <strong>OK</strong>.</li><li>Select <strong>B2:B7</strong> and open it again. Choose <strong>Growth</strong>, type the step <strong>2</strong> and click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Linear",
+       "say": "Adds the step value each time.",
+       "eg": "2, 4, 6, 8"
+      },
+      {
+       "word": "Growth",
+       "say": "Multiplies by the step value each time.",
+       "eg": "2, 4, 8, 16"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/linear-or-growth.svg",
+      "alt": "Two rows of bars that both start at 2. Linear goes 2, 4, 6, 8, 10. Growth goes 2, 4, 8, 16, 32 and gets tall quickly",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Linear",
+       "B1": "Growth",
+       "A2": "2",
+       "B2": "2"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "series"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false
+     },
+     "excel": {
+      "path": "Home > Editing > Fill > Series",
+      "note": "When only one cell is selected, Excel chooses <strong>Rows</strong>, which goes across the sheet. Click <strong>Columns</strong> to go down."
+     },
+     "after": "<p>Linear ends at <strong>12</strong>, but Growth ends at <strong>64</strong>. You selected the cells first, so you did not need a stop value: Excel stops at the end of the selection.</p>",
+     "remember": [
+      "Linear adds the step. Growth multiplies by it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Each week a video gets three times as many views as the week before. Which settings show this?",
+     "options": [
+      "Growth, step 3",
+      "Linear, step 3",
+      "Growth, step 1",
+      "Linear, step 0.3"
+     ],
+     "answer": 0,
+     "explain": "Three times as many means multiply by 3 each time. That is Growth with a step value of 3.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Count down, and fill dates",
+     "html": "<p>A series can go down too, and it can use dates.</p><ol><li>Click <strong>A2</strong>. Fill a <strong>Columns</strong> series with the step <strong>-2</strong> and the stop <strong>0</strong>.</li><li>Select <strong>B2:B7</strong>, which starts with a Monday. Open the box again. Excel has chosen <strong>Date</strong> for you.</li><li>Choose the date unit <strong>Weekday</strong>, keep the step <strong>1</strong> and click <strong>OK</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/series-with-weekdays.svg",
+      "alt": "A calendar week from Monday 4 to Monday 11 January 2027. The weekday series uses Monday to Friday, jumps over Saturday and Sunday, and goes on with Monday",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Places left",
+       "B1": "Lesson day",
+       "A2": "10",
+       "B2": "04/01/2027"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 112,
+       "C": 104
+      },
+      "adv": [
+       "series"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false
+     },
+     "excel": {
+      "path": "Home > Editing > Fill > Series > Date",
+      "note": "<strong>Weekday</strong> leaves out Saturday and Sunday. <strong>Month</strong> keeps the same day of the month."
+     },
+     "after": "<p>The places go from 10 down to 0. The dates go from Friday <strong>08/01/2027</strong> to Monday <strong>11/01/2027</strong>, because the pool has no lessons at the weekend.</p>",
+     "cheat": [
+      {
+       "code": "Series > Date > Weekday",
+       "say": "Fills dates and leaves out Saturday and Sunday"
+      }
+     ],
+     "remember": [
+      "Use a negative step to count down."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Which settings make each series?",
+     "code": [
+      "7, 14, 21, 28: Linear, step [[7]]",
+      "50, 40, 30, 20: Linear, step [[-10]]",
+      "1, 5, 25, 125: Growth, step [[5]]",
+      "80, 40, 20, 10: Growth, step [[0.5]]"
+     ],
+     "extra": [
+      "10",
+      "-0.5"
+     ],
+     "explain": "Linear adds the step, so a negative step counts down. Growth multiplies, so a step of 0.5 halves the number each time."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the swim challenge",
+     "html": "<p>Swimmers who go further win more points.</p><ol><li>Fill the <strong>Metres</strong> column down from 50 to <strong>400</strong>, in steps of <strong>50</strong>.</li><li>The points <strong>double</strong> each time. Fill the <strong>Points</strong> column in the same rows.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Metres",
+       "B1": "Points",
+       "A2": "50",
+       "B2": "5"
+      },
+      "cols": 3,
+      "rows": 10,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "series"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "target": [
+       "A2",
+       "B2"
+      ]
+     },
+     "hint": "Metres is Linear and points are Growth. For Points, select B2:B9 first, or use the stop value 640.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:A9",
+       "label": "Metres goes from 50 to 400 in steps of 50",
+       "fail": "{got}.",
+       "is": [
+        [
+         50
+        ],
+        [
+         100
+        ],
+        [
+         150
+        ],
+        [
+         200
+        ],
+        [
+         250
+        ],
+        [
+         300
+        ],
+        [
+         350
+        ],
+        [
+         400
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "B2:B9",
+       "label": "The points double in every row",
+       "fail": "{got}.",
+       "is": [
+        [
+         5
+        ],
+        [
+         10
+        ],
+        [
+         20
+        ],
+        [
+         40
+        ],
+        [
+         80
+        ],
+        [
+         160
+        ],
+        [
+         320
+        ],
+        [
+         640
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Fill series A2: Columns, Linear, step 50, stop 400",
+      "Fill series B2:B9: Columns, Growth, step 2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: lanes and fee days",
+     "html": "<ol><li>Fill the lane numbers <strong>across</strong> row 1, from 6 in <strong>B1</strong> down to <strong>1</strong> in <strong>G1</strong>.</li><li>The club fee is due on the 15th of every month. Fill <strong>A4:A9</strong> with the next dates.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Lane",
+       "B1": "6",
+       "A3": "Fee day",
+       "A4": "15/01/2027"
+      },
+      "cols": 7,
+      "rows": 9,
+      "widths": {
+       "A": 108,
+       "B": 46,
+       "C": 46,
+       "D": 46,
+       "E": 46,
+       "F": 46,
+       "G": 46
+      },
+      "adv": [
+       "series"
+      ],
+      "bold": [
+       "A1",
+       "A3"
+      ],
+      "sort": false,
+      "target": [
+       "B1",
+       "A4"
+      ]
+     },
+     "hint": "Lanes: Series in Rows, with a negative step. Fee days: select A4:A9, choose Date, then Month.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B1:G1",
+       "label": "The lanes go 6, 5, 4, 3, 2, 1 across row 1",
+       "fail": "{got}.",
+       "is": [
+        [
+         6,
+         5,
+         4,
+         3,
+         2,
+         1
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A4:A9",
+       "label": "There is a fee day on the 15th of each month from January to June",
+       "fail": "{got}.",
+       "show": "dd/mm/yyyy",
+       "is": [
+        [
+         46402
+        ],
+        [
+         46433
+        ],
+        [
+         46461
+        ],
+        [
+         46492
+        ],
+        [
+         46522
+        ],
+        [
+         46553
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Fill series B1: Rows, Linear, step -1, stop 1",
+      "Fill series A4:A9: Columns, Month, step 1"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong type",
+     "html": "<p>These locker numbers should go up by 10 each time: 10, 20, 30 and so on. Someone chose the wrong type in the Series box.</p><p>Fill <strong>A2:A7</strong> again with the right settings.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Locker",
+       "A2": "10",
+       "A3": "20",
+       "A4": "40",
+       "A5": "80",
+       "A6": "160",
+       "A7": "320"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "series"
+      ],
+      "bold": [
+       "A1"
+      ],
+      "sort": false,
+      "target": [
+       "A2"
+      ]
+     },
+     "hint": "The numbers double, so someone used Growth with a step of 2. You need Linear with a different step.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:A7",
+       "label": "The lockers go from 10 to 60 in steps of 10",
+       "fail": "{got}.",
+       "is": [
+        [
+         10
+        ],
+        [
+         20
+        ],
+        [
+         30
+        ],
+        [
+         40
+        ],
+        [
+         50
+        ],
+        [
+         60
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Fill series A2:A7: Columns, Linear, step 10"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flash-fill",
+   "title": "Flash Fill",
+   "summary": "Type one example, and Excel fills the rest of the column by copying your pattern.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Show Excel one example",
+     "html": "<p>A choir has a list of full names. You want the first names in their own column. You know how to do this with LEFT and FIND, but there is a faster way.</p><!--term--><!--term--><ol><li>In <strong>B2</strong>, type <strong>Ana</strong> and press <kbd>Enter</kbd>.</li><li>Click the <strong>Flash Fill</strong> button, or press <kbd>Ctrl</kbd> + <kbd>E</kbd>.</li></ol>",
+     "terms": [
+      {
+       "word": "Flash Fill",
+       "say": "Fills a column by copying the pattern in your example.",
+       "eg": "Ctrl + E"
+      },
+      {
+       "word": "Example cell",
+       "say": "The first answer, which you type yourself to show the pattern.",
+       "eg": "Ana from Ana Reyes"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/flash-fill-copies-a-pattern.svg",
+      "alt": "Before and after. Ana is typed beside Ana Reyes. After Ctrl + E, the cells under it say Ben, Cara and Dev",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "First name",
+       "A2": "Ana Reyes",
+       "A3": "Ben Okoro",
+       "A4": "Cara Holm",
+       "A5": "Dev Patel",
+       "A6": "Ella Novak"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 134,
+       "B": 118,
+       "C": 90
+      },
+      "adv": [
+       "flash"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "target": [
+       "B2"
+      ]
+     },
+     "excel": {
+      "path": "Data > Data Tools > Flash Fill",
+      "win": "Ctrl + E",
+      "mac": "Control + E",
+      "note": "The examples must be in a column right beside the data."
+     },
+     "after": "<p>Excel compared <strong>Ana</strong> with <strong>Ana Reyes</strong> and saw the pattern: take the first word. Then it did the same in every row.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + E",
+       "say": "Flash Fill: fill the column by copying your example"
+      }
+     ],
+     "remember": [
+      "Type one or two examples next to the data, then press Ctrl + E."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch for the grey preview",
+     "html": "<p>Sometimes Excel sees the pattern before you ask. It happens while you type the second example.</p><!--term--><ol><li>In <strong>B2</strong>, type <strong>A. Reyes</strong> and press <kbd>Enter</kbd>.</li><li>In <strong>B3</strong>, type only <strong>B</strong> and stop. Look at the grey answers.</li><li>Press <kbd>Enter</kbd> to accept them.</li></ol>",
+     "terms": [
+      {
+       "word": "Preview",
+       "say": "The grey answers that Excel suggests before you press Enter.",
+       "eg": "Ben, Cara, Dev"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Short name",
+       "A2": "Ana Reyes",
+       "A3": "Ben Okoro",
+       "A4": "Cara Holm",
+       "A5": "Dev Patel",
+       "A6": "Ella Novak"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 134,
+       "B": 118,
+       "C": 90
+      },
+      "adv": [
+       "flash"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "target": [
+       "B2",
+       "B3"
+      ]
+     },
+     "excel": {
+      "mouse": "Type the second answer slowly and watch the cells under it.",
+      "note": "No preview? Look in <strong>File > Options > Advanced > Automatically Flash Fill</strong>. Ctrl + E still works."
+     },
+     "after": "<p>One letter was enough. The pattern has three parts: the first letter, a full stop and a space, then the last name. To say no to a preview, keep typing or press <kbd>Esc</kbd>.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A2 holds Ana Reyes and A3 holds Ben Okoro. You type REYES in B2 and press Ctrl + E. What does B3 show?",
+     "options": [
+      "OKORO",
+      "Okoro",
+      "BEN",
+      "REYES"
+     ],
+     "answer": 0,
+     "explain": "Your example takes the last name and writes it in capital letters. Flash Fill copies both parts of the pattern.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Check every row",
+     "html": "<p>Flash Fill is only a guess. This list has one name that is not like the others.</p><ol><li>In <strong>B2</strong>, type <strong>Reyes</strong>, then use <strong>Flash Fill</strong>. Look at row 6.</li><li>Click <strong>Undo</strong>. Now type <strong>Novak</strong> in <strong>B6</strong>, as a second example.</li><li>Use <strong>Flash Fill</strong> again and check every row.</li></ol>",
+     "image": {
+      "src": "excel-expert/check-every-row.svg",
+      "alt": "One example, Reyes, makes Excel take the second word, so Ella May Novak becomes May. A second example, Novak, shows Excel to take the last word",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Last name",
+       "A2": "Ana Reyes",
+       "A3": "Ben Okoro",
+       "A4": "Cara Holm",
+       "A5": "Dev Patel",
+       "A6": "Ella May Novak"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 134,
+       "B": 118,
+       "C": 90
+      },
+      "adv": [
+       "flash"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "target": [
+       "B2",
+       "B6"
+      ]
+     },
+     "excel": {
+      "path": "Data > Data Tools > Flash Fill",
+      "win": "Ctrl + E",
+      "mac": "Control + E",
+      "note": "The examples must be in a column right beside the data."
+     },
+     "after": "<p>From <strong>Reyes</strong> alone, Excel could think \"the second word\" or \"the last word\". Your second example made it clear. Real Excel may guess differently from this page, so always look at the odd rows: long names, short names and empty cells.</p>",
+     "remember": [
+      "Check every row. Flash Fill can guess the pattern wrongly."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Values, not formulas",
+     "html": "<p>Column B was made with Flash Fill. Column C has a formula. Both show the first name.</p><ol><li>In <strong>A3</strong>, change Ben Okoro to <strong>Bola Okoro</strong>. Look at B3 and C3.</li><li>Click <strong>B3</strong>, then <strong>C3</strong>, and look at the formula bar.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Flash Fill",
+       "C1": "Formula",
+       "A2": "Ana Reyes",
+       "A3": "Ben Okoro",
+       "A4": "Cara Holm",
+       "A5": "Dev Patel",
+       "A6": "Ella Novak",
+       "B2": "Ana",
+       "B3": "Ben",
+       "B4": "Cara",
+       "B5": "Dev",
+       "B6": "Ella",
+       "C2": "=LEFT(A2,FIND(\" \",A2)-1)",
+       "C3": "=LEFT(A3,FIND(\" \",A3)-1)",
+       "C4": "=LEFT(A4,FIND(\" \",A4)-1)",
+       "C5": "=LEFT(A5,FIND(\" \",A5)-1)",
+       "C6": "=LEFT(A6,FIND(\" \",A6)-1)"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 134,
+       "B": 88,
+       "C": 88
+      },
+      "adv": [
+       "flash"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": false
+     },
+     "after": "<p>C3 changed to <strong>Bola</strong>, but B3 still says <strong>Ben</strong>. Use Flash Fill to clean a list once. Use a formula when the data will change.</p>",
+     "remember": [
+      "Flash Fill types values, not formulas. They do not change when the data changes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job is better with a formula than with Flash Fill?",
+     "options": [
+      "A report where the names change every week",
+      "Splitting an old list of names, only once",
+      "Adding dots to a list of finished codes",
+      "Making initials for one set of name badges"
+     ],
+     "answer": 0,
+     "explain": "Flash Fill types values that never change. When the data changes every week, a formula stays right.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: an email address for everyone",
+     "html": "<p>Every singer gets an email address like this one: <strong>ana.reyes@choir.example</strong>. It uses only small letters.</p><p>Fill <strong>B2:B6</strong> with the addresses.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Email",
+       "A2": "Ana Reyes",
+       "A3": "Ben Okoro",
+       "A4": "Cara Holm",
+       "A5": "Dev Patel",
+       "A6": "Ella Novak"
+      },
+      "cols": 2,
+      "rows": 8,
+      "widths": {
+       "A": 108,
+       "B": 196
+      },
+      "adv": [
+       "flash"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "target": [
+       "B2"
+      ]
+     },
+     "hint": "Type the whole address for Ana in B2, with a dot between the names. Then press Ctrl + E.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B6",
+       "label": "Every singer has the right address in small letters",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "ana.reyes@choir.example"
+        ],
+        [
+         "ben.okoro@choir.example"
+        ],
+        [
+         "cara.holm@choir.example"
+        ],
+        [
+         "dev.patel@choir.example"
+        ],
+        [
+         "ella.novak@choir.example"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B2: ana.reyes@choir.example",
+      "Flash fill B2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: split the ticket codes",
+     "html": "<p>Each concert ticket has a code with the seat and the type of ticket. Put the seat in column B and the type in column C.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Code",
+       "B1": "Seat",
+       "C1": "Type",
+       "A2": "C12-Adult",
+       "A3": "A7-Child",
+       "A4": "F20-Adult",
+       "A5": "B3-Student",
+       "A6": "D15-Child"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 112,
+       "B": 84,
+       "C": 96
+      },
+      "adv": [
+       "flash"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": false,
+      "target": [
+       "B2",
+       "C2"
+      ]
+     },
+     "hint": "Do one column at a time. Type C12 in B2 and use Flash Fill. Then type Adult in C2 and use it again.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B6",
+       "label": "Column B has the seats",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "C12"
+        ],
+        [
+         "A7"
+        ],
+        [
+         "F20"
+        ],
+        [
+         "B3"
+        ],
+        [
+         "D15"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C2:C6",
+       "label": "Column C has the types",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Adult"
+        ],
+        [
+         "Child"
+        ],
+        [
+         "Adult"
+        ],
+        [
+         "Student"
+        ],
+        [
+         "Child"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B2: C12",
+      "Flash fill B2",
+      "C2: Adult",
+      "Flash fill C2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two wrong last names",
+     "html": "<p>Someone filled column B with Flash Fill and did not check it. The column should show the <strong>last</strong> name of each singer. Find the two wrong cells and correct them.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Last name",
+       "A2": "Ana Reyes",
+       "B2": "Reyes",
+       "A3": "Ivy Rose Moss",
+       "B3": "Rose",
+       "A4": "Ben Okoro",
+       "B4": "Okoro",
+       "A5": "Tom Lee Grant",
+       "B5": "Lee",
+       "A6": "Dev Patel",
+       "B6": "Patel"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 134,
+       "B": 118,
+       "C": 90
+      },
+      "adv": [
+       "flash"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false
+     },
+     "hint": "Look at the people with three names.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B6",
+       "label": "Every last name is right",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Reyes"
+        ],
+        [
+         "Moss"
+        ],
+        [
+         "Okoro"
+        ],
+        [
+         "Grant"
+        ],
+        [
+         "Patel"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B3: Moss",
+      "B5: Grant"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "custom-number-formats",
+   "title": "Custom Number Formats",
+   "summary": "Write your own format code to show units, leading zeros, minus numbers and zeros as you want them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Digits: 0 and #",
+     "html": "<p>A honey farm numbers its jars and weighs its boxes. Jar 7 should look like <strong>007</strong>, and 1500 grams should look like <strong>1,500</strong>. A format code can do both.</p><!--term--><!--term--><!--term--><ol><li>Select <strong>A2:A4</strong> and click <strong>Custom</strong>. In the box, type <strong>000</strong> and click <strong>OK</strong>.</li><li>Select <strong>B2:B4</strong>. Use the code <strong>#,##0</strong>.</li><li>Click <strong>A2</strong> and look at the formula bar.</li></ol>",
+     "terms": [
+      {
+       "word": "Format code",
+       "say": "Symbols that tell Excel how to show a number.",
+       "eg": "#,##0.00"
+      },
+      {
+       "word": "0 (zero)",
+       "say": "Always shows a digit, even if it is only a 0.",
+       "eg": "000 shows 7 as 007",
+       "mark": "000"
+      },
+      {
+       "word": "# (hash)",
+       "say": "Shows a digit only if the number needs one.",
+       "eg": "#,##0 shows 1500 as 1,500",
+       "mark": "#,##0"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/zero-or-hash.svg",
+      "alt": "The number 7 with two codes. 000 has three digit places, so it shows 007. ### shows only 7. Below, 1500 with the code #,##0 shows 1,500",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Jar",
+       "B1": "Grams",
+       "A2": "7",
+       "B2": "1500",
+       "A3": "12",
+       "B3": "800",
+       "A4": "105",
+       "B4": "12500"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "codes"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "target": [
+       "A2",
+       "A3",
+       "A4",
+       "B2",
+       "B3",
+       "B4"
+      ]
+     },
+     "excel": {
+      "path": "Home > Number > Number Format list > More Number Formats > Custom",
+      "win": "Ctrl + 1",
+      "mac": "Command + 1",
+      "note": "Choose <strong>Custom</strong> at the bottom of the list, then type the code in the <strong>Type</strong> box. The sample shows the result before you click OK."
+     },
+     "after": "<p>The cell shows <strong>007</strong>, but the formula bar still says <strong>7</strong>. The code only changes the look. In <strong>#,##0</strong>, the comma asks for thousands separators, and the 0 at the end makes sure that a zero still shows.</p>",
+     "cheat": [
+      {
+       "code": "000",
+       "say": "At least three digits: 7 looks like 007"
+      },
+      {
+       "code": "#,##0",
+       "say": "Thousands separators: 1500 looks like 1,500"
+      }
+     ],
+     "remember": [
+      "A number format changes how a number looks, not its value.",
+      "Use zeros to show leading zeros, so 000 shows 7 as 007."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A cell holds 42 and has the format code 0000. What do you see in the cell?",
+     "options": [
+      "0042",
+      "42",
+      "4200",
+      "42.00"
+     ],
+     "answer": 0,
+     "explain": "The code has four zeros, so Excel shows at least four digits. The value is still 42.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Add a word or a unit",
+     "html": "<p>What happens if you type <strong>5 kg</strong> in a cell? It becomes text, and Excel cannot add it up. Type only 5, and let the format add the unit.</p><ol><li>Select <strong>B2:B5</strong> and click <strong>Custom</strong>.</li><li>Type <strong>0 \"kg\"</strong>, with the quotation marks, and click <strong>OK</strong>.</li></ol>",
+     "image": {
+      "src": "excel-expert/same-value-new-look.svg",
+      "alt": "A cell shows 5 kg, but the formula bar shows 5. Text typed as 5 kg cannot be added up. The number 5 with a format can",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Box",
+       "B1": "Weight",
+       "A2": "Clover",
+       "B2": "5",
+       "A3": "Heather",
+       "B3": "12",
+       "A4": "Lime",
+       "B4": "8",
+       "A5": "Total",
+       "B5": "=SUM(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "codes"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "A5",
+       "B5"
+      ],
+      "sort": false,
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "excel": {
+      "path": "Home > Number > Number Format list > More Number Formats > Custom",
+      "win": "Ctrl + 1",
+      "mac": "Command + 1",
+      "note": "Choose <strong>Custom</strong> at the bottom of the list, then type the code in the <strong>Type</strong> box. The sample shows the result before you click OK."
+     },
+     "after": "<p>Every cell says kg, and the total is <strong>25 kg</strong>. The formula still works, because the cells hold numbers.</p>",
+     "cheat": [
+      {
+       "code": "0 \"kg\"",
+       "say": "Adds a unit, but the cell still holds a number"
+      }
+     ],
+     "remember": [
+      "Put words inside quotation marks, as in 0 \"kg\"."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One code with several parts",
+     "html": "<p>This sheet shows how the number of jars changed in a week. A 0 is easy to miss, so you want the word <strong>None</strong> there.</p><!--term--><ol><li>Select <strong>B2:B6</strong> and click <strong>Custom</strong>.</li><li>Type <strong>0;-0;\"None\"</strong> and click <strong>OK</strong>.</li><li>Change <strong>B3</strong> to <strong>0</strong> and see what it shows.</li></ol>",
+     "terms": [
+      {
+       "word": "Section",
+       "say": "One part of a format code. A semicolon (;) splits the parts.",
+       "eg": "0;-0;\"None\""
+      }
+     ],
+     "image": {
+      "src": "excel-expert/format-code-sections.svg",
+      "alt": "A format code with four sections in order: positive, negative, zero and text, with semicolons between them. Examples show 4, -3, None and the word closed",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Honey",
+       "B1": "Change",
+       "A2": "Clover",
+       "B2": "4",
+       "A3": "Heather",
+       "B3": "-3",
+       "A4": "Lime",
+       "B4": "0",
+       "A5": "Acacia",
+       "B5": "6",
+       "A6": "Thyme",
+       "B6": "0"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "codes"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ]
+     },
+     "excel": {
+      "path": "Home > Number > Number Format list > More Number Formats > Custom",
+      "win": "Ctrl + 1",
+      "mac": "Command + 1",
+      "note": "Choose <strong>Custom</strong> at the bottom of the list, then type the code in the <strong>Type</strong> box. The sample shows the result before you click OK."
+     },
+     "after": "<p>The first section is for 4 and 6, the second is for -3, and the third is for 0. We did not write a fourth section, so words look the same as always. With only <strong>one</strong> section, Excel uses it for every number.</p>",
+     "cheat": [
+      {
+       "code": "0;-0;\"None\"",
+       "say": "Positive; negative; zero"
+      }
+     ],
+     "remember": [
+      "The order is positive; negative; zero; text."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The format code is #,##0;(#,##0);\"zero\". How does -2500 look?",
+     "options": [
+      "(2,500)",
+      "-2,500",
+      "zero",
+      "(-2,500)"
+     ],
+     "answer": 0,
+     "explain": "The second section is for negative numbers. It has brackets and no minus sign, so Excel shows (2,500).",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Which code gives each look?",
+     "code": [
+      "8 looks like 008: [[000]]",
+      "8 looks like 8 jars: [[0 \"jars\"]]",
+      "8000 looks like 8,000: [[#,##0]]",
+      "8 looks like 8.00: [[0.00]]"
+     ],
+     "extra": [
+      "###",
+      "0 jars"
+     ],
+     "explain": "### does not add zeros at the front, and 0 jars does not work, because words need quotation marks."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the hive list",
+     "html": "<ol><li>In <strong>A2:A5</strong>, show the hive numbers like this: <strong>Hive 03</strong>.</li><li>In <strong>B2:B5</strong>, show the bees like this: <strong>8,500 bees</strong>.</li></ol><p>Do not type in the cells. Use format codes.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Hive",
+       "B1": "Bees",
+       "A2": "3",
+       "B2": "8500",
+       "A3": "4",
+       "B3": "12000",
+       "A4": "9",
+       "B4": "950",
+       "A5": "11",
+       "B5": "20400"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 104,
+       "B": 124,
+       "C": 80
+      },
+      "adv": [
+       "codes"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "target": [
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5"
+      ]
+     },
+     "hint": "Put the word Hive and a space in quotation marks, then two zeros: \"Hive \"00. For the bees, start with #,##0.",
+     "checks": [
+      {
+       "type": "shown",
+       "cell": "A2:A5",
+       "label": "The hives look like Hive 03",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Hive 03"
+        ],
+        [
+         "Hive 04"
+        ],
+        [
+         "Hive 09"
+        ],
+        [
+         "Hive 11"
+        ]
+       ]
+      },
+      {
+       "type": "shown",
+       "cell": "B2:B5",
+       "label": "The bees look like 8,500 bees",
+       "fail": "{got}.",
+       "is": [
+        [
+         "8,500 bees"
+        ],
+        [
+         "12,000 bees"
+        ],
+        [
+         "950 bees"
+        ],
+        [
+         "20,400 bees"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Format A2:A5: Custom \"Hive \"00",
+      "Format B2:B5: Custom #,##0 \"bees\""
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: money in and out",
+     "html": "<p>Column B shows the money of a honey stall each day.</p><p>Use <strong>one</strong> format code for <strong>B2:B6</strong>:</p><ul><li>money in looks like <strong>$45.00</strong>;</li><li>money out looks like <strong>-$12.50</strong>;</li><li>zero looks like <strong>Closed</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Money",
+       "A2": "Mon",
+       "B2": "45",
+       "A3": "Tue",
+       "B3": "-12.5",
+       "A4": "Wed",
+       "B4": "0",
+       "A5": "Thu",
+       "B5": "80.25",
+       "A6": "Fri",
+       "B6": "0"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "codes"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ]
+     },
+     "hint": "You need three sections with a semicolon between them. The second one starts with -$.",
+     "checks": [
+      {
+       "type": "shown",
+       "cell": "B2:B6",
+       "label": "Money in, money out and zero all look right",
+       "fail": "{got}.",
+       "is": [
+        [
+         "$45.00"
+        ],
+        [
+         "-$12.50"
+        ],
+        [
+         "Closed"
+        ],
+        [
+         "$80.25"
+        ],
+        [
+         "Closed"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Format B2:B6: Custom $0.00;-$0.00;\"Closed\""
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a total that is too small",
+     "html": "<p>There are 6, 10 and 9 jars, but the total says 15. Someone typed the word <strong>jars</strong> in one of the cells.</p><ol><li>Correct that cell.</li><li>Then use a format code, so that all four cells in <strong>B2:B5</strong> look like <strong>6 jars</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Shelf",
+       "B1": "Honey",
+       "A2": "Top",
+       "B2": "6",
+       "A3": "Middle",
+       "B3": "10 jars",
+       "A4": "Bottom",
+       "B4": "9",
+       "A5": "Total",
+       "B5": "=SUM(B2:B4)"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "codes"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "A5",
+       "B5"
+      ],
+      "sort": false,
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B3"
+      ]
+     },
+     "hint": "B3 holds text. Type only 10 there. The code is 0 \"jars\".",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 shows 10",
+       "fail": "B3 should show 10. It shows {got}.",
+       "is": 10
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows 25",
+       "fail": "B5 should show 25. It shows {got}.",
+       "formula": true,
+       "is": 25
+      },
+      {
+       "type": "shown",
+       "cell": "B2:B5",
+       "label": "All four cells show the word jars",
+       "fail": "{got}.",
+       "is": [
+        [
+         "6 jars"
+        ],
+        [
+         "10 jars"
+        ],
+        [
+         "9 jars"
+        ],
+        [
+         "25 jars"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "B3: 10",
+      "Format B2:B5: Custom 0 \"jars\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manage-colour-rules",
+   "title": "Manage Colour Rules",
+   "summary": "See all your conditional formatting rules in one list, put them in the right order and fix them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which rule comes first?",
+     "html": "<p>Six riders raise money for charity. More than $50 should be yellow, and more than $100 should be green. But nothing is green. Why not?</p><!--term--><!--term--><ol><li>Click <strong>Manage Rules</strong>. Look at the order of the two rules.</li><li>Choose the rule for <strong>100</strong>, the second one. Click <strong>Move Up</strong>.</li><li>Click <strong>OK</strong> and look at the sheet.</li></ol>",
+     "terms": [
+      {
+       "word": "Rules Manager",
+       "say": "The box that lists all your colour rules. You can edit, delete or move them there.",
+       "eg": "Conditional Formatting > Manage Rules"
+      },
+      {
+       "word": "Rule order",
+       "say": "The order of the rules in the list. The top rule comes first.",
+       "eg": "Move Up, Move Down"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/the-top-rule-wins.svg",
+      "alt": "The number 120 meets two rules. With over 50 at the top, it is yellow. With over 100 at the top, it is green",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Raised",
+       "A2": "Asha",
+       "B2": "120",
+       "A3": "Beto",
+       "B3": "60",
+       "A4": "Chen",
+       "B4": "35",
+       "A5": "Dina",
+       "B5": "150",
+       "A6": "Eli",
+       "B6": "80",
+       "A7": "Fay",
+       "B7": "20"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "manage"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "cf": [
+       {
+        "range": "B2:B7",
+        "op": "gt",
+        "v": 50,
+        "style": "yellow"
+       },
+       {
+        "range": "B2:B7",
+        "op": "gt",
+        "v": 100,
+        "style": "green"
+       }
+      ],
+      "cond": true
+     },
+     "excel": {
+      "path": "Home > Conditional Formatting > Manage Rules",
+      "note": "Is a rule missing from the list? Change <strong>Show formatting rules for</strong> to <strong>This Worksheet</strong>."
+     },
+     "after": "<p>120 is more than 50 <strong>and</strong> more than 100, so both rules want to colour it. The top rule wins. Now 120 and 150 are green, and 60 and 80 are yellow. Excel puts each new rule at the top, so the order depends on which one you made last.</p>",
+     "cheat": [
+      {
+       "code": "Conditional Formatting > Manage Rules",
+       "say": "Lists every colour rule, with buttons to edit, delete and move them"
+      }
+     ],
+     "remember": [
+      "If two rules want to change the same thing, the higher rule wins.",
+      "Put the strictest rule at the top: over 100 goes above over 50."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The top rule colours numbers over 10 red. The rule under it colours numbers over 20 green. What colour is 30?",
+     "options": [
+      "Red",
+      "Green",
+      "Half red and half green",
+      "No colour"
+     ],
+     "answer": 0,
+     "explain": "30 meets both rules. Both change the fill colour, so the higher rule wins.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Which cells does it check?",
+     "html": "<p>Three new riders joined at the bottom of the list. Hugo raised $140, but his cell has no colour.</p><!--term--><ol><li>Click <strong>Manage Rules</strong> and look at the <strong>Applies to</strong> box.</li><li>Change it to <strong>=$B$2:$B$7</strong>.</li><li>Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Applies to",
+       "say": "The cells that a rule checks.",
+       "eg": "=$E$2:$E$7"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/rules-manager-parts.svg",
+      "alt": "The Rules Manager box with two rules. Labels show the buttons, the rule, its colours, the Applies to box and the Stop If True tick box",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Raised",
+       "A2": "Asha",
+       "B2": "120",
+       "A3": "Beto",
+       "B3": "60",
+       "A4": "Chen",
+       "B4": "35",
+       "A5": "Gia",
+       "B5": "90",
+       "A6": "Hugo",
+       "B6": "140",
+       "A7": "Ines",
+       "B7": "15"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "manage"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "cf": [
+       {
+        "range": "B2:B4",
+        "op": "gt",
+        "v": 100,
+        "style": "green"
+       }
+      ],
+      "cond": true
+     },
+     "excel": {
+      "path": "Home > Conditional Formatting > Manage Rules > Applies to",
+      "note": "When you paste cells that have a rule, Excel makes a new rule for the pasted cells. After a lot of copying, the list can be long and messy."
+     },
+     "after": "<p>The rule checked only B2:B4. Now it checks the whole list, and Hugo is green too. You did not have to make the rule again.</p>",
+     "remember": [
+      "Check Applies to after you copy or move cells."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Edit and delete",
+     "html": "<p>The target has changed. Green now means more than <strong>$130</strong>, and nobody needs the red rule any more.</p><ol><li>Click <strong>Manage Rules</strong>. Choose the red rule and click <strong>Delete Rule</strong>.</li><li>Choose the green rule and click <strong>Edit Rule</strong>. Change 100 to <strong>130</strong>.</li><li>Click <strong>OK</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Raised",
+       "A2": "Asha",
+       "B2": "120",
+       "A3": "Beto",
+       "B3": "60",
+       "A4": "Chen",
+       "B4": "35",
+       "A5": "Dina",
+       "B5": "150",
+       "A6": "Eli",
+       "B6": "80",
+       "A7": "Fay",
+       "B7": "20"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "manage"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "cf": [
+       {
+        "range": "B2:B7",
+        "op": "lt",
+        "v": 40,
+        "style": "red"
+       },
+       {
+        "range": "B2:B7",
+        "op": "gt",
+        "v": 100,
+        "style": "green"
+       }
+      ],
+      "cond": true
+     },
+     "excel": {
+      "path": "Home > Conditional Formatting > Manage Rules",
+      "note": "Is a rule missing from the list? Change <strong>Show formatting rules for</strong> to <strong>This Worksheet</strong>."
+     },
+     "after": "<p>Only 150 is green now. Without the red rule, 35 and 20 have no colour. If you delete the wrong rule, click <strong>Undo</strong>.</p>",
+     "remember": [
+      "Delete rules that you no longer need."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Stop before the next rule",
+     "html": "<p>The club colours every promise over $50, so that nobody forgets to collect it. But when the money is paid, the colour should go. The top rule finds the rows with <strong>Yes</strong> and has no format of its own.</p><!--term--><ol><li>Click <strong>Manage Rules</strong>. Tick <strong>Stop If True</strong> for the top rule.</li><li>Click <strong>OK</strong>.</li><li>Change <strong>C6</strong> to <strong>Yes</strong> and look at B6.</li></ol>",
+     "terms": [
+      {
+       "word": "Stop If True",
+       "say": "If this rule is true for a cell, Excel does not check the rules below it.",
+       "eg": "tick box"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/stop-if-true.svg",
+      "alt": "A path with two rules. If the first rule, paid is Yes, is true, Excel stops and adds no colour. If it is not true, Excel checks the second rule, over 50",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Promise",
+       "C1": "Paid",
+       "A2": "Asha",
+       "B2": "120",
+       "C2": "Yes",
+       "A3": "Beto",
+       "B3": "60",
+       "C3": "No",
+       "A4": "Chen",
+       "B4": "35",
+       "C4": "No",
+       "A5": "Dina",
+       "B5": "150",
+       "C5": "Yes",
+       "A6": "Eli",
+       "B6": "80",
+       "C6": "No",
+       "A7": "Fay",
+       "B7": "20",
+       "C7": "No"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "rules",
+       "manage"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "sort": false,
+      "open": [
+       "C6"
+      ],
+      "cf": [
+       {
+        "range": "B2:B7",
+        "op": "formula",
+        "v": "=$C2=\"Yes\"",
+        "style": "none"
+       },
+       {
+        "range": "B2:B7",
+        "op": "gt",
+        "v": 50,
+        "style": "yellow"
+       }
+      ],
+      "cond": true
+     },
+     "excel": {
+      "path": "Home > Conditional Formatting > New Rule > Use a formula to determine which cells to format",
+      "note": "If you do not choose a format, the box says <strong>No Format Set</strong>. Such a rule changes nothing by itself."
+     },
+     "after": "<p>For Asha and Dina, the top rule is true. Excel stops there and never reaches the yellow rule. When two rules change the fill colour, you do not need this box: the higher rule wins anyway.</p>"
+    },
+    {
+     "type": "fill",
+     "ask": "Which part of the Rules Manager do you use?",
+     "code": [
+      "A rule misses the last two rows: [[Applies to]]",
+      "Over 50 hides over 100: [[Move Down]]",
+      "The limit is now 80, not 100: [[Edit Rule]]",
+      "Nobody needs this rule: [[Delete Rule]]"
+     ],
+     "extra": [
+      "Stop If True",
+      "New Rule"
+     ],
+     "explain": "If over 50 is above over 100, move over 50 down or move over 100 up. Both give the same order."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three colours in order",
+     "html": "<p>These quiz scores need three colours:</p><ul><li>more than <strong>75</strong>: green</li><li>more than <strong>50</strong>: yellow</li><li>more than <strong>25</strong>: red</li></ul><p>The three rules are there, but they are in the wrong order. Correct the order.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Team",
+       "B1": "Score",
+       "A2": "Owls",
+       "B2": "82",
+       "A3": "Foxes",
+       "B3": "55",
+       "A4": "Bears",
+       "B4": "31",
+       "A5": "Crows",
+       "B5": "76",
+       "A6": "Hares",
+       "B6": "20",
+       "A7": "Otters",
+       "B7": "48"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "manage"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "cf": [
+       {
+        "range": "B2:B7",
+        "op": "gt",
+        "v": 25,
+        "style": "red"
+       },
+       {
+        "range": "B2:B7",
+        "op": "gt",
+        "v": 75,
+        "style": "green"
+       },
+       {
+        "range": "B2:B7",
+        "op": "gt",
+        "v": 50,
+        "style": "yellow"
+       }
+      ],
+      "cond": true
+     },
+     "hint": "The strictest rule goes at the top. The rule for 25 is the easiest to meet, so it goes to the bottom.",
+     "checks": [
+      {
+       "type": "rules",
+       "cell": "A1",
+       "label": "The rules are in the order 75, 50, 25",
+       "fail": "{got}.",
+       "is": [
+        {
+         "range": "B2:B7",
+         "op": "gt",
+         "v": 75,
+         "style": "green"
+        },
+        {
+         "range": "B2:B7",
+         "op": "gt",
+         "v": 50,
+         "style": "yellow"
+        },
+        {
+         "range": "B2:B7",
+         "op": "gt",
+         "v": 25,
+         "style": "red"
+        }
+       ]
+      },
+      {
+       "type": "coloured",
+       "cell": "B2:B7",
+       "label": "Every score has the right colour",
+       "fail": "{got}.",
+       "is": [
+        "green",
+        "yellow",
+        "red",
+        "green",
+        "",
+        "red"
+       ]
+      }
+     ],
+     "solution": [
+      "Rule 1: move down",
+      "Rule 2: move down"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy an old sheet",
+     "html": "<p>This sheet shows how many sandwiches are left. Someone made the rules last year.</p><ol><li>Delete the <strong>green</strong> rule.</li><li>The red rule should colour numbers less than <strong>10</strong>, not less than 5.</li><li>The red rule should check the whole list, <strong>B2:B7</strong>.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Filling",
+       "B1": "Left",
+       "A2": "Egg",
+       "B2": "4",
+       "A3": "Cheese",
+       "B3": "22",
+       "A4": "Tuna",
+       "B4": "8",
+       "A5": "Salad",
+       "B5": "15",
+       "A6": "Hummus",
+       "B6": "9",
+       "A7": "Jam",
+       "B7": "3"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "manage"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "cf": [
+       {
+        "range": "B2:B7",
+        "op": "gt",
+        "v": 20,
+        "style": "green"
+       },
+       {
+        "range": "B2:B4",
+        "op": "lt",
+        "v": 5,
+        "style": "red"
+       }
+      ],
+      "cond": true
+     },
+     "hint": "Use Edit Rule for the number and the Applies to box for the cells. Type =$B$2:$B$7.",
+     "checks": [
+      {
+       "type": "rules",
+       "cell": "A1",
+       "label": "There is one rule: less than 10, red, for B2:B7",
+       "fail": "{got}.",
+       "is": [
+        {
+         "range": "B2:B7",
+         "op": "lt",
+         "v": 10,
+         "style": "red"
+        }
+       ]
+      },
+      {
+       "type": "coloured",
+       "cell": "B2:B7",
+       "label": "Every number below 10 is red",
+       "fail": "{got}.",
+       "is": [
+        "red",
+        "",
+        "red",
+        "",
+        "red",
+        "red"
+       ]
+      }
+     ],
+     "solution": [
+      "Rule 1: delete",
+      "Rule 1: less than 10 (red)",
+      "Rule 1: applies to B2:B7"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: nothing is red",
+     "html": "<p>These are the minutes left on parking tickets. <strong>Less than 30</strong> should be yellow, and <strong>less than 10</strong> should be red. But nothing is red. Find out why and correct it.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Car",
+       "B1": "Minutes",
+       "A2": "Blue",
+       "B2": "25",
+       "A3": "Black",
+       "B3": "6",
+       "A4": "White",
+       "B4": "48",
+       "A5": "Green",
+       "B5": "9",
+       "A6": "Silver",
+       "B6": "14"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 104
+      },
+      "adv": [
+       "manage"
+      ],
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": false,
+      "cf": [
+       {
+        "range": "B2:B6",
+        "op": "lt",
+        "v": 30,
+        "style": "yellow"
+       },
+       {
+        "range": "B2:B6",
+        "op": "lt",
+        "v": 10,
+        "style": "red"
+       }
+      ],
+      "cond": true
+     },
+     "hint": "6 is less than 30 and less than 10. Which rule is stricter?",
+     "checks": [
+      {
+       "type": "rules",
+       "cell": "A1",
+       "label": "The rule for less than 10 is at the top",
+       "fail": "{got}.",
+       "is": [
+        {
+         "range": "B2:B6",
+         "op": "lt",
+         "v": 10,
+         "style": "red"
+        },
+        {
+         "range": "B2:B6",
+         "op": "lt",
+         "v": 30,
+         "style": "yellow"
+        }
+       ]
+      },
+      {
+       "type": "coloured",
+       "cell": "B2:B6",
+       "label": "Black and Green are red, and Blue and Silver are yellow",
+       "fail": "{got}.",
+       "is": [
+        "yellow",
+        "red",
+        "",
+        "red",
+        "yellow"
+       ]
+      }
+     ],
+     "solution": [
+      "Rule 2: move up"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "candle-workshop-jobs",
+   "title": "Quiz and Project: Candle Workshop Jobs",
+   "summary": "Check the whole section with a quiz, then build a job list that numbers, totals and colours itself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 1 in a nutshell",
+     "html": "<ul><li>A <strong>table</strong> has a name, grows by itself and fills its own formulas.</li><li><strong>Jobs[Total]</strong> is the whole column. <strong>[@Total]</strong> is only this row.</li><li><strong>Fill Series</strong> follows a rule. <strong>Flash Fill</strong> copies an example.</li><li>A <strong>format code</strong> changes the look of a number, not its value.</li><li>In the <strong>Rules Manager</strong>, the top rule comes first.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula adds up the whole Hours column of a table called Shifts?",
+     "options": [
+      "=SUM(Shifts[Hours])",
+      "=SUM(Shifts[@Hours])",
+      "=SUM([@Hours])",
+      "=Shifts(SUM[Hours])"
+     ],
+     "answer": 0,
+     "explain": "The table name comes first, then the column in square brackets. With @, you would get only one row.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You type a new row just under a table that has a calculated column. What do you need to do about the formula?",
+     "options": [
+      "Nothing, because Excel fills it in",
+      "Copy it down from the row above",
+      "Type it again in the new row",
+      "Convert the table to a range first"
+     ],
+     "answer": 0,
+     "explain": "The table grows to include the new row, and the calculated column fills in its formula.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which settings give the numbers 100, 90, 80, 70?",
+     "options": [
+      "Linear, step -10",
+      "Linear, step 10",
+      "Growth, step -10",
+      "Growth, step 0.9"
+     ],
+     "answer": 0,
+     "explain": "Each number is 10 less than the one before. That is Linear with a negative step.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A list of codes changes every day. Why is Flash Fill a bad choice for splitting them?",
+     "options": [
+      "Its answers do not change with the data",
+      "It works only with names of people",
+      "It needs a formula in the first cell",
+      "It can fill only ten rows at a time"
+     ],
+     "answer": 0,
+     "explain": "Flash Fill types values. When the codes change, the old answers stay.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A cell holds 0 and has the code 0;-0;\"Sold out\". What do you see?",
+     "options": [
+      "Sold out",
+      "0",
+      "-0",
+      "An empty cell"
+     ],
+     "answer": 0,
+     "explain": "The third section is for zero, so Excel shows the words in the quotation marks.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Cells over 200 should be green and cells over 100 should be yellow. Which rule goes at the top?",
+     "options": [
+      "Over 200",
+      "Over 100",
+      "The order does not matter",
+      "The one with Stop If True"
+     ],
+     "answer": 0,
+     "explain": "Over 200 is stricter. If over 100 were at the top, it would also colour the cells over 200.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: fill the list",
+     "html": "<p><strong>Candle Workshop Jobs.</strong> A small workshop makes candles for shops and parties. This is its list of jobs.</p><ol><li>Fill the job numbers in <strong>A2:A6</strong>. They go from <strong>101</strong> to <strong>105</strong>.</li><li>Fill <strong>C2:C6</strong> with the first names from the Customer column.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "First name",
+       "D1": "Item",
+       "E1": "Quantity",
+       "F1": "Price each",
+       "A2": "101",
+       "B2": "Nina Costa",
+       "D2": "Small candles",
+       "E2": "40",
+       "F2": "1.50",
+       "B3": "Omar Haddad",
+       "D3": "Tealights",
+       "E3": "500",
+       "F3": "0.08",
+       "B4": "Priya Nair",
+       "D4": "Gift tags",
+       "E4": "120",
+       "F4": "0.25",
+       "B5": "Luca Moretti",
+       "D5": "Gift boxes",
+       "E5": "3",
+       "F5": "25.00",
+       "B6": "Grace Owens",
+       "D6": "Tall candles",
+       "E6": "60",
+       "F6": "2.25"
+      },
+      "cols": 6,
+      "rows": 8,
+      "widths": {
+       "A": 76,
+       "B": 116,
+       "C": 124,
+       "D": 112,
+       "E": 108,
+       "F": 124,
+       "G": 84
+      },
+      "adv": [
+       "series",
+       "flash"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1"
+      ],
+      "sort": false,
+      "target": [
+       "A2",
+       "C2"
+      ],
+      "fmt": {
+       "F2": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F3": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F4": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F5": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F6": {
+        "nf": "number",
+        "dp": 2
+       }
+      }
+     },
+     "hint": "Click A2, open Fill > Series and choose Columns, step 1, stop 105. Then type Nina in C2 and use Flash Fill.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:A6",
+       "label": "The job numbers go from 101 to 105",
+       "fail": "{got}.",
+       "is": [
+        [
+         101
+        ],
+        [
+         102
+        ],
+        [
+         103
+        ],
+        [
+         104
+        ],
+        [
+         105
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "C2:C6",
+       "label": "Every row has the first name",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "Nina"
+        ],
+        [
+         "Omar"
+        ],
+        [
+         "Priya"
+        ],
+        [
+         "Luca"
+        ],
+        [
+         "Grace"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Fill series A2: Columns, Linear, step 1, stop 105",
+      "C2: Nina",
+      "Flash fill C2"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: make it a table",
+     "html": "<ol><li>Make the list a table, and name it <strong>Jobs</strong>.</li><li>In <strong>G1</strong>, type the heading <strong>Total</strong>. In <strong>G2</strong>, multiply Quantity by Price each. Use names with <strong>@</strong>.</li><li>In <strong>B9</strong>, add up the whole Total column. Use the name of the table. It should show <strong>340</strong>.</li><li>Add a new job in row 7: <strong>106</strong>, <strong>Theo Lind</strong>, <strong>Theo</strong>, <strong>Tealights</strong>, <strong>800</strong>, <strong>0.08</strong>. Look at B9 again.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "First name",
+       "D1": "Item",
+       "E1": "Quantity",
+       "F1": "Price each",
+       "A2": "101",
+       "B2": "Nina Costa",
+       "C2": "Nina",
+       "D2": "Small candles",
+       "E2": "40",
+       "F2": "1.50",
+       "A3": "102",
+       "B3": "Omar Haddad",
+       "C3": "Omar",
+       "D3": "Tealights",
+       "E3": "500",
+       "F3": "0.08",
+       "A4": "103",
+       "B4": "Priya Nair",
+       "C4": "Priya",
+       "D4": "Gift tags",
+       "E4": "120",
+       "F4": "0.25",
+       "A5": "104",
+       "B5": "Luca Moretti",
+       "C5": "Luca",
+       "D5": "Gift boxes",
+       "E5": "3",
+       "F5": "25.00",
+       "A6": "105",
+       "B6": "Grace Owens",
+       "C6": "Grace",
+       "D6": "Tall candles",
+       "E6": "60",
+       "F6": "2.25",
+       "A9": "All jobs"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 76,
+       "B": 116,
+       "C": 124,
+       "D": 112,
+       "E": 108,
+       "F": 124,
+       "G": 84
+      },
+      "adv": [
+       "tables"
+      ],
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1",
+       "F1",
+       "A9"
+      ],
+      "sort": true,
+      "fmt": {
+       "F2": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F3": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F4": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F5": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F6": {
+        "nf": "number",
+        "dp": 2
+       }
+      },
+      "target": [
+       "B9"
+      ]
+     },
+     "hint": "The formula in G2 is =[@Quantity]*[@[Price each]]. Click E2 and F2 while you type, and Excel writes the names. In B9, use SUM with Jobs[Total].",
+     "checks": [
+      {
+       "type": "table",
+       "cell": "A1",
+       "label": "The table is called Jobs and covers A1:G7",
+       "fail": "{got}.",
+       "name": "Jobs",
+       "box": "A1:G7"
+      },
+      {
+       "type": "uses_table",
+       "cell": "G2:G7",
+       "label": "G2 to G7 uses [@Quantity] and [@[Price each]]",
+       "fail": "{got}.",
+       "refs": [
+        "[@Quantity]",
+        "[@[Price each]]"
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "G2:G7",
+       "label": "Every job has the right total",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         60
+        ],
+        [
+         40
+        ],
+        [
+         30
+        ],
+        [
+         75
+        ],
+        [
+         135
+        ],
+        [
+         64
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A7:F7",
+       "label": "Row 7 holds the new job",
+       "fail": "{got}.",
+       "is": [
+        [
+         106,
+         "Theo Lind",
+         "Theo",
+         "Tealights",
+         800,
+         0.08
+        ]
+       ]
+      },
+      {
+       "type": "uses_table",
+       "cell": "B9",
+       "label": "B9 uses Jobs[Total]",
+       "fail": "{got}.",
+       "refs": [
+        "Jobs[Total]"
+       ]
+      },
+      {
+       "type": "value",
+       "cell": "B9",
+       "label": "B9 shows 404",
+       "fail": "B9 should show 404. It shows {got}.",
+       "formula": true,
+       "is": 404
+      }
+     ],
+     "solution": [
+      "Table A1:F6 as Jobs",
+      "G1: Total",
+      "G2: =[@Quantity]*[@[Price each]]",
+      "B9: =SUM(Jobs[Total])",
+      "A7: 106",
+      "B7: Theo Lind",
+      "C7: Theo",
+      "D7: Tealights",
+      "E7: 800",
+      "F7: 0.08"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: numbers and colours",
+     "html": "<ol><li>Show the job numbers in <strong>A2:A7</strong> like this: <strong>Job 101</strong>. Use a format code.</li><li>In <strong>G2:G7</strong>, colour totals over <strong>100</strong> green (Green Fill with Dark Green Text) and totals over <strong>50</strong> amber (Yellow Fill with Dark Yellow Text). Put the rules in the right order.</li></ol>",
+     "sheet": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Customer",
+       "C1": "First name",
+       "D1": "Item",
+       "E1": "Quantity",
+       "F1": "Price each",
+       "G1": "Total",
+       "A2": "101",
+       "B2": "Nina Costa",
+       "C2": "Nina",
+       "D2": "Small candles",
+       "E2": "40",
+       "F2": "1.50",
+       "G2": "=[@Quantity]*[@[Price each]]",
+       "A3": "102",
+       "B3": "Omar Haddad",
+       "C3": "Omar",
+       "D3": "Tealights",
+       "E3": "500",
+       "F3": "0.08",
+       "G3": "=[@Quantity]*[@[Price each]]",
+       "A4": "103",
+       "B4": "Priya Nair",
+       "C4": "Priya",
+       "D4": "Gift tags",
+       "E4": "120",
+       "F4": "0.25",
+       "G4": "=[@Quantity]*[@[Price each]]",
+       "A5": "104",
+       "B5": "Luca Moretti",
+       "C5": "Luca",
+       "D5": "Gift boxes",
+       "E5": "3",
+       "F5": "25.00",
+       "G5": "=[@Quantity]*[@[Price each]]",
+       "A6": "105",
+       "B6": "Grace Owens",
+       "C6": "Grace",
+       "D6": "Tall candles",
+       "E6": "60",
+       "F6": "2.25",
+       "G6": "=[@Quantity]*[@[Price each]]",
+       "A7": "106",
+       "B7": "Theo Lind",
+       "C7": "Theo",
+       "D7": "Tealights",
+       "E7": "800",
+       "F7": "0.08",
+       "G7": "=[@Quantity]*[@[Price each]]",
+       "A9": "All jobs",
+       "B9": "=SUM(Jobs[Total])"
+      },
+      "cols": 7,
+      "rows": 10,
+      "widths": {
+       "A": 84,
+       "B": 116,
+       "C": 124,
+       "D": 112,
+       "E": 108,
+       "F": 124,
+       "G": 84
+      },
+      "adv": [
+       "tables",
+       "codes",
+       "manage"
+      ],
+      "bold": [
+       "A9"
+      ],
+      "sort": true,
+      "tables": {
+       "Jobs": {
+        "box": "A1:G7",
+        "total": false
+       }
+      },
+      "filter": {
+       "box": "A1:G7"
+      },
+      "fmt": {
+       "F2": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F3": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F4": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F5": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F6": {
+        "nf": "number",
+        "dp": 2
+       },
+       "F7": {
+        "nf": "number",
+        "dp": 2
+       }
+      },
+      "cond": true
+     },
+     "hint": "The code is \"Job \"000. For the colours, select G2:G7 and use Greater Than twice. Then look in Manage Rules: over 100 must be at the top.",
+     "checks": [
+      {
+       "type": "shown",
+       "cell": "A2:A7",
+       "label": "The jobs look like Job 101",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Job 101"
+        ],
+        [
+         "Job 102"
+        ],
+        [
+         "Job 103"
+        ],
+        [
+         "Job 104"
+        ],
+        [
+         "Job 105"
+        ],
+        [
+         "Job 106"
+        ]
+       ]
+      },
+      {
+       "type": "coloured",
+       "cell": "G2:G7",
+       "label": "135 is green, and 60, 75 and 64 are amber",
+       "fail": "{got}.",
+       "is": [
+        "yellow",
+        "",
+        "",
+        "yellow",
+        "green",
+        "yellow"
+       ]
+      },
+      {
+       "type": "rules",
+       "cell": "A1",
+       "label": "Over 100 is at the top and over 50 is under it",
+       "fail": "{got}.",
+       "is": [
+        {
+         "range": "G2:G7",
+         "op": "gt",
+         "v": 100,
+         "style": "green"
+        },
+        {
+         "range": "G2:G7",
+         "op": "gt",
+         "v": 50,
+         "style": "yellow"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Format A2:A7: Custom \"Job \"000",
+      "Highlight G2:G7: greater than 50 (yellow)",
+      "Highlight G2:G7: greater than 100 (green)"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it in Excel",
+     "practice": true,
+     "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do the whole project again in Excel, on the <strong>Jobs list</strong> sheet.</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save (on a Mac, <kbd>Command</kbd> + <kbd>S</kbd>), then compare with the model answer.</li></ol>"
+    }
+   ]
+  }
+ ]
+}
