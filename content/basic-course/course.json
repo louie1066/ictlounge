@@ -30,8 +30,6 @@
  "sections": [
   {
    "number": 1,
-     "picture": {"src": "basic-course/section-1-meet-basic.svg", "width": 480, "height": 340,
-                 "alt": "A BASIC program with the lines 10 REM Hi, 20 CLS, 30 PRINT \"Hello\" and 40 PRINT 2+2, and a TV above a 1980s home computer that shows Hello and 4"},
    "title": "Meet BASIC",
    "summary": "Find out where BASIC came from, run a program from 1964, and write your own programs with PRINT, RUN, LIST, REM and CLS.",
    "file": "section-1.json",
@@ -45,8 +43,6 @@
   },
   {
    "number": 2,
-     "picture": {"src": "basic-course/section-2-talk-to-the-computer.svg", "width": 480, "height": 340,
-                 "alt": "A TV screen that shows I chose 1 to 10, Too low, Too high, Yes! and the question Guess 3? with the answer 7, beside a box labelled n that holds 7 and a dice"},
    "title": "Talk to the Computer",
    "summary": "Store numbers and words, ask the player a question, make decisions and use random numbers. Ends with a guessing game.",
    "file": "section-2.json",
@@ -60,8 +56,6 @@
   },
   {
    "number": 3,
-     "picture": {"src": "basic-course/section-3-repeat-colour-and-sound.svg", "width": 480, "height": 340,
-                 "alt": "A TV with a blue edge and a black screen full of stars, with STAR RESCUE in yellow and GET READY in light blue. Under it, the lines FOR and NEXT with an arrow back, and piano keys with a note"},
    "title": "Repeat, Colour and Sound",
    "summary": "Repeat lines, change the colours, place text anywhere on the screen and play notes. Ends with a moving title screen.",
    "file": "section-3.json",
@@ -75,17 +69,23 @@
   },
   {
    "number": 4,
-     "picture": {"src": "basic-course/section-4-draw-your-ship.svg", "width": 480, "height": 340,
-                 "alt": "The Star Rescue ship on a grid of 16 x 16 pixels, with the line DATA 1,1,3,3 under it, and a black TV screen with a red meteor, a green alien, a yellow astronaut and a white ship"},
    "title": "Draw Your Ship",
    "summary": "Draw your own pictures on a grid of 8 x 8 pixels, and print them like letters. Ends with the ship, meteor, alien and astronaut of Star Rescue.",
    "file": "section-4.json",
-   "notes": "notes-4.json"
+   "notes": "notes-4.json",
+   "picture": {
+    "src": "basic-course/section-4-draw-your-ship.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "The Star Rescue ship on a grid of 16 x 16 pixels, with the line DATA 1,1,3,3 under it, and a black TV screen with a red meteor, a green alien, a yellow astronaut and a white ship"
+   }
   },
   {
    "number": 5,
    "title": "Move and Fire",
-   "summary": "Read the keys, move the ship left and right, keep it on the screen and fire a laser."
+   "summary": "Read the keys, move the ship left and right, keep it on the screen and fire a laser.",
+   "file": "section-5.json",
+   "notes": "notes-5.json"
   },
   {
    "number": 6,
