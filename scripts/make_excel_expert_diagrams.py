@@ -1412,6 +1412,94 @@ def section_7():
     write("field-name-quotes.svg", svg(alt, parts + banner("One word needs no quotes")))
 
 
+def slicerbox(x, y, w, name, items, on, h=46, size=23, multi=False, clear=True):
+    """A slicer: its name, the two small buttons, and one button for each item. on: the items that are chosen (blue)."""
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{58 + len(items) * (h + 6)}" rx="5" fill="#ffffff" stroke="#5b87ad" stroke-width="3"/>', text(x + 12, y + 34, name, size=size, bold=True, anchor="start"),
+           f'<rect x="{x + w - 76}" y="{y + 9}" width="32" height="32" rx="4" fill="{"#fde68a" if multi else "#ffffff"}" stroke="{EDGE}" stroke-width="2"/><path d="M{x + w - 71} {y + 19}l4 4 6-7M{x + w - 71} {y + 31}l4 4 6-7M{x + w - 58} {y + 20}h9M{x + w - 58} {y + 32}h9" fill="none" stroke="{INK}" stroke-width="2.5"/>',
+           f'<rect x="{x + w - 40}" y="{y + 9}" width="32" height="32" rx="4" fill="{"#fde68a" if not clear else "#ffffff"}" stroke="{EDGE}" stroke-width="2"/><path d="M{x + w - 34} {y + 16}h17l-7 8v9l-3-2v-7z" fill="none" stroke="{INK}" stroke-width="2"/><path d="M{x + w - 23} {y + 27}l9 9M{x + w - 14} {y + 27}l-9 9" stroke="#b91c1c" stroke-width="3"/>']
+    for k, t in enumerate(items):
+        out += [f'<rect x="{x + 8}" y="{y + 50 + k * (h + 6)}" width="{w - 16}" height="{h}" rx="4" fill="{"#bdd7ee" if t in on else "#ffffff"}" stroke="{"#5b87ad" if t in on else "#bfbfbf"}" stroke-width="2"/>', text(x + 20, y + 50 + k * (h + 6) + h / 2 + 8, t, size=size, bold=t in on, anchor="start")]
+    return out
+
+
+def columns(x, y, w, h, vals, names, title="", dark=False, col=None, size=21, top=None):
+    """A small column chart with the number on each column."""
+    ink, bg = ("#f2f2f2", "#262626") if dark else (INK, "#ffffff")
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{bg}" stroke="{EDGE}" stroke-width="2"/>']
+    if title:
+        out.append(text(x + w / 2, y + 30, title, size=size + 1, bold=True, fill=ink))
+    base, high, band = y + h - 36, h - (100 if title else 72), (w - 20) / len(vals)
+    for k, (v, n) in enumerate(zip(vals, names)):
+        bh = v / (top or max(vals)) * high
+        cx = x + 10 + band * (k + 0.5)
+        out += [f'<rect x="{cx - band * 0.32:.0f}" y="{base - bh:.0f}" width="{band * 0.64:.0f}" height="{bh:.0f}" fill="{col or ("#6fa8dc" if dark else "#4472c4")}"/>', text(cx, base - bh - 8, str(v), size=size, bold=True, fill=ink), text(cx, base + 26, n, size=size, fill=ink)]
+    return out + [f'<path d="M{x + 10} {base}H{x + w - 10}" stroke="{ink}" stroke-width="2.5"/>']
+
+
+def section_7b():
+    # L4, 1. The first slicer
+    alt = "A slicer called Sock has three buttons. Ankle is blue, so the pivot table shows only the ankle socks: Jan 45, Mar 63, Apr 36, Jun 27 and a total of 171"
+    parts = [text(320, 40, "Click a button to filter", size=26, bold=True), *slicerbox(24, 92, 236, "Sock", ["Ankle", "Knee", "Sport"], ["Ankle"], h=54, size=25), arrow("M270 210H330", width=6),
+             *pvt(342, 72, [160, 114], [["Row Labels", "Sales"], ["Jan", "45"], ["Mar", "63"], ["Apr", "36"], ["Jun", "27"], ["Grand Total", "171"]], h=52, size=24, hot=[(5, 1)])]
+    write("slicer-buttons.svg", svg(alt, parts + banner("Blue means: this one is chosen")))
+
+    # L4, 2. Multi-Select and Clear Filter
+    alt = "Two slicers. In the first one, Multi-Select is on, and Ankle and Knee are blue: 171 + 121 = 292. In the second one, Clear Filter was clicked, so all three buttons are blue: 508"
+    three = ["Ankle", "Knee", "Sport"]
+    parts = []
+    for x, name, on, multi, clear, t in ((30, "Multi-Select", three[:2], True, True, "171 + 121 = 292"), (350, "Clear Filter", three, False, False, "Everything: 508")):
+        parts += [text(x + 130, 44, name, size=27, bold=True), *slicerbox(x, 66, 260, "Sock", three, on, h=52, size=25, multi=multi, clear=clear), box(x, 318, 260, 60, AMBER, rx=8, sw=2), text(x + 130, 357, t, size=26, bold=True)]
+    write("slicer-multi-select.svg", svg(alt, parts + banner("The two small buttons at the top")))
+
+    # L4, 3. Two pivot tables
+    alt = "One slicer called Town with arrows to two pivot tables. Leeds is chosen, and both pivot tables have a grand total of 200"
+    parts = [text(320, 38, "One click changes both", size=26, bold=True), *slicerbox(20, 116, 206, "Town", ["Hull", "Leeds", "York"], ["Leeds"], h=48, size=24), arrow("M236 190L318 146", width=6), arrow("M236 230L318 296", width=6),
+             *pvt(330, 60, [170, 116], [["PivotTable1", "Sales"], ["Ankle", "72"], ["Knee", "44"], ["Sport", "84"], ["Grand Total", "200"]], h=36, size=22, hot=[(4, 1)]), *pvt(330, 254, [170, 116], [["PivotTable2", "Sales"], ["Card", "156"], ["Cash", "44"], ["Grand Total", "200"]], h=36, size=22, hot=[(3, 1)])]
+    write("slicer-two-tables.svg", svg(alt, parts + banner("Tick both tables in Report Connections")))
+
+    # L4, 4. Deleting a slicer
+    alt = "Two ways to take away a slicer. Delete it at once: the total stays 88, which is wrong. Clear the filter first and then delete it: the total is 457"
+    parts = [text(320, 40, "The slicer shows only Knee", size=26, bold=True)]
+    for x, col, st, t, good in ((20, RED, ["Delete the slicer"], "88", "\u2717 Still filtered"), (330, GREEN, ["1. Clear Filter", "2. Delete the slicer"], "457", "\u2713 Everything")):
+        parts += [box(x, 62, 290, 322, col, rx=12, sw=2)]
+        for k, z in enumerate(st):
+            parts += [box(x + 16, 82 + k * 62, 258, 50, WHITE_BOX, rx=8, sw=2), text(x + 145, 115 + k * 62, z, size=24, bold=True)]
+        parts += [arrow(f"M{x + 145} {144 + (len(st) - 1) * 62}V238", width=5), text(x + 145, 300, t, size=52, bold=True), text(x + 145, 352, good, size=25, bold=True)]
+    write("slicer-delete-filter-stays.svg", svg(alt, parts + banner("Clear first, delete second")))
+
+    # L5, 1. Chart styles
+    alt = "The same column chart with sales of 95, 143 and 219, in a light style and in a dark style"
+    parts = [text(320, 40, "Same numbers, new look", size=26, bold=True), *columns(20, 64, 290, 318, [95, 143, 219], ["Sep", "Oct", "Nov"], "Style 1", size=24), *columns(330, 64, 290, 318, [95, 143, 219], ["Sep", "Oct", "Nov"], "Style 2", dark=True, size=24)]
+    write("chart-style-same-numbers.svg", svg(alt, parts + banner("A dark style uses a lot of ink")))
+
+    # L5, 2. Field buttons
+    alt = "On the left, a chart with grey field buttons on it. On the right, the same chart without the buttons. It is ready to print"
+    parts = [text(165, 40, "With field buttons", size=25, bold=True), text(475, 40, "Without", size=25, bold=True), *columns(20, 58, 290, 326, [24, 60, 96], ["Sep", "Oct", "Nov"], size=24, top=130), *columns(330, 58, 290, 326, [24, 60, 96], ["Sep", "Oct", "Nov"], "Sport socks", size=24)]
+    for x, y, w, t in ((30, 68, 96, "Sock \u25be"), (30, 108, 166, "Sum of Sales")):
+        parts += [f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="3" fill="#d9d9d9" stroke="#7f7f7f" stroke-width="2"/>', text(x + w / 2, y + 25, t, size=22)]
+    write("field-buttons-hide.svg", svg(alt, parts + banner("Hide them before you print")))
+
+    # L5, 3. Expand and collapse
+    alt = "On the left, both quarters are closed: Qtr1 210 and Qtr2 298. On the right, Qtr2 is open and shows April 108, May 55 and June 135"
+    parts = [text(165, 44, "Collapsed", size=27, bold=True), text(475, 44, "Expanded", size=27, bold=True), *pvt(20, 70, [170, 110], [["Row Labels", "Sales"], ["+ Qtr1", "210"], ["+ Qtr2", "298"], ["Grand Total", "508"]], h=48, size=25, hot=[(2, 0)]), arrow("M306 190H342", width=5),
+             *pvt(350, 70, [170, 100], [["Row Labels", "Sales"], ["+ Qtr1", "210"], ["\u2212 Qtr2", "298"], ["Apr", "108"], ["May", "55"], ["Jun", "135"], ["Grand Total", "508"]], h=45, size=25, hot=[(2, 0)], indent=(3, 4, 5)),
+             text(160, 316, "Click + to open", size=25), text(160, 352, "Click \u2212 to close", size=25)]
+    write("expand-and-collapse.svg", svg(alt, parts + banner("The totals stay the same")))
+
+    # L5, 4. Show Details
+    alt = "A double-click on the number 88 opens a new sheet with three orders for knee socks: 44, 11 and 33"
+    parts = [text(320, 40, "Which orders make 88?", size=26, bold=True), *pvt(20, 72, [160, 100], [["Row Labels", "Sales"], ["Ankle", "189"], ["Knee", "88"], ["Sport", "180"], ["Grand Total", "457"]], h=46, size=24, hot=[(2, 1)]), text(150, 344, "Double-click 88", size=25, bold=True), arrow("M288 188H342", width=6),
+             text(485, 98, "New sheet", size=25, bold=True), *pvt(352, 114, [156, 112], [["Date", "Sales"], ["19/09/2026", "44"], ["10/10/2026", "11"], ["14/11/2026", "33"]], h=48, size=24), text(486, 350, "44 + 11 + 33 = 88 \u2713", size=25, bold=True)]
+    write("show-details.svg", svg(alt, parts + banner("The new sheet is a copy")))
+
+    # L6. A dashboard
+    alt = "A dashboard on one sheet: a slicer at the top left, two pivot tables beside it and a chart under them. Each part answers one question"
+    parts = [f'<rect x="14" y="54" width="612" height="336" rx="8" fill="#f8fafc" stroke="{INK}" stroke-width="3"/>', text(320, 40, "One sheet, all the answers", size=26, bold=True), *slicerbox(28, 70, 180, "Course", ["Jungle", "Pirate", "Space"], ["Space"], h=30, size=21),
+             *pvt(224, 70, [92, 96], [["Month", "Takings"], ["Apr", "28"], ["May", "98"], ["Jun", "182"]], h=36, size=21), *pvt(430, 70, [92, 90], [["Players", "Profit"], ["1-4", "65"], ["5-8", "175"], ["9-12", "162"]], h=36, size=21),
+             *columns(224, 232, 388, 146, [308, 378], ["Quarter 2", "Quarter 3"], size=21), text(118, 292, "Slicer: which", size=21), text(118, 318, "course?", size=21), text(118, 360, "Click and look", size=21, bold=True)]
+    write("dashboard-parts.svg", svg(alt, parts + banner("Every part answers one question")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -1423,3 +1511,4 @@ if __name__ == "__main__":
     section_6()
     section_6b()
     section_7()
+    section_7b()

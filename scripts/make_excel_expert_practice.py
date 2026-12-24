@@ -1,5 +1,5 @@
 """Writes the Excel Expert practice files and model answers into files/excel-expert/ (one pair per section).
-Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 5: pip install openpyxl XlsxWriter)
+Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 7: pip install openpyxl XlsxWriter)
 Each practice file has the same task as the section's project, so learners can try it in Excel itself. All data is original."""
 import sys
 from pathlib import Path
@@ -418,6 +418,132 @@ def section_6():
         print("wrote", path)
 
 
+def section_7():
+    """The project of Section 7 (Moonlight Mini Golf). A script cannot make slicers, so the model answer is a drawing of the dashboard in cells: the numbers are SUMIFS formulas on the list, and
+    the chart is an ordinary Excel chart. Each result is worked out here too and must match the numbers of the lesson."""
+    from datetime import datetime
+    import xlsxwriter
+    from make_excel_expert_section7 import GOLF, GOLF_HEAD, SIZES, golf, month
+    steps = ["Project: Moonlight Mini Golf",
+             "A mini golf centre has 3 courses. The manager wants one sheet that shows which course and which group size make the most money. All the data is made up.",
+             "Use the Bookings sheet: 24 group bookings, April to September 2026. Slicers and pivot tables work in Excel for Windows and Mac. Excel for the web cannot do every step.",
+             "1. Make a pivot table on a new sheet. Put Date in Rows and Takings in Values. Group the dates by Months only. The total is 1,982. Name the sheet Dashboard.",
+             "2. Add Takings to Values two more times. Show one as % of Grand Total and one as Running Total In Date (or Months). August is 20.38%, and the running total ends at 1,982.",
+             "3. Make a second pivot table from the same list. Choose Existing Worksheet and a cell on the Dashboard sheet, such as H3. Put Players in Rows and Takings in Values. Group from 1 to 12, by 4. You see 282, 918 and 782.",
+             "4. In the second pivot table, add a calculated field: Profit =Takings-Costs. The total is 1,178.",
+             "5. Add another calculated field: Margin =Profit/Takings. Show it as a percentage. The total is 59.43%, not the average of the three rows (57.56%).",
+             "6. Add a slicer for Course. Use Report Connections to connect it to both pivot tables. Click Space: takings 686, profit 402, margin 58.60%.",
+             "7. Clear the slicer. Take the share and the running total out of the first pivot table. Group its dates by Months and Quarters, and collapse the quarters. Make a column pivot chart with the title Takings by quarter. Choose a chart style and hide the field buttons. You see 836 and 1,146.",
+             "8. Expand Quarter 3. You see 384, 404 and 358.",
+             "9. Click Space in the slicer. Double-click the number for Quarter 3 (378). A new sheet lists 4 bookings: 84, 140, 42 and 112.",
+             "10. Test the slicer: click each course. Every table and chart should change. Then save your work: Ctrl + S (Mac: Command + S)."]
+    B = "Bookings!${0}$2:${0}$25"
+
+    def fx(col, course="", size=None, span=None):
+        """The SUMIFS formula and its answer. span: the first month and the month after the last one."""
+        f = "SUMIFS(" + B.format(col) + (f',{B.format("A")},">="&DATE(2026,{span[0]},1),{B.format("A")},"<"&DATE(2026,{span[1]},1)' if span else "") + (f',{B.format("C")},">={size[1]}",{B.format("C")},"<={size[2]}"' if size else "") + (f',{B.format("B")},"{course}"' if course else "") + ")"
+        if not (course or size or span):
+            f = f"SUM({B.format(col)})"
+        return f, golf("ABCDE".index(col), course or None, size, tuple(range(*span)) if span else None)
+
+    for answer in (False, True):
+        path = OUT / f"section-7-{'model-answer' if answer else 'practice'}.xlsx"
+        wb = xlsxwriter.Workbook(str(path))
+        fm = lambda **k: wb.add_format(k)
+        bold, note = fm(bold=True), fm(italic=True, font_color="#1F4E79")
+        info = wb.add_worksheet("Task")
+        info.set_column("A:A", 170)
+        lines = ["Model answer: compare it with your own work.", "This file shows the finished numbers and a drawing of the dashboard. It has formulas in place of pivot tables, and the slicer is only a picture made of cells, so you cannot click it.",
+                 "Dashboard sheet: steps 1 to 8, with every course. Space only sheet: steps 6 and 9, after a click on Space in the slicer."] if answer else steps
+        for r, line in enumerate(lines):
+            info.write_string(r, 0, line, note if answer or r in (1, 2) else bold if r == 0 else None)
+        if answer:
+            head, headr, total = fm(bold=True, bg_color="#DDEBF7", bottom=1), fm(bold=True, bg_color="#DDEBF7", bottom=1, align="right"), dict(bold=True, bg_color="#DDEBF7", top=1)
+            N, P = {"num_format": "#,##0"}, {"num_format": "0.00%"}
+            plain, pct, tn, tp, tl, title = fm(**N), fm(**P), fm(**total, **N), fm(**total, **P), fm(**total), fm(bold=True, font_size=16, font_color="#1F3864")
+            on, off, sl = fm(bg_color="#BDD7EE", border=1, border_color="#5B87AD", bold=True), fm(border=1, border_color="#BFBFBF"), fm(bold=True, bottom=2, bottom_color="#5B87AD")
+            inside = fm(indent=1)
+            for name, course in (("Dashboard", ""), ("Space only", "Space")):
+                ws = wb.add_worksheet(name)
+                ws.hide_gridlines(2)
+                for c, w in (("A:A", 16), ("B:B", 3), ("C:C", 14), ("D:F", 15), ("G:G", 3), ("H:H", 14), ("I:K", 15)):
+                    ws.set_column(c, w)
+                ws.write_string("A1", "Moonlight Mini Golf: " + (f"{course} only" if course else "all courses"), title)
+                ws.write_string("A3", "Course", sl)
+                for k, t in enumerate(("Jungle", "Pirate", "Space"), 4):
+                    ws.write_string(f"A{k}", t, on if not course or t == course else off)
+                T = fx("D", course)
+                for c, h in zip("CDEF", ("Row Labels", "Sum of Takings", "Share", "Running total")):
+                    ws.write_string(f"{c}3", h, head if c == "C" else headr)
+                run = 0
+                for r, (mo, n) in enumerate(zip(("Apr", "May", "Jun", "Jul", "Aug", "Sep"), range(4, 10)), 4):
+                    f, v = fx("D", course, span=(n, n + 1))
+                    run += v
+                    ws.write_string(f"C{r}", mo)
+                    ws.write_formula(f"D{r}", "=" + f, plain, v)
+                    ws.write_formula(f"E{r}", f"=D{r}/D$10", pct, v / T[1])
+                    ws.write_formula(f"F{r}", f"=SUM(D$4:D{r})", plain, run)
+                ws.write_string("C10", "Grand Total", tl)
+                ws.write_formula("D10", "=" + T[0], tn, T[1])
+                ws.write_formula("E10", "=SUM(E4:E9)", tp, 1)
+                ws.write_blank("F10", None, tl)
+                for c, h in zip("HIJK", ("Row Labels", "Sum of Takings", "Sum of Profit", "Sum of Margin")):
+                    ws.write_string(f"{c}3", h, head if c == "H" else headr)
+                for r, size in enumerate([*SIZES, None], 4):
+                    t, c = fx("D", course, size), fx("E", course, size)
+                    ws.write_string(f"H{r}", size[0] if size else "Grand Total", None if size else tl)
+                    ws.write_formula(f"I{r}", "=" + t[0], plain if size else tn, t[1])
+                    ws.write_formula(f"J{r}", f"={t[0]}-{c[0]}", plain if size else tn, t[1] - c[1])
+                    ws.write_formula(f"K{r}", f"=J{r}/I{r}", pct if size else tp, (t[1] - c[1]) / t[1])
+                # Quarters, with Quarter 3 open
+                ws.write_string("C13", "Row Labels", head)
+                ws.write_string("D13", "Sum of Takings", headr)
+                for r, (t, span) in enumerate((("Qtr2", (4, 7)), ("Qtr3", (7, 10)), ("Jul", (7, 8)), ("Aug", (8, 9)), ("Sep", (9, 10)), ("Grand Total", None)), 14):
+                    f, v = fx("D", course, span=span)
+                    ws.write_string(f"C{r}", t, inside if r in (16, 17, 18) else tl if r == 19 else bold)
+                    ws.write_formula(f"D{r}", "=" + f, tn if r == 19 else plain, v)
+                q = [fx("D", course, span=x) for x in ((4, 7), (7, 10))]
+                if not course:
+                    assert [T[1], q[0][1], q[1][1]] == [1982, 836, 1146]
+                    ch = wb.add_chart({"type": "column"})
+                    ch.add_series({"name": "Total", "categories": f"='{name}'!$C$14:$C$15", "values": f"='{name}'!$D$14:$D$15", "fill": {"color": "#1F3864"}, "gap": 90, "data_labels": {"value": True}})
+                    ch.set_title({"name": "Takings by quarter", "name_font": {"size": 14}})
+                    ch.set_legend({"none": True})
+                    ch.set_y_axis({"major_gridlines": {"visible": False}, "num_format": "#,##0"})
+                    ch.set_chartarea({"fill": {"color": "#EAF2FA"}, "border": {"color": "#1F3864"}})
+                    ch.set_plotarea({"fill": {"none": True}})
+                    ch.set_size({"width": 470, "height": 280})
+                    ws.insert_chart("H13", ch, {"description": "Column chart: takings of 836 in Quarter 2 and 1,146 in Quarter 3"})
+                else:
+                    assert [T[1], q[1][1]] == [686, 378]
+                    ws.write_string("H13", "Step 9: the 4 bookings behind 378 (Show Details)", bold)
+                    for c, h in zip("HIJK", ("Date", "Players", "Takings", "Costs")):
+                        ws.write_string(f"{c}14", h, head if c == "H" else headr)
+                    rows = [x for x in GOLF if x[1] == course and month(x) > 6]
+                    assert [x[3] for x in rows] == ["84", "140", "42", "112"]
+                    day = fm(num_format="dd/mm/yyyy", align="left")
+                    for r, x in enumerate(rows, 15):
+                        ws.write_datetime(f"H{r}", datetime.strptime(x[0], "%d/%m/%Y"), day)
+                        for c, v in zip("IJK", x[2:]):
+                            ws.write_number(f"{c}{r}", int(v))
+                ws.set_landscape()
+                ws.fit_to_pages(1, 1)
+        bk = wb.add_worksheet("Bookings")
+        bk.set_column("A:A", 12)
+        bk.set_column("B:E", 10)
+        for c, h in enumerate(GOLF_HEAD):
+            bk.write_string(0, c, h, bold)
+        date = fm(num_format="dd/mm/yyyy")
+        for r, x in enumerate(GOLF, 1):
+            bk.write_datetime(r, 0, datetime.strptime(x[0], "%d/%m/%Y"), date)
+            bk.write_string(r, 1, x[1])
+            for c in (2, 3, 4):
+                bk.write_number(r, c, int(x[c]))
+        bk.freeze_panes(1, 0)
+        wb.close()
+        print("wrote", path)
+
+
 def what_if(path, sheet, answers, row, col, scens):
     """Turns typed answers into a real Data Table and adds scenarios. In the file, the first answer holds <f t="dataTable" .../>, and every answer keeps its value."""
     import re
@@ -459,5 +585,5 @@ def add_ranges(path, sheet, ranges):
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7"]:
         globals()[f"section_{n}"]()

@@ -1,0 +1,3624 @@
+{
+ "title": "Section 7 Notes: Expert Pivot Tables",
+ "summary": "Notes for Excel Expert Section 7: groups, Show Values As, calculated fields, slicers, pivot chart styles, expand and collapse, and Show Details.",
+ "concepts": [
+  {
+   "id": "group-dates-and-numbers",
+   "lesson": "group-dates-and-numbers",
+   "title": "Group Dates and Numbers",
+   "intro": "<p>A pivot table with one row for each date is too long to read. Groups make it short.</p>",
+   "terms": [
+    {
+     "term": "Group",
+     "say": "Puts many dates or numbers into a few bigger rows.",
+     "eg": "24 dates become 6 months"
+    },
+    {
+     "term": "By",
+     "say": "The size of each group.",
+     "eg": "Months, Quarters, Years, or 5"
+    },
+    {
+     "term": "Starting at",
+     "say": "The first date or number in the groups.",
+     "eg": "1"
+    },
+    {
+     "term": "Ending at",
+     "say": "The last date or number in the groups.",
+     "eg": "20"
+    },
+    {
+     "term": "Ungroup",
+     "say": "Shows the separate dates or numbers again.",
+     "eg": "Right-click > Ungroup"
+    }
+   ],
+   "steps": [
+    "Put the date or number field in Rows.",
+    "Right-click one date or number and choose Group.",
+    "For dates, choose Months, Quarters or Years. You can choose more than one.",
+    "For numbers, type where the groups start and end, and the size of each group.",
+    "To go back, right-click and choose Ungroup."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/group-dates-into-months.svg",
+     "alt": "Ten order dates go into three groups. The pivot table then has one row for each month: Sep 95, Oct 143 and Nov 219",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/group-months-and-years.svg",
+     "alt": "With only Months, January 2026 and January 2027 share one row that says 80. With Months and Years, January 2026 shows 45 and January 2027 shows 35",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/group-numbers-by-five.svg",
+     "alt": "The Grouping box says Starting at 1, Ending at 20, By 5. The four groups are 1-5 with 6 orders, 6-10 with 3, 11-15 with 2 and 16-20 with 1",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/group-quarters-and-months.svg",
+     "alt": "Quarter 1 holds January, February and March and has sales of 210. Quarter 2 holds April, May and June and has sales of 298",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/group-text-date.svg",
+     "alt": "A list of dates. Real dates are on the right side of the cell. The date 31/06/2026 is on the left side, because June has 30 days, so Excel keeps it as text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "PivotTable Analyze > Group Selection",
+    "mouse": "Right-click a date in the pivot table &gt; <strong>Group</strong>. On a phone, tap the date and then <strong>Group Selection</strong>.",
+    "note": "Excel may group the dates by itself when you add them. Then you see months at once, with a small + in front."
+   },
+   "example": {
+    "title": "Lantern Boats",
+    "intro": "<p>Lantern Boats has eight evening trips on the river. Group the dates by <strong>Months</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Date",
+      "B1": "Boat",
+      "C1": "People",
+      "D1": "Income",
+      "E1": "Fuel cost",
+      "A2": "02/05/2026",
+      "B2": "Heron",
+      "C2": "4",
+      "D2": "40",
+      "E2": "9",
+      "A3": "16/05/2026",
+      "B3": "Otter",
+      "C3": "7",
+      "D3": "70",
+      "E3": "12",
+      "A4": "30/05/2026",
+      "B4": "Heron",
+      "C4": "9",
+      "D4": "90",
+      "E4": "15",
+      "A5": "06/06/2026",
+      "B5": "Otter",
+      "C5": "3",
+      "D5": "30",
+      "E5": "8",
+      "A6": "20/06/2026",
+      "B6": "Heron",
+      "C6": "6",
+      "D6": "60",
+      "E6": "11",
+      "A7": "04/07/2026",
+      "B7": "Otter",
+      "C7": "8",
+      "D7": "80",
+      "E7": "14",
+      "A8": "18/07/2026",
+      "B8": "Heron",
+      "C8": "5",
+      "D8": "50",
+      "E8": "10",
+      "A9": "25/07/2026",
+      "B9": "Otter",
+      "C9": "10",
+      "D9": "100",
+      "E9": "16"
+     },
+     "cols": 5,
+     "rows": 11,
+     "adv": [
+      "pivot"
+     ],
+     "widths": {
+      "A": 98,
+      "B": 66,
+      "C": 66,
+      "D": 68,
+      "E": 84
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:E9",
+       "rows": [
+        "Date"
+       ],
+       "values": [
+        "Sum of Income"
+       ],
+       "then": []
+      }
+     }
+    },
+    "explain": [
+     "May has 200, June has 90 and July has 230.",
+     "The grand total is 520, before and after."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Months only, for a list of two years",
+     "why": "January 2026 and January 2027 go in one row.",
+     "right": "Months and Years"
+    },
+    {
+     "wrong": "Group a column with one text date",
+     "why": "Excel says \"Cannot group that selection\".",
+     "right": "Correct the date in the list and refresh"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Quarters",
+     "task": "<p>Show the income for each <strong>quarter</strong>, without the months.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Income"
+        ],
+        "then": []
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Date"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "grp": {
+         "Date": {
+          "units": [
+           "Quarters"
+          ]
+         }
+        }
+       }
+      }
+     },
+     "explain": "<p>Quarter 2 has 290 (May and June). Quarter 3 has 230.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Small and big groups",
+     "task": "<p>How many trips had <strong>1 to 5</strong> people, and how many had <strong>6 to 10</strong>? Group the people.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "People"
+        ],
+        "values": [
+         "Count of Boat"
+        ],
+        "then": []
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "People"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Boat",
+          "fn": "Count",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "grp": {
+         "People": {
+          "from": 1,
+          "to": 10,
+          "by": 5,
+          "whole": true
+         }
+        }
+       }
+      }
+     },
+     "explain": "<p>Three trips had 1 to 5 people. Five trips had 6 to 10.</p>"
+    }
+   ],
+   "remember": [
+    "Right-click one date or number in the pivot table, then choose Group.",
+    "If your list covers more than one year, choose Months and Years. If you choose only Months, both Januaries go in one row.",
+    "One date typed as text can stop the grouping. Fix it in the list, then refresh.",
+    "Two pivot tables made from the same list can share their groups. Change one and the other can change too."
+   ]
+  },
+  {
+   "id": "value-field-settings",
+   "lesson": "value-field-settings",
+   "title": "Value Field Settings",
+   "intro": "<p>The same total can answer different questions: how much, what part of everything, or how much more than last month.</p>",
+   "terms": [
+    {
+     "term": "Summarize Values By",
+     "say": "Picks the calculation.",
+     "eg": "Sum, Count, Average, Max, Min"
+    },
+    {
+     "term": "Show Values As",
+     "say": "Shows the same answer in another way, such as a percentage.",
+     "eg": "250 of 1,000 shows as 25%"
+    },
+    {
+     "term": "% of Grand Total",
+     "say": "Each number as a part of the whole table.",
+     "eg": "25%"
+    },
+    {
+     "term": "Running total",
+     "say": "Adds each row to the rows above it.",
+     "eg": "100, 250, 450"
+    },
+    {
+     "term": "Difference From",
+     "say": "How much a number is above or below another item.",
+     "eg": "July is 40 more than June"
+    },
+    {
+     "term": "Custom name",
+     "say": "Your own heading for a value field.",
+     "eg": "Share of sales"
+    }
+   ],
+   "steps": [
+    "Add the field to Values a second time.",
+    "Open Value Field Settings for the second one.",
+    "Choose % of Grand Total, Running Total In or Difference From.",
+    "For a running total or a difference, choose the base field.",
+    "Type a custom name that the reader understands."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/show-values-as.svg",
+     "alt": "The sales of 189, 88 and 180 make a grand total of 457. As percentages of the grand total they are 41.36%, 19.26% and 39.39%",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/custom-name.svg",
+     "alt": "The heading Sum of Sales2 changes to Share of sales. The name Sales is not allowed, because the list has a field with that name",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/running-total.svg",
+     "alt": "Six bars get taller from January to June, because each bar adds its month to the months before. The bar for May is the first one over the line at 350",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/difference-from.svg",
+     "alt": "The sales of each month from September to November, with the change from the month before: nothing for Sep, 48 more in Oct and 76 more in Nov",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Right-click a number > Show Values As",
+    "mouse": "Or right-click &gt; <strong>Value Field Settings</strong>, and use the two tabs.",
+    "note": "On this page, both tabs are in one box."
+   },
+   "example": {
+    "title": "The share of each boat",
+    "intro": "<p>The second value is the same field, shown as <strong>% of Grand Total</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Date",
+      "B1": "Boat",
+      "C1": "People",
+      "D1": "Income",
+      "E1": "Fuel cost",
+      "A2": "02/05/2026",
+      "B2": "Heron",
+      "C2": "4",
+      "D2": "40",
+      "E2": "9",
+      "A3": "16/05/2026",
+      "B3": "Otter",
+      "C3": "7",
+      "D3": "70",
+      "E3": "12",
+      "A4": "30/05/2026",
+      "B4": "Heron",
+      "C4": "9",
+      "D4": "90",
+      "E4": "15",
+      "A5": "06/06/2026",
+      "B5": "Otter",
+      "C5": "3",
+      "D5": "30",
+      "E5": "8",
+      "A6": "20/06/2026",
+      "B6": "Heron",
+      "C6": "6",
+      "D6": "60",
+      "E6": "11",
+      "A7": "04/07/2026",
+      "B7": "Otter",
+      "C7": "8",
+      "D7": "80",
+      "E7": "14",
+      "A8": "18/07/2026",
+      "B8": "Heron",
+      "C8": "5",
+      "D8": "50",
+      "E8": "10",
+      "A9": "25/07/2026",
+      "B9": "Otter",
+      "C9": "10",
+      "D9": "100",
+      "E9": "16"
+     },
+     "cols": 5,
+     "rows": 11,
+     "adv": [
+      "pivot"
+     ],
+     "widths": {
+      "A": 98,
+      "B": 66,
+      "C": 66,
+      "D": 68,
+      "E": 84
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:E9",
+       "rows": [
+        "Boat"
+       ],
+       "values": [
+        "Sum of Income",
+        "Sum of Income"
+       ],
+       "then": [
+        "Show Sum of Income2 as % of Grand Total",
+        "Pivot value name Sum of Income2: Share"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Heron brings in 46.15% and Otter 53.85%.",
+     "Together they are 100.00%."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Average, when you want a percentage",
+     "why": "Average is another calculation.",
+     "right": "Sum, with Show Values As: % of Grand Total"
+    },
+    {
+     "wrong": "The custom name Income",
+     "why": "The list has a field with that name.",
+     "right": "A different name, such as Total income"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Up to now",
+     "task": "<p>Show <strong>Sum of Income2</strong> as a <strong>running total</strong> in Date.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Income",
+         "Sum of Income"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Date"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         },
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general",
+          "dup": 2,
+          "as": {
+           "k": "run",
+           "base": "Date"
+          }
+         }
+        ],
+        "hide": {},
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "grp": {
+         "Date": {
+          "units": [
+           "Months"
+          ]
+         }
+        }
+       }
+      }
+     },
+     "explain": "<p>After June, the running total is 290. After July, it is 520.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The change from last month",
+     "task": "<p>Show <strong>Sum of Income2</strong> as the difference from the <strong>previous</strong> month. Give it the custom name <strong>Change</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Income",
+         "Sum of Income"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Date"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         },
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general",
+          "dup": 2,
+          "as": {
+           "k": "diff",
+           "base": "Date",
+           "item": "(previous)"
+          },
+          "nm": "Change"
+         }
+        ],
+        "hide": {},
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "grp": {
+         "Date": {
+          "units": [
+           "Months"
+          ]
+         }
+        }
+       }
+      }
+     },
+     "explain": "<p>June shows -110 and July shows 140. May is empty.</p>"
+    }
+   ],
+   "remember": [
+    "Summarize Values By changes the calculation. Show Values As changes only how the answer is shown.",
+    "Add the same field to Values twice to see the number and its percentage side by side.",
+    "Difference From needs something to compare with, such as the month before.",
+    "A custom name cannot be the same as a field name."
+   ]
+  },
+  {
+   "id": "calculated-fields",
+   "lesson": "calculated-fields",
+   "title": "Calculated Fields",
+   "intro": "<p>You can make a new field from the fields that you have. The list does not change.</p>",
+   "terms": [
+    {
+     "term": "Calculated field",
+     "say": "A new field that you make with a formula.",
+     "eg": "Profit"
+    },
+    {
+     "term": "Field formula",
+     "say": "A formula that uses field names, not cells.",
+     "eg": "=Sales-Costs"
+    },
+    {
+     "term": "Insert Calculated Field",
+     "say": "The box where you type the name and the formula.",
+     "eg": "PivotTable Analyze > Fields, Items, & Sets"
+    }
+   ],
+   "steps": [
+    "Click a cell in the pivot table.",
+    "Choose Fields, Items, & Sets, then Calculated Field.",
+    "Type a name.",
+    "Type a formula with field names, such as =Sales-Costs.",
+    "Change the number format to Percentage if you need it."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/calculated-field-profit.svg",
+     "alt": "The Insert Calculated Field box has the name Profit and the formula =Sales-Costs. The pivot table gets a new column: Ankle 111, Knee 45 and Sport 106",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/calculated-field-totals.svg",
+     "alt": "For ankle socks, Excel first adds up the sales, 189, and the profit, 111. Then it divides 111 by 189 and shows 58.73%",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/average-of-percentages.svg",
+     "alt": "A big order of 900 with a margin of 10% and a tiny order of 20 with a margin of 60%. The average of 10% and 60% is 35%, but the real margin is 102 divided by 920, which is 11.09%",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/field-name-quotes.svg",
+     "alt": "The formula =Costs/Packs sold does not work, because Excel reads two words. With single quotes, =Costs/'Packs sold', it works",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "PivotTable Analyze > Fields, Items, & Sets > Calculated Field",
+    "note": "The list does not get a new column. The field lives only in the pivot table."
+   },
+   "example": {
+    "title": "What is left after the fuel?",
+    "intro": "<p>The field <strong>Left</strong> is the income minus the fuel. Fuel cost has a space, so it needs quotes.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Date",
+      "B1": "Boat",
+      "C1": "People",
+      "D1": "Income",
+      "E1": "Fuel cost",
+      "A2": "02/05/2026",
+      "B2": "Heron",
+      "C2": "4",
+      "D2": "40",
+      "E2": "9",
+      "A3": "16/05/2026",
+      "B3": "Otter",
+      "C3": "7",
+      "D3": "70",
+      "E3": "12",
+      "A4": "30/05/2026",
+      "B4": "Heron",
+      "C4": "9",
+      "D4": "90",
+      "E4": "15",
+      "A5": "06/06/2026",
+      "B5": "Otter",
+      "C5": "3",
+      "D5": "30",
+      "E5": "8",
+      "A6": "20/06/2026",
+      "B6": "Heron",
+      "C6": "6",
+      "D6": "60",
+      "E6": "11",
+      "A7": "04/07/2026",
+      "B7": "Otter",
+      "C7": "8",
+      "D7": "80",
+      "E7": "14",
+      "A8": "18/07/2026",
+      "B8": "Heron",
+      "C8": "5",
+      "D8": "50",
+      "E8": "10",
+      "A9": "25/07/2026",
+      "B9": "Otter",
+      "C9": "10",
+      "D9": "100",
+      "E9": "16"
+     },
+     "cols": 5,
+     "rows": 11,
+     "adv": [
+      "pivot"
+     ],
+     "widths": {
+      "A": 98,
+      "B": 66,
+      "C": 66,
+      "D": 68,
+      "E": 84
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:E9",
+       "rows": [
+        "Boat"
+       ],
+       "values": [
+        "Sum of Income"
+       ],
+       "then": [
+        "Calculated field Left = Income-'Fuel cost'"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Heron: 240 - 45 = 195.",
+     "Otter: 280 - 50 = 230."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=D2-E2",
+     "why": "A field formula cannot use cells.",
+     "right": "=Income-'Fuel cost'"
+    },
+    {
+     "wrong": "The average of a percentage column",
+     "why": "A tiny row counts as much as a big one.",
+     "right": "A calculated field that divides the totals"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Income for each person",
+     "task": "<p>Make a calculated field called <strong>Each</strong>: the income divided by the people.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Boat"
+        ],
+        "values": [
+         "Sum of Income"
+        ],
+        "then": []
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Boat"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         },
+         {
+          "f": "Each",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "calc": [
+         {
+          "n": "Each",
+          "x": "Income/People"
+         }
+        ]
+       }
+      }
+     },
+     "explain": "<p>Every ticket costs 10, so both boats show 10. The grand total is 10 too, because Excel divides the totals.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The fuel share",
+     "task": "<p>What part of the income goes to fuel? Make a calculated field called <strong>Fuel share</strong> and show it as a percentage.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Boat"
+        ],
+        "values": [
+         "Sum of Income"
+        ],
+        "then": []
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Boat"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         },
+         {
+          "f": "Fuel share",
+          "fn": "Sum",
+          "nf": "percent"
+         }
+        ],
+        "hide": {},
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "calc": [
+         {
+          "n": "Fuel share",
+          "x": "'Fuel cost'/Income"
+         }
+        ]
+       }
+      }
+     },
+     "explain": "<p>The fuel takes 18.75% for Heron, 17.86% for Otter and 18.27% for both boats together.</p>"
+    }
+   ],
+   "remember": [
+    "Use field names in the formula. You cannot use cell references.",
+    "A calculated field adds up each field first. Then it does the formula.",
+    "For a percentage, divide the totals. Do not average the percentages.",
+    "Put single quotes around a field name that has a space, such as 'Tickets sold'."
+   ]
+  },
+  {
+   "id": "slicers",
+   "lesson": "slicers",
+   "title": "Slicers",
+   "intro": "<p>A slicer is a filter with buttons. Everybody can see what is chosen.</p>",
+   "terms": [
+    {
+     "term": "Slicer",
+     "say": "A box of buttons that filters a pivot table.",
+     "eg": "Insert > Slicer"
+    },
+    {
+     "term": "Multi-Select",
+     "say": "Lets you choose more than one button.",
+     "eg": "Ctrl + click also works"
+    },
+    {
+     "term": "Clear Filter",
+     "say": "Shows everything again.",
+     "eg": "The button at the top of the slicer"
+    },
+    {
+     "term": "Report Connections",
+     "say": "Links one slicer to more than one pivot table.",
+     "eg": "Slicer > Report Connections"
+    }
+   ],
+   "steps": [
+    "Click a cell in the pivot table and choose Insert > Slicer.",
+    "Tick a field and click OK.",
+    "Click a button to filter. Use Multi-Select for more than one.",
+    "Use Report Connections to control another pivot table too.",
+    "Click Clear Filter to show everything again."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/slicer-buttons.svg",
+     "alt": "A slicer called Sock has three buttons. Ankle is blue, so the pivot table shows only the ankle socks: Jan 45, Mar 63, Apr 36, Jun 27 and a total of 171",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/slicer-multi-select.svg",
+     "alt": "Two slicers. In the first one, Multi-Select is on, and Ankle and Knee are blue: 171 + 121 = 292. In the second one, Clear Filter was clicked, so all three buttons are blue: 508",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/slicer-two-tables.svg",
+     "alt": "One slicer called Town with arrows to two pivot tables. Leeds is chosen, and both pivot tables have a grand total of 200",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/slicer-delete-filter-stays.svg",
+     "alt": "Two ways to take away a slicer. Delete it at once: the total stays 88, which is wrong. Clear the filter first and then delete it: the total is 457",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Slicer",
+    "note": "Excel also has a <strong>timeline</strong>: a slicer for dates only. Choose PivotTable Analyze &gt; Insert Timeline, then drag over the months that you want."
+   },
+   "example": {
+    "title": "Two boats, one slicer",
+    "intro": "<p>The slicer <strong>Boat</strong> controls both pivot tables. Click <strong>Heron</strong>, and then <strong>Clear Filter</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Date",
+      "B1": "Boat",
+      "C1": "People",
+      "D1": "Income",
+      "E1": "Fuel cost",
+      "A2": "02/05/2026",
+      "B2": "Heron",
+      "C2": "4",
+      "D2": "40",
+      "E2": "9",
+      "A3": "16/05/2026",
+      "B3": "Otter",
+      "C3": "7",
+      "D3": "70",
+      "E3": "12",
+      "A4": "30/05/2026",
+      "B4": "Heron",
+      "C4": "9",
+      "D4": "90",
+      "E4": "15",
+      "A5": "06/06/2026",
+      "B5": "Otter",
+      "C5": "3",
+      "D5": "30",
+      "E5": "8",
+      "A6": "20/06/2026",
+      "B6": "Heron",
+      "C6": "6",
+      "D6": "60",
+      "E6": "11",
+      "A7": "04/07/2026",
+      "B7": "Otter",
+      "C7": "8",
+      "D7": "80",
+      "E7": "14",
+      "A8": "18/07/2026",
+      "B8": "Heron",
+      "C8": "5",
+      "D8": "50",
+      "E8": "10",
+      "A9": "25/07/2026",
+      "B9": "Otter",
+      "C9": "10",
+      "D9": "100",
+      "E9": "16"
+     },
+     "cols": 5,
+     "rows": 11,
+     "adv": [
+      "pivot",
+      "slicer"
+     ],
+     "widths": {
+      "A": 98,
+      "B": 66,
+      "C": 66,
+      "D": 68,
+      "E": 84
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:E9",
+       "rows": [
+        "Date"
+       ],
+       "values": [
+        "Sum of Income"
+       ],
+       "then": [
+        "Group Date by Months",
+        "Pivot table 2 from A1:E9",
+        "Pivot table 2: Pivot rows: Boat",
+        "Pivot table 2: Pivot values: Sum of Income",
+        "Slicer Boat",
+        "Connect slicer Boat to 1, 2"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "With Heron, both grand totals are 240.",
+     "Without a filter, both are 520."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You delete the slicer with a button still on.",
+     "why": "The filter stays, and nobody can see it.",
+     "right": "Click Clear Filter first"
+    },
+    {
+     "wrong": "You click a button, but the second table does not change.",
+     "why": "The slicer is not connected to it.",
+     "right": "Tick it in Report Connections"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only Otter",
+     "task": "<p>Add a slicer for <strong>Boat</strong> and show only <strong>Otter</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Income"
+        ],
+        "then": [
+         "Group Date by Months"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Date"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {
+         "Boat": [
+          "heron"
+         ]
+        },
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "grp": {
+         "Date": {
+          "units": [
+           "Months"
+          ]
+         }
+        },
+        "sl": [
+         {
+          "f": "Boat",
+          "h": [
+           "heron"
+          ],
+          "to": [
+           1
+          ]
+         }
+        ],
+        "kp": [
+         "Boat"
+        ]
+       }
+      }
+     },
+     "explain": "<p>The grand total is 280.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Both tables",
+     "task": "<p>The slicer controls only the first pivot table. Connect it to <strong>both</strong>, and show only <strong>Heron</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Date"
+        ],
+        "values": [
+         "Sum of Income"
+        ],
+        "then": [
+         "Group Date by Months",
+         "Pivot table 2 from A1:E9",
+         "Pivot table 2: Pivot rows: Boat",
+         "Pivot table 2: Pivot values: Sum of Income",
+         "Slicer Boat"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Date"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {
+         "Boat": [
+          "otter"
+         ]
+        },
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "grp": {
+         "Date": {
+          "units": [
+           "Months"
+          ]
+         }
+        },
+        "two": {
+         "src": "A1:E9",
+         "data": [
+          [
+           "Date",
+           "Boat",
+           "People",
+           "Income",
+           "Fuel cost"
+          ],
+          [
+           46144,
+           "Heron",
+           4,
+           40,
+           9
+          ],
+          [
+           46158,
+           "Otter",
+           7,
+           70,
+           12
+          ],
+          [
+           46172,
+           "Heron",
+           9,
+           90,
+           15
+          ],
+          [
+           46179,
+           "Otter",
+           3,
+           30,
+           8
+          ],
+          [
+           46193,
+           "Heron",
+           6,
+           60,
+           11
+          ],
+          [
+           46207,
+           "Otter",
+           8,
+           80,
+           14
+          ],
+          [
+           46221,
+           "Heron",
+           5,
+           50,
+           10
+          ],
+          [
+           46228,
+           "Otter",
+           10,
+           100,
+           16
+          ]
+         ],
+         "rows": [
+          "Boat"
+         ],
+         "cols": [],
+         "flt": [],
+         "vals": [
+          {
+           "f": "Income",
+           "fn": "Sum",
+           "nf": "general"
+          }
+         ],
+         "hide": {
+          "Boat": [
+           "otter"
+          ]
+         },
+         "ch": null,
+         "dt": [
+          "Date"
+         ],
+         "grp": {
+          "Date": {
+           "units": [
+            "Months"
+           ]
+          }
+         },
+         "kp": [
+          "Boat"
+         ]
+        },
+        "sl": [
+         {
+          "f": "Boat",
+          "h": [
+           "otter"
+          ],
+          "to": [
+           1,
+           2
+          ]
+         }
+        ],
+        "kp": [
+         "Boat"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Both pivot tables have a grand total of 240 now.</p>"
+    }
+   ],
+   "remember": [
+    "A slicer does the same job as a filter, but you can see what is chosen.",
+    "One slicer can control many pivot tables, if they all use the same source data.",
+    "Deleting a slicer and clearing its filter are different. Clear the filter first.",
+    "If numbers seem to be missing, check the slicers."
+   ]
+  },
+  {
+   "id": "pivot-chart-styles-and-drill-down",
+   "lesson": "pivot-chart-styles-and-drill-down",
+   "title": "Pivot Chart Styles and Drill Down",
+   "intro": "<p>Make the chart easy to read, and open the numbers when somebody asks \"Why?\".</p>",
+   "terms": [
+    {
+     "term": "Chart style",
+     "say": "A ready-made look for the whole chart.",
+     "eg": "Design > Chart Styles"
+    },
+    {
+     "term": "Field buttons",
+     "say": "The grey buttons on a pivot chart. Use them to filter, or hide them.",
+     "eg": "PivotChart Analyze > Field Buttons"
+    },
+    {
+     "term": "Expand",
+     "say": "Shows the next level of detail.",
+     "eg": "Quarter 3 opens to July, August, September"
+    },
+    {
+     "term": "Collapse",
+     "say": "Hides the detail again.",
+     "eg": "Back to Quarter 3"
+    },
+    {
+     "term": "Show Details",
+     "say": "Lists the rows behind one number on a new sheet.",
+     "eg": "Double-click the number"
+    }
+   ],
+   "steps": [
+    "Click the chart and choose a style in Design > Chart Styles.",
+    "Hide the field buttons in PivotChart Analyze > Field Buttons.",
+    "Put two fields in Rows, such as Quarters and Months.",
+    "Click − to close a row and + to open it.",
+    "Double-click a number to list its rows on a new sheet."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/chart-style-same-numbers.svg",
+     "alt": "The same column chart with sales of 95, 143 and 219, in a light style and in a dark style",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/field-buttons-hide.svg",
+     "alt": "On the left, a chart with grey field buttons on it. On the right, the same chart without the buttons. It is ready to print",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/expand-and-collapse.svg",
+     "alt": "On the left, both quarters are closed: Qtr1 210 and Qtr2 298. On the right, Qtr2 is open and shows April 108, May 55 and June 135",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/show-details.svg",
+     "alt": "A double-click on the number 88 opens a new sheet with three orders for knee socks: 44, 11 and 33",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "PivotTable Analyze > Expand Field or Collapse Field",
+    "mouse": "Click the small <strong>+</strong> or <strong>−</strong> in front of a row, or double-click its name."
+   },
+   "example": {
+    "title": "Quarters with a chart",
+    "intro": "<p>Both quarters are closed. Click the <strong>+</strong> in front of <strong>Qtr2</strong>. Then double-click <strong>230</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Date",
+      "B1": "Boat",
+      "C1": "People",
+      "D1": "Income",
+      "E1": "Fuel cost",
+      "A2": "02/05/2026",
+      "B2": "Heron",
+      "C2": "4",
+      "D2": "40",
+      "E2": "9",
+      "A3": "16/05/2026",
+      "B3": "Otter",
+      "C3": "7",
+      "D3": "70",
+      "E3": "12",
+      "A4": "30/05/2026",
+      "B4": "Heron",
+      "C4": "9",
+      "D4": "90",
+      "E4": "15",
+      "A5": "06/06/2026",
+      "B5": "Otter",
+      "C5": "3",
+      "D5": "30",
+      "E5": "8",
+      "A6": "20/06/2026",
+      "B6": "Heron",
+      "C6": "6",
+      "D6": "60",
+      "E6": "11",
+      "A7": "04/07/2026",
+      "B7": "Otter",
+      "C7": "8",
+      "D7": "80",
+      "E7": "14",
+      "A8": "18/07/2026",
+      "B8": "Heron",
+      "C8": "5",
+      "D8": "50",
+      "E8": "10",
+      "A9": "25/07/2026",
+      "B9": "Otter",
+      "C9": "10",
+      "D9": "100",
+      "E9": "16"
+     },
+     "cols": 5,
+     "rows": 11,
+     "adv": [
+      "pivot",
+      "drill"
+     ],
+     "widths": {
+      "A": 98,
+      "B": 66,
+      "C": 66,
+      "D": 68,
+      "E": 84
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "E1"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:E9",
+       "rows": [
+        "Date"
+       ],
+       "values": [
+        "Sum of Income"
+       ],
+       "then": [
+        "Group Date by Months, Quarters",
+        "Collapse Quarters (Date)",
+        "Pivot chart style 3"
+       ],
+       "chart": {
+        "type": "column",
+        "title": "Income by quarter"
+       }
+      }
+     }
+    },
+    "explain": [
+     "Qtr2 opens to May (200) and June (90). The chart opens too.",
+     "The new sheet lists the three trips in July: 80, 50 and 100."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You correct a number on the Show Details sheet.",
+     "why": "That sheet is a copy.",
+     "right": "Correct the list, then refresh"
+    },
+    {
+     "wrong": "You print a chart with its grey buttons.",
+     "why": "They cover a part of the chart.",
+     "right": "Hide the field buttons first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ready to print",
+     "task": "<p>Make a <strong>bar</strong> pivot chart with the title <strong>Income by boat</strong>. Choose <strong>Style 4</strong> and hide the field buttons.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Boat"
+        ],
+        "values": [
+         "Sum of Income"
+        ],
+        "then": []
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Boat"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": {
+         "type": "bar",
+         "title": "Income by boat",
+         "x": null,
+         "y": null,
+         "legend": true,
+         "labels": false,
+         "typed": true,
+         "style": 4,
+         "fb": false
+        },
+        "dt": [
+         "Date"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Click PivotChart, change the type to Bar and type the title in + Elements. The other two are above the chart.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The Heron trips",
+     "task": "<p>Which trips make the number for <strong>Heron</strong>? Show the rows behind it.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:E9",
+        "rows": [
+         "Boat"
+        ],
+        "values": [
+         "Sum of Income"
+        ],
+        "then": []
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Boat",
+       "C1": "People",
+       "D1": "Income",
+       "E1": "Fuel cost",
+       "A2": "02/05/2026",
+       "B2": "Heron",
+       "C2": "4",
+       "D2": "40",
+       "E2": "9",
+       "A3": "16/05/2026",
+       "B3": "Otter",
+       "C3": "7",
+       "D3": "70",
+       "E3": "12",
+       "A4": "30/05/2026",
+       "B4": "Heron",
+       "C4": "9",
+       "D4": "90",
+       "E4": "15",
+       "A5": "06/06/2026",
+       "B5": "Otter",
+       "C5": "3",
+       "D5": "30",
+       "E5": "8",
+       "A6": "20/06/2026",
+       "B6": "Heron",
+       "C6": "6",
+       "D6": "60",
+       "E6": "11",
+       "A7": "04/07/2026",
+       "B7": "Otter",
+       "C7": "8",
+       "D7": "80",
+       "E7": "14",
+       "A8": "18/07/2026",
+       "B8": "Heron",
+       "C8": "5",
+       "D8": "50",
+       "E8": "10",
+       "A9": "25/07/2026",
+       "B9": "Otter",
+       "C9": "10",
+       "D9": "100",
+       "E9": "16"
+      },
+      "cols": 5,
+      "rows": 11,
+      "adv": [
+       "pivot",
+       "drill"
+      ],
+      "widths": {
+       "A": 98,
+       "B": 66,
+       "C": 66,
+       "D": 68,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "state": {
+       "pivot": {
+        "src": "A1:E9",
+        "data": [
+         [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         [
+          46144,
+          "Heron",
+          4,
+          40,
+          9
+         ],
+         [
+          46158,
+          "Otter",
+          7,
+          70,
+          12
+         ],
+         [
+          46172,
+          "Heron",
+          9,
+          90,
+          15
+         ],
+         [
+          46179,
+          "Otter",
+          3,
+          30,
+          8
+         ],
+         [
+          46193,
+          "Heron",
+          6,
+          60,
+          11
+         ],
+         [
+          46207,
+          "Otter",
+          8,
+          80,
+          14
+         ],
+         [
+          46221,
+          "Heron",
+          5,
+          50,
+          10
+         ],
+         [
+          46228,
+          "Otter",
+          10,
+          100,
+          16
+         ]
+        ],
+        "rows": [
+         "Boat"
+        ],
+        "cols": [],
+        "flt": [],
+        "vals": [
+         {
+          "f": "Income",
+          "fn": "Sum",
+          "nf": "general"
+         }
+        ],
+        "hide": {},
+        "ch": null,
+        "dt": [
+         "Date"
+        ],
+        "det": {
+         "v": "Sum of Income",
+         "at": {
+          "Boat": "heron"
+         },
+         "t": "Heron",
+         "head": [
+          "Date",
+          "Boat",
+          "People",
+          "Income",
+          "Fuel cost"
+         ],
+         "rows": [
+          [
+           "02/05/2026",
+           "Heron",
+           "4",
+           "40",
+           "9"
+          ],
+          [
+           "30/05/2026",
+           "Heron",
+           "9",
+           "90",
+           "15"
+          ],
+          [
+           "20/06/2026",
+           "Heron",
+           "6",
+           "60",
+           "11"
+          ],
+          [
+           "18/07/2026",
+           "Heron",
+           "5",
+           "50",
+           "10"
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "explain": "<p>Double-click 240. Four trips are on the new sheet: 40 + 90 + 60 + 50.</p>"
+    }
+   ],
+   "remember": [
+    "A pivot chart always shows what its pivot table shows.",
+    "You need two fields in Rows before you can expand or collapse.",
+    "Show Details makes a copy. Changing the copy does not change your list.",
+    "Hide the field buttons before you print or share the chart."
+   ]
+  }
+ ]
+}

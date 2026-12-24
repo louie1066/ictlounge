@@ -8745,6 +8745,45 @@ button.pv-chip { cursor: pointer; }
 .pv-panel [hidden] { display: none; }
 .pv-panel .pv-del { margin: 0 0 10px; }
 .pv-grid td[data-f] { cursor: cell; }
+/* Excel Expert, Section 7 (js/excel-pivot-dash.js): slicers, a second pivot table, the + and - buttons, Show Details and chart styles */
+.pv--wide { grid-template: none / minmax(0, 1fr); }
+.pv-side[hidden], .pv-slicers[hidden], .pv-details[hidden] { display: none; }
+.pv-listbtn { margin: 0 0 8px; }
+.pv-slicers { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+.pv-slicer { box-sizing: border-box; width: 13rem; max-width: 100%; padding: 6px 8px 8px; color: #1f1f1f; background: #fff; border: 1px solid #7f9db9; border-radius: 4px; }
+.pv-sl-top { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; padding: 0 0 5px; border-bottom: 1px solid #9bc2e6; }
+.pv-sl-name { flex: 1 1 auto; font-weight: 700; overflow-wrap: anywhere; }
+.pv-sl-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-width: 0; min-height: 0; padding: 0; color: #1f1f1f; background: #fff; border: 1px solid transparent; border-radius: 3px; cursor: pointer; }
+.pv-sl-icon:hover:not(:disabled) { border-color: #107c41; }
+.pv-sl-icon[aria-pressed="true"] { background: #cfe8d8; border-color: #107c41; }
+.pv-sl-icon:disabled { opacity: 0.4; cursor: default; }
+.lesson .lesson-card .pv .pv-slicer ul { list-style: none; margin: 0; padding: 0; max-height: 15rem; overflow-y: auto; }
+.lesson .lesson-card .pv .pv-slicer li + li { margin-top: 4px; }
+.pv-sl-btn { display: block; box-sizing: border-box; width: 100%; min-height: 32px; padding: 4px 8px; font: inherit; font-size: 0.92rem; text-align: left; color: #1f1f1f; background: #fff; border: 1px solid #bfbfbf; border-radius: 3px; cursor: pointer; }
+.pv-sl-btn[aria-pressed="true"] { background: #bdd7ee; border-color: #5b87ad; }
+.pv-sl-btn.is-empty { color: #595959; font-style: italic; }
+.pv-sl-btn:hover { border-color: #107c41; }
+.pv-sl-foot { display: grid; gap: 4px; margin-top: 8px; }
+.pv-fold { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 22px; height: 22px; min-width: 0; min-height: 0; margin: 0 6px 0 0; padding: 0; font: inherit; font-weight: 700; line-height: 1; vertical-align: middle; color: #1f1f1f; background: #fff; border: 1px solid #7f7f7f; border-radius: 2px; cursor: pointer; }
+.pv-sl-icon:focus-visible, .pv-sl-btn:focus-visible, .pv-fold:focus-visible, .pv-style:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.pv-details { grid-column: 1 / -1; min-width: 0; margin-top: 14px; padding-top: 10px; border-top: 3px dashed var(--xl-grid); }
+.pv-details .pv-chip { margin-top: 8px; }
+.pv-detgrid th.pv-head { text-align: left; }
+.pv-styles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 0.88rem; }
+.pv-style { display: inline-flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; padding: 3px; font: inherit; font-size: 0.8rem; line-height: 1.2; color: var(--text); background: var(--surface); border: 2px solid var(--xl-grid); border-radius: 4px; cursor: pointer; }
+.pv-style[aria-pressed="true"] { border-color: var(--xl-green); box-shadow: 0 0 0 1px var(--xl-green); }
+.pv-chartbar .xl-rb[aria-pressed="true"] { border-color: var(--xl-green); }
+.pv-style-2 .xl-ch-bg { fill: #262626; stroke: #262626; }
+.pv-style-2 .xl-ch-title, .pv-style-2 .xl-ch-text, .pv-style-2 .xl-ch-axt { fill: #f2f2f2; }
+.pv-style-2 .xl-ch-grid { stroke: #4d4d4d; }
+.pv-style-2 .xl-ch-in { fill: #1f1f1f; }
+.pv-style-3 .xl-ch-bg { fill: #eaf2fa; stroke: #1f3864; stroke-width: 2; }
+.pv-style-3 .xl-ch-grid { stroke: none; }
+.pv-style-4 .xl-ch-bg { fill: #fffdf3; stroke: #2e7d32; }
+.pv-style-4 .xl-ch-grid { stroke: #a5a58d; stroke-dasharray: 4 4; }
+.pv-style-3 .xl-ch-in, .pv-style-4 .xl-ch-in { fill: #ffffff; }
+.pv-style-3 .xl-ch-title { font-weight: 700; }
+@media (max-width: 767.98px) { .pv-slicer { width: 100%; } .pv-sl-btn { min-height: 40px; } .pv-sl-icon { width: 40px; height: 40px; } .pv-fold { width: 30px; height: 30px; } .pv-sl-foot { grid-template-columns: 1fr 1fr; } }
 /* Exam charts (Excel Advanced, Section 8): js/excel-charts.js */
 .cx { box-sizing: border-box; min-width: 0; margin: 10px 0; padding: 10px; border: 1px solid var(--xl-grid); border-radius: 6px; }
 .cx[hidden], .cx-panel[hidden], .cx-cut[hidden], .cx-bar[hidden] { display: none; }
