@@ -691,11 +691,100 @@ def section_6():
     write("group-and-ungroup", "A house made of a wall, a roof and a door has three frames. After Ctrl and G it is one group with one frame. You can move, copy and resize it as one. Ungroup, Ctrl and Shift and G, makes the objects separate again", p)
 
 
+def section_7():
+    ACC, T1, T2 = "#156082", "#c7d8df", "#e8eff3"
+
+    def table(x, y, widths, rows, h=34, size=19, head=True, right=(), plain=False):   # the Medium style of the practice slides. right: columns (from 0) with their text on the right
+        out = []
+        for r, row in enumerate(rows):
+            cx, top = x, head and r == 0
+            for c, t in enumerate(row):
+                w = widths[c]
+                out.append(f'<rect x="{cx}" y="{y + r * h}" width="{w}" height="{h}" fill="{"#ffffff" if plain else ACC if top else (T1 if (r - head) % 2 == 0 else T2)}" stroke="{INK if plain else "#ffffff"}" stroke-width="2"/>')
+                if t:
+                    out.append(text(cx + (w - 9 if c in right else 9), y + r * h + h / 2 + size * 0.36, t, size=size, anchor="end" if c in right else "start", bold=top, fill="#ffffff" if top and not plain else INK))
+                cx += w
+        return out
+
+    def chart(x, y, w, h, bars_, size=18, col=ACC):   # columns on a line, from 0. bars_: (name, number)
+        most, step = max(n for _, n in bars_), w / len(bars_)
+        out = [f'<path d="M{x} {y + h}H{x + w}" stroke="{INK}" stroke-width="3"/>']
+        for k, (name, n) in enumerate(bars_):
+            bh = (h - 26) * n / most
+            out += [f'<rect x="{x + k * step + step * 0.18:.1f}" y="{y + h - bh:.1f}" width="{step * 0.64:.1f}" height="{bh:.1f}" fill="{col}"/>', text(round(x + (k + 0.5) * step, 1), y + h + size + 4, name, size=size), text(round(x + (k + 0.5) * step, 1), round(y + h - bh - 7, 1), str(n), size=size, bold=True)]
+        return out
+
+    def tick(x, y, good, r=17):
+        return [f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GREEN[1] if good else RED[1]}"/>', f'<path d="M{x - 8} {y}l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>' if good else f'<path d="M{x - 7} {y - 7}l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>']
+
+    BOOKS = (("Mon", 12), ("Tue", 30), ("Wed", 18), ("Thu", 24))
+    # Course page picture
+    write("section-7-tables-and-charts", "Two slides. One has a table with clubs and days, the other has a column chart with four columns", [
+        text(240, 38, "Show facts and numbers", size=25, bold=True), slide(18, 66, 214, LINE, 4), slide(248, 66, 214, LINE, 4), *table(34, 92, (92, 92), (("Club", "Day"), ("Chess", "Monday"), ("Art", "Friday")), h=26, size=17),
+        *chart(268, 74, 174, 82, BOOKS, 17), text(125, 222, "Table", size=22, bold=True), text(125, 250, "exact facts", size=19), text(355, 222, "Chart", size=22, bold=True), text(355, 250, "compare numbers", size=19), text(240, 312, "Words, a table or a chart?", size=23)], h=340, w=480)
+
+    # 1. Words, table or chart
+    p = [text(320, 38, "Which one fits your facts?", size=26, bold=True)]
+    for y, col, name, a, b in ((58, AMBER, "Words", "One or two facts", ""), (192, BLUE, "Table", "Exact facts about", "many things"), (326, GREEN, "Chart", "Numbers that people", "should compare")):
+        p += [box(16, y, 608, 126, col, rx=12), text(40, y + 44, name, size=25, anchor="start", bold=True), text(40, y + 76, a, size=20, anchor="start"), text(40, y + 102, b, size=20, anchor="start")]
+    p += [f'<rect x="290" y="78" width="314" height="86" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>', text(447, 130, "We open at 9:00.", size=25, bold=True), *table(290, 206, (112, 118, 84), (("Club", "Day", "Room"), ("Chess", "Monday", "4"), ("Art", "Friday", "12")), h=32),
+          f'<rect x="290" y="336" width="314" height="106" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>', *chart(304, 340, 286, 74, BOOKS, 17)]
+    write("words-table-or-chart", "Three ways to show facts. Words are for one or two facts, such as We open at 9:00. A table is for exact facts about many things, such as the day and the room of each club. A chart is for numbers that people should compare, such as books on four days", p)
+
+    # 2. The same numbers twice
+    p = [text(320, 38, "The same numbers, two ways", size=26, bold=True), text(145, 84, "Books borrowed", size=21, bold=True), *table(40, 102, (112, 98), (("Day", "Books"), ("Mon", "12"), ("Tue", "30"), ("Wed", "18"), ("Thu", "24")), h=40, size=21, right=(1,)), text(450, 84, "Books borrowed", size=21, bold=True), *chart(300, 96, 310, 200, BOOKS, 20)]
+    p += [box(20, 344, 260, 112, BLUE, rx=10), text(150, 380, "You read each number.", size=20, bold=True), text(150, 412, "How many on Wednesday?", size=19), text(150, 440, "18", size=21, bold=True), box(300, 344, 320, 112, GREEN, rx=10), text(460, 380, "You see the answer at once.", size=20, bold=True), text(460, 412, "Which day was the busiest?", size=19), text(460, 440, "Tuesday", size=21, bold=True)]
+    write("same-numbers-table-and-chart", "The books borrowed on four days, in a table and in a column chart: Monday 12, Tuesday 30, Wednesday 18, Thursday 24. In the table you read each exact number. In the chart you see at once that Tuesday was the busiest day", p)
+
+    # 3. Rows, columns, cells
+    PETS = (("Pet", "Age", "Food"), ("Rabbit", "3", "Hay"), ("Parrot", "12", "Seeds"), ("Cat", "7", "Fish"))
+    p = [text(320, 38, "Rows, columns and cells", size=26, bold=True), *table(130, 110, (140, 110, 140), PETS, h=58, size=24, right=(1,))]
+    p += [f'<rect x="130" y="168" width="390" height="58" fill="none" stroke="#b45309" stroke-width="6"/>', f'<rect x="270" y="110" width="110" height="232" fill="none" stroke="#166534" stroke-width="6"/>', f'<rect x="380" y="284" width="140" height="58" fill="none" stroke="{PP}" stroke-width="6"/>',
+          text(62, 204, "Row", size=24, bold=True, fill="#92400e"), arrow("M90 197H122", color="#b45309", width=5), text(325, 78, "Column", size=24, bold=True, fill="#166534"), arrow("M325 84V104", color="#166534", width=5), text(585, 320, "Cell", size=24, bold=True, fill=PP), arrow("M556 313H528", color=PP, width=5)]
+    p += [box(40, 374, 560, 84, AMBER, rx=10), text(320, 408, "A row goes across. A column goes down.", size=22, bold=True), text(320, 440, "A cell is one box.", size=22)]
+    write("rows-columns-and-cells", "A table of pets with their age and food. A row goes across, a column goes down, and a cell is one box, such as the box with the word Fish", p)
+
+    # 4. The table grid
+    p = [text(320, 38, "Insert > Table", size=26, bold=True), box(20, 62, 262, 296, ("#f8fafc", LINE), rx=10, sw=2), text(151, 94, "3x4 Table", size=23, bold=True)]
+    p += [f'<rect x="{42 + c * 45}" y="{110 + r * 33}" width="39" height="27" fill="{"#ffd9a8" if c < 3 and r < 4 else "#ffffff"}" stroke="{"#b45309" if c < 3 and r < 4 else "#64748b"}" stroke-width="2.5"/>' for r in range(7) for c in range(5)]
+    p += [f'<path d="M158 230l0 34 9-8 6 15 8-3-6-15 12 0z" fill="{INK}" stroke="#ffffff" stroke-width="2"/>', arrow("M294 200H330", color=PP, width=6), slide(342, 102, 280, LINE, 4), text(360, 138, "Our clubs", size=23, anchor="start", bold=True), *table(360, 152, (82, 82, 82), (("", "", ""),) * 4, h=22)]
+    p += [text(482, 298, "3 columns and 4 rows", size=21, bold=True), box(40, 378, 560, 84, AMBER, rx=10), text(320, 412, "The first number is the columns.", size=22, bold=True), text(320, 444, "The second number is the rows.", size=22, bold=True)]
+    write("table-grid-on-a-slide", "Under Insert, Table there are small squares. The mouse points at the third square in the fourth line, and the menu says 3x4 Table. The slide gets a table with 3 columns and 4 rows. The first number is the columns, the second is the rows", p)
+
+    # 5. Tab
+    p = [text(320, 38, "Tab goes from cell to cell", size=26, bold=True), *table(30, 74, (130, 130), (("Name", "Snack"), ("Ivo", "Apple"), ("Sana", "Nuts")), h=56, size=22), *key(352, 126, "Tab", 90, 48, 22, ("#fde8e1", PP)), arrow("M306 214H458", color=PP, width=6)]
+    p += [*table(476, 74, (72, 72), (("Name", "Snack"), ("Ivo", "Apple"), ("Sana", "Nuts"), ("", "")), h=56, size=18), f'<rect x="162" y="188" width="126" height="52" fill="none" stroke="{PP}" stroke-width="5"/>', f'<rect x="477" y="243" width="70" height="54" fill="#ffffff" stroke="{PP}" stroke-width="5"/>', f'<path d="M488 256v28" stroke="{INK}" stroke-width="3"/>']
+    p += [text(160, 276, "the last cell", size=20), text(548, 330, "a new row", size=21, bold=True, fill=PP), box(24, 352, 288, 106, BLUE, rx=10), text(168, 392, "Tab", size=23, bold=True), text(168, 426, "the next cell", size=21), box(328, 352, 288, 106, GREEN, rx=10), text(472, 392, "Shift + Tab", size=23, bold=True), text(472, 426, "the cell before", size=21)]
+    write("tab-makes-a-new-row", "The cursor is in the last cell of a table. The Tab key makes a new empty row below. Tab goes to the next cell, and Shift and Tab goes to the cell before", p)
+
+    # 6. Header row
+    TRIP = (("Trip", "Price", "Places"), ("Zoo", "$8", "30"), ("Farm", "$5", "24"))
+    p = [text(320, 38, "A header row says what is what", size=26, bold=True), box(16, 60, 608, 180, RED, rx=12), *tick(48, 92, False), *table(84, 84, (120, 110, 110), TRIP[1:], h=48, size=23, head=False, right=(1, 2)), text(530, 118, "$8 and 30:", size=21, bold=True), text(530, 146, "what are they?", size=21), text(254, 218, "No header row", size=22, bold=True)]
+    p += [box(16, 256, 608, 202, GREEN, rx=12), *tick(48, 288, True), *table(84, 274, (120, 110, 110), TRIP, h=46, size=23, right=(1, 2)), text(530, 330, "A price, and", size=21, bold=True), text(530, 358, "free places", size=21, bold=True), text(254, 444, "With a header row", size=22, bold=True)]
+    write("header-row-on-a-slide", "Two tables about trips. Without a header row, nobody knows what $8 and 30 are. With the header row Trip, Price, Places, everyone knows that $8 is a price and 30 is the number of places", p)
+
+    # 7. A small table with big words
+    big = [("Day", "Time", "Class", "Room", "Notes")] + [(d, t, c, r, "") for d, t, c, r in (("Mon", "16:00", "Yoga", "2"), ("Mon", "18:00", "Judo", "1"), ("Tue", "16:00", "Dance", "2"), ("Wed", "17:00", "Boxing", "1"), ("Thu", "16:00", "Yoga", "2"), ("Fri", "18:00", "Judo", "1"))]
+    p = [text(320, 38, "Small table, big words", size=26, bold=True), slide(16, 62, 296, "#b91c1c", 4), slide(328, 62, 296, "#166534", 4)]
+    p += [f'<rect x="{30 + c * 53.6:.1f}" y="{100 + r * 17}" width="52" height="15.5" fill="{ACC if r == 0 else (T1 if r % 2 else T2)}"/>' for r in range(7) for c in range(5)] + [f'<rect x="{34 + c * 53.6:.1f}" y="{105 + r * 17}" width="{(26, 32, 34, 12, 0)[c]}" height="5" rx="2" fill="{"#ffffff" if r == 0 else "#475569"}"/>' for r in range(7) for c in range(4)]
+    p += [text(30, 90, "Classes", size=19, anchor="start", bold=True), text(342, 90, "Classes", size=19, anchor="start", bold=True), *table(342, 100, (88, 100, 80), (("Class", "Day", "Time"), ("Yoga", "Monday", "16:00"), ("Dance", "Tuesday", "16:00"), ("Boxing", "Friday", "17:00")), h=29, size=18)]
+    p += [*tick(40, 256, False), text(180, 263, "5 columns, 7 rows", size=21, bold=True), *tick(352, 256, True), text(494, 263, "3 columns, 4 rows", size=21, bold=True)]
+    p += [box(24, 294, 592, 164, AMBER, rx=12), text(320, 330, "Too much for one slide?", size=23, bold=True), text(320, 366, "Take away what people do not need.", size=21), text(320, 398, "Use two slides.", size=21), text(320, 430, "Print the long table and hand it out.", size=21)]
+    write("small-table-big-words", "Two slides with a table of classes. The table with 5 columns and 7 rows has tiny words. The table with 3 columns and 4 rows has words that everyone can read. When there is too much, take away what people do not need, use two slides, or print the long table", p)
+
+    # 8. Words left, numbers right
+    P = (("Drink", "Price"), ("Lemonade", "$2"), ("Hot chocolate", "$3"), ("Party jug", "$14"))
+    p = [text(320, 38, "Words left, numbers right", size=26, bold=True), *table(20, 72, (170, 110), P, h=52, size=22), *table(350, 72, (170, 110), P, h=52, size=22, right=(1,)), *tick(160, 316, False), *tick(490, 316, True), text(160, 362, "$2 or $14:", size=21, bold=True), text(160, 390, "hard to compare", size=21), text(490, 362, "The ones are under", size=21, bold=True), text(490, 390, "the ones", size=21, bold=True), f'<path d="M625 128V276" stroke="#dc2626" stroke-width="3" stroke-dasharray="7 5"/>']
+    p += [text(320, 444, "The heading goes on the same side as its numbers.", size=21)]
+    write("words-left-numbers-right", "Two price lists. When the prices are on the left, $2 and $14 are hard to compare. When they are on the right, the ones are under the ones. The heading goes on the same side as its numbers", p)
+
+
 section_1()
 section_2()
 section_3()
 section_4()
 section_5()
 section_6()
+section_7()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)
