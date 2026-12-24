@@ -22,7 +22,7 @@ def ok(good, label, extra=""):
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
-    def page(w, theme="light", h=900):
+    def page(w, theme="light", h=900, first=True):
         ph = w < 1000
         c = b.new_context(viewport={"width": w, "height": h}, has_touch=ph, is_mobile=ph, accept_downloads=True)
         c.add_init_script(f"try{{localStorage.setItem('fixwise-theme','{theme}')}}catch(e){{}}")
@@ -32,6 +32,7 @@ with sync_playwright() as p:
         g.on("dialog", lambda d: d.accept())
         g.goto(URL)
         g.wait_for_selector("[data-shape]")
+        if first: g.locator("[data-example]").select_option(label="Pass or fail (one decision)")
         return g
     def shot(g, name, sel="[data-stage]"):
         if SHOTS: g.locator(sel).screenshot(path=str(SHOTS / f"{name}.png"))
@@ -106,10 +107,10 @@ with sync_playwright() as p:
         press(g.locator("[data-no]")); press(g.locator("[data-step]"))
         ok("hat" in g.locator("[data-now]").inner_text(), f"{w}: No leads to the hat", g.locator("[data-now]").inner_text())
         # Every example runs by itself with Run
-        for i in range(8):
+        for i in range(9):
             g.locator("[data-example]").select_option(str(i))
             ok(g.locator("[data-shape]").count() > 4, f"{w}: example {i}")
-        g.locator("[data-example]").select_option("3"); g.locator("[data-speed]").fill("10")
+        g.locator("[data-example]").select_option(label="Times table (count with a loop)"); g.locator("[data-speed]").fill("10")
         press(g.locator("[data-auto]")); g.wait_for_selector("[data-ask]:not([hidden])")
         ok(g.locator("[data-auto]").inner_text() == "Pause", f"{w}: Pause while waiting")
         g.locator("[data-answer]").fill("4"); g.locator("[data-answer]").press("Enter")
@@ -141,6 +142,32 @@ with sync_playwright() as p:
         ok(not g.errs, f"{w}: no errors", g.errs)
         g.context.close()
 
+    # Live pictures: the ride opens, the password lets you in or keeps you out; the picture goes when the board is cleared and Undo brings it back
+    for w in (390, 1280):
+        g = page(w, first=False)
+        press = (lambda q: q.tap()) if w == 390 else (lambda q: q.click())
+        end = lambda: g.locator("[data-scene] strong").inner_text()
+        def run_with(*values):
+            press(g.locator("[data-end]"))
+            for v in values: g.locator("[data-answer]").fill(v); g.locator("[data-answer]").press("Enter")
+        ok(end() == "Who is next?", f"{w}: the ride waits", end())
+        run_with("139"); ok("stays shut" in end() and g.locator(".fs.is-on").count() == 0, f"{w}: too short", end())
+        run_with("140"); g.wait_for_timeout(900); ok("wheel turns" in end() and g.locator(".fs.is-on").count() == 1, f"{w}: the wheel turns", end())
+        if SHOTS: g.screenshot(path=str(SHOTS / f"ride-{w}.png"))
+        g.locator("[data-example]").select_option(label="Password with three tries")
+        run_with("cat"); g.wait_for_timeout(800)
+        ok("Wrong tries: 1" in end(), f"{w}: one wrong password", end())
+        a, z = g.locator("[data-answer]").bounding_box(), g.locator("[data-scene] svg").bounding_box()
+        ok(a["y"] > 60 and z["y"] + z["height"] < 900, f"{w}: the answer box and the picture are on the screen", (a, z))
+        if SHOTS: g.screenshot(path=str(SHOTS / f"password-{w}.png"))
+        g.locator("[data-answer]").fill("tiger7"); g.locator("[data-answer]").press("Enter"); ok("logged in" in end(), f"{w}: let in", end())
+        run_with("a", "b", "c"); g.wait_for_timeout(500); ok("locked out" in end(), f"{w}: kept out", end())
+        if SHOTS: g.screenshot(path=str(SHOTS / f"locked-{w}.png"))
+        press(g.locator("[data-clear]")); ok(g.locator("[data-scene]").is_hidden(), f"{w}: no picture on an empty board")
+        press(g.locator("[data-undo]")); ok(g.locator("[data-scene]").is_visible() and end() == "It waits for a password.", f"{w}: Undo brings it back")
+        ok(not g.errs, f"{w}: pictures, no errors", g.errs)
+        g.context.close()
+
     # Keyboard only
     g = page(1280)
     s = shape(g, "INPUT Score"); s.focus(); g.keyboard.press("ArrowRight"); ok("INPUT" in g.evaluate("document.activeElement.getAttribute('aria-label')"), "keyboard: focus stays")
@@ -150,7 +177,7 @@ with sync_playwright() as p:
     shape(g, "INPUT Score").focus(); g.keyboard.press("Enter"); g.locator("[data-join]").select_option(label='OUTPUT "Pass"')
     ok("Arrow moved" in msg(g), "keyboard: join from the list", msg(g))
     # Dragging a symbol, and typing a long text pushes the ones below down
-    g.locator("[data-example]").select_option("0")
+    g.locator("[data-example]").select_option(label="Pass or fail (one decision)")
     g.locator("[data-frame]").evaluate("e => e.scrollIntoView({ block: 'center' })"); g.wait_for_timeout(900); t = shape(g, "Try again"); z = t.locator(".fc-shape").first.bounding_box(); g.mouse.move(z["x"] + 40, z["y"] + 20); g.mouse.down(); g.mouse.move(z["x"] + 100, z["y"] + 60, steps=6); g.mouse.up()
     ok(abs(t.locator(".fc-shape").first.bounding_box()["x"] - z["x"] - 60) < 14, "drag moves a symbol")
     before = shape(g, "Score >= 50").get_attribute("transform"); shape(g, "INPUT Score").locator(".fc-shape").first.click(); g.locator(".fc [data-text]").fill("INPUT Score\nINPUT Name\nINPUT Year")
@@ -176,7 +203,7 @@ with sync_playwright() as p:
     # Layout: no sideways scrolling, buttons big enough on a phone
     for w in (320, 390, 768, 1024, 1280):
         for theme in ("light", "dark"):
-            g = page(w, theme)
+            g = page(w, theme, first=False)
             ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w} {theme}: page width", g.evaluate("document.documentElement.scrollWidth"))
             if w == 390:
                 small = g.evaluate("[...document.querySelectorAll('.fc button')].filter(b=>b.offsetParent&&b.offsetHeight<36).map(b=>b.textContent+b.offsetHeight)")

@@ -7,6 +7,7 @@
      chart       the chart to start with (see flowchart-core.js), or code: pseudocode to draw
      examples    [{ title, code }] for the example list         pseudocode   true: the "Draw from pseudocode" drop-down
      files       true: Save, Open and Download picture          check        true: the Check my flowchart button
+     scene       the name of a live picture that follows the run (js/flowchart-scenes.js). An example can have one too: { title, code, scene }
      symbols     the add buttons to show, from ["terminator", "input", "output", "process", "decision", "subroutine"]
      edit        false: a fixed flowchart that can only be run  run          false: no Run panel
      onChange    called after every change
@@ -65,7 +66,7 @@
       (o.run ? '<div class="fc-run" role="group" aria-label="Run the flowchart"><p class="fc-title">Run the flowchart</p><div class="fc-runbuttons"><button type="button" class="quiz-button" data-auto>Run</button>' + button("data-step", "Step") + button("data-end", "Run to end") + button("data-stop disabled", "Stop") + "</div>" +
         '<p class="fc-now" data-now role="status" aria-live="polite">' + HOW + "</p>" +
         '<form class="fc-ask" data-ask hidden><label for="' + id + '-ans" data-asklabel></label><div class="lg-row" data-asktyped><input type="text" id="' + id + '-ans" class="pdf-text tt-input" data-answer maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" class="quiz-button">Enter</button></div>' +
-        '<div class="lg-row" data-askyes hidden><button type="button" class="quiz-button" data-yes></button><button type="button" class="quiz-button" data-no></button></div></form>' +
+        '<div class="lg-row" data-askyes hidden><button type="button" class="quiz-button" data-yes></button><button type="button" class="quiz-button" data-no></button></div></form><div class="fc-scene" data-scene hidden></div>' +
         '<label class="fc-speed">Slow <input type="range" data-speed min="1" max="10" value="5" autocomplete="off" aria-label="Speed"> Fast</label>' + checkHtml() +
         '<p class="fc-label">Output</p><div class="fc-output" data-output tabindex="0" role="log" aria-label="Output"></div>' +
         '<p class="fc-label">Trace table</p><div class="fc-trace" data-trace tabindex="0" role="region" aria-label="Trace table"></div></div>' : "") + "</div></div>" +
@@ -107,6 +108,7 @@
       hideProblems();
       stopRun();
       render();
+      if (o.run) { showScene(); }
       if (o.onChange) { o.onChange(); }
     }
     function step(from, to, words) {
@@ -157,7 +159,8 @@
       zoom = Math.min(isFull() && !whole ? 1.25 : 1, c.w ? w / c.w : 1);
       if (whole) { zoom = Math.min(zoom, frame.clientHeight / c.h); }
       zoom = Math.max(whole ? ZOOMS[0] : 0.7, zoom);
-      fitHeight = Math.min(w < 500 ? 400 : 620, Math.max(w < 500 ? 360 : 460, Math.ceil(c.h * zoom) + 4));
+      const small = w < 500, pic = small && chart.scene;      // on a phone, a lower board leaves room for the live picture
+      fitHeight = Math.min(pic ? 300 : small ? 400 : 620, Math.max(pic ? 300 : small ? 360 : 460, Math.ceil(c.h * zoom) + 4));
       autoFit = !whole;
     }
     function setZoom(z, cx, cy) {      // keeps the same spot of the chart under the point (cx, cy) of the frame
@@ -398,6 +401,17 @@
       });
     }
 
+    // ---------- The live picture ----------
+
+    let picture = null;
+    function showScene() {
+      const place = $("scene"), all = window.FlowchartScenes, name = all && chart.shapes.length ? chart.scene : "";
+      if (!place) { return; }
+      if (!name || !all.SCENES[name]) { place.hidden = true; place.textContent = ""; picture = null; return; }
+      if (!picture || picture.name !== name) { picture = all.make(name); place.textContent = ""; place.appendChild(picture.root); place.hidden = false; }
+      picture.set(all.read(chart, runner));
+    }
+
     // ---------- Running ----------
 
     // Run, Step, an answer or a problem in the list: glide to the board, unless all of it can be seen already
@@ -448,6 +462,7 @@
       $("step").disabled = $("end").disabled = asks;
       $("now").textContent = !r ? HOW : r.error || (r.state === "input" ? "The flowchart is waiting for a value." : r.state === "ask" ? "You decide." : last ? last.text : "");
       $("now").classList.toggle("nt-error", !!r && r.state === "error");
+      $("now").hidden = asks;
       $("ask").hidden = !asks;
       if (asks) {
         const typedAnswer = r.state === "input";
@@ -462,6 +477,7 @@
       out.scrollTop = out.scrollHeight;
       showTrace();
       showWhy();
+      showScene();
       if (follow && r && r.at !== null && find(r.at)) { reveal(find(r.at), Infinity, 40); }
     }
     function showTrace() {      // a new row only when a value changes or something is shown, as in the Python Editor
@@ -650,7 +666,7 @@
       on("auto", "click", function () { if (timer) { pause(); return; } showBoard(); if (runner && (runner.state === "input" || runner.state === "ask")) { timer = -1; $("auto").textContent = "Pause"; } else { auto(); } });
       on("end", "click", function () { showBoard(); toEnd(); });
       on("stop", "click", stopRun);
-      on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "") { $("now").textContent = "Type a value first."; } else { const phone = !MOUSE; if (phone) { $("answer").blur(); } reply(v); window.setTimeout(showBoard, phone ? 350 : 0); } } });      // on a phone, wait for the keyboard to close
+      on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "") { $("asklabel").textContent = "Type a value for " + runner.wants + " first"; } else { const phone = !MOUSE; if (phone) { $("answer").blur(); } reply(v); window.setTimeout(showBoard, phone ? 350 : 0); } } });      // on a phone, wait for the keyboard to close
       on("yes", "click", function () { reply("yes"); });
       on("no", "click", function () { reply("no"); });
       on("why", "toggle", showWhy);
@@ -658,12 +674,13 @@
 
     // ---------- Examples and pseudocode ----------
 
+    function withScene(c, name) { if (name) { c.scene = name; } return c; }
     o.examples.forEach(function (x, i) { $("example").add(new Option(x.title, i)); });
     on("example", "change", function (e) {
       const x = o.examples[e.target.value];
       if (!x) { return; }
       if ($("code")) { $("code").value = x.code; $("codemessage").textContent = ""; }
-      load(F.fromPseudocode(x.code), "Flowchart drawn. Press Step or Run to try it.");
+      load(withScene(F.fromPseudocode(x.code), x.scene), "Flowchart drawn. Press Step or Run to try it.");
       e.target.value = "";
     });
     on("draw", "click", function () {
@@ -730,7 +747,7 @@
     }
     if (window.ResizeObserver) { new ResizeObserver(widthChanged).observe(frame); } else { window.addEventListener("resize", widthChanged); }
     if (o.code && $("code")) { $("code").value = o.code; }
-    load(o.chart ? F.clean(copy(o.chart)) : o.code ? F.fromPseudocode(o.code) : chart, "");
+    load(o.chart ? F.clean(copy(o.chart)) : o.code ? withScene(F.fromPseudocode(o.code), o.scene) : chart, "");
     if (o.run) { showRun(); }
 
     return { get: function () { return copy(chart); }, set: function (c) { load(F.clean(copy(c)), ""); }, check: function () { return F.check(chart); }, test: function (cases) { return F.test(chart, cases); }, say: say };
