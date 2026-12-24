@@ -41,9 +41,12 @@ async def main():
         async def by_hand(pg, st, phone):   # does what the solution says with clicks and keys
             press = pg.tap if phone else pg.click
             async def cell(row, field):
+                if await pg.locator(CUR + ".acc-one").count():   # a form with one record on the screen
+                    return CUR + f".acc-one [data-f='{[f[0] for f in st['base']['tables'][0]['fields']].index(field)}']"
                 f = await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+' .acc-grid thead th')].slice(1).findIndex(x=>x.textContent===n)", [CUR.strip(), field])
                 return CUR + f".acc-grid tbody tr:nth-child({row}) [data-f='{f}']"
             async def put(row, pairs):
+                if await pg.locator(CUR + ".acc-one").count() and row != int(await pg.input_value(CUR + ".acc-recbox")): await pg.fill(CUR + ".acc-recbox", str(row)); await pg.keyboard.press("Enter")
                 for x in re.split(r", (?=\w+ = )", pairs):
                     field, v = x.split(" = "); c = await cell(row, field)
                     if await pg.get_attribute(c, "type") == "checkbox":
@@ -72,6 +75,40 @@ async def main():
                 await press(CUR + f".acc-colbtn[aria-label*=' {f}']"); await press(CUR + f".acc-card .acc-menuline >> text={op}")
             async def column(f): return await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-q-f [data-q^='f']\")].findIndex(x=>x.value===n)", [CUR.strip(), f])
             for l in st["solution"]:
+                m = re.match(r"\[Create a form for (.+)\]", l)
+                if m:   # a click selects the table in the Navigation Pane. A tap opens it
+                    if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
+                    await press(CUR + f".acc-obj >> text=/^{m[1]}$/"); await press(CUR + ".acc-rb-form"); continue
+                m = re.match(r"\[Form Wizard: (.+?); (.+?); (Columnar|Tabular); (.+)\]", l)
+                if m:
+                    nx = CUR + ".acc-next"; await press(CUR + ".acc-rb-wizard")
+                    for f in m[2].split(", "): o = pg.locator(CUR + f".acc-qfield[aria-label='Choose {f}']"); await (o.tap() if phone else o.dblclick())
+                    await press(nx); await press(CUR + f".acc-card .acc-option >> text={m[3]}"); await press(nx); await pg.fill(CUR + ".acc-card input", m[4]); await press(nx); continue
+                if l in ("[Go to Form View]", "[Go to Layout View]"): await press(CUR + ".acc-rb-layout"); continue
+                m = re.match(r"\[Search for (.+)\]", l)
+                if m: await pg.fill(CUR + ".acc-search", m[1]); ok(await pg.locator(CUR + "td.is-found").count() == 1, "Search marks the value: " + l); continue
+                m = re.match(r"Form title: (.+)", l)
+                if m: await pg.fill(CUR + ".acc-ltitle", m[1]); continue
+                m = re.match(r"\[Delete box (\w+)\]", l)
+                if m: await press(CUR + f".acc-lval[aria-label='Box of {m[1]}']"); await press(CUR + ".acc-fb-gone"); continue
+                m = re.match(r"\[Move box (\w+) to (\d+)\]", l)
+                if m:   # a phone has the buttons, a computer drags
+                    v = CUR + f".acc-lval[aria-label='Box of {m[1]}']"; order = await pg.evaluate("c=>[...document.querySelectorAll(c+' .acc-lval')].map(x=>x.getAttribute('aria-label').slice(7))", CUR.strip()); a, z = order.index(m[1]), int(m[2]) - 1
+                    if phone:
+                        await press(v)
+                        for _ in range(abs(a - z)): await press(CUR + (".acc-fb-up" if z < a else ".acc-fb-down"))
+                    else:
+                        await pg.locator(v).scroll_into_view_if_needed(); b1, b2 = await pg.locator(v).bounding_box(), await pg.locator(CUR + f".acc-litem >> nth={z}").bounding_box()
+                        await pg.mouse.move(b1["x"] + 12, b1["y"] + 15); await pg.mouse.down(); await pg.mouse.move(b2["x"] + 200, b2["y"] + b2["height"] / 2, steps=5); await pg.mouse.move(b2["x"] + 200, b2["y"] + (4 if z < a else b2["height"] - 4), steps=3); await pg.mouse.up()
+                    ok((await pg.evaluate("c=>[...document.querySelectorAll(c+' .acc-lval')].map(x=>x.getAttribute('aria-label').slice(7))", CUR.strip()))[z] == m[1], "the box is in its new place: " + l); continue
+                m = re.match(r"Box (\w+): (.+)", l)
+                if m:
+                    for x in re.split(r", (?=(?:Label|Width) = )", m[2]):
+                        a, v = x.split(" = ", 1)
+                        if a == "Label": await pg.fill(CUR + f".acc-llabel[aria-label='Label of {m[1]}']", v); continue
+                        await press(CUR + f".acc-lval[aria-label='Box of {m[1]}']")
+                        while await pg.locator(CUR + ".wd-status >> text=wide enough").count() == 0: await press(CUR + ".acc-fb-more")
+                    continue
                 if l == "[Create a query in Design View]": await press(CUR + ".acc-rb-qcreate"); continue
                 m = re.match(r"\[Add table (.+)\]", l)
                 if m: await press(CUR + f".acc-card .acc-option >> text=/^{m[1]}$/"); await press(CUR + ".acc-ok"); continue
@@ -94,9 +131,12 @@ async def main():
                     continue
                 if l == "[Run]": await press(CUR + ".acc-rb-run"); continue
                 m = re.match(r"\[Close (.+)\]", l)
-                if m: await press(CUR + ".acc-tab.is-on .acc-tabclose"); continue
+                if m:
+                    await press(CUR + ".acc-tab.is-on .acc-tabclose")
+                    if await pg.locator(CUR + ".acc-card .acc-no").count(): await press(CUR + ".acc-no")   # a new form that is not kept
+                    continue
                 m = re.match(r"\[Save (.+?)(?: as (.+))?\]", l)
-                if m and await pg.locator(CUR + ".acc-qgrid").count():
+                if m and await pg.locator(CUR + ".acc-qgrid," + CUR + ".acc-lay," + CUR + ".acc-one").count():
                     if phone: await pg.tap(CUR + ".acc-rb-save")
                     else: await pg.keyboard.press("Control+s")
                     if m[2]: await pg.fill(CUR + ".acc-card input", m[2]); await press(CUR + ".acc-ok")
@@ -153,6 +193,7 @@ async def main():
                 m = re.match(r"Record (\d+)(?: \(.+?\))?: (.+)", l)
                 if m: await put(int(m[1]), m[2]); continue
                 m = re.match(r"New record: (.+)", l)
+                if m and await pg.locator(CUR + ".acc-one").count(): await press(CUR + ".acc-rec-new"); await put(int(await pg.input_value(CUR + ".acc-recbox")), m[1]); await press(CUR + ".acc-rec-prev"); continue
                 if m:
                     await press(CUR + ".acc-rb-add"); await put(await pg.locator(CUR + ".acc-grid tbody tr").count(), m[1]); await (pg.tap if phone else pg.click)(await cell(1, await pg.inner_text(CUR + ".acc-grid thead th:nth-child(3)"))); continue
                 m = re.match(r"Delete record (\d+)", l)
@@ -202,9 +243,9 @@ async def main():
                     pg = await page(w, theme, les, 0); steps = await pg.locator(".pc-step").count()
                     for k in range(max(1, steps)):
                         if steps: await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", k); await pg.wait_for_timeout(50)
-                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar,.acc-qtop').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
+                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar,.acc-qtop,.acc-fpanel,.acc-one').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
                         ok(over <= 1, f"too wide: {les} step {k + 1} at {w} {theme}", over)
-                        cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid input.acc-cell:not([data-d=d]),.acc-grid thead th,.acc-qgrid th,.acc-qtext,.acc-qfield')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
+                        cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid input.acc-cell:not([data-d=d]),.acc-grid thead th,.acc-qgrid th,.acc-qtext,.acc-qfield,.acc-llabel,.acc-ltitle')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
                         ok(not cut, f"cut-off words: {les} step {k + 1} at {w}", cut)
                         if SHOTS and ((w, theme) in ((390, "light"), (1280, "dark"), (768, "light"))) and steps: await pg.screenshot(path=SHOTS / f"{les}-{k + 1}-{w}-{theme}.png", full_page=True)
                     if SHOTS and not steps and w in (390, 1280): await pg.screenshot(path=SHOTS / f"{les}-{w}-{theme}.png", full_page=True)

@@ -1,4 +1,4 @@
-"""Makes the model answer PDFs of Access Basic for sections with queries (files/access-course/section-N-model-answer.pdf, A4): the design grid of each query and the
+"""Makes the model answer PDFs of Access Basic for sections with queries or forms (files/access-course/section-N-model-answer.pdf, A4): the design grid of each query and the
 result that you should get. The results come from the same code as the practice window (runQuery in js/access-course.js), so they cannot be different.
 Needs Node, Playwright and Chrome. Run: python3 scripts/make_access_answer_pdf.py [section numbers]"""
 import html
@@ -11,6 +11,7 @@ from playwright.sync_api import sync_playwright
 
 from make_access_section5 import BIKES, BIKES_DONE, QUERIES
 from make_access_section6 import VOL_QUERIES, VOLUNTEERS
+from make_access_section7 import BOOKING_FORM, BOOKINGS_DONE
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "files" / "access-course"
@@ -65,8 +66,34 @@ def section_6():
         block(f"{i}. {x['name']}", w, x, ("Result", VOLUNTEERS, "")) for i, (x, w) in enumerate(zip(VOL_QUERIES, words), 1)]
 
 
-SECTIONS = {5: section_5, 6: section_6}
-TIGHT = {6: "th, td { padding: .7mm 3mm; } table { margin-bottom: 2.5mm; } section { margin-bottom: 5mm; }"}   # four queries on three pages
+def drawn_form(form, table, record):
+    """A form in Form View, with one record of the table (record: its number)."""
+    names = [f[0] for f in table["fields"]]
+    row, out = table["rows"][record - 1], f'<div class=form><p class=ft>{html.escape(form["title"])}</p>'
+    for b in form["boxes"]:
+        name, x = (b, {}) if isinstance(b, str) else b
+        i = names.index(name)
+        out += f'<p class=fr><b>{html.escape(x.get("label", name))}</b><span style="width:{70 if name == "Owner" else 45}mm">{html.escape(drawn_date(row[i]) if table["fields"][i][1] == "date" else str(row[i]))}</span></p>'
+    return out + f'<p class=fb>Record: {record} of {len(table["rows"])}</p></div>'
+
+
+def section_7():
+    t = BOOKINGS_DONE
+    body = "".join(f'<tr{" class=new" if r[0] in (6, 9) else ""}>' + "".join(f'<td class="{"num" if f[1] in ("auto", "number") else ""}">{html.escape(v)}</td>' for f, v in zip(t["fields"], [str(r[0]), *r[1:4], drawn_date(r[4]), str(r[5])])) + "</tr>" for r in t["rows"])
+    grid_ = f'<table><thead><tr>{"".join(f"<th scope=col>{f[0]}</th>" for f in t["fields"])}</tr></thead><tbody>{body}</tbody></table>'
+    return "Section 7: Forms", "Pet sitter bookings. Your colours, and the sizes of your boxes, can be different. Access may show the dates in the style of your computer.", [
+        f"<section><h2>1. The finished form</h2><p>Look at record 4: you can read the whole name of the owner, with 28 letters and signs. Owner is above PetName, and three texts are new: the title, Name of pet and First day.</p>{drawn_form(BOOKING_FORM, t, 4)}</section>",
+        f"<section><h2>2. The new booking</h2><p>Luna is a new record, number 9. Access fills in the BookingID.</p>{drawn_form(BOOKING_FORM, t, 9)}</section>",
+        f"<section><h2>3. The table Bookings</h2><p>The form writes in the table. Record 6 has 6 days now, and record 9 is new. The field names are the same as before: a label on a form does not change them.</p>{grid_}</section>"]
+
+
+def drawn_date(v):
+    return f"{int(v[8:])}-{('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')[int(v[5:7]) - 1]}-{v[:4]}"
+
+
+SECTIONS = {5: section_5, 6: section_6, 7: section_7}
+TIGHT = {6: "th, td { padding: .7mm 3mm; } table { margin-bottom: 2.5mm; } section { margin-bottom: 5mm; }",
+         7: "th, td { padding: .8mm 3mm; min-width: 0; white-space: nowrap; } .form { width: 130mm; margin: 0 0 4mm; border: 1.5px solid #475569; border-radius: 2mm; } .ft { margin: 0 0 2mm; padding: 2mm 4mm; font-size: 14pt; font-weight: 700; color: #fff; background: #8f2f33; } .fr { display: flex; align-items: center; margin: 0; padding: .8mm 4mm; } .fr b { width: 38mm; } .fr span { border: 1px solid #64748b; padding: 1mm 2mm; } .fb { margin: 2mm 0 0; padding: 1.5mm 4mm; background: #e2e8f0; }"}   # four queries on three pages
 if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
