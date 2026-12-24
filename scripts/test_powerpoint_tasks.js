@@ -1,6 +1,7 @@
 // PowerPoint Basic: every task's starting slides fail its checks and every solution passes. Notes: each finished presentation is different from its start and
 // keeps the locked boxes. Also: quiz letters, gap lines that fit a phone, and saved work that comes back the same.
 // Usage: node scripts/test_powerpoint_tasks.js content/powerpoint-course/section-1.json [notes-1.json]
+require("../js/powerpoint-igcse.js");   // before the editor: PowerPoint for IGCSE ICT (content/powerpoint-igcse) needs it, and PowerPoint Basic does not notice it
 const P = require("../js/powerpoint-course.js"), fs = require("fs");
 let bad = 0, n = 0, letters = "";
 const say = (...a) => { bad++; console.log("PROBLEM:", ...a); };

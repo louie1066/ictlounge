@@ -1,19 +1,21 @@
 """PowerPoint Basic: does every task of the built sections by hand in Chrome (mouse and keyboard at 1280, taps at 390), tests the help ladder, saved work, Reset and
-full screen, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_powerpoint_browser.py [folder for pictures] [section numbers]"""
-import asyncio, functools, http.server, json, re, sys, threading
+full screen, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_powerpoint_browser.py [folder for pictures] [section numbers]
+For PowerPoint for IGCSE ICT: PPT_COURSE=powerpoint-igcse python3 scripts/test_powerpoint_browser.py ..."""
+import asyncio, functools, http.server, json, os, re, sys, threading
 from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+COURSE = os.environ.get("PPT_COURSE", "powerpoint-course")
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "build")))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", "computelounge-powerpointcourse-v1", ".pc-step.is-current "
+B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", "computelounge-powerpointcourse2-v1" if COURSE == "powerpoint-igcse" else "computelounge-powerpointcourse-v1", ".pc-step.is-current "
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
-course = json.loads((ROOT / "content/powerpoint-course/course.json").read_text(encoding="utf-8"))
+course = json.loads((ROOT / f"content/{COURSE}/course.json").read_text(encoding="utf-8"))
 ONLY = [int(x) for x in sys.argv[2:]]   # section numbers, to test only these
-LESSONS = [les for s in course["sections"] if s.get("file") and (not ONLY or s["number"] in ONLY) for les in json.loads((ROOT / "content/powerpoint-course" / s["file"]).read_text(encoding="utf-8"))["lessons"]]
+LESSONS = [les for s in course["sections"] if s.get("file") and (not ONLY or s["number"] in ONLY) for les in json.loads((ROOT / "content" / COURSE / s["file"]).read_text(encoding="utf-8"))["lessons"]]
 PAGES = [les["id"] for les in LESSONS] + [f"section-{s['number']}-notes" for s in course["sections"] if s.get("notes") and (not ONLY or s["number"] in ONLY)] + ["index"]
 PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
 bad = n = 0
@@ -35,7 +37,7 @@ async def main():
             pg = await c.new_page()
             pg.errs = []
             pg.on("pageerror", lambda e: pg.errs.append(str(e)))
-            await pg.goto(f"{B}powerpoint-course/{les}.html")
+            await pg.goto(f"{B}{COURSE}/{les}.html")
             await pg.wait_for_timeout(300)
             return pg
         async def submit(pg):
@@ -63,6 +65,13 @@ async def main():
             press = pg.tap if phone else pg.click
             thumb, tools = (lambda i: CUR + f".ppt-thumb >> nth={i}"), st["deck"].get("tools", ["new", "show"])
             title = lambda x: (x.get("title") or [""])[0]
+            for l in [x for x in extra if x.startswith("[Slides from Outline")]:   # PowerPoint for IGCSE ICT: the import. First the wrong slides go
+                extra.remove(l); m = re.match(r"\[Slides from Outline: (.+), after slide (\d+)\]$", l)
+                if st["deck"].get("history"): await press(CUR + ".ppt-rb-undo"); have, locks = have[:len(st["deck"]["history"][-1])], locks[:len(st["deck"]["history"][-1])]
+                if await pg.get_attribute(thumb(int(m[2]) - 1), "aria-current") is None: await press(thumb(int(m[2]) - 1))
+                await press(CUR + ".ppt-rb-newas"); await press(CUR + ".ppt-fromoutline"); await press(CUR + f".ppt-file-pick[data-file='{m[1]}']"); await press(CUR + ".ppt-file-ok"); await pg.wait_for_timeout(50)
+                new = await pg.evaluate("f => PowerPointMore.slidesOf(f)", next(f for f in st["deck"]["files"] if f["name"] == m[1]))
+                have[int(m[2]):int(m[2])] = [{k: plain(v) for k, v in s.items()} for s in new]; locks[int(m[2]):int(m[2])] = [[] for _ in new]
             async def menu(i, word, cls):   # the right-click menu, or the button on a phone
                 if phone: await press(thumb(i)); await press(CUR + cls)
                 else: await pg.click(thumb(i), button="right"); await pg.click(CUR + f".ppt-menu >> text={word}")
@@ -176,10 +185,11 @@ async def main():
                 return True
             for l in [x for x in extra if x.startswith("[Delete Table")]: await table_line(l); extra.remove(l)   # its box comes back, and words go there
             for i, w in enumerate(want):
-                lay = {"Two Content": "two", "Section Header": "section", "Title Only": "only", "Title and Content": "content"}.get(w.pop("layout", [""])[0])
+                lay = {"Two Content": "two", "Section Header": "section", "Title Only": "only", "Title and Content": "content", "Title Slide": "title"}.get(w.pop("layout", [""])[0])
                 if lay and [lay] != have[i]["layout"]:
                     await press(thumb(i)); await press(CUR + ".ppt-rb-layout"); await press(CUR + f".ppt-gallery [data-lay={lay}]")
                     if "subtitle" in have[i]: have[i]["body"] = have[i].pop("subtitle")[0].split("\n")
+                    elif lay == "title": have[i]["subtitle"] = have[i].pop("body", [])
                 for box, lines in w.items():
                     if [x for x in have[i].get(box, []) if x] == lines: continue
                     if await pg.get_attribute(CUR + f".ppt-thumb >> nth={i}", "aria-current") is None: await press(CUR + f".ppt-thumb >> nth={i}")
@@ -455,7 +465,7 @@ async def main():
                     await pg2.click(CUR + "[data-help=copy]"); ok(await submit(pg2), tid + ": the copied solution passes"); ok(not pg2.errs, tid + ": ladder errors", pg2.errs)
                     await pg.context.close(); await pg2.context.close()
         # saved work after loading the page again, Reset, Undo reset, F5 outside the slide, full screen with a show in it
-        if not ONLY or 1 in ONLY:
+        if COURSE == "powerpoint-course" and (not ONLY or 1 in ONLY):
             les, i = LESSONS[0], 5
             pg = await page(1280, "light", les["id"], i)
             title = CUR + ".ppt-slide.is-live .ppt-box-title"

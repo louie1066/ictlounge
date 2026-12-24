@@ -94,6 +94,7 @@
 
   var DOC = typeof document !== "undefined" ? document : null;
   var W = typeof window !== "undefined" && window.WordCourse ? window.WordCourse : typeof require === "function" ? require("./word-course.js") : null;
+  var MORE = (typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}).PowerPointMore || null;   // js/powerpoint-igcse.js, on the pages of PowerPoint for IGCSE ICT only
 
   /* ---------- 1. The presentation as data ---------- */
 
@@ -1114,6 +1115,9 @@
         var file = (st.did || {}).pdf;
         got = !file ? "is not there yet" : "folder" in c && loose(file.folder) !== loose(c.folder) ? "is in the folder " + file.folder : "name" in c && nameKey(file.name) !== nameKey(c.name) ? "is called " + file.name + ".pdf" : file.text !== deckText(st.slides) ? "is older than your last changes" : "";
         ok = !got;
+      } else if (MORE && MORE.checks[c.type]) {   // the checks of js/powerpoint-igcse.js
+        got = MORE.checks[c.type](c, st, { strict: strict, shown: shown });
+        ok = !got;
       }
       return { ok: ok, message: ok ? "" : String(c.fail || "").split("{got}").join(got) };
     });
@@ -1278,6 +1282,7 @@
       else if ((m = /^\[(Bring|Send) (.+) to the (?:front|back), slide (\d+)\]$/.exec(l))) { pics.push({ line: l, what: m[1], names: [m[2]], slide: Number(m[3]) }); }
       else if ((m = /^\[(Align (?:Left|Center|Right|Top|Middle|Bottom)|Distribute (?:Horizontally|Vertically)|Group|Ungroup), slide (\d+): (.+)\]$/.exec(l))) { pics.push({ line: l, what: m[1], names: m[3].split(" + "), slide: Number(m[2]) }); }
       else if ((m = /^\[(Notes) of slide (\d+): (.+)\]$/.exec(l) || /^\[(Slide numbers|Footer)(: .+?)(, not on the title slide)?\]$/.exec(l) || /^\[(Reading order) of slide (\d+): (.+)\]$/.exec(l))) { extras.push(m); }
+      else if (MORE && MORE.isStep(l)) { return; }   // it only tells the learner what to do
       else if (l.trim()) { throw new Error("A solution line that is not understood: " + l); }
     });
     var used = {}, find = function (r, i) {   // the slide it was at the start: the one with the same title, or the one in the same place
@@ -1427,7 +1432,7 @@
     var hasEnd = function (t) { return Array.isArray(cfg.tools) && cfg.tools.indexOf(t) >= 0; }, E;   // Section 9. E: the Notes pane, the Header & Footer box, the Reading Order pane and the checker
     var transOn = TRANS_SET.some(hasMove), animOn = ANIM_SET.some(hasMove);
     var textTools = ["font", "biu", "colour", "align", "line", "list"].filter(hasText), words = {};   // words: the spellings that are marked now
-    var rich = textTools.length > 0 || !!cfg.spell || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
+    var rich = textTools.length > 0 || !!cfg.spell || !!cfg.files || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
     var cur = null, T = {}, menuOpen = "", pressing = false;   // cur: the box that had the cursor last. T: the text buttons. menuOpen: the text menu that is open. pressing: a text button is at work
     var sorting = false, drag = null, menu = null;   // sorting: Slide Sorter is open. drag: the thumbnail that the mouse is moving. menu: the right-click menu
     var editors = {}, small = null, open = "", putting = false;   // open: the box that is in the typing box (small screens). putting: text goes into a box from here, not from the learner
@@ -1945,9 +1950,22 @@
         if (what === "layout") { b.setAttribute("aria-pressed", here().lay === k ? "true" : "false"); }
         gallery.appendChild(b);
       });
+      if (what === "new" && MORE && cfg.files) { gallery.appendChild(button("wd-opt ppt-fromoutline", "Slides from Outline\u2026", openOutline)); }
       gallery.hidden = false;
       app.querySelector(what === "new" ? ".ppt-rb-newas" : ".ppt-rb-layout").setAttribute("aria-expanded", "true");
       (gallery.querySelector("[aria-pressed=true]") || gallery.querySelector(".ppt-lay")).focus({ preventScroll: true });
+    }
+
+    function openOutline() {   // PowerPoint for IGCSE ICT: slides from a text file (js/powerpoint-igcse.js)
+      closeGallery();
+      closeText();
+      MORE.openOutline({ files: cfg.files, box: saveBox, button: button, elx: elx, close: function () { saveBox.hidden = true; toSlide(); }, add: function (l, words) {
+        settle();
+        var at = st.at, skin = changeSkin(here().skin, { bg: "" }), foot = footForNew(st.slides);
+        setSlides(st.slides.slice(0, at + 1).concat(l.map(function (x) { var s = readSlide(x, -1); return makeSlide(s.lay, s.text, [], -1, 0, s.fmt, skin, null, null, foot); }), st.slides.slice(at + 1)), at + 1);
+        toSlide();
+        say(words + " They are after slide " + (at + 1) + ".");
+      } });
     }
 
     // --- The Design buttons (Section 4). A theme changes every slide. A variant or other fonts change every slide that has the same theme as the open one

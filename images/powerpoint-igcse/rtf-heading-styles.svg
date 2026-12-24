@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>In an .rtf file, a line with the style Heading 1 becomes a slide title, and a line with the style Heading 2 becomes a bullet. In a second file with no heading styles, each of the three lines becomes a slide of its own</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In an .rtf file, the styles decide</text>
+  <text x="162" y="76" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With heading styles</text>
+  <text x="478" y="76" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No heading styles</text>
+  <path d="M20 92h260l24 24v134h-284z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M280 92v24h24" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="34" y="120" font-size="18" text-anchor="start" fill="#b7472a" font-weight="700" xml:space="preserve">tides.rtf</text>
+  <path d="M336 92h260l24 24v134h-284z" fill="#ffffff" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M596 92v24h24" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="350" y="120" font-size="18" text-anchor="start" fill="#b7472a" font-weight="700" xml:space="preserve">tides-plain.rtf</text>
+  <text x="34" y="158" font-size="17" text-anchor="start" fill="#b7472a" xml:space="preserve">Heading 1</text>
+  <text x="136" y="158" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The sea</text>
+  <text x="34" y="192" font-size="17" text-anchor="start" fill="#b7472a" xml:space="preserve">Heading 2</text>
+  <text x="136" y="192" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">It goes up</text>
+  <text x="34" y="226" font-size="17" text-anchor="start" fill="#b7472a" xml:space="preserve">Heading 2</text>
+  <text x="136" y="226" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">It goes down</text>
+  <text x="350" y="158" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The sea</text>
+  <text x="350" y="192" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">It goes up</text>
+  <text x="350" y="226" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">It goes down</text>
+  <path d="M162 256V288" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M478 256V288" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="44" y="300" width="236" height="128" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4"/>
+  <text x="60" y="338" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The sea</text>
+  <text x="60" y="374" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• It goes up</text>
+  <text x="60" y="406" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• It goes down</text>
+  <rect x="378" y="300" width="200" height="38" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="392" y="326" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The sea</text>
+  <rect x="378" y="345" width="200" height="38" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="392" y="371" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">It goes up</text>
+  <rect x="378" y="390" width="200" height="38" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="392" y="416" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">It goes down</text>
+  <text x="162" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1 slide</text>
+  <text x="478" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 slides</text>
+</svg>
