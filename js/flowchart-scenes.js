@@ -59,8 +59,44 @@
   // The padlock: the bar swings up when it is open
   function lock(x, y, open) { return line("M" + (x - 10) + " " + y + "v-10a10 10 0 0 1 20 0" + (open ? "v2" : "v10"), "#475569", 5) + rect(x - 16, y, 32, 25, open ? "#22c55e" : "#facc15", 'rx="4" ' + EDGE) + dot(x, y + 11, 3.5, INK, "") + line("M" + x + " " + (y + 12) + "v6", INK, 3); }
 
+  // Everyday flowcharts (Flowcharts Basic, Section 1): the steps done so far, in order. at(/sock/i) is the place of the first one that matches, or -1
+  function steps(m) {
+    const all = m.did.filter(function (s) { return s.type !== "terminator" && s.type !== "decision"; }).map(function (s) { return s.text; });
+    return { at: function (r) { return all.findIndex(function (t) { return r.test(t); }); }, count: function (r) { return all.filter(function (t) { return r.test(t); }).length; }, last: all[all.length - 1] || "", end: /^(stop|end)/i.test(m.now), none: !all.length };
+  }
+  // A foot seen from the side, with a leg above it. what: "bare", "sock", "shoe" (on a bare foot), "both" (shoe on a sock) or "wrong" (sock over the shoe)
+  function foot(x, what, laces) {
+    const leg = 'M' + (x - 13) + ' 26H' + (x + 13) + 'V84Q' + (x + 46) + ' 86 ' + (x + 54) + ' 104Q' + (x + 56) + ' 114 ' + (x + 44) + ' 114H' + (x - 13) + 'Z', sock = 'M' + (x - 15) + ' 50H' + (x + 15) + 'V83Q' + (x + 47) + ' 85 ' + (x + 56) + ' 103Q' + (x + 58) + ' 116 ' + (x + 45) + ' 116H' + (x - 15) + 'Z';
+    const stripes = line("M" + (x - 14) + " 58h28M" + (x - 14) + " 70h28", "#ffffff", 5);
+    const shoe = line('M' + (x - 19) + ' 80H' + (x + 15) + 'Q' + (x + 30) + ' 86 ' + (x + 52) + ' 92Q' + (x + 66) + ' 98 ' + (x + 64) + ' 114H' + (x - 19) + 'Z', INK, 2, "#2563eb") + rect(x - 21, 112, 88, 8, "#ffffff", 'rx="3" ' + EDGE) + (laces ? line("M" + (x + 20) + " 88q-12 -14 -2 -14t4 12q10 -12 12 -4t-14 6", "#facc15", 4) : line("M" + (x + 18) + " 88l8 6M" + (x + 28) + " 90l8 6", "#ffffff", 3));
+    if (what === "wrong") { return line(leg, INK, 2, SKIN) + line('M' + (x - 17) + ' 50H' + (x + 17) + 'V76Q' + (x + 34) + ' 84 ' + (x + 56) + ' 88Q' + (x + 76) + ' 96 ' + (x + 72) + ' 122H' + (x - 25) + 'Q' + (x - 30) + ' 100 ' + (x - 17) + ' 76Z', INK, 2, "#ef4444") + line("M" + (x - 16) + " 58h32M" + (x - 16) + " 70h32M" + (x + 30) + " 84l-6 37M" + (x + 52) + " 89l-4 32", "#ffffff", 5); }
+    return line(leg, INK, 2, SKIN) + (what === "bare" ? line("M" + (x + 40) + " 101v6M" + (x + 47) + " 104v5", INK, 1.5) : "") + (what === "sock" || what === "both" ? line(sock, INK, 2, "#ef4444") + stripes + line("M" + (x + 32) + " 87l-4 28", "#ffffff", 5) : "") + (what === "shoe" || what === "both" ? shoe : "");
+  }
+
   const YES = /welcome|accept|correct|unlock|granted|log(ged)? ?in|let in|come in|^ok/i, NO = /lock|wrong|reject|denied|refus|sorry|too |not |no\b|fail|again|incorrect/i;
   const SCENES = {
+    shoes: {
+      art: sky("#e0f2fe", "#a3e635") + slot("feet") + rect(56, 0, 46, 32, "#475569") + rect(186, 0, 46, 32, "#475569") + when("ON", confetti()),
+      see: function (m) {
+        const s = steps(m), sock = s.at(/sock/i), shoe = s.at(/shoe/i), lace = s.at(/lace/i), wrong = shoe >= 0 && sock > shoe;
+        const what = wrong ? "wrong" : sock >= 0 && shoe >= 0 ? "both" : sock >= 0 ? "sock" : shoe >= 0 ? "shoe" : "bare", good = s.end && what === "both" && (lace < 0 || lace > shoe), tied = lace >= 0 && lace > shoe && !wrong;
+        return { on: good, flags: { ON: good }, slots: { feet: foot(78, what, tied) + foot(208, what, tied) },
+          say: wrong ? "The socks are on top of the shoes!" : what === "both" ? "Socks first, then shoes." : what === "sock" ? "The socks are on." : what === "shoe" ? "The shoes are on, with no socks." : "Bare feet.",
+          end: wrong ? (lace > sock ? "You cannot find the laces." : "That looks very silly.") : good ? "You are ready to go!" : tied ? "The laces are tied." : lace >= 0 ? "There were no shoes to tie." : what === "both" ? "They fit well." : what === "sock" ? "Now the shoes can go on." : what === "shoe" ? "What comes next?" : "Time to get dressed." };
+      }
+    },
+    teeth: {
+      art: sky("#cffafe", "#67e8f9") + dot(120, 66, 62, SKIN) + line("M60 50q8 -50 60 -48q54 -2 60 48q-14 -26 -60 -26q-46 0 -60 26z", INK, 2, "#7c2d12") + dot(98, 50, 4.5, INK, "") + dot(142, 50, 4.5, INK, "") + line("M116 60q4 6 8 0", INK, 2) + slot("mouth") + slot("brush") + when("ON", '<g fill="#facc15" stroke="#a16207" stroke-width="1.5">' + [[62, 96], [180, 98], [206, 30]].map(function (p) { return '<path d="M' + p[0] + " " + (p[1] - 12) + 'l3.5 8.5l8.5 3.5l-8.5 3.5l-3.5 8.5l-3.5 -8.5l-8.5 -3.5l8.5 -3.5z"/>'; }).join("") + "</g>"),
+      see: function (m) {
+        const s = steps(m), paste = s.at(/toothpaste/i), brush = s.at(/^brush|brush your teeth/i), rinse = s.at(/rinse/i), foamy = brush >= 0 && paste >= 0 && paste < brush, clean = foamy, foam = foamy && !(rinse > brush), good = s.end && clean && !foam;
+        const tooth = clean ? "#ffffff" : "#fde68a", now = /rinse/i.test(m.now) ? "rinse" : /^brush|brush your teeth/i.test(m.now) ? "brush" : "";
+        const mouth = line("M88 78h64q-2 30 -32 30t-32 -30z", INK, 2, "#9f1239") + line("M91 79h58v9h-58z", INK, 1.5, tooth) + line("M101 79v9M111 79v9M120 79v9M129 79v9M139 79v9", INK, 1) + (foam ? [[84, 86, 9], [98, 96, 10], [114, 101, 10], [130, 100, 10], [146, 93, 9], [106, 86, 6], [138, 84, 6]].map(function (c) { return dot(c[0], c[1], c[2], "#ffffff", 'stroke="#7dd3fc" stroke-width="2"'); }).join("") : "");
+        const bx = now === "brush" ? 140 : 214, by = now === "brush" ? 84 : 72, tool = now === "rinse" ? line("M222 50h44l-6 56h-32z", INK, 2, "#e0f2fe") + line("M225 68h38l-4 36h-30z", INK, 1.5, "#38bdf8") : rect(bx, by, 96, 9, "#a855f7", 'rx="4" ' + EDGE) + rect(bx, by - 11, 24, 11, "#f8fafc", EDGE) + (paste >= 0 && brush < 0 ? line("M" + (bx + 2) + " " + (by - 15) + "q5 -7 10 0t10 0", "#14b8a6", 6) : "");
+        return { on: good, flags: { ON: good }, slots: { mouth: mouth, brush: tool },
+          say: s.none ? "Yellow teeth and a dry brush." : brush < 0 ? (paste >= 0 ? "There is toothpaste on the brush." : "You rinse your mouth.") : !foamy ? "The brush has no toothpaste on it." : foam ? "Brush, brush! There is a lot of foam." : "The foam is gone.",
+          end: good ? "Your teeth are clean and shiny!" : s.end ? (foam ? "Oh no! You leave with foam all over your mouth." : "Oh no! Your teeth are still yellow.") : s.none ? "Time to brush." : brush < 0 ? (paste >= 0 ? "Now it can clean." : "Nothing is clean yet.") : !foamy ? "Your teeth stay yellow." : foam ? "The teeth get white." : "Your teeth are white." };
+      }
+    },
     ride: {
       art: sky("#e0f2fe", "#86efac") + wheel(250, 62, 44) +
         rect(12, 14, 14, 104, "#fef9c3") + line("M26 48H72", "#dc2626", 3) + word(51, 43, "140 cm", 12, "#b91c1c") + line("M12 83h7M12 31h7M12 66h5M12 100h5", INK, 2) +
