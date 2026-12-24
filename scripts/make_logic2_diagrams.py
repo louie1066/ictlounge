@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_logic_diagrams as D   # noqa: E402
 from make_logic_diagrams import AMBER, BLUE, GREEN, GREY, INK, LINE, ON, PURPLE, RED, WHITE, arrow, bit, box, circuit, gate, head, lamp, split_circuit, switch, table_stages, text, tt, wire   # noqa: E402,F401
-from make_logic2_section3 import ALT2   # noqa: E402   (the list of Section 1, with the lines of Sections 2 and 3 added)
+from make_logic2_section4 import ALT2   # noqa: E402   (the list of Section 1, with the lines of Sections 2 to 4 added)
 
 OUT2 = Path(__file__).resolve().parent.parent / "images" / "logic-course-2"
 D.ALT.update(ALT2)
@@ -558,11 +558,215 @@ def section_3b():
     write("two-key-safe", "two-key-safe", parts)
 
 
+def numbered(expr, x, y, s, gates, stage=9, numbers=True, size=28):
+    """A circuit of any size from the build board, drawn in stages (Section 4). gates: [(expression of the gate, stage)], in the order P, Q, R, X.
+    A gate that is written twice in the expression is drawn once. X is drawn with the last stage. numbers: 1, 2, 3 in the gates, not their names.
+    x, y: the letters' left edge and the height of row 0. Returns (parts, right edge, {expression: (x, y)}, dots)."""
+    order = sorted(set(re.findall(r"\b[A-Z]\b", expr)))
+    m = json.loads(subprocess.run(["node", str(Path(__file__).with_name("logic_layout.js")), json.dumps([expr, order, 0])], capture_output=True, text=True, check=True).stdout)
+    X, Y = lambda v: x + (v - 46) * s, lambda v: y + (v - 38) * s
+    level = {e: k for e, k in gates}
+    last = max(level.values())
+    when = {p["id"]: 0 if p["type"] == "in" else last if p["type"] == "out" else level[p["says"]] for p in m["parts"]}
+    seen = [w for w in m["wires"] if when[w["to"]] <= stage]
+    step = lambda k: f"M{X(float(k[2])):.1f} {Y(float(k[3])):.1f}" if k[1] == "M" else f"H{X(float(k[2])):.1f}" if k[1] == "H" else f"V{Y(float(k[2])):.1f}"
+    parts = [f'<path d="{re.sub(r"([MHV])([0-9.]+)(?: ([0-9.]+))?", step, w["d"])}" stroke="{INK}" stroke-width="3.5" fill="none" stroke-linejoin="round"/>' for w in seen]
+    dots = [(X(d["x"]), Y(d["y"]), d["from"]) for d in m["dots"] if sum(w["from"] == d["from"] for w in seen) > 1]   # a dot needs two wires
+    parts += [f'<circle cx="{a:.1f}" cy="{b:.1f}" r="7" fill="{INK}"/>' for a, b, _ in dots]
+    where, right = {}, 0
+    for p in m["parts"]:
+        px, py = X(p["x"]), Y(p["y"])
+        if p["type"] == "in":
+            parts.append(text(round(X(39)), round(py + size * .36), p["id"], size=size, bold=True))
+        elif p["type"] == "out":
+            right = px + size * 1.1
+            parts += [text(round(px + size * .6), round(py + size * .36), "X", size=size, bold=True)] if stage >= last else []
+        elif when[p["id"]] <= stage:
+            where[p["says"]] = (px, py)
+            k = [e for e, _ in gates].index(p["says"])
+            parts += gate(p["type"], px, py, 1.2 * s, name=not numbers, sw=3.5, lead=6)[0]
+            if numbers:
+                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if k == len(gates) - 1 else PURPLE, 15)
+    return parts, right, where, dots
+
+
+TINTS = (PURPLE, AMBER, GREEN)   # columns P, Q and R. X is blue
+
+
+def big_pages(n, short, lines, gates, stages, brackets):
+    """The four diagrams of a circuit in Section 4: the parts, the table, to the expression, to the circuit.
+    lines: the expression on two lines. gates: [(expression, short form, stage)] for P, Q, R and X. stages: [(title, lines of text)].
+    brackets: [(line, text to mark, which one, label, height 1 or 2, number of the gate)]."""
+    expr = " ".join(lines)
+    names, cols = "PQR"[:len(gates) - 1] + "X", TINTS[:len(gates) - 1] + (BLUE,)
+    order = [(e, k) for e, _, k in gates]
+
+    # The parts, with a line under each pair of brackets
+    size = 38 if len(lines[1]) < 22 else 35
+    cw = size * .6
+    left = 320 - max(len("X = " + lines[0]), len("    " + lines[1])) * cw / 2
+    rows = ("X = " + lines[0], "    " + lines[1])
+    parts = [head("What each pair of brackets does")]
+    for k, t in enumerate(rows):
+        body = t.strip()
+        x0 = left + (len(t) - len(t.lstrip())) * cw
+        parts.append(text(f"{x0:.1f}", (100, 238)[k], body, size=size, bold=True, mono=True, anchor="start").replace(" xml:space", f' textLength="{len(body) * cw:.0f}" xml:space'))
+    for ln, t, nth, label, high, g in brackets:
+        at = -1
+        for _ in range(nth):
+            at = rows[ln].index(t, at + 1)
+        x1, x2, y = left + at * cw + 2, left + (at + len(t)) * cw - 2, (100, 238)[ln] + (14 if high == 1 else 54)
+        parts += [f'<path d="M{x1:.0f} {y}v9H{x2:.0f}v-9" fill="none" stroke="{cols[g][1]}" stroke-width="4" stroke-linejoin="round"/>', text(round((x1 + x2) / 2), y + 32, label, size=22, bold=True, fill=cols[g][1])]
+    two = len(gates) == 4
+    for k, (_, how, _) in enumerate(gates):
+        x, y, w = (16 + 308 * (k % 2), 340 + 64 * (k // 2), 300) if two else (90, 334 + 47 * k, 460)
+        h = 56 if two else 42
+        parts += [box(x, y, w, h, cols[k]), *number(x + 28, y + h / 2, k + 1, cols[k], 15), text(x + 54, y + h / 2 + 8, f"{names[k]} = {how}", size=24, bold=True, anchor="start")]
+    write(f"bigger-parts-{short}", f"s4-parts-{n}", parts)
+
+    # The table. Each column has the number and the colour of its gate
+    work = [e for e, _, _ in gates[:-1]]
+    many = len(values_of(expr))
+    ins = len(set(re.findall(r"\b[A-Z]\b", expr)))
+    across, cw, rh = ins + len(gates), 47 if ins == 3 else 54, 40 if many == 8 else 58
+    top = 106
+    done = tt(expr, 14, top, cw=cw, rh=rh, size=24, work=work)
+    parts = [head("Fill in one column at a time")]
+    for r in range(many + 1):
+        for c in range(across):
+            cell, value = done[2 * (r * across + c)], done[2 * (r * across + c) + 1]
+            if c >= ins:
+                cell = re.sub(r'fill="[^"]+"', f'fill="{cols[c - ins][0]}"', cell, count=1)
+            parts += [cell, value]
+    x = 14 + across * cw + 14
+    for k, (_, how, _) in enumerate(gates):
+        parts += number(14 + (ins + k + .5) * cw, 82, k + 1, cols[k], 16)
+        y, h = top + k * 88, 80
+        parts += [box(x, y, 626 - x, h, cols[k]), *number(x + 26, y + h / 2, k + 1, cols[k], 16), text(x + 50, y + 34, f"Column {names[k]}", size=21, bold=True, anchor="start", fill=cols[k][1]), text(x + 50, y + 62, how, size=23, bold=True, anchor="start")]
+    write(f"bigger-table-{short}", f"s4-table-{n}", parts)
+
+    # From the circuit to the expression
+    s = 1.12
+    lift = 0 if ins == 3 else 36 * s   # with two inputs, row 0 is empty
+    _, right, _, _ = numbered(expr, 0, 0, s, order)
+    parts = [head("From circuit to expression"), box(16, 54, 608, 212, WHITE), *numbered(expr, (640 - right) / 2, 82 - lift + (0 if ins == 3 else 26), s, order)[0]]
+    h = 50 if two else 66
+    for k, (e, _, _) in enumerate(gates):
+        y = 274 + k * h
+        full = k == len(gates) - 1
+        t = f"X = {e}" if full else f"({e})"
+        parts += [box(16, y, 608, h - 6, BLUE if full else PURPLE), *number(44, y + (h - 6) / 2, k + 1, BLUE if full else PURPLE, 15), mono(612, y + (h - 6) / 2 + 8, t, 21 if len(t) < 40 else 19, anchor="end")]
+        if not full:
+            parts.append(text(70, y + (h - 6) / 2 + 8, f"Gate {k + 1}", size=22, bold=True, anchor="start"))
+    write(f"bigger-to-expression-{short}", f"s4-expr-{n}", parts)
+
+    # From the expression to the circuit, in stages
+    parts = []
+    tall = 462 / len(stages)
+    for k, (title, more) in enumerate(stages):
+        y, col = 8 + k * (tall + 4), BLUE if k == len(stages) - 1 else PURPLE
+        s = .82 if ins == 2 else .78
+        drop = (tall - 144 * s) / 2 if ins == 3 else (tall - 72 * s) / 2 - 36 * s
+        if n == 4:
+            drop -= 14   # its lowest gate is one row lower
+        parts += [box(8, y, 624, tall - 2, col), text(24, y + 40, title, size=23, bold=True, anchor="start"), *[text(24, y + 74 + j * 28, t, size=21, anchor="start") for j, t in enumerate(more)], *numbered(expr, 264, y + drop, s, order, k + 1, size=26)[0]]
+    write(f"bigger-to-circuit-{short}", f"s4-circuit-{n}", parts)
+
+
+def values_of(expr):
+    from make_logic_section1 import values
+    return values(expr)
+
+
+def section_4a():
+    """Section 4, lessons 1 to 4 (24 Dec 2026)."""
+    big_pages(1, "xor-nand-xor-not", ("((A XOR B) NAND C)", "XOR (NOT B)"), [("A XOR B", "A XOR B", 1), ("(A XOR B) NAND C", "P NAND C", 2), ("NOT B", "NOT B", 1), ("((A XOR B) NAND C) XOR (NOT B)", "Q XOR R", 3)],
+              [("1. First gates", ["XOR takes A and B.", "NOT takes B."]), ("2. Middle gate", ["NAND takes gate 1", "and C."]), ("3. Last gate", ["XOR takes gates", "2 and 3. Join it to X."])],
+              [(0, "(A XOR B)", 1, "P", 1, 0), (0, "((A XOR B) NAND C)", 1, "Q", 2, 1), (1, "(NOT B)", 1, "R", 1, 2), (1, "XOR", 1, "Last gate", 1, 3)])
+    big_pages(2, "xor-or-nand-not", ("((A XOR B) OR C)", "NAND (NOT A)"), [("A XOR B", "A XOR B", 1), ("(A XOR B) OR C", "P OR C", 2), ("NOT A", "NOT A", 1), ("((A XOR B) OR C) NAND (NOT A)", "Q NAND R", 3)],
+              [("1. First gates", ["XOR takes A and B.", "NOT takes A."]), ("2. Middle gate", ["OR takes gate 1", "and C."]), ("3. Last gate", ["NAND takes gates", "2 and 3. Join it to X."])],
+              [(0, "(A XOR B)", 1, "P", 1, 0), (0, "((A XOR B) OR C)", 1, "Q", 2, 1), (1, "(NOT A)", 1, "R", 1, 2), (1, "NAND", 1, "Last gate", 1, 3)])
+    big_pages(3, "or-from-nand", ("(A NAND A)", "NAND (B NAND B)"), [("A NAND A", "A NAND A", 1), ("B NAND B", "B NAND B", 1), ("(A NAND A) NAND (B NAND B)", "P NAND Q", 2)],
+              [("1. Brackets first", ["Join A to both dots of", "gate 1. Join B to both", "dots of gate 2."]), ("2. The last gate", ["Join gates 1 and 2 to", "a third NAND gate.", "Then join it to X."])],
+              [(0, "(A NAND A)", 1, "P", 1, 0), (1, "(B NAND B)", 1, "Q", 1, 1), (1, "NAND", 1, "Last gate", 1, 2)])
+    big_pages(4, "xor-from-nand", ("(A NAND (A NAND B))", "NAND (B NAND (A NAND B))"), [("A NAND B", "A NAND B", 1), ("A NAND (A NAND B)", "A NAND P", 2), ("B NAND (A NAND B)", "B NAND P", 2), ("(A NAND (A NAND B)) NAND (B NAND (A NAND B))", "Q NAND R", 3)],
+              [("1. Shared gate", ["Gate 1 takes A and B."]), ("2. Middle gates", ["Gate 2 takes A and", "gate 1. Gate 3 takes", "B and gate 1."]), ("3. Last gate", ["Gate 4 takes gates", "2 and 3. Join it to X."])],
+              [(0, "(A NAND B)", 1, "P", 1, 0), (0, "(A NAND (A NAND B))", 1, "Q", 2, 1), (1, "(A NAND B)", 1, "P again", 1, 0), (1, "(B NAND (A NAND B))", 1, "R", 2, 2)])
+
+    # 1. First, middle and last gates
+    expr = "((A XOR B) NAND C) XOR (NOT B)"
+    order = [("A XOR B", 1), ("(A XOR B) NAND C", 2), ("NOT B", 1), (expr, 3)]
+    draw, right, where, _ = numbered(expr, 70, 100, 1.22, order, numbers=False, size=32)
+    mx, my = where["(A XOR B) NAND C"]
+    parts = [head("Where does each gate get its inputs?"), box(16, 58, 608, 252, WHITE), f'<rect x="{mx + 4:.0f}" y="{my - 38:.0f}" width="{90 * 1.0:.0f}" height="76" rx="12" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="4" stroke-dasharray="8 6"/>', *draw]
+    for k, (t, a, col) in enumerate((("First gates: XOR and NOT", "Only from the letters", PURPLE), ("Middle gate: NAND", "From another gate, and C", AMBER), ("Last gate: XOR", "From gates. It gives X", BLUE))):
+        parts += [box(16, 320 + k * 50, 608, 44, col), text(34, 350 + k * 50, t, size=22, bold=True, anchor="start"), text(608, 350 + k * 50, a, size=21, anchor="end")]
+    write("bigger-middle-gate", "s4-middle", parts)
+
+    # 2. Trace a wrong row
+    expr = "((A NOR B) OR C) NAND (NOT A)"
+    order = [("A NOR B", 1), ("(A NOR B) OR C", 2), ("NOT A", 1), (expr, 3)]
+    parts = [head("Trace row A = 0, B = 0, C = 0"), box(16, 56, 608, 206, WHITE), *numbered(expr, 110, 86, 1.05, order)[0]]
+    right_, wrong = "((A XOR B) OR C) NAND (NOT A)", expr
+    zero = lambda e: D.run(D.tree(e), {"A": 0, "B": 0, "C": 0})
+    good = [zero(e) for e in ("A XOR B", "(A XOR B) OR C", "NOT A", right_)]
+    bad = [zero(e) for e in ("A NOR B", "(A NOR B) OR C", "NOT A", wrong)]
+    for r, (label, vals) in enumerate((("", "PQRX"), ("Must be", good), ("Glitch has", bad))):
+        y = 274 + r * 46
+        parts.append(text(196, y + 32, label, size=23, bold=True, anchor="end"))
+        for c, v in enumerate(vals):
+            fill = "#e2e8f0" if not r else RED[0] if good[c] != bad[c] and r == 2 else "#ffffff"
+            parts += [f'<rect x="{212 + c * 96}" y="{y}" width="96" height="46" fill="{fill}" stroke="{LINE}" stroke-width="2"/>', text(260 + c * 96, y + 33, v, size=26, bold=True)]
+    parts += [f'<rect x="214" y="322" width="92" height="88" rx="6" fill="none" stroke="{RED[1]}" stroke-width="5"/>', text(320, 450, "P is the first wrong column. So look at gate 1.", size=24, bold=True, fill=RED[1])]
+    write("bigger-trace-a-row", "s4-trace", parts)
+
+    # 3. NOT from one NAND gate
+    parts = [head("Join both inputs to A"), box(16, 56, 608, 150, WHITE)]
+    g, ox, ys = gate("NAND", 250, 131, 2.6, sw=4, name=True)
+    parts += [*g, text(120, 141, "A", size=36, bold=True), f'<path d="M144 131H200M250 {ys[0]:.0f}H200V{ys[1]:.0f}H250" stroke="{INK}" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="200" cy="131" r="8" fill="{INK}"/>', text(ox + 28, 143, "X", size=36, bold=True)]
+    rows = (("0", "0", "1"), ("0", "1", "1"), ("1", "0", "1"), ("1", "1", "0"))
+    for c, t in enumerate(("in 1", "in 2", "X")):
+        parts += [f'<rect x="{30 + c * 76}" y="222" width="76" height="44" fill="#e2e8f0" stroke="{LINE}" stroke-width="2"/>', text(68 + c * 76, 252, t, size=23, bold=True)]
+    for r, row in enumerate(rows):
+        on = r in (0, 3)
+        for c, v in enumerate(row):
+            parts += [f'<rect x="{30 + c * 76}" y="{266 + r * 44}" width="76" height="44" fill="{"#fef3c7" if on else "#f1f5f9"}" stroke="{LINE}" stroke-width="2"/>', text(68 + c * 76, 297 + r * 44, v, size=25, bold=on, fill=INK if on else "#64748b")]
+    for r in (1, 2):
+        parts.append(f'<path d="M36 {288 + r * 44}H252" stroke="{RED[1]}" stroke-width="4"/>')
+    parts += [box(284, 222, 340, 98, RED), text(454, 262, "These two rows", size=23, bold=True), text(454, 294, "cannot happen now.", size=23, bold=True), box(284, 330, 340, 112, GREEN), text(454, 370, "A = 0 gives 1. A = 1 gives 0.", size=22, bold=True), text(454, 412, "So it is NOT A!", size=28, bold=True, fill=GREEN[1])]
+    write("bigger-not-from-nand", "s4-not", parts)
+
+    # 3. NOT, AND and OR from NAND
+    parts = [head("Three gates from a box of NAND gates")]
+    for k, (name, expr, order, col) in enumerate((("NOT", "A NAND A", [("A NAND A", 1)], AMBER), ("AND", "(A NAND B) NAND (A NAND B)", [("A NAND B", 1), ("(A NAND B) NAND (A NAND B)", 2)], BLUE), ("OR", "(A NAND A) NAND (B NAND B)", [("A NAND A", 1), ("B NAND B", 1), ("(A NAND A) NAND (B NAND B)", 2)], GREEN))):
+        y, h = (58, 172, 312)[k], (106, 132, 150)[k]
+        s = 1.06
+        cy = y + h / 2 - 72 * s   # the middle of the circuit is at height 110 on the build board
+        many = f"{len(order)} NAND gate{'s' if len(order) > 1 else ''}"
+        parts += [box(16, y, 608, h, col), text(74, y + h / 2 + 10, name, size=30, bold=True, fill=col[1]), *numbered(expr, 140, cy, s, order, numbers=False, size=28)[0], text(612, y + h / 2 + 8, many, size=21, bold=True, anchor="end")]
+    write("bigger-three-from-nand", "s4-three", parts)
+
+    # 4. A shared gate: written twice, drawn once
+    expr = "(A NAND (A NAND B)) NAND (B NAND (A NAND B))"
+    order = [("A NAND B", 1), ("A NAND (A NAND B)", 2), ("B NAND (A NAND B)", 2), (expr, 3)]
+    draw, _, where, dots = numbered(expr, 90, 60, 1.18, order, numbers=False, size=32)
+    gx, gy = where["A NAND B"]
+    jx, jy = next((a, b) for a, b, f in dots if f.startswith("g"))
+    parts = [head("Written twice, drawn once"), box(16, 56, 608, 244, WHITE), f'<rect x="{gx + 2:.0f}" y="{gy - 37:.0f}" width="88" height="74" rx="12" fill="{PURPLE[0]}" stroke="{PURPLE[1]}" stroke-width="4" stroke-dasharray="8 6"/>', *draw, ring(jx, jy, 17)]
+    size, cw = 34, 34 * .6
+    for k, t in enumerate(("X = (A NAND (A NAND B))", "    NAND (B NAND (A NAND B))")):
+        x0, y = 320 - 28 * cw / 2, 350 + k * 54
+        a = t.index("(A NAND B)")
+        parts += [f'<rect x="{x0 + a * cw - 3:.0f}" y="{y - 34}" width="{10 * cw + 6:.0f}" height="46" rx="8" fill="{PURPLE[0]}" stroke="{PURPLE[1]}" stroke-width="3"/>', text(f"{x0 + (len(t) - len(t.lstrip())) * cw:.1f}", y, t.strip(), size=size, bold=True, mono=True, anchor="start").replace(" xml:space", f' textLength="{len(t.strip()) * cw:.0f}" xml:space')]
+    write("bigger-shared-gate", "s4-shared", parts + [text(320, 456, "Both purple parts are the same gate.", size=24, bold=True, fill=PURPLE[1])])
+
+
+PARTS = {"3a": section_3a, "3b": section_3b, "4a": section_4a}   # "python3 scripts/make_logic2_diagrams.py 4a" draws only Section 4, lessons 1 to 4
+
 if __name__ == "__main__":
-    if not {"3a", "3b"} & set(sys.argv):   # "python3 scripts/make_logic2_diagrams.py 3b" draws only Section 3, lessons 5 to 8 (3a: lessons 1 to 4)
+    wanted = [k for k in PARTS if k in sys.argv]
+    if not wanted:
         section_1()
         section_2()
-    if "3b" not in sys.argv:
-        section_3a()
-    if "3a" not in sys.argv:
-        section_3b()
+    for k in wanted or PARTS:
+        PARTS[k]()

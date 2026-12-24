@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The circuit for X = (A NAND (A NAND B)) NAND (B NAND (A NAND B)), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="8" y="8.0" width="624" height="152.0" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="24" y="48.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Shared gate</text>
+  <text x="24" y="82.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Gate 1 takes A and B.</text>
+  <path d="M273.8 41.5H281.2V62.8H296.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M273.8 100.5H288.6V79.2H296.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <text x="258" y="51" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="258" y="110" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M296.0 61.2H299.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M296.0 80.8H299.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M353.1 71.0H357.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(290.1 46.4) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
+  <circle cx="349.1" cy="71.0" r="3.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="321" cy="71" r="15" fill="#6d28d9"/>
+  <text x="321" y="78" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="8" y="166.0" width="624" height="152.0" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="24" y="206.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Middle gates</text>
+  <text x="24" y="240.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Gate 2 takes A and</text>
+  <text x="24" y="268.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">gate 1. Gate 3 takes</text>
+  <text x="24" y="296.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">B and gate 1.</text>
+  <path d="M273.8 199.5H281.2V220.8H296.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M273.8 199.5H281.2V199.5H356.7H364.0V220.8H386.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M273.8 258.5H288.6V237.2H296.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M273.8 258.5H288.6V258.5H356.7H371.4V279.8H386.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M356.7 229.0H378.8V237.2H386.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M356.7 229.0H378.8V296.2H386.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="281.2" cy="199.5" r="7" fill="#1e293b"/>
+  <circle cx="288.6" cy="258.5" r="7" fill="#1e293b"/>
+  <circle cx="378.8" cy="237.2" r="7" fill="#1e293b"/>
+  <text x="258" y="209" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="258" y="268" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M296.0 219.2H299.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M296.0 238.8H299.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M353.1 229.0H357.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(290.1 204.4) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
+  <circle cx="349.1" cy="229.0" r="3.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="321" cy="229" r="15" fill="#6d28d9"/>
+  <text x="321" y="236" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <path d="M386.2 219.2H390.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M386.2 238.8H390.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M443.3 229.0H447.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(380.3 204.4) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
+  <circle cx="439.3" cy="229.0" r="3.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="411" cy="229" r="15" fill="#6d28d9"/>
+  <text x="411" y="236" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <path d="M386.2 278.2H390.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M386.2 297.9H390.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M443.3 288.0H447.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(380.3 263.4) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
+  <circle cx="439.3" cy="288.04" r="3.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="411" cy="288" r="15" fill="#6d28d9"/>
+  <text x="411" y="296" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <rect x="8" y="324.0" width="624" height="152.0" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="24" y="364.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Last gate</text>
+  <text x="24" y="398.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Gate 4 takes gates</text>
+  <text x="24" y="426.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2 and 3. Join it to X.</text>
+  <path d="M273.8 357.5H281.2V378.8H296.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M273.8 357.5H281.2V357.5H356.7H364.0V378.8H386.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M273.8 416.5H288.6V395.2H296.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M273.8 416.5H288.6V416.5H356.7H371.4V437.8H386.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M356.7 387.0H378.8V395.2H386.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M356.7 387.0H378.8V454.2H386.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M446.9 387.0H454.2V408.3H469.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M446.9 446.0H461.6V424.7H469.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M529.7 416.5H547.7" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="281.2" cy="357.5" r="7" fill="#1e293b"/>
+  <circle cx="288.6" cy="416.5" r="7" fill="#1e293b"/>
+  <circle cx="378.8" cy="395.2" r="7" fill="#1e293b"/>
+  <text x="258" y="367" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="258" y="426" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="563" y="426" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M296.0 377.2H299.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M296.0 396.8H299.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M353.1 387.0H357.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(290.1 362.4) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
+  <circle cx="349.1" cy="387.0" r="3.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="321" cy="387" r="15" fill="#6d28d9"/>
+  <text x="321" y="394" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <path d="M386.2 377.2H390.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M386.2 396.8H390.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M443.3 387.0H447.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(380.3 362.4) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
+  <circle cx="439.3" cy="387.0" r="3.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="411" cy="387" r="15" fill="#6d28d9"/>
+  <text x="411" y="394" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <path d="M386.2 436.2H390.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M386.2 455.9H390.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M443.3 446.0H447.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(380.3 421.4) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
+  <circle cx="439.3" cy="446.03999999999996" r="3.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="411" cy="446" r="15" fill="#6d28d9"/>
+  <text x="411" y="454" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <path d="M469.0 406.7H472.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M469.0 426.4H472.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M526.1 416.5H530.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(463.1 391.9) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
+  <circle cx="522.1" cy="416.52" r="3.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="494" cy="417" r="15" fill="#1d4ed8"/>
+  <text x="494" y="424" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+</svg>
