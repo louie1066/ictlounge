@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same slide twice. On the left, Red is best is a bullet at level 1. On the right it is a sub-bullet at level 2: it has moved in and is smaller. Tab demotes a bullet by one level, and Shift plus Tab promotes it by one level</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Demote and promote</text>
+  <rect x="20" y="66" width="276" height="196" rx="3" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+  <text x="36" y="106" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Bring a torch</text>
+  <text x="36" y="146" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">• Use a small one</text>
+  <text x="36" y="186" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">• Red is best</text>
+  <text x="36" y="226" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">• Check it works</text>
+  <text x="158" y="292" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Level 1: a bullet</text>
+  <rect x="344" y="66" width="276" height="196" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4"/>
+  <text x="360" y="106" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Bring a torch</text>
+  <text x="360" y="146" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">• Use a small one</text>
+  <text x="394" y="186" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">• Red is best</text>
+  <text x="360" y="226" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">• Check it works</text>
+  <text x="482" y="292" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Level 2: a sub-bullet</text>
+  <rect x="20" y="322" width="600" height="62" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="361" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Demote: press Tab</text>
+  <text x="300" y="361" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The bullet moves in one level.</text>
+  <rect x="20" y="400" width="600" height="62" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="40" y="439" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Promote: press Shift + Tab</text>
+  <text x="336" y="439" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">It moves out one level.</text>
+</svg>

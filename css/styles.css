@@ -9821,6 +9821,20 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .lesson .ppt-paper-move, .ppt-paper-move { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0; color: var(--text); } .ppt-paper-move span { min-width: 0; text-align: center; } .ppt-ppane .wd-savebox-buttons { margin-top: 12px; }
 .lesson .ppt-times-sum, .ppt-times-sum { margin: 0 0 6px; font-weight: 700; color: var(--title); } .lesson .ppt-times, .ppt-times { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 10px; color: var(--text); }
 @media print { .ppt .wd-ribbon, .ppt .wd-tools, .ppt .wd-keynote, .ppt .wd-status { display: none; } .ppt-slide { break-inside: avoid; } }
+/* ---------- PowerPoint for IGCSE ICT (25 Dec 2026): the Insert Outline box (js/powerpoint-igcse.js), and .ppt-file: the words of a text file with an arrow for each tab, or with its style names ---------- */
+.lesson .ppt-files-where, .ppt-files-where { margin: 0 0 8px; color: var(--text); }
+.ppt-fromoutline { grid-column: 1 / -1; justify-self: start; }
+.ppt-files { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.ppt-file { margin: 14px 0; border: 1px solid var(--wd-line, #94a3b8); border-radius: 6px; background: #ffffff; color: #1f1f1f; overflow: hidden; }
+.ppt-file[hidden] { display: none; }
+.wd-savebox .ppt-file { max-height: 260px; overflow-y: auto; margin: 0 0 10px; }
+.lesson .ppt-file-name, .ppt-file-name { margin: 0; padding: 6px 12px; font-weight: 700; color: #1f1f1f; background: #e7e6e6; }
+.lesson .ppt-file ul, .ppt-file ul { list-style: none; margin: 0; padding: 8px 12px; }   /* lines of a file, not bullets: beats the square bullet rule for lesson lists */
+.lesson .ppt-file li, .ppt-file li { display: flex; margin: 0; padding: 2px 0; line-height: 1.45; color: #1f1f1f; }
+.ppt-file li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.ppt-file-tab { flex: 0 0 2.2em; color: #b7472a; font-weight: 700; }
+.ppt-file-style { flex: 0 0 6.2em; color: #a03a20; font-size: 0.92em; }
+.ppt-file-empty { color: #595959; }
 /* ---------- Access Basic (24 Dec 2026): the database window (js/access-course.js). Window, ribbon and boxes that ask something: the .wd- rules above.
    Every cell of the datasheet is a real text box or tick box. .is-pin: the first field, which stays in place when the table scrolls sideways ---------- */
 .acc, .acc-inacc { --wd-blue: #f0a3a5; --wd-bar: #8f2f33; --acc-cur: #4a2b36; }
