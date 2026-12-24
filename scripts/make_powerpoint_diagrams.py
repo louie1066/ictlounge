@@ -778,6 +778,110 @@ def section_7():
     p += [text(320, 444, "The heading goes on the same side as its numbers.", size=21)]
     write("words-left-numbers-right", "Two price lists. When the prices are on the left, $2 and $14 are hard to compare. When they are on the right, the ones are under the ones. The heading goes on the same side as its numbers", p)
 
+    # PR 7b: charts
+    ORANGE, OK_, C3 = "#c2570c", "#166534", "#2e7d32"
+
+    def grid(x, y, widths, rows, h=30, size=18, own=None, gone=()):   # the grid of a chart, with its letters and numbers. own: (rows, columns) with the blue line around them. gone: cells (row, column from 0) that go away
+        out, right = [], [x + 28 + sum(widths[:k]) for k in range(len(widths) + 1)]
+        for c, w in enumerate(widths):
+            out += [f'<rect x="{right[c]}" y="{y}" width="{w}" height="24" fill="#e2e8f0" stroke="#94a3b8"/>', text(right[c] + w / 2, y + 18, "ABCD"[c], size=17)]
+        for r, row in enumerate(rows):
+            top = y + 24 + r * h
+            out += [f'<rect x="{x}" y="{top}" width="28" height="{h}" fill="#e2e8f0" stroke="#94a3b8"/>', text(x + 14, top + h / 2 + 6, str(r + 1), size=17)]
+            for c, t in enumerate(row):
+                off = (r, c) in gone
+                out.append(f'<rect x="{right[c]}" y="{top}" width="{widths[c]}" height="{h}" fill="{"#fee2e2" if off else "#ffffff"}" stroke="#94a3b8"/>')
+                if t:
+                    out.append(text(right[c] + (widths[c] - 7 if r and c else 7), top + h / 2 + 6, t, size=size, anchor="end" if r and c else "start", bold=not r or not c, fill="#991b1b" if off else INK))
+        if own:
+            out.append(f'<rect x="{right[0]}" y="{y + 24}" width="{right[own[1]] - right[0]}" height="{own[0] * h}" fill="none" stroke="#1d4ed8" stroke-width="4"/>')
+        return out
+
+    def pie(cx, cy, r, parts, cols, labels=()):   # slices from the top, clockwise. labels: words beside the slices
+        import math
+        out, at, whole = [], 0, sum(parts)
+        for k, v in enumerate(parts):
+            to = at + v / whole * 2 * math.pi
+            p = lambda a, q: (round(cx + q * math.sin(a), 1), round(cy - q * math.cos(a), 1))
+            (ax, ay), (zx, zy), (lx, ly) = p(at, r), p(to, r), p((at + to) / 2, r + 12)
+            out.append(f'<path d="M{cx} {cy}L{ax} {ay}A{r} {r} 0 {int(to - at > math.pi)} 1 {zx} {zy}Z" fill="{cols[k]}" stroke="#ffffff" stroke-width="3"/>')
+            if labels:
+                side = math.sin((at + to) / 2)
+                out.append(text(lx, round(ly + 6 - 6 * math.cos((at + to) / 2), 1), labels[k], size=20, bold=True, anchor="start" if side > 0.2 else "end" if side < -0.2 else "middle"))
+            at = to
+        return out
+
+    def key4(x, y, names, cols, size=19):   # a legend, one line under the other
+        return [q for k, t in enumerate(names) for q in (f'<rect x="{x}" y="{y + k * 28 - 14}" width="16" height="16" fill="{cols[k]}"/>', text(x + 24, y + k * 28, t, size=size, anchor="start"))]
+
+    TREES = (("Class 5", 14), ("Class 6", 9), ("Class 7", 17))
+    # 9. The parts of a column chart
+    p = [text(320, 38, "The parts of a column chart", size=26, bold=True), box(120, 62, 390, 300, ("#ffffff", LINE), rx=6, sw=2), text(315, 96, "Trees planted", size=23, bold=True)]
+    p += [q for k in range(5) for q in (f'<path d="M166 {316 - k * 50}H496" stroke="{INK if not k else "#cbd5e1"}" stroke-width="{3 if not k else 1.5}"/>', text(156, 322 - k * 50, str(k * 5), size=18, anchor="end"))]
+    p += [q for k, (t, n) in enumerate(TREES) for q in (f'<rect x="{188 + k * 108}" y="{316 - n * 10}" width="70" height="{n * 10}" fill="{ACC}"/>', text(223 + k * 108, 344, t, size=19))]
+    p += [text(612, 82, "Title", size=21, bold=True, fill=PP, anchor="end"), arrow("M558 88H414", color=PP, width=4), text(624, 214, "Column", size=21, bold=True, fill=PP, anchor="end"), arrow("M544 208H478", color=PP, width=4), text(52, 170, "Scale", size=21, bold=True, fill=PP), arrow("M52 180V240H126", color=PP, width=4), text(52, 306, "Starts", size=19), text(52, 330, "at 0", size=19), text(628, 330, "Category", size=21, bold=True, fill=PP, anchor="end"), arrow("M534 338H480", color=PP, width=4)]
+    p += [box(40, 382, 560, 80, GREEN, rx=10), text(320, 414, "Class 7 has the tallest column,", size=21), text(320, 444, "so Class 7 planted the most trees.", size=21, bold=True)]
+    write("parts-of-a-column-chart", "A column chart called Trees planted. Class 5 planted 14 trees, Class 6 planted 9 and Class 7 planted 17. Labels show the title, a column, the scale on the left that starts at 0, and a category under a column. Class 7 has the tallest column", p)
+
+    # 10. A chart and its grid
+    ROWS = (("", "Birds"), ("Robin", "9"), ("Magpie", "3"), ("Sparrow", "6"))
+    p = [text(320, 38, "You type in the grid, the chart changes", size=25, bold=True), slide(24, 66, 312, LINE, 4), text(44, 98, "Birds in our garden", size=19, anchor="start", bold=True), *chart(60, 104, 240, 104, (("Robin", 9), ("Magpie", 3), ("Sparrow", 6)), 17)]
+    p += [*grid(366, 72, (118, 76), ROWS, h=36, size=20, own=(4, 2)), f'<rect x="512" y="132" width="76" height="36" fill="none" stroke="{PP}" stroke-width="5"/>', arrow("M504 262C440 300 180 300 112 254", color=PP, width=5), text(320, 322, "A new number gives a new column height.", size=20, bold=True)]
+    p += [box(24, 346, 290, 112, BLUE, rx=10), text(169, 380, "On our practice slides", size=20, bold=True), text(169, 412, "the grid opens", size=20), text(169, 438, "under the slide", size=20), box(326, 346, 290, 112, AMBER, rx=10), text(471, 380, "In PowerPoint", size=20, bold=True), text(471, 412, "it opens in a small", size=20), text(471, 438, "window of its own", size=20)]
+    write("a-chart-and-its-grid", "A slide with a column chart of birds, and the grid with its data: Robin 9, Magpie 3, Sparrow 6. An arrow goes from the grid to the chart, because a new number gives a new column height. On our practice slides the grid opens under the slide. In PowerPoint it opens in a small window of its own", p)
+
+    # 11. Categories and series
+    p = [text(320, 38, "Categories and series", size=26, bold=True), *grid(20, 92, (112, 66, 66), (("", "Cake", "Juice"), ("Monday", "12", "5"), ("Tuesday", "9", "10"), ("Wed", "15", "11")), h=38, size=19)]
+    p += [f'<rect x="48" y="154" width="112" height="114" fill="none" stroke="{OK_}" stroke-width="5"/>', f'<rect x="160" y="116" width="132" height="38" fill="none" stroke="{PP}" stroke-width="5"/>', text(104, 300, "Categories", size=21, bold=True, fill=OK_), text(226, 82, "Series", size=21, bold=True, fill=PP)]
+    p += [f'<path d="M340 262H620" stroke="{INK}" stroke-width="3"/>'] + [q for k, (d, a, b) in enumerate((("Monday", 12, 5), ("Tuesday", 9, 10), ("Wed", 15, 11))) for q in (f'<rect x="{352 + k * 94}" y="{262 - a * 11}" width="34" height="{a * 11}" fill="{ACC}"/>', f'<rect x="{388 + k * 94}" y="{262 - b * 11}" width="34" height="{b * 11}" fill="{ORANGE}"/>', text(387 + k * 94, 286, d, size=19, bold=True, fill=OK_))]
+    p += [f'<rect x="400" y="302" width="16" height="16" fill="{ACC}"/>', text(424, 317, "Cake", size=19, anchor="start", bold=True, fill=PP), f'<rect x="492" y="302" width="16" height="16" fill="{ORANGE}"/>', text(516, 317, "Juice", size=19, anchor="start", bold=True, fill=PP)]
+    p += [box(24, 344, 290, 114, GREEN, rx=10), text(169, 380, "Category", size=22, bold=True), text(169, 412, "one group of bars:", size=20), text(169, 438, "Monday, Tuesday, Wed", size=20), box(326, 344, 290, 114, RED, rx=10), text(471, 380, "Series", size=22, bold=True), text(471, 412, "one set of numbers,", size=20), text(471, 438, "all in one colour", size=20)]
+    write("categories-and-series", "A grid and its column chart. The categories Monday, Tuesday and Wednesday are in the first column of the grid and under the groups of bars. The series Cake and Juice are in the top row of the grid and in the legend. Each series is one set of numbers in one colour", p)
+
+    # 12. Delete the sample data
+    S = (("", "Birds", "Series 2", "Series 3"), ("Robin", "6", "2.4", "2"), ("Magpie", "3", "4.4", "2"), ("Sparrow", "11", "1.8", "3"), ("Category 4", "4.5", "2.8", "5"))
+    p = [text(320, 38, "Delete the sample numbers", size=26, bold=True), *grid(20, 66, (122, 66, 92, 92), S, h=34, size=19, own=(4, 2), gone={(r, c) for r in range(5) for c in range(4) if r == 4 or c > 1})]
+    p += [text(520, 104, "Red: sample", size=20, bold=True, fill="#991b1b"), text(520, 132, "words and numbers", size=19), text(520, 184, "Blue line:", size=20, bold=True, fill="#1d4ed8"), text(520, 212, "your own numbers", size=19)]
+    p += [box(16, 284, 298, 174, RED, rx=10), *tick(44, 312, False), f'<path d="M40 412H300" stroke="{INK}" stroke-width="3"/>']
+    p += [f'<rect x="{46 + k * 64 + j * 18}" y="{412 - v * 8:.1f}" width="16" height="{v * 8:.1f}" fill="{(ACC, ORANGE, C3)[j]}"/>' for k, row in enumerate(S[1:]) for j, v in enumerate(map(float, row[1:]))] + [text(165, 442, "What is Category 4?", size=20, bold=True)]
+    p += [box(326, 284, 298, 174, GREEN, rx=10), *tick(354, 312, True), *chart(376, 290, 230, 112, (("Robin", 6), ("Magpie", 3), ("Sparrow", 11)), 17), text(490, 451, "Only your own facts", size=18, bold=True)]
+    write("delete-the-sample-data", "The grid of a chart about birds. A blue line is around the three birds and their numbers. Series 2, Series 3 and Category 4 are red, because they are sample data. With the sample data, people see bars that mean nothing. Without it, the chart has only three columns, for Robin, Magpie and Sparrow", p)
+
+    # 13. Edit Data
+    p = [text(320, 38, "A number changes, and the chart follows", size=25, bold=True), text(150, 84, "Before", size=22, bold=True), text(490, 84, "After", size=22, bold=True)]
+    p += [*grid(30, 98, (112, 80), (("", "Pets"), ("Dog", "9"), ("Cat", "7")), h=34, size=20), *grid(370, 98, (112, 80), (("", "Pets"), ("Dog", "11"), ("Cat", "7")), h=34, size=20), f'<rect x="510" y="156" width="80" height="34" fill="none" stroke="{PP}" stroke-width="5"/>', arrow("M268 176H346", color=PP, width=6), text(306, 160, "Edit Data", size=19, bold=True)]
+    p += [f'<path d="M{x} 382H{x + 200}" stroke="{INK}" stroke-width="3"/>' for x in (50, 390)] + [q for x, a in ((50, 9), (390, 11)) for q in (f'<rect x="{x + 24}" y="{382 - a * 11}" width="60" height="{a * 11}" fill="{ACC}"/>', text(x + 54, 374 - a * 11, str(a), size=20, bold=True), f'<rect x="{x + 116}" y="305" width="60" height="77" fill="{ACC}"/>', text(x + 146, 297, "7", size=20, bold=True), text(x + 54, 406, "Dog", size=20), text(x + 146, 406, "Cat", size=20))]
+    p += [text(320, 446, "You do not need to make a new chart.", size=22, bold=True)]
+    write("edit-data-changes-the-chart", "Before, the grid says Dog 9 and Cat 7, and the chart has two columns. After Edit Data, the grid says Dog 11, and the column for Dog is taller. You do not need to make a new chart", p)
+
+    # 14. Chart titles
+    p = [text(320, 38, "What does this chart show?", size=26, bold=True)]
+    for x, col, good, t in ((16, RED, False, "Chart Title"), (326, GREEN, True, "How we come to school")):
+        p += [box(x, 60, 298, 250, col, rx=12), f'<rect x="{x + 14}" y="74" width="270" height="176" fill="#ffffff" stroke="{LINE}" stroke-width="2"/>', text(x + 149, 102, t, size=21, bold=True), *chart(x + 24, 106, 250, 112, (("Walk", 12), ("Bus", 9), ("Bike", 6), ("Car", 3)), 18), *tick(x + 40, 282, good), text(x + 164, 289, "Everybody knows" if good else "12 what?", size=21, bold=True)]
+    p += [box(40, 330, 560, 128, AMBER, rx=12), text(320, 366, "A good chart title answers:", size=22, bold=True), text(320, 400, "What did you count?", size=21), text(320, 432, "Who or where, and when?", size=21)]
+    write("clear-chart-titles", "The same column chart with two titles. With Chart Title, nobody knows what the numbers are. With How we come to school, everybody knows. A good chart title answers: what did you count, who or where, and when", p)
+
+    # 15. Column chart or pie chart
+    COLS = (ACC, ORANGE, C3, "#7b3fa0")
+    p = [text(320, 38, "Column chart or pie chart?", size=26, bold=True), box(16, 60, 298, 300, BLUE, rx=12), box(326, 60, 298, 300, GREEN, rx=12), text(165, 94, "Column chart", size=23, bold=True), text(475, 94, "Pie chart", size=23, bold=True)]
+    p += [*chart(30, 108, 270, 140, (("Walk", 12), ("Bus", 9), ("Bike", 6), ("Car", 3)), 19), *pie(412, 190, 72, (12, 9, 6, 3), COLS), *key4(506, 156, ("Walk", "Bus", "Bike", "Car"), COLS)]
+    p += [text(165, 306, "Which one is the biggest?", size=20, bold=True), text(165, 336, "Compare the heights.", size=20), text(475, 306, "How big a part is it?", size=20, bold=True), text(475, 336, "All slices make a whole.", size=20)]
+    p += [box(40, 376, 560, 84, AMBER, rx=10), text(320, 410, "Pie: only one series, and about 6 slices or fewer.", size=21, bold=True), text(320, 442, "Do the numbers not make a whole? Use columns.", size=20)]
+    write("column-chart-or-pie-chart", "The same numbers in a column chart and in a pie chart: Walk 12, Bus 9, Bike 6, Car 3. A column chart shows which one is the biggest. A pie chart shows how big a part of the whole each one is. A pie has only one series and about 6 slices or fewer. If the numbers do not make a whole, use columns", p)
+
+    # 16. Data labels
+    p = [text(320, 38, "Data labels: numbers on the chart", size=26, bold=True)]
+    for x, t, l in ((16, "None", ()), (221, "Value", ("12", "9", "6", "3")), (426, "Percentage", ("40%", "30%", "20%", "10%"))):
+        p += [box(x, 62, 198, 236, ("#f8fafc", LINE), rx=10, sw=2), text(x + 99, 94, t, size=22, bold=True), *pie(x + 99, 196, 42, (12, 9, 6, 3), COLS, l)]
+    p += [q for k, t in enumerate(("Walk", "Bus", "Bike", "Car")) for q in (f'<rect x="{128 + k * 104}" y="312" width="16" height="16" fill="{COLS[k]}"/>', text(150 + k * 104, 327, t, size=20, anchor="start"))]
+    p += [box(24, 350, 290, 108, BLUE, rx=10), text(169, 386, "Value", size=22, bold=True), text(169, 418, "how many pupils", size=20), text(169, 444, "(30 in all)", size=19), box(326, 350, 290, 108, GREEN, rx=10), text(471, 386, "Percentage", size=22, bold=True), text(471, 418, "how many of every 100", size=20), text(471, 444, "(100% in all)", size=19)]
+    write("data-labels-on-a-pie", "Three pie charts of how 30 pupils come to school. The first has no data labels. The second has the values 12, 9, 6 and 3. The third has the percentages 40%, 30%, 20% and 10%", p)
+
+    # 17. Alt text for a chart
+    p = [text(320, 38, "Alt text for a chart", size=26, bold=True), box(170, 60, 300, 156, ("#ffffff", LINE), rx=8, sw=2), *pie(254, 138, 58, (12, 9, 6, 3), COLS), *key4(346, 102, ("Walk", "Bus", "Bike", "Car"), COLS)]
+    p += [box(16, 236, 608, 84, RED, rx=12), *tick(48, 278, False), text(80, 270, "Chart", size=21, anchor="start", bold=True), text(80, 300, "What kind of chart? What does it say?", size=20, anchor="start"), box(16, 334, 608, 124, GREEN, rx=12), *tick(48, 396, True), text(80, 368, "Pie chart: most pupils walk or take the bus", size=22, anchor="start", bold=True), text(80, 402, "1. The kind of chart", size=20, anchor="start"), text(80, 434, "2. The most important thing that it shows", size=20, anchor="start")]
+    write("alt-text-for-a-chart", "A pie chart with the slices Walk, Bus, Bike and Car. The alt text Chart does not help anybody. The alt text Pie chart: most pupils walk or take the bus is good, because it says the kind of chart and the most important thing that it shows", p)
+
 
 section_1()
 section_2()

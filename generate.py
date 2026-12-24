@@ -6811,7 +6811,7 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
 # From Section 6: shape (one of the objects "of" on slide "slide" is as asked, with any of PPT_SHAPE_KEYS, see badShape), shapes (how many objects "of", and the same keys for all of them), row (the
 # objects "of" are in a line, "how", with equal "gaps": "across" or "down", and the words in "order") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table"}
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart"}
 PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
             "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
 PPT_PIC_KEYS = {"gone", "whole", "inside", "clear", "min_w", "max_w", "box", "side", "level", "crop", "deco", "alt", "described"}
@@ -6823,6 +6823,9 @@ PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast",
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
 PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Table Grid"}   # as TSTYLES there
 PPT_TABLE_KEYS = {"gone", "cols", "rows", "max_cols", "max_rows", "cells", "any", "filled", "header", "style", "min_size", "align", "fits", "inside", "clear", "apart"}
+# Charts: chart (the same for a chart, with any of PPT_CHART_KEYS, see badChart). "cells": the words and numbers of the grid, "title": true for a title of its own or a list of words that may be in it
+PPT_CHARTS = {"column": "Column", "pie": "Pie"}   # as CHARTS there
+PPT_CHART_KEYS = {"gone", "kind", "cells", "max_cats", "title", "labels", "alt", "inside", "clear", "apart"}
 PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
 PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
 PPT_SKIN = re.compile(r"(?:th:(harbour|meadow|sunset))? ?(?:v:([2-4]))? ?(?:bg:(white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black))? ?(?:fo:(aptos|georgia|verdana|impact|arial))?")   # Section 4: a theme and a background, as changeSkin() in js/powerpoint-course.js writes them
@@ -6930,7 +6933,12 @@ def ppt_deck_problem(deck):
             if not t or not 1 <= len(t) <= 7 or not 1 <= len(t[0]) <= 5 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w"} <= set(p) or set(p) - {"table", "id", "x", "y", "w", "rh", "st", "hr", "al", "ts", "box"} \
                     or p.get("st", "medium") not in PPT_TSTYLES or not re.fullmatch(r"[lcr]{%d}" % len(t[0]), p.get("al", "l" * len(t[0]))) or p.get("ts", 18) not in (10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40):
                 return f"slide {n} has a table that js/powerpoint-course.js does not know: {p}"
-        if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp"} for p in s.get("pics", []) if "shape" not in p and "table" not in p):
+        for p in (p for p in s.get("pics", []) if "chart" in p):
+            t = p.get("data")
+            if p["chart"] not in PPT_CHARTS or not t or not 2 <= len(t) <= 7 or not 2 <= len(t[0]) <= 4 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w", "h"} <= set(p) \
+                    or set(p) - {"chart", "id", "x", "y", "w", "h", "data", "title", "lab", "leg", "alt", "deco", "box", "grp"} or p.get("lab", "") not in ("", "value", "percent") or p.get("lab") == "percent" and p["chart"] != "pie" or p["w"] < 6 or p["h"] < 5:
+                return f"slide {n} has a chart that js/powerpoint-course.js does not know: {p}"
+        if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
             return f'slide {n} has a picture that needs a "pic" from {", ".join(PPT_PICS)}, and "x", "y", "w" and "h" in cm'
         for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
             looks = [look for _, look in line["m"]]
@@ -6993,6 +7001,8 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a {check['type']} check needs \"slide\", \"of\" and some of {', '.join(sorted(PPT_SHAPE_KEYS))}")
                     if check["type"] == "table" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_TABLE_KEYS):
                         sys.exit(f"{where}: a table check needs \"slide\" and some of {', '.join(sorted(PPT_TABLE_KEYS))}")
+                    if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
+                        sys.exit(f"{where}: a chart check needs \"slide\" and some of {', '.join(sorted(PPT_CHART_KEYS))}")
                     if course["lang"] == "word":
                         if check["type"] == "text" and sum(k in check for k in ("is", "has", "lacks")) != 1:
                             sys.exit(f"{where}: a text check needs one of \"is\", \"has\" or \"lacks\"")
@@ -7870,6 +7880,116 @@ def ppt_table_html(o):
             f'<span class="ppt-tgrid ppt-ts-{o.get("st", "medium")}" role="table" aria-label="Table {o["id"]}" style="font-size:{o.get("ts", 18) / 9.6:.2f}cqw">{body}</span></span>')
 
 
+def ppt_text_wide(t, em):
+    """About how wide words are in cm, as textWide() in js/powerpoint-course.js."""
+    return sum(0.3 if re.match(r"[iljtfrI.,:;'!|()\[\] ]", c) else 0.86 if re.match(r"[mwMW@%]", c) else 0.64 if re.match(r"[A-Z]", c) else 0.54 for c in t) * em
+
+
+def ppt_chart_html(o):
+    """One chart on a slide, as picHtml() and chartInside() in js/powerpoint-course.js. The names are the same there."""
+    def num(t):
+        t = t.strip()
+        t = t.replace(",", "") if re.fullmatch(r"\d{1,3}(,\d{3})+(\.\d+)?", t) else t
+        return float(t) if re.fullmatch(r"\d+(\.\d+)?", t) else None
+
+    def cut(t, room, em):
+        if wide(t, em) <= room:
+            return t
+        while len(t) > 1 and wide(t + "\u2026", em) > room:
+            t = t[:-1]
+        return t.strip() + "\u2026"
+
+    n = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"
+    wide, ct, big, w, h, pie, rows, lab = ppt_text_wide, 18 * 0.0353, 24 * 0.0353, o["w"], o["h"], o["chart"] == "pie", o["data"][1:], o.get("lab", "")
+    series = [t.strip() or f"Series {i}" for i, t in enumerate(o["data"][0][1:2 if pie else None], 1)]
+    names, out, top, end = [r[0] for r in rows] if pie else series, [], 0.2, h - 0.15
+    title = o["title"] if o.get("title") is not None else (pie or len(o["data"][0]) == 2) and o["data"][0][1].strip() or "Chart Title"
+    txt = lambda x, y, t, at, em=ct: out.append(f'<text x="{n(x)}" y="{n(y)}" font-size="{n(em)}" text-anchor="{at}">{esc(t)}</text>')
+    nums = [[num(t) for t in r[1:2 if pie else None]] for r in rows]
+    values = [v for r in nums for v in r if v is not None]
+    most = max([0, *values])
+    if title:
+        txt(w / 2, 1, cut(title, w - 0.4, big), "middle", big)
+        top = 1.45
+    if o.get("leg", True):
+        lines, long = [[]], [0]
+        for i, t in enumerate(names, 1):
+            t = cut(t, w - 1.6, ct)
+            a = 1.1 + wide(t, ct)
+            if lines[-1] and long[-1] + a > w - 0.2:
+                lines.append([])
+                long.append(0)
+            lines[-1].append((t, i, a))
+            long[-1] += a
+        end -= len(lines) * 0.85 + 0.1
+        for k, line in enumerate(lines):
+            x, y = (w - long[k]) / 2, end + 0.7 + k * 0.85
+            for t, i, a in line:
+                out.append(f'<rect class="ppt-c{i}" x="{n(x)}" y="{n(y - 0.42)}" width="0.42" height="0.42"/>')
+                txt(x + 0.58, y, t, "start")
+                x += a
+    if not most:
+        txt(w / 2, (top + end) / 2, "No numbers yet", "middle")
+    elif pie:
+        total = sum(values)
+        said = ["" if not lab or not r[0] else f"{math.floor(r[0] / total * 100 + 0.5)}%" if lab == "percent" else n(r[0]) for r in nums]
+        side = max(wide(t, ct) for t in said) + 0.4 if lab else 0.2
+        big_r, cx, cy, start = max(0.5, min(w / 2 - side, (end - top) / 2 - (0.85 if lab else 0.1))), w / 2, (top + end) / 2, 0
+        for i, r in enumerate(nums, 1):
+            if not r[0]:
+                continue
+            to = start + r[0] / total * 2 * math.pi
+            (ax, ay), (zx, zy), (mx, my) = ((cx + q * math.sin(a), cy - q * math.cos(a)) for a, q in ((start, big_r), (to, big_r), ((start + to) / 2, big_r + 0.25)))
+            mid = (start + to) / 2
+            out.append(f'<circle class="ppt-c{i}" cx="{n(cx)}" cy="{n(cy)}" r="{n(big_r)}"/>' if r[0] == total else
+                       f'<path class="ppt-slice ppt-c{i}" d="M{n(cx)} {n(cy)}L{n(ax)} {n(ay)}A{n(big_r)} {n(big_r)} 0 {int(to - start > math.pi)} 1 {n(zx)} {n(zy)}Z"/>')
+            if said[i - 1]:
+                txt(mx, my + ct * 0.36 * (1 - math.cos(mid)), said[i - 1], "start" if math.sin(mid) > 0.2 else "end" if math.sin(mid) < -0.2 else "middle")
+            start = to
+    else:
+        raw = most / 5
+        p = 10 ** math.floor(math.log10(raw) + 1e-9)
+        f = raw / p
+        step = (1 if f <= 1.0001 else 2 if f <= 2.0001 else 5 if f <= 5.0001 else 10) * p
+        high = math.ceil(most / step - 1e-9)
+        marks = [n(k * step) for k in range(high + 1)]
+        x0, x1 = 0.4 + max(wide(t, ct) for t in marks), w - 0.2
+        band = (x1 - x0) / len(rows)
+        bar = band * 0.66 / len(names)
+        under = []
+        for r in rows:
+            line = [""]
+            for t in r[0].split() or [""]:
+                longer = f"{line[-1]} {t}" if line[-1] else t
+                if line[-1] and len(line) < 2 and wide(longer, ct) > band - 0.15:
+                    line.append(t)
+                else:
+                    line[-1] = longer
+            under.append([cut(t, band - 0.1, ct) for t in line])
+        end -= max(len(x) for x in under) * 0.76 + 0.1
+        top += 0.85 if lab else 0.35
+        up = lambda v: end - v / (high * step) * (end - top)
+        for i, t in enumerate(marks):
+            y = up(i * step)
+            out.append(f'<path class="ppt-gridline{"" if i else " is-axis"}" d="M{n(x0)} {n(y)}H{n(x1)}"/>')
+            txt(x0 - 0.15, y + ct * 0.36, t, "end")
+        for i, r in enumerate(nums):
+            for j, v in enumerate(r):
+                if v is None:
+                    continue
+                x = x0 + band * (i + 0.17) + bar * j
+                out.append(f'<rect class="ppt-c{j + 1}" x="{n(x)}" y="{n(up(v))}" width="{n(bar * (0.92 if len(names) > 1 else 1))}" height="{n(end - up(v))}"/>')
+                if lab:
+                    txt(x + bar / 2, up(v) - 0.2, n(v), "middle")
+            for j, t in enumerate(under[i]):
+                txt(x0 + band * (i + 0.5), end + 0.72 + j * 0.76, t, "middle")
+    words = o.get("alt") or f'{PPT_CHARTS[o["chart"]]} chart{", " + title if title else ""}: ' + "; ".join(
+        (r[0].strip() or "no name") + " " + ", ".join((f"{s} " if len(series) > 1 else "") + (r[i].strip() or "nothing") for i, s in enumerate(series, 1)) for r in rows)
+    said = ' aria-hidden="true"' if o.get("deco") else f' role="img" aria-label="{esc(words)}"'
+    return (f'<span class="ppt-pic ppt-chart" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{w / 33.87 * 100:.2f}%;height:{h / 19.05 * 100:.2f}%">'
+            f'<svg viewBox="0 0 {w:g} {h:g}"{said}>{"".join(out)}</svg></span>')
+
+
 def ppt_slide_html(slide):
     """The boxes of one slide as plain HTML: the same as slideHtml() in js/powerpoint-course.js."""
     out = ""
@@ -7879,7 +7999,7 @@ def ppt_slide_html(slide):
         empty = not "".join(x["t"] for x in lines).strip()
         text = "".join(f'<span class="ppt-line{"" if x["t"].strip() else " is-empty"}{ppt_line_class(x["f"], b.startswith("body") and slide["layout"] != "section")}">{ppt_parts(x) or "<br>"}</span>' for x in lines)
         out += f'<span class="ppt-box ppt-box-{b} ppt-in-{slide["layout"]}{" is-empty" if empty else ""}">' + ("" if empty else f'<span class="ppt-text">{text}</span>') + "</span>"
-    return out + "".join(ppt_shape_html(p) if "shape" in p else ppt_table_html(p) if "table" in p else ppt_pic_html(p) for p in slide.get("pics", []))
+    return out + "".join(ppt_shape_html(p) if "shape" in p else ppt_table_html(p) if "table" in p else ppt_chart_html(p) if "chart" in p else ppt_pic_html(p) for p in slide.get("pics", []))
 
 
 def pc_deck_static(deck, caption=""):

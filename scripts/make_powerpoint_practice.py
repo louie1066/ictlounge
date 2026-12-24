@@ -328,6 +328,84 @@ def section_6():
         save(d, name)
 
 
+def fill_box(s, idx, frame):
+    """A table or chart goes into the empty content box number idx, as when you use the picture in the box: the box itself is gone, and the new object is its placeholder."""
+    old = next(q for q in s.placeholders if q.placeholder_format.idx == idx)._element
+    old.getparent().remove(old)
+    frame._element.find(qn("p:nvGraphicFramePr")).find(qn("p:nvPr")).insert(0, etree.fromstring(f'<p:ph xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" idx="{idx}"/>'))
+    return frame
+
+
+def grid7(s, rows, size, head=True, right=(), x=2.33, w=29.21, h=1.3):
+    """A real table (Medium Style 2 - Accent 1). right: the columns, from 0, with their words on the right."""
+    f = s.shapes.add_table(len(rows), len(rows[0]), Cm(x), Cm(5.07), Cm(w), Cm(h * len(rows)))
+    f.table.first_row = head
+    for r, row in enumerate(rows):
+        for c, words in enumerate(row):
+            p = f.table.cell(r, c).text_frame.paragraphs[0]
+            p.text = words
+            p.alignment = PP_ALIGN.RIGHT if c in right else PP_ALIGN.LEFT
+            for run in p.runs:
+                run._r.get_or_add_rPr().set("lang", "en-GB")
+                run.font.size = Pt(size)
+    return f
+
+
+def chart7(s, kind, rows, title=None, percent=False, alt="", legend=True):
+    """A real chart with its own small workbook. rows: the first one has "" and the names of the series. No title: PowerPoint shows its own (the name of one series, or Chart Title)."""
+    from pptx.chart.data import CategoryChartData
+    from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
+    data = CategoryChartData()
+    data.categories = [r[0] for r in rows[1:]]
+    for k, name in enumerate(rows[0][1:], 1):
+        data.add_series(name, [r[k] for r in rows[1:]])
+    f = s.shapes.add_chart(XL_CHART_TYPE.PIE if kind == "pie" else XL_CHART_TYPE.COLUMN_CLUSTERED, Cm(2.33), Cm(5.07), Cm(29.21), Cm(12.09), data)
+    c = f.chart
+    c.font.size = Pt(18)
+    c.has_legend = legend
+    if legend:
+        c.legend.position, c.legend.include_in_layout = XL_LEGEND_POSITION.BOTTOM, False
+    c.has_title = True
+    if title:
+        c.chart_title.text_frame.text = title
+        c.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(24)
+    if percent:
+        p = c.plots[0]
+        p.has_data_labels = True
+        p.data_labels.show_percentage, p.data_labels.show_value, p.data_labels.number_format, p.data_labels.number_format_is_linked, p.data_labels.position = True, False, "0%", False, XL_LABEL_POSITION.OUTSIDE_END
+    if kind != "pie":
+        c.value_axis.minimum_scale = 0
+    f._element.find(qn("p:nvGraphicFramePr")).find(qn("p:cNvPr")).set("descr", alt)
+    return f
+
+
+def section_7():
+    """A talk about a recycling week, before and after (the last step of scripts/make_powerpoint_section7.py lists the jobs). The numbers are made up."""
+    for name, title, done in (("section-7-practice.pptx", "Recycling week (practice)", False), ("section-7-model-answer.pptx", "Recycling week (model answer)", True)):
+        d = new_deck(title)
+        add(d, TITLE, "Our Recycling Week", ["By the Green Team"])
+        if done:
+            s = add(d, CONTENT, "What to bring", [])
+            fill_box(s, 1, grid7(s, [("Day", "What to bring", "Where"), ("Monday", "Paper", "Main hall"), ("Wednesday", "Glass jars", "Kitchen door"), ("Friday", "Old batteries", "Room 5")], 20))
+        else:
+            add(d, CONTENT, "What to bring", ["On Monday bring paper to the main hall", "On Wednesday bring glass jars to the kitchen door", "On Friday bring old batteries to Room 5"])
+        s = add(d, ONLY, "Things made from waste", [])
+        grid7(s, [("Thing", "Price"), ("Notebook", "$2"), ("Bird feeder", "$6"), ("Patchwork blanket", "$25")], 20 if done else 11, done, (1,) if done else (), h=1.3 if done else 0.8)
+        s = add(d, ONLY, "Who collected the most paper?", [])
+        rows = [("", "Bags"), ("Class 5", 12), ("Class 6", 19), ("Class 7", 15)]
+        if done:
+            chart7(s, "column", rows, "Bags of paper from each class", alt="Column chart: Class 6 collected the most bags of paper", legend=False)
+        else:
+            chart7(s, "column", [r + x for r, x in zip(rows, (("Series 2", "Series 3"), (2.4, 2), (4.4, 2), (1.8, 3)))] + [("Category 4", 4.5, 2.8, 5)])
+        s = add(d, ONLY, "Look in the bin", [])
+        rows = [("", "Kilograms"), ("Food", 25), ("Paper", 15), ("Plastic", 10)]
+        if done:
+            chart7(s, "pie", rows, "What was in our bins?", True, "Pie chart: half of the waste was food")
+        else:
+            chart7(s, "column", rows)
+        save(d, name)
+
+
 def save(d, name):
     d.save(OUT / name)
     print("wrote", name)

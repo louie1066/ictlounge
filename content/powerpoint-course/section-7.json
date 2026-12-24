@@ -1423,6 +1423,1468 @@
      ]
     }
    ]
+  },
+  {
+   "id": "make-a-column-chart",
+   "title": "Make a Column Chart",
+   "summary": "Put a chart on a slide, type your own numbers in its grid, and delete the sample ones.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Taller means more",
+     "html": "<p>In lesson 1 you saw that a chart shows the biggest number at once. This is the kind of chart that people use most.</p><!--term--><p>Look at the picture. Every column starts at 0. So a column that is twice as tall shows twice as much.</p>",
+     "terms": [
+      {
+       "word": "Column chart",
+       "say": "Upright bars that compare amounts."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/parts-of-a-column-chart.svg",
+      "alt": "A column chart called Trees planted. Class 5 planted 14 trees, Class 6 planted 9 and Class 7 planted 17. Labels show the title, a column, the scale on the left that starts at 0, and a category under a column. Class 7 has the tallest column",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Column chart",
+       "say": "Compares amounts. Taller means more"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Class 6 plants 9 more trees tomorrow. Which class has the tallest column then?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Trees we planted",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Trees"
+           ],
+           [
+            "Class 5",
+            "14"
+           ],
+           [
+            "Class 6",
+            "9"
+           ],
+           [
+            "Class 7",
+            "17"
+           ]
+          ],
+          "title": "Trees planted by each class",
+          "lab": "value",
+          "leg": false
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Class 6",
+      "Class 5",
+      "Class 7",
+      "All three are the same"
+     ],
+     "answer": 0,
+     "explain": "9 and 9 make 18. That is more than 17, so the column of Class 6 is the tallest.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Put a chart on the slide",
+     "html": "<p>A new chart is not empty. It comes with sample words and numbers, and you type your own over them.</p><!--term--><p>Try it:</p><ol><li>Click <strong>Chart</strong>, then <strong>Column</strong>.</li><li>Look at the grid under the slide. Click <strong>Category 1</strong> and type <strong>Robin</strong>.</li><li>Click <strong>4.3</strong> and type <strong>9</strong>. Watch the first column.</li></ol>",
+     "terms": [
+      {
+       "word": "Chart data",
+       "say": "The small grid of cells where you type the words and numbers for a chart."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/a-chart-and-its-grid.svg",
+      "alt": "A slide with a column chart of birds, and the grid with its data: Robin 9, Magpie 3, Sparrow 6. An arrow goes from the grid to the chart, because a new number gives a new column height. On our practice slides the grid opens under the slide. In PowerPoint it opens in a small window of its own",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Birds in our garden",
+        "body": []
+       }
+      ],
+      "tools": [
+       "charts"
+      ]
+     },
+     "after": "<p>The chart changes while you type. You never draw the columns yourself.</p>",
+     "powerpoint": {
+      "path": "Insert > Chart",
+      "note": "Choose <strong>Column</strong> and click <strong>OK</strong>. The numbers are in a small window of their own. Type over them, then close the window. You can also click the small chart picture in an empty content box. On a Mac, the numbers open in Excel."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Chart",
+       "say": "Puts a chart on the slide"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What goes where in the grid?",
+     "html": "<p>The names in the grid become the words on the chart.</p><!--term--><!--term--><p>Try it: this chart has two series, Cake and Juice. On Tuesday they sold <strong>10</strong> juices, not 5. Click the chart and click <strong>Edit Data</strong>. Find the row <strong>Tuesday</strong> and the column <strong>Juice</strong>, and change the number.</p>",
+     "terms": [
+      {
+       "word": "Category",
+       "say": "The label for each group of bars, such as Monday or Tuesday."
+      },
+      {
+       "word": "Series",
+       "say": "One set of numbers in a chart. All its bars have the same colour."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/categories-and-series.svg",
+      "alt": "A grid and its column chart. The categories Monday, Tuesday and Wednesday are in the first column of the grid and under the groups of bars. The series Cake and Juice are in the top row of the grid and in the legend. Each series is one set of numbers in one colour",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our snack stall",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Cake",
+            "Juice"
+           ],
+           [
+            "Monday",
+            "12",
+            "5"
+           ],
+           [
+            "Tuesday",
+            "9",
+            "5"
+           ],
+           [
+            "Wednesday",
+            "15",
+            "11"
+           ]
+          ],
+          "title": "Snacks sold on three days"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata"
+      ]
+     },
+     "after": "<p>Only one column changed. The <strong>legend</strong> under the chart tells people which colour is cake and which is juice.</p>",
+     "cheat": [
+      {
+       "code": "First column of the grid",
+       "say": "The categories"
+      },
+      {
+       "code": "Top row of the grid",
+       "say": "The names of the series"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the grid, the first column says Monday, Tuesday and Wednesday. The top row says Cake and Juice. How many series does the chart have?",
+     "options": [
+      "2",
+      "3",
+      "5",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "Cake and Juice are the two series. Monday, Tuesday and Wednesday are the categories.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Take away the sample numbers",
+     "html": "<p>The sample has 4 categories and 3 series. You often need fewer. If you leave them, your audience sees numbers that mean nothing.</p><p>Try it: click the chart and click <strong>Edit Data</strong>.</p><ol><li>Click <strong>Series 3</strong>, then <strong>Delete Column</strong>.</li><li>Do the same with <strong>Series 2</strong>.</li><li>Click <strong>Category 4</strong>, then <strong>Delete Row</strong>.</li></ol>",
+     "image": {
+      "src": "powerpoint-course/delete-the-sample-data.svg",
+      "alt": "The grid of a chart about birds. A blue line is around the three birds and their numbers. Series 2, Series 3 and Category 4 are red, because they are sample data. With the sample data, people see bars that mean nothing. Without it, the chart has only three columns, for Robin, Magpie and Sparrow",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Birds in our garden",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Birds",
+            "Series 2",
+            "Series 3"
+           ],
+           [
+            "Robin",
+            "6",
+            "2.4",
+            "2"
+           ],
+           [
+            "Magpie",
+            "3",
+            "4.4",
+            "2"
+           ],
+           [
+            "Sparrow",
+            "11",
+            "1.8",
+            "3"
+           ],
+           [
+            "Category 4",
+            "4.5",
+            "2.8",
+            "5"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata"
+      ]
+     },
+     "after": "<p>Now everything on the chart is true. With only one series, PowerPoint also uses its name as the title.</p>",
+     "powerpoint": {
+      "mouse": "right-click the number of the row or the letter of the column, then choose Delete",
+      "note": "A blue line goes around the numbers that are in the chart. You can also drag its bottom right corner until only your own numbers are inside."
+     },
+     "cheat": [
+      {
+       "code": "Delete Row / Delete Column",
+       "say": "Takes sample numbers out of the chart"
+      }
+     ],
+     "remember": [
+      "To add a chart, choose Insert, then Chart. Type your own words and numbers in place of the sample ones.",
+      "Delete the sample rows and columns that you do not need."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You type your own numbers over Series 1, and you do nothing with Series 2 and Series 3. What does your audience see?",
+     "options": [
+      "Extra columns that mean nothing",
+      "Only your own numbers",
+      "An empty slide",
+      "A table"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint does not know which numbers are yours. Delete the columns that you do not need.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Click Insert, then [[Chart]].",
+      "2. Type over the [[sample]] words.",
+      "3. [[Delete]] the extra rows."
+     ],
+     "extra": [
+      "Table",
+      "Align"
+     ],
+     "explain": "Type your own words and numbers, and take away the rest. Then only your facts are on the slide."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: whose numbers are these?",
+     "html": "<p>Lena counted how many cups of soup they sold. She typed her own numbers, but she forgot something.</p><ul><li>Find the sample numbers that are still in the grid.</li><li>Delete them. Keep Friday, Saturday and Sunday, with one column of numbers.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The soup stall",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Cups of soup",
+            "Series 2",
+            "Series 3"
+           ],
+           [
+            "Friday",
+            "24",
+            "2.4",
+            "2"
+           ],
+           [
+            "Saturday",
+            "41",
+            "4.4",
+            "2"
+           ],
+           [
+            "Sunday",
+            "33",
+            "1.8",
+            "3"
+           ],
+           [
+            "Category 4",
+            "4.5",
+            "2.8",
+            "5"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata"
+      ]
+     },
+     "hint": "Click the chart and click Edit Data. Click Series 3 and then Delete Column. Do the same with Series 2. Click Category 4 and then Delete Row.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "Only Lena's own words and numbers are in the chart",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "cells": [
+        [
+         "",
+         "Cups of soup"
+        ],
+        [
+         "Friday",
+         "24"
+        ],
+        [
+         "Saturday",
+         "41"
+        ],
+        [
+         "Sunday",
+         "33"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: The soup stall",
+      "[Change Chart 1, slide 1: Delete column D, Delete column C, Delete row 5]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: books we read",
+     "html": "<p>A reading club counted its books. Show the numbers in a column chart.</p><ol><li>Insert a <strong>column chart</strong>.</li><li>In the grid, type <strong>Books</strong> in place of Series 1.</li><li>Type these categories and numbers:<ul><li>March: 9</li><li>April: 14</li><li>May: 11</li></ul></li><li>Delete the sample rows and columns that you do not need.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our reading club",
+        "body": []
+       }
+      ],
+      "tools": [
+       "charts"
+      ]
+     },
+     "hint": "Click Chart, then Column. Click Series 1 and type Books. Press Enter to go down, and type 9, 14 and 11. Click Category 1 and type March, and so on. Then delete Series 2, Series 3 and Category 4.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a column chart",
+       "fail": "The chart {got}. Use Change Chart Type, or delete it and start again.",
+       "slide": 1,
+       "kind": "column"
+      },
+      {
+       "type": "chart",
+       "label": "The grid has only Books, March, April and May, with the right numbers",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "cells": [
+        [
+         "",
+         "Books"
+        ],
+        [
+         "March",
+         "9"
+        ],
+        [
+         "April",
+         "14"
+        ],
+        [
+         "May",
+         "11"
+        ]
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "The chart is on the slide, below the title",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "inside": true,
+       "clear": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Our reading club",
+      "[Insert Column Chart on slide 1]",
+      "[Fill in Chart 1, slide 1: (empty) | Books / March | 9 / April | 14 / May | 11]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "change-a-chart",
+   "title": "Change the Numbers, the Title and the Chart Type",
+   "summary": "Edit the data of a chart, give it a clear title, turn it into a pie chart and add data labels.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The numbers have changed",
+     "html": "<p>You do not need a new chart when a number changes. Open the grid again.</p><p>Try it: two more people got a dog. Click the chart, then click <strong>Edit Data</strong>. Change <strong>9</strong> to <strong>11</strong>. Then click the first empty cell under Rabbit and type <strong>Bird</strong>, with the number <strong>2</strong> beside it.</p>",
+     "image": {
+      "src": "powerpoint-course/edit-data-changes-the-chart.svg",
+      "alt": "Before, the grid says Dog 9 and Cat 7, and the chart has two columns. After Edit Data, the grid says Dog 11, and the column for Dog is taller. You do not need to make a new chart",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Pets in our street",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pets"
+           ],
+           [
+            "Dog",
+            "9"
+           ],
+           [
+            "Cat",
+            "7"
+           ],
+           [
+            "Fish",
+            "4"
+           ],
+           [
+            "Rabbit",
+            "5"
+           ]
+          ],
+          "title": "Pets in Mill Street",
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata"
+      ]
+     },
+     "after": "<p>The first column is taller now, and there is a new column for the birds. Words that you type right under the grid become a new category.</p>",
+     "powerpoint": {
+      "path": "Chart Design > Edit Data",
+      "note": "Click the chart first, or you do not see this tab. On a Mac, the button is called <strong>Edit Data in Excel</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Chart Design > Edit Data",
+       "say": "Opens the grid with the numbers"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Say what the chart shows",
+     "html": "<p>A new chart is called <strong>Chart Title</strong>, or it has the name of its series. Neither tells people much.</p><!--term--><p>Try it: click the chart, then click <strong>Chart Title</strong> above the slide. Type <strong>How we come to school</strong> and click <strong>OK</strong>.</p>",
+     "terms": [
+      {
+       "word": "Chart title",
+       "say": "The heading that says what the chart shows."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/clear-chart-titles.svg",
+      "alt": "The same column chart with two titles. With Chart Title, nobody knows what the numbers are. With How we come to school, everybody knows. A good chart title answers: what did you count, who or where, and when",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our class",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pupils"
+           ],
+           [
+            "Walk",
+            "12"
+           ],
+           [
+            "Bus",
+            "9"
+           ],
+           [
+            "Bicycle",
+            "6"
+           ],
+           [
+            "Car",
+            "3"
+           ]
+          ],
+          "title": "Chart Title",
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "celems"
+      ]
+     },
+     "after": "<p>Now somebody who missed the start of your talk still understands the numbers.</p>",
+     "powerpoint": {
+      "mouse": "click the title on the chart, select the words and type",
+      "note": "Is there no title? Choose <strong>Chart Design &gt; Add Chart Element &gt; Chart Title</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Chart title",
+       "say": "Says what the chart shows"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A chart shows how many visitors came to a museum in each month of summer. Which chart title is best?",
+     "options": [
+      "Museum visitors in summer",
+      "Chart Title",
+      "Numbers",
+      "Look at this!"
+     ],
+     "answer": 0,
+     "explain": "It says who was counted and when. The other titles fit any chart, so they do not help.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Parts of a whole",
+     "html": "<p>Sometimes the question is not “Which is the biggest?” but “How big a part of everything is it?” Then you need another kind of chart.</p><!--term--><!--term--><p>Try it: click the chart, click <strong>Change Chart Type</strong> and choose <strong>Pie</strong>. Do about half of the pupils walk, or fewer?</p>",
+     "terms": [
+      {
+       "word": "Pie chart",
+       "say": "A circle cut into slices that show parts of a whole."
+      },
+      {
+       "word": "Change Chart Type",
+       "say": "Switches a chart to another kind without starting again."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/column-chart-or-pie-chart.svg",
+      "alt": "The same numbers in a column chart and in a pie chart: Walk 12, Bus 9, Bike 6, Car 3. A column chart shows which one is the biggest. A pie chart shows how big a part of the whole each one is. A pie has only one series and about 6 slices or fewer. If the numbers do not make a whole, use columns",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our class",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pupils"
+           ],
+           [
+            "Walk",
+            "12"
+           ],
+           [
+            "Bus",
+            "9"
+           ],
+           [
+            "Bicycle",
+            "6"
+           ],
+           [
+            "Car",
+            "3"
+           ]
+          ],
+          "title": "How we come to school"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "ctype"
+      ]
+     },
+     "after": "<p>The slice for Walk is a little less than half of the circle. All the slices together are the whole class. A pie shows only <strong>one series</strong>.</p>",
+     "powerpoint": {
+      "path": "Chart Design > Change Chart Type",
+      "note": "Choose <strong>Pie</strong> on the left and click <strong>OK</strong>. The words and numbers stay the same."
+     },
+     "cheat": [
+      {
+       "code": "Change Chart Type",
+       "say": "Column to pie, or back again"
+      },
+      {
+       "code": "Pie chart",
+       "say": "For parts of a whole"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these fits a pie chart?",
+     "options": [
+      "What a class of 30 eats for lunch, one answer each",
+      "The height of five mountains",
+      "The temperature on seven days",
+      "The price of three phones"
+     ],
+     "answer": 0,
+     "explain": "All the answers together make one whole: the class. Mountains, days and phones do not add up to anything.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Write the numbers on the chart",
+     "html": "<p>Two slices can look nearly the same. Then a number helps.</p><!--term--><p>Try it: click the chart and click <strong>Chart Elements</strong>. Choose <strong>Value</strong>. Then open the list again and choose <strong>Percentage</strong>.</p>",
+     "terms": [
+      {
+       "word": "Data labels",
+       "say": "Numbers or percentages written on the chart."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/data-labels-on-a-pie.svg",
+      "alt": "Three pie charts of how 30 pupils come to school. The first has no data labels. The second has the values 12, 9, 6 and 3. The third has the percentages 40%, 30%, 20% and 10%",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our class",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pupils"
+           ],
+           [
+            "Walk",
+            "12"
+           ],
+           [
+            "Bus",
+            "9"
+           ],
+           [
+            "Bicycle",
+            "6"
+           ],
+           [
+            "Car",
+            "3"
+           ]
+          ],
+          "title": "How we come to school"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "celems"
+      ]
+     },
+     "after": "<p>12 of the 30 pupils walk. That is 40%. PowerPoint works out the percentages for you.</p>",
+     "powerpoint": {
+      "path": "Chart Design > Add Chart Element > Data Labels",
+      "note": "The <strong>+</strong> button beside the chart has the same list. For percentages, choose <strong>More Data Label Options</strong> and tick <strong>Percentage</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Data labels",
+       "say": "Values or percentages on the chart"
+      }
+     ],
+     "remember": [
+      "To change the numbers, click the chart, then choose Chart Design and Edit Data.",
+      "Give every chart a title that says what it shows.",
+      "Use a pie chart only for parts of a whole, with about 6 slices or fewer."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A chart for everyone",
+     "html": "<p>A person who cannot see the chart needs <strong>alt text</strong>, as with a picture. Say what kind of chart it is and what it tells you. You do not have to read out every number.</p><p>Try it: click the chart and click <strong>Alt Text</strong>. Type <strong>Pie chart: most pupils walk or take the bus</strong> and click <strong>Done</strong>.</p>",
+     "image": {
+      "src": "powerpoint-course/alt-text-for-a-chart.svg",
+      "alt": "A pie chart with the slices Walk, Bus, Bike and Car. The alt text Chart does not help anybody. The alt text Pie chart: most pupils walk or take the bus is good, because it says the kind of chart and the most important thing that it shows",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our class",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pupils"
+           ],
+           [
+            "Walk",
+            "12"
+           ],
+           [
+            "Bus",
+            "9"
+           ],
+           [
+            "Bicycle",
+            "6"
+           ],
+           [
+            "Car",
+            "3"
+           ]
+          ],
+          "title": "How we come to school",
+          "lab": "percent"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "alt",
+       "celems"
+      ]
+     },
+     "after": "<p>Good alt text gives the message of the chart: walking and the bus are the two biggest slices.</p>",
+     "powerpoint": {
+      "mouse": "right-click the edge of the chart, then click View Alt Text",
+      "note": "Are the words on your chart small? Click the edge of the chart, then choose <strong>Home &gt; Font Size</strong> and 18 or more. On our practice slides they are 18 pt already."
+     },
+     "cheat": [
+      {
+       "code": "Alt text for a chart",
+       "say": "Its kind and its message"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This chart has two series. You change it to a pie chart. What do you see?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our snack stall",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Cake",
+            "Juice"
+           ],
+           [
+            "Monday",
+            "12",
+            "5"
+           ],
+           [
+            "Tuesday",
+            "9",
+            "5"
+           ],
+           [
+            "Wednesday",
+            "15",
+            "11"
+           ]
+          ],
+          "title": "Snacks sold on three days"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "One pie, with only the numbers for cake",
+      "Two pies beside each other",
+      "One pie with six slices",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "A pie shows only one series, and it takes the first one. For two series, keep the column chart.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To change a number: [[Edit Data]].",
+      "Parts of a whole: a [[pie]] chart.",
+      "Every chart needs a [[title]]."
+     ],
+     "extra": [
+      "Themes",
+      "header row"
+     ],
+     "explain": "Right numbers, the right kind of chart and a clear title: then people understand it in a few seconds."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a pie of temperatures",
+     "html": "<p>This pie chart shows the temperature on three days. But three temperatures together are not a whole of anything. The title does not help either.</p><ul><li>Change it to a <strong>column chart</strong>.</li><li>Give it the title <strong>Temperature on three days</strong>.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Weather in our town",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Degrees"
+           ],
+           [
+            "Monday",
+            "14"
+           ],
+           [
+            "Tuesday",
+            "19"
+           ],
+           [
+            "Wednesday",
+            "11"
+           ]
+          ],
+          "title": "Chart Title"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "ctype",
+       "celems"
+      ]
+     },
+     "hint": "Click the chart. Click Change Chart Type and choose Column. Then click Chart Title, type the new title and click OK.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "It is a column chart",
+       "fail": "The chart {got}. Use Change Chart Type.",
+       "slide": 1,
+       "kind": "column"
+      },
+      {
+       "type": "chart",
+       "label": "The title says Temperature on three days",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "title": [
+        "temperature on three days"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Weather in our town",
+      "[Change Chart 1, slide 1: Type Column, Title Temperature on three days]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: where does the water go?",
+     "html": "<p>A family used 100 litres of water in one day. The chart is not ready yet.</p><ol><li>The number for <strong>Shower</strong> is wrong. It should be <strong>50</strong>.</li><li>These are parts of a whole, so make it a <strong>pie chart</strong>.</li><li>Give it a title that has the word <strong>water</strong> in it.</li><li>Show the <strong>percentages</strong> on the chart.</li><li>Write <strong>alt text</strong> for it, with three words or more.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "One day at home",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Litres"
+           ],
+           [
+            "Shower",
+            "5"
+           ],
+           [
+            "Toilet",
+            "30"
+           ],
+           [
+            "Kitchen",
+            "20"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata",
+       "ctype",
+       "celems",
+       "alt"
+      ]
+     },
+     "hint": "Click the chart. Use Edit Data and change 5 to 50. Use Change Chart Type for the pie. Click Chart Title and type, for example, How we use our water. Then open Chart Elements and choose Percentage. Use Alt Text last.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "The numbers are 50, 30 and 20",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "cells": [
+        [
+         "",
+         "Litres"
+        ],
+        [
+         "Shower",
+         "50"
+        ],
+        [
+         "Toilet",
+         "30"
+        ],
+        [
+         "Kitchen",
+         "20"
+        ]
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "It is a pie chart",
+       "fail": "The chart {got}. Use Change Chart Type.",
+       "slide": 1,
+       "kind": "pie"
+      },
+      {
+       "type": "chart",
+       "label": "The chart title has the word water in it",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "title": [
+        "water"
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "The percentages are on the chart",
+       "fail": "The chart {got}. Open Chart Elements and choose Percentage.",
+       "slide": 1,
+       "labels": "percent"
+      },
+      {
+       "type": "chart",
+       "label": "The chart has alt text",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "alt": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: One day at home",
+      "[Type in Chart 1, row 2, column 2, slide 1: 50]",
+      "[Change Chart 1, slide 1: Type Pie, Title How we use our water, Data Labels Percentage]",
+      "[Alt text Chart 1, slide 1: Pie chart: half of the water is for the shower]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know, then show the results of a survey with two charts and a table, here and in PowerPoint.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first five lessons of this section. Now you can:</p><ul><li>choose between words, a table and a chart</li><li>insert a table and fill it in</li><li>give it a header row, and keep it small and easy to read</li><li>make a column chart with your own numbers</li><li>change the numbers, the title and the kind of a chart</li><li>add data labels and alt text</li></ul><p>This lesson has a short quiz and a project. You can open the cheat sheet at any time.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to show the day, the time and the room of four classes. What do you use?",
+     "options": [
+      "A table",
+      "A column chart",
+      "A pie chart",
+      "One long sentence"
+     ],
+     "answer": 0,
+     "explain": "These are exact facts about many things. There is nothing to add up or compare.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The cursor is in the last cell of a table. Which key makes a new row?",
+     "options": [
+      "Tab",
+      "Enter",
+      "Esc",
+      "F5"
+     ],
+     "answer": 0,
+     "explain": "Tab goes to the next cell. After the last cell there is no next one, so PowerPoint makes a new row.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "In a table, a column of numbers is easiest to compare when the numbers are on the right.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Then the ones are under the ones, and the tens are under the tens."
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do with the sample rows that you do not need in a new chart?",
+     "options": [
+      "Delete them",
+      "Make them white",
+      "Leave them",
+      "Cover them with a shape"
+     ],
+     "answer": 0,
+     "explain": "Delete them from the grid. Then only your own numbers are in the chart.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which button opens the grid with the numbers of a chart?",
+     "options": [
+      "Edit Data",
+      "Header Row",
+      "Table Styles",
+      "Align"
+     ],
+     "answer": 0,
+     "explain": "Click the chart, then choose Chart Design and Edit Data.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A pie chart is a good choice for the heights of six buildings.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The heights are not parts of a whole. Use a column chart."
+    },
+    {
+     "type": "quiz",
+     "ask": "In a survey, 20 of 40 people say Yes. How big is the slice for Yes in the pie chart?",
+     "options": [
+      "Half of the circle",
+      "A quarter of the circle",
+      "The whole circle",
+      "Twenty small slices"
+     ],
+     "answer": 0,
+     "explain": "20 is half of 40, so the slice is half of the circle, or 50%.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The top row: a [[header row]].",
+      "One set of numbers: a [[series]].",
+      "25% on a pie: [[data label]]."
+     ],
+     "extra": [
+      "footer",
+      "theme"
+     ],
+     "explain": "With these words you can find every tool on the Table Design and Chart Design tabs."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Club survey results",
+     "html": "<p>A school asked 40 students about new clubs. (The survey is made up.) Show the results.</p><ol><li><strong>Slide 2:</strong> insert a <strong>column chart</strong> with one series, <strong>Votes</strong>: Art 8, Chess 6, Coding 12, Football 14. Give it the title <strong>Which new club do you want?</strong></li><li><strong>Slide 3:</strong> change the chart to a <strong>pie chart</strong>. Give it the title <strong>When should clubs meet?</strong> and show the <strong>percentages</strong>.</li><li>Write <strong>alt text</strong> for both charts.</li><li><strong>Slide 4:</strong> insert a <strong>table</strong> with 3 columns and 3 rows:<ul><li>Top row: Club, Day, Place</li><li>Football: Tuesday, Sports field</li><li>Coding: Thursday, Room 8</li></ul></li><li>Run the slide show from slide 1 to the last slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Club Survey Results",
+        "subtitle": "40 students, one answer to each question"
+       },
+       {
+        "layout": "content",
+        "title": "The two winners",
+        "body": []
+       },
+       {
+        "layout": "only",
+        "title": "The best time",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Votes"
+           ],
+           [
+            "Lunch time",
+            "10"
+           ],
+           [
+            "After school",
+            "24"
+           ],
+           [
+            "Saturday",
+            "6"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our two new clubs",
+        "body": []
+       }
+      ],
+      "tools": [
+       "charts",
+       "alt",
+       "tables",
+       "show"
+      ]
+     },
+     "hint": "Slide 2: click Chart, then Column. Type your own words and numbers over the sample ones, and delete Series 2 and Series 3. You need all four rows. Then click Chart Title. Slide 3: click the chart and use Change Chart Type, Chart Title and Chart Elements. Slide 4: click Table and choose 3x3. Do the slide show last.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "Slide 2: a column chart with the votes for the four clubs",
+       "fail": "The chart on slide 2 {got}.",
+       "slide": 2,
+       "kind": "column",
+       "cells": [
+        [
+         "",
+         "Votes"
+        ],
+        [
+         "Art",
+         "8"
+        ],
+        [
+         "Chess",
+         "6"
+        ],
+        [
+         "Coding",
+         "12"
+        ],
+        [
+         "Football",
+         "14"
+        ]
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "Slide 2: the chart title says Which new club do you want?",
+       "fail": "The chart on slide 2 {got}.",
+       "slide": 2,
+       "title": [
+        "which new club do you want"
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "Slide 3: a pie chart with the votes for the three times",
+       "fail": "The chart on slide 3 {got}.",
+       "slide": 3,
+       "kind": "pie",
+       "cells": [
+        [
+         "",
+         "Votes"
+        ],
+        [
+         "Lunch time",
+         "10"
+        ],
+        [
+         "After school",
+         "24"
+        ],
+        [
+         "Saturday",
+         "6"
+        ]
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "Slide 3: the chart title says When should clubs meet?",
+       "fail": "The chart on slide 3 {got}.",
+       "slide": 3,
+       "title": [
+        "when should clubs meet"
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "Slide 3: the percentages are on the chart",
+       "fail": "The chart on slide 3 {got}. Open Chart Elements and choose Percentage.",
+       "slide": 3,
+       "labels": "percent"
+      },
+      {
+       "type": "chart",
+       "label": "Slide 2: the chart has alt text",
+       "fail": "The chart on slide 2 {got}.",
+       "slide": 2,
+       "alt": true
+      },
+      {
+       "type": "chart",
+       "label": "Slide 3: the chart has alt text",
+       "fail": "The chart on slide 3 {got}.",
+       "slide": 3,
+       "alt": true
+      },
+      {
+       "type": "table",
+       "label": "Slide 4: a table with the two new clubs",
+       "fail": "The table on slide 4 {got}.",
+       "slide": 4,
+       "cells": [
+        [
+         "Club",
+         "Day",
+         "Place"
+        ],
+        [
+         "Football",
+         "Tuesday",
+         "Sports field"
+        ],
+        [
+         "Coding",
+         "Thursday",
+         "Room 8"
+        ]
+       ],
+       "any": true
+      },
+      {
+       "type": "table",
+       "label": "Slide 4: Header Row is on, and the words are 18 pt or bigger",
+       "fail": "The table on slide 4 {got}.",
+       "slide": 4,
+       "header": true,
+       "min_size": 18
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Club Survey Results",
+      "Subtitle: 40 students, one answer to each question",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The two winners",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: The best time",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Our two new clubs",
+      "[Insert Column Chart on slide 2]",
+      "[Fill in Chart 1, slide 2: (empty) | Votes / Art | 8 / Chess | 6 / Coding | 12 / Football | 14]",
+      "[Change Chart 1, slide 2: Title Which new club do you want?]",
+      "[Alt text Chart 1, slide 2: Column chart: Football has the most votes, then Coding]",
+      "[Change Chart 1, slide 3: Type Pie, Title When should clubs meet?, Data Labels Percentage]",
+      "[Alt text Chart 1, slide 3: Pie chart: more than half of the students want clubs after school]",
+      "[Insert Table on slide 4: 3 columns, 3 rows]",
+      "[Fill in Table 1, slide 4: Club | Day | Place / Football | Tuesday | Sports field / Coding | Thursday | Room 8]",
+      "[Run the slide show from slide 1]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "html": "<p>Do the same kind of job in the real program. The practice file is a talk about a school recycling week. Its numbers are made up.</p><ol><li>Download the practice file and open it in PowerPoint. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li><strong>Slide 2:</strong> this plan is hard to read. Delete the words and make a table with 3 columns and 4 rows: <strong>Day</strong>, <strong>What to bring</strong> and <strong>Where</strong> in the top row.</li><li><strong>Slide 3:</strong> turn <strong>Header Row</strong> on, make the words 20 pt, and align the prices on the right.</li><li><strong>Slide 4:</strong> delete the sample numbers that are still in the chart. Give the chart the title <strong>Bags of paper from each class</strong>.</li><li><strong>Slide 5:</strong> change the chart to a pie chart. Add the title <strong>What was in our bins?</strong>, percentages and alt text.</li><li>Press <kbd>F5</kbd> and look at every slide. Then save the file with a clear name.</li></ol>",
+     "after": "<p>Compare your slides with the model answer. Your colours and styles can be different. What matters is that people can read every word, and that every number on the charts is yours.</p>"
+    }
+   ]
   }
  ]
 }

@@ -9584,6 +9584,19 @@ button.pv-chip { cursor: pointer; }
 .ppt-tcell { box-sizing: border-box; min-width: 0; min-height: 44px; margin: 0; padding: 6px 8px; font-family: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 1rem; color: #1f1f1f; background: #ffffff; border: 1px solid #64748b; border-radius: 4px; }
 .ppt-tcell.is-head { font-weight: 700; background: #fde8e1; } .ppt-tcell:focus { outline: 3px solid var(--focus); outline-offset: -1px; }
 .ppt-tlook { container-type: inline-size; flex: none; width: 64px; height: 36px; margin-right: 8px; padding: 3px; color: var(--ppt-ink, #1f1f1f); background: var(--ppt-back, #ffffff); border: 1px solid #64748b; } .ppt-tlook .ppt-td { padding: 0; } .ppt-tlook .ppt-ts-grid .ppt-td { box-shadow: 0 0 0 0.5px currentColor; }
+/* Charts (Section 7): .ppt-chart is drawn by chartInside() in js/powerpoint-course.js, .ppt-c1 to .ppt-c6 are the colours of the theme, .ppt-sheet is the grid with the numbers, under the slide */
+.ppt-chart { overflow: visible; } .ppt-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .ppt-chart text { fill: currentColor; font-family: inherit; }
+.ppt-gridline { fill: none; stroke: currentColor; stroke-width: 0.03; opacity: 0.3; } .ppt-gridline.is-axis { stroke-width: 0.05; opacity: 1; } .ppt-slice { stroke: var(--ppt-back, #ffffff); stroke-width: 0.07; stroke-linejoin: round; }
+.ppt-c1 { fill: var(--ppt-c1, var(--ppt-acc, #156082)); } .ppt-c2 { fill: var(--ppt-c2, #c2570c); } .ppt-c3 { fill: var(--ppt-c3, #2e7d32); } .ppt-c4 { fill: var(--ppt-c4, #7b3fa0); } .ppt-c5 { fill: var(--ppt-c5, #8a6d00); } .ppt-c6 { fill: var(--ppt-c6, #c2255c); }
+[class*="ppt-th-meadow"] { --ppt-c3: #1d5fa5; } [class*="ppt-th-sunset"] { --ppt-c2: #1f6f8b; }
+:is(.ppt-th-plain-3, .ppt-th-plain-4, .ppt-th-harbour-3, .ppt-th-harbour-4, .ppt-th-meadow-3, .ppt-th-meadow-4, .ppt-th-sunset-3, .ppt-th-sunset-4) { --ppt-c1: #7cc4ea; --ppt-c2: #ffb070; --ppt-c3: #a5d66f; --ppt-c4: #d9a8f0; --ppt-c5: #ffe08a; --ppt-c6: #f5a3b5; }
+.ppt-pick-chart svg { width: 100%; height: 56px; } .ppt-pick-chart .is-axis { stroke-width: 1; }
+.ppt-sheet { margin-top: 10px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--wd-line); border-radius: 6px; } .ppt-sheet[hidden] { display: none; }
+.ppt-dgrid { display: grid; margin: 0 0 8px; padding: 3px; overflow-x: auto; } .ppt-dgrid > [hidden] { display: none; }
+.ppt-dhead { display: grid; place-items: center; min-height: 26px; font-size: 0.88rem; font-weight: 700; color: var(--text); background: var(--table-head); border: 1px solid var(--wd-line); }
+.ppt-dcell { box-sizing: border-box; min-width: 0; width: 100%; min-height: 36px; margin: 0; padding: 4px 6px; font-family: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 1rem; color: #1f1f1f; background: #ffffff; border: 1px solid #aab2bd; border-radius: 0; }
+.ppt-dcell.is-in { background: #eaf2fb; } .ppt-dcell.is-in.is-head { font-weight: 700; background: #d6e6f7; } .ppt-dcell.is-num { text-align: right; } .ppt-dcell.is-spare { color: #595959; background: #eceff3; } .ppt-dcell.is-bad { color: #b91c1c; border: 2px solid #b91c1c; }
+.ppt-dcell:focus { outline: 3px solid var(--focus); outline-offset: -1px; } .is-small .ppt-dcell { min-height: 44px; }
 .ppt-pane { margin-top: 10px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--wd-line); border-radius: 6px; } .ppt-pane[hidden] { display: none; }
 .lesson .ppt-pane-title, .ppt-pane-title { margin: 0 0 6px; font-weight: 700; color: var(--title); } .lesson .ppt-pane-note, .ppt-pane-note { margin: 6px 0 0; font-size: 0.92rem; color: var(--text); }
 .ppt-pane-row { display: flex; gap: 6px; margin: 0 0 4px; }
