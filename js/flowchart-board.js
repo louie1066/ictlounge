@@ -205,7 +205,7 @@
       chart.lines.forEach(function (l) {
         const p = paths[l.id];
         if (!p) { return; }
-        const g = svg("g", { "data-line": l.id, "class": "fc-line" + (isPicked("line", l.id) ? " fc-picked" : "") + (runner && runner.via === l.id ? " fc-now-line" : "") }, board);
+        const g = svg("g", { "data-line": l.id, "class": "fc-line" + (isPicked("line", l.id) ? " fc-picked" : "") + (runner && runner.via === l.id ? " fc-now-line" : runner && runner.went && runner.went[l.id] ? " fc-went-line" : "") }, board);
         svg("path", { d: F.linePath(p), "class": "lg-wire-hit" }, g);
         svg("path", { d: F.linePath(p), "class": "fc-wire" }, g);
         svg("path", { d: F.arrowHead(p), "class": "fc-head" }, g);
@@ -444,15 +444,25 @@
     // ---------- Running ----------
 
     // Run, Step, an answer or a problem in the list: glide to the board, unless all of it can be seen already
-    function showBoard() {
+    function showBoard(run) {
       const r = frame.getBoundingClientRect(), under = isFull() ? 0 : parseFloat(window.getComputedStyle(frame).scrollMarginTop) || 0;
-      if (r.top >= under - 14 && r.bottom <= window.innerHeight) { return; }
+      const top = run && running && window.matchMedia("(max-width: 899.98px)").matches;      // a phone or tablet: the board goes to the top, so the picture under it shows too
+      if (r.top >= under - 14 && (top ? r.top <= under + 14 : r.bottom <= window.innerHeight)) { return; }
       frame.scrollIntoView({ behavior: STILL ? "auto" : "smooth", block: "start" });
+    }
+
+    // Lessons on a phone: while it runs, the board, the picture, the words and the buttons share one screen (css: .fc-running). A tap on the board brings the drawing tools back
+    let running = false;
+    function layout(on) { running = on; host.classList.toggle("fc-running", on); }
+    function beginRun() {
+      if (o.words && !running) { layout(true); }
+      showBoard(true);
     }
 
     function stopRun() {
       if (!o.run) { return; }
       const was = runner;
+      layout(false);
       runner = null;
       pause();
       if (was) { showRun(); }
@@ -462,17 +472,18 @@
       if (runner && runner.state !== "done" && runner.state !== "error") { return; }
       runner = F.run(copy(chart));
     }
-    function moveOn() { ready(); runner.step(); showRun(true); }
+    function moveOn() { ready(); runner.step(); trail(); showRun(true); }
+    function trail() { if (o.words && runner.via) { runner.went = Object.assign({}, runner.went); runner.went[runner.via] = true; } }      // lessons: the arrows that were followed stay green
     function auto() {
       moveOn();
-      if (runner.state === "ready") { timer = window.setTimeout(auto, 2600 / Math.pow(1.3, Number($("speed").value))); $("auto").textContent = "Pause"; } else { waitOrEnd(); }
+      if (runner.state === "ready") { timer = window.setTimeout(auto, o.words ? 2000 : 2600 / Math.pow(1.3, Number($("speed").value))); $("auto").textContent = "Pause"; } else { waitOrEnd(); }
     }
     function waitOrEnd() { window.clearTimeout(timer); timer = runner.state === "input" || runner.state === "ask" ? -1 : 0; $("auto").textContent = timer ? "Pause" : "Run"; }   // -1: carry on by itself after the answer
     function toEnd() {
       pause();
       ready();
       const limit = runner.steps + F.MAX_STEPS;
-      while (runner.state === "ready" && runner.steps < limit) { runner.step(); }
+      while (runner.state === "ready" && runner.steps < limit) { runner.step(); trail(); }
       if (runner.state === "ready") { runner.state = "error"; runner.error = "Stopped after " + F.MAX_STEPS.toLocaleString("en-GB") + " steps. A loop in this flowchart may never end."; }
       runner.toEnd = runner.state === "input" || runner.state === "ask";
       showRun(true);
@@ -507,7 +518,7 @@
       showTrace();
       showWhy();
       showScene();
-      if (follow && r && r.at !== null && find(r.at)) { reveal(find(r.at), Infinity, 40); }
+      if (follow && r && r.at !== null && find(r.at)) { const s = find(r.at); reveal(s, Infinity, running ? Math.max(40, (frame.clientHeight - F.size(s).h * zoom) / 2 - 1) : 40); }      // lessons: in the middle, with the step before it and the step after it
     }
     function showTrace() {      // a new row only when a value changes or something is shown, as in the Python Editor
       const box = $("trace"), r = runner;
@@ -611,6 +622,7 @@
       const d = drag;
       drag = null;
       if (!d) { return; }
+      if (running && !d.empty) { stopRun(); }
       if (d.pin && d.moved) {                       // dragged from a joining point: join to the symbol under the pointer
         const under = document.elementFromPoint(e.clientX, e.clientY), g = under && under.closest && under.closest("[data-shape]"), to = under && under.closest && under.closest("[data-pin]");
         pending = null;
@@ -628,6 +640,7 @@
           say(o.words ? (!bank || d.shape.type === "terminator" ? "Selected." : "Selected. Tap its words.") + (F.isStop(d.shape) ? "" : " To start an arrow, tap one of its dots.") : F.isStop(d.shape) ? "Selected. Change its text in the text box, or drag it to move it." : "Selected. Change its text in the text box, or tap one of its dots to start an arrow.");
         }
       } else if (d.line) { picked = { kind: "line", id: d.line }; pending = null; say("Arrow selected. Delete it, or add a symbol to put it in here."); }
+      else if (d.empty && running && timer) { return; }      // a tap beside the symbols while it plays changes nothing
       else if (d.empty && !(d.pan && (Math.abs(e.clientX - d.pan.x) > 4 || Math.abs(e.clientY - d.pan.y) > 4))) { if (pending) { say("Arrow cancelled."); } picked = pending = null; }
       render();
     });
@@ -692,9 +705,9 @@
     }, { passive: false });
 
     if (o.run) {
-      on("step", "click", function () { pause(); showBoard(); moveOn(); });
-      on("auto", "click", function () { if (timer) { pause(); return; } showBoard(); if (runner && (runner.state === "input" || runner.state === "ask")) { timer = -1; $("auto").textContent = "Pause"; } else { auto(); } });
-      on("end", "click", function () { showBoard(); toEnd(); });
+      on("step", "click", function () { pause(); beginRun(); moveOn(); });
+      on("auto", "click", function () { if (timer) { pause(); return; } beginRun(); if (runner && (runner.state === "input" || runner.state === "ask")) { timer = -1; $("auto").textContent = "Pause"; } else { auto(); } });
+      on("end", "click", function () { beginRun(); toEnd(); });
       on("stop", "click", stopRun);
       on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "") { $("asklabel").textContent = "Type a value for " + runner.wants + " first"; } else { const phone = !MOUSE; if (phone) { $("answer").blur(); } reply(v); window.setTimeout(showBoard, phone ? 350 : 0); } } });      // on a phone, wait for the keyboard to close
       on("yes", "click", function () { reply("yes"); });

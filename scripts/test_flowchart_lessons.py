@@ -163,6 +163,18 @@ with sync_playwright() as p:
         g.click(CUR + ".pc-submit"); g.click(CUR + "button:has-text('Show the next symbol')"); g.click(CUR + "button:has-text('Show the full solution')"); g.click(CUR + "button:has-text('Put it on my board')")
         g.click(CUR + ".pc-submit"); ok(g.locator(".pc-continue").is_enabled(), "the solution from the help ladder passes")
 
+        # Phones: while it runs, the board, the picture and the buttons are on one screen, and the step at work is in sight. A tap on a symbol brings the drawing tools back
+        for w, h in ((360, 640), (393, 715)):
+            les = next(x for x in LESSONS if x["id"] == "steps-in-order"); k = len(les["steps"]) - 2
+            g = page(w, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}); g.set_viewport_size({"width": w, "height": h})
+            g.goto(B + les["id"] + ".html"); g.wait_for_timeout(300)
+            seen = lambda q: g.locator(CUR + q).first.evaluate("e => { const r = e.getBoundingClientRect(); return r.top >= 60 && r.bottom <= innerHeight; }")
+            for step in range(5):
+                g.locator(CUR + "[data-step]").tap(); g.wait_for_timeout(80)
+                for q in (".fc-frame", ".fc-scene", ".fc-now", ".fc-runbuttons", ".fc-now-part .fc-shape"): ok(seen(q), f"{w} x {h}, run step {step + 1}: {q} is on the screen")
+            ok(not g.locator(CUR + ".fc-edit").is_visible(), f"{w}: the arrow box makes room")
+            g.locator(CUR + "[data-shape]").last.tap(); ok(g.locator(CUR + ".fc-edit").is_visible() and g.locator(CUR + ".fc-picked").count() == 1, f"{w}: a tap on a symbol brings the tools back")
+
     # 3. The notes page and its worksheet
     for s in [] if ONLY else SECTIONS:
         notes, q = (json.loads((DIR / f"{x}-{s['number']}.json").read_text(encoding="utf-8")) for x in ("notes", "worksheet"))
