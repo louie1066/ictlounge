@@ -5,7 +5,7 @@ import java.util.*;
 
 /* Makes a real Access database (.accdb) from a plain text file, with Jackcess (Apache 2.0, github.com/spannm/jackcess). Run by scripts/make_access_practice.py.
    Arguments: the text file, the .accdb to make. Each line of the text file has parts with a tab between them:
-     TABLE name | FIELD name type (auto, text, long, number, money, date, yesno) | KEY field | ROW value value ... (\N is an empty field). */
+     TABLE name | FIELD name type (auto, text, long, number, money, date, yesno) size format description | KEY field | ROW value value ... (\N is an empty field). */
 public class MakeAccess {
     static String name; static List<String[]> fields = new ArrayList<>(); static List<Object[]> rows = new ArrayList<>(); static String key;
 
@@ -16,7 +16,7 @@ public class MakeAccess {
             for (String line : Files.readAllLines(Paths.get(a[0]))) {
                 String[] p = line.split("\t", -1);
                 if (p[0].equals("TABLE")) { finish(db); name = p[1]; fields.clear(); rows.clear(); key = null; }
-                else if (p[0].equals("FIELD")) { fields.add(new String[] {p[1], p[2]}); }
+                else if (p[0].equals("FIELD")) { fields.add(new String[] {p[1], p[2], p[3], p[4], p[5]}); }
                 else if (p[0].equals("KEY")) { key = p[1]; }
                 else if (p[0].equals("ROW")) {
                     Object[] r = new Object[fields.size()];
@@ -32,7 +32,8 @@ public class MakeAccess {
         if (type.equals("yesno")) { return s.equals("1"); }
         if (s.equals("\\N")) { return null; }
         switch (type) {
-            case "auto": case "number": return Integer.valueOf(s);
+            case "auto": return Integer.valueOf(s);
+            case "number": return s.contains(".") ? (Object) Double.valueOf(s) : Integer.valueOf(s);
             case "money": return new java.math.BigDecimal(s);
             case "date": return java.time.LocalDate.parse(s).atStartOfDay();
             default: return s;
@@ -46,13 +47,14 @@ public class MakeAccess {
             ColumnBuilder c;
             switch (f[1]) {
                 case "auto": c = new ColumnBuilder(f[0], DataType.LONG).withAutoNumber(true); break;
-                case "number": c = new ColumnBuilder(f[0], DataType.LONG); break;
-                case "money": c = new ColumnBuilder(f[0], DataType.MONEY).withProperty(PropertyMap.FORMAT_PROP, "Currency"); break;
-                case "date": c = new ColumnBuilder(f[0], DataType.SHORT_DATE_TIME).withProperty(PropertyMap.FORMAT_PROP, "d-mmm-yyyy"); break;
+                case "number": c = new ColumnBuilder(f[0], f[2].equals("Double") ? DataType.DOUBLE : DataType.LONG); if (!f[3].isEmpty()) { c.withProperty(PropertyMap.FORMAT_PROP, f[3]); } break;
+                case "money": c = new ColumnBuilder(f[0], DataType.MONEY).withProperty(PropertyMap.FORMAT_PROP, f[3].isEmpty() ? "Currency" : f[3]); break;
+                case "date": c = new ColumnBuilder(f[0], DataType.SHORT_DATE_TIME).withProperty(PropertyMap.FORMAT_PROP, f[3].isEmpty() ? "d-mmm-yyyy" : f[3]); break;
                 case "yesno": c = new ColumnBuilder(f[0], DataType.BOOLEAN).withProperty(PropertyMap.FORMAT_PROP, "Yes/No").withProperty("DisplayControl", DataType.INT, (short) 106); break;   // 106: a tick box. Without it Access shows 0 and -1
                 case "long": c = new ColumnBuilder(f[0], DataType.MEMO); break;
-                default: c = new ColumnBuilder(f[0], DataType.TEXT).withLengthInUnits(50).withProperty("ColumnWidth", DataType.INT, (short) 2000);
+                default: c = new ColumnBuilder(f[0], DataType.TEXT).withLengthInUnits(f[2].isEmpty() ? 255 : Integer.parseInt(f[2])).withProperty("ColumnWidth", DataType.INT, (short) 2000);
             }
+            if (!f[4].isEmpty()) { c.withProperty(PropertyMap.DESCRIPTION_PROP, f[4]); }
             t.addColumn(c);
         }
         if (key != null) { t.addIndex(new IndexBuilder(IndexBuilder.PRIMARY_KEY_NAME).withColumns(key).withPrimaryKey()); }

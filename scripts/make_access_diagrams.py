@@ -180,6 +180,96 @@ def section_1():
         box(16, 378, 296, 84, GREEN, rx=10), text(164, 412, "Made by you, or by", size=20), text(164, 438, "someone you trust: click", size=20), box(328, 378, 296, 84, RED, rx=10), text(476, 412, "From a stranger:", size=20), text(476, 438, "do not click", size=20)])
 
 
+def keymark(x, y, s=1.0, col=AMBER[1]):   # a key, (x, y) is its top left corner, about 26 x 14
+    return f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke="{col}" stroke-width="3.2" stroke-linecap="round"><circle cx="6" cy="7" r="5"/><path d="M11 7H25M20 7v5M25 7v5"/></g>'
+
+
+def section_2():
+    # Course page picture
+    write("section-2-build-a-table", "The design of a table called Games: the fields GameID, GameName, Price and Lent with their data types. A key marks GameID", [
+        rect(20, 24, 440, 292, "#e2e8f0", LINE, 3, 10), f'<path d="M20 60V34a10 10 0 0 1 10-10h420a10 10 0 0 1 10 10v26z" fill="{AC}"/>', text(38, 49, "Games: Design View", size=20, anchor="start", fill="#ffffff", bold=True),
+        *grid(36, 76, [48, 190, 170], [["", "Field Name", "Data Type"], ["", "GameID", "AutoNumber"], ["", "GameName", "Short Text"], ["", "Price", "Currency"], ["", "Lent", "Yes/No"]], 44, 21, fills={1: PALE}), keymark(47, 135)], h=340, w=480)
+
+    # 1. A plan before the table
+    write("plan-the-fields", "A plan on paper for a table of supplies. Three questions: what is it, how many are there, what does it cost. Each question becomes one field: ItemName, Packs and Price", [
+        text(320, 38, "Plan the fields first", size=26, bold=True), box(16, 64, 270, 330, ("#fffdf5", AMBER[1]), rx=8), text(151, 100, "What must we know?", size=21, bold=True),
+        *[text(36, y, q, size=21, anchor="start") for y, q in ((166, "What is it?"), (246, "How many packs?"), (326, "What does it cost?"))], *[arrow(f"M290 {y}H350", color=AC) for y in (159, 239, 319)],
+        text(490, 100, "One field for each", size=21, bold=True), *[x for y, f in ((132, "ItemName"), (212, "Packs"), (292, "Price")) for x in (box(360, y, 260, 54, BLUE, rx=8), text(490, y + 35, f, size=23, bold=True))],
+        box(60, 412, 520, 50, GREEN, rx=10), text(320, 444, "One question, one fact, one field", size=21, bold=True)])
+
+    # 2. Split a field with two facts
+    write("split-the-field", "The field FullName with Ines Costa becomes two fields: FirstName with Ines and LastName with Costa. Then you can sort by last name", [
+        text(320, 38, "Two facts? Make two fields", size=26, bold=True), text(180, 88, "Hard to sort", size=21, bold=True, fill=RED[1], anchor="start"), *grid(180, 100, [280], [["FullName"], ["Ines Costa"], ["Tom Reed"]], 42, 22, fills={1: RED[0], 2: RED[0]}),
+        arrow("M320 232V270", color=AC), text(80, 296, "Easy to sort", size=21, bold=True, fill=GREEN[1], anchor="start"), *grid(80, 308, [240, 240], [["FirstName", "LastName"], ["Ines", "Costa"], ["Tom", "Reed"]], 42, 22, fills={1: GREEN[0], 2: GREEN[0]}), text(320, 462, "Now you can sort by first name or last name.", size=20)])
+
+    # 3. Which type?
+    p = [text(320, 38, "Which data type?", size=26, bold=True)]
+    for i, (a, b, c, col) in enumerate((("Words or codes", "Short Text", "Biscuit", BLUE), ("A long note", "Long Text", "Shy at first, but...", BLUE), ("Do you do maths with it?", "Number", "4", GREEN), ("Is it money?", "Currency", "$12.50", GREEN), ("When?", "Date/Time", "5-Mar-2026", AMBER), ("Yes or no?", "Yes/No", "", RED))):
+        y = 60 + i * 68
+        p += [text(20, y + 37, a, size=20, anchor="start"), arrow(f"M252 {y + 29}H278", width=3), box(286, y, 142, 56, col, rx=8), text(357, y + 36, b, size=21, bold=True), text(442, y + 36, c, size=18, anchor="start")] + (tick(456, y + 29, True) if not c else [])
+    write("which-data-type", "Six questions and the data type for each. Words or codes: Short Text. A long note: Long Text. Do you do maths with it: Number. Is it money: Currency. When: Date/Time. Yes or no: Yes/No, shown as a tick box", p)
+
+    # 4. The lost zero
+    write("phone-number-as-text", "The phone number 05550134 in a Number field becomes 5550134, because the zero at the front is lost. In a Short Text field it stays 05550134", [
+        text(320, 38, "A phone number is not a number", size=26, bold=True), text(16, 116, "You type", size=21, anchor="start"), box(16, 130, 180, 60, AMBER, rx=8), text(106, 168, "05550134", size=25, bold=True), arrow("M202 150L286 124", color=RED[1]), arrow("M202 172L286 306", color=GREEN[1]),
+        box(296, 66, 328, 150, ("#ffffff", RED[1]), rx=10), text(460, 100, "Number field", size=22, bold=True), rect(346, 114, 228, 46, RED[0], RED[1], 2, 4), text(460, 146, "5550134", size=25, bold=True), text(460, 194, "The zero is lost.", size=20),
+        box(296, 240, 328, 150, ("#ffffff", GREEN[1]), rx=10), text(460, 274, "Short Text field", size=22, bold=True), rect(346, 288, 228, 46, GREEN[0], GREEN[1], 2, 4), text(460, 320, "05550134", size=25, bold=True), text(460, 368, "Every digit stays.", size=20),
+        box(16, 410, 608, 52, BLUE, rx=10), text(320, 443, "No maths? Choose Short Text.", size=21, bold=True)])
+
+    # 5. Design View and Datasheet View
+    write("two-views-of-a-table", "The same table in two views. Design View has one row for each field: AnimalName is Short Text and Age is Number. Datasheet View has one row for each record: Biscuit 4 and Misty 2", [
+        text(320, 38, "One table, two views", size=26, bold=True), box(16, 60, 608, 192, ("#ffffff", AC), rx=10), text(34, 94, "Design View", size=22, anchor="start", bold=True), text(606, 94, "each row is a field", size=20, anchor="end"),
+        *grid(34, 110, [190, 160, 220], [["Field Name", "Data Type", "Description"], ["AnimalName", "Short Text", ""], ["Age", "Number", "In years"]], 42, 20, fills={1: PALE, 2: PALE}),
+        box(16, 270, 608, 192, ("#ffffff", BLUE[1]), rx=10), text(34, 304, "Datasheet View", size=22, anchor="start", bold=True), text(606, 304, "each row is a record", size=20, anchor="end"),
+        *grid(34, 320, [190, 160], [["AnimalName", "Age"], ["Biscuit", "4"], ["Misty", "2"]], 42, 20, fills={1: BLUE[0], 2: BLUE[0]}, right=(1,)), text(500, 380, "The View button", size=19), text(500, 406, "changes the view.", size=19)])
+
+    # 6. Four steps
+    p = [text(320, 38, "Make a table in four steps", size=26, bold=True)]
+    for i, (a, b) in enumerate((("Click Create, then Table Design", "An empty design opens."), ("Type a field name", "For example, ItemName."), ("Choose a data type from the list", "For example, Short Text."), ("Press Ctrl + S and type a name", "Call the table Supplies."))):
+        y = 62 + i * 102
+        p += [box(16, y, 608, 88, ("#ffffff", AC if i % 3 else BLUE[1]), rx=10), f'<circle cx="60" cy="{y + 44}" r="25" fill="{AC}"/>', text(60, y + 53, str(i + 1), size=26, fill="#ffffff", bold=True), text(104, y + 38, a, size=22, anchor="start", bold=True), text(104, y + 68, b, size=20, anchor="start")]
+    write("make-a-table-in-four-steps", "Four steps. One: click Create, then Table Design. Two: type a field name. Three: choose a data type from the list. Four: press Ctrl and S and type a name for the table", p)
+
+    # 7. Primary key
+    write("primary-key-two-rolos", "A table with two dogs called Rolo. Their names are the same, but the field AnimalID says 4 and 9, so you can tell them apart. A key marks AnimalID", [
+        text(320, 38, "Which Rolo?", size=26, bold=True), *grid(70, 80, [150, 180, 170], [["     ID", "Name", "Species"], ["4", "Rolo", "Dog"], ["6", "Smudge", "Cat"], ["9", "Rolo", "Dog"]], 50, 23, fills={1: PALE, 3: PALE}, right=(0,)), keymark(78, 97), rect(70, 80, 150, 200, "none", AMBER[1], 5),
+        box(16, 312, 296, 150, AMBER, rx=10), text(164, 346, "Primary key: ID", size=22, bold=True), text(164, 382, "different in every record", size=20), text(164, 410, "never empty", size=20), text(164, 438, "4 is this Rolo, 9 is that one", size=19),
+        box(328, 312, 296, 150, RED, rx=10), text(476, 346, "Not a good key: Name", size=22, bold=True), text(476, 382, "two animals can have", size=20), text(476, 410, "the same name", size=20)])
+
+    # 8. AutoNumber
+    write("autonumber-gives-numbers", "Three records get the numbers 1, 2 and 3 by themselves. Record 2 is deleted. The next new record gets 4, not 2", [
+        text(320, 38, "AutoNumber counts for you", size=26, bold=True), text(16, 84, "New records get 1, 2, 3.", size=21, anchor="start", bold=True), *grid(16, 98, [70, 210], [["ID", "ItemName"], ["1", "Hay"], ["2", "Cat food"], ["3", "Blankets"]], 42, 21, right=(0,)),
+        text(344, 84, "Delete number 2.", size=21, anchor="start", bold=True), *grid(344, 98, [70, 210], [["ID", "ItemName"], ["1", "Hay"], ["3", "Blankets"]], 42, 21, right=(0,)), arrow("M302 182H336", color=AC),
+        arrow("M484 232V286", color=AC), text(16, 306, "The next record", size=21, anchor="start", bold=True), text(16, 334, "gets 4, not 2.", size=21, anchor="start", bold=True), *grid(344, 296, [70, 210], [["1", "Hay"], ["3", "Blankets"], ["4", "Bird seed"]], 42, 21, head=False, fills={2: GREEN[0]}, right=(0,)),
+        box(16, 362, 300, 60, BLUE, rx=8), text(166, 399, "A gap is fine.", size=21, bold=True), text(320, 460, "The number is only there to tell records apart.", size=20)])
+
+    # 9. Field size
+    cells = lambda x, y, word, n, col: [q for i in range(n) for q in ([rect(x + i * 34, y, 34, 44, col, "#64748b", 2)] + ([text(x + 17 + i * 34, y + 31, word[i], size=23, bold=True)] if i < len(word) else []))]
+    write("field-size", "Top: Field Size 10 is a row of ten boxes. Blankets fits, with two boxes empty. Dog biscuits does not fit: the last two letters have no box. Bottom: Long Integer holds whole numbers such as 3, and Double holds decimals such as 2.5", [
+        text(320, 38, "Field size sets the limit", size=26, bold=True), text(20, 84, "Short Text, Field Size 10", size=21, anchor="start", bold=True), *cells(20, 98, "Blankets", 10, GREEN[0]), text(376, 128, "It fits.", size=21, anchor="start"),
+        *cells(20, 164, "Dog biscui", 10, RED[0]), text(376, 196, "ts", size=23, anchor="start", bold=True, fill=RED[1]), text(412, 196, "has no room.", size=21, anchor="start"), '<path d="M16 232H624" stroke="#cbd5e1" stroke-width="2"/>', text(20, 268, "Number", size=21, anchor="start", bold=True),
+        box(20, 284, 290, 170, BLUE, rx=10), text(165, 320, "Long Integer", size=22, bold=True), text(165, 368, "3", size=34, bold=True), text(165, 410, "whole numbers", size=20), text(165, 436, "such as packs", size=20), box(330, 284, 290, 170, AMBER, rx=10), text(475, 320, "Double", size=22, bold=True), text(475, 368, "2.5", size=34, bold=True), text(475, 410, "numbers with decimals", size=20), text(475, 436, "such as kilos", size=20)])
+
+    # 10. Format
+    write("format-changes-the-look", "One stored date, 5 March 2026, is shown in two ways. Long Date shows Thursday, 5 March 2026. Medium Date shows 05-Mar-26. The data stays the same", [
+        text(320, 38, "Format changes the look", size=26, bold=True), box(180, 68, 280, 100, AMBER, rx=10), text(320, 104, "In the table", size=21, bold=True), text(320, 142, "5 March 2026", size=24, bold=True), arrow("M270 174L190 232", color=AC), arrow("M370 174L450 232", color=AC),
+        box(16, 242, 300, 130, ("#ffffff", BLUE[1]), rx=10), text(166, 278, "Long Date", size=22, bold=True), text(166, 326, "Thursday, 5 March 2026", size=22), box(328, 242, 296, 130, ("#ffffff", BLUE[1]), rx=10), text(476, 278, "Medium Date", size=22, bold=True), text(476, 326, "05-Mar-26", size=22), box(60, 400, 520, 56, GREEN, rx=10), text(320, 436, "Same data, different look", size=22, bold=True)])
+
+    # 11. Add or rename
+    write("add-or-rename-a-field", "Top: the field Nmae is renamed to ItemName and its data Hay and Cat food stays. Bottom: a new field, BoughtOn, is added and it is empty at first", [
+        text(320, 38, "Rename or add a field", size=26, bold=True), text(20, 86, "Rename: the data stays.", size=21, anchor="start", bold=True), *grid(20, 100, [180], [["Nmae"], ["Hay"], ["Cat food"]], 42, 22, fills={0: RED[0]}), arrow("M214 163H290", color=AC), *grid(304, 100, [180], [["ItemName"], ["Hay"], ["Cat food"]], 42, 22, fills={0: GREEN[0]}),
+        '<path d="M16 254H624" stroke="#cbd5e1" stroke-width="2"/>', text(20, 292, "Add: the new field is empty.", size=21, anchor="start", bold=True), *grid(20, 306, [180], [["ItemName"], ["Hay"], ["Cat food"]], 42, 22), arrow("M214 369H290", color=AC), *grid(304, 306, [180, 140], [["ItemName", "BoughtOn"], ["Hay", ""], ["Cat food", ""]], 42, 22, fills={(0, 1): GREEN[0], (1, 1): GREEN[0], (2, 1): GREEN[0]}), text(320, 462, "Type the new facts in Datasheet View.", size=20)])
+
+    # 12. What can be lost
+    p = [text(320, 38, "What can be lost?", size=26, bold=True)]
+    for i, (a, b, c) in enumerate((("Delete a field", "Colour: Brown, White", "All its data goes."), ("Make the size smaller", "Guinea pig, size 6", "Only Guinea stays."), ("Change the data type", "\u201cabout 4\u201d to Number", "The box is empty."))):
+        y = 60 + i * 96
+        p += [box(16, y, 608, 84, RED, rx=10), text(34, y + 35, a, size=22, anchor="start", bold=True), text(34, y + 65, b, size=20, anchor="start"), arrow(f"M352 {y + 42}H398", color=RED[1]), text(412, y + 49, c, size=20, anchor="start", bold=True)]
+    p += [box(16, 356, 608, 106, GREEN, rx=10), text(320, 392, "Make a backup first", size=23, bold=True), text(320, 424, "Then you still have the old data", size=20), text(320, 448, "if something goes wrong.", size=20)]
+    write("what-can-be-lost", "Three changes that lose data. Delete a field: all its data goes. Make the size smaller: Guinea pig in size 6 becomes Guinea. Change the data type: about 4 cannot be a number, so the box is empty. Make a backup first", p)
+
+
 section_1()
+section_2()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")

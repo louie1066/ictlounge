@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 
 from make_access_section1 import PROJECT, PROJECT_ROWS, animals
+from make_access_section2 import FRIENDS, FRIENDS_DONE, GAMES
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "access-course"
 LIB = Path.home() / ".cache" / "jackcess-5.3.0"
@@ -39,8 +40,11 @@ def cell(v):
 def make(name, *tables):
     lines = []
     for t in tables:
-        lines += [f"TABLE\t{t['name']}"] + [f"FIELD\t{n}\t{kind}" for n, kind in t["fields"]]
-        key = t.get("key") or next((n for n, kind in t["fields"] if kind == "auto"), None)
+        lines += [f"TABLE\t{t['name']}"]
+        for n, kind, *more in t["fields"]:
+            x = more[0] if more else {}
+            lines.append("\t".join(["FIELD", n, kind, str(x.get("size", "")), x.get("format", ""), x.get("desc", "")]))
+        key = t.get("key") or next((f[0] for f in t["fields"] if f[1] == "auto"), None)
         lines += [f"KEY\t{key}"] if key else []
         lines += ["ROW\t" + "\t".join(cell(v) for v in r) for r in t["rows"]]
     path = OUT / f"{name}.accdb"
@@ -49,8 +53,8 @@ def make(name, *tables):
         f.flush()
         subprocess.run(["java", "-cp", str(CLASSES), "MakeAccess", f.name, str(path)], check=True, stderr=subprocess.DEVNULL)
     for t in tables:   # read it back
-        got = list(csv.reader(io.StringIO(subprocess.run(["mdb-export", "-D", "%Y-%m-%d", str(path), t["name"]], check=True, capture_output=True, text=True).stdout)))
-        want = [[n for n, _ in t["fields"]]] + [["" if v is None else cell(v) for v in r] for r in t["rows"]]
+        got = list(csv.reader(io.StringIO(subprocess.run(["mdb-export", "-D", "%Y-%m-%d", "-T", "%Y-%m-%d", str(path), t["name"]], check=True, capture_output=True, text=True).stdout)))
+        want = [[f[0] for f in t["fields"]]] + [["" if v is None else f"{v:.4f}" if f[1] == "money" else cell(v) for f, v in zip(t["fields"], r)] for r in t["rows"]]
         if got != want:
             sys.exit(f"{path.name}: {t['name']} is not what was written\n{got}\n{want}")
     print("made", path.name, f"({path.stat().st_size // 1024} KB):", ", ".join(f'{t["name"]}, {len(t["rows"])} records' for t in tables))
@@ -64,7 +68,12 @@ def section_1():   # the project of Lesson 7
     return PROJECT
 
 
-SECTIONS = {1: section_1}
+def section_2():   # Friends has two design mistakes: no primary key, and phone numbers stored as numbers
+    make("section-2-practice", FRIENDS)
+    make("section-2-model-answer", FRIENDS_DONE, GAMES)
+
+
+SECTIONS = {1: section_1, 2: section_2}
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     CLASSES = tool()

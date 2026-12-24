@@ -44,7 +44,20 @@
   {
    "number": 2,
    "title": "Build a Table",
-   "summary": "Plan the fields, choose data types, and make a table of your own with a primary key."
+   "summary": "Plan the fields, choose data types, and make a table of your own with a primary key.",
+   "picture": {
+    "src": "access-course/section-2-build-a-table.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "The design of a table called Games: the fields GameID, GameName, Price and Lent with their data types. A key marks GameID"
+   },
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "practice": {
+    "file": "access-course/section-2-practice.accdb",
+    "answer": "access-course/section-2-model-answer.accdb",
+    "text": "First mend the table Friends, then build the table Games."
+   }
   },
   {
    "number": 3,
