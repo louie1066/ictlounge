@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One loop fills four pictures. When n is 0 to 7, USR "m"+n is picture m. 8 to 15 is picture n, 16 to 23 is picture o, and 24 to 31 is picture p.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One loop fills four pictures</text>
+  <rect x="150" y="58" width="340" height="64" rx="8" fill="#0b1220"/>
+  <text x="164" y="97.0" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">40</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">POKE USR</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"m"</tspan><tspan fill="#f8fafc">+n,b</tspan></text>
+  <rect x="20" y="140" width="138" height="236" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="89" y="172" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">n is</text>
+  <text x="89" y="202" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0 to 7</text>
+  <rect x="41" y="216" width="96" height="96" fill="#ffffff"/>
+  <path d="M125 216h12v12h-12zM125 228h12v12h-12zM113 240h12v12h-12zM125 240h12v12h-12zM113 252h12v12h-12zM125 252h12v12h-12zM101 264h12v12h-12zM113 264h12v12h-12zM101 276h12v12h-12zM101 288h12v12h-12zM113 288h12v12h-12zM89 300h12v12h-12zM101 300h12v12h-12zM113 300h12v12h-12zM125 300h12v12h-12z" fill="#1d4ed8"/>
+  <path d="M41 216v96M53 216v96M65 216v96M77 216v96M89 216v96M101 216v96M113 216v96M125 216v96M137 216v96M41 216h96M41 228h96M41 240h96M41 252h96M41 264h96M41 276h96M41 288h96M41 300h96M41 312h96" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <text x="89" y="356" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">picture m</text>
+  <rect x="174" y="140" width="138" height="236" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="243" y="172" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">n is</text>
+  <text x="243" y="202" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8 to 15</text>
+  <rect x="195" y="216" width="96" height="96" fill="#ffffff"/>
+  <path d="M195 216h12v12h-12zM195 228h12v12h-12zM195 240h12v12h-12zM207 240h12v12h-12zM195 252h12v12h-12zM207 252h12v12h-12zM207 264h12v12h-12zM219 264h12v12h-12zM219 276h12v12h-12zM207 288h12v12h-12zM219 288h12v12h-12zM195 300h12v12h-12zM207 300h12v12h-12zM219 300h12v12h-12zM231 300h12v12h-12z" fill="#6d28d9"/>
+  <path d="M195 216v96M207 216v96M219 216v96M231 216v96M243 216v96M255 216v96M267 216v96M279 216v96M291 216v96M195 216h96M195 228h96M195 240h96M195 252h96M195 264h96M195 276h96M195 288h96M195 300h96M195 312h96" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <text x="243" y="356" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">picture n</text>
+  <rect x="328" y="140" width="138" height="236" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="397" y="172" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">n is</text>
+  <text x="397" y="202" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">16 to 23</text>
+  <rect x="349" y="216" width="96" height="96" fill="#ffffff"/>
+  <path d="M349 216h12v12h-12zM397 216h12v12h-12zM409 216h12v12h-12zM421 216h12v12h-12zM433 216h12v12h-12zM349 228h12v12h-12zM385 228h12v12h-12zM397 228h12v12h-12zM409 228h12v12h-12zM421 228h12v12h-12zM433 228h12v12h-12zM349 240h12v12h-12zM373 240h12v12h-12zM385 240h12v12h-12zM397 240h12v12h-12zM409 240h12v12h-12zM421 240h12v12h-12zM433 240h12v12h-12zM349 252h12v12h-12zM361 252h12v12h-12zM373 252h12v12h-12zM385 252h12v12h-12zM397 252h12v12h-12zM409 252h12v12h-12zM421 252h12v12h-12zM349 264h12v12h-12zM361 264h12v12h-12zM373 264h12v12h-12zM385 264h12v12h-12zM397 264h12v12h-12zM409 264h12v12h-12zM433 264h12v12h-12zM349 276h12v12h-12zM361 276h12v12h-12zM373 276h12v12h-12zM397 276h12v12h-12zM409 276h12v12h-12zM421 276h12v12h-12zM349 288h12v12h-12zM361 288h12v12h-12zM409 288h12v12h-12zM421 288h12v12h-12zM349 300h12v12h-12zM421 300h12v12h-12z" fill="#b45309"/>
+  <path d="M349 216v96M361 216v96M373 216v96M385 216v96M397 216v96M409 216v96M421 216v96M433 216v96M445 216v96M349 216h96M349 228h96M349 240h96M349 252h96M349 264h96M349 276h96M349 288h96M349 300h96M349 312h96" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <text x="397" y="356" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">picture o</text>
+  <rect x="482" y="140" width="138" height="236" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="551" y="172" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">n is</text>
+  <text x="551" y="202" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">24 to 31</text>
+  <rect x="503" y="216" width="96" height="96" fill="#ffffff"/>
+  <path d="M503 216h12v12h-12zM515 216h12v12h-12zM527 216h12v12h-12zM539 216h12v12h-12zM587 216h12v12h-12zM503 228h12v12h-12zM515 228h12v12h-12zM527 228h12v12h-12zM539 228h12v12h-12zM551 228h12v12h-12zM587 228h12v12h-12zM503 240h12v12h-12zM515 240h12v12h-12zM527 240h12v12h-12zM539 240h12v12h-12zM551 240h12v12h-12zM563 240h12v12h-12zM587 240h12v12h-12zM515 252h12v12h-12zM527 252h12v12h-12zM539 252h12v12h-12zM551 252h12v12h-12zM563 252h12v12h-12zM575 252h12v12h-12zM587 252h12v12h-12zM503 264h12v12h-12zM527 264h12v12h-12zM539 264h12v12h-12zM551 264h12v12h-12zM563 264h12v12h-12zM575 264h12v12h-12zM587 264h12v12h-12zM515 276h12v12h-12zM527 276h12v12h-12zM539 276h12v12h-12zM563 276h12v12h-12zM575 276h12v12h-12zM587 276h12v12h-12zM515 288h12v12h-12zM527 288h12v12h-12zM575 288h12v12h-12zM587 288h12v12h-12zM515 300h12v12h-12zM587 300h12v12h-12z" fill="#15803d"/>
+  <path d="M503 216v96M515 216v96M527 216v96M539 216v96M551 216v96M563 216v96M575 216v96M587 216v96M599 216v96M503 216h96M503 228h96M503 240h96M503 252h96M503 264h96M503 276h96M503 288h96M503 300h96M503 312h96" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <text x="551" y="356" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">picture p</text>
+  <text x="320" y="420" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4 pictures x 8 rows = 32 numbers</text>
+  <text x="320" y="454" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FOR n=0 TO 31</text>
+</svg>

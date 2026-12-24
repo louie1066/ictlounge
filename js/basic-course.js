@@ -25,6 +25,8 @@
                    on the screen. paper without "text": the whole picture has that paper colour
      notes         BEEP played at least "min" notes. With "list", such as [0, 4, 7], the first notes are these
      lasts         the program takes at least "min" fiftieths of a second (PAUSE and BEEP take time)
+     picture       the pictures from "letter" on have these "rows": 8 numbers for each picture, as set by POKE USR
+     drawn         the screen shows "rows" (8 numbers for each square, side by side) in the colour "ink", starting at "row", "col" if given
      endless       "yes" true: the program is still running after 30 seconds. false: it ends by itself
      again         runs the program once more, typing "inputs", with "seed" for RND, then every check in "checks" must pass on that run
 
@@ -87,6 +89,22 @@
     for (k = 0; k < 704; k++) { if (((m.attr[k] >> shift) & 7) !== c.n) { return false; } }
     return true;
   }
+  // Pictures. wrongRow: the first row (0 to 7) that differs from the numbers in the check, with its letter, or null when all are right
+  function wrongRow(m, c) {
+    var first = c.letter.charCodeAt(0) - 97, k;
+    for (k = 0; k < c.rows.length; k++) { if (m.udg[first * 8 + k] !== c.rows[k]) { return { letter: String.fromCharCode(97 + first + (k >> 3)), row: k & 7 }; } }
+    return null;
+  }
+  function isDrawn(m, c) {
+    var wide = c.rows.length / 8;
+    function here(at) {
+      return c.rows.every(function (v, k) { return m.pix[(at + (k >> 3)) * 8 + (k & 7)] === v; }) &&
+        (c.ink === undefined || Array.apply(null, Array(wide)).every(function (_, k) { return (m.attr[at + k] & 7) === c.ink; }));
+    }
+    if (c.row !== undefined) { return here(c.row * 32 + c.col); }
+    for (var at = 0; at < 704; at++) { if (at % 32 + wide <= 32 && here(at)) { return true; } }
+    return false;
+  }
   function loose(text) {
     return String(text).toLowerCase().replace(/[,;:!?"'()]/g, " ").replace(/\.(?!\d)/g, " ").replace(/\s+/g, " ").trim();
   }
@@ -95,7 +113,7 @@
     var res = run(text, inputs, seed), joined = res.text.replace(/\n/g, "");
     var seen = [loose(res.text), loose(joined)];   // joined: a long text can run on to the next row in the middle of a word
     var marks = checks.map(function (c) {
-      var ok = false, hits, line;
+      var ok = false, hits, line, note = "";
       switch (c.type) {
         case "valid": ok = !res.error && res.lines.length > 0; break;
         case "output_has": ok = seen.some(function (s) { return s.indexOf(loose(c.text)) !== -1; }); break;
@@ -121,11 +139,17 @@
         case "colour": ok = !res.error && hasColour(res.m, c); break;
         case "notes": ok = res.notes.length >= (c.min || 1) && (c.list || []).every(function (p, k) { return res.notes[k] === p; }); break;
         case "lasts": ok = !res.error && res.frames >= c.min; break;
+        case "picture":
+          hits = wrongRow(res.m, c);
+          ok = !hits;
+          if (hits) { note = " Look at row " + hits.row + " of picture " + hits.letter + ". Row 0 is the top row."; }
+          break;
+        case "drawn": ok = !res.error && isDrawn(res.m, c); break;
         case "endless": ok = !res.error && res.lines.length > 0 && res.endless === c.yes; break;
         case "again": ok = mark(c.checks, text, c.inputs, typed, c.seed).marks.every(function (k) { return k.ok; }); break;
         case "code_lacks": ok = !new RegExp(c.pattern, "im").test(text); break;
       }
-      return { ok: ok, message: c.fail };
+      return { ok: ok, message: c.fail + note };
     });
     return { marks: marks, res: res };
   }

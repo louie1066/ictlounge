@@ -60,4 +60,30 @@ for k in (1, 2, 4, 5):
     p.rect(290 + k * 26 - 8, 226, 16, 54, ("#0f172a", "#0f172a"), 2, 1)
 c.add(3, "section-3-repeat-colour-and-sound.svg", p)
 
+# 4 Draw Your Ship: the ship on squared paper, one row as DATA, and the four pictures on a black screen
+from make_basic_section4 import METEOR, ALIEN, ASTRONAUT, SHIP   # the same numbers as in the game
+p = Pic("The Star Rescue ship on a grid of 16 x 16 pixels, with the line DATA 1,1,3,3 under it, and a black TV screen with a red meteor, a green alien, a yellow astronaut and a white ship")
+
+
+def pixels(rows, x, y, cell, col):
+    """A big picture from its 32 numbers: two squares on top, two below."""
+    p.parts.append(f'<path fill="{col}" d="' + "".join(f"M{x + (q % 2 * 8 + k) * cell:g} {y + (q // 2 * 8 + r) * cell:g}h{cell:g}v{cell:g}h-{cell:g}z"
+                                                       for q in range(4) for r in range(8) for k in range(8) if rows[q * 8 + r] >> (7 - k) & 1) + '"/>')
+
+
+p.rect(18, 26, 224, 224, ("#ffffff", "#94a3b8"), 1, 2)
+pixels(SHIP, 18, 26, 14, "#1d4ed8")
+p.parts.append('<path d="' + "".join(f"M{18 + k * 14} 26v224M18 {26 + k * 14}h224" for k in range(1, 16)) + '" stroke="#94a3b8" stroke-width="1" fill="none"/>')
+p.parts.append('<path d="M130 26v224M18 138h224" stroke="#6d28d9" stroke-width="3" fill="none"/>')
+p.rect(28, 270, 204, 44, ("#0b1220", "#334155"), 8, 2)
+p.text(44, 299, "DATA", 20, True, mono=True, anchor="start", fill="#f0abfc")
+p.text(104, 299, "1,1,3,3", 20, True, mono=True, anchor="start", fill="#f1f5f9")
+p.line("M252 138H278")
+p.rect(290, 40, 176, 196, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(300, 50, 156, 176, ("#000000", "#000000"), 4, 1)
+for rows, x, y, col in ((METEOR, 316, 64, "#ff0000"), (ALIEN, 392, 64, "#00ff00"), (ASTRONAUT, 316, 142, "#ffff00"), (SHIP, 392, 142, "#ffffff")):
+    pixels(rows, x, y, 3, col)
+p.text(378, 274, "4 pictures", 22, True, fill="#15803d")
+c.add(4, "section-4-draw-your-ship.svg", p)
+
 c.patch()

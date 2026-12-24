@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The capital letter A, small on a TV screen and then very big on a grid of 8 rows and 8 columns. The dark squares are pixels that are on. The white squares are pixels that are off.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A letter is made of pixels</text>
+  <rect x="20" y="110" width="220" height="170" rx="12" fill="#1e293b"/>
+  <rect x="30" y="120" width="200" height="150" rx="4" fill="#ffffff"/>
+  <rect x="42" y="134" width="32" height="32" fill="#ffffff"/>
+  <path d="M46 134h4v4h-4zM50 134h4v4h-4zM54 134h4v4h-4zM58 134h4v4h-4zM42 138h4v4h-4zM46 138h4v4h-4zM58 138h4v4h-4zM62 138h4v4h-4zM42 142h4v4h-4zM46 142h4v4h-4zM58 142h4v4h-4zM62 142h4v4h-4zM42 146h4v4h-4zM46 146h4v4h-4zM50 146h4v4h-4zM54 146h4v4h-4zM58 146h4v4h-4zM62 146h4v4h-4zM42 150h4v4h-4zM46 150h4v4h-4zM58 150h4v4h-4zM62 150h4v4h-4zM42 154h4v4h-4zM46 154h4v4h-4zM58 154h4v4h-4zM62 154h4v4h-4zM42 158h4v4h-4zM46 158h4v4h-4zM58 158h4v4h-4zM62 158h4v4h-4z" fill="#1e293b"/>
+  <text x="130" y="322" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">On the screen</text>
+  <path d="M84 150H296" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="312" y="74" width="296" height="296" fill="#ffffff"/>
+  <path d="M349 74h37v37h-37zM386 74h37v37h-37zM423 74h37v37h-37zM460 74h37v37h-37zM312 111h37v37h-37zM349 111h37v37h-37zM460 111h37v37h-37zM497 111h37v37h-37zM312 148h37v37h-37zM349 148h37v37h-37zM460 148h37v37h-37zM497 148h37v37h-37zM312 185h37v37h-37zM349 185h37v37h-37zM386 185h37v37h-37zM423 185h37v37h-37zM460 185h37v37h-37zM497 185h37v37h-37zM312 222h37v37h-37zM349 222h37v37h-37zM460 222h37v37h-37zM497 222h37v37h-37zM312 259h37v37h-37zM349 259h37v37h-37zM460 259h37v37h-37zM497 259h37v37h-37zM312 296h37v37h-37zM349 296h37v37h-37zM460 296h37v37h-37zM497 296h37v37h-37z" fill="#1e293b"/>
+  <path d="M312 74v296M349 74v296M386 74v296M423 74v296M460 74v296M497 74v296M534 74v296M571 74v296M608 74v296M312 74h296M312 111h296M312 148h296M312 185h296M312 222h296M312 259h296M312 296h296M312 333h296M312 370h296" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <text x="460" y="406" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">8 rows and 8 columns</text>
+  <text x="320" y="450" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A dark square is a pixel that is on.</text>
+</svg>

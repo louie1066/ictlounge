@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The small ship on a grid of 8 x 8 pixels. From the top, the rows are ...#...., ...#...., ..###..., ..#.#..., .#####.., #######., ##.#.##. and ........</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The small ship</text>
+  <rect x="150" y="66" width="352" height="352" fill="#ffffff"/>
+  <path d="M282 66h44v44h-44zM282 110h44v44h-44zM238 154h44v44h-44zM282 154h44v44h-44zM326 154h44v44h-44zM238 198h44v44h-44zM326 198h44v44h-44zM194 242h44v44h-44zM238 242h44v44h-44zM282 242h44v44h-44zM326 242h44v44h-44zM370 242h44v44h-44zM150 286h44v44h-44zM194 286h44v44h-44zM238 286h44v44h-44zM282 286h44v44h-44zM326 286h44v44h-44zM370 286h44v44h-44zM414 286h44v44h-44zM150 330h44v44h-44zM194 330h44v44h-44zM282 330h44v44h-44zM370 330h44v44h-44zM414 330h44v44h-44z" fill="#1d4ed8"/>
+  <path d="M150 66v352M194 66v352M238 66v352M282 66v352M326 66v352M370 66v352M414 66v352M458 66v352M502 66v352M150 66h352M150 110h352M150 154h352M150 198h352M150 242h352M150 286h352M150 330h352M150 374h352M150 418h352" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <text x="124" y="96" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">0</text>
+  <text x="124" y="140" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">1</text>
+  <text x="124" y="184" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">2</text>
+  <text x="124" y="228" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">3</text>
+  <text x="124" y="272" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">4</text>
+  <text x="124" y="316" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">5</text>
+  <text x="124" y="360" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">6</text>
+  <text x="124" y="404" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">7</text>
+  <text x="62" y="236" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">row</text>
+  <text x="320" y="454" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Count the squares in each row.</text>
+</svg>

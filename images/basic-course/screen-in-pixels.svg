@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The screen is 32 character squares wide and 24 tall. Each square is 8 pixels wide and 8 tall, so the screen has 256 x 192 pixels.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How big is the screen?</text>
+  <rect x="110" y="106" width="352" height="264" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <path d="M121 106v264M132 106v264M143 106v264M154 106v264M165 106v264M176 106v264M187 106v264M198 106v264M209 106v264M220 106v264M231 106v264M242 106v264M253 106v264M264 106v264M275 106v264M286 106v264M297 106v264M308 106v264M319 106v264M330 106v264M341 106v264M352 106v264M363 106v264M374 106v264M385 106v264M396 106v264M407 106v264M418 106v264M429 106v264M440 106v264M451 106v264M110 117h352M110 128h352M110 139h352M110 150h352M110 161h352M110 172h352M110 183h352M110 194h352M110 205h352M110 216h352M110 227h352M110 238h352M110 249h352M110 260h352M110 271h352M110 282h352M110 293h352M110 304h352M110 315h352M110 326h352M110 337h352M110 348h352M110 359h352" stroke="#cbd5e1" stroke-width="1" fill="none"/>
+  <rect x="231" y="205" width="11" height="11" fill="#6d28d9"/>
+  <path d="M244 210H484" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="494" y="160" width="96" height="96" fill="#ffffff"/>
+  <path d="M506 160h12v12h-12zM518 160h12v12h-12zM530 160h12v12h-12zM542 160h12v12h-12zM494 172h12v12h-12zM506 172h12v12h-12zM542 172h12v12h-12zM554 172h12v12h-12zM494 184h12v12h-12zM506 184h12v12h-12zM542 184h12v12h-12zM554 184h12v12h-12zM494 196h12v12h-12zM506 196h12v12h-12zM518 196h12v12h-12zM530 196h12v12h-12zM542 196h12v12h-12zM554 196h12v12h-12zM494 208h12v12h-12zM506 208h12v12h-12zM542 208h12v12h-12zM554 208h12v12h-12zM494 220h12v12h-12zM506 220h12v12h-12zM542 220h12v12h-12zM554 220h12v12h-12zM494 232h12v12h-12zM506 232h12v12h-12zM542 232h12v12h-12zM554 232h12v12h-12z" fill="#1e293b"/>
+  <path d="M494 160v96M506 160v96M518 160v96M530 160v96M542 160v96M554 160v96M566 160v96M578 160v96M590 160v96M494 160h96M494 172h96M494 184h96M494 196h96M494 208h96M494 220h96M494 232h96M494 244h96M494 256h96" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <text x="542" y="288" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">1 square is</text>
+  <text x="542" y="312" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">8 x 8 pixels</text>
+  <text x="286" y="92" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">32 squares across</text>
+  <text x="54" y="226" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">24</text>
+  <text x="54" y="252" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">squares</text>
+  <text x="54" y="276" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">down</text>
+  <text x="320" y="412" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Across: 32 x 8 = 256 pixels</text>
+  <text x="320" y="448" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Down: 24 x 8 = 192 pixels</text>
+</svg>
