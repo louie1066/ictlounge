@@ -7,8 +7,8 @@
    "steps": [
     {
      "type": "learn",
-     "title": "Does the order matter?",
-     "html": "<p>You get dressed for school. You put on your socks. Then you put on your shoes.</p><p>Now do the same two steps in the <strong>wrong</strong> order. Look what happens!</p><p>Every job has steps, and the steps have an order. We call this an <strong>algorithm</strong>.</p><!--term-->",
+     "title": "How do you wrap a present?",
+     "html": "<p>You have a toy to give to a friend. You wrap it in four small steps.</p><p>The <strong>order</strong> matters. What if you close the lid first? The toy stays outside, and your friend gets an empty box!</p><p>Steps in the right order are called an <strong>algorithm</strong>.</p><!--term-->",
      "terms": [
       {
        "word": "Algorithm",
@@ -17,10 +17,10 @@
       }
      ],
      "image": {
-      "src": "flowchart-course/two-orders.svg",
-      "alt": "Two pictures of the same feet. Right order: socks first, then shoes, so the shoes fit well. Wrong order: shoes first, then socks, so big red socks are stretched over the shoes.",
+      "src": "flowchart-course/present-steps.svg",
+      "alt": "Four numbered pictures with arrows between them. 1, Put the toy in the box: a teddy goes into an open box. 2, Close the lid: the box is shut. 3, Wrap the box: it has blue paper with yellow dots. 4, Tie the ribbon: it has a big red bow.",
       "width": 640,
-      "height": 480
+      "height": 874
      },
      "cheat": [
       {
@@ -42,7 +42,7 @@
      ],
      "image": {
       "src": "flowchart-course/flowchart-parts.svg",
-      "alt": "A small flowchart with a label for each part. START is where the flowchart begins. An arrow points to the next step. A box holds one step, Eat the apple. STOP is where the flowchart ends.",
+      "alt": "A small flowchart with a label for each part. START: begin here. An arrow: go to the next step. A box, Close the lid: do this step. STOP: the job is finished.",
       "width": 640,
       "height": 480
      },
@@ -70,7 +70,7 @@
      ],
      "image": {
       "src": "flowchart-course/terminator-symbol.svg",
-      "alt": "Two terminator symbols, START and STOP, with labels. The ends are round and the word goes inside. One arrow goes out of START. An arrow goes into STOP. No arrow leaves STOP.",
+      "alt": "Two terminator symbols, START and STOP, with labels. They have round ends. An arrow goes out of START. An arrow goes into STOP. No arrow goes out of STOP.",
       "width": 640,
       "height": 480
      },
@@ -84,10 +84,10 @@
     {
      "type": "learn",
      "title": "How to read a flowchart",
-     "html": "<p>Put your finger on START. Follow the arrow to the next symbol. Read it. Then follow the next arrow.</p><!--flow--><p>Say it in words:</p><ol><li><strong>Start.</strong></li><li><strong>First,</strong> put on your socks.</li><li><strong>Then</strong> put on your shoes.</li><li><strong>Then</strong> tie the laces.</li><li><strong>Stop.</strong></li></ol>",
+     "html": "<p>Put your finger on START. Follow the arrow to the next symbol. Read it. Then follow the next arrow.</p><!--flow--><p>Say it in words:</p><ol><li><strong>Start.</strong></li><li><strong>First,</strong> put the toy in the box.</li><li><strong>Then</strong> close the lid.</li><li><strong>Then</strong> wrap the box.</li><li><strong>Then</strong> tie the ribbon.</li><li><strong>Stop.</strong></li></ol>",
      "chart": {
-      "name": "Put on socks and shoes",
-      "code": "Put on your socks\nPut on your shoes\nTie the laces"
+      "name": "Wrap a present",
+      "code": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon"
      }
     },
     {
@@ -111,8 +111,8 @@
      "title": "Watch it run",
      "html": "<p>Press <strong>Play</strong>. The dot follows the arrows. The picture shows what each step does.</p><!--flow--><p><strong>What to notice:</strong> the flowchart does one step at a time. It never jumps over a step.</p>",
      "watch": {
-      "name": "Put on socks and shoes",
-      "code": "Put on your socks\nPut on your shoes\nTie the laces",
+      "name": "Wrap a present",
+      "code": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon",
       "pick": "Try",
       "tries": [
        {
@@ -120,25 +120,25 @@
         "ask": []
        }
       ],
-      "scene": "shoes"
+      "scene": "present"
      }
     },
     {
      "type": "quiz",
      "ask": "Look at this flowchart. The first two steps have changed places. What will happen?",
      "options": [
-      "The socks go on top of the shoes",
+      "The box is empty",
       "The flowchart puts the steps in the right order",
-      "The flowchart stops before the socks",
+      "The flowchart stops at the lid",
       "Nothing changes"
      ],
      "answer": 0,
-     "explain": "A flowchart does exactly what it says, even when it is silly. Now press Play and watch.",
+     "explain": "The lid is closed, so the toy stays outside. A flowchart does exactly what it says, even when it is wrong. Now press Play and watch.",
      "pos": 2,
      "title": "Predict, then run",
      "watch": {
-      "name": "Shoes before socks",
-      "code": "Put on your shoes\nPut on your socks\nTie the laces",
+      "name": "Close the lid too soon",
+      "code": "Close the lid\nPut the toy in the box\nWrap the box\nTie the ribbon",
       "pick": "Try",
       "tries": [
        {
@@ -146,7 +146,7 @@
         "ask": []
        }
       ],
-      "scene": "shoes",
+      "scene": "present",
       "wait": true
      }
     },
@@ -195,9 +195,9 @@
     {
      "type": "code",
      "title": "Your turn: finish the flowchart",
-     "html": "<p>This flowchart never ends! It needs a STOP.</p><ol><li>Tap the last box: <strong>Tie the laces</strong>.</li><li>Tap <strong>Start / Stop</strong>. STOP goes under the box, with an arrow.</li><li>Tap <strong>Run</strong> to watch it.</li><li>Tap <strong>Submit</strong>.</li></ol>",
+     "html": "<p>This flowchart never ends! It needs a STOP.</p><ol><li>Scroll down on the board. Tap the last box: <strong>Tie the ribbon</strong>.</li><li>Tap <strong>Start / Stop</strong>. STOP goes under the box, with an arrow.</li><li>Tap <strong>Run</strong> to watch it.</li><li>Tap <strong>Submit</strong>.</li></ol>",
      "flow": {
-      "answer": "Put on your socks\nPut on your shoes\nTie the laces",
+      "answer": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon",
       "symbols": [
        "terminator"
       ],
@@ -208,8 +208,8 @@
         "ask": {}
        }
       ],
-      "start": "Put on your socks\nPut on your shoes\nTie the laces",
-      "scene": "shoes",
+      "start": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon",
+      "scene": "present",
       "without": [
        "STOP"
       ]
@@ -234,9 +234,10 @@
      "hint": "Tap the last box first. Then the new symbol goes under it.",
      "solution": [
       "START",
-      "Process: Put on your socks",
-      "Process: Put on your shoes",
-      "Process: Tie the laces",
+      "Process: Put the toy in the box",
+      "Process: Close the lid",
+      "Process: Wrap the box",
+      "Process: Tie the ribbon",
       "Start / Stop: STOP"
      ],
      "done": "The flowchart now has a START and a STOP."

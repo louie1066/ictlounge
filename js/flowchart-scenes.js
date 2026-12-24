@@ -59,30 +59,39 @@
   // The padlock: the bar swings up when it is open
   function lock(x, y, open) { return line("M" + (x - 10) + " " + y + "v-10a10 10 0 0 1 20 0" + (open ? "v2" : "v10"), "#475569", 5) + rect(x - 16, y, 32, 25, open ? "#22c55e" : "#facc15", 'rx="4" ' + EDGE) + dot(x, y + 11, 3.5, INK, "") + line("M" + x + " " + (y + 12) + "v6", INK, 3); }
 
-  // Everyday flowcharts (Flowcharts Basic, Section 1): the steps done so far, in order. at(/sock/i) is the place of the first one that matches, or -1
+  // Everyday flowcharts (Flowcharts Basic, Section 1): the steps done so far, in order. at(/toy/i) is the place of the first one that matches, or -1
   function steps(m) {
     const all = m.did.filter(function (s) { return s.type !== "terminator" && s.type !== "decision"; }).map(function (s) { return s.text; });
     return { at: function (r) { return all.findIndex(function (t) { return r.test(t); }); }, count: function (r) { return all.filter(function (t) { return r.test(t); }).length; }, last: all[all.length - 1] || "", end: /^(stop|end)/i.test(m.now), none: !all.length };
   }
-  // A foot seen from the side, with a leg above it. what: "bare", "sock", "shoe" (on a bare foot), "both" (shoe on a sock) or "wrong" (sock over the shoe)
-  function foot(x, what, laces) {
-    const leg = 'M' + (x - 13) + ' 26H' + (x + 13) + 'V84Q' + (x + 46) + ' 86 ' + (x + 54) + ' 104Q' + (x + 56) + ' 114 ' + (x + 44) + ' 114H' + (x - 13) + 'Z', sock = 'M' + (x - 15) + ' 50H' + (x + 15) + 'V83Q' + (x + 47) + ' 85 ' + (x + 56) + ' 103Q' + (x + 58) + ' 116 ' + (x + 45) + ' 116H' + (x - 15) + 'Z';
-    const stripes = line("M" + (x - 14) + " 58h28M" + (x - 14) + " 70h28", "#ffffff", 5);
-    const shoe = line('M' + (x - 19) + ' 80H' + (x + 15) + 'Q' + (x + 30) + ' 86 ' + (x + 52) + ' 92Q' + (x + 66) + ' 98 ' + (x + 64) + ' 114H' + (x - 19) + 'Z', INK, 2, "#2563eb") + rect(x - 21, 112, 88, 8, "#ffffff", 'rx="3" ' + EDGE) + (laces ? line("M" + (x + 20) + " 88q-12 -14 -2 -14t4 12q10 -12 12 -4t-14 6", "#facc15", 4) : line("M" + (x + 18) + " 88l8 6M" + (x + 28) + " 90l8 6", "#ffffff", 3));
-    if (what === "wrong") { return line(leg, INK, 2, SKIN) + line('M' + (x - 17) + ' 50H' + (x + 17) + 'V76Q' + (x + 34) + ' 84 ' + (x + 56) + ' 88Q' + (x + 76) + ' 96 ' + (x + 72) + ' 122H' + (x - 25) + 'Q' + (x - 30) + ' 100 ' + (x - 17) + ' 76Z', INK, 2, "#ef4444") + line("M" + (x - 16) + " 58h32M" + (x - 16) + " 70h32M" + (x + 30) + " 84l-6 37M" + (x + 52) + " 89l-4 32", "#ffffff", 5); }
-    return line(leg, INK, 2, SKIN) + (what === "bare" ? line("M" + (x + 40) + " 101v6M" + (x + 47) + " 104v5", INK, 1.5) : "") + (what === "sock" || what === "both" ? line(sock, INK, 2, "#ef4444") + stripes + line("M" + (x + 32) + " 87l-4 28", "#ffffff", 5) : "") + (what === "shoe" || what === "both" ? shoe : "");
+  // Wrapping a present. A teddy (46 wide, 58 high) and a box (100 wide, 84 high with its lid). All measured from the top left corner
+  function teddy() {
+    const fur = "#c68642", pale = "#f3d9b1";
+    return dot(9, 9, 8, fur) + dot(37, 9, 8, fur) + rect(8, 32, 30, 28, fur, 'rx="12" ' + EDGE) + dot(23, 20, 17, fur) + dot(23, 26, 7, pale, "") + dot(23, 23, 2.6, INK, "") + dot(16, 16, 2.2, INK, "") + dot(30, 16, 2.2, INK, "") + line("M19 28q4 4 8 0", INK, 1.8);
   }
+  // o: toy (inside), lid (closed), wrap, bow
+  function present(o) {
+    const card = "#d6a56b", dark = "#b9834a", paper = "#2563eb";
+    let s = "";
+    if (!o.lid && !o.wrap) { s += line("M0 34L14 20H86L100 34Z", INK, 2.5, "#7c5228") + (o.toy ? '<g transform="translate(27 -6)">' + teddy() + "</g>" : ""); }
+    s += rect(0, 34, 100, 50, o.wrap ? paper : card, EDGE);
+    if (o.lid) { s += rect(-5, 20, 110, 18, o.wrap ? "#1d4ed8" : dark, 'rx="2" ' + EDGE); }
+    if (o.wrap) { s += [[12, 50], [32, 68], [70, 50], [88, 68], [14, 74], [70, 76], [32, 48], [90, 46]].map(function (p) { return dot(p[0], p[1], 3.6, "#fde047", ""); }).join(""); }
+    if (o.bow) { s += rect(43, 20, 14, 64, "#ef4444", EDGE) + line("M50 20Q18 -14 14 6Q14 22 50 20Q82 -14 86 6Q86 22 50 20Z", INK, 2.5, "#ef4444") + dot(50, 18, 6.5, "#b91c1c"); }
+    return s;
+  }
+  function put(x, y, k, art) { return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + art + "</g>"; }
 
   const YES = /welcome|accept|correct|unlock|granted|log(ged)? ?in|let in|come in|^ok/i, NO = /lock|wrong|reject|denied|refus|sorry|too |not |no\b|fail|again|incorrect/i;
   const SCENES = {
-    shoes: {
-      art: sky("#e0f2fe", "#a3e635") + slot("feet") + rect(56, 0, 46, 32, "#475569") + rect(186, 0, 46, 32, "#475569") + when("ON", confetti()),
+    present: {
+      art: sky("#fce7f3", "#a16207") + slot("things") + when("ON", confetti()),
       see: function (m) {
-        const s = steps(m), sock = s.at(/sock/i), shoe = s.at(/shoe/i), lace = s.at(/lace/i), wrong = shoe >= 0 && sock > shoe;
-        const what = wrong ? "wrong" : sock >= 0 && shoe >= 0 ? "both" : sock >= 0 ? "sock" : shoe >= 0 ? "shoe" : "bare", good = s.end && what === "both" && (lace < 0 || lace > shoe), tied = lace >= 0 && lace > shoe && !wrong;
-        return { on: good, flags: { ON: good }, slots: { feet: foot(78, what, tied) + foot(208, what, tied) },
-          say: wrong ? "The socks are on top of the shoes!" : what === "both" ? "Socks first, then shoes." : what === "sock" ? "The socks are on." : what === "shoe" ? "The shoes are on, with no socks." : "Bare feet.",
-          end: wrong ? (lace > sock ? "You cannot find the laces." : "That looks very silly.") : good ? "You are ready to go!" : tied ? "The laces are tied." : lace >= 0 ? "There were no shoes to tie." : what === "both" ? "They fit well." : what === "sock" ? "Now the shoes can go on." : what === "shoe" ? "What comes next?" : "Time to get dressed." };
+        const s = steps(m), toy = s.at(/toy/i), lid = s.at(/lid/i), wrap = s.at(/wrap/i), bow = s.at(/ribbon/i), inside = toy >= 0 && (lid < 0 || toy < lid) && (wrap < 0 || toy < wrap), closed = lid >= 0;
+        const out = !inside, good = s.end && inside && closed && wrap > lid && bow > wrap, now = m.now;
+        return { on: good, flags: { ON: good }, slots: { things: put(118, 32, 1.05, present({ toy: inside, lid: closed, wrap: wrap >= 0, bow: bow >= 0 })) + (out ? put(258, 60, 1, teddy()) : "") },
+          say: s.none ? "An empty box and a teddy." : s.end ? "The present is finished." : /toy/i.test(now) ? (inside ? "The teddy goes into the box." : "The lid is closed. The teddy cannot get in!") : /lid/i.test(now) ? "The lid is closed." : /wrap/i.test(now) ? "Paper goes around the box." : /ribbon/i.test(now) ? "A ribbon goes on top." : "",
+          end: good ? "What a lovely present!" : s.end ? (out ? "Oh no! The box is empty. The teddy is still outside." : "It does not look like a present yet.") : s.none ? "Time to wrap a present." : out ? (toy >= 0 ? "The box is empty." : "The teddy is still outside!") : /ribbon/i.test(now) ? "It is ready to give." : /wrap/i.test(now) ? "Now nobody can see what is inside." : /lid/i.test(now) ? "The teddy is safe inside." : "It fits very well." };
       }
     },
     teeth: {
@@ -274,5 +283,5 @@
     } };
   }
 
-  return { SCENES: SCENES, make: makeScene, read: read, fromFrames: fromFrames };
+  return { SCENES: SCENES, ART: { teddy: teddy, present: present }, make: makeScene, read: read, fromFrames: fromFrames };
 });

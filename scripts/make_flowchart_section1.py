@@ -21,15 +21,15 @@ REM = {
     1: ["Every flowchart has one START and at least one STOP.", "The order of the steps matters."],
 }
 ALT = {
-    "two-orders": "Two pictures of the same feet. Right order: socks first, then shoes, so the shoes fit well. Wrong order: shoes first, then socks, so big red socks are stretched over the shoes.",
-    "flowchart-parts": "A small flowchart with a label for each part. START is where the flowchart begins. An arrow points to the next step. A box holds one step, Eat the apple. STOP is where the flowchart ends.",
-    "terminator-symbol": "Two terminator symbols, START and STOP, with labels. The ends are round and the word goes inside. One arrow goes out of START. An arrow goes into STOP. No arrow leaves STOP.",
+    "present-steps": "Four numbered pictures with arrows between them. 1, Put the toy in the box: a teddy goes into an open box. 2, Close the lid: the box is shut. 3, Wrap the box: it has blue paper with yellow dots. 4, Tie the ribbon: it has a big red bow.",
+    "flowchart-parts": "A small flowchart with a label for each part. START: begin here. An arrow: go to the next step. A box, Close the lid: do this step. STOP: the job is finished.",
+    "terminator-symbol": "Two terminator symbols, START and STOP, with labels. They have round ends. An arrow goes out of START. An arrow goes into STOP. No arrow goes out of STOP.",
 }
 NAMES = {"terminator": "Start / Stop", "process": "Process", "decision": "Decision"}
 
 
-def img(name):
-    return {"src": f"flowchart-course/{name}.svg", "alt": ALT[name], "width": 640, "height": 480}
+def img(name, height=480):
+    return {"src": f"flowchart-course/{name}.svg", "alt": ALT[name], "width": 640, "height": height}
 
 
 def learn(title, html, **more):
@@ -93,18 +93,18 @@ def save(number, lessons, folder=FC):
                     print("  long sentence:", len(words), " ".join(words))
 
 
-SHOES = chart("Put on socks and shoes", "Put on your socks", "Put on your shoes", "Tie the laces")
-SHOES_WRONG = chart("Shoes before socks", "Put on your shoes", "Put on your socks", "Tie the laces")
+PRESENT = chart("Wrap a present", "Put the toy in the box", "Close the lid", "Wrap the box", "Tie the ribbon")
+PRESENT_WRONG = chart("Close the lid too soon", "Close the lid", "Put the toy in the box", "Wrap the box", "Tie the ribbon")
 WATER = chart("Get a drink of water", "Get a glass", "Fill it with water", "Drink the water")
 TEETH = ["Put toothpaste on the brush", "Brush your teeth", "Rinse your mouth"]
 
 LESSONS = [
  {"id": "steps-in-order", "title": "Steps in Order", "summary": "Find out what an algorithm is, why the order of the steps matters, and how a flowchart starts and stops.", "steps": [
-    learn("Does the order matter?",
-          "<p>You get dressed for school. You put on your socks. Then you put on your shoes.</p>"
-          "<p>Now do the same two steps in the <strong>wrong</strong> order. Look what happens!</p>"
-          "<p>Every job has steps, and the steps have an order. We call this an <strong>algorithm</strong>.</p><!--term-->",
-          terms=[T["Algorithm"]], image=img("two-orders"), cheat=[{"code": "Algorithm", "say": "Steps in order that do a job"}]),
+    learn("How do you wrap a present?",
+          "<p>You have a toy to give to a friend. You wrap it in four small steps.</p>"
+          "<p>The <strong>order</strong> matters. What if you close the lid first? The toy stays outside, and your friend gets an empty box!</p>"
+          "<p>Steps in the right order are called an <strong>algorithm</strong>.</p><!--term-->",
+          terms=[T["Algorithm"]], image=img("present-steps", 874), cheat=[{"code": "Algorithm", "say": "Steps in order that do a job"}]),
     learn("What is a flowchart?",
           "<p>You can <strong>write</strong> the steps of an algorithm. You can also <strong>draw</strong> them. The drawing is called a flowchart.</p><!--term-->"
           "<p>A flowchart is easy to follow. Start at the top and go where the arrows go.</p>",
@@ -115,8 +115,8 @@ LESSONS = [
           terms=[T["Terminator"]], image=img("terminator-symbol"), cheat=[{"code": "START / STOP", "say": "Terminator: round ends. It starts or stops the flowchart"}]),
     learn("How to read a flowchart",
           "<p>Put your finger on START. Follow the arrow to the next symbol. Read it. Then follow the next arrow.</p><!--flow-->"
-          "<p>Say it in words:</p><ol><li><strong>Start.</strong></li><li><strong>First,</strong> put on your socks.</li><li><strong>Then</strong> put on your shoes.</li><li><strong>Then</strong> tie the laces.</li><li><strong>Stop.</strong></li></ol>",
-          chart=SHOES),
+          "<p>Say it in words:</p><ol><li><strong>Start.</strong></li><li><strong>First,</strong> put the toy in the box.</li><li><strong>Then</strong> close the lid.</li><li><strong>Then</strong> wrap the box.</li><li><strong>Then</strong> tie the ribbon.</li><li><strong>Stop.</strong></li></ol>",
+          chart=PRESENT),
     learn("Worked example: from a story to a flowchart",
           "<p><strong>Story:</strong> You are thirsty. You get a glass, fill it with water and drink the water.</p>"
           "<p>Press <strong>Next symbol</strong> to draw it, one symbol at a time.</p>",
@@ -126,10 +126,10 @@ LESSONS = [
     learn("Watch it run",
           "<p>Press <strong>Play</strong>. The dot follows the arrows. The picture shows what each step does.</p><!--flow-->"
           "<p><strong>What to notice:</strong> the flowchart does one step at a time. It never jumps over a step.</p>",
-          watch=watch(SHOES, "shoes")),
+          watch=watch(PRESENT, "present")),
     quiz("Look at this flowchart. The first two steps have changed places. What will happen?",
-         ["The socks go on top of the shoes", "The flowchart puts the steps in the right order", "The flowchart stops before the socks", "Nothing changes"], 2,
-         "A flowchart does exactly what it says, even when it is silly. Now press Play and watch.", title="Predict, then run", watch=watch(SHOES_WRONG, "shoes", wait=True)),
+         ["The box is empty", "The flowchart puts the steps in the right order", "The flowchart stops at the lid", "Nothing changes"], 2,
+         "The lid is closed, so the toy stays outside. A flowchart does exactly what it says, even when it is wrong. Now press Play and watch.", title="Predict, then run", watch=watch(PRESENT_WRONG, "present", wait=True)),
     quiz("What is an algorithm?", ["Steps in order that do a job", "A symbol with round ends", "An arrow in a flowchart", "A kind of computer"], 0,
          "An algorithm is steps in order that do a job. A recipe is an algorithm. A flowchart is a picture of one."),
     fill("Tap the words to finish each sentence.", ["A flowchart begins with [[START]].", "It ends with [[STOP]].", "An [[arrow]] points to the next step.", "The [[order]] of the steps matters."], ["colour", "size"],
@@ -138,10 +138,10 @@ LESSONS = [
          "STOP means that the job is finished. Nothing comes after it, so no arrow leaves it."),
     draw("Your turn: finish the flowchart",
          "<p>This flowchart never ends! It needs a STOP.</p>"
-         "<ol><li>Tap the last box: <strong>Tie the laces</strong>.</li><li>Tap <strong>Start / Stop</strong>. STOP goes under the box, with an arrow.</li><li>Tap <strong>Run</strong> to watch it.</li><li>Tap <strong>Submit</strong>.</li></ol>",
-         SHOES["code"].split("\n"), "Tap the last box first. Then the new symbol goes under it.",
-         ["START", "Process: Put on your socks", "Process: Put on your shoes", "Process: Tie the laces", "Start / Stop: STOP"],
-         scene="shoes", start=SHOES["code"], without=["STOP"], symbols=["terminator"], done="The flowchart now has a START and a STOP."),
+         "<ol><li>Scroll down on the board. Tap the last box: <strong>Tie the ribbon</strong>.</li><li>Tap <strong>Start / Stop</strong>. STOP goes under the box, with an arrow.</li><li>Tap <strong>Run</strong> to watch it.</li><li>Tap <strong>Submit</strong>.</li></ol>",
+         PRESENT["code"].split("\n"), "Tap the last box first. Then the new symbol goes under it.",
+         ["START", "Process: Put the toy in the box", "Process: Close the lid", "Process: Wrap the box", "Process: Tie the ribbon", "Start / Stop: STOP"],
+         scene="present", start=PRESENT["code"], without=["STOP"], symbols=["terminator"], done="The flowchart now has a START and a STOP."),
     draw("Your turn: put the steps in order",
          "<p>These steps are in the wrong order. Tap <strong>Run</strong> to see what happens. Then put them right.</p>"
          "<p>To change a box, tap the box. Then tap the right words.</p>",
