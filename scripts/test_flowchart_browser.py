@@ -36,6 +36,7 @@ with sync_playwright() as p:
     def shot(g, name, sel="[data-stage]"):
         if SHOTS: g.locator(sel).screenshot(path=str(SHOTS / f"{name}.png"))
     def msg(g): return g.locator("[data-message]").inner_text()
+    def found(g): return g.locator("[data-checked]").inner_text()
     def shape(g, text): return g.locator(f'[data-shape][aria-label*="{text}"]')
 
     for w in (390, 1280):
@@ -73,7 +74,7 @@ with sync_playwright() as p:
           return [...document.querySelectorAll(".fc-line .fc-wire")].filter(e => { const q = nums(e, "d"); return q.at(-1) === top[1] && q.at(-2) === top[0]; }).length; }""")
         ok(ends == 2, f"{w}: both arrows go into the top of OUTPUT Count", ends)
         press(g.locator("[data-check]"))
-        ok("No problems" in msg(g), f"{w}: check", msg(g) + g.locator("[data-problems]").inner_text())
+        ok("No problems" in found(g), f"{w}: check", found(g) + g.locator("[data-problems]").inner_text())
         press(g.locator("[data-end]"))
         ok(g.locator("[data-output]").inner_text().split() == ["3", "2", "1"], f"{w}: counts down", g.locator("[data-output]").inner_text())
         ok(g.locator(".fc-table tbody tr").count() == 7, f"{w}: trace rows", g.locator(".fc-table tbody tr").count())
@@ -83,14 +84,14 @@ with sync_playwright() as p:
         press(g.locator("[data-redo]")); ok(g.locator("[data-line]").count() == 6, f"{w}: redo")
         press(shape(g, "Count ← Count").locator(".fc-shape").first); press(g.locator("[data-delete]"))
         ok(g.locator("[data-line]").count() == 5 and g.locator("[data-shape]").count() == 5, f"{w}: delete closes the gap")
-        press(g.locator("[data-check]")); ok("No problems" in msg(g), f"{w}: check after delete", msg(g))
+        press(g.locator("[data-check]")); ok("No problems" in found(g), f"{w}: check after delete", found(g))
         # An endless loop is stopped
         press(g.locator("[data-end]")); ok("may never end" in g.locator("[data-now]").inner_text(), f"{w}: endless loop", g.locator("[data-now]").inner_text())
         press(g.locator("[data-stop]"))
         # Add in between
         press(shape(g, "Count ← 3").locator(".fc-shape").first); add("process", "Total ← 0")
         ok(g.locator("[data-line]").count() == 6, f"{w}: in between")
-        press(g.locator("[data-check]")); ok("problem" not in msg(g).replace("No problems", ""), f"{w}: still joined", msg(g))
+        press(g.locator("[data-check]")); ok("problem" not in found(g).replace("No problems", ""), f"{w}: still joined", found(g))
         # Problems are listed and lead to the symbol
         press(g.locator("[data-clear]")); add("process", "INPUT x"); press(g.locator("[data-check]"))
         ok(g.locator("[data-problems] li").count() == 5, f"{w}: problems", g.locator("[data-problems]").inner_text())
@@ -125,6 +126,13 @@ with sync_playwright() as p:
         g.wait_for_timeout(300); ok(g.locator("[data-shape]").count() == 8, f"{w}: opened", g.locator("[data-shape]").count())
         g.locator("[data-file]").set_input_files({"name": "y.json", "mimeType": "application/json", "buffer": b"{}"})
         g.wait_for_timeout(300); ok("could not be opened" in msg(g), f"{w}: wrong file")
+        # Run glides to the board
+        g.evaluate("scrollTo(0, 0)"); g.wait_for_timeout(200)
+        g.evaluate("document.querySelector('[data-auto]').click()"); g.wait_for_timeout(1500)
+        box = g.locator("[data-frame]").bounding_box(); run = g.locator("[data-auto]").bounding_box()
+        ok(60 <= box["y"] <= 140 and run["y"] + run["height"] < 900, f"{w}: Run scrolls to the board, and Run can still be seen", (box, run))
+        if SHOTS: g.screenshot(path=str(SHOTS / f"scrolled-{w}.png"))
+        press(g.locator("[data-stop]"))
         # Full screen
         press(g.locator("[data-full]")); g.wait_for_timeout(400)
         if SHOTS: g.screenshot(path=str(SHOTS / f"full-{w}.png"))
@@ -143,7 +151,7 @@ with sync_playwright() as p:
     ok("Arrow moved" in msg(g), "keyboard: join from the list", msg(g))
     # Dragging a symbol, and typing a long text pushes the ones below down
     g.locator("[data-example]").select_option("0")
-    t = shape(g, "Try again"); z = t.locator(".fc-shape").first.bounding_box(); g.mouse.move(z["x"] + 40, z["y"] + 20); g.mouse.down(); g.mouse.move(z["x"] + 100, z["y"] + 60, steps=6); g.mouse.up()
+    g.locator("[data-frame]").evaluate("e => e.scrollIntoView({ block: 'center' })"); g.wait_for_timeout(900); t = shape(g, "Try again"); z = t.locator(".fc-shape").first.bounding_box(); g.mouse.move(z["x"] + 40, z["y"] + 20); g.mouse.down(); g.mouse.move(z["x"] + 100, z["y"] + 60, steps=6); g.mouse.up()
     ok(abs(t.locator(".fc-shape").first.bounding_box()["x"] - z["x"] - 60) < 14, "drag moves a symbol")
     before = shape(g, "Score >= 50").get_attribute("transform"); shape(g, "INPUT Score").locator(".fc-shape").first.click(); g.locator(".fc [data-text]").fill("INPUT Score\nINPUT Name\nINPUT Year")
     ok(shape(g, "Score >= 50").get_attribute("transform") != before, "a taller symbol pushes the rest down")

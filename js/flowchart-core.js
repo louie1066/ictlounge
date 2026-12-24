@@ -653,7 +653,8 @@
 
   // ---------- The finished picture ----------
 
-  const COLOURS = { terminator: ["#dcfce7", "#15803d"], io: ["#dbeafe", "#1d4ed8"], process: ["#fef9c3", "#a16207"], decision: ["#f3e8ff", "#7e22ce"], subroutine: ["#ccfbf1", "#0f766e"] };
+  // The colours of the logic gates lessons: start, stop, input and output are grey like the switches and lamps; the rest are white like the gates
+  const GREY = ["#e5e7eb", "#6b7280"], WHITE = ["#ffffff", "#1f2937"], COLOURS = { terminator: GREY, io: GREY, process: WHITE, decision: WHITE, subroutine: WHITE };
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
   function toSvg(chart, options) {
