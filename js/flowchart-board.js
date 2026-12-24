@@ -11,7 +11,9 @@
      symbols     the add buttons to show, from ["terminator", "input", "output", "process", "decision", "subroutine"]
      edit        false: a fixed flowchart that can only be run  run          false: no Run panel
      onChange    called after every change
-   The board gives back: get() a copy of the chart, set(chart), check() the list of problems, test(cases) marks it (see Flowchart.test), say(text, isError). */
+     words       lessons only: ["Wake up", "Is it raining?"]. Buttons with these words take the place of the text box, so nobody has to type. []: the words cannot be changed
+   The board gives back: get() a copy of the chart, set(chart), check() the list of problems, test(cases) marks it (see Flowchart.test), say(text, isError),
+   pick(id) selects a symbol and shows it. */
 (function () {
   "use strict";
   const F = window.Flowchart, NS = "http://www.w3.org/2000/svg";
@@ -53,7 +55,8 @@
       // Add a symbol, then change it. The buttons for the whole board are under it, and Run is beside it (under it on phones).
       (o.edit ? '<p class="fc-title">Add a symbol</p><div class="fc-palette" role="group" aria-label="Add a symbol">' +
         o.symbols.map(function (k) { return '<button type="button" class="lb-add fc-add" data-add="' + k + '"><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true" focusable="false"><path class="fc-shape fc-' + k + '" d="' + ICONS[k] + '"/></svg><span>' + ADD[k][1] + "</span></button>"; }).join("") + "</div>" +
-        '<p class="fc-title">Change the selected symbol</p><div class="fc-edit"><div class="fc-textbox"><label for="' + id + '-text" data-textlabel>Text in the symbol</label><div class="lg-row"><textarea id="' + id + '-text" class="pdf-text tt-input" data-text rows="2" maxlength="' + F.MAX_TEXT + '" spellcheck="false" autocomplete="off" autocapitalize="off" disabled></textarea>' +
+        (o.words && !o.words.length ? "" : o.words ? '<p class="fc-title" id="' + id + '-words-title">Words for the selected symbol</p><div class="fc-wordlist" data-wordlist role="group" aria-labelledby="' + id + '-words-title"></div>' : '<p class="fc-title">Change the selected symbol</p>') +
+        '<div class="fc-edit"><div class="fc-textbox"' + (o.words ? " hidden" : "") + '><label for="' + id + '-text" data-textlabel>Text in the symbol</label><div class="lg-row"><textarea id="' + id + '-text" class="pdf-text tt-input" data-text rows="2" maxlength="' + F.MAX_TEXT + '" spellcheck="false" autocomplete="off" autocapitalize="off" disabled></textarea>' +
         button('data-arrow aria-label="Put in the arrow sign, which gives a variable a value" title="Gives a variable a value: Total \u2190 5" disabled', "\u2190") + "</div></div>" +
         '<div class="fc-joinbox"><label for="' + id + '-join">Join an arrow to</label><select id="' + id + '-join" class="pdf-text" data-join disabled><option value="">Choose a symbol</option></select></div>' +
         '<div class="fc-editbuttons">' + button("data-swap hidden", "Swap") + button("data-delete disabled", "Delete") + "</div></div>" : "") +
@@ -235,6 +238,26 @@
       showEdit();
       showTip();
     }
+    // Lessons with "words": tap a symbol, then tap its words
+    const bank = o.words && o.words.length ? $("wordlist") : null;
+    if (bank) {
+      o.words.forEach(function (w) {
+        const b = el("button", "fc-word", w);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          const s = pickedShape();
+          if (!s || s.type === "terminator") { say(s ? "START and STOP keep their own words. Add or tap another symbol first." : "Add a symbol or tap one first. Then tap its words.", true); return; }
+          typing = null;
+          textBox.value = w;
+          typed();
+          typing = null;
+          say("The words are in the symbol.");
+        });
+        bank.appendChild(b);
+      });
+    }
+    function toText() { if (bank) { bank.firstChild.focus({ preventScroll: true }); } else if (!o.words) { textBox.focus(); textBox.select(); } }
+
     function kindOf(s) { return s.type === "io" ? (/^\s*(output|print|display)\b/i.test(s.text) ? "output" : "input") : s.type; }
     function isPicked(kind, id2) { return !!picked && picked.kind === kind && picked.id === id2; }
 
@@ -252,6 +275,12 @@
       $("swap").hidden = !(l && l.label);
       $("swap").textContent = "Swap " + w[0] + " and " + w[1];
       if ($("words")) { $("words").value = w[0]; }
+      if (bank) {
+        Array.from(bank.children).forEach(function (b) {
+          b.setAttribute("aria-pressed", String(!!s && s.text === b.textContent));
+          b.classList.toggle("is-used", chart.shapes.some(function (t) { return t.text === b.textContent; }));
+        });
+      }
       joinBox.disabled = !s || F.isStop(s) || chart.shapes.length < 2;
       while (joinBox.options.length > 1) { joinBox.remove(1); }
       if (!joinBox.disabled) { chart.shapes.forEach(function (t) { if (t !== s && !(t.type === "terminator" && F.isStart(t))) { joinBox.add(new Option(shortText(t), t.id)); } }); }
@@ -275,7 +304,7 @@
     // A new symbol goes under the selected one and is joined to it. If the selected symbol (or arrow) already leads somewhere, it goes in between.
     function add(kind) {
       if (chart.shapes.length >= F.MAX_SHAPES) { say("The board has " + F.MAX_SHAPES + " symbols, which is the most it can take.", true); return; }
-      const what = ADD[kind], s = { id: newId(), type: what[0], text: what[2], x: 0, y: 0 };
+      const what = ADD[kind], s = { id: newId(), type: what[0], text: o.words && kind !== "terminator" ? "" : what[2], x: 0, y: 0 };
       if (kind === "terminator" && chart.shapes.some(function (t) { return t.type === "terminator" && F.isStart(t); })) { s.text = "STOP"; }
       const z = F.size(s), start = s.type === "terminator" && F.isStart(s), stop = s.type === "terminator" && !start;
       let words = "", from = pickedShape(), between = picked && picked.kind === "line" ? findLine(picked.id) : null;
@@ -315,9 +344,9 @@
         pending = null;
       });
       if (autoFit) { paths = F.routes(chart); fit(); render(); }
-      say(what[1] + " symbol added." + words + (s.type === "terminator" ? "" : " Now change its text."));
+      say(what[1] + " symbol added." + words + (s.type === "terminator" ? "" : o.words ? " Now tap its words." : " Now change its text."));
       reveal(s, Infinity);
-      if (MOUSE && s.type !== "terminator") { textBox.focus({ preventScroll: true }); textBox.select(); }
+      if (MOUSE && s.type !== "terminator" && !o.words) { textBox.focus({ preventScroll: true }); textBox.select(); }
     }
 
     function bestSide(a, b) {      // the side of b that faces a
@@ -595,14 +624,14 @@
         else if (pending) { const a = pending; pending = null; if (a.id === d.shape.id) { say("Arrow cancelled."); } else { join(a.id, a.side, d.shape.id); } }
         else {
           picked = { kind: "shape", id: d.shape.id };
-          say(F.isStop(d.shape) ? "Selected. Change its text in the text box, or drag it to move it." : "Selected. Change its text in the text box, or tap one of its dots to start an arrow.");
+          say(o.words ? (!bank || d.shape.type === "terminator" ? "Selected." : "Selected. Tap its words.") + (F.isStop(d.shape) ? "" : " To start an arrow, tap one of its dots.") : F.isStop(d.shape) ? "Selected. Change its text in the text box, or drag it to move it." : "Selected. Change its text in the text box, or tap one of its dots to start an arrow.");
         }
       } else if (d.line) { picked = { kind: "line", id: d.line }; pending = null; say("Arrow selected. Delete it, or add a symbol to put it in here."); }
       else if (d.empty && !(d.pan && (Math.abs(e.clientX - d.pan.x) > 4 || Math.abs(e.clientY - d.pan.y) > 4))) { if (pending) { say("Arrow cancelled."); } picked = pending = null; }
       render();
     });
     board.addEventListener("pointercancel", function () { if (drag && drag.moved && drag.shape) { remember(drag.before); } drag = null; render(); });
-    board.addEventListener("dblclick", function (e) { if (o.edit && e.target.closest("[data-shape]") && pickedShape()) { textBox.focus(); textBox.select(); } });
+    board.addEventListener("dblclick", function (e) { if (o.edit && e.target.closest("[data-shape]") && pickedShape()) { toText(); } });
 
     // Keyboard: Enter selects a symbol and goes to its text, the arrow keys move it, Delete removes it, Ctrl + Z and Ctrl + Y undo and redo.
     stage.addEventListener("keydown", function (e) {
@@ -615,7 +644,7 @@
       if ((e.key === "Delete" || e.key === "Backspace") && picked && (g || e.target === frame)) { e.preventDefault(); removePicked(); frame.focus({ preventScroll: true }); return; }
       if (!g) { return; }
       const s = find(Number(g.getAttribute("data-shape"))), by = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); typing = null; picked = { kind: "shape", id: s.id }; render(); textBox.focus(); textBox.select(); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); typing = null; picked = { kind: "shape", id: s.id }; render(); toText(); }
       if (by) { e.preventDefault(); change(function () { const z = F.size(s); picked = { kind: "shape", id: s.id }; s.x = Math.max(10 * Math.ceil((52 + z.w / 2) / 10), s.x + by[0]); s.y = Math.max(26, s.y + by[1]); }); reveal(s, Infinity); }
     });
 
@@ -750,7 +779,8 @@
     load(o.chart ? F.clean(copy(o.chart)) : o.code ? withScene(F.fromPseudocode(o.code), o.scene) : chart, "");
     if (o.run) { showRun(); }
 
-    return { get: function () { return copy(chart); }, set: function (c) { load(F.clean(copy(c)), ""); }, check: function () { return F.check(chart); }, test: function (cases) { return F.test(chart, cases); }, say: say };
+    return { get: function () { return copy(chart); }, set: function (c) { load(F.clean(copy(c)), ""); }, check: function () { return F.check(chart); }, test: function (cases) { return F.test(chart, cases); }, say: say,
+      pick: function (id2) { if (find(id2)) { picked = { kind: "shape", id: id2 }; pending = null; render(); reveal(find(id2), Infinity); } } };
   }
 
   window.FlowchartBoard = { create: create };

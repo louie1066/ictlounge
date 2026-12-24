@@ -59,8 +59,53 @@
   // The padlock: the bar swings up when it is open
   function lock(x, y, open) { return line("M" + (x - 10) + " " + y + "v-10a10 10 0 0 1 20 0" + (open ? "v2" : "v10"), "#475569", 5) + rect(x - 16, y, 32, 25, open ? "#22c55e" : "#facc15", 'rx="4" ' + EDGE) + dot(x, y + 11, 3.5, INK, "") + line("M" + x + " " + (y + 12) + "v6", INK, 3); }
 
+  // Everyday flowcharts (Flowcharts Basic, Section 1): the steps done so far, in order. at(/toy/i) is the place of the first one that matches, or -1
+  function steps(m) {
+    const all = m.did.filter(function (s) { return s.type !== "terminator" && s.type !== "decision"; }).map(function (s) { return s.text; });
+    return { at: function (r) { return all.findIndex(function (t) { return r.test(t); }); }, count: function (r) { return all.filter(function (t) { return r.test(t); }).length; }, last: all[all.length - 1] || "", end: /^(stop|end)/i.test(m.now), none: !all.length };
+  }
+  // Wrapping a present. A teddy (46 wide, 58 high) and a box (100 wide, 84 high with its lid). All measured from the top left corner
+  function teddy() {
+    const fur = "#c68642", pale = "#f3d9b1";
+    return dot(9, 9, 8, fur) + dot(37, 9, 8, fur) + rect(8, 32, 30, 28, fur, 'rx="12" ' + EDGE) + dot(23, 20, 17, fur) + dot(23, 26, 7, pale, "") + dot(23, 23, 2.6, INK, "") + dot(16, 16, 2.2, INK, "") + dot(30, 16, 2.2, INK, "") + line("M19 28q4 4 8 0", INK, 1.8);
+  }
+  // o: toy (inside), lid (closed), wrap, bow
+  function present(o) {
+    const card = "#d6a56b", dark = "#b9834a", paper = "#2563eb";
+    let s = "";
+    if (!o.lid && !o.wrap) { s += line("M0 34L14 20H86L100 34Z", INK, 2.5, "#7c5228") + (o.toy ? '<g transform="translate(27 -6)">' + teddy() + "</g>" : ""); }
+    s += rect(0, 34, 100, 50, o.wrap ? paper : card, EDGE);
+    if (o.lid) { s += rect(-5, 20, 110, 18, o.wrap ? "#1d4ed8" : dark, 'rx="2" ' + EDGE); }
+    if (o.wrap) { s += [[12, 50], [32, 68], [70, 50], [88, 68], [14, 74], [70, 76], [32, 48], [90, 46]].map(function (p) { return dot(p[0], p[1], 3.6, "#fde047", ""); }).join(""); }
+    if (o.bow) { s += rect(43, 20, 14, 64, "#ef4444", EDGE) + line("M50 20Q18 -14 14 6Q14 22 50 20Q82 -14 86 6Q86 22 50 20Z", INK, 2.5, "#ef4444") + dot(50, 18, 6.5, "#b91c1c"); }
+    return s;
+  }
+  function put(x, y, k, art) { return '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + art + "</g>"; }
+
   const YES = /welcome|accept|correct|unlock|granted|log(ged)? ?in|let in|come in|^ok/i, NO = /lock|wrong|reject|denied|refus|sorry|too |not |no\b|fail|again|incorrect/i;
   const SCENES = {
+    present: {
+      art: sky("#fce7f3", "#a16207") + slot("things") + when("ON", confetti()),
+      see: function (m) {
+        const s = steps(m), toy = s.at(/toy/i), lid = s.at(/lid/i), wrap = s.at(/wrap/i), bow = s.at(/ribbon/i), inside = toy >= 0 && (lid < 0 || toy < lid) && (wrap < 0 || toy < wrap), closed = lid >= 0;
+        const out = !inside, good = s.end && inside && closed && wrap > lid && bow > wrap, now = m.now;
+        return { on: good, flags: { ON: good }, slots: { things: put(118, 32, 1.05, present({ toy: inside, lid: closed, wrap: wrap >= 0, bow: bow >= 0 })) + (out ? put(258, 60, 1, teddy()) : "") },
+          say: s.none ? "An empty box and a teddy." : s.end ? "The present is finished." : /toy/i.test(now) ? (inside ? "The teddy goes into the box." : "The lid is closed. The teddy cannot get in!") : /lid/i.test(now) ? "The lid is closed." : /wrap/i.test(now) ? "Paper goes around the box." : /ribbon/i.test(now) ? "A ribbon goes on top." : "",
+          end: good ? "What a lovely present!" : s.end ? (out ? "Oh no! The box is empty. The teddy is still outside." : "It does not look like a present yet.") : s.none ? "Time to wrap a present." : out ? (toy >= 0 ? "The box is empty." : "The teddy is still outside!") : /ribbon/i.test(now) ? "It is ready to give." : /wrap/i.test(now) ? "Now nobody can see what is inside." : /lid/i.test(now) ? "The teddy is safe inside." : "It fits very well." };
+      }
+    },
+    teeth: {
+      art: sky("#cffafe", "#67e8f9") + dot(120, 66, 62, SKIN) + line("M60 50q8 -50 60 -48q54 -2 60 48q-14 -26 -60 -26q-46 0 -60 26z", INK, 2, "#7c2d12") + dot(98, 50, 4.5, INK, "") + dot(142, 50, 4.5, INK, "") + line("M116 60q4 6 8 0", INK, 2) + slot("mouth") + slot("brush") + when("ON", '<g fill="#facc15" stroke="#a16207" stroke-width="1.5">' + [[62, 96], [180, 98], [206, 30]].map(function (p) { return '<path d="M' + p[0] + " " + (p[1] - 12) + 'l3.5 8.5l8.5 3.5l-8.5 3.5l-3.5 8.5l-3.5 -8.5l-8.5 -3.5l8.5 -3.5z"/>'; }).join("") + "</g>"),
+      see: function (m) {
+        const s = steps(m), paste = s.at(/toothpaste/i), brush = s.at(/^brush|brush your teeth/i), rinse = s.at(/rinse/i), foamy = brush >= 0 && paste >= 0 && paste < brush, clean = foamy, foam = foamy && !(rinse > brush), good = s.end && clean && !foam;
+        const tooth = clean ? "#ffffff" : "#fde68a", now = /rinse/i.test(m.now) ? "rinse" : /^brush|brush your teeth/i.test(m.now) ? "brush" : "";
+        const mouth = line("M88 78h64q-2 30 -32 30t-32 -30z", INK, 2, "#9f1239") + line("M91 79h58v9h-58z", INK, 1.5, tooth) + line("M101 79v9M111 79v9M120 79v9M129 79v9M139 79v9", INK, 1) + (foam ? [[84, 86, 9], [98, 96, 10], [114, 101, 10], [130, 100, 10], [146, 93, 9], [106, 86, 6], [138, 84, 6]].map(function (c) { return dot(c[0], c[1], c[2], "#ffffff", 'stroke="#7dd3fc" stroke-width="2"'); }).join("") : "");
+        const bx = now === "brush" ? 140 : 214, by = now === "brush" ? 84 : 72, tool = now === "rinse" ? line("M222 50h44l-6 56h-32z", INK, 2, "#e0f2fe") + line("M225 68h38l-4 36h-30z", INK, 1.5, "#38bdf8") : rect(bx, by, 96, 9, "#a855f7", 'rx="4" ' + EDGE) + rect(bx, by - 11, 24, 11, "#f8fafc", EDGE) + (paste >= 0 && brush < 0 ? line("M" + (bx + 2) + " " + (by - 15) + "q5 -7 10 0t10 0", "#14b8a6", 6) : "");
+        return { on: good, flags: { ON: good }, slots: { mouth: mouth, brush: tool },
+          say: s.none ? "Yellow teeth and a dry brush." : brush < 0 ? (paste >= 0 ? "There is toothpaste on the brush." : "You rinse your mouth.") : !foamy ? "The brush has no toothpaste on it." : foam ? "Brush, brush! There is a lot of foam." : "The foam is gone.",
+          end: good ? "Your teeth are clean and shiny!" : s.end ? (foam ? "Oh no! You leave with foam all over your mouth." : "Oh no! Your teeth are still yellow.") : s.none ? "Time to brush." : brush < 0 ? (paste >= 0 ? "Now it can clean." : "Nothing is clean yet.") : !foamy ? "Your teeth stay yellow." : foam ? "The teeth get white." : "Your teeth are white." };
+      }
+    },
     ride: {
       art: sky("#e0f2fe", "#86efac") + wheel(250, 62, 44) +
         rect(12, 14, 14, 104, "#fef9c3") + line("M26 48H72", "#dc2626", 3) + word(51, 43, "140 cm", 12, "#b91c1c") + line("M12 83h7M12 31h7M12 66h5M12 100h5", INK, 2) +
@@ -238,5 +283,5 @@
     } };
   }
 
-  return { SCENES: SCENES, make: makeScene, read: read, fromFrames: fromFrames };
+  return { SCENES: SCENES, ART: { teddy: teddy, present: present }, make: makeScene, read: read, fromFrames: fromFrames };
 });

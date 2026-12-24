@@ -1,0 +1,304 @@
+{
+ "lessons": [
+  {
+   "id": "steps-in-order",
+   "title": "Steps in Order",
+   "summary": "Find out what an algorithm is, why the order of the steps matters, and how a flowchart starts and stops.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How do you wrap a present?",
+     "html": "<p>You have a toy to give to a friend. You wrap it in four small steps.</p><p>The <strong>order</strong> matters. What if you close the lid first? The toy stays outside, and your friend gets an empty box!</p><p>Steps in the right order are called an <strong>algorithm</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Algorithm",
+       "say": "Steps in order that do a job.",
+       "eg": "A recipe"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course/present-steps.svg",
+      "alt": "Four numbered pictures with arrows between them. 1, Put the toy in the box: a teddy goes into an open box. 2, Close the lid: the box is shut. 3, Wrap the box: it has blue paper with yellow dots. 4, Tie the ribbon: it has a big red bow.",
+      "width": 640,
+      "height": 874
+     },
+     "cheat": [
+      {
+       "code": "Algorithm",
+       "say": "Steps in order that do a job"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What is a flowchart?",
+     "html": "<p>You can <strong>write</strong> the steps of an algorithm. You can also <strong>draw</strong> them. The drawing is called a flowchart.</p><!--term--><p>A flowchart is easy to follow. Start at the top and go where the arrows go.</p>",
+     "terms": [
+      {
+       "word": "Flowchart",
+       "say": "A picture of an algorithm, made of symbols and arrows.",
+       "eg": "START, steps, STOP"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course/flowchart-parts.svg",
+      "alt": "A small flowchart with a label for each part. START: begin here. An arrow: go to the next step. A box, Close the lid: do this step. STOP: the job is finished.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Flowchart",
+       "say": "A picture of an algorithm"
+      },
+      {
+       "code": "Arrow",
+       "say": "Points to the next step"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "START and STOP",
+     "html": "<p>Each shape in a flowchart is called a <strong>symbol</strong>. The first symbol to learn has round ends.</p><!--term--><ul><li><strong>START</strong> shows where to begin. A flowchart has only one START.</li><li><strong>STOP</strong> shows where the job is finished.</li></ul>",
+     "terms": [
+      {
+       "word": "Terminator",
+       "say": "The rounded symbol that starts or stops a flowchart.",
+       "eg": "START"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course/terminator-symbol.svg",
+      "alt": "Two terminator symbols, START and STOP, with labels. They have round ends. An arrow goes out of START. An arrow goes into STOP. No arrow goes out of STOP.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "START / STOP",
+       "say": "Terminator: round ends. It starts or stops the flowchart"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to read a flowchart",
+     "html": "<p>Put your finger on START. Follow the arrow to the next symbol. Read it. Then follow the next arrow.</p><!--flow--><p>Say it in words:</p><ol><li><strong>Start.</strong></li><li><strong>First,</strong> put the toy in the box.</li><li><strong>Then</strong> close the lid.</li><li><strong>Then</strong> wrap the box.</li><li><strong>Then</strong> tie the ribbon.</li><li><strong>Stop.</strong></li></ol>",
+     "chart": {
+      "name": "Wrap a present",
+      "code": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from a story to a flowchart",
+     "html": "<p><strong>Story:</strong> You are thirsty. You get a glass, fill it with water and drink the water.</p><p>Press <strong>Next symbol</strong> to draw it, one symbol at a time.</p>",
+     "grow": {
+      "name": "Get a drink of water",
+      "code": "Get a glass\nFill it with water\nDrink the water",
+      "why": [
+       "Every flowchart begins with START.",
+       "What do you do first? You need a glass. Draw an arrow and write the first step.",
+       "Now you have a glass, so you can fill it. This step comes second.",
+       "The glass is full, so you can drink. You could not do this step first.",
+       "You are not thirsty any more. The job is finished, so the flowchart ends with STOP."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Press <strong>Play</strong>. The dot follows the arrows. The picture shows what each step does.</p><!--flow--><p><strong>What to notice:</strong> the flowchart does one step at a time. It never jumps over a step.</p>",
+     "watch": {
+      "name": "Wrap a present",
+      "code": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon",
+      "pick": "Try",
+      "tries": [
+       {
+        "label": "Run",
+        "ask": []
+       }
+      ],
+      "scene": "present"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at this flowchart. The first two steps have changed places. What will happen?",
+     "options": [
+      "The box is empty",
+      "The flowchart puts the steps in the right order",
+      "The flowchart stops at the lid",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "explain": "The lid is closed, so the toy stays outside. A flowchart does exactly what it says, even when it is wrong. Now press Play and watch.",
+     "pos": 2,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "Close the lid too soon",
+      "code": "Close the lid\nPut the toy in the box\nWrap the box\nTie the ribbon",
+      "pick": "Try",
+      "tries": [
+       {
+        "label": "Run",
+        "ask": []
+       }
+      ],
+      "scene": "present",
+      "wait": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is an algorithm?",
+     "options": [
+      "Steps in order that do a job",
+      "A symbol with round ends",
+      "An arrow in a flowchart",
+      "A kind of computer"
+     ],
+     "answer": 0,
+     "explain": "An algorithm is steps in order that do a job. A recipe is an algorithm. A flowchart is a picture of one.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A flowchart begins with [[START]].",
+      "It ends with [[STOP]].",
+      "An [[arrow]] points to the next step.",
+      "The [[order]] of the steps matters."
+     ],
+     "extra": [
+      "colour",
+      "size"
+     ],
+     "explain": "START, then the steps in the right order, then STOP. The arrows join them."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which arrow can you never draw?",
+     "options": [
+      "An arrow that leaves STOP",
+      "An arrow that leaves START",
+      "An arrow that goes into STOP",
+      "An arrow between two steps"
+     ],
+     "answer": 0,
+     "explain": "STOP means that the job is finished. Nothing comes after it, so no arrow leaves it.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the flowchart",
+     "html": "<p>This flowchart never ends! It needs a STOP.</p><ol><li>Scroll down on the board. Tap the last box: <strong>Tie the ribbon</strong>.</li><li>Tap <strong>Start / Stop</strong>. STOP goes under the box, with an arrow.</li><li>Tap <strong>Run</strong> to watch it.</li><li>Tap <strong>Submit</strong>.</li></ol>",
+     "flow": {
+      "answer": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon",
+      "symbols": [
+       "terminator"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "name": "",
+        "ask": {}
+       }
+      ],
+      "start": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon",
+      "scene": "present",
+      "without": [
+       "STOP"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "path",
+       "label": "Does the steps in the right order",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Tap the last box first. Then the new symbol goes under it.",
+     "solution": [
+      "START",
+      "Process: Put the toy in the box",
+      "Process: Close the lid",
+      "Process: Wrap the box",
+      "Process: Tie the ribbon",
+      "Start / Stop: STOP"
+     ],
+     "done": "The flowchart now has a START and a STOP."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: put the steps in order",
+     "html": "<p>These steps are in the wrong order. Tap <strong>Run</strong> to see what happens. Then put them right.</p><p>To change a box, tap the box. Then tap the right words.</p>",
+     "flow": {
+      "answer": "Put toothpaste on the brush\nBrush your teeth\nRinse your mouth",
+      "symbols": [
+       "terminator",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "name": "",
+        "ask": {}
+       }
+      ],
+      "start": "Rinse your mouth\nBrush your teeth\nPut toothpaste on the brush",
+      "scene": "teeth"
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "path",
+       "label": "Does the steps in the right order",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "What do you need on the brush before you brush? What gets the foam out of your mouth at the end?",
+     "solution": [
+      "START",
+      "Process: Put toothpaste on the brush",
+      "Process: Brush your teeth",
+      "Process: Rinse your mouth",
+      "STOP"
+     ],
+     "done": "Now the steps are in the right order, and the teeth are clean."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now read a flowchart from START to STOP.</p>",
+     "remember": [
+      "Every flowchart has one START and at least one STOP.",
+      "The order of the steps matters."
+     ]
+    }
+   ]
+  }
+ ]
+}

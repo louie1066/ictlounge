@@ -1,5 +1,5 @@
-/* Flowchart courses (flowchart-course/ pages): the "Watch it run" animation for lessons and notes. Needs js/flowchart-core.js first.
-   The Flowchart Creator tool (js/flowchart-board.js) is separate and is not changed by this file.
+/* Flowchart courses (flowchart-course/ pages): the "Watch it run" animation, the step-by-step drawings, the draw tasks and their marking.
+   Needs js/flowchart-core.js first, then js/flowchart-scenes.js (live pictures) and js/flowchart-board.js (draw tasks). It must load before js/py-course.js.
 
    What the learner sees: a fixed flowchart, buttons with different inputs or answers to try, and the data beside it. A dot follows the
    arrows. A value moves from its symbol into its variable box, or onto the screen. One sentence explains each step.
@@ -10,14 +10,32 @@
        pick    the words before those buttons, such as "Choose a height"
        own     "Height": a box to type any number, for a flowchart with one input
        name    what the flowchart does, for screen readers
+       scene   a live picture that follows the run (js/flowchart-scenes.js)
+       chart   a chart with its own layout (see flowchart-core.js), in place of code
+       wait    true: only the flowchart shows, until the question on the page is right. Then the learner can run it
      It gives back { go(k), choose(n), frames() } for tests.
      window.FlowchartCourse.frames(chart, try) works in Node too: every step as data, so Back and the tests need no drawing.
 
-   Parts: 1. The run as a list of steps   2. The player: drawing, moving, buttons */
+   Content format (content/flowchart-course/section-N.json). Any step can have one of these:
+     "watch": the options above      "chart": { code or chart, name }, a flowchart that does not move
+     "grow":  { code, name, why: ["Every flowchart begins with START.", ...] }, drawn one symbol at a time, with one reason for each symbol
+   A code step is a draw task: "flow": {
+     answer   the finished flowchart, as pseudocode. It is also the solution for the help ladder
+     start    the flowchart on the board at the beginning (code or chart). Leave it out for an empty board
+     without  ["STOP"]: symbols to take out of the start, with their arrows
+     symbols  the symbol buttons, such as ["terminator", "process", "decision"]
+     words    true: the learner taps the words of the answer in place of typing (everyday flowcharts). extra: more words, which are wrong
+     scene    a live picture
+     cases    what Submit tests. Everyday: [{ "name": "When it is raining", "ask": { "Is it raining?": ["yes"] } }], and the learner's flowchart must do the
+              same steps in the same order as the answer. Programs: [{ "in": [139], "out": ["Too short"] }], at least 3 of them
+     most     the most symbols it may have }
+   Checks, each with "label": complete, symbols, path (everyday), output (programs), decision, loop, most. mark(chart, flow, checks) works in Node too.
+
+   Parts: 1. The run as a list of steps   2. The player: drawing, moving, buttons   3. Marking   4. The draw task   5. Lesson and notes pages */
 (function (root, make) {
   "use strict";
-  if (typeof module !== "undefined" && module.exports) { module.exports = make(require("./flowchart-core.js")); } else { root.FlowchartCourse = make(root.Flowchart); }
-})(typeof self !== "undefined" ? self : this, function (F) {
+  if (typeof module !== "undefined" && module.exports) { module.exports = make(require("./flowchart-core.js"), {}); } else { root.FlowchartCourse = make(root.Flowchart, root); }
+})(typeof self !== "undefined" ? self : this, function (F, root) {
   "use strict";
   const NS = "http://www.w3.org/2000/svg", MOST = 400;
 
@@ -79,8 +97,42 @@
   function svg(tag, attrs, parent) { const e = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (parent) { parent.appendChild(e); } return e; }
   let count = 0;
 
+  function chartOf(o) { return o.chart ? F.clean(JSON.parse(JSON.stringify(o.chart))) : F.fromPseudocode(o.code); }
+
+  // The flowchart in a frame that can scroll, drawn once. Only classes change after this.
+  function drawChart(chart, place, name, words) {
+    const paths = F.routes(chart), edge = F.bounds(chart, paths), frame = el("div", "fa-frame", null, place);
+    frame.tabIndex = 0;
+    frame.setAttribute("role", "region");
+    frame.setAttribute("aria-label", "Flowchart: " + (name || words));
+    const pad = 14, W = edge.r - edge.l + 2 * pad, H = edge.b - edge.t + 2 * pad;
+    const pic = svg("svg", { viewBox: [edge.l - pad, edge.t - pad, W, H].join(" "), "class": "fa-chart", role: "img", "aria-label": (name || "Flowchart") + ". " + chart.shapes.map(function (s) { return s.text; }).join(", ") }, frame);
+    pic.style.width = "min(" + W + "px, max(100%, " + Math.round(W * 0.7) + "px))";
+    const lines = {}, shapes = {};
+    chart.lines.forEach(function (l) {
+      const p = paths[l.id], g = svg("g", { "class": "fa-line" }, pic);
+      lines[l.id] = { g: g, wire: svg("path", { "class": "fa-wire", d: F.linePath(p) }, g) };
+      svg("path", { "class": "fa-head", d: F.arrowHead(p) }, g);
+      if (l.label) {
+        const q = F.labelAt(p, l.fromSide);
+        svg("text", { x: q[0], y: q[1], "text-anchor": q[2], "class": "fa-answer" }, g).textContent = F.word(chart, l.label);
+      }
+    });
+    chart.shapes.forEach(function (s) {
+      const g = svg("g", { "class": "fa-part fa-" + kindOf(s), transform: "translate(" + s.x + " " + s.y + ")" }, pic), z = F.size(s);
+      F.outline(s).filter(Boolean).forEach(function (d, i) { svg("path", { d: d, "class": i ? "fa-shape fa-inner" : "fa-shape" }, g); });
+      z.lines.forEach(function (t, i) { svg("text", { x: 0, y: F.textY(z, i), "class": "fa-text" }, g).textContent = t; });
+      shapes[s.id] = g;
+    });
+    return { frame: frame, pic: pic, lines: lines, shapes: shapes };
+  }
+  function scrollTo(frame, g, smooth) {      // keep a symbol, and the one after it, in sight inside the frame
+    const a = g.getBoundingClientRect(), v = frame.getBoundingClientRect();
+    frame.scrollTo({ top: frame.scrollTop + a.top - v.top - Math.max(12, v.height * 0.28), left: frame.scrollLeft + a.left + a.width / 2 - v.left - v.width / 2, behavior: smooth ? "smooth" : "auto" });
+  }
+
   function watch(host, o) {
-    const chart = F.fromPseudocode(o.code), paths = F.routes(chart), edge = F.bounds(chart, paths), id = "fa" + (++count);
+    const chart = chartOf(o), id = "fa" + (++count), scene = o.scene && root.FlowchartScenes ? root.FlowchartScenes.make(o.scene) : null;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let list = [], at = -1, tried = 0, playing = false, timer = 0, turn = 0, moving = [];
 
@@ -114,34 +166,13 @@
       });
     }
 
-    const main = el("div", "fa-main", null, host), frame = el("div", "fa-frame", null, main), side = el("div", "fa-side", null, main);
-    frame.tabIndex = 0;
-    frame.setAttribute("role", "region");
-    frame.setAttribute("aria-label", "Flowchart: " + (o.name || "watch it run"));
-
-    // The flowchart, drawn once. Only classes change after this.
-    const pad = 14, W = edge.r - edge.l + 2 * pad, H = edge.b - edge.t + 2 * pad;
-    const pic = svg("svg", { viewBox: [edge.l - pad, edge.t - pad, W, H].join(" "), "class": "fa-chart", role: "img", "aria-label": (o.name || "Flowchart") + ". " + chart.shapes.map(function (s) { return s.text; }).join(", ") }, frame);
-    pic.style.width = "min(" + W + "px, max(100%, " + Math.round(W * 0.7) + "px))";
-    const lines = {}, shapes = {};
-    chart.lines.forEach(function (l) {
-      const p = paths[l.id], g = svg("g", { "class": "fa-line" }, pic);
-      lines[l.id] = { g: g, wire: svg("path", { "class": "fa-wire", d: F.linePath(p) }, g) };
-      svg("path", { "class": "fa-head", d: F.arrowHead(p) }, g);
-      if (l.label) {
-        const q = F.labelAt(p, l.fromSide);
-        svg("text", { x: q[0], y: q[1], "text-anchor": q[2], "class": "fa-answer" }, g).textContent = F.word(chart, l.label);
-      }
-    });
-    chart.shapes.forEach(function (s) {
-      const g = svg("g", { "class": "fa-part fa-" + kindOf(s), transform: "translate(" + s.x + " " + s.y + ")" }, pic), z = F.size(s);
-      F.outline(s).filter(Boolean).forEach(function (d, i) { svg("path", { d: d, "class": i ? "fa-shape fa-inner" : "fa-shape" }, g); });
-      z.lines.forEach(function (t, i) { svg("text", { x: 0, y: F.textY(z, i), "class": "fa-text" }, g).textContent = t; });
-      shapes[s.id] = g;
-    });
+    const main = el("div", "fa-main", null, host), side = el("div", "fa-side"), made = drawChart(chart, main, o.name, "watch it run");
+    const frame = made.frame, pic = made.pic, lines = made.lines, shapes = made.shapes;
+    main.appendChild(side);
     const dot = svg("circle", { r: 7, "class": "fa-dot", visibility: "hidden" }, pic);
 
-    // The explanation, the variables and the screen
+    // The live picture, the explanation, the variables and the screen
+    if (scene) { scene.root.querySelector(".lbs-text").removeAttribute("aria-live"); side.appendChild(scene.root); host.classList.add("fa--scene"); }
     const now = el("div", "fa-now", null, side), sum = el("p", "fa-sum", null, now), words = el("p", "fa-words", null, now);
     words.setAttribute("role", "status");
     const names = [];
@@ -188,16 +219,13 @@
       }
       sum.textContent = "";
       (f ? f.sum : []).forEach(function (t, i, all) { const step = el("span", "fa-then", null, sum); if (i) { el("span", "", "\u2192 ", step).setAttribute("aria-hidden", "true"); } el("span", i === all.length - 1 ? "fa-chip fa-last" : "fa-chip", t, step); });
+      if (scene) { scene.set(root.FlowchartScenes.fromFrames(chart, list, early ? n - 1 : n)); }
       say(f ? f.text : "Press Play to watch, or Next to go one step at a time.");
       back.disabled = n < 0;
       next.disabled = n >= list.length - 1;
     }
 
-    function follow(n) {      // keep the symbol, and the one after it, in sight inside the frame
-      const g = shapes[list[Math.max(0, n)].shape].getBoundingClientRect(), v = frame.getBoundingClientRect();
-      const top = frame.scrollTop + g.top - v.top - Math.max(12, v.height * 0.28), left = frame.scrollLeft + g.left + g.width / 2 - v.left - v.width / 2;
-      frame.scrollTo({ top: n < 0 ? 0 : top, left: left, behavior: still.matches ? "auto" : "smooth" });
-    }
+    function follow(n) { if (n < 0) { frame.scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" }); } else { scrollTo(frame, shapes[list[n].shape], !still.matches); } }
 
     // A copy of a value that moves from the symbol to its variable box, or to the screen
     function fly(from, to, text, done) {
@@ -265,10 +293,253 @@
       go(-1);
       buttonWords();
     }
+    if (o.tries.length < 2 && !o.own) { picks.hidden = true; }      // nothing to choose: one way through
     choose(0);
     frame.scrollTop = 0;
     return { go: go, choose: choose, play: play, stop: stop, frames: function () { return list; }, at: function () { return at; }, playing: function () { return playing; } };
   }
 
-  return { frames: frames, watch: watch };
+  // A flowchart that does not move
+  function still(host, o) { host.classList.add("fa", "fa--still"); host.textContent = ""; return drawChart(chartOf(o), host, o.name, "a drawing"); }
+
+  // From a story to a flowchart: one symbol at a time, with a reason for each one
+  function grow(host, o) {
+    const chart = chartOf(o), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    host.classList.add("fa", "fa--grow");
+    host.textContent = "";
+    const main = el("div", "fa-main", null, host), made = drawChart(chart, main, o.name, "one symbol at a time"), side = el("div", "fa-side", null, main);
+    const now = el("div", "fa-now", null, side), title = el("p", "fa-label", "", now), words = el("p", "fa-words", "", now);
+    now.setAttribute("role", "status");
+    const bar = el("div", "fa-bar fa-bar--two", null, host), back = el("button", "fa-step", "Back", bar), next = el("button", "fa-go", "Next symbol", bar), order = chart.shapes.map(function (s) { return s.id; });
+    let at = 0;
+    back.type = next.type = "button";
+    function go(n) {
+      at = Math.max(0, Math.min(order.length - 1, n));
+      const seen = order.slice(0, at + 1);
+      order.forEach(function (id, k) { made.shapes[id].classList.toggle("fa-hide", k > at); made.shapes[id].classList.toggle("fa-on", k === at); });
+      chart.lines.forEach(function (l) { made.lines[l.id].g.classList.toggle("fa-hide", seen.indexOf(l.from) < 0 || seen.indexOf(l.to) < 0); });
+      title.textContent = "Symbol " + (at + 1) + " of " + order.length;
+      words.textContent = o.why[at] || "";
+      back.disabled = !at;
+      next.disabled = at === order.length - 1;
+      if (at) { scrollTo(made.frame, made.shapes[order[at]], !calm.matches); } else { made.frame.scrollTop = 0; }
+    }
+    back.addEventListener("click", function () { go(at - 1); });
+    next.addEventListener("click", function () { go(at + 1); });
+    go(0);
+    return { go: go };
+  }
+
+  /* ---------- 3. Marking ---------- */
+
+  function plain(t) { return String(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }      // capitals, spaces and punctuation do not matter
+  function quote(t) { return "\u201c" + String(t).replace(/\s+/g, " ").trim() + "\u201d"; }
+  function isEveryday(flow) { return (flow.cases || []).some(function (c) { return !c.in; }); }
+
+  // Does an everyday flowchart with the given answers: { "Is it raining?": ["yes"] }. Gives the steps in order, so two flowcharts can be compared
+  function walk(chart, answers) {
+    const r = F.run(chart), left = {}, path = [];
+    Object.keys(answers || {}).forEach(function (q) { left[plain(q)] = answers[q].slice(); });
+    while (path.length < MOST && r.state === "ready") {
+      r.step();
+      const s = chart.shapes.find(function (x) { return x.id === r.at; });
+      if (s && s.type !== "terminator") { path.push({ text: s.text, key: plain(s.text), id: s.id }); }
+      if (r.state !== "ask") { continue; }
+      const queue = left[plain(r.wants)];
+      if (!queue || !queue.length) { return { path: path, end: queue ? "again" : "strange", asks: r.wants }; }
+      r.answer(queue.shift());
+    }
+    return { path: path, end: r.state };
+  }
+
+  // The first place where the learner's path is not the same as the right one, in one sentence. "" when they are the same
+  function pathProblem(chart, right, c) {
+    const mine = walk(chart, c.ask), good = walk(right, c.ask).path, when = c.name ? c.name + ": " : "";
+    let k = 0;
+    while (k < good.length && mine.path[k] && mine.path[k].key === good[k].key) { k++; }
+    if (k === good.length && mine.path.length === k && mine.end === "done") { return null; }
+    const last = k ? good[k - 1] : null, after = last ? "after " + quote(last.text) : "after START", got = mine.path[k];
+    const text = !last && good[k] ? "the first step should be " + quote(good[k].text) + ". " + (got ? "Yours is " + quote(got.text) + "." : "Yours has no steps.") : !good[k] ? (got ? after + " your flowchart goes on to " + quote(got.text) + ". It should stop." : "your flowchart does not reach STOP.")
+      : after + " the next step should be " + quote(good[k].text) + ". " + (got ? "Yours goes to " + quote(got.text) + "." : "Yours stops.");
+    return { message: when + (when ? text : text.charAt(0).toUpperCase() + text.slice(1)), id: got ? got.id : last && mine.path[k - 1].id };
+  }
+
+  // Programs. Extra words before an input (OUTPUT "Type a number") are welcome, so they are left out before the output is compared
+  function outputProblem(chart, c) {
+    const label = "For " + c.in.map(F.showValue).join(", ") + ": ", first = F.test(chart, [Object.assign({}, c, { out: null })]).results[0];
+    if (!first.pass) { return label + first.why.charAt(0).toLowerCase() + first.why.slice(1); }
+    if (!c.out) { return ""; }
+    const r = F.finish(chart, c.in, c.ask), want = c.out.map(plain), got = [];
+    r.rows.forEach(function (row, k) {
+      if (row.out === null) { return; }
+      const s = chart.shapes.find(function (x) { return x.id === row.shape; }), next = r.rows[k + 1], before = next && next.out === null && chart.shapes.some(function (x) { return x.id === next.shape && kindOf(x) === "input"; });
+      got.push({ text: row.out, prompt: !!before && /^\s*(output|print|display)\s+(["\u201c][^"\u201d]*["\u201d]|[^"&,]*[a-z]\s+[a-z][^"&,]*)\s*$/i.test(s.text) });
+    });
+    let k = 0;
+    const same = got.every(function (g) { if (k < want.length && plain(g.text) === want[k]) { k++; return true; } return g.prompt; }) && k === want.length;
+    const shown = got.filter(function (g) { return !g.prompt || want.indexOf(plain(g.text)) >= 0; }).map(function (g) { return g.text; });
+    return same ? "" : label + "it should show " + c.out.map(F.showValue).join(", ") + ". Yours shows " + (shown.join(", ") || "nothing") + ".";
+  }
+
+  function hasLoop(chart) {
+    return chart.shapes.some(function (s) {
+      const seen = {}, todo = [s.id];
+      while (todo.length) { const id = todo.pop(), next = chart.lines.filter(function (l) { return l.from === id; }); if (next.some(function (l) { return l.to === s.id; })) { return true; } next.forEach(function (l) { if (!seen[l.to]) { seen[l.to] = true; todo.push(l.to); } }); }
+      return false;
+    });
+  }
+
+  // [{ ok, message, id }], one for each check. ok is null when an earlier mistake must be put right first
+  function mark(chart, flow, checks) {
+    const right = flow.answer ? chartOf({ code: flow.answer }) : null, everyday = isEveryday(flow), problems = F.check(chart).filter(function (f) { return !f.tip; });
+    const PLACE = { process: "is something to do. It goes in a process symbol (rectangle).", decision: "is a question. It goes in a decision symbol (diamond).", io: "goes in an input / output symbol (parallelogram).", subroutine: "goes in a subroutine symbol." };
+    const wrongPlace = problems.filter(function (f) { return /belongs? in an? /.test(f.text); }), broken = problems.filter(function (f) { return wrongPlace.indexOf(f) < 0; });
+    let place = wrongPlace.length ? { message: wrongPlace[0].text, id: wrongPlace[0].shape } : null;
+    if (everyday && right) {
+      const want = {};
+      right.shapes.forEach(function (s) { if (s.type !== "terminator") { want[plain(s.text)] = s; } });
+      const steps = chart.shapes.filter(function (s) { return s.type !== "terminator" && s.text.trim(); });
+      const odd = steps.find(function (s) { const w = want[plain(s.text)]; return w && w.type !== s.type; });
+      if (odd) { place = { message: quote(odd.text) + " " + PLACE[want[plain(odd.text)].type], id: odd.id }; }
+      else if (!place) {
+        const extra = steps.find(function (s) { return !want[plain(s.text)]; }), missing = Object.keys(want).find(function (k) { return !steps.some(function (s) { return plain(s.text) === k; }); });
+        place = extra ? { message: quote(extra.text) + " is not a step in this story.", id: extra.id } : missing && steps.length ? { message: "One step is missing: " + quote(want[missing].text) + "." } : null;
+      }
+    }
+    const stopped = !!(broken.length || place);
+    let bad = null;
+    if (!stopped) {
+      (flow.cases || []).some(function (c) {
+        if (c.in) { const why = outputProblem(chart, c); bad = why ? { message: why } : null; } else { bad = pathProblem(chart, right, c); }
+        return !!bad;
+      });
+    }
+    return checks.map(function (c) {
+      const no = c.type === "complete" ? (broken[0] ? { message: broken[0].text, id: broken[0].shape } : null)
+        : c.type === "symbols" ? (chart.shapes.length ? place : { message: "" })
+        : c.type === "path" || c.type === "output" ? (stopped ? { message: "" } : bad)
+        : c.type === "decision" ? (chart.shapes.some(function (s) { return s.type === "decision"; }) ? null : { message: "There is no decision symbol (diamond) yet." })
+        : c.type === "loop" ? (hasLoop(chart) ? null : { message: "There is no loop yet. One arrow must go back to an earlier step." })
+        : c.type === "most" ? (chart.shapes.length > flow.most ? { message: "It has " + chart.shapes.length + " symbols. It needs only " + flow.most + "." } : null) : null;
+      return !no ? { ok: true, message: "" } : { ok: no.message ? false : null, message: no.message, id: no.id };
+    });
+  }
+
+  /* ---------- 4. The draw task ---------- */
+
+  // The words of the answer, from A to Z, so the order gives nothing away
+  function wordsOf(flow) {
+    const all = chartOf({ code: flow.answer }).shapes.filter(function (s) { return s.type !== "terminator"; }).map(function (s) { return s.text; }).concat(flow.extra || []);
+    return all.filter(function (t, k) { return all.indexOf(t) === k; }).sort(function (a, b) { return a < b ? -1 : 1; });
+  }
+  function board(place, flow, chart, onChange) {
+    if (isEveryday(flow)) { place.classList.add("fc--everyday"); }
+    return root.FlowchartBoard.create(place, { chart: chart, symbols: flow.symbols || ["terminator", "process"], check: false, words: !flow.words ? null : (flow.symbols || ["process"]).some(function (k) { return k !== "terminator"; }) ? wordsOf(flow) : [], onChange: onChange });
+  }
+  function startOf(flow) {
+    const c = !flow.start ? { words: ["Yes", "No"], shapes: [], lines: [] } : chartOf(typeof flow.start === "string" ? { code: flow.start } : { chart: flow.start });
+    if (flow.without) { const gone = c.shapes.filter(function (s) { return flow.without.indexOf(s.text) >= 0; }).map(function (s) { return s.id; }); c.shapes = c.shapes.filter(function (s) { return gone.indexOf(s.id) < 0; }); c.lines = c.lines.filter(function (l) { return gone.indexOf(l.from) < 0 && gone.indexOf(l.to) < 0; }); }
+    if (flow.scene) { c.scene = flow.scene; }
+    return c;
+  }
+  // The board is made while its step is hidden, so it cannot measure itself: put a starting flowchart in the middle here
+  function centre(c, mount) {
+    const card = mount.closest(".pc-lesson, .pc-notes-card"), wide = window.matchMedia("(min-width: 900px)").matches;
+    if (!card || !c.shapes.length) { return c; }
+    const css = window.getComputedStyle(card), room = card.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight) - (wide ? 304 : 0), by = 10 * Math.floor((room - F.bounds(c, F.routes(c)).r - 36) / 20);
+    if (by > 0) { c.shapes.forEach(function (s) { s.x += by; }); }
+    return c;
+  }
+  function solved(flow) { const c = chartOf({ code: flow.answer }); if (flow.scene) { c.scene = flow.scene; } return c; }
+
+  // Used by js/py-course.js. kit: its helpers. opts: { code (the learner's work), task: { flow, checks }, taskId, onPass }
+  function editor(mount, opts, kit) {
+    const task = opts.task, flow = task.flow, box = mount.closest("[data-pc-task]"), items = box ? Array.from(box.querySelectorAll("[data-pc-check]")) : [];
+    let saved = null, before = null, ready = false;
+    try { saved = opts.code ? F.clean(JSON.parse(opts.code)) : null; } catch (e) { /* not a flowchart: begin again */ }
+    if (saved && flow.scene) { saved.scene = flow.scene; }
+    const place = el("div", "", null, mount), b = board(place, flow, saved || centre(startOf(flow), mount), function () { if (ready) { keep(); undo.hidden = true; clear(); } });
+
+    const tools = el("div", "pc-toolbar fc-submitrow"), submit = el("button", "quiz-button pc-submit", "\u2713 Submit", tools), result = el("div", "pc-result");
+    submit.type = "button";
+    submit.setAttribute("data-pc-action", "");
+    submit.addEventListener("click", check);
+    result.hidden = true;
+    result.tabIndex = -1;
+    const main = place.querySelector(".fc-main");
+    main.insertBefore(place.querySelector(".fc-edit"), main.querySelector(".fc-bar"));      // arrows and Delete go under the board, so the words are right above it
+    place.classList.add("fc--task");
+    main.parentNode.insertBefore(tools, main.nextSibling);
+    main.parentNode.insertBefore(result, tools.nextSibling);
+    const row = el("p", "pc-reset-row", null, mount), undo = el("button", "py-linkbtn", "Undo reset", row), reset = el("button", "py-linkbtn", "Reset board", row);
+    undo.type = reset.type = "button";
+    undo.hidden = true;
+    function put(c, words) { ready = false; b.set(c); ready = true; clear(); if (words) { b.say(words); } }
+    function keep(now) { opts.code = JSON.stringify(b.get()); kit.progress.code[opts.taskId] = opts.code; kit.saveProgress(!now); }
+    reset.addEventListener("click", function () { before = b.get(); put(startOf(flow), "The board is back to how it started."); keep(true); undo.hidden = false; });
+    undo.addEventListener("click", function () { put(before, "Your flowchart is back."); keep(true); undo.hidden = true; });
+
+    function clear() {      // old marks do not belong to a changed flowchart
+      result.hidden = true;
+      items.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); const m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
+    }
+    function check() {
+      clear();
+      const got = mark(b.get(), flow, task.checks || []), first = got.find(function (r) { return r.ok === false; }), pass = got.every(function (r) { return r.ok; });
+      items.forEach(function (li, k) {
+        if (got[k].ok === null) { return; }
+        li.classList.add(got[k].ok ? "is-pass" : "is-fail");
+        if (!got[k].ok) { el("span", "pc-check-msg", got[k].message, li); }
+      });
+      result.hidden = false;
+      result.className = "pc-result " + (pass ? "is-pass" : "is-fail");
+      result.textContent = "";
+      const p = el("p", null, null, result);
+      el("strong", null, pass ? "Great work! " : "Not yet. ", p);
+      p.appendChild(document.createTextNode(pass ? task.done || "Your flowchart does every step in the right order." : (first || { message: "Put the first mistake right, then submit again." }).message));
+      if (pass && (flow.cases || []).some(function (c) { return c.in || c.name; })) {
+        el("p", "fc-tested", "Submit tested it:", result);
+        const list = el("ul", "fc-tests", null, result);
+        flow.cases.forEach(function (c) { el("li", null, "\u2713 " + (c.in ? c.in.map(F.showValue).join(", ") + (c.out ? " shows " + c.out.map(F.showValue).join(", ") : "") : c.name), list); });
+      }
+      if (!pass && first && first.id) { b.pick(first.id); }
+      if (pass) { if (opts.onPass) { opts.onPass(); } if (kit.revealFinish) { kit.revealFinish(result); } } else if (kit.reveal) { kit.reveal(result, false); }
+    }
+
+    if (box) {      // the help ladder in js/py-course.js puts the solution on the board with these
+      box.wdPage = {
+        get: function () { return JSON.stringify(b.get()); },
+        set: function (v) { put(JSON.parse(v)); keep(true); },
+        solve: function () { put(solved(flow)); keep(true); }
+      };
+    }
+    ready = true;
+    if (saved) { b.say("Your saved flowchart is back from last time."); }
+    return { focus: function () { place.querySelector(".fc-add").focus(); }, board: b, check: check };
+  }
+
+  /* ---------- 5. Lesson and notes pages ---------- */
+
+  function colour(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }      // js/py-course.js asks for this: the cheat sheet has no code to colour
+
+  function begin() {
+    const all = function (name, fn) { document.querySelectorAll("[data-fa-" + name + "]").forEach(function (box) { fn(box, JSON.parse(box.getAttribute("data-fa-" + name))); }); };
+    all("still", still);
+    all("grow", grow);
+    all("watch", function (box, o) {
+      const player = watch(box, o), step = box.closest("[data-pc-step]");
+      if (!o.wait || !step) { return; }
+      box.classList.add("fa--wait");
+      new MutationObserver(function (m, me) {
+        if (!step.classList.contains("is-right")) { return; }
+        me.disconnect();
+        box.classList.remove("fa--wait");
+        player.go(-1);
+      }).observe(step, { attributes: true, attributeFilter: ["class"] });
+    });
+  }
+  if (typeof document !== "undefined") { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", begin); } else { begin(); } }
+
+
+  return { frames: frames, watch: watch, grow: grow, still: still, mark: mark, walk: walk, editor: editor, colour: colour };
 });

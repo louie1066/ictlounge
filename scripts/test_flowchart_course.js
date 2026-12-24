@@ -1,0 +1,60 @@
+/* Flowchart courses: the marking (js/flowchart-course.js, mark) and every draw task in content/flowchart-course. Run: node scripts/test_flowchart_course.js */
+"use strict";
+const fs = require("fs"), path = require("path"), F = require("../js/flowchart-core.js"), C = require("../js/flowchart-course.js"), S = require("../js/flowchart-scenes.js");
+let n = 0, bad = 0;
+function ok(good, label, extra) { n++; if (!good) { bad++; console.log("FAIL", label, extra === undefined ? "" : extra); } }
+const draw = (code) => F.fromPseudocode(code), all = (...t) => t.map((type) => ({ type }));
+const passes = (r) => r.every((x) => x.ok), why = (r) => (r.find((x) => x.ok === false) || {}).message || "";
+
+// Gap 1: everyday flowcharts are marked on the path
+const school = "IF Is it raining? THEN\nTake an umbrella\nELSE\nWear a cap\nENDIF\nWalk to school";
+const rain = { answer: school, cases: [{ name: "When it is raining", ask: { "Is it raining?": ["yes"] } }, { name: "When it is dry", ask: { "Is it raining?": ["no"] } }] }, E = all("complete", "symbols", "path");
+ok(passes(C.mark(draw(school), rain, E)), "the right flowchart passes");
+ok(passes(C.mark(draw(school.toUpperCase().replace("IS IT RAINING?", "is it raining")), rain, E)), "capitals do not matter");
+let r = C.mark(draw(school.replace("Take an umbrella", "x").replace("Wear a cap", "Take an umbrella").replace("x", "Wear a cap")), rain, E);
+ok(/When it is raining: after .*raining.* should be .*umbrella.*Yours goes to .*cap/.test(why(r)), "swapped paths fail", why(r));
+ok(!passes(C.mark(draw(school.replace("\nWalk to school", "")), rain, E)), "a missing step fails");
+ok(!passes(C.mark(draw(school + "\nWalk to school"), rain, E)), "a step done twice fails");
+let c = draw(school); c.shapes.find((s) => s.text === "Wear a cap").type = "decision";
+ok(/something to do/.test(why(C.mark(c, rain, all("symbols")))), "a step in a diamond fails");
+ok(!passes(C.mark({ words: ["Yes", "No"], shapes: [], lines: [] }, rain, E)), "an empty board fails");
+const wash = "REPEAT\nWash the clothes\nUNTIL Are the clothes clean?\nHang them up", loop = { answer: wash, cases: [{ name: "Clean first time", ask: { "Are the clothes clean?": ["yes"] } }, { name: "Clean after three washes", ask: { "Are the clothes clean?": ["no", "no", "yes"] } }] };
+ok(passes(C.mark(draw(wash), loop, all("complete", "symbols", "path", "loop", "decision"))), "a loop passes");
+c = draw(wash); c.lines.forEach((l) => { if (l.label) { l.label = l.label === "yes" ? "no" : "yes"; } });
+ok(!passes(C.mark(c, loop, E)), "a loop with Yes and No swapped fails");
+ok(!passes(C.mark(draw("Wash the clothes\nHang them up"), loop, all("loop"))), "no loop is found when there is none");
+
+// Gaps 2, 3 and 4: programs
+const twice = { answer: "INPUT Number\nAnswer <- Number * 2\nOUTPUT Answer", cases: [[7, 14], [0, 0], [-3, -6]].map((x) => ({ in: [x[0]], out: [String(x[1])] })) }, P = all("complete", "symbols", "output");
+ok(passes(C.mark(draw(twice.answer), twice, P)), "a program passes");
+ok(passes(C.mark(draw('OUTPUT "Type a number"\n' + twice.answer), twice, P)), "a prompt before the input passes", why(C.mark(draw('OUTPUT "Type a number"\n' + twice.answer), twice, P)));
+ok(!passes(C.mark(draw(twice.answer + '\nOUTPUT "Bye"'), twice, P)), "extra words after the answer fail");
+ok(!passes(C.mark(draw('OUTPUT 99\n' + twice.answer), twice, P)), "a number before the input is not a prompt");
+c = draw(twice.answer); c.shapes.find((s) => /INPUT/.test(s.text)).type = "process";
+ok(/parallelogram/.test(why(C.mark(c, twice, P))), "INPUT in a process box fails", why(C.mark(c, twice, P)));
+r = C.mark(draw("INPUT Number\nOUTPUT 14"), twice, P);
+ok(/^For 0: it should show 0\. Yours shows 14/.test(why(r)), "always 14 fails", why(r));
+
+// Every draw task: the start fails, the answer passes, the scene exists and the help lists every symbol
+const dir = path.join(__dirname, "..", "content", "flowchart-course");
+let tasks = 0;
+fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => JSON.parse(fs.readFileSync(path.join(dir, f))).lessons.forEach((les) => les.steps.forEach((st, i) => {
+  const at = les.id + " step " + (i + 1);
+  ["watch", "grow", "chart"].forEach((k) => {
+    if (!st[k]) { return; }
+    const chart = st[k].chart ? F.clean(st[k].chart) : draw(st[k].code);
+    ok(!F.check(chart).some((x) => !x.tip), at + ": the " + k + " flowchart has no mistakes");
+    if (k === "grow") { ok(st.grow.why.length === chart.shapes.length, at + ": one reason for each symbol", chart.shapes.map((s) => s.text)); }
+    if (k === "watch") { if (st.watch.scene) { ok(S.SCENES[st.watch.scene], at + ": scene"); } st.watch.tries.forEach((t) => { const l = C.frames(chart, t); ok(l.length && !l.some((x) => x.error) && /finished/.test(l[l.length - 1].text), at + ": try " + t.label); }); }
+  });
+  if (!st.flow) { return; }
+  tasks++;
+  const flow = st.flow, right = draw(flow.answer), start = flow.start ? (typeof flow.start === "string" ? draw(flow.start) : F.clean(flow.start)) : { words: ["Yes", "No"], shapes: [], lines: [] };
+  if (flow.without) { const gone = start.shapes.filter((s) => flow.without.includes(s.text)).map((s) => s.id); start.shapes = start.shapes.filter((s) => !gone.includes(s.id)); start.lines = start.lines.filter((l) => !gone.includes(l.from) && !gone.includes(l.to)); }
+  ok(passes(C.mark(right, flow, st.checks)), at + ": the answer passes", why(C.mark(right, flow, st.checks)));
+  ok(!passes(C.mark(start, flow, st.checks)), at + ": the start fails");
+  ok(!flow.scene || S.SCENES[flow.scene], at + ": scene " + flow.scene);
+  ok(st.solution.length === right.shapes.length, at + ": the help has one line for each symbol");
+})));
+console.log(n + " checks, " + tasks + " draw tasks, " + bad + " failed");
+process.exit(bad ? 1 : 0);
