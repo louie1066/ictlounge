@@ -6790,7 +6790,8 @@ LOGIC_CHECK_TYPES = {"joined", "output", "gates", "given"}
 LOGIC_EXPR = re.compile(r"[A-Z()\s]+")
 # Access Basic tasks: what each check looks at is listed above runCheck() in js/access-course.js
 BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "sorted", "filtered", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key",
-                    "query_fields", "query_records", "query_sorted", "query_saved", "query_view"}
+                    "query_fields", "query_records", "query_sorted", "query_saved", "query_view",
+                    "form_fields", "form_saved", "form_title", "form_labels", "form_layout", "form_size", "form_view"}
 BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 PC_CHECK_TYPES_BY_LANG = {"database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
@@ -6832,6 +6833,9 @@ def acc_base_problem(base):
         names_of = [f[0] for t in tables if t["name"] == x["of"] for f in t["fields"]]
         if x in base.get("queries", []) and (bool(base.get("query")) != ("grid" in x) or any(c[0] not in names_of or set(c[1] if len(c) > 1 else {}) - {"sort", "show", "criteria", "or"} for c in x.get("grid", []))):
             return f'the query {x["name"]} needs "grid" (with "query": true) or "fields", and only fields of {x["of"]}'
+        boxes = [b if isinstance(b, list) else [b] for b in x.get("boxes", [])]   # a form that can be changed ("form": true)
+        if x in base.get("forms", []) and (set(x) - ({"name", "of", "title", "layout", "boxes", "view", "unsaved"} if base.get("form") else {"name", "of", "title", "fields", "where"}) or x.get("layout", "columnar") not in ("columnar", "tabular") or any(b[0] not in names_of or set(b[1] if len(b) > 1 else {}) - {"label", "width"} for b in boxes)):
+            return f'the form {x["name"]} has a setting that js/access-course.js does not know, or a field that {x["of"]} does not have'
     if any(set(x) != {"name", "text"} for x in base.get("import", [])):
         return 'each file in "import" needs a "name" and its "text"'
     if any(n not in names for n in ([base["open"]] if isinstance(base.get("open"), str) else base.get("open", [])) if n):
@@ -6962,6 +6966,13 @@ def load_pycourse(slug):
                             if not (step["base"].get("query") and {"query_fields": check.get("is"), "query_records": "where" in check, "query_sorted": check.get("by"), "query_saved": check.get("name"), "query_view": check.get("is") in ("result", "design")}[check["type"]]):
                                 sys.exit(f"{where}: a {check['type']} check needs a base with \"query\", and its own settings (see js/access-course.js)")
                             used = [n for w in ([check["where"]] if isinstance(check.get("where"), dict) else check.get("where", [])) for n in w] + [x[0] for x in check.get("by", [])] + (check["is"] if check["type"] == "query_fields" else [])
+                            if any(n not in [f[0] for t in step["base"]["tables"] for f in t["fields"]] for n in used):
+                                sys.exit(f"{where}: a check names a field that is not there: {used}")
+                            continue
+                        if check["type"].startswith("form_"):
+                            if not (step["base"].get("form") and {"form_fields": check.get("is"), "form_saved": check.get("name"), "form_title": check.get("is"), "form_labels": check.get("is"), "form_layout": check.get("is") in ("columnar", "tabular"), "form_size": check.get("fields"), "form_view": check.get("is") in ("form", "layout")}[check["type"]]):
+                                sys.exit(f"{where}: a {check['type']} check needs a base with \"form\", and its own settings (see js/access-course.js)")
+                            used = list(check["is"]) if check["type"] in ("form_fields", "form_labels") else check.get("fields", [])
                             if any(n not in [f[0] for t in step["base"]["tables"] for f in t["fields"]] for n in used):
                                 sys.exit(f"{where}: a check names a field that is not there: {used}")
                             continue
@@ -7838,6 +7849,16 @@ def pc_base_static(base):
         lines += [("or", [x.get("or", "") for f, x in grid])] if any(x.get("or") for f, x in grid) else []
         rows = "".join(f'<tr><th scope="row">{h}:</th>' + "".join(f"<td>{esc(v)}</td>" for v in vals) + "</tr>" for h, vals in lines)
         out += f'<p class="acc-staticname">{esc(q["name"])} in Design View</p><div class="acc-staticbox"><table class="acc-static" aria-label="Design grid of the query {esc(q["name"])}"><tbody>{rows}</tbody></table></div>\n'
+    for f in base.get("forms", []) if base.get("form") else []:   # a form: its title, and its labels with the first record (columnar) or the first five (tabular)
+        t = next(t for t in base["tables"] if t["name"] == f["of"])
+        names = [x[0] for x in t["fields"]]
+        boxes = [(names.index(b[0]), (b[1] if len(b) > 1 else {}).get("label", b[0])) for b in (x if isinstance(x, list) else [x] for x in f.get("boxes", names))]
+        val = lambda r, i: esc(acc_value(t["fields"][i][1], r[i], (t["fields"][i][2] if len(t["fields"][i]) > 2 else {}).get("format", "")))
+        out += f'<p class="acc-staticname">{esc(f["name"])} (form)</p><div class="acc-form"><p class="acc-viewtitle">{esc(f.get("title", f["name"]))}</p>'
+        if f.get("layout") == "tabular":
+            out += '<div class="acc-staticbox"><table class="acc-static"><thead><tr>' + "".join(f'<th scope="col">{esc(l)}</th>' for i, l in boxes) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{val(r, i)}</td>" for i, l in boxes) + "</tr>" for r in t.get("rows", [])[:5]) + "</tbody></table></div></div>\n"
+        else:
+            out += "<dl>" + "".join(f'<div><dt>{esc(l)}</dt><dd>{val(t["rows"][0], i) if t.get("rows") else ""}</dd></div>' for i, l in boxes) + f'</dl><p class="acc-viewnote">Record 1 of {len(t.get("rows", []))}</p></div>\n'
     return out
 
 

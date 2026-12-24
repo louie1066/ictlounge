@@ -697,11 +697,122 @@ def section_6():
     write("which-criteria-do-i-need", "Both must be true: the same row. Either one: the or row. Anything but this: Not Dog. Nothing typed in: Is Null. Only a part of the word: Like B and an asterisk. From here to there: Between 2 And 5. A date: number signs around it. A tick box: Yes or No", p)
 
 
+def formbox(x, y, w, title, rows, lw=120, rh=44, size=20, hot=(), bar=True):
+    """A form. rows: [(label, value, width of the box)]. hot: the rows with an amber box. bar: the record buttons. Its height is 48 + rows * rh + 12, and 40 more for the bar."""
+    h = 48 + len(rows) * rh + 12 + (40 if bar else 0)
+    p = [rect(x, y, w, h, "#ffffff", LINE, 3, 8), f'<path d="M{x} {y + 42}V{y + 8}a8 8 0 0 1 8-8h{w - 16}a8 8 0 0 1 8 8v34z" fill="{AC}"/>', text(x + 14, y + 29, title, size=size + 1, anchor="start", fill="#ffffff", bold=True)]
+    for i, (lab, v, bw) in enumerate(rows):
+        t = y + 52 + i * rh
+        p += [text(x + 14, t + rh / 2 + 4, lab, size=size, anchor="start", bold=True), rect(x + lw, t, bw, rh - 8, AMBER[0] if i in hot else "#ffffff", AMBER[1] if i in hot else "#64748b", 2, 3), text(x + lw + 9, t + rh / 2 + 4, v, size=size, anchor="start")]
+    return p
+
+
+def buttons(x, y, rec, col="#ffffff", star=False):   # the record buttons at the bottom of a form
+    p = [text(x, y + 22, "Record:", size=18, anchor="start")]
+    for i, d in enumerate(("M17 9v14M27 9l-9 7 9 7z", "M26 9l-10 7 10 7z", "", "M16 9l10 7-10 7z", "M17 9l9 7-9 7zM28 9v14")):
+        bx = x + 74 + i * 38 + (32 if i > 2 else 0)
+        p += [rect(bx, y, 66 if i == 2 else 34, 32, "#ffffff", "#64748b", 2, 4), text(bx + 33, y + 23, rec, size=18) if i == 2 else f'<path transform="translate({bx - 5} {y})" d="{d}" fill="{INK}" stroke="{INK}" stroke-width="2"/>']
+    bx = x + 74 + 5 * 38 + 32
+    return p + [rect(bx, y, 40, 32, AMBER[0] if star else "#ffffff", AMBER[1] if star else "#64748b", 3 if star else 2, 4), f'<path transform="translate({bx - 6} {y})" d="M13 9l9 7-9 7z" fill="{INK}"/>', text(bx + 28, y + 30, "*", size=28, bold=True)]
+
+
+def section_7():
+    write("section-7-forms", "A form with the title Our animals. It shows one record in big boxes: Name Biscuit, Species Dog, Age 4", [
+        *formbox(20, 24, 440, "Our animals", [("Name", "Biscuit", 200), ("Species", "Dog", 160), ("Age", "4", 80)], 130, 56, 22), *buttons(36, 250, "1 of 8")], h=340, w=480)
+
+    # 1. Table or form
+    write("datasheet-or-form", "On the left, a table with six animals in small rows. The row of Smudge is marked. On the right, a form shows only the record of Smudge in big boxes: Name Smudge, Species Cat, Age 9, Fee $40", [
+        text(320, 38, "Many records, or one", size=26, bold=True), text(150, 80, "Table", size=22, bold=True), text(480, 80, "Form", size=22, bold=True),
+        *grid(16, 96, [96, 118, 50], [["Name", "Species", "Age"], ["Biscuit", "Dog", "4"], ["Misty", "Cat", "2"], ["Pepper", "Rabbit", "1"], ["Rolo", "Dog", "7"], ["Clover", "Rabbit", "3"], ["Smudge", "Cat", "9"]], 38, 19, fills={6: AMBER[0]}, right=(2,)),
+        arrow("M288 343H326", color=AC), *formbox(338, 96, 286, "Animals", [("Name", "Smudge", 150), ("Species", "Cat", 150), ("Age", "9", 70), ("Fee", "$40.00", 100)], 112, 50, 21, bar=False),
+        box(16, 384, 288, 78, BLUE, rx=10), text(160, 416, "Good for comparing", size=21, bold=True), text(160, 446, "many records", size=21), box(338, 384, 286, 78, GREEN, rx=10), text(481, 416, "Good for reading and", size=21, bold=True), text(481, 446, "typing one record", size=21)])
+
+    # 2. The data is in the table
+    write("form-and-table-share-the-data", "In the form, the Age of Biscuit changes from 4 to 5. An arrow goes to the table Animals, where the Age of Biscuit is 5 too. There is only one copy of the data", [
+        text(320, 38, "Type in the form, and the table changes", size=26, bold=True), *formbox(16, 66, 262, "Form", [("Name", "Biscuit", 140), ("Species", "Dog", 140), ("Age", "5", 70)], 106, 50, 21, hot=(2,), bar=False), text(204, 246, "was 4", size=19, anchor="start"),
+        arrow("M290 170H352", color=AC), text(320, 154, "saved", size=19, bold=True), text(494, 86, "Table Animals", size=21, bold=True), *grid(364, 98, [100, 100, 60], [["Name", "Species", "Age"], ["Biscuit", "Dog", "5"], ["Misty", "Cat", "2"], ["Pepper", "Rabbit", "1"]], 42, 20, fills={(1, 2): AMBER[0]}, right=(2,)),
+        box(16, 306, 608, 154, BLUE, rx=12), text(320, 344, "There is only one copy of the data.", size=23, bold=True), text(320, 380, "It is in the table.", size=21), text(320, 414, "The form is a window. You look through it,", size=20), text(320, 442, "and you can change what you see.", size=20)])
+
+    # 3. One click
+    write("form-in-one-click", "Step 1: click the table Animals in the Navigation Pane. Step 2: click Form on the Create tab. Step 3: Access makes a form with a box for each field: AnimalID, AnimalName, Species and Age", [
+        text(320, 38, "From a table to a form", size=26, bold=True), text(110, 82, "1. Click the table", size=20, bold=True), rect(16, 96, 188, 150, "#ffffff", LINE, 3, 8), text(32, 128, "Tables", size=20, anchor="start", bold=True), rect(26, 142, 168, 40, PALE, AC, 3, 5), text(40, 169, "Animals", size=21, anchor="start"), text(40, 218, "Volunteers", size=21, anchor="start"),
+        arrow("M110 254V290", color=AC), text(110, 318, "2. Click Create > Form", size=19, bold=True), rect(36, 334, 148, 104, "#f1f5f9", LINE, 3, 8), rect(88, 348, 44, 40, "#ffffff", AC, 3, 4), f'<path d="M96 360h10M110 360h14M96 374h10M110 374h14" stroke="{AC}" stroke-width="4"/>', text(110, 420, "Form", size=22, bold=True),
+        arrow("M212 386C248 386 236 240 270 240", color=AC), text(456, 82, "3. Access makes the form", size=20, bold=True), *formbox(282, 96, 342, "Animals", [("AnimalID", "1", 80), ("AnimalName", "Biscuit", 180), ("Species", "Dog", 180), ("Age", "4", 180)], 146, 48, 20), *buttons(286, 348, "1 of 8"),
+        text(453, 422, "One box for each field", size=22, bold=True), text(453, 452, "of the table", size=20)])
+
+    # 4. The parts of a form
+    write("the-parts-of-a-form", "A form with its parts marked: the title at the top, the label Name on the left, the text box with Biscuit beside it, and the record buttons with a star button at the bottom", [
+        text(320, 38, "The parts of a form", size=26, bold=True), *formbox(140, 84, 360, "Our animals", [("Name", "Biscuit", 190), ("Species", "Dog", 190), ("Age", "4", 90)], 130, 54, 22), *buttons(152, 304, "1 of 8"),
+        text(66, 110, "Title", size=21, bold=True, fill=AC), arrow("M96 104H134", color=AC), text(60, 160, "Label", size=21, bold=True, fill=AC), arrow("M94 156H144", color=AC), text(574, 160, "Text box", size=21, bold=True, fill=AC), arrow("M526 156H470", color=AC),
+        text(66, 300, "Record", size=21, bold=True, fill=AC), text(66, 326, "buttons", size=21, bold=True, fill=AC), arrow("M108 318H146", color=AC), text(574, 300, "New", size=21, bold=True, fill=AC), text(574, 326, "record", size=21, bold=True, fill=AC), arrow("M534 318H496", color=AC),
+        box(16, 372, 608, 88, BLUE, rx=10), text(320, 408, "Form View is for using the form:", size=22, bold=True), text(320, 440, "read, add and change records.", size=21)])
+
+    # 5. The wizard
+    p = [text(320, 38, "Three questions in the Form Wizard", size=26, bold=True)]
+    for i, (a, b, c, col) in enumerate((("1", "Which fields?", "AnimalName, Species, Age", AMBER), ("2", "Which layout?", "Columnar or Tabular", BLUE), ("3", "What title?", "Vet form", GREEN))):
+        y = 60 + i * 96
+        p += [box(16, y, 300, 78, col, rx=10), text(46, y + 48, a, size=30, bold=True), text(72, y + 48, b, size=23, anchor="start", bold=True)] + [text(336, y + 47, c, size=22, anchor="start")] + ([arrow(f"M46 {y + 80}V{y + 94}", color=AC, width=3)] if i < 2 else [])
+    write("form-wizard-steps", "The Form Wizard asks three questions. 1: which fields? For example AnimalName, Species and Age. 2: which layout? Columnar or Tabular. 3: what title? For example Vet form. Then you click Finish, and the form is saved", p + [
+        box(16, 354, 608, 106, ("#f8fafc", "#94a3b8"), rx=10), text(320, 392, "Then click Finish.", size=23, bold=True), text(320, 428, "The form opens, and it is saved already.", size=21)])
+
+    # 6. Columnar or tabular
+    write("columnar-or-tabular", "The same three fields in two layouts. Columnar shows one record, Biscuit, with the fields under each other. Tabular shows the records of Biscuit, Misty, Pepper and Rolo in rows", [
+        text(320, 38, "The same fields, two layouts", size=26, bold=True), text(144, 84, "Columnar", size=23, bold=True), text(476, 84, "Tabular", size=23, bold=True), *formbox(16, 100, 256, "Vet form", [("Name", "Biscuit", 134), ("Species", "Dog", 134), ("Age", "4", 70)], 106, 52, 21, bar=False),
+        rect(306, 100, 318, 216, "#ffffff", LINE, 3, 8), f'<path d="M306 142V108a8 8 0 0 1 8-8h302a8 8 0 0 1 8 8v34z" fill="{AC}"/>', text(320, 129, "Vet list", size=22, anchor="start", fill="#ffffff", bold=True), *grid(318, 152, [112, 116, 64], [["Name", "Species", "Age"], ["Biscuit", "Dog", "4"], ["Misty", "Cat", "2"], ["Pepper", "Rabbit", "1"]], 38, 20, right=(2,)),
+        box(16, 338, 256, 122, BLUE, rx=10), text(144, 374, "One record", size=22, bold=True), text(144, 408, "Good for typing,", size=20), text(144, 436, "and for many fields", size=20), box(306, 338, 318, 122, GREEN, rx=10), text(465, 374, "Many records", size=22, bold=True), text(465, 408, "Good for comparing,", size=20), text(465, 436, "with only a few fields", size=20)])
+
+    # 7. Required field
+    write("required-fields-on-the-form", "Species is a required field. The form on the left has no box for Species, so Access stops the new record. The form on the right has boxes for Name and Species, so Access saves the record", [
+        text(320, 38, "Put every required field on the form", size=26, bold=True), text(320, 74, "In the table, Species is required.", size=21), *formbox(16, 94, 288, "New animal", [("Name", "Juno", 150), ("Age", "3", 80)], 112, 52, 21, bar=False), *formbox(336, 94, 288, "Add an animal", [("Name", "Juno", 150), ("Species", "Dog", 150), ("Age", "3", 80)], 112, 52, 21, hot=(1,), bar=False),
+        arrow("M160 268V322", color=RED[1]), arrow("M480 318V330", color=GREEN[1], width=3), box(16, 336, 288, 124, RED, rx=10), text(160, 374, "Not saved", size=23, bold=True), text(160, 408, "Species is empty, and", size=20), text(160, 436, "there is no box for it.", size=20),
+        box(336, 336, 288, 124, GREEN, rx=10), text(480, 374, "Saved", size=23, bold=True), text(480, 408, "Every required field", size=20), text(480, 436, "has a value.", size=20)])
+
+    # 8. Label and field name
+    write("a-label-is-not-the-field-name", "On the form, the label changes from AnimalName to Name. In the table, the field is still called AnimalName", [
+        text(320, 38, "A label is only text on the form", size=26, bold=True), text(156, 82, "Before", size=21, bold=True), text(484, 82, "After", size=21, bold=True), *formbox(16, 96, 288, "Animals", [("AnimalName", "Biscuit", 118), ("Species", "Dog", 118)], 154, 52, 20, bar=False), arrow("M308 168H334", color=AC), *formbox(340, 96, 284, "Our animals", [("Name", "Biscuit", 150), ("Species", "Dog", 150)], 112, 52, 20, bar=False),
+        text(320, 304, "The table Animals, before and after", size=21, bold=True), *grid(140, 318, [150, 120, 90], [["AnimalName", "Species", "Age"], ["Biscuit", "Dog", "4"]], 40, 20, fills={(0, 0): AMBER[0]}, right=(2,)),
+        text(320, 432, "The field name in the table stays the same.", size=22, bold=True), text(320, 460, "Queries and other forms still find the field.", size=20)])
+
+    # 9. Wide enough
+    write("wide-enough-for-the-longest-value", "A box for Species that is fine for Dog cuts off Guinea pig, so you read only Guin. A wider box shows both words completely", [
+        text(320, 38, "Check the longest value", size=26, bold=True), text(210, 84, "Dog", size=21, bold=True), text(454, 84, "Guinea pig", size=21, bold=True),
+        text(16, 136, "Too small", size=21, anchor="start", bold=True, fill=RED[1]), rect(176, 104, 66, 48, "#ffffff", "#64748b", 3, 4), text(188, 136, "Dog", size=22, anchor="start"), rect(400, 104, 66, 48, RED[0], RED[1], 3, 4), text(410, 136, "Guin", size=22, anchor="start"), good(276, 128), cross(500, 128),
+        text(16, 216, "Wide enough", size=21, anchor="start", bold=True, fill=GREEN[1]), rect(176, 184, 136, 48, "#ffffff", "#64748b", 3, 4), text(188, 216, "Dog", size=22, anchor="start"), rect(400, 184, 136, 48, GREEN[0], GREEN[1], 3, 4), text(410, 216, "Guinea pig", size=22, anchor="start"), good(346, 208), good(570, 208),
+        box(16, 268, 608, 192, BLUE, rx=12), text(320, 306, "How to change the size", size=23, bold=True), text(44, 344, "1. Go to the record with the longest value.", size=21, anchor="start"), text(44, 378, "2. Click the box in Layout View.", size=21, anchor="start"), text(44, 412, "3. Drag its right edge until you can read it all.", size=21, anchor="start"), text(44, 444, "4. Save the form.", size=21, anchor="start")])
+
+    # 10. Move a box
+    write("drag-a-box-to-move-it", "In Layout View, the box AnimalName is dragged from the bottom of the form to the top. Now the order is AnimalName, Species, Age", [
+        text(320, 38, "Drag a box to a new place", size=26, bold=True), text(150, 84, "Before", size=21, bold=True), text(490, 84, "After", size=21, bold=True), *formbox(16, 98, 270, "Animals", [("Age", "4", 116), ("Species", "Dog", 116), ("Name", "Biscuit", 116)], 112, 56, 21, hot=(2,), bar=False), f'<path d="M256 280C308 280 308 172 262 160" fill="none" stroke="{AC}" stroke-width="4" stroke-dasharray="8 6"/>', f'<path d="M250 158l16 -7l-3 17z" fill="{AC}"/>',
+        arrow("M306 230H342", color=AC), *formbox(354, 98, 270, "Animals", [("Name", "Biscuit", 116), ("Species", "Dog", 116), ("Age", "4", 116)], 112, 56, 21, hot=(0,), bar=False),
+        box(16, 352, 608, 108, GREEN, rx=10), text(320, 390, "Put the most important field at the top.", size=22, bold=True), text(320, 426, "The order of the fields in the table does not change.", size=20)])
+
+    # 11. New record
+    write("new-record-before-you-type", "Wrong: a form shows record 1, Biscuit, and somebody types Poppy over the name, so Biscuit is lost. Right: click the button with the star first. The form is empty, and Poppy is a new record, number 9", [
+        text(320, 38, "First the star, then type", size=26, bold=True), text(160, 82, "Wrong", size=22, bold=True, fill=RED[1]), text(480, 82, "Right", size=22, bold=True, fill=GREEN[1]), *formbox(8, 96, 306, "Our animals", [("Name", "Poppy", 170), ("Species", "Dog", 170)], 112, 50, 21, hot=(0,)), *buttons(-46, 256, "1")[1:],
+        *formbox(326, 96, 306, "Our animals", [("Name", "Poppy", 170), ("Species", "", 170)], 112, 50, 21, hot=(0,)), *buttons(272, 256, "9", star=True)[1:],
+        box(8, 308, 306, 98, RED, rx=10), text(161, 338, "This is still record 1.", size=21, bold=True), text(161, 366, "You change Biscuit", size=20), text(161, 392, "into Poppy.", size=20), box(326, 308, 306, 98, GREEN, rx=10), text(479, 338, "This is a new record.", size=21, bold=True), text(479, 366, "Biscuit is safe in", size=20), text(479, 392, "record 1.", size=20),
+        text(320, 438, "Look at the record number before you type.", size=22, bold=True), text(320, 466, "Wrong record? Press Esc before you leave it.", size=20)])
+
+    # 12. Search
+    write("search-box-goes-to-the-first-match", "You type rabbit in the Search box. The form goes to record 3, Pepper, the first rabbit. Clover, record 5, is a rabbit too, and is the next match", [
+        text(320, 38, "The Search box goes to the first match", size=26, bold=True), box(170, 60, 300, 58, AMBER, rx=8), lens(204, 84, 0.9), text(240, 97, "rabbit", size=24, anchor="start", bold=True), arrow("M320 124V146", color=AC),
+        *grid(150, 152, [50, 150, 140], [["", "Name", "Species"], ["1", "Biscuit", "Dog"], ["2", "Misty", "Cat"], ["3", "Pepper", "Rabbit"], ["4", "Rolo", "Dog"], ["5", "Clover", "Rabbit"]], 38, 20, fills={3: GREEN[0], 5: BLUE[0]}), arrow("M560 286H500", color=GREEN[1]), text(566, 270, "first", size=20, anchor="middle", bold=True), text(560, 362, "next", size=20, bold=True), arrow("M536 356H500", color=BLUE[1]),
+        text(320, 420, "All the other records are still there.", size=22, bold=True), text(320, 452, "A filter hides records. The Search box does not.", size=20)])
+
+    # 13. Which button
+    p = [text(320, 38, "Which button do I need?", size=26, bold=True)]
+    for i, (a, b, col) in enumerate((("all the fields, quickly", "Form", AMBER), ("only some fields", "Form Wizard", AMBER), ("change labels, order, size", "Layout View", BLUE), ("read and type records", "Form View", GREEN), ("a new record", "Button with a star", GREEN), ("find one record", "Search box", GREEN))):
+        y = 60 + i * 68
+        p += [box(16, y, 300, 56, ("#ffffff", LINE), rx=8), text(34, y + 36, a, size=22, anchor="start"), arrow(f"M324 {y + 28}H362", color=AC), box(372, y, 252, 56, col, rx=8), text(498, y + 37, b, size=23, bold=True)]
+    write("which-form-button-do-i-need", "All the fields, quickly: Form. Only some fields: Form Wizard. Change labels, order and size: Layout View. Read and type records: Form View. A new record: the button with a star. Find one record: the Search box", p)
+
+
 section_1()
 section_2()
 section_3()
 section_4()
 section_5()
 section_6()
+section_7()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")

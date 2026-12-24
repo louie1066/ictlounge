@@ -1,0 +1,2938 @@
+{
+ "title": "Section 7 Notes: Forms",
+ "summary": "Detailed notes for Access Basic Section 7: why to use a form, the Form tool, the Form Wizard, Layout View, labels and box sizes, and how to add and find records, with diagrams, databases to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "why-use-a-form",
+   "lesson": "why-use-a-form",
+   "title": "Why use a form",
+   "intro": "<p>A <strong>form</strong> shows the data of a table in boxes with labels. Most forms show one record at a time, so you do not look at the wrong row.</p><p>The data stays in the table. When you type in a form, Access writes it in the table.</p><p>These notes use the orders of a cake shop.</p>",
+   "terms": [
+    {
+     "term": "Form",
+     "say": "A screen that shows the data from a table or query in boxes with labels."
+    },
+    {
+     "term": "Data entry",
+     "say": "Typing new data into a database."
+    }
+   ],
+   "steps": [
+    "Open the form from the Navigation Pane.",
+    "Use the arrows at the bottom to go to a record.",
+    "Click a box and type. Press <kbd>Tab</kbd> to go to the next box.",
+    "Go to another record. Now the change is saved in the table."
+   ],
+   "access": {
+    "mouse": "double-click a form in the Navigation Pane to open it.",
+    "note": "Press <kbd>Tab</kbd> to go to the next box. Access saves the record when you go to another one, as in a table."
+   },
+   "images": [
+    {
+     "src": "access-course/datasheet-or-form.svg",
+     "alt": "On the left, a table with six animals in small rows. The row of Smudge is marked. On the right, a form shows only the record of Smudge in big boxes: Name Smudge, Species Cat, Age 9, Fee $40",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/form-and-table-share-the-data.svg",
+     "alt": "In the form, the Age of Biscuit changes from 4 to 5. An arrow goes to the table Animals, where the Age of Biscuit is 5 too. There is only one copy of the data",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The same order, two windows",
+    "intro": "<p>Go to the order of Jonas in this form and put a tick in <strong>Paid</strong>. Go to the next record, and then open the table <strong>Orders</strong>.</p>",
+    "base": {
+     "file": "cake-shop",
+     "form": true,
+     "tables": [
+      {
+       "name": "Orders",
+       "fields": [
+        [
+         "OrderID",
+         "auto"
+        ],
+        [
+         "Customer",
+         "text"
+        ],
+        [
+         "Cake",
+         "text"
+        ],
+        [
+         "PickUpDay",
+         "date"
+        ],
+        [
+         "Price",
+         "money"
+        ],
+        [
+         "Paid",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Maya",
+         "Lemon",
+         "2026-09-04",
+         24,
+         true
+        ],
+        [
+         2,
+         "Jonas",
+         "Carrot",
+         "2026-09-05",
+         26,
+         false
+        ],
+        [
+         3,
+         "Aisha",
+         "Chocolate and orange",
+         "2026-09-05",
+         32,
+         false
+        ],
+        [
+         4,
+         "Peter",
+         "Lemon",
+         "2026-09-09",
+         24,
+         true
+        ],
+        [
+         5,
+         "Ling",
+         "Apple",
+         "2026-09-12",
+         22,
+         false
+        ],
+        [
+         6,
+         "Rosa",
+         "Chocolate",
+         "2026-09-18",
+         30,
+         false
+        ]
+       ]
+      }
+     ],
+     "forms": [
+      {
+       "name": "Order form",
+       "of": "Orders",
+       "boxes": [
+        "Customer",
+        "Cake",
+        "PickUpDay",
+        "Price",
+        "Paid"
+       ],
+       "title": "Cake orders"
+      }
+     ],
+     "open": "Order form"
+    },
+    "explain": [
+     "Jonas is record 2.",
+     "In the table, his order has a tick now.",
+     "You did not save the form. Access saves a record when you leave it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing before you look at the record",
+     "why": "You can change the wrong customer.",
+     "right": "Read the name first, then type"
+    },
+    {
+     "wrong": "Deleting the table, because “the form has the data”",
+     "why": "The form is only a window. With no table, there is no data.",
+     "right": "Keep the table"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ling paid",
+     "task": "<p>Use the form. <strong>Ling</strong> came to the shop and paid. Put a tick in <strong>Paid</strong>.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay",
+         "Price",
+         "Paid"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": "Order form"
+     },
+     "explain": "<p>Ling is record 5. Click the tick box, and go to another record.</p>",
+     "do": [
+      "Record 5 (Ling): Paid = Yes"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          true
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay",
+         "Price",
+         "Paid"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "A different cake",
+     "task": "<p>Use the form. <strong>Rosa</strong> wants a <strong>Carrot</strong> cake in place of a chocolate cake. The price is <strong>$26</strong>.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay",
+         "Price",
+         "Paid"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": "Order form"
+     },
+     "explain": "<p>Rosa is record 6. Change Cake and Price.</p>",
+     "do": [
+      "Record 6 (Rosa): Cake = Carrot, Price = 26"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Carrot",
+          "2026-09-18",
+          26,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay",
+         "Price",
+         "Paid"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "A form does not keep its own copy of the data.",
+    "Change a record in the form and it changes in the table too."
+   ]
+  },
+  {
+   "id": "make-a-form-with-one-click",
+   "lesson": "make-a-form-with-one-click",
+   "title": "Make a form with one click",
+   "intro": "<p>The button <strong>Form</strong> makes a form with a box for every field of a table. It opens in Layout View. To work with the records, change to <strong>Form View</strong>.</p><p>A new form is not saved yet. Give it a name.</p>",
+   "terms": [
+    {
+     "term": "Form tool",
+     "say": "The Form button on the Create tab. It makes a form with all the fields of the table you chose."
+    },
+    {
+     "term": "Form View",
+     "say": "The view where you use a form to read, add and change records."
+    }
+   ],
+   "steps": [
+    "Click the table in the Navigation Pane.",
+    "Choose <strong>Create</strong> &gt; <strong>Form</strong>.",
+    "Press <kbd>Ctrl</kbd> + <kbd>S</kbd> and type a name.",
+    "Click <strong>Form View</strong> to use the form."
+   ],
+   "access": {
+    "path": "Create > Form",
+    "mouse": "click the table in the Navigation Pane first. Click it once. You do not need to open it.",
+    "note": "The form opens in Layout View. To use it, choose <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Form View</strong>. On this page, the button <strong>Form View</strong> does the same. Until you save the form, its tab may show the name of the table."
+   },
+   "images": [
+    {
+     "src": "access-course/form-in-one-click.svg",
+     "alt": "Step 1: click the table Animals in the Navigation Pane. Step 2: click Form on the Create tab. Step 3: Access makes a form with a box for each field: AnimalID, AnimalName, Species and Age",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/the-parts-of-a-form.svg",
+     "alt": "A form with its parts marked: the title at the top, the label Name on the left, the text box with Biscuit beside it, and the record buttons with a star button at the bottom",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One click",
+    "intro": "<p>Click the table <strong>Orders</strong>, and then click <strong>Form</strong>. How many boxes are there?</p>",
+    "base": {
+     "file": "cake-shop",
+     "form": true,
+     "tables": [
+      {
+       "name": "Orders",
+       "fields": [
+        [
+         "OrderID",
+         "auto"
+        ],
+        [
+         "Customer",
+         "text"
+        ],
+        [
+         "Cake",
+         "text"
+        ],
+        [
+         "PickUpDay",
+         "date"
+        ],
+        [
+         "Price",
+         "money"
+        ],
+        [
+         "Paid",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Maya",
+         "Lemon",
+         "2026-09-04",
+         24,
+         true
+        ],
+        [
+         2,
+         "Jonas",
+         "Carrot",
+         "2026-09-05",
+         26,
+         false
+        ],
+        [
+         3,
+         "Aisha",
+         "Chocolate and orange",
+         "2026-09-05",
+         32,
+         false
+        ],
+        [
+         4,
+         "Peter",
+         "Lemon",
+         "2026-09-09",
+         24,
+         true
+        ],
+        [
+         5,
+         "Ling",
+         "Apple",
+         "2026-09-12",
+         22,
+         false
+        ],
+        [
+         6,
+         "Rosa",
+         "Chocolate",
+         "2026-09-18",
+         30,
+         false
+        ]
+       ]
+      }
+     ],
+     "open": ""
+    },
+    "explain": [
+     "There are 6 fields, so you get 6 boxes. Paid is a tick box.",
+     "The title is the name of the table.",
+     "If you close the form and choose No, it is gone. The orders are still in the table."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Clicking Form with no table selected",
+     "why": "Access does not know which data you want.",
+     "right": "Click the table first"
+    },
+    {
+     "wrong": "Closing the form and choosing No",
+     "why": "Then the new form is lost.",
+     "right": "Press Ctrl + S and type a name"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Save it",
+     "task": "<p>This new form is not saved. Save it as <strong>Order card</strong>.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Form1",
+        "of": "Orders",
+        "title": "Orders",
+        "view": "layout",
+        "unsaved": true
+       }
+      ],
+      "open": "Form1"
+     },
+     "explain": "<p>Press Ctrl + S, type the name and click OK. The form is in the Navigation Pane now.</p>",
+     "do": [
+      "[Save Form1 as Order card]"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order card",
+        "of": "Orders",
+        "title": "Orders"
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Make it yourself",
+     "task": "<p>Make a form with all the fields of the table <strong>Orders</strong>. Save it as <strong>All orders</strong>, and open it in Form View.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     },
+     "explain": "<p>Click Orders, click Form, save, and click Form View.</p>",
+     "do": [
+      "[Create a form for Orders]",
+      "[Save Form1 as All orders]",
+      "[Go to Form View]"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "All orders",
+        "of": "Orders",
+        "boxes": [
+         [
+          "OrderID",
+          {
+           "width": 24
+          }
+         ],
+         [
+          "Customer",
+          {
+           "width": 24
+          }
+         ],
+         [
+          "Cake",
+          {
+           "width": 24
+          }
+         ],
+         [
+          "PickUpDay",
+          {
+           "width": 24
+          }
+         ],
+         [
+          "Price",
+          {
+           "width": 24
+          }
+         ],
+         "Paid"
+        ],
+        "title": "Orders"
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "Click the table first, then click Create &gt; Form.",
+    "Press Ctrl + S to save the form."
+   ]
+  },
+  {
+   "id": "form-wizard",
+   "lesson": "form-wizard",
+   "title": "Choose the fields with the Form Wizard",
+   "intro": "<p>The <strong>Form Wizard</strong> asks three questions: which fields, which layout, and which title. It saves the form for you.</p><p>Choose <strong>Columnar</strong> to work with one record, and <strong>Tabular</strong> to compare many records.</p>",
+   "terms": [
+    {
+     "term": "Form Wizard",
+     "say": "A set of steps that makes a form. You choose the fields, the layout and the title."
+    },
+    {
+     "term": "Columnar",
+     "say": "A form layout that shows one record at a time, with the fields under each other."
+    },
+    {
+     "term": "Tabular",
+     "say": "A form layout that shows many records at a time, in rows and columns."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Create</strong> &gt; <strong>Form Wizard</strong>.",
+    "Choose the table. Double-click the fields in the order that you want.",
+    "Choose the layout.",
+    "Type a title and click <strong>Finish</strong>."
+   ],
+   "access": {
+    "path": "Create > Form Wizard",
+    "mouse": "double-click a field to put it on the form, or use the button <strong>&gt;</strong>. The button <strong>&gt;&gt;</strong> takes all the fields.",
+    "note": "Leave <strong>Open the form to view or enter information</strong> as it is on the last page, and click <strong>Finish</strong>. The wizard saves the form for you."
+   },
+   "images": [
+    {
+     "src": "access-course/form-wizard-steps.svg",
+     "alt": "The Form Wizard asks three questions. 1: which fields? For example AnimalName, Species and Age. 2: which layout? Columnar or Tabular. 3: what title? For example Vet form. Then you click Finish, and the form is saved",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/columnar-or-tabular.svg",
+     "alt": "The same three fields in two layouts. Columnar shows one record, Biscuit, with the fields under each other. Tabular shows the records of Biscuit, Misty, Pepper and Rolo in rows",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/required-fields-on-the-form.svg",
+     "alt": "Species is a required field. The form on the left has no box for Species, so Access stops the new record. The form on the right has boxes for Name and Species, so Access saves the record",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The list on the wall",
+    "intro": "<p>The baker needs only the cake and the day. Open the two forms. Which one is better for a list on the wall?</p>",
+    "base": {
+     "file": "cake-shop",
+     "form": true,
+     "tables": [
+      {
+       "name": "Orders",
+       "fields": [
+        [
+         "OrderID",
+         "auto"
+        ],
+        [
+         "Customer",
+         "text"
+        ],
+        [
+         "Cake",
+         "text"
+        ],
+        [
+         "PickUpDay",
+         "date"
+        ],
+        [
+         "Price",
+         "money"
+        ],
+        [
+         "Paid",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Maya",
+         "Lemon",
+         "2026-09-04",
+         24,
+         true
+        ],
+        [
+         2,
+         "Jonas",
+         "Carrot",
+         "2026-09-05",
+         26,
+         false
+        ],
+        [
+         3,
+         "Aisha",
+         "Chocolate and orange",
+         "2026-09-05",
+         32,
+         false
+        ],
+        [
+         4,
+         "Peter",
+         "Lemon",
+         "2026-09-09",
+         24,
+         true
+        ],
+        [
+         5,
+         "Ling",
+         "Apple",
+         "2026-09-12",
+         22,
+         false
+        ],
+        [
+         6,
+         "Rosa",
+         "Chocolate",
+         "2026-09-18",
+         30,
+         false
+        ]
+       ]
+      }
+     ],
+     "forms": [
+      {
+       "name": "Baker card",
+       "of": "Orders",
+       "boxes": [
+        "Cake",
+        "PickUpDay"
+       ]
+      },
+      {
+       "name": "Baker list",
+       "of": "Orders",
+       "boxes": [
+        "Cake",
+        "PickUpDay"
+       ],
+       "layout": "tabular"
+      }
+     ],
+     "open": "Baker card"
+    },
+    "explain": [
+     "Baker card is columnar: one cake at a time.",
+     "Baker list is tabular. The baker sees all the cakes, so it is better here.",
+     "The other fields are still in the table."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A form for new orders with no box for a required field",
+     "why": "Access cannot save the new record.",
+     "right": "Put every required field on the form"
+    },
+    {
+     "wrong": "Tabular with 12 fields",
+     "why": "The rows are too wide for the screen.",
+     "right": "Columnar for many fields"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Who comes when?",
+     "task": "<p>Use the Form Wizard. Choose <strong>Customer</strong> and <strong>PickUpDay</strong>, the layout <strong>Tabular</strong>, and the title <strong>Pick-up list</strong>.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "Orders"
+     },
+     "explain": "<p>You see all 6 customers in rows, with their days.</p>",
+     "do": [
+      "[Form Wizard: Orders; Customer, PickUpDay; Tabular; Pick-up list]"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Pick-up list",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "PickUpDay"
+        ],
+        "layout": "tabular"
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "At the till",
+     "task": "<p>The person at the till looks at <strong>one order</strong> at a time. Make a form with <strong>Customer</strong>, <strong>Price</strong> and <strong>Paid</strong>, in this order. The title is <strong>Till form</strong>. Which layout do you need?</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "Orders"
+     },
+     "explain": "<p>One order at a time is Columnar.</p>",
+     "do": [
+      "[Form Wizard: Orders; Customer, Price, Paid; Columnar; Till form]"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Till form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Price",
+         "Paid"
+        ]
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "A field you leave out of a form is still in the table.",
+    "If people will add records, put every required field on the form."
+   ]
+  },
+  {
+   "id": "change-the-layout",
+   "lesson": "change-the-layout",
+   "title": "Change the layout",
+   "intro": "<p>In <strong>Layout View</strong> you see real data while you change the form. You can change the title and the labels, move the boxes, make them wider or narrower, and delete a box.</p><p>Nothing in the table changes: not the field names, not the order, and not the data.</p>",
+   "terms": [
+    {
+     "term": "Layout View",
+     "say": "The view where you change how a form looks while you can see the data."
+    },
+    {
+     "term": "Text box",
+     "say": "The box on a form that shows the value of a field."
+    },
+    {
+     "term": "Label",
+     "say": "The words beside a box that say what the box is for."
+    },
+    {
+     "term": "Form title",
+     "say": "The words at the top of a form that say what the form is about."
+    }
+   ],
+   "steps": [
+    "Open the form and click <strong>Layout View</strong>.",
+    "Click the title or a label and type. (In Access, double-click it.)",
+    "Drag a box to move it.",
+    "Find the longest value. Drag the right edge of the box until you can read it all.",
+    "Save the form."
+   ],
+   "access": {
+    "path": "Home > View > Layout View",
+    "mouse": "click a box and drag it to a new place. Drag its right edge to make it wider or narrower. Double-click a label or the title to change the words.",
+    "note": "The other boxes in the same column get wider too, because Access keeps them in line. On this page, each box has its own width."
+   },
+   "images": [
+    {
+     "src": "access-course/a-label-is-not-the-field-name.svg",
+     "alt": "On the form, the label changes from AnimalName to Name. In the table, the field is still called AnimalName",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/wide-enough-for-the-longest-value.svg",
+     "alt": "A box for Species that is fine for Dog cuts off Guinea pig, so you read only Guin. A wider box shows both words completely",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/drag-a-box-to-move-it.svg",
+     "alt": "In Layout View, the box AnimalName is dragged from the bottom of the form to the top. Now the order is AnimalName, Species, Age",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A long cake",
+    "intro": "<p>Look at the box of <strong>Cake</strong>. Aisha ordered a cake with a long name. Make the box wider until you can read it.</p>",
+    "base": {
+     "file": "cake-shop",
+     "form": true,
+     "tables": [
+      {
+       "name": "Orders",
+       "fields": [
+        [
+         "OrderID",
+         "auto"
+        ],
+        [
+         "Customer",
+         "text"
+        ],
+        [
+         "Cake",
+         "text"
+        ],
+        [
+         "PickUpDay",
+         "date"
+        ],
+        [
+         "Price",
+         "money"
+        ],
+        [
+         "Paid",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Maya",
+         "Lemon",
+         "2026-09-04",
+         24,
+         true
+        ],
+        [
+         2,
+         "Jonas",
+         "Carrot",
+         "2026-09-05",
+         26,
+         false
+        ],
+        [
+         3,
+         "Aisha",
+         "Chocolate and orange",
+         "2026-09-05",
+         32,
+         false
+        ],
+        [
+         4,
+         "Peter",
+         "Lemon",
+         "2026-09-09",
+         24,
+         true
+        ],
+        [
+         5,
+         "Ling",
+         "Apple",
+         "2026-09-12",
+         22,
+         false
+        ],
+        [
+         6,
+         "Rosa",
+         "Chocolate",
+         "2026-09-18",
+         30,
+         false
+        ]
+       ]
+      }
+     ],
+     "forms": [
+      {
+       "name": "Order form",
+       "of": "Orders",
+       "boxes": [
+        "Customer",
+        [
+         "Cake",
+         {
+          "width": 8
+         }
+        ],
+        "Price"
+       ],
+       "title": "Cake orders",
+       "view": "layout"
+      }
+     ],
+     "open": "Order form",
+     "at": 3
+    },
+    "explain": [
+     "The cake is Chocolate and orange. It has 20 characters.",
+     "The box was fine for Lemon, so check the longest value.",
+     "Two changes too many? Click Undo."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Renaming the field in the table to get a nicer label",
+     "why": "Queries and other forms use the field name.",
+     "right": "Change the label on the form"
+    },
+    {
+     "wrong": "Deleting a box and thinking that the data is gone",
+     "why": "The box is only on the form.",
+     "right": "The field is still in the table"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Better words",
+     "task": "<p>Change the title to <strong>Cake orders</strong> and the label of PickUpDay to <strong>Pick-up day</strong>. Save the form.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay"
+        ],
+        "title": "Orders",
+        "view": "layout"
+       }
+      ],
+      "open": "Order form"
+     },
+     "explain": "<p>Click the words and type. Then press Ctrl + S.</p>",
+     "do": [
+      "Form title: Cake orders",
+      "Box PickUpDay: Label = Pick-up day",
+      "[Save Order form]"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         [
+          "PickUpDay",
+          {
+           "label": "Pick-up day"
+          }
+         ]
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "A better order",
+     "task": "<p>This form starts with the price. Put the boxes in this order: <strong>Customer</strong>, <strong>Cake</strong>, <strong>Price</strong>. Delete the box of <strong>OrderID</strong>. Save the form.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Price",
+         "OrderID",
+         "Customer",
+         "Cake"
+        ],
+        "title": "Cake orders",
+        "view": "layout"
+       }
+      ],
+      "open": "Order form"
+     },
+     "explain": "<p>Click OrderID and press Delete. Then move Price to the end.</p>",
+     "do": [
+      "[Delete box OrderID]",
+      "[Move box Price to 3]",
+      "[Save Order form]"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "Price"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "A new label does not change the field name in the table.",
+    "Make each box wide enough for its longest value."
+   ]
+  },
+  {
+   "id": "add-and-find-records",
+   "lesson": "add-and-find-records",
+   "title": "Add and find records with a form",
+   "intro": "<p>The buttons at the bottom of a form belong to the records. The one with the <strong>star</strong> opens an empty record.</p><p>The <strong>Search box</strong> goes to the first match while you type. It looks in all the boxes of the form.</p>",
+   "terms": [
+    {
+     "term": "New (blank) record button",
+     "say": "The button with a star at the bottom of a form. It opens an empty record."
+    },
+    {
+     "term": "Search box",
+     "say": "The box beside the record buttons. Type a word to go to the first match."
+    }
+   ],
+   "steps": [
+    "To add: click the button with the star. Check that the boxes are empty.",
+    "Type in the boxes, and press <kbd>Tab</kbd> after each one.",
+    "To find: type a part of the word in the <strong>Search</strong> box.",
+    "Read the name on the form before you change something."
+   ],
+   "access": {
+    "path": "Home > New",
+    "win": "Ctrl + +",
+    "mouse": "or click the button with the star at the bottom of the form.",
+    "note": "<strong>Home</strong> &gt; <strong>Find</strong> also works in a form, as in a table."
+   },
+   "images": [
+    {
+     "src": "access-course/new-record-before-you-type.svg",
+     "alt": "Wrong: a form shows record 1, Biscuit, and somebody types Poppy over the name, so Biscuit is lost. Right: click the button with the star first. The form is empty, and Poppy is a new record, number 9",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/search-box-goes-to-the-first-match.svg",
+     "alt": "You type rabbit in the Search box. The form goes to record 3, Pepper, the first rabbit. Clover, record 5, is a rabbit too, and is the next match",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The orange cake",
+    "intro": "<p>A customer asks about “the cake with orange”. Type <strong>orange</strong> in the Search box. Then try <strong>lemon</strong>, and press <kbd>Enter</kbd> for the next match.</p>",
+    "base": {
+     "file": "cake-shop",
+     "form": true,
+     "tables": [
+      {
+       "name": "Orders",
+       "fields": [
+        [
+         "OrderID",
+         "auto"
+        ],
+        [
+         "Customer",
+         "text"
+        ],
+        [
+         "Cake",
+         "text"
+        ],
+        [
+         "PickUpDay",
+         "date"
+        ],
+        [
+         "Price",
+         "money"
+        ],
+        [
+         "Paid",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Maya",
+         "Lemon",
+         "2026-09-04",
+         24,
+         true
+        ],
+        [
+         2,
+         "Jonas",
+         "Carrot",
+         "2026-09-05",
+         26,
+         false
+        ],
+        [
+         3,
+         "Aisha",
+         "Chocolate and orange",
+         "2026-09-05",
+         32,
+         false
+        ],
+        [
+         4,
+         "Peter",
+         "Lemon",
+         "2026-09-09",
+         24,
+         true
+        ],
+        [
+         5,
+         "Ling",
+         "Apple",
+         "2026-09-12",
+         22,
+         false
+        ],
+        [
+         6,
+         "Rosa",
+         "Chocolate",
+         "2026-09-18",
+         30,
+         false
+        ]
+       ]
+      }
+     ],
+     "forms": [
+      {
+       "name": "Order form",
+       "of": "Orders",
+       "boxes": [
+        "Customer",
+        "Cake",
+        "PickUpDay",
+        "Price",
+        "Paid"
+       ],
+       "title": "Cake orders"
+      }
+     ],
+     "open": "Order form"
+    },
+    "explain": [
+     "orange finds the order of Aisha, record 3. A part of the value is enough.",
+     "lemon finds Maya, and then Peter.",
+     "All 6 orders are still there: look at the number beside the arrows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing a new order over record 1",
+     "why": "The order of Maya is lost.",
+     "right": "Click the button with the star first"
+    },
+    {
+     "wrong": "Typing the order number in OrderID",
+     "why": "It is an AutoNumber. Access fills it in.",
+     "right": "Leave it, and type in the next box"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new order",
+     "task": "<p>Use the form to add an order: <strong>Emil</strong>, <strong>Apple</strong>, <strong>19-Sep-2026</strong>, <strong>$22</strong>. He has not paid yet.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay",
+         "Price",
+         "Paid"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": "Order form"
+     },
+     "explain": "<p>Click the star, type in the first four boxes, and leave Paid with no tick. This is record 7.</p>",
+     "do": [
+      "New record: Customer = Emil, Cake = Apple, PickUpDay = 19-Sep-2026, Price = 22"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ],
+         [
+          7,
+          "Emil",
+          "Apple",
+          "2026-09-19",
+          22,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay",
+         "Price",
+         "Paid"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "One day later",
+     "task": "<p>Find the order of <strong>Peter</strong> with the Search box. He comes one day later: change PickUpDay to <strong>10-Sep-2026</strong>.</p>",
+     "starter": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-09",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay",
+         "Price",
+         "Paid"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": "Order form"
+     },
+     "explain": "<p>Type pet in the Search box. You see record 4. Then change the date.</p>",
+     "do": [
+      "[Search for Peter]",
+      "Record 4 (Peter): PickUpDay = 10-Sep-2026"
+     ],
+     "solution": {
+      "file": "cake-shop",
+      "form": true,
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Customer",
+          "text"
+         ],
+         [
+          "Cake",
+          "text"
+         ],
+         [
+          "PickUpDay",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Maya",
+          "Lemon",
+          "2026-09-04",
+          24,
+          true
+         ],
+         [
+          2,
+          "Jonas",
+          "Carrot",
+          "2026-09-05",
+          26,
+          false
+         ],
+         [
+          3,
+          "Aisha",
+          "Chocolate and orange",
+          "2026-09-05",
+          32,
+          false
+         ],
+         [
+          4,
+          "Peter",
+          "Lemon",
+          "2026-09-10",
+          24,
+          true
+         ],
+         [
+          5,
+          "Ling",
+          "Apple",
+          "2026-09-12",
+          22,
+          false
+         ],
+         [
+          6,
+          "Rosa",
+          "Chocolate",
+          "2026-09-18",
+          30,
+          false
+         ]
+        ]
+       }
+      ],
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "boxes": [
+         "Customer",
+         "Cake",
+         "PickUpDay",
+         "Price",
+         "Paid"
+        ],
+        "title": "Cake orders"
+       }
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "Click New (blank) record before you type a new record.",
+    "If you do not, you change the record on the screen."
+   ]
+  }
+ ]
+}

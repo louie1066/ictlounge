@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On the form, the label changes from AnimalName to Name. In the table, the field is still called AnimalName</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A label is only text on the form</text>
+  <text x="156" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="484" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <rect x="16" y="96" width="288" height="164" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M16 138V104a8 8 0 0 1 8-8h272a8 8 0 0 1 8 8v34z" fill="#a4373a"/>
+  <text x="30" y="125" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Animals</text>
+  <text x="30" y="178.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalName</text>
+  <rect x="170" y="148" width="118" height="44" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="178.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <text x="30" y="230.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="170" y="200" width="118" height="44" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="230.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <path d="M308 168H334" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="340" y="96" width="284" height="164" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M340 138V104a8 8 0 0 1 8-8h268a8 8 0 0 1 8 8v34z" fill="#a4373a"/>
+  <text x="354" y="125" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Our animals</text>
+  <text x="354" y="178.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="452" y="148" width="150" height="44" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="461" y="178.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <text x="354" y="230.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="452" y="200" width="150" height="44" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="461" y="230.0" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <text x="320" y="304" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The table Animals, before and after</text>
+  <rect x="140" y="318" width="150" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="149" y="345.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalName</text>
+  <rect x="290" y="318" width="120" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="299" y="345.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="410" y="318" width="90" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="419" y="345.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="140" y="358" width="150" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="149" y="385.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <rect x="290" y="358" width="120" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="299" y="385.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <rect x="410" y="358" width="90" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="491" y="385.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="320" y="432" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The field name in the table stays the same.</text>
+  <text x="320" y="460" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Queries and other forms still find the field.</text>
+</svg>
