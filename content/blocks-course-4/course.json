@@ -27,6 +27,7 @@
     "<strong>Test, then play:</strong> press the big green <strong>Go</strong> button and Tobbo tests every button. When all the tests work, your child plays the game with the buttons on the screen or the arrow keys.",
     "<strong>No quick fingers needed:</strong> from Section 2 a seal moves by itself, about once a second. <strong>Pause</strong> stops the game, and <strong>Slower</strong> gives your child twice as much time.",
     "<strong>Mistakes are fine:</strong> Tobbo says which button went wrong and shows where Tobbo should be. There is no limit on tries, and the Hint button helps one step at a time.",
+    "<strong>A game of their own:</strong> in Section 6 your child makes a whole game: the snow, the rules and the name. Tobbo checks that somebody can win it. The game is saved with the progress, so your child can play it and change it later.",
     "<strong>Stars and stickers:</strong> every game gives up to 3 stars (3 stars means the shortest code). Finishing a section wins a sticker for the sticker book."
   ],
   "sections": [
@@ -55,7 +56,9 @@
                  "alt": "An if block with two questions and the word and between them: is the score more than 2, and is the dice more than 3? The score is 4, so the first answer is yes. The dice shows 2, so the second answer is no. Tobbo waits, two squares from a fish"}, "id": "and-or-not", "title": "And, Or, Not", "sticker": "switches", "file": "section-5.json",
      "summary": "Ask two questions in one if block.",
      "description": "Tobbo's Game Workshop Section 5 for ages 9 to 10: join two questions with and, or and not. Free, with spoken instructions."},
-    {"number": 6, "id": "build-your-own-game", "title": "Build Your Own Game", "sticker": "toolbox", "file": "section-6.json",
+    {"number": 6,
+     "picture": {"src": "blocks-course-4/section-6-build-your-own.svg", "width": 480, "height": 340,
+                 "alt": "A child's own game called My game. On the snow are Tobbo, a seal, a snowman and two fish. Beside it is a list with three steps: snow, parts and name, each with a tick. Under it is a line of real code: score = score + 1"}, "id": "build-your-own-game", "title": "Build Your Own Game", "sticker": "toolbox", "file": "section-6.json",
      "summary": "Fix a game, change a game, then make a game of your own.",
      "description": "Tobbo's Game Workshop Section 6 for ages 9 to 10: design, build and test a game of your own. Free, with spoken instructions."}
   ]

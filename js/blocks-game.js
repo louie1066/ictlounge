@@ -21,6 +21,8 @@
    Section 6: "make": "game" is a game of the child's own. First the child puts things on the snow, chooses the parts (score, lives, dice,
    star button) and a name; then the child writes the cards. There is no right answer, so Go checks the code (faults) and Tobbo looks for
    a way to win (findWin) and plays it. "blocks" lists every block; PARTS says which card and which part a block belongs to.
+   "make": "snow" is the easy step before it: the cards are ready and the child only makes the snow. "make": "code" shows the game of the
+   puzzle named in "from" as real code (or its own "start" game, when the child has no finished one); the lines light up while the child plays.
    tap(), beat(), test() and goal() are the rule book: generate.py has the same rules (bc_game_tap, bc_game_beat, bc_game_test).
    Styles: "Tobbo's Game Workshop" block at the end of css/styles.css. */
 (function () {
@@ -191,7 +193,7 @@
   }
   function hasBlock(p, scripts, test) {      // the first open card with such a block, in its boxes too
     function any(list) { return list.some(function (b) { return test(b) || any(b.body || []); }); }
-    return p.events.filter(function (src) { return p.ready.indexOf(src) < 0 && any(scripts[src] || []); })[0] || "";
+    return p.events.filter(function (src) { return any(scripts[src] || []); })[0] || "";
   }
   function uses(p, scripts, op) { return hasBlock(p, scripts, function (b) { return b.op === op; }); }
 
@@ -1029,7 +1031,7 @@
     function wrapMake(name, fn) {
       wrap(name, function (old) { return !this.lesson && this.data.puzzles[this.index].make ? fn.apply(this, arguments) : old.apply(null, [].slice.call(arguments, 1)); });
     }
-    var SIZES = [["Small", 5, 4], ["Middle", 6, 5], ["Big", 7, 6]], MOST_GIFTS = 8, MOST_THINGS = 10;
+    var SIZES = [["Small", 5, 4], ["Medium", 6, 5], ["Big", 7, 6]], MOST_GIFTS = 8, MOST_THINGS = 10;
     var TOOLS = [["gift", "{gift}", "Tap the snow to put a {gift} there."], ["snowman", "snowman", "Tap the snow. A snowman blocks the way."], ["ice", "hole", "Tap the snow. Nobody can walk on a hole in the ice."],
       ["seal", "seal", "Tap the snow. The seal starts there, and you write its code."], ["pip", "Tobbo", "Tap the square where Tobbo starts."]];
     var PART = [["score", "Score", "Count points"], ["lives", "Lives", "Start with 3"], ["dice", "Dice", "A lucky number"], ["star", "Star button", "It does what you want"]];
@@ -1039,9 +1041,9 @@
 
     // The cards and blocks that go with the snow and the parts. Blocks of a part that is gone leave the code.
     P.shape = function () {
-      var g = this, c = g.custom;
+      var g = this, c = g.custom, p = g.data.puzzles[g.index];
       c.events = ["get"].concat(c.seal ? ["meet", "beat"] : [], c.star ? ["key-star"] : [], ARROWS);
-      c.ready = ARROWS;
+      c.ready = p.make === "snow" ? c.events : p.make === "code" ? [] : ARROWS;
       function clean(list, can) {
         return list.filter(function (b) { return can.indexOf(b.op === "if" ? b.see === "or" ? "if-and" : "if-" + b.see : b.op) >= 0; }).map(function (b) { if (b.body) b.body = clean(b.body, can); return b; });
       }
@@ -1052,7 +1054,7 @@
     wrap("restore", function (old, saved) { if (this.data.puzzles[this.index].make) this.mine = saved; else old(saved); });
     wrapMake("keep", function () {
       var g = this, c = g.custom, p = g.data.puzzles[g.index], s = K.store();
-      if (!c) return;
+      if (!c || p.make === "code") return;
       s.code[p.id] = { ready: !g.making, scripts: g.scripts, game: { cols: c.cols, rows: c.rows, pip: c.pip, presents: c.presents, things: c.things, seal: c.seal, score: c.score, lives: c.lives, dice: c.dice, star: c.star, name: c.name } };
       K.save();
     });
@@ -1062,17 +1064,31 @@
       g.mine = null;
       open.call(g, i, quiet);
       g.root.classList.toggle("bc-app--make", !!p.make);
+      g.root.classList.remove("bc-app--ready", "bc-app--gamecode");
       if (g.panel) g.panel.hidden = !p.make;
       g.remake.textContent = p.make ? "Change my game" : "Change my puzzle";
       if (!p.make) return;
       if (!g.panel) { g.panel = el("div", "bc-make"); g.maker.appendChild(g.panel); }
-      var mine = g.mine || {};
-      g.custom = Object.assign({ name: "" }, p, { presents: [], things: [], seeds: [] }, JSON.parse(JSON.stringify(mine.game || {})));
+      var mine = p.make === "code" ? myGame(p) : g.mine || {};
+      g.custom = Object.assign({ name: "", solve: p.say }, p, { presents: p.presents || [], things: p.things || [], seeds: [] }, JSON.parse(JSON.stringify(mine.game || {})));
       Object.keys(mine.scripts || {}).forEach(function (src) { g.scripts[src] = mine.scripts[src]; });
       g.shape();
       g.restart.hidden = true;
-      g.setMaking(!mine.ready);
+      g.root.classList.toggle("bc-app--ready", p.make === "snow");
+      if (p.make === "code") { g.reveal = true; g.root.classList.add("bc-app--reveal", "bc-app--gamecode"); g.revealBox.hidden = false; g.code.querySelector(".bc-code-label").textContent = "Real code"; }
+      g.setMaking(p.make !== "code" && !mine.ready);
+      if (p.make === "code") { g.remake.hidden = true; g.quiz = []; g.drawReveal(); }
     };
+    // The child's finished game from another puzzle, or nothing (then the page shows Tobbo's game).
+    function myGame(p) {
+      var mine = K.store().code[p.from];
+      if (!mine || !mine.game || !mine.ready) return {};
+      try {
+        var c = Object.assign({}, p, { ready: [], events: ["get"].concat(mine.game.seal ? ["meet", "beat"] : [], mine.game.star ? ["key-star"] : [], ARROWS), score: undefined, lives: undefined, dice: undefined, seal: undefined, seeds: [] }, mine.game);
+        c.wins = !!uses(c, mine.scripts, "win");
+        return faults(c, mine.scripts) || !findWin(c, mine.scripts).ok ? {} : { game: Object.assign({ score: undefined, lives: undefined, dice: undefined, seal: undefined }, mine.game), scripts: mine.scripts };
+      } catch (e) { return {}; }
+    }
     // The maker (true) or the code (false).
     P.setMaking = function (on) {
       var g = this;
@@ -1134,8 +1150,10 @@
           name.value = c.name; g.keep(); g.drawTests(); g.tell(c.name + "!");
         }));
       }
-      box.appendChild(tabs); box.appendChild(body);
-      box.appendChild(button("bc-big-button bc-make-next", g.step < 2 ? "Next" : "Ready", undefined, function () { if (g.step < 2) goTo(g.step + 1); else g.ready(); }));
+      var last = c.make === "snow" || g.step > 1;
+      if (c.make !== "snow") box.appendChild(tabs);
+      box.appendChild(body);
+      box.appendChild(button("bc-big-button bc-make-next", last ? "Ready" : "Next", undefined, function () { if (!last) goTo(g.step + 1); else g.ready(); }));
     };
     // The words of the next step are at the top of the screen, just under the header.
     P.showWords = function () {
@@ -1150,7 +1168,9 @@
       function stays(a) { return fits(a) && String(a) !== String(c.pip); }
       c.presents = c.presents.filter(stays);
       c.things = c.things.filter(function (t) { return stays(t.at); });
-      if (c.seal && !stays(c.seal)) c.seal = undefined;
+      if (c.seal && !stays(c.seal)) c.seal = c.make === "snow" ? [cols - 1, 0] : undefined;
+      c.presents = c.presents.filter(function (a) { return String(a) !== String(c.seal); });
+      c.things = c.things.filter(function (t) { return String(t.at) !== String(c.seal); });
       g.shape(); g.keep(); g.drawBoard(); g.drawMaker();
     };
     // A tap on an empty square puts the chosen thing there; a tap on a thing takes it away.
@@ -1161,6 +1181,7 @@
       function here(a) { return !!a && a[0] === x && a[1] === y; }
       function no(msg) { SOUND.oops(); g.tell(msg); }
       if (here(c.pip)) { no("Tobbo starts here. Tap another square."); return; }
+      if (c.make === "snow" && here(c.seal)) { no("This game needs the seal. To move it, tap the seal button first. Then tap a new square."); return; }
       var had = c.presents.some(here) || c.things.some(function (t) { return here(t.at); }) || here(c.seal);
       c.presents = c.presents.filter(function (a) { return !here(a); });
       c.things = c.things.filter(function (t) { return !here(t.at); });
@@ -1180,7 +1201,7 @@
       var g = this, c = g.custom;
       if (!core.canReach(c)) { SOUND.oops(); g.step = 0; g.drawMaker(); g.tell("Oops! Tobbo can't get to every {gift}. Open the way."); return; }
       SOUND.pick();
-      if (!c.name.trim()) c.name = "My game";
+      if (!c.name.trim()) c.name = c.make === "snow" ? "" : "My game";
       g.setMaking(false); g.keep();
       g.tell(c.solve);
       g.root.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -1189,7 +1210,7 @@
     // The code: the blocks to choose from go with the card that is open.
     wrapMake("drawPalette", function (old) {
       var p = this.puzzle(), all = p.blocks;
-      if (this.custom) p.blocks = cardBlocks(p, this.current);
+      if (this.custom) p.blocks = p.make === "game" ? cardBlocks(p, this.current) : [];
       old();
       p.blocks = all;
     });
@@ -1201,20 +1222,21 @@
     });
     wrapMake("guide", function (old) {
       var p = this.data.puzzles[this.index], all = p.blocks;
-      p.blocks = cardBlocks(this.custom, this.current);
+      if (p.make === "game") p.blocks = cardBlocks(this.custom, this.current);
       old();
       p.blocks = all;
     });
     wrapMake("drawTests", function () {
       this.tests.innerHTML = "";
       this.tests.hidden = false;
-      this.tests.appendChild(el("li", "bc-game-name")).textContent = this.custom && this.custom.name || "My game";
+      this.tests.appendChild(el("li", "bc-game-name")).textContent = this.custom && this.custom.name || (this.data.puzzles[this.index].make === "game" ? "My game" : "Tobbo's game");
     });
 
     // Go: is the code finished? Then Tobbo looks for a way to win and plays it, and it is the child's turn.
     wrapMake("run", function () {
-      var g = this, p = g.custom, id = ++g.runId, bad = faults(p, g.scripts);
-      if (g.running) return;
+      if (this.running) return;
+      if (this.custom.make === "code") { this.startQuiz(); return; }
+      var g = this, p = g.custom, id = ++g.runId, bad = p.make === "game" && faults(p, g.scripts);
       K.unlockAudio();
       if (bad) { SOUND.oops(); g.pick(bad.src); g.target = emptyBox(g.program); g.drawStrip(); g.tell(bad.msg); return; }
       var found = findWin(p, g.scripts), chain = Promise.resolve();
@@ -1243,11 +1265,12 @@
     });
     P.whyNot = function (found) {
       var p = this.custom;
-      if (p.score !== undefined && p.wins) return "Nobody can win this game. The player can only get " + found.best + (found.best === 1 ? " point" : " points") + ". Look at the number in your If block.";
+      if (p.score !== undefined && p.wins) return "Nobody can win this game. The player can only get " + found.best + (found.best === 1 ? " point" : " points") + (p.make === "snow" ? ". Look at the If block. Then tap Change my game, and put more on the snow." : ". Look at the number in your If block.");
       return "Nobody can win this game yet. Look at your cards, or tap Change my game.";
     };
     wrapMake("reached", function (old, p) {
       var g = this, id = g.runId;
+      if (p.make === "code") { g.setBeat(false); g.atGoal = true; SOUND.pick(); g.tell("You won! Now tap Go. I have questions about the code."); return; }
       if (!g.isTested()) { old(p); return; }
       g.setBeat(false);
       g.running = true;
@@ -1262,18 +1285,107 @@
       });
     });
     wrapMake("solved", function (old, stars) {                 // the game is not cleared, so the child can play it and change it later
-      var g = this, s = K.store(), id = g.data.puzzles[g.index].id, mine = s.code[id];
+      var g = this, s = K.store(), p = g.data.puzzles[g.index], mine = s.code[p.id];
+      if (p.make === "game") s.myCode = ["game: " + g.custom.name].concat(g.codeRows().map(function (r) { return words(r.text); }));      // for the certificate
       old(stars);
-      s.code[id] = mine; K.save();
+      if (mine) { s.code[p.id] = mine; K.save(); }
+      if (p.make === "code") return;
+      var again = el("button", "bc-small-button", "Change my game"), next = g.overlay.querySelector("[data-bc-next]");
+      again.type = "button";
+      again.addEventListener("click", function () { SOUND.tap(); g.hideOverlay(); g.load(g.index, true); g.startMaking(); });
+      next.parentNode.insertBefore(again, next);
+    });
+
+    // ---------- Section 6: the child's game as real code ("make": "code") ----------
+    // One line for each block. path: the block, so that its line lights up when it runs. say: the line in spoken words.
+    var REAL = { up: "up", down: "down", left: "left", right: "right", "back-to-start": "back to start", "score-up": "score = score + 1", "lose-life": "lives = lives - 1",
+      win: "you win", "game-over": "game over", roll: "dice = random 1 to 6", "new-gift": "new {gift}" };
+    var WHEN = { get: "when Tobbo gets a {gift} {", meet: "when Tobbo meets the seal {", beat: "each beat, do the next {", "key-star": "when star is tapped {" };
+    function realQuestion(b) {
+      if (b.ask) return b.see === "not" ? "not " + b.ask[0] + " > " + b.n[0] : b.ask.map(function (s, i) { return s + " > " + b.n[i]; }).join(" " + b.see + " ");
+      return b.see + (b.see === "lives" ? " == " : " > ") + b.n;
+    }
+    P.codeRows = function () {
+      var g = this, out = [];
+      function add(list, path, pad) {
+        list.forEach(function (b, i) {
+          var at = path + "." + i, isIf = b.op === "if";
+          if (!b.body) { out.push({ text: pad + REAL[b.op], path: at, op: b.op, say: K.BLOCK_NAME[b.op] }); return; }
+          out.push({ text: pad + (isIf ? "if " + realQuestion(b) : "repeat " + b.n + " times") + " {", path: at, op: b.op, say: isIf ? "If " + question(b) : "Repeat " + b.n + " times" });
+          add(b.body, at, pad + "  ");
+          out.push({ text: pad + "}", path: "", op: "", say: "" });
+        });
+      }
+      g.custom.events.forEach(function (src) {
+        if (ARROW[src]) { out.push({ text: "when " + ARROW[src] + " is tapped { " + ARROW[src] + " }", path: src + ".0", op: "key", say: "When " + ARROW[src] + " is tapped, Tobbo goes " + ARROW[src] }); return; }
+        if (!g.scripts[src].length) return;
+        out.push({ text: WHEN[src], path: "", op: "when", say: WHEN[src].replace(/ \{$/, "").replace(/^./, function (c) { return c.toUpperCase(); }) });
+        add(g.scripts[src], src, "  ");
+        out.push({ text: "}", path: "", op: "", say: "" });
+      });
+      return out;
+    };
+    wrapMake("drawReveal", function () {
+      var g = this, lines = el("div", "bc-reveal-lines"), box = g.revealBox;
+      box.innerHTML = "";
+      g.codeRows().forEach(function (r) {
+        var line = el("button", "bc-code-line");
+        line.type = "button";
+        line.textContent = words(r.text);
+        if (r.path) line.dataset.path = r.path;
+        line.setAttribute("aria-label", words(lineSays(r)));
+        line.addEventListener("click", function () { g.pickLine(r, line); });
+        lines.appendChild(line);
+      });
+      box.appendChild(lines);
+      box.classList.toggle("is-asking", g.quiz.length > 0);
+    });
+    function lineSays(r) { return r.say ? "This line says: " + r.say + "." : "This line ends the box."; }
+    // Go: one or two questions. The child finds the line that does a job, then a line that asks a question.
+    var JOBS = [["score-up", "gives the player a point"], ["lose-life", "takes a life away"], ["win", "ends the game, and the player wins"], ["new-gift", "puts a new {gift} on the snow"], ["roll", "rolls the dice"], ["key", "makes Tobbo move when you tap a button"]];
+    P.startQuiz = function () {
+      var g = this, ops = g.codeRows().map(function (r) { return r.op; });
+      K.unlockAudio();
+      g.setBeat(false); g.placePip(g.puzzle().pip, true); g.light(null);
+      g.quiz = JOBS.filter(function (j) { return ops.indexOf(j[0]) >= 0; }).slice(0, 1);
+      if (ops.indexOf("if") >= 0) g.quiz.push(["if", "asks a question"]);
+      SOUND.pick();
+      g.drawReveal();
+      g.askJob();
+    };
+    P.askJob = function () { this.tell("Tap the line of real code that " + this.quiz[0][1] + "."); this.revealBox.scrollIntoView({ block: "nearest" }); };
+    wrapMake("pickLine", function (old, r, line) {
+      var g = this, p = g.puzzle(), id = g.runId;
+      if (g.running) return;
+      K.unlockAudio();
+      if (!g.quiz.length) { SOUND.tap(); g.tell(lineSays(r)); return; }      // before Go: tap a line to hear it
+      if (r.op !== g.quiz[0][0]) {
+        SOUND.oops();
+        line.classList.add("bc-wiggle");
+        setTimeout(function () { line.classList.remove("bc-wiggle"); }, 900);
+        g.tell("Not that one. " + lineSays(r) + " Find the line that " + g.quiz[0][1] + ".");
+        return;
+      }
+      g.quiz.shift();
+      g.running = true;
+      line.classList.add("is-right");
+      if (g.quiz.length) SOUND.pick(); else { SOUND.win(); g.pip.classList.add("bc-happy"); g.revealBox.classList.remove("is-asking"); }
+      g.tell(g.quiz.length ? "Yes! " + r.say + "." : p.win);
+      K.wait(1800).then(function () {
+        if (id !== g.runId) return;
+        line.classList.remove("is-right"); g.pip.classList.remove("bc-happy");
+        g.running = false;
+        if (g.quiz.length) g.askJob(); else g.solved(3);
+      });
     });
     wrapMake("hint", function () {
-      var g = this, bad = faults(g.custom, g.scripts), msg = g.tipped ? bad ? bad.msg : "Your code is finished. Tap Go!" : g.custom.tip;
+      var g = this, code = g.custom.make === "code", bad = g.custom.make === "game" && faults(g.custom, g.scripts), msg = g.tipped && !code ? bad ? bad.msg : "Your code is finished. Tap Go!" : g.custom.tip;
       SOUND.tap();
       if (g.running) return;
       if (g.tipped && bad) g.pick(bad.src);
       g.hintBox.innerHTML = "";
       g.hintBox.appendChild(el("p", "bc-hint-text", words(msg)));
-      if (!g.tipped) g.hintBox.appendChild(el("p", "bc-hint-small", "Still stuck? Tap Hint again."));
+      if (!g.tipped && !code) g.hintBox.appendChild(el("p", "bc-hint-small", "Still stuck? Tap Hint again."));
       g.tipped = true;
       g.tell(msg);
       g.hintBox.hidden = false;

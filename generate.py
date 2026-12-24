@@ -4917,13 +4917,28 @@ def bc_check_game(puzzle, where):
 
 
 def bc_check_make(puzzle, where):
-    """Section 6, "make": a game of the child's own. It starts with only Tobbo on the snow and the arrow cards, so there is nothing to test here:
-    js/blocks-game.js checks the child's code and looks for a way to win (faults and findWin)."""
-    arrows = ["key-up", "key-left", "key-right", "key-down"]
-    if any(puzzle.get(k) for k in ("presents", "things", "seal", "plays", "solution")) or any(not puzzle.get(k) for k in ("solve", "tip", "win", "play")):
-        raise SystemExit(f"{where}: a make puzzle starts with only Tobbo on the snow and needs \"solve\", \"tip\", \"win\" and \"play\"")
-    if puzzle.get("events") != ["get"] + arrows or puzzle.get("ready") != arrows or puzzle.get("start") != {k: [k[4:]] for k in arrows} or not set(puzzle["blocks"]) <= BC_BLOCKS.union(BC_TWO, *BC_NUMBER_BLOCKS.values()):
-        raise SystemExit(f"{where}: a make puzzle has the get card and the four arrow cards, which are ready")
+    """Section 6, "make": a game of the child's own ("game"), only the snow of a game ("snow", with an "example" of the child's snow), or the game
+    as real code ("code"). There is no right answer to test: js/blocks-game.js checks the child's code and looks for a way to win (faults and findWin).
+    Here: the cards that are ready are right, and a game that comes with its own cards can be won."""
+    arrows, kind, start = ["key-up", "key-left", "key-right", "key-down"], puzzle["make"], puzzle.get("start") or {}
+    if kind not in ("game", "snow", "code") or any(not puzzle.get(k) for k in ("tip", "win", "play")) or kind != "code" and not puzzle.get("solve"):
+        raise SystemExit(f"{where}: \"make\" is game, snow or code, and needs \"tip\", \"win\", \"play\" and (not for code) \"solve\"")
+    if puzzle.get("events") != (["get"] if kind == "game" else ["get", "meet", "beat"]) + arrows or puzzle.get("ready") != (arrows if kind == "game" else puzzle["events"]) \
+            or set(start) != set(puzzle["ready"]) or any(start[k] != [k[4:]] for k in arrows) or not set(puzzle["blocks"]) <= BC_BLOCKS.union(BC_TWO, *BC_NUMBER_BLOCKS.values()):
+        raise SystemExit(f"{where}: a make puzzle has the arrow cards ready, and snow and code have every card ready")
+    if kind == "game":
+        if any(puzzle.get(k) for k in ("presents", "things", "seal")):
+            raise SystemExit(f"{where}: a game of the child's own starts with only Tobbo on the snow")
+        return
+    game, cards = {**puzzle, **puzzle.get("example", {})}, {k: bc_program(v, where) for k, v in start.items()}
+    todo, seen = [bc_game_begin(game)], set()
+    while todo and not any(bc_game_goal(game, now) for now in todo):       # every tap and beat, until one way wins
+        todo = [bc_game_step(game, now, src, cards)[-1] for now in todo for src in [*arrows, "beat"]]
+        new = {(now[:3], now[3] % len(bc_flatten(cards["beat"])), now[4:7]): now for now in todo if now[6] != "lost"}
+        todo = [now for k, now in new.items() if k not in seen]
+        seen |= set(new)
+    if not todo:
+        raise SystemExit(f"{where}: nobody can win this game")
 
 
 def bc_check_game_lesson(lesson, where):
