@@ -9564,6 +9564,26 @@ button.pv-chip { cursor: pointer; }
 .ppt-panel .ppt-type:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .ppt-pick-shape svg { width: 100%; height: 56px; fill: #156082; stroke: #0a3041; stroke-width: 0.12; }
 .lesson .ppt-choices-name, .ppt-choices-name { margin: 8px 0 4px; font-size: 0.95rem; font-weight: 700; color: var(--text); } .ppt-choices + .ppt-choices { margin-top: 6px; }
+/* PowerPoint Basic Section 7: tables. .ppt-tgrid is the table on the slide, with a table style (.ppt-ts-..., TSTYLES in js/powerpoint-course.js) in the colour of the theme (--ppt-acc). .ppt-tcur marks the cell
+   you work in, .ppt-tcells are the boxes for the cells under the slide on a phone, .ppt-tlook is the small picture of a style */
+.ppt-table { line-height: 1.2; overflow: visible; }
+.ppt-tgrid { --acc: var(--ppt-acc, #156082); display: flex; flex-direction: column; width: 100%; height: 100%; }
+.ppt-tr { display: flex; flex: none; } .ppt-tr.is-head { font-weight: 700; }
+.ppt-td { flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: 0.38cqw 0.74cqw; text-align: left; overflow-wrap: break-word; } .ppt-td.is-c { text-align: center; } .ppt-td.is-r { text-align: right; } .ppt-td.is-typing { color: transparent; }
+[class*="ppt-th-harbour"] { --ppt-acc: #0b4a7a; } [class*="ppt-th-meadow"] { --ppt-acc: #1f6b35; } [class*="ppt-th-sunset"] { --ppt-acc: #9a3412; }
+.ppt-ts-medium { color: #1f1f1f; } .ppt-ts-medium .ppt-tr { background: color-mix(in srgb, var(--acc) 10%, #ffffff); } .ppt-ts-medium .ppt-tr.is-band { background: color-mix(in srgb, var(--acc) 24%, #ffffff); } .ppt-ts-medium .ppt-tr.is-head { color: #ffffff; background: var(--acc); }
+.ppt-ts-medium .ppt-td { box-shadow: 0 0 0 0.06cqw #ffffff; } .ppt-ts-medium .is-head .ppt-td { border-bottom: 0.3cqw solid #ffffff; }
+.ppt-ts-light { box-shadow: 0 -0.12cqw 0 currentColor, 0 0.12cqw 0 currentColor; } .ppt-ts-light .is-band { background: color-mix(in srgb, currentColor 13%, transparent); } .ppt-ts-light .is-head { box-shadow: 0 0.12cqw 0 currentColor; }
+.ppt-ts-dark { color: #ffffff; } .ppt-ts-dark .ppt-tr { background: var(--acc); } .ppt-ts-dark .ppt-tr.is-band { background: color-mix(in srgb, var(--acc) 78%, #000000); } .ppt-ts-dark .ppt-tr.is-head { background: #000000; }
+.ppt-ts-grid .ppt-td { box-shadow: 0 0 0 0.06cqw currentColor; }
+.ppt-tcur { position: absolute; box-sizing: border-box; border: 2px solid #b7472a; pointer-events: none; } .is-many .ppt-tcur { display: none; }
+.is-table .ppt-typebox { justify-content: flex-start; }
+.ppt-tsquares { grid-template-columns: repeat(5, 30px); } .ppt-tsquares .wd-tsq { height: 24px; }
+.ppt-panel-keys { display: flex; gap: 8px; }
+.ppt-tcells { display: grid; gap: 4px; overflow-x: auto; padding: 3px; }
+.ppt-tcell { box-sizing: border-box; min-width: 0; min-height: 44px; margin: 0; padding: 6px 8px; font-family: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 1rem; color: #1f1f1f; background: #ffffff; border: 1px solid #64748b; border-radius: 4px; }
+.ppt-tcell.is-head { font-weight: 700; background: #fde8e1; } .ppt-tcell:focus { outline: 3px solid var(--focus); outline-offset: -1px; }
+.ppt-tlook { container-type: inline-size; flex: none; width: 64px; height: 36px; margin-right: 8px; padding: 3px; color: var(--ppt-ink, #1f1f1f); background: var(--ppt-back, #ffffff); border: 1px solid #64748b; } .ppt-tlook .ppt-td { padding: 0; } .ppt-tlook .ppt-ts-grid .ppt-td { box-shadow: 0 0 0 0.5px currentColor; }
 .ppt-pane { margin-top: 10px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--wd-line); border-radius: 6px; } .ppt-pane[hidden] { display: none; }
 .lesson .ppt-pane-title, .ppt-pane-title { margin: 0 0 6px; font-weight: 700; color: var(--title); } .lesson .ppt-pane-note, .ppt-pane-note { margin: 6px 0 0; font-size: 0.92rem; color: var(--text); }
 .ppt-pane-row { display: flex; gap: 6px; margin: 0 0 4px; }
