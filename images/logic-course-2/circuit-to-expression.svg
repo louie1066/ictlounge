@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A circuit with two gates. Gate 1 is AND, with the inputs A and B. Gate 2 is NOT, and it gives X. Below, three steps: 1, write gate 1, A AND B. 2, put it in brackets. 3, write gate 2 in front, so X = NOT (A AND B).</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From circuit to expression</text>
+  <rect x="16" y="58" width="608" height="190" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="70" y="137.52" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="70" y="208.92000000000002" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M91.9 126.0H121.4V140.7H151.4" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M91.9 197.4H121.4V182.7H151.4" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M150.4 140.7H179.8" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M150.4 182.7H179.8" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M280.6 161.7H314.2" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(154.6 109.2) scale(2.1)" fill="#ffffff" stroke="#1e293b" stroke-width="1.90" stroke-linejoin="round"/>
+  <path d="M313.7 161.7H369.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M368.0 161.7H401.6" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M498.2 161.7H531.8" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(372.2 109.2) scale(2.1)" fill="#ffffff" stroke="#1e293b" stroke-width="1.90" stroke-linejoin="round"/>
+  <circle cx="489.8" cy="161.7" r="8.4" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <text x="552.5999999999999" y="173.22" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <circle cx="246" cy="84" r="17" fill="#6d28d9"/>
+  <text x="246" y="92" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <circle cx="468" cy="84" r="17" fill="#1d4ed8"/>
+  <text x="468" y="92" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <rect x="16" y="262" width="608" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="36" y="300" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Write gate 1</text>
+  <text x="604" y="300" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A AND B</text>
+  <rect x="16" y="330" width="608" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="36" y="368" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Put it in brackets</text>
+  <text x="604" y="368" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A AND B)</text>
+  <rect x="16" y="398" width="608" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="436" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Write gate 2 in front</text>
+  <text x="604" y="436" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NOT (A AND B)</text>
+</svg>
