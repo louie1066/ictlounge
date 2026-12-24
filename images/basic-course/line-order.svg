@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On the left, lines typed in the order 30, 10, 20. On the right, BASIC puts them in number order, 10, 20, 30, so the screen shows Three, Two, One.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">BASIC puts the lines in order</text>
+  <text x="150" y="92" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">You type</text>
+  <rect x="15" y="108" width="270" height="132" rx="8" fill="#0b1220"/>
+  <text x="31" y="147.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "One"</tspan></text>
+  <text x="31" y="180.35" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Three"</tspan></text>
+  <text x="31" y="213.7" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Two"</tspan></text>
+  <path d="M294 172H342" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="490" y="92" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">BASIC follows</text>
+  <rect x="355" y="108" width="270" height="132" rx="8" fill="#0b1220"/>
+  <text x="371" y="147.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Three"</tspan></text>
+  <text x="371" y="180.35" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Two"</tspan></text>
+  <text x="371" y="213.7" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "One"</tspan></text>
+  <path d="M490 250V282" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="390" y="292" width="200" height="146" rx="12" fill="#1e293b"/>
+  <rect x="400" y="302" width="180" height="126" rx="4" fill="#ffffff"/>
+  <text x="412" y="338.0" font-size="26" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Three</text>
+  <text x="412" y="374.4" font-size="26" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Two</text>
+  <text x="412" y="410.8" font-size="26" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">One</text>
+  <text x="186" y="340" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The smallest number</text>
+  <text x="186" y="370" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">runs first.</text>
+</svg>

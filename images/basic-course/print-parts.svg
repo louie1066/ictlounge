@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The three parts of the line 10 PRINT "Hello". 10 is the line number. PRINT is the command. "Hello" is the text, inside quote marks. The screen shows Hello, without the quote marks.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a line</text>
+  <rect x="70" y="80" width="500" height="92" rx="10" fill="#0b1220"/>
+  <text x="94" y="140" font-size="40" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#93c5fd" textLength="48">10</text>
+  <text x="166" y="140" font-size="40" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f0abfc" textLength="120">PRINT</text>
+  <text x="310" y="140" font-size="40" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#86efac" textLength="168">&quot;Hello&quot;</text>
+  <path d="M112 176V206" stroke="#1d4ed8" stroke-width="4"/>
+  <text x="112" y="234" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Line</text>
+  <text x="112" y="262" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">number</text>
+  <path d="M228 176V206" stroke="#6d28d9" stroke-width="4"/>
+  <text x="228" y="234" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Command</text>
+  <text x="228" y="262" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve"></text>
+  <path d="M400 176V206" stroke="#15803d" stroke-width="4"/>
+  <text x="400" y="234" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Text, inside</text>
+  <text x="400" y="262" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">quote marks</text>
+  <rect x="210" y="298" width="220" height="100" rx="12" fill="#1e293b"/>
+  <rect x="220" y="308" width="200" height="80" rx="4" fill="#ffffff"/>
+  <text x="232" y="346.0" font-size="28" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Hello</text>
+  <text x="320" y="446" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The quote marks do not show on the screen.</text>
+</svg>

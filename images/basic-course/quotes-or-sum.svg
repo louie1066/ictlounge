@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two lines side by side. PRINT "2+2" has quote marks, so the screen shows 2+2. PRINT 2+2 has no quote marks, so the screen shows the answer, 4.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Quote marks make the difference</text>
+  <text x="162" y="92" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">With quote marks</text>
+  <rect x="20" y="110" width="285" height="79" rx="8" fill="#0b1220"/>
+  <text x="40" y="157.0" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd"></tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "2+2"</tspan></text>
+  <path d="M162 196V238" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="62" y="250" width="200" height="120" rx="12" fill="#1e293b"/>
+  <rect x="72" y="260" width="180" height="100" rx="4" fill="#ffffff"/>
+  <text x="84" y="314.0" font-size="44" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2+2</text>
+  <text x="162" y="412" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">BASIC shows what you typed</text>
+  <text x="477" y="92" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Without quote marks</text>
+  <rect x="335" y="110" width="285" height="79" rx="8" fill="#0b1220"/>
+  <text x="355" y="157.0" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd"></tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> 2+2</tspan></text>
+  <path d="M477 196V238" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="377" y="250" width="200" height="120" rx="12" fill="#1e293b"/>
+  <rect x="387" y="260" width="180" height="100" rx="4" fill="#ffffff"/>
+  <text x="399" y="314.0" font-size="44" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4</text>
+  <text x="477" y="412" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">BASIC works out the answer</text>
+  <path d="M320 76V424" stroke="#cbd5e1" stroke-width="3"/>
+</svg>

@@ -83,3 +83,26 @@
   .bs--full.bs--pad .bs-key { min-height: 0; }
   .bs--full.bs--pad .bs-status { grid-column: 2; grid-row: 2; align-self: end; background: #000000; }
 }
+
+/* ---------- Lessons: the editor (js/basic-course.js). The layout is the HTML course's (.pc-editor--html in styles.css) ---------- */
+.bs--embed .bs-view { max-width: 544px; }                                                     /* 2 screen dots for each picture dot */
+.bs--embed .bs-canvas { border: 2px solid var(--border); box-sizing: border-box; border-radius: 6px; }
+.bs--embed .bs-status { min-height: 0; } .bs--embed .bs-status:empty, .bs--embed .bs-status.is-error { display: none; }
+.bs--embed .bs-bar { justify-content: flex-start; max-width: 544px; width: 100%; margin: 0 auto; }
+.lesson .bsc-cover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84%; margin: 0; text-align: center; font-weight: 700; color: #1e293b; }
+.lesson .bsc-cover[hidden] { display: none; }
+.pc-editor--basic .ce-panel { grid-template-columns: minmax(0, 1fr); }                    /* no column of row numbers */
+.bsc-typein .ce-area { cursor: default; }
+.bsc-typein .bs-status { display: none; }                                                     /* after a typed command, "the program has finished" is wrong */
+.bsc-type { max-width: 544px; margin: 10px auto 0; padding: 10px 12px; background: var(--py-help-bg); border-left: 5px solid var(--py-help-line); border-radius: 0 6px 6px 0; }
+.bsc-type-label { display: block; margin: 0 0 6px; font-weight: 700; }
+.bsc-type-row { display: flex; gap: 8px; }
+.bsc-type-row .quiz-button { flex: none; margin: 0; }
+.bsc-type-box { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+.lesson .bsc-type-note { min-height: 1.5em; margin: 6px 0 0; }
+.hc-full .bs--embed .bs-view { max-width: min(100%, calc((100dvh - var(--hc-chrome)) * 272 / 208)); }
+
+/* The finished game on the course start page */
+.bsc-game { margin: 0 0 24px; }
+.bsc-game .bs-view { max-width: 544px; }
+.bsc-game .bs--full .bs-view { max-width: min(100%, calc((100dvh - 110px) * 272 / 208)); }

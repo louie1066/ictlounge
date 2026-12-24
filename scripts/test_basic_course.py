@@ -1,0 +1,197 @@
+"""Browser tests for Code Like It's 1982: every task (starter fails, solution passes), typing one line at a time, examples, notes, the game on the
+start page, Stop, Save, and page widths 390/768/1280 in light and dark. Expected: bad 0.
+Run: python3 generate.py, then python3 -m http.server 8765 -d build, then python3 scripts/test_basic_course.py
+Lessons come from course.json, so a new section is tested by itself. Screenshots go to /tmp/t."""
+import json
+import os
+from playwright.sync_api import sync_playwright
+
+os.makedirs("/tmp/t", exist_ok=True)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+B = "http://localhost:8765/basic-course/"
+C = ROOT + "/content/basic-course/"
+SECTIONS = [s for s in json.load(open(C + "course.json"))["sections"] if s.get("file")]
+LES = [l for s in SECTIONS for l in json.load(open(C + s["file"]))["lessons"]]
+SHOW = "document.querySelectorAll('[data-pc-step]').forEach(s=>s.classList.add('is-current'));document.querySelectorAll('details').forEach(d=>d.open=true)"
+bad = n = 0
+errs = []
+
+
+def chk(ok, *a):
+    global bad, n
+    n += 1
+    if not ok:
+        bad += 1
+        print("BAD", *a)
+
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None, args=["--no-sandbox"])
+    ctx = b.new_context(viewport={"width": 1280, "height": 1000}, accept_downloads=True)
+    ctx.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url or r.request.url.startswith(("data:", "blob:")) else r.abort())
+
+    def ran(box):   # waits until the program has ended (the page may glide to the screen before it starts)
+        for _ in range(60):
+            if box.locator(".bs-status").inner_text(timeout=1000) not in ("", "Loading…") or box.locator(".py-help").is_visible():
+                break
+            box.page.wait_for_timeout(50)
+
+    def page(url, c=ctx):
+        pg = c.new_page()
+        pg.on("pageerror", lambda e: errs.append(url + " " + str(e)))
+        pg.goto(B + url)
+        return pg
+
+    # 1. every task: the starter fails, the solution passes. Every example runs without a mistake
+    for les in LES:
+        pg = page(les["id"] + ".html")
+        pg.evaluate(SHOW)
+        for i, box in enumerate(pg.locator("[data-pc-task]").all()):
+            t = json.loads(box.get_attribute("data-task"))
+            box.locator(".pc-submit").click()
+            chk("Not yet" in box.locator(".pc-result").inner_text(), les["id"], i, "starter")
+            if t.get("typein"):
+                typed = [l for l in t["solution"].split("\n") if l not in t["starter"].split("\n")]
+                gone = [l.split()[0] for l in t["starter"].split("\n") if l.split()[0] not in [s.split()[0] for s in t["solution"].split("\n")]]
+                for line in typed + gone + ["LIST"]:
+                    box.locator(".bsc-type-box").fill(line)
+                    box.locator(".bsc-type-box").press("Enter")
+                    pg.wait_for_timeout(80)
+                chk(box.locator("textarea.ce-area").input_value() == t["solution"], les["id"], "typed program", box.locator("textarea.ce-area").input_value())
+            else:
+                box.locator("textarea.ce-area").fill(t["solution"])
+                box.locator(".py-run").click()
+                pg.wait_for_timeout(100)
+                ran(box)
+                chk("finished" in box.locator(".bs-status").inner_text() and not box.locator(".py-help").is_visible(), les["id"], i, "solution runs")
+            box.locator(".pc-submit").click()
+            chk("Great work" in box.locator(".pc-result").inner_text(), les["id"], i, "solution", box.locator(".pc-checks").inner_text())
+        while pg.locator("[data-pc-try] .pc-try").count():
+            pg.locator("[data-pc-try] .pc-try").first.click()
+            pg.wait_for_timeout(400)
+        for ex in pg.locator(".pc-example").all():
+            if ex.locator(".py-run").count():
+                ex.locator(".py-run").click()
+                ran(ex)
+                chk("finished" in ex.locator(".bs-status").inner_text() and not ex.locator(".py-help").is_visible(), les["id"], "example", ex.locator("textarea").input_value())
+        pg.close()
+
+    # 2. notes: every example, starter and solution
+    for s in SECTIONS:
+        pg = page(f"section-{s['number']}-notes.html")
+        for c in json.load(open(C + s["notes"]))["concepts"]:
+            for t in c["practice"]:
+                r = pg.evaluate("([a,b])=>[BasicCourse.run(a),BasicCourse.run(b)].map(x=>[x.text,x.error&&x.error.message])", ["\n".join(t["starter"]), "\n".join(t["solution"])])
+                chk(not r[1][1] and r[1][0], c["id"], t["title"], r)
+            for m in c["mistakes"]:
+                r = pg.evaluate("a=>{const x=BasicCourse.run(a);return [x.text,x.error&&x.error.message]}", m["right"])
+                chk(not r[1], c["id"], "mistake", m["right"], r)
+        pg.locator(".pc-try").first.click()
+        pg.wait_for_timeout(400)
+        pg.locator(".py-run").first.click()
+        pg.wait_for_timeout(3000)
+        chk("finished" in pg.locator(".bs-status").first.inner_text(), "notes Try it")
+        pg.close()
+
+    # 3. a mistake shows the yellow box, Show me selects the line, an endless loop stops, Save downloads, work is kept
+    pg = page("your-first-program.html")
+    pg.evaluate(SHOW)
+    box = pg.locator("[data-pc-task]").first
+    box.get_by_role("button", name="Reset code").click()   # part 1 left its solution in this browser
+    box.locator(".py-run").click()
+    ran(box)
+    chk("quote marks" in box.locator(".py-help").inner_text() and "Line 20" in box.locator(".py-help").inner_text(), "yellow box", box.locator(".py-help").inner_text())
+    box.locator(".py-goto").click()
+    chk(pg.evaluate("()=>{const a=document.activeElement;return a.value.slice(a.selectionStart,a.selectionEnd)}") == "20 PRINT Launch", "Show me line 20")
+    box.locator("textarea.ce-area").fill('10 PRINT "x"\n20 GO TO 10')
+    box.locator(".py-run").click()
+    pg.wait_for_timeout(3000)
+    stop = box.locator(".bs-bar .bs-btn").first
+    chk(stop.is_visible() and "Stop" in stop.inner_text(), "Stop shows")
+    stop.click()
+    pg.wait_for_timeout(200)
+    chk("Stopped" in box.locator(".pc-status").inner_text(), "stopped")
+    box.locator(".pc-submit").click()
+    chk("Not yet" in box.locator(".pc-result").inner_text(), "endless program is marked")
+    with pg.expect_download() as d:
+        box.get_by_role("button", name="Save", exact=True).click()
+    chk(d.value.suggested_filename.endswith(".bas"), d.value.suggested_filename)
+    pg.wait_for_timeout(600)
+    pg.reload()
+    chk("GO TO 10" in pg.locator("[data-pc-task] textarea.ce-area").first.input_value(), "work kept")
+    pg.close()
+
+    # 3b. the loading screen: it shows, a tap skips it, Stop ends it, and the program then runs again
+    pg = page("your-first-program.html")
+    pg.evaluate(SHOW)
+    box = pg.locator("[data-pc-task]").first
+    box.locator("textarea.ce-area").fill('10 PRINT "hi"')
+    words = box.locator(".bs-status")
+    for how in ("wait", "tap", "key", "stop", "wait"):
+        box.locator(".py-run").click()
+        pg.wait_for_function("e=>e.textContent==='Loading…'", arg=words.element_handle())
+        if how == "tap":
+            box.locator(".bs-canvas").click()
+        if how == "key":
+            pg.keyboard.press("a")
+        if how == "stop":
+            box.locator(".bs-bar .bs-btn").first.click()
+        pg.wait_for_timeout(1700 if how == "wait" else 400)
+        chk(("Stopped" if how == "stop" else "finished") in words.inner_text(), "loading", how, words.inner_text())
+    pg.close()
+
+    # 4. a learner's way through lesson 3: only the buttons on the page
+    pg = page("line-numbers.html")
+    pg.evaluate("localStorage.clear()")
+    pg.reload()
+    for k in range(3):
+        pg.locator(".pc-continue").click()
+        pg.wait_for_timeout(150)
+    chk(pg.locator(".pc-continue").is_disabled(), "the task locks Continue")
+    box = pg.locator(".is-current [data-pc-task]")
+    box.get_by_role("button", name="Reset code").click()
+    for line in ('25 PRINT "1"', '30 PRINT "Lift off!"', "40", "LIST"):
+        box.locator(".bsc-type-box").fill(line)
+        box.get_by_role("button", name="Enter", exact=True).click()
+        pg.wait_for_timeout(100)
+    pg.wait_for_timeout(300)
+    pg.screenshot(path="/tmp/t/typein-1280.png")
+    box.locator(".pc-submit").click()
+    pg.wait_for_timeout(200)
+    chk(pg.locator(".pc-continue").is_enabled(), "Continue opens", box.locator(".pc-checks").inner_text())
+    pg.close()
+
+    # 5. widths and themes, and the game on the start page
+    urls = ["index.html"] + [l["id"] + ".html" for l in LES] + [f"section-{s['number']}-notes.html" for s in SECTIONS]
+    for w, h in ((390, 844), (768, 1024), (1280, 1000)):
+        for theme in ("light", "dark"):
+            c = b.new_context(viewport={"width": w, "height": h}, has_touch=w < 1000, is_mobile=w < 700, color_scheme=theme)
+            c.add_init_script(f"localStorage.setItem('fixwise-theme','{theme}')")
+            c.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url or r.request.url.startswith(("data:", "blob:")) else r.abort())
+            for u in urls:
+                pg = page(u, c)
+                if u != "index.html":
+                    pg.evaluate(SHOW)
+                    for _ in range(min(3, pg.locator(".pc-try").count())):
+                        pg.locator(".pc-try").first.click()
+                pg.wait_for_timeout(250)
+                over = pg.evaluate("document.documentElement.scrollWidth-innerWidth")
+                chk(over <= 0, u, w, theme, "sideways", over)
+                for box in pg.evaluate("[...document.querySelectorAll('.pc-code,textarea.ce-area')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1).map(e=>(e.value||e.textContent).slice(0,60)+' '+e.scrollWidth+'>'+e.clientWidth)"):
+                    chk(False, u, w, "code scrolls", box)
+                broken = pg.evaluate("[...document.images].filter(i=>i.getAttribute('src')&&i.loading!=='lazy'&&!i.naturalWidth).map(i=>i.src)")
+                chk(not broken, u, "pictures", broken)
+                if u == "index.html":
+                    game = pg.locator("[data-bsc-game]")
+                    game.scroll_into_view_if_needed()
+                    game.locator(".bs-start").click()
+                    pg.wait_for_timeout(700)
+                    chk("Loading" in game.locator(".bs-status").inner_text(), "game loads", w)
+                    pg.wait_for_timeout(3000)
+                    chk("Loading" not in game.locator(".bs-status").inner_text(), "game loaded", w)
+                    chk("Stop" in game.locator(".bs-bar").inner_text(), "game starts", w)
+                    pg.screenshot(path=f"/tmp/t/index-{w}-{theme}.png", full_page=True)
+                pg.close()
+            c.close()
+    b.close()
+print("checks", n, "bad", bad, "script errors", errs)

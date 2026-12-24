@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Lines 10 and 20 have a gap between them. A new line, 15, fits in the gap, so the program runs 10, 15, 20.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Leave room for new lines</text>
+  <rect x="40" y="84" width="330" height="65" rx="8" fill="#0b1220"/>
+  <text x="56" y="123.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Get ready"</tspan></text>
+  <rect x="40" y="264" width="330" height="65" rx="8" fill="#0b1220"/>
+  <text x="56" y="303.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Go!"</tspan></text>
+  <rect x="40" y="166" width="330" height="70" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="205" y="209" font-size="23" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">a gap: 11 to 19</text>
+  <path d="M452 201H386" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <text x="540" y="180" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">New line</text>
+  <rect x="462" y="190" width="160" height="52" rx="8" fill="#0b1220"/>
+  <text x="474" y="221.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">15 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> ...</tspan></text>
+  <text x="320" y="380" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The program runs 10, then 15, then 20.</text>
+  <text x="320" y="420" font-size="22" text-anchor="middle" fill="#475569" xml:space="preserve">With 1, 2, 3 there is no gap to use.</text>
+</svg>
