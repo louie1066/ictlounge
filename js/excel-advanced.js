@@ -113,6 +113,8 @@
     return function (box, old) {
       var b = X.boxOf(box), sh = X.makeSheet(Object.assign({}, s.cells, old || {}), doc.names, otherOf(doc, doc.sheets.indexOf(s))), out = [];
       for (var r = b.r1; r <= b.r2; r++) { var row = []; for (var c = b.c1; c <= b.c2; c++) { var v = sh.value(X.refKey(c, r)); row.push(v === null || v === undefined || typeof v === "number" || typeof v === "string" ? (v === undefined ? null : v) : X.display(v)); } out.push(row); }
+      out.dt = [];   // the columns that hold dates (js/excel-pivot-plus.js groups them)
+      out[0].forEach(function (h, i) { if (out.some(function (row, y) { var k = X.refKey(b.c1 + i, b.r1 + y); return y && typeof row[i] === "number" && X.dateKind(X.effFmt(s.fmts[k] || {}, s.cells[k])) === "date"; })) { out.dt.push(i); } });
       return out;
     };
   }

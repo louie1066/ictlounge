@@ -1278,6 +1278,140 @@ def section_6b():
     write("data-table-all-together.svg", svg(alt, parts + banner("Select all the answers first")))
 
 
+def pvt(x, y, ws, rows, h=40, size=21, hot=(), indent=()):
+    """A pivot table: a light blue heading row and grand total. indent: the numbers of the rows that sit under another row."""
+    out = []
+    for r, row in enumerate(rows):
+        cx = x
+        edge = r == 0 or row[0] == "Grand Total"
+        for c, v in enumerate(row):
+            out += [f'<rect x="{cx}" y="{y + r * h}" width="{ws[c]}" height="{h}" fill="{"#fde68a" if (r, c) in hot else "#ddebf7" if edge else "#ffffff"}" stroke="{EDGE}" stroke-width="1.5"/>',
+                    text(cx + (ws[c] - 9 if c else 9 + (22 if r in indent else 0)), y + r * h + h / 2 + size * 0.35, v, size=size, bold=edge, anchor="end" if c else "start")]
+            cx += ws[c]
+    return out
+
+
+def section_7():
+    # Course page picture
+    alt = "A long list of dates goes into a small pivot table with three months. Each month shows its sales and its share of the total"
+    parts = [text(240, 38, "Many dates, three months", size=26, bold=True)]
+    for k, d in enumerate(("04/09", "11/09", "19/09", "02/10", "10/10", "06/11")):
+        parts.append(box(24, 62 + k * 41, 96, 34, (BLUE, BLUE, BLUE, AMBER, AMBER, GREEN)[k], rx=6, sw=2)); parts.append(text(72, 62 + k * 41 + 25, d, size=21))
+    parts += [arrow("M130 184H176", width=6), *pvt(186, 92, [86, 86, 98], [["", "Sales", "Share"], ["Sep", "95", "20.79%"], ["Oct", "143", "31.29%"], ["Nov", "219", "47.92%"]], h=46, size=22)]
+    write("section-7-expert-pivot-tables.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. Group by months
+    alt = "Ten order dates go into three groups. The pivot table then has one row for each month: Sep 95, Oct 143 and Nov 219"
+    parts = [text(320, 40, "Ten dates become three months", size=26, bold=True)]
+    for k, (days, col) in enumerate(((("04/09", "11/09", "19/09"), BLUE), (("02/10", "10/10", "23/10", "31/10"), AMBER), (("06/11", "14/11", "27/11"), GREEN))):
+        y = 66 + k * 108
+        parts.append(box(20, y, 250, 96, col, rx=12, sw=2))
+        for i, d in enumerate(days):
+            parts.append(text(82 + (i % 2) * 126, y + 40 + (i // 2) * 36, d, size=23))
+        parts.append(arrow(f"M278 {y + 48}H336", width=5))
+    parts += pvt(346, 90, [150, 124], [["Row Labels", "Sales"], ["Sep", "95"], ["Oct", "143"], ["Nov", "219"], ["Grand Total", "457"]], h=54, size=23)
+    write("group-dates-into-months.svg", svg(alt, parts + banner("Right-click a date > Group > Months")))
+
+    # L1, 2. Months and years
+    alt = "With only Months, January 2026 and January 2027 share one row that says 80. With Months and Years, January 2026 shows 45 and January 2027 shows 35"
+    parts = [text(320, 40, "Whose January is it?", size=26, bold=True), box(20, 62, 290, 322, RED, rx=12, sw=2), text(165, 102, "Months only", size=25, bold=True), *pvt(48, 124, [130, 104], [["", "Sales"], ["Jan", "80"], ["Feb", "45"], ["Dec", "90"]], h=46, size=23, hot=[(1, 1)]),
+             text(165, 346, "45 + 35 = 80 ✗", size=25, bold=True), box(330, 62, 290, 322, GREEN, rx=12, sw=2), text(475, 102, "Months and Years", size=25, bold=True),
+             *pvt(358, 116, [130, 104], [["", "Sales"], ["2026", "125"], ["Jan", "45"], ["...", "..."], ["2027", "60"], ["Jan", "35"], ["...", "..."]], h=37, size=21, hot=[(2, 1), (5, 1)], indent=(2, 3, 5, 6))]
+    write("group-months-and-years.svg", svg(alt, parts + banner("More than one year? Tick Years too")))
+
+    # L1, 3. Numbers
+    alt = "The Grouping box says Starting at 1, Ending at 20, By 5. The four groups are 1-5 with 6 orders, 6-10 with 3, 11-15 with 2 and 16-20 with 1"
+    parts = [text(320, 40, "Groups of five", size=26, bold=True), f'<rect x="20" y="70" width="262" height="300" rx="6" fill="#f8fafc" stroke="{INK}" stroke-width="3"/>', text(151, 108, "Grouping", size=25, bold=True), f'<path d="M20 126h262" stroke="{INK}" stroke-width="2"/>']
+    for k, (a, b) in enumerate((("Starting at", "1"), ("Ending at", "20"), ("By", "5"))):
+        parts += [text(38, 178 + k * 66, a, size=24, anchor="start"), box(186, 146 + k * 66, 78, 48, WHITE_BOX, rx=4, sw=2), text(225, 179 + k * 66, b, size=25, bold=True)]
+    parts += [arrow("M292 220H346", width=6), *pvt(356, 82, [138, 126], [["Packs", "Orders"], ["1-5", "6"], ["6-10", "3"], ["11-15", "2"], ["16-20", "1"]], h=56, size=25)]
+    write("group-numbers-by-five.svg", svg(alt, parts + banner("Half of the orders have 1 to 5 packs")))
+
+    # L1, 4. Quarters
+    alt = "Quarter 1 holds January, February and March and has sales of 210. Quarter 2 holds April, May and June and has sales of 298"
+    parts = [text(320, 40, "Three months make a quarter", size=26, bold=True)]
+    for x, col, q, ms, t in ((20, BLUE, "Quarter 1", (("Jan", "89"), ("Feb", "36"), ("Mar", "85")), "210"), (330, AMBER, "Quarter 2", (("Apr", "108"), ("May", "55"), ("Jun", "135")), "298")):
+        parts += [box(x, 62, 290, 322, col, rx=12, sw=2), text(x + 145, 106, q, size=28, bold=True)]
+        for k, (a, b) in enumerate(ms):
+            parts += [box(x + 30, 126 + k * 60, 230, 50, WHITE_BOX, rx=8, sw=2), text(x + 50, 160 + k * 60, a, size=25, anchor="start"), text(x + 240, 160 + k * 60, b, size=25, anchor="end")]
+        parts += [text(x + 145, 352, f"Sales: {t}", size=28, bold=True)]
+    write("group-quarters-and-months.svg", svg(alt, parts + banner("Tick Months and Quarters together")))
+
+    # L1, 5. A date that is text
+    alt = "A list of dates. Real dates are on the right side of the cell. The date 31/06/2026 is on the left side, because June has 30 days, so Excel keeps it as text"
+    parts = [text(320, 40, "Which one is not a date?", size=26, bold=True)]
+    for k, d in enumerate(("Date", "31/07/2026", "08/08/2026", "31/06/2026", "22/08/2026", "05/09/2026")):
+        bad = k == 3
+        parts += [f'<rect x="30" y="{66 + k * 53}" width="256" height="53" fill="{"#fecaca" if bad else BAND if not k else "#ffffff"}" stroke="{EDGE}" stroke-width="2"/>', text(42 if bad or not k else 274, 101 + k * 53, d, size=25, bold=not k or bad, anchor="start" if bad or not k else "end")]
+    parts += [box(340, 84, 280, 96, GREEN, rx=10, sw=2), text(480, 122, "Real dates sit", size=25, bold=True), text(480, 156, "on the right ✓", size=25, bold=True), arrow("M336 132H296", width=5),
+              box(340, 206, 280, 128, RED, rx=10, sw=2), text(480, 244, "Text sits on the left ✗", size=25, bold=True), text(480, 280, "June has only", size=24), text(480, 312, "30 days", size=24), arrow("M336 260L296 254", width=5)]
+    write("group-text-date.svg", svg(alt, parts + banner("One text date can stop all the grouping", col=RED)))
+
+    # L2, 1. Show Values As
+    alt = "The sales of 189, 88 and 180 make a grand total of 457. As percentages of the grand total they are 41.36%, 19.26% and 39.39%"
+    parts = [text(320, 40, "One total, two ways to show it", size=26, bold=True), *pvt(40, 72, [200, 160, 200], [["Row Labels", "Sales", "Share"], ["Ankle", "189", "41.36%"], ["Knee", "88", "19.26%"], ["Sport", "180", "39.39%"], ["Grand Total", "457", "100.00%"]], h=50, size=25, hot=[(1, 2), (2, 2), (3, 2)])]
+    x = 40
+    for w, col, t in ((41.36, BLUE, "Ankle"), (19.26, AMBER, "Knee"), (39.38, GREEN, "Sport")):
+        parts += [f'<rect x="{x:.0f}" y="338" width="{w * 5.6:.0f}" height="48" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>', text(x + w * 2.8, 370, t, size=24, bold=True)]
+        x += w * 5.6
+    write("show-values-as.svg", svg(alt, parts + banner("189 ÷ 457 = 41.36%")))
+
+    # L2, 2. A custom name
+    alt = "The heading Sum of Sales2 changes to Share of sales. The name Sales is not allowed, because the list has a field with that name"
+    parts = [text(320, 40, "Give the value a clear name", size=26, bold=True), box(20, 78, 258, 76, GREY_BOX, rx=8, sw=2), text(149, 126, "Sum of Sales2", size=28, bold=True), arrow("M288 116H350", width=6), box(360, 78, 260, 76, GREEN, rx=8, sw=2), text(490, 126, "Share of sales ✓", size=28, bold=True),
+             box(20, 206, 600, 170, RED, rx=12, sw=2), text(320, 250, "✗ Sales", size=30, bold=True), text(320, 298, "PivotTable field name already exists.", size=27), text(320, 346, "The list has a field called Sales", size=24)]
+    write("custom-name.svg", svg(alt, parts + banner("Use a name that is not in the list")))
+
+    # L2, 3. Running total
+    alt = "Six bars get taller from January to June, because each bar adds its month to the months before. The bar for May is the first one over the line at 350"
+    parts = [text(320, 40, "Add up as you go", size=26, bold=True)]
+    acc = 0
+    for k, (m, v) in enumerate((("Jan", 89), ("Feb", 36), ("Mar", 85), ("Apr", 108), ("May", 55), ("Jun", 135))):
+        x, s = 34 + k * 98, 0.5
+        parts += [f'<rect x="{x}" y="{346 - acc * s:.0f}" width="80" height="{acc * s:.0f}" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="2"/>'] if acc else []
+        parts += [f'<rect x="{x}" y="{346 - (acc + v) * s:.0f}" width="80" height="{v * s:.0f}" fill="#fde68a" stroke="{AMBER[1]}" stroke-width="2"/>', text(x + 40, 338, str(acc + v), size=24, bold=True), text(x + 40, 376, m, size=24)]
+        acc += v
+    parts += [f'<path d="M24 346H616" stroke="{INK}" stroke-width="4"/>', f'<path d="M24 171H616" stroke="#b91c1c" stroke-width="4" stroke-dasharray="12 8"/>', text(30, 160, "350", size=25, bold=True, anchor="start", fill="#b91c1c")]
+    write("running-total.svg", svg(alt, parts + banner("May is the first month over 350")))
+
+    # L2, 4. Difference
+    alt = "The sales of each month from September to November, with the change from the month before: nothing for Sep, 48 more in Oct and 76 more in Nov"
+    parts = [text(320, 40, "Compare with the month before", size=26, bold=True)]
+    for k, (m, v) in enumerate((("Sep", 95), ("Oct", 143), ("Nov", 219))):
+        x = 40 + k * 210
+        parts += [f'<rect x="{x}" y="{340 - v}" width="140" height="{v}" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="3"/>', text(x + 70, 340 - v / 2 + 10, str(v), size=29, bold=True), text(x + 70, 374, m, size=25)]
+    parts += [f'<path d="M24 340H616" stroke="{INK}" stroke-width="4"/>', box(152, 128, 128, 50, AMBER, rx=8, sw=2), text(216, 163, "+48", size=28, bold=True), box(362, 60, 128, 50, AMBER, rx=8, sw=2), text(426, 95, "+76", size=28, bold=True), arrow("M110 238L172 186", width=5), arrow("M320 190L382 118", width=5)]
+    write("difference-from.svg", svg(alt, parts + banner("The first month has nothing before it")))
+
+    # L3, 1. Profit
+    alt = "The Insert Calculated Field box has the name Profit and the formula =Sales-Costs. The pivot table gets a new column: Ankle 111, Knee 45 and Sport 106"
+    parts = [text(320, 40, "A new field from two old ones", size=26, bold=True), f'<rect x="20" y="62" width="600" height="128" rx="6" fill="#f8fafc" stroke="{INK}" stroke-width="3"/>', text(150, 104, "Name", size=25, anchor="end"), box(166, 74, 434, 44, WHITE_BOX, rx=4, sw=2), text(180, 105, "Profit", size=26, bold=True, anchor="start"),
+             text(150, 162, "Formula", size=25, anchor="end"), box(166, 132, 434, 44, WHITE_BOX, rx=4, sw=2), text(180, 163, "=Sales-Costs", size=26, bold=True, mono=True, anchor="start"), arrow("M320 194V216", width=5),
+             *pvt(70, 220, [190, 150, 160], [["Row Labels", "Sales", "Profit"], ["Ankle", "189", "111"], ["Knee", "88", "45"], ["Sport", "180", "106"]], h=43, size=24, hot=[(1, 2), (2, 2), (3, 2)])]
+    write("calculated-field-profit.svg", svg(alt, parts + banner("The list itself does not change")))
+
+    # L3, 2. Totals first
+    alt = "For ankle socks, Excel first adds up the sales, 189, and the profit, 111. Then it divides 111 by 189 and shows 58.73%"
+    parts = [text(320, 40, "Add first, divide second", size=26, bold=True)]
+    for x, col, n, vals, t in ((20, BLUE, "Profit", "15 + 32 + 9 + 55", "111"), (330, AMBER, "Sales", "27 + 54 + 18 + 90", "189")):
+        parts += [box(x, 62, 290, 176, col, rx=12, sw=2), text(x + 145, 104, n, size=27, bold=True), text(x + 145, 146, vals, size=25), arrow(f"M{x + 145} 158V184", width=5), text(x + 145, 222, t, size=34, bold=True), arrow(f"M{x + 145} 244L{320 + (-50 if x < 100 else 50)} 286", width=5)]
+    parts += [box(120, 294, 400, 86, GREEN, rx=12, sw=2), text(320, 350, "111 ÷ 189 = 58.73%", size=33, bold=True)]
+    write("calculated-field-totals.svg", svg(alt, parts + banner("The formula works with the totals")))
+
+    # L3, 3. Average of percentages
+    alt = "A big order of 900 with a margin of 10% and a tiny order of 20 with a margin of 60%. The average of 10% and 60% is 35%, but the real margin is 102 divided by 920, which is 11.09%"
+    parts = [text(320, 40, "A tiny order must not count as much", size=26, bold=True), box(20, 62, 470, 104, BLUE, rx=10, sw=2), text(255, 104, "Big order: sales of 900", size=26, bold=True), text(255, 144, "margin 10%", size=26), box(506, 62, 114, 104, AMBER, rx=10, sw=2), text(563, 104, "20", size=26, bold=True), text(563, 144, "60%", size=26),
+             box(20, 188, 600, 88, RED, rx=10, sw=2), text(320, 224, "Average of the percentages", size=24), text(320, 260, "(10% + 60%) ÷ 2 = 35% ✗", size=29, bold=True), box(20, 292, 600, 88, GREEN, rx=10, sw=2), text(320, 328, "Total profit ÷ total sales", size=24), text(320, 364, "102 ÷ 920 = 11.09% ✓", size=29, bold=True)]
+    write("average-of-percentages.svg", svg(alt, parts + banner("Divide the totals")))
+
+    # L3, 4. Quotes
+    alt = "The formula =Costs/Packs sold does not work, because Excel reads two words. With single quotes, =Costs/'Packs sold', it works"
+    parts = [text(320, 40, "Where does the name end?", size=26, bold=True)]
+    for y, col, f, t in ((64, RED, "=Costs/Packs sold", "✗ Excel sees two words"), (234, GREEN, "=Costs/'Packs sold'", "✓ One name, in single quotes")):
+        parts += [box(20, y, 600, 154, col, rx=12, sw=2), text(320, y + 66, f, size=36, bold=True, mono=True), text(320, y + 122, t, size=27, bold=True)]
+    write("field-name-quotes.svg", svg(alt, parts + banner("One word needs no quotes")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -1288,3 +1422,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_6b()
+    section_7()

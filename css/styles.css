@@ -8738,6 +8738,13 @@ button.pv-chip { cursor: pointer; }
 .pv-chartbar, .pv-chartfields { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 8px; margin: 0 0 8px; }
 .pv-chartfields { align-items: center; font-size: 0.88rem; }
 @media (max-width: 767.98px) { .pv { padding: 8px; } .pv-more { width: 44px; height: 38px; } .pv-fields label, .pv-menu-item, .pv-chip { min-height: 40px; } .pv-fbtn { width: 30px; height: 30px; } }
+/* Excel Expert, Section 7 (js/excel-pivot-plus.js): the right-click menu and the Insert Calculated Field box */
+.pv-insert { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.pv-panel input.pv-formula { width: 100%; max-width: 26rem; box-sizing: border-box; font-family: Consolas, Menlo, monospace; }
+.pv-panel > div > .xl-panel-field { margin: 0 0 8px; }
+.pv-panel [hidden] { display: none; }
+.pv-panel .pv-del { margin: 0 0 10px; }
+.pv-grid td[data-f] { cursor: cell; }
 /* Exam charts (Excel Advanced, Section 8): js/excel-charts.js */
 .cx { box-sizing: border-box; min-width: 0; margin: 10px 0; padding: 10px; border: 1px solid var(--xl-grid); border-radius: 6px; }
 .cx[hidden], .cx-panel[hidden], .cx-cut[hidden], .cx-bar[hidden] { display: none; }
