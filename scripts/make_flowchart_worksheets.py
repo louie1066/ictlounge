@@ -1,0 +1,98 @@
+"""Makes the printable worksheet and answers for a section of Flowcharts Basic (files/flowchart-course/section-N-worksheet.pdf and -answers.pdf, A4), printed by Chrome
+with Playwright. Run: python3 scripts/make_flowchart_worksheets.py. The same list also makes the online worksheet (content/flowchart-course/worksheet-N.json, shown on
+the notes page by js/flowchart-course.js, part 5), so all three always match. In options and words the right answer comes first; both versions show them from A to Z."""
+import json
+import subprocess
+import sys
+from html import escape
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from playwright.sync_api import sync_playwright   # noqa: E402
+from make_flowchart_section1 import FC, ALL, chart, choose, draw, until   # noqa: E402
+from make_logic_worksheets import CSS, line   # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+FILES = ROOT / "files" / "flowchart-course"
+CROSS, HUNGRY, DOOR = "Is the shop open?", "Is the bird hungry?", "Is the balloon big?"
+
+
+def story(text, code, cases, *checks):
+    d = draw("", "", code, "", symbols=ALL, cases=cases, checks=checks)
+    return {"text": text, "flow": d["flow"], "checks": [c["type"] for c in d["checks"]]}
+
+
+SHEETS = {1: {
+    "symbols": ["decision", "terminator", "process"],
+    "order": {"text": "You want to eat an orange. Which step is first? Write a number for each step.",
+              "steps": ["Pick an orange", "Peel the orange", "Eat the orange", "Wash your sticky hands"],
+              "shown": ["Eat the orange", "Wash your sticky hands", "Pick an orange", "Peel the orange"]},
+    "follow": {**chart("Go to the shop", "Walk to the shop", *choose(CROSS, ["Buy some milk"], ["Look at the sign"]), *until("Are you home?", "Walk on")),
+               "asks": [["The shop is open. What do you do straight after the first question?", ["Buy some milk", "Look at the sign", "Walk on"]],
+                        ["The shop is not open. Which step do you never do?", ["Buy some milk", "Look at the sign", "Walk on"]],
+                        ["The answers to \u201cAre you home?\u201d are No, No, Yes. How many times do you walk on?", ["3 times", "1 time", "2 times"]]]},
+    "words": [["A question goes in a", ".", ["decision", "process", "terminator"]],
+              ["Put", "step in each box.", ["one", "two", "every"]],
+              ["Both paths must lead on to", ".", ["STOP", "START", "a loop"]],
+              ["An arrow that goes back to an earlier step makes a", ".", ["loop", "question", "symbol"]]],
+    "gaps": {**chart("Feed the bird", "(1)", *choose("(2)?", ["(3)"]), "(4)"), "text": "Every day, you open the cage. If the bird is hungry, you give it seeds. Then you close the cage. Which words go in each symbol?",
+             "right": ["Open the cage", HUNGRY, "Give it seeds", "Close the cage"], "extra": []},
+    "draw": [story("Is the bin full? If Yes, empty the bin. Then wash your hands, every time.", [*choose("Is the bin full?", ["Empty the bin"]), "Wash your hands"],
+                   {"When the bin is full": {"Is the bin full?": ["yes"]}, "When the bin is not full": {"Is the bin full?": ["no"]}}, "decision"),
+             story("Blow into the balloon until it is big. Then tie a knot.", [*until(DOOR, "Blow into the balloon"), "Tie a knot"],
+                   {"Big after 1 blow": {DOOR: ["yes"]}, "Big after 3 blows": {DOOR: ["no", "no", "yes"]}}, "loop")],
+    "mistake": {"text": "Ella draws a loop: \u201cEat a grape. Is the bowl empty?\u201d Her Yes arrow and her No arrow both go back to \u201cEat a grape\u201d. What is wrong?",
+                "options": ["The loop has no way out. The Yes arrow must go on to the next step.", "A loop must not have a question. She must take the diamond away.", "The arrows must go back to START. Then the flowchart begins again.", "Nothing is wrong. She eats grapes until the bowl is empty."]}}}
+
+
+def picture(spec, width=None):
+    """A flowchart (or one empty symbol) as SVG, from js/flowchart-core.js."""
+    js = "const F=require('./js/flowchart-core.js'),s=JSON.parse(process.argv[1]);console.log(F.toSvg(s.type?{words:['Yes','No'],shapes:[{id:1,type:s.type,text:'',x:200,y:26}],lines:[]}:F.fromPseudocode(s.code)))"
+    svg = subprocess.run(["node", "-e", js, json.dumps(spec)], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return svg.replace("<svg ", f'<svg style="width:{width};height:auto;max-width:100%" ', 1) if width else svg
+
+
+def options(o, done):
+    return "".join(f'<div class="opt{" yes" if done and t == o[0] else ""}">{escape(t)}</div>' for t in sorted(o))
+
+
+def sheet_html(q, done):
+    names = {"terminator": "Terminator", "process": "Process", "decision": "Decision"}
+    symbols = "".join(f'<div class="cell"><b>{"abc"[k]}</b>{picture({"type": s})}{line(names[s], done, "70%")}</div>' for k, s in enumerate(q["symbols"]))
+    order = "".join(f'<div class="row">{line(str(q["order"]["steps"].index(s) + 1), done, "2.6rem")} {s}</div>' for s in q["order"]["shown"])
+    asks = "".join(f'<div class="ask"><p><b>{"abc"[k]}</b> {a}</p>{options(o, done)}</div>' for k, (a, o) in enumerate(q["follow"]["asks"]))
+    words = "".join(f'<li>{a} {line(o[0], done, "8rem")}{" " if b[0].isalpha() else ""}{b}</li>' for a, b, o in q["words"])
+    gaps = "".join(f'<div class="row"><b>({k})</b> {line(w, done, "14rem")}</div>' for k, w in enumerate(q["gaps"]["right"], 1))
+    draws = "".join(f'<div class="cell"><p><b>{"ab"[k]}</b> {d["text"]}</p><div class="board">{picture({"code": d["flow"]["answer"]}, "auto") if done else "<small>Draw the flowchart here.</small>"}</div></div>' for k, d in enumerate(q["draw"]))
+    return f'''<h2>1. Name each symbol</h2><div class="three">{symbols}</div>
+<h2>2. Put the steps in order</h2><p>{q["order"]["text"]}</p><div class="pair">{order}</div>
+<h2>3. Follow the flowchart. Circle the right answer</h2><div class="side"><div>{picture(q["follow"], "262px")}</div><div>{asks}</div></div>
+<h2 class="new">4. Finish the sentences</h2><p>Words to use: {", ".join(sorted(w[2][0] for w in q["words"]))}</p><ol type="a">{words}</ol>
+<h2>5. Finish the flowchart</h2><p>{q["gaps"]["text"]}</p><div class="side"><div>{picture(q["gaps"], "230px")}</div><div><p>Words to use: {", ".join(sorted(q["gaps"]["right"]))}</p>{gaps}</div></div>
+<h2 class="new">6. Read the story. Draw the flowchart</h2><div class="two">{draws}</div>
+<h2>7. Find the mistake</h2><p>{q["mistake"]["text"]}</p>{line(q["mistake"]["options"][0] if done else "", done)}{"" if done else line("", False)}'''
+
+
+MORE = '''.side{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}.ask{margin:0 0 14px}.ask p{margin:0 0 4px}.row{margin:0 0 12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.two .cell p{min-height:4.4em;margin:0 0 8px}.board{border:1.5px solid #9ca3af;border-radius:6px;height:560px;padding:8px;box-sizing:border-box;text-align:center}.board small{display:block;text-align:left}.opt{width:auto}.yes{width:max-content;max-width:100%}'''
+
+
+def page(number, title, body, done):
+    kind = "Answers" if done else "Worksheet"
+    name = "" if done else '<div class="top"><div>Name: <span class="line" style="width:16rem">&nbsp;</span></div><div>Date: <span class="line" style="width:9rem">&nbsp;</span></div></div>'
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Flowcharts Basic, Section {number}: {title}. {kind}</title><style>{CSS}{MORE}</style></head><body>'
+            f'<h1>Section {number}: {title}. {kind}</h1><div>Flowcharts Basic</div>{name}{body}<p class="foot">Compute Lounge, computelounge.com</p></body></html>')
+
+
+if __name__ == "__main__":
+    FILES.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        g = b.new_page()
+        for number, title in ((1, "Everyday Flowcharts"),):
+            (FC / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            for done, end in ((False, "worksheet"), (True, "answers")):
+                g.set_content(page(number, title, sheet_html(SHEETS[number], done), done))
+                g.pdf(path=str(FILES / f"section-{number}-{end}.pdf"), prefer_css_page_size=True, print_background=True, tagged=True)
+                print("wrote", f"section-{number}-{end}.pdf")
+        b.close()

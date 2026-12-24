@@ -1,0 +1,232 @@
+"""Flowcharts Basic in Chrome: does every lesson from start to end (taps at 390, mouse at 768, keyboard at 1280), answers each question wrong and then right, checks that every
+draw task fails at first and passes when the flowchart is drawn with the buttons, then does the notes page and the online worksheet, tests saved work and the help
+ladder, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_flowchart_lessons.py [folder for pictures] [--only=decisions]"""
+import functools, http.server, json, re, subprocess, sys, threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "build")))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/flowchart-course/", "computelounge-flowcharts-v1", ".pc-step.is-current "
+ONLY = next((a[7:].split(",") for a in sys.argv if a.startswith("--only=")), None)
+sys.argv = [a for a in sys.argv if not a.startswith("--only=")]
+SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+if SHOTS: SHOTS.mkdir(parents=True, exist_ok=True)
+DIR = ROOT / "content" / "flowchart-course"
+course = json.loads((DIR / "course.json").read_text(encoding="utf-8"))
+SECTIONS = [s for s in course["sections"] if s.get("file")]
+LESSONS = [les for s in SECTIONS for les in json.loads((DIR / s["file"]).read_text(encoding="utf-8"))["lessons"] if not ONLY or les["id"] in ONLY]
+bad = n = 0
+def ok(good, label, extra=""):
+    global bad, n
+    n += 1
+    if not good:
+        bad += 1
+        print("FAIL", label, extra)
+
+NAMES = {"terminator": "Terminator", "process": "Process", "decision": "Decision"}
+def laid(code):
+    js = "const F=require('./js/flowchart-core.js');console.log(JSON.stringify(F.fromPseudocode(process.argv[1])))"
+    return json.loads(subprocess.run(["node", "-e", js, code], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+    def page(w, theme="light", state=None, still=True):
+        ph = w < 768
+        c = b.new_context(viewport={"width": w, "height": 900}, has_touch=ph, is_mobile=ph, reduced_motion="reduce" if still else "no-preference")
+        c.add_init_script(f"try{{localStorage.setItem('fixwise-theme','{theme}');if(!sessionStorage.s){{sessionStorage.s=1;" + (f"localStorage.setItem('{KEY}',{json.dumps(json.dumps(state))})" if state else "") + "}}catch(e){}")
+        g = c.new_page()
+        g.errs = []
+        g.on("pageerror", lambda e: g.errs.append(str(e)))
+        return g
+    def presser(g, w):
+        def press(q):
+            q = g.locator(q).first if isinstance(q, str) else q.first
+            if w < 768: q.tap()
+            elif w < 1000: q.click()
+            else: q.focus(); g.keyboard.press("Enter")
+        return press
+
+    def build(g, w, box, flow, where):
+        """Draws the answer on the board in box (a CSS selector), from whatever is there, with the buttons that a learner uses."""
+        press, want, begin = presser(g, w), laid(flow["answer"]), flow.get("start")
+        begin = laid(begin) if isinstance(begin, str) else begin or {"shapes": [], "lines": []}
+        text, old = {s["id"]: s["text"] for s in want["shapes"]}, {s["id"]: s["text"] for s in begin["shapes"] if s["text"] not in flow.get("without", [])}
+        joined = {(old[l["from"]], old[l["to"]]) for l in begin["lines"] if l["from"] in old and l["to"] in old}
+        names = {s["id"]: f"{NAMES[s['type']]}: {s['text']}" for s in want["shapes"]}
+        def part(name): return g.locator(box + f'[data-shape][aria-label="{name}"], {box}[data-shape][aria-label="{name}, selected"]')
+        have = [re.sub(", selected$", "", x) for x in g.locator(box + "[data-shape]").evaluate_all("l => l.map(e => e.getAttribute('aria-label'))")]
+        texts = [names[s["id"]] for s in want["shapes"]]
+        def words(t):
+            q = g.locator(box + "[data-wordlist] button").get_by_text(t, exact=True)
+            press(q)
+        if len(have) == len(texts) and sorted(have) == sorted(texts) and have != texts and not any(s["type"] == "decision" for s in want["shapes"]):   # the right steps in the wrong order
+            ids = sorted(g.locator(box + "[data-shape]").evaluate_all("l => l.map(e => Number(e.getAttribute('data-shape')))"))   # the selected symbol is drawn last
+            for i, t in zip(ids, texts):
+                if t.startswith("Process"): press(box + f'[data-shape="{i}"]'); words(t.split(": ", 1)[1])
+            return
+        for s in want["shapes"]:
+            if part(names[s["id"]]).count(): continue
+            into = [l for l in want["lines"] if l["to"] == s["id"] and part(names[l["from"]]).count()]
+            into.sort(key=lambda l: next(x["type"] for x in want["shapes"] if x["id"] == l["from"]) == "decision")
+            if into:
+                one = text[into[0]["from"]]
+                press(part(names[into[0]["from"]]))
+                if not one.endswith("?") and s["type"] != "terminator":      # it goes in between
+                    for two in [y for x, y in joined if x == one]: joined.remove((one, two)); joined.add((s["text"], two))
+                joined.add((one, s["text"]))
+            press(box + f'[data-add="{s["type"]}"]')
+            if s["type"] != "terminator": words(s["text"])
+            ok(part(names[s["id"]]).count() == 1, where + f": {names[s['id']]} is on the board")
+        for l in want["lines"]:      # the arrows that the buttons did not add
+            text = {s["id"]: s["text"] for s in want["shapes"]}
+            if (text[l["from"]], text[l["to"]]) in joined: continue
+            press(part(names[l["from"]]))
+            g.locator(box + "[data-join]").select_option(label=text[l["to"]])
+
+    # 1. Every lesson from start to end
+    for w in (390, 768, 1280):
+        g = page(w)
+        press = presser(g, w)
+        for les in LESSONS:
+            g.goto(B + les["id"] + ".html"); g.wait_for_timeout(250)
+            cont = g.locator(".pc-continue")
+            for k, st in enumerate(les["steps"]):
+                where = f"{w} {les['id']} {k + 1}"
+                ok(g.locator(".pc-step").nth(k).evaluate("e => e.classList.contains('is-current')"), where + ": is on show")
+                if st["type"] == "quiz":
+                    ok(g.locator(CUR + ".fa--wait").count() == bool(st.get("watch")), where + ": the run waits for the answer")
+                    right = int(g.locator(CUR + "[data-pc-quiz]").get_attribute("data-answer"))
+                    for pick in ((right + 1) % len(st["options"]), right):
+                        g.locator(CUR + ".quiz-option").nth(pick).click()
+                        press(CUR + "[data-pc-action]")
+                        ok(cont.is_enabled() == (pick == right), where + f": option {pick}")
+                    g.wait_for_timeout(60)
+                    ok(g.locator(CUR + ".fa--wait").count() == 0, where + ": now it can run")
+                if st["type"] == "fill":
+                    for word in re.findall(r"\[\[(.+?)\]\]", "".join(st["code"])):
+                        g.locator(CUR + "[data-pc-tile]:not(:disabled)").get_by_text(word, exact=True).first.click()
+                    press(CUR + "[data-pc-action]")
+                    ok(cont.is_enabled(), where + ": the right words pass", g.inner_text(CUR + "[data-pc-feedback]"))
+                if st.get("watch"):
+                    for t in range(len(st["watch"]["tries"])):
+                        if len(st["watch"]["tries"]) > 1: press(g.locator(CUR + ".fa-try").nth(t)); press(CUR + ".fa-go")   # choosing plays it: pause, then step
+                        nxt = g.locator(CUR + ".fa-step").nth(1)
+                        for _ in range(30):
+                            if not nxt.is_enabled(): break
+                            press(nxt)
+                        ok("finished" in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to STOP", g.inner_text(CUR + ".fa-words"))
+                        end = g.inner_text(CUR + ".lbs-text strong")
+                        wrong = st["type"] == "quiz" and ("wrong" in st["ask"] or "changed places" in st["ask"] or "before the bread" in st["ask"] or "on the Yes path in" in st["ask"])
+                        ok(end.startswith("Oh no") == wrong, where + ": how the picture ends", end)
+                if st.get("grow"):
+                    for _ in st["grow"]["why"][1:]: press(CUR + ".fa-go")
+                    ok(g.locator(CUR + ".fa-hide").count() == 0, where + ": every symbol is drawn")
+                if st["type"] == "code":
+                    press(CUR + ".pc-submit"); ok(not cont.is_enabled() and g.locator(CUR + ".pc-result.is-fail").count() == 1, where + ": the start fails")
+                    build(g, w, CUR, st["flow"], where)
+                    press(CUR + ".pc-submit"); ok(cont.is_enabled(), where + ": the drawn flowchart passes", g.inner_text(CUR + ".pc-result"))
+                    if SHOTS: g.locator(CUR + ".fc-main").screenshot(path=str(SHOTS / f"draw-{w}-{les['id']}-{k + 1}.png"))
+                    press(CUR + "[data-end]")      # Run to end, and answer Yes to each question
+                    for _ in range(4):
+                        if g.locator(CUR + "[data-yes]").is_visible(): press(CUR + "[data-yes]")
+                        if g.locator(CUR + "[data-end]").is_enabled() and not g.locator(CUR + "[data-yes]").is_visible(): press(CUR + "[data-end]")
+                        if "Oh no" not in g.inner_text(CUR + ".fc-now") and "finished" in g.inner_text(CUR + ".fc-now"): break
+                    if st["flow"].get("scene"): ok(not g.inner_text(CUR + ".lbs-text strong").startswith("Oh no"), where + ": the picture is happy", g.inner_text(CUR + ".lbs-text"))
+                ok(g.evaluate("document.documentElement.scrollWidth") <= w, where + ": the page is not too wide")
+                press(".pc-continue"); g.wait_for_timeout(30)
+            ok(g.locator("[data-pc-done]").is_visible(), f"{w} {les['id']}: finished")
+            ok(not g.errs, f"{w} {les['id']}: no script errors", g.errs)
+        g.goto(B + "index.html")
+        ok("finished" in g.inner_text("[data-pc-section-progress]"), "the course page counts the finished lessons", g.inner_text("[data-pc-section-progress]"))
+
+    # 2. The animation with movement on, saved work, Reset and the help ladder
+    if not ONLY:
+        les = next(x for x in LESSONS if x["id"] == "do-it-again")
+        k = next(i for i, s in enumerate(les["steps"]) if s.get("watch"))
+        g = page(390, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}, still=False)
+        g.goto(B + les["id"] + ".html"); g.wait_for_timeout(300)
+        g.locator(CUR + ".fa-try").nth(1).tap()
+        g.wait_for_function("document.querySelector('.pc-step.is-current .fa-words').textContent.includes('finished')", timeout=90000)
+        ok("clean" in g.inner_text(CUR + ".lbs-text strong") and "Washes: 3" in g.inner_text(CUR + ".lbs-text"), "Play goes round the loop three times", g.inner_text(CUR + ".lbs-text"))
+        k = next(i for i, s in enumerate(les["steps"]) if s["type"] == "code")
+        g = page(1280, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}})
+        g.goto(B + les["id"] + ".html"); g.wait_for_timeout(300)
+        many = lambda: g.locator(CUR + "[data-shape]").count()
+        was = many()
+        g.click(CUR + '[data-add="process"]'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(many() == was + 1, "the flowchart is saved")
+        g.click(CUR + "button:has-text('Reset board')"); ok(many() == was, "Reset brings back the start")
+        g.click(CUR + "button:has-text('Undo reset')"); ok(many() == was + 1, "Undo reset")
+        g.click(CUR + ".pc-submit"); g.click(CUR + "button:has-text('Show the next symbol')"); g.click(CUR + "button:has-text('Show the full solution')"); g.click(CUR + "button:has-text('Put it on my board')")
+        g.click(CUR + ".pc-submit"); ok(g.locator(".pc-continue").is_enabled(), "the solution from the help ladder passes")
+
+    # 3. The notes page and its worksheet
+    for s in [] if ONLY else SECTIONS:
+        notes, q = (json.loads((DIR / f"{x}-{s['number']}.json").read_text(encoding="utf-8")) for x in ("notes", "worksheet"))
+        tasks = [t for c in notes["concepts"] for t in c["practice"]]
+        for w in (390, 768, 1280):
+            g = page(w); press = presser(g, w); L = f"notes {s['number']} at {w}: "
+            g.goto(B + f"section-{s['number']}-notes.html"); g.wait_for_timeout(500)
+            ok(g.locator("[data-fa-practice] .fc-board").count() == len(tasks), L + "every practice board is there")
+            ok(g.evaluate("document.documentElement.scrollWidth") <= w, L + "not too wide")
+            for i, t in enumerate(tasks):
+                P = g.locator(".pc-practice").nth(i)
+                P.evaluate("(e, i) => e.id = 'task-' + i", i)
+                box = f"#task-{i} "
+                press(box + ".pc-submit"); ok(g.locator(box + ".pc-result.is-fail").count() == 1, L + t["title"] + ": the start fails")
+                def arrow(word):      # a tap on the line of the Yes or No arrow
+                    k = next(k for k, l in enumerate(t["starter"]["flow"]["start"]["lines"]) if l["label"] == word)
+                    x, y = g.evaluate("""([sel, k]) => { const w = document.querySelectorAll(sel + '[data-line] .lg-wire-hit')[k]; document.querySelector(sel + '[data-frame]').scrollIntoView({ block: 'center' });
+                        const f = document.querySelector(sel + '[data-frame]'), m = w.getPointAtLength(w.getTotalLength() * 0.2); f.scrollTop = 0; const p = m.matrixTransform(w.getScreenCTM()), r = f.getBoundingClientRect(); f.scrollTop = p.y - r.top - r.height / 2;
+                        const q = w.getPointAtLength(w.getTotalLength() * 0.2).matrixTransform(w.getScreenCTM()); return [q.x, q.y]; }""", [box, k])
+                    g.touchscreen.tap(x, y) if w < 768 else g.mouse.click(x, y)
+                if "Swap" in t["task"]: arrow("yes"); press(box + "[data-swap]")
+                elif "Delete" in t["task"]:
+                    arrow("no"); press(box + "[data-delete]"); press(box + '[data-shape][aria-label*="Is the plate full?"]')
+                    g.locator(box + "[data-join]").select_option(label="Put a biscuit on the plate")
+                elif "two steps" in t["task"]:
+                    word = lambda s: press(g.locator(box + "[data-wordlist] button").get_by_text(s, exact=True))
+                    press(box + '[data-shape][aria-label*=" and "]'); word("Open the book"); press(box + '[data-add="process"]'); word("Look at one page")
+                else: build(g, w, box, t["starter"]["flow"], L + t["title"])
+                press(box + ".pc-submit"); ok(g.locator(box + ".pc-result.is-pass").count() == 1, L + t["title"] + ": passes", g.inner_text(box + ".pc-result"))
+            # the worksheet
+            total = len(q["symbols"]) + 1 + len(q["follow"]["asks"]) + len(q["words"]) + 1 + len(q["draw"]) + 1
+            check, result = "#worksheet button:has-text('Check my answers')", "#worksheet > .lb-sheet > .pc-result"
+            press(check); ok(f"0 out of {total}" in g.inner_text(result), L + "empty worksheet", g.inner_text(result))
+            tick = lambda box, t: g.locator(box + " label").filter(has=g.get_by_text(t, exact=True)).first.click()
+            for k, x in enumerate(q["symbols"]): tick(f"#q1{'abc'[k]}", NAMES[x])
+            for k, x in enumerate(q["order"]["shown"]): g.locator("#q2 select").nth(k).select_option(str(q["order"]["steps"].index(x) + 1))
+            for k, x in enumerate(q["follow"]["asks"]): tick(f"#q3{'abc'[k]}", x[1][0])
+            for k, x in enumerate(q["words"]): g.locator(f"#q4{'abcd'[k]} select").select_option(x[2][0])
+            for k, x in enumerate(q["gaps"]["right"]): g.locator("#q5 select").nth(k).select_option(x)
+            for k, x in enumerate(q["draw"]): build(g, w, f"#q6{'ab'[k]} ", x["flow"], L + f"question 6{'ab'[k]}")
+            tick("#q7", q["mistake"]["options"][0])
+            press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "all right", g.inner_text(result) + str(g.locator("#worksheet .lb-q.is-wrong").evaluate_all("l=>l.map(x=>x.id+x.innerText.slice(-80))")))
+            if SHOTS: g.locator("#worksheet").screenshot(path=str(SHOTS / f"worksheet-{w}.png"))
+            g.reload(); g.wait_for_timeout(500); press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "the answers are saved", g.inner_text(result))
+            press("#worksheet button:has-text('Start again')"); press(check); ok(f"0 out of {total}" in g.inner_text(result), L + "start again")
+            press("#worksheet button:has-text('Show the answers')"); press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "the shown answers are right")
+            for a in g.locator(".xl-files a[href$='.pdf']").evaluate_all("l => l.map(a => a.getAttribute('href'))"): ok((ROOT / "build" / a.replace("../", "")).exists(), L + a)
+            ok(not g.errs, L + "no script errors", g.errs)
+
+    # 4. Every screen at four widths, light and dark
+    for w in (320, 390, 768, 1280):
+        for theme in ("light", "dark"):
+            g = page(w, theme)
+            for les in LESSONS:
+                g.goto(B + les["id"] + ".html"); g.wait_for_timeout(250)
+                for k in range(len(les["steps"])):
+                    g.evaluate("k => document.querySelectorAll('.pc-step').forEach((s, i) => s.classList.toggle('is-current', i === k))", k)
+                    ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w} {theme} {les['id']} {k + 1}: not too wide", g.evaluate("document.documentElement.scrollWidth"))
+                    if SHOTS and theme == "dark" and w in (390, 1280): g.locator(".pc-step").nth(k).screenshot(path=str(SHOTS / f"{theme}-{w}-{les['id']}-{k + 1:02}.png"))
+            if not ONLY:
+                g.goto(B + "index.html"); ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w} course page: not too wide")
+                if SHOTS: g.screenshot(path=str(SHOTS / f"course-{theme}-{w}.png"), full_page=True)
+                g.goto(B + "section-1-notes.html"); g.wait_for_timeout(400); ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w} notes: not too wide")
+                if SHOTS: g.screenshot(path=str(SHOTS / f"notes-{theme}-{w}.png"), full_page=True)
+            ok(not g.errs, f"{w} {theme}: no script errors", g.errs)
+print(n, "checks,", bad, "failed")
+sys.exit(1 if bad else 0)

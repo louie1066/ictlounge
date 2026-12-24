@@ -616,7 +616,8 @@
         pending = null;
         if (g && board.contains(g)) { join(d.pin.id, d.pin.side, Number(g.getAttribute("data-shape")), to && to.getAttribute("data-pin")); } else { say("Drop the arrow on a symbol to join it."); }
       } else if (d.pin) {
-        if (!pending) { pending = d.pin; picked = { kind: "shape", id: d.pin.id }; say("Now tap the symbol that the arrow goes to."); }
+        if (o.words && !pending && Math.hypot(d.sx - d.from[0], d.sy - d.from[1]) > 14) { picked = { kind: "shape", id: d.pin.id }; say("Selected. Tap its words."); }      // lessons: a finger in the middle of a selected symbol does not start an arrow
+        else if (!pending) { pending = d.pin; picked = { kind: "shape", id: d.pin.id }; say("Now tap the symbol that the arrow goes to."); }
         else if (pending.id === d.pin.id) { pending = null; say("Arrow cancelled."); }
         else { const a = pending; pending = null; join(a.id, a.side, d.pin.id, Math.hypot(d.sx - d.from[0], d.sy - d.from[1]) < 11 ? d.pin.side : null); }    // a finger in the middle of the symbol means the symbol, not its dot
       } else if (d.shape) {

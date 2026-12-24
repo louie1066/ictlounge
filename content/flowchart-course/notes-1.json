@@ -1,0 +1,1974 @@
+{
+ "title": "Section 1 Notes: Everyday Flowcharts",
+ "summary": "Algorithms, the four symbols, decisions, paths that join and loops, with worked examples and flowcharts to draw.",
+ "concepts": [
+  {
+   "id": "algorithms-and-flowcharts",
+   "lesson": "steps-in-order",
+   "title": "Algorithms and flowcharts",
+   "intro": "<p>You do many jobs in steps: you wrap a present, brush your teeth or follow a recipe. Steps in order that do a job are called an <strong>algorithm</strong>.</p><p>The <strong>order</strong> matters. If you close the lid before the toy is in the box, your friend gets an empty box.</p><p>A <strong>flowchart</strong> is a picture of an algorithm. Each shape is a <strong>symbol</strong>, and arrows join the symbols.</p><p>The symbol with round ends is a <strong>terminator</strong>. START shows where to begin. STOP shows where the job is finished.</p>",
+   "terms": [
+    {
+     "term": "Algorithm",
+     "say": "Steps in order that do a job.",
+     "eg": "A recipe"
+    },
+    {
+     "term": "Flowchart",
+     "say": "A picture of an algorithm, made of symbols and arrows.",
+     "eg": "START, steps, STOP"
+    },
+    {
+     "term": "Terminator",
+     "say": "The rounded symbol that starts or stops a flowchart.",
+     "eg": "START"
+    }
+   ],
+   "steps": [
+    "Put your finger on START.",
+    "Follow the arrow to the next symbol.",
+    "Read it and do what it says.",
+    "Follow the next arrow. Do this again until you get to STOP."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/present-steps.svg",
+     "alt": "Four numbered pictures with arrows between them. 1, Put the toy in the box: a teddy goes into an open box. 2, Close the lid: the box is shut. 3, Wrap the box: it has blue paper with yellow dots. 4, Tie the ribbon: it has a big red bow.",
+     "height": 874
+    },
+    {
+     "src": "flowchart-course/flowchart-parts.svg",
+     "alt": "A small flowchart with a label for each part. START: begin here. An arrow: go to the next step. A box, Close the lid: do this step. STOP: the job is finished.",
+     "height": 480
+    },
+    {
+     "src": "flowchart-course/terminator-symbol.svg",
+     "alt": "Two terminator symbols, START and STOP, with labels. They have round ends. An arrow goes out of START. An arrow goes into STOP. No arrow goes out of STOP.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "wrap a present",
+    "intro": "<p>Press Play. The dot follows the arrows, and the picture shows each step.</p>",
+    "watch": {
+     "name": "Wrap a present",
+     "code": "Put the toy in the box\nClose the lid\nWrap the box\nTie the ribbon",
+     "pick": "Try",
+     "tries": [
+      {
+       "label": "Run",
+       "ask": []
+      }
+     ],
+     "scene": "present"
+    },
+    "explain": [
+     "START: begin here.",
+     "The toy goes in first, because the box is still open.",
+     "Then the lid, the paper and the ribbon. No two steps can change places.",
+     "STOP: the present is finished."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No STOP at the end",
+     "why": "The reader does not know when the job is finished.",
+     "right": "The last arrow goes to STOP"
+    },
+    {
+     "wrong": "An arrow that leaves STOP",
+     "why": "Nothing comes after STOP.",
+     "right": "Arrows only go into STOP"
+    },
+    {
+     "wrong": "Two START symbols",
+     "why": "Nobody knows where to begin.",
+     "right": "One START"
+    }
+   ],
+   "remember": [
+    "Every flowchart has one START and at least one STOP.",
+    "The order of the steps matters."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Feed the fish",
+     "task": "<p>This flowchart has no STOP. Add it.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Open the food tin\nFeed the fish\nClose the food tin",
+       "symbols": [
+        "terminator"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "",
+         "ask": {}
+        }
+       ],
+       "start": "Open the food tin\nFeed the fish\nClose the food tin",
+       "without": [
+        "STOP"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Feed the fish",
+      "code": "Open the food tin\nFeed the fish\nClose the food tin"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Tap the last box first. Then STOP goes under it, with an arrow.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Shoes first?",
+     "task": "<p>These steps are in the wrong order. Tap a box, then tap the right words.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Put on your socks\nPut on your shoes\nTie the laces",
+       "symbols": [
+        "terminator",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "",
+         "ask": {}
+        }
+       ],
+       "start": "Put on your shoes\nTie the laces\nPut on your socks"
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Shoes first?",
+      "code": "Put on your socks\nPut on your shoes\nTie the laces"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Socks go inside shoes, so they come first.</li><li>You can only tie laces when the shoes are on.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Send a photo",
+     "task": "<p>Draw the whole flowchart. You open the camera, take a photo and send it to a friend.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Open the camera\nTake a photo\nSend it to a friend",
+       "symbols": [
+        "terminator",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "",
+         "ask": {}
+        }
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Send a photo",
+      "code": "Open the camera\nTake a photo\nSend it to a friend"
+     },
+     "explain": "<ul class=\"pc-points\"><li>START, three steps, STOP.</li><li>You cannot send a photo before you take it.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "processes-and-flow-lines",
+   "lesson": "symbols-and-arrows",
+   "title": "Processes and flow lines",
+   "intro": "<p>A <strong>process</strong> is a rectangle. It holds one thing to <strong>do</strong>, such as “Push the lever down”. Begin with a doing word: put, push, open, wait.</p><p>A <strong>flow line</strong> is an arrow. Its head points to the next step. One arrow goes into a process, and one arrow goes out.</p><p>Give each step its own box. The word “and” often means that a box has two steps.</p>",
+   "terms": [
+    {
+     "term": "Process",
+     "say": "A rectangle. Something is done.",
+     "eg": "Fill the kettle"
+    },
+    {
+     "term": "Flow line",
+     "say": "An arrow that shows which step comes next.",
+     "eg": "↓"
+    }
+   ],
+   "steps": [
+    "Read the story and find the doing words.",
+    "Draw START.",
+    "Draw one rectangle for each thing to do.",
+    "Join them with arrows, in the right order.",
+    "Draw STOP."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/process-symbol.svg",
+     "alt": "A process symbol with labels. It is a rectangle with the words Fill the kettle, which is one step to do. One arrow goes in at the top. One arrow goes out at the bottom.",
+     "height": 480
+    },
+    {
+     "src": "flowchart-course/flow-line.svg",
+     "alt": "Two boxes joined by an arrow. Open the door: do this first. The arrow points down and shows the way. Go inside: then do this.",
+     "height": 480
+    },
+    {
+     "src": "flowchart-course/one-step-in-each-box.svg",
+     "alt": "Two drawings side by side. Wrong: one box holds three steps, Get a glass, fill it and drink the water. Right: each of the three steps has its own box, with arrows between them.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "follow the arrows, not the page",
+    "intro": "<p><strong>Question:</strong> In which order do you do these steps?</p>",
+    "chart": {
+     "name": "Make a bowl of cereal",
+     "chart": {
+      "words": [
+       "Yes",
+       "No"
+      ],
+      "shapes": [
+       {
+        "id": 1,
+        "type": "terminator",
+        "text": "START",
+        "x": 90,
+        "y": 26
+       },
+       {
+        "id": 2,
+        "type": "process",
+        "text": "Get a bowl",
+        "x": 90,
+        "y": 210
+       },
+       {
+        "id": 3,
+        "type": "process",
+        "text": "Pour in the cereal",
+        "x": 260,
+        "y": 210
+       },
+       {
+        "id": 4,
+        "type": "process",
+        "text": "Add the milk",
+        "x": 260,
+        "y": 118
+       },
+       {
+        "id": 5,
+        "type": "terminator",
+        "text": "STOP",
+        "x": 260,
+        "y": 26
+       }
+      ],
+      "lines": [
+       {
+        "id": 100,
+        "from": 1,
+        "fromSide": "bottom",
+        "to": 2,
+        "toSide": "top",
+        "label": ""
+       },
+       {
+        "id": 101,
+        "from": 2,
+        "fromSide": "right",
+        "to": 3,
+        "toSide": "left",
+        "label": ""
+       },
+       {
+        "id": 102,
+        "from": 3,
+        "fromSide": "top",
+        "to": 4,
+        "toSide": "bottom",
+        "label": ""
+       },
+       {
+        "id": 103,
+        "from": 4,
+        "fromSide": "top",
+        "to": 5,
+        "toSide": "bottom",
+        "label": ""
+       }
+      ]
+     }
+    },
+    "explain": [
+     "Begin at START. The arrow goes down to “Get a bowl”.",
+     "The next arrow goes right, to “Pour in the cereal”.",
+     "Then the arrow goes <strong>up</strong> to “Add the milk”. An arrow can go in any direction.",
+     "So the order is: bowl, cereal, milk."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Get a glass and fill it",
+     "why": "This box has two steps.",
+     "right": "Get a glass, then a new box: Fill it"
+    },
+    {
+     "wrong": "Two boxes with no arrow between them",
+     "why": "The flowchart gets stuck at the first box.",
+     "right": "An arrow joins the two boxes"
+    },
+    {
+     "wrong": "Butter",
+     "why": "This is a thing, not a step. What do you do with it?",
+     "right": "Spread the butter"
+    }
+   ],
+   "remember": [
+    "Put one step in each box.",
+    "Follow the arrows, not the page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A dry brush",
+     "task": "<p>One step is missing. Put it between the two boxes.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Open the paint\nDip the brush in the paint\nPaint the paper",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "",
+         "ask": {}
+        }
+       ],
+       "start": "Open the paint\nPaint the paper"
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "A dry brush",
+      "code": "Open the paint\nDip the brush in the paint\nPaint the paper"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Tap “Open the paint”, then add a process. It goes in between.</li><li>The brush needs paint before you use it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two steps in one box",
+     "task": "<p>One box has two steps. Change its words, and add a new box for the other step.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Open the book\nLook at one page\nClose the book",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "",
+         "ask": {}
+        }
+       ],
+       "start": "Open the book and look at one page\nClose the book"
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Two steps in one box",
+      "code": "Open the book\nLook at one page\nClose the book"
+     },
+     "explain": "<ul class=\"pc-points\"><li>“And” shows that the box has two steps.</li><li>Now each box has one step.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Make toast",
+     "task": "<p>Draw the flowchart for toast from an empty board. Then run it.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Put the bread in the toaster\nPush the lever down\nWait for the toast to pop up\nSpread the butter",
+       "symbols": [
+        "terminator",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "",
+         "ask": {}
+        }
+       ],
+       "scene": "toast"
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Make toast",
+      "code": "Put the bread in the toaster\nPush the lever down\nWait for the toast to pop up\nSpread the butter"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Bread first, then the lever.</li><li>Wait before you use the butter.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "decisions-yes-or-no",
+   "lesson": "decisions",
+   "title": "Decisions",
+   "intro": "<p>Sometimes the next step depends on the answer to a question. A <strong>decision</strong> is a diamond with a question inside.</p><p>The question must have only two answers: <strong>Yes</strong> and <strong>No</strong>. So a decision has two arrows out, with a label on each one.</p><p>Say it with “if”: <strong>if</strong> it is raining, take an umbrella. <strong>If not</strong>, wear a sun hat.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Can it go in a diamond?</th></tr></thead><tbody><tr><td>Is it raining?</td><td>Yes</td></tr><tr><td>Do you have a ticket?</td><td>Yes</td></tr><tr><td>What is your name?</td><td>No: many answers</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Decision",
+     "say": "A diamond. It asks a question with two answers.",
+     "eg": "Is it raining?"
+    }
+   ],
+   "steps": [
+    "Read the question in the diamond.",
+    "Answer it: Yes or No.",
+    "Find the arrow with your answer.",
+    "Follow only this arrow.",
+    "Go back and try the other answer too."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/decision-symbol.svg",
+     "alt": "A decision symbol with labels. It is a diamond with a question inside: Is it raining? The Yes arrow goes down. The No arrow goes to the right and then down.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "umbrella or sun hat",
+    "intro": "<p>Choose an answer and watch. Then choose the other one.</p>",
+    "watch": {
+     "name": "Get ready to go out",
+     "code": "IF Is it raining? THEN\nTake an umbrella\nELSE\nWear a sun hat\nENDIF",
+     "pick": "Is it raining?",
+     "tries": [
+      {
+       "label": "Yes",
+       "ask": [
+        "yes"
+       ]
+      },
+      {
+       "label": "No",
+       "ask": [
+        "no"
+       ]
+      }
+     ],
+     "scene": "rain"
+    },
+    "explain": [
+     "The question has two answers, so it goes in a diamond.",
+     "Yes goes down to “Take an umbrella”.",
+     "No goes right to “Wear a sun hat”.",
+     "Only one of the two boxes is used. Then the flowchart stops."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "What is the weather?",
+     "why": "It has many answers, and a diamond has only two arrows.",
+     "right": "Is it raining?"
+    },
+    {
+     "wrong": "Two arrows with no labels",
+     "why": "Nobody knows which arrow is for Yes.",
+     "right": "Yes on one arrow, No on the other"
+    },
+    {
+     "wrong": "Is it raining? in a rectangle",
+     "why": "A rectangle is for something to do. This is a question.",
+     "right": "Is it raining? in a diamond"
+    }
+   ],
+   "remember": [
+    "A decision has two arrows out: Yes and No.",
+    "Always label both arrows."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The dark room",
+     "task": "<p>What do you do when the room is not dark? Add the No step and join it to STOP.</p>",
+     "starter": {
+      "flow": {
+       "answer": "IF Is the room dark? THEN\nSwitch on the light\nELSE\nLeave the light off\nENDIF",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the answer is Yes",
+         "ask": {
+          "Is the room dark?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answer is No",
+         "ask": {
+          "Is the room dark?": [
+           "no"
+          ]
+         }
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 130,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "decision",
+          "text": "Is the room dark?",
+          "x": 130,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "process",
+          "text": "Switch on the light",
+          "x": 130,
+          "y": 246
+         },
+         {
+          "id": 6,
+          "type": "process",
+          "text": "Leave the light off",
+          "x": 370,
+          "y": 246
+         },
+         {
+          "id": 8,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 130,
+          "y": 338
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 7,
+          "from": 2,
+          "fromSide": "right",
+          "to": 6,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 9,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 8,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 10,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 8,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       },
+       "without": [
+        "Leave the light off"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "The dark room",
+      "code": "IF Is the room dark? THEN\nSwitch on the light\nELSE\nLeave the light off\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Tap the diamond, then add a process. It gets the No arrow.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A T-shirt in the snow",
+     "task": "<p>Run this flowchart and answer Yes. Something is wrong! Tap the line of the Yes arrow. Then tap <strong>Swap Yes and No</strong>.</p>",
+     "starter": {
+      "flow": {
+       "answer": "IF Is it cold? THEN\nWear a coat\nELSE\nWear a T-shirt\nENDIF",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the answer is Yes",
+         "ask": {
+          "Is it cold?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answer is No",
+         "ask": {
+          "Is it cold?": [
+           "no"
+          ]
+         }
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 110,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "decision",
+          "text": "Is it cold?",
+          "x": 110,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "process",
+          "text": "Wear a coat",
+          "x": 110,
+          "y": 236
+         },
+         {
+          "id": 6,
+          "type": "process",
+          "text": "Wear a T-shirt",
+          "x": 310,
+          "y": 236
+         },
+         {
+          "id": 8,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 110,
+          "y": 328
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 7,
+          "from": 2,
+          "fromSide": "right",
+          "to": 6,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 9,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 8,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 10,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 8,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       }
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "A T-shirt in the snow",
+      "code": "IF Is it cold? THEN\nWear a coat\nELSE\nWear a T-shirt\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Yes and No were on the wrong arrows.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The lift",
+     "task": "<p>Draw the whole flowchart. Is the lift working? If Yes, take the lift. If No, use the stairs.</p>",
+     "starter": {
+      "flow": {
+       "answer": "IF Is the lift working? THEN\nTake the lift\nELSE\nUse the stairs\nENDIF",
+       "symbols": [
+        "terminator",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the answer is Yes",
+         "ask": {
+          "Is the lift working?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answer is No",
+         "ask": {
+          "Is the lift working?": [
+           "no"
+          ]
+         }
+        }
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "The lift",
+      "code": "IF Is the lift working? THEN\nTake the lift\nELSE\nUse the stairs\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>One diamond, two boxes, and both boxes go to STOP.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "paths-that-join-again",
+   "lesson": "paths-that-join",
+   "title": "Paths that join again",
+   "intro": "<p>After a decision there are two paths. They can <strong>join again</strong>, so that both go to the same next step.</p><p>Ask about each step: do I do it <strong>every time</strong>, or only <strong>sometimes</strong>? A step on one path is done only sometimes. A step after the join is done every time.</p><p>A path can have no box. Then its arrow goes past the box on the other path and joins at the next step.</p>",
+   "steps": [
+    "Draw the decision.",
+    "Draw the steps for Yes under it.",
+    "Draw the steps for No beside it. If there are none, draw only an arrow.",
+    "Join both paths to the step that is done every time.",
+    "Check that both paths get to STOP."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/paths-join.svg",
+     "alt": "A diamond asks Cheese? The Yes arrow goes to Add cheese. The No arrow goes to Add tomato. The two paths join again and go to Put the top on, which is done every time.",
+     "height": 516
+    }
+   ],
+   "example": {
+    "title": "cheese or tomato",
+    "intro": "<p>Watch the sandwich with Yes, then with No.</p>",
+    "watch": {
+     "name": "Make a sandwich",
+     "code": "Butter the bread\nIF Do you want cheese? THEN\nAdd the cheese\nELSE\nAdd the tomato\nENDIF\nPut the top slice on",
+     "pick": "Do you want cheese?",
+     "tries": [
+      {
+       "label": "Yes",
+       "ask": [
+        "yes"
+       ]
+      },
+      {
+       "label": "No",
+       "ask": [
+        "no"
+       ]
+      }
+     ],
+     "scene": "sandwich"
+    },
+    "explain": [
+     "You butter the bread every time, so this step is before the question.",
+     "Yes adds cheese. No adds tomato.",
+     "Both arrows go to “Put the top slice on”. This is the join.",
+     "The top slice goes on every time."
+    ]
+   },
+   "watch": {
+    "name": "Look after the cat",
+    "code": "IF Is the bowl empty? THEN\nFill the bowl\nENDIF\nStroke the cat",
+    "pick": "Is the bowl empty?",
+    "tries": [
+     {
+      "label": "Yes",
+      "ask": [
+       "yes"
+      ]
+     },
+     {
+      "label": "No",
+      "ask": [
+       "no"
+      ]
+     }
+    ],
+    "scene": "cat"
+   },
+   "mistakes": [
+    {
+     "wrong": "No arrow leaves the No box",
+     "why": "The No path gets stuck and never gets to STOP.",
+     "right": "An arrow joins it to the next step"
+    },
+    {
+     "wrong": "Stroke the cat on the Yes path",
+     "why": "Then the cat gets a stroke only when the bowl is empty.",
+     "right": "Stroke the cat after the join"
+    },
+    {
+     "wrong": "The same step drawn on both paths",
+     "why": "You do not need it two times.",
+     "right": "Draw it one time, after the join"
+    }
+   ],
+   "remember": [
+    "Both paths must lead on to STOP.",
+    "Paths can join again."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Stuck at home",
+     "task": "<p>One arrow is missing. Join the box to the right step.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Pack your books\nIF Do you have sport today? THEN\nPack your trainers\nELSE\nPack a snack\nENDIF\nGo to school",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the answer is Yes",
+         "ask": {
+          "Do you have sport today?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answer is No",
+         "ask": {
+          "Do you have sport today?": [
+           "no"
+          ]
+         }
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 130,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "process",
+          "text": "Pack your books",
+          "x": 130,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "decision",
+          "text": "Do you have sport today?",
+          "x": 130,
+          "y": 206
+         },
+         {
+          "id": 6,
+          "type": "process",
+          "text": "Pack your trainers",
+          "x": 130,
+          "y": 338
+         },
+         {
+          "id": 8,
+          "type": "process",
+          "text": "Pack a snack",
+          "x": 350,
+          "y": 338
+         },
+         {
+          "id": 10,
+          "type": "process",
+          "text": "Go to school",
+          "x": 130,
+          "y": 430
+         },
+         {
+          "id": 13,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 130,
+          "y": 522
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 7,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 6,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 9,
+          "from": 4,
+          "fromSide": "right",
+          "to": 8,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 11,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 10,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 14,
+          "from": 10,
+          "fromSide": "bottom",
+          "to": 13,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       }
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Stuck at home",
+      "code": "Pack your books\nIF Do you have sport today? THEN\nPack your trainers\nELSE\nPack a snack\nENDIF\nGo to school"
+     },
+     "explain": "<ul class=\"pc-points\"><li>You go to school every time, so both paths go there.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The dry plant",
+     "task": "<p>If the plant is dry, water it. Then put it in the window, every time. Add the missing No arrow.</p>",
+     "starter": {
+      "flow": {
+       "answer": "IF Is the plant dry? THEN\nWater the plant\nENDIF\nPut it in the window",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the answer is Yes",
+         "ask": {
+          "Is the plant dry?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answer is No",
+         "ask": {
+          "Is the plant dry?": [
+           "no"
+          ]
+         }
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 130,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "decision",
+          "text": "Is the plant dry?",
+          "x": 130,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "process",
+          "text": "Water the plant",
+          "x": 130,
+          "y": 246
+         },
+         {
+          "id": 6,
+          "type": "process",
+          "text": "Put it in the window",
+          "x": 130,
+          "y": 338
+         },
+         {
+          "id": 9,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 130,
+          "y": 430
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 7,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 6,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 10,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 9,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       }
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "The dry plant",
+      "code": "IF Is the plant dry? THEN\nWater the plant\nENDIF\nPut it in the window"
+     },
+     "explain": "<ul class=\"pc-points\"><li>There is nothing to do for No, so the arrow goes past the box.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Hot soup",
+     "task": "<p>Draw the whole flowchart. Get a spoon. If the soup is hot, blow on it. Then eat the soup.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Get a spoon\nIF Is the soup hot? THEN\nBlow on the soup\nENDIF\nEat the soup",
+       "symbols": [
+        "terminator",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the answer is Yes",
+         "ask": {
+          "Is the soup hot?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answer is No",
+         "ask": {
+          "Is the soup hot?": [
+           "no"
+          ]
+         }
+        }
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Hot soup",
+      "code": "Get a spoon\nIF Is the soup hot? THEN\nBlow on the soup\nENDIF\nEat the soup"
+     },
+     "explain": "<ul class=\"pc-points\"><li>You get a spoon and eat every time. You blow only sometimes.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "loops",
+   "lesson": "do-it-again",
+   "title": "Loops",
+   "intro": "<p>Some steps are done again and again. You wash the clothes until they are clean. You wait until the water boils. This is a <strong>loop</strong>.</p><p>In a flowchart, a loop is an arrow that goes <strong>back</strong> to an earlier step. You do not have to know how many times it runs.</p><p>Every loop needs a <strong>way out</strong>. So a loop has a decision: one arrow goes back, and the other goes on. The word “until” in a story often means a loop.</p>",
+   "terms": [
+    {
+     "term": "Loop",
+     "say": "Steps that are done again and again.",
+     "eg": "Wait until the water boils"
+    }
+   ],
+   "steps": [
+    "Find the step that is done again and again. Draw it first.",
+    "Under it, draw a diamond. Ask if the job is finished.",
+    "For No, draw an arrow back to the step.",
+    "For Yes, draw an arrow on to the next step. This is the way out."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/loop-parts.svg",
+     "alt": "A loop with labels. Wash: do the step. Clean?: ask if it is done. The No arrow goes back up to Wash, so you do it again. The Yes arrow goes down to Hang it up. It is the way out.",
+     "height": 520
+    }
+   ],
+   "example": {
+    "title": "wash the clothes",
+    "intro": "<p>Watch it with 1 wash, then with 3 washes.</p>",
+    "watch": {
+     "name": "Wash the clothes",
+     "code": "REPEAT\nWash the clothes\nUNTIL Are the clothes clean?\nHang them up",
+     "pick": "Clean after",
+     "tries": [
+      {
+       "label": "1 wash",
+       "ask": [
+        "yes"
+       ]
+      },
+      {
+       "label": "3 washes",
+       "ask": [
+        "no",
+        "no",
+        "yes"
+       ]
+      }
+     ],
+     "scene": "washing"
+    },
+    "explain": [
+     "Wash the clothes. This step is in the loop.",
+     "Are they clean? No: the arrow goes back, and you wash again.",
+     "Are they clean? Yes: the arrow goes on. You leave the loop.",
+     "The flowchart is the same for 1 wash and for 3 washes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Both arrows go back",
+     "why": "The loop never ends.",
+     "right": "One arrow goes back and one goes on"
+    },
+    {
+     "wrong": "The arrow goes back to START",
+     "why": "Arrows never go into START.",
+     "right": "The arrow goes back to the first step of the loop"
+    },
+    {
+     "wrong": "Three boxes: wash, wash, wash",
+     "why": "What if the clothes need four washes?",
+     "right": "One box and an arrow back"
+    }
+   ],
+   "remember": [
+    "A loop goes back to an earlier step.",
+    "Every loop needs a way out."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Toys on the floor",
+     "task": "<p>The No arrow is missing. Which step must you do again?</p>",
+     "starter": {
+      "flow": {
+       "answer": "REPEAT\nPut a toy in the box\nUNTIL Is the floor clear?\nSweep the floor",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the first answer is Yes",
+         "ask": {
+          "Is the floor clear?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answers are No, No, Yes",
+         "ask": {
+          "Is the floor clear?": [
+           "no",
+           "no",
+           "yes"
+          ]
+         }
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 160,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "process",
+          "text": "Put a toy in the box",
+          "x": 160,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "decision",
+          "text": "Is the floor clear?",
+          "x": 160,
+          "y": 206
+         },
+         {
+          "id": 7,
+          "type": "process",
+          "text": "Sweep the floor",
+          "x": 160,
+          "y": 338
+         },
+         {
+          "id": 9,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 160,
+          "y": 430
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 8,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 7,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 10,
+          "from": 7,
+          "fromSide": "bottom",
+          "to": 9,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       }
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Toys on the floor",
+      "code": "REPEAT\nPut a toy in the box\nUNTIL Is the floor clear?\nSweep the floor"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Each time, one more toy goes in the box. So the arrow goes back to that step.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Too far back",
+     "task": "<p>You open the tin again and again! Tap the line of the No arrow, then tap <strong>Delete</strong>. Then tap the diamond and join it to the right step.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Open the biscuit tin\nREPEAT\nPut a biscuit on the plate\nUNTIL Is the plate full?\nClose the biscuit tin",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the first answer is Yes",
+         "ask": {
+          "Is the plate full?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answers are No, No, Yes",
+         "ask": {
+          "Is the plate full?": [
+           "no",
+           "no",
+           "yes"
+          ]
+         }
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 160,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "process",
+          "text": "Open the biscuit tin",
+          "x": 160,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "process",
+          "text": "Put a biscuit on the plate",
+          "x": 160,
+          "y": 206
+         },
+         {
+          "id": 6,
+          "type": "decision",
+          "text": "Is the plate full?",
+          "x": 160,
+          "y": 306
+         },
+         {
+          "id": 9,
+          "type": "process",
+          "text": "Close the biscuit tin",
+          "x": 160,
+          "y": 438
+         },
+         {
+          "id": 11,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 160,
+          "y": 538
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 7,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 6,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 8,
+          "from": 6,
+          "fromSide": "left",
+          "to": 2,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 10,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 9,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 12,
+          "from": 9,
+          "fromSide": "bottom",
+          "to": 11,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       }
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Too far back",
+      "code": "Open the biscuit tin\nREPEAT\nPut a biscuit on the plate\nUNTIL Is the plate full?\nClose the biscuit tin"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The tin is open already. Only “Put a biscuit on the plate” is in the loop.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A cup of tea",
+     "task": "<p>Draw the whole flowchart. Fill the kettle and switch the kettle on. Wait until the water has boiled. Pour the water, then drink the tea.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Fill the kettle\nSwitch the kettle on\nREPEAT\nWait\nUNTIL Has the water boiled?\nPour the water\nDrink the tea",
+       "symbols": [
+        "terminator",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the first answer is Yes",
+         "ask": {
+          "Has the water boiled?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answers are No, No, Yes",
+         "ask": {
+          "Has the water boiled?": [
+           "no",
+           "no",
+           "yes"
+          ]
+         }
+        }
+       ],
+       "scene": "tea"
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "A cup of tea",
+      "code": "Fill the kettle\nSwitch the kettle on\nREPEAT\nWait\nUNTIL Has the water boiled?\nPour the water\nDrink the tea"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Only “Wait” and the question are in the loop.</li><li>The No arrow goes back to “Wait”.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "plan-a-flowchart",
+   "lesson": "robot-get-ready",
+   "title": "Plan a longer flowchart",
+   "intro": "<p>A long flowchart is made of small parts. Look for clue words in the story. They tell you which part to draw.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Clue words</th><th scope=\"col\">What kind?</th><th scope=\"col\">What to draw</th></tr></thead><tbody><tr><td>fill, open, take</td><td>Something to do</td><td>Rectangle</td></tr><tr><td>if</td><td>Only sometimes</td><td>Diamond, and a path that joins again</td></tr><tr><td>until</td><td>Do it again</td><td>Diamond, and an arrow that goes back</td></tr><tr><td>then, every time</td><td>The next step</td><td>Rectangle after the join</td></tr></tbody></table></div>",
+   "steps": [
+    "Read the story to the end.",
+    "Underline the clue words: if, until, then.",
+    "Draw one part at a time, from START down.",
+    "Run it for every answer. Follow every path with your finger."
+   ],
+   "example": {
+    "title": "go to bed",
+    "intro": "<p><strong>Story:</strong> Put on your pyjamas. If the light is on, switch it off. Count sheep until you are asleep.</p><p>Press Next symbol.</p>",
+    "grow": {
+     "name": "Go to bed",
+     "code": "Put on your pyjamas\nIF Is the light on? THEN\nSwitch it off\nENDIF\nREPEAT\nCount a sheep\nUNTIL Are you asleep?",
+     "why": [
+      "Every flowchart begins with START.",
+      "Something to do: one rectangle.",
+      "“If”: a diamond. The light is on or off, so there are two answers.",
+      "Only for Yes: switch it off.",
+      "The paths join here. You count every time. This is also the first step of the loop.",
+      "“Until”: another diamond. No goes back to “Count a sheep”.",
+      "Yes is the way out. Good night!"
+     ]
+    },
+    "explain": [
+     "“If” gives a path that goes past a box.",
+     "“Until” gives an arrow that goes back.",
+     "There are two decisions, so test both answers to each one."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Test it one time only",
+     "why": "The mistake can be on the other path.",
+     "right": "Test Yes and No for every decision"
+    },
+    {
+     "wrong": "A robot “knows” what you mean",
+     "why": "It does exactly what the flowchart says, and nothing more.",
+     "right": "Write every step"
+    }
+   ],
+   "remember": [
+    "Follow every path with your finger before you submit."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "At the beach",
+     "task": "<p>Draw the whole flowchart. Put on your swimsuit. If the sun is strong, put on sun cream. Then play on the sand.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Put on your swimsuit\nIF Is the sun strong? THEN\nPut on sun cream\nENDIF\nPlay on the sand",
+       "symbols": [
+        "terminator",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the answer is Yes",
+         "ask": {
+          "Is the sun strong?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answer is No",
+         "ask": {
+          "Is the sun strong?": [
+           "no"
+          ]
+         }
+        }
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "At the beach",
+      "code": "Put on your swimsuit\nIF Is the sun strong? THEN\nPut on sun cream\nENDIF\nPlay on the sand"
+     },
+     "explain": "<ul class=\"pc-points\"><li>“If” means that the No arrow goes past the box.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Feed the ducks",
+     "task": "<p>Draw the whole flowchart. Walk to the lake. Throw some seeds until the bag is empty. Then go home.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Walk to the lake\nREPEAT\nThrow some seeds\nUNTIL Is the bag empty?\nGo home",
+       "symbols": [
+        "terminator",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "When the first answer is Yes",
+         "ask": {
+          "Is the bag empty?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "When the answers are No, No, Yes",
+         "ask": {
+          "Is the bag empty?": [
+           "no",
+           "no",
+           "yes"
+          ]
+         }
+        }
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Feed the ducks",
+      "code": "Walk to the lake\nREPEAT\nThrow some seeds\nUNTIL Is the bag empty?\nGo home"
+     },
+     "explain": "<ul class=\"pc-points\"><li>“Until” means a loop.</li><li>You walk to the lake one time, so this step is not in the loop.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The robot's morning",
+     "task": "<p>Draw the project again, all in one go. Wake up. Look in the wardrobe until the clothes are clean. Get dressed. If it is raining, take an umbrella. Leave the house.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Wake up\nREPEAT\nLook in the wardrobe\nUNTIL Are the clothes clean?\nGet dressed\nIF Is it raining? THEN\nTake an umbrella\nENDIF\nLeave the house",
+       "symbols": [
+        "terminator",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "name": "Clean clothes, and rain",
+         "ask": {
+          "Are the clothes clean?": [
+           "yes"
+          ],
+          "Is it raining?": [
+           "yes"
+          ]
+         }
+        },
+        {
+         "name": "Dirty clothes two times, no rain",
+         "ask": {
+          "Are the clothes clean?": [
+           "no",
+           "no",
+           "yes"
+          ],
+          "Is it raining?": [
+           "no"
+          ]
+         }
+        },
+        {
+         "name": "Clean clothes, no rain",
+         "ask": {
+          "Are the clothes clean?": [
+           "yes"
+          ],
+          "Is it raining?": [
+           "no"
+          ]
+         }
+        }
+       ],
+       "scene": "robot"
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "path"
+       }
+      ]
+     },
+     "solution": {
+      "name": "The robot's morning",
+      "code": "Wake up\nREPEAT\nLook in the wardrobe\nUNTIL Are the clothes clean?\nGet dressed\nIF Is it raining? THEN\nTake an umbrella\nENDIF\nLeave the house"
+     },
+     "explain": "<ul class=\"pc-points\"><li>9 symbols: one loop and one path that goes past a box.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
