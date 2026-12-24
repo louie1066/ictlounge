@@ -4,6 +4,7 @@ Run: python3 generate.py, then python3 -m http.server 8765 -d build, then python
 Lessons come from course.json, so a new section is tested by itself. Screenshots go to /tmp/t."""
 import json
 import os
+import re
 from playwright.sync_api import sync_playwright
 
 os.makedirs("/tmp/t", exist_ok=True)
@@ -15,6 +16,7 @@ LES = [l for s in SECTIONS for l in json.load(open(C + s["file"]))["lessons"]]
 SHOW = "document.querySelectorAll('[data-pc-step]').forEach(s=>s.classList.add('is-current'));document.querySelectorAll('details').forEach(d=>d.open=true)"
 bad = n = 0
 errs = []
+ENDED = re.compile("finished|stopped at line")   # STOP ends a program too
 
 
 def chk(ok, *a):
@@ -30,8 +32,12 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 1280, "height": 1000}, accept_downloads=True)
     ctx.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url or r.request.url.startswith(("data:", "blob:")) else r.abort())
 
-    def ran(box):   # waits until the program has ended (the page may glide to the screen before it starts)
-        for _ in range(60):
+    def ran(box, answers=()):   # waits until the program has ended (the page may glide to the screen before it starts). INPUT gets the answers, then 7
+        answers = [str(a) for a in answers]
+        for _ in range(80):
+            if box.locator(".bs-ask").is_visible():
+                box.locator(".bs-field").fill(answers.pop(0) if answers else "7")
+                box.locator(".bs-field").press("Enter")
             if box.locator(".bs-status").inner_text(timeout=1000) not in ("", "Loading…") or box.locator(".py-help").is_visible():
                 break
             box.page.wait_for_timeout(50)
@@ -62,8 +68,8 @@ with sync_playwright() as p:
                 box.locator("textarea.ce-area").fill(t["solution"])
                 box.locator(".py-run").click()
                 pg.wait_for_timeout(100)
-                ran(box)
-                chk("finished" in box.locator(".bs-status").inner_text() and not box.locator(".py-help").is_visible(), les["id"], i, "solution runs")
+                ran(box, t.get("inputs", []))
+                chk(ENDED.search(box.locator(".bs-status").inner_text()) and not box.locator(".py-help").is_visible(), les["id"], i, "solution runs")
             box.locator(".pc-submit").click()
             chk("Great work" in box.locator(".pc-result").inner_text(), les["id"], i, "solution", box.locator(".pc-checks").inner_text())
         while pg.locator("[data-pc-try] .pc-try").count():
@@ -73,7 +79,7 @@ with sync_playwright() as p:
             if ex.locator(".py-run").count():
                 ex.locator(".py-run").click()
                 ran(ex)
-                chk("finished" in ex.locator(".bs-status").inner_text() and not ex.locator(".py-help").is_visible(), les["id"], "example", ex.locator("textarea").input_value())
+                chk(ENDED.search(ex.locator(".bs-status").inner_text()) and not ex.locator(".py-help").is_visible(), les["id"], "example", ex.locator("textarea").input_value())
         pg.close()
 
     # 2. notes: every example, starter and solution
@@ -81,10 +87,10 @@ with sync_playwright() as p:
         pg = page(f"section-{s['number']}-notes.html")
         for c in json.load(open(C + s["notes"]))["concepts"]:
             for t in c["practice"]:
-                r = pg.evaluate("([a,b])=>[BasicCourse.run(a),BasicCourse.run(b)].map(x=>[x.text,x.error&&x.error.message])", ["\n".join(t["starter"]), "\n".join(t["solution"])])
+                r = pg.evaluate("([a,b])=>[BasicCourse.run(a),BasicCourse.run(b,Array(9).fill(150))].map(x=>[x.text,x.error&&x.error.message])", ["\n".join(t["starter"]), "\n".join(t["solution"])])
                 chk(not r[1][1] and r[1][0], c["id"], t["title"], r)
             for m in c["mistakes"]:
-                r = pg.evaluate("a=>{const x=BasicCourse.run(a);return [x.text,x.error&&x.error.message]}", m["right"])
+                r = pg.evaluate("a=>{const x=BasicCourse.run(a,Array(9).fill(7));return [x.text,x.error&&x.error.message]}", m["right"])
                 chk(not r[1], c["id"], "mistake", m["right"], r)
         pg.locator(".pc-try").first.click()
         pg.wait_for_timeout(400)
@@ -139,6 +145,56 @@ with sync_playwright() as p:
         pg.wait_for_timeout(1700 if how == "wait" else 400)
         chk(("Stopped" if how == "stop" else "finished") in words.inner_text(), "loading", how, words.inner_text())
     pg.close()
+
+    # 3c. INPUT: a word for a number is refused, the button and Enter both work, two questions, Stop while it waits. Guess my number, played for real
+    if any(l["id"] == "ask-a-question" for l in LES):
+        for w in (390, 1280):
+            c = b.new_context(viewport={"width": w, "height": 844}, has_touch=w < 700, is_mobile=w < 700)
+            c.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url or r.request.url.startswith(("data:", "blob:")) else r.abort())
+            pg = page("ask-a-question.html", c)
+            pg.evaluate(SHOW)
+            box = pg.locator("[data-pc-task]").last
+            field, words = box.locator(".bs-field"), box.locator(".bs-status")
+            box.locator("textarea.ce-area").fill('10 INPUT "Name? ";n$\n20 INPUT "Age? ";a\n30 PRINT n$;a+1')
+            box.locator(".py-run").click()
+            field.wait_for(state="visible")
+            chk(field.evaluate("e=>e===document.activeElement") and field.get_attribute("inputmode") == "text", w, "the answer box is ready")
+            chk(pg.evaluate("e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}", field.element_handle()), w, "the answer box is in view")
+            chk(pg.evaluate("e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}", box.locator(".bs-ask button").element_handle()), w, "nothing covers Enter")
+            pg.screenshot(path=f"/tmp/t/input-{w}.png")
+            field.fill("Ann")
+            box.locator(".bs-ask button").click()
+            pg.wait_for_function("e=>e.inputMode==='decimal'", arg=field.element_handle())
+            field.fill("ten")
+            field.press("Enter")
+            chk("Type a number" in box.locator(".bs-hint").inner_text(), w, "a word is refused")
+            field.fill("12")
+            field.press("Enter")
+            pg.wait_for_timeout(300)
+            chk("finished" in words.inner_text() and not field.is_visible(), w, "INPUT ends", words.inner_text())
+            chk(pg.locator(".pc-cheat-fab").is_visible(), w, "the Cheat sheet button is back")
+            box.locator(".py-run").click()
+            field.wait_for(state="visible")
+            box.locator(".bs-bar .bs-btn").first.click()
+            chk("Stopped" in words.inner_text() and not field.is_visible(), w, "Stop while INPUT waits", words.inner_text())
+            pg.close()
+            # The project, played for real: random numbers, so the picture ends with Yes! or It was
+            pg = page("section-2-quiz-and-project.html", c)
+            pg.evaluate(SHOW)
+            box = pg.locator("[data-pc-task]").last
+            box.locator("textarea.ce-area").fill(json.loads(box.get_attribute("data-task"))["solution"])
+            box.locator(".pc-submit").click()   # Submit uses a fixed seed: Run after it must still be random
+            seen = set()
+            for k in range(8):
+                box.locator(".py-run").click()
+                pg.wait_for_function("e=>e.textContent==='Loading…'", arg=box.locator(".bs-status").element_handle())   # not the words of the last game
+                ran(box, ["5", "3", "8"])
+                chk(ENDED.search(words_ := box.locator(".bs-status").inner_text()), w, "game ends", words_)
+                seen.add(pg.evaluate("e=>e.toDataURL()", box.locator(".bs-canvas").element_handle()))
+            chk(len(seen) > 1, w, "the number is random after Submit")
+            box.scroll_into_view_if_needed()
+            pg.screenshot(path=f"/tmp/t/guess-{w}.png")
+            c.close()
 
     # 4. a learner's way through lesson 3: only the buttons on the page
     pg = page("line-numbers.html")

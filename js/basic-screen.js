@@ -200,9 +200,10 @@
       if (!bad && machine.state === "running") { wakeSound(); quiet = false; changed(); go(); }
       return bad;
     }
-    // Shows how a program ends at once, in silence (after Submit). answers: what to type at each INPUT
-    function settle(text, answers) {
-      stop(); quiet = true; answers = (answers || []).slice();
+    // Shows how a program ends at once, in silence (after Submit). answers: what to type at each INPUT. seed: for RND, the same as in the marking
+    function settle(text, answers, seed) {
+      var keep = machine.seed;
+      stop(); quiet = true; machine.seed = seed || 1; answers = (answers || []).slice();
       if (!machine.load(text).length) {
         machine.start();
         for (var i = 0; i < 1500 && (machine.state === "running" || (machine.state === "asking" && answers.length)); i++) {
@@ -210,6 +211,7 @@
         }
         machine.stop();
       }
+      machine.seed = keep;                                          // so the next Run is random again
       state = machine.state; ask.hidden = true; status.textContent = ""; paint();
     }
     function stop() {
