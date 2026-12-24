@@ -16,7 +16,7 @@ LES = [l for s in SECTIONS for l in json.load(open(C + s["file"]))["lessons"]]
 SHOW = "document.querySelectorAll('[data-pc-step]').forEach(s=>s.classList.add('is-current'));document.querySelectorAll('details').forEach(d=>d.open=true)"
 bad = n = 0
 errs = []
-ENDED = re.compile("finished|stopped at line")   # STOP ends a program too
+ENDED = re.compile("finished|stopped at line|Stopped")   # STOP ends a program too
 
 
 def chk(ok, *a):
@@ -32,9 +32,20 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 1280, "height": 1000}, accept_downloads=True)
     ctx.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url or r.request.url.startswith(("data:", "blob:")) else r.abort())
 
+    def never_ends(box):   # GO TO programs: they are stopped with the Stop button
+        return box.page.evaluate("c=>BasicCourse.run(c,Array(9).fill(7)).endless", box.locator("textarea").first.input_value())
+
     def ran(box, answers=()):   # waits until the program has ended (the page may glide to the screen before it starts). INPUT gets the answers, then 7
         answers = [str(a) for a in answers]
-        for _ in range(80):
+        if never_ends(box):
+            # the loading screen takes about 1.5 seconds
+            box.page.wait_for_timeout(2600)
+            stop = box.locator(".bs-bar .bs-btn").first
+            chk(stop.is_visible(), "Stop shows for an endless program")
+            stop.click()
+            box.page.wait_for_timeout(100)
+            return
+        for _ in range(260):
             if box.locator(".bs-ask").is_visible():
                 box.locator(".bs-field").fill(answers.pop(0) if answers else "7")
                 box.locator(".bs-field").press("Enter")
@@ -95,8 +106,8 @@ with sync_playwright() as p:
         pg.locator(".pc-try").first.click()
         pg.wait_for_timeout(400)
         pg.locator(".py-run").first.click()
-        pg.wait_for_timeout(3000)
-        chk("finished" in pg.locator(".bs-status").first.inner_text(), "notes Try it")
+        ran(pg.locator(".pc-editor").first)
+        chk(ENDED.search(pg.locator(".bs-status").first.inner_text()), "notes Try it", pg.locator(".bs-status").first.inner_text())
         pg.close()
 
     # 3. a mistake shows the yellow box, Show me selects the line, an endless loop stops, Save downloads, work is kept

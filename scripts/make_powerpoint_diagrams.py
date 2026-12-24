@@ -566,10 +566,136 @@ def section_5():
     write("credit-a-picture", "A slide with a picture of a kite and a small line under it: Photo: Ana Ruiz, CC BY 4.0. The line says what it is, who made it and which licence it has", p)
 
 
+def section_6():
+    sys.path.insert(0, str(OUT.parent.parent))
+    from generate import PPT_PAINTS, ppt_outline   # the same drawings as on the practice slides
+    import make_powerpoint_pics as new
+    import make_word_pics as old
+
+    def sh(kind, x, y, w, h, fill="teal", line="deep", sw=2.5, say="", size=20, ink="#ffffff", bold=True, dy=0, dash=False):   # a shape, w x h pixels
+        col = lambda c: PPT_PAINTS.get(c, c) if c else "none"
+        return [f'<path transform="translate({x} {y})" d="{ppt_outline(kind, w, h)}" fill="{col(fill)}" stroke="{col(line)}" stroke-width="{sw}" stroke-linejoin="round"{" stroke-dasharray=" + chr(34) + "7 5" + chr(34) if dash else ""}/>'] + ([text(x + w / 2, y + h / 2 + size * 0.36 + dy, say, size=size, bold=bold, fill=ink)] if say else [])
+
+    def draw(name, x, y, w):   # one of our pictures
+        m = new if name in new.P else old
+        W, H = (n * 100 for n in m.SIZES[name])
+        return f'<svg x="{x}" y="{y}" width="{w}" height="{w * H / W:.1f}" viewBox="0 0 {W:g} {H:g}">{"".join(m.P[name])}</svg>'
+
+    def frame(x, y, w, h, r=6):
+        return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#3f4a59" stroke-width="2.5"/>'] + [f'<circle cx="{x + a * w:.0f}" cy="{y + b * h:.0f}" r="{r}" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>' for a, b in ((0, 0), (.5, 0), (1, 0), (1, .5), (1, 1), (.5, 1), (0, 1), (0, .5))]
+
+    def tick(x, y, good, r=17):
+        return [f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GREEN[1] if good else RED[1]}"/>', f'<path d="M{x - 8} {y}l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>' if good else f'<path d="M{x - 7} {y - 7}l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>']
+
+    # Course page picture
+    write("section-6-shapes-and-text-boxes", "A slide with a small diagram: three boxes with the words Plan, Make and Show, with an arrow between them", [
+        text(240, 38, "Draw it with shapes", size=25, bold=True), slide(36, 58, 408, LINE, 4), text(60, 106, "How we work", size=28, anchor="start", bold=True),
+        *sh("round", 54, 146, 98, 74, say="Plan", size=22), *sh("right", 158, 168, 36, 30, "orange", ""), *sh("round", 200, 146, 98, 74, "darkgreen", say="Make", size=22), *sh("right", 304, 168, 36, 30, "orange", ""), *sh("round", 346, 146, 84, 74, "purple", say="Show", size=22),
+        text(240, 266, "One look, and people understand.", size=19), text(240, 322, "Shapes, fill, order, align and group", size=22)], h=340, w=480)
+
+    # 1. Text box or placeholder
+    p = [text(320, 38, "Two kinds of boxes for words", size=26, bold=True)]
+    for x, col, name, a, b in ((20, BLUE, "Placeholder", ("The layout gives it to you.", "It has its own place.", "The theme and the layout", "can change it."), ("the title", "the main text")), (330, AMBER, "Text box", ("You add it yourself.", "You choose the place.", "It stays there with", "another layout."), ("a label", "a short note"))):
+        p += [box(x, 58, 290, 400, col, rx=12), text(x + 145, 94, name, size=25, bold=True), slide(x + 35, 112, 220, LINE, 3)]
+        p += [dashed(x + 49, 122, 192, 32), text(x + 57, 146, "Our dog Rex", size=20, anchor="start", bold=True)] + ([dashed(x + 49, 160, 192, 66), *bars(x + 60, 174, [150, 120, 138], 18, 7)] if name == "Placeholder" else [draw("dog", x + 60, 160, 112), text(x + 182, 200, "Rex", size=20, anchor="start", bold=True), f'<rect x="{x + 176}" y="180" width="50" height="28" fill="none" stroke="{PP}" stroke-width="2.5"/>'])
+        p += [text(x + 145, 268 + k * 25, t, size=19) for k, t in enumerate(a)] + [text(x + 145, 382, "Good for:", size=20, bold=True), *[text(x + 145, 410 + k * 26, t, size=20) for k, t in enumerate(b)]]
+    write("text-box-or-placeholder", "Two slides. A placeholder comes from the layout, has its own place, and the theme and layout can change it. It is good for the title and the main text. A text box is one that you add yourself, in a place that you choose. It is good for a label or a short note", p)
+
+    # 2. Labels
+    p = [text(320, 38, "Labels say what people see", size=26, bold=True), slide(70, 60, 500, LINE, 4), text(96, 106, "A boat on the lake", size=27, anchor="start", bold=True), draw("sailboat", 190, 122, 260)]
+    p += [text(120, 200, "Sail", size=24, bold=True), text(504, 290, "Water", size=24, bold=True), arrow("M150 192H312", color=PP, width=4), arrow("M466 282H420", color=PP, width=4)]
+    p += [box(40, 366, 560, 92, AMBER, rx=10), text(320, 404, "Keep a label short, and put it close", size=21, bold=True), text(320, 436, "to the part that it names.", size=21, bold=True)]
+    write("label-a-picture", "A slide with a sailing boat. The label Sail is close to the sail and the label Water is close to the water. A label is short and close to the part that it names", p)
+
+    # 3. The eight shapes
+    p = [text(320, 38, "Insert > Shapes", size=26, bold=True)]
+    for k, (kind, name, w, h, use) in enumerate((("rect", "Rectangle", 104, 62, "a box"), ("round", "Rounded", 104, 62, "a step"), ("oval", "Oval", 70, 70, "a circle"), ("tri", "Triangle", 86, 70, "a roof"), ("right", "Right Arrow", 104, 58, "what is next"), ("down", "Down Arrow", 52, 74, "what is next"), ("star", "Star", 78, 74, "look here!"), ("bubble", "Bubble", 104, 58, "what I say"))):
+        x, y = 16 + (k % 4) * 154, 64 + (k // 4) * 200
+        p += [box(x, y, 146, 184, ("#f8fafc", LINE), rx=10, sw=2), *sh(kind, x + 73 - w / 2, y + 56 - h / 2, w, h), text(x + 73, y + 136, name, size=20, bold=True), text(x + 73, y + 164, use, size=18)]
+    write("eight-shapes", "Eight shapes and what they are good for: a rectangle and a rounded rectangle for boxes and steps, an oval for a circle, a triangle for a roof, a right arrow and a down arrow for what is next, a star for look here, and a speech bubble for what somebody says", p)
+
+    # 4. Words inside a shape
+    p = [text(320, 38, "Type in the shape, not on top of it", size=26, bold=True)]
+    for y, good, a, b in ((60, True, "The words are in the shape.", "Move it, and they come too."), (262, False, "The words are in a text box", "on top. They stay behind.")):
+        p += [box(16, y, 608, 190, GREEN if good else RED, rx=12), *tick(48, y + 32, good), *sh("rect", 40, y + 66, 120, 66, say="Start" if good else "", size=24, dash=True, fill="#7fa3b3"), arrow(f"M174 {y + 99}H226", color=PP, width=6), *sh("rect", 240, y + 66, 120, 66, say="Start" if good else "", size=24)]
+        p += [] if good else [text(100, y + 108, "Start", size=24, bold=True)]
+        p += [text(496, y + 96, a, size=18, bold=True), text(496, y + 124, b, size=18)]
+    write("words-inside-a-shape", "Two examples. When the word Start is typed in the shape, it moves with the shape. When the word is in a text box on top of the shape, the shape moves away and the word stays behind", p)
+
+    # 5. Shift
+    p = [text(320, 38, "Shift keeps the shape", size=26, bold=True)]
+    for x, good, w, h, a in ((20, False, 220, 96, "Drag a corner"), (330, True, 150, 150, "Hold Shift and drag")):
+        p += [box(x, 60, 290, 330, GREEN if good else ("#f8fafc", LINE), rx=12), text(x + 145, 98, a, size=22, bold=True), *sh("oval", x + 145 - 45, 116, 90, 90, "#7fa3b3", "deep", 2, dash=True), *sh("oval", x + 145 - w / 2, 226 if good else 252, w, h), *frame(x + 145 - w / 2, 226 if good else 252, w, h)]
+    p += [text(165, 380, "It can become an egg", size=20), *key(420, 402, "Shift", 110, 48, 24, ("#fde8e1", PP)), text(320, 434, "A circle stays a circle with", size=22, anchor="end")]
+    write("shift-keeps-the-shape", "Without Shift, dragging a corner can turn a circle into an egg. With the Shift key down, the circle stays a circle", p)
+
+    # 6. Fill, outline, weight
+    p = [text(320, 38, "Two colours in one shape", size=26, bold=True), *sh("oval", 210, 76, 220, 220, "yellow", "red", 16), box(20, 100, 150, 78, AMBER, rx=10), text(95, 132, "Fill", size=24, bold=True), text(95, 160, "the inside", size=20), arrow("M172 146H262", color=INK, width=4),
+         box(470, 100, 150, 78, RED, rx=10), text(545, 132, "Outline", size=24, bold=True), text(545, 160, "the edge", size=20), arrow("M468 146H430", color=INK, width=4), text(320, 338, "Weight: how thick the outline is", size=22, bold=True)]
+    for k, (w, sw) in enumerate((("1 pt", 2), ("3 pt", 6), ("6 pt", 12))):
+        p += [*sh("rect", 60 + k * 190, 362, 140, 56, "white", "red", sw), text(130 + k * 190, 452, w, size=21)]
+    write("fill-outline-weight", "A circle with a yellow fill and a red outline. The fill is the inside and the outline is the edge. Below it, three boxes with an outline of 1 pt, 3 pt and 6 pt", p)
+
+    # 7. Words that people can read in a shape
+    p = [text(320, 38, "Can you read the words?", size=26, bold=True)]
+    for k, (fill, ink, good) in enumerate((("yellow", "#ffffff", False), ("yellow", "#000000", True), ("darkblue", "#000000", False), ("darkblue", "#ffffff", True))):
+        x, y = 20 + (k % 2) * 310, 62 + (k // 2) * 160
+        p += [box(x, y, 290, 146, GREEN if good else RED, rx=12), *sh("round", x + 22, y + 26, 190, 92, fill, say="Open today", size=26, ink=ink), *tick(x + 250, y + 72, good, 20)]
+    p += [text(320, 418, "Light fill: dark words. Dark fill: light words.", size=23, bold=True), text(320, 452, "Did you change the fill? Look at the words again.", size=20)]
+    write("readable-words-in-shapes", "White words on yellow and black words on dark blue are hard to read. Black words on yellow and white words on dark blue are easy to read. Light fill, dark words. Dark fill, light words", p)
+
+    # 8. Front and back
+    p = [text(320, 38, "Which one is in front?", size=26, bold=True), *sh("oval", 90, 96, 120, 120, "orange"), *sh("tri", 60, 150, 220, 130, "darkgreen"), text(170, 316, "The hill is in front.", size=21), *sh("tri", 380, 150, 220, 130, "darkgreen"), *sh("oval", 410, 96, 120, 120, "orange"), text(490, 316, "The sun is in front.", size=21),
+         box(30, 340, 280, 116, BLUE, rx=10), text(170, 374, "Send to Back", size=22, bold=True), text(170, 404, "The sun goes behind", size=20), text(170, 430, "all the other objects.", size=20), box(330, 340, 280, 116, GREEN, rx=10), text(470, 374, "Bring to Front", size=22, bold=True), text(470, 404, "The sun goes in front of", size=20), text(470, 430, "all the other objects.", size=20)]
+    write("front-and-back", "A sun and a green hill. After Send to Back the sun is behind the hill. After Bring to Front the sun is in front of the hill", p)
+
+    # 9. Selection Pane
+    p = [text(320, 38, "The Selection Pane shows the order", size=26, bold=True), slide(20, 76, 350, LINE, 4), *sh("tri", 60, 150, 190, 104, "darkgreen"), *sh("oval", 200, 106, 90, 90, "orange"), text(310, 232, "Sunset", size=20, bold=True), box(392, 76, 232, 200, ("#f8fafc", LINE), rx=8, sw=2), text(508, 104, "Selection Pane", size=21, bold=True)]
+    p += [q for k, t in enumerate(("Text Box 3", "Oval 2", "Triangle 1")) for q in (box(406, 118 + k * 50, 204, 42, ("#ffffff", PP if k == 1 else LINE), rx=6, sw=4 if k == 1 else 2), text(508, 146 + k * 50, t, size=20))]
+    p += [text(195, 312, "Top of the list: in front", size=21), text(195, 342, "Bottom of the list: at the back", size=21), box(40, 366, 560, 92, AMBER, rx=10), text(320, 404, "Is something hidden behind a big shape?", size=22, bold=True), text(320, 436, "Click its name in the list, and it is selected.", size=20)]
+    write("selection-pane", "A slide with a hill, a sun and a text box, and the Selection Pane beside it. The list has Text Box 3 at the top, then Oval 2, then Triangle 1. The top of the list is in front, and the bottom is at the back. A click on a name selects the object", p)
+
+    # 10. Align
+    p = [text(320, 38, "Align: put them in a line", size=26, bold=True), text(160, 82, "Before", size=22, bold=True), text(480, 82, "Align Middle", size=22, bold=True)]
+    for x, ys in ((20, (112, 168, 130)), (340, (140, 140, 140))):
+        p += [q for k, y in enumerate(ys) for q in sh("rect", x + k * 96, y, 82, 60, ("teal", "darkgreen", "purple")[k], say="ABC"[k], size=26)]
+    p += [f'<path d="M332 170H628" stroke="#dc2626" stroke-width="3" stroke-dasharray="8 6"/>', arrow("M300 170H328", color=PP, width=5)]
+    for k, (n, name) in enumerate((("left", "Left"), ("center", "Center"), ("right", "Right"), ("top", "Top"), ("middle", "Middle"), ("bottom", "Bottom"))):
+        x = 22 + k * 101
+        p += [box(x, 268, 92, 118, ("#f8fafc", LINE), rx=8, sw=2), text(x + 46, 414, name, size=19, bold=True)]
+        a, b = (58, 34) if k < 3 else (22, 22)
+        if k < 3:
+            at = {"left": lambda w: x + 16, "center": lambda w: x + 46 - w / 2, "right": lambda w: x + 76 - w}[n]
+            p += [f'<rect x="{at(a)}" y="290" width="{a}" height="24" fill="#156082"/>', f'<rect x="{at(b)}" y="332" width="{b}" height="24" fill="#ffc000"/>', f'<path d="M{ {"left": x + 16, "center": x + 46, "right": x + 76}[n] } 278V374" stroke="#dc2626" stroke-width="3"/>']
+        else:
+            at = {"top": lambda h: 290, "middle": lambda h: 327 - h / 2, "bottom": lambda h: 364 - h}[n]
+            p += [f'<rect x="{x + 18}" y="{at(70)}" width="24" height="70" fill="#156082"/>', f'<rect x="{x + 52}" y="{at(40)}" width="24" height="40" fill="#ffc000"/>', f'<path d="M{x + 8} { {"top": 290, "middle": 327, "bottom": 364}[n] }H{x + 84}" stroke="#dc2626" stroke-width="3"/>']
+    p += [text(320, 454, "Top, Middle or Bottom for objects that stand side by side", size=20)]
+    write("align-objects", "Three boxes at different heights are in one straight line after Align Middle. Six small pictures show Align Left, Center, Right, Top, Middle and Bottom", p)
+
+    # 11. Distribute
+    p = [text(320, 38, "Distribute: make the gaps equal", size=26, bold=True)]
+    for y, xs, a in ((72, (40, 170, 460), "Before: a small gap and a big gap"), (252, (40, 250, 460), "Distribute Horizontally: equal gaps")):
+        p += [text(320, y + 18, a, size=22, bold=True), *[q for k, x in enumerate(xs) for q in sh("rect", x, y + 36, 120, 70, ("teal", "darkgreen", "purple")[k], say=("Mon", "Tue", "Wed")[k], size=24)]]
+        for l, r_ in ((xs[0] + 120, xs[1]), (xs[1] + 120, xs[2])):
+            p += [f'<path d="M{l + 3} {y + 120}v14M{r_ - 3} {y + 120}v14M{l + 3} {y + 127}H{r_ - 3}" stroke="{PP}" stroke-width="3.5"/>']
+    p += [text(320, 414, "The first and the last object stay where they are.", size=21), text(320, 446, "You need three or more objects.", size=21, bold=True)]
+    write("distribute-objects", "Three boxes with the words Mon, Tue and Wed. Before, there is a small gap and a big gap. After Distribute Horizontally, the gaps are equal. The first and the last box stay in their place. You need three or more objects", p)
+
+    # 12. Group and ungroup
+    p = [text(320, 38, "Group: many objects become one", size=26, bold=True)]
+    house = lambda x, y, k=1.0: [*sh("rect", x + 20 * k, y + 70 * k, 120 * k, 90 * k, "paleyellow"), *sh("tri", x, y, 160 * k, 70 * k, "darkred"), *sh("rect", x + 64 * k, y + 104 * k, 32 * k, 56 * k, "teal")]
+    p += [*house(50, 84), *frame(70, 154, 120, 90, 5), *frame(50, 84, 160, 70, 5), *frame(114, 188, 32, 56, 5), text(130, 284, "Three objects,", size=20), text(130, 310, "three frames", size=20), *key(250, 120, "Ctrl", 74, 46, 21, ("#fde8e1", PP)), text(342, 151, "+", size=26), *key(358, 120, "G", 50, 46, 21, ("#fde8e1", PP)), arrow("M250 196H408", color=PP, width=6), text(329, 228, "Group", size=22, bold=True),
+          *house(446, 84), *frame(446, 84, 160, 160), text(526, 284, "One group,", size=20), text(526, 310, "one frame", size=20)]
+    p += [box(20, 336, 290, 122, GREEN, rx=10), text(165, 370, "Now you can", size=21, bold=True), text(165, 402, "move it, copy it and", size=20), text(165, 430, "change its size as one", size=20), box(330, 336, 290, 122, BLUE, rx=10), text(475, 370, "Ungroup", size=21, bold=True), text(475, 402, "makes them separate", size=20), text(475, 430, "again: Ctrl + Shift + G", size=20)]
+    write("group-and-ungroup", "A house made of a wall, a roof and a door has three frames. After Ctrl and G it is one group with one frame. You can move, copy and resize it as one. Ungroup, Ctrl and Shift and G, makes the objects separate again", p)
+
+
 section_1()
 section_2()
 section_3()
 section_4()
 section_5()
+section_6()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

@@ -9,6 +9,7 @@ from pathlib import Path
 from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Cm, Emu, Pt
@@ -96,7 +97,7 @@ def new_deck(title):
 def add(d, layout, title, lines, right=()):
     """One slide. An empty box stays a real empty placeholder ("Click to add title")."""
     s = d.slides.add_slide(d.slide_layouts[layout])
-    for box, words in ((s.placeholders[0], [title]), (s.placeholders[1], lines)) + (((s.placeholders[2], right),) if layout == TWO else ()):
+    for box, words in ((s.placeholders[0], [title]),) + (((s.placeholders[1], lines),) if layout != ONLY else ()) + (((s.placeholders[2], right),) if layout == TWO else ()):
         if any(words):
             box.text_frame.text = "\n".join(words)
             for para in box.text_frame.paragraphs:
@@ -266,6 +267,65 @@ def section_5():
         save(d, name)
     (OUT / "boat-picture.png").write_bytes(drawing("sailboat").read())
     print("wrote boat-picture.png")
+
+
+def drawn(s, kind, x, y, w, h, words="", fill="156082", line="0A3041", ink="FFFFFF", size=18):
+    """A real shape or text box, with the places in cm and the colours of the practice slides (PPT_PAINTS in generate.py). fill or line "": none."""
+    o = s.shapes.add_textbox(Cm(x), Cm(y), Cm(w), Cm(h)) if kind == "text" else s.shapes.add_shape({"rect": MSO_SHAPE.RECTANGLE, "round": MSO_SHAPE.ROUNDED_RECTANGLE, "right": MSO_SHAPE.RIGHT_ARROW}[kind], Cm(x), Cm(y), Cm(w), Cm(h))
+    if kind != "text":
+        if fill:
+            o.fill.solid()
+            o.fill.fore_color.rgb = RGBColor.from_string(fill)
+        else:
+            o.fill.background()
+        if line:
+            o.line.color.rgb, o.line.width = RGBColor.from_string(line), Pt(1.5)
+        else:
+            o.line.fill.background()
+        o._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")   # no shadow
+    else:
+        o.text_frame.word_wrap = True
+    if words:
+        o.text_frame.text = words
+        o.text_frame.paragraphs[0].alignment = PP_ALIGN.LEFT if kind == "text" else PP_ALIGN.CENTER
+        for r in o.text_frame.paragraphs[0].runs:
+            r._r.get_or_add_rPr().set("lang", "en-GB")
+            r.font.size = Pt(size)
+            if ink:
+                r.font.color.rgb = RGBColor.from_string(ink)
+    return o
+
+
+def section_6():
+    """A talk about a class library, before and after (the last step of scripts/make_powerpoint_section6.py lists the jobs)."""
+    for name, title, done in (("section-6-practice.pptx", "Our class library (practice)", False), ("section-6-model-answer.pptx", "Our class library (model answer)", True)):
+        d = new_deck(title)
+        add(d, TITLE, "Borrow a Good Book", ["By Class 6"])
+        s = add(d, CONTENT, "Our class library" if done else "", ["Eighty books to choose from", "Open every lunch break", "Free for everyone"])
+        if not done:
+            drawn(s, "text", 2.6, 1.8, 16, 1.7, "Our class library", ink="", size=36)
+        s = add(d, ONLY, "Where to find us", [])
+        drawn(s, "round", 8, 7, 18, 6, "Room 9, next to the stairs", fill="FFFF00", ink="000000" if done else "FFFFFF", size=32)
+        s = add(d, ONLY, "Book of the month", [])
+        cover = dict(fill="DBEAFE", line="")
+        if done:
+            drawn(s, "rect", 7.5, 5.2, 19, 12.4, **cover)
+        picture(s, "owl", 10.5, 5.9, 13, alt="A brown owl sits on a branch at night")
+        drawn(s, "text", 10.5, 15.4, 13, 1.4, "Owls of the Forest", ink="000000", size=28)
+        if not done:
+            drawn(s, "rect", 7.5, 5.2, 19, 12.4, **cover)
+        s = add(d, ONLY, "How to borrow a book", [])
+        blue, orange = dict(fill="002060"), dict(fill="FFC000", line="")
+        steps = ["Choose a book", "Write down your name", "Read it", "Bring it back"][:4 if done else 3]
+        parts, gap = [], (30.27 - 4 * 5.8 - 3 * 1.8) / 6
+        for k, words in enumerate(steps):
+            x = 1.8 + k * (7.6 + 2 * gap) if done else (1.8, 10.6, 18.4)[k]
+            parts.append(drawn(s, "round", x, 8 if done else (7, 9, 7.6)[k], 5.8, 3.8, words, **{**blue, **({"fill": "14532D"} if k == 3 else {})}))
+            if k < len(steps) - 1:
+                parts.append(drawn(s, "right", x + 5.8 + gap, 9.15 if done else (9.6, 8.2)[k], 1.8, 1.5, **orange))
+        if done:
+            s.shapes.add_group_shape(parts)
+        save(d, name)
 
 
 def save(d, name):

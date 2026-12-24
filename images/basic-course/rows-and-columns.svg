@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The screen as a grid. Columns go across from 0 to 31. Rows go down from 0 to 21. The text Hi starts at row 10, column 5, for PRINT AT 10,5;"Hi".</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every square has a row and a column</text>
+  <rect x="118" y="106" width="480" height="264" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <path d="M133 106V370M148 106V370M163 106V370M178 106V370M193 106V370M208 106V370M223 106V370M238 106V370M253 106V370M268 106V370M283 106V370M298 106V370M313 106V370M328 106V370M343 106V370M358 106V370M373 106V370M388 106V370M403 106V370M418 106V370M433 106V370M448 106V370M463 106V370M478 106V370M493 106V370M508 106V370M523 106V370M538 106V370M553 106V370M568 106V370M583 106V370M118 118H598M118 130H598M118 142H598M118 154H598M118 166H598M118 178H598M118 190H598M118 202H598M118 214H598M118 226H598M118 238H598M118 250H598M118 262H598M118 274H598M118 286H598M118 298H598M118 310H598M118 322H598M118 334H598M118 346H598M118 358H598" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="118" y="226" width="480" height="12" fill="#bfdbfe" opacity="0.7"/>
+  <rect x="193" y="106" width="15" height="264" fill="#bbf7d0" opacity="0.7"/>
+  <rect x="193" y="226" width="30" height="12" fill="#0b1220"/>
+  <text x="208" y="236.0" font-size="13" text-anchor="middle" fill="#ffffff" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Hi</text>
+  <text x="125" y="98" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">0</text>
+  <text x="200.5" y="98" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">5</text>
+  <text x="590.5" y="98" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">31</text>
+  <text x="388" y="98" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">columns</text>
+  <text x="106" y="119" font-size="20" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">0</text>
+  <text x="106" y="239.0" font-size="20" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">10</text>
+  <text x="106" y="370.0" font-size="20" text-anchor="end" fill="#1d4ed8" font-weight="700" xml:space="preserve">21</text>
+  <text x="44" y="172.0" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">rows</text>
+  <rect x="160" y="392" width="320" height="66" rx="8" fill="#0b1220"/>
+  <text x="174" y="432.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">AT</tspan><tspan fill="#f8fafc"> 10,5;</tspan><tspan fill="#86efac">"Hi"</tspan></text>
+  <text x="520" y="422" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">row 10,</text>
+  <text x="520" y="448" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">column 5</text>
+</svg>

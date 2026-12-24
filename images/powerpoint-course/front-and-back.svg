@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A sun and a green hill. After Send to Back the sun is behind the hill. After Bring to Front the sun is in front of the hill</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which one is in front?</text>
+  <path transform="translate(90 96)" d="M0 60A60 60 0 0 1 120 60A60 60 0 0 1 0 60Z" fill="#ffc000" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(60 150)" d="M110 0L220 130L0 130Z" fill="#14532d" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="170" y="316" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The hill is in front.</text>
+  <path transform="translate(380 150)" d="M110 0L220 130L0 130Z" fill="#14532d" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(410 96)" d="M0 60A60 60 0 0 1 120 60A60 60 0 0 1 0 60Z" fill="#ffc000" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="490" y="316" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The sun is in front.</text>
+  <rect x="30" y="340" width="280" height="116" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="170" y="374" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Send to Back</text>
+  <text x="170" y="404" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The sun goes behind</text>
+  <text x="170" y="430" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">all the other objects.</text>
+  <rect x="330" y="340" width="280" height="116" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="374" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Bring to Front</text>
+  <text x="470" y="404" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The sun goes in front of</text>
+  <text x="470" y="430" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">all the other objects.</text>
+</svg>
