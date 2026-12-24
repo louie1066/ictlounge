@@ -1,15 +1,20 @@
 """Builds content/powerpoint-course/section-7.json (PowerPoint Basic, Section 7 Tables and Charts). Run: python3 scripts/make_powerpoint_section7.py
-PR 7a has lessons 1 to 3 (tables). PR 7b adds lessons 4 to 6 (charts, quiz and project): their cards and Remember sentences are in claude/powerpoint-course-section7-proposal.md in the project.
+Lessons 1 to 3 are about tables, 4 and 5 about charts, and 6 is the quiz and project.
 Diagrams: scripts/make_powerpoint_diagrams.py.
 
 Checked on 24 Dec 2026 against Microsoft support: Add a table to a slide (Insert > Table, the squares or Insert Table; slide text cannot be turned into a table), Add or delete table rows and columns
 (Table Layout > Rows & Columns: Insert Above, Below, Left, Right, Delete; Tab in the last cell adds a row; Table Design > Header Row; on a Mac there is no Delete Table, so select the table and
 press Delete), Change the look of a table (Table Design > Table Styles), Make your PowerPoint presentations accessible (simple tables, a header row, no merged cells, 18 pt or bigger).
 Not from a Microsoft page: a new table goes into an empty content box (PowerPoint 2007 Bible, O'Reilly), and a new table has Medium Style 2 - Accent 1, whose colours come from the theme
-(python-pptx documentation). Both are in the checks for Mark."""
+(python-pptx documentation). Both are in the checks for Mark.
+Charts, checked on the same day against Microsoft support: Use charts and graphs in your presentation (Insert > Chart, choose a type, type over the sample data in the worksheet, close it; the buttons at the upper right
+of the chart), Change the data in an existing chart (Chart Design > Edit Data), Update the data in an existing chart (Mac: Chart Design > Edit Data in Excel; drag the lower-right corner of the selected data), Change the
+format of data labels in a chart (Chart Design > Add Chart Element > Data Labels > More Data Label Options), Insert a pie chart (its title is the heading of the numbers, and its legend shows the categories).
+Not from a Microsoft page: the sample data has 4 categories and 3 series, and sample rows and columns are deleted with a right-click (a PowerPoint 2016 course book), the chart button in an empty content box (dummies.com),
+a pie shows one series (GCFGlobal). The usual sizes of the words in a new chart are in the checks for Mark."""
 import json
 
-from make_powerpoint_section1 import PC, chk, deck, img, slide
+from make_powerpoint_section1 import PC, SHOW, chk, deck, first, img, slide
 from make_powerpoint_section2 import lines, only
 
 # Key word cards and Remember boxes, as Mark approved them (24 Dec 2026)
@@ -24,11 +29,21 @@ T = {
     "Table Design tab": "A tab of tools that change how a table looks.",
     "Table Layout tab": "A tab of tools for rows, columns and cells. It shows only when you are working in a table.",
     "Table style": "A ready-made set of colours and lines for a table.",
+    "Column chart": "Upright bars that compare amounts.",
+    "Chart data": "The small grid of cells where you type the words and numbers for a chart.",
+    "Category": "The label for each group of bars, such as Monday or Tuesday.",
+    "Series": "One set of numbers in a chart. All its bars have the same colour.",
+    "Chart title": "The heading that says what the chart shows.",
+    "Change Chart Type": "Switches a chart to another kind without starting again.",
+    "Pie chart": "A circle cut into slices that show parts of a whole.",
+    "Data labels": "Numbers or percentages written on the chart.",
 }
 REM = {
     1: ["Use a table to show exact facts. Use a chart to compare numbers quickly.", "If you have only one or two facts, use words."],
     2: ["To add a table, choose Insert, then Table.", "Press Tab to go to the next cell. Press Tab in the last cell to add a new row."],
     3: ["Give every table a header row.", "Keep the table small, so that the text can be 18 pt or bigger.", "Put words on the left and line up numbers on the right."],
+    4: ["To add a chart, choose Insert, then Chart. Type your own words and numbers in place of the sample ones.", "Delete the sample rows and columns that you do not need."],
+    5: ["To change the numbers, click the chart, then choose Chart Design and Edit Data.", "Give every chart a title that says what it shows.", "Use a pie chart only for parts of a whole, with about 6 slices or fewer."],
 }
 
 # "In PowerPoint" boxes
@@ -40,6 +55,14 @@ HEADER = {"path": "Table Design > Header Row", "note": "It is a small tick box o
 ROWS = {"path": "Table Layout > Insert Below", "mouse": "right-click a cell to find <strong>Insert</strong> and <strong>Delete</strong> there too", "note": "In some versions this tab is called <strong>Layout</strong>. It is on the right, next to <strong>Table Design</strong>."}
 STYLES = {"path": "Table Design > Table Styles", "note": "PowerPoint has many styles. Point at one to see it on your table before you click. The arrow at the end of the row shows more."}
 SIZE = {"path": "Home > Font Size", "note": "Click the edge of the table first, and the new size goes to all its words. To align a column, choose <strong>Table Layout &gt; Select &gt; Select Column</strong>, then <strong>Align Right</strong>. On our practice slides, one click on <strong>Align Right</strong> does the whole column."}
+
+CHART = {"path": "Insert > Chart", "note": "Choose <strong>Column</strong> and click <strong>OK</strong>. The numbers are in a small window of their own. Type over them, then close the window. You can also click the small chart picture in an empty content box. On a Mac, the numbers open in Excel."}
+CUT = {"mouse": "right-click the number of the row or the letter of the column, then choose Delete", "note": "A blue line goes around the numbers that are in the chart. You can also drag its bottom right corner until only your own numbers are inside."}
+EDIT = {"path": "Chart Design > Edit Data", "note": "Click the chart first, or you do not see this tab. On a Mac, the button is called <strong>Edit Data in Excel</strong>."}
+HEADING = {"mouse": "click the title on the chart, select the words and type", "note": "Is there no title? Choose <strong>Chart Design &gt; Add Chart Element &gt; Chart Title</strong>."}
+KIND = {"path": "Chart Design > Change Chart Type", "note": "Choose <strong>Pie</strong> on the left and click <strong>OK</strong>. The words and numbers stay the same."}
+LABELS = {"path": "Chart Design > Add Chart Element > Data Labels", "note": "The <strong>+</strong> button beside the chart has the same list. For percentages, choose <strong>More Data Label Options</strong> and tick <strong>Percentage</strong>."}
+CHARTALT = {"mouse": "right-click the edge of the chart, then click View Alt Text", "note": "Are the words on your chart small? Click the edge of the chart, then choose <strong>Home &gt; Font Size</strong> and 18 or more. On our practice slides they are 18 pt already."}
 
 
 def term(word):
@@ -55,8 +78,17 @@ def B(n, label, fail, **kw):   # the table on slide n is as in kw (PPT_TABLE_KEY
     return chk("table", label, f"The table {fail}", slide=n, **kw)
 
 
-def fill(*rows, n=1, id=1):   # the solution line that fills in a table
-    return f"[Fill in Table {id}, slide {n}: " + " / ".join(" | ".join(r) for r in rows) + "]"
+def fill(*rows, n=1, id=1, what="Table"):   # the solution line that fills in a table, or the grid of a chart
+    return f"[Fill in {what} {id}, slide {n}: " + " / ".join(" | ".join(x or "(empty)" for x in r) for r in rows) + "]"
+
+
+def chart(*rows, kind="column", id=1, x=2.33, y=5.07, w=29.21, h=12.09, **kw):
+    """A chart on a slide. rows: its grid; the first one has "" and the names of the series. kw: "title", "lab" (data labels: "value" or "percent"), "leg" (legend), "alt", "deco", "box"."""
+    return {"chart": kind, "id": id, "x": x, "y": y, "w": w, "h": h, "data": [list(r) for r in rows], **kw}
+
+
+def G(n, label, fail, **kw):   # the chart on slide n is as in kw (PPT_CHART_KEYS in generate.py)
+    return {**chk("chart", label, f"The chart {fail}", slide=n), **kw}
 
 
 def lessons():
@@ -240,10 +272,207 @@ def lessons():
              "solution": lines([only("Bikes for a day")], "[Change Table 1, slide 1: Insert Above row 1]", "[Type in Table 1, row 1, column 1, slide 1: Bike]", "[Type in Table 1, row 1, column 2, slide 1: Price]", "[Change Table 1, slide 1: Header Row on, Insert Below row 3]",
                                "[Type in Table 1, row 4, column 1, slide 1: Child bike]", "[Type in Table 1, row 4, column 2, slide 1: $8]", "[Change Table 1, slide 1: Align column 2 Right, Text 24 pt, Style Light]")},
         ]})
+
+    # ---------- Lesson 4 ----------
+    SAMPLE = [("", "Series 1", "Series 2", "Series 3"), ("Category 1", "4.3", "2.4", "2"), ("Category 2", "2.5", "4.4", "2"), ("Category 3", "3.5", "1.8", "3"), ("Category 4", "4.5", "2.8", "5")]
+    TREES = [("", "Trees"), ("Class 5", "14"), ("Class 6", "9"), ("Class 7", "17")]
+    STALL = [("", "Cake", "Juice"), ("Monday", "12", "5"), ("Tuesday", "9", "5"), ("Wednesday", "15", "11")]
+    BIRDS = [("", "Birds"), ("Robin", "6"), ("Magpie", "3"), ("Sparrow", "11")]
+    READ = [("", "Books"), ("March", "9"), ("April", "14"), ("May", "11")]
+    out.append({
+        "id": "make-a-column-chart", "title": "Make a Column Chart",
+        "summary": "Put a chart on a slide, type your own numbers in its grid, and delete the sample ones.",
+        "steps": [
+            {"type": "learn", "title": "Taller means more",
+             "html": "<p>In lesson 1 you saw that a chart shows the biggest number at once. This is the kind of chart that people use most.</p><!--term-->"
+                     "<p>Look at the picture. Every column starts at 0. So a column that is twice as tall shows twice as much.</p>",
+             "terms": [term("Column chart")], "image": img("parts-of-a-column-chart"),
+             "cheat": [{"code": "Column chart", "say": "Compares amounts. Taller means more"}]},
+            {"type": "quiz", "title": "Predict the result", "ask": "Class 6 plants 9 more trees tomorrow. Which class has the tallest column then?",
+             "deck": deck(only("Trees we planted", pics=[chart(*TREES, title="Trees planted by each class", lab="value", leg=False)])),
+             "options": ["Class 6", "Class 5", "Class 7", "All three are the same"],
+             "answer": 0, "explain": "9 and 9 make 18. That is more than 17, so the column of Class 6 is the tallest."},
+            {"type": "learn", "title": "Put a chart on the slide",
+             "html": "<p>A new chart is not empty. It comes with sample words and numbers, and you type your own over them.</p><!--term-->"
+                     "<p>Try it:</p><ol><li>Click <strong>Chart</strong>, then <strong>Column</strong>.</li><li>Look at the grid under the slide. Click <strong>Category 1</strong> and type <strong>Robin</strong>.</li><li>Click <strong>4.3</strong> and type <strong>9</strong>. Watch the first column.</li></ol>",
+             "terms": [term("Chart data")], "image": img("a-chart-and-its-grid"), "deck": deck(slide("Birds in our garden"), tools=["charts"]),
+             "after": "<p>The chart changes while you type. You never draw the columns yourself.</p>",
+             "powerpoint": CHART, "cheat": [{"code": "Insert > Chart", "say": "Puts a chart on the slide"}]},
+            {"type": "learn", "title": "What goes where in the grid?",
+             "html": "<p>The names in the grid become the words on the chart.</p><!--term--><!--term-->"
+                     "<p>Try it: this chart has two series, Cake and Juice. On Tuesday they sold <strong>10</strong> juices, not 5. Click the chart and click <strong>Edit Data</strong>. Find the row <strong>Tuesday</strong> and the column <strong>Juice</strong>, and change the number.</p>",
+             "terms": [term("Category"), term("Series")], "image": img("categories-and-series"), "deck": deck(only("Our snack stall", pics=[chart(*STALL, title="Snacks sold on three days")]), tools=["cdata"]),
+             "after": "<p>Only one column changed. The <strong>legend</strong> under the chart tells people which colour is cake and which is juice.</p>",
+             "cheat": [{"code": "First column of the grid", "say": "The categories"}, {"code": "Top row of the grid", "say": "The names of the series"}]},
+            {"type": "quiz", "ask": "In the grid, the first column says Monday, Tuesday and Wednesday. The top row says Cake and Juice. How many series does the chart have?",
+             "options": ["2", "3", "5", "6"],
+             "answer": 0, "explain": "Cake and Juice are the two series. Monday, Tuesday and Wednesday are the categories."},
+            {"type": "learn", "title": "Take away the sample numbers",
+             "html": "<p>The sample has 4 categories and 3 series. You often need fewer. If you leave them, your audience sees numbers that mean nothing.</p>"
+                     "<p>Try it: click the chart and click <strong>Edit Data</strong>.</p><ol><li>Click <strong>Series 3</strong>, then <strong>Delete Column</strong>.</li><li>Do the same with <strong>Series 2</strong>.</li><li>Click <strong>Category 4</strong>, then <strong>Delete Row</strong>.</li></ol>",
+             "image": img("delete-the-sample-data"), "deck": deck(only("Birds in our garden", pics=[chart(("", "Birds", "Series 2", "Series 3"), ("Robin", "6", "2.4", "2"), ("Magpie", "3", "4.4", "2"), ("Sparrow", "11", "1.8", "3"), SAMPLE[4])]), tools=["cdata"]),
+             "after": "<p>Now everything on the chart is true. With only one series, PowerPoint also uses its name as the title.</p>",
+             "powerpoint": CUT, "cheat": [{"code": "Delete Row / Delete Column", "say": "Takes sample numbers out of the chart"}], "remember": REM[4]},
+            {"type": "quiz", "ask": "You type your own numbers over Series 1, and you do nothing with Series 2 and Series 3. What does your audience see?",
+             "options": ["Extra columns that mean nothing", "Only your own numbers", "An empty slide", "A table"],
+             "answer": 0, "explain": "PowerPoint does not know which numbers are yours. Delete the columns that you do not need."},
+            {"type": "fill", "ask": "Complete the steps.",
+             "code": ["1. Click Insert, then [[Chart]].", "2. Type over the [[sample]] words.", "3. [[Delete]] the extra rows."],
+             "extra": ["Table", "Align"],
+             "explain": "Type your own words and numbers, and take away the rest. Then only your facts are on the slide."},
+            {"type": "code", "title": "Find the mistake: whose numbers are these?",
+             "html": "<p>Lena counted how many cups of soup they sold. She typed her own numbers, but she forgot something.</p>"
+                     "<ul><li>Find the sample numbers that are still in the grid.</li><li>Delete them. Keep Friday, Saturday and Sunday, with one column of numbers.</li></ul>",
+             "deck": deck(only("The soup stall", pics=[chart(("", "Cups of soup", "Series 2", "Series 3"), ("Friday", "24", "2.4", "2"), ("Saturday", "41", "4.4", "2"), ("Sunday", "33", "1.8", "3"), SAMPLE[4])]), tools=["cdata"]),
+             "hint": "Click the chart and click Edit Data. Click Series 3 and then Delete Column. Do the same with Series 2. Click Category 4 and then Delete Row.",
+             "checks": [G(1, "Only Lena's own words and numbers are in the chart", "{got}.", cells=[("", "Cups of soup"), ("Friday", "24"), ("Saturday", "41"), ("Sunday", "33")])],
+             "solution": lines([only("The soup stall")], "[Change Chart 1, slide 1: Delete column D, Delete column C, Delete row 5]")},
+            {"type": "code", "title": "Your turn: books we read",
+             "html": "<p>A reading club counted its books. Show the numbers in a column chart.</p><ol><li>Insert a <strong>column chart</strong>.</li><li>In the grid, type <strong>Books</strong> in place of Series 1.</li>"
+                     "<li>Type these categories and numbers:<ul><li>March: 9</li><li>April: 14</li><li>May: 11</li></ul></li><li>Delete the sample rows and columns that you do not need.</li></ol>",
+             "deck": deck(slide("Our reading club"), tools=["charts"]),
+             "hint": "Click Chart, then Column. Click Series 1 and type Books. Press Enter to go down, and type 9, 14 and 11. Click Category 1 and type March, and so on. Then delete Series 2, Series 3 and Category 4.",
+             "checks": [G(1, "There is a column chart", "{got}. Use Change Chart Type, or delete it and start again.", kind="column"), G(1, "The grid has only Books, March, April and May, with the right numbers", "{got}.", cells=READ),
+                        G(1, "The chart is on the slide, below the title", "{got}.", inside=True, clear=True)],
+             "solution": lines([slide("Our reading club")], "[Insert Column Chart on slide 1]", fill(*READ, what="Chart"))},
+        ]})
+
+    # ---------- Lesson 5 ----------
+    PETS5 = [("", "Pets"), ("Dog", "9"), ("Cat", "7"), ("Fish", "4"), ("Rabbit", "5")]
+    ROUTE = [("", "Pupils"), ("Walk", "12"), ("Bus", "9"), ("Bicycle", "6"), ("Car", "3")]
+    TEMPS = [("", "Degrees"), ("Monday", "14"), ("Tuesday", "19"), ("Wednesday", "11")]
+    WATER = [("", "Litres"), ("Shower", "50"), ("Toilet", "30"), ("Kitchen", "20")]
+    out.append({
+        "id": "change-a-chart", "title": "Change the Numbers, the Title and the Chart Type",
+        "summary": "Edit the data of a chart, give it a clear title, turn it into a pie chart and add data labels.",
+        "steps": [
+            {"type": "learn", "title": "The numbers have changed",
+             "html": "<p>You do not need a new chart when a number changes. Open the grid again.</p>"
+                     "<p>Try it: two more people got a dog. Click the chart, then click <strong>Edit Data</strong>. Change <strong>9</strong> to <strong>11</strong>. Then click the first empty cell under Rabbit and type <strong>Bird</strong>, with the number <strong>2</strong> beside it.</p>",
+             "image": img("edit-data-changes-the-chart"), "deck": deck(only("Pets in our street", pics=[chart(*PETS5, title="Pets in Mill Street", leg=False)]), tools=["cdata"]),
+             "after": "<p>The first column is taller now, and there is a new column for the birds. Words that you type right under the grid become a new category.</p>",
+             "powerpoint": EDIT, "cheat": [{"code": "Chart Design > Edit Data", "say": "Opens the grid with the numbers"}]},
+            {"type": "learn", "title": "Say what the chart shows",
+             "html": "<p>A new chart is called <strong>Chart Title</strong>, or it has the name of its series. Neither tells people much.</p><!--term-->"
+                     "<p>Try it: click the chart, then click <strong>Chart Title</strong> above the slide. Type <strong>How we come to school</strong> and click <strong>OK</strong>.</p>",
+             "terms": [term("Chart title")], "image": img("clear-chart-titles"), "deck": deck(only("Our class", pics=[chart(*ROUTE, title="Chart Title", leg=False)]), tools=["celems"]),
+             "after": "<p>Now somebody who missed the start of your talk still understands the numbers.</p>",
+             "powerpoint": HEADING, "cheat": [{"code": "Chart title", "say": "Says what the chart shows"}]},
+            {"type": "quiz", "ask": "A chart shows how many visitors came to a museum in each month of summer. Which chart title is best?",
+             "options": ["Museum visitors in summer", "Chart Title", "Numbers", "Look at this!"],
+             "answer": 0, "explain": "It says who was counted and when. The other titles fit any chart, so they do not help."},
+            {"type": "learn", "title": "Parts of a whole",
+             "html": "<p>Sometimes the question is not “Which is the biggest?” but “How big a part of everything is it?” Then you need another kind of chart.</p><!--term--><!--term-->"
+                     "<p>Try it: click the chart, click <strong>Change Chart Type</strong> and choose <strong>Pie</strong>. Do about half of the pupils walk, or fewer?</p>",
+             "terms": [term("Pie chart"), term("Change Chart Type")], "image": img("column-chart-or-pie-chart"), "deck": deck(only("Our class", pics=[chart(*ROUTE, title="How we come to school")]), tools=["ctype"]),
+             "after": "<p>The slice for Walk is a little less than half of the circle. All the slices together are the whole class. A pie shows only <strong>one series</strong>.</p>",
+             "powerpoint": KIND, "cheat": [{"code": "Change Chart Type", "say": "Column to pie, or back again"}, {"code": "Pie chart", "say": "For parts of a whole"}]},
+            {"type": "quiz", "ask": "Which of these fits a pie chart?",
+             "options": ["What a class of 30 eats for lunch, one answer each", "The height of five mountains", "The temperature on seven days", "The price of three phones"],
+             "answer": 0, "explain": "All the answers together make one whole: the class. Mountains, days and phones do not add up to anything."},
+            {"type": "learn", "title": "Write the numbers on the chart",
+             "html": "<p>Two slices can look nearly the same. Then a number helps.</p><!--term-->"
+                     "<p>Try it: click the chart and click <strong>Chart Elements</strong>. Choose <strong>Value</strong>. Then open the list again and choose <strong>Percentage</strong>.</p>",
+             "terms": [term("Data labels")], "image": img("data-labels-on-a-pie"), "deck": deck(only("Our class", pics=[chart(*ROUTE, kind="pie", title="How we come to school")]), tools=["celems"]),
+             "after": "<p>12 of the 30 pupils walk. That is 40%. PowerPoint works out the percentages for you.</p>",
+             "powerpoint": LABELS, "cheat": [{"code": "Data labels", "say": "Values or percentages on the chart"}], "remember": REM[5]},
+            {"type": "learn", "title": "A chart for everyone",
+             "html": "<p>A person who cannot see the chart needs <strong>alt text</strong>, as with a picture. Say what kind of chart it is and what it tells you. You do not have to read out every number.</p>"
+                     "<p>Try it: click the chart and click <strong>Alt Text</strong>. Type <strong>Pie chart: most pupils walk or take the bus</strong> and click <strong>Done</strong>.</p>",
+             "image": img("alt-text-for-a-chart"), "deck": deck(only("Our class", pics=[chart(*ROUTE, kind="pie", title="How we come to school", lab="percent")]), tools=["alt", "celems"]),
+             "after": "<p>Good alt text gives the message of the chart: walking and the bus are the two biggest slices.</p>",
+             "powerpoint": CHARTALT, "cheat": [{"code": "Alt text for a chart", "say": "Its kind and its message"}]},
+            {"type": "quiz", "title": "Predict the result", "ask": "This chart has two series. You change it to a pie chart. What do you see?",
+             "deck": deck(only("Our snack stall", pics=[chart(*STALL, title="Snacks sold on three days")])),
+             "options": ["One pie, with only the numbers for cake", "Two pies beside each other", "One pie with six slices", "An error message"],
+             "answer": 0, "explain": "A pie shows only one series, and it takes the first one. For two series, keep the column chart."},
+            {"type": "fill", "ask": "Complete the sentences.",
+             "code": ["To change a number: [[Edit Data]].", "Parts of a whole: a [[pie]] chart.", "Every chart needs a [[title]]."],
+             "extra": ["Themes", "header row"],
+             "explain": "Right numbers, the right kind of chart and a clear title: then people understand it in a few seconds."},
+            {"type": "code", "title": "Find the mistake: a pie of temperatures",
+             "html": "<p>This pie chart shows the temperature on three days. But three temperatures together are not a whole of anything. The title does not help either.</p>"
+                     "<ul><li>Change it to a <strong>column chart</strong>.</li><li>Give it the title <strong>Temperature on three days</strong>.</li></ul>",
+             "deck": deck(only("Weather in our town", pics=[chart(*TEMPS, kind="pie", title="Chart Title")]), tools=["ctype", "celems"]),
+             "hint": "Click the chart. Click Change Chart Type and choose Column. Then click Chart Title, type the new title and click OK.",
+             "checks": [G(1, "It is a column chart", "{got}. Use Change Chart Type.", kind="column"), G(1, "The title says Temperature on three days", "{got}.", title=["temperature on three days"])],
+             "solution": lines([only("Weather in our town")], "[Change Chart 1, slide 1: Type Column, Title Temperature on three days]")},
+            {"type": "code", "title": "Your turn: where does the water go?",
+             "html": "<p>A family used 100 litres of water in one day. The chart is not ready yet.</p><ol><li>The number for <strong>Shower</strong> is wrong. It should be <strong>50</strong>.</li><li>These are parts of a whole, so make it a <strong>pie chart</strong>.</li>"
+                     "<li>Give it a title that has the word <strong>water</strong> in it.</li><li>Show the <strong>percentages</strong> on the chart.</li><li>Write <strong>alt text</strong> for it, with three words or more.</li></ol>",
+             "deck": deck(only("One day at home", pics=[chart(WATER[0], ("Shower", "5"), *WATER[2:])]), tools=["cdata", "ctype", "celems", "alt"]),
+             "hint": "Click the chart. Use Edit Data and change 5 to 50. Use Change Chart Type for the pie. Click Chart Title and type, for example, How we use our water. Then open Chart Elements and choose Percentage. Use Alt Text last.",
+             "checks": [G(1, "The numbers are 50, 30 and 20", "{got}.", cells=WATER), G(1, "It is a pie chart", "{got}. Use Change Chart Type.", kind="pie"), G(1, "The chart title has the word water in it", "{got}.", title=["water"]),
+                        G(1, "The percentages are on the chart", "{got}. Open Chart Elements and choose Percentage.", labels="percent"), G(1, "The chart has alt text", "{got}.", alt=True)],
+             "solution": lines([only("One day at home")], "[Type in Chart 1, row 2, column 2, slide 1: 50]", "[Change Chart 1, slide 1: Type Pie, Title How we use our water, Data Labels Percentage]", "[Alt text Chart 1, slide 1: Pie chart: half of the water is for the shower]")},
+        ]})
+
+    # ---------- Lesson 6 ----------
+    # The survey is made up: 40 students, one answer to each question
+    CLUBS6 = [("", "Votes"), ("Art", "8"), ("Chess", "6"), ("Coding", "12"), ("Football", "14")]
+    WHEN = [("", "Votes"), ("Lunch time", "10"), ("After school", "24"), ("Saturday", "6")]
+    NEW = [("Club", "Day", "Place"), ("Football", "Tuesday", "Sports field"), ("Coding", "Thursday", "Room 8")]
+    POST = [first("Club Survey Results", "40 students, one answer to each question"), slide("The two winners"), only("The best time", pics=[chart(*WHEN)]), slide("Our two new clubs")]
+    out.append({
+        "id": "section-7-quiz-and-project", "title": "Section 7 Quiz and Project",
+        "summary": "Check what you know, then show the results of a survey with two charts and a table, here and in PowerPoint.",
+        "steps": [
+            {"type": "learn", "title": "What you can do now",
+             "html": "<p>You have finished the first five lessons of this section. Now you can:</p><ul><li>choose between words, a table and a chart</li><li>insert a table and fill it in</li><li>give it a header row, and keep it small and easy to read</li>"
+                     "<li>make a column chart with your own numbers</li><li>change the numbers, the title and the kind of a chart</li><li>add data labels and alt text</li></ul><p>This lesson has a short quiz and a project. You can open the cheat sheet at any time.</p>"},
+            {"type": "quiz", "ask": "You want to show the day, the time and the room of four classes. What do you use?",
+             "options": ["A table", "A column chart", "A pie chart", "One long sentence"],
+             "answer": 0, "explain": "These are exact facts about many things. There is nothing to add up or compare."},
+            {"type": "quiz", "ask": "The cursor is in the last cell of a table. Which key makes a new row?",
+             "options": ["Tab", "Enter", "Esc", "F5"],
+             "answer": 0, "explain": "Tab goes to the next cell. After the last cell there is no next one, so PowerPoint makes a new row."},
+            {"type": "quiz", "ask": "In a table, a column of numbers is easiest to compare when the numbers are on the right.", "options": ["True", "False"], "answer": 0,
+             "explain": "True. Then the ones are under the ones, and the tens are under the tens."},
+            {"type": "quiz", "ask": "What do you do with the sample rows that you do not need in a new chart?",
+             "options": ["Delete them", "Make them white", "Leave them", "Cover them with a shape"],
+             "answer": 0, "explain": "Delete them from the grid. Then only your own numbers are in the chart."},
+            {"type": "quiz", "ask": "Which button opens the grid with the numbers of a chart?",
+             "options": ["Edit Data", "Header Row", "Table Styles", "Align"],
+             "answer": 0, "explain": "Click the chart, then choose Chart Design and Edit Data."},
+            {"type": "quiz", "ask": "A pie chart is a good choice for the heights of six buildings.", "options": ["True", "False"], "answer": 1,
+             "explain": "False. The heights are not parts of a whole. Use a column chart."},
+            {"type": "quiz", "ask": "In a survey, 20 of 40 people say Yes. How big is the slice for Yes in the pie chart?",
+             "options": ["Half of the circle", "A quarter of the circle", "The whole circle", "Twenty small slices"],
+             "answer": 0, "explain": "20 is half of 40, so the slice is half of the circle, or 50%."},
+            {"type": "fill", "ask": "Complete the sentences.",
+             "code": ["The top row: a [[header row]].", "One set of numbers: a [[series]].", "25% on a pie: [[data label]]."],
+             "extra": ["footer", "theme"],
+             "explain": "With these words you can find every tool on the Table Design and Chart Design tabs."},
+            {"type": "code", "project": True, "title": "Project: Club survey results",
+             "html": "<p>A school asked 40 students about new clubs. (The survey is made up.) Show the results.</p>"
+                     "<ol><li><strong>Slide 2:</strong> insert a <strong>column chart</strong> with one series, <strong>Votes</strong>: Art 8, Chess 6, Coding 12, Football 14. Give it the title <strong>Which new club do you want?</strong></li>"
+                     "<li><strong>Slide 3:</strong> change the chart to a <strong>pie chart</strong>. Give it the title <strong>When should clubs meet?</strong> and show the <strong>percentages</strong>.</li>"
+                     "<li>Write <strong>alt text</strong> for both charts.</li>"
+                     "<li><strong>Slide 4:</strong> insert a <strong>table</strong> with 3 columns and 3 rows:<ul><li>Top row: Club, Day, Place</li><li>Football: Tuesday, Sports field</li><li>Coding: Thursday, Room 8</li></ul></li>"
+                     "<li>Run the slide show from slide 1 to the last slide.</li></ol>",
+             "deck": deck(*POST, tools=["charts", "alt", "tables", "show"]),
+             "hint": "Slide 2: click Chart, then Column. Type your own words and numbers over the sample ones, and delete Series 2 and Series 3. You need all four rows. Then click Chart Title. Slide 3: click the chart and use Change Chart Type, Chart Title and Chart Elements. Slide 4: click Table and choose 3x3. Do the slide show last.",
+             "checks": [G(2, "Slide 2: a column chart with the votes for the four clubs", "on slide 2 {got}.", kind="column", cells=CLUBS6), G(2, "Slide 2: the chart title says Which new club do you want?", "on slide 2 {got}.", title=["which new club do you want"]),
+                        G(3, "Slide 3: a pie chart with the votes for the three times", "on slide 3 {got}.", kind="pie", cells=WHEN), G(3, "Slide 3: the chart title says When should clubs meet?", "on slide 3 {got}.", title=["when should clubs meet"]), G(3, "Slide 3: the percentages are on the chart", "on slide 3 {got}. Open Chart Elements and choose Percentage.", labels="percent"),
+                        G(2, "Slide 2: the chart has alt text", "on slide 2 {got}.", alt=True), G(3, "Slide 3: the chart has alt text", "on slide 3 {got}.", alt=True),
+                        B(4, "Slide 4: a table with the two new clubs", "on slide 4 {got}.", cells=NEW, any=True), B(4, "Slide 4: Header Row is on, and the words are 18 pt or bigger", "on slide 4 {got}.", header=True, min_size=18), SHOW],
+             "solution": lines(POST, "[Insert Column Chart on slide 2]", fill(*CLUBS6, n=2, what="Chart"), "[Change Chart 1, slide 2: Title Which new club do you want?]", "[Alt text Chart 1, slide 2: Column chart: Football has the most votes, then Coding]",
+                               "[Change Chart 1, slide 3: Type Pie, Title When should clubs meet?, Data Labels Percentage]", "[Alt text Chart 1, slide 3: Pie chart: more than half of the students want clubs after school]",
+                               "[Insert Table on slide 4: 3 columns, 3 rows]", fill(*NEW, n=4), "[Run the slide show from slide 1]")},
+            {"type": "learn", "title": "Now try it in PowerPoint", "practice": True,
+             "html": "<p>Do the same kind of job in the real program. The practice file is a talk about a school recycling week. Its numbers are made up.</p>"
+                     "<ol><li>Download the practice file and open it in PowerPoint. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li>"
+                     "<li><strong>Slide 2:</strong> this plan is hard to read. Delete the words and make a table with 3 columns and 4 rows: <strong>Day</strong>, <strong>What to bring</strong> and <strong>Where</strong> in the top row.</li>"
+                     "<li><strong>Slide 3:</strong> turn <strong>Header Row</strong> on, make the words 20 pt, and align the prices on the right.</li>"
+                     "<li><strong>Slide 4:</strong> delete the sample numbers that are still in the chart. Give the chart the title <strong>Bags of paper from each class</strong>.</li>"
+                     "<li><strong>Slide 5:</strong> change the chart to a pie chart. Add the title <strong>What was in our bins?</strong>, percentages and alt text.</li>"
+                     "<li>Press <kbd>F5</kbd> and look at every slide. Then save the file with a clear name.</li></ol>",
+             "after": "<p>Compare your slides with the model answer. Your colours and styles can be different. What matters is that people can read every word, and that every number on the charts is yours.</p>"},
+        ]})
     return out
 
 
-POS = [1, 3, 0, 2, 1, 3, 0, 2]   # where the right answer goes (0 = A) in each question with four options
+POS = [1, 3, 0, 2, 1, 3, 0, 2, 3, 1, 0, 2, 3, 0, 1, 2, 0, 3, 1, 2]   # where the right answer goes (0 = A) in each question with four options
 
 
 def main():

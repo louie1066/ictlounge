@@ -136,6 +136,44 @@ async def main():
                     elif w.startswith("Style"): await press(tt + ".ppt-pb-tstyle"); await pick7(w[6:])
                     else: raise SystemExit("no hands for: " + w)
                 return True
+            # Charts: the grid under the slide
+            t4 = CUR + ".ppt-charttab "
+            async def grid4(i):   # chart 1 of slide i is selected and its grid is open
+                if await pg.get_attribute(thumb(i), "aria-current") is None: await press(thumb(i))
+                if not await pg.locator(CUR + ".ppt-frame.is-chart").count(): await (pg.locator(CUR + ".ppt-slide.is-live .ppt-chart").tap(force=True) if phone else pg.click(CUR + ".ppt-slide.is-live .ppt-chart"))
+            async def open4(i):
+                await grid4(i)
+                if not await pg.is_visible(CUR + ".ppt-sheet"): await press(t4 + ".ppt-pb-cdata")
+            box4 = lambda r, c: press(CUR + f".ppt-dcell >> nth={(r - 1) * 4 + c - 1}")
+            async def cut4(what, k): await box4(*((k, 1) if what == "row" else (1, k))); await press(CUR + (".ppt-delrow" if what == "row" else ".ppt-delcol"))
+            async def chart_line(l):   # True when it was a line about charts
+                m = re.match(r"\[Insert (Column|Pie) Chart on slide (\d+)\]$", l)
+                if m:
+                    if await pg.get_attribute(thumb(int(m[2]) - 1), "aria-current") is None: await press(thumb(int(m[2]) - 1))
+                    await press(CUR + ".ppt-rb-chart"); await press(CUR + f"[data-pick={m[1].lower()}]"); return True
+                m = re.match(r"\[Fill in Chart 1, slide (\d+): (.+)\]$", l)
+                if m:   # type over the sample, a click for each cell, then delete what is left
+                    await open4(int(m[1]) - 1); rows = [[x.strip().replace("(empty)", "") for x in r.split("|")] for r in m[2].split(" / ")]
+                    for r, row in enumerate(rows, 1):
+                        for c, x in enumerate(row, 1):
+                            if x: await box4(r, c); await pg.keyboard.type(x)
+                    for r in range(5, len(rows), -1): await cut4("row", r)
+                    for c in range(4, len(rows[0]), -1): await cut4("column", c)
+                    return True
+                m = re.match(r"\[Type in Chart 1, row (\d), column (\d), slide (\d+): (.+)\]$", l)
+                if m: await open4(int(m[3]) - 1); await box4(int(m[1]), int(m[2])); await pg.keyboard.type(m[4]); return True
+                m = re.match(r"\[Alt text Chart 1, slide (\d+): (.+)\]$", l)
+                if m: await grid4(int(m[1]) - 1); await press(t4 + ".ppt-pb-alt"); await pg.fill(CUR + ".wd-altfield textarea", m[2]); await press(CUR + ".ppt-alt-ok"); return True
+                m = re.match(r"\[Change Chart 1, slide (\d+): (.+)\]$", l)
+                if not m: return False
+                await grid4(int(m[1]) - 1)
+                for w in m[2].split(", "):
+                    if w.startswith("Delete"): await open4(int(m[1]) - 1); await cut4(w.split()[1], int(w[-1]) if w[-1].isdigit() else "ABCD".index(w[-1]) + 1)
+                    elif w.startswith("Type"): await press(t4 + ".ppt-pb-ctype"); await pick7(w[5:])
+                    elif w.startswith("Title"): await press(t4 + ".ppt-pb-ctitle"); await pg.fill(CUR + ".ppt-titlefield input", w[6:]); await press(CUR + ".ppt-title-ok")
+                    elif w.startswith("Data Labels"): await press(t4 + ".ppt-pb-celems"); await pick7(w[12:])
+                    else: raise SystemExit("no hands for: " + w)
+                return True
             for l in [x for x in extra if x.startswith("[Delete Table")]: await table_line(l); extra.remove(l)   # its box comes back, and words go there
             for i, w in enumerate(want):
                 lay = {"Two Content": "two", "Section Header": "section", "Title Only": "only", "Title and Content": "content"}.get(w.pop("layout", [""])[0])
@@ -252,7 +290,7 @@ async def main():
                     return True
                 return False
             for l in extra:
-                if await table_line(l) or await shape_line(l): continue
+                if await chart_line(l) or await table_line(l) or await shape_line(l): continue
                 m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
                 if m:
                     i, name = int(m[3]) - 1, m[2]
