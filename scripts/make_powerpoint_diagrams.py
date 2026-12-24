@@ -971,7 +971,7 @@ def section_8():
     write("does-it-need-movement", "A choice: should people see this later than the rest of the slide? If no, use no animation: titles, pictures and words can be there from the start. If yes, use Appear or Fade, for answers, steps and one point at a time. It looks fun is not a good reason", p)
 
 
-def section_9():   # lessons 1 to 3
+def section_9():
     MOVE = "#1d4ed8"
 
     def tick(x, y, good, r=17):
@@ -1029,6 +1029,53 @@ def section_9():   # lessons 1 to 3
         p += [text(x + 58, 277, "This makes sense" if good else "The label is too early", size=21, anchor="start", bold=True)]
     p += [text(320, 450, "The words for a picture come from its alt text.", size=21)]
     write("reading-order-one-two-three", "The slide At the farm twice, with a picture and the label The farm in May. In the first one the label is read before the picture, so it is too early. In the second one a screen reader says the title, then the alt text Green hills and the sun, then the label. This makes sense", p)
+
+    # 7. Two screens
+    p = [text(320, 38, "Two screens, one talk", size=26, bold=True), text(160, 78, "Your screen", size=23, bold=True), text(480, 78, "The big screen", size=23, bold=True), f'<rect x="16" y="92" width="290" height="226" rx="8" fill="#262626" stroke="{LINE}" stroke-width="4"/>', f'<rect x="334" y="92" width="290" height="226" rx="8" fill="#0f172a" stroke="{LINE}" stroke-width="4"/>']
+    p += [slide(28, 106, 160), text(108, 158, "Fly it", size=30, bold=True), slide(200, 106, 96), text(248, 140, "Next", size=19), text(30, 232, "0:42", size=22, anchor="start", bold=True, fill="#ffffff"), f'<rect x="100" y="210" width="196" height="96" rx="4" fill="#fff6cc"/>', text(112, 240, "Hold up the kite.", size=20, anchor="start"), text(112, 270, "Ask: who has", size=20, anchor="start"), text(112, 296, "one at home?", size=20, anchor="start")]
+    p += [slide(344, 128, 270), text(479, 218, "Fly it", size=50, bold=True), box(16, 336, 290, 122, GREEN, rx=10), text(161, 372, "Only you see this", size=22, bold=True), text(161, 404, "slide, next slide,", size=20), text(161, 432, "time and notes", size=20), box(334, 336, 290, 122, BLUE, rx=10), text(479, 372, "Your audience sees this", size=22, bold=True), text(479, 404, "only the slide", size=20)]
+    write("your-screen-and-the-big-screen", "Two screens with the same talk. Your screen is Presenter view: it shows the slide Fly it, the next slide, the time 0:42 and the notes Hold up the kite, Ask: who has one at home? The big screen, which your audience sees, shows only the slide Fly it", p)
+
+    # 8. Keys in the show
+    p = [text(320, 38, "Useful keys in the slide show", size=26, bold=True)]
+    for k, (ks, a, b, col) in enumerate(((("B",), "Black screen", "Press it again to go back", AMBER), (("4", "Enter"), "Go to slide 4", "Type any slide number", BLUE), (("\u2192",), "Next slide", "The space bar works too", GREEN), (("\u2190",), "Slide before", "If you went too far", GREEN), (("Esc",), "End the show", "Back to your slides", RED))):
+        y, x = 60 + k * 82, 40
+        p += [box(16, y, 608, 72, col, rx=10)]
+        for j, t in enumerate(ks):
+            w = 84 if len(t) > 1 else 54
+            p += key(x, y + 11, t, w=w, h=44, size=21)
+            x += w + 14
+        p += [text(236, y + 32, a, size=22, anchor="start", bold=True), text(236, y + 59, b, size=20, anchor="start")]
+    write("useful-keys-in-the-show", "Useful keys in the slide show. B: black screen, press it again to go back. A number and Enter, such as 4 and Enter: go to that slide. Right arrow or the space bar: next slide. Left arrow: the slide before. Esc: end the show", p)
+
+    # 9. Five minutes
+    p = [text(320, 38, "A plan for a five-minute talk", size=26, bold=True), f'<path d="M40 210H600" stroke="{LINE}" stroke-width="3"/>']
+    for k, (t, w, col) in enumerate((("Hello", 0.5, AMBER), ("Idea 1", 1, BLUE), ("Idea 2", 1, BLUE), ("Idea 3", 1, BLUE), ("End", 0.5, AMBER), ("Questions", 1, GREEN))):
+        x = 40 + 112 * (0, 0.5, 1.5, 2.5, 3.5, 4)[k]
+        p += [box(x, 96, 112 * w, 84, col, rx=4), text(x + 56 * w, 145, t, size=18 if w < 1 or k == 5 else 21, bold=True)]
+    p += [q for k in range(6) for q in (f'<path d="M{40 + k * 112} 198V222" stroke="{LINE}" stroke-width="3"/>', text(40 + k * 112, 248, str(k), size=21, bold=True))] + [text(320, 280, "minutes", size=20)]
+    p += [box(16, 304, 298, 156, GREEN, rx=12), *tick(46, 336, True), text(76, 344, "Too long?", size=23, anchor="start", bold=True), text(165, 388, "Take out a slide that", size=21), text(165, 418, "repeats an idea.", size=21), box(326, 304, 298, 156, RED, rx=12), *tick(356, 336, False), text(386, 344, "Too long?", size=23, anchor="start", bold=True), text(475, 388, "Do not talk faster.", size=21), text(475, 418, "People cannot follow.", size=21)]
+    write("a-plan-for-five-minutes", "A time line of five minutes: half a minute to say hello, one minute for each of three ideas, half a minute for the end, and one minute for questions. If the talk is too long, take out a slide that repeats an idea. Do not talk faster, because people cannot follow", p)
+
+    # 10. Print layouts
+    p = [text(320, 38, "Three ways to print slides", size=26, bold=True)]
+    for x, t in ((16, "Full Page Slides"), (222, "3 Slides"), (428, "Notes Pages")):
+        p += [text(x + 98, 82, t, size=22, bold=True)]
+    p += [f'<rect x="24" y="134" width="180" height="128" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', slide(38, 150, 152, "#475569", 2), text(114, 200, "Kites", size=30, bold=True)]
+    p += [f'<rect x="{x}" y="98" width="156" height="218" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>' for x in (242, 448)]
+    p += [q for k in range(3) for q in (slide(252, 112 + k * 66, 68, "#475569", 2), text(286, 138 + k * 66, str(k + 1), size=20, bold=True), *[f'<path d="M330 {118 + k * 66 + j * 11}H388" stroke="#475569" stroke-width="2"/>' for j in range(4)])]
+    p += [slide(462, 112, 128, "#475569", 2), text(526, 156, "Kites", size=27, bold=True), text(462, 216, "Hold up the", size=20, anchor="start"), text(462, 242, "kite. Ask: who", size=20, anchor="start"), text(462, 268, "has one?", size=20, anchor="start")]
+    for x, a, b, c, col in ((16, "One big slide", "on each page.", "Uses a lot of paper", RED), (222, "For your audience.", "They can write", "on the lines.", BLUE), (428, "For you.", "One slide and its", "notes on each page.", GREEN)):
+        p += [box(x, 336, 196, 122, col, rx=10), *[text(x + 98, 372 + k * 32, s, size=20, bold=not k) for k, s in enumerate((a, b, c))]]
+    write("three-ways-to-print-slides", "Three pages. Full Page Slides has one big slide on each page and uses a lot of paper. The 3 Slides handout has three small slides with lines beside them, so your audience can write. Notes Pages has one slide on each page with your notes under it, and it is for you", p)
+
+    # 11. .pptx or PDF
+    p = [text(320, 38, "Keep both files", size=26, bold=True)]
+    for x, name, col, good in ((16, "river-walk.pptx", (("#fde8e1", PP)), (("Easy to change", 1), ("It keeps your notes", 1), ("It moves in the show", 1), ("Looks the same everywhere", 0))), (326, "river-walk.pdf", BLUE, (("Easy to change", 0), ("It moves in the show", 0), ("Looks the same everywhere", 1), ("Opens without PowerPoint", 1)))):
+        p += [box(x, 60, 298, 316, col, rx=12), f'<path d="M{x + 112} 80h52l24 24v66h-76z" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', text(x + 150, 144, "P" if name.endswith("x") else "PDF", size=34 if name.endswith("x") else 24, bold=True, fill=PP if name.endswith("x") else "#b91c1c"), text(x + 149, 204, name, size=23, bold=True)]
+        p += [q for k, (s, g) in enumerate(good) for q in (*tick(x + 28, 236 + k * 36, g, 13), text(x + 50, 243 + k * 36, s, size=19, anchor="start"))]
+    p += [box(16, 392, 298, 70, ("#fde8e1", PP), rx=10), text(165, 435, "For you", size=23, bold=True), box(326, 392, 298, 70, BLUE, rx=10), text(475, 435, "For other people", size=23, bold=True)]
+    write("pptx-or-pdf", "Two files. river-walk.pptx is for you: it is easy to change, it keeps your notes and it moves in the show, but it does not look the same everywhere. river-walk.pdf is for other people: it looks the same everywhere and opens without PowerPoint, but it is not easy to change and nothing moves in it. Keep both files", p)
 
 
 section_1()

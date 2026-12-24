@@ -5,7 +5,7 @@ from pathlib import Path
 from make_word_pics import INK, P as WORD, el, path
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "powerpoint-pics"
-SIZES = {"octopus": (10, 8), "giraffe": (6, 9), "penguin": (6, 8), "dog": (14, 8), "owl": (12, 8), "waves": (20, 2), "sailboat": (12, 8)}
+SIZES = {"octopus": (10, 8), "giraffe": (6, 9), "penguin": (6, 8), "dog": (14, 8), "owl": (12, 8), "waves": (20, 2), "sailboat": (12, 8), "tap": (8, 8)}
 
 
 def back(name, f):
@@ -42,6 +42,9 @@ P["owl"] = [back("owl", "#1b2a4a"), el(180, 160, 78, 78, "#fff3bf"), el(212, 140
             path("M880 430q16 18 32 0M948 430q16 18 32 0M912 480q18 18 36 0M870 500q14 16 28 0M962 500q14 16 28 0M900 540q30 20 60 0", s="#8d5a2b", w=8), el(880, 296, 50, 50, "#fff3bf"), el(980, 296, 50, 50, "#fff3bf"), el(884, 298, 26, 26, INK), el(976, 298, 26, 26, INK), el(892, 288, 8, 8, "#ffffff"), el(984, 288, 8, 8, "#ffffff"), path("M912 326H948L930 364Z", "#f59f00"),
             path("M890 590v22M906 592v22M954 592v22M970 590v22", s="#f59f00", w=13)]
 P["waves"] = [path("M0 90" + "q50-80 100 0t100 0" * 10 + "V200H0Z", "#74c0fc"), path("M0 130" + "q50-60 100 0t100 0" * 10 + "V200H0Z", "#339af0"), path("M0 165" + "q50-36 100 0t100 0" * 10 + "V200H0Z", "#1864ab")]
+P["tap"] = [back("tap", "#eaf4fb"), path("M0 90H800M0 230H800M0 370H800M0 510H800M130 90V230M400 90V230M670 90V230M265 230V370M535 230V370M130 370V510M400 370V510M670 370V510", s="#cfe3ef", w=6), path("M90 640H710L650 780H150Z", "#ffffff", "#94a3b8", 8), el(400, 640, 310, 34, "#dbe7ef"),
+            path("M0 250H60V390H0Z", "#94a3b8"), path("M60 268H470C560 268 600 320 600 400V440H500V410C500 385 490 372 465 372H60Z", "#cbd5e1", "#64748b", 8), path("M488 436H612V470H488Z", "#94a3b8", "#64748b", 6), path("M255 200H345V270H255Z", "#94a3b8", "#64748b", 6), path("M180 158H420C438 158 438 202 420 202H180C162 202 162 158 180 158Z", "#e03131", "#9b1c1c", 6), path("M90 296H440", s="#ffffff", w=12),
+            path("M515 472H585C588 540 584 590 590 640H510C516 590 512 540 515 472Z", "#4dabf7"), path("M540 480V630", s="#d0ebff", w=10), *[el(x, y, a, b, "#74c0fc") for x, y, a, b in ((470, 610, 14, 18), (632, 604, 13, 18), (448, 574, 9, 13), (656, 566, 9, 12))], el(550, 644, 92, 13, "#a5d8ff")]
 P["sailboat"] = WORD["boat"][:-8]   # the boat of Word Basic without the pier and the rubbish bin
 
 if __name__ == "__main__":

@@ -17,11 +17,11 @@
    1g. Charts
    1h. Transitions and animations
    1i. Speaker notes, slide numbers, footers, reading order and the accessibility checker
-   2. Checks for Submit: slides, layout, order, text, lines, titles, no_empty, current, show, saved, format, levels, min_size, contrast, few_words, spelling, theme, background, clean, picture, pictures, shape, shapes, row, group, table, chart, transition, animation, reveal, clicks
+   2. Checks for Submit: slides, layout, order, text, lines, titles, no_empty, current, show, saved, format, levels, min_size, contrast, few_words, spelling, theme, background, clean, picture, pictures, shape, shapes, row, group, table, chart, transition, animation, reveal, clicks, notes, number, footer, reading, access, presenter, rehearse, print, pdf
    3. Solutions as text
    4. Drawing a slide (thumbnails, slide show, phones and examples use the same HTML as ppt_slide_html() in generate.py)
    5. The editor: ribbon, thumbnails, slide, typing box for phones, Undo, layouts, moving slides, Slide Sorter, text buttons, spelling, Save box, keys
-   6. The slide show
+   6. The slide show, Presenter view and Rehearse Timings
    7. Task editor (Submit, Full screen, Reset, Undo reset) and examples on the page ([data-ppt-deck])
 
    Content format (content/powerpoint-course/section-N.json), for a code step or an example:
@@ -85,7 +85,10 @@
    From Section 9, a slide can have "notes": "Say hello" (speaker notes, "\n" starts a new line), "number": true (it shows its slide number) and "footer": "Our Town". On the slide data they are s.ex, see part 1i.
      "tools": "notes" the Notes pane, "footer" Slide Number and Header & Footer, "reading" the Reading Order pane, "access" Check Accessibility. Each one is asked for by name
    Solution lines: "[Notes of slide 2: Say hello / Ask a question]" (" / " starts a new line), "[Slide numbers: on]" (or off), "[Footer: Our Town]" (or ": none"), both also with ", not on the title slide" at the end, and
-     "[Reading order of slide 1: Frog + Text Box 1]" (these objects are read last, in this order). They are done after all the other lines */
+     "[Reading order of slide 1: Frog + Text Box 1]" (these objects are read last, in this order). They are done after all the other lines
+   Also from Section 9: "tools": "presenter" the slide show in Presenter view, "rehearse" Rehearse Timings, "print" the print preview, "pdf" Create PDF (it needs "save" too). What the learner did with them is st.did, see readDid().
+   Solution lines: "[Run the slide show in Presenter view from slide 1]", "[Presenter view: black screen]", "[Presenter view: go to slide 4]", "[Rehearse the whole talk]", "[Print: 3 Slides]" (or Full Page Slides, Notes Pages) and
+     "[Save as PDF bee-talk in School]" */
 (function () {
   "use strict";
 
@@ -177,7 +180,7 @@
   }
 
   /* Work kept in the browser: {"v": 1, "s": [[layout, place in the starting presentation, {box: text}, {box: formats}, skin, pictures, movement, notes and footer]], "at", "sv": what was saved, "sh": slide shows,
-     "ig": ignored spellings}.
+     "ig": ignored spellings, "dn": st.did}.
      Old work whose locked boxes no longer match the lesson is left out. */
   function readEdits(code, start) {
     if (!code) { return null; }
@@ -195,7 +198,7 @@
     }
     if (start.some(function (s, k) { return s.locks.length && !slides.some(function (y) { return y.from === k && keepsLocks(s, y); }); })) { return null; }
     var v = e.sv && typeof e.sv === "object" && e.sv.name ? { name: String(e.sv.name), folder: String(e.sv.folder || ""), text: String(e.sv.text || "") } : null;
-    return { slides: slides, at: Math.max(0, Math.min(Number(e.at) || 0, slides.length - 1)), saved: v, shows: Array.isArray(e.sh) ? e.sh.filter(Array.isArray) : [], ignored: Array.isArray(e.ig) ? e.ig.map(String) : [] };
+    return { slides: slides, at: Math.max(0, Math.min(Number(e.at) || 0, slides.length - 1)), saved: v, shows: Array.isArray(e.sh) ? e.sh.filter(Array.isArray) : [], ignored: Array.isArray(e.ig) ? e.ig.map(String) : [], did: readDid(e.dn) };
   }
   function startSaved(deck) {   // "save": {"saved": {"name", "folder"}}: the presentation starts as a file that is already saved
     var s = deck && deck.save && deck.save.saved;
@@ -203,11 +206,12 @@
   }
   function startAt(deck, start) { return Math.max(0, Math.min((Number(deck && deck.at) || 1) - 1, start.length - 1)); }
   function writeEdits(st, start, first, at0) {   // st: {slides, at, saved, shows}. "" when nothing is different from the start
-    if (sameDeck(st.slides, start) && st.at === at0 && !st.shows.length && !(st.ignored || []).length && JSON.stringify(st.saved || null) === JSON.stringify(first || null)) { return ""; }
+    if (sameDeck(st.slides, start) && st.at === at0 && !st.shows.length && !(st.ignored || []).length && !hasMoves(st.did || {}) && JSON.stringify(st.saved || null) === JSON.stringify(first || null)) { return ""; }
     var e = { v: 1, s: st.slides.map(function (s) { return [s.lay, s.from, s.text].concat(hasMoves(s.ex) ? [s.fmt, s.skin, s.pics, s.mov, s.ex] : hasMoves(s.mov) ? [s.fmt, s.skin, s.pics, s.mov] : [].concat(Object.keys(s.fmt).length || s.skin || s.pics.length ? [s.fmt] : [], s.skin || s.pics.length ? [s.skin] : [], s.pics.length ? [s.pics] : [])); }), at: st.at };
     if (st.saved) { e.sv = st.saved; }
     if (st.shows.length) { e.sh = st.shows; }
     if (st.ignored && st.ignored.length) { e.ig = st.ignored; }
+    if (hasMoves(st.did || {})) { e.dn = st.did; }
     return JSON.stringify(e);
   }
 
@@ -326,7 +330,7 @@
      Word Basic (images/word-pics), the others are in images/powerpoint-pics (scripts/make_powerpoint_pics.py). generate.py has the names too (PPT_PICS). */
   var SW = 33.87, SH = 19.05, OLD_PICS = 9;
   var PICS = { cat: ["Cat", 6, 6], frog: ["Frog", 8, 6], lighthouse: ["Lighthouse", 6, 8], tree: ["Tree", 6, 7], flower: ["Flower", 5, 6], kite: ["Kite", 6, 8], bicycle: ["Bicycle", 9, 6],
-    apple: ["Apple", 5, 5], sun: ["Sun", 5, 5], octopus: ["Octopus", 10, 8], giraffe: ["Giraffe", 6, 9], penguin: ["Penguin", 6, 8], dog: ["Dog", 14, 8], owl: ["Owl", 12, 8], waves: ["Waves", 20, 2], sailboat: ["Sailing boat", 12, 8] };
+    apple: ["Apple", 5, 5], sun: ["Sun", 5, 5], octopus: ["Octopus", 10, 8], giraffe: ["Giraffe", 6, 9], penguin: ["Penguin", 6, 8], dog: ["Dog", 14, 8], owl: ["Owl", 12, 8], waves: ["Waves", 20, 2], sailboat: ["Sailing boat", 12, 8], tap: ["Tap", 8, 8] };
   var AREAS = { content: { title: [2.33, 1.01, 29.21, 3.68], body: [2.33, 5.07, 29.21, 12.09] }, two: { title: [2.33, 1.01, 29.21, 3.68], body: [2.33, 5.07, 14.39, 12.09], body2: [17.14, 5.07, 14.39, 12.09] },
     only: { title: [2.33, 1.01, 29.21, 3.68] }, title: { title: [4.23, 3.12, 25.4, 6.63], subtitle: [4.23, 10, 25.4, 4.6] }, section: { title: [2.31, 4.75, 29.21, 7.92], body: [2.31, 12.75, 29.21, 4.17] } };   // the boxes in cm, as in css/styles.css
   function cm2(n) { return Math.round(n * 100) / 100; }
@@ -889,6 +893,20 @@
     return has && c.has && ![].concat(c.has).some(function (w) { return loose(s.ex.ft).indexOf(loose(w)) >= 0; }) ? "Slide " + n + " has the footer " + shown(s.ex.ft) : "";
   }
 
+  /* What the learner did with the finished talk, for the checks: {pv: the runs in Presenter view, as in st.shows, re: the runs of Rehearse Timings, bl: true when the black screen was used, ju: the slides that they jumped to,
+     pr: the print layouts, pdf: {name, folder, text}}. What was not done is left out */
+  var PRINTS = { full: ["Full Page Slides", 1], three: ["3 Slides", 3], notes: ["Notes Pages", 1] };   // the name, and how many slides are on a page
+  function readDid(x) {
+    var o = {}, list = function (l, fits) { return Array.isArray(l) ? l.filter(fits).slice(-12) : []; }, f;
+    x = x && typeof x === "object" ? x : {};
+    f = { pv: list(x.pv, Array.isArray), re: list(x.re, Array.isArray), ju: list(x.ju, function (n) { return typeof n === "number"; }), pr: list(x.pr, function (k) { return !!PRINTS[k]; }) };
+    Object.keys(f).forEach(function (k) { if (f[k].length) { o[k] = f[k]; } });
+    if (x.bl === true) { o.bl = true; }
+    if (x.pdf && x.pdf.name) { o.pdf = { name: String(x.pdf.name), folder: String(x.pdf.folder || ""), text: String(x.pdf.text || "") }; }
+    return o;
+  }
+  function addRun(l, run) { return (l || []).filter(function (x) { return x.join() !== run.join(); }).concat([run]).slice(-12); }   // run: [first slide, last slide seen, how many slides there were]
+
   /* ---------- 2. Checks for Submit ---------- */
 
   // Capital letters, curly quotes, long dashes and extra spaces do not matter, unless a check has "exact": true
@@ -1081,6 +1099,21 @@
       } else if (c.type === "access") {   // the checker finds nothing, on slide "slide" or on every slide
         issuesOf(st.slides).filter(function (x) { return !c.slide || x.slide === c.slide - 1; }).slice(0, 1).forEach(function (x) { got = x.kind + ": " + x.what; });
         ok = !got;
+      } else if (c.type === "presenter" || c.type === "rehearse") {   // Presenter view, or Rehearse Timings, ran from slide 1 to the last slide. Or "black": the black screen was used, or "jump": they went straight to this slide
+        var done = st.did || {}, runs = done[c.type === "presenter" ? "pv" : "re"] || [];
+        n = st.slides.length;
+        if (c.black) { got = done.bl ? "" : "was not used yet"; }
+        else if (c.jump) { got = (done.ju || []).indexOf(c.jump) >= 0 ? "" : done.ju ? "You went to slide " + done.ju[done.ju.length - 1] : "You did not jump to a slide yet"; }
+        else if (!runs.some(function (x) { return x[0] === 1 && x[1] === n && x[2] === n; })) { got = !runs.length ? "has not started yet" : runs.every(function (x) { return x[2] !== n; }) ? "ran before the number of slides changed" : runs.every(function (x) { return x[0] !== 1; }) ? "did not start from slide 1" : "ended before the last slide"; }
+        ok = !got;
+      } else if (c.type === "print") {   // Print was clicked with the layout "is" (a key of PRINTS)
+        n = (st.did || {}).pr || [];
+        ok = n.indexOf(c.is) >= 0;
+        got = n.length ? "You printed " + n.map(function (k) { return PRINTS[k][0]; }).join(" and ") : "Nothing is printed yet";
+      } else if (c.type === "pdf") {   // a PDF with the slides as they are now: "name", "folder"
+        var file = (st.did || {}).pdf;
+        got = !file ? "is not there yet" : "folder" in c && loose(file.folder) !== loose(c.folder) ? "is in the folder " + file.folder : "name" in c && nameKey(file.name) !== nameKey(c.name) ? "is called " + file.name + ".pdf" : file.text !== deckText(st.slides) ? "is older than your last changes" : "";
+        ok = !got;
       }
       return { ok: ok, message: ok ? "" : String(c.fail || "").split("{got}").join(got) };
     });
@@ -1215,7 +1248,7 @@
   }
 
   function parseSolution(lines, start) {   // -> {slides, at, shows, save: {name, folder} or null, ignored}
-    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], ignored = [], pics = [], moves = [], extras = [], m;
+    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], ignored = [], pics = [], moves = [], extras = [], did = {}, m;
     (Array.isArray(lines) ? lines : String(lines).split("\n")).forEach(function (l) {
       var cur = raw[raw.length - 1];
       if (/^Slide \d+$/.test(l)) { raw.push({}); }
@@ -1226,6 +1259,11 @@
       else if ((m = /^(-{1,3}) (.*)$/.exec(l)) && cur) { var side = cur.right ? "body2" : "body"; cur[side] = (cur[side] ? cur[side] + "\n" : "") + m[2]; cur.lv = cur.lv || { body: [], body2: [] }; cur.lv[side].push(m[1].length - 1); }
       else if ((m = /^\[Go to slide (\d+)\]$/.exec(l))) { at = Number(m[1]) - 1; }
       else if ((m = /^\[Run the slide show from slide (\d+)\]$/.exec(l))) { shows.push(Number(m[1])); at = raw.length - 1; }
+      else if ((m = /^\[Save as PDF (.+) in (.+)\]$/.exec(l))) { did.pdf = { name: m[1], folder: m[2] }; }
+      else if (l === "[Run the slide show in Presenter view from slide 1]" || l === "[Rehearse the whole talk]") { did[l.charAt(2) === "u" ? "pv" : "re"] = [1]; shows.push(1); at = raw.length - 1; }
+      else if (l === "[Presenter view: black screen]") { did.bl = true; }
+      else if ((m = /^\[Presenter view: go to slide (\d+)\]$/.exec(l))) { did.ju = (did.ju || []).concat([Number(m[1])]); }
+      else if ((m = /^\[Print: (.+)\]$/.exec(l)) && keyFor(PRINTS, function (k) { return PRINTS[k][0]; }, m[1])) { did.pr = (did.pr || []).concat([keyFor(PRINTS, function (k) { return PRINTS[k][0]; }, m[1])]); }
       else if ((m = /^\[Save as (.+) in (.+)\]$/.exec(l))) { save = { name: m[1], folder: m[2] }; }
       else if ((m = /^\[Ignore (.+)\]$/.exec(l))) { ignored.push(m[1].toLowerCase()); }   // the words in "spell" have small letters
       else if ((m = /^\[(Theme|Fonts|Background of (?:slide \d+|all slides)|Reset slide \d+)(?:: (.+?)(?:, variant ([1-4]))?)?\]$/.exec(l))) { skins.push(m); }
@@ -1298,7 +1336,9 @@
       if (j[1] === "Notes") { slides[i] = withExtra(slides[i], { no: j[3].replace(/ \/ /g, "\n") }); return; }
       j[3].split(" + ").forEach(function (name) { var k = objAt(slides[i], name); if (k < 0) { throw new Error("Something that is not on the slide: " + j[0]); } slides[i] = withPics(slides[i], orderObjs(slides[i].pics, [k], true)); });
     });
-    return { slides: slides, at: at, save: save, ignored: ignored, shows: shows.map(function (f) { return [f, slides.length, slides.length]; }),
+    ["pv", "re"].forEach(function (k) { if (did[k]) { did[k] = [[1, slides.length, slides.length]]; } });
+    if (did.pdf) { did.pdf.text = deckText(slides); }
+    return { slides: slides, at: at, save: save, ignored: ignored, did: readDid(did), shows: shows.map(function (f) { return [f, slides.length, slides.length]; }),
       lost: start.filter(function (s, k) { return s.locks.length && !slides.some(function (x) { return x.from === k && keepsLocks(s, x); }); }).length };
   }
 
@@ -1362,6 +1402,7 @@
     picture: line("M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.5 9.5h.01"),
     save: line("M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"), undo: line("M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-2"), redo: line("M15 7l5 5-5 5M20 12H10a5 5 0 0 0 0 10h2"),
     add: line("M3 6h18v12H3zM12 9v6M9 12h6"), show: line("M3 4h18v12H3zM12 16v4M8 20h8M10 7.5l5 2.5-5 2.5z"), here: line("M3 4h18v12H3zM12 16v4M8 20h8M8 10h7M12 7l3 3-3 3"),
+    speaker: line("M3 4h12v9H3zM17 4h4v4h-4zM17 11h4M17 14h4M3 17h18M3 20h12"), clock: line("M12 7v6l4 2M12 4a9 9 0 1 1-.01 0M10 1.5h4"), print: line("M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"), pdf: line("M6 3h9l4 4v14H6zM15 3v5h4M9 17v-5h1.5a1.5 1.5 0 0 1 0 3H9M13.5 12v5M13.5 12H16M13.5 14.5h2"),
     number: line("M3 5h18v14H3zM15 16h3M16.5 16v-4l-1.5 1"), foot: line("M3 5h18v14H3zM7 16h10"), access: line("M12 5.5h.01M5 9l7 1.5L19 9M12 10.5V14l-3 6M12 14l3 6"), reading: line("M4 5h1v5M4 14h2l-2 4h2M10 7h10M10 16h10"),
     layout: line("M3 4h18v16H3zM6 7h12M6 11h5v6H6zM13 11h5v6h-5z"), copy: line("M8 8h13v9H8zM5 14H3V5h13v2"), bin: line("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"),
     left: line("M4 6h16M4 10h10M4 14h16M4 18h10"), center: line("M4 6h16M7 10h10M4 14h16M7 18h10"), right: line("M4 6h16M10 10h10M4 14h16M10 18h10"), spacing: line("M11 6h9M11 12h9M11 18h9M6 5v14M3 8l3-3 3 3M3 16l3 3 3-3"),
@@ -1375,7 +1416,7 @@
   /* Builds one presentation in mount. o: { deck, edits (saved work), task, onChange(code), noHelp }. */
   function buildDeck(mount, o) {
     var cfg = o.deck || {}, start = startSlides(cfg), first = startSaved(cfg), at0 = startAt(cfg, start);
-    var st = { slides: start, at: at0, saved: first, shows: [], ignored: [] }, undo = [], redo = [], last = null;   // last: the last typing, so that a word is one step for Undo
+    var st = { slides: start, at: at0, saved: first, shows: [], ignored: [], did: {} }, undo = [], redo = [], last = null;   // last: the last typing, so that a word is one step for Undo
     var has = function (t) { return cfg.tools === "all" || (cfg.tools || ["new", "show"]).indexOf(t) >= 0; };
     var hasText = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || cfg.tools.indexOf("text") >= 0); };   // "all" is every slide tool. The text tools are asked for by name
     var hasTool = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || t !== "reset" && cfg.tools.indexOf("design") >= 0); };   // Section 4: asked for by name too
@@ -1432,6 +1473,10 @@
       ribbonButton("ppt-rb-show", "From Beginning", ICON.show, "Slide show, From Beginning (F5)", function () { runShow(0); });
       ribbonButton("ppt-rb-here", "From Current Slide", ICON.here, "Slide show, From Current Slide (Shift + F5)", function () { runShow(st.at); });
     }
+    if (hasEnd("presenter")) { ribbonButton("ppt-rb-pv", "Presenter View", ICON.speaker, "Slide show in Presenter view, from the beginning (Alt + F5)", function () { runShow(0, "presenter"); }); }
+    if (hasEnd("rehearse")) { ribbonButton("ppt-rb-rehearse", "Rehearse Timings", ICON.clock, "Rehearse Timings: practise the talk with a timer", function () { runShow(0, "rehearse"); }); }
+    if (hasEnd("print")) { ribbonButton("ppt-rb-print", "Print", ICON.print, "Print: choose a layout and look at the pages (Ctrl + P)", function () { E.toggle("print"); }).setAttribute("aria-pressed", "false"); }
+    if (hasEnd("pdf")) { ribbonButton("ppt-rb-pdf", "Create PDF", ICON.pdf, "Create a PDF of the slides", function () { openSave(true); }); }
     // The slide row: buttons for what a right-click or dragging does, for phones, tablets and keyboards. Then the two views
     var topRow = ribbon, slideRow = elx("div", "wd-ribbon ppt-sliderow"), upBtn, downBtn, delBtn, normalBtn, sorterBtn;
     slideRow.setAttribute("role", "group");
@@ -1472,8 +1517,8 @@
     desk.appendChild(slideEl);
     var panel = elx("div", "ppt-panel");   // small screens: the typing box under the slide
     desk.appendChild(panel);
-    var notesBox = elx("div", "ppt-notes"), cpane = elx("div", "ppt-pane ppt-cpane"), rpane = elx("div", "ppt-pane ppt-rpane");   // Section 9: the Notes pane, the checker and the Reading Order pane
-    cpane.hidden = rpane.hidden = true;
+    var notesBox = elx("div", "ppt-notes"), cpane = elx("div", "ppt-pane ppt-cpane"), rpane = elx("div", "ppt-pane ppt-rpane"), ppane = elx("div", "ppt-pane ppt-ppane");   // Section 9: the Notes pane, the checker, the Reading Order pane and the print preview
+    cpane.hidden = rpane.hidden = ppane.hidden = true;
     if (hasEnd("notes")) { desk.appendChild(notesBox); }
     var pane = elx("div", "ppt-pane");   // the Selection Pane (Section 6)
     pane.hidden = true;
@@ -1488,6 +1533,7 @@
     if (animOn) { desk.appendChild(nums); }
     desk.appendChild(cpane);
     desk.appendChild(rpane);
+    desk.appendChild(ppane);
     work.appendChild(thumbs);
     work.appendChild(desk);
     var bar = elx("div", "wd-statusbar"), where = elx("span"), full = elx("span", "ppt-toomuch");
@@ -1501,6 +1547,7 @@
     root.appendChild(tools);
     root.appendChild(status);
     mount.appendChild(root);
+    function did(set) { st.did = readDid(Object.assign({}, st.did, set)); tell(); }   // Section 9: see readDid()
     function say(t, bad) { status.textContent = t || ""; status.classList.toggle("ce-bad", !!bad); }
 
     function here() { return st.slides[st.at]; }
@@ -3170,10 +3217,11 @@
       function hasFoot(s) { return !!(s.ex.nu || s.ex.ft); }
 
       function toggle(which) {
-        var p = which === "access" ? cpane : rpane;
+        var p = which === "access" ? cpane : which === "print" ? ppane : rpane;
         p.hidden = !p.hidden;
         p._html = "";
         drawEnd();
+        if (which === "print") { if (!p.hidden) { ppane.querySelector(".wd-opt").focus(); } say(p.hidden ? "The print preview is closed." : "The print preview is open under the slide."); return; }
         say(p.hidden ? "The list is closed." : which === "access" ? (issuesOf(st.slides).length ? "The checker found something. Look at the list under the slide." : "The checker found no problems.") : "The Reading Order pane is open under the slide.");
       }
       function redrawn(p, html, name) {   // a list is only made again when something in it changed. -> true: fill it
@@ -3195,9 +3243,64 @@
         }
         Array.prototype.forEach.call(slideEl.querySelectorAll(".ppt-foot"), function (x) { slideEl.removeChild(x); });
         slideEl.insertAdjacentHTML("beforeend", footHtml(s, st.at + 1));
-        [["access", cpane], ["reading", rpane]].forEach(function (x) { if (hasEnd(x[0])) { app.querySelector(".ppt-rb-" + x[0]).setAttribute("aria-pressed", String(!x[1].hidden)); } });
+        [["access", cpane], ["reading", rpane], ["print", ppane]].forEach(function (x) { if (hasEnd(x[0])) { app.querySelector(".ppt-rb-" + x[0]).setAttribute("aria-pressed", String(!x[1].hidden)); } });
         if (!cpane.hidden) { drawIssues(); }
         if (!rpane.hidden) { drawReading(s); }
+        if (!ppane.hidden) { drawPages(); }
+      }
+      // The print preview: File > Print in PowerPoint. The pages are drawn, and nothing goes to a printer
+      var paper = null, layNow = "full", pageNow = 0;
+      function drawPages() {
+        var all = st.slides, per = PRINTS[layNow][1], many = Math.ceil(all.length / per);
+        if (!paper) { makePages(); }
+        pageNow = Math.min(pageNow, many - 1);
+        var one = function (s, i) { return '<div class="ppt-slide' + skinClass(s.skin) + '">' + slideHtml(s, false, i + 1) + "</div>"; }, from = pageNow * per;
+        paper.sheet.className = "ppt-paper is-" + layNow;
+        paper.sheet.innerHTML = all.slice(from, from + per).map(function (s, k) {
+          return layNow === "full" ? one(s, from) : layNow === "notes" ? one(s, from) + '<div class="ppt-paper-notes">' + escHtml(s.ex.no || "").replace(/\n/g, "<br>") + '</div><div class="ppt-paper-n">' + (from + 1) + "</div>" :
+            '<div class="ppt-paper-row"><div>' + one(s, from + k) + '<div class="ppt-paper-n">' + (from + k + 1) + '</div></div><div class="ppt-paper-lines"></div></div>';
+        }).join("");
+        var words = "Page " + (pageNow + 1) + " of " + many + ": " + (layNow === "three" ? "slide" + (from + 1 < Math.min(from + 3, all.length) ? "s " + (from + 1) + " to " + Math.min(from + 3, all.length) + ", with lines" : " " + (from + 1) + ", with lines") : "slide " + (from + 1) + (layNow === "notes" ? all[from].ex.no ? " and its notes" : ". It has no notes" : ""));
+        paper.sheet.setAttribute("aria-label", words);
+        paper.count.textContent = words;
+        paper.back.disabled = !pageNow;
+        paper.next.disabled = pageNow === many - 1;
+        paper.opts.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-print") === layNow)); });
+      }
+      function makePages() {
+        var opts = elx("div", "wd-menu"), sheet1 = elx("div"), move = elx("p", "ppt-paper-move"), row = elx("p", "wd-savebox-buttons"), count = elx("span"), turn = function (d) { return function () { pageNow += d; drawPages(); var b = d < 0 ? paper.back : paper.next; if (b.disabled) { (d < 0 ? paper.next : paper.back).focus({ preventScroll: true }); } }; };
+        ppane.setAttribute("role", "group");
+        ppane.setAttribute("aria-label", "Print");
+        ppane.appendChild(elx("p", "ppt-pane-title", "Print"));
+        paper = { sheet: sheet1, count: count, opts: Object.keys(PRINTS).map(function (k) {
+          var b = button("wd-opt", (k === "three" ? "Handouts: " : "") + PRINTS[k][0], function () { layNow = k; pageNow = 0; drawPages(); });
+          b.setAttribute("data-print", k);
+          opts.appendChild(b);
+          return b;
+        }), back: button("ppt-pane-add", "\u25c0", turn(-1)), next: button("ppt-pane-add", "\u25b6", turn(1)) };
+        paper.back.setAttribute("aria-label", "Page before");
+        paper.next.setAttribute("aria-label", "Next page");
+        count.setAttribute("role", "status");
+        sheet1.setAttribute("role", "img");
+        [paper.back, count, paper.next].forEach(function (x) { move.appendChild(x); });
+        row.appendChild(button("quiz-button ppt-print-ok", "Print", function () {
+          var many = Math.ceil(st.slides.length / PRINTS[layNow][1]);
+          did({ pr: (st.did.pr || []).filter(function (k) { return k !== layNow; }).concat([layNow]) });
+          say("You printed " + PRINTS[layNow][0] + ": " + many + (many === 1 ? " page." : " pages.") + " This is practice, so nothing goes to a real printer.");
+        }));
+        row.appendChild(button("quiz-button pdf-secondary", "Close", function () { toggle("print"); app.querySelector(".ppt-rb-print").focus({ preventScroll: true }); }));
+        [opts, move, sheet1, row].forEach(function (x) { ppane.appendChild(x); });
+      }
+      function rehearsed(times) {   // the question at the end of Rehearse Timings
+        var sum = times.reduce(function (a, b) { return a + b; }, 0), l = elx("p", "ppt-times"), row = elx("p", "wd-savebox-buttons");
+        openBox("Rehearse Timings");
+        textBox.appendChild(elx("p", "ppt-times-sum", "Your talk took " + clock(sum) + ". Keep the timings?"));
+        times.forEach(function (t, i) { l.appendChild(elx("span", null, "Slide " + (i + 1) + ": " + clock(t))); });
+        textBox.appendChild(l);
+        row.appendChild(button("quiz-button ppt-times-no", "No", function () { closeText(); toSlide(); say("No timings are kept. You still change the slides yourself."); }));
+        row.appendChild(button("quiz-button pdf-secondary ppt-times-yes", "Yes", function () { closeText(); toSlide(); say("In PowerPoint, the slides would now move on by themselves after these times. In this practice they still wait for you."); }));
+        textBox.appendChild(row);
+        row.firstChild.focus();
       }
       function drawIssues() {
         var l = issuesOf(st.slides), had = cpane.contains(DOC.activeElement), kind = "";
@@ -3245,7 +3348,7 @@
         rpane._next = "";
         if (focus) { var f1 = rpane.querySelector('[data-row="' + focus + '"]'); if (f1 && f1.disabled) { f1 = rpane.querySelector('[data-row="a' + focus.slice(1) + '"]'); } if (f1) { f1.focus({ preventScroll: true }); } }
       }
-      return { draw: drawEnd, foot: footBox, toggle: toggle };
+      return { draw: drawEnd, foot: footBox, toggle: toggle, rehearsed: rehearsed };
     }
     var ISSUES = ["Missing slide title", "Same title on two slides", "Missing alt text", "Check reading order"];
 
@@ -3495,6 +3598,9 @@
       if (menu && menu.contains(e.target)) { return; }
       if (P.key(e, k)) { hit = true; }
       else if (k === "escape" && drag && drag.on) { endDrag(false); }
+      else if (k === "f5" && e.altKey && hasEnd("presenter")) { runShow(0, "presenter"); }
+      else if (cmd && k === "p" && hasEnd("print")) { if (ppane.hidden) { E.toggle("print"); } else { ppane.querySelector(".wd-opt").focus(); } }
+      else if (k === "escape" && ppane.contains(e.target)) { E.toggle("print"); toSlide(); }
       else if (k === "f5" || MAC && e.metaKey && k === "enter") {
         var fromHere = k === "f5" ? e.shiftKey : !e.shiftKey;
         if (has("show")) { runShow(fromHere ? st.at : 0); } else { say("There is no slide show in this step."); }
@@ -3550,38 +3656,46 @@
       changed();
       say("Saved again as " + st.saved.name + ".pptx in " + st.saved.folder + ".");
     }
-    function openSave() {
+    function openSave(kind) {   // kind: true for Create PDF. The Save As button gives its click, and that is not true
+      var pdf = kind === true, had = pdf ? st.did.pdf || st.saved : st.saved;
       settle();
+      closeText();
       saveBox.textContent = "";
       saveBox.hidden = false;
       saveBox.setAttribute("role", "group");
-      saveBox.setAttribute("aria-label", "Save As");
-      saveBox.appendChild(elx("p", "wd-savebox-title", "Save As"));
+      saveBox.setAttribute("aria-label", pdf ? "Create PDF" : "Save As");
+      saveBox.appendChild(elx("p", "wd-savebox-title", pdf ? "Create PDF" : "Save As"));
       var l1 = elx("label", "wd-field"), l2 = elx("label", "wd-field"), name = elx("input"), wrap = elx("span", "wd-namewrap"), folder = elx("select"), msg = elx("p", "wd-savebox-msg"), row = elx("p", "wd-savebox-buttons");
       name.type = "text";
       name.maxLength = 80;
       name.autocomplete = "off";
       name.spellcheck = false;
-      name.value = st.saved ? st.saved.name : cfg.save.name || "Presentation1";
+      name.value = had ? had.name : cfg.save.name || "Presentation1";
       wrap.appendChild(name);
-      wrap.appendChild(elx("span", "wd-ext", ".pptx"));
+      wrap.appendChild(elx("span", "wd-ext", pdf ? ".pdf" : ".pptx"));
       l1.appendChild(elx("span", null, "File name"));
       l1.appendChild(wrap);
       (cfg.save.folders || ["Documents"]).forEach(function (f) { var op = elx("option", null, f); op.value = f; folder.appendChild(op); });
-      if (st.saved) { folder.value = st.saved.folder; }
+      if (had) { folder.value = had.folder; }
       l2.appendChild(elx("span", null, "Folder"));
       l2.appendChild(folder);
       msg.setAttribute("role", "alert");
       function close() { saveBox.hidden = true; toSlide(); }
       function go() {
-        var n = bareName(name.value), bad = W.badName(n);
+        var n = bareName(pdf ? name.value.trim().replace(/\.pdf$/i, "") : name.value), bad = W.badName(n);
         if (bad) { msg.textContent = bad; name.focus(); return; }
+        if (pdf) {
+          close();
+          did({ pdf: { name: n, folder: folder.value, text: deckText(st.slides) } });
+          say("The PDF " + n + ".pdf is in " + folder.value + ". " + (st.saved ? "Your presentation is still open here, so you can go on changing it." : "Your presentation itself is not saved yet."));
+          return;
+        }
         st.saved = { name: n, folder: folder.value, text: deckText(st.slides) };
         close();
         changed();
         say("Saved as " + n + ".pptx in " + st.saved.folder + "." + (isCloud(st.saved.folder) ? " AutoSave is on, so new changes are saved for you." : ""));
       }
-      row.appendChild(button("quiz-button wd-save-ok", "Save", go));
+      row.appendChild(button("quiz-button wd-save-ok", pdf ? "Create PDF" : "Save", go));
       row.appendChild(button("quiz-button pdf-secondary", "Cancel", function () { close(); say("Not saved."); }));
       [l1, l2, msg, row].forEach(function (x) { saveBox.appendChild(x); });
       saveBox.onkeydown = function (e) { if (e.key === "Escape") { e.preventDefault(); close(); } else if (e.key === "Enter" && e.target === name) { e.preventDefault(); go(); } };
@@ -3589,12 +3703,15 @@
       name.select();
     }
 
-    function runShow(from) {
+    function runShow(from, view) {   // view: "presenter", "rehearse" or nothing
       settle();
+      closeText();
       if (DOC.activeElement && DOC.activeElement !== DOC.body) { DOC.activeElement.blur(); }   // a phone's keyboard closes
-      openShow(st.slides, from, function (at, far) {
-        var run = [from + 1, far + 1, st.slides.length];
-        st.shows = st.shows.filter(function (x) { return x.join() !== run.join(); }).concat([run]).slice(-12);
+      openShow(st.slides, from, function (at, far, more) {
+        var run = [from + 1, far + 1, st.slides.length], set = { bl: st.did.bl || more.bl, ju: (st.did.ju || []).concat(more.ju) };
+        st.shows = addRun(st.shows, run);
+        if (view) { set[view === "rehearse" ? "re" : "pv"] = addRun(st.did[view === "rehearse" ? "re" : "pv"], run); }
+        st.did = readDid(Object.assign({}, st.did, set));
         open = "";
         st.at = at;   // PowerPoint goes back to the last slide that was on the screen
         last = null;
@@ -3602,12 +3719,13 @@
         tell();
         toSlide();
         say("The slide show has ended.");
-      });
+        if (view === "rehearse") { E.rehearsed(more.times); }
+      }, view);
     }
 
     function setAll(code) {   // code: saved work, or "" for the starting presentation
       var e = readEdits(code, start);
-      st = e ? { slides: e.slides, at: e.at, saved: e.saved, shows: e.shows, ignored: e.ignored } : { slides: start, at: at0, saved: first, shows: [], ignored: [] };
+      st = e ? { slides: e.slides, at: e.at, saved: e.saved, shows: e.shows, ignored: e.ignored, did: e.did } : { slides: start, at: at0, saved: first, shows: [], ignored: [], did: {} };
       listWords();
       if (cfg.spell) { Object.keys(editors).forEach(function (k) { var x = st.slides.filter(function (y) { return keyOf(y, editors[k].box) === k; })[0]; if (x && editors[k].box in x.text) { fill(editors[k], x, true); } }); }
       cur = null;
@@ -3637,7 +3755,7 @@
         var s = parseSolution(solution, start);
         keepOld();
         last = null;
-        st = { slides: s.slides, at: s.at, shows: s.shows, ignored: st.ignored.concat(s.ignored), saved: s.save ? { name: s.save.name, folder: s.save.folder, text: deckText(s.slides) } : st.saved ? { name: st.saved.name, folder: st.saved.folder, text: deckText(s.slides) } : null };
+        st = { slides: s.slides, at: s.at, shows: s.shows, ignored: st.ignored.concat(s.ignored), did: readDid(Object.assign({}, st.did, s.did)), saved: s.save ? { name: s.save.name, folder: s.save.folder, text: deckText(s.slides) } : st.saved ? { name: st.saved.name, folder: st.saved.folder, text: deckText(s.slides) } : null };
         open = "";
         onShow = "";
         P.leave();
@@ -3695,9 +3813,11 @@
 
   /* ---------- 6. The slide show ---------- */
 
+  function clock(ms) { var t = Math.round(ms / 1000); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
   /* Shows the slides one at a time over the whole window, and on the full screen where the browser allows it (iPhones do not).
-     done(at, far): the last slide on the screen, and the furthest one. */
-  function openShow(slides, from, done) {
+     view: "presenter" also shows the next slide, the notes and a timer, and "rehearse" two timers. Without it, only the slide.
+     done(at, far, more): the last slide on the screen, and the furthest one. more: {bl: the black screen was used, ju: the slides that they jumped to, times: the time on each slide}. */
+  function openShow(slides, from, done, view) {
     var at = from, far = from, over = false, ended = false, wasFull = false, clicks = [], done1 = 0;   // clicks: what the clicks on this slide bring (Section 8). done1: how many have come
     var scene = elx("div", "ppt-scene"), note = elx("p", "ppt-show-note" + (calm() ? " is-shown" : ""));
     note.setAttribute("role", "status");
@@ -3711,8 +3831,12 @@
     stage.appendChild(scene);
     stage.appendChild(end);
     var back = button("ppt-show-btn", "\u25c0 Back", function () { go(-1); }), next = button("ppt-show-btn", "Next \u25b6", function () { go(1); }), stop = button("ppt-show-btn ppt-show-stop", "End show", finish);
-    [back, count, next, stop].forEach(function (x) { bar.appendChild(x); });
-    box.appendChild(stage);
+    var blank = "", digits = "", used = { bl: false, ju: [], times: slides.map(function () { return 0; }) }, began = Date.now(), lapAt = from, lapFrom = began;   // blank: "black" or "white" while the slide is hidden. digits: the slide number that is being typed
+    var pv = view === "presenter" ? presenter() : null, pair = view === "rehearse" ? elx("p", "ppt-show-times") : null, ticking = view ? setInterval(tick, 500) : 0;
+    [back, count, next].concat(pv ? [pv.black, pv.every] : [], [stop]).forEach(function (x) { bar.appendChild(x); });
+    box.appendChild(pv ? pv.main : stage);
+    if (pv) { box.classList.add("is-presenter"); note.classList.add("is-shown"); box.appendChild(pv.all); }
+    if (pair) { box.classList.add("is-rehearse"); box.appendChild(pair); }
     box.appendChild(note);
     box.appendChild(bar);
     (DOC.fullscreenElement || DOC.body).appendChild(box);
@@ -3720,6 +3844,8 @@
 
     function draw(was, all) {   // was: the slide before, when the show goes forward. all: everything on the slide is there already
       var s = slides[at], old = [slide.className, slide.innerHTML];
+      lap();
+      setBlank("");
       slide.hidden = scene.hidden = over;
       end.hidden = !over;
       note.textContent = "";
@@ -3743,8 +3869,88 @@
       count.textContent = over ? "End" : (at + 1) + " / " + slides.length;
       count.setAttribute("aria-label", over ? "End of the slide show" : "Slide " + (at + 1) + " of " + slides.length);
       if (back.disabled && DOC.activeElement === back) { stage.focus({ preventScroll: true }); }
+      if (pv) { pv.draw(); }
+    }
+    function lap() {   // the time on the slide that was there until now
+      var now = Date.now();
+      if (lapAt >= 0) { used.times[lapAt] += now - lapFrom; }
+      lapFrom = now;
+      lapAt = over ? -1 : at;
+    }
+    function tick() {
+      var now = Date.now();
+      if (pv) { pv.time.textContent = clock(now - began); }
+      if (pair && lapAt >= 0) { pair.textContent = "This slide " + clock(used.times[lapAt] + now - lapFrom) + "   Whole talk " + clock(now - began); }
+    }
+    function setBlank(k) {   // B or a full stop: a black screen. W or a comma: a white one. "" brings the slide back
+      if (blank === k) { return; }
+      if (blank === "black" && !k) { used.bl = true; }
+      blank = over ? "" : k;
+      scene.hidden = over || !!blank;
+      stage.classList.toggle("is-black", blank === "black");
+      stage.classList.toggle("is-white", blank === "white");
+      note.textContent = blank ? "The screen is " + blank + ". Press " + (blank === "black" ? "B" : "W") + " again to bring the slide back." : "";
+      if (pv) { pv.black.setAttribute("aria-pressed", String(blank === "black")); }
+    }
+    function jump(i) {   // straight to a slide
+      if (!slides[i]) { note.textContent = "There is no slide " + (i + 1) + ". The last one is slide " + slides.length + "."; return; }
+      used.ju.push(i + 1);
+      over = false;
+      at = i;
+      draw("slide");
+    }
+    function presenter() {   // the parts of Presenter view: this slide (the stage), the next slide, the notes, the timer and all the slides
+      var o = { main: elx("div", "ppt-pv"), all: elx("div", "ppt-pv-all"), time: elx("strong", null, "0:00") }, side = elx("div", "ppt-pv-side"), head = elx("p", "ppt-pv-head"), nextHead = elx("p", "ppt-pv-head"), nextSlide = elx("div", "ppt-slide"), nextEnd = elx("p", "ppt-pv-end", "End of the slide show"), row = elx("div", "ppt-pv-noterow"), words = elx("div", "ppt-pv-notes"), sizes = [1, 1.25, 1.6, 2], z = 1;
+      head.appendChild(DOC.createTextNode("Only you see this screen. Time: "));
+      head.appendChild(o.time);
+      function size(d) { return function () { z = Math.max(0, Math.min(sizes.length - 1, z + d)); words.style.fontSize = sizes[z] + "rem"; }; }
+      size(0)();
+      var less = button("ppt-show-btn", "A\u2212", size(-1)), more = button("ppt-show-btn", "A+", size(1));
+      less.setAttribute("aria-label", "Make the notes smaller");
+      more.setAttribute("aria-label", "Make the notes bigger");
+      row.appendChild(elx("p", "ppt-pv-head", "Your notes"));
+      row.appendChild(less);
+      row.appendChild(more);
+      words.tabIndex = 0;
+      words.setAttribute("role", "region");
+      words.setAttribute("aria-label", "Your notes");
+      nextSlide.setAttribute("aria-hidden", "true");
+      [nextHead, nextSlide, nextEnd, row, words].forEach(function (x) { side.appendChild(x); });
+      [head, stage, side].forEach(function (x) { o.main.appendChild(x); });
+      o.black = button("ppt-show-btn ppt-show-black", "Black screen", function () { if (!o.all.hidden) { o.see(false); } setBlank(blank ? "" : "black"); stage.focus({ preventScroll: true }); });
+      o.black.setAttribute("aria-pressed", "false");
+      o.every = button("ppt-show-btn ppt-show-all", "See all slides", function () { o.see(o.all.hidden); });
+      o.every.setAttribute("aria-expanded", "false");
+      o.all.hidden = true;
+      o.all.setAttribute("role", "group");
+      o.all.setAttribute("aria-label", "All slides");
+      slides.forEach(function (s, i) {
+        var b = button("ppt-pv-pick", null, function () { o.see(false); jump(i); });
+        b.innerHTML = '<span class="ppt-slide' + skinClass(s.skin) + '" aria-hidden="true">' + slideHtml(s, false, i + 1) + "</span><span>" + (i + 1) + "</span>";
+        b.setAttribute("aria-label", slideName(s, i));
+        o.all.appendChild(b);
+      });
+      o.see = function (on) {
+        o.all.hidden = !on;
+        o.main.hidden = on;
+        o.every.setAttribute("aria-expanded", String(on));
+        if (on) { o.all.children[at].focus(); } else { stage.focus({ preventScroll: true }); }
+      };
+      o.draw = function () {
+        var n = slides[at + 1], s = slides[at], step1 = !over && clicks[done1];
+        nextHead.textContent = step1 ? "Next click: " + clickWords(s, step1) : "Next slide";
+        nextSlide.hidden = over || !n;
+        nextEnd.hidden = !nextSlide.hidden;
+        if (n) { nextSlide.className = "ppt-slide" + skinClass(n.skin); nextSlide.innerHTML = slideHtml(n, false, at + 2); }
+        words.textContent = over ? "" : s.ex.no || "This slide has no notes.";
+        words.scrollTop = 0;
+        o.black.disabled = over;
+      };
+      return o;
     }
     function go(d) {
+      if (pv && !pv.all.hidden) { pv.see(false); }
+      if (blank) { setBlank(""); return; }
       if (over) { if (d > 0) { finish(); return; } over = false; draw(null, true); return; }
       if (d > 0 && done1 < clicks.length) {   // the next thing on this slide
         leaveScene(scene, slide);
@@ -3763,9 +3969,11 @@
     function finish() {
       if (ended) { return; }
       ended = true;
+      clearInterval(ticking);
+      lap();
       DOC.removeEventListener("fullscreenchange", onFull);
       DOC.documentElement.classList.remove("ppt-showing");
-      var gone = false, clear = function () { if (!gone) { gone = true; box.parentNode.removeChild(box); done(at, far); } };   // the cursor can only go back to the slide when the show has gone
+      var gone = false, clear = function () { if (!gone) { gone = true; box.parentNode.removeChild(box); done(at, far, used); } };   // the cursor can only go back to the slide when the show has gone
       if (wasFull && DOC.fullscreenElement === box) { box.classList.add("is-over"); DOC.exitFullscreen().then(clear, clear); setTimeout(clear, 600); }   // taken away too early, it would close the lesson's own full screen too
       else { clear(); }
     }
@@ -3774,14 +3982,21 @@
     box.addEventListener("keydown", function (e) {
       var k = e.key, onButton = e.target.closest("button");
       if (k === "Tab") {   // Tab stays in the show
-        var list = [back, next, stop].filter(function (b) { return !b.disabled; }), i = list.indexOf(DOC.activeElement);
+        var list = Array.prototype.filter.call(box.querySelectorAll('button, [tabindex="0"]'), function (b) { return !b.disabled && b.offsetWidth > 0; }), i = list.indexOf(DOC.activeElement);
         e.preventDefault();
         list[(i + (e.shiftKey ? (i < 0 ? list.length : list.length - 1) : 1)) % list.length].focus();
         return;
       }
       if (e.ctrlKey || e.metaKey || e.altKey) { return; }
-      if ((k === "Enter" || k === " ") && onButton) { return; }
-      if (k === "Escape") { finish(); }
+      if (pv && !pv.all.hidden) { if (k === "Escape") { pv.see(false); e.preventDefault(); e.stopPropagation(); } return; }   // the other keys belong to the list of slides
+      var number = digits;
+      digits = /^\d$/.test(k) ? (digits + k).slice(-3) : "";
+      if (digits) { note.textContent = "Go to slide " + digits + ": press Enter."; }
+      else if (k === "Enter" && number) { jump(Number(number) - 1); }
+      else if ((k === "Enter" || k === " ") && onButton || k.indexOf("Arrow") === 0 && e.target.classList.contains("ppt-pv-notes")) { return; }
+      else if (/^[bB.]$/.test(k)) { setBlank(blank === "black" ? "" : "black"); }
+      else if (/^[wW,]$/.test(k)) { setBlank(blank === "white" ? "" : "white"); }
+      else if (k === "Escape") { finish(); }
       else if (/^(ArrowRight|ArrowDown|PageDown|Enter| |n|N)$/.test(k)) { go(1); }
       else if (/^(ArrowLeft|ArrowUp|PageUp|Backspace|p|P)$/.test(k)) { go(-1); }
       else if (k === "Home" || k === "End") { over = false; at = k === "Home" ? 0 : slides.length - 1; draw(); }
@@ -3911,7 +4126,7 @@
   }
 
   var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
-    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics };
+    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

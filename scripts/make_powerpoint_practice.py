@@ -485,6 +485,49 @@ def section_8():
         save(d, name)
 
 
+def foot9(s, words=""):
+    """The footer and the slide number of a slide, as Insert > Header & Footer makes them: copies of the boxes of the layout. The number is a real field, so PowerPoint changes it when the slide moves."""
+    for ph in s.slide_layout.placeholders:
+        kind = ph._element.find(".//" + qn("p:ph")).get("type")
+        if kind not in ("sldNum", "ftr") or kind == "ftr" and not words:
+            continue
+        n = max(x.shape_id for x in s.shapes) + 1
+        inside = (f'<a:fld id="{{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}}" type="slidenum"><a:rPr lang="en-GB"/><a:t>{s.part.package.presentation_part.presentation.slides.index(s) + 1}</a:t></a:fld>' if kind == "sldNum"
+                  else f'<a:r><a:rPr lang="en-GB"/><a:t>{words}</a:t></a:r>')
+        s.shapes._spTree.append(etree.fromstring(
+            f'<p:sp {NSP}><p:nvSpPr><p:cNvPr id="{n}" name="{"Slide Number" if kind == "sldNum" else "Footer"} Placeholder {n - 1}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="{kind}" sz="quarter" idx="{ph.placeholder_format.idx}"/></p:nvPr></p:nvSpPr>'
+            f'<p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p>{inside}</a:p></p:txBody></p:sp>'))
+
+
+def section_9():
+    """An open day at a lighthouse, before and after (the last step of scripts/make_powerpoint_section9.py lists the jobs). Real notes, slide numbers and footers."""
+    for name, title, done in (("section-9-practice.pptx", "Lighthouse Open Day (practice)", False), ("section-9-model-answer.pptx", "Lighthouse Open Day (model answer)", True)):
+        d = new_deck(title)
+
+        def say(s, *cues):   # speaker notes
+            s.notes_slide.notes_text_frame.text = "\n".join(cues)
+
+        s1 = add(d, TITLE, "Lighthouse Open Day", ["Come and see the light"])
+        s2 = add(d, CONTENT, "When to come", ["Saturday, ten to four", "Bring a warm coat"])
+        s3 = add(d, CONTENT, "What you can see" if done else "", ["The big lamp", "The keeper\u2019s old room"])
+        label = lambda: drawn(s3, "text", 21.6, 15.2, 9, 1.3, "Our lighthouse", ink="", size=24)
+        if not done:
+            label()   # it is read before the picture
+        picture(s3, "lighthouse", 22, 5.6, 7, alt="A white lighthouse with red stripes on a rock by the sea" if done else "")
+        if done:
+            label()
+        s4 = add(d, CONTENT, "Climb to the top", ["There are ninety steps", "Wear " + ("comfortable" if done else "confortable") + " shoes"])
+        s5 = add(d, CONTENT, "Come and help", ["We need ten helpers", "Write your name on the list"])
+        say(s5, "Hold up the list.", "Thank them. Ask for questions.")
+        if done:
+            say(s2, "Say the day two times.", "It is windy up there!")
+            say(s3, "Ask: who has been inside a lighthouse?")
+            say(s4, "Story: my first climb", "Say it slowly: ninety steps")
+            for s in (s2, s3, s4, s5):
+                foot9(s, "Lighthouse Open Day")
+        save(d, name)
+
+
 def save(d, name):
     d.save(OUT / name)
     print("wrote", name)
