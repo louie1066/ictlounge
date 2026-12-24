@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 BC = Path(__file__).resolve().parent.parent / "content" / "basic-course"
-BUILT = (1, 2, 3, 4)
+BUILT = (1, 2, 3, 4, 5)
 SECTIONS = [   # title, summary
     ("Meet BASIC", "Find out where BASIC came from, run a program from 1964, and write your own programs with PRINT, RUN, LIST, REM and CLS."),
     ("Talk to the Computer", "Store numbers and words, ask the player a question, make decisions and use random numbers. Ends with a guessing game."),
