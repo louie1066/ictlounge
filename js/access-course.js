@@ -8,8 +8,8 @@
 
    Parts of this file:
    1. Values: the data types, reading what was typed, showing a value, validation rules
-   2. The database as data: starting state, saved work
-   3. Checks for Submit: records, record, unchanged, complete, current, open, saved, object_saved, enabled, field, fields, primary_key
+   2. The database as data: starting state, sort, filter and find, saved work
+   3. Checks for Submit: records, record, unchanged, complete, current, sorted, filtered, open, saved, object_saved, enabled, field, fields, primary_key
    4. Solutions as text
    5. The window: ribbon, Navigation Pane, tabs, datasheet, Design View, record buttons, status bar, boxes that ask something
    6. Task editor (Submit, Full screen, Reset, Undo reset) and examples on the page ([data-acc-base])
@@ -36,6 +36,10 @@
      "rules": true            Design View also shows Default Value, Validation Rule, Validation Text and Required, and the Lookup Wizard is in the list of types
      "import": [{"name": "new-animals.csv", "text": "AnimalName,Age\nPoppy,2"}]   gives the button Text File, which imports one of these files
    Good data, in the third part of a field: "required": true, "default": "Dog" (or "Date()" for today), "rule": ">=0", "message": "Type 0 or more.", "list": ["Dog", "Cat"], "only": true (Limit to List).
+     "sort": true             the buttons Ascending, Descending and Remove Sort, and an arrow beside each field name
+     "find": true             the button Find (Ctrl + F)
+     "filter": true           the buttons Filter, Selection, Toggle Filter and Clear All Filters, and an arrow beside each field name
+   A table can start sorted ("sort": [["Species"], ["Age", "desc"]], the main field first) or filtered ("filter": {"Species": ["Dog"]}).
      "queries": [{"name": "Dogs", "of": "Animals", "fields": ["AnimalName", "Age"], "where": {"Species": "Dog"}}]
      "forms": [{"name": "Animal form", "of": "Animals"}]
      "reports": [{"name": "Animal list", "of": "Animals", "title": "All our animals", "fields": ["AnimalName", "Species"]}]   these three can be opened and read, not changed
@@ -44,6 +48,8 @@
      Design View: "[Create a table in Design View]", "[Open Animals in Design View]", "[Go to Datasheet View]", "New field: Field Name = Fee, Data Type = Currency",
      "Field Fee: Field Name = Price, Field Size = 30, Format = Medium Date, Description = What it costs", "Delete field Fee", "[Primary Key: ItemID]", "[Save Animals]".
      and in a field: Default Value = Dog, Validation Rule = Between 0 And 30, Validation Text = Type 0 to 30., Required = Yes, List = Dog; Cat, Limit to List = Yes. "[Import new-animals.csv into Animals]", "[Import new-animals.csv as Arrivals]".
+     "[Sort Age: Smallest to Largest]" (see sortWords), "[Remove Sort]", "[Find Rolo in AnimalName]", "[Find ro in AnimalName, Any Part of Field]", "[Filter Species: Dog; Cat]" ((Blanks) for empty),
+     "[Selection Species: Does Not Equal Dog]" (see SELECT), "[Toggle Filter]", "[Clear filter from Species]", "[Clear All Filters]". A record number is the place in the table as you see it then.
      "[Save Table1 as Visits]", "[Save the database as willow-lane in Rescue]", "[Enable Content]". A name in brackets can follow a record number: "Record 3 (Biscuit): Age = 5".
      Steps with records work on the table that is open. */
 (function () {
@@ -204,8 +210,71 @@
     var rows = (x.rows || []).map(function (r, i) { return { k: ++k, from: i, v: fields.map(function (f, j) { return r[j] === undefined ? (f.t === "yesno" ? false : null) : r[j]; }) }; });
     var t = { name: x.name, first: x.name, fields: fields, key: x.key !== undefined ? x.key : (auto >= 0 ? fields[auto].n : ""), rows: rows, count: k, lock: x.lock || false, unsaved: !!x.unsaved,
       next: x.next || rows.reduce(function (m, r) { return auto >= 0 ? Math.max(m, r.v[auto] + 1) : m; }, 1) };
+    if (x.sort) { t.srt = x.sort.map(function (y) { return [y[0], y[1] === "desc" ? -1 : 1]; }); }
+    if (x.filter) { t.flt = {}; Object.keys(x.filter).forEach(function (n) { t.flt[n] = { op: "in", v: x.filter[n] }; }); t.fon = true; }
+    if (x.sort || x.filter) { arrange(t); }
     if (x.view === "design") { toDesign(t); }
     return t;
+  }
+
+  /* Sort and filter. t.rows: the records you see, in the order you see them. t.hid: the records that a filter hides. t.srt: the sorts, the main one first: [[field name, 1 or -1]].
+     t.flt: the filters, one for each field at most: {field name: {op, v}}. t.fon: the filters are on */
+  function allRows(t) { return t.hid && t.hid.length ? t.rows.concat(t.hid) : t.rows; }
+  function filters(t) { return Object.keys(t.flt || {}); }
+  function compare(f, a, b) {   // the order in Access: empty values come first, capital letters do not matter, and a ticked box comes before an empty one
+    if (a === null || b === null) { return a === b ? 0 : a === null ? -1 : 1; }
+    if (f.t === "yesno") { return a === b ? 0 : a ? -1 : 1; }
+    if (typeof a === "string") { a = a.toLowerCase(); b = b.toLowerCase(); }
+    return a < b ? -1 : a > b ? 1 : 0;
+  }
+  function sortWords(f) { return f.t === "yesno" ? ["Selected to Cleared", "Cleared to Selected"] : f.t === "date" ? ["Oldest to Newest", "Newest to Oldest"] : f.t === "text" || f.t === "long" ? ["A to Z", "Z to A"] : ["Smallest to Largest", "Largest to Smallest"]; }
+  var SELECT = { eq: "Equals", ne: "Does Not Equal", has: "Contains", no: "Does Not Contain", le: "Less Than or Equal To", ge: "Greater Than or Equal To" };
+  function selectOps(f, v) { return v === null || f.t === "yesno" ? ["eq", "ne"] : f.t === "text" || f.t === "long" ? ["eq", "ne", "has", "no"] : ["eq", "ne", "le", "ge"]; }
+  function selectWords(f, op, v) {   // a line in the menu of Selection
+    if (f.t === "yesno") { return (op === "eq") === !!v ? "Is Selected" : "Is Not Selected"; }
+    if (v === null) { return op === "eq" ? "Is Blank" : "Is Not Blank"; }
+    return (f.t === "date" && op === "le" ? "On or Before" : f.t === "date" && op === "ge" ? "On or After" : SELECT[op]) + " " + (f.t === "text" || f.t === "long" ? '"' + v + '"' : shown(f, v));
+  }
+  function passes(f, v, x) {
+    var c = x.op === "in" ? 0 : compare(f, v, x.v), low = v === null ? "" : String(v).toLowerCase();
+    if (x.op === "in") { return x.v.some(function (w) { return compare(f, v, w) === 0; }); }
+    if (x.op === "eq" || x.op === "ne") { return (c === 0) === (x.op === "eq"); }
+    if (x.op === "has" || x.op === "no") { return (low.indexOf(String(x.v).toLowerCase()) >= 0) === (x.op === "has"); }
+    return v !== null && (x.op === "le" ? c <= 0 : c >= 0);
+  }
+  function showsRow(t, r, but) { return filters(t).every(function (n) { return n === but || passes(t.fields[fieldAt(t, n)], r.v[fieldAt(t, n)], t.flt[n]); }); }   // but: leave out the filter of this field
+  function arrange(t) {   // puts the records in order and hides those that do not pass. With no sort, the order is that of the primary key
+    var list = allRows(t).slice(), key = t.key ? fieldAt(t, t.key) : -1;
+    list.sort(function (a, b) {
+      for (var i = 0, s = t.srt || [], f, c; i < s.length; i++) { f = fieldAt(t, s[i][0]); c = compare(t.fields[f], a.v[f], b.v[f]) * s[i][1]; if (c) { return c; } }
+      return key >= 0 && compare(t.fields[key], a.v[key], b.v[key]) || (a.from < 0) - (b.from < 0) || a.from - b.from || a.k - b.k;
+    });
+    t.hid = t.fon ? list.filter(function (r) { return !showsRow(t, r); }) : [];
+    t.rows = t.fon ? list.filter(function (r) { return showsRow(t, r); }) : list;
+  }
+  function sortBy(t, name, dir) {   // a new sort becomes the main one, and the earlier sorts stay under it
+    t.srt = [[name, dir]].concat((t.srt || []).filter(function (x) { return !same(x[0], name); }));
+    arrange(t);
+  }
+  function filterBy(t, name, x) {   // x null: no filter on this field. A filter that was switched off does not come back with a new one
+    var keep = t.fon ? t.flt : {}, out = {};
+    Object.keys(keep).forEach(function (n) { if (n !== name) { out[n] = keep[n]; } });
+    if (x) { out[name] = x; }
+    t.flt = out;
+    t.fon = filters(t).length > 0;
+    arrange(t);
+  }
+  function plainView(t) { if (filters(t).length || t.srt && t.srt.length) { t.srt = []; t.flt = {}; t.fon = false; arrange(t); } }   // no sort and no filter
+  // Find: the next field that matches, in the records you see. o: {what, f: the field (-1: all fields), match: whole, any or start}, after: [row, field] of the last one -> [row, field] or null
+  function findNextIn(t, o, after) {
+    var want = tidy(o.what).toLowerCase(), i, j;
+    function hit(f, v) { return v !== null && [shown(f, v), String(v)].some(function (x) { x = x.toLowerCase(); return o.match === "any" ? x.indexOf(want) >= 0 : o.match === "start" ? x.indexOf(want) === 0 : x === want; }); }
+    for (i = after ? after[0] : 0; i < t.rows.length; i++) {
+      for (j = 0; j < t.fields.length; j++) {
+        if ((o.f < 0 || o.f === j) && !(after && i === after[0] && j <= after[1]) && t.fields[j].t !== "yesno" && hit(t.fields[j], t.rows[i].v[j])) { return [i, j]; }
+      }
+    }
+    return null;
   }
   function makeField(n, type, x, from) { x = x || {}; return { n: n, t: type, s: x.size || (type === "text" ? 255 : type === "number" ? "Long Integer" : ""), f: x.format || (type === "money" ? "Currency" : ""), d: x.desc || "", from: from,
     q: !!x.required, dv: x.default || "", vr: x.rule || "", vt: x.message || "", li: x.list || null, lo: !!x.only }; }
@@ -213,7 +282,7 @@
   // Design View. The learner changes a copy (draft), and saving puts it in the table
   function draftOf(t) { return t.fields.map(function (f, i) { return withGood(f, { id: i, n: f.n, t: f.t, s: f.s, f: f.f, d: f.d, from: f.from, pk: same(f.n, t.key) }); }); }
   function blankField() { var x = makeField("", "text", null, -1); return withGood(x, { id: -1, n: "", t: "text", s: x.s, f: x.f, d: "", from: -1, pk: false }); }
-  function toDesign(t) { t.view = "design"; t.draft = t.draft || draftOf(t); }
+  function toDesign(t) { if (t.fon) { t.fon = false; arrange(t); } t.view = "design"; t.draft = t.draft || draftOf(t); }
   function dirty(t) { return !!t.draft && (JSON.stringify(t.draft) !== JSON.stringify(draftOf(t)) || !!t.added && t.unsaved && t.draft.length > 0); }
   function toSheet(t) { t.view = ""; t.draft = null; }
   function newTable(st) {   // Create > Table Design
@@ -268,6 +337,7 @@
     return p ? { i: i, bad: d[i].n + " cannot be the primary key: two records have the same value, or a record has none. Choose a different field." } : null;
   }
   function applyDesign(t, name, st) {   // the draft becomes the design of the table, and the records follow
+    plainView(t);
     var d = t.draft, old = t.fields, auto = d.map(function (f) { return f.t; }).indexOf("auto"), fresh = auto >= 0 && (d[auto].id < 0 || old[d[auto].id].t !== "auto");
     t.rows.forEach(function (r, i) { r.v = d.map(function (f, j) { return j === auto && fresh ? i + 1 : f.id < 0 ? (f.t === "yesno" ? false : null) : convert(r.v[f.id], old[f.id], f)[0]; }); });
     t.fields = d.map(function (f) { return withGood(f, { n: f.n, t: f.t, s: f.s, f: f.f, d: f.d, from: f.from }); });
@@ -303,6 +373,7 @@
   function importFile(st, o) {
     var lines = splitCsv(o.file.text, o.sep || ","), names = o.head ? lines.shift() : (lines[0] || []).map(function (x, i) { return "Field" + (i + 1); }), t = o.to ? tableOf(st, o.to) : null, at, notes = [], first, lost;
     if (!lines.length) { return { bad: "There are no records in this file." }; }
+    if (t && t.fon) { t.fon = false; arrange(t); }
     if (t) {
       if (!o.head && names.length !== t.fields.length) { return { bad: "The file has " + names.length + (names.length === 1 ? " column" : " columns") + " and " + t.name + " has " + t.fields.length + " fields, so Access does not know what goes where. Go back and tick First Row Contains Field Names." }; }
       at = names.map(function (n, i) { return o.head ? fieldAt(t, n) : i; });
@@ -352,14 +423,15 @@
     var f = t.key ? fieldAt(t, t.key) : -1;
     if (f < 0 || t.fields[f].t === "auto") { return ""; }
     if (row.v[f] === null) { return t.key + " is the primary key, so it cannot be empty."; }
-    return t.rows.some(function (r) { return r !== row && same(r.v[f], row.v[f]); }) ? "Another record has the same " + t.key + ". Each one must be different." : "";
+    return allRows(t).some(function (r) { return r !== row && same(r.v[f], row.v[f]); }) ? "Another record has the same " + t.key + ". Each one must be different." : "";
   }
 
   function stamp(base) { var s = JSON.stringify([(base && base.tables) || [], (base && base.file) || ""]), h = 7; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h.toString(36); }
   function pack(st, base) {
     return JSON.stringify({ b: stamp(base), t: st.tabs.map(function (t) { 
-      var x = { n: t.name, u: t.unsaved ? 1 : 0, x: t.next, r: t.rows.map(function (r) { return [r.from].concat(r.v); }) };
+      var x = { n: t.name, u: t.unsaved ? 1 : 0, x: t.next, r: allRows(t).map(function (r) { return [r.from].concat(r.v); }) };
       if (base && (base.design || base.create || base.import)) { x.d = [t.fields, t.key, t.view || "", t.draft || 0, t.added ? 1 : 0]; }
+      if (filters(t).length || t.srt && t.srt.length) { x.s = [t.srt || [], t.flt || {}, t.fon ? 1 : 0, (t.hid || []).length]; }
       return x; }), o: st.open, a: st.act, c: st.cur, e: st.on ? 1 : 0, f: st.file });
   }
   function writeEdits(st, base) { var s = pack(st, base); return s === pack(startState(base), base) ? "" : s; }
@@ -373,6 +445,7 @@
       t.name = x.n; t.unsaved = !!x.u; t.next = x.x; t.count = 0;
       if (x.d) { t.fields = x.d[0]; t.key = x.d[1]; t.view = x.d[2]; t.draft = x.d[3] || null; t.added = !!x.d[4]; }
       t.rows = x.r.map(function (r) { return { k: ++t.count, from: r[0], v: r.slice(1) }; });
+      t.srt = x.s ? x.s[0] : []; t.flt = x.s ? x.s[1] : {}; t.fon = !!(x.s && x.s[2]); t.hid = x.s && x.s[3] ? t.rows.splice(-x.s[3]) : [];
     });
     st.open = e.o || []; st.act = e.a || ""; st.cur = e.c || {}; st.on = !!e.e; st.file = e.f || st.file;
     return st;
@@ -397,6 +470,8 @@
      record: the record that fits "find" has the values in "is"
      unchanged: the starting records are as they were, apart from those that fit one of "except"
      complete: no field of "fields" (left out: all) is empty in any record
+     sorted: the records you see are in the order of "by": [["Species"], ["Age", "desc"]], the main field first
+     filtered: a filter is on, and you see all the records that fit "where", and no others. "none": true when there must be no filter at all
      current: record "n" (or the one that fits "find") is the current record of "table"
      open: the object "name" is the one you see
      saved: the database file has the name "name" (or one of a list) and is in "folder"
@@ -409,13 +484,13 @@
      fields: how many fields ("is"). primary_key: the primary key is the field "name" */
   function runCheck(c, st, base) {
     var t = c.table ? tableOf(st, c.table) : st.tabs[0], start = startState(base), got = "", ok = false, rows;
-    if (/^(records|record|unchanged|complete|current|field|fields|primary_key)$/.test(c.type) && !t) { return [false, "not there"]; }
+    if (/^(records|record|unchanged|complete|current|sorted|filtered|field|fields|primary_key)$/.test(c.type) && !t) { return [false, "not there"]; }
     if (c.type === "records") {
-      rows = t.rows.filter(function (r) { return fits(t, r.v, c.find); });
+      rows = allRows(t).filter(function (r) { return fits(t, r.v, c.find); });
       got = rows.length;
       ok = (c.is === undefined || got === c.is) && (c.min === undefined || got >= c.min) && (c.max === undefined || got <= c.max);
     } else if (c.type === "record") {
-      rows = t.rows.filter(function (r) { return fits(t, r.v, c.find); });
+      rows = allRows(t).filter(function (r) { return fits(t, r.v, c.find); });
       ok = rows.some(function (r) { return fits(t, r.v, c.is); });
       if (!ok && rows.length) {
         var bad = Object.keys(c.is).filter(function (n) { var one = {}; one[n] = c.is[n]; return !fits(t, rows[0].v, one); })[0], f = fieldAt(t, bad);
@@ -423,9 +498,9 @@
       } else if (!ok) { got = "not in the table"; }
     } else if (c.type === "unchanged") {
       var was = start.tabs[st.tabs.indexOf(t)];
-      rows = was.rows.filter(function (r) {
+      rows = allRows(was).filter(function (r) {
         if ((c.except || []).some(function (x) { return fits(was, r.v, x); })) { return false; }
-        var now = t.rows.filter(function (x) { return x.from === r.from; })[0];
+        var now = allRows(t).filter(function (x) { return x.from === r.from; })[0];
         return !now || t.fields.some(function (f, j) {   // a deleted field, or one that is new, does not count here
           var w = f.from < 0 ? null : r.v[f.from];
           return f.from >= 0 && (f.t === was.fields[f.from].t ? now.v[j] !== w : showValue(f.t, now.v[j]) !== showValue(was.fields[f.from].t, w));
@@ -435,9 +510,19 @@
       if (!ok) { got = nameOf(was, rows[0]); }
     } else if (c.type === "complete") {
       ok = true;
-      t.rows.forEach(function (r, i) {
+      allRows(t).forEach(function (r, i) {
         t.fields.forEach(function (f, j) { if (ok && r.v[j] === null && (!c.fields || c.fields.indexOf(f.n) >= 0)) { ok = false; got = "Record " + (i + 1) + " has no " + f.n; } });
       });
+    } else if (c.type === "sorted") {
+      ok = t.rows.length > 1 && t.rows.every(function (r, i) {
+        for (var j = 0, f, d; i && j < c.by.length; j++) { f = fieldAt(t, c.by[j][0]); d = compare(t.fields[f], t.rows[i - 1].v[f], r.v[f]) * (c.by[j][1] === "desc" ? -1 : 1); if (d) { return d < 0; } }
+        return true;
+      });
+      got = t.srt && t.srt.length ? "sorted by " + t.srt.map(function (x) { return x[0] + (x[1] < 0 ? " (descending)" : " (ascending)"); }).join(", then by ") : "not sorted";
+    } else if (c.type === "filtered") {
+      rows = allRows(t).filter(function (r) { return fits(t, r.v, c.where); });
+      ok = c.none ? !filters(t).length : !!t.fon && rows.length === t.rows.length && t.rows.every(function (r) { return rows.indexOf(r) >= 0; });
+      got = !filters(t).length ? "no filter" : (t.fon ? "a filter on " : "a filter that is switched off on ") + filters(t).join(" and ") + ", and " + t.rows.length + (t.rows.length === 1 ? " record" : " records");
     } else if (c.type === "current") {
       var at = curOf(st, t);
       ok = same(st.act, t.name) && (c.n ? at === c.n - 1 : !!t.rows[at] && fits(t, t.rows[at].v, c.find));
@@ -506,7 +591,15 @@
       }
       function inDraft(n) { var i = t.draft.map(function (f) { return same(f.n, n); }).indexOf(true); if (i < 0) { throw new Error("no field in the design: " + n); } return i; }
       if (!l) { return; }
-      if (l === "[Create a table in Design View]") { newTable(st); }
+      if ((m = /^\[Sort (\w+): (.+)\]$/.exec(l)) && t) { var way = sortWords(t.fields[fieldAt(t, m[1])]).indexOf(m[2]); if (way < 0) { throw new Error("no such sort: " + l); } sortBy(t, t.fields[fieldAt(t, m[1])].n, way ? -1 : 1); st.cur[t.name] = 0; }
+      else if (l === "[Remove Sort]" && t) { t.srt = []; arrange(t); st.cur[t.name] = 0; }
+      else if ((m = /^\[Find (.+) in (\w+?)(?:, (Any Part of Field|Start of Field))?\]$/.exec(l)) && t) { var hit = findNextIn(t, { what: m[1], f: fieldAt(t, m[2]), match: !m[3] ? "whole" : m[3] === "Start of Field" ? "start" : "any" }, null); if (!hit) { throw new Error("not found: " + l); } st.cur[t.name] = hit[0]; }
+      else if ((m = /^\[Filter (\w+): (.+)\]$/.exec(l)) && t) { var ff = t.fields[fieldAt(t, m[1])]; filterBy(t, ff.n, { op: "in", v: m[2].split("; ").map(function (x) { return x === "(Blanks)" ? null : read(ff, x).v; }) }); st.cur[t.name] = 0; }
+      else if ((m = /^\[Selection (\w+): (Equals|Does Not Equal|Contains|Does Not Contain|Less Than or Equal To|Greater Than or Equal To) (.+)\]$/.exec(l)) && t) { var fs = t.fields[fieldAt(t, m[1])]; filterBy(t, fs.n, { op: Object.keys(SELECT).filter(function (y) { return SELECT[y] === m[2]; })[0], v: read(fs, m[3]).v }); st.cur[t.name] = 0; }
+      else if (l === "[Toggle Filter]" && t) { t.fon = !t.fon && filters(t).length > 0; arrange(t); st.cur[t.name] = 0; }
+      else if ((m = /^\[Clear filter from (\w+)\]$/.exec(l)) && t) { filterBy(t, t.fields[fieldAt(t, m[1])].n, null); st.cur[t.name] = 0; }
+      else if (l === "[Clear All Filters]" && t) { t.flt = {}; t.fon = false; arrange(t); st.cur[t.name] = 0; }
+      else if (l === "[Create a table in Design View]") { newTable(st); }
       else if ((m = /^\[Open (.+) in Design View\]$/.exec(l))) { openIn(st, m[1]); toDesign(tableOf(st, m[1])); }
       else if (l === "[Go to Datasheet View]" && t) { toSheet(t); }
       else if ((m = /^New field: (.+)$/.exec(l)) && t && t.draft) { t.draft.push(blankField()); design(t.draft[t.draft.length - 1], m[1]); }
@@ -558,6 +651,8 @@
     table: "M3 5h18v14H3zM3 10h18M3 14.500h18M9.5 5v14", query: "M3 5h12v6M3 9h12M8 5v11h2M3 5v11h5M16 12a3.5 3.5 0 1 0 .1 0M18.6 18l2.4 3",
     form: "M4 4h16v16H4zM7 8.500h3M12 7h5v3h-5zM7 14.500h3M12 13h5v3h-5z", report: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.500h7M9 18h4", key: "M7 8a4 4 0 1 0 .1 0M11 12h10M17 12v4M21 12v4", sheet: "M3 5h18v14H3zM3 10h18M9.500 5v14", design: "M4 20l2-5L16 5l3 3L9 18zM13 8l3 3M4 4h6M4 4v6",
     insert: "M3 4h18v5H3zM3 19h18M12 12v5M9.500 14.500h5", remove: "M3 4h18v5H3zM3 19h18M9 12l6 5M15 12l-6 5", create: "M3 5h12v14H3zM3 10h12M9 5v14M19 9v6M16 12h6",
+    asc: "M7 4v15M3.5 15.5L7 19l3.5-3.5M14 10l3-7 3 7M15 8h4M14.5 13.5h5L14.5 20h5", desc: "M7 4v15M3.5 15.5L7 19l3.5-3.5M14.5 3.500h5L14.5 10h5M14 20l3-7 3 7M15 18h4", unsort: "M7 4v15M3.5 15.5L7 19l3.5-3.5M14 9l6 6M20 9l-6 6",
+    filter: "M3 5h18l-7 8v7l-4-2v-5z", pick: "M3 4h13l-5 6v6l-3-1.500v-4.500zM17 11l-3.500 6h3.500l-1.500 4.500 5-6.500h-3.500l1.500-4z", toggle: "M3 5h14l-5.500 6v7l-3-1.500v-5.500zM17 14v7M14.500 18.500L17 21l2.500-2.500M20.500 14v-4", unfilter: "M3 5h14l-5.500 6v7l-3-1.500v-5.500zM15 14l6 6M21 14l-6 6", find: "M10 4a6 6 0 1 0 .1 0M14.500 14.500L21 21",
     import: "M13 3H5v18h8M13 3l4 4v4M13 3v4h4M22 16h-10M15.500 12.5L12 16l3.500 3.500", pencil: "M5 19l1-4L16.5 4.500l3 3L9 18z"
   };
   var KINDS = [["tables", "Tables", "table"], ["queries", "Queries", "query"], ["forms", "Forms", "form"], ["reports", "Reports", "report"]];
@@ -596,6 +691,18 @@
       ribbonButton("insert", "Insert Rows", "Add an empty row above this field", insertField);
       ribbonButton("remove", "Delete Rows", "Delete this field", deleteField);
     }
+    if (base.sort) {
+      ribbonButton("asc", "Ascending", "Sort this field in ascending order", function () { doSort(col, 1); });
+      ribbonButton("desc", "Descending", "Sort this field in descending order", function () { doSort(col, -1); });
+      ribbonButton("unsort", "Remove Sort", "Take away every sort (Clear All Sorts)", removeSort);
+    }
+    if (base.filter) {
+      ribbonButton("filter", "Filter", "Choose which values of this field you see", function () { askFilter(col); });
+      ribbonButton("pick", "Selection", "Filter by the value you clicked", askSelection);
+      ribbonButton("toggle", "Toggle Filter", "Switch the filters off and on", toggleFilter);
+      ribbonButton("unfilter", "Clear All Filters", "Take away every filter (Advanced > Clear All Filters)", clearFilters);
+    }
+    if (base.find) { ribbonButton("find", "Find", "Find a value (Ctrl + F)", openFind); }
     if (base.import) { ribbonButton("import", "Text File", "Import a text file (External Data > New Data Source > From File > Text File)", askImport); }
     ribbonButton("save", "Save", "Save (Ctrl + S)", doSave);
     if (base.save) { ribbonButton("saveas", "Save Database As", "Save the whole database with a new name", saveFile); }
@@ -618,6 +725,9 @@
     var alertBox = elx("p", "acc-alert");   // the message of a rule, a list or a required field, inside the window
     alertBox.hidden = true;
     sheet.appendChild(alertBox);
+    var findBox = elx("div", "acc-find"), fnd = {};   // Find lies under the table, so you can see the record that it finds
+    findBox.hidden = true;
+    if (base.find) { sheet.appendChild(findBox); }
     [tabs, sheet, recBar].forEach(function (x) { main.appendChild(x); });
     [side, main, dialog].forEach(function (x) { work.appendChild(x); });
     var bar = elx("div", "wd-statusbar"), viewEl = elx("span"), stateEl = elx("span", "acc-state");
@@ -644,6 +754,8 @@
     [elx("span", "acc-recname", "Record:"), recButton("first", "M7 5v14M18 5v14l-9-7z", "First record", function () { goTo(0); }), recButton("prev", "M16.5 5v14l-9-7z", "Previous record", function () { goTo(at() - 1); }), recBox, recOf,
       recButton("next", "M7.5 5v14l9-7z", "Next record", function () { goTo(at() + 1); }), recButton("last", "M17 5v14M6 5v14l9-7z", "Last record", function () { goTo(tab().rows.length - 1); }),
       recButton("new", "M3.5 6v12l8-6zM18 7v10M13.7 9.500l8.6 5M22.3 9.500l-8.6 5", "New (blank) record", toNew)].forEach(function (x) { recBar.appendChild(x); });
+    var recFlt = button("acc-rec acc-rec-flt", null, toggleFilter), col = 0;   // col: the current field, which the buttons for sort, find and filter use
+    if (base.filter) { recBar.appendChild(recFlt); }
     recBox.addEventListener("focus", function () { recBox.select(); });
     recBox.addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); var n = parseInt(recBox.value, 10); if (n >= 1 && n <= tab().rows.length) { goTo(n - 1, true); } else { marks(); recBox.select(); say("Type a record number from 1 to " + tab().rows.length + ".", true); } }
@@ -799,7 +911,8 @@
     }
 
     // --- Drawing the datasheet
-    function widths(t) { return t.fields.map(function (f, i) { return f.t === "yesno" ? Math.max(6, f.n.length + 2) : Math.min(30, Math.max(f.n.length + 2, f.t === "auto" ? 7 : 6, t.rows.reduce(function (m, r) { return Math.max(m, shown(f, r.v[i]).length + 3); }, shown(f, emptyRow(t)[i]).length + 2)) + (f.li ? 4 : 0)); }); }
+    function widths(t) { return plainWidths(t).map(function (w, i) { return base.sort || base.filter ? Math.max(w, t.fields[i].n.length + 6) : w; }); }   // with room for the arrow beside the name
+    function plainWidths(t) { return t.fields.map(function (f, i) { return f.t === "yesno" ? Math.max(6, f.n.length + 2) : Math.min(30, Math.max(f.n.length + 2, f.t === "auto" ? 7 : 6, allRows(t).reduce(function (m, r) { return Math.max(m, shown(f, r.v[i]).length + 3); }, shown(f, emptyRow(t)[i]).length + 2)) + (f.li ? 4 : 0)); }); }
     function name(c, t, f, n) { c.setAttribute("aria-label", t.fields[f].n + ", " + (n > t.rows.length ? "new record" : "record " + n)); }
     function drawRow(t, row, i) {   // row null: the new record row
       var tr = elx("tr", row ? "" : "is-new"), mark = elx("td", "acc-mark"), fresh = row ? null : emptyRow(t);   // the default values show in the new record row
@@ -901,7 +1014,7 @@
       table.setAttribute("aria-label", t.name + " table");
       cols.appendChild(elx("col", "acc-col-mark"));
       head.appendChild(elx("th", "acc-corner"));
-      t.fields.forEach(function (f, j) { var th = elx("th", j === 0 ? "is-pin" : "", f.n), col = elx("col"); th.scope = "col"; col.style.width = w[j] + "ch"; cols.appendChild(col); head.appendChild(th); });
+      t.fields.forEach(function (f, j) { var th = elx("th", j === 0 ? "is-pin" : "", f.n), c = elx("col"); th.scope = "col"; c.style.width = w[j] + "ch"; cols.appendChild(c); head.appendChild(th); fieldHead(th, t, f, j); });
       head.firstChild.innerHTML = '<span class="visually-hidden">Record mark</span>';
       thead.appendChild(head);
       t.rows.forEach(function (r, i) { body.appendChild(drawRow(t, r, i)); });
@@ -910,6 +1023,137 @@
       table.style.width = "calc(" + w.reduce(function (a, b) { return a + b; }, 0) + "ch + 2.4rem)";
       scroll.appendChild(table);
     }
+    function fieldHead(th, t, f, j) {   // a click on the name makes this the current field. The arrow has the sorts and the filter of the field, as in Access
+      if (!(base.sort || base.filter || base.find)) { return; }
+      th.setAttribute("data-h", j);
+      th.addEventListener("click", function (e) { if (!e.target.closest("button")) { setCol(j); toCell(j); } });
+      if (!(base.sort || base.filter)) { return; }
+      var s = (t.srt || []).filter(function (x) { return same(x[0], f.n); })[0], on = t.fon && t.flt[f.n], b = button("acc-colbtn" + (on ? " is-flt" : s ? (s[1] > 0 ? " is-asc" : " is-desc") : ""), null, function () { setCol(j); if (base.filter) { askFilter(j); } else { askSort(j); } });
+      if (on) { b.innerHTML = icon(ICON.filter); }
+      b.setAttribute("aria-label", (base.sort && base.filter ? "Sort or filter " : base.sort ? "Sort " : "Filter ") + f.n + (on ? ", filtered" : "") + (s ? ", sorted " + sortWords(f)[s[1] > 0 ? 0 : 1] : ""));
+      if (s) { th.setAttribute("aria-sort", s[1] > 0 ? "ascending" : "descending"); }
+      th.classList.add("has-btn");
+      th.appendChild(b);
+    }
+    function setCol(j) {
+      col = j;
+      Array.prototype.forEach.call(scroll.querySelectorAll("th[data-h]"), function (th) { th.classList.toggle("is-col", +th.getAttribute("data-h") === j); });
+      if (!findBox.hidden) { findFields(); }
+      if (btn.asc && tab()) { viewButtons(tab()); }
+    }
+
+    // --- Sort, filter and find
+    function ready() { if (!tab()) { return null; } if (!commit(true)) { back(); return null; } return tab(); }   // the record that is being changed is saved first
+    function redraw(words) { st.cur[tab().name] = 0; draw(); tell(); toCell(col); say(words); }
+    function seen(t) { return t.rows.length + " of " + allRows(t).length + (allRows(t).length === 1 ? " record" : " records"); }
+    function doSort(j, dir) {
+      var t = ready(), f;
+      if (!t) { return; }
+      f = t.fields[j];
+      sortBy(t, f.n, dir);
+      redraw("Sorted by " + f.n + ", " + sortWords(f)[dir > 0 ? 0 : 1] + (t.srt[1] ? ", then by " + t.srt[1][0] : "") + ".");
+    }
+    function removeSort() { var t = ready(); if (t) { t.srt = []; arrange(t); redraw("The sort is gone. The records are in their first order again."); } }
+    function toggleFilter() { var t = ready(); if (t) { t.fon = !t.fon; arrange(t); redraw(t.fon ? "The filter is on: " + seen(t) + "." : "The filter is off. You see all the records."); } }
+    function clearFilters() { var t = ready(); if (t) { t.flt = {}; t.fon = false; arrange(t); redraw("All filters are cleared. You see all " + t.rows.length + " records."); } }
+    function putFilter(t, f, x) { shut(); filterBy(t, f.n, x); redraw(x ? "Filtered by " + f.n + ": you see " + seen(t) + "." : "The filter on " + f.n + " is cleared. You see " + seen(t) + "."); }
+    function menuLine(d, label, fn) { var b = button("acc-menuline", null, fn); b.innerHTML = (d ? icon(d) : "") + "<span>" + escHtml(label) + "</span>"; return b; }
+    function sortLines(j) { var f = tab().fields[j]; return !base.sort ? [] : [1, -1].map(function (d) { return menuLine(d > 0 ? ICON.asc : ICON.desc, "Sort " + sortWords(f)[d > 0 ? 0 : 1], function () { shut(); doSort(j, d); }); }); }
+    function noMenu() { shut(); toCell(col); say("Nothing has changed."); }
+    function escMenu(e) { if (e.key === "Escape") { e.preventDefault(); noMenu(); } }
+    function cancelButton() { return button("quiz-button pdf-secondary acc-cancel", "Cancel", noMenu); }
+    function askSort(j) {
+      if (!ready()) { return; }
+      ask(tab().fields[j].n, sortLines(j), [cancelButton()], escMenu);
+      dialog.querySelector("button").focus({ preventScroll: true });
+    }
+    function askFilter(j) {   // the sorts, and a tick box for each value of the field (of the records that the other filters let through)
+      var t = ready(), f, now, values = [], ticks, box = elx("div", "acc-ticks"), msg = message(), all;
+      if (!t) { return; }
+      f = t.fields[j];
+      now = t.fon ? t.flt[f.n] : null;
+      allRows(t).forEach(function (r) { if ((!t.fon || showsRow(t, r, f.n)) && r.v[j] !== null && !values.some(function (v) { return compare(f, v, r.v[j]) === 0; })) { values.push(r.v[j]); } });
+      values.sort(function (a, b) { return compare(f, a, b); });
+      if (f.t !== "yesno") { values.unshift(null); }
+      all = option("checkbox", "", "(Select All)", !now);
+      ticks = values.map(function (v) { return option("checkbox", "", v === null ? "(Blanks)" : shown(f, v), !now || passes(f, v, now)); });
+      [all].concat(ticks).forEach(function (x) { box.appendChild(x[0]); });
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", "Values of " + f.n);
+      all[1].addEventListener("change", function () { ticks.forEach(function (x) { x[1].checked = all[1].checked; }); });
+      ticks.forEach(function (x) { x[1].addEventListener("change", function () { msg.textContent = ""; all[1].checked = ticks.every(function (y) { return y[1].checked; }); }); });
+      function yes() {
+        var on = values.filter(function (v, i) { return ticks[i][1].checked; });
+        if (!on.length) { msg.textContent = "Tick at least one value."; return; }
+        putFilter(t, f, on.length === values.length ? null : { op: "in", v: on });
+      }
+      ask(f.n, sortLines(j).concat(now ? [menuLine(ICON.unfilter, "Clear filter from " + f.n, function () { putFilter(t, f, null); })] : [], [box, msg]), [button("quiz-button acc-ok", "OK", yes), cancelButton()],
+        function (e) { if (e.key === "Enter" && e.target.type === "checkbox") { e.preventDefault(); yes(); } else { escMenu(e); } });
+      all[1].focus({ preventScroll: true });
+    }
+    function askSelection() {   // the value in the current record and the current field
+      var t = ready(), f, r;
+      if (!t) { return; }
+      f = t.fields[col];
+      r = t.rows[at()];
+      if (!r) { say("Click a value in the table first.", true); return; }
+      ask("Selection: " + f.n, selectOps(f, r.v[col]).map(function (op) { return menuLine("", selectWords(f, op, r.v[col]), function () { putFilter(t, f, { op: op, v: r.v[col] }); }); }), [cancelButton()], escMenu);
+      dialog.querySelector("button").focus({ preventScroll: true });
+    }
+    function viewButtons(t) {
+      var s = (t.srt || []).filter(function (x) { return same(x[0], (t.fields[col] || {}).n); })[0], flt = filters(t).length > 0;
+      if (btn.asc) { btn.asc.setAttribute("aria-pressed", s && s[1] > 0 ? "true" : "false"); btn.desc.setAttribute("aria-pressed", s && s[1] < 0 ? "true" : "false"); btn.unsort.disabled = !(t.srt && t.srt.length); }
+      if (btn.toggle) {
+        btn.toggle.disabled = btn.unfilter.disabled = recFlt.disabled = !flt;
+        btn.toggle.setAttribute("aria-pressed", t.fon ? "true" : "false");
+        recFlt.textContent = t.fon ? "Filtered" : flt ? "Unfiltered" : "No Filter";
+        recFlt.title = flt ? "Switch the filters off and on" : "There is no filter";
+        recFlt.classList.toggle("is-on", !!t.fon);
+      }
+    }
+    function findFields() { fnd.look.options[0].textContent = "Current field (" + tab().fields[col].n + ")"; fnd.last = null; }
+    function openFind() {
+      var t = ready();
+      if (!t) { return; }
+      if (!fnd.what) {
+        var what = elx("input"), msg = message(), foot = elx("p", "acc-findbtns");
+        fnd = { what: what, look: choice([["f", ""], ["all", "Current document (all fields)"]], "f", "Look In"), match: choice([["any", "Any Part of Field"], ["whole", "Whole Field"], ["start", "Start of Field"]], "whole", "Match"), msg: msg, last: null };
+        what.type = "text"; what.autocomplete = "off"; what.spellcheck = false; what.enterKeyHint = "search"; what.setAttribute("autocapitalize", "off"); what.setAttribute("autocorrect", "off");
+        findBox.setAttribute("role", "group");
+        findBox.setAttribute("aria-label", "Find and Replace");
+        findBox.appendChild(elx("p", "acc-propshead", "Find and Replace"));
+        [["Find What", what], ["Look In", fnd.look], ["Match", fnd.match]].forEach(function (x) { var l = elx("label", "acc-prop"); l.appendChild(elx("span", null, x[0])); l.appendChild(x[1]); findBox.appendChild(l); x[1].addEventListener("input", function () { fnd.last = null; msg.textContent = ""; }); });
+        foot.appendChild(button("quiz-button acc-findnext", "Find Next", findNext));
+        foot.appendChild(button("quiz-button pdf-secondary acc-cancel", "Cancel", closeFind));
+        findBox.appendChild(foot);
+        findBox.appendChild(msg);
+        findBox.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeFind(); } else if (e.key === "Enter" && e.target === what) { e.preventDefault(); findNext(); } });
+      }
+      findBox.hidden = false;
+      findFields();
+      fnd.msg.textContent = "";
+      fnd.what.focus({ preventScroll: true });
+      fnd.what.select();
+      findBox.scrollIntoView({ block: "nearest" });
+    }
+    function findNext() {
+      var t = ready(), hit, c, old = scroll.querySelector(".is-found");
+      if (!t) { return; }
+      if (!tidy(fnd.what.value)) { fnd.msg.textContent = "Type a value in Find What first."; fnd.what.focus(); return; }
+      if (old) { old.classList.remove("is-found"); }
+      hit = findNextIn(t, { what: fnd.what.value, f: fnd.look.value === "f" ? col : -1, match: fnd.match.value }, fnd.last);
+      fnd.last = hit;
+      fnd.msg.textContent = hit ? "" : "Access finished searching the records. The search item was not found.";
+      if (!hit) { say("Access finished searching the records."); return; }
+      st.cur[t.name] = hit[0];
+      marks();
+      tell();
+      c = cellAt(hit[0], hit[1]);
+      c.closest("td").classList.add("is-found");
+      show(c);
+      say("Found in record " + (hit[0] + 1) + ", " + t.fields[hit[1]].n + ": " + shown(t.fields[hit[1]], t.rows[hit[0]].v[hit[1]]) + ".");
+    }
+    function closeFind() { var hit = fnd.last, old = scroll.querySelector(".is-found"); if (old) { old.classList.remove("is-found"); } findBox.hidden = true; toCell(hit ? hit[1] : col); say(""); }
     function marks() {   // the current record, the pencil and the star, the record buttons and the status bar
       var t = tab(), i, n, rows;
       btn.undo.disabled = !t && !des();
@@ -918,9 +1162,11 @@
         btn.design.querySelector("span").textContent = des() ? "Datasheet View" : "Design View";
         btn.design.title = des() ? "Go back to the records" : "Change the design of this table";
         ["key", "insert", "remove"].forEach(function (x) { btn[x].hidden = !des(); });
-        ["add", "del"].forEach(function (x) { if (btn[x]) { btn[x].hidden = !!des(); } });
+        ["add", "del", "asc", "desc", "unsort", "filter", "pick", "toggle", "unfilter", "find"].forEach(function (x) { if (btn[x]) { btn[x].hidden = !!des(); } });
       }
       if (btn.import) { btn.import.disabled = !!des(); }
+      ["asc", "desc", "unsort", "filter", "pick", "toggle", "unfilter", "find"].forEach(function (x) { if (btn[x]) { btn[x].disabled = !t; } });
+      if (t) { viewButtons(t); }
       if (btn.add) { btn.add.disabled = !t || !canAdd(t); }
       if (btn.del) { btn.del.disabled = !t || t.lock === true || at() >= t.rows.length; }
       if (des()) { designMarks(); }
@@ -1035,7 +1281,9 @@
       stateEl.classList.remove("is-off");
       if (des()) { drawDesign(); } else if (t) { drawTable(t); } else if (other) { scroll.innerHTML = viewHtml(st, other[0], other[1]); }
       else { scroll.appendChild(elx("p", "acc-none", app.classList.contains("is-small") ? "Nothing is open. Tap an object in the Navigation Pane to open it." : "Nothing is open. Double-click an object in the Navigation Pane to open it.")); }
+      if (!t) { findBox.hidden = true; }
       marks();
+      if (t) { fnd.last = null; if (col >= t.fields.length) { col = 0; } setCol(col); }
       if (t && at() > 5) { var c = cellAt(at(), 0); if (c) { scroll.scrollTop = Math.max(0, c.closest("tr").offsetTop - 80); } }
     }
     function setPane(on) { app.classList.toggle("is-shut", !on); sideHead.setAttribute("aria-expanded", on ? "true" : "false"); sideHead.setAttribute("aria-label", "Navigation Pane"); }
@@ -1586,6 +1834,7 @@
       }
       var i = Array.prototype.indexOf.call(c.closest("tbody").children, c.closest("tr"));
       if (i !== at() || !(t.name in st.cur)) { st.cur[t.name] = i; tell(); }
+      if (+c.getAttribute("data-f") !== col) { setCol(+c.getAttribute("data-f")); }
       viewEl.textContent = t.fields[+c.getAttribute("data-f")].d || "Datasheet View";   // the description of the field, as in Access
       marks();
     });
@@ -1645,6 +1894,7 @@
       if (!ctrl || e.altKey) { return; }
       if (k === "s" || k === "S") { e.preventDefault(); e.stopPropagation(); doSave(); }
       else if ((k === "z" || k === "Z") && !e.shiftKey && e.target !== recBox) { e.preventDefault(); undo(true); }
+      else if ((k === "f" || k === "F") && base.find && tab()) { e.preventDefault(); openFind(); }
       else if ((k === "+" || k === "=") && tab() && canAdd(tab())) { e.preventDefault(); toNew(); }
       else if (k === "-" && tab() && has("delete")) { e.preventDefault(); askDelete(); }
     });
@@ -1662,7 +1912,8 @@
       st = e || startState(base);
       last = null;
       steps = [];
-      row = 0;
+      row = col = 0;
+      findBox.hidden = true;
       picked = "";
       shut();
       draw();
@@ -1677,7 +1928,7 @@
       root: root, tools: tools, say: say, back: back, state: function () { return st; },
       finish: function () { return commit(true); },
       edits: function () { return writeEdits(st, base); }, setEdits: setAll,
-      apply: function (solution) { st = parseSolution(solution, base); last = null; steps = []; row = 0; shut(); draw(); if (small) { setPane(!st.act); } },
+      apply: function (solution) { st = parseSolution(solution, base); last = null; steps = []; row = col = 0; findBox.hidden = true; shut(); draw(); if (small) { setPane(!st.act); } },
       focus: function () { toCell(0); }
     };
   }
@@ -1685,7 +1936,7 @@
   // A query, form or report to look at. generate.py has the same table for questions and solutions (acc_static)
   function viewHtml(st, kind, x) {
     var t = tableOf(st, x.of), names = x.fields || t.fields.map(function (f) { return f.n; }), at = names.map(function (n) { return fieldAt(t, n); });
-    var rows = t.rows.filter(function (r) { return fits(t, r.v, x.where); });
+    var rows = allRows(t).filter(function (r) { return fits(t, r.v, x.where); });
     function val(r, f) { return escHtml(shown(t.fields[f], r.v[f])); }
     if (kind === "form") {
       return '<div class="acc-form"><p class="acc-viewtitle">' + escHtml(x.title || x.name) + "</p><dl>" + at.map(function (f) { return "<div><dt>" + escHtml(t.fields[f].n) + "</dt><dd>" + (rows[0] ? val(rows[0], f) : "") + "</dd></div>"; }).join("") + '</dl><p class="acc-viewnote">Record 1 of ' + rows.length + "</p></div>";

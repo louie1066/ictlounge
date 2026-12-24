@@ -140,15 +140,30 @@ SHEETS2 = {1: {
                 ["Two switches change a stairs light. The light is on when they are different. A party button, B, makes the light do the opposite.", ["B = 1 when the party button is on.", "D = 1 when the downstairs switch is on.", "U = 1 when the upstairs switch is on."], "(D XOR U) XOR B"]],
     "mistake": {"text": "Ela writes: \u201cI can move the brackets in (A AND B) AND C, and nothing changes. So I can move them in (A NAND B) NAND C too.\u201d What is wrong?",
                 "options": ["With NAND, moving the brackets changes the output in some rows. So the two circuits are not equivalent.", "You cannot move the brackets with AND. The output changes in every row.",
-                            "NAND gates never need brackets. The order is always from left to right.", "Nothing is wrong. All gates work in the same way."]}}}
+                            "NAND gates never need brackets. The order is always from left to right.", "Nothing is wrong. All gates work in the same way."]}},
+           3: {
+    "gates": ["AND", "OR", "NOT", "NAND", "NOR", "XOR"],
+    "write": ["(A NOR B) OR (NOT C)", "(A NAND B) AND (NOT C)", "(A XOR B) NOR (A AND C)"],
+    "outputs": [["(1 NAND 1) XOR (NOT 0)", 1], ["(0 NOR 1) OR (NOT 1)", 0], ["(1 XOR 0) NAND (NOT 0)", 0], ["(NOT 1) NOR (1 AND 0)", 1], ["((NOT 0) AND 1) OR (0 AND 1)", 1], ["(0 NOR 0) AND (1 XOR 1)", 0]],
+    "tables": [{"expr": "(A OR B) XOR (NOT C)", "work": ["A OR B", "NOT C"]}, {"expr": "(A NAND B) NOR (NOT C)", "work": ["A NAND B", "NOT C"]}, {"expr": "(A NOR B) OR (A AND C)", "work": ["A NOR B", "A AND C"]}],
+    "words": [["To draw every gate in the expression, and not simplify it, is to draw it", ".", ["as given", "as a table", "in binary"]],
+              ["X is 1 only in the row A = 0, B = 1. One expression for X is", ".", ["(NOT A) AND B", "A AND (NOT B)", "(NOT A) OR B"]],
+              ["\u201cNeither A nor B\u201d means", ".", ["A NOR B", "A NAND B", "A XOR B"]],
+              ["When a truth table has two rows with X = 1, join the two ANDs with", ".", ["OR", "AND", "NOR"]]],
+    "stories": [["A robot goalkeeper dives when only one of two players runs at the goal, and the ball is not in the net.", ["B = 1 when the ball is in the net.", "J = 1 when Jo runs at the goal.", "K = 1 when Kai runs at the goal."], "(J XOR K) AND (NOT B)"],
+                ["A museum robot rests when neither the east room nor the west room is dirty, or when its battery is not charged.", ["C = 1 when the battery is charged.", "E = 1 when the east room is dirty.", "W = 1 when the west room is dirty."], "(E NOR W) OR (NOT C)"],
+                ["A magic hat makes a rabbit when the wand and the hat are not both broken, and it is not raining.", ["H = 1 when the hat is broken.", "R = 1 when it is raining.", "W = 1 when the wand is broken."], "(H NAND W) AND (NOT R)"]],
+    "mistake": {"text": "The question says: draw the circuit for X = (A OR B) NAND (NOT C), and do not simplify it. Max draws an AND gate and a NOT gate in place of the NAND gate. He writes: \u201cEvery row is right, so I get full marks.\u201d What is wrong?",
+                "options": ["The circuit is not as given. The expression has a NAND gate, so he must draw a NAND gate.", "The output is not the same. AND and then NOT gives a different output from NAND.",
+                            "He must take out the NOT gate on C. A circuit can have only two gates.", "Nothing is wrong. Only the truth table gets marks."]}}}
 COURSES = [("logic-course", "Logic Gates Basic", SHEETS, ((1, "One Gate at a Time"), (2, "Pairs"), (3, "Threes"), (4, "Bigger Circuits"))),
-           ("logic-course-2", "Logic Gates Advanced", SHEETS2, ((1, "Six Gates, One at a Time"), (2, "Pairs")))]
+           ("logic-course-2", "Logic Gates Advanced", SHEETS2, ((1, "Six Gates, One at a Time"), (2, "Pairs"), (3, "Threes: the Exam Skills")))]
 
 
 def sheet_html(q, done):
     cells = lambda items: "".join(f'<div class="cell"><b>{"abcdef"[k]}</b>{x}</div>' for k, x in enumerate(items))
     if q.get("write"):   # the expression for each drawing
-        first, names = "<h2>1. Write the expression for each circuit</h2>", cells(drawing(e) + "X =" + line(e, done, "86%") for e in q["write"])
+        first, names = "<h2>1. Write the expression for each circuit</h2>", cells(drawing(e) + "X =" + (f'<span style="font-size:12.5px;white-space:nowrap">{line(e, done, "86%")}</span>' if done and 20 < len(e) < 25 else line(e, done, "86%")) for e in q["write"])
     elif q.get("match"):   # circle the expression that matches the circuit (the answers show it in a box)
         first = "<h2>1. Circle the expression that matches the circuit</h2>"
         names = cells(drawing(m[0]) + "".join(f'<div class="opt{" yes" if done and o == m[0] else ""}">{o}</div>' for o in sorted(m)) for m in q["match"])
