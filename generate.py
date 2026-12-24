@@ -8279,10 +8279,15 @@ def pc_practice_set(pr, intro):
     text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel"}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
     more = f'<a class="quiz-button" href="../files/{esc(pr["data"])}" download>{"Source workbook" if pr["data"].endswith(".xlsx") else "Text file"} ({esc(pr["data"].rsplit("/", 1)[-1])})</a>' if pr.get("data") else ""   # a file to import (Excel Advanced, Section 6)
+    pack = pr.get("pack") if intro else None   # a free lesson pack with more practice (Excel Advanced, Section 6): {"file", "title", "text"}
+    if pack and not (ROOT / "files" / pack["file"]).exists():
+        sys.exit(f'practice pack: files/{pack["file"]} does not exist')
+    extra = (f'<p>For more practice, <strong>{esc(pack["title"])}</strong> {esc(pack["text"])}</p><p class="quiz-buttons xl-files-buttons">'
+             f'<a class="quiz-button pdf-secondary" href="../files/{esc(pack["file"])}" download>Lesson pack (.zip)</a></p>' if pack else "")
     name = f'<p class="xl-files-name"><strong>{esc(pr["name"])}</strong></p>' if pr.get("name") else ""
     return (f'<div class="xl-files">{name}{text}<p class="quiz-buttons xl-files-buttons">'
             f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>{more}'
-            f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{pr["answer"].rsplit(".", 1)[-1]})</a></p></div>\n')
+            f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{pr["answer"].rsplit(".", 1)[-1]})</a></p>{extra}</div>\n')
 
 
 def pc_device_note(course):
