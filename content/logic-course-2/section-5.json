@@ -1111,6 +1111,675 @@
      ]
     }
    ]
+  },
+  {
+   "id": "exam-set-b",
+   "title": "Exam-Style Set B: Circuits and Stories",
+   "summary": "Warm up at a castle drawbridge, then answer four exam-style questions for 20 marks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How set B works",
+     "html": "<p>First, warm up with one story. Then answer <strong>four questions</strong>. They have <strong>20 marks</strong> in all.</p><!--term--><ul><li>Use paper. Write down the marks you get for your <strong>first</strong> try.</li><li>A mark scheme comes after question 4.</li><li>In an exam, this set takes about 30 minutes. Here you have no timer.</li></ul>",
+     "terms": [
+      {
+       "word": "Command word",
+       "say": "The word that tells you what to do in a question.",
+       "eg": "Draw, Write, Complete"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/exam-command-words.svg",
+      "alt": "Three command words. Draw means a circuit: the picture shows a NAND gate with two inputs and the output X. Write means an expression: the picture shows X = A NAND B. Complete means a truth table: the picture shows a table with a question mark in the last cell.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Draw, Write, Complete",
+       "say": "Draw a circuit, write an expression, complete a table"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: read the story",
+     "html": "<p>“The drawbridge comes down when a knight waits <strong>and no</strong> enemy is near, <strong>or</strong> when there is <strong>neither</strong> an enemy <strong>nor</strong> night.”</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Letter</th><th scope=\"col\">1 means</th><th scope=\"col\">0 means</th></tr></thead><tbody><tr><td><strong>E</strong></td><td>An enemy is near</td><td>No enemy is near</td></tr><tr><td><strong>K</strong></td><td>A knight waits</td><td>No knight waits</td></tr><tr><td><strong>N</strong></td><td>It is night</td><td>It is day</td></tr><tr><td><strong>X</strong></td><td>The bridge comes down</td><td>The bridge stays up</td></tr></tbody></table></div><p>Now find the words that name a gate:</p><ul><li>“And no enemy” is AND with NOT.</li><li>“Neither an enemy nor night” is NOR.</li><li>“Or” joins the two parts.</li></ul>",
+     "image": {
+      "src": "logic-course-2/exam-story-drawbridge.svg",
+      "alt": "The drawbridge story turned into an expression in three steps. Step 1: write the letters. E is 1 when an enemy is near, K is 1 when a knight waits, N is 1 at night. Step 2: change each part. A knight waits and no enemy is near is K AND (NOT E). Neither an enemy nor night is E NOR N. Step 3: join the parts with OR, so X = (K AND (NOT E)) OR (E NOR N).",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: the parts of the expression",
+     "html": "<p>This expression has four gates:<br><code>X = (K AND (NOT E))</code><br><code>OR (E NOR N)</code></p><ul><li><strong>Gate 1, column P:</strong> NOT E. It is in the inside brackets, so do it first.</li><li><strong>Gate 2, column Q:</strong> K AND P.</li><li><strong>Gate 3, column R:</strong> E NOR N.</li><li><strong>Last gate, column X:</strong> Q OR R.</li></ul><p>If you move a bracket, the answer changes. Try E = 0, K = 0 and N = 0:</p><ul><li><code>(K AND (NOT E))</code><br><code>OR (E NOR N)</code><br>Q is 0 and R is 1. 0 OR 1 is <strong>1</strong>.</li><li><code>K AND</code><br><code>((NOT E) OR (E NOR N))</code><br>1 OR 1 is 1. 0 AND 1 is <strong>0</strong>.</li></ul>",
+     "image": {
+      "src": "logic-course-2/exam-parts-and-not-or-nor.svg",
+      "alt": "The expression X = (K AND (NOT E)) OR (E NOR N) on two lines, with a line under each pair of brackets. Gate 1 is P = NOT E. Gate 2 is Q = K AND P. Gate 3 is R = E NOR N. Gate 4 is X = Q OR R. The last gate gives X.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: one column at a time",
+     "html": "<ol><li><strong>Column P.</strong> Write the opposite of E.</li><li><strong>Column Q.</strong> Look at K and P. Write 1 only when both are 1.</li><li><strong>Column R.</strong> Look at E and N. Write 1 only when both are 0.</li><li><strong>Column X.</strong> Look at Q and R only. Write 1 when one of them is 1, or both.</li></ol><p>Read row 4: “When E is 0, K is 1 and N is 1, P is 1, Q is 1, R is 0 and X is 1.” In the story: no enemy is near and a knight waits, so the bridge comes down.</p>",
+     "image": {
+      "src": "logic-course-2/exam-table-and-not-or-nor.svg",
+      "alt": "The truth table for X = (K AND (NOT E)) OR (E NOR N), one colour for each column. Column P, NOT E: 1, 1, 1, 1, 0, 0, 0, 0. Column Q, K AND P: 0, 0, 1, 1, 0, 0, 0, 0. Column R, E NOR N: 1, 0, 1, 0, 0, 0, 0, 0. Column X, Q OR R: 1, 0, 1, 1, 0, 0, 0, 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: from circuit to expression",
+     "html": "<p>Write one gate at a time. Put brackets around each gate before you use it again.</p><ol><li><strong>Gate 1</strong> takes E: (NOT E).</li><li><strong>Gate 2</strong> takes K and gate 1: (K AND (NOT E)).</li><li><strong>Gate 3</strong> takes E and N: (E NOR N).</li><li><strong>Gate 4</strong> is OR. It joins gates 2 and 3:<br><code>X = (K AND (NOT E))</code><br><code>OR (E NOR N)</code></li></ol>",
+     "image": {
+      "src": "logic-course-2/exam-to-expression-and-not-or-nor.svg",
+      "alt": "A circuit with 4 gates, numbered 1 to 4. Below, one step for each gate. Gate 1 is (NOT E). Gate 2 is (K AND (NOT E)). Gate 3 is (E NOR N). The last gate joins the parts, so X = (K AND (NOT E)) OR (E NOR N).",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: from expression to circuit",
+     "html": "<ol><li><strong>First gates.</strong> NOT takes E. NOR takes E and N. So E goes to two gates.</li><li><strong>Middle gate.</strong> AND takes K and the NOT gate.</li><li><strong>Last gate.</strong> OR takes AND and NOR. Join it to X.</li></ol>",
+     "image": {
+      "src": "logic-course-2/exam-to-circuit-and-not-or-nor.svg",
+      "alt": "The circuit for X = (K AND (NOT E)) OR (E NOR N), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Check it against the story",
+     "html": "<p>Tap the switches and watch the bridge.</p><p>Turn on <strong>E</strong>, so an enemy is near. Now tap <strong>K</strong> and <strong>N</strong>. The bridge stays up every time. The castle is safe!</p><p>Do this check in an exam too. Choose one row, and ask: does it fit the story?</p>",
+     "circuit": {
+      "expr": "(K AND (NOT E)) OR (E NOR N)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "NOT E",
+       "K AND (NOT E)",
+       "E NOR N"
+      ],
+      "scene": "drawbridge",
+      "order": [
+       "K",
+       "E",
+       "N"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "E is 0, K is 0 and N is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "001"
+     ],
+     "answer": 0,
+     "explain": "P = NOT 0, so P is 1. Q = 0 AND 1, so Q is 0. R = 0 NOR 1, so R is 0. X = 0 OR 0, so X is 0.",
+     "pos": 1,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(K AND (NOT E)) OR (E NOR N)",
+      "mode": "predict",
+      "at": {
+       "E": 0,
+       "K": 0,
+       "N": 1
+      },
+      "order": [
+       "K",
+       "E",
+       "N"
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish the plan for the drawbridge.",
+     "code": [
+      "X = (K AND (NOT E)) OR (E NOR N)",
+      "P = [[NOT E]]",
+      "Q = [[K AND P]]",
+      "R = [[E NOR N]]",
+      "X = [[Q OR R]]"
+     ],
+     "extra": [
+      "K AND E",
+      "P OR Q"
+     ],
+     "explain": "Start with the inside brackets. Column X uses Q and R."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the drawbridge",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “An enemy? He said he was a friend.”</p></div><p>The circuit must do<br><strong>X = (K AND (NOT E)) OR (E NOR N)</strong>.</p><p>Now the bridge comes down for an enemy! Rows 011, 110 and 111 are wrong.</p><ol><li>Turn on E and K. The bridge must stay up, but it comes down.</li><li>Look at the AND gate. What does it take?</li><li>Add the gate that is missing.</li></ol>",
+     "logic": {
+      "inputs": [
+       "E",
+       "K",
+       "N"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(K AND (NOT E)) OR (E NOR N)",
+      "start": "(K AND E) OR (E NOR N)",
+      "order": [
+       "K",
+       "E",
+       "N"
+      ],
+      "scene": "drawbridge"
+     },
+     "hint": "The story says “no enemy”. So AND must take NOT E, not E.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 4,
+       "label": "Uses 4 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add a NOT gate.",
+      "2. Join E to the NOT gate.",
+      "3. Join the NOT gate to the dot of the AND gate that E goes to. The old wire goes away."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The castle must be safe from enemies. Which rows of the truth table do you check?",
+     "options": [
+      "The four rows where E is 1",
+      "The four rows where K is 1",
+      "The four rows where N is 1",
+      "Only the first row, 000"
+     ],
+     "answer": 0,
+     "explain": "When E is 1, an enemy is near. So X must be 0 in all four of these rows.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Question 1 of 4 (5 marks)",
+     "html": "<p><strong>Draw</strong> the logic circuit for this expression. Do not simplify it.</p><p><code>X = ((NOT A) AND B)</code><br><code>NOR (B XOR (NOT C))</code></p>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "((NOT A) AND B) NOR (B XOR (NOT C))"
+     },
+     "hint": "Count the gate words: NOT, AND, NOR, XOR and NOT. That is five gates. B goes to two of them.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 5,
+       "label": "Uses 5 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add a NOT gate.",
+      "2. Join A to NOT gate 1.",
+      "3. Tap AND to add an AND gate.",
+      "4. Join NOT gate 1 and B to the AND gate.",
+      "5. Tap NOT to add another NOT gate.",
+      "6. Join C to NOT gate 2.",
+      "7. Tap XOR to add an XOR gate.",
+      "8. Join B and NOT gate 2 to the XOR gate.",
+      "9. Tap NOR to add a NOR gate.",
+      "10. Join the AND gate and the XOR gate to the NOR gate.",
+      "11. Join the NOR gate to X."
+     ]
+    },
+    {
+     "type": "write",
+     "ask": "Write the logic expression for the mummy.",
+     "write": {
+      "expr": "(D AND (NOT T)) OR (D AND G)",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ]
+     },
+     "explain": "“The door is open and no torch is lit” is D AND (NOT T). “The door is open and someone takes the gold” is D AND G. OR joins them. Marks: 1 for (NOT T), 1 for each AND part, and 1 for OR.",
+     "title": "Question 2 of 4 (4 marks)",
+     "html": "<p>A mummy wakes when the tomb door is open and no torch is lit, or when the tomb door is open and someone takes the gold.</p><p>What each letter means:</p><ul><li><strong>D</strong> = 1 when the tomb door is open.</li><li><strong>G</strong> = 1 when someone takes the gold.</li><li><strong>T</strong> = 1 when a torch is lit.</li><li><strong>X</strong> = 1 when the mummy wakes.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Meet the mummy",
+     "html": "<p>Here is the circuit from question 2. Can you take the gold and get out?</p><ul><li>Keep the door closed, and take the gold. She sleeps.</li><li>Now open the door to leave...</li></ul><p>D is in both parts of the expression. So she never wakes when the door is closed.</p>",
+     "circuit": {
+      "expr": "(D AND (NOT T)) OR (D AND G)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "NOT T",
+       "D AND (NOT T)",
+       "D AND G"
+      ],
+      "scene": "mummy",
+      "order": [
+       "T",
+       "D",
+       "G"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Question 3 (a) of 4 (3 marks)",
+     "html": "<p>At the monster disco, the disco ball spins when <strong>only one</strong> DJ plays, and DJ Kai and the lamps are <strong>not both</strong> on. (Together they blow a fuse.)</p><p>What each letter means:</p><ul><li><strong>J</strong> = 1 when DJ Jo plays.</li><li><strong>K</strong> = 1 when DJ Kai plays.</li><li><strong>L</strong> = 1 when the lamps are on.</li><li><strong>X</strong> = 1 when the disco ball spins.</li></ul><p><strong>Draw</strong> the logic circuit.</p>",
+     "logic": {
+      "inputs": [
+       "J",
+       "K",
+       "L"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(J XOR K) AND (K NAND L)",
+      "scene": "disco"
+     },
+     "hint": "“Only one” of two is XOR. “Not both” is NAND. “And” joins them.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap XOR to add an XOR gate.",
+      "2. Join J and K to the XOR gate.",
+      "3. Tap NAND to add a NAND gate.",
+      "4. Join K and L to the NAND gate.",
+      "5. Tap AND to add an AND gate.",
+      "6. Join the XOR gate and the NAND gate to the AND gate.",
+      "7. Join the AND gate to X."
+     ]
+    },
+    {
+     "type": "table",
+     "ask": "Complete the truth table for the disco ball: X = (J XOR K) AND (K NAND L). Columns P and Q are your working. Column X gets the marks.",
+     "table": {
+      "expr": "(J XOR K) AND (K NAND L)",
+      "given": 0,
+      "work": [
+       "J XOR K",
+       "K NAND L"
+      ]
+     },
+     "explain": "P is 1 when only one DJ plays. Q is 0 only when K and L are both 1. X is 1 when P and Q are both 1: rows 010, 100 and 101. Marks: 8 right outputs in column X get 4 marks, 6 or 7 get 3, 4 or 5 get 2, and 2 or 3 get 1.",
+     "title": "Question 3 (b) of 4 (4 marks)"
+    },
+    {
+     "type": "code",
+     "title": "Question 4 of 4 (4 marks)",
+     "html": "<p><strong>Draw</strong> a logic circuit for this truth table.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">A, B, C</th><th scope=\"col\">X</th></tr></thead><tbody><tr><td><strong>0, 0, 0</strong></td><td>0</td></tr><tr><td><strong>0, 0, 1</strong></td><td>0</td></tr><tr><td><strong>0, 1, 0</strong></td><td>1</td></tr><tr><td><strong>0, 1, 1</strong></td><td>0</td></tr><tr><td><strong>1, 0, 0</strong></td><td>0</td></tr><tr><td><strong>1, 0, 1</strong></td><td>0</td></tr><tr><td><strong>1, 1, 0</strong></td><td>0</td></tr><tr><td><strong>1, 1, 1</strong></td><td>0</td></tr></tbody></table></div>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "((NOT A) AND B) AND (NOT C)"
+     },
+     "hint": "X is 1 only in row 010. There, A is 0, B is 1 and C is 0. Put NOT on each input that is 0.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 4,
+       "label": "Uses 4 gates or fewer",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add a NOT gate.",
+      "2. Join A to NOT gate 1.",
+      "3. Tap AND to add an AND gate.",
+      "4. Join NOT gate 1 and B to AND gate 1.",
+      "5. Tap NOT to add another NOT gate.",
+      "6. Join C to NOT gate 2.",
+      "7. Tap AND to add another AND gate.",
+      "8. Join AND gate 1 and NOT gate 2 to AND gate 2.",
+      "9. Join AND gate 2 to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Mark scheme for set B",
+     "html": "<p>Give yourself marks for your <strong>first</strong> try. Then add them up.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">What gets the marks</th><th scope=\"col\">Marks</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>1 mark for each gate with the right inputs: (NOT A), ((NOT A) AND B), (NOT C), (B XOR (NOT C)), and NOR as the last gate</td><td>5</td></tr><tr><td><strong>2</strong></td><td>1 mark for (NOT T), 1 mark for (D AND (NOT T)), 1 mark for (D AND G), and 1 mark for OR</td><td>4</td></tr><tr><td><strong>3 (a)</strong></td><td>1 mark for each gate with the right inputs: (J XOR K), (K NAND L), and AND as the last gate</td><td>3</td></tr><tr><td><strong>3 (b)</strong></td><td>8 right outputs in column X get 4 marks. 6 or 7 get 3 marks. 4 or 5 get 2 marks. 2 or 3 get 1 mark</td><td>4</td></tr><tr><td><strong>4</strong></td><td>1 mark for (NOT A), 1 mark for (NOT C), and 1 mark for each of the two AND gates</td><td>4</td></tr><tr><td><strong>Total</strong></td><td></td><td>20</td></tr></tbody></table></div><p>In questions 2, 3 (a) and 4, another correct answer gets the marks too. For example, question 4 can also be (A NOR C) AND B.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Which lesson can help me?",
+     "html": "<p>Did you lose marks in a question? Go back to the lesson that teaches it. Then try the question again.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Lesson</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><a href=\"circuit-from-an-expression.html\">Circuit from an Expression</a> and <a href=\"four-gates.html\">Four Gates, Step by Step</a></td></tr><tr><td><strong>2</strong></td><td><a href=\"expression-from-a-problem-statement.html\">Expression from a Problem Statement</a></td></tr><tr><td><strong>3 (a)</strong></td><td><a href=\"circuit-from-a-problem-statement.html\">Circuit from a Problem Statement</a></td></tr><tr><td><strong>3 (b)</strong></td><td><a href=\"table-from-an-expression.html\">Truth Table from an Expression</a></td></tr><tr><td><strong>4</strong></td><td><a href=\"expression-from-a-truth-table.html\">Expression from a Truth Table</a> and <a href=\"circuit-from-an-expression.html\">Circuit from an Expression</a></td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Set B is done. You raised a drawbridge, woke a mummy and ran a disco!</p>",
+     "remember": [
+      "Use the letters in the question.",
+      "Do not simplify.",
+      "Test your circuit with one row from the story."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final-quiz",
+   "title": "Final Quiz and Certificate",
+   "summary": "Answer 12 questions from all five sections and get your certificate.",
+   "certificate": true,
+   "certificate_text": "and used all six logic gates to answer two sets of exam-style questions.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One last challenge",
+     "html": "<p>You started this course with a small circle. Now you can read, write and draw circuits with five gates.</p><p>There are 12 questions, from all five sections. You can try each one again until it is right.</p><p>There are no questions from the “Extra” lessons. Your certificate is waiting at the end. Good luck!</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which gate gives 0 only when both inputs are 1?",
+     "options": [
+      "NAND",
+      "NOR",
+      "AND",
+      "XOR"
+     ],
+     "answer": 0,
+     "explain": "NAND is the opposite of AND. AND gives 1 only in row 11, so NAND gives 0 only there.",
+     "pos": 2,
+     "title": "Question 1 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which gate is this?",
+     "options": [
+      "XOR",
+      "OR",
+      "NOR",
+      "NAND"
+     ],
+     "answer": 0,
+     "explain": "It has the shape of OR, with an extra curved line at the back. There is no small circle. So it is XOR.",
+     "pos": 0,
+     "title": "Question 2 of 12",
+     "circuit": {
+      "expr": "A XOR B",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "X = (A NAND B) NOR C. A is 1, B is 1 and C is 0. What is X?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "110"
+     ],
+     "answer": 0,
+     "explain": "1 NAND 1 is 0. Then 0 NOR 0 is 1. So X is 1.",
+     "pos": 1,
+     "title": "Question 3 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? NOT (A NAND B) gives the same output as A AND B.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "NAND inverts AND. NOT inverts it again. So you are back at AND.",
+     "title": "Question 4 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which expression matches this circuit?",
+     "options": [
+      "(A NAND B) AND (B XOR C)",
+      "(A NAND B) AND (B OR C)",
+      "(A NOR B) AND (B XOR C)",
+      "(A NAND B) OR (B XOR C)"
+     ],
+     "answer": 0,
+     "explain": "A and B go into the NAND gate. B and C go into the XOR gate, with its extra line. The last gate is AND.",
+     "pos": 3,
+     "title": "Question 5 of 12",
+     "circuit": {
+      "expr": "(A NAND B) AND (B XOR C)",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "X is 1 only in row 001. The rows go A, B, C. Which expression is right?",
+     "options": [
+      "((NOT A) AND (NOT B)) AND C",
+      "(A AND B) AND (NOT C)",
+      "((NOT A) AND B) AND C",
+      "((NOT A) OR (NOT B)) OR C"
+     ],
+     "answer": 0,
+     "explain": "In row 001, A is 0, B is 0 and C is 1. Put NOT on A and on B, and use AND.",
+     "pos": 1,
+     "title": "Question 6 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "A robot sleeps when neither arm moves, and its battery is low. B = 1 battery low. L = 1 left arm moves. R = 1 right arm moves. Which expression is right?",
+     "options": [
+      "(L NOR R) AND B",
+      "(L NAND R) AND B",
+      "(L NOR R) OR B",
+      "(L XOR R) AND B"
+     ],
+     "answer": 0,
+     "explain": "“Neither” is NOR, so the arms are L NOR R. “And” joins the battery.",
+     "pos": 2,
+     "title": "Question 7 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "X = ((A XOR B) OR C) AND (NOT B). A is 1, B is 0 and C is 0. What is X?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "1 XOR 0 is 1. Then 1 OR 0 is 1. NOT 0 is 1. Last, 1 AND 1 is 1.",
+     "pos": 0,
+     "title": "Question 8 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "A circuit must do (A XOR B) AND C. Glitch uses OR in place of XOR. Which is the only wrong row? The rows go A, B, C.",
+     "options": [
+      "111",
+      "110",
+      "101",
+      "000"
+     ],
+     "answer": 0,
+     "explain": "OR and XOR are different only when A and B are both 1. In row 110, C is 0, so X is 0 in both circuits. Only row 111 is wrong.",
+     "pos": 3,
+     "title": "Question 9 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "How many gates do you draw for X = (A OR B) NAND C, as given?",
+     "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "There are two gate words: OR and NAND. NAND is one gate. Do not draw AND and NOT.",
+     "pos": 1,
+     "title": "Question 10 of 12"
+    },
+    {
+     "type": "fill",
+     "title": "Question 11 of 12: fill in the blanks",
+     "ask": "X = ((NOT A) OR B) NAND C. A, B and C are all 1. Fill in the working.",
+     "code": [
+      "NOT 1 = [[0]]",
+      "0 OR 1 = [[1]]",
+      "1 NAND 1 = [[0]]"
+     ],
+     "extra": [
+      "10",
+      "11"
+     ],
+     "explain": "Start with the inside brackets. X is 0."
+    },
+    {
+     "type": "fill",
+     "title": "Question 12 of 12: fill in the blanks",
+     "ask": "How do you turn a story into a tested circuit? Fill in the order.",
+     "code": [
+      "1. Write what the [[letters]] mean.",
+      "2. Write the [[expression]].",
+      "3. Draw the [[circuit]].",
+      "4. Check it with a [[truth table]]."
+     ],
+     "extra": [
+      "lamp",
+      "marks"
+     ],
+     "explain": "Letters, expression, circuit, truth table. You can do all four!"
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You finished Logic Gates Advanced! Tap <strong>Finish lesson</strong> to get your certificate.</p><p><strong>What next?</strong></p><ul><li><a href=\"../python-course-2/logic-gates-as-functions.html\">Extra: Logic Gates as Functions</a>: write gates in Python.</li><li><a href=\"../igcse-cs/boolean-logic.html\">Unit 10 Boolean Logic</a>: read the full IGCSE lesson.</li><li><a href=\"../tools/logic-gate-simulator.html\">Logic Gate Simulator</a>: build anything you like.</li><li><a href=\"../tools/truth-table.html\">Truth Table Generator</a>: check any expression.</li></ul>",
+     "remember": [
+      "You can go from a story to an expression, a circuit and a truth table.",
+      "You know all six gates."
+     ]
+    }
+   ]
   }
  ]
 }
