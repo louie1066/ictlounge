@@ -3,19 +3,19 @@
   <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Alt text on a picture link</text>
-  <rect x="24" y="58" width="592" height="192" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
-  <rect x="40" y="72" width="560" height="44" rx="8" fill="#0b1220"/>
-  <text x="54" y="101" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;img</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"rocket.png"</tspan><tspan fill="#fcd34d"> alt</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"A red rocket"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
-  <text x="54" y="150" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">A screen reader says:</text>
-  <rect x="54" y="160" width="500" height="40" rx="20" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
-  <text x="304" y="188" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-style="italic" xml:space="preserve">“link, A red rocket”</text>
-  <text x="320" y="230" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗ It describes the picture, not where the link goes</text>
-  <rect x="24" y="262" width="592" height="192" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
-  <rect x="40" y="276" width="560" height="44" rx="8" fill="#0b1220"/>
-  <text x="54" y="305" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;img</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"rocket.png"</tspan><tspan fill="#fcd34d"> alt</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"Visit the NASA website"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
-  <text x="54" y="354" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">A screen reader says:</text>
-  <rect x="54" y="364" width="500" height="40" rx="20" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
-  <text x="304" y="392" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-style="italic" xml:space="preserve">“link, Visit the NASA website”</text>
-  <text x="320" y="434" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">✓ It says where the link goes</text>
-  <text x="320" y="470" font-size="19" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">For a picture link, alt tells the visitor where it goes.</text>
+  <rect x="24" y="48" width="592" height="192" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="40" y="62" width="560" height="44" rx="8" fill="#0b1220"/>
+  <text x="54.0 64.2 74.5 84.7 94.9 105.2 115.4 125.6 135.9 146.1 156.3 166.6 176.8 187.0 197.3 207.5 217.7 228.0 238.2 248.4 258.7 268.9 279.1 289.4 299.6 309.9 320.1 330.3 340.6 350.8 361.0 371.3 381.5 391.7 402.0 412.2 422.4 432.7 442.9 453.1 463.4" y="91" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;img</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"rocket.png"</tspan><tspan fill="#fcd34d"> alt</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"A red rocket"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="54" y="140" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">A screen reader says:</text>
+  <rect x="54" y="150" width="500" height="40" rx="20" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="304" y="178" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-style="italic" xml:space="preserve">“link, A red rocket”</text>
+  <text x="320" y="220" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">✗ It describes the picture, not where the link goes</text>
+  <rect x="24" y="252" width="592" height="192" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="40" y="266" width="560" height="44" rx="8" fill="#0b1220"/>
+  <text x="54.0 64.2 74.5 84.7 94.9 105.2 115.4 125.6 135.9 146.1 156.3 166.6 176.8 187.0 197.3 207.5 217.7 228.0 238.2 248.4 258.7 268.9 279.1 289.4 299.6 309.9 320.1 330.3 340.6 350.8 361.0 371.3 381.5 391.7 402.0 412.2 422.4 432.7 442.9 453.1 463.4 473.6 483.8 494.1 504.3 514.5 524.8 535.0 545.2 555.5 565.7" y="295" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;img</tspan><tspan fill="#fcd34d"> src</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"rocket.png"</tspan><tspan fill="#fcd34d"> alt</tspan><tspan fill="#f8fafc">=</tspan><tspan fill="#fca5a5">"Visit the NASA website"</tspan><tspan fill="#7dd3fc">&gt;</tspan></text>
+  <text x="54" y="344" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">A screen reader says:</text>
+  <rect x="54" y="354" width="500" height="40" rx="20" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="304" y="382" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" font-style="italic" xml:space="preserve">“link, Visit the NASA website”</text>
+  <text x="320" y="424" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">✓ It says where the link goes</text>
+  <text x="320" y="474" font-size="19" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">For a picture link, alt tells the visitor where it goes.</text>
 </svg>
