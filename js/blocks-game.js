@@ -1071,6 +1071,7 @@
       if (!g.panel) { g.panel = el("div", "bc-make"); g.maker.appendChild(g.panel); }
       var mine = p.make === "code" ? myGame(p) : g.mine || {};
       g.custom = Object.assign({ name: "", solve: p.say }, p, { presents: p.presents || [], things: p.things || [], seeds: [] }, JSON.parse(JSON.stringify(mine.game || {})));
+      if (mine.game) ["seal", "score", "lives", "dice"].forEach(function (k) { if (mine.game[k] === undefined) delete g.custom[k]; });      // Tobbo's game may have parts that the child's game does not
       Object.keys(mine.scripts || {}).forEach(function (src) { g.scripts[src] = mine.scripts[src]; });
       g.shape();
       g.restart.hidden = true;
@@ -1086,7 +1087,7 @@
       try {
         var c = Object.assign({}, p, { ready: [], events: ["get"].concat(mine.game.seal ? ["meet", "beat"] : [], mine.game.star ? ["key-star"] : [], ARROWS), score: undefined, lives: undefined, dice: undefined, seal: undefined, seeds: [] }, mine.game);
         c.wins = !!uses(c, mine.scripts, "win");
-        return faults(c, mine.scripts) || !findWin(c, mine.scripts).ok ? {} : { game: Object.assign({ score: undefined, lives: undefined, dice: undefined, seal: undefined }, mine.game), scripts: mine.scripts };
+        return faults(c, mine.scripts) || !findWin(c, mine.scripts).ok ? {} : { game: mine.game, scripts: mine.scripts };
       } catch (e) { return {}; }
     }
     // The maker (true) or the code (false).
