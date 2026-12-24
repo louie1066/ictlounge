@@ -16,6 +16,12 @@
 <label class="rd-size"><input type="radio" name="rd-size" value="100000"><span>100,000</span></label>
 </div>
 </fieldset>
+<fieldset class="pdf-options rd-box"><legend>3. Clean or messy?</legend>
+<div class="bk-types">
+<label class="bk-type rd-set"><input type="radio" name="rd-state" value="clean" checked><span class="bk-type-text"><strong>Clean data</strong><span>No mistakes, ready to use</span></span></label>
+<label class="bk-type rd-set"><input type="radio" name="rd-state" value="messy"><span class="bk-type-text"><strong>Messy data</strong><span>Has mistakes to find and fix, with the answers</span></span></label>
+</div>
+</fieldset>
 <div class="quiz-buttons"><button type="button" class="quiz-button" data-make>Make the data</button></div>
 </div>
 <div class="pdf-progress" data-progress data-kind="data" hidden><svg class="pdf-anim pdf-anim--data" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><g class="rd-die"><rect x="12" y="25" width="40" height="40" rx="8"/><circle cx="23" cy="36" r="3.5"/><circle cx="41" cy="36" r="3.5"/><circle cx="32" cy="45" r="3.5"/><circle cx="23" cy="54" r="3.5"/><circle cx="41" cy="54" r="3.5"/></g><circle class="rd-dot" cx="62" cy="45" r="4"/><circle class="rd-dot" cx="62" cy="45" r="4"/><circle class="rd-dot" cx="62" cy="45" r="4"/><g class="rd-sheet"><rect x="110" y="8" width="80" height="74" rx="3"/><path d="M110 24h80M110 43.5h80M110 63h80M137 8v74M164 8v74"/></g><path class="rd-line" d="M116 34h15M143 34h15M170 34h14"/><path class="rd-line" d="M116 53.5h15M143 53.5h15M170 53.5h14"/><path class="rd-line" d="M116 73h15M143 73h15M170 73h14"/></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text></p></div>
@@ -25,6 +31,13 @@
 <p id="rd-made" data-made></p>
 <div class="quiz-buttons rd-actions"><a class="quiz-button" data-download href="#" aria-describedby="rd-made">Download CSV</a>
 <button type="button" class="quiz-button pdf-secondary" data-again>Make new random data</button></div>
+<div data-messy hidden>
+<h3>Mistakes and answers</h3>
+<p data-total></p>
+<div class="table-wrap"><table class="lesson-table rd-counts"><thead><tr><th scope="col">Mistake</th><th scope="col">How many</th></tr></thead><tbody data-counts></tbody></table></div>
+<div class="quiz-buttons rd-actions"><a class="quiz-button pdf-secondary" data-clean href="#">Download clean copy</a>
+<a class="quiz-button pdf-secondary" data-answers href="#">Download list of mistakes</a></div>
+</div>
 <h3 class="rd-first">The first 10 records</h3>
 <div class="table-wrap" tabindex="0" role="region" aria-label="The first 10 records"><table class="lesson-table rd-table" data-table><thead></thead><tbody></tbody></table></div>
 </div>
@@ -34,15 +47,31 @@
 <ol>
 <li>Choose the kind of data you want, such as <strong>Online shop sales</strong>. The columns are listed under the choices.</li>
 <li>Choose how many records you want, from 100 to 100,000. A record is one row of data, such as one order or one student.</li>
+<li>Choose <strong>Clean data</strong>, or <strong>Messy data</strong> to practise finding and fixing mistakes.</li>
 <li>Press <strong>Make the data</strong>. The table shows the first 10 records.</li>
 <li>Press <strong>Download CSV</strong> to save the file. Press <strong>Make new random data</strong> if you want different records.</li>
 <li>Open the file in Excel, Google Sheets, Access or Python. In Excel, save it as an Excel Workbook (.xlsx) if you add formulas, charts or colours, because a CSV file cannot keep them.</li>
 </ol>
 <aside class="callout callout-blue"><p>CSV stands for comma separated values. It is a plain text file with a comma between each value, so almost every spreadsheet, database and programming language can open it.</p></aside>
 
+<h2>Mistakes in the messy data</h2>
+<p>About 1 record in 10 has a mistake, and about 1 in 50 is repeated.</p>
+<ul>
+<li><strong>Empty value:</strong> something is missing. You cannot always work out what it was, so check the clean copy.</li>
+<li><strong>Extra spaces:</strong> there are spaces before, after or inside the text. In Excel, the TRIM function removes them.</li>
+<li><strong>Wrong capitals:</strong> a word is all in capitals or all in small letters.</li>
+<li><strong>Spelling mistake:</strong> two letters have swapped places, such as "Sprots" for "Sports".</li>
+<li><strong>Different date format:</strong> a date is written as 25.12.2026, not 2026-12-25.</li>
+<li><strong>Impossible value:</strong> a number cannot be true, such as a test mark of 640 out of 100.</li>
+<li><strong>Short form:</strong> a short version is used, such as "Y" for "Yes" or "UK" for "United Kingdom".</li>
+<li><strong>Repeated record:</strong> the same record is in the file twice.</li>
+</ul>
+<p>The list of mistakes shows the row, the column and the correct value for each one.</p>
+
 <h2>Ideas for using the data</h2>
 <ul>
 <li><strong>Spreadsheets:</strong> sort and filter the records, count them with COUNTIF, or make a pivot table of sales in each country.</li>
+<li><strong>Data cleaning:</strong> give the class a messy file, then use the list of mistakes to mark their work.</li>
 <li><strong>Databases:</strong> import the file as a table, choose the ID column as the primary key, then write queries.</li>
 <li><strong>Programming:</strong> read the file in Python and work out totals and averages.</li>
 <li><strong>Searching and sorting:</strong> run the same program on 100 records and on 100,000 records, and compare the times.</li>
@@ -52,10 +81,10 @@
 <ul>
 <li>All the people, companies and books are made up. Any match with a real person is by chance.</li>
 <li>The email addresses end in example.com, which is kept for examples, so they do not belong to anyone.</li>
-<li>Values that belong together agree. For example, the total of an order matches its price, quantity and discount, and a customer has the same name on every order.</li>
-<li>Every ID in the first column is different. Names can appear more than once, as they do in real life.</li>
-<li>Dates are written as year, month, day, such as 2026-12-25, so they mean the same in every country.</li>
-<li>Some values are empty on purpose. For example, a library book that is still on loan has no return date.</li>
+<li>In clean data, values that belong together agree. For example, the total of an order matches its price, quantity and discount, and a customer has the same name on every order.</li>
+<li>In clean data, every ID in the first column is different. Names can appear more than once, as they do in real life.</li>
+<li>In clean data, dates are written as year, month, day, such as 2026-12-25, so they mean the same in every country.</li>
+<li>Some values are empty even in clean data. For example, a library book that is still on loan has no return date.</li>
 <li>To give a whole class the same data, download one file and share it. Each press of the button makes different records.</li>
 <li>The largest files are about 10 MB. A phone may need a moment to open one.</li>
 <li>The data is made in your own browser. Nothing is sent anywhere.</li>

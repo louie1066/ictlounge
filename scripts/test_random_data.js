@@ -41,5 +41,25 @@ R.sets.forEach(set => SIZES.forEach((n, z) => {
   if (n === 1000) console.log("\n" + set.id + "\n" + R.line(g.headers) + text.slice(0, 4).join(""));
   if (n === 100000) console.log((size / 1048576).toFixed(1) + " MB at 100,000");
 }));
+// Messy data: the right number of rows, every mistake on the answer list, and the answers turn the file back into the clean copy
+R.sets.forEach(set => SIZES.forEach((n, z) => {
+  const g = R.makeMessy(set.id, n, 500 + z, TODAYS[z % 4]), file = [], clean = [], kinds = {}, name = set.id + " messy: ";
+  for (let i = 0; i < n; i++) { const x = g.next(); file.push(x.values.map(String)); if (x.clean) clean.push(x.clean.map(String)); }
+  const plain = R.make(set.id, clean.length, 500 + z, TODAYS[z % 4]);
+  ok(clean.every(r => R.line(r) === R.line(plain.next())), name + "clean copy is ordinary clean data");
+  ok(new Set(clean.map(r => r[0])).size === clean.length, name + "clean copy has no repeats");
+  const values = {}; clean.forEach(r => r.forEach((v, k) => (values[k] = values[k] || new Set()).add(v)));
+  const fixed = file.map(r => r.slice()), gone = new Set(), before = file.map(r => R.line(r));
+  g.answers.forEach(([row, id, column, kind, wrong, right]) => {
+    kinds[kind] = (kinds[kind] || 0) + 1; const r = fixed[row - 2]; ok(r[0] === id, name + "answer points to the record");
+    if (kind === "Repeated record") { ok(before.indexOf(before[row - 2], Math.max(0, row - 2 - 60)) < row - 2, name + "repeat is an exact copy of an earlier row"); gone.add(row - 2); return; }
+    const k = g.headers.indexOf(column); ok(r[k] === String(wrong) && String(wrong) !== String(right), name + "answer shows the wrong value");
+    if (kind !== "Empty value" && kind !== "Impossible value") ok(!values[k].has(String(wrong)), name + kind + " is never a correct value");
+    r[k] = String(right);
+  });
+  ok(fixed.filter((r, i) => !gone.has(i)).map(R.line).join("") === clean.map(R.line).join(""), name + "answers repair the whole file");
+  ok(Object.keys(kinds).length >= 7, name + n + " has at least 7 kinds: " + Object.keys(kinds)); ok(g.answers.length >= n * 0.1, name + "enough mistakes");
+  if (n === 100) console.log(set.id, JSON.stringify(kinds)); if (n === 100 && set.id === "shop-sales") console.log(g.answers.map(R.line).join(""));
+}));
 console.log("\nPassed " + passed + ", failed " + [...failed.values()].reduce((a, b) => a + b, 0)); failed.forEach((n, k) => console.log("  FAILED " + k + " x" + n));
 process.exit(failed.size ? 1 : 0);

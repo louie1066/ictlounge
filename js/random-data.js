@@ -31,7 +31,8 @@
     var $ = function (sel) { return box.querySelector(sel); };
     var cards = $("[data-sets]"), columns = $("[data-columns]"), make = $("[data-make]"), status = $("[data-status]"), form = $("[data-form]");
     var panel = $("[data-progress]"), track = $(".pdf-bar"), bar = $("[data-bar]"), label = $("[data-progress-text]");
-    var done = $("[data-done]"), made = $("[data-made]"), link = $("[data-download]"), table = $("[data-table]"), url = null;
+    var done = $("[data-done]"), made = $("[data-made]"), link = $("[data-download]"), table = $("[data-table]"), urls = [];
+    var extra = $("[data-messy]"), cleanLink = $("[data-clean]"), answersLink = $("[data-answers]"), counts = $("[data-counts]");
 
     // The picture cards, one radio button each
     R.sets.forEach(function (set, i) {
@@ -47,7 +48,7 @@
 
     function chosen(name) { return box.querySelector('input[name="' + name + '"]:checked').value; }
     function glide(el, block) { el.scrollIntoView({ block: block, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
-    function forget() { if (url) { URL.revokeObjectURL(url); url = null; } done.hidden = true; status.textContent = ""; }   // an old file never sits beside new choices
+    function forget() { urls.forEach(function (u) { URL.revokeObjectURL(u); }); urls = []; done.hidden = true; status.textContent = ""; }   // an old file never sits beside new choices
     function showColumns() {
       var set = R.find(chosen("rd-set"));
       columns.textContent = set.headers.length + " columns: " + set.headers.join(", ").replace(/_/g, " ") + ".";
@@ -62,8 +63,24 @@
       return tr;
     }
 
+    // Puts a finished CSV file behind a download link and returns its size
+    function offer(a, name, parts) {
+      var file = new Blob(parts, { type: "text/csv;charset=utf-8" }), url = URL.createObjectURL(file);
+      urls.push(url); a.href = url; a.download = name + ".csv";
+      return file.size;
+    }
+    // Messy data only: how many of each mistake, the clean copy and the list of mistakes
+    function showMistakes(data, name, clean, left) {
+      var tally = {};
+      data.answers.forEach(function (a) { tally[a[3]] = (tally[a[3]] || 0) + 1; });
+      counts.replaceChildren.apply(counts, Object.keys(tally).sort().map(function (kind) { return row([kind, commas(tally[kind])], "td"); }));
+      $("[data-total]").textContent = "This file has " + commas(data.answers.length) + " mistakes to find. The clean copy has " + commas(left) + " records, because the repeated ones are left out.";
+      offer(cleanLink, name + "-clean-copy", clean);
+      offer(answersLink, name + "-mistakes", [R.line(data.answerHeaders)].concat(data.answers.map(R.line)));
+    }
+
     async function run() {
-      var set = R.find(chosen("rd-set")), count = Number(chosen("rd-size")), began = Date.now();
+      var set = R.find(chosen("rd-set")), count = Number(chosen("rd-size")), messy = chosen("rd-state") === "messy", began = Date.now();
       forget(); form.hidden = true; panel.hidden = false; progress(0, "Making " + commas(count) + " records"); glide(panel, "center");
       try {
         // The bar never runs ahead of the animation, so both end together
@@ -71,20 +88,25 @@
           var n = Math.min(ready, Math.round(count * Math.min(1, (Date.now() - began) / MIN_SHOW)));
           progress(n / count, commas(n) + " of " + commas(count) + " records made");
         };
-        var data = R.make(set.id, count, newSeed(), today()), parts = [R.line(data.headers)], first = [];
+        var data = (messy ? R.makeMessy : R.make)(set.id, count, newSeed(), today()), parts = [R.line(data.headers)], clean = parts.slice(), left = 0, first = [];
         for (var i = 0; i < count;) {
-          var text = "";
-          for (var end = Math.min(count, i + SLICE); i < end; i++) { var values = data.next(); if (i < PREVIEW) { first.push(values); } text += R.line(values); }
-          parts.push(text);
+          var text = "", cleanText = "";
+          for (var end = Math.min(count, i + SLICE); i < end; i++) {
+            var values = data.next();
+            if (messy) { if (values.clean) { cleanText += R.line(values.clean); left++; } values = values.values; }
+            if (i < PREVIEW) { first.push(values); } text += R.line(values);
+          }
+          parts.push(text); clean.push(cleanText);
           show(i);
           await wait(0);   // lets the browser draw the bar and answer clicks
         }
         while (Date.now() - began < MIN_SHOW) { show(count); await wait(100); }
         show(count);
-        var file = new Blob(parts, { type: "text/csv;charset=utf-8" });
-        url = URL.createObjectURL(file);
-        link.href = url; link.download = set.id + "-" + count + "-records.csv";
-        made.textContent = link.download + " has " + commas(count) + " records and " + set.headers.length + " columns (" + size(file.size) + ").";
+        var name = set.id + "-" + count + "-records", bytes = offer(link, name + (messy ? "-messy" : ""), parts);
+        link.textContent = messy ? "Download messy CSV" : "Download CSV";
+        extra.hidden = !messy;
+        if (messy) { showMistakes(data, name, clean, left); }
+        made.textContent = link.download + " has " + commas(count) + " records and " + set.headers.length + " columns (" + size(bytes) + ").";
         table.tHead.replaceChildren(row(data.headers, "th"));
         table.tBodies[0].replaceChildren.apply(table.tBodies[0], first.map(function (v) { return row(v, "td"); }));
         done.hidden = false;

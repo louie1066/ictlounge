@@ -252,11 +252,81 @@
     return { headers: set.headers, next: function () { return row(i++); } };
   }
 
+  // ---------- Messy data ----------
+  // About 1 record in 10 gets one mistake, and about 1 in 50 is repeated further down. The kinds take turns, so even 100 records have all of them.
+  var KINDS = ["Empty value", "Extra spaces", "Wrong capitals", "Spelling mistake", "Different date format", "Impossible value", "Short form"];
+  var MAY_BE_EMPTY = words("Return_Date,Minutes_Waited,Minutes_With_Patient,Money_In,Money_Out");   // clean data has gaps here, so a new gap could not be spotted
+  var NO_SPELLING = words("First_Name,Last_Name,Book_Title,Player");                                 // nobody could tell that a name is spelt wrongly
+  var SHORT = { "Yes": "Y", "No": "N", "Female": "F", "Male": "M", "United Kingdom": "UK", "United States": "USA", "Full-time": "FT", "Part-time": "PT", "Science Fiction": "Sci-Fi", "Partly cloudy": "Part cloudy", "Supermarket": "Super Mkt" };
+  function minus(t, v) { return Number(v) ? "-" + v : ""; }
+  function between(lo, hi) { return function (t) { return t.int(lo, hi); }; }
+  // Column: a value that cannot be true, such as a test mark of 640 out of 100
+  var IMPOSSIBLE = { English_Mark: between(120, 990), Maths_Mark: between(120, 990), Science_Mark: between(120, 990), Computing_Mark: between(120, 990), Quantity: minus, Hours_Per_Week: between(200, 400), Number_in_Stock: minus,
+    Fine: function (t) { return "-" + money(t.int(1, 20) * 20); }, Nights: minus, Minutes_With_Patient: between(1500, 9000), Money_In: minus, Money_Out: minus, Humidity_Percent: between(120, 990), Seconds_on_Site: minus,
+    Accuracy_Percent: between(120, 990), Age: between(150, 900), Weekday_Hours: between(25, 90) };
+
+  // The wrong value for one cell, or "no" if this kind of mistake does not fit the cell
+  function spoil(t, kind, column, v) {
+    var text = /^[A-Za-z][A-Za-z' -]{2,}$/.test(v), no = null, out;
+    if (kind === "Empty value") { return MAY_BE_EMPTY.indexOf(column) < 0 ? "" : no; }
+    if (kind === "Extra spaces") { return text ? t.pick([" " + v, v + " ", "  " + v, v.indexOf(" ") > 0 ? v.replace(" ", "  ") : v + "  "]) : no; }
+    if (kind === "Wrong capitals") { return text ? (out = t.chance(50) ? v.toUpperCase() : v.toLowerCase()) !== v ? out : no : no; }
+    if (kind === "Different date format") { return /^\d{4}-\d\d-(1[3-9]|2\d|3\d)$/.test(v) ? v.split("-").reverse().join(".") : no; }   // days 13 to 31 only, so day and month cannot be mixed up
+    if (kind === "Short form") { return SHORT[v] || no; }
+    if (kind === "Impossible value") { return v !== "" && IMPOSSIBLE[column] ? String(IMPOSSIBLE[column](t, v)) || no : no; }
+    if (!text || v.length < 4 || NO_SPELLING.indexOf(column) >= 0) { return no; }
+    var spots = [];                                               // spelling mistake: two letters swap places
+    for (var i = 1; i < v.length - 1; i++) { if (/^[a-z]{2}$/.test(v.substr(i, 2)) && v[i] !== v[i + 1]) { spots.push(i); } }
+    if (!spots.length) { return no; }
+    i = t.pick(spots);
+    return v.slice(0, i) + v[i + 1] + v[i] + v.slice(i + 2);
+  }
+
+  // Like make(), but the file has mistakes. next() returns { values, clean }: the row for the messy file, and the same row without
+  // mistakes (null for a repeated record, which the clean copy leaves out). answers fills up with one row for each mistake.
+  function makeMessy(id, count, seed, today) {
+    var t = tools((seed ^ 0x5BD1E995) >>> 0), repeats = Math.max(2, Math.round(count / 50)), total = count - repeats, data = make(id, total, seed, today);
+    var block = Math.floor(total / repeats), source = {}, after = {}, bad = {}, kept = {}, i = 0, waiting = null, fileRow = 1, turn = 0, answers = [];
+    for (var b = 0; b < repeats; b++) {                           // in each block, a record from the first half comes back in the second half
+      var from = b * block + t.int(0, Math.floor(block / 2) - 1);
+      source[from] = true; after[b * block + t.int(Math.floor(block / 2), block - 1)] = from;
+    }
+    for (var g = 0; g + 10 <= total; g += 10) {                   // one mistake in each group of 10 records
+      var r; do { r = g + t.int(0, 9); } while (source[r]);       // a repeated record has no other mistake
+      bad[r] = true;
+    }
+    function note(row, column, kind, wrong, right) { answers.push([fileRow, row[0], column, kind, wrong, right]); }
+    function damage(row) {
+      for (var tries = 0; tries < KINDS.length; tries++) {        // a kind that does not fit this record is passed over
+        var kind = KINDS[turn++ % KINDS.length], order = [];
+        for (var c = 1; c < row.length; c++) {
+          var wrong = spoil(t, kind, data.headers[c], String(row[c]));
+          if (wrong !== null) { order.push([c, wrong]); }
+        }
+        if (order.length) {
+          var hit = t.pick(order), out = row.slice();
+          out[hit[0]] = hit[1]; note(row, data.headers[hit[0]], kind, hit[1], row[hit[0]]);
+          return out;
+        }
+      }
+      return row;
+    }
+    return { headers: data.headers, answers: answers, answerHeaders: words("Row_in_File,Record_ID,Column,Mistake,Value_in_File,Correct_Value"),
+      next: function () {
+        fileRow++;                                                // row 1 of the file is the headings
+        if (waiting) { var again = waiting; waiting = null; note(again, "All", "Repeated record", "", "Delete this row"); return { values: again, clean: null }; }
+        var row = data.next(), n = i++;
+        if (source[n]) { kept[n] = row; }
+        if (after[n] !== undefined) { waiting = kept[after[n]]; delete kept[after[n]]; }
+        return { values: bad[n] ? damage(row) : row, clean: row };
+      } };
+  }
+
   // One line of a CSV file. Quotes go round any value that holds a comma, a quote or a new line.
   function line(values) {
     return values.map(function (v) { v = String(v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(",") + "\r\n";
   }
 
-  var api = { sets: SETS, find: find, make: make, line: line, dayOf: dayOf };
+  var api = { sets: SETS, find: find, make: make, makeMessy: makeMessy, line: line, dayOf: dayOf };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; } else { root.RandomData = api; }
 })(this);

@@ -11238,6 +11238,8 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .rd-size:has(input:focus-visible) { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
 .rd [hidden] { display: none; }
 .rd-actions { margin: 0 0 18px; }
+.rd-counts { width: min(100%, 24rem); }
+.rd-counts td:last-child { text-align: right; }
 .rd-table { width: max-content; min-width: 100%; font-size: 0.9rem; }
 .rd-table :is(th, td) { white-space: nowrap; }
 /* Animation: the die shakes, numbers fly out of it and the rows of the table fill in */
