@@ -129,7 +129,8 @@ for (let t = 0; t < 4000; t++) {
   drawingIsGood(c, "random " + t);
 }
 // --- 5. The course content: every starter fails, every answer passes, and no correct answer is given away by a table or a circuit
-const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "../content/logic-course");
+const fs = require("fs"), path = require("path");
+["logic-course", "logic-course-2"].forEach(course => { const dir = path.join(__dirname, "../content", course);
 fs.readdirSync(dir).filter(f => /^(section|notes)-\d+\.json$/.test(f)).forEach(f => {
   const d = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")), tasks = [];
   (d.lessons || []).forEach(l => l.steps.forEach((s, k) => { if (s.logic) { tasks.push([l.id + " step " + (k + 1), s]); } }));
@@ -158,7 +159,7 @@ fs.readdirSync(dir).filter(f => /^(section|notes)-\d+\.json$/.test(f)).forEach(f
     if (v && v.work) { const gates = window.LogicExpression.collect(parse(v.expr)).parts.map(p => L.expression(p.node, false)); v.work.forEach(w => ok(gates.slice(0, -1).includes(w), f + ": " + w + " is not a gate in the middle of " + v.expr)); }
     return v;
   });
-  console.log(f + ": " + tasks.length + " circuit tasks");
-});
+  console.log(course + " " + f + ": " + tasks.length + " circuit tasks");
+}); });
 console.log(n + " tests, " + bad + " failed");
 process.exit(bad ? 1 : 0);

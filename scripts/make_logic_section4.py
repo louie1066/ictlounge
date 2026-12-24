@@ -190,8 +190,8 @@ LESSONS = [
     quiz("A drone flies when the battery is full, but only if there is no rain. B = 1 battery full. R = 1 rain. Which expression is right?", ["B AND (NOT R)", "B OR (NOT R)", "NOT (B AND R)", "B AND R"], 2, "\u201cBut only if\u201d means AND. \u201cNo rain\u201d means NOT R.", title="Question 10 of 12"),
     {**fill("Tap the words to finish each line.", ["X = (A OR B) AND (NOT (A AND B))", "P = A [[OR]] B", "Q = A [[AND]] B", "R = [[NOT]] Q"], ["X", "B"], "Each gate in the middle gets a column. Then X = P AND R."), "title": "Question 11 of 12: fill in the blanks"},
     {**fill("Tap the words to finish each line.", ["Turn a story into an [[expression]].", "Turn the expression into a [[circuit]].", "Test every row of the [[truth table]]."], ["lamp", "switch"], "Story, expression, circuit, truth table. You can do all four!"), "title": "Question 12 of 12: fill in the blanks"},
-    learn("Remember", "<p>You finished Logic Gates Basic! Tap <strong>Finish lesson</strong> to get your certificate.</p><p><strong>What next?</strong> Logic Gates Advanced is coming soon. It adds three new gates: NAND, NOR and XOR.</p>"
-          "<p>Until then, build anything you like in the <a href=\"../tools/logic-gate-simulator.html\">Logic Gate Simulator</a>.</p>", remember=REM[46])]},
+    learn("Remember", "<p>You finished Logic Gates Basic! Tap <strong>Finish lesson</strong> to get your certificate.</p><p><strong>What next?</strong> <a href=\"../logic-course-2/index.html\">Logic Gates Advanced</a> adds three new gates: NAND, NOR and XOR.</p>"
+          "<p>You can also build anything you like in the <a href=\"../tools/logic-gate-simulator.html\">Logic Gate Simulator</a>.</p>", remember=REM[46])]},
 ]
 
 if __name__ == "__main__":
