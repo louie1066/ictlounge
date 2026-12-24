@@ -1,0 +1,40 @@
+/* Tests js/excel-expert-charts.js with the numbers of the Treetop Trail project (claude/excel-expert-section8-proposal.md) and a few awkward lists.
+   Run: node scripts/test_excel_expert_charts.js [folder for SVG files] */
+"use strict";
+const path = require("path"), fs = require("fs"), J = path.join(__dirname, "..", "js");
+globalThis.ExcelExpertCharts = require(path.join(J, "excel-expert-charts.js"));
+const A = globalThis.ExcelAdvanced = require(path.join(J, "excel-advanced.js"));
+const E = globalThis.ExcelExpertCharts; require(path.join(J, "excel-course.js"));
+const out = process.argv[2]; let n = 0, bad = 0;
+const ok = (name, a, b) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) { bad++; console.log("FAIL", name, JSON.stringify(a), "expected", JSON.stringify(b)); } };
+const grid = (rows) => (box) => { const m = /([A-Z])(\d+):([A-Z])(\d+)/.exec(box), c = (x) => x.charCodeAt(0) - 65; return rows.slice(m[2] - 1, m[4]).map((r) => r.slice(c(m[1]), c(m[3]) + 1).map((v) => (v === undefined ? null : v))); };
+const run = (rows, lines) => { const s = { ec: null }, read = grid(rows), why = []; lines.forEach((t) => { const op = E.parseLine(t); if (!op) { throw new Error("not read: " + t); } why.push(E.apply(s, op.ec, read)); }); return { s, why, d: s.ec && E.data(s.ec, read), read }; };
+const draw = (name, r) => { const g = E.svg(r.s.ec, r.d, null); ok(name + " has no NaN", /NaN|undefined|Infinity/.test(g), false); if (out) { fs.writeFileSync(path.join(out, name + ".svg"), g.replace("<svg ", '<svg width="880" height="640" ').replace(">", "><style>text{font-family:Arial;font-size:13.5px;fill:#404040}.xl-ch-title{font-size:17px}.xl-ch-axt,.xl-ch-lab{font-weight:600}.ec-small{font-size:11.5px}.xl-ch-bg{fill:#fff;stroke:#bfbfbf}.xl-ch-grid{stroke:#d9d9d9}.xl-ch-axis{stroke:#8c8c8c}.ec-line{stroke:#404040;stroke-width:1.6}.ec-med{stroke-width:2.4}.ec-meanline{stroke-width:2}.ec-conn{stroke:#7f7f7f}</style>")); } };
+const WD = [38, 42, 45, 47, 50, 52, 54, 57, 60, 62, 65], WE = [48, 55, 58, 62, 66, 71, 74, 78, 82, 88, 132];
+const T = [["Day", "Minutes"], ...WD.map((v) => ["Weekday", v]), ...WE.map((v) => ["Weekend", v])];
+let r = run(T, ["Histogram of B1:B23", "Bins: width 20, underflow 40, overflow 100", "The horizontal axis title is Minutes", "The data labels are on"]);
+ok("project bins", r.d.bins.map((b) => [b.t, b.n]), [["\u2264 40", 1], ["(40, 60]", 11], ["(60, 80]", 7], ["(80, 100]", 2], ["> 100", 1]]); draw("hist", r);
+r = run(T, ["Histogram of B1:B23", "Bins: count 5, underflow 40, overflow 100"]); ok("count includes the two end bins", r.d.bins.map((b) => b.n), [1, 11, 7, 2, 1]);
+r = run(T, ["Histogram of B1:B23", "Bins: width 20"]); ok("the first bin starts at the smallest number and holds both edges", r.d.bins.map((b) => [b.t, b.n])[0], ["[38, 58]", 11]); ok("every number is counted once", r.d.bins.reduce((a, b) => a + b.n, 0), 22);
+r = run(T, ["Histogram of B1:B23"]); ok("automatic counts all", r.d.bins.reduce((a, b) => a + b.n, 0), 22); draw("hist-auto", r);
+for (const count of [1, 2, 3, 7, 12]) { r = run(T, ["Histogram of B1:B23", "Bins: count " + count]); ok("count " + count, [r.d.bins.length, r.d.bins.reduce((a, b) => a + b.n, 0)], [count, 22]); }
+r = run([["N"], [5], [5], [5]], ["Histogram of A1:A4"]); ok("all the same number", r.d.bins.map((b) => b.n), [3]); draw("hist-same", r);
+r = run([["N"], [0.5], [1.5], [2.25], [2.5]], ["Histogram of A1:A5", "Bins: width 0.5"]); ok("decimals", r.d.bins.map((b) => b.n), [1, 1, 0, 2]);
+ok("messages", run(T, ["Histogram of A1:B23"]).why[0], "A histogram needs only the column of numbers. Leave out the column with words (Day).");
+ok("bad bins", run(T, ["Histogram of B1:B23", "Bins: width 0", "Bins: width 0.5", "Bins: width 5, underflow 90, overflow 80", "Bins: count 2, underflow 40, overflow 90"]).why.map((w) => !!w), [false, true, true, true, true]);
+r = run(T, ["Box and Whisker chart of A1:B23", "The data labels are on"]);
+const st = (b) => [b.name, b.lo, b.q1, b.med, b.q3, b.hi, b.mean, b.out];
+ok("project boxes", r.d.boxes.map(st), [["Weekday", 38, 45, 52, 60, 65, 52, []], ["Weekend", 48, 58, 71, 82, 88, 74, [132]]]); draw("box", r);
+r = run(T, ["Box and Whisker chart of A1:B23", "Quartiles: Inclusive median", "Inner points: on", "Mean line: on"]);
+ok("inclusive", r.d.boxes.map(st), [["Weekday", 38, 46, 52, 58.5, 65, 52, []], ["Weekend", 48, 60, 71, 80, 88, 74, [132]]]); draw("box-inc", r);
+r = run([["A", "B"], ...WD.map((v, i) => [v, WE[i]])], ["Box and Whisker chart of A1:B12"]); ok("two columns side by side", [r.d.boxes.map((b) => b.name), r.s.ec.legend], [["A", "B"], true]); draw("box-two", r);
+r = run([["A"], [1], [2]], ["Box and Whisker chart of A1:A3"]); ok("two numbers", st(r.d.boxes[0]).slice(1, 6), [1, 1, 1.5, 2, 2]); draw("box-tiny", r);
+const F = [["Item", "Amount"], ["Opening balance", 5000], ["Tickets", 18400], ["Cafe", 6200], ["Staff", -12500], ["Repairs", -4300], ["Insurance", -2800], ["Closing balance", 10000]];
+r = run(F, ["Waterfall chart of A1:B8"]); ok("no totals: the last column is added on top", [r.d.steps[2].to, r.d.steps[6].from, r.d.steps[6].to], [29600, 10000, 20000]); draw("fall-wrong", r);
+r = run(F, ["Waterfall chart of A1:B8", "Set as total: Opening balance, Closing balance"]); ok("totals", r.d.steps.map((s) => [s.from, s.to, s.kind]), [[0, 5000, "total"], [5000, 23400, "up"], [23400, 29600, "up"], [29600, 17100, "down"], [17100, 12800, "down"], [12800, 10000, "down"], [0, 10000, "total"]]); draw("fall", r);
+ok("check passes", E.check({ kind: "fall", totals: ["Opening balance", "Closing balance"], n: 7, legend: true, labels: true }, r.s, r.read), { ok: true, got: "" });
+ok("check fails", E.check({ kind: "fall", totals: ["Closing balance"] }, r.s, r.read).ok, false);
+r = run([["Item", "Amount"], ["Start", 10], ["Loss", -30], ["Gain", 5]], ["Waterfall chart of A1:B4", "Connector lines: off"]); ok("below zero", r.d.steps.map((s) => s.to), [10, -20, -15]); draw("fall-minus", r);
+ok("wrong chart", run(F, ["Waterfall chart of A1:B8", "Bins: width 5", "Mean line: on", "Set as total: Nobody"]).why.map((w) => !!w), [false, true, true, true]);
+ok("lines", [E.parseLine("Bins: wide"), E.parseLine("Give it the title: X"), E.parseLine("The chart title is A")], [null, undefined, { ec: { set: { title: "A" } } }]);
+console.log(n + " tests, " + bad + " failed"); process.exit(bad ? 1 : 0);

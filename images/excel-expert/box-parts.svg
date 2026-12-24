@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of a box and whisker chart: the top whisker, the box, the median line, the x for the mean, the bottom whisker and a dot for an outlier</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of the chart</text>
+  <path d="M200 121V167M200 301V359M167.5 121h65.0M167.5 359h65.0" stroke="#1e293b" stroke-width="3"/>
+  <rect x="135.0" y="167" width="130" height="133" fill="#4472c4" stroke="#1e293b" stroke-width="2.5"/>
+  <path d="M135.0 266h130" stroke="#ffffff" stroke-width="4"/>
+  <path d="M192 211l16 16m0 -16l-16 16" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="200" cy="69" r="8" fill="#4472c4" stroke="#1e293b" stroke-width="2"/>
+  <rect x="350" y="58" width="270" height="46" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="485" y="89" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Outlier</text>
+  <path d="M346 81L216 69" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="114" width="270" height="46" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="485" y="145" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Whisker</text>
+  <path d="M346 137L240 121" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="170" width="270" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="485" y="201" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Box: the middle half</text>
+  <path d="M346 193L272 185" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="226" width="270" height="46" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="485" y="257" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">x: the mean</text>
+  <path d="M346 249L218 219" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="282" width="270" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="485" y="313" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line: the median</text>
+  <path d="M346 305L270 266" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="338" width="270" height="46" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="485" y="369" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Whisker</text>
+  <path d="M346 361L240 359" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Click the box on the page to read its numbers</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Seven numbers in order: 3, 5, 6, 8, 9, 12 and 13. The box goes from 5 to 12, the line in the box is at 8 and the whiskers reach 3 and 13</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Put the numbers in order</text>
+  <rect x="28" y="62" width="68" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="62" y="104" font-size="32" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="114" y="62" width="68" height="60" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="148" y="104" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <rect x="200" y="62" width="68" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="234" y="104" font-size="32" text-anchor="middle" fill="#1e293b" xml:space="preserve">6</text>
+  <rect x="286" y="62" width="68" height="60" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="104" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <rect x="372" y="62" width="68" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="406" y="104" font-size="32" text-anchor="middle" fill="#1e293b" xml:space="preserve">9</text>
+  <rect x="458" y="62" width="68" height="60" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="492" y="104" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <rect x="544" y="62" width="68" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="578" y="104" font-size="32" text-anchor="middle" fill="#1e293b" xml:space="preserve">13</text>
+  <path d="M50 236H158M536 236H590M50 206V266M590 206V266" stroke="#1e293b" stroke-width="4"/>
+  <rect x="158" y="176" width="378" height="120" fill="#4472c4" stroke="#1e293b" stroke-width="3"/>
+  <path d="M320 176V296" stroke="#ffffff" stroke-width="6"/>
+  <text x="50" y="334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="158" y="334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="320" y="334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8</text>
+  <text x="536" y="334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <text x="590" y="334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">13</text>
+  <text x="320" y="376" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">median</text>
+  <text x="158" y="376" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">quartile</text>
+  <text x="536" y="376" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">quartile</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Excel draws the box upright, not flat</text>
+</svg>

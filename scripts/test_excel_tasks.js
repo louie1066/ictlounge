@@ -22,6 +22,8 @@ const ppFile = path.join(ROOT, "js", "excel-pivot-plus.js"), pivotPlus = fs.exis
 if (pivotPlus) { globalThis.ExcelPivotPlus = pivotPlus; }   // groups, Show Values As and calculated fields (Excel Expert)
 const ddFile = path.join(ROOT, "js", "excel-pivot-dash.js"), pivotDash = fs.existsSync(ddFile) ? require(ddFile) : null;
 if (pivotDash) { globalThis.ExcelPivotDash = pivotDash; }   // slicers, a second pivot table, chart styles and Show Details (Excel Expert)
+const ecFile = path.join(ROOT, "js", "excel-expert-charts.js"), expertCharts = fs.existsSync(ecFile) ? require(ecFile) : null;
+if (expertCharts) { globalThis.ExcelExpertCharts = expertCharts; }   // histogram, box and whisker and waterfall charts (Excel Expert)
 const advFile = path.join(ROOT, "js", "excel-advanced.js");
 if (fs.existsSync(advFile)) { globalThis.ExcelAdvanced = require(advFile); }
 const X = require(path.join(ROOT, "js", "excel-course.js"));
