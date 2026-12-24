@@ -8,11 +8,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_html_diagrams import INK, LINE, BLUE, PURPLE, GREEN, AMBER, RED, C_TEXT, svg, text, box, arrow, code_panel   # noqa: E402
 from make_basic_section1 import ALT   # noqa: E402
+import make_basic_section2   # noqa: E402,F401  (adds its alt text to ALT)
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "basic-course"
 OUT.mkdir(parents=True, exist_ok=True)
 NUM, WORD, STR, NOTE = "#93c5fd", "#f0abfc", "#86efac", "#94a3b8"   # the colours of the code editor in dark mode
 GREY = ("#f1f5f9", "#475569")
+WHITE_BOX = ("#ffffff", "#475569")
 
 
 def write(name, parts):
@@ -28,6 +30,8 @@ def basic(row):
     """One line of BASIC as coloured pieces for code_panel."""
     m = re.match(r"(\d*)(\s*)(REM.*|[A-Z]*)(.*)$", row)
     n, gap, word, rest = m.groups()
+    if ";" in rest or "THEN" in rest or "$" in rest:   # mixed lines: each piece has its own colour
+        return [(n + gap, NUM), (word, WORD)] + [(p, STR if p[0] == '"' else WORD if p in ("THEN", "PRINT") else C_TEXT) for p in re.findall(r'"[^"]*"|THEN|PRINT|[^"TP]+|.', rest)]
     return [(n + gap, NUM), (word, NOTE if word.startswith("REM") else WORD), (rest, STR if '"' in rest else C_TEXT)]
 
 
@@ -157,5 +161,123 @@ def section_1():
     write("title-card-plan", parts)
 
 
+def var_box(x, y, w, h, name, value, col, size=52, old=None):
+    """A variable: a box with a label on top and the value inside. old: a value that is crossed out."""
+    out = [box(x, y, w, h, col, rx=10, sw=4), box(x + w / 2 - max(60, len(name) * 9 + 16), y - 22, 2 * max(60, len(name) * 9 + 16), 42, ("#ffffff", col[1]), rx=8),
+           text(x + w / 2, y + 8, name, size=26, bold=True, mono=True, fill=col[1])]
+    if old:
+        out += [text(x + w * .3, y + h / 2 + 32, old, size=size - 14, mono=True, fill="#64748b"), f'<path d="M{x + w * .3 - 26} {y + h / 2 + 30}L{x + w * .3 + 26} {y + h / 2 + 4}" stroke="{RED[1]}" stroke-width="5"/>']
+    return out + [text(x + w * (.68 if old else .5), y + h / 2 + 34, value, size=size, bold=True, mono=True)]
+
+
+def section_2():
+    # 1. A variable is a box with a label
+    write("variable-box", [
+        head("A variable is like a box with a label"), *prog(20, 190, 250, ["10 LET score=0"], size=23, pad=22), arrow("M280 226H340", width=6),
+        *var_box(350, 140, 210, 170, "score", "0", BLUE, size=80),
+        text(598, 144, "name", size=22, bold=True, fill=BLUE[1]), text(598, 236, "value", size=22, bold=True, fill=GREEN[1]),
+        text(320, 384, "LET puts the value in the box.", size=25, bold=True), text(320, 424, "PRINT score shows what is inside.", size=23)])
+
+    # 2. Change a value
+    parts = [head("How LET changes a value"), *prog(150, 62, 340, ["20 LET score=score+10"], size=24, pad=14)]
+    for x, t1, t2, col in ((10, "1. Look in the box", "score holds 5", BLUE), (225, "2. Work it out", "5+10 is 15", PURPLE), (440, "3. Put it back", "15 replaces 5", GREEN)):
+        parts += [text(x + 95, 164, t1, size=21, bold=True, fill=col[1]), text(x + 95, 394, t2, size=22, bold=True)]
+    parts += [*var_box(20, 216, 170, 130, "score", "5", BLUE), arrow("M196 284H228", width=5), box(238, 226, 164, 110, PURPLE, rx=55), text(320, 294, "5+10", size=40, bold=True, mono=True), arrow("M408 284H440", width=5),
+              *var_box(450, 216, 170, 130, "score", "15", GREEN, old="5"), text(320, 446, "A variable holds only one value at a time.", size=24, bold=True)]
+    write("let-changes-value", parts)
+
+    # 3. Name or value
+    parts = [head("The name or the value?"), text(320, 78, "The variable lives holds 3.", size=22)]
+    for x, row, out, title, col, note in ((20, 'PRINT "lives"', "lives", "With quote marks", BLUE, "shows the word"), (335, "PRINT lives", "3", "Without quote marks", GREEN, "shows the value")):
+        parts += [text(x + 142, 122, title, size=23, bold=True, fill=col[1]), *prog(x, 138, 285, [row], size=27, pad=20), arrow(f"M{x + 142} 222V262", width=5), *screen(x + 32, 274, 220, 116, [out], size=42), text(x + 142, 432, "BASIC " + note, size=22)]
+    write("name-or-value", parts + ['<path d="M320 100V444" stroke="#cbd5e1" stroke-width="3"/>'])
+
+    # 4. Semicolon
+    def big(x, s, fill):
+        return f'<text x="{x}" y="140" font-size="36" font-family="Consolas, \'DejaVu Sans Mono\', monospace" fill="{fill}" xml:space="preserve" textLength="{len(s) * 21.6:.0f}">{s.replace(chr(34), "&quot;")}</text>'
+    write("semicolon-joins", [
+        head("Use ; to show two things side by side"), '<rect x="60" y="86" width="520" height="84" rx="10" fill="#0b1220"/>',
+        big(110, "PRINT", WORD), big(240, '"Lives: "', STR), big(434, ";", C_TEXT), big(456, "lives", C_TEXT),
+        *[p for x, a, b, c in ((337, "the text", "in quote marks", GREEN), (510, "the variable", "no quote marks", BLUE)) for p in (f'<path d="M{x} 176V206" stroke="{c[1]}" stroke-width="4"/>', text(x, 232, a, size=22, bold=True, fill=c[1]), text(x, 260, b, size=20))],
+        arrow("M160 184V290", width=5), *screen(60, 302, 260, 112, ["Lives: 3"], size=36), text(480, 350, "Both show", size=24, bold=True), text(480, 382, "on the same row.", size=24, bold=True)])
+
+    # 5. Number and text
+    write("number-and-text-boxes", [
+        head("Two kinds of variable"), *var_box(60, 130, 210, 150, "n", "7", BLUE, size=64), *var_box(370, 130, 210, 150, "n$", '"Mia"', GREEN, size=50),
+        text(165, 322, "a number", size=25, bold=True, fill=BLUE[1]), text(475, 322, "text", size=25, bold=True, fill=GREEN[1]),
+        *prog(60, 342, 210, ["LET n=7"], size=24, pad=14), *prog(370, 342, 210, ['LET n$="Mia"'], size=24, pad=14), text(320, 446, "The $ sign means text.", size=25, bold=True)])
+
+    # 6. Add or join
+    parts = [head("Plus adds numbers, but joins text")]
+    for x, a, out, title, col, note in ((20, "PRINT 5+5", "10", "Numbers", BLUE, "5 and 5 make 10"), (335, 'PRINT "5"+"5"', "55", "Text", GREEN, "5 next to 5 is 55")):
+        parts += [text(x + 142, 96, title, size=25, bold=True, fill=col[1]), *prog(x, 112, 285, [a], size=27, pad=20), arrow(f"M{x + 142} 196V238", width=5), *screen(x + 42, 250, 200, 120, [out], size=48), text(x + 142, 416, note, size=23, bold=True)]
+    write("add-or-join", parts + ['<path d="M320 78V428" stroke="#cbd5e1" stroke-width="3"/>'])
+
+    # 7. INPUT
+    parts = [head("INPUT waits for your answer"), *prog(150, 62, 340, ['10 INPUT "Name? ";n$'], size=24, pad=14)]
+    for x, t, col in ((10, "1. It asks", BLUE), (225, "2. You type", PURPLE), (440, "3. It remembers", GREEN)):
+        parts.append(text(x + 95, 168, t, size=23, bold=True, fill=col[1]))
+    parts += [*screen(15, 190, 180, 130, ["", "Name? "], size=26), f'<rect x="126" y="252" width="16" height="26" fill="{INK}"/>', arrow("M200 256H226", width=5),
+              box(234, 204, 172, 52, WHITE_BOX, rx=8), text(250, 240, "Mia", size=28, mono=True, anchor="start"), box(262, 272, 116, 46, ("#1b5e20", "#14532d"), rx=10), text(320, 302, "Enter", size=23, bold=True, fill="#ffffff"),
+              arrow("M412 256H440", width=5), *var_box(450, 206, 170, 114, "n$", '"Mia"', GREEN, size=40),
+              text(320, 382, "The next line runs only after you press Enter.", size=24, bold=True), text(320, 422, "Now PRINT n$ shows Mia.", size=23)]
+    write("input-steps", parts)
+
+    # 8. IF ... THEN
+    write("if-then-flow", [
+        head("IF checks, then THEN acts"), *prog(100, 58, 440, ['20 IF s>10 THEN PRINT "Win!"'], size=24, pad=14),
+        f'<path d="M210 140L350 220L210 300L70 220Z" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="4"/>', text(210, 214, "Is s", size=24, bold=True), text(210, 244, "more than 10?", size=22, bold=True),
+        arrow("M352 220H424", width=5), text(386, 206, "true", size=23, bold=True, fill=GREEN[1]), box(434, 184, 190, 72, GREEN, rx=10), text(529, 229, 'PRINT "Win!"', size=23, bold=True, mono=True),
+        arrow("M210 302V376", width=5), text(176, 342, "false", size=23, bold=True, fill=RED[1]), arrow("M529 258V410H366", width=5), box(66, 384, 290, 56, BLUE, rx=10), text(211, 420, "Go to the next line", size=24, bold=True)])
+
+    # 9. Six signs
+    parts = [head("Six signs for conditions"), text(320, 76, "Every example here is true.", size=22)]
+    for k, (s, name, eg, col) in enumerate((("=", "equal", "5=5", BLUE), ("<>", "not equal", "5<>8", RED), ("<", "less than", "5<8", GREEN), (">", "greater than", "8>5", PURPLE), ("<=", "less than or equal", "5<=5", GREEN), (">=", "greater than or equal", "8>=5", PURPLE))):
+        y = 94 + k * 62
+        parts += [box(30, y, 580, 54, col, rx=10, sw=2), text(84, y + 37, s, size=32, bold=True, mono=True, fill=col[1]), text(150, y + 35, name, size=24, anchor="start", bold=True), text(530, y + 36, eg, size=27, mono=True)]
+    write("compare-signs", parts)
+
+    # 10. STOP
+    write("stop-line", [
+        head("STOP ends the program"), *prog(30, 90, 290, ['10 PRINT "One"', '20 PRINT "Two"', "30 STOP", '40 PRINT "Three"'], size=26, pad=20), f'<rect x="38" y="222" width="274" height="42" rx="6" fill="#0b1220" opacity="0.6"/>',
+        arrow("M400 240H326", width=5), text(410, 232, "Line 40", size=23, bold=True, anchor="start", fill=RED[1]), text(410, 262, "never runs", size=23, bold=True, anchor="start", fill=RED[1]),
+        arrow("M175 292V320", width=5), *screen(65, 330, 220, 120, ["One", "Two"], size=30), text(460, 382, "The screen shows", size=24, bold=True), text(460, 414, "only One and Two.", size=24, bold=True)])
+
+    # 11. RND
+    parts = [head("RND is between 0 and 1"), f'<path d="M60 250H580" stroke="{INK}" stroke-width="6"/>']
+    for x, s, c in ((60, "0", GREEN), (580, "1", RED)):
+        parts += [f'<path d="M{x} 228V272" stroke="{INK}" stroke-width="6"/>', text(x, 312, s, size=34, bold=True, fill=c[1])]
+    for v, up in ((.08, True), (.35, True), (.61, True), (.97, True)):
+        x = 60 + 520 * v
+        parts += [f'<path d="M{x:.0f} 172V238" stroke="{BLUE[1]}" stroke-width="4"/>', f'<circle cx="{x:.0f}" cy="250" r="11" fill="{BLUE[1]}"/>', box(x - 46, 126, 92, 46, BLUE, rx=8), text(x, 158, f"{v}", size=25, bold=True, mono=True)]
+    parts += [text(60, 344, "can be 0", size=22, fill=GREEN[1], bold=True), text(566, 344, "never 1", size=22, fill=RED[1], bold=True), text(320, 410, "You get a different number each time.", size=25, bold=True)]
+    write("rnd-number-line", parts)
+
+    # 12. INT
+    parts = [head("INT rounds down")]
+    for k, (a, b) in enumerate((("3.1", "3"), ("3.9", "3"), ("7", "7"))):
+        y = 90 + k * 96
+        parts += [box(50, y, 200, 74, BLUE, rx=10), text(150, y + 48, "INT " + a, size=34, bold=True, mono=True), arrow(f"M262 {y + 37}H376", width=6), box(390, y, 200, 74, GREEN, rx=10), text(490, y + 50, b, size=40, bold=True, mono=True)]
+    write("int-rounds-down", parts + [text(320, 412, "3.9 is close to 4, but INT still gives 3.", size=25, bold=True)])
+
+    # 13. The dice in steps
+    parts = [head("How the dice works"), *prog(140, 58, 360, ["10 LET d=INT (RND*6)+1"], size=24, pad=14)]
+    for k, (a, v, note, col) in enumerate((("RND", "0.61", "from 0 up to 1", BLUE), ("RND*6", "3.66", "from 0 up to 6", PURPLE), ("INT (RND*6)", "3", "0, 1, 2, 3, 4 or 5", AMBER), ("INT (RND*6)+1", "4", "1, 2, 3, 4, 5 or 6", GREEN))):
+        y = 134 + k * 78
+        parts += [box(20, y, 250, 58, col, rx=10, sw=2), text(145, y + 38, a, size=26, bold=True, mono=True), arrow(f"M276 {y + 29}H306", width=5), box(316, y, 100, 58, ("#ffffff", col[1]), rx=10), text(366, y + 39, v, size=29, bold=True, mono=True), text(430, y + 37, note, size=22, anchor="start")]
+    write("dice-in-steps", parts)
+
+    # 14. The plan for the project
+    write("guess-my-number-plan", [
+        head("Plan: Guess my number"), box(170, 60, 300, 50, PURPLE, rx=25), text(320, 93, "Pick a number: 1 to 10", size=23, bold=True), arrow("M320 112V138", width=5),
+        box(190, 148, 260, 50, BLUE, rx=10), text(320, 181, "Ask for a guess", size=23, bold=True), arrow("M320 200V226", width=5),
+        f'<path d="M320 232L430 286L320 340L210 286Z" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="4"/>', text(320, 294, "Is it right?", size=23, bold=True),
+        arrow("M432 286H484", width=5), text(456, 272, "yes", size=22, bold=True, fill=GREEN[1]), box(494, 252, 132, 68, GREEN, rx=10), text(560, 280, "Yes!", size=24, bold=True), text(560, 307, "and stop", size=22),
+        arrow("M208 286H166", width=5), text(190, 272, "no", size=22, bold=True, fill=RED[1]), box(14, 252, 142, 68, RED, rx=10), text(85, 280, "Too low or", size=22, bold=True), text(85, 307, "Too high", size=22, bold=True),
+        arrow("M85 250V173H180", width=5), text(84, 160, "guess again", size=20, bold=True), arrow("M85 322V404H180", width=5), text(96, 440, "after guess 3", size=20, bold=True),
+        box(190, 376, 300, 56, GREY, rx=10), text(340, 412, "Show the number", size=23, bold=True)])
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

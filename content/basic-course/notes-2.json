@@ -1,0 +1,590 @@
+{
+ "title": "Section 2 Notes: Talk to the Computer",
+ "summary": "Detailed notes for Section 2 of Code Like It's 1982: variables and LET, numbers and text, INPUT, IF...THEN and STOP, RND and INT, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "variables-notes",
+   "lesson": "variables",
+   "title": "Variables and LET",
+   "intro": "<p>A program must remember things, such as a score. It keeps each value in a <strong>variable</strong>, which is like a box with a label.</p>",
+   "terms": [
+    {
+     "term": "Variable",
+     "say": "A named place where the computer keeps a value. The value can change.",
+     "eg": "score",
+     "mark": "score"
+    },
+    {
+     "term": "LET",
+     "say": "Puts a value in a variable.",
+     "eg": "LET score=0",
+     "mark": "LET"
+    }
+   ],
+   "steps": [
+    "Choose a name for the variable, such as <code>score</code>.",
+    "Use <code>LET</code> to put a value in it: <code>LET score=0</code>.",
+    "To change it, use <code>LET</code> again: <code>LET score=score+10</code>. BASIC works out the right side first.",
+    "To show it, use <code>PRINT</code> with no quote marks round the name.",
+    "To show text beside it, put <code>;</code> between the two."
+   ],
+   "images": [
+    {
+     "src": "basic-course/variable-box.svg",
+     "alt": "A box with the label score. The line LET score=0 puts the number 0 in the box. The label is the name of the variable, and 0 is its value."
+    },
+    {
+     "src": "basic-course/let-changes-value.svg",
+     "alt": "Three steps for LET score=score+10. 1, the box score holds 5. 2, BASIC works out 5+10, which is 15. 3, the box score now holds 15, and the old value 5 is gone."
+    },
+    {
+     "src": "basic-course/semicolon-joins.svg",
+     "alt": "The line PRINT \"Lives: \";lives in three parts: the text Lives and a colon, then a semicolon, then the variable lives. The screen shows Lives: 3 on one row."
+    }
+   ],
+   "example": {
+    "title": "losing a life",
+    "intro": "<p>A player starts with 3 lives and loses one.</p>",
+    "code": [
+     "10 LET lives=3",
+     "20 LET lives=lives-1",
+     "30 PRINT \"Lives: \";lives"
+    ],
+    "explain": [
+     "Line 10 puts 3 in <code>lives</code>.",
+     "Line 20 works out 3-1, then puts 2 in <code>lives</code>.",
+     "Line 30 shows <strong>Lives: 2</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 score=5",
+     "why": "This BASIC needs the word <code>LET</code> to put a value in a variable.",
+     "right": "10 LET score=5"
+    },
+    {
+     "wrong": "10 PRINT score",
+     "why": "The variable has no value yet. Use <code>LET</code> before you show it.",
+     "right": "10 LET score=5\n20 PRINT score"
+    },
+    {
+     "wrong": "10 LET x=5\n20 PRINT \"x\"",
+     "why": "The quote marks make BASIC show the letter x, not the value.",
+     "right": "10 LET x=5\n20 PRINT x"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "More fuel",
+     "task": "<p>The ship has 40 fuel. Add a line that puts <strong>25 more</strong> in <code>fuel</code> before it shows.</p>",
+     "starter": [
+      "10 LET fuel=40",
+      "30 PRINT fuel"
+     ],
+     "solution": [
+      "10 LET fuel=40",
+      "20 LET fuel=fuel+25",
+      "30 PRINT fuel"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 20 fits between lines 10 and 30.</li><li>The screen shows 65.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Label the number",
+     "task": "<p>Change line 20 so that the screen shows <strong>Level: 7</strong>.</p>",
+     "starter": [
+      "10 LET level=7",
+      "20 PRINT level"
+     ],
+     "solution": [
+      "10 LET level=7",
+      "20 PRINT \"Level: \";level"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The text needs quote marks, with a space after the colon.</li><li>The semicolon keeps both on one row.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Total score",
+     "task": "<p>A player has 120 points in <code>a</code> and 80 points in <code>b</code>. Put the <strong>total</strong> in the variable <code>t</code>, then show Total: and the value.</p>",
+     "starter": [
+      "10 LET a=120",
+      "20 LET b=80"
+     ],
+     "solution": [
+      "10 LET a=120",
+      "20 LET b=80",
+      "30 LET t=a+b",
+      "40 PRINT \"Total: \";t"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can use variables in a sum.</li><li>The screen shows Total: 200.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>LET</code> puts a value in a variable. A new <code>LET</code> replaces the old value.",
+    "No quote marks shows the value: <code>PRINT score</code>. Quote marks show the word: <code>PRINT \"score\"</code>.",
+    "Put <code>;</code> between two things to show them side by side."
+   ]
+  },
+  {
+   "id": "text-variables-notes",
+   "lesson": "numbers-and-text",
+   "title": "Numbers and text",
+   "intro": "<p>BASIC has two main kinds of variable. One kind holds a number, and the other holds text.</p>",
+   "terms": [
+    {
+     "term": "Text variable",
+     "say": "A variable that holds text. Its name is one letter and a $ sign.",
+     "eg": "LET n$=\"Mia\"",
+     "mark": "n$"
+    }
+   ],
+   "steps": [
+    "Is the value a word or a name? Use one letter and $, such as <code>n$</code>.",
+    "Put the text in quote marks: <code>LET n$=\"Mia\"</code>.",
+    "Is the value a number for a sum? Use a name with no $ sign, such as <code>age</code>, and no quote marks.",
+    "<code>+</code> adds numbers, but it joins text."
+   ],
+   "images": [
+    {
+     "src": "basic-course/number-and-text-boxes.svg",
+     "alt": "Two boxes. The box n holds the number 7, from LET n=7. The box n$ holds the text Mia, from LET n$=\"Mia\". The $ sign means text."
+    },
+    {
+     "src": "basic-course/add-or-join.svg",
+     "alt": "With numbers, 5+5 adds up and gives 10. With text, \"5\"+\"5\" joins the two pieces and gives 55."
+    }
+   ],
+   "example": {
+    "title": "a name and an age",
+    "intro": "<p>This program keeps one word and one number.</p>",
+    "code": [
+     "10 LET n$=\"Sam\"",
+     "20 LET age=12",
+     "30 PRINT n$;\" is \";age"
+    ],
+    "explain": [
+     "<code>n$</code> holds the text Sam.",
+     "<code>age</code> holds the number 12.",
+     "Line 30 shows three things side by side: <strong>Sam is 12</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 LET name$=\"Mia\"",
+     "why": "A text variable can have only one letter before the $ sign.",
+     "right": "10 LET n$=\"Mia\""
+    },
+    {
+     "wrong": "10 LET n$=Mia",
+     "why": "Text needs quote marks. Without them, BASIC thinks Mia is a variable.",
+     "right": "10 LET n$=\"Mia\""
+    },
+    {
+     "wrong": "10 LET age=\"12\"",
+     "why": "The quote marks turn 12 into text, but <code>age</code> holds numbers.",
+     "right": "10 LET age=12"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Your town",
+     "task": "<p>Put the name of a town in <code>t$</code>, then show it.</p>",
+     "starter": [
+      "10 LET t$="
+     ],
+     "solution": [
+      "10 LET t$=\"Lima\"",
+      "20 PRINT t$"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The town is text, so it needs quote marks.</li><li>Line 20 has no quote marks, so it shows the value.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Join two words",
+     "task": "<p>Use <code>+</code> to join the two variables, so that the screen shows <strong>starship</strong>.</p>",
+     "starter": [
+      "10 LET a$=\"star\"",
+      "20 LET b$=\"ship\""
+     ],
+     "solution": [
+      "10 LET a$=\"star\"",
+      "20 LET b$=\"ship\"",
+      "30 PRINT a$+b$"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>With text, + joins the two pieces.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fix the pet",
+     "task": "<p>This program should show <strong>Bo is 3</strong>. Find the <strong>two</strong> mistakes.</p>",
+     "starter": [
+      "10 LET p$=Bo",
+      "20 LET age=3",
+      "30 PRINT p$;\" is \";\"age\""
+     ],
+     "solution": [
+      "10 LET p$=\"Bo\"",
+      "20 LET age=3",
+      "30 PRINT p$;\" is \";age"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Bo is text, so it needs quote marks.</li><li>In line 30, age is a variable, so it must not have quote marks.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Text goes in quote marks. Numbers do not.",
+    "A text variable is one letter and $, such as <code>n$</code>.",
+    "A number variable can have a longer name, such as <code>score</code>."
+   ]
+  },
+  {
+   "id": "input-notes",
+   "lesson": "ask-a-question",
+   "title": "INPUT",
+   "intro": "<p><code>LET</code> puts a value in a variable when you write the program. <code>INPUT</code> lets the <strong>player</strong> choose the value while the program runs.</p>",
+   "terms": [
+    {
+     "term": "INPUT",
+     "say": "Waits for you to type an answer, then keeps it in a variable.",
+     "eg": "INPUT \"Name? \";n$",
+     "mark": "INPUT"
+    }
+   ],
+   "steps": [
+    "Write <code>INPUT</code>, then your question in quote marks.",
+    "Put <code>;</code> after the question.",
+    "Add the variable: <code>n$</code> for a word, or <code>n</code> for a number.",
+    "Run the program, type an answer in the box and press <strong>Enter</strong>."
+   ],
+   "images": [
+    {
+     "src": "basic-course/input-steps.svg",
+     "alt": "Three steps for INPUT \"Name? \";n$. 1, the program asks Name? and waits. 2, you type Mia and press Enter. 3, the box n$ holds Mia."
+    }
+   ],
+   "example": {
+    "title": "how many days?",
+    "intro": "<p>The program turns weeks into days. The star <code>*</code> means times.</p>",
+    "code": [
+     "10 INPUT \"Weeks? \";w",
+     "20 PRINT \"Days: \";w*7"
+    ],
+    "explain": [
+     "Line 10 asks for a number and keeps it in <code>w</code>.",
+     "Line 20 works out 7 times that number.",
+     "If you type 3, the screen shows <strong>Days: 21</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 INPUT \"Name? \"",
+     "why": "BASIC has nowhere to keep the answer. Add a variable.",
+     "right": "10 INPUT \"Name? \";n$"
+    },
+    {
+     "wrong": "10 INPUT \"Name? \";n",
+     "why": "The variable <code>n</code> holds only numbers, so the player cannot type a name.",
+     "right": "10 INPUT \"Name? \";n$"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Favourite game",
+     "task": "<p>Ask for the player's favourite game and keep it in <code>g$</code>. Then show <strong>I like</strong> and the game.</p>",
+     "starter": [
+      "10 INPUT \"Best game? \";"
+     ],
+     "solution": [
+      "10 INPUT \"Best game? \";g$",
+      "20 PRINT \"I like \";g$"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A game is a word, so it needs a $ sign.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add two numbers",
+     "task": "<p>Ask for two numbers, <code>a</code> and <code>b</code>. Show the total.</p>",
+     "starter": [
+      "10 INPUT \"First? \";a"
+     ],
+     "solution": [
+      "10 INPUT \"First? \";a",
+      "20 INPUT \"Second? \";b",
+      "30 PRINT \"Total: \";a+b"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each answer needs its own variable.</li><li>If you type 5 and 8, the total is 13.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "How old then?",
+     "task": "<p>Ask which year someone was born. Show how old they were at the end of <strong>1982</strong>. Test it with 1970.</p>",
+     "starter": [
+      "10 INPUT "
+     ],
+     "solution": [
+      "10 INPUT \"Born in? \";y",
+      "20 PRINT \"Age: \";1982-y"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Take the birth year away from 1982.</li><li>For 1970, the screen shows 12.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>INPUT</code> waits until you press Enter.",
+    "Use <code>n$</code> for a word and <code>n</code> for a number.",
+    "Put your question in quote marks, then <code>;</code> and the variable."
+   ]
+  },
+  {
+   "id": "if-and-stop-notes",
+   "lesson": "make-a-decision",
+   "title": "IF...THEN and STOP",
+   "intro": "<p>A program can choose what to do. It checks a <strong>condition</strong>, and acts only when the answer is true.</p>",
+   "terms": [
+    {
+     "term": "Condition",
+     "say": "A question with only two answers: true or false.",
+     "eg": "score>10",
+     "mark": "score>10"
+    },
+    {
+     "term": "IF...THEN",
+     "say": "Checks a condition. BASIC follows the command after THEN only when the condition is true.",
+     "eg": "IF g=7 THEN PRINT \"Yes!\"",
+     "mark": [
+      "IF",
+      "THEN"
+     ]
+    },
+    {
+     "term": "STOP",
+     "say": "Ends the program at that line.",
+     "eg": "70 STOP",
+     "mark": "STOP"
+    }
+   ],
+   "steps": [
+    "Write <code>IF</code> and the condition: <code>IF s&gt;10</code>.",
+    "Write <code>THEN</code> and one command: <code>THEN PRINT \"Win!\"</code>.",
+    "For the opposite, add a second line with the opposite condition.",
+    "To end the program there, use <code>THEN STOP</code>.",
+    "Test your program with a value for true, a value for false, and the number in the condition itself."
+   ],
+   "images": [
+    {
+     "src": "basic-course/if-then-flow.svg",
+     "alt": "The line IF s>10 THEN PRINT \"Win!\". BASIC checks if s is greater than 10. If it is true, the screen shows Win!, then BASIC goes to the next line. If it is false, BASIC goes straight to the next line."
+    },
+    {
+     "src": "basic-course/compare-signs.svg",
+     "alt": "Six signs for conditions, each with an example that is true. Equal: 5=5. Not equal: 5<>8. Less than: 5<8. Greater than: 8>5. Less than or equal: 5<=5. Greater than or equal: 8>=5."
+    },
+    {
+     "src": "basic-course/stop-line.svg",
+     "alt": "A program with four lines. Line 10 shows One, line 20 shows Two and line 30 is STOP. Line 40, which would show Three, never runs. The screen shows only One and Two."
+    }
+   ],
+   "example": {
+    "title": "pass or retry",
+    "intro": "<p>You need 50 points or more to pass.</p>",
+    "code": [
+     "10 INPUT \"Points? \";p",
+     "20 IF p>=50 THEN PRINT \"Pass\"",
+     "30 IF p<50 THEN PRINT \"Retry\""
+    ],
+    "explain": [
+     "<code>&gt;=</code> means greater than or equal, so 50 is a pass.",
+     "<code>&lt;</code> means less than, so 49 is not.",
+     "Only one of the two conditions can be true, so only one message shows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 LET a=5\n20 IF a=5 PRINT \"Yes\"",
+     "why": "<code>IF</code> always needs <code>THEN</code> before the command.",
+     "right": "10 LET a=5\n20 IF a=5 THEN PRINT \"Yes\""
+    },
+    {
+     "wrong": "10 LET a=5\n20 IF a=>5 THEN PRINT \"Yes\"",
+     "why": "The signs are in the wrong order. The = sign comes second.",
+     "right": "10 LET a=5\n20 IF a>=5 THEN PRINT \"Yes\""
+    },
+    {
+     "wrong": "10 LET a$=\"Yes\"\n20 IF a$=\"yes\" THEN PRINT \"Go\"",
+     "why": "This runs, but Go does not show. Capital letters matter inside text.",
+     "right": "10 LET a$=\"yes\"\n20 IF a$=\"yes\" THEN PRINT \"Go\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bonus time",
+     "task": "<p>Add a line: if <code>s</code> is <strong>greater than 100</strong>, show <strong>Bonus</strong>.</p>",
+     "starter": [
+      "10 INPUT \"Score? \";s"
+     ],
+     "solution": [
+      "10 INPUT \"Score? \";s",
+      "20 IF s>100 THEN PRINT \"Bonus\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Test it with 150 and with 80.</li><li>With exactly 100, nothing shows, because 100 is not greater than 100.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Hot or cold",
+     "task": "<p>Ask for the temperature. Show <strong>Hot</strong> for 25 or more, and <strong>Cool</strong> for less than 25.</p>",
+     "starter": [
+      "10 INPUT \"Degrees? \";d"
+     ],
+     "solution": [
+      "10 INPUT \"Degrees? \";d",
+      "20 IF d>=25 THEN PRINT \"Hot\"",
+      "30 IF d<25 THEN PRINT \"Cool\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You need two IF lines with opposite conditions.</li><li>Test it with 25. It should show only Hot.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One question quiz",
+     "task": "<p>Ask <strong>7 times 8</strong>. If the answer is not 56, show <strong>No, it is 56</strong> and stop. If it is right, show <strong>Right!</strong></p>",
+     "starter": [
+      "10 INPUT \"7 times 8? \";a"
+     ],
+     "solution": [
+      "10 INPUT \"7 times 8? \";a",
+      "20 IF a=56 THEN PRINT \"Right!\"",
+      "30 IF a=56 THEN STOP",
+      "40 PRINT \"No, it is 56\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>This answer checks for a right answer first and stops there, so line 40 runs only after a wrong answer.</li><li>You can also check for <code>a&lt;&gt;56</code> first. Both ways work.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>IF</code> asks and <code>THEN</code> acts. When the condition is false, BASIC goes to the next line.",
+    "<code>=</code> equal, <code>&lt;&gt;</code> not equal, <code>&lt;</code> less than, <code>&gt;</code> greater than.",
+    "<code>STOP</code> ends the program early."
+   ]
+  },
+  {
+   "id": "random-numbers-notes",
+   "lesson": "random-numbers",
+   "title": "RND and INT",
+   "intro": "<p><code>RND</code> gives a random number with decimals. <code>INT</code> makes it a whole number. Together, they roll a dice, throw a coin or place a meteor.</p>",
+   "terms": [
+    {
+     "term": "RND",
+     "say": "Gives a random number from 0 up to 1, but never 1 itself.",
+     "eg": "PRINT RND",
+     "mark": "RND"
+    },
+    {
+     "term": "INT",
+     "say": "Rounds a number down to a whole number.",
+     "eg": "INT 3.9 gives 3",
+     "mark": "INT"
+    }
+   ],
+   "steps": [
+    "Start with <code>RND</code>, a number from 0 up to 1, but never 1 itself.",
+    "Multiply it by the biggest number you want: <code>RND*6</code>.",
+    "Put that in brackets after <code>INT</code>: <code>INT (RND*6)</code> gives 0 to 5.",
+    "Add 1, so that the numbers go from 1 to 6: <code>INT (RND*6)+1</code>."
+   ],
+   "images": [
+    {
+     "src": "basic-course/rnd-number-line.svg",
+     "alt": "A number line from 0 to 1 with four examples of RND: 0.08, 0.35, 0.61 and 0.97. RND can be 0, but it is always less than 1."
+    },
+    {
+     "src": "basic-course/int-rounds-down.svg",
+     "alt": "INT rounds down. INT 3.1 gives 3, INT 3.9 also gives 3, and INT 7 gives 7."
+    },
+    {
+     "src": "basic-course/dice-in-steps.svg",
+     "alt": "INT (RND*6)+1 in four steps. 1, RND gives 0.61. 2, times 6 makes 3.66. 3, INT rounds it down to 3. 4, add 1, and the dice shows 4."
+    }
+   ],
+   "example": {
+    "title": "a lucky number",
+    "intro": "<p>Run it a few times. The number changes.</p>",
+    "code": [
+     "10 LET n=INT (RND*50)+1",
+     "20 PRINT \"Lucky number: \";n"
+    ],
+    "explain": [
+     "<code>RND*50</code> is a number from 0 up to 50, but never 50.",
+     "<code>INT</code> rounds it down, so it is 0 to 49.",
+     "Adding 1 gives <strong>1 to 50</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 LET d=INT RND*6+1\n20 PRINT d",
+     "why": "BASIC works out <code>INT RND</code> first. That is always 0, so the answer is always 1. Put <code>RND*6</code> in brackets.",
+     "right": "10 LET d=INT (RND*6)+1\n20 PRINT d"
+    },
+    {
+     "wrong": "10 LET d=INT (RND*6)\n20 PRINT d",
+     "why": "This gives 0 to 5. Add 1 to get 1 to 6.",
+     "right": "10 LET d=INT (RND*6)+1\n20 PRINT d"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A bigger dice",
+     "task": "<p>Change the program so that the dice has <strong>12</strong> sides.</p>",
+     "starter": [
+      "10 LET d=INT (RND*6)+1",
+      "20 PRINT d"
+     ],
+     "solution": [
+      "10 LET d=INT (RND*12)+1",
+      "20 PRINT d"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the 6 changes. The +1 stays.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two dice",
+     "task": "<p>Roll two dice, <code>a</code> and <code>b</code>. Show both numbers and the total.</p>",
+     "starter": [
+      "10 LET a=INT (RND*6)+1"
+     ],
+     "solution": [
+      "10 LET a=INT (RND*6)+1",
+      "20 LET b=INT (RND*6)+1",
+      "30 PRINT a;\" and \";b",
+      "40 PRINT \"Total: \";a+b"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each dice needs its own RND. If you use a+a, both dice are always the same.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Beat the computer",
+     "task": "<p>Roll one dice for you, <code>y</code>, and one for the computer, <code>c</code>. Show both. If yours is greater, show <strong>You win</strong>. If it is less, show <strong>You lose</strong>. If they are equal, show <strong>Draw</strong>.</p>",
+     "starter": [
+      "10 LET y=INT (RND*6)+1",
+      "20 LET c=INT (RND*6)+1"
+     ],
+     "solution": [
+      "10 LET y=INT (RND*6)+1",
+      "20 LET c=INT (RND*6)+1",
+      "30 PRINT \"You: \";y",
+      "40 PRINT \"Computer: \";c",
+      "50 IF y>c THEN PRINT \"You win\"",
+      "60 IF y<c THEN PRINT \"You lose\"",
+      "70 IF y=c THEN PRINT \"Draw\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Three conditions cover every case: greater, less and equal.</li><li>Run it many times to see all three messages.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>INT (RND*6)+1</code> gives a whole number from 1 to 6, like a dice.",
+    "Change the 6 to change the biggest number.",
+    "Keep the brackets. Without them you always get 1."
+   ]
+  }
+ ]
+}

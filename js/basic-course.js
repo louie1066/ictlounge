@@ -19,7 +19,11 @@
      line          there is a line with the number "n" (and its code matches "pattern")
      no_line       there is no line with the number "n"
      typed         typein tasks: a command that matches "pattern" was typed, such as LIST
-     code_has / code_lacks   the program matches "pattern" ("min" times), or does not */
+     code_has / code_lacks   the program matches "pattern" ("min" times), or does not
+     again         runs the program once more, typing "inputs", with "seed" for RND, then every check in "checks" must pass on that run
+
+   Random numbers: a task's "seed" (1 if not given) decides what RND gives on Submit, so marking is the same every time. For the first
+   INT (RND*10)+1 of a program, seed 1 gives 1, seed 524 gives 7 and seed 786 gives 10. For INT (RND*6)+1 they give 1, 4 and 6. */
 (function (G) {
   "use strict";
 
@@ -52,8 +56,8 @@
   var LIMIT = 1500;   // frames: 30 seconds of the program's own time. A program that never ends is stopped there and still checked
 
   // Runs a whole program at once. Returns { text (the screen), error: {line, message} or null, endless, lines }
-  function run(text, inputs) {
-    var m = new Basic.Machine({ seed: 1 }), errors = m.load(text), answers = (inputs || []).slice(), i = 0;
+  function run(text, inputs, seed) {
+    var m = new Basic.Machine({ seed: seed || 1 }), errors = m.load(text), answers = (inputs || []).slice(), i = 0;
     if (errors.length) { return { text: "", error: errors[0], endless: false, lines: m.lines }; }
     m.start();
     for (; i < LIMIT; i++) {
@@ -67,8 +71,8 @@
     return String(text).toLowerCase().replace(/[,;:!?"'()]/g, " ").replace(/\.(?!\d)/g, " ").replace(/\s+/g, " ").trim();
   }
   // Marks a program. typed: the commands typed in a typein task. Returns { marks: [{ok, message}], res }
-  function mark(checks, text, inputs, typed) {
-    var res = run(text, inputs), joined = res.text.replace(/\n/g, "");
+  function mark(checks, text, inputs, typed, seed) {
+    var res = run(text, inputs, seed), joined = res.text.replace(/\n/g, "");
     var seen = [loose(res.text), loose(joined)];   // joined: a long text can run on to the next row in the middle of a word
     var marks = checks.map(function (c) {
       var ok = false, hits, line;
@@ -90,6 +94,7 @@
           hits = text.match(new RegExp(c.pattern, "gim")) || [];
           ok = hits.length >= (c.min || 1);
           break;
+        case "again": ok = mark(c.checks, text, c.inputs, typed, c.seed).marks.every(function (k) { return k.ok; }); break;
         case "code_lacks": ok = !new RegExp(c.pattern, "im").test(text); break;
       }
       return { ok: ok, message: c.fail };
@@ -290,14 +295,14 @@
         var typing = kit.keyboardOpen();
         typing = kit.closeKeyboard() || typing;
         items.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var old = li.querySelector(".pc-check-msg"); if (old) { old.remove(); } });
-        var out = mark(task.checks || [], area.value, task.inputs, typed), passed = out.marks.every(function (k) { return k.ok; });
+        var out = mark(task.checks || [], area.value, task.inputs, typed, task.seed), passed = out.marks.every(function (k) { return k.ok; });
         out.marks.forEach(function (k, i) {
           if (!items[i]) { return; }
           items[i].classList.add(k.ok ? "is-pass" : "is-fail");
           if (!k.ok) { items[i].appendChild(el("span", "pc-check-msg", k.message)); }
         });
         cover.hidden = true; runNext(false);
-        screen.settle(area.value, task.inputs);
+        screen.settle(area.value, task.inputs, task.seed);
         showHelp(out.res.error);
         result.hidden = false;
         result.className = "pc-result " + (passed ? "is-pass" : "is-fail");

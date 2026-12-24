@@ -35,12 +35,28 @@
    "title": "Meet BASIC",
    "summary": "Find out where BASIC came from, run a program from 1964, and write your own programs with PRINT, RUN, LIST, REM and CLS.",
    "file": "section-1.json",
-   "notes": "notes-1.json"
+   "notes": "notes-1.json",
+   "picture": {
+    "src": "basic-course/section-1-meet-basic.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A BASIC program with the lines 10 REM Hi, 20 CLS, 30 PRINT \"Hello\" and 40 PRINT 2+2, and a TV above a 1980s home computer that shows Hello and 4"
+   }
   },
   {
    "number": 2,
+     "picture": {"src": "basic-course/section-2-talk-to-the-computer.svg", "width": 480, "height": 340,
+                 "alt": "A TV screen that shows I chose 1 to 10, Too low, Too high, Yes! and the question Guess 3? with the answer 7, beside a box labelled n that holds 7 and a dice"},
    "title": "Talk to the Computer",
-   "summary": "Store numbers and words, ask the player a question, make decisions and use random numbers. Ends with a guessing game."
+   "summary": "Store numbers and words, ask the player a question, make decisions and use random numbers. Ends with a guessing game.",
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "picture": {
+    "src": "basic-course/section-2-talk-to-the-computer.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A TV screen that shows I chose 1 to 10, then Guess? 3, Too low, Guess? 7 and Yes!, beside a box labelled n that holds 7 and a dice"
+   }
   },
   {
    "number": 3,

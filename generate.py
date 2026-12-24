@@ -6830,7 +6830,7 @@ BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "so
                     "report_of", "report_fields", "report_saved", "report_title", "report_labels", "report_group", "report_sorted", "report_total", "report_size", "report_fits", "report_page", "report_view", "report_pdf"}
 BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
-BASIC_CHECK_TYPES = {"valid", "output_has", "output_lacks", "order", "output_lines", "line", "no_line", "typed", "code_has", "code_lacks"}   # listed at the top of js/basic-course.js
+BASIC_CHECK_TYPES = {"valid", "output_has", "output_lacks", "order", "output_lines", "line", "no_line", "typed", "code_has", "code_lacks", "again"}   # listed at the top of js/basic-course.js
 PC_CHECK_TYPES_BY_LANG = {"basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "md": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides", "database": "database", "logic": "circuit"}
 PC_LANG_LABEL = {"html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "sql": "SQL", "basic": "BASIC"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
@@ -7219,7 +7219,9 @@ def load_pycourse(slug):
                 if course["lang"] == "basic":   # Code Like It's 1982: what each check needs
                     for check in step.get("checks", []):
                         need = {"output_has": "text", "output_lacks": "text", "order": "text", "output_lines": "min", "line": "n", "no_line": "n",
-                                "typed": "pattern", "code_has": "pattern", "code_lacks": "pattern"}.get(check["type"])
+                                "typed": "pattern", "code_has": "pattern", "code_lacks": "pattern", "again": "checks"}.get(check["type"])
+                        if any(c.get("type") not in BASIC_CHECK_TYPES - {"again", "typed"} for c in check.get("checks", [])):
+                            sys.exit(f"{where}: the checks inside an \"again\" check must be ordinary BASIC checks")
                         if need and not check.get(need) or check["type"] == "typed" and not step.get("typein"):
                             sys.exit(f"{where}: a \"{check['type']}\" check needs \"{need}\" (and typed is only for typein tasks)")
                     if step["type"] == "code" and not (step.get("checks") and step.get("solution")):
@@ -8152,6 +8154,8 @@ def pc_step_html(lesson, number, step):
         task = {"starter": "\n".join(step.get("starter", [])), "checks": step_checks, "inputs": step.get("inputs", [])}
         if step.get("keys"):
             task["keys"] = step["keys"]
+        if step.get("seed"):   # Code Like It's 1982: which random numbers RND gives on Submit
+            task["seed"] = step["seed"]
         if step.get("typein"):   # Code Like It's 1982: type one line at a time under the screen
             task["typein"] = True
         if step.get("save_as"):   # the name Save gives the download (Markdown Section 6: README.md)
