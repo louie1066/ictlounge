@@ -399,7 +399,32 @@ async def main():
                         if await pg.inner_text(CUR + ".ppt-textbox strong") == l[8:-1]: await press(CUR + ".ppt-textbox >> text='Ignore All'"); break
                         await press(CUR + ".wd-fix >> nth=0")
                     continue
-                if l.startswith("[Go"): await press(CUR + f".ppt-thumb >> nth={int(l[:-1].split()[-1]) - 1}")
+                if "Presenter view" in l or l.startswith("[Rehearse"):   # Section 9: the show for the speaker, and the timer
+                    nxt = lambda: press(".ppt-show-bar >> text=Next")
+                    if not phone and "from slide 1" in l: await pg.click(CUR + ".ppt-slide.is-live", position={"x": 4, "y": 4}); await pg.keyboard.press("Alt+F5")
+                    else: await press(CUR + (".ppt-rb-rehearse" if l.startswith("[Rehearse") else ".ppt-rb-pv"))
+                    if "black" in l:
+                        for _ in range(2): await (press(".ppt-show-black") if phone else pg.keyboard.press("b"))
+                        await press(".ppt-show-stop")
+                    elif "go to" in l:
+                        to = l[:-1].split()[-1]
+                        if phone: await press(".ppt-show-all"); await press(f".ppt-pv-pick >> nth={int(to) - 1}")
+                        else: await pg.keyboard.type(to); await pg.keyboard.press("Enter")
+                        await press(".ppt-show-stop")
+                    else:
+                        for _ in range(40):
+                            if not await pg.locator(".ppt-show").count() or await pg.is_visible(".ppt-show-end"): break
+                            await nxt()
+                        await nxt()
+                    await pg.wait_for_selector(".ppt-show", state="detached")
+                    if l.startswith("[Rehearse"): await press(CUR + ".ppt-times-no")
+                elif l.startswith("[Print: "):
+                    if not await pg.is_visible(CUR + ".ppt-ppane"): await press(CUR + ".ppt-rb-print")
+                    await press(CUR + f".ppt-ppane .wd-opt:has-text('{l[8:-1]}')"); await press(CUR + ".ppt-print-ok")
+                elif l.startswith("[Save as PDF"):
+                    name, folder = l[13:-1].rsplit(" in ", 1); await press(CUR + ".ppt-rb-pdf")
+                    await pg.fill(CUR + ".wd-savebox input", name); await pg.select_option(CUR + ".wd-savebox select", folder); await press(CUR + ".wd-save-ok")
+                elif l.startswith("[Go"): await press(CUR + f".ppt-thumb >> nth={int(l[:-1].split()[-1]) - 1}")
                 elif l.startswith("[Run"):
                     if phone: await press(CUR + ".ppt-rb-show")
                     else: await pg.click(CUR + ".ppt-slide.is-live", position={"x": 4, "y": 4}); await pg.keyboard.press("F5")

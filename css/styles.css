@@ -9781,6 +9781,29 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .ppt-show-btn:disabled { opacity: 0.45; cursor: default; }
 .ppt-show-btn:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
 .ppt-show-n { min-width: 3.4rem; text-align: center; color: #ffffff; font-weight: 700; }
+/* Presenter view and Rehearse Timings (Section 9): .ppt-pv holds this slide (.ppt-stage), the next slide and the notes. One column on phones and tablets held upright */
+.ppt-stage.is-black { background: #000000; } .ppt-show.is-presenter .ppt-show-note { background: #262626; } .ppt-stage.is-white { background: #ffffff; }
+.is-presenter .ppt-show-bar { height: auto; min-height: 60px; flex-wrap: wrap; } .ppt-show-btn:is([aria-pressed="true"], [aria-expanded="true"]), .ppt-show-btn:is([aria-pressed="true"], [aria-expanded="true"]):hover:not(:disabled) { background: #ffffff; color: #1f1f1f; }
+.ppt-pv { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 10px 18px; padding: 12px 18px; box-sizing: border-box; color: #ffffff; background: #262626; } .ppt-pv[hidden], .ppt-pv-all[hidden] { display: none; }
+.ppt-pv > .ppt-pv-head { grid-column: 1 / -1; }
+.ppt-pv .ppt-stage { container-type: size; min-width: 0; border: 1px solid #6b7280; } .ppt-pv .ppt-stage .ppt-scene { width: min(100cqw, calc(100cqh * 16 / 9)); }
+.ppt-pv-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; } .ppt-pv-side .ppt-slide { flex: none; }
+.ppt-show .ppt-pv-head { margin: 0; font-size: 1rem; font-weight: 700; color: #ffffff; } .ppt-pv-head strong { font-variant-numeric: tabular-nums; }
+.ppt-show .ppt-pv-end { margin: 0; padding: 14px; color: #ffffff; border: 1px dashed #8a8a8a; } .ppt-pv-end[hidden] { display: none; }
+.ppt-pv-noterow { display: flex; align-items: center; gap: 8px; } .ppt-pv-noterow .ppt-pv-head { flex: 1 1 auto; }
+.ppt-pv-notes { flex: 1 1 auto; min-height: 5rem; overflow: auto; padding: 8px 10px; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere; color: #ffffff; background: #111111; border: 1px solid #6b7280; border-radius: 6px; } .ppt-pv-notes:focus-visible { outline: 3px solid #ffd54a; }
+.ppt-pv-all { flex: 1 1 auto; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); align-content: start; gap: 14px; padding: 14px 18px; background: #262626; }
+.ppt-pv-pick { padding: 5px; font: inherit; font-weight: 700; color: #ffffff; background: none; border: 2px solid #8a8a8a; border-radius: 6px; cursor: pointer; } .ppt-pv-pick .ppt-slide { font-weight: 400; } .ppt-pv-pick:hover { border-color: #ffffff; } .ppt-pv-pick:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+.ppt-show .ppt-show-times { margin: 0; padding: 6px 10px; font-size: 1.05rem; font-weight: 700; text-align: center; white-space: pre-wrap; font-variant-numeric: tabular-nums; color: #ffffff; background: #1f1f1f; } .is-rehearse .ppt-stage .ppt-scene { width: min(100vw, calc((100dvh - 100px) * 16 / 9)); }
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .ppt-pv { display: flex; flex-direction: column; overflow: auto; padding: 10px; } .ppt-pv .ppt-stage { flex: none; aspect-ratio: 16 / 9; } .ppt-pv-side { flex: none; } .ppt-pv-side > .ppt-slide { width: 55%; } .ppt-pv-notes { flex: none; max-height: 45vh; } .ppt-pv-all { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* The print preview: a page of paper with slides on it */
+.ppt-paper { container-type: inline-size; box-sizing: border-box; width: min(100%, 25rem); margin: 0 auto; padding: 5%; aspect-ratio: 210 / 297; overflow: hidden; color: #1f1f1f; background: #ffffff; box-shadow: 0 0 0 1px #9aa3af, 0 2px 8px rgba(0, 0, 0, 0.25); } .ppt-paper.is-full { width: min(100%, 32rem); aspect-ratio: 297 / 210; display: flex; align-items: center; }
+.ppt-paper .ppt-slide { box-shadow: 0 0 0 1px #4b5563; } .ppt-paper-notes { margin: 6cqw 2cqw 0; font-size: max(3.2cqw, 13px); line-height: 1.4; } .ppt-paper-n { font-size: max(2.6cqw, 11px); text-align: center; } .is-notes .ppt-paper-n { display: none; }
+.ppt-paper-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; height: 32%; } .ppt-paper-lines { height: 62%; background: repeating-linear-gradient(transparent 0 calc(16.6% - 1px), #6b7280 calc(16.6% - 1px) 16.6%); }
+.lesson .ppt-paper-move, .ppt-paper-move { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0; color: var(--text); } .ppt-paper-move span { min-width: 0; text-align: center; } .ppt-ppane .wd-savebox-buttons { margin-top: 12px; }
+.lesson .ppt-times-sum, .ppt-times-sum { margin: 0 0 6px; font-weight: 700; color: var(--title); } .lesson .ppt-times, .ppt-times { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 10px; color: var(--text); }
 @media print { .ppt .wd-ribbon, .ppt .wd-tools, .ppt .wd-keynote, .ppt .wd-status { display: none; } .ppt-slide { break-inside: avoid; } }
 /* ---------- Access Basic (24 Dec 2026): the database window (js/access-course.js). Window, ribbon and boxes that ask something: the .wd- rules above.
    Every cell of the datasheet is a real text box or tick box. .is-pin: the first field, which stays in place when the table scrolls sideways ---------- */

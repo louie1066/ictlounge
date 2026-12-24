@@ -1,0 +1,1379 @@
+{
+ "title": "Section 9 Notes: Ready to Present",
+ "summary": "Detailed notes for PowerPoint Basic Section 9: speaker notes, slide numbers and footers, the final check, Presenter view, practising with a timer, and printing handouts and saving as PDF, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "speaker-notes",
+   "lesson": "speaker-notes",
+   "title": "Speaker notes",
+   "intro": "<p>The slide is for your audience. The <strong>notes</strong> are for you. They are under the slide while you work, and your audience does not see them in the slide show.</p><p>Write short <strong>cues</strong>. If you write every word, you will read and not look up.</p>",
+   "terms": [
+    {
+     "term": "Speaker notes",
+     "say": "Words that help you remember what to say. Your audience does not see them in the slide show."
+    },
+    {
+     "term": "Cue",
+     "say": "A few words that remind you what to say next."
+    }
+   ],
+   "steps": [
+    "Open the slide.",
+    "Click <strong>Notes</strong> at the bottom of the window if you do not see the Notes pane.",
+    "Click under the slide, where it says <strong>Click to add notes</strong>.",
+    "Type three or four cues, each on its own line."
+   ],
+   "powerpoint": {
+    "path": "View > Notes",
+    "note": "There is also a <strong>Notes</strong> button at the bottom of the window. Both open or hide the Notes pane. To make the pane bigger, drag its top edge up."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/words-on-the-slide-and-in-the-notes.svg",
+     "alt": "The slide Feed the birds has three short points. The notes under it say: show the bag of seeds, and ask who has a garden. Everyone sees the slide, so keep it short. Only you see the notes, and they help you to speak",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/script-or-short-cues.svg",
+     "alt": "Two sets of notes. In the first, every word of the talk is written down, so the speaker looks down and reads. The second has four short cues: say hello and my name, show the seeds, the story of the robin, ask a question. One look is enough, and then the speaker talks",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three kinds of cue",
+    "intro": "<p>Read the notes under the slide. Then add one more cue of your own.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Make mint tea",
+       "body": [
+        "Fresh mint leaves",
+        "Hot water",
+        "Wait five minutes"
+       ],
+       "notes": "Show the leaves.\nAsk: who likes mint?\nStory: my grandmother's garden"
+      }
+     ],
+     "tools": [
+      "notes"
+     ]
+    },
+    "explain": [
+     "The first cue is a thing to show.",
+     "The second one is a question for the audience.",
+     "The third one brings back a whole story with a few words."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the whole talk on the slide",
+     "why": "People read it and do not listen to you.",
+     "right": "A few words on the slide, cues in the notes"
+    },
+    {
+     "wrong": "Writing every word in the notes",
+     "why": "You look down and read.",
+     "right": "Write only cues"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a cue",
+     "task": "<p>Write the cue <strong>Show the cup</strong> in the notes.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Make mint tea",
+        "body": [
+         "Fresh mint leaves",
+         "Hot water",
+         "Wait five minutes"
+        ]
+       }
+      ],
+      "tools": [
+       "notes"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Make mint tea",
+        "body": [
+         "Fresh mint leaves",
+         "Hot water",
+         "Wait five minutes"
+        ],
+        "notes": "Show the cup"
+       }
+      ]
+     },
+     "explain": "<p>The slide did not change, so nobody else sees your cue.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "From the slide to the notes",
+     "task": "<p>The last line on the slide is a story. Take it away from the slide, and write a short cue about it in the notes.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "My first cake",
+        "body": [
+         "Flour and eggs",
+         "Forty minutes in the oven",
+         "I forgot the sugar and my brother gave his piece to the dog"
+        ]
+       }
+      ],
+      "tools": [
+       "notes"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "My first cake",
+        "body": [
+         "Flour and eggs",
+         "Forty minutes in the oven"
+        ],
+        "notes": "Story: no sugar, and the dog"
+       }
+      ]
+     },
+     "explain": "<p>Now you can tell the story, and people hear it for the first time.</p>"
+    }
+   ],
+   "remember": [
+    "Put a few words on the slide. Put what you want to say in the notes.",
+    "Write short cues, not every word.",
+    "Your audience does not see your notes in the slide show."
+   ]
+  },
+  {
+   "id": "slide-numbers-and-footers",
+   "lesson": "slide-numbers-and-footers",
+   "title": "Slide numbers and footers",
+   "intro": "<p>A <strong>slide number</strong> helps people to ask about a slide. PowerPoint changes it for you when a slide moves.</p><p>A <strong>footer</strong> has a few small words, such as the name of the talk. You turn both on in the same box.</p>",
+   "terms": [
+    {
+     "term": "Slide number",
+     "say": "A number on each slide. PowerPoint changes it for you when you move a slide."
+    },
+    {
+     "term": "Footer",
+     "say": "Small words at the bottom of your slides, such as the name of your talk."
+    },
+    {
+     "term": "Header & Footer box",
+     "say": "The place where you turn slide numbers and footers on or off."
+    },
+    {
+     "term": "Don’t show on title slide",
+     "say": "A choice that keeps the number and the footer off your title slide."
+    }
+   ],
+   "steps": [
+    "Click <strong>Insert</strong>, then <strong>Slide Number</strong> or <strong>Header &amp; Footer</strong>.",
+    "Tick <strong>Slide number</strong>.",
+    "Tick <strong>Footer</strong> and type the words.",
+    "Tick <strong>Don’t show on title slide</strong>.",
+    "Click <strong>Apply to All</strong>."
+   ],
+   "powerpoint": {
+    "path": "Insert > Slide Number",
+    "note": "The <strong>Header &amp; Footer</strong> box opens. On the <strong>Slide</strong> tab, tick <strong>Slide number</strong>. Then click <strong>Apply to All</strong>. It is the same box. On the <strong>Slide</strong> tab, tick <strong>Footer</strong> and type the words. The theme decides where the footer and the number go. This works for slides with the <strong>Title Slide</strong> layout. <strong>Apply</strong> changes only the slide that is open, and <strong>Apply to All</strong> changes every slide."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/the-footer-and-the-slide-number.svg",
+     "alt": "The slide What you need. At the bottom, in the middle, is the footer with the name of the talk, Learn to Juggle. At the bottom right is the slide number, 2",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/typed-number-or-slide-number.svg",
+     "alt": "Slide 4 moves up and becomes slide 2. A number that you typed in a text box still says 4, and that is wrong. A real slide number changes by itself and says 2",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Numbers that move with you",
+    "intro": "<p>Look at the bottom of the slide. Then click <strong>Move down</strong> and look at the number again.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Build a Bookshelf",
+       "subtitle": "By Marta"
+      },
+      {
+       "layout": "content",
+       "title": "What you need",
+       "body": [
+        "Three boards",
+        "A box of screws"
+       ],
+       "number": true,
+       "footer": "Build a Bookshelf"
+      },
+      {
+       "layout": "content",
+       "title": "What you do",
+       "body": [
+        "Measure twice",
+        "Cut once"
+       ],
+       "number": true,
+       "footer": "Build a Bookshelf"
+      },
+      {
+       "layout": "content",
+       "title": "The last step",
+       "body": [
+        "Paint it"
+       ],
+       "number": true,
+       "footer": "Build a Bookshelf"
+      }
+     ],
+     "at": 2,
+     "tools": [
+      "footer",
+      "move"
+     ]
+    },
+    "explain": [
+     "The footer is in the middle, and the number is on the right.",
+     "The title slide has neither, because it does not need them.",
+     "After the move, the number is still right."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing a number in a text box",
+     "why": "It stays the same when the slide moves.",
+     "right": "Insert > Slide Number"
+    },
+    {
+     "wrong": "Clicking Apply when you want every slide",
+     "why": "Only the open slide changes.",
+     "right": "Click Apply to All"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the numbers",
+     "task": "<p>Give every slide a number, but not the title slide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Build a Bookshelf",
+        "subtitle": "By Marta"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "Three boards",
+         "A box of screws"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What you do",
+        "body": [
+         "Measure twice",
+         "Cut once"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The last step",
+        "body": [
+         "Paint it"
+        ]
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "footer"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Build a Bookshelf",
+        "subtitle": "By Marta"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "Three boards",
+         "A box of screws"
+        ],
+        "number": true
+       },
+       {
+        "layout": "content",
+        "title": "What you do",
+        "body": [
+         "Measure twice",
+         "Cut once"
+        ],
+        "number": true
+       },
+       {
+        "layout": "content",
+        "title": "The last step",
+        "body": [
+         "Paint it"
+        ],
+        "number": true
+       }
+      ]
+     },
+     "explain": "<p>The first number that people see is 2, because it is the second slide.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add a footer",
+     "task": "<p>Add the footer <strong>Build a Bookshelf</strong> to all the slides after the title slide. Keep the numbers.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Build a Bookshelf",
+        "subtitle": "By Marta"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "Three boards",
+         "A box of screws"
+        ],
+        "number": true
+       },
+       {
+        "layout": "content",
+        "title": "What you do",
+        "body": [
+         "Measure twice",
+         "Cut once"
+        ],
+        "number": true
+       },
+       {
+        "layout": "content",
+        "title": "The last step",
+        "body": [
+         "Paint it"
+        ],
+        "number": true
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "footer"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Build a Bookshelf",
+        "subtitle": "By Marta"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "Three boards",
+         "A box of screws"
+        ],
+        "number": true,
+        "footer": "Build a Bookshelf"
+       },
+       {
+        "layout": "content",
+        "title": "What you do",
+        "body": [
+         "Measure twice",
+         "Cut once"
+        ],
+        "number": true,
+        "footer": "Build a Bookshelf"
+       },
+       {
+        "layout": "content",
+        "title": "The last step",
+        "body": [
+         "Paint it"
+        ],
+        "number": true,
+        "footer": "Build a Bookshelf"
+       }
+      ]
+     },
+     "explain": "<p>Leave the tick at Slide number. The box changes both things at the same time.</p>"
+    }
+   ],
+   "remember": [
+    "To add slide numbers, choose Insert, then Slide Number.",
+    "Tick Don’t show on title slide, then click Apply to All."
+   ]
+  },
+  {
+   "id": "the-final-check",
+   "lesson": "the-final-check",
+   "title": "The final check",
+   "intro": "<p>Do four checks before you present: the <strong>spelling</strong>, the <strong>slide titles</strong>, the <strong>alt text</strong> and the <strong>reading order</strong>.</p><p>The Accessibility Checker helps with the last three. It cannot find a wrong date or a wrong word, so read your slides too.</p>",
+   "terms": [
+    {
+     "term": "Accessibility Checker",
+     "say": "A tool that finds things that can make slides hard for some people to use."
+    },
+    {
+     "term": "Reading order",
+     "say": "The order in which a screen reader reads the things on a slide."
+    },
+    {
+     "term": "Reading Order pane",
+     "say": "A list of the things on a slide, in the order they are read."
+    }
+   ],
+   "steps": [
+    "Press <kbd>F7</kbd> for the spelling.",
+    "Click <strong>Review</strong>, then <strong>Check Accessibility</strong>.",
+    "Click each problem and repair it.",
+    "Open the <strong>Reading Order</strong> pane for slides with pictures and text boxes.",
+    "Run the slide show and read every slide aloud."
+   ],
+   "powerpoint": {
+    "path": "Review > Check Accessibility",
+    "note": "A pane opens on the right with a list of problems. Click a problem to go to that slide. PowerPoint may use other names for the problems than our practice slides do. The <strong>Accessibility</strong> tab opens after you click <strong>Review &gt; Check Accessibility</strong>. In PowerPoint you can move every item in the list, the title too."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/four-checks-before-you-present.svg",
+     "alt": "Four checks before you present. Spelling: look for red lines, then read every slide. Slide titles: every slide has one, and no two are the same. Alt text: every picture says what it shows. Reading order: the title first, then the rest in an order that makes sense. PowerPoint helps, but you decide",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/reading-order-one-two-three.svg",
+     "alt": "The slide At the farm twice, with a picture and the label The farm in May. In the first one the label is read before the picture, so it is too early. In the second one a screen reader says the title, then the alt text Green hills and the sun, then the label. This makes sense",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three problems",
+    "intro": "<p>Click <strong>Check Accessibility</strong> and repair what it finds.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Animals at Night",
+       "subtitle": "By Leo"
+      },
+      {
+       "layout": "content",
+       "title": "",
+       "body": [
+        "Owls hunt in the dark"
+       ],
+       "pics": [
+        {
+         "pic": "owl",
+         "x": 20,
+         "y": 6.5,
+         "w": 10,
+         "h": 6.67
+        }
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "My dog",
+       "pics": [
+        {
+         "shape": "text",
+         "x": 18,
+         "y": 14.8,
+         "w": 12,
+         "text": "Max on the beach",
+         "ts": 24
+        },
+        {
+         "pic": "dog",
+         "x": 18,
+         "y": 7,
+         "w": 12,
+         "h": 6.86,
+         "alt": "A brown dog with a blue collar"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "access",
+      "alt",
+      "reading"
+     ]
+    },
+    "explain": [
+     "Slide 2 has no title, and its picture has no alt text.",
+     "On slide 3, the label is read before the picture.",
+     "When everything is repaired, the list is empty."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Trusting the checker for everything",
+     "why": "It does not know if your facts are right.",
+     "right": "Read your slides yourself too"
+    },
+    {
+     "wrong": "Using the same title on two slides",
+     "why": "People who use a screen reader cannot tell them apart.",
+     "right": "Give every slide its own title"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A missing title",
+     "task": "<p>Slide 2 has no title. Type <strong>The owl</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Animals at Night",
+        "subtitle": "By Leo"
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "It hunts in the dark"
+        ]
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "access"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Animals at Night",
+        "subtitle": "By Leo"
+       },
+       {
+        "layout": "content",
+        "title": "The owl",
+        "body": [
+         "It hunts in the dark"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now the slide has a name in the list of slides too.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The picture first",
+     "task": "<p>Open <strong>Reading Order</strong>. Put <strong>Dog</strong> before the text box.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "My dog",
+        "pics": [
+         {
+          "shape": "text",
+          "x": 18,
+          "y": 14.8,
+          "w": 12,
+          "text": "Max on the beach",
+          "ts": 24
+         },
+         {
+          "pic": "dog",
+          "x": 18,
+          "y": 7,
+          "w": 12,
+          "h": 6.86,
+          "alt": "A brown dog with a blue collar"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "reading"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "My dog",
+        "pics": [
+         {
+          "pic": "dog",
+          "x": 18,
+          "y": 7,
+          "w": 12,
+          "h": 6.86,
+          "alt": "A brown dog with a blue collar"
+         },
+         {
+          "shape": "text",
+          "x": 18,
+          "y": 14.8,
+          "w": 12,
+          "text": "Max on the beach",
+          "ts": 24
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>A screen reader now says the title, the alt text of the picture, and then the label.</p>"
+    }
+   ],
+   "remember": [
+    "Before you present, check the spelling, the slide titles, the alt text and the reading order.",
+    "To open the checker, choose Review, then Check Accessibility.",
+    "The checker cannot find every problem, so read your slides too."
+   ]
+  },
+  {
+   "id": "presenter-view",
+   "lesson": "presenter-view",
+   "title": "Presenter view",
+   "intro": "<p><strong>Presenter view</strong> is a screen for the speaker. You see the slide, the next slide, your notes and a timer. The big screen shows only the slide.</p><p>These keys work in the slide show too:</p><ul><li><kbd>B</kbd>: black screen, and back again.</li><li>A number, then <kbd>Enter</kbd>: go to that slide.</li><li><kbd>Esc</kbd>: end the show.</li></ul>",
+   "terms": [
+    {
+     "term": "Presenter view",
+     "say": "A screen for the speaker. It shows this slide, the next slide and your notes."
+    },
+    {
+     "term": "Black screen",
+     "say": "Hides the slide for a moment, so that people look at you. Press B."
+    },
+    {
+     "term": "Laser pointer",
+     "say": "A bright dot that you move to point at part of a slide."
+    },
+    {
+     "term": "See all slides",
+     "say": "Shows all your slides as small pictures, so that you can jump to one."
+    }
+   ],
+   "steps": [
+    "Tick <strong>Use Presenter View</strong> on the <strong>Slide Show</strong> tab.",
+    "Connect the second screen and start the show.",
+    "Check that your notes are on your screen and not on the big one.",
+    "Press <kbd>B</kbd> when people should look at you.",
+    "Type a number and press <kbd>Enter</kbd> to jump to a slide."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > Use Presenter View",
+    "win": "Alt + F5",
+    "note": "Tick the box, then start the show. With two screens, PowerPoint puts Presenter view on yours. With one screen, press <kbd>Alt</kbd> + <kbd>F5</kbd>, or start the show, click the three dots at the bottom left and choose <strong>Show Presenter View</strong>. Are the screens the wrong way round? Click <strong>Display Settings</strong> at the top, then <strong>Swap Presenter View and Slide Show</strong>. For the laser pointer, press <kbd>Ctrl</kbd> + <kbd>L</kbd>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/your-screen-and-the-big-screen.svg",
+     "alt": "Two screens with the same talk. Your screen is Presenter view: it shows the slide Fly it, the next slide, the time 0:42 and the notes Hold up the kite, Ask: who has one at home? The big screen, which your audience sees, shows only the slide Fly it",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/useful-keys-in-the-show.svg",
+     "alt": "Useful keys in the slide show. B: black screen, press it again to go back. A number and Enter, such as 4 and Enter: go to that slide. Right arrow or the space bar: next slide. Left arrow: the slide before. Esc: end the show",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Be the speaker",
+    "intro": "<p>Click <strong>Presenter View</strong>. Go through the talk, use the black screen once, and jump back to slide 2.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Why Does It Rain?",
+       "subtitle": "By Nora",
+       "notes": "Say hello. Hold up the cup."
+      },
+      {
+       "layout": "content",
+       "title": "Water goes up",
+       "body": [
+        "The sun warms the water",
+        "Some of it goes into the air"
+       ],
+       "notes": "Ask: where does a puddle go?"
+      },
+      {
+       "layout": "content",
+       "title": "Clouds",
+       "body": [
+        "Tiny drops of water"
+       ],
+       "notes": "Tell them: a cloud is not smoke."
+      },
+      {
+       "layout": "content",
+       "title": "Water comes down",
+       "body": [
+        "Drops get big",
+        "They fall as rain"
+       ],
+       "notes": "Ask for questions."
+      }
+     ],
+     "tools": [
+      "presenter",
+      "notes"
+     ]
+    },
+    "explain": [
+     "The notes change with each slide.",
+     "The black screen hides the slide, not your notes.",
+     "See all slides shows small pictures of the slides. Click one to go there."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing your notes in a text box on the slide",
+     "why": "Everybody can read them.",
+     "right": "Use the Notes pane"
+    },
+    {
+     "wrong": "Pressing Esc to hide the slide",
+     "why": "That ends the show, and people see your PowerPoint window.",
+     "right": "Press B"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Notes for the speaker",
+     "task": "<p>Write the note <strong>Smile</strong> for slide 1. Then open Presenter view and find it.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Good Morning",
+        "subtitle": "By Nora"
+       },
+       {
+        "layout": "content",
+        "title": "Clouds",
+        "body": [
+         "Tiny drops of water"
+        ],
+        "notes": "Tell them: a cloud is not smoke."
+       }
+      ],
+      "tools": [
+       "notes",
+       "presenter"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Good Morning",
+        "subtitle": "By Nora",
+        "notes": "Smile"
+       },
+       {
+        "layout": "content",
+        "title": "Clouds",
+        "body": [
+         "Tiny drops of water"
+        ],
+        "notes": "Tell them: a cloud is not smoke."
+       }
+      ]
+     },
+     "explain": "<p>Only you see it. On the big screen there is only the title.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Not for the audience",
+     "task": "<p>Delete the text box on this slide. Write its words in the notes. Then look at the slide in Presenter view.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Clouds",
+        "body": [
+         "Tiny drops of water"
+        ],
+        "pics": [
+         {
+          "shape": "text",
+          "x": 3,
+          "y": 14,
+          "w": 20,
+          "text": "Speak slowly here",
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "notes",
+       "presenter"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Clouds",
+        "body": [
+         "Tiny drops of water"
+        ],
+        "notes": "Speak slowly here"
+       }
+      ]
+     },
+     "explain": "<p>You still see the words, but nobody else does.</p>"
+    }
+   ],
+   "remember": [
+    "Presenter view shows your notes to you. Your audience sees only the slides.",
+    "Press B for a black screen. Press B again to bring the slide back.",
+    "Type a slide number and press Enter to jump to that slide."
+   ]
+  },
+  {
+   "id": "practise-your-talk",
+   "lesson": "practise-your-talk",
+   "title": "Practise your talk",
+   "intro": "<p>Say your whole talk <strong>out loud</strong> before the real day. <strong>Rehearse Timings</strong> shows how long each slide takes.</p><p>Is it too long? Take something out. If you talk faster, people cannot follow you.</p>",
+   "terms": [
+    {
+     "term": "Rehearse",
+     "say": "To practise your whole talk before the real day."
+    },
+    {
+     "term": "Rehearse Timings",
+     "say": "A tool that times each slide and the whole talk while you practise."
+    },
+    {
+     "term": "Pace",
+     "say": "How fast or slowly you speak."
+    },
+    {
+     "term": "Filler word",
+     "say": "A word such as “um” or “like” that we say while we think."
+    }
+   ],
+   "steps": [
+    "Click <strong>Slide Show</strong>, then <strong>Rehearse Timings</strong>.",
+    "Stand up and say the words for each slide.",
+    "Click to go to the next slide.",
+    "At the end, look at the time. Choose <strong>No</strong> if you want to change the slides yourself.",
+    "Take out what repeats an idea, and practise again."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > Rehearse Timings",
+    "note": "The show starts, and a small box shows the time for this slide and for the whole talk. At the end PowerPoint asks if you want to save the timings. With <strong>Yes</strong>, the slides move on by themselves next time. <strong>Rehearse with Coach</strong> gives you tips about your voice. It sends your voice to Microsoft to do this, so ask your teacher or a parent first. You do not need it for this course."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/a-plan-for-five-minutes.svg",
+     "alt": "A time line of five minutes: half a minute to say hello, one minute for each of three ideas, half a minute for the end, and one minute for questions. If the talk is too long, take out a slide that repeats an idea. Do not talk faster, because people cannot follow",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Time yourself",
+    "intro": "<p>Click <strong>Rehearse Timings</strong> and explain each slide to somebody, or to your pet. Which slide took the longest?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Mend a Flat Tyre",
+       "subtitle": "By Ivan"
+      },
+      {
+       "layout": "content",
+       "title": "Take off the wheel",
+       "body": [
+        "Turn the bike over"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Find the hole",
+       "body": [
+        "Put the tube in water",
+        "Look for bubbles"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Put on a patch",
+       "body": [
+        "Wait until the glue is dry"
+       ]
+      }
+     ],
+     "tools": [
+      "rehearse"
+     ]
+    },
+    "explain": [
+     "The first time shows this slide, and the second one the whole talk.",
+     "The list at the end has a time for every slide.",
+     "With No, the slides wait for you in the next show."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Reading the slides in your head",
+     "why": "You do not hear your pace or your filler words.",
+     "right": "Say the words out loud"
+    },
+    {
+     "wrong": "Looking at the big screen while you talk",
+     "why": "People see your back.",
+     "right": "Look at a cue, look up, then talk"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One slide too many",
+     "task": "<p>Slide 4 repeats what is on slide 3. Delete slide 4.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Mend a Flat Tyre",
+        "subtitle": "By Ivan"
+       },
+       {
+        "layout": "content",
+        "title": "Take off the wheel",
+        "body": [
+         "Turn the bike over"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Find the hole",
+        "body": [
+         "Put the tube in water",
+         "Look for bubbles"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Look for bubbles",
+        "body": [
+         "They show you the hole"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Put on a patch",
+        "body": [
+         "Wait until the glue is dry"
+        ]
+       }
+      ],
+      "at": 4,
+      "tools": [
+       "delete",
+       "rehearse"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Mend a Flat Tyre",
+        "subtitle": "By Ivan"
+       },
+       {
+        "layout": "content",
+        "title": "Take off the wheel",
+        "body": [
+         "Turn the bike over"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Find the hole",
+        "body": [
+         "Put the tube in water",
+         "Look for bubbles"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Put on a patch",
+        "body": [
+         "Wait until the glue is dry"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The talk is shorter, and nothing is missing.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Points, not sentences",
+     "task": "<p>Change the two sentences into the points <strong>Wait ten minutes</strong> and <strong>Check it again</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The last step",
+        "body": [
+         "You have to wait for ten minutes until the glue is really dry",
+         "Then you should check the tyre again before you ride to school"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The last step",
+        "body": [
+         "Wait ten minutes",
+         "Check it again"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>You can say the rest. Now you do not have to read.</p>"
+    }
+   ],
+   "remember": [
+    "Practise out loud, and time your whole talk.",
+    "Look at your audience, not at the screen.",
+    "After Rehearse Timings, choose No if you want to change the slides yourself."
+   ]
+  },
+  {
+   "id": "print-and-save-as-pdf",
+   "lesson": "print-and-save-as-pdf",
+   "title": "Print and save as PDF",
+   "intro": "<p>Choose what to print for each person:</p><ul><li><strong>Handouts</strong> for your audience. The one with 3 slides has lines to write on.</li><li><strong>Notes Pages</strong> for you.</li></ul><p>A <strong>PDF</strong> is good for sharing. Keep the <strong>.pptx</strong> file too, because you need it for changes.</p>",
+   "terms": [
+    {
+     "term": "Print preview",
+     "say": "A picture of the page before you print it."
+    },
+    {
+     "term": "Handout",
+     "say": "A printed page with one or more slides for your audience to keep."
+    },
+    {
+     "term": "Notes Pages",
+     "say": "A print layout with one slide on each page and your notes under it."
+    },
+    {
+     "term": "PDF",
+     "say": "A file that keeps your slides looking the same. People can open it without PowerPoint."
+    }
+   ],
+   "steps": [
+    "Click <strong>File</strong>, then <strong>Print</strong>.",
+    "Under <strong>Settings</strong>, click <strong>Full Page Slides</strong> and choose a layout.",
+    "Look at the preview, and print.",
+    "For a PDF, click <strong>File</strong>, <strong>Export</strong>, <strong>Create PDF/XPS Document</strong>.",
+    "After a change, make a new PDF."
+   ],
+   "powerpoint": {
+    "path": "File > Print",
+    "win": "Ctrl + P",
+    "note": "Under <strong>Settings</strong>, click the box that says <strong>Full Page Slides</strong>. Choose a layout from the list. The preview on the right shows the pages. To make a PDF: <strong>File</strong> &gt; <strong>Export</strong> &gt; <strong>Create PDF/XPS Document</strong>. Click <strong>Create PDF/XPS</strong>, choose a name and a folder, and click <strong>Publish</strong>. On a Mac, choose <strong>File</strong> &gt; <strong>Export</strong> and the file format <strong>PDF</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-course/three-ways-to-print-slides.svg",
+     "alt": "Three pages. Full Page Slides has one big slide on each page and uses a lot of paper. The 3 Slides handout has three small slides with lines beside them, so your audience can write. Notes Pages has one slide on each page with your notes under it, and it is for you",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-course/pptx-or-pdf.svg",
+     "alt": "Two files. river-walk.pptx is for you: it is easy to change, it keeps your notes and it moves in the show, but it does not look the same everywhere. river-walk.pdf is for other people: it looks the same everywhere and opens without PowerPoint, but it is not easy to change and nothing moves in it. Keep both files",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Look at the pages",
+    "intro": "<p>Click <strong>Print</strong> and try the three layouts. How many pages does each one need? Then create a PDF.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Our Market Stall",
+       "subtitle": "By Class 8"
+      },
+      {
+       "layout": "content",
+       "title": "What we sell",
+       "body": [
+        "Plants",
+        "Old books"
+       ],
+       "notes": "Show one plant."
+      },
+      {
+       "layout": "content",
+       "title": "Where to find us",
+       "body": [
+        "Next to the clock tower"
+       ],
+       "notes": "Say it two times."
+      },
+      {
+       "layout": "content",
+       "title": "Who can help?",
+       "body": [
+        "We need six people"
+       ],
+       "notes": "Give out the list."
+      }
+     ],
+     "tools": [
+      "print",
+      "pdf"
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "School"
+      ],
+      "name": "market-stall"
+     }
+    },
+    "explain": [
+     "Full Page Slides needs four pages, one for each slide.",
+     "The handout with 3 slides needs two pages.",
+     "Notes Pages needs four pages. Your notes are under each slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Keeping only the PDF",
+     "why": "It is hard to change a PDF.",
+     "right": "Keep the .pptx file and the PDF"
+    },
+    {
+     "wrong": "Giving your Notes Pages to the audience",
+     "why": "The notes are for you.",
+     "right": "Give them handouts"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change it, then share it",
+     "task": "<p>Change <strong>six</strong> people to <strong>eight</strong> on slide 4. Then create a new PDF.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Market Stall",
+        "subtitle": "By Class 8"
+       },
+       {
+        "layout": "content",
+        "title": "What we sell",
+        "body": [
+         "Plants",
+         "Old books"
+        ],
+        "notes": "Show one plant."
+       },
+       {
+        "layout": "content",
+        "title": "Where to find us",
+        "body": [
+         "Next to the clock tower"
+        ],
+        "notes": "Say it two times."
+       },
+       {
+        "layout": "content",
+        "title": "Who can help?",
+        "body": [
+         "We need six people"
+        ],
+        "notes": "Give out the list."
+       }
+      ],
+      "at": 4,
+      "tools": [
+       "pdf"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "School"
+       ],
+       "name": "market-stall"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Market Stall",
+        "subtitle": "By Class 8"
+       },
+       {
+        "layout": "content",
+        "title": "What we sell",
+        "body": [
+         "Plants",
+         "Old books"
+        ],
+        "notes": "Show one plant."
+       },
+       {
+        "layout": "content",
+        "title": "Where to find us",
+        "body": [
+         "Next to the clock tower"
+        ],
+        "notes": "Say it two times."
+       },
+       {
+        "layout": "content",
+        "title": "Who can help?",
+        "body": [
+         "We need eight people"
+        ],
+        "notes": "Give out the list."
+       }
+      ]
+     },
+     "explain": "<p>The old PDF does not change by itself, so you need a new one.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A page for you",
+     "task": "<p>Slide 1 has no notes. Type <strong>Say who we are</strong>. Then click <strong>Print</strong>, choose <strong>Notes Pages</strong> and look at page 1.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Market Stall",
+        "subtitle": "By Class 8"
+       },
+       {
+        "layout": "content",
+        "title": "What we sell",
+        "body": [
+         "Plants",
+         "Old books"
+        ],
+        "notes": "Show one plant."
+       },
+       {
+        "layout": "content",
+        "title": "Where to find us",
+        "body": [
+         "Next to the clock tower"
+        ],
+        "notes": "Say it two times."
+       },
+       {
+        "layout": "content",
+        "title": "Who can help?",
+        "body": [
+         "We need six people"
+        ],
+        "notes": "Give out the list."
+       }
+      ],
+      "tools": [
+       "notes",
+       "print"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Market Stall",
+        "subtitle": "By Class 8",
+        "notes": "Say who we are"
+       },
+       {
+        "layout": "content",
+        "title": "What we sell",
+        "body": [
+         "Plants",
+         "Old books"
+        ],
+        "notes": "Show one plant."
+       },
+       {
+        "layout": "content",
+        "title": "Where to find us",
+        "body": [
+         "Next to the clock tower"
+        ],
+        "notes": "Say it two times."
+       },
+       {
+        "layout": "content",
+        "title": "Who can help?",
+        "body": [
+         "We need six people"
+        ],
+        "notes": "Give out the list."
+       }
+      ]
+     },
+     "explain": "<p>Your new note is under the slide on page 1.</p>"
+    }
+   ],
+   "remember": [
+    "Look at the print preview before you print.",
+    "Choose Handouts for your audience and Notes Pages for yourself.",
+    "Save a PDF to share your slides. Keep the .pptx file so that you can change them."
+   ]
+  }
+ ]
+}
