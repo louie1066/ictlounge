@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The rules Dog and less than 5 are in the same Criteria row. Biscuit is a dog of 4, so he passes both. Rolo is a dog of 7 and Misty is a cat of 2. They pass only one rule, so they are left out</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND: both rules must be true</text>
+  <rect x="70" y="58" width="120" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="79" y="88.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Field:</text>
+  <rect x="70" y="104" width="120" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="79" y="134.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Criteria:</text>
+  <rect x="190" y="58" width="190" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="199" y="88.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Species</text>
+  <rect x="190" y="104" width="190" height="46" rx="0" fill="#ffe98a" stroke="#64748b" stroke-width="2"/>
+  <text x="199" y="134.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">“Dog”</text>
+  <rect x="380" y="58" width="190" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="88.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Age</text>
+  <rect x="380" y="104" width="190" height="46" rx="0" fill="#ffe98a" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="134.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;5</text>
+  <text x="320" y="184" font-size="21" text-anchor="middle" fill="#a4373a" font-weight="700" xml:space="preserve">Same row: Dog AND less than 5</text>
+  <rect x="40" y="202" width="560" height="44" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="56" y="231.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Biscuit</text>
+  <text x="180" y="231.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog, 4</text>
+  <text x="340" y="231.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">passes both</text>
+  <path transform="translate(568 224.0) scale(0.9)" d="M-11 1L-3 9L12 -9" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="252" width="560" height="44" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+  <text x="56" y="281.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Rolo</text>
+  <text x="180" y="281.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog, 7</text>
+  <text x="340" y="281.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">too old</text>
+  <path transform="translate(568 274.0) scale(0.9)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="40" y="302" width="560" height="44" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+  <text x="56" y="331.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Misty</text>
+  <text x="180" y="331.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat, 2</text>
+  <text x="340" y="331.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">not a dog</text>
+  <path transform="translate(568 324.0) scale(0.9)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="40" y="352" width="560" height="44" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+  <text x="56" y="381.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Smudge</text>
+  <text x="180" y="381.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat, 9</text>
+  <text x="340" y="381.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">passes no rule</text>
+  <path transform="translate(568 374.0) scale(0.9)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="320" y="434" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One rule is not enough.</text>
+  <text x="320" y="462" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A record must pass every rule in the row.</text>
+</svg>

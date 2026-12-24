@@ -472,8 +472,8 @@ def section_4():
 
 
 def qgrid(x, y, first, w, cols, rh=42, size=20, fills=None):
-    """The design grid of a query. cols: one dictionary for each field, with Field, Sort, Show and Criteria. first: the width of the row names. w: the width of one field, or a list."""
-    names = ["Field", "Sort", "Show", "Criteria"]
+    """The design grid of a query. cols: one dictionary for each field, with Field, Sort, Show, Criteria and or. first: the width of the row names. w: the width of one field, or a list."""
+    names = ["Field", "Sort", "Show", "Criteria", "or"]
     names = [n for n in names if any(n in c for c in cols)]
     ws = w if isinstance(w, list) else [w] * len(cols)
     out = [part for r, n in enumerate(names) for part in grid(x, y + r * rh, [first], [[n + ":"]], rh, size, fills={0: "#e2e8f0"})]
@@ -585,10 +585,123 @@ def section_5():
     write("from-words-to-criteria", "The cats: Species, Cat. Not a dog: Species, not equal to Dog. Older than 5: Age, more than 5. At least 5: Age, more than or equal to 5. Under 50 dollars: Fee, less than 50. 50 dollars or less: Fee, less than or equal to 50", p + [text(320, 448, "First choose the field. Then type the criteria.", size=22, bold=True)])
 
 
+def verdicts(x, y, w, rows, h=44, cols=(16, 150), end=None, size=21):
+    """Lines with a name, more words, and a tick (in the result) or a cross (left out). rows: (True or False, word, word, ...). cols: where each word starts. end: where the mark is."""
+    return [p for i, (on, *words) in enumerate(rows) for p in (
+        box(x, y + i * (h + 6), w, h, GREEN if on else ("#f8fafc", "#94a3b8"), rx=8), *[text(x + c, y + i * (h + 6) + h / 2 + 7, s, size=size, anchor="start", bold=k == 0) for k, (c, s) in enumerate(zip(cols, words))],
+        (good if on else cross)(x + (end or w - 32), y + i * (h + 6) + h / 2, 0.9))]
+
+
+def section_6():
+    HOT = "#ffe98a"
+    # Course page picture
+    write("section-6-better-questions", "A query with two rules. The design grid has Cat under Species and No under Adopted, in the same row. Smudge and Dusty pass both rules", [
+        rect(20, 24, 440, 292, "#ffffff", LINE, 3, 10), f'<path d="M20 60V34a10 10 0 0 1 10-10h420a10 10 0 0 1 10 10v26z" fill="{AC}"/>', text(38, 49, "Which cats still need a home?", size=20, anchor="start", fill="#ffffff", bold=True),
+        *qgrid(36, 74, 92, [150, 150], [{"Field": "Species", "Criteria": "\u201cCat\u201d", "or": ""}, {"Field": "Adopted", "Criteria": "No", "or": ""}], 34, 19, {("Criteria", 0): AMBER[0], ("Criteria", 1): AMBER[0]}), arrow("M240 180V202", color=AC),
+        *verdicts(60, 208, 360, [(True, "Smudge", "Cat, no home yet"), (True, "Dusty", "Cat, no home yet")], h=40, size=19, cols=(16, 120))], h=340, w=480)
+
+    # 1. AND
+    write("and-both-must-be-true", "The rules Dog and less than 5 are in the same Criteria row. Biscuit is a dog of 4, so he passes both. Rolo is a dog of 7 and Misty is a cat of 2. They pass only one rule, so they are left out", [
+        text(320, 38, "AND: both rules must be true", size=26, bold=True), *qgrid(70, 58, 120, 190, [{"Field": "Species", "Criteria": "\u201cDog\u201d"}, {"Field": "Age", "Criteria": "<5"}], 46, 22, {("Criteria", 0): HOT, ("Criteria", 1): HOT}),
+        text(320, 184, "Same row: Dog AND less than 5", size=21, bold=True, fill=AC),
+        *verdicts(40, 202, 560, [(True, "Biscuit", "Dog, 4", "passes both"), (False, "Rolo", "Dog, 7", "too old"), (False, "Misty", "Cat, 2", "not a dog"), (False, "Smudge", "Cat, 9", "passes no rule")], cols=(16, 140, 300)),
+        text(320, 434, "One rule is not enough.", size=22, bold=True), text(320, 462, "A record must pass every rule in the row.", size=20)])
+
+    # 2. Two rules for one field
+    p = [text(320, 38, "Two rules for one field", size=26, bold=True), box(120, 58, 400, 62, AMBER, rx=10), text(320, 98, "Age:  >=2 And <=5", size=26, bold=True)]
+    for j, (lab, on) in enumerate(((">=2", (2, 3, 4, 5, 6, 7)), ("<=5", (1, 2, 3, 4, 5)), ("both", (2, 3, 4, 5)))):
+        y = 144 + j * 78
+        p += [text(24, y + 38, lab, size=24, anchor="start", bold=True)]
+        for k, n in enumerate(range(1, 8)):
+            p += [box(112 + k * 72, y, 62, 56, (GREEN if j == 2 else BLUE) if n in on else ("#f8fafc", "#94a3b8"), rx=8), text(143 + k * 72, y + 37, str(n), size=24, bold=n in on)]
+    write("two-rules-in-one-box", "The ages 1 to 7. The rule 2 or more finds 2 to 7. The rule 5 or less finds 1 to 5. Joined with And, they find only 2, 3, 4 and 5", p + [
+        text(320, 408, "Type the word And between the two rules.", size=22, bold=True), text(320, 442, "Only the ages that pass both are in the result.", size=20)])
+
+    # 3. OR
+    write("or-one-is-enough", "Cat is in the Criteria row and Rabbit is in the or row, both under Species. Misty the cat and Pepper the rabbit are in the result. Biscuit and Rolo are dogs, so they are left out", [
+        text(320, 38, "OR: one rule is enough", size=26, bold=True), *qgrid(70, 58, 120, 190, [{"Field": "AnimalName", "Criteria": "", "or": ""}, {"Field": "Species", "Criteria": "\u201cCat\u201d", "or": "\u201cRabbit\u201d"}], 44, 22, {("Criteria", 1): HOT, ("or", 1): BLUE[0]}),
+        *verdicts(40, 206, 560, [(True, "Misty", "Cat", "passes the first row"), (True, "Pepper", "Rabbit", "passes the or row"), (False, "Biscuit", "Dog", "passes no row"), (False, "Rolo", "Dog", "passes no row")], cols=(16, 140, 260)),
+        text(320, 438, "In words you say \u201cthe cats and the rabbits\u201d.", size=21, bold=True), text(320, 464, "In a query, that is OR.", size=20)])
+
+    # 4. Repeat the rule in the or row
+    write("repeat-the-rule", "Two design grids. On the left, less than 5 is only in the row with Dog, so the or row finds cats of any age, and Smudge of 9 is in the result. On the right, less than 5 is in both rows, so only young dogs and young cats are in the result", [
+        text(320, 38, "Dogs or cats, younger than 5", size=26, bold=True),
+        text(156, 82, "Wrong", size=22, bold=True, fill=RED[1]), *qgrid(8, 96, 88, [106, 98], [{"Field": "Species", "Criteria": "\u201cDog\u201d", "or": "\u201cCat\u201d"}, {"Field": "Age", "Criteria": "<5", "or": ""}], 46, 20, {("or", 1): RED[0], ("Criteria", 1): GREEN[0]}),
+        text(484, 82, "Right", size=22, bold=True, fill=GREEN[1]), *qgrid(336, 96, 88, [106, 98], [{"Field": "Species", "Criteria": "\u201cDog\u201d", "or": "\u201cCat\u201d"}, {"Field": "Age", "Criteria": "<5", "or": "<5"}], 46, 20, {("or", 1): GREEN[0], ("Criteria", 1): GREEN[0]}),
+        box(8, 254, 292, 118, RED, rx=10), text(154, 290, "The or row says: cats.", size=20, bold=True), text(154, 322, "So Smudge is in the", size=20), text(154, 350, "result, and he is 9.", size=20),
+        box(336, 254, 292, 118, GREEN, rx=10), text(482, 290, "Both rows test the age.", size=20, bold=True), text(482, 322, "Smudge is left out.", size=20), text(482, 350, "Misty, who is 2, stays.", size=20),
+        text(320, 418, "Each row works on its own.", size=22, bold=True), text(320, 450, "Repeat every rule that both rows need.", size=20)])
+
+    # 5. Not
+    write("not-finds-the-others", "The criteria are Not Dog. Misty the cat, Pepper the rabbit and Hazel the guinea pig are in the result. Biscuit and Rolo are dogs, so they are left out", [
+        text(320, 38, "Not turns the rule round", size=26, bold=True), box(170, 58, 300, 62, AMBER, rx=10), text(320, 98, "Not \u201cDog\u201d", size=28, bold=True),
+        *verdicts(90, 138, 460, [(True, "Misty", "Cat"), (True, "Pepper", "Rabbit"), (True, "Hazel", "Guinea pig"), (False, "Biscuit", "Dog"), (False, "Rolo", "Dog")]),
+        text(320, 420, "Not \u201cDog\u201d and <>\u201cDog\u201d find the same records.", size=22, bold=True), text(320, 452, "You can put Not before other rules too.", size=20)])
+
+    # 6. Not skips empty fields
+    write("not-skips-empty-fields", "Four animals and their carers. Ana cares for Biscuit, Ben for Misty, and Pepper has no carer. Not Ana finds only Misty. Is Null finds only Pepper, because the field Carer is empty", [
+        text(320, 38, "Who does Ana not look after?", size=26, bold=True), *grid(20, 60, [130, 110], [["Name", "Carer"], ["Biscuit", "Ana"], ["Misty", "Ben"], ["Pepper", ""], ["Bruno", "Cara"]], 46, 21, fills={(3, 1): HOT}), text(205, 229, "(empty)", size=19, fill="#475569"),
+        box(284, 60, 340, 106, BLUE, rx=10), text(454, 100, "Not \u201cAna\u201d", size=25, bold=True), text(454, 140, "finds Misty and Bruno", size=21), box(284, 184, 340, 106, AMBER, rx=10), text(454, 224, "Is Null", size=25, bold=True), text(454, 264, "finds Pepper", size=21),
+        box(20, 318, 604, 142, GREEN, rx=10), text(322, 354, "Do you want all three?", size=22, bold=True), text(322, 390, "Type Not \u201cAna\u201d in the Criteria row", size=21), text(322, 418, "and Is Null in the or row.", size=21), text(322, 448, "Not does not find an empty field.", size=20)])
+
+    # 7. The asterisk
+    p = [text(320, 38, "* stands for any number of characters", size=26, bold=True)]
+    for i, (a, b, c, col) in enumerate((("B*", "starts with B", "Biscuit, Bruno", AMBER), ("*o", "ends in o", "Rolo, Bruno", BLUE), ("*e*", "has an e in it", "Pepper, Hazel", GREEN))):
+        y = 62 + i * 96
+        p += [box(16, y, 120, 80, col, rx=10), text(76, y + 51, a, size=30, bold=True), text(156, y + 48, b, size=22, anchor="start"), arrow(f"M330 {y + 40}H372", color=AC), text(390, y + 48, c, size=22, anchor="start", bold=True)]
+    write("asterisk-patterns", "B and an asterisk finds names that start with B, such as Biscuit and Bruno. An asterisk and o finds names that end in o, such as Rolo and Bruno. An e between two asterisks finds names with an e in them, such as Pepper and Hazel", p + [
+        box(16, 362, 608, 98, ("#f8fafc", "#94a3b8"), rx=10), text(320, 400, "Put the * where the letters are missing.", size=22, bold=True), text(320, 434, "It can also stand for no characters at all.", size=20)])
+
+    # 8. The question mark
+    p = [text(320, 38, "? stands for exactly one character", size=26, bold=True)]
+    for k, ch in enumerate("R?lo"):
+        p += [box(176 + k * 74, 62, 64, 66, AMBER if ch == "?" else BLUE, rx=8), text(208 + k * 74, 106, ch, size=32, bold=True)]
+    write("question-mark-one-character", "The pattern is R, question mark, l, o. It finds Rolo and Rilo. It does not find Rollo, which has two letters there, or Rlo, which has no letter there", p + [
+        *verdicts(90, 148, 460, [(True, "Rolo", "one letter between R and lo"), (True, "Rilo", "one letter between R and lo"), (False, "Rollo", "two letters there"), (False, "Rlo", "no letter there")], h=46, cols=(16, 110)),
+        box(16, 368, 608, 92, GREEN, rx=10), text(320, 404, "Two letters missing? Type ?? for them.", size=22, bold=True), text(320, 438, "??sty finds Misty and Dusty, but not Crusty.", size=20)])
+
+    # 9. Between
+    p = [text(320, 38, "Between includes both ends", size=26, bold=True), box(140, 60, 360, 62, AMBER, rx=10), text(320, 100, "Between 2 And 5", size=28, bold=True)]
+    for k, n in enumerate(range(1, 8)):
+        on = 2 <= n <= 5
+        p += [box(44 + k * 80, 150, 70, 70, GREEN if on else ("#f8fafc", "#94a3b8"), rx=8), text(79 + k * 80, 195, str(n), size=28, bold=on)]
+    write("between-includes-both-ends", "The ages 1 to 7. Between 2 And 5 finds 2, 3, 4 and 5. The first value, 2, and the last value, 5, are both in the result", p + [
+        arrow("M159 268V228", color=AC), arrow("M399 268V228", color=AC), text(159, 294, "first value", size=20, bold=True), text(399, 294, "last value", size=20, bold=True),
+        box(16, 322, 608, 138, BLUE, rx=10), text(320, 360, "It is the same as >=2 And <=5.", size=22, bold=True), text(320, 396, "Between is shorter, and easier to read.", size=20), text(320, 430, "It works with numbers, prices and dates.", size=20)])
+
+    # 10. Dates
+    write("dates-with-number-signs", "The criteria are Between 1 March 2026 And 31 March 2026, with number signs around each date. Biscuit came on 5 March and Smudge on 31 March, so they are in the result. Bruno came on 28 February and Dusty on 1 April, so they are left out", [
+        text(320, 38, "Who arrived in March?", size=26, bold=True), box(40, 58, 560, 62, AMBER, rx=10), text(320, 97, "Between #1-Mar-2026# And #31-Mar-2026#", size=23, bold=True),
+        *verdicts(90, 138, 460, [(False, "Bruno", "28-Feb-2026"), (True, "Biscuit", "5-Mar-2026"), (True, "Smudge", "31-Mar-2026"), (False, "Dusty", "1-Apr-2026")], cols=(16, 160)),
+        box(16, 354, 608, 106, BLUE, rx=10), text(320, 392, "Put # before and after each date.", size=22, bold=True), text(320, 428, "Type the month in letters: Mar, not 3.", size=20)])
+
+    # 11. Yes/No
+    write("yes-no-criteria", "Adopted is a Yes/No field with tick boxes. The criteria Yes find Misty and Clover, who have a tick. The criteria No find Biscuit and Pepper, who have no tick", [
+        text(320, 38, "Yes finds the ticks. No finds the rest.", size=26, bold=True), *grid(20, 70, [130, 120], [["Name", "Adopted"], ["Biscuit", ""], ["Misty", ""], ["Pepper", ""], ["Clover", ""]], 50, 21, fills={2: GREEN[0], 4: GREEN[0], 1: BLUE[0], 3: BLUE[0]}),
+        *[x for i, on in enumerate((False, True, False, True)) for x in tick(210, 145 + i * 50, on)], box(300, 70, 324, 112, GREEN, rx=10), text(462, 112, "Yes", size=28, bold=True), text(462, 154, "finds Misty and Clover", size=21), box(300, 204, 324, 112, BLUE, rx=10), text(462, 246, "No", size=28, bold=True), text(462, 288, "finds Biscuit and Pepper", size=21),
+        box(16, 346, 608, 114, RED, rx=10), text(320, 384, "Do not type \u201cYes\u201d with quotation marks.", size=22, bold=True), text(320, 418, "Then Access looks for text, and it stops with", size=20), text(320, 445, "the message Data type mismatch.", size=20)])
+
+    # 12. From question to criteria, and check
+    p = [text(320, 38, "Say it in words first", size=26, bold=True), box(16, 58, 608, 58, AMBER, rx=10), text(320, 95, "\u201cYoung cats that still need a home\u201d", size=23, bold=True)]
+    for i, (a, b, c) in enumerate((("cats", "Species", "\u201cCat\u201d"), ("young", "Age", "<5"), ("need a home", "Adopted", "No"))):
+        y = 132 + i * 58
+        p += [box(16, y, 200, 48, ("#ffffff", LINE), rx=8), text(34, y + 32, a, size=22, anchor="start"), arrow(f"M224 {y + 24}H262", color=AC), box(272, y, 160, 48, BLUE, rx=8), text(352, y + 32, b, size=22), box(444, y, 180, 48, AMBER, rx=8), text(534, y + 33, c, size=24, bold=True)]
+    write("say-it-in-words-first", "The question is: young cats that still need a home. Cats becomes Species, Cat. Young becomes Age, less than 5. Need a home becomes Adopted, No. Then check the result: Dusty is a cat of 3 with no home, so he should be in it. Misty has a home, so she should not", p + [
+        text(320, 344, "Then check a few records", size=22, bold=True), *verdicts(16, 360, 608, [(True, "Dusty", "cat, 3, no home yet", "should be in"), (False, "Misty", "cat, 2, has a home", "should be out")], cols=(16, 120, 390))])
+
+    # 13. Which criteria?
+    p = [text(320, 38, "Which criteria do I need?", size=26, bold=True)]
+    for i, (a, b) in enumerate((("both must be true", "the same row"), ("either one", "the or row"), ("anything but this", "Not \u201cDog\u201d"), ("nothing typed in", "Is Null"), ("only a part of the word", "Like \u201cB*\u201d"), ("from here to there", "Between 2 And 5"), ("a date", "#5-Mar-2026#"), ("a tick box", "Yes or No"))):
+        y = 56 + i * 51
+        p += [box(16, y, 286, 43, ("#ffffff", LINE), rx=8), text(34, y + 29, a, size=22, anchor="start"), arrow(f"M310 {y + 21}H346", color=AC), box(356, y, 268, 43, AMBER, rx=8), text(490, y + 30, b, size=22, bold=True)]
+    write("which-criteria-do-i-need", "Both must be true: the same row. Either one: the or row. Anything but this: Not Dog. Nothing typed in: Is Null. Only a part of the word: Like B and an asterisk. From here to there: Between 2 And 5. A date: number signs around it. A tick box: Yes or No", p)
+
+
 section_1()
 section_2()
 section_3()
 section_4()
 section_5()
+section_6()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")
