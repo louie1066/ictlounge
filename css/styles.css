@@ -10098,6 +10098,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-glitch img { flex: none; width: 84px; height: 84px; }
 .lb-glitch p { margin: 0; }
 .lb-glitch.is-caught { border-style: solid; border-color: #16a34a; }
+.lb-not { display: inline-block; border-top: 2px solid currentColor; padding: 0 2px; line-height: 1.25; white-space: nowrap; }   /* the line above a part that means NOT (Logic Gates Advanced, Section 5) */
 @media print { .lbs { display: none; } }
 .lb-revealed { margin: 10px 0; }
 /* Course gate symbols: the simulator's line weight, with smooth joins and round ends. */
