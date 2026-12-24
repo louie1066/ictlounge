@@ -276,7 +276,7 @@
         at += p.t.length;
         if (!bit.trim()) { return; }
         var f = W.formatOf(p.look), own = ownLook(s, b, o.lv);
-        out.push({ t: t, bold: f.bold || !!own.b, italic: f.italic || !!own.i, underline: f.underline || !!own.u, font: /(^| )f:/.test(p.look) ? f.font : ownFont(s, b, o.lv), colour: f.colour, hex: /(^| )c:/.test(p.look) ? f.hex : ownHex(s, b, o.lv), size: size ? Number(size[1]) : sizeOf(s, b, o.lv), align: o.al || ownAl(s, b, o.lv), spacing: o.ls });
+        out.push({ t: t, bold: f.bold || !!own.b, italic: f.italic || !!own.i, underline: f.underline || !!own.u, font: /(^| )f:/.test(p.look) ? f.font : ownFont(s, b, o.lv), colour: /(^| )c:/.test(p.look) || !own.c ? f.colour : W.formatOf("c:" + own.c).colour, hex: /(^| )c:/.test(p.look) ? f.hex : ownHex(s, b, o.lv), size: size ? Number(size[1]) : sizeOf(s, b, o.lv), align: o.al || ownAl(s, b, o.lv), spacing: o.ls });
       });
     });
     return out;
@@ -1255,7 +1255,7 @@
   }
 
   function parseSolution(lines, start) {   // -> {slides, at, shows, save: {name, folder} or null, ignored}
-    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], ignored = [], pics = [], moves = [], extras = [], did = {}, m;
+    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], masters = [], ignored = [], pics = [], moves = [], extras = [], did = {}, m;
     (Array.isArray(lines) ? lines : String(lines).split("\n")).forEach(function (l) {
       var cur = raw[raw.length - 1];
       if (/^Slide \d+$/.test(l)) { raw.push({}); }
@@ -1286,6 +1286,7 @@
       else if ((m = /^\[(Align (?:Left|Center|Right|Top|Middle|Bottom)|Distribute (?:Horizontally|Vertically)|Group|Ungroup), slide (\d+): (.+)\]$/.exec(l))) { pics.push({ line: l, what: m[1], names: m[3].split(" + "), slide: Number(m[2]) }); }
       else if ((m = /^\[(Notes) of slide (\d+): (.+)\]$/.exec(l) || /^\[(Slide numbers|Footer)(: .+?)(, not on the title slide)?\]$/.exec(l) || /^\[(Reading order) of slide (\d+): (.+)\]$/.exec(l))) { extras.push(m); }
       else if (MORE && MORE.isStep(l)) { return; }   // it only tells the learner what to do
+      else if (MORE && (m = MORE.masterStep(l))) { masters.push(m); }
       else if (l.trim()) { throw new Error("A solution line that is not understood: " + l); }
     });
     var used = {}, find = function (r, i) {   // the slide it was at the start: the one with the same title, or the one in the same place
@@ -1304,7 +1305,7 @@
         var had = old && old.fmt[b] ? old.text[b].split("\n") : [], lv = r.lv && r.lv[b] || [];
         fmt[b] = text[b].split("\n").map(function (t, n) { var x = had.indexOf(t) >= 0 ? old.fmt[b][had.indexOf(t)] : [0, ""]; return [x[0], x[1].replace(/ ?lv:\d/, "") + (lv[n] ? " lv:" + lv[n] : "")]; });
       });
-      before = makeSlide(lay, text, old ? old.locks : [], k, k >= 0 ? start[k].id : 0, tidyFmt(lay, text, fmt), old ? old.skin : before ? changeSkin(before.skin, { bg: "" }) : "", old ? old.pics : [], old ? old.mov : {}, old ? old.ex : {});   // a new slide has the theme of the slide before it
+      before = makeSlide(lay, text, old ? old.locks : [], k, k >= 0 ? start[k].id : 0, tidyFmt(lay, text, fmt, old && old.skin), old ? old.skin : before ? changeSkin(before.skin, { bg: "" }) : "", old ? old.pics : [], old ? old.mov : {}, old ? old.ex : {});   // a new slide has the theme of the slide before it
       return before;
     });
     skins.forEach(function (j) {
@@ -1313,6 +1314,7 @@
       if (n > slides.length || set && Object.keys(set).some(function (k) { return set[k] === undefined; })) { throw new Error("A solution line that is not understood: " + j[0]); }
       slides = slides.map(function (s, i) { return n && n !== i + 1 ? s : set ? withSkin(s, set) : resetSlide(s); });
     });
+    masters.forEach(function (f) { slides = slides.map(function (s) { return withSkin(s, { ma: f(readSkin(s.skin).ma) }); }); });
     jobs.forEach(function (j) {
       var i = Number(j[1]) - 1, one = { text: "body", right: "body2" }[j[2]] || j[2];
       if (!slides[i] || one !== "everything" && !(one in slides[i].text)) { throw new Error("No such box: " + j[0]); }
@@ -1462,7 +1464,7 @@
     }
     var undoBtn = ribbonButton("ppt-rb-undo", "Undo", ICON.undo, "Undo (Ctrl + Z)", function () { step(undo, redo, "undo"); });
     var redoBtn = ribbonButton("ppt-rb-redo", "Redo", ICON.redo, "Redo (Ctrl + Y)", function () { step(redo, undo, "redo"); });
-    var MV = MORE && Array.isArray(cfg.tools) && cfg.tools.indexOf("master") >= 0 ? MORE.masterView({ elx: elx, button: button, sizes: SIZES, colours: COLOURS, backs: BACKS, hex: function (c) { return W.formatOf("c:" + c); }, app: app, slide: here0, html: slideHtml, cls: skinClass, now: function () { return readSkin(here().skin).ma; }, set: function (ma, words) { setSlides(st.slides.map(function (s) { return withSkin(s, { ma: ma }); }), st.at); say(words); }, open: function () { settle(); closeGallery(); closeText(); }, close: function () { onShow = ""; draw(); toSlide(); say("Normal view. Every slide follows the master now."); } }) : null;
+    var MV = MORE && Array.isArray(cfg.tools) && cfg.tools.indexOf("master") >= 0 ? MORE.masterView({ elx: elx, button: button, sizes: SIZES, backs: BACKS, hex: function (c) { return W.formatOf("c:" + c); }, app: app, slide: here0, html: slideHtml, cls: skinClass, now: function () { return readSkin(here().skin).ma; }, set: function (ma, words) { setSlides(st.slides.map(function (s) { return withSkin(s, { ma: ma }); }), st.at); say(words); }, open: function () { settle(); closeGallery(); closeText(); draw(); }, close: function () { onShow = ""; draw(); toSlide(); say("Normal view. Every slide follows the master now."); } }) : null;
     if (MV) { ribbonButton("ppt-rb-master", "Slide Master", "", "Slide Master view", function () { MV.toggle(); }).setAttribute("aria-pressed", "false"); }
     if (has("new")) { ribbonButton("ppt-rb-new", "New Slide", ICON.add, "New Slide (Ctrl + M)", function () { addSlide(); }); }
     if (has("new") && has("layout")) { ribbonButton("ppt-rb-newas wd-rb-up wd-rb-menu", "", "", "New Slide: choose a layout", function () { openGallery("new"); }).setAttribute("aria-expanded", "false"); }
@@ -1700,7 +1702,7 @@
       if (sameSlide(now, here())) { toSlide(); say("This slide has its usual look already."); return; }
       setSlides(st.slides.map(function (s, k) { return k === i ? now : s; }), i);
       toSlide();
-      say("Slide " + (i + 1) + " has the look of its theme again.");
+      say("Slide " + (i + 1) + (readSkin(now.skin).ma ? " follows the slide master again." : " has the look of its theme again."));
     }
     function setView(on) {   // Slide Sorter or Normal view
       if (on === sorting) { return; }
@@ -3469,7 +3471,7 @@
       if (upBtn) { upBtn.disabled = !st.at; downBtn.disabled = st.at === st.slides.length - 1; }
       if (delBtn) { delBtn.disabled = st.slides.length === 1; }
       if (sorterBtn) { normalBtn.setAttribute("aria-pressed", String(!sorting)); sorterBtn.setAttribute("aria-pressed", String(sorting)); }
-      where.textContent = "Slide " + (st.at + 1) + " of " + st.slides.length;
+      where.textContent = MV && MV.isOn() ? "Slide Master" : "Slide " + (st.at + 1) + " of " + st.slides.length;
       var v = st.saved, was = v && v.text === deckText(st.slides);
       fileName.textContent = (v ? v.name + ".pptx" : (cfg.save && cfg.save.name) || "Presentation1") + " - PowerPoint";
       saveState.textContent = !cfg.save ? "" : !v ? "Not saved yet" : isCloud(v.folder) ? "AutoSave: On. Saved to " + v.folder : was ? "Saved to " + v.folder : "Changes not saved";
@@ -4151,7 +4153,7 @@
     if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initExamples); } else { initExamples(); }
   }
 
-  var api = { BACKS: BACKS, colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
+  var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
     readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }

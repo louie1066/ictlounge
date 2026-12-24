@@ -20,11 +20,17 @@
    t: the title, 1 to 3: the levels of text, bg: the background (a key of BACKS). title.t: the title of one layout only (a layout master).
    f: font, s: size, c: colour, al: left, center or right, b, i, u: 1, k: bullet, a key of BULLETS.
    In a lesson: "deck": {"master": "t=c.red", ...} and "tools": ["master"].
-   Check "master": "want" is a master as text. Every slide must have all that it says. Check "follows": no slide has direct formatting ("slides": [2, 3], or all). */
+   Check "master": "want" is a master as text. The slide master must have all that it says, and no layout that is used can say something else. Check "follows": no slide has direct
+   formatting ("slides": [2, 3], or all).
+   Solution lines: "[Master, Title: Times New Roman, 40 pt, Bold, Dark Blue, Center]", "[Master, Second level: Italic, Dash bullet]", "[Master, Two Content layout, Title: Red]" (words as in
+   lookWords(); "Not bold" takes bold away, "Theme look" takes all of it away) and "[Master, background: Pale Yellow]".
+   Slides that are only shown (questions, notes): generate.py writes the master as data-ppt-ma on the slide, and showMasters() draws it. */
 (function () {
   "use strict";
 
-  var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {};
+  var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
+  function word() { return ROOT.WordCourse || (NODE ? require("./word-course.js") : null); }   // the other two files. Asked for when needed: js/powerpoint-course.js loads after this one
+  function ppt() { return ROOT.PowerPointCourse || (NODE ? require("./powerpoint-course.js") : null); }
   var STYLE_LEVEL = { "Heading 1": 0, "Heading 2": 1, "Heading 3": 2 };
 
   function linesOf(file) {   // every line of a file: [{level (-1: it stays out), text, mark: the style name, or the number of tabs}]
@@ -103,7 +109,9 @@
     comic: ["Comic Sans MS", '"Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive'], georgia: ["Georgia", 'Georgia, "Noto Serif", serif'], impact: ["Impact", 'Impact, "Arial Narrow", "Roboto Condensed", sans-serif'],
     times: ["Times New Roman", '"Times New Roman", Times, serif'], verdana: ["Verdana", 'Verdana, "DejaVu Sans", sans-serif'] };   // as .wd-f-... in css/styles.css
   var LAYS = ["title", "content", "section", "two", "only"], KEYS = ["t", "1", "2", "3"], PROPS = ["f", "s", "b", "i", "u", "c", "al", "k"];
-  var KEY_NAMES = { t: "Title", 1: "First level", 2: "Second level", 3: "Third level" }, LAY_NAMES = { title: "Title Slide", content: "Title and Content", section: "Section Header", two: "Two Content", only: "Title Only" };
+  var KEY_NAMES = { t: "Title", 1: "First level", 2: "Second level", 3: "Third level" }, COLOURS = ["auto", "white", "darkred", "red", "orange", "yellow", "lightgreen", "green", "lightblue", "blue", "darkblue", "purple", "lightgrey"], LAY_NAMES = { title: "Title Slide", content: "Title and Content", section: "Section Header", two: "Two Content", only: "Title Only" };
+
+  function keyName(lay, k) { return k === "1" && lay === "title" ? "Subtitle" : k === "1" && lay === "section" ? "Text" : KEY_NAMES[k]; }
 
   function readMaster(ma) {   // -> {"t": {f, s, ...}, "1": {...}, "title.t": {...}, bg: ""}
     var o = { bg: "" };
@@ -144,7 +152,7 @@
     return (l.f && FONTS[l.f] ? "font-family:" + FONTS[l.f][1] + ";" : "") + (l.s && sizes ? "font-size:" + Math.round(l.s / 9.6 * 1000) / 1000 + "cqw;" : "") + (l.b ? "font-weight:700;" : "") + (l.i ? "font-style:italic;" : "") +
       (l.u ? "text-decoration:underline;" : "") + (l.c ? "color:" + HEX(l.c) + ";" : "") + (l.al ? "text-align:" + l.al + ";" : "");
   }
-  function HEX(c) { var W = ROOT.WordCourse; return W ? W.formatOf("c:" + c).hex : "inherit"; }
+  function HEX(c) { return word().formatOf("c:" + c).hex; }
   function masterCss(ma, C) {
     var css = "", bg = readMaster(ma).bg;
     function rule(sel, body) { if (body) { css += sel + "{" + body + "}\n"; } }
@@ -164,23 +172,40 @@
     });
     return css;
   }
-  var BACK = {};
-  function BACK_HEX(k) { var P = ROOT.PowerPointCourse; if (!BACK[k] && P && P.BACKS) { BACK = P.BACKS; } return BACK[k] ? BACK[k][1] : "#ffffff"; }
+  function BACK_HEX(k) { var P = ppt(); return P && P.BACKS[k] ? P.BACKS[k][1] : "#ffffff"; }
 
-  function lookWords(x) {   // "Times New Roman, 40 pt, Bold, Dark Blue"
-    var W = ROOT.WordCourse, P = ROOT.PowerPointCourse;
-    return PROPS.filter(function (p) { return x[p]; }).map(function (p) { return p === "f" ? FONTS[x.f][0] : p === "s" ? x.s + " pt" : p === "c" ? W ? W.formatOf("c:" + x.c).colour : x.c : p === "al" ? "Align " + x.al : p === "k" ? BULLETS[x.k][0] + " bullet" : { b: "Bold", i: "Italic", u: "Underline" }[p]; }).join(", ");
+  function wordFor(p, v) {   // "Times New Roman", "40 pt", "Bold", "Dark Blue", "Center", "Dash bullet"
+    return p === "f" ? FONTS[v][0] : p === "s" ? v + " pt" : p === "c" ? word().formatOf("c:" + v).colour : p === "al" ? { left: "Align Left", center: "Center", right: "Align Right" }[v] : p === "k" ? (v === "none" ? "No" : BULLETS[v][0]) + " bullet" : { b: "Bold", i: "Italic", u: "Underline" }[p];
+  }
+  function lookWords(x) { return PROPS.filter(function (p) { return x[p]; }).map(function (p) { return wordFor(p, x[p]); }).join(", "); }
+  function readWord(w) {   // the other way round -> {f: "times"}, or null
+    var m = /^(\d+) pt$/.exec(w), out = null;
+    if (m) { return { s: m[1] }; }
+    if ((m = /^Not (bold|italic|underline)$/.exec(w))) { out = {}; out[m[1].charAt(0)] = ""; return out; }
+    [["f", Object.keys(FONTS)], ["c", COLOURS], ["al", ["left", "center", "right"]], ["k", Object.keys(BULLETS)], ["b", ["1"]], ["i", ["1"]], ["u", ["1"]]].forEach(function (x) {
+      x[1].forEach(function (v) { if (!out && wordFor(x[0], v) === w) { out = {}; out[x[0]] = v === "auto" ? "" : v; } });
+    });
+    return out;
+  }
+  function masterStep(l) {   // a solution line about the master -> what it does to a master, or null
+    var m = /^\[Master, (?:(.+) layout, )?(.+?): (.+)\]$/.exec(l);
+    if (!m) { return null; }
+    var lay = m[1] ? LAYS.filter(function (x) { return LAY_NAMES[x] === m[1]; })[0] : "", key = KEYS.filter(function (k) { return keyName(lay, k) === m[2]; })[0], B = ppt().BACKS, back = Object.keys(B).filter(function (k) { return B[k][0] === m[3]; })[0], sets;
+    if (m[2] === "background" && back) { return function (ma) { return changeMaster(ma, "bg", back); }; }
+    sets = m[3] === "Theme look" ? [{ f: "", s: "", b: "", i: "", u: "", c: "", al: "", k: "" }] : m[3].split(", ").map(readWord);
+    if (lay === undefined || !key || sets.indexOf(null) >= 0) { throw new Error("A solution line that is not understood: " + l); }
+    return function (ma) { return sets.reduce(function (x, set) { return changeMaster(x, (lay ? lay + "." : "") + key, set); }, ma); };
   }
 
   /* Slide Master view. kit: what js/powerpoint-course.js gives. The masters are on the left (or above, on a phone) and the open one is beside them. A line is chosen on the slide or with the
      buttons above it, because a line on a phone is only a few pixels high. Every change goes to all the slides at once and is one step for Undo */
   function masterView(kit) {
-    var elx = kit.elx, el = elx("div", "ppt-master"), list = elx("div", "ppt-master-list"), side = elx("div", "ppt-master-side"), slide = elx("div"), bar = elx("div", "ppt-master-bar"), pick = elx("div", "ppt-master-pick"), msg = elx("p", "ppt-master-note"), lay = "", key = "t", on = false, C = {};
+    var elx = kit.elx, el = elx("div", "ppt-master"), list = elx("div", "ppt-master-list"), side = elx("div", "ppt-master-side"), slide = elx("div"), bar = elx("div", "ppt-master-bar"), pick = elx("div", "ppt-master-pick"), panel = elx("div", "ppt-master-colours"), msg = elx("p", "ppt-master-note"), lay = "", key = "t", on = false, open = "", C = {};
     el.hidden = true;
     pick.setAttribute("role", "group");
     pick.setAttribute("aria-label", "Line to change");
-    [""].concat(LAYS).forEach(function (l) { var b = kit.button("ppt-master-thumb" + (l ? "" : " is-top"), null, function () { lay = l; if (!KEYS.some(function (k) { return k === key && hasKey(k); })) { key = "t"; } draw(); }); b.setAttribute("data-master", l || "top"); list.appendChild(b); });
-    KEYS.forEach(function (k) { var b = kit.button("wd-opt", KEY_NAMES[k], function () { key = k; draw(); }); b.setAttribute("data-key", k); pick.appendChild(b); });
+    [""].concat(LAYS).forEach(function (l) { var b = kit.button("ppt-master-thumb" + (l ? "" : " is-top"), null, function () { lay = l; open = ""; if (!KEYS.some(function (k) { return k === key && hasKey(k); })) { key = "t"; } draw(); }); b.setAttribute("data-master", l || "top"); list.appendChild(b); });
+    KEYS.forEach(function (k) { var b = kit.button("wd-opt", KEY_NAMES[k], function () { key = k; open = ""; draw(); }); b.setAttribute("data-key", k); pick.appendChild(b); });
     function hasKey(k) { return !lay || k === "t" || (lay === "title" || lay === "section" ? k === "1" : lay !== "only"); }
     function sel(name, label, options, fn) {
       var w = elx("label", "ppt-master-field", label), s = elx("select");
@@ -189,17 +214,41 @@
       s.addEventListener("change", function () { fn(s.value); });
       w.appendChild(s); bar.appendChild(w); C[name] = s;
     }
-    function put(p, v) { var set = {}; set[p] = v; kit.set(changeMaster(kit.now(), (lay ? lay + "." : "") + key, set), (lay ? LAY_NAMES[lay] + " layout" : "Slide master") + ", " + KEY_NAMES[key] + ": " + (v ? lookWords(set) : "back to the theme") + "."); }
+    function shades(name, label, options, fn) {   // a list with colour squares. options: [value, name, colour]
+      var w = elx("div", "ppt-master-field"), b = kit.button("wd-opt", null, function () { open = open === name ? "" : name; draw(); if (open) { (panel.querySelector("[aria-pressed=true]") || panel.firstChild).focus({ preventScroll: true }); } });
+      b.setAttribute("data-set", name);
+      w.appendChild(elx("span", "", label)); w.appendChild(b); bar.appendChild(w);
+      C[name] = b;
+      b._draw = function (now) {
+        var at = options.filter(function (o) { return o[0] === now; })[0] || options[0];
+        shade(b, at[2], at[1]);
+        b.appendChild(elx("span", "ppt-master-down"));
+        b.setAttribute("aria-label", label + ": " + at[1]);
+        b.setAttribute("aria-expanded", String(open === name));
+        if (open !== name) { return; }
+        panel.setAttribute("aria-label", label);
+        options.forEach(function (o) {
+          var x = kit.button("wd-opt", null, function () { open = ""; fn(o[0]); draw(); b.focus({ preventScroll: true }); });
+          shade(x, o[2], o[1]);
+          x.setAttribute("data-value", o[0]);
+          x.setAttribute("aria-pressed", String(o === at));
+          panel.appendChild(x);
+        });
+      };
+    }
+    function shade(b, hex, name) { var d = elx("span", "wd-dot"); b.textContent = ""; d.style.background = hex || "none"; b.appendChild(d); b.appendChild(elx("span", "", name)); }
+    function put(p, v) { var set = {}; set[p] = v; kit.set(changeMaster(kit.now(), (lay ? lay + "." : "") + key, set), (lay ? LAY_NAMES[lay] + " layout" : "Slide master") + ", " + keyName(lay, key).toLowerCase() + ": " + (v ? lookWords(set) : "back to the theme") + "."); }
     sel("f", "Font", [["", "Theme font"]].concat(Object.keys(FONTS).map(function (f) { return [f, FONTS[f][0]]; })), function (v) { put("f", v); });
     sel("s", "Size", [["", "Usual"]].concat(kit.sizes.map(function (n) { return [String(n), n + " pt"]; })), function (v) { put("s", v); });
-    sel("c", "Color", kit.colours.map(function (c) { return [c === "auto" ? "" : c, kit.hex(c).colour]; }), function (v) { put("c", v); });
-    [["b", "Bold"], ["i", "Italic"], ["u", "Underline"]].forEach(function (x) { var b = kit.button("wd-opt ppt-master-toggle", x[1], function () { put(x[0], b.getAttribute("aria-pressed") === "true" ? "" : "1"); }); b.setAttribute("data-set", x[0]); bar.appendChild(b); C[x[0]] = b; });
+    shades("c", "Color", COLOURS.map(function (c) { return [c === "auto" ? "" : c, kit.hex(c).colour, c === "auto" ? "" : kit.hex(c).hex]; }), function (v) { put("c", v); });
+    [["b", "Bold"], ["i", "Italic"], ["u", "Underline"]].forEach(function (x) { var b = kit.button("wd-rb wd-rb-" + x[1].toLowerCase(), null, function () { put(x[0], b.getAttribute("aria-pressed") === "true" ? "" : "1"); }); b.innerHTML = "<span>" + x[1].charAt(0) + "</span>"; b.title = x[1]; b.setAttribute("aria-label", x[1]); b.setAttribute("data-set", x[0]); bar.appendChild(b); C[x[0]] = b; });
     sel("al", "Align", [["", "Usual"], ["left", "Left"], ["center", "Center"], ["right", "Right"]], function (v) { put("al", v); });
     sel("k", "Bullets", [["", "Usual"]].concat(Object.keys(BULLETS).map(function (k) { return [k, BULLETS[k][0]]; })), function (v) { put("k", v); });
-    sel("bg", "Background Styles", [["", "Theme background"]].concat(Object.keys(kit.backs).map(function (k) { return [k, kit.backs[k][0]]; })), function (v) { kit.set(changeMaster(kit.now(), "bg", v), "Background of every slide: " + (v ? kit.backs[v][0] : "the theme") + "."); });
-    slide.addEventListener("click", function (e) { var l = e.target.closest(".ppt-line"); if (l) { key = l.getAttribute("data-key"); draw(); } });
+    shades("bg", "Background Styles", [["", "Theme", "#ffffff"]].concat(Object.keys(kit.backs).map(function (k) { return [k, kit.backs[k][0], kit.backs[k][1]]; })), function (v) { kit.set(changeMaster(kit.now(), "bg", v), "Background of every slide: " + (v ? kit.backs[v][0] : "the theme") + "."); });
+    slide.addEventListener("click", function (e) { var l = e.target.closest(".ppt-line"); if (l) { key = l.getAttribute("data-key"); open = ""; draw(); } });
     var shut = kit.button("quiz-button ppt-master-close", "Close Master View", function () { toggle(); });
-    [pick, bar, slide, msg, shut].forEach(function (x) { side.appendChild(x); });
+    panel.setAttribute("role", "group");
+    [pick, bar, panel, slide, msg, shut].forEach(function (x) { side.appendChild(x); });
     el.appendChild(list); el.appendChild(side);
 
     function sample(l) {   // the slide that a master shows
@@ -218,23 +267,26 @@
       slide.className = "ppt-slide ppt-master-slide" + kit.cls(s.skin);
       slide.innerHTML = kit.html(s, false);
       Array.prototype.forEach.call(slide.querySelectorAll(".ppt-line"), function (l) { var k = l.closest(".ppt-box-title") ? "t" : l.classList.contains("ppt-lv-1") ? "2" : l.classList.contains("ppt-lv-2") ? "3" : "1"; l.setAttribute("data-key", k); l.classList.toggle("is-picked", k === key); });
-      Array.prototype.forEach.call(pick.children, function (b) { var k = b.getAttribute("data-key"); b.hidden = !hasKey(k); b.setAttribute("aria-pressed", String(k === key)); });
-      ["f", "s", "c", "al", "k"].forEach(function (p) { C[p].value = at[p] || ""; });
+      Array.prototype.forEach.call(pick.children, function (b) { var k = b.getAttribute("data-key"); b.hidden = !hasKey(k); b.textContent = keyName(lay, k); b.setAttribute("aria-pressed", String(k === key)); });
+      ["f", "s", "al", "k"].forEach(function (p) { C[p].value = at[p] || ""; });
+      panel.textContent = "";
+      panel.hidden = !open;
+      C.c._draw(at.c || "");
+      C.bg._draw(readMaster(kit.now()).bg);
       ["b", "i", "u"].forEach(function (p) { C[p].setAttribute("aria-pressed", String(!!at[p])); C[p].hidden = !!lay; });
       ["s", "al", "bg"].forEach(function (p) { C[p].parentNode.hidden = !!lay; });
       C.k.parentNode.hidden = !!lay || key === "t";
-      C.bg.value = readMaster(kit.now()).bg;
-      msg.textContent = lay ? "This is a layout master. A change here reaches only slides with the layout " + LAY_NAMES[lay] + "." : "This is the slide master. A change here reaches every slide.";
+      msg.textContent = lay ? "This is a layout master. A change here reaches only slides with the layout " + LAY_NAMES[lay] + "." : "This is the slide master. Click a line on the slide, then choose its look. A change here reaches every slide.";
     }
     function toggle() {
       on = !on;
-      if (on) { kit.open(); lay = ""; key = "t"; }
+      if (on) { kit.open(); lay = ""; key = "t"; open = ""; }
       el.hidden = !on;
       kit.app.classList.toggle("is-master", on);
       kit.app.querySelector(".ppt-rb-master").setAttribute("aria-pressed", String(on));
       if (on) { draw(); list.children[0].focus({ preventScroll: true }); } else { kit.close(); }
     }
-    return { el: el, toggle: toggle, draw: draw };
+    return { el: el, toggle: toggle, draw: draw, isOn: function () { return on; } };
   }
 
   /* Checks. t: helpers of js/powerpoint-course.js. -> "" when all is well, or what is wrong */
@@ -249,23 +301,21 @@
         var have = [], s = st.slides[at];
         Object.keys(s.text).forEach(function (b) { if (b !== "title") { have = have.concat(s.text[b].split(/[\n\v]/).filter(function (x) { return x.trim(); }).map(t.strict)); } });
         w[1].some(function (l) { var k = have.indexOf(t.strict(l)); if (k < 0) { wrong = "On slide " + (at + 1) + ", the line " + t.shown(l) + " is missing or has changed"; } else { have.splice(k, 1); } return k < 0; });
-        if (!wrong && have.length) { wrong = "Slide " + (at + 1) + " has a line that is not in the file: " + t.shown(have[0]); }
+        if (!wrong && have.length) { wrong = "Slide " + (at + 1) + " has a line that should not be there: " + t.shown(have[0]); }
         return !!wrong;
       });
       return wrong;
     },
     master: function (c, st) {
-      var want = readMaster(c.want), wrong = "";
-      st.slides.some(function (s) {   // every slide has the same master, but a slide with direct formatting is found by "follows"
-        var have = readMaster((/(?:^| )ma:(\S+)/.exec(s.skin) || ["", ""])[1]);
-        if (want.bg && have.bg !== want.bg) { wrong = "The background of the slide master is not right yet"; return true; }
-        return Object.keys(want).some(function (k) {
-          return k !== "bg" && Object.keys(want[k]).some(function (p) {
-            if ((have[k] || {})[p] === want[k][p]) { return false; }
-            var need = {}, key = k.split("."); need[p] = want[k][p];
-            wrong = (key.length > 1 ? "On the " + LAY_NAMES[key[0]] + " layout, " : "On the slide master, ") + KEY_NAMES[key[key.length - 1]].toLowerCase() + " should be " + lookWords(need);
-            return true;
-          });
+      var want = readMaster(c.want), have = readMaster((/(?:^| )ma:(\S+)/.exec(st.slides[0].skin) || ["", ""])[1]), wrong = "";   // every slide has the same master
+      if (want.bg && have.bg !== want.bg) { return "On the slide master, the background should be " + ppt().BACKS[want.bg][0]; }
+      Object.keys(want).some(function (k) {
+        return k !== "bg" && Object.keys(want[k]).some(function (p) {
+          var key = k.split("."), lay = key.length > 1 ? key[0] : "", other;
+          if ((have[k] || {})[p] !== want[k][p]) { wrong = (lay ? "The " + LAY_NAMES[lay] + " layout" : "The slide master") + " still needs this: " + keyName(lay, key[key.length - 1]).toLowerCase() + ", " + wordFor(p, want[k][p]); return true; }
+          other = lay ? [] : st.slides.map(function (s) { return s.lay; }).filter(function (l) { var x = have[l + "." + k]; return x && x[p] && x[p] !== want[k][p]; });
+          if (other.length) { wrong = "The " + LAY_NAMES[other[0]] + " layout still has its own look (" + keyName(other[0], k).toLowerCase() + ": " + wordFor(p, have[other[0] + "." + k][p]) + ")"; }
+          return !!wrong;
         });
       });
       return wrong;
@@ -275,11 +325,14 @@
         var s = st.slides[n - 1];
         return (!c.slides || c.slides.indexOf(n) >= 0) && (/(^| )bg:/.test(s.skin) || Object.keys(s.fmt).some(function (b) { return s.fmt[b].some(function (x) { return x[0] || /al:|ls:|li:/.test(x[1]); }); }));
       });
-      return bad.length ? "Slide " + bad.join(", ") + " has direct formatting" : "";
+      return bad.length > 1 ? "Slides " + bad.join(", ") + " have direct formatting" : bad.length ? "Slide " + bad[0] + " has direct formatting" : "";
     }
   };
 
-  var api = { tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$/.test(l); } };
+  function showMasters() { document.querySelectorAll("[data-ppt-ma]").forEach(function (e) { e.className += masterClass(tidyMaster(e.getAttribute("data-ppt-ma"))); }); }
+  if (typeof document !== "undefined") { document.addEventListener("DOMContentLoaded", showMasters); }   // this file is a "defer" script, so it runs before that
+
+  var api = { masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$/.test(l); } };
   ROOT.PowerPointMore = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());
