@@ -654,6 +654,7 @@ HEADER_TIPS = {
     "PDF Tools": "Merge, split, edit, compress, convert and protect PDF files",
     "Number conversion": "Number bases, two's complement, text to binary and file sizes",
     "Coding tools": "Code editors for the web, Python and Markdown, and a flowchart creator",
+    "Data tools": "Make random practice data for spreadsheets, databases and code",
     "Media tools": "Convert images, video and e-books, and make QR codes",
     "Colour tools": "Convert colours and find accessible colour combinations",
     "Teacher tools": "Name picker, group maker and past paper question builder",
@@ -6137,7 +6138,7 @@ def timeline_index_json_ld(tl):
 
 TOOLS_DIR = ROOT / "content" / "tools"
 TOOLS = []   # filled by main() from content/tools/tools.json: [{"id", "title", "summary", "description", "body"}]
-TOOLS_INTRO = ("Free tools for working with PDF files, for converting numbers, such as binary, hexadecimal and text codes, and for writing web pages and Python programs. "
+TOOLS_INTRO = ("Free tools for working with PDF files, for converting numbers, such as binary, hexadecimal and text codes, for writing web pages and Python programs, and for making practice data. "
                "Each one runs in your own browser, so your files and numbers are never uploaded. The one exception is Blast Off Quiz, which holds a live game on our server until it ends.")
 
 # One small line icon for each tool (24 x 24, drawn with strokes like the Edit PDF toolbar). A tool without an entry here is shown without an icon.
@@ -6168,6 +6169,7 @@ TOOL_ICONS = {
     "python-editor": "M3 4h18v16H3zM3 9h18M6 12l3 2-3 2M11 17h6",
     "markdown-editor": "M3 5h18v14H3zM6 15V9l3 3 3-3v6M17 9v6M15 13l2 2 2-2",
     "flowchart-creator": "M8 2h8v4H8zM12 6v3M12 9l5 4-5 4-5-4zM12 17v2M8 19h8v3H8zM17 13h4v7.5h-5",
+    "random-data-generator": "M3 4h18v16H3zM3 9h18M3 14.5h18M9 4v16M15 4v16",
     "colour-converter": "M12 3.5l6 7a6 6 0 1 1-12 0z",
     "accessible-colour-finder": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7a5 5 0 0 1 0 10",
     "name-picker": "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.5l5.5 3.5-5.5 3.5z",

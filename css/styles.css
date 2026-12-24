@@ -4735,6 +4735,7 @@ body.pdf-dragging { cursor: grabbing; user-select: none; -webkit-user-select: no
 .pdf-progress[data-kind="video"] .pdf-anim--video,
 .pdf-progress[data-kind="ebook"] .pdf-anim--ebook,
 .pdf-progress[data-kind="cv"] .pdf-anim--cv,
+.pdf-progress[data-kind="data"] .pdf-anim--data,
 .pdf-progress[data-kind="split"] .pdf-anim--split { display: block; }
 .pdf-anim .pg rect { fill: var(--surface); stroke: var(--title); stroke-width: 2; }
 .pdf-anim .pg path { fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
@@ -11250,3 +11251,44 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .fa-keep { white-space: nowrap; }
 @media print { .fa :is(.fa-picks, .fa-bar, .fa-side) { display: none; } .fa .fa-frame { height: auto; max-height: none; border: 0; } .fa .fa-hide { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { .fa-shape { transition: none; } }
+
+/* ---------- Random Data Generator (tools/random-data-generator.html, js/random-data.js) ---------- */
+/* The choice cards are the Booklet Maker's (.bk-type) and the result box is the E-book Converter's (.eb-done). */
+.rd-box { min-width: 0; margin: 0 0 16px; }
+.rd-sets { margin-top: 6px; }
+.rd-set { align-items: center; }
+.rd-set input { margin: 0; }
+.rd-set svg { width: 28px; height: 28px; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rd-sizes { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.rd-size { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.rd-size input { margin: 0; }
+.rd-size:hover { background: var(--current-row); }
+.rd-size:has(input:checked) { border-color: var(--text); background: var(--current-row); box-shadow: inset 0 0 0 1px var(--text); }   /* as the chosen card */
+.rd-size:has(input:focus-visible) { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.rd [hidden] { display: none; }
+.rd-actions { margin: 0 0 18px; }
+.rd-counts { width: min(100%, 24rem); }
+.rd-counts td:last-child { text-align: right; }
+.rd-table { width: max-content; min-width: 100%; font-size: 0.9rem; }
+.rd-table :is(th, td) { white-space: nowrap; }
+/* Animation: the die shakes, numbers fly out of it and the rows of the table fill in */
+.pdf-anim .rd-die { transform-box: fill-box; transform-origin: center; animation: rd-shake 2.4s ease-in-out infinite; }
+.pdf-anim .rd-die rect { fill: var(--panel-yellow-bg); stroke: var(--panel-yellow-border); stroke-width: 2.5; }
+.pdf-anim .rd-die circle { fill: var(--title); }
+.pdf-anim .rd-dot { fill: #16a34a; opacity: 0; animation: rd-fly 2.4s ease-in infinite; }
+.pdf-anim .rd-dot:nth-of-type(2) { animation-delay: 0.4s; }
+.pdf-anim .rd-dot:nth-of-type(3) { animation-delay: 0.8s; }
+.pdf-anim .rd-sheet rect { fill: var(--panel-green-bg); stroke: #16a34a; stroke-width: 2.5; }
+.pdf-anim .rd-sheet path { fill: none; stroke: #16a34a; stroke-width: 1.2; opacity: 0.6; }
+.pdf-anim .rd-line { fill: none; stroke: var(--title); stroke-width: 3.5; stroke-linecap: round; opacity: 0; animation: rd-row1 2.4s linear infinite; }
+.pdf-anim .rd-line:nth-of-type(2) { animation-name: rd-row2; }
+.pdf-anim .rd-line:nth-of-type(3) { animation-name: rd-row3; }
+@keyframes rd-shake { 0%, 60%, 100% { transform: rotate(0deg); } 10%, 30%, 50% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } }
+@keyframes rd-fly { 0%, 10% { opacity: 0; transform: translateX(0); } 14% { opacity: 1; } 32% { opacity: 1; transform: translateX(44px); } 36%, 100% { opacity: 0; transform: translateX(48px); } }
+@keyframes rd-row1 { 0%, 34% { opacity: 0; } 40%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rd-row2 { 0%, 51% { opacity: 0; } 57%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rd-row3 { 0%, 68% { opacity: 0; } 74%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pdf-anim .rd-die, .pdf-anim .rd-dot, .pdf-anim .rd-line { animation: none; } .pdf-anim .rd-line { opacity: 1; } }
+@media (min-width: 1200px) { .rd-sets { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639.98px) { .rd-sets { gap: 6px; } .rd-set { padding: 7px 10px; } }
