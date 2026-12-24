@@ -6714,7 +6714,7 @@ PC_WRAP = [False]   # set while a Markdown Basic page is written: long lines wra
 LOGIC_CHECK_TYPES = {"joined", "output", "gates", "given"}
 LOGIC_EXPR = re.compile(r"[A-Z()\s]+")
 # Access Basic tasks: what each check looks at is listed above runCheck() in js/access-course.js
-BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key"}
+BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "sorted", "filtered", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key"}
 BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 PC_CHECK_TYPES_BY_LANG = {"database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
@@ -6875,13 +6875,15 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a records check needs is, min or max, and a record check needs \"find\" and \"is\"")
                         if check["type"] == "current" and not (check.get("n") or check.get("find")) or check["type"] in ("open", "saved", "object_saved") and not check.get("name"):
                             sys.exit(f"{where}: a current check needs \"n\" or \"find\", and open, saved and object_saved need \"name\"")
+                        if check["type"] == "sorted" and not check.get("by") or check["type"] == "filtered" and not (check.get("where") or check.get("none")):
+                            sys.exit(f"{where}: a sorted check needs \"by\", and a filtered check needs \"where\" or \"none\"")
                         if check["type"] == "saved" and not (step.get("base") or {}).get("save"):
                             sys.exit(f"{where}: a saved check needs a base with \"save\"")
                         if check["type"] in ("field", "primary_key") and not check.get("name") or check["type"] == "fields" and "is" not in check:
                             sys.exit(f"{where}: a field check and a primary_key check need \"name\", and a fields check needs \"is\"")
                         if check["type"] == "field" or step["base"].get("design") or step["base"].get("create"):   # the learner can make new fields
                             continue
-                        for name in [n for k in ("find", "is") if isinstance(check.get(k), dict) for n in check[k]]:
+                        for name in [n for k in ("find", "is", "where") if isinstance(check.get(k), dict) for n in check[k]] + [x[0] for x in check.get("by", [])]:
                             if not any(name == f[0] for t in step["base"]["tables"] for f in t["fields"]):
                                 sys.exit(f"{where}: a check names a field that is not there: {name}")
                         continue

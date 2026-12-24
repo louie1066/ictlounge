@@ -67,7 +67,32 @@ async def main():
                         p1 = CUR + f".acc-props [data-p='{dict(zip(('Field Size', 'Format', 'Default Value', 'Validation Rule', 'Validation Text', 'Required', 'Limit to List'), ('s', 'f', 'dv', 'vr', 'vt', 'q', 'lo')))[k]}']"
                         if await pg.locator(p1).evaluate("e=>e.tagName") == "SELECT": await pg.select_option(p1, label=v)
                         else: await pg.fill(p1, v); await pg.keyboard.press("Tab")
+            head = lambda f: CUR + f".acc-grid thead th[data-h] >> text=/^{f}$/"
+            async def menu(f, op):   # the arrow beside a field name, and a line in its menu
+                await press(CUR + f".acc-colbtn[aria-label*=' {f}']"); await press(CUR + f".acc-card .acc-menuline >> text={op}")
             for l in st["solution"]:
+                m = re.match(r"\[Sort (\w+): (.+)\]", l)
+                if m:   # the ribbon on a computer, the arrow beside the name on a phone
+                    if phone: await menu(m[1], "Sort " + m[2])
+                    else: await press(head(m[1])); await press(CUR + (".acc-rb-asc" if m[2] in ("A to Z", "Smallest to Largest", "Oldest to Newest") else ".acc-rb-desc"))
+                    continue
+                m = re.match(r"\[Filter (\w+): (.+)\]", l)
+                if m:
+                    if phone: await press(CUR + f".acc-colbtn[aria-label*=' {m[1]}']")
+                    else: await press(head(m[1])); await press(CUR + ".acc-rb-filter")
+                    await pg.uncheck(CUR + ".acc-ticks input >> nth=0")
+                    for v in m[2].split("; "): await press(CUR + f".acc-ticks .acc-option >> text=/^{re.escape(v)}$/")
+                    await press(CUR + ".acc-ok"); continue
+                m = re.match(r"\[Selection (\w+): (Equals|Does Not Equal) (.+)\]", l)
+                if m:
+                    await press(await pg.evaluate("([c,n,v])=>{const f=[...document.querySelectorAll(c+' .acc-grid thead th')].slice(1).findIndex(x=>x.textContent===n),r=[...document.querySelectorAll(c+' .acc-grid tbody tr')].findIndex(x=>x.querySelector(`[data-f='${f}']`).value===v);return `${c} .acc-grid tbody tr:nth-child(${r+1}) [data-f='${f}']`}", [CUR.strip(), m[1], m[3]]))
+                    await press(CUR + ".acc-rb-pick"); await press(CUR + f".acc-card .acc-menuline >> text=/^{m[2]} \"?{re.escape(m[3])}\"?$/"); continue
+                m = re.match(r"\[Find (.+) in (\w+?)(?:, (Any Part of Field))?\]", l)
+                if m:
+                    await press(head(m[2])); await press(CUR + ".acc-rb-find"); await pg.fill(CUR + ".acc-find input", m[1])
+                    if m[3]: await pg.select_option(CUR + ".acc-find select >> nth=1", label=m[3])
+                    await press(CUR + ".acc-findnext"); ok(await pg.locator(CUR + "td.is-found").count() == 1, "Find marks the value: " + l); await press(CUR + ".acc-find .acc-cancel"); continue
+                if l in ("[Toggle Filter]", "[Clear All Filters]", "[Remove Sort]"): await press(CUR + {"T": ".acc-rb-toggle", "C": ".acc-rb-unfilter", "R": ".acc-rb-unsort"}[l[1]]); continue
                 if l == "[Create a table in Design View]": await press(CUR + ".acc-rb-create"); continue
                 if l == "[Go to Datasheet View]" or re.match(r"\[Open .+ in Design View\]", l): await press(CUR + ".acc-rb-design"); continue
                 m = re.match(r"New field: (.+)", l)
@@ -147,7 +172,7 @@ async def main():
                     pg = await page(w, theme, les, 0); steps = await pg.locator(".pc-step").count()
                     for k in range(max(1, steps)):
                         if steps: await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", k); await pg.wait_for_timeout(50)
-                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-recbar').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
+                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
                         ok(over <= 1, f"too wide: {les} step {k + 1} at {w} {theme}", over)
                         cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid input.acc-cell:not([data-d=d]),.acc-grid thead th')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
                         ok(not cut, f"cut-off words: {les} step {k + 1} at {w}", cut)

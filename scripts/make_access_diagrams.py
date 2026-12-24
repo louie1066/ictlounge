@@ -367,8 +367,113 @@ def section_3():
         box(16, 346, 608, 112, BLUE, rx=10), text(320, 384, "Change Kind to Species in the file.", size=22, bold=True), text(320, 416, "The columns can be in a different order,", size=20), text(320, 442, "but each name must be the same.", size=20)])
 
 
+def lens(x, y, s=1.0, col=INK):   # a magnifying glass, (x, y) is the middle of the glass
+    return f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke="{col}" stroke-width="5" stroke-linecap="round"><circle r="13"/><path d="M10 10L23 23"/></g>'
+
+
+def funnel(x, y, s=1.0, col=AC):   # a filter, (x, y) is its middle
+    return f'<path transform="translate({x} {y}) scale({s})" d="M-16 -14H16L4 1V15L-4 11V1Z" fill="{col}" stroke="{col}" stroke-width="2" stroke-linejoin="round"/>'
+
+
+def section_4():
+    # Course page picture
+    write("section-4-find-sort-and-filter", "A table of animals with a filter on Species. Only the dogs Biscuit, Bruno and Rolo show, in the order A to Z. A magnifying glass lies beside the table", [
+        rect(20, 24, 440, 292, "#ffffff", LINE, 3, 10), f'<path d="M20 60V34a10 10 0 0 1 10-10h420a10 10 0 0 1 10 10v26z" fill="{AC}"/>', text(38, 49, "Animals", size=20, anchor="start", fill="#ffffff", bold=True),
+        *grid(36, 78, [138, 134, 62], [["Name", "Species", "Age"], ["Biscuit", "Dog", "4"], ["Bruno", "Dog", "5"], ["Rolo", "Dog", "7"]], 42, 21, fills={1: PALE, 2: PALE, 3: PALE}, right=(2,)), text(156, 106, "\u2191", size=22, bold=True, fill=AC), funnel(290, 99, 0.7),
+        lens(408, 180, 1.4, AC), box(36, 264, 166, 38, BLUE, rx=6), text(119, 290, "Record 1 of 3", size=19, bold=True), box(214, 264, 130, 38, AMBER, rx=6), text(279, 290, "Filtered", size=19, bold=True)], h=340, w=480)
+
+    # 1. A sort moves whole records
+    write("sort-moves-whole-records", "On the left, the records Rolo, Misty and Biscuit are in no order. After a sort by Name, A to Z, they are Biscuit, Misty and Rolo. Each animal keeps its own species and age", [
+        text(320, 38, "A sort moves whole records", size=26, bold=True), text(16, 84, "Before", size=21, anchor="start", bold=True), text(356, 84, "Sorted by Name, A to Z", size=21, anchor="start", bold=True),
+        *grid(16, 98, [102, 100, 58], [["Name", "Species", "Age"], ["Rolo", "Dog", "7"], ["Misty", "Cat", "2"], ["Biscuit", "Dog", "4"]], 52, 20, fills={1: BLUE[0], 2: AMBER[0], 3: GREEN[0]}, right=(2,)), arrow("M284 202H344", color=AC),
+        *grid(356, 98, [102, 100, 58], [["Name", "Species", "Age"], ["Biscuit", "Dog", "4"], ["Misty", "Cat", "2"], ["Rolo", "Dog", "7"]], 52, 20, fills={1: GREEN[0], 2: AMBER[0], 3: BLUE[0]}, right=(2,)),
+        box(16, 344, 608, 114, GREEN, rx=10), text(320, 384, "The order is new. The facts are the same.", size=23, bold=True), text(320, 416, "Rolo is still a dog, and he is still 7.", size=20), text(320, 442, "A sort never mixes the records.", size=20)])
+
+    # 2. Ascending and descending
+    p = [text(320, 38, "Which way does it go?", size=26, bold=True), text(276, 88, "Ascending", size=23, bold=True, fill=GREEN[1]), text(502, 88, "Descending", size=23, bold=True, fill=BLUE[1])]
+    for i, (a, b, c) in enumerate((("Words", "A to Z", "Z to A"), ("Numbers", "1, 4, 9", "9, 4, 1"), ("Dates", "oldest first", "newest first"))):
+        y = 108 + i * 90
+        p += [text(20, y + 48, a, size=23, anchor="start", bold=True), box(168, y, 216, 76, GREEN, rx=10), text(276, y + 47, b, size=25, bold=True), box(394, y, 216, 76, BLUE, rx=10), text(502, y + 47, c, size=25, bold=True)]
+    write("ascending-and-descending", "Ascending means A to Z for words, 1, 4, 9 for numbers and oldest first for dates. Descending means Z to A, 9, 4, 1 and newest first", p + [box(16, 390, 608, 70, AMBER, rx=10), text(320, 420, "An old date is a small value,", size=20), text(320, 446, "so ascending starts with the oldest date.", size=20)])
+
+    # 3. Two fields
+    write("sort-by-two-fields", "A table sorted by Species first: Cat, Cat, Dog, Dog, Dog. Inside each species, the names are in order: Misty, Smudge, then Biscuit, Bruno, Rolo", [
+        text(320, 38, "Two fields decide the order", size=26, bold=True), *grid(110, 100, [180, 180], [["Species", "Name"], ["Cat", "Misty"], ["Cat", "Smudge"], ["Dog", "Biscuit"], ["Dog", "Bruno"], ["Dog", "Rolo"]], 46, 23, fills={1: AMBER[0], 2: AMBER[0], 3: BLUE[0], 4: BLUE[0], 5: BLUE[0]}),
+        text(200, 84, "main", size=21, bold=True, fill=AC), text(380, 84, "second", size=21, bold=True, fill=AC), text(484, 186, "the cats, A to Z", size=20, anchor="start"), text(484, 304, "the dogs, A to Z", size=20, anchor="start"),
+        box(16, 392, 608, 70, GREEN, rx=10), text(320, 420, "Three records say Dog.", size=20), text(320, 447, "Then the second field, Name, decides.", size=21, bold=True)])
+
+    # 4. The second field first
+    write("second-field-first", "You want Species first, then Age. Step one: sort the second field, Age. Step two: sort the main field, Species. The cats are now 2 and 9, and the dogs are 4 and 7", [
+        text(320, 38, "Goal: by Species, then by Age", size=26, bold=True), text(16, 86, "Step 1: sort Age", size=22, anchor="start", bold=True), text(348, 86, "Step 2: sort Species", size=22, anchor="start", bold=True),
+        *grid(16, 100, [140, 120], [["Species", "Age"], ["Cat", "2"], ["Dog", "4"], ["Dog", "7"], ["Cat", "9"]], 46, 23, fills={(r, 1): GREEN[0] for r in range(1, 5)}, right=(1,)), arrow("M284 216H338", color=AC),
+        *grid(348, 100, [140, 120], [["Species", "Age"], ["Cat", "2"], ["Cat", "9"], ["Dog", "4"], ["Dog", "7"]], 46, 23, fills={1: AMBER[0], 2: AMBER[0], 3: BLUE[0], 4: BLUE[0]}, right=(1,)),
+        box(16, 354, 608, 106, AMBER, rx=10), text(320, 390, "The last sort is the main one.", size=23, bold=True), text(320, 420, "Access keeps the order of Age", size=20), text(320, 446, "inside each species.", size=20)])
+
+    # 5. Find
+    write("find-goes-to-a-record", "The Find box has Find What: Hazel. Access goes to record 4, Hazel. The records Rolo, Clover, Smudge and Bruno are still there", [
+        text(320, 38, "Find takes you there", size=26, bold=True), rect(16, 70, 270, 172, "#ffffff", AC, 3, 8), f'<path d="M16 108v-30a8 8 0 0 1 8-8h254a8 8 0 0 1 8 8v30z" fill="{AC}"/>', text(32, 96, "Find", size=20, anchor="start", fill="#ffffff", bold=True),
+        text(32, 142, "Find What:", size=20, anchor="start"), rect(140, 118, 130, 36, "#ffffff", "#64748b", 2), text(150, 143, "Hazel", size=21, anchor="start"), box(140, 180, 130, 44, ("#f1f5f9", LINE), rx=6, sw=2), text(205, 208, "Find Next", size=20, bold=True), arrow("M292 262H336", color=AC),
+        *grid(348, 70, [46, 226], [["", "Name"], ["", "Rolo"], ["", "Clover"], ["", "Smudge"], ["", "Hazel"], ["", "Bruno"]], 46, 22, fills={4: "#ffe98a"}), f'<path d="M362 268l16 9l-16 9z" fill="{AC}"/>',
+        box(16, 376, 608, 84, GREEN, rx=10), text(320, 410, "All the other records are still there.", size=22, bold=True), text(320, 441, "Now you can read or change the record of Hazel.", size=20)])
+
+    # 6. Whole Field or Any Part of Field
+    p = [text(320, 38, "You look for: pig", size=26, bold=True), text(170, 88, "Whole Field", size=23, bold=True), text(476, 88, "Any Part of Field", size=23, bold=True)]
+    for x, hits in ((32, (False, True)), (338, (True, True))):
+        for i, (w, on) in enumerate(zip(("Guinea pig", "Pig"), hits)):
+            y = 104 + i * 86
+            p += [box(x, y, 270, 72, GREEN if on else RED, rx=10), text(x + 20, y + 45, w, size=24, anchor="start", bold=True), (good if on else cross)(x + 236, y + 36, 1.3)]
+    write("whole-field-or-any-part", "You look for the word pig. With Whole Field, Access finds Pig but not Guinea pig. With Any Part of Field, it finds both", p + [
+        box(32, 292, 270, 88, BLUE, rx=10), text(167, 328, "Everything in the", size=20), text(167, 356, "field must match.", size=20), box(338, 292, 270, 88, BLUE, rx=10), text(473, 328, "The word can be", size=20), text(473, 356, "anywhere in the field.", size=20),
+        text(320, 430, "Nothing found? Try Any Part of Field.", size=23, bold=True)])
+
+    # 7. A filter hides
+    write("filter-hides-records", "A table has the records Biscuit, Misty, Pepper and Rolo. With a filter for Dog, only Biscuit and Rolo show. Misty and Pepper are hidden, but they are still in the table", [
+        text(320, 38, "A filter hides, it does not delete", size=26, bold=True), text(16, 84, "All 4 records", size=21, anchor="start", bold=True), *grid(16, 98, [130, 110], [["Name", "Species"], ["Biscuit", "Dog"], ["Misty", "Cat"], ["Pepper", "Rabbit"], ["Rolo", "Dog"]], 46, 22, fills={1: GREEN[0], 4: GREEN[0]}),
+        funnel(312, 176, 1.8), text(312, 236, "Species", size=20), text(312, 262, "= Dog", size=20, bold=True), text(384, 84, "You see 2 records", size=21, anchor="start", bold=True), *grid(384, 98, [130, 110], [["Name", "Species"], ["Biscuit", "Dog"], ["Rolo", "Dog"]], 46, 22, fills={1: GREEN[0], 2: GREEN[0]}),
+        '<rect x="384" y="250" width="240" height="78" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" stroke-dasharray="8 6"/>', text(504, 282, "Hidden:", size=20, bold=True), text(504, 311, "Misty and Pepper", size=20),
+        box(16, 360, 608, 100, BLUE, rx=10), text(320, 398, "Take the filter away, and all 4 come back.", size=22, bold=True), text(320, 434, "Access shows the word Filtered under the table.", size=20)])
+
+    # 8. Filter by selection
+    p = [text(320, 38, "Filter by selection", size=26, bold=True)]
+    for i, (a, b) in enumerate((("Click a value in the table", "For example, Dog."), ("Click Selection on the Home tab", "A short menu opens."), ("Choose Equals \u201cDog\u201d", "Only the dogs show."))):
+        y = 62 + i * 96
+        p += [box(16, y, 608, 82, ("#ffffff", AC if i % 2 else BLUE[1]), rx=10), f'<circle cx="60" cy="{y + 41}" r="25" fill="{AC}"/>', text(60, y + 50, str(i + 1), size=26, fill="#ffffff", bold=True), text(104, y + 35, a, size=22, anchor="start", bold=True), text(104, y + 64, b, size=20, anchor="start")]
+    write("filter-by-selection-steps", "Three steps. One: click a value in the table, such as Dog. Two: click Selection on the Home tab. Three: choose Equals Dog. The choice Does Not Equal Dog shows all the other animals", p + [
+        box(16, 358, 608, 102, AMBER, rx=10), text(320, 394, "Does Not Equal \u201cDog\u201d", size=22, bold=True), text(320, 428, "shows every animal that is not a dog.", size=20)])
+
+    # 9. The filter list
+    rows = [("(Select All)", False), ("Cat", True), ("Dog", False), ("Guinea pig", False), ("Rabbit", True)]
+    p = [text(320, 38, "Tick what you want to see", size=26, bold=True), *grid(24, 70, [270], [["Species"]], 46, 23), funnel(268, 94, 0.8), rect(24, 116, 270, 226, "#ffffff", "#64748b", 2.5)]
+    for i, (w, on) in enumerate(rows):
+        p += [*tick(50, 142 + i * 43, on), text(74, 149 + i * 43, w, size=22, anchor="start")]
+    write("filter-list-ticks", "The filter list of Species has tick boxes. Cat and Rabbit are ticked. Dog and Guinea pig are not. The table shows only Misty, Pepper, Clover and Smudge", p + [
+        arrow("M302 206H350", color=AC), *grid(362, 70, [136, 126], [["Name", "Species"], ["Misty", "Cat"], ["Pepper", "Rabbit"], ["Clover", "Rabbit"], ["Smudge", "Cat"]], 46, 22, fills={r: GREEN[0] for r in range(1, 5)}),
+        text(493, 334, "cats and rabbits", size=20, bold=True), box(16, 366, 608, 92, BLUE, rx=10), text(320, 402, "First click (Select All) to take away all the ticks.", size=21, bold=True), text(320, 434, "Then tick the values that you want, and click OK.", size=20)])
+
+    # 10. Two filters
+    p = [text(320, 38, "Two filters: both must match", size=26, bold=True), box(16, 60, 296, 58, BLUE, rx=8), text(164, 97, "Species = Dog", size=22, bold=True), box(328, 60, 296, 58, AMBER, rx=8), text(476, 97, "Adopted = No", size=22, bold=True)]
+    for i, (n, sp, ad, on) in enumerate((("Biscuit", "Dog", "No", True), ("Bruno", "Dog", "Yes", False), ("Pepper", "Rabbit", "No", False), ("Misty", "Cat", "Yes", False))):
+        y = 134 + i * 62
+        p += [box(16, y, 608, 52, GREEN if on else ("#f8fafc", "#94a3b8"), rx=8), text(32, y + 35, n, size=22, anchor="start", bold=True), text(166, y + 35, sp, size=21, anchor="start"), (good if sp == "Dog" else cross)(260, y + 26, 0.9), text(306, y + 35, ad, size=21, anchor="start"), (good if ad == "No" else cross)(370, y + 26, 0.9), text(506, y + 35, "You see it" if on else "Hidden", size=21, bold=on)]
+    write("two-filters-both-match", "Two filters: Species is Dog, and Adopted is No. Biscuit is a dog and is not adopted, so you see the record. Bruno, Pepper and Misty miss one or both, so they are hidden", p + [text(320, 422, "One match is not enough.", size=22, bold=True), text(320, 454, "The more filters, the fewer records you see.", size=20)])
+
+    # 11. Toggle or clear
+    write("toggle-or-clear", "Toggle Filter switches the filters off and on again. Access remembers them. Clear All Filters takes them away for good, and you must make them again", [
+        text(320, 38, "Switch off, or take away?", size=26, bold=True), box(16, 64, 296, 292, BLUE, rx=12), text(164, 104, "Toggle Filter", size=24, bold=True), funnel(90, 178, 1.7), arrow("M128 168H196", color=BLUE[1]), arrow("M196 192H128", color=BLUE[1]), funnel(236, 178, 1.7, "#94a3b8"), text(90, 236, "on", size=21, bold=True), text(236, 236, "off", size=21, bold=True), text(164, 286, "Access remembers", size=20), text(164, 314, "the filters.", size=20),
+        box(328, 64, 296, 292, AMBER, rx=12), text(476, 104, "Clear All Filters", size=24, bold=True), funnel(402, 178, 1.7), arrow("M440 180H508", color=AMBER[1]), cross(548, 178, 1.8), text(402, 236, "on", size=21, bold=True), text(548, 236, "gone", size=21, bold=True), text(476, 286, "The filters are gone.", size=20), text(476, 314, "You must make them again.", size=20),
+        box(16, 380, 608, 80, GREEN, rx=10), text(320, 414, "In both cases, no record is lost.", size=22, bold=True), text(320, 443, "All the records are in the table.", size=20)])
+
+    # 12. Which tool
+    p = [text(320, 38, "Which tool do you need?", size=26, bold=True)]
+    for i, (q, a, col) in enumerate((("Who is the oldest?", "Sort", BLUE), ("Where is the record of Hazel?", "Find", AMBER), ("Which animals are cats?", "Filter", GREEN), ("Which dogs are not adopted?", "Two filters", GREEN))):
+        y = 64 + i * 88
+        p += [box(16, y, 366, 74, ("#ffffff", LINE), rx=10), text(34, y + 45, q, size=21, anchor="start"), arrow(f"M390 {y + 37}H434", color=AC), box(444, y, 180, 74, col, rx=10), text(534, y + 46, a, size=23, bold=True)]
+    write("sort-find-or-filter", "Who is the oldest? Use a sort. Where is the record of Hazel? Use Find. Which animals are cats? Use a filter. Which dogs are not adopted? Use two filters", p + [text(320, 444, "Order: sort. One record: find. A group: filter.", size=22, bold=True)])
+
+
 section_1()
 section_2()
 section_3()
+section_4()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")
