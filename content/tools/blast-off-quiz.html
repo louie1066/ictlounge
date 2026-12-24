@@ -33,6 +33,29 @@
 <input type="file" data-pic-file accept="image/*" hidden aria-label="Choose a picture for this question">
 </div>
 
+<section class="bb-panel" data-notes aria-labelledby="bb-notes" hidden>
+<h3 id="bb-notes">Make questions from notes</h3>
+<p>Choose a PDF or paste some text, and AI writes the questions. Use notes you wrote yourself, with no student names. Only the text in the box is sent to Cloudflare, which runs the AI.</p>
+<div class="bb-row">
+<button type="button" class="quiz-button pdf-secondary" data-notes-pdf>Choose a PDF</button>
+<div class="bb-row" data-notes-pages hidden>
+<div class="np-field bb-page"><label for="bb-notes-from">From page</label><input type="number" id="bb-notes-from" class="pdf-text" data-notes-from min="1" inputmode="numeric"></div>
+<div class="np-field bb-page"><label for="bb-notes-to">To page</label><input type="number" id="bb-notes-to" class="pdf-text" data-notes-to min="1" inputmode="numeric"></div>
+</div>
+</div>
+<input type="file" data-notes-file accept=".pdf,application/pdf" hidden aria-label="Choose a PDF of your notes">
+<div class="np-field"><label for="bb-notes-text">Notes</label>
+<textarea id="bb-notes-text" class="pdf-text" data-notes-text rows="7" placeholder="Paste your notes here, or choose a PDF"></textarea></div>
+<p class="bb-size" data-notes-size></p>
+<div class="bb-row">
+<div class="np-field bb-time"><label for="bb-notes-n">How many?</label>
+<select id="bb-notes-n" class="pdf-text" data-notes-count><option>5</option><option selected>10</option><option>15</option><option>20</option></select></div>
+<button type="button" class="quiz-button" data-notes-make>Make the questions</button>
+</div>
+<div class="bb-bar" data-notes-bar hidden></div>
+<p data-notes-note role="status" aria-live="polite"></p>
+</section>
+
 <p class="bb-message" data-message role="status" aria-live="polite"></p>
 <div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-undo hidden>Put the question back</button><button type="button" class="quiz-button pdf-secondary" data-undo-all hidden>Bring back my last quiz</button></div>
 
