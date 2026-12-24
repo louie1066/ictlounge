@@ -471,9 +471,124 @@ def section_4():
     write("sort-find-or-filter", "Who is the oldest? Use a sort. Where is the record of Hazel? Use Find. Which animals are cats? Use a filter. Which dogs are not adopted? Use two filters", p + [text(320, 444, "Order: sort. One record: find. A group: filter.", size=22, bold=True)])
 
 
+def qgrid(x, y, first, w, cols, rh=42, size=20, fills=None):
+    """The design grid of a query. cols: one dictionary for each field, with Field, Sort, Show and Criteria. first: the width of the row names. w: the width of one field, or a list."""
+    names = ["Field", "Sort", "Show", "Criteria"]
+    names = [n for n in names if any(n in c for c in cols)]
+    ws = w if isinstance(w, list) else [w] * len(cols)
+    out = [part for r, n in enumerate(names) for part in grid(x, y + r * rh, [first], [[n + ":"]], rh, size, fills={0: "#e2e8f0"})]
+    for k, c in enumerate(cols):
+        cx = x + first + sum(ws[:k])
+        for r, n in enumerate(names):
+            v = c.get(n, "")
+            out += grid(cx, y + r * rh, [ws[k]], [["" if n == "Show" else v]], rh, size, head=False, fills={0: (fills or {}).get((n, k), "#ffffff")})
+            if n == "Show":
+                out += tick(cx + ws[k] / 2, y + r * rh + rh / 2, v != "No")
+    return out
+
+
+def section_5():
+    # Course page picture
+    write("section-5-your-first-queries", "A question goes into a query, Which animals are dogs? The design grid has the criteria Dog under Species, and the result shows Biscuit, Rolo and Bruno", [
+        rect(20, 24, 440, 292, "#ffffff", LINE, 3, 10), f'<path d="M20 60V34a10 10 0 0 1 10-10h420a10 10 0 0 1 10 10v26z" fill="{AC}"/>', text(38, 49, "Which animals are dogs?", size=20, anchor="start", fill="#ffffff", bold=True),
+        *qgrid(36, 74, 92, [130, 110], [{"Field": "Name", "Criteria": ""}, {"Field": "Species", "Criteria": "\u201cDog\u201d"}], 36, 19, {("Criteria", 1): AMBER[0]}), arrow("M202 154V178", color=AC),
+        *grid(92, 186, [130, 110], [["Name", "Species"], ["Biscuit", "Dog"], ["Rolo", "Dog"], ["Bruno", "Dog"]], 31, 19, fills={1: GREEN[0], 2: GREEN[0], 3: GREEN[0]}), text(408, 260, "?", size=110, bold=True, fill=AC)], h=340, w=480)
+
+    # 1. Table, question, answer
+    write("table-question-result", "The table Animals has five records. The query asks: Which animals are dogs? The result has two records, Biscuit and Rolo. The table does not change", [
+        text(320, 38, "A query asks the data a question", size=26, bold=True), text(124, 84, "The table", size=21, bold=True), *grid(16, 98, [112, 104], [["Name", "Species"], ["Biscuit", "Dog"], ["Misty", "Cat"], ["Pepper", "Rabbit"], ["Rolo", "Dog"], ["Smudge", "Cat"]], 42, 20, fills={1: GREEN[0], 4: GREEN[0]}),
+        arrow("M238 200H262", color=AC), box(268, 140, 124, 122, AMBER, rx=12), text(330, 180, "Which", size=20, bold=True), text(330, 208, "animals", size=20, bold=True), text(330, 236, "are dogs?", size=20, bold=True), arrow("M398 200H420", color=AC),
+        text(526, 120, "The result", size=21, bold=True), *grid(424, 134, [104, 92], [["Name", "Species"], ["Biscuit", "Dog"], ["Rolo", "Dog"]], 42, 20, fills={1: GREEN[0], 2: GREEN[0]}),
+        box(16, 376, 608, 84, BLUE, rx=10), text(320, 410, "The table keeps all its records.", size=22, bold=True), text(320, 441, "The query only shows the ones that you ask for.", size=20)])
+
+    # 2. Three parts of a question
+    p = [text(320, 38, "Turn your question into a query", size=26, bold=True), box(16, 60, 608, 62, AMBER, rx=10), text(320, 99, "\u201cWhat are the names and ages of the dogs?\u201d", size=22, bold=True)]
+    for i, (a, b, c) in enumerate((("1", "Which table?", "Animals"), ("2", "Which fields?", "AnimalName and Age"), ("3", "Which records?", "Species is Dog"))):
+        y = 142 + i * 88
+        p += [box(16, y, 608, 74, ("#ffffff", AC), rx=10), f'<circle cx="58" cy="{y + 37}" r="24" fill="{AC}"/>', text(58, y + 46, a, size=25, fill="#ffffff", bold=True), text(100, y + 45, b, size=22, anchor="start", bold=True), text(600, y + 45, c, size=22, anchor="end")]
+    write("three-parts-of-a-question", "The question, What are the names and ages of the dogs, has three parts. Which table? Animals. Which fields? AnimalName and Age. Which records? Those where Species is Dog", p + [text(320, 438, "Table, fields, records: that is every query.", size=22, bold=True)])
+
+    # 3. From the field list to the grid
+    write("fields-go-in-the-grid", "At the top is the list of fields of the table Animals: AnimalID, AnimalName, Species and Age. Arrows go from AnimalName and Age down to the design grid, where each one has its own column", [
+        text(320, 38, "Double-click a field to add it", size=26, bold=True), rect(200, 60, 240, 38, AC, AC, 2, 0), text(320, 86, "Animals", size=21, fill="#ffffff", bold=True),
+        *grid(200, 98, [240], [["AnimalID"], ["AnimalName"], ["Species"], ["Age"]], 36, 20, head=False, fills={1: GREEN[0], 3: BLUE[0]}), arrow("M196 152C120 160 150 230 196 268", color=GREEN[1]), arrow("M444 224C520 226 520 240 494 268", color=BLUE[1]),
+        *qgrid(40, 278, 120, 215, [{"Field": "AnimalName", "Show": "Yes"}, {"Field": "Age", "Show": "Yes"}], 44, 21, {("Field", 0): GREEN[0], ("Field", 1): BLUE[0]}),
+        box(16, 384, 608, 76, AMBER, rx=10), text(320, 416, "Each column of the grid holds one field.", size=22, bold=True), text(320, 446, "Leave out the fields that you do not need.", size=20)])
+
+    # 4. Run
+    write("run-shows-the-result", "In Design View, the grid has the fields AnimalName and Age. Click Run, and Datasheet View shows the result: Biscuit 4, Misty 2 and Pepper 1. Click Design View to go back", [
+        text(320, 38, "Run: ask the question", size=26, bold=True), text(150, 88, "Design View", size=22, bold=True), *qgrid(16, 102, 72, [128, 74], [{"Field": "AnimalName", "Show": "Yes"}, {"Field": "Age", "Show": "Yes"}], 48, 18),
+        box(306, 118, 86, 64, GREEN, rx=10), text(349, 159, "! Run", size=22, bold=True), arrow("M396 150H424", color=GREEN[1]), text(528, 88, "Datasheet View", size=22, bold=True), *grid(428, 102, [138, 62], [["AnimalName", "Age"], ["Biscuit", "4"], ["Misty", "2"], ["Pepper", "1"]], 46, 19, right=(1,)),
+        arrow("M424 266H226", color=BLUE[1]), text(320, 254, "Design View", size=20, bold=True), box(16, 318, 608, 142, BLUE, rx=10), text(320, 356, "Is the result not what you want?", size=22, bold=True), text(320, 390, "Go back to Design View, change the grid,", size=20), text(320, 418, "and click Run again.", size=20), text(320, 446, "The table is safe.", size=20)])
+
+    # 5. Criteria
+    write("criteria-choose-the-records", "The word Dog is in the Criteria row, under the field Species. Biscuit and Rolo pass the test. Misty is a cat and Pepper is a rabbit, so they are not in the result", [
+        text(320, 38, "Criteria choose the records", size=26, bold=True), *qgrid(70, 60, 120, 190, [{"Field": "AnimalName", "Criteria": ""}, {"Field": "Species", "Criteria": "\u201cDog\u201d"}], 46, 22, {("Criteria", 1): "#ffe98a"}),
+        *[x for i, (n, sp) in enumerate((("Biscuit", "Dog"), ("Misty", "Cat"), ("Pepper", "Rabbit"), ("Rolo", "Dog"))) for x in (box(70, 170 + i * 56, 500, 48, GREEN if sp == "Dog" else ("#f8fafc", "#94a3b8"), rx=8), text(90, 201 + i * 56, n, size=21, anchor="start", bold=True), text(210, 201 + i * 56, sp, size=21, anchor="start"), (good if sp == "Dog" else cross)(330, 194 + i * 56), text(372, 201 + i * 56, "in the result" if sp == "Dog" else "left out", size=20, anchor="start"))],
+        text(320, 430, "Type the criteria under the field that you test.", size=22, bold=True), text(320, 460, "Here, that field is Species.", size=20)])
+
+    # 6. Quotation marks
+    p = [text(320, 38, "Quotation marks or not?", size=26, bold=True)]
+    for i, (a, b, c, col) in enumerate((("Text", "\u201cDog\u201d", "with quotation marks", BLUE), ("Number", "4", "digits only", GREEN), ("Currency", "25", "digits only, with no $", GREEN))):
+        y = 62 + i * 88
+        p += [box(16, y, 608, 74, col, rx=10), text(40, y + 46, a, size=23, anchor="start", bold=True), rect(180, y + 13, 150, 48, "#ffffff", "#64748b", 2.5), text(255, y + 46, b, size=24, bold=True), text(356, y + 45, c, size=21, anchor="start")]
+    write("quotation-marks-for-text", "Text criteria have quotation marks, such as Dog in quotation marks. Number criteria are digits only, such as 4. Currency criteria are digits only too, such as 25 with no dollar sign", p + [
+        box(16, 334, 608, 126, AMBER, rx=10), text(320, 370, "The value must match the whole field.", size=22, bold=True), text(320, 404, "\u201cpig\u201d does not find Guinea pig.", size=20), text(320, 434, "\u201cguinea pig\u201d does. Capital letters do not matter.", size=20)])
+
+    # 7. Four signs
+    p = [text(320, 38, "Which ages does it find?", size=26, bold=True)]
+    for i, (a, b, on) in enumerate(((">5", "more than 5", (6, 7)), (">=5", "5 or more", (5, 6, 7)), ("<5", "less than 5", (3, 4)), ("<=5", "5 or less", (3, 4, 5)))):
+        y = 60 + i * 80
+        p += [box(16, y, 96, 64, AMBER, rx=8), text(64, y + 42, a, size=26, bold=True), text(128, y + 40, b, size=21, anchor="start")]
+        for k, n in enumerate((3, 4, 5, 6, 7)):
+            p += [box(272 + k * 72, y + 4, 62, 56, GREEN if n in on else ("#f8fafc", "#94a3b8"), rx=8), text(303 + k * 72, y + 41, str(n), size=24, bold=n in on)]
+    write("four-comparison-signs", "The ages 3, 4, 5, 6 and 7. More than 5 finds 6 and 7. More than or equal to 5 finds 5, 6 and 7. Less than 5 finds 3 and 4. Less than or equal to 5 finds 3, 4 and 5", p + [
+        box(16, 386, 608, 74, BLUE, rx=10), text(320, 417, "Look at the number 5.", size=22, bold=True), text(320, 447, "The = sign decides if 5 itself is in the result.", size=20)])
+
+    # 8. Not equal to
+    write("not-equal-to", "The criteria are not equal to Dog. Misty the cat, Pepper the rabbit and Hazel the guinea pig are in the result. Biscuit and Rolo are dogs, so they are left out", [
+        text(320, 38, "<> means: not equal to", size=26, bold=True), box(170, 58, 300, 64, AMBER, rx=10), text(320, 99, "<>\u201cDog\u201d", size=28, bold=True),
+        *[x for i, (n, sp) in enumerate((("Misty", "Cat"), ("Pepper", "Rabbit"), ("Hazel", "Guinea pig"), ("Biscuit", "Dog"), ("Rolo", "Dog"))) for x in (box(90, 138 + i * 48, 460, 42, GREEN if sp != "Dog" else ("#f8fafc", "#94a3b8"), rx=8), text(110, 166 + i * 48, n, size=21, anchor="start", bold=True), text(240, 166 + i * 48, sp, size=21, anchor="start"), (good if sp != "Dog" else cross)(500, 159 + i * 48, 0.9))],
+        text(320, 418, "It finds everything but the value that you type.", size=22, bold=True), text(320, 450, "It works with numbers too: <>4 finds every age but 4.", size=20)])
+
+    # 9. Sort from the left
+    write("sort-from-the-left", "The grid has Species on the left and Age on the right, both ascending. The result is in order of Species first: Cat 2, Cat 9, Dog 4, Dog 5, Dog 7. Inside each species, the youngest is first", [
+        text(320, 38, "The field on the left sorts first", size=26, bold=True), *qgrid(60, 58, 100, 210, [{"Field": "Species", "Sort": "Ascending"}, {"Field": "Age", "Sort": "Ascending"}], 44, 21, {("Sort", 0): AMBER[0], ("Sort", 1): BLUE[0]}),
+        text(265, 172, "main", size=21, bold=True, fill=AC), text(475, 172, "second", size=21, bold=True, fill=AC), *grid(160, 186, [210, 210], [["Species", "Age"], ["Cat", "2"], ["Cat", "9"], ["Dog", "4"], ["Dog", "5"], ["Dog", "7"]], 33, 20, fills={1: AMBER[0], 2: AMBER[0], 3: BLUE[0], 4: BLUE[0], 5: BLUE[0]}),
+        box(16, 400, 608, 62, GREEN, rx=10), text(320, 438, "Wrong order? Move the main field to the left.", size=22, bold=True)])
+
+    # 10. Hide a field
+    write("hide-a-field", "Species has the criteria Dog, but its Show box is empty. The result shows only the names and ages of the dogs. The field Species still chooses the records", [
+        text(320, 38, "Use a field, but do not show it", size=26, bold=True), *qgrid(16, 60, 108, [180, 160, 160], [{"Field": "AnimalName", "Show": "Yes", "Criteria": ""}, {"Field": "Age", "Show": "Yes", "Criteria": ""}, {"Field": "Species", "Show": "No", "Criteria": "\u201cDog\u201d"}], 44, 20, {("Show", 2): "#ffe98a", ("Criteria", 2): "#ffe98a"}),
+        arrow("M200 198V226", color=AC), *grid(60, 234, [160, 90], [["AnimalName", "Age"], ["Biscuit", "4"], ["Rolo", "7"], ["Bruno", "5"]], 38, 20, fills={1: GREEN[0], 2: GREEN[0], 3: GREEN[0]}, right=(1,)),
+        box(340, 234, 284, 152, BLUE, rx=10), text(482, 270, "All of them are dogs.", size=21, bold=True), text(482, 304, "The word Dog on every", size=20), text(482, 330, "row would tell you", size=20), text(482, 356, "nothing new.", size=20),
+        text(320, 424, "No tick: the field is hidden,", size=22, bold=True), text(320, 454, "but its criteria and its sort still work.", size=20)])
+
+    # 11. A saved query keeps the question
+    write("a-query-keeps-the-question", "The saved query Dogs keeps the question: Species is Dog. On Monday the table has 3 dogs, and the result has 3 records. On Friday the table has 4 dogs, and the same query gives 4 records", [
+        text(320, 38, "Save the question, not the answer", size=26, bold=True), box(170, 60, 300, 90, AMBER, rx=12), text(320, 95, "Query: Dogs", size=24, bold=True), text(320, 130, "Species is \u201cDog\u201d", size=21), arrow("M240 156L170 198", color=AC), arrow("M400 156L470 198", color=AC),
+        box(16, 206, 296, 170, BLUE, rx=12), text(164, 242, "Monday", size=23, bold=True), text(164, 278, "3 dogs in the table", size=20), text(164, 322, "Biscuit, Rolo, Bruno", size=20), text(164, 356, "3 records", size=22, bold=True),
+        box(328, 206, 296, 170, GREEN, rx=12), text(476, 242, "Friday", size=23, bold=True), text(476, 278, "4 dogs in the table", size=20), text(476, 322, "+ Juno, a new dog", size=20), text(476, 356, "4 records", size=22, bold=True),
+        text(320, 418, "You do not change the query.", size=22, bold=True), text(320, 450, "Run it again to get the new answer.", size=20)])
+
+    # 12. A change in the result changes the table
+    write("result-and-table-share-the-data", "In the result of a query, the age of Rolo changes from 7 to 8. The same record in the table Animals changes to 8 too, because there is only one copy of the data", [
+        text(320, 38, "There is only one copy of the data", size=26, bold=True), text(140, 86, "Result of the query", size=21, bold=True), *grid(16, 100, [150, 100], [["Name", "Age"], ["Biscuit", "4"], ["Rolo", "8"], ["Bruno", "5"]], 46, 22, fills={(2, 1): "#ffe98a"}, right=(1,)), arrow("M274 214H352", color=AC),
+        text(490, 86, "The table Animals", size=21, bold=True), *grid(360, 100, [150, 110], [["Name", "Age"], ["Biscuit", "4"], ["Misty", "2"], ["Rolo", "8"], ["Smudge", "9"]], 46, 22, fills={(3, 1): "#ffe98a"}, right=(1,)), text(312, 200, "saved", size=20, bold=True),
+        box(16, 352, 608, 108, AMBER, rx=10), text(320, 388, "Be careful when you type in a result.", size=22, bold=True), text(320, 420, "You change the real data in the table,", size=20), text(320, 446, "not a copy of it.", size=20)])
+
+    # 13. From words to criteria
+    p = [text(320, 38, "From words to criteria", size=26, bold=True)]
+    for i, (a, f, b) in enumerate((("the cats", "Species", "\u201cCat\u201d"), ("not a dog", "Species", "<>\u201cDog\u201d"), ("older than 5", "Age", ">5"), ("at least 5", "Age", ">=5"), ("under $50", "Fee", "<50"), ("$50 or less", "Fee", "<=50"))):
+        y = 60 + i * 60
+        p += [box(16, y, 240, 50, ("#ffffff", LINE), rx=8), text(34, y + 33, a, size=22, anchor="start"), arrow(f"M264 {y + 25}H300", color=AC), box(310, y, 144, 50, BLUE, rx=8), text(382, y + 33, f, size=21), box(464, y, 160, 50, AMBER, rx=8), text(544, y + 34, b, size=24, bold=True)]
+    write("from-words-to-criteria", "The cats: Species, Cat. Not a dog: Species, not equal to Dog. Older than 5: Age, more than 5. At least 5: Age, more than or equal to 5. Under 50 dollars: Fee, less than 50. 50 dollars or less: Fee, less than or equal to 50", p + [text(320, 448, "First choose the field. Then type the criteria.", size=22, bold=True)])
+
+
 section_1()
 section_2()
 section_3()
 section_4()
+section_5()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")

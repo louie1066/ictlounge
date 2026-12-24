@@ -7,10 +7,12 @@ from pathlib import Path
 from make_access_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "access-course"
-BUILT = {1: "section-1-meet-access", 2: "section-2-build-a-table", 3: "section-3-keep-data-correct", 4: "section-4-find-sort-and-filter"}   # section number -> its picture
+BUILT = {1: "section-1-meet-access", 2: "section-2-build-a-table", 3: "section-3-keep-data-correct", 4: "section-4-find-sort-and-filter", 5: "section-5-your-first-queries"}   # section number -> its picture
 PRACTICE_TEXT = {2: "First mend the table Friends, then build the table Games.",
                  3: "Add rules, a list and messages to the table Members, then import the text file.",
-                 4: "Sort, find and filter the table Plants, then type what you found in the table Answers."}   # when the practice file is not the project
+                 4: "Sort, find and filter the table Plants, then type what you found in the table Answers.",
+                 5: "Make three queries on the table Bikes. The model answer is a PDF with the design grid and the result of each query."}   # when the practice file is not the project
+ANSWER_PDF = {5}   # queries cannot be put in an .accdb here, so the model answer is a PDF
 PRACTICE_DATA = {3: "new-members.csv"}   # a file to import, in files/access-course
 SECTIONS = [
     ("Meet Access", "Find out what a database is, find your way around the Access window, move around a table, and add, change, delete and save records."),
@@ -55,7 +57,7 @@ for n, (title, summary) in enumerate(SECTIONS, 1):
     if n in BUILT:
         sec.update({"picture": {"src": f"access-course/{BUILT[n]}.svg", "width": 480, "height": 340, "alt": ALT[BUILT[n]]},
                     "file": f"section-{n}.json", "notes": f"notes-{n}.json",
-                    "practice": {"file": f"access-course/section-{n}-practice.accdb", "answer": f"access-course/section-{n}-model-answer.accdb"}})
+                    "practice": {"file": f"access-course/section-{n}-practice.accdb", "answer": f"access-course/section-{n}-model-answer.{'pdf' if n in ANSWER_PDF else 'accdb'}"}})
     if n in PRACTICE_TEXT:
         sec["practice"]["text"] = PRACTICE_TEXT[n]
     if n in PRACTICE_DATA:

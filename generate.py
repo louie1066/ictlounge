@@ -6714,7 +6714,8 @@ PC_WRAP = [False]   # set while a Markdown Basic page is written: long lines wra
 LOGIC_CHECK_TYPES = {"joined", "output", "gates", "given"}
 LOGIC_EXPR = re.compile(r"[A-Z()\s]+")
 # Access Basic tasks: what each check looks at is listed above runCheck() in js/access-course.js
-BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "sorted", "filtered", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key"}
+BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "sorted", "filtered", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key",
+                    "query_fields", "query_records", "query_sorted", "query_saved", "query_view"}
 BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 PC_CHECK_TYPES_BY_LANG = {"database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
@@ -6753,6 +6754,9 @@ def acc_base_problem(base):
     for x in [x for kind in ("queries", "forms", "reports") for x in base.get(kind, [])]:
         if x.get("of") not in [t["name"] for t in tables]:
             return f'{x["name"]} needs "of": the name of a table'
+        names_of = [f[0] for t in tables if t["name"] == x["of"] for f in t["fields"]]
+        if x in base.get("queries", []) and (bool(base.get("query")) != ("grid" in x) or any(c[0] not in names_of or set(c[1] if len(c) > 1 else {}) - {"sort", "show", "criteria", "or"} for c in x.get("grid", []))):
+            return f'the query {x["name"]} needs "grid" (with "query": true) or "fields", and only fields of {x["of"]}'
     if any(set(x) != {"name", "text"} for x in base.get("import", [])):
         return 'each file in "import" needs a "name" and its "text"'
     if any(n not in names for n in ([base["open"]] if isinstance(base.get("open"), str) else base.get("open", [])) if n):
@@ -6879,6 +6883,13 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a sorted check needs \"by\", and a filtered check needs \"where\" or \"none\"")
                         if check["type"] == "saved" and not (step.get("base") or {}).get("save"):
                             sys.exit(f"{where}: a saved check needs a base with \"save\"")
+                        if check["type"].startswith("query_"):
+                            if not (step["base"].get("query") and {"query_fields": check.get("is"), "query_records": "where" in check, "query_sorted": check.get("by"), "query_saved": check.get("name"), "query_view": check.get("is") in ("result", "design")}[check["type"]]):
+                                sys.exit(f"{where}: a {check['type']} check needs a base with \"query\", and its own settings (see js/access-course.js)")
+                            used = [n for w in ([check["where"]] if isinstance(check.get("where"), dict) else check.get("where", [])) for n in w] + [x[0] for x in check.get("by", [])] + (check["is"] if check["type"] == "query_fields" else [])
+                            if any(n not in [f[0] for t in step["base"]["tables"] for f in t["fields"]] for n in used):
+                                sys.exit(f"{where}: a check names a field that is not there: {used}")
+                            continue
                         if check["type"] in ("field", "primary_key") and not check.get("name") or check["type"] == "fields" and "is" not in check:
                             sys.exit(f"{where}: a field check and a primary_key check need \"name\", and a fields check needs \"is\"")
                         if check["type"] == "field" or step["base"].get("design") or step["base"].get("create"):   # the learner can make new fields
@@ -7741,6 +7752,12 @@ def pc_base_static(base):
         head = "".join(f'<th scope="col">{esc(f[0])}</th>' for f in t["fields"])
         rows = "".join("<tr>" + "".join(f'<td class="acc-{f[1]}">{esc(acc_value(f[1], v, (f[2] if len(f) > 2 else {}).get("format", "")))}</td>' for f, v in zip(t["fields"], r)) + "</tr>" for r in t.get("rows", []))
         out += f'<p class="acc-staticname">{esc(t["name"])}</p><div class="acc-staticbox"><table class="acc-static" aria-label="{esc(t["name"])} table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>\n'
+    for q in [q for q in base.get("queries", []) if q.get("grid")]:   # a query: its design grid, one column for each field
+        grid = [(c[0], c[1] if len(c) > 1 else {}) for c in q["grid"]]
+        lines = [("Field", [f for f, x in grid]), ("Table", [q["of"]] * len(grid)), ("Sort", [x.get("sort", "") for f, x in grid]), ("Show", ["Yes" if x.get("show", True) else "No" for f, x in grid]), ("Criteria", [x.get("criteria", "") for f, x in grid])]
+        lines += [("or", [x.get("or", "") for f, x in grid])] if any(x.get("or") for f, x in grid) else []
+        rows = "".join(f'<tr><th scope="row">{h}:</th>' + "".join(f"<td>{esc(v)}</td>" for v in vals) + "</tr>" for h, vals in lines)
+        out += f'<p class="acc-staticname">{esc(q["name"])} in Design View</p><div class="acc-staticbox"><table class="acc-static" aria-label="Design grid of the query {esc(q["name"])}"><tbody>{rows}</tbody></table></div>\n'
     return out
 
 
@@ -7818,7 +7835,7 @@ def pc_practice_set(pr, intro):
     name = f'<p class="xl-files-name"><strong>{esc(pr["name"])}</strong></p>' if pr.get("name") else ""
     return (f'<div class="xl-files">{name}{text}<p class="quiz-buttons xl-files-buttons">'
             f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>{more}'
-            f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{ext})</a></p></div>\n')
+            f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{pr["answer"].rsplit(".", 1)[-1]})</a></p></div>\n')
 
 
 def pc_device_note(course):
