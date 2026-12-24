@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A program with two GO SUB 100 lines. The first arrow goes from line 20 to the subroutine at line 100 and comes back to line 30. The second arrow goes from line 40 to line 100 and comes back to line 50.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GO SUB goes there, RETURN comes back</text>
+  <rect x="24" y="76" width="300" height="206" rx="8" fill="#0b1220"/>
+  <text x="40" y="116.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"Meteor"</tspan></text>
+  <text x="40" y="150.8" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">GO SUB</tspan><tspan fill="#f8fafc"> 100</tspan></text>
+  <text x="40" y="185.6" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"Alien"</tspan></text>
+  <text x="40" y="220.39999999999998" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">40</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">GO SUB</tspan><tspan fill="#f8fafc"> 100</tspan></text>
+  <text x="40" y="255.2" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">50</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">STOP</tspan></text>
+  <rect x="352" y="288" width="270" height="119" rx="8" fill="#0b1220"/>
+  <text x="366" y="323.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">100</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f8fafc">R</tspan><tspan fill="#f8fafc">E</tspan><tspan fill="#f8fafc">M</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f8fafc">D</tspan><tspan fill="#f8fafc">raw a line</tspan></text>
+  <text x="366" y="353.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">110</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"-----"</tspan></text>
+  <text x="366" y="383.9" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">120</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">RETURN</tspan></text>
+  <text x="487" y="276" font-size="23" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">The subroutine</text>
+  <path d="M330 136H420V246" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a)"/>
+  <text x="436" y="132" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">1. go to 100, then</text>
+  <text x="436" y="158" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">back to line 30</text>
+  <path d="M330 206H380V246" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <text x="436" y="206" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">2. go to 100, then</text>
+  <text x="436" y="232" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">back to line 50</text>
+  <rect x="60" y="290" width="220" height="146" rx="12" fill="#1e293b"/>
+  <rect x="70" y="300" width="200" height="126" rx="4" fill="#ffffff"/>
+  <text x="82" y="329.0" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Meteor</text>
+  <text x="82" y="355.6" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-----</text>
+  <text x="82" y="382.2" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Alien</text>
+  <text x="82" y="408.8" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-----</text>
+  <text x="320" y="464" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">BASIC remembers where each GO SUB was.</text>
+</svg>
