@@ -341,21 +341,25 @@ def number(x, y, n, col, r=16):
     return [f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{col[1]}"/>', text(round(x), round(y + r * .5), n, size=round(r * 1.3), bold=True, fill="#ffffff")]
 
 
-def staged(expr, x, y, s, stage=3, numbers=False, tags=False, size=30):
+def staged(expr, x, y, s, stage=3, numbers=False, tags=False, size=30, steps=None):
     """A circuit with three gates (gate 1 and gate 2, then the last gate), also when an input goes to two gates. The places come from the build board.
     stage 1: only gates 1 and 2. 2: the last gate too. 3: X too. numbers: 1, 2, 3 in the gates, not their names. tags: P and Q at their outputs.
+    steps: {"NOT": 1, "AND": 2, "OR": 3} gives the stage of each kind of gate, for a circuit with more than three gates. X comes with the last gate.
     x, y: the letters' left edge and the height of the first letter. Returns (parts, right edge, {id: (x, y)} for each part)."""
     order = sorted(set(re.findall(r"\b[A-Z]\b", expr)))
     m = json.loads(subprocess.run(["node", str(Path(__file__).with_name("logic_layout.js")), json.dumps([expr, order, 0])], capture_output=True, text=True, check=True).stdout)
     X, Y = lambda v: x + (v - 46) * s, lambda v: y + (v - 38) * s
     gates = [p for p in m["parts"] if p["type"] not in ("in", "out")]
     level = {gates[-1]["id"]: 2, "X": 3}
+    if steps:
+        gates.sort(key=lambda p: (steps[p["type"]], p["y"]))
+        level = {**{p["id"]: steps[p["type"]] for p in gates}, "X": 3}
     parts, where, right = [], {}, 0
     for w in m["wires"]:
         if level.get(w["to"], 1) <= stage:
             d = re.sub(r"([MHV])([\d.]+)(?: ([\d.]+))?", lambda k: f"M{X(float(k[2])):.1f} {Y(float(k[3])):.1f}" if k[1] == "M" else f"H{X(float(k[2])):.1f}" if k[1] == "H" else f"V{Y(float(k[2])):.1f}", w["d"])
             parts.append(f'<path d="{d}" stroke="{INK}" stroke-width="3.5" fill="none" stroke-linejoin="round"/>')
-    parts += [f'<circle cx="{X(d["x"]):.1f}" cy="{Y(d["y"]):.1f}" r="7" fill="{INK}"/>' for d in m["dots"]]
+    parts += [f'<circle cx="{X(d["x"]):.1f}" cy="{Y(d["y"]):.1f}" r="7" fill="{INK}"/>' for d in m["dots"] if not steps or stage > 1]
     for p in m["parts"]:
         px, py = X(p["x"]), Y(p["y"])
         where[p["id"]] = (px, py)
@@ -368,7 +372,7 @@ def staged(expr, x, y, s, stage=3, numbers=False, tags=False, size=30):
             k = gates.index(p)
             parts += gate(p["type"], px, py, 1.2 * s, name=not numbers, sw=3.5, lead=6)[0]
             if numbers:
-                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, (PURPLE, PURPLE, BLUE)[k], 15)
+                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if k == len(gates) - 1 else PURPLE, 15)
             if tags and k < 2:
                 parts.append(text(round(px + 79 * s), round(py - 12), "PQ"[k], size=28, bold=True, fill=PURPLE[1]))
     where["dots"] = [(X(d["x"]), Y(d["y"])) for d in m["dots"]]
@@ -395,9 +399,9 @@ def three_pages(n, short, p, last, q):
                 parts += [cell, value if not r or c <= 3 + k else ""]
     write(f"threes-table-{short}", f"s3-table-{n}", parts + [text(320, 473, "Yellow boxes show what you write in each step.", size=21, bold=True, fill=PURPLE[1])])
 
-    s = 1.06
+    s, drop = 1.06, 12 if p.startswith("NOT") else 0   # a gate in the top row needs more room above it
     _, right, _ = staged(expr, 0, 0, s)
-    draw, _, _ = staged(expr, (640 - right) / 2, 82, s, numbers=True)
+    draw, _, _ = staged(expr, (640 - right) / 2, 82 + drop, s, numbers=True)
     parts = [head("From circuit to expression"), box(16, 56, 608, 218, WHITE), *draw]
     for k, (say, e, col) in enumerate((("Gate 1", f"({p})", PURPLE), ("Gate 2", f"({q})", PURPLE), ("Join", expr, BLUE))):
         y = 284 + k * 63
@@ -407,7 +411,7 @@ def three_pages(n, short, p, last, q):
     parts = [head(f"Build X = {expr}")]
     for k, (title, lines, col) in enumerate((("1. Brackets first", [f"Gate 1: {p}", f"Gate 2: {q}"], PURPLE), ("2. The last gate", [f"Join gates 1 and 2", f"to {last}. Then join", f"{last} to X."], BLUE))):
         y = 56 + k * 208
-        parts += [box(16, y, 608, 200, col), text(34, y + 44, title, size=24, bold=True, anchor="start"), *[text(34, y + 82 + j * 31, t, size=22, anchor="start") for j, t in enumerate(lines)], *staged(expr, 290, y + 26, .95, 1 if k == 0 else 3, size=27)[0]]
+        parts += [box(16, y, 608, 200, col), text(34, y + 44, title, size=24, bold=True, anchor="start"), *[text(34, y + 82 + j * 31, t, size=22, anchor="start") for j, t in enumerate(lines)], *staged(expr, 290, y + 26 + drop, .95, 1 if k == 0 else 3, size=27)[0]]
     write(f"threes-to-circuit-{short}", f"s3-circuit-{n}", parts)
 
 
@@ -461,8 +465,104 @@ def section_3a():
     write("threes-junction", "junction", parts)
 
 
+def thief(x, y, s=1.0):
+    """Glitch with a mask and a key, as in the live picture "safe". About 105 x 90 at s = 1."""
+    key_ = lambda c, w: f'<circle cx="97" cy="40" r="6" fill="none" stroke="{c}" stroke-width="{w}"/><path d="M97 47V62M97 60h6M97 54h6" stroke="{c}" stroke-width="{w}" stroke-linecap="round" fill="none"/>'
+    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M20 78Q14 40 28 34L30 20L38 30L46 14L54 30L64 20L64 34Q78 42 72 78Q66 84 60 79Q53 86 46 79Q39 86 32 79Q26 84 20 78Z" fill="#a855f7" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+            f'<rect x="26" y="42" width="40" height="12" fill="#1e293b"/><circle cx="37" cy="48" r="5.5" fill="#ffffff"/><circle cx="55" cy="48" r="5.5" fill="#ffffff"/><circle cx="39" cy="48" r="2" fill="{INK}"/><circle cx="57" cy="48" r="2" fill="{INK}"/><path d="M38 64q9 7 18 0" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linecap="round"/>'
+            f'<path d="M72 60L92 48" stroke="{INK}" stroke-width="7" stroke-linecap="round"/><path d="M72 60L92 48" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>{key_(INK, 6)}{key_("#facc15", 3)}</g>')
+
+
+def safe_key(x, y, turn, s=1.0):
+    k = lambda c, w1, w2: f'<path d="M0 0V26" stroke="{c}" stroke-width="{w1}" stroke-linecap="round"/><circle cx="0" cy="37" r="11" fill="none" stroke="{c}" stroke-width="{w2}"/>'
+    return f'<circle cx="{x}" cy="{y}" r="{17 * s}" fill="#e2e8f0" stroke="{INK}" stroke-width="3"/><g transform="translate({x} {y}) rotate({turn}) scale({s})">{k(INK, 11, 11)}{k("#facc15", 6, 5.5)}</g>'
+
+
+def section_3b():
+    """Section 3, lessons 5 to 8 (24 Dec 2026)."""
+    for n, short, p, last, q in ((6, "not-or-and", "NOT F", "OR", "L AND T"), (7, "nor-or-not", "C NOR D", "OR", "NOT H"), (8, "xor-and-not", "A XOR B", "AND", "NOT S")):
+        three_pages(n, short, p, last, q)
+
+    # 5. The method: rows that give 1, one AND for each, OR
+    line = lambda d, c=PURPLE[1]: arrow(d, color=c, width=4)
+    parts = [head("From a truth table to an expression"), *tt("A XOR B", 24, 74, cw=54, rh=46, size=26, marks=(1, 2))]
+    for y, row, e, d in ((66, "Row 0, 1", "(NOT A) AND B", "M192 189H214V112H240"), (196, "Row 1, 0", "A AND (NOT B)", "M192 235H240")):
+        parts += [box(250, y, 374, 94, PURPLE), text(270, y + 34, row, size=22, bold=True, anchor="start", fill=PURPLE[1]), mono(437, y + 74, e, 30), line(d)]
+    parts += [box(392, 163, 90, 30, BLUE), text(437, 186, "OR", size=24, bold=True, fill=BLUE[1]), box(16, 322, 608, 138, BLUE), text(320, 352, "Join the two rows with OR:", size=22, bold=True), mono(320, 394, "X = ((NOT A) AND B)", 32), mono(320, 438, "OR (A AND (NOT B))", 32)]
+    write("threes-rows-to-expression", "s3-rows-5", parts)
+
+    parts = [head("Three inputs: the same method"), *tt("(((NOT A) AND (NOT B)) AND C) OR ((A AND B) AND C)", 16, 62, cw=40, rh=39, size=24, marks=(1, 7))]
+    for y, row, one, two, d in ((62, "Row 0, 0, 1", "((NOT A) AND (NOT B))", "AND C", "M176 160H214"), (268, "Row 1, 1, 1", "(A AND B)", "AND C", "M176 394H200V336H214")):
+        parts += [box(222, y, 402, 140, PURPLE), text(242, y + 36, row, size=23, bold=True, anchor="start", fill=PURPLE[1]), mono(423, y + 80, one, 28), mono(423, y + 118, two, 28), line(d)]
+    write("threes-rows-three-inputs", "s3-rows-three", parts + [box(368, 215, 110, 40, BLUE), text(423, 244, "OR", size=28, bold=True, fill=BLUE[1]), text(320, 455, "Yellow rows give 1. Write one expression for each.", size=22, bold=True)])
+
+    # 5. The four diagrams of its main circuit, which has five gates
+    P, Q = "(NOT A) AND B", "A AND (NOT B)"
+    expr, steps = f"({P}) OR ({Q})", {"NOT": 1, "AND": 2, "OR": 3}
+    D.expression_parts("threes-parts-rows", "s3-parts-5", "Two big brackets and a last gate", [("X =", AMBER, ["Output"], "down"), (f"({P})", PURPLE, ["Column P", "1 in row 0, 1"], "up"), ("OR", BLUE, ["Last gate"], "down"), (f"({Q})", PURPLE, ["Column Q", "1 in row 1, 0"], "up")],
+                       [("Small brackets first: NOT A and NOT B", PURPLE), ("Last: X = P OR Q", BLUE)], 26, folder=OUT2)
+    parts = [head("One column at a time"), mono(320, 78, f"X = {expr}", 25)]
+    for k, (label, how) in enumerate((("Column P", P), ("Column Q", Q), ("Column X", "P OR Q"))):
+        x, y = 213 * k + 7, 190
+        parts += [*number(x + 26, 122, k + 1, PURPLE, 17), text(x + 52, 131, label, size=24, bold=True, anchor="start", fill=PURPLE[1]), text(x + 99, 170, how, size=22, bold=True)]
+        done = tt(expr, x, y, cw=40, rh=46, size=26, work=[P, Q])
+        for r in range(5):
+            for c in range(5):
+                cell, value = done[2 * (r * 5 + c)], done[2 * (r * 5 + c) + 1]
+                if r and c >= 2:
+                    cell = re.sub(r'fill="[^"]+"', f'fill="{"#fef3c7" if c == 2 + k else "#ffffff" if c > 2 + k else "#ede9fe"}"', cell, count=1)
+                parts += [cell, value if not r or c <= 2 + k else ""]
+    write("threes-table-rows", "s3-table-5", parts + [text(320, 458, "Yellow boxes show what you write in each step.", size=21, bold=True, fill=PURPLE[1])])
+
+    s = 1.16
+    _, right, _ = staged(expr, 0, 0, s, steps=steps)
+    parts = [head("From circuit to expression"), box(16, 56, 608, 212, WHITE), *staged(expr, (640 - right) / 2, 92 - 36 * s, s, numbers=True, steps=steps)[0]]
+    for k, (nums, lines, col) in enumerate((((1, 2), [("(NOT A) and (NOT B)", 23)], PURPLE), ((3, 4), [("((NOT A) AND B) and (A AND (NOT B))", 23)], PURPLE), ((5,), [(f"X = {expr}", 23)], BLUE))):
+        y = 278 + k * 65
+        parts += [box(16, y, 608, 58, col), *[t for j, n in enumerate(nums) for t in number(42 + j * 34, y + 29, n, col, 15)], *[mono(612, y + 37, t, z, anchor="end") for t, z in lines]]
+    write("threes-to-expression-rows", "s3-expr-5", parts)
+
+    parts = []
+    for k, (title, lines, col) in enumerate((("1. Small brackets", ["Two NOT gates"], PURPLE), ("2. Big brackets", ["Two AND gates.", "A and B split."], PURPLE), ("3. The last gate", ["OR joins both", "AND gates."], BLUE))):
+        y = 6 + k * 157
+        parts += [box(8, y, 624, 151, col), text(24, y + 42, title, size=24, bold=True, anchor="start"), *[text(24, y + 78 + j * 30, t, size=22, anchor="start") for j, t in enumerate(lines)], *staged(expr, 262, y + 7 - 6 * .82, .82, k + 1, size=26, steps=steps)[0]]
+    write("threes-to-circuit-rows", "s3-circuit-5", parts)
+
+    # 6. From the story to the expression
+    parts = [head("From a story to an expression"), box(16, 58, 608, 142, GREY), text(34, 90, "1. Letters", size=24, bold=True, anchor="start", fill=PURPLE[1])]
+    for k, (letter, what) in enumerate((("F", "the filter is on"), ("L", "the lid is closed"), ("T", "the water is too warm"))):
+        parts += [mono(40, 122 + k * 31, f"{letter} = 1", 24, anchor="start"), text(134, 122 + k * 31, what, size=23, anchor="start")]
+    parts += [f'<rect x="438" y="84" width="160" height="96" rx="6" fill="#bae6fd" stroke="{INK}" stroke-width="4"/><path d="M432 84h172" stroke="{INK}" stroke-width="9" stroke-linecap="round"/><path d="M440 178q40 -12 80 0t76 0v2h-156z" fill="#fde68a"/><path d="M462 176q-10 -20 2 -40q10 -20 0 -34" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>'
+              f'<path d="M500 132l-20 -13v26z" fill="#f97316" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="520" cy="132" rx="25" ry="16" fill="#f97316" stroke="{INK}" stroke-width="2.5"/><circle cx="533" cy="128" r="3.5" fill="{INK}"/><circle cx="562" cy="118" r="5" fill="none" stroke="#ffffff" stroke-width="3"/><circle cx="572" cy="102" r="4" fill="none" stroke="#ffffff" stroke-width="3"/>',
+              box(16, 210, 608, 152, PURPLE), text(34, 242, "2. Change each part", size=24, bold=True, anchor="start", fill=PURPLE[1]),
+              text(34, 282, "The filter is not on", size=23, anchor="start"), line("M396 275H444"), mono(604, 283, "NOT F", 28, anchor="end"),
+              text(34, 322, "The lid is closed", size=23, anchor="start"), text(34, 349, "and the water is too warm", size=23, anchor="start"), line("M396 332H444"), mono(604, 341, "L AND T", 28, anchor="end"),
+              box(16, 372, 608, 96, BLUE), text(34, 404, "3. Join the parts. The story says \u201cor\u201d.", size=24, bold=True, anchor="start", fill=BLUE[1]), mono(320, 448, "X = (NOT F) OR (L AND T)", 32)]
+    write("threes-story-to-expression", "story-letters", parts)
+
+    # 7. Signal words
+    parts = [head("Which gate do the words mean?")]
+    for k, (words, kind, col) in enumerate((("both A and B", "AND", BLUE), ("A or B, or both", "OR", GREEN), ("not A", "NOT", AMBER), ("not both A and B", "NAND", BLUE), ("neither A nor B", "NOR", GREEN), ("only one of A and B", "XOR", PURPLE))):
+        y = 58 + k * 69
+        g = gate(kind, 392, y + 32, 1.15, name=False, sw=3)[0]
+        parts += [box(16, y, 608, 63, col), text(36, y + 41, words, size=26, bold=True, anchor="start"), arrow(f"M318 {y + 32}H372", color=col[1], width=4), *g, text(606, y + 41, kind, size=27, bold=True, anchor="end", fill=col[1])]
+    write("threes-signal-words", "signal-words", parts)
+
+    # 8. The two-key safe
+    parts = [head("The two-key safe"), f'<rect x="16" y="62" width="608" height="332" rx="10" fill="#e0f2fe"/><path d="M16 350H624V384a10 10 0 0 1 -10 10H26a10 10 0 0 1 -10 -10Z" fill="#64748b"/>',
+             f'<circle cx="430" cy="100" r="36" fill="#ef4444" opacity=".25"/><circle cx="430" cy="100" r="19" fill="#ef4444" stroke="{INK}" stroke-width="3"/><rect x="408" y="112" width="44" height="16" rx="3" fill="{INK}"/><path d="M394 80l-12 -8M466 80l12 -8M388 104h-14M472 104h14" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>',
+             f'<rect x="276" y="128" width="308" height="226" rx="14" fill="#475569" stroke="{INK}" stroke-width="4"/><rect x="294" y="146" width="272" height="190" rx="8" fill="#cbd5e1" stroke="{INK}" stroke-width="3"/><rect x="300" y="354" width="34" height="14" fill="{INK}"/><rect x="526" y="354" width="34" height="14" fill="{INK}"/>',
+             text(350, 184, "A", size=30, bold=True), text(510, 184, "B", size=30, bold=True), safe_key(350, 212, 90), safe_key(510, 212, 0),
+             f'<rect x="346" y="286" width="84" height="38" rx="19" fill="#ffffff" stroke="{INK}" stroke-width="3"/><circle cx="366" cy="305" r="14" fill="#64748b" stroke="{INK}" stroke-width="2.5"/>', text(448, 315, "S is off", size=24, bold=True, anchor="start"),
+             thief(24, 170, 2.2), box(16, 404, 608, 64, AMBER), text(320, 432, "Warn when only one key is turned", size=24, bold=True), text(320, 459, "and the safety switch is off.", size=24, bold=True)]
+    write("two-key-safe", "two-key-safe", parts)
+
+
 if __name__ == "__main__":
-    if "3a" not in sys.argv:   # "python3 scripts/make_logic2_diagrams.py 3a" draws only Section 3, lessons 1 to 4
+    if not {"3a", "3b"} & set(sys.argv):   # "python3 scripts/make_logic2_diagrams.py 3b" draws only Section 3, lessons 5 to 8 (3a: lessons 1 to 4)
         section_1()
         section_2()
-    section_3a()
+    if "3b" not in sys.argv:
+        section_3a()
+    if "3a" not in sys.argv:
+        section_3b()

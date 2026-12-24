@@ -505,6 +505,69 @@
       dot(242, 110, 4, "#f8fafc") + either("X", dot(290, 110, 5, "#94a3b8"), dot(290, 110, 5, "#22c55e"))
   };
 
+  // The wizard's door. Three magic stones on the left; the wizard and his cake are behind the door
+  function stone(y, name) { return either(name, oval(44, y, 24, 15, "#94a3b8"), oval(44, y, 32, 22, "#67e8f9", 'opacity=".5"') + oval(44, y + 2, 24, 13, "#22d3ee")) + word(44, y + 6, name, 17, "#0f172a"); }
+  SCENES.wizard = {
+    say: { A: ["Stone A is not pressed.", "Stone A is pressed."], B: ["Stone B is not pressed.", "Stone B is pressed."], C: ["Stone C is not pressed.", "Stone C is pressed."], X: ["The magic door stays shut.", "Creak! The wizard has cake for you."] },
+    art: sky("#312e81", "#4c1d95") + rect(84, 0, 170, 118, "#6d28d9") + line("M84 30H254M84 60H254M84 90H254M120 0V30M100 30V60M100 90V118M236 30V60M236 90V118", "#5b21b6", 2) + rect(107, 7, 96, 111, "#fef3c7", 'stroke="' + INK + '" stroke-width="4"') +
+      line("M140 116V80q0 -12 15 -12t15 12V116Z", INK, 2.5, "#2563eb") + star(147, 100, 4) + star(163, 92, 4) + dot(155, 57, 13, "#fcd9b6") + line("M143 60q12 8 24 0l-4 24l-8 10l-8 -10z", INK, 2, "#ffffff") + line("M137 48L160 14L173 48Z", INK, 2.5, "#1d4ed8") + star(157, 37, 4.5) + eyes(155, 55, 5) + line("M168 84l10 4", INK, 8) + line("M168 84l10 4", "#2563eb", 5) + line("M172 86h22l-3 6h-16z", INK, 2, "#e2e8f0") + line("M175 86V74l16 6v6z", INK, 2, "#f9a8d4") + dot(178, 71, 3, "#dc2626") +
+      '<g class="lbs-door">' + rect(113, 13, 84, 104, "#92400e") + line("M141 13V117M169 13V117", "#713f12", 2.5) + rect(113, 28, 84, 7, "#475569") + rect(113, 95, 84, 7, "#475569") + star(155, 56, 15) + dot(188, 72, 5, "#facc15") + "</g>" +
+      stone(24, "A") + stone(66, "B") + stone(108, "C") +
+      line("M268 118V94h40v24", INK, 2.5, "#78350f") + line("M272 62q-4 -14 4 -16l6 7h12l6 -7q8 2 4 16v18q-2 16 -16 16t-16 -16z", INK, 2.5, "#a16207") + dot(281, 63, 7, "#ffffff") + dot(295, 63, 7, "#ffffff") + dot(281, 63, 2.8, INK, NONE) + dot(295, 63, 2.8, INK, NONE) + line("M285 70h6l-3 6z", INK, 1.5, "#f97316") + either("X", word(288, 34, "Hoo?", 16, "#fef9c3"), word(288, 34, "Hooray!", 16, "#fde047"))
+  };
+
+  // The dragon's nest. D is a gate in front of it, H a big thermometer, and the mother dragon sleeps on the right
+  SCENES.egg = {
+    say: { D: ["The nest door is open.", "The nest door is closed."], H: ["The nest is not too hot.", "The nest is too hot."], N: ["The nest is empty.", "The egg is in the nest."], X: ["No warning. Mother dragon sleeps.", "Ding ding! Mother dragon runs to help."] },
+    art: either("H", sky("#e0f2fe", "#a8a29e"), sky("#fed7aa", "#a8a29e")) + heat(26, 38, ["!H", "H"]) + tag(26, 18, "H") +
+      line("M66 118V52Q66 18 118 18T170 52V118Z", INK, 3, "#78716c") + line("M78 118V58Q78 30 118 30T158 58V118Z", INK, 2, "#292524") + oval(118, 110, 36, 10, "#ca8a04") +
+      when("N", oval(118, 84, 17, 23, "#a7f3d0") + dot(111, 76, 4, "#059669", NONE) + dot(124, 88, 5, "#059669", NONE) + dot(123, 70, 3, "#059669", NONE)) + line("M80 108q19 10 38 0t38 0M82 114q18 8 36 0t36 0", "#facc15", 3.5) +
+      either("D", line("M158 58l24 -8v64l-24 4z", INK, 2.5, "#b45309") + line("M166 56v60M174 53v62", "#78350f", 2.5), line("M80 60V118M95 44V118M110 38V118M126 38V118M141 44V118M156 60V118M78 66H158M78 96H158", INK, 6) + line("M80 60V118M95 44V118M110 38V118M126 38V118M141 44V118M156 60V118M78 66H158M78 96H158", "#d97706", 3)) + tag(64, 36, "D") + tag(118, 128, "N") +
+      either("X", line("M190 24q0 -14 9 -14t9 14l4 5h-26z", INK, 2, "#cbd5e1"), moves("wobble", line("M190 24q0 -14 9 -14t9 14l4 5h-26z", INK, 2, "#ef4444") + dot(199, 32, 3, INK, NONE)) + line("M182 12l-7 -6M180 22h-9M216 12l7 -6M218 22h9", "#dc2626", 3.5)) +
+      either("X", line("M292 108q24 0 18 -26", INK, 9) + line("M292 108q24 0 18 -26", "#dc2626", 5) + oval(268, 102, 36, 18, "#ef4444") + line("M250 86l6 -11l7 10l8 -12l7 12l8 -10l4 12", INK, 2, "#facc15") + oval(224, 106, 21, 13, "#f87171") + line("M228 94l5 -11l6 13", INK, 2, "#fef3c7") + line("M213 104q5 4 10 0M227 104q5 4 9 0", INK, 2) + word(214, 84, "z", 15) + word(204, 70, "z", 20) + word(236, 62, "Z", 25),
+        line("M296 100q22 -4 16 -34", INK, 9) + line("M296 100q22 -4 16 -34", "#dc2626", 5) + line("M252 104V122M288 104V122", INK, 13) + line("M252 104V122M288 104V122", "#ef4444", 9) + oval(272, 90, 34, 21, "#ef4444") + line("M256 70l6 -11l7 10l8 -12l7 12l8 -10l4 14", INK, 2, "#facc15") + line("M240 86L230 66", INK, 17) + line("M240 86L230 66", "#ef4444", 13) + oval(222, 58, 23, 15, "#f87171") + line("M226 45l4 -13l8 15M214 44l0 -12l6 11", INK, 2, "#fef3c7") + dot(214, 54, 5.5, "#ffffff") + dot(228, 54, 5.5, "#ffffff") + eyes(220, 55, 7) + oval(212, 66, 5, 4, INK) + word(276, 40, "OH NO!", 16, "#991b1b"))
+  };
+
+  // The time machine: a round capsule with a hatch on the left, a window in front and a fuel gauge on the right
+  SCENES.timemachine = {
+    say: { E: ["The tank is not empty.", "The tank is empty."], H: ["The hatch is closed.", "The hatch is open."], W: ["The window is closed.", "The window is open."], X: ["Nothing happens. It is still today.", "Whoosh! Hello, dinosaur!"] },
+    art: either("X", sky("#e2e8f0", "#94a3b8") + rect(258, 14, 48, 44, "#ffffff", 'rx="4" stroke="' + INK + '" stroke-width="2.5"') + rect(258, 14, 48, 14, "#ef4444", 'rx="4" stroke="' + INK + '" stroke-width="2.5"') + word(282, 48, "TODAY", 12),
+        sky("#fde68a", "#65a30d") + line("M196 116L236 46h16L292 116Z", INK, 2, "#a8a29e") + line("M234 50q-4 14 2 18M248 48q6 12 0 22", "#dc2626", 5) + line("M238 40q-8 -10 2 -16M250 40q8 -10 -2 -20", "#78716c", 5) +
+        moves("wobble", line("M288 118V92q-2 -16 -16 -26M300 118V96q0 -18 -10 -26", INK, 2) + line("M254 118q-4 -34 14 -38V56q-22 4 -22 -10q0 -14 20 -14h12q12 0 12 14v32q20 10 22 40z", INK, 2.5, "#4ade80") + dot(262, 42, 4, "#ffffff") + dot(261, 42, 1.8, INK, NONE) + line("M246 50h18M250 50l2 5l3 -5M257 50l2 5l3 -5", INK, 1.8, "#ffffff") + line("M262 84l-10 2l-2 5", INK, 3))) +
+      when("X", moves("spin", line("M116 4a62 62 0 0 1 58 40M178 86a62 62 0 0 1 -46 46M90 132a62 62 0 0 1 -34 -32M52 56a62 62 0 0 1 36 -46", "#7c3aed", 5))) +
+      line("M88 108L74 124M146 108L160 124", INK, 7) + dot(117, 70, 46, "#38bdf8", 'stroke="' + INK + '" stroke-width="3"') + rect(73, 94, 88, 10, "#facc15", 'rx="5" stroke="' + INK + '" stroke-width="2"') + rect(111, 12, 12, 13, "#facc15") + dot(117, 9, 5, "#ef4444") +
+      dot(126, 58, 21, "#1e293b") + dot(126, 60, 11, "#fcd9b6", NONE) + eyes(126, 58, 4) + either("X", line("M121 65h10", INK, 2), oval(126, 66, 3, 4, INK)) + line("M115 57a11 11 0 0 1 22 0q-11 -6 -22 0z", INK, 1, "#7c2d12") +
+      either("W", dot(126, 58, 21, "#bae6fd", 'opacity=".45"') + dot(126, 58, 21, "none", 'stroke="' + INK + '" stroke-width="3"') + line("M114 50l8 -8M116 58l12 -12", "#ffffff", 3), dot(126, 58, 21, "none", 'stroke="' + INK + '" stroke-width="3"') + oval(158, 46, 8, 20, "#bae6fd") + line("M147 48h4", INK, 4)) + tag(126, 92, "W") +
+      either("H", rect(78, 48, 20, 42, "#0284c7", 'rx="6" stroke="' + INK + '" stroke-width="2.5"') + dot(93, 70, 2.5, "#facc15"), rect(78, 48, 20, 42, "#0f172a", 'rx="6" stroke="' + INK + '" stroke-width="2.5"') + line("M78 50L52 42V90L78 88Z", INK, 2.5, "#0284c7") + dot(57, 68, 2.5, "#facc15")) + tag(40, 28, "H") + line("M48 36L78 52", INK, 1.5) +
+      rect(186, 74, 26, 44, "#f8fafc", 'rx="4" stroke="' + INK + '" stroke-width="2.5"') + either("E", rect(190, 80, 18, 34, "#22c55e", NONE), rect(190, 109, 18, 5, "#ef4444", NONE)) + line("M160 98H186", INK, 4) + tag(199, 60, "E")
+  };
+
+  // The two-key safe. A key hole turns with its key. Glitch has one of the keys
+  function keyhole(x, name) {
+    function k(turn) { return '<g transform="rotate(' + turn + " " + x + ' 46)">' + line("M" + x + " 46V60", INK, 7) + line("M" + x + " 46V60", "#facc15", 3.5) + dot(x, 66, 7, "none", 'stroke="' + INK + '" stroke-width="7"') + dot(x, 66, 7, "none", 'stroke="#facc15" stroke-width="3.5"') + "</g>"; }
+    return dot(x, 46, 11, "#e2e8f0") + either(name, k(0), k(90)) + tag(x, 24, name);
+  }
+  function safety(x, y) { return rect(x, y, 46, 22, "#f8fafc", 'rx="11" stroke="' + INK + '" stroke-width="2.5"') + either("S", dot(x + 11, y + 11, 8, "#64748b"), dot(x + 35, y + 11, 8, "#16a34a")) + tag(x + 62, y + 11, "S"); }
+  function thief(skin, face) {   // Glitch, 60 wide, with his feet at y 86
+    return line("M20 78Q14 40 28 34L30 20L38 30L46 14L54 30L64 20L64 34Q78 42 72 78Q66 84 60 79Q53 86 46 79Q39 86 32 79Q26 84 20 78Z", INK, 2.5, skin) + line("M26 42h40v12H26z", INK, 1.5, "#1e293b") + dot(37, 48, 5.5, "#ffffff") + dot(55, 48, 5.5, "#ffffff") + eyes(47, 48, 9) + face + line("M72 60L92 48", INK, 7) + line("M72 60L92 48", skin, 4) + dot(97, 40, 6, "none", 'stroke="' + INK + '" stroke-width="6"') + dot(97, 40, 6, "none", 'stroke="#facc15" stroke-width="3"') + line("M97 47V62M97 60h6M97 54h6", INK, 5) + line("M97 47V62M97 60h6M97 54h6", "#facc15", 2.5);
+  }
+  var SAFE_KEYS = { A: ["Key A is not turned.", "Key A is turned."], B: ["Key B is not turned.", "Key B is turned."], S: ["The safety switch is off.", "The safety switch is on."] };
+  SCENES.safe = {
+    say: { A: SAFE_KEYS.A, B: SAFE_KEYS.B, S: SAFE_KEYS.S, X: ["No warning. Glitch tiptoes about.", "Warning! Glitch freezes with the key in his hand."] },
+    art: either("X", sky("#cbd5e1", "#64748b"), sky("#fecaca", "#64748b")) + rect(150, 6, 140, 112, "#475569", 'rx="8" stroke="' + INK + '" stroke-width="3.5"') + rect(160, 14, 120, 96, "#94a3b8", 'rx="5" stroke="' + INK + '" stroke-width="2.5"') + rect(166, 118, 18, 8, INK, NONE) + rect(256, 118, 18, 8, INK, NONE) +
+      keyhole(190, "A") + keyhole(250, "B") + safety(178, 82) +
+      either("X", dot(128, 24, 11, "#94a3b8") + rect(117, 32, 22, 9, INK, 'rx="2"'), moves("flash", dot(128, 24, 26, "#ef4444", 'opacity=".35"')) + dot(128, 24, 11, "#ef4444") + rect(117, 32, 22, 9, INK, 'rx="2"') + line("M108 8l-6 -5M104 24h-8M148 8l5 -4", "#dc2626", 3.5)) +
+      '<g transform="translate(-6 38)">' + either("X", thief("#a855f7", line("M38 64q9 7 18 0", INK, 2.5)), thief("#93c5fd", oval(47, 66, 5, 6, INK)) + line("M16 88l5 -10M46 90v-9M76 88l-5 -10M12 40l8 4M8 58h9", "#e0f2fe", 4) + word(46, 10, "FREEZE!", 15, "#991b1b")) + "</g>"
+  };
+  SCENES.safedoor = {
+    say: { A: SAFE_KEYS.A, B: SAFE_KEYS.B, S: SAFE_KEYS.S, X: ["The safe stays shut.", "Click! Inside is the bank\u2019s oldest teddy bear."] },
+    art: sky("#dbeafe", "#64748b") + rect(107, 7, 96, 112, "#475569", 'rx="4" stroke="' + INK + '" stroke-width="3.5"') + rect(113, 13, 84, 102, "#1e293b") + rect(113, 98, 84, 17, "#facc15") + glow("M155 60L113 13H197Z", ".35") +
+      dot(141, 42, 8, "#b45309") + dot(169, 42, 8, "#b45309") + dot(155, 52, 17, "#d97706") + oval(155, 84, 19, 21, "#d97706") + oval(155, 58, 7, 5, "#fef3c7", NONE) + eyes(155, 49, 6) + dot(155, 56, 2.5, INK, NONE) + dot(136, 80, 7, "#d97706") + dot(174, 80, 7, "#d97706") + dot(142, 104, 8, "#d97706") + dot(168, 104, 8, "#d97706") + line("M155 71l-10 -5v10zM155 71l10 -5v10z", INK, 1.5, "#dc2626") +
+      '<g class="lbs-door">' + rect(113, 13, 84, 104, "#94a3b8", 'rx="3" stroke="' + INK + '" stroke-width="3"') + rect(121, 21, 68, 88, "#cbd5e1", 'rx="3" stroke="' + INK + '" stroke-width="2"') + dot(155, 64, 20, "#475569") + line("M155 44V84M135 64H175", "#e2e8f0", 4) + dot(155, 64, 6, "#facc15") + "</g>" +
+      rect(222, 6, 88, 104, "#475569", 'rx="6" stroke="' + INK + '" stroke-width="3"') + keyhole(246, "A") + keyhole(286, "B") + safety(230, 82) +
+      '<g transform="translate(-4 38)">' + either("X", thief("#a855f7", line("M38 66q9 -6 18 0", INK, 2.5)), thief("#a855f7", oval(47, 66, 6, 6, INK)) + word(50, 8, "A BEAR?!", 15)) + "</g>"
+  };
+
   // Makes the picture. set(values, x) shows a row; x is null when the output is not known yet. win() adds the stars
   function make(name) {
     var s = SCENES[name], box = document.createElement("div"), text = document.createElement("p");

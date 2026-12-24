@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two steps to draw the circuit for X = (A XOR B) AND (NOT S). Step 1: draw the gates in the brackets, A XOR B and NOT S. Step 2: join both gates to the last gate, AND, and join AND to X.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Build X = (A XOR B) AND (NOT S)</text>
+  <rect x="16" y="56" width="608" height="200" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="34" y="100" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Brackets first</text>
+  <text x="34" y="138" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Gate 1: A XOR B</text>
+  <text x="34" y="169" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Gate 2: NOT S</text>
+  <path d="M301.4 82.0H309.9V106.7H327.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M301.4 150.4H318.5V125.7H327.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M301.4 218.8H327.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <text x="283" y="92" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="283" y="160" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="283" y="229" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">S</text>
+  <path d="M327.1 104.8H336.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M327.1 127.6H336.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M393.2 116.2H397.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(320.2 87.7) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
+  <text x="365.81000000000006" y="120.076" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <path d="M327.1 218.8H336.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M388.6 218.8H397.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(320.2 190.3) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
+  <circle cx="384.1" cy="218.79999999999998" r="4.6" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="350.99" y="222.676" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <rect x="16" y="264" width="608" height="200" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="308" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. The last gate</text>
+  <text x="34" y="346" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Join gates 1 and 2</text>
+  <text x="34" y="377" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">to AND. Then join</text>
+  <text x="34" y="408" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">AND to X.</text>
+  <path d="M301.4 290.0H309.9V314.7H327.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M301.4 358.4H318.5V333.7H327.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M301.4 426.8H327.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M397.4 324.2H405.9V383.1H423.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M397.4 426.8H414.4V402.1H423.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M493.3 392.6H514.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <text x="283" y="300" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="283" y="368" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="283" y="437" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">S</text>
+  <text x="530" y="402" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M327.1 312.8H336.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M327.1 335.6H336.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M393.2 324.2H397.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(320.2 295.7) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
+  <text x="365.81000000000006" y="328.07599999999996" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <path d="M327.1 426.8H336.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M388.6 426.8H397.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(320.2 398.3) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
+  <circle cx="384.1" cy="426.79999999999995" r="4.6" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="350.99" y="430.67599999999993" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <path d="M423.0 381.2H429.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M423.0 404.0H429.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M484.6 392.6H493.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(416.2 364.1) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
+  <text x="454.92" y="396.476" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+</svg>
