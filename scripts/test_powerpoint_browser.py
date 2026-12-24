@@ -128,7 +128,83 @@ async def main():
                 if await pg.locator(CUR + f".ppt-frame[aria-label^='{name}']").count(): return   # it is selected already
                 key = {"Sailing boat": "sailboat"}.get(name, name.lower())
                 await press(CUR + f".ppt-slide.is-live .ppt-pic:has(img[src$='/{key}.svg'])")
+            # Section 6: shapes. An object is found by its name, as in the Selection Pane
+            KINDS = {"Text Box": "text", "Rectangle": "rect", "Rounded Rectangle": "round", "Oval": "oval", "Triangle": "tri", "Right Arrow": "right", "Down Arrow": "down", "Star": "star", "Speech Bubble": "bubble"}
+            tab = CUR + ".ppt-pictab:not(.is-off) "
+            async def pick_obj(names):   # one or more objects: click, then Shift + click. On a phone: the Selection Pane when it is there
+                if phone and await pg.locator(CUR + ".ppt-rb-pane").count():
+                    if not await pg.is_visible(CUR + ".ppt-pane"): await press(CUR + ".ppt-rb-pane")
+                    for k, nm in enumerate(names):
+                        row = CUR + f".ppt-pane-row:has(strong:text-is('{nm}'))"
+                        if k == 0: await press(row + " .ppt-pane-name")
+                        elif await pg.get_attribute(row + " .ppt-pane-name", "aria-pressed") != "true": await press(row + " .ppt-pane-add")
+                    return
+                if len(names) == 1 and await pg.locator(CUR + f".ppt-frame[aria-label^='{names[0]}, ']").count(): return
+                await pg.click(CUR + ".ppt-slide.is-live", position={"x": 3, "y": 3}) if not phone else None
+                for k, nm in enumerate(names):
+                    el = pg.locator(CUR + f".ppt-slide.is-live .ppt-pic:is([aria-label^='{nm}:'], [aria-label^='{nm},'])") if nm.split(" ")[-1].isdigit() else pg.locator(CUR + f".ppt-slide.is-live .ppt-pic:has(img[src$='/{nm.lower()}.svg'])")
+                    if phone: await el.tap(force=True)
+                    else:
+                        r = await el.bounding_box(); h6 = await el.evaluate("e => { const r = e.getBoundingClientRect(), t = (x, y) => { const q = document.elementsFromPoint(x, y).map(z => z.closest('.ppt-pic')).filter(Boolean)[0]; return q === e; }; for (const [a, b] of [[.5, .5], [.1, .1], [.9, .9], [.5, .1], [.5, .9], [.1, .9]]) if (t(r.left + r.width * a, r.top + r.height * b)) return [r.width * a, r.height * b]; return null; }")
+                        await pg.keyboard.down("Shift") if k else None
+                        await pg.mouse.click(r["x"] + h6[0], r["y"] + h6[1])
+                        await pg.keyboard.up("Shift") if k else None
+            choose6 = lambda t: press(CUR + f".ppt-textbox .wd-opt >> text=/^{re.escape(t)}$/")
+            async def nudge(dx, dy):   # moves what is selected, in cm
+                if phone:
+                    for v, a, z in ((dx, "right", "left"), (dy, "down", "up")):
+                        for _ in range(round(abs(v) * 2)): await press(tab + (f".ppt-pb-{a}" if v > 0 else f".ppt-pb-{z}"))
+                elif abs(dx) + abs(dy) > 0.1:
+                    r, k = await pg.locator(CUR + ".ppt-frame").bounding_box(), await CM(); x, y = r["x"] + r["width"] * 0.3, r["y"] + r["height"] * 0.3
+                    await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x + dx / k / 2, y + dy / k / 2, steps=3); await pg.mouse.move(x + dx / k, y + dy / k, steps=5); await pg.mouse.up(); await pg.wait_for_timeout(40)
+            async def shape_line(l):   # True when it was a line about shapes
+                m = re.match(r"\[Insert (.+?) on slide (\d+)(?:: (.+))?\]$", l)
+                if m and m[1] in KINDS:
+                    await go(int(m[2]) - 1)
+                    if m[1] == "Text Box": await press(CUR + ".ppt-rb-textbox")
+                    else: await press(CUR + ".ppt-rb-shape"); await press(CUR + f".ppt-gallery [data-pick={KINDS[m[1]]}]")
+                    if m[3]:
+                        if phone and m[1] != "Text Box": await press(CUR + ".ppt-panel .ppt-type")
+                        await pg.keyboard.type(m[3])
+                        if not phone: await pg.keyboard.press("Escape")
+                    return True
+                m = re.match(r"\[Delete (.+ \d+) from slide (\d+)\]$", l)
+                if m:
+                    await go(int(m[2]) - 1); await pick_obj([m[1]])
+                    if phone: await press(tab + ".ppt-pb-del")
+                    else: await pg.keyboard.press("Delete")
+                    return True
+                m = re.match(r"\[Words in (.+), slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[2]) - 1); await pick_obj([m[1]])
+                    if phone: await press(CUR + ".ppt-panel .ppt-type")
+                    await pg.keyboard.type(m[3]); return True
+                m = re.match(r"\[(Bring|Send) (.+) to the (?:front|back), slide (\d+)\]$", l)
+                if m: await go(int(m[3]) - 1); await pick_obj([m[2]]); await press(tab + (".ppt-pb-front" if m[1] == "Bring" else ".ppt-pb-back")); return True
+                m = re.match(r"\[(Align|Distribute|Group|Ungroup)( \w+)?, slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[3]) - 1); await pick_obj(m[4].split(" + "))
+                    if m[2]: await press(tab + ".ppt-pb-align"); await choose6(m[1] + m[2])
+                    elif m[1] == "Group" and not phone: await pg.keyboard.press("Control+g")
+                    else: await press(tab + ".ppt-pb-" + m[1].lower())
+                    return True
+                m = re.match(r"\[Move (.+), slide (\d+): ([\d.]+) cm (left|right|up|down)\]$", l)
+                if m: await go(int(m[2]) - 1); await pick_obj([m[1]]); v = float(m[3]) * (-1 if m[4] in ("left", "up") else 1); await nudge(*((v, 0) if m[4] in ("left", "right") else (0, v))); return True
+                m = re.match(r"\[Shape (.+), slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[2]) - 1); await pick_obj([m[1]])
+                    for w in m[3].split(", "):
+                        v = re.match(r"([\d.]+) cm (wide|high|from the left|from the top)$", w)
+                        if v and v[2] in ("wide", "high"): await pg.fill(tab + f".wd-cmbox:has-text('{'Width' if v[2] == 'wide' else 'Height'}') input", v[1]); await pg.keyboard.press("Enter")
+                        elif v: r = await shape_of(".ppt-frame"); await nudge(*((float(v[1]) - r[0], 0) if v[2] == "from the left" else (0, float(v[1]) - r[1])))
+                        elif w.startswith("Fill"): await press(tab + ".ppt-pb-fill"); await choose6(w[5:])
+                        elif w.startswith("Outline"): await press(tab + ".ppt-pb-outline"); await choose6(w[8:])
+                        elif w.startswith("Weight"): await press(tab + ".ppt-pb-outline"); await choose6(w[7:])
+                        elif w.startswith("Text"): await press(tab + ".ppt-pb-look"); await choose6(w[5:].replace(" pt", ""))
+                    return True
+                return False
             for l in extra:
+                if await shape_line(l): continue
                 m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
                 if m:
                     i, name = int(m[3]) - 1, m[2]
