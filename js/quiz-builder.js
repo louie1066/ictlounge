@@ -12,6 +12,7 @@
 
   /* ---------- 1. The quiz ---------- */
   let quiz = { title: "", questions: [] }, open = 0, saveTimer = 0;
+  let picking = false, undo = null; const picked = new Set();   // choosing questions to delete, and the last ones deleted
   const blank = () => ({ q: "", options: ["", "", "", ""], correct: 0, secs: Number($("[data-secs]").value), explain: "", img: "", alt: "", check: "" });   // "check" is the sentence from the notes behind a question AI wrote. It is emptied when the teacher accepts it.
   const empty = (q) => !q.q.trim() && !q.options.some((o) => o.trim()) && !q.img;
   // A short text that changes whenever the quiz does, used to see if there is anything to save. Long pictures are sampled.
@@ -44,6 +45,7 @@
   /* ---------- 2. Question cards ---------- */
   function card(q, i) {
     const bad = problem(q), id = "bb-" + i;
+    if (picking) return '<li class="bb-card' + (picked.has(q) ? " is-picked" : "") + '" data-i="' + i + '"><label class="bb-open"><input type="checkbox" data-pick' + (picked.has(q) ? " checked" : "") + "><b>" + (i + 1) + "</b><span>" + (esc(q.q) || "New question") + '</span><em class="' + (bad || q.check ? "is-bad" : "is-ok") + '">' + stateOf(q) + "</em></label></li>";
     return '<li class="bb-card' + (i === open ? " is-open" : "") + '" data-i="' + i + '"><div class="bb-head"><button type="button" class="bb-open" aria-expanded="' + (i === open) + '" data-do="open"><b>' + (i + 1) + '</b><span data-head>' + (esc(q.q) || "New question") + '</span><em data-state class="' + (bad || q.check ? "is-bad" : "is-ok") + '">' + stateOf(q) + "</em></button></div>" +
       (i !== open ? "" : '<div class="bb-body"><div class="np-field"><label for="' + id + '-q">Question</label><textarea id="' + id + '-q" class="pdf-text" data-f="q" rows="2" maxlength="240">' + esc(q.q) + "</textarea></div>" +
       '<fieldset class="bb-options"><legend>Answers. Mark the right one with the circle.</legend>' + q.options.map((o, k) => '<div class="bb-option bq-a' + k + '"><label class="bb-right"><input type="radio" name="' + id + '-right" data-right="' + k + '"' + (q.correct === k ? " checked" : "") + '><span class="visually-hidden">Answer ' + BQ.LETTERS[k] + ' is right</span></label><b aria-hidden="true">' + BQ.LETTERS[k] + '</b><input type="text" class="pdf-text" data-o="' + k + '" maxlength="120" value="' + esc(o) + '" aria-label="Answer ' + BQ.LETTERS[k] + '"' + (k > 1 ? ' placeholder="Optional"' : "") + "></div>").join("") + "</fieldset>" +
@@ -56,6 +58,9 @@
   function draw(focus) {
     if (!quiz.questions.length) quiz.questions.push(blank());
     open = Math.min(open, quiz.questions.length - 1);
+    if (open >= 0 || quiz.questions.every(empty)) picking = false;   // something else opened a card, so selecting is over
+    if (undo && undo.quiz !== quiz) undo = null;   // deleted questions only go back into the quiz they came from
+    $("[data-undo]").hidden = !undo;
     list.innerHTML = quiz.questions.map(card).join(""); $("[data-title]").value = quiz.title;
     count(); keep();
     if (focus) { const el = list.querySelector(".is-open " + focus) || list.querySelector(".is-open textarea"); if (el) el.focus(); }
@@ -64,6 +69,11 @@
     const n = quiz.questions.filter((q) => !empty(q)).length, ok = quiz.questions.filter((q) => !problem(q)).length, look = quiz.questions.filter((q) => q.check).length;
     $("[data-count]").textContent = BQ.plural(n, "question") + (ok < n ? ", " + (n - ok) + " not finished" : "") + (look ? ", " + look + " to check" : "") + ". The most is " + MAX + ".";
     $("[data-add]").disabled = quiz.questions.length >= MAX;
+    $("[data-select]").hidden = picking || quiz.questions.length < 2; $("[data-pick-bar]").hidden = !picking;
+    if (!picking) return;
+    const chosen = quiz.questions.filter((q) => picked.has(q)).length, all = chosen === quiz.questions.length;
+    $("[data-pick-count]").textContent = chosen + " selected"; $("[data-pick-all]").textContent = all ? "Select none" : "Select all";
+    $("[data-pick-delete]").disabled = !chosen;
   }
   const at = (el) => Number(el.closest("[data-i]").dataset.i);
   function changed(el) {   // updates one card in place, so the typing cursor does not move
@@ -73,6 +83,7 @@
   }
   list.addEventListener("input", (e) => {
     const el = e.target, q = quiz.questions[at(el)];
+    if (picking) { if (el.checked) picked.add(q); else picked.delete(q); el.closest("li").classList.toggle("is-picked", el.checked); return count(); }
     if (el.dataset.f) q[el.dataset.f] = el.dataset.f === "secs" ? Number(el.value) : el.value;
     else if (el.dataset.o) q.options[el.dataset.o] = el.value;
     else if (el.dataset.right) q.correct = Number(el.dataset.right);
@@ -91,11 +102,34 @@
       qs[i].check = ""; const n = toCheck(i); open = n; draw(".bb-open");
       say(n < 0 ? "All the questions are checked." : "Accepted. Now check question " + (n + 1) + "."); return n < 0 ? $("[data-add]").focus() : undefined;
     }
-    if (does === "delete") { undo = { q: qs.splice(i, 1)[0], i: i }; const n = undo.q.check ? toCheck(i) : -1; open = n < 0 ? Math.max(0, i - 1) : n; draw(n < 0 ? "textarea" : ".bb-open"); say("Question deleted."); $("[data-undo]").hidden = false; }
+    if (does === "delete") { const q = remove([i]); const n = q.check ? toCheck(i) : -1; open = n < 0 ? Math.max(0, i - 1) : n; draw(n < 0 ? "textarea" : ".bb-open"); say("Question deleted."); }
   });
   const toCheck = (i) => { const next = quiz.questions.findIndex((q, k) => k >= i && q.check); return next < 0 ? quiz.questions.findIndex((q) => q.check) : next; };   // the next question to check, or -1
-  let undo = null, picFor = 0;
-  $("[data-undo]").addEventListener("click", () => { if (undo) { quiz.questions.splice(undo.i, 0, undo.q); open = undo.i; undo = null; draw("textarea"); say("Question put back."); } $("[data-undo]").hidden = true; });
+  let picFor = 0;
+  function remove(places) {   // takes out the questions at these places (lowest first), remembers them for undo, and gives back the first one
+    undo = { quiz: quiz, items: places.map((i) => ({ q: quiz.questions[i], i: i })) };
+    quiz.questions = quiz.questions.filter((q, i) => !places.includes(i));
+    $("[data-undo]").textContent = places.length > 1 ? "Put the " + places.length + " questions back" : "Put the question back";
+    return undo.items[0].q;
+  }
+  $("[data-undo]").addEventListener("click", () => {
+    if (!undo) return;
+    const items = undo.items, n = items.length;
+    if (n > 1 && quiz.questions.every(empty)) quiz.questions = [];   // the empty card that took their place
+    if (quiz.questions.length + n > MAX) return say("There is no room to put " + (n > 1 ? "them" : "it") + " back. A quiz can have " + MAX + " questions at most.", true);
+    items.forEach((x) => quiz.questions.splice(x.i, 0, x.q)); undo = null; open = n > 1 ? -1 : items[0].i;
+    draw(n > 1 ? "" : "textarea"); say(n > 1 ? n + " questions put back." : "Question put back."); if (n > 1) $("[data-select]").focus();
+  });
+
+  // Selecting several questions to delete at once. Each card becomes one big tick box, and a bar with the buttons stays in view.
+  $("[data-select]").addEventListener("click", () => { picking = true; picked.clear(); open = -1; draw(); say(""); list.querySelector("[data-pick]").focus(); });
+  $("[data-pick-all]").addEventListener("click", () => { const all = quiz.questions.every((q) => picked.has(q)); picked.clear(); if (!all) quiz.questions.forEach((q) => picked.add(q)); draw(); });
+  $("[data-pick-done]").addEventListener("click", () => { picking = false; draw(); $("[data-select]").focus(); });
+  $("[data-pick-delete]").addEventListener("click", () => {
+    const places = quiz.questions.map((q, i) => (picked.has(q) ? i : -1)).filter((i) => i >= 0);
+    remove(places); picking = false; picked.clear(); open = -1; draw();
+    say(BQ.plural(places.length, "question") + " deleted."); $("[data-undo]").focus();   // moves the page up to the message, with the undo button ready
+  });
   $("[data-add]").addEventListener("click", () => { quiz.questions.push(blank()); open = quiz.questions.length - 1; draw("textarea"); });
   $("[data-title]").addEventListener("input", (e) => { quiz.title = e.target.value; keep(); });
   $("[data-secs]").addEventListener("change", (e) => { quiz.questions.forEach((q) => { q.secs = Number(e.target.value); }); draw(); say("Every question now has " + e.target.value + " seconds."); });
@@ -202,14 +236,28 @@
     open = -1; draw();
   }
   const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  $("[data-ready]").addEventListener("click", async () => {
-    const pick = $("[data-ready-pick]"), n = Number($("[data-ready-count]").value); if (!pick.value) return say("Choose a unit first.", true);
+  // Ready-made questions: choosing a part of the site loads its units (quiz-sets/<part>.json, made by generate.py) into the second list.
+  let units = [];
+  $("[data-ready-part]").addEventListener("change", async (e) => {
+    const part = e.target.value, pick = $("[data-ready-pick]"), option = (v, text) => '<option value="' + v + '">' + esc(text) + "</option>";
+    units = []; pick.disabled = true; pick.innerHTML = option("", part ? "Loading..." : "Choose a part of the site first");
+    if (!part) return;
     try {
-      const r = await fetch("quiz-sets/" + pick.value + ".json"); if (!r.ok) throw new Error("load");
-      const all = mix(await r.json()).slice(0, n);
-      if (!quiz.title) quiz.title = pick.options[pick.selectedIndex].text;
-      add(all.map((x) => { const q = blank(); q.q = x.q; q.explain = x.e || ""; const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
-    } catch (e) { say("The questions could not be loaded. Check your internet connection.", true); }
+      const r = await fetch("quiz-sets/" + part + ".json"); if (!r.ok) throw new Error("load");
+      const all = await r.json(); if (e.target.value !== part) return;   // another part was chosen while this one was loading
+      units = all; const total = all.reduce((n, u) => n + u.qs.length, 0);
+      pick.innerHTML = (all.length > 1 ? option("all", "All of them (" + total + " questions)") : "") + all.map((u, i) => option(i, u.n + " (" + u.qs.length + ")")).join(""); pick.disabled = false;
+    } catch (err) { if (e.target.value === part) { e.target.value = ""; pick.innerHTML = option("", "Choose a part of the site first"); say("The questions could not be loaded. Check your internet connection.", true); } }
+  });
+  $("[data-ready]").addEventListener("click", () => {
+    const part = $("[data-ready-part]"), pick = $("[data-ready-pick]").value, n = Number($("[data-ready-count]").value);
+    if (!part.value) return say("Choose a part of the site first.", true);
+    if (!units.length) return say("The questions are still loading. Try again in a moment.", true);
+    const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct])));
+    const left = (pick === "all" ? units.flatMap((u) => u.qs) : units[pick].qs).filter((x) => !used.has(key(x.q, x.c))), some = mix(left).slice(0, n);
+    if (!some.length) return say("All of these questions are already in your quiz. Choose another unit or section.", true);
+    if (!quiz.title) quiz.title = (pick === "all" ? part.options[part.selectedIndex].text : units[pick].n.replace(/^\d+\. /, "")).slice(0, 80);
+    add(some.map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
   });
   $("[data-clear]").addEventListener("click", () => { undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw("textarea"); say("Started a new quiz."); $("[data-undo-all]").hidden = false; });
   let undoAll = null;

@@ -25,6 +25,16 @@
 .bb-open em { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-style: normal; font-weight: 700; }
 .bb-open .is-ok { background: #d8f5e3; color: #14532d; }
 .bb-open .is-bad { background: #ffe3c9; color: #7a3200; }
+/* Selecting questions to delete: each card is a tick box, and the bar stays at the bottom of the screen while the list is in view */
+.bb-listbox { min-width: 0; }
+label.bb-open input { width: 22px; height: 22px; flex: none; accent-color: #6a35e8; }
+label.bb-open:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; }
+.bb-card.is-picked { border-color: #6a35e8; box-shadow: inset 5px 0 0 #6a35e8; }
+.bb-pickbar { position: sticky; bottom: 8px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 12px; border: 2px solid #6a35e8; border-radius: 10px; background: var(--surface); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.bb-pickbar strong { flex: 1 0 6.5rem; }
+.bb-pickbar .pdf-small { min-height: 44px; }
+.bb-pickbar .bb-pick-delete { border-color: #b91c1c; background: #b91c1c; color: #fff; }
+.bb-pickbar .bb-pick-delete:hover:not(:disabled) { background: #991b1b; }
 .bb-body { display: grid; gap: 14px; padding: 12px; border-top: 1px solid var(--border); }
 .bb-options { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
 .bb-options legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
