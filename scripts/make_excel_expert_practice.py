@@ -671,6 +671,9 @@ def section_8():
                 ta.write_formula(f"G{r}", f"=SUM({rng})", n0, v)
                 ta.write_formula(f"H{r}", f"=G{r}/G$4", pct, v / 24600)
             pic(ta, "J1", 4)
+        for ws in wb.worksheets():   # one page each when printed, so no chart is cut
+            ws.set_landscape()
+            ws.fit_to_pages(1, 1)
         wb.close()
         print("wrote", path)
 
