@@ -4,53 +4,110 @@
    Go plays the "plays" (lists of taps): after every tap Tobbo must be where the puzzle's own solution puts Tobbo. When all of
    them work it is the child's turn: play the game to the end with the buttons or the arrow keys, and the puzzle is won.
    "own": cards where any blocks are right. "into": the card new blocks go into first.
-   tap(), test() and goal() are the rule book: generate.py has the same rules (bc_game_tap, bc_game_test).
+   Section 2: "seal": [x, y] puts a seal on the snow. Its card "beat" (Each beat) runs by itself: one block on every beat, and
+   after the last block it starts again. The card "meet" (When we meet) runs when Tobbo and the seal come to the same square; it
+   ends the card that was running. In "plays" the word "beat" is one beat. While the child plays, the beat starts with the
+   first tap or the Start button; Pause stops it and Slower makes it 2 seconds.
+   tap(), beat(), test() and goal() are the rule book: generate.py has the same rules (bc_game_tap, bc_game_beat, bc_game_test).
    Styles: "Tobbo's Game Workshop" block at the end of css/styles.css. */
 (function () {
   "use strict";
   var core = typeof module !== "undefined" && module.exports ? require("./blocks-course.js") : null;      // node: to test the rules
 
   // ---------- Rules ----------
-  // Where the game is now: Tobbo's square and what is still on the snow.
-  function begin(p) { return { x: p.pip[0], y: p.pip[1], left: (p.presents || []).slice() }; }
+  // Where the game is now: Tobbo's square and what is still on the snow, and the seal's square and how many beats have gone.
+  function begin(p) {
+    var now = { x: p.pip[0], y: p.pip[1], left: (p.presents || []).slice() };
+    if (p.seal) { now.sx = p.seal[0]; now.sy = p.seal[1]; now.beat = 0; }
+    return now;
+  }
 
-  // One tap runs one card from where Tobbo is now. Returns {steps, reason, now}. A step that is blocked ends the card
-  // ("edge" or "bump"), and Tobbo stays on the last square.
-  function tap(p, now, program) {
-    var r = core.simulate({ cols: p.cols, rows: p.rows, pip: [now.x, now.y], presents: now.left, things: p.things, blocks: [] }, program);
-    var end = r.steps[r.steps.length - 1] || now, took = r.steps.filter(function (s) { return s.pick; });
-    return {
-      steps: r.steps, reason: r.reason === "empty" || r.failAt >= 0 ? r.reason : "",
-      now: { x: end.x, y: end.y, left: now.left.filter(function (a) { return !took.some(function (s) { return s.x === a[0] && s.y === a[1]; }); }) }
-    };
+  // One block from square x, y. first: the square that Back to start goes to. An action (jump, dance, sing) stays on the square.
+  var MOVE = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  function move(p, x, y, b, first) {
+    var step = { op: b.op, path: b.path, x: x, y: y, pick: false }, way = MOVE[b.op];
+    if (b.op === "back-to-start") { step.x = first[0]; step.y = first[1]; }
+    if (!way) return step;
+    var nx = x + way[0], ny = y + way[1];
+    if (nx < 0 || ny < 0 || nx >= p.cols || ny >= p.rows) step.fail = "edge";
+    else if ((p.things || []).some(function (t) { return (t.type === "snowman" || t.type === "ice") && t.at[0] === nx && t.at[1] === ny; })) step.fail = "bump";
+    if (step.fail) { step.tx = nx; step.ty = ny; } else { step.x = nx; step.y = ny; }
+    return step;
+  }
+
+  // Runs a card from where Tobbo is now. Returns {steps, reason, met, now}. A step that is blocked ends the card ("edge" or
+  // "bump"), and Tobbo stays on the last square. meets: stop on the seal's square.
+  function runCard(p, start, program, meets) {
+    var now = Object.assign({}, start), ops = core.flatten(program), r = { steps: [], reason: ops.length ? "" : "empty", met: false, now: now };
+    ops.every(function (b) {
+      var step = move(p, now.x, now.y, b, p.pip), moved = step.x !== now.x || step.y !== now.y;
+      r.steps.push(step);
+      if (step.fail) { r.reason = step.fail; return false; }
+      now.x = step.x; now.y = step.y;
+      if (!moved) return true;
+      step.pick = now.left.some(function (a) { return a[0] === now.x && a[1] === now.y; });
+      if (step.pick) now.left = now.left.filter(function (a) { return a[0] !== now.x || a[1] !== now.y; });
+      r.met = !!meets && now.x === now.sx && now.y === now.sy;
+      return !r.met;
+    });
+    return r;
+  }
+
+  // One tap runs one card. meet: the "When we meet" card, if the game has one. When they meet, "at" is the game just before
+  // that card and "then" is what the card did.
+  function met(p, r, meet) {
+    if (r.met) { r.at = r.now; r.then = runCard(p, r.now, meet); r.now = r.then.now; }
+    return r;
+  }
+  function tap(p, now, program, meet) { return met(p, runCard(p, now, program, !!meet), meet); }
+
+  // One beat runs the next block of the seal's card.
+  function beat(p, start, program, meet) {
+    var now = Object.assign({}, start), ops = core.flatten(program), r = { steps: [], reason: "empty", met: false, now: now };
+    if (!ops.length) return r;
+    var step = move(p, now.sx, now.sy, ops[now.beat % ops.length], p.seal), moved = step.x !== now.sx || step.y !== now.sy;
+    r.steps.push(step);
+    r.reason = step.fail || "";
+    now.beat++; now.sx = step.x; now.sy = step.y;
+    r.met = !!meet && moved && now.x === now.sx && now.y === now.sy;
+    return met(p, r, meet);
   }
 
   function goal(p, now) { return !now.left.length && (!p.tree || now.x === p.tree[0] && now.y === p.tree[1]); }
 
-  // All the test plays, up to the first tap that goes wrong. Returns {ok, reason, src, play, at, want}: want is the right square.
+  function same(a, b) { return a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && a.left.length === b.left.length; }
+
+  // All the test plays, up to the first tap or beat that goes wrong. Returns {ok, reason, src, play, at, want}: src is the card
+  // to look at and want is the right square. An "own" card is always right, so the solution plays with the child's own card.
   function test(p, scripts) {
     var right = core.scriptsFromJSON(p.solution, p.events), own = p.own || [], bad = null;
-    own.forEach(function (src) { if (!bad && !core.flatten(scripts[src]).length) bad = { ok: false, reason: "empty", src: src, play: -1, at: -1 }; });
+    own.forEach(function (src) { right[src] = scripts[src]; if (!bad && !core.flatten(scripts[src]).length) bad = { ok: false, reason: "empty", src: src, play: -1, at: -1 }; });
     if (bad) return bad;
+    function go(now, src, cards) { return (src === "beat" ? beat : tap)(p, now, cards[src] || [], cards.meet); }
     for (var i = 0; i < p.plays.length; i++) {
       var a = begin(p), b = begin(p);
       for (var k = 0; k < p.plays[i].length; k++) {
-        var src = p.plays[i][k], r = tap(p, a, scripts[src] || []);
-        a = r.now; b = tap(p, b, right[src]).now;
-        var why = r.reason || (a.x !== b.x || a.y !== b.y || a.left.length !== b.left.length ? "wrong" : "");
-        if (why) return { ok: false, reason: why, src: src, play: i, at: k, want: [b.x, b.y] };
+        var src = p.plays[i][k], r = go(a, src, scripts), w = go(b, src, right), end = w.at || w.now;
+        var why = r.reason && !w.reason ? r.reason : !same(r.at || r.now, end) || r.met !== w.met ? "wrong" : "";
+        if (!why && r.met) {
+          why = r.then.reason && !w.then.reason ? r.then.reason : same(r.now, w.now) ? "" : "wrong";
+          if (why) { src = "meet"; end = w.now; }
+        }
+        if (why) return { ok: false, reason: why, src: src, play: i, at: k, want: src === "beat" ? [end.sx, end.sy] : [end.x, end.y] };
+        a = r.now; b = w.now;
       }
     }
     return { ok: true, reason: "" };
   }
 
   var KEYS = ["key-up", "key-left", "key-right", "key-down", "key-star"];
-  var RULES = { begin: begin, tap: tap, goal: goal, test: test };
+  var RULES = { begin: begin, tap: tap, beat: beat, goal: goal, test: test };
   if (core) { module.exports = RULES; return; }
 
   // ---------- The game on the page ----------
   var ARROW = { "key-up": "up", "key-down": "down", "key-left": "left", "key-right": "right" };
-  var NAME = { "key-up": "the up button", "key-down": "the down button", "key-left": "the left button", "key-right": "the right button", "key-star": "the star button" };
+  var NAME = { "key-up": "the up button", "key-down": "the down button", "key-left": "the left button", "key-right": "the right button", "key-star": "the star button", beat: "the seal", meet: "the meeting" };
+  var SLOW = "computelounge-blocks-slower";                      // the Slower switch, remembered in this browser
   var KEYBOARD = { ArrowUp: "key-up", ArrowDown: "key-down", ArrowLeft: "key-left", ArrowRight: "key-right", s: "key-star", S: "key-star" };
 
   // K: the parts of js/blocks-course.js that a game uses (see the call at the end of that file).
@@ -66,6 +123,25 @@
         (ARROW[src] ? '<g fill="#fff" transform="translate(6 6) scale(.8)">' + K.BLOCK_ICON[ARROW[src]] + '</g>'
           : '<path d="M30 11 L35.5 23.5 L49 25 L39 34 L42 47.5 L30 40.5 L18 47.5 L21 34 L11 25 L24.5 23.5Z" fill="#facc15"/>') + '</svg>';
     });
+
+    // The seal and its two cards, and the Back to start block.
+    var SEAL = '<ellipse cx="50" cy="91" rx="34" ry="5" fill="rgba(0,40,80,.15)"/><path d="M24 70 Q6 74 6 88 Q20 92 32 84Z M76 70 Q94 74 94 88 Q80 92 68 84Z" fill="#475569"/>' +
+      '<path d="M50 12 Q76 12 76 40 Q88 60 80 80 Q74 92 50 92 Q26 92 20 80 Q12 60 24 40 Q24 12 50 12Z" fill="#64748b" stroke="#334155" stroke-width="2.5"/>' +
+      '<path d="M50 56 Q66 56 68 74 Q66 88 50 88 Q34 88 32 74 Q34 56 50 56Z" fill="#cbd5e1"/><circle cx="39" cy="33" r="5.5" fill="#0f172a"/><circle cx="61" cy="33" r="5.5" fill="#0f172a"/>' +
+      '<circle cx="40.8" cy="31.2" r="1.8" fill="#fff"/><circle cx="62.8" cy="31.2" r="1.8" fill="#fff"/><ellipse cx="50" cy="47" rx="14" ry="9" fill="#e2e8f0"/><ellipse cx="50" cy="42.5" rx="5" ry="3.6" fill="#0f172a"/>' +
+      '<path d="M50 46 V50 M44 52 Q50 56 56 52 M35 45 L22 42 M35 49 L22 51 M65 45 L78 42 M65 49 L78 51" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" fill="none"/>';
+    K.ART.beat = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + SEAL + '</svg>';
+    K.ART.meet = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="translate(40 26) scale(.6)">' + SEAL + '</g><g transform="translate(0 26) scale(.6)"><ellipse cx="50" cy="56" rx="38" ry="42" fill="#1f2937"/>' +
+      '<ellipse cx="50" cy="66" rx="26" ry="29" fill="#fff"/><ellipse cx="50" cy="42" rx="28" ry="18" fill="#fff"/><circle cx="39" cy="40" r="5.5" fill="#1f2937"/><circle cx="61" cy="40" r="5.5" fill="#1f2937"/><path d="M42 50 H58 L50 61Z" fill="#f59e0b"/></g>' +
+      '<path d="M50 4 V20 M34 8 L40 21 M66 8 L60 21" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>';
+    K.SRC_NAME.beat = NAME.beat; K.SRC_NAME.meet = NAME.meet;
+    K.BLOCK_ICON["back-to-start"] = '<path d="M12 8 V52" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M20 30 L38 14 V24 H53 V36 H38 V46Z"/>';
+    K.BLOCK_NAME["back-to-start"] = "Back to start";
+    K.BLOCK_HELP["back-to-start"] = "Tobbo goes back to the first square. In the seal's card, the seal goes back to its first square.";
+    var CARD = {
+      beat: { when: "Each beat", say: "Each beat: the seal's card.", help: "Nobody taps this card. On each beat, the seal does the next block. After the last block, the card starts again." },
+      meet: { when: "When we meet", say: "When Tobbo meets the seal.", help: "This card waits until Tobbo and the seal are on the same square. Then all of its blocks run." }
+    };
 
     // Runs fn instead of the game's own function, on game puzzles only. fn gets the old function first.
     function wrap(name, fn) {
@@ -117,6 +193,12 @@
       old();
       var g = this, p = g.puzzle();
       g.pad.innerHTML = "";
+      g.seal = null;
+      if (p.seal) {
+        g.seal = el("div", "bc-seal", K.ART.beat);
+        g.board.insertBefore(g.seal, g.pip);
+        g.placeSeal(p.seal, true);
+      }
       KEYS.forEach(function (src) {
         if (p.events.indexOf(src) < 0) return;
         var b = el("button", "bc-key bc-" + src, K.ART[src]);
@@ -127,6 +209,7 @@
         g.srcEl[src] = b;
         g.pad.appendChild(b);
       });
+      if (p.events.indexOf("beat") >= 0 && (!g.lesson || g.childTaps === "beat")) g.addTime();
       if (g.lesson) return;
       var home = el("button", "bc-small-button bc-pad-home", "Back to start");
       home.type = "button";
@@ -141,7 +224,114 @@
       if (!instant) return;
       this.now = begin(this.puzzle());
       this.atGoal = false;
+      this.setBeat(false);
+      if (this.seal && this.puzzle().seal) this.placeSeal(this.puzzle().seal, true);
       this.board.querySelectorAll(".bc-want").forEach(function (n) { n.remove(); });
+    });
+
+    // ---------- The seal and the beat ----------
+    P.placeSeal = function (at, instant) {
+      var g = this;
+      g.seal.classList.toggle("bc-no-move", !!instant);
+      g.seal.style.setProperty("--x", at[0]); g.seal.style.setProperty("--y", at[1]);
+      if (instant) { void g.seal.offsetWidth; g.seal.classList.remove("bc-no-move"); }
+      g.together();
+    };
+    // On the same square they stand beside each other, so both can be seen.
+    P.together = function () {
+      var g = this, s = g.seal && g.seal.style, t = g.pip.style;
+      g.board.classList.toggle("bc-together", !!s && ["--x", "--y"].every(function (v) { return +s.getPropertyValue(v) === +t.getPropertyValue(v); }));
+    };
+    // Start / Pause and Slower, under the buttons.
+    P.addTime = function () {
+      var g = this, box = el("div", "bc-pad-time"), start = el("button", "bc-small-button bc-pad-beat"), slow = el("button", "bc-small-button bc-pad-slow", "Slower");
+      start.type = slow.type = "button";
+      g.srcEl.beat = start;
+      box.appendChild(start);
+      g.pad.appendChild(box);
+      g.setBeat(false);
+      if (g.lesson) { start.addEventListener("click", function () { g.fire("beat"); }); return; }
+      start.addEventListener("click", function () {
+        if (g.testing) return;
+        K.unlockAudio(); SOUND.tap();
+        if (!g.beating && !core.flatten(g.scripts.beat).length) { g.pick("beat"); g.tell("The card for the seal is empty. Put a block in it."); return; }
+        if (!g.beating && g.atGoal) g.placePip(g.puzzle().pip, true);
+        g.setBeat(!g.beating);
+      });
+      slow.setAttribute("aria-pressed", String(g.isSlow()));
+      slow.addEventListener("click", function () {
+        g.slow = !g.isSlow();
+        try { localStorage.setItem(SLOW, g.slow ? "1" : ""); } catch (e) { /* storage blocked: this page only */ }
+        slow.setAttribute("aria-pressed", String(g.slow));
+        SOUND.tap();
+        if (g.beating) g.setBeat(true);
+      });
+      box.appendChild(slow);
+    };
+    P.isSlow = function () {
+      if (this.slow === undefined) try { this.slow = localStorage.getItem(SLOW) === "1"; } catch (e) { this.slow = false; }
+      return this.slow;
+    };
+    P.setBeat = function (on) {
+      var g = this, b = g.srcEl && g.srcEl.beat;
+      clearTimeout(g.beatTimer);
+      g.beating = on;
+      if (b) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (on ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z") + '" fill="currentColor"/></svg><span>' + (on ? "Pause" : "Start") + '</span>';
+      if (on) g.beatTimer = setTimeout(function () { g.tick(); }, g.isSlow() ? 2000 : 1000);
+    };
+    // The next beat of a game the child is playing. It waits for a card that is still running, and stops when nobody can see it.
+    P.tick = function () {
+      var g = this, id = g.runId;
+      if (g.lesson || document.hidden || !g.overlay.hidden) { g.setBeat(false); return; }
+      if (g.running) { g.beatTimer = setTimeout(function () { g.tick(); }, 60); return; }
+      g.setBeat(true);
+      var step = g.beatStep();
+      if (!step.r.met) return;
+      g.running = true;
+      step.done.then(function () {
+        if (id !== g.runId) return;
+        g.running = false;
+        g.fireNext();
+      });
+    };
+    // One beat on screen: the next block of the seal's card lights up and the seal does it. Then the meeting, if there is one.
+    P.beatStep = function (say) {
+      var g = this, id = g.runId, r = beat(g.puzzle(), g.now, g.scripts.beat || [], g.scripts.meet), step = r.steps[0], done = Promise.resolve();
+      g.now = r.now;
+      if (step) {
+        g.light({ path: "beat." + step.path });
+        if (step.fail) {
+          g.placeSeal([step.x + (step.tx - step.x) * 0.3, step.y + (step.ty - step.y) * 0.3]);
+          done = g.pause(200).then(function () { if (id === g.runId) g.placeSeal([step.x, step.y]); });
+        } else g.placeSeal([step.x, step.y]);
+        if (say) { say += " " + K.BLOCK_NAME[step.op] + "."; g.lessonTell(say); done = g.read(say); }
+      }
+      if (r.met) done = done.then(function () { return g.pause(350); }).then(function () { if (id === g.runId) return g.showMeeting(r, 380); });
+      return { r: r, done: done };
+    };
+    P.showMeeting = function (r, ms) {
+      var g = this, id = g.runId, first = Promise.resolve();
+      if (g.lesson) { g.lessonTell("They meet!"); first = g.read("They meet!"); }
+      return first.then(function () { if (id === g.runId) return g.showSteps("meet", r.then.steps, ms, !!g.lesson); });
+    };
+    // The two new cards say when they run.
+    wrap("drawEvents", function (old, draw) {
+      old(draw);
+      var g = this;
+      ["beat", "meet"].forEach(function (src) {
+        var head = g.strip.querySelector('[data-src="' + src + '"] .bc-event-head');
+        if (!head) return;
+        head.querySelector(".bc-event-when").textContent = CARD[src].when;
+        head.setAttribute("aria-label", CARD[src].say + " Tap to put blocks here.");
+      });
+    });
+    wrap("drawPeek", function (old) {
+      old();
+      this.peek.textContent = this.peek.textContent.replace("when the seal is tapped", "on each beat, the seal does the next of").replace("when the meeting is tapped", "when Tobbo meets the seal");
+    });
+    wrap("describe", function (old) {
+      var s = this.puzzle().seal;
+      return old() + (s ? " A seal is at row " + (s[1] + 1) + ", square " + (s[0] + 1) + "." : "");
     });
 
     P.isTested = function () { return !!this.tested && this.tested === JSON.stringify(this.scripts); };
@@ -150,6 +340,9 @@
       if (!this.isTested()) this.testsDone = 0;               // the code changed: test it again
       this.root.classList.toggle("is-your-turn", !this.lesson && this.isTested());
       this.drawTests(-1);
+      var code = JSON.stringify(this.scripts);               // new code in a game with a seal: the game starts again
+      if (this.seal && !this.lesson && !this.running && this.played !== code) this.placePip(this.puzzle().pip, true);
+      this.played = code;
     });
     P.drawTests = function (current) {
       var g = this;
@@ -158,8 +351,12 @@
       if (g.lesson) return;
       g.puzzle().plays.forEach(function (taps, i) {
         var li = el("li", "bc-test" + (i === current ? " is-current" : "") + (i < g.testsDone ? " is-done" : ""),
-          '<span class="visually-hidden">Test ' + (i + 1) + ": tap " + taps.map(function (s) { return NAME[s].replace(/^the | button$/g, ""); }).join(", ") + (i < g.testsDone ? ". It works." : ".") + '</span>' +
-          '<span aria-hidden="true">Test ' + (i + 1) + '</span><span class="bc-test-taps" aria-hidden="true">' + taps.map(function (s) { return K.ART[s]; }).join("") + '</span>' +
+          '<span class="visually-hidden">Test ' + (i + 1) + ": tap " + taps.map(function (s) { return s === "beat" ? "wait one beat" : NAME[s].replace(/^the | button$/g, ""); }).join(", ") + (i < g.testsDone ? ". It works." : ".") + '</span>' +
+          '<span aria-hidden="true">Test ' + (i + 1) + '</span><span class="bc-test-taps" aria-hidden="true">' + taps.map(function (s, k) {
+            if (s !== "beat") return K.ART[s];
+            for (var n = 0; taps[k + n] === "beat";) n++;       // beats one after the other: one seal and how many
+            return taps[k - 1] === "beat" ? "" : K.ART.beat + (n > 1 ? "<span>&times;" + n + "</span>" : "");
+          }).join("") + '</span>' +
           '<span class="bc-map-tick" aria-hidden="true">&#10003;</span>');
         g.tests.appendChild(li);
       });
@@ -173,10 +370,21 @@
 
     // One tap on screen: the button goes down, its card lights up and Tobbo does the blocks. ms: time for each block.
     P.tapKey = function (src, ms, say) {
-      var g = this, id = g.runId, r = tap(g.puzzle(), g.now, g.scripts[src] || []), key = g.srcEl[src], chain = Promise.resolve();
+      var g = this, id = g.runId, r = tap(g.puzzle(), g.now, g.scripts[src] || [], g.scripts.meet), key = g.srcEl[src];
       g.now = r.now;
       key.classList.add("is-down");
-      r.steps.forEach(function (step) {
+      return g.showSteps(src, r.steps, ms, say).then(function () {
+        if (r.met && id === g.runId) return g.showMeeting(r, ms);
+      }).then(function () {
+        key.classList.remove("is-down");
+        if (id === g.runId) g.light(null);
+        return r;
+      });
+    };
+    // Tobbo does the steps of one card.
+    P.showSteps = function (src, steps, ms, say) {
+      var g = this, id = g.runId, chain = Promise.resolve();
+      steps.forEach(function (step) {
         chain = chain.then(function () {
           if (id !== g.runId) return;
           g.light({ path: src + "." + step.path });
@@ -188,7 +396,8 @@
             g.pip.style.setProperty("--y", step.y + (step.ty - step.y) * 0.3);
             return g.pause(200).then(function () { if (id === g.runId) { g.pip.style.setProperty("--x", step.x); g.pip.style.setProperty("--y", step.y); } });
           }
-          g.pip.style.setProperty("--x", step.x); g.pip.style.setProperty("--y", step.y); SOUND.step();
+          g.pip.style.setProperty("--x", step.x); g.pip.style.setProperty("--y", step.y); SOUND[step.op === "back-to-start" ? "jump" : "step"]();
+          g.together();
           if (step.pick) {
             g.cells[step.x + "," + step.y].querySelector(".bc-thing--gift").classList.add("is-taken");
             setTimeout(SOUND.pick, 150);
@@ -196,11 +405,7 @@
           return told || g.pause(ms);
         });
       });
-      return chain.then(function () {
-        key.classList.remove("is-down");
-        if (id === g.runId) g.light(null);
-        return r;
-      });
+      return chain;
     };
 
     // The child taps a button (or presses its key). One more tap can wait while Tobbo is still moving.
@@ -219,20 +424,25 @@
       if (g.atGoal) g.placePip(p.pip, true);
       g.running = true;
       SOUND.tap();
+      if (!g.beating && core.flatten(g.scripts.beat || []).length) g.setBeat(true);      // the first tap starts the beat
       var id = g.runId;
       g.tapKey(src, 240).then(function (r) {
         if (id !== g.runId) return;
         g.running = false;
         if (goal(p, g.now)) { g.next = ""; g.reached(p); return; }
         if (r.reason) SOUND.oops();
-        var next = g.next;
-        g.next = "";
-        if (next) g.fire(next);
+        g.fireNext();
       });
     });
+    P.fireNext = function () {
+      var next = this.next;
+      this.next = "";
+      if (next) this.fire(next);
+    };
 
     P.reached = function (p) {
       var g = this, id = g.runId;
+      g.setBeat(false);
       if (!g.isTested()) {
         g.atGoal = true;
         SOUND.pick();
@@ -278,7 +488,7 @@
       p.plays.some(function (taps, i) {
         then(function () { g.placePip(p.pip, true); g.drawTests(i); g.tell("Test " + (i + 1) + ". Watch the buttons."); return g.pause(1300); });
         taps.some(function (src, k) {
-          then(function () { SOUND.tap(); return g.tapKey(src, 380); });
+          then(function () { if (src === "beat") return g.beatStep().done.then(function () { return g.pause(430); }); SOUND.tap(); return g.tapKey(src, 380); });
           if (result.play === i && result.at === k) { then(function () { return g.testFailed(p, result); }); return true; }
           then(function () { return g.pause(220); });
         });
@@ -296,9 +506,12 @@
     });
 
     var WHY = { empty: "but its card is empty", edge: "but Tobbo can't go that way", bump: "but something is in the way", wrong: "but Tobbo went to the wrong square" };
+    var SEAL_WHY = { empty: "did not move. Its card is empty", edge: "can't go that way", bump: "bumped into something", wrong: "went to the wrong square" };
     P.testFailed = function (p, result) {
       var g = this, id = g.runId, card = g.strip.querySelector('[data-src="' + result.src + '"]');
-      var cell = g.cells[result.want.join(",")], msg = "Oops! I tapped " + NAME[result.src] + ", " + WHY[result.reason] + ". Look for the green ring. Tobbo should be there.";
+      var cell = g.cells[result.want.join(",")], msg = (result.src === "beat" ? "Oops! The seal " + SEAL_WHY[result.reason]
+        : (result.src === "meet" ? "Oops! Tobbo met the seal" : "Oops! I tapped " + NAME[result.src]) + ", " + WHY[result.reason]) +
+        ". Look for the green ring. " + (result.src === "beat" ? "The seal" : "Tobbo") + " should be there.";
       var ring = el("span", "bc-look is-yes bc-want");
       ring.setAttribute("aria-hidden", "true");
       cell.appendChild(ring);
@@ -401,11 +614,19 @@
       old();
       list = g.overlay.querySelector(".bc-guide");
       if (!list) return;
-      var b = el("button", "bc-guide-row", '<span class="bc-guide-key" aria-hidden="true">' + K.ART[g.puzzle().events[0]] + '</span><span><strong>When I tap:</strong> ' + help + '</span>');
+      var b = el("button", "bc-guide-row", '<span class="bc-guide-key" aria-hidden="true">' + K.ART[g.puzzle().events.filter(function (s) { return NAME[s] && !CARD[s]; })[0]] + '</span><span><strong>When I tap:</strong> ' + help + '</span>');
       b.type = "button";
       b.addEventListener("click", function () { K.speak("When I tap. " + help); });
       li.appendChild(b);
       list.insertBefore(li, list.firstChild);
+      ["meet", "beat"].forEach(function (src) {              // Section 2: the seal's card and the meeting card
+        if (g.puzzle().events.indexOf(src) < 0) return;
+        var row = el("li"), c = CARD[src], t = el("button", "bc-guide-row", '<span class="bc-guide-key" aria-hidden="true">' + K.ART[src] + '</span><span><strong>' + c.when + ':</strong> ' + c.help + '</span>');
+        t.type = "button";
+        t.addEventListener("click", function () { K.speak(c.when + ". " + c.help); });
+        row.appendChild(t);
+        list.insertBefore(row, li.nextSibling);
+      });
       g.root.style.minHeight = g.overlay.firstChild.offsetHeight + 72 + "px";
     });
 
@@ -414,17 +635,23 @@
       old(i);
       this.root.classList.add("bc-app--lesson-small");       // the snow, the buttons and the cards are on screen together
     });
-    // "tap" in a lesson step is one button, or a list of taps. Tobbo names the blocks of one tap, and counts the taps of a list.
+    // "tap" in a lesson step is one button, or a list of taps and beats. Tobbo names the blocks of one tap, and counts the taps of a
+    // list. The child's tap on Start ("beat") plays the seal's card once.
     wrap("tapCard", function (old, src) {
-      var g = this, id = g.runId, many = Array.isArray(src), chain = Promise.resolve();
+      var g = this, id = g.runId, many = Array.isArray(src), chain = Promise.resolve(), taps = 0, beats = 0;
+      if (g.childTaps === "beat") {
+        g.placePip(g.puzzle().pip, true);
+        src = core.flatten(g.scripts.beat).map(function () { return "beat"; });
+      } else
       if (g.childTaps) {
-        if (tap(g.puzzle(), g.now, g.scripts[src]).reason) g.placePip(g.puzzle().pip, true);      // no room left: from the start again
+        if (tap(g.puzzle(), g.now, g.scripts[src], g.scripts.meet).reason) g.placePip(g.puzzle().pip, true);      // no room left: from the start again
         return g.tapKey(src, 400, true);
       }
-      [].concat(src).forEach(function (s, k) {
+      [].concat(src).forEach(function (s) {
         chain = chain.then(function () {
           if (id !== g.runId) return;
-          var msg = many ? "Tap " + (k + 1) + "." : "Tap " + NAME[s] + "!";
+          if (s === "beat") return g.beatStep("Beat " + ++beats + ".").done;
+          var msg = many ? "Tap " + ++taps + "." : "Tap " + NAME[s] + "!";
           SOUND.tap();
           g.srcEl[s].classList.add("is-down");
           g.lessonTell(msg);
