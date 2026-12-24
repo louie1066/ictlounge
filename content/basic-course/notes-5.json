@@ -10,7 +10,7 @@
    "terms": [
     {
      "term": "INKEY$",
-     "say": "Reads the key being pressed at this moment. If no key is pressed, it gives empty text."
+     "say": "Reads the key being pressed at this moment, without waiting. If no key is pressed, it gives empty text."
     }
    ],
    "steps": [
@@ -21,18 +21,20 @@
    "images": [],
    "example": {
     "title": "Move with two keys",
-    "intro": "<p>Each <code>IF</code> checks one key. The ship moves when that key is held.</p>",
+    "intro": "<p>Each <code>IF</code> checks one key. The star moves when that key is held.</p>",
     "code": [
      "10 LET x=15",
-     "20 PRINT AT 20,x;CHR$ 164",
+     "20 PRINT AT 20,x;\"*\"",
      "30 IF INKEY$=\"o\" THEN LET x=x-1",
      "40 IF INKEY$=\"p\" THEN LET x=x+1",
-     "50 GO TO 20"
+     "50 PAUSE 3",
+     "60 GO TO 20"
     ],
     "explain": [
      "Line 30 moves left only while o is held.",
      "Line 40 moves right only while p is held.",
-     "Line 50 sends the program back, so the keys are read again."
+     "Line 50 waits a moment, so the star does not move too fast.",
+     "Line 60 sends the program back, so the keys are read again."
     ]
    },
    "mistakes": [
@@ -46,15 +48,19 @@
     {
      "level": "Easy",
      "title": "Fire key",
-     "task": "<p>Add line 30. It prints <code>X</code> while the space bar is held.</p>",
+     "task": "<p>Add line 30. It prints <code>X</code> while the space bar is held. Line 50 keeps the loop going, so press Stop to end it.</p>",
      "starter": [
       "10 CLS",
-      "20 PRINT \"READY\""
+      "20 PRINT \"READY\"",
+      "40 PAUSE 3",
+      "50 GO TO 30"
      ],
      "solution": [
       "10 CLS",
       "20 PRINT \"READY\"",
-      "30 IF INKEY$=\" \" THEN PRINT \"X\""
+      "30 IF INKEY$=\" \" THEN PRINT \"X\"",
+      "40 PAUSE 3",
+      "50 GO TO 30"
      ],
      "explain": "The space bar is written as \" \" in quote marks, with a space between them."
     }
@@ -83,19 +89,20 @@
    "images": [],
    "example": {
     "title": "The old place",
-    "intro": "<p>The space covers the old ship. The ship is then drawn at its new place.</p>",
+    "intro": "<p>The space covers the old star. The star is then drawn at its new place.</p>",
     "code": [
      "10 LET x=15",
      "20 LET old=x",
      "30 IF INKEY$=\"p\" THEN LET x=x+1",
      "40 PRINT AT 20,old;\" \"",
-     "50 PRINT AT 20,x;CHR$ 164",
-     "60 GO TO 20"
+     "50 PRINT AT 20,x;\"*\"",
+     "60 PAUSE 3",
+     "70 GO TO 20"
     ],
     "explain": [
-     "Line 20 saves where the ship is now.",
+     "Line 20 saves where the star is now.",
      "Line 40 covers the old place with a space.",
-     "Line 50 draws the ship at its new place."
+     "Line 50 draws the star at its new place."
     ]
    },
    "mistakes": [
@@ -108,27 +115,27 @@
    "practice": [
     {
      "level": "Easy",
-     "title": "Move the heart",
-     "task": "<p>The heart is at column 0 and moves to column 1. Rub out the old heart before you draw it at column 1.</p>",
+     "title": "Move the star",
+     "task": "<p>The star is at column 0 and moves to column 1. Rub out the old star before you draw it at column 1.</p>",
      "starter": [
       "10 LET x=0",
-      "20 PRINT AT 10,x;CHR$ 144",
+      "20 PRINT AT 10,x;\"*\"",
       "30 LET x=x+1",
-      "40 PRINT AT 10,x;CHR$ 144"
+      "40 PRINT AT 10,x;\"*\""
      ],
      "solution": [
       "10 LET x=0",
-      "20 PRINT AT 10,x;CHR$ 144",
+      "20 PRINT AT 10,x;\"*\"",
       "25 LET old=x",
       "30 LET x=x+1",
       "35 PRINT AT 10,old;\" \"",
-      "40 PRINT AT 10,x;CHR$ 144"
+      "40 PRINT AT 10,x;\"*\""
      ],
-     "explain": "The old place is saved first. Then the old heart is rubbed out, and the heart is drawn at the new place."
+     "explain": "The old place is saved first. Then the old star is rubbed out, and the star is drawn at the new place."
     }
    ],
    "remember": [
-    "Print a space over the old picture before you draw it in a new place.",
+    "Print spaces over the old picture before you draw it in a new place.",
     "Save the old position before you change x."
    ]
   },
@@ -140,11 +147,11 @@
    "terms": [
     {
      "term": "AND",
-     "say": "Both conditions must be true."
+     "say": "Joins two conditions. Both must be true."
     },
     {
      "term": "OR",
-     "say": "One true condition is enough."
+     "say": "Joins two conditions. One true condition is enough."
     }
    ],
    "steps": [
@@ -210,7 +217,7 @@
    "images": [],
    "example": {
     "title": "A laser going up",
-    "intro": "<p>This short loop shows the same idea without a variable.</p>",
+    "intro": "<p>This short loop shows the same idea. FOR moves the laser, so no key is needed.</p>",
     "code": [
      "10 FOR l=18 TO 2 STEP -2",
      "20 PRINT AT l,15;\"|\"",
