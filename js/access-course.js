@@ -10,7 +10,8 @@
    1. Values: the data types, reading what was typed, showing a value, validation rules
    2. The database as data: starting state, sort, filter and find, saved work
    3. Checks for Submit: records, record, unchanged, complete, current, sorted, filtered, open, saved, object_saved, enabled, field, fields, primary_key,
-      query_fields, query_records, query_sorted, query_saved, query_view, form_fields, form_saved, form_title, form_labels, form_layout, form_size, form_view
+      query_fields, query_records, query_sorted, query_saved, query_view, form_fields, form_saved, form_title, form_labels, form_layout, form_size, form_view,
+      report_of, report_fields, report_saved, report_title, report_labels, report_group, report_sorted, report_total, report_size, report_fits, report_page, report_view, report_pdf
    4. Solutions as text
    5. The window: ribbon, Navigation Pane, tabs, datasheet, Design View, record buttons, status bar, boxes that ask something
    6. Task editor (Submit, Full screen, Reset, Undo reset) and examples on the page ([data-acc-base])
@@ -49,6 +50,9 @@
      "form": true             the buttons Form and Form Wizard, a Search box, and forms that can be used and changed. Then "forms" are written like this:
        {"name": "Animal form", "of": "Animals", "title": "Our animals", "layout": "columnar" or "tabular", "boxes": ["AnimalName", ["Species", {"label": "Kind", "width": 12}]], "view": "layout"}      ("unsaved": true for a new form that has no name yet)
        "boxes" left out: every field. "width" is a number of characters
+     "report": true           the buttons Report and Report Wizard, and reports that can be changed. Then "reports" are written like this ("of" is a table, or a query with "query": true):
+       {"name": "Animal list", "of": "Animals", "title": "Our animals", "columns": ["Species", ["AnimalName", {"label": "Name", "width": 12}]], "group": "Species", "sort": [["AnimalName"], ["Age", "desc"]],
+        "totals": [["Fee", "Sum"], ["AnimalName", "Count Records"]], "landscape": true, "view": "report", "layout" or "preview"}      ("unsaved": true for a new report that has no name yet)
    A task's "solution" is a list of steps, done in order:
      "[Open Animals]", "[Close Animals]", "[Go to record 3]", "Record 3: Age = 5, Adopted = Yes", "New record: AnimalName = Poppy, Age = 2", "Delete record 4",
      Design View: "[Create a table in Design View]", "[Open Animals in Design View]", "[Go to Datasheet View]", "New field: Field Name = Fee, Data Type = Currency",
@@ -60,6 +64,9 @@
      "[Open Dogs in Design View]", "[Save Query1 as Dogs]", "[Save Dogs]".
      Forms: "[Create a form for Animals]" (the Form tool, opens in Layout View), "[Form Wizard: Animals; AnimalName, Age; Columnar; Animal form]" (saved, opens in Form View), "[Go to Form View]", "[Go to Layout View]",
      "Form title: Our animals", "Box Age: Label = How old?, Width = 12", "[Move box Age to 1]", "[Delete box Age]", "[Add box Age]", "[Save Form1 as Animal form]", "[Search for Rolo]". The steps for records work in Form View too.
+     Reports: "[Create a report for Animals]" (the Report tool, opens in Layout View), "[Report Wizard: Animals; Species, AnimalName; Group = Species; Sort = AnimalName, Age (desc); Portrait; Animal list]" (Group and Sort can be left out; saved, opens in Print Preview),
+     "[Go to Report View]", "[Go to Layout View]", "[Go to Print Preview]", "Report title: Our animals", "Column Age: Heading = How old?, Width = 12", "[Move column Age to 1]", "[Delete column Age]", "[Add column Age]", "[Group On Species]", "[Take away the group]",
+     "[Sort by AnimalName]", "[Sort by Age (desc), AnimalName]", "[Total Fee: Sum]", "[Take away total Fee: Sum]" (or Count Records), "[Landscape]", "[Portrait]", "[Publish PDF: animals]", "[Save Report1 as Animal list]".
      "[Save Table1 as Visits]", "[Save the database as willow-lane in Rescue]", "[Enable Content]". A name in brackets can follow a record number: "Record 3 (Biscuit): Age = 5".
      Steps with records work on the table that is open. */
 (function () {
@@ -516,13 +523,15 @@
     var st = { tabs: tabs, open: open.filter(Boolean), act: open[0] || "", cur: {}, on: !(base && base.bar), file: { name: (base && base.file) || "Database1", folder: (base && base.save && base.save.folder) || (base && base.save && base.save.folders || [])[0] || "", again: false } };
     st.qs = (base && base.query && base.queries || []).map(readQuery);
     st.fs = (base && base.form && base.forms || []).map(function (x) { return readForm(st, x); });
+    st.rs = (base && base.report && base.reports || []).map(function (x) { return readReport(st, x); });
+    st.pdf = null;
     if (st.act && base && base.at) { st.cur[(formOf(st, st.act) || { of: st.act }).of] = base.at - 1; }
     return st;
   }
   /* Forms that can be used and changed ("form": true). st.fs: [{name, of: the table, title, lay: "columnar" or "tabular", box: [{f: field name, l: label, w: width in characters}], view: "layout" or "form",
      unsaved, added: made by the learner, saved: the design as it was saved}]. A form has no data of its own: in Form View the learner works in the records of the table, and the table and the form have the same current record */
   function newBox(f, x) { x = x || {}; return { f: f.n, l: x.label || f.n, w: x.width || { text: 20, long: 30, date: 14, yesno: 4 }[f.t] || 10 }; }
-  function fkey(f) { return JSON.stringify([f.title, f.lay, f.box]); }
+  function fkey(f) { return JSON.stringify(f.rep ? [f.title, f.box, f.grp, f.sort, f.tot, f.land] : [f.title, f.lay, f.box]); }
   function readForm(st, x) {
     var t = tableOf(st, x.of), f = { name: x.name, of: t.name, title: x.title || x.name, lay: x.layout || "columnar", box: (x.boxes || t.fields.map(function (y) { return y.n; })).map(function (b) { b = [].concat(b); return newBox(t.fields[fieldAt(t, b[0])], b[1]); }), view: x.view || "form", unsaved: !!x.unsaved, added: !!x.unsaved, saved: "" };
     f.saved = x.unsaved ? "" : fkey(f);
@@ -539,14 +548,91 @@
     openIn(st, f.name);
     return f;
   }
-  function keepForm(st, f, name) { if (name) { renameIn(st, f, name); } f.unsaved = false; f.saved = fkey(f); }
+  function putBack(f, key) { var x = JSON.parse(key); f.title = x[0]; if (f.rep) { f.box = x[1]; f.grp = x[2]; f.sort = x[3]; f.tot = x[4]; f.land = x[5]; } else { f.lay = x[1]; f.box = x[2]; } }   // an earlier design
+  function keepForm(st, f, name) { if (name) { if (st.pdf && st.pdf.r === f.name) { st.pdf.r = name; } renameIn(st, f, name); } f.unsaved = false; f.saved = fkey(f); }
   function dropForm(st, f) {   // closed without saving
     closeIn(st, f.name);
-    if (f.unsaved) { st.fs.splice(st.fs.indexOf(f), 1); return; }
-    var x = JSON.parse(f.saved);
-    f.title = x[0]; f.lay = x[1]; f.box = x[2]; f.view = "form";
+    var list = f.rep ? st.rs : st.fs;
+    if (f.unsaved) { list.splice(list.indexOf(f), 1); return; }
+    putBack(f, f.saved);
+    f.view = f.rep ? "report" : "form";
   }
   function boxNeeds(t, b) { var i = fieldAt(t, b.f); return t.fields[i].t === "yesno" ? 0 : allRows(t).reduce(function (m, r) { return Math.max(m, shown(t.fields[i], r.v[i]).length); }, 0); }   // the characters of the longest value
+  /* Reports that can be changed ("report": true). st.rs: [{rep: true, name, of: a table or a query, title, box: the columns, as the boxes of a form, grp: the field of the groups or "", sort: [[field, 1 or -1]], tot: [[field, "Sum" or "Count Records"]],
+     land: landscape, view: "report", "layout" or "preview", unsaved, added, saved}]. st.pdf: the last PDF: {n: file name, r: the report, k: its design then}. A report reads its records each time it is drawn, and never changes them */
+  var PAPER = { false: 72, true: 108 }, LINES = { false: 42, true: 26 };   // what fits between the margins of an A4 page, upright (land false) and on its side: characters and lines
+  function newCell(f, x) { x = x || {}; return { f: f.n, l: x.label || f.n, w: x.width || Math.max(f.n.length, { text: 16, long: 26, date: 12, money: 10, yesno: 6 }[f.t] || 8) }; }
+  function readReport(st, x) {
+    var r = { rep: true, name: x.name, of: x.of, title: x.title || x.name, grp: x.group || "", sort: (x.sort || []).map(function (y) { return [y[0], y[1] === "desc" ? -1 : 1]; }), tot: (x.totals || []).map(function (y) { return y.slice(); }), land: !!x.landscape, view: x.view || "report", unsaved: !!x.unsaved, added: !!x.unsaved, saved: "" }, t;
+    t = srcOf(st, r);
+    r.of = t.name;
+    r.box = (x.columns || t.fields.map(function (y) { return y.n; })).map(function (b) { b = [].concat(b); return newCell(t.fields[fieldAt(t, b[0])], b[1]); });
+    r.saved = x.unsaved ? "" : fkey(r);
+    return r;
+  }
+  function repOf(st, name) { return (st.rs || []).filter(function (r) { return same(r.name, name); })[0] || null; }
+  function srcOf(st, r) { var t = tableOf(st, r.of), q = t ? null : queryOf(st, r.of), x = q && runQuery(st, q); return t || (x && !x.bad ? x : { name: r.of, fields: [], rows: [] }); }   // the record source: the table, or the query as it runs now
+  function newReport(st, of, x) {   // Create > Report: every field, all the columns equally wide. The wizard gives x: {columns, group, sort, landscape, title}, and makes the columns fit the page
+    var n = 1, r, t, sum;
+    while (nameTaken(st, "Report" + n)) { n++; }
+    r = readReport(st, { name: "Report" + n, of: of, title: x && x.title || of, columns: x && (x.group ? [x.group].concat(x.columns.filter(function (c) { return c !== x.group; })) : x.columns), group: x && x.group, sort: x && x.sort, landscape: x && x.landscape, view: x ? "preview" : "layout", unsaved: true });
+    t = srcOf(st, r);
+    r.box.forEach(function (b) { b.w = x ? Math.max(4, colNeeds(st, r, b, t)) : Math.max(12, b.l.length); });
+    if (x && repWide(r) > PAPER[r.land]) { sum = r.box.reduce(function (m, b) { return m + b.w; }, 0); r.box.forEach(function (b) { b.w = Math.max(4, Math.floor(b.w * (PAPER[r.land] - 2 * r.box.length) / sum)); }); }
+    st.rs.push(r);
+    openIn(st, r.name);
+    return r;
+  }
+  function repWide(r) { return r.box.reduce(function (m, b) { return m + b.w + 2; }, 0); }
+  function repAcross(r) { return Math.max(1, Math.ceil(repWide(r) / PAPER[r.land])); }   // how many pages lie next to each other
+  function isNum(f) { return f.t === "number" || f.t === "money" || f.t === "auto"; }
+  function totalText(t, j, how, rows) { return how === "Sum" ? shown(t.fields[j], Math.round(rows.reduce(function (m, r) { return m + (r.v[j] || 0); }, 0) * 1e4) / 1e4) : String(rows.length); }
+  function repLines(st, r, t) {   // -> [{k: "group", "row", "sub" (the totals of a group) or "end" (the grand totals), c: the text of each column}]
+    var at = r.box.map(function (b) { return fieldAt(t, b.f); }), g = r.grp ? fieldAt(t, r.grp) : -1, by = (g < 0 ? [] : [[r.grp, 1]]).concat(r.sort).map(function (x) { return [fieldAt(t, x[0]), x[1]]; }).filter(function (x) { return x[0] >= 0; }), out = [], group = [];
+    var rows = allRows(t).map(function (x, i) { return { v: x.v, i: i }; }).sort(function (a, b) { for (var i = 0, c; i < by.length; i++) { c = compare(t.fields[by[i][0]], a.v[by[i][0]], b.v[by[i][0]]) * by[i][1]; if (c) { return c; } } return a.i - b.i; });
+    function totals(kind, list) { if (r.tot.length) { out.push({ k: kind, c: at.map(function (j, n) { return r.tot.filter(function (x) { return same(x[0], r.box[n].f); }).map(function (x) { return [x[1] === "Sum" ? "Sum" : "Count", totalText(t, j, x[1], list)]; }); }) }); } }
+    rows.forEach(function (x, i) {
+      if (g >= 0 && (!i || compare(t.fields[g], x.v[g], rows[i - 1].v[g]))) {
+        if (group.length) { totals("sub", group); }
+        group = [];
+        out.push({ k: "group", c: at.map(function (j) { return j === g ? shown(t.fields[g], x.v[g]) || "(empty)" : ""; }) });
+      }
+      group.push(x);
+      out.push({ k: "row", c: at.map(function (j) { return j === g ? "" : shown(t.fields[j], x.v[j]); }) });
+    });
+    if (g >= 0 && group.length) { totals("sub", group); }
+    totals("end", rows);
+    return out;
+  }
+  function colNeeds(st, r, b, t) {   // the characters that a column needs: its heading, its longest value and its totals
+    var n = r.box.indexOf(b);
+    return repLines(st, r, t || srcOf(st, r)).reduce(function (m, l) { var c = l.c[n]; return Math.max(m, typeof c === "string" ? c.length : c.reduce(function (k, x) { return Math.max(k, x[1].length); }, 0)); }, b.l.length);
+  }
+  function repHtml(st, r, mode) {   // mode "report": one long page. "layout": the same, with a line where the page ends. "preview": pages, as they come out of the printer
+    var t = srcOf(st, r), lines = repLines(st, r, t), kinds = r.box.map(function (b) { var f = t.fields[fieldAt(t, b.f)]; return !f ? "" : isNum(f) || f.t === "date" ? " is-num" : ""; }), wide = repWide(r), cap = PAPER[r.land], out = "", page = [], used = 6, pages = [];
+    function cell(tag, n, inner) { return "<" + tag + ' class="acc-rc' + kinds[n] + '" data-c="' + n + '"' + (tag === "th" ? ' scope="col"' : "") + ">" + inner + "</" + tag + ">"; }
+    function value(s, n) { return escHtml(kinds[n] && s.length > r.box[n].w ? new Array(r.box[n].w + 1).join("#") : s); }   // a number or a date that does not fit
+    function table(list) {
+      return '<table class="acc-rt" style="width:' + wide + 'ch"><colgroup>' + r.box.map(function (b) { return '<col style="width:' + (b.w + 2) + 'ch">'; }).join("") + "</colgroup><thead><tr>" + r.box.map(function (b, n) { return cell("th", n, escHtml(b.l)); }).join("") + "</tr></thead><tbody>"
+        + list.map(function (l) { return '<tr class="acc-r-' + l.k + '">' + l.c.map(function (c, n) { return cell("td", n, typeof c === "string" ? value(c, n) : c.map(function (x) { return '<small class="acc-rword">' + x[0] + '</small><span class="acc-rsum">' + value(x[1], n) + "</span>"; }).join("")); }).join("") + "</tr>"; }).join("") + "</tbody></table>";
+    }
+    var title = '<p class="acc-rtitle">' + escHtml(r.title) + "</p>";
+    if (!r.box.length) { return '<div class="acc-rep">' + title + '<p class="acc-none">This report has no columns.</p></div>'; }
+    if (mode !== "preview") { return '<div class="acc-rep">' + title + '<div class="acc-rbody">' + table(lines) + (mode === "layout" ? '<span class="acc-redge" style="left:' + cap + 'ch"></span>' : "") + "</div></div>"; }
+    lines.forEach(function (l, i) {   // a new page when the lines are full. The heading of a group does not stay alone at the bottom
+      var size = l.k === "row" || l.k === "group" ? 1 : 2 * Math.max(1, l.c.reduce(function (m, c) { return Math.max(m, c.length); }, 0));
+      if (page.length && used + size + (l.k === "group" ? 1 : 0) > LINES[r.land]) { pages.push(page); page = []; used = 2; }
+      page.push(l);
+      used += size;
+    });
+    pages.push(page);
+    pages.forEach(function (list, p) {
+      for (var x = 0, across = repAcross(r); x < across; x++) {
+        out += '<div class="acc-page' + (r.land ? " is-land" : "") + '" role="group" aria-label="Page ' + (p * across + x + 1) + ' of ' + pages.length * across + '"><div class="acc-pagein" style="width:' + cap + 'ch"><div style="margin-left:-' + x * cap + 'ch;width:' + Math.max(wide, cap) + 'ch">' + (p ? "" : title) + table(list) + '</div></div><p class="acc-pageno">Page ' + (p * across + x + 1) + " of " + pages.length * across + "</p></div>";
+      }
+    });
+    return '<div class="acc-pages">' + out + "</div>";
+  }
   /* Queries that can be changed ("query": true). st.qs: [{name, tb: [the table], cols: [{f: field name, s: 1, -1 or 0 for no sort, on: Show, c: [Criteria, or]}], view: "design" or "", unsaved, added: made by the learner,
      saved: the design as it was saved, out: the result (a sheet), made when the query runs}].
      A sheet looks like a table, so the datasheet, sort, filter and find work on it too. Its records know their record in the table (src), so a change goes back to the table */
@@ -555,7 +641,7 @@
   function readQuery(x) { var q = { name: x.name, tb: [x.of], cols: x.grid.map(function (c) { return newCol(c[0], c[1]); }), view: x.view || "", unsaved: !!x.unsaved, added: !!x.unsaved, out: null }; q.saved = x.unsaved ? "" : qkey(q); return q; }
   function queryOf(st, name) { return st.qs.filter(function (q) { return same(q.name, name); })[0] || null; }
   function qdirty(q) { return q.unsaved ? q.tb.length > 0 : qkey(q) !== q.saved; }
-  function nameTaken(st, n) { return !!(tableOf(st, n) || queryOf(st, n) || formOf(st, n)); }
+  function nameTaken(st, n) { return !!(tableOf(st, n) || queryOf(st, n) || formOf(st, n) || repOf(st, n)); }
   function newQuery(st) {   // Create > Query Design
     var n = 1, q;
     while (nameTaken(st, "Query" + n)) { n++; }
@@ -615,14 +701,15 @@
     return allRows(t).some(function (r) { return r !== row && same(r.v[f], row.v[f]); }) ? "Another record has the same " + t.key + ". Each one must be different." : "";
   }
 
-  function stamp(base) { var s = JSON.stringify([(base && base.tables) || [], (base && base.file) || ""].concat(base && base.query ? [base.queries || []] : [], base && base.form ? [base.forms || []] : [])), h = 7; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h.toString(36); }
+  function stamp(base) { var s = JSON.stringify([(base && base.tables) || [], (base && base.file) || ""].concat(base && base.query ? [base.queries || []] : [], base && base.form ? [base.forms || []] : [], base && base.report ? [base.reports || []] : [])), h = 7; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h.toString(36); }
   function pack(st, base) {
     return JSON.stringify({ b: stamp(base), t: st.tabs.map(function (t) { 
       var x = { n: t.name, u: t.unsaved ? 1 : 0, x: t.next, r: allRows(t).map(function (r) { return [r.from].concat(r.v); }) };
       if (base && (base.design || base.create || base.import)) { x.d = [t.fields, t.key, t.view || "", t.draft || 0, t.added ? 1 : 0]; }
       if (filters(t).length || t.srt && t.srt.length) { x.s = [t.srt || [], t.flt || {}, t.fon ? 1 : 0, (t.hid || []).length]; }
       return x; }), o: st.open, a: st.act, c: st.cur, e: st.on ? 1 : 0, f: st.file, q: base && base.query ? st.qs.map(function (q) { return [q.name, q.tb, q.cols, q.view, q.unsaved ? 1 : 0, q.added ? 1 : 0, q.saved]; }) : undefined,
-      m: base && base.form ? st.fs.map(function (f) { return [f.name, f.of, f.title, f.lay, f.box, f.view, f.unsaved ? 1 : 0, f.added ? 1 : 0, f.saved]; }) : undefined });
+      m: base && base.form ? st.fs.map(function (f) { return [f.name, f.of, f.title, f.lay, f.box, f.view, f.unsaved ? 1 : 0, f.added ? 1 : 0, f.saved]; }) : undefined,
+      p: base && base.report ? [st.rs.map(function (r) { return [r.name, r.of, fkey(r), r.view, r.unsaved ? 1 : 0, r.added ? 1 : 0, r.saved]; }), st.pdf] : undefined });
   }
   function writeEdits(st, base) { var s = pack(st, base); return s === pack(startState(base), base) ? "" : s; }
   function readEdits(code, base) {   // saved work -> a state, or null when there is none (or when the task has changed since)
@@ -639,6 +726,7 @@
     });
     if (e.q) { st.qs = e.q.map(function (x) { return { name: x[0], tb: x[1], cols: x[2], view: x[3], unsaved: !!x[4], added: !!x[5], saved: x[6], out: null }; }); }
     if (e.m) { st.fs = e.m.map(function (x) { return { name: x[0], of: x[1], title: x[2], lay: x[3], box: x[4], view: x[5], unsaved: !!x[6], added: !!x[7], saved: x[8] }; }); }
+    if (e.p) { st.rs = e.p[0].map(function (x) { var r = { rep: true, name: x[0], of: x[1], view: x[3], unsaved: !!x[4], added: !!x[5], saved: x[6] }; putBack(r, x[2]); return r; }); st.pdf = e.p[1]; }
     st.open = e.o || []; st.act = e.a || ""; st.cur = e.c || {}; st.on = !!e.e; st.file = e.f || st.file;
     return st;
   }
@@ -683,7 +771,13 @@
      A form. "name": which one. Left out: the one that is open, or the last one
      form_fields: it has the fields in "is", and no others ("order": true for in this order too). form_title: the title is "is" (or one of a list)
      form_labels: "is": {field: label, or a list of labels that are all right}. form_layout: "is" is "columnar" or "tabular"
-     form_size: the boxes of "fields" are wide enough for their longest value. form_saved: as query_saved. form_view: "is" is "form" or "layout" */
+     form_size: the boxes of "fields" are wide enough for their longest value. form_saved: as query_saved. form_view: "is" is "form" or "layout"
+     A report. "name": as for a form. report_of: its data comes from the table or query "is"
+     report_fields, report_title, report_labels (the headings of the columns), report_saved: as for a form
+     report_group: the groups are made by the field "is" ("" for no groups). report_sorted: in each group, or in the whole report, sorted by "by": [["AnimalName"], ["Age", "desc"]]
+     report_total: there is a total of the kind "how" ("Sum" or "Count Records") on the field "field" (left out: on any field). "gone": true when there must be no such total
+     report_size: the columns of "fields" are wide enough for their heading, values and totals. report_fits: all the columns fit across one page
+     report_page: "is" is "portrait" or "landscape". report_view: "is" is "report", "layout" or "preview". report_pdf: a PDF with the name "name" (or one of a list) was made of the report "of", with no changes after that */
   function runCheck(c, st, base) {
     var t = c.table ? tableOf(st, c.table) : st.tabs[0], start = startState(base), got = "", ok = false, rows;
     if (/^(records|record|unchanged|complete|current|sorted|filtered|field|fields|primary_key)$/.test(c.type) && !t) { return [false, "not there"]; }
@@ -758,6 +852,7 @@
     } else if (c.type === "primary_key") { ok = !!t.key && same(t.key, c.name); got = t.key || "not set";
     } else if (/^query_/.test(c.type)) { return checkQuery(c, st);
     } else if (/^form_/.test(c.type)) { return checkForm(c, st);
+    } else if (/^report_/.test(c.type)) { return checkReport(c, st);
     } else if (c.type === "enabled") { ok = st.on !== !!c.not; got = st.on ? "on" : "off"; }
     if (!ok && t && dirty(t) && /^(field|fields|primary_key)$/.test(c.type)) { got += " (the new design is not saved yet)"; }
     return [ok, got];
@@ -817,6 +912,38 @@
     bad = c.fields.filter(function (n) { var b = boxOf(n); return !b || b.w < boxNeeds(t, b); })[0];   // form_size
     return [!bad, bad ? boxOf(bad) ? "the box of " + bad + " cuts off a value" : bad + " is not on the form" : ""];
   }
+  function checkReport(c, st) {
+    var pdf = c.type === "report_pdf", names = [].concat((pdf ? c.of : c.name) || []), r = names.length ? st.rs.filter(function (x) { return names.some(function (n) { return same(n, x.name); }); })[0] : repOf(st, st.act) || st.rs[st.rs.length - 1], t, got, bad;
+    if (c.type === "report_saved") {
+      if (!r || r.unsaved) { got = st.rs.filter(function (x) { return x.added; }).pop(); return [false, r || got && got.unsaved ? "not saved yet" : got ? "called " + got.name : "not there"]; }
+      return [!fdirty(r), "saved, but you changed it after that"];
+    }
+    if (!r) { return [false, "no report yet"]; }
+    t = srcOf(st, r);
+    if (pdf) { got = st.pdf; return [!!got && same(got.r, r.name) && got.k === fkey(r) && [].concat(c.name).some(function (n) { return same(n, got.n); }), !got ? "no PDF yet" : !same(got.r, r.name) ? "a PDF of " + got.r : got.k !== fkey(r) ? "a PDF from before your last change" : got.n + ".pdf"]; }
+    if (c.type === "report_view") { return [r.view === c.is && same(st.act, r.name), !same(st.act, r.name) ? "not open" : { report: "in Report View", layout: "in Layout View", preview: "in Print Preview" }[r.view]]; }
+    if (c.type === "report_of") { return [same(r.of, c.is), r.of]; }
+    if (c.type === "report_title") { return [[].concat(c.is).some(function (x) { return same(x, r.title); }), r.title ? "\u201c" + r.title + "\u201d" : "empty"]; }
+    if (c.type === "report_page") { return [(c.is === "landscape") === r.land, r.land ? "landscape" : "portrait"]; }
+    if (c.type === "report_fits") { got = repAcross(r); return [got === 1, got + (got === 1 ? " page wide" : " pages wide")]; }
+    if (c.type === "report_group") { return [same(r.grp, c.is), r.grp ? "in groups by " + r.grp : "with no groups"]; }
+    if (c.type === "report_sorted") { got = r.sort; return [c.by.every(function (x, i) { return got[i] && same(got[i][0], x[0]) && got[i][1] === (x[1] === "desc" ? -1 : 1); }), got.length ? "sorted by " + got.map(function (x) { return x[0] + (x[1] < 0 ? " (" + sortWords(t.fields[fieldAt(t, x[0])])[1] + ")" : ""); }).join(" and then ") : "not sorted"]; }
+    if (c.type === "report_total") {
+      got = r.tot.filter(function (x) { return x[1] === c.how && (!c.field || same(x[0], c.field)); });
+      return [c.gone ? !got.length : !!got.length, r.tot.map(function (x) { return x[1] + " of " + x[0]; }).join(" and ") || "no totals"];
+    }
+    if (c.type === "report_fields") {
+      got = r.box.map(function (b) { return b.f; });
+      return [got.length === c.is.length && c.is.every(function (n, i) { return c.order ? same(got[i], n) : got.some(function (g) { return same(g, n); }); }), got.join(", ") || "no fields"];
+    }
+    function colOf(n) { return r.box.filter(function (b) { return same(b.f, n); })[0]; }
+    if (c.type === "report_labels") {
+      bad = Object.keys(c.is).filter(function (n) { var b = colOf(n); return !b || ![].concat(c.is[n]).some(function (x) { return same(x, b.l); }); })[0];
+      return [!bad, bad ? colOf(bad) ? "\u201c" + colOf(bad).l + "\u201d over " + bad : bad + " is not on the report" : ""];
+    }
+    bad = c.fields.filter(function (n) { var b = colOf(n); return !b || b.w < colNeeds(st, r, b, t); })[0];   // report_size
+    return [!bad, bad ? colOf(bad) ? "the column " + bad + " is too narrow" : bad + " is not on the report" : ""];
+  }
   function ruleGot(f, want) {   // tries values in the rule. "" when it lets the right ones in and stops the wrong ones
     var p = f.vr ? parseRule(f.vr, f.t, f.n) : null, x;
     if (!p) { return "no Validation Rule"; }
@@ -871,7 +998,7 @@
         if ((l === "[Run]" || l === "[Go to Datasheet View]") && q.view === "design") { q.out = runs(q); q.view = ""; st.cur[q.name] = 0; return; }
         if ((m = /^\[Save (.+?)(?: as (.+))?\]$/.exec(l)) && same(m[1], q.name)) { runs(q); if (m[2]) { renameIn(st, q, m[2]); } if (q.out) { q.out.name = q.name; } q.saved = qkey(q); q.unsaved = false; return; }
       }
-      if (base.form && formStep(st, l)) { return; }
+      if (base.form && formStep(st, l) || base.report && reportStep(st, l)) { return; }
       if ((m = /^\[Open (.+) in Design View\]$/.exec(l)) && queryOf(st, m[1])) { openIn(st, m[1]); q = queryOf(st, m[1]); q.view = "design"; q.out = null; return; }
       if ((m = /^\[Close (.+)\]$/.exec(l)) && queryOf(st, m[1])) { q = queryOf(st, m[1]); q.view = ""; q.out = null; }
       if ((m = /^\[Sort (\w+): (.+)\]$/.exec(l)) && t) { var way = sortWords(t.fields[fieldAt(t, m[1])]).indexOf(m[2]); if (way < 0) { throw new Error("no such sort: " + l); } sortBy(t, t.fields[fieldAt(t, m[1])].n, way ? -1 : 1); st.cur[t.name] = 0; }
@@ -926,6 +1053,44 @@
     if ((m = /^Box (\w+): (.+)$/.exec(l))) { i = f.box[boxAt(m[1])]; m[2].split(/, (?=(?:Label|Width) = )/).forEach(function (x) { if (x.indexOf("Label = ") === 0) { i.l = x.slice(8); } else { i.w = +x.slice(8); } }); return true; }
     return false;
   }
+  function putSort(r, list) { r.sort = list.filter(function (x) { return x[0] && !same(x[0], r.grp); }); }   // the groups have an order of their own
+  function putGroup(r, f) { var i = r.box.map(function (b) { return same(b.f, f); }).indexOf(true); r.grp = f; if (i > 0) { r.box.unshift(r.box.splice(i, 1)[0]); } putSort(r, r.sort); }   // Access moves the field of the groups to the left
+  function flipTotal(r, f, how) { var n = r.tot.length; r.tot = r.tot.filter(function (x) { return !(same(x[0], f) && x[1] === how); }); if (r.tot.length === n) { r.tot.push([f, how]); } }
+  function dropCol(r, k) { var f = r.box.splice(k, 1)[0].f; r.tot = r.tot.filter(function (x) { return !same(x[0], f); }); r.sort = r.sort.filter(function (x) { return !same(x[0], f); }); if (same(r.grp, f)) { r.grp = ""; } }
+  function publish(st, r, n) { st.pdf = { n: n, r: r.name, k: fkey(r) }; }
+  function reportStep(st, l) {   // the steps of a solution that are about reports. false: this line is about something else
+    var m, r = repOf(st, st.act), t = r && srcOf(st, r), i, x = {}, p;
+    function sorts(s) { return s.split(", ").map(function (y) { return / \(desc\)$/.test(y) ? [y.slice(0, -7), "desc"] : [y]; }); }
+    function colAt(n) { var k = r.box.map(function (b) { return same(b.f, n); }).indexOf(true); if (k < 0) { throw new Error("no column: " + n); } return k; }
+    if ((m = /^\[Create a report for (.+)\]$/.exec(l))) { newReport(st, m[1]); return true; }
+    if ((m = /^\[Report Wizard: (.+)\]$/.exec(l))) {
+      p = m[1].split("; ");
+      x = { title: p[p.length - 1], landscape: p[p.length - 2] === "Landscape", columns: p[1].split(", ") };
+      p.slice(2, -2).forEach(function (y) { if (y.indexOf("Group = ") === 0) { x.group = y.slice(8); } else { x.sort = sorts(y.slice(7)); } });
+      keepForm(st, newReport(st, p[0], x), x.title);
+      return true;
+    }
+    if ((m = /^\[Open (.+?)(?: in (Layout View|Print Preview))?\]$/.exec(l)) && repOf(st, m[1])) { r = repOf(st, m[1]); openIn(st, r.name); r.view = m[2] ? m[2] === "Layout View" ? "layout" : "preview" : "report"; return true; }
+    if (!r) { return false; }
+    if ((m = /^\[Go to (Report View|Layout View|Print Preview)\]$/.exec(l))) { r.view = { "Report View": "report", "Layout View": "layout", "Print Preview": "preview" }[m[1]]; return true; }
+    if ((m = /^\[Close (.+)\]$/.exec(l)) && repOf(st, m[1])) { dropForm(st, repOf(st, m[1])); return true; }
+    if ((m = /^\[Save (.+?)(?: as (.+))?\]$/.exec(l)) && same(m[1], r.name)) { keepForm(st, r, m[2]); return true; }
+    if (r.view === "preview") {
+      if (l === "[Portrait]" || l === "[Landscape]") { r.land = l === "[Landscape]"; return true; }
+      if ((m = /^\[Publish PDF: (.+)\]$/.exec(l))) { publish(st, r, m[1]); return true; }
+    }
+    if (r.view !== "layout") { return false; }
+    if ((m = /^Report title: (.+)$/.exec(l))) { r.title = m[1]; return true; }
+    if ((m = /^\[Move column (\w+) to (\d+)\]$/.exec(l))) { r.box.splice(m[2] - 1, 0, r.box.splice(colAt(m[1]), 1)[0]); return true; }
+    if ((m = /^\[Delete column (\w+)\]$/.exec(l))) { dropCol(r, colAt(m[1])); return true; }
+    if ((m = /^\[Add column (\w+)\]$/.exec(l))) { r.box.push(newCell(t.fields[fieldAt(t, m[1])])); return true; }
+    if ((m = /^\[Group On (\w+)\]$/.exec(l))) { putGroup(r, r.box[colAt(m[1])].f); return true; }
+    if (l === "[Take away the group]") { r.grp = ""; return true; }
+    if ((m = /^\[Sort by (.+)\]$/.exec(l))) { putSort(r, sorts(m[1]).map(function (y) { return [t.fields[fieldAt(t, y[0])].n, y[1] ? -1 : 1]; })); return true; }
+    if ((m = /^\[(Take away total|Total) (\w+): (Sum|Count Records)\]$/.exec(l))) { flipTotal(r, r.box[colAt(m[2])].f, m[3]); return true; }
+    if ((m = /^Column (\w+): (.+)$/.exec(l))) { i = r.box[colAt(m[1])]; m[2].split(/, (?=(?:Heading|Width) = )/).forEach(function (y) { if (y.indexOf("Heading = ") === 0) { i.l = y.slice(10); } else { i.w = +y.slice(8); } }); return true; }
+    return false;
+  }
   function openIn(st, name) { if (!st.open.some(function (x) { return same(x, name); })) { st.open.push(name); } st.act = st.open.filter(function (x) { return same(x, name); })[0]; }
   function closeIn(st, name) { var i = st.open.indexOf(name); if (i >= 0) { st.open.splice(i, 1); if (st.act === name) { st.act = st.open[Math.max(0, i - 1)] || ""; } } }
   function renameIn(st, t, name) {
@@ -957,8 +1122,10 @@
     filter: "M3 5h18l-7 8v7l-4-2v-5z", pick: "M3 4h13l-5 6v6l-3-1.500v-4.500zM17 11l-3.500 6h3.500l-1.500 4.500 5-6.500h-3.500l1.500-4z", toggle: "M3 5h14l-5.500 6v7l-3-1.500v-5.500zM17 14v7M14.500 18.500L17 21l2.500-2.500M20.500 14v-4", unfilter: "M3 5h14l-5.500 6v7l-3-1.500v-5.500zM15 14l6 6M21 14l-6 6", find: "M10 4a6 6 0 1 0 .1 0M14.500 14.500L21 21",
     qcreate: "M3 4h9v6M3 8h9M3 4v10h5M14 20l2-5 5-5 2.500 2.500-5 5zM7 4v10", run: "M12 4v10M12 18.500v.500", addt: "M3 5h12v14H3zM3 10h12M9 5v14M19 9v6M16 12h6", delcol: "M4 4h5v16H4zM13 9l7 7M20 9l-7 7",
     wizard: "M4 4h12v7M4 4v16h7M7 8h6M7 12h3M13 21l7-7M18 9v3M22 13h-3M15 10l1.500 1.500", layout: "M4 4h16v16H4zM4 9h16M8 13h8v3H8zM18 14.500h2", addbox: "M3 5h11v14H3zM6 9h5M6 13h5M19 9v6M16 12h6",
+    preview: "M13 3H5v18h7M13 3l4 4v3M13 3v4h4M16 12a3.500 3.500 0 1 0 .1 0M18.600 18l2.900 3", group: "M4 5h6M4 5v14M4 9.500h3M10 9.500h10M4 14h3M10 14h10M4 19h3M10 19h10", total: "M17 7V4H6l6 8-6 8h11v-3", port: "M6 3h12v18H6zM9 8h6M9 12h6M9 16h4", land: "M3 6h18v12H3zM6 10h12M6 14h8", pdf: "M6 3h9l4 4v14H6zM15 3v4h4M12 10v7M9 14.500l3 3 3-3", zoom: "M10 4a6 6 0 1 0 .1 0M14.500 14.500L21 21M7.500 10h5M10 7.500v5", shutp: "M6 3h9l4 4v14H6zM9.500 11l6 6M15.500 11l-6 6",
     import: "M13 3H5v18h8M13 3l4 4v4M13 3v4h4M22 16h-10M15.500 12.5L12 16l3.500 3.500", pencil: "M5 19l1-4L16.5 4.500l3 3L9 18z"
   };
+  ICON.rview = ICON.report; ICON.rlay = ICON.layout; ICON.rwizard = ICON.wizard; ICON.addcol = ICON.addbox;
   var KINDS = [["tables", "Tables", "table"], ["queries", "Queries", "query"], ["forms", "Forms", "form"], ["reports", "Reports", "report"]];
 
   /* Builds one database window in mount. o: { base, edits (saved work), task, onChange(code), noHelp }. */
@@ -967,7 +1134,7 @@
     // edit: the record that is being changed: {t, row, was (its values before, null for a new record)}. hold: a cell whose value Access cannot store
     // moved: the cursor came to the cell with the keys, so its whole value is selected. last: the last saved change, for Undo
     function has(tool) { return !base.tools || base.tools.indexOf(tool) >= 0; }
-    var others = [].concat((base.query ? [] : base.queries || []).map(function (x) { return ["query", x]; }), (base.form ? [] : base.forms || []).map(function (x) { return ["form", x]; }), (base.reports || []).map(function (x) { return ["report", x]; }));
+    var others = [].concat((base.query ? [] : base.queries || []).map(function (x) { return ["query", x]; }), (base.form ? [] : base.forms || []).map(function (x) { return ["form", x]; }), (base.report ? [] : base.reports || []).map(function (x) { return ["report", x]; }));
     function otherOf(name) { return others.filter(function (x) { return same(x[1].name, name); })[0] || null; }
 
     var root = elx("div", "acc"), app = elx("div", "wd-app acc-app"), titleBar = elx("div", "wd-title"), fileEl = elx("span", "wd-file"), folderEl = elx("span", "wd-savestate");
@@ -998,6 +1165,21 @@
       ribbonButton("form", "Form", "Make a form with all the fields of a table", makeForm);
       ribbonButton("wizard", "Form Wizard", "Make a form step by step", formWizard);
       ribbonButton("addbox", "Add Existing Fields", "Put a field on the form", askBox);
+    }
+    if (base.report) {
+      ribbonButton("rview", "Report View", "Read the report", function () { goReport("report"); });
+      ribbonButton("rlay", "Layout View", "Change how the report looks", function () { goReport("layout"); });
+      ribbonButton("preview", "Print Preview", "See the pages as they will look on paper", function () { goReport("preview"); });
+      ribbonButton("report", "Report", "Make a report with all the fields of a table or query", makeReport);
+      ribbonButton("rwizard", "Report Wizard", "Make a report step by step", reportWizard);
+      ribbonButton("group", "Group & Sort", "Choose the groups and the order of the records", askGroup);
+      ribbonButton("total", "Totals", "Count or add up the selected column", askTotal);
+      ribbonButton("addcol", "Add Existing Fields", "Put a field on the report", askBox);
+      ribbonButton("port", "Portrait", "Turn the page upright", function () { turnPage(false); });
+      ribbonButton("land", "Landscape", "Turn the page on its side", function () { turnPage(true); });
+      ribbonButton("zoom", "Zoom", "Make the page bigger or smaller", function () { big = !big; fitPages(); say(big ? "The page is bigger. Scroll to see all of it." : "You see the whole width of the page."); });
+      ribbonButton("pdf", "PDF or XPS", "Make a PDF of this report (External Data > PDF or XPS)", askPdf);
+      ribbonButton("shutp", "Close Print Preview", "Go back to the report", function () { goReport("report"); });
     }
     ribbonButton("undo", "Undo", "Undo the last change (Esc)", function () { undo(true); });
     if (has("new")) { ribbonButton("add", "New", "Go to the new record row (Ctrl + +)", toNew); }
@@ -1050,7 +1232,7 @@
     fpanel.setAttribute("role", "group");
     fpanel.setAttribute("aria-label", "Move and resize");
     fpanel.hidden = true;
-    if (base.form) { sheet.appendChild(fpanel); }
+    if (base.form || base.report) { sheet.appendChild(fpanel); }
     [tabs, sheet, recBar].forEach(function (x) { main.appendChild(x); });
     [side, main, dialog].forEach(function (x) { work.appendChild(x); });
     var bar = elx("div", "wd-statusbar"), viewEl = elx("span"), stateEl = elx("span", "acc-state");
@@ -1114,7 +1296,8 @@
     function des() { var t = tableOf(st, st.act); return t && t.view === "design" ? t : null; }     // the table that is open in Design View
     function at() { return curOf(st, tab()); }
     function fob() { return formOf(st, st.act); }                                                    // the form that is open
-    function lay() { var f = fob(); return f && f.view === "layout" ? f : null; }                    // and when it is in Layout View
+    function rob() { return repOf(st, st.act); }                                                     // the report that is open
+    function lay() { var f = fob() || rob(); return f && f.view === "layout" ? f : null; }           // the form or report that is open in Layout View
     function single() { var f = fob(); return !!f && f.view !== "layout" && f.lay === "columnar"; }   // Form View with one record on the screen
     function order(t) { var f = fob(); return f ? f.box.map(function (b) { return fieldAt(t, b.f); }) : t.fields.map(function (x, i) { return i; }); }   // the fields that you see, from first to last
     function rowOf(t, k) { return t.rows.filter(function (r) { return r.k === k; })[0] || null; }
@@ -1532,12 +1715,13 @@
     function closeFind() { var hit = fnd.last, old = scroll.querySelector(".is-found"); if (old) { old.classList.remove("is-found"); } findBox.hidden = true; toCell(hit ? hit[1] : col); say(""); }
     function marks() {   // the current record, the pencil and the star, the record buttons and the status bar
       var t = tab(), i, n, rows;
+      if (base.report) { Object.keys(btn).forEach(function (x) { btn[x].hidden = false; }); }
       btn.undo.disabled = !t && !des() && !qd() && !lay();
       if (base.form) {   // the ribbon changes with the view
         btn.layout.hidden = !fob();
         btn.layout.querySelector("span").textContent = lay() ? "Form View" : "Layout View";
         btn.layout.title = lay() ? "Use the form to read and type records" : "Change how the form looks";
-        btn.addbox.hidden = !lay();
+        btn.addbox.hidden = !fob() || !lay();
         ["add", "del"].forEach(function (x) { if (btn[x]) { btn[x].hidden = !!lay(); } });
       }
       if (btn.design) {   // the ribbon changes with the view, as in Access
@@ -1554,6 +1738,7 @@
       if (t) { viewButtons(t); }
       if (btn.add) { btn.add.disabled = !t || !canAdd(t); }
       if (btn.del) { btn.del.disabled = !t || !!t.src || t.lock === true || at() >= t.rows.length; }
+      if (base.report) { reportMarks(); }
       if (des()) { designMarks(); }
       if (qd()) { queryMarks(); }
       if (lay()) { layMarks(); }
@@ -1583,7 +1768,7 @@
     function drawPane() {
       sideList.textContent = "";
       KINDS.forEach(function (kind) {
-        var names = kind[0] === "tables" ? st.tabs.map(function (t) { return t.name; }) : kind[0] === "queries" && base.query ? st.qs.filter(function (q) { return !q.unsaved; }).map(function (q) { return q.name; }) : kind[0] === "forms" && base.form ? st.fs.filter(function (f) { return !f.unsaved; }).map(function (f) { return f.name; }) : (base[kind[0]] || []).map(function (x) { return x.name; });
+        var names = kind[0] === "tables" ? st.tabs.map(function (t) { return t.name; }) : kind[0] === "queries" && base.query ? st.qs.filter(function (q) { return !q.unsaved; }).map(function (q) { return q.name; }) : kind[0] === "forms" && base.form ? st.fs.filter(function (f) { return !f.unsaved; }).map(function (f) { return f.name; }) : kind[0] === "reports" && base.report ? st.rs.filter(function (r) { return !r.unsaved; }).map(function (r) { return r.name; }) : (base[kind[0]] || []).map(function (x) { return x.name; });
         if (!names.length) { return; }
         var ul = elx("ul");
         sideList.appendChild(elx("p", "acc-sidegroup", kind[1]));
@@ -1600,7 +1785,7 @@
             if (touch || e.detail === 0 || e.detail === 2) { openObject(n); return; }
             picked = n;
             Array.prototype.forEach.call(sideList.querySelectorAll(".acc-obj"), function (x) { x.classList.toggle("is-picked", x === b); });
-            say(n + " is selected. Double-click it to open it" + (base.form && kind[0] === "tables" ? ", or click Form to make a form with its fields." : "."));
+            say(n + " is selected. Double-click it to open it" + (base.form && kind[0] === "tables" ? ", or click Form to make a form with its fields." : base.report && (kind[0] === "tables" || kind[0] === "queries") ? ", or click Report to make a report with its fields." : "."));
           });
           li.appendChild(b);
           ul.appendChild(li);
@@ -1611,6 +1796,7 @@
     function openObject(n) {
       if (!commit(true)) { back(); return; }
       if (formOf(st, n) && st.open.indexOf(n) < 0) { formOf(st, n).view = "form"; st.cur[formOf(st, n).of] = 0; }
+      if (repOf(st, n) && st.open.indexOf(n) < 0) { repOf(st, n).view = "report"; }
       openIn(st, n);
       fsteps = []; fsel = -1;
       qsteps = []; qcol = 0;
@@ -1626,7 +1812,7 @@
       if (!commit(true)) { back(); return; }
       var t = tableOf(st, n);
       if (queryOf(st, n)) { closeQuery(queryOf(st, n)); return; }
-      if (formOf(st, n)) { closeForm(formOf(st, n)); return; }
+      if (formOf(st, n) || repOf(st, n)) { closeForm(formOf(st, n) || repOf(st, n)); return; }
       if (t && dirty(t)) {
         ask("Save changes?", [elx("p", "acc-ask", "Do you want to save changes to the design of the table " + n + "?")], [
           button("quiz-button acc-yes", "Yes", function () { shut(); saveDesign(t, function () { closeObject(t.name); }); }),
@@ -1675,10 +1861,11 @@
       fpanel.hidden = !lay();
       seek.value = ""; seekLast = null;
       scroll.classList.toggle("is-view", !t && !des() && !qd() && !lay());
-      viewEl.textContent = lay() ? "Layout View" : fob() ? "Form View" : des() || qd() ? "Design View" : t || other && other[0] === "query" ? "Datasheet View" : other ? (other[0] === "form" ? "Form View" : "Report View") : "Ready";
+      scroll.classList.toggle("is-desk", !!rob() && rob().view === "preview");
+      viewEl.textContent = lay() ? "Layout View" : fob() ? "Form View" : des() || qd() ? "Design View" : t || other && other[0] === "query" ? "Datasheet View" : other ? (other[0] === "form" ? "Form View" : "Report View") : rob() ? rob().view === "preview" ? "Print Preview" : "Report View" : "Ready";
       stateEl.textContent = other ? "You can look at this " + other[0] + ", not change it" : "";
       stateEl.classList.remove("is-off");
-      if (des()) { drawDesign(); } else if (qd()) { drawQuery(); } else if (lay()) { drawLayout(); } else if (t) { drawTable(t); } else if (other) { scroll.innerHTML = viewHtml(st, other[0], other[1]); }
+      if (des()) { drawDesign(); } else if (qd()) { drawQuery(); } else if (lay()) { drawLayout(); } else if (rob()) { drawReport(); } else if (t) { drawTable(t); } else if (other) { scroll.innerHTML = viewHtml(st, other[0], other[1]); }
       else { scroll.appendChild(elx("p", "acc-none", app.classList.contains("is-small") ? "Nothing is open. Tap an object in the Navigation Pane to open it." : "Nothing is open. Double-click an object in the Navigation Pane to open it.")); }
       if (!t) { findBox.hidden = true; }
       marks();
@@ -2217,18 +2404,20 @@
     // --- Forms. In Form View the learner works in the records of the table (the code of the datasheet above). In Layout View each box has a label to type in, and can be moved and resized
     var fsel = -1, fsteps = [];   // fsel: the selected box. fsteps: the design before each change, for Undo
     function fkeep(before) { fsteps.push(before || fkey(lay())); if (fsteps.length > 60) { fsteps.shift(); } }
-    function formState() { var f = fob(), off = fdirty(f); stateEl.textContent = off ? "Form not saved yet" : "Form saved"; stateEl.classList.toggle("is-off", off); }
+    function what(f) { return f.rep ? "report" : "form"; }
+    function formState() { var f = fob() || rob(), off = fdirty(f); stateEl.textContent = (f.rep ? "Report" : "Form") + (off ? " not saved yet" : " saved"); stateEl.classList.toggle("is-off", off); }
+    function typing(cls, value, label, put) {   // the title or a label: a text box to type in
+      var i = elx("input", cls), shotF = "";
+      i.type = "text"; i.maxLength = 60; i.value = value; i.autocomplete = "off"; i.spellcheck = false; i.enterKeyHint = "done"; i.setAttribute("autocorrect", "off");
+      i.setAttribute("aria-label", label);
+      i.addEventListener("focus", function () { shotF = fkey(lay()); });
+      i.addEventListener("input", function () { if (shotF) { fkeep(shotF); shotF = ""; } put(tidy(i.value)); formState(); tell(); });
+      i.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); i.blur(); say("Changed to \u201c" + tidy(i.value) + "\u201d."); } });
+      return i;
+    }
     function drawLayout() {
+      if (rob()) { drawColumns(); return; }
       var f = lay(), t = tableOf(st, f.of), tabular = f.lay === "tabular", wrap = elx("div", "acc-lay" + (tabular ? " is-tab" : "")), items = elx("div", "acc-litems"), rows = tabular ? t.rows.slice(0, 5) : [t.rows[curOf(st, t)] || t.rows[0]].filter(Boolean);
-      function typing(cls, value, label, put) {   // the title or a label: a text box to type in
-        var i = elx("input", cls), shotF = "";
-        i.type = "text"; i.maxLength = 60; i.value = value; i.autocomplete = "off"; i.spellcheck = false; i.enterKeyHint = "done"; i.setAttribute("autocorrect", "off");
-        i.setAttribute("aria-label", label);
-        i.addEventListener("focus", function () { shotF = fkey(f); });
-        i.addEventListener("input", function () { if (shotF) { fkeep(shotF); shotF = ""; } put(tidy(i.value)); formState(); tell(); });
-        i.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); i.blur(); say("Changed to \u201c" + tidy(i.value) + "\u201d."); } });
-        return i;
-      }
       scroll.textContent = "";
       wrap.appendChild(typing("acc-ltitle", f.title, "Form title", function (v) { f.title = v; }));
       f.box.forEach(function (b, k) {
@@ -2260,9 +2449,11 @@
       layMarks();
     }
     function drawPanel() {   // Access has no such buttons: there you drag the box
-      var f = lay(), b = f.box[fsel], yes = b && tableOf(st, f.of).fields[fieldAt(tableOf(st, f.of), b.f)].t === "yesno", words = f.lay === "tabular" ? ["Move left", "Move right"] : ["Move up", "Move down"], line = elx("p", "acc-findbtns");
+      var f = lay(), b = f.box[fsel], yes = b && !f.rep && tableOf(st, f.of).fields[fieldAt(tableOf(st, f.of), b.f)].t === "yesno", words = f.rep || f.lay === "tabular" ? ["Move left", "Move right"] : ["Move up", "Move down"], line = elx("p", "acc-findbtns");
       fpanel.textContent = "";
-      fpanel.appendChild(elx("p", "acc-propshead", b ? "Selected: " + b.f : "Click a box to select it"));
+      fpanel.appendChild(elx("p", "acc-propshead", b ? "Selected: " + b.f : f.rep ? "Click a column to select it" : "Click a box to select it"));
+      if (f.rep) { fpanel.appendChild(elx("p", "acc-propnote acc-rwide" + (repAcross(f) > 1 ? " is-wide" : ""), repAcross(f) > 1 ? "The report is too wide: some columns go over the dashed line, the edge of the page." : "All the columns fit across one page.")); }
+      if (!b && f.rep) { fpanel.appendChild(elx("p", "acc-propnote", "Then drag it to move it, or drag the right edge of its heading to make it wider. To change a heading or the title, click it and type.")); return; }
       if (!b) { fpanel.appendChild(elx("p", "acc-propnote", "Then drag it to move it, or drag its right edge to make it wider. To change a label or the title, click it and type.")); return; }
       [["up", words[0], function () { moveBox(fsel - 1); }, fsel === 0], ["down", words[1], function () { moveBox(fsel + 1); }, fsel === f.box.length - 1], ["less", "Narrower", function () { sizeBox(b.w - 2); }, yes || b.w <= 4], ["more", "Wider", function () { sizeBox(b.w + 2); }, yes || b.w >= 40], ["gone", "Delete", deleteBox, false]].forEach(function (x) {
         var y = button("quiz-button pdf-secondary acc-fb acc-fb-" + x[0], x[1], x[2]);
@@ -2270,9 +2461,9 @@
         line.appendChild(y);
       });
       fpanel.appendChild(line);
-      fpanel.appendChild(elx("p", "acc-propnote", "These buttons are on this page only. In Access you drag the box, or press the Delete key."));
+      fpanel.appendChild(elx("p", "acc-propnote", "These buttons are on this page only. In Access you drag the " + (f.rep ? "column" : "box") + ", or press the Delete key."));
     }
-    function layMarks() { Array.prototype.forEach.call(scroll.querySelectorAll(".acc-litem"), function (x, k) { x.classList.toggle("is-sel", k === fsel); x.querySelector(".acc-lval").setAttribute("aria-pressed", k === fsel ? "true" : "false"); }); formState(); }
+    function layMarks() { if (rob()) { Array.prototype.forEach.call(scroll.querySelectorAll("[data-c]"), function (x) { x.classList.toggle("is-sel", +x.getAttribute("data-c") === fsel); }); formState(); return; } Array.prototype.forEach.call(scroll.querySelectorAll(".acc-litem"), function (x, k) { x.classList.toggle("is-sel", k === fsel); x.querySelector(".acc-lval").setAttribute("aria-pressed", k === fsel ? "true" : "false"); }); formState(); }
     function pickBox(k) { if (k !== fsel) { fsel = k; drawPanel(); layMarks(); } }
     function redoLayout(words, key) {   // draws the design again. key: the button of the panel that keeps the cursor
       var c;
@@ -2281,8 +2472,8 @@
       say(words);
       c = key && fpanel.querySelector(".acc-fb-" + key);
       if (c && c.disabled) { c = null; }
-      c = c || (scroll.querySelectorAll(".acc-lval")[fsel]);
-      if (c) { c.focus({ preventScroll: true }); }
+      c = c || (rob() ? fpanel.querySelector(".acc-fb:not(:disabled)") : scroll.querySelectorAll(".acc-lval")[fsel]);
+      if (c) { c.focus({ preventScroll: true }); } else if (rob()) { toTab(); }
     }
     function panelKey() { var m = fpanel.contains(DOC.activeElement) && /acc-fb-(\w+)/.exec(DOC.activeElement.className); return m ? m[1] : ""; }
     function moveBox(to) {
@@ -2292,22 +2483,22 @@
       fkeep();
       f.box.splice(to, 0, f.box.splice(fsel, 1)[0]);
       fsel = to;
-      redoLayout(b.f + " is number " + (to + 1) + " on the form now.", key);
+      redoLayout(b.f + " is number " + (to + 1) + " on the " + what(f) + " now.", key);
     }
     function sizeBox(w) {
-      var f = lay(), b = f.box[fsel], key = panelKey(), t = tableOf(st, f.of);
+      var f = lay(), b = f.box[fsel], key = panelKey(), t = f.rep ? srcOf(st, f) : tableOf(st, f.of);
       w = Math.max(4, Math.min(40, Math.round(w)));
-      if (!b || w === b.w || t.fields[fieldAt(t, b.f)].t === "yesno") { return; }
+      if (!b || w === b.w || !f.rep && t.fields[fieldAt(t, b.f)].t === "yesno") { return; }
       fkeep();
       b.w = w;
-      redoLayout("The box of " + b.f + " is " + (boxNeeds(t, b) > w ? "too small for its longest value." : "wide enough for its longest value."), key);
+      redoLayout((f.rep ? "The column " : "The box of ") + b.f + " is " + ((f.rep ? colNeeds(st, f, b, t) : boxNeeds(t, b)) > w ? "too small for its longest value." : "wide enough for its longest value."), key);
     }
     function deleteBox() {
       var f = lay(), b = f.box[fsel];
       if (!b) { return; }
       fkeep();
-      f.box.splice(fsel, 1);
-      redoLayout(b.f + " is off the form. The field is still in the table " + f.of + ".");
+      if (f.rep) { dropCol(f, fsel); } else { f.box.splice(fsel, 1); }
+      redoLayout(b.f + " is off the " + what(f) + ". The field is still in " + (tableOf(st, f.of) ? "the table " : "the query ") + f.of + ".");
     }
     function dragBox(v, k, items, across) {   // with a mouse or a pen. A finger scrolls the page, so a phone has the buttons
       v.addEventListener("pointerdown", function (e) {
@@ -2335,13 +2526,14 @@
         DOC.addEventListener("pointercancel", end);
       });
     }
-    function dragSize(h, k, box) {   // the right edge of a box
+    function dragSize(h, k, box, col) {   // the right edge of a box, or of a column of a report (col: its col element)
       h.addEventListener("pointerdown", function (e) {
         if (e.button) { return; }
         var b = lay().box[k], x0 = e.clientX, w0 = box.offsetWidth, ch = (w0 - 20) / Math.max(1, b.w), w = b.w;
         if (box.classList.contains("acc-litem")) { ch = (w0 - 20) / Math.max(b.w, b.l.length); }
+        if (col) { ch = w0 / (b.w + 2); }
         e.preventDefault();
-        function pull(ev) { w = Math.max(4, Math.min(40, b.w + (ev.clientX - x0) / ch)); box.style.width = "calc(" + w + "ch + 20px)"; }
+        function pull(ev) { w = Math.max(4, Math.min(40, b.w + (ev.clientX - x0) / ch)); if (col) { col.parentNode.parentNode.style.width = repWide(lay()) - b.w + w + "ch"; col.style.width = w + 2 + "ch"; return; } box.style.width = "calc(" + w + "ch + 20px)"; }
         function end(ev) {
           DOC.removeEventListener("pointermove", pull);
           DOC.removeEventListener("pointerup", end);
@@ -2356,13 +2548,13 @@
       });
     }
     function undoForm() {
-      var f = fob(), x;
+      var f = fob() || rob();
       if (!fsteps.length) { say("There is nothing to undo."); return false; }
-      x = JSON.parse(fsteps.pop());
-      f.title = x[0]; f.lay = x[1]; f.box = x[2];
+      putBack(f, fsteps.pop());
       draw();
       tell();
-      say("The last change to the form is undone.");
+      if (f.rep) { btn.undo.focus({ preventScroll: true }); }
+      say("The last change to the " + what(f) + " is undone.");
       return true;
     }
     function flipForm() {   // Home > View
@@ -2386,20 +2578,20 @@
       toTab();
     }
     function askBox() {   // Add Existing Fields
-      var f = lay(), t = tableOf(st, f.of), left = t.fields.filter(function (x) { return !f.box.some(function (b) { return same(b.f, x.n); }); });
-      function no() { shut(); btn.addbox.focus({ preventScroll: true }); say("Nothing has changed."); }
-      ask("Add Existing Fields", left.length ? left.map(function (x) { return menuLine("", x.n, function () { shut(); fkeep(); f.box.push(newBox(x)); fsel = f.box.length - 1; redoLayout(x.n + " is on the form now, at the end."); }); }) : [elx("p", "acc-ask", "All the fields of " + t.name + " are on the form already.")],
+      var f = lay(), t = f.rep ? srcOf(st, f) : tableOf(st, f.of), left = t.fields.filter(function (x) { return !f.box.some(function (b) { return same(b.f, x.n); }); });
+      function no() { shut(); (f.rep ? btn.addcol : btn.addbox).focus({ preventScroll: true }); say("Nothing has changed."); }
+      ask("Add Existing Fields", left.length ? left.map(function (x) { return menuLine("", x.n, function () { shut(); fkeep(); f.box.push(f.rep ? newCell(x) : newBox(x)); fsel = f.box.length - 1; redoLayout(x.n + " is on the " + what(f) + " now, at the end."); }); }) : [elx("p", "acc-ask", "All the fields of " + t.name + " are on the " + what(f) + " already.")],
         [button("quiz-button pdf-secondary acc-cancel", "Close", no)], function (e) { if (e.key === "Escape") { e.preventDefault(); no(); } });
       dialog.querySelector("button").focus({ preventScroll: true });
     }
-    function objectProblem(n) { return badName(n).replace("table", "form") || (nameTaken(st, n) || otherOf(n) ? "There is already an object with this name. Type a different one." : ""); }
+    function objectProblem(n, kind) { return badName(n).replace("table", kind || "form") || (nameTaken(st, n) || otherOf(n) ? "There is already an object with this name. Type a different one." : ""); }
     function saveForm(f, then) {
-      function done(name) { keepForm(st, f, name); draw(); tell(); if (tab()) { toCell(0); } else { toTab(); } say("The form " + f.name + " is saved. You find it in the Navigation Pane."); if (then) { then(); } }
-      if (!fdirty(f)) { say("The form " + f.name + " is saved already."); if (then) { then(); } return; }
+      function done(name) { keepForm(st, f, name); draw(); tell(); if (tab()) { toCell(0); } else { toTab(); } say("The " + what(f) + " " + f.name + " is saved. You find it in the Navigation Pane."); if (then) { then(); } }
+      if (!fdirty(f)) { say("The " + what(f) + " " + f.name + " is saved already."); if (then) { then(); } return; }
       if (!f.unsaved) { done(); return; }
-      var x = textField("Form name", f.name), msg = message();
-      function no() { shut(); say("The form is not saved."); toTab(); }
-      function yes() { var n = tidy(x[1].value), bad = same(n, f.name) ? "" : objectProblem(n); if (bad) { msg.textContent = bad; x[1].focus(); return; } shut(); done(n); }
+      var x = textField(f.rep ? "Report name" : "Form name", f.name), msg = message();
+      function no() { shut(); say("The " + what(f) + " is not saved."); toTab(); }
+      function yes() { var n = tidy(x[1].value), bad = same(n, f.name) ? "" : objectProblem(n, what(f)); if (bad) { msg.textContent = bad; x[1].focus(); return; } shut(); done(n); }
       ask("Save As", [x[0], msg], [button("quiz-button acc-ok", "OK", yes), button("quiz-button pdf-secondary acc-cancel", "Cancel", no)], function (e) { if (e.key === "Escape") { e.preventDefault(); no(); } else if (e.key === "Enter" && e.target === x[1]) { e.preventDefault(); yes(); } });
       x[1].focus({ preventScroll: true });
       x[1].select();
@@ -2408,53 +2600,58 @@
       function gone() { var n = f.name; dropForm(st, f); fsteps = []; fsel = -1; draw(); tell(); say(n + " is closed."); sideHead.focus({ preventScroll: true }); }
       if (!fdirty(f)) { gone(); return; }
       if (st.act !== f.name) { st.act = f.name; draw(); }
-      ask("Save changes?", [elx("p", "acc-ask", "Do you want to save changes to the design of the form " + f.name + "?")], [button("quiz-button acc-yes", "Yes", function () { shut(); saveForm(f, gone); }), button("quiz-button pdf-secondary acc-no", "No", function () { shut(); gone(); }),
+      ask("Save changes?", [elx("p", "acc-ask", "Do you want to save changes to the design of the " + what(f) + " " + f.name + "?")], [button("quiz-button acc-yes", "Yes", function () { shut(); saveForm(f, gone); }), button("quiz-button pdf-secondary acc-no", "No", function () { shut(); gone(); }),
         button("quiz-button pdf-secondary acc-cancel", "Cancel", function () { shut(); say(f.name + " is still open."); toTab(); })], function (e) { if (e.key === "Escape") { e.preventDefault(); dialog.querySelector(".acc-cancel").click(); } });
       dialog.querySelector(".acc-yes").focus({ preventScroll: true });
     }
+    // The first page of the Form Wizard and the Report Wizard. names: [[name, words]]. on: the chosen fields, in their order. put(of, on) is called after each change
+    function fieldPicker(names, of, on, put) {
+      var l = elx("label", "wd-field"), c = choice(names, of, "Tables/Queries"), two1 = elx("div", "acc-pickers"), mark = "";
+      l.appendChild(elx("span", null, "Tables/Queries"));
+      l.appendChild(c);
+      c.addEventListener("change", function () { of = c.value; on = []; mark = ""; lists(); });
+      function all() { return srcOf(st, { of: of }).fields.map(function (f) { return f.n; }); }
+      function list(title, words, chosen) {
+        var d = elx("div", "acc-picker"), ul = elx("ul");
+        d.appendChild(elx("p", "acc-qname", title));
+        words.forEach(function (n) {
+          var li = elx("li"), b = elx("button", "acc-qfield", n), touch = false;
+          b.type = "button";
+          b.setAttribute("aria-label", (chosen ? "Take out " : "Choose ") + n);
+          b.title = "Double-click to move it";
+          b.classList.toggle("is-picked", n === mark);
+          b.addEventListener("pointerdown", function (e) { touch = e.pointerType === "touch" || e.pointerType === "pen"; });
+          b.addEventListener("click", function (e) {   // one click selects, two clicks move. A tap, or Enter, moves
+            if (touch || e.detail === 0 || e.detail === 2) { flip(n); return; }
+            mark = n;
+            Array.prototype.forEach.call(two1.querySelectorAll(".acc-qfield"), function (x) { x.classList.toggle("is-picked", x === b); });
+            arrows();
+          });
+          li.appendChild(b);
+          ul.appendChild(li);
+        });
+        d.appendChild(ul);
+        return d;
+      }
+      function flip(n) { var i = on.indexOf(n), b; if (i < 0) { on.push(n); } else { on.splice(i, 1); } mark = ""; lists(); b = two1.querySelector(".acc-qfield"); if (b) { b.focus({ preventScroll: true }); } }
+      var mid = elx("div", "acc-pickbtns"), bs = [[">", "Choose this field", function () { flip(mark); }], [">>", "Choose all the fields", function () { on = on.concat(all().filter(function (n) { return on.indexOf(n) < 0; })); mark = ""; lists(); }], ["<", "Take this field out", function () { flip(mark); }], ["<<", "Take all the fields out", function () { on = []; mark = ""; lists(); }]]
+        .map(function (x) { var b = button("quiz-button pdf-secondary acc-pb", x[0], x[2]); b.setAttribute("aria-label", x[1]); b.title = x[1]; mid.appendChild(b); return b; });
+      function arrows() { var has1 = on.indexOf(mark) >= 0; bs[0].disabled = !mark || has1; bs[2].disabled = !mark || !has1; bs[1].disabled = on.length === all().length; bs[3].disabled = !on.length; }
+      function lists() { put(of, on); two1.textContent = ""; two1.appendChild(list("Available Fields", all().filter(function (n) { return on.indexOf(n) < 0; }), false)); two1.appendChild(mid); two1.appendChild(list("Selected Fields", on, true)); arrows(); }
+      lists();
+      return { parts: [l, two1], focus: function () { (two1.querySelector(".acc-qfield") || c).focus({ preventScroll: true }); } };
+    }
     function formWizard() {   // three pages: the fields, the layout, the title
       if (!commit(true)) { back(); return; }
-      var names = st.tabs.filter(function (t) { return !t.unsaved; }).map(function (t) { return t.name; }), of = (tableOf(st, picked) || tableOf(st, st.act) || (fob() ? tableOf(st, fob().of) : null) || st.tabs[0]).name, on = [], way = "columnar", mark = "";   // on: the chosen fields, in their order on the form
+      var names = st.tabs.filter(function (t) { return !t.unsaved; }).map(function (t) { return t.name; }), of = (tableOf(st, picked) || tableOf(st, st.act) || (fob() ? tableOf(st, fob().of) : null) || st.tabs[0]).name, on = [], way = "columnar";   // on: the chosen fields, in their order on the form
       function no() { shut(); say("No form was made."); btn.wizard.focus({ preventScroll: true }); }
       function keys(next) { return function (e) { if (e.key === "Escape") { e.preventDefault(); no(); } else if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); next(); } }; }
       function foot(back1, next, word) { return [button("quiz-button acc-next", word || "Next", next)].concat(back1 ? [button("quiz-button pdf-secondary acc-back", "Back", back1)] : [], [button("quiz-button pdf-secondary acc-cancel", "Cancel", no)]); }
       function one() {
-        var l = elx("label", "wd-field"), c = choice(names.map(function (n) { return [n, "Table: " + n]; }), of, "Tables/Queries"), two1 = elx("div", "acc-pickers"), msg = message();
-        l.appendChild(elx("span", null, "Tables/Queries"));
-        l.appendChild(c);
-        c.addEventListener("change", function () { of = c.value; on = []; mark = ""; lists(); });
-        function all() { return tableOf(st, of).fields.map(function (f) { return f.n; }); }
-        function list(title, words, chosen) {
-          var d = elx("div", "acc-picker"), ul = elx("ul");
-          d.appendChild(elx("p", "acc-qname", title));
-          words.forEach(function (n) {
-            var li = elx("li"), b = elx("button", "acc-qfield", n), touch = false;
-            b.type = "button";
-            b.setAttribute("aria-label", (chosen ? "Take out " : "Choose ") + n);
-            b.title = "Double-click to move it";
-            b.classList.toggle("is-picked", n === mark);
-            b.addEventListener("pointerdown", function (e) { touch = e.pointerType === "touch" || e.pointerType === "pen"; });
-            b.addEventListener("click", function (e) {   // one click selects, two clicks move. A tap, or Enter, moves
-              if (touch || e.detail === 0 || e.detail === 2) { flip(n); return; }
-              mark = n;
-              Array.prototype.forEach.call(two1.querySelectorAll(".acc-qfield"), function (x) { x.classList.toggle("is-picked", x === b); });
-              arrows();
-            });
-            li.appendChild(b);
-            ul.appendChild(li);
-          });
-          d.appendChild(ul);
-          return d;
-        }
-        function flip(n) { var i = on.indexOf(n), b; if (i < 0) { on.push(n); } else { on.splice(i, 1); } mark = ""; msg.textContent = ""; lists(); b = two1.querySelector(".acc-qfield"); if (b) { b.focus({ preventScroll: true }); } }
-        var mid = elx("div", "acc-pickbtns"), bs = [[">", "Choose this field", function () { flip(mark); }], [">>", "Choose all the fields", function () { on = on.concat(all().filter(function (n) { return on.indexOf(n) < 0; })); mark = ""; msg.textContent = ""; lists(); }], ["<", "Take this field out", function () { flip(mark); }], ["<<", "Take all the fields out", function () { on = []; mark = ""; lists(); }]]
-          .map(function (x) { var b = button("quiz-button pdf-secondary acc-pb", x[0], x[2]); b.setAttribute("aria-label", x[1]); b.title = x[1]; mid.appendChild(b); return b; });
-        function arrows() { var has1 = on.indexOf(mark) >= 0; bs[0].disabled = !mark || has1; bs[2].disabled = !mark || !has1; bs[1].disabled = on.length === all().length; bs[3].disabled = !on.length; }
-        function lists() { two1.textContent = ""; two1.appendChild(list("Available Fields", all().filter(function (n) { return on.indexOf(n) < 0; }), false)); two1.appendChild(mid); two1.appendChild(list("Selected Fields", on, true)); arrows(); }
+        var msg = message(), p = fieldPicker(names.map(function (n) { return [n, "Table: " + n]; }), of, on, function (a, b) { of = a; on = b; msg.textContent = ""; });
         function next() { if (!on.length) { msg.textContent = "Choose at least one field."; return; } shut(); two(); }
-        lists();
-        ask("Form Wizard", [elx("p", "acc-ask", "Which fields do you want on your form?"), l, two1, msg], foot(null, next), keys(next));
-        (two1.querySelector(".acc-qfield") || c).focus({ preventScroll: true });
+        ask("Form Wizard", [elx("p", "acc-ask", "Which fields do you want on your form?")].concat(p.parts, msg), foot(null, next), keys(next));
+        p.focus();
       }
       function two() {
         var a = option("radio", "acc-way", "Columnar", way === "columnar"), b = option("radio", "acc-way", "Tabular", way === "tabular");
@@ -2475,6 +2672,205 @@
           if (!(COARSE && small)) { toCell(0); }
         }
         ask("Form Wizard", [x[0], elx("p", "acc-propnote acc-wnote", "Access uses the title as the name of the form too."), msg], foot(function () { shut(); two(); }, next, "Finish"), keys(next));
+        x[1].focus({ preventScroll: true });
+        x[1].select();
+      }
+      one();
+    }
+
+    // --- Reports. Report View and Print Preview are for reading. Layout View has a text box for each heading, and the columns can be moved and resized
+    var big = false;   // Print Preview: the page at its full size
+    function drawReport() { scroll.innerHTML = repHtml(st, rob(), rob().view); fitPages(); }
+    function fitPages() {   // the pages get as wide as the window, or their full size with Zoom
+      var p = scroll.querySelector(".acc-pages"), one = p && p.querySelector(".acc-page"), w = scroll.clientWidth - 28;
+      if (!one || w < 60) { return; }
+      p.style.fontSize = "16px";
+      if (!big && one.offsetWidth > w) { p.style.fontSize = Math.max(4, Math.floor(160 * w / one.offsetWidth) / 10) + "px"; }
+    }
+    function reportMarks() {   // the ribbon changes with the view
+      var r = rob(), v = r ? r.view : "";
+      function hide(names, on) { names.forEach(function (x) { if (btn[x]) { btn[x].hidden = on; } }); }
+      hide(["rview", "rlay", "preview", "group", "total", "addcol", "port", "land", "zoom", "pdf", "shutp"], true);
+      if (!r) { return; }
+      hide(["add", "del", "asc", "desc", "unsort", "filter", "pick", "toggle", "unfilter", "find", "design"], true);
+      if (v === "preview") {   // Access shows only the tab Print Preview here
+        hide(Object.keys(btn), true);
+        hide(["port", "land", "zoom", "pdf", "shutp", "save"], false);
+        btn.port.setAttribute("aria-pressed", r.land ? "false" : "true");
+        btn.land.setAttribute("aria-pressed", r.land ? "true" : "false");
+      } else { hide(v === "layout" ? ["rview", "preview", "group", "total", "addcol"] : ["rlay", "preview", "pdf"], false); }
+      btn.undo.disabled = v !== "layout";
+      formState();
+    }
+    function goReport(view) {
+      var r = rob(), n;
+      r.view = view;
+      fsel = -1;
+      draw();
+      tell();
+      n = view === "preview" ? scroll.querySelectorAll(".acc-page").length : 0;
+      say(view === "layout" ? "This is Layout View. Change the title, the headings and the columns." : view === "report" ? "This is Report View. You can read the report here." : "This is Print Preview: " + n + (n === 1 ? " page." : " pages."));
+      (view === "layout" ? btn.rview : view === "report" ? btn.rlay : btn.shutp).focus({ preventScroll: true });
+    }
+    function turnPage(land) {
+      var r = rob(), n;
+      if (r.land === land) { say("The page is " + (land ? "landscape" : "portrait") + " already."); return; }
+      r.land = land;
+      draw();
+      tell();
+      n = scroll.querySelectorAll(".acc-page").length;
+      say("The page is " + (land ? "landscape" : "portrait") + " now. The report has " + n + (n === 1 ? " page." : " pages."));
+      (land ? btn.land : btn.port).focus({ preventScroll: true });
+    }
+    function drawColumns() {   // Layout View of a report
+      var r = lay(), heads, cols;
+      scroll.innerHTML = repHtml(st, r, "layout");
+      scroll.firstChild.classList.add("is-lay");
+      heads = scroll.querySelectorAll("th.acc-rc");
+      cols = scroll.querySelectorAll("col");
+      scroll.querySelector(".acc-rtitle").replaceWith(typing("acc-ltitle", r.title, "Report title", function (v) { r.title = v; }));
+      fsel = Math.min(fsel, r.box.length - 1);
+      r.box.forEach(function (b, k) {
+        var i = typing("acc-rhead", b.l, "Heading of " + b.f, function (v) { b.l = v; }), h = elx("span", "acc-lsize");
+        i.addEventListener("focus", function () { pickBox(k); });
+        i.addEventListener("keydown", function (e) { var d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d && e.altKey) { e.preventDefault(); moveBox(k + d); } });
+        h.setAttribute("aria-hidden", "true");
+        heads[k].textContent = "";
+        heads[k].appendChild(i);
+        heads[k].appendChild(h);
+        dragSize(h, k, heads[k], cols[k]);
+        Array.prototype.forEach.call(scroll.querySelectorAll('td[data-c="' + k + '"]'), function (td) {
+          td.addEventListener("click", function () { pickBox(k); say("The column " + b.f + " is selected."); });
+          dragBox(td, k, heads[0].parentNode, true);
+        });
+        [].concat(heads[k], Array.prototype.slice.call(scroll.querySelectorAll('td[data-c="' + k + '"]'))).forEach(function (c) { c.addEventListener("contextmenu", function (e) { if (!COARSE) { e.preventDefault(); pickBox(k); columnMenu(); } }); });
+      });
+      drawPanel();
+      layMarks();
+    }
+    function noChange(b) { return function () { shut(); say("Nothing has changed."); if (b && !b.hidden) { b.focus({ preventScroll: true }); } }; }
+    function escTo(no, yes) { return function (e) { if (e.key === "Escape") { e.preventDefault(); no(); } else if (yes && e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); yes(); } }; }
+    function totalLines() {   // the totals that fit the selected column. A total that is there already goes away again
+      var r = lay(), b = r.box[fsel], t = srcOf(st, r);
+      return (isNum(t.fields[fieldAt(t, b.f)]) ? ["Sum"] : []).concat("Count Records").map(function (how) {
+        var on = r.tot.some(function (x) { return same(x[0], b.f) && x[1] === how; });
+        return menuLine(ICON.total, (on ? "Take away " : "") + "Total " + b.f + ": " + how, function () { shut(); fkeep(); flipTotal(r, b.f, how); redoLayout(on ? how + " is gone." : how + " is " + (r.grp ? "under each group and " : "") + "at the end of the report."); });
+      });
+    }
+    function columnMenu() {   // right-click on a column
+      var r = lay(), b = r.box[fsel], t = srcOf(st, r), f = t.fields[fieldAt(t, b.f)], no = noChange(null), on = same(r.grp, b.f);
+      ask(b.f, [menuLine(ICON.group, on ? "Take away the group" : "Group On " + b.f, function () { shut(); fkeep(); if (on) { r.grp = ""; } else { putGroup(r, b.f); fsel = 0; } redoLayout(on ? "There are no groups now." : "The records are in groups by " + b.f + "."); })]
+        .concat(on ? [] : sortWords(f).map(function (w, i) { return menuLine(i ? ICON.desc : ICON.asc, "Sort " + w, function () { shut(); fkeep(); putSort(r, [[b.f, i ? -1 : 1]]); redoLayout("Sorted by " + b.f + ": " + w + "."); }); }), totalLines(),
+          [menuLine(ICON.delcol, "Delete Column", function () { shut(); deleteBox(); })]), [button("quiz-button pdf-secondary acc-cancel", "Cancel", no)], escTo(no));
+      dialog.querySelector("button").focus({ preventScroll: true });
+    }
+    function askTotal() {
+      var r = lay(), no = noChange(btn.total);
+      if (!r.box[fsel]) { say("Click a column first. Then click Totals.", true); return; }
+      ask("Totals", totalLines().concat(elx("p", "acc-propnote acc-wnote", "Access also has Average, Max and Min.")), [button("quiz-button pdf-secondary acc-cancel", "Cancel", no)], escTo(no));
+      dialog.querySelector("button").focus({ preventScroll: true });
+    }
+    function sortRow(t, words, now, none) {   // a list of the fields, and a list with the two orders -> [line, function that gives [field, 1 or -1]]
+      var l = elx("div", "acc-sortrow"), a = choice([["", none]].concat(t.fields.map(function (f) { return [f.n, f.n]; })), now ? now[0] : "", words), d = elx("select");
+      function ways() { var v = d.value; d.textContent = ""; (a.value ? sortWords(t.fields[fieldAt(t, a.value)]) : ["", ""]).forEach(function (w, i) { var op = elx("option", null, w); op.value = i ? "-1" : "1"; d.appendChild(op); }); d.value = v || "1"; d.disabled = !a.value; }
+      d.setAttribute("aria-label", words + ", order");
+      l.appendChild(elx("span", null, words));
+      l.appendChild(a);
+      l.appendChild(d);
+      ways();
+      d.value = now && now[1] < 0 ? "-1" : "1";
+      a.addEventListener("change", ways);
+      return [l, function () { return [a.value, +d.value]; }];
+    }
+    function groupRow(t, now) { var l = elx("div", "acc-sortrow"), a = choice([["", "(no groups)"]].concat(t.fields.map(function (f) { return [f.n, f.n]; })), now, "Group on"); l.appendChild(elx("span", null, "Group on")); l.appendChild(a); return [l, a]; }
+    function askGroup() {
+      var r = lay(), t = srcOf(st, r), no = noChange(btn.group), g = groupRow(t, r.grp), a = sortRow(t, "Sort by", r.sort[0], "(no sort)"), b = sortRow(t, "Then by", r.sort[1], "(no sort)");
+      function yes() {
+        var f = g[1].value, i;
+        shut();
+        fkeep();
+        [f, a[1]()[0], b[1]()[0]].forEach(function (n) { if (n && !r.box.some(function (x) { return same(x.f, n); })) { r.box.push(newCell(t.fields[fieldAt(t, n)])); } });   // a field that was not on the report yet
+        if (f && !same(f, r.grp)) { putGroup(r, f); } else if (!f) { r.grp = ""; }
+        putSort(r, [a[1](), b[1]()]);
+        i = r.sort.map(function (x) { return x[0]; }).join(" and then ");
+        fsel = -1;
+        redoLayout((r.grp ? "The records are in groups by " + r.grp : "There are no groups") + (i ? ", sorted by " + i + "." : ", and they are not sorted."));
+      }
+      ask("Group, Sort, and Total", [g[0], a[0], b[0]], [button("quiz-button acc-ok", "OK", yes), button("quiz-button pdf-secondary acc-cancel", "Cancel", no)], escTo(no));
+      g[1].focus({ preventScroll: true });
+    }
+    function askPdf() {   // nothing is written to the learner's computer
+      var r = rob(), x = textField("File name", r.name, ".pdf"), msg = message(), no = noChange(btn.pdf);
+      function yes() {
+        var n = tidy(x[1].value).replace(/\.pdf$/i, ""), bad = badName(n, true);
+        if (bad) { msg.textContent = bad; x[1].focus(); return; }
+        shut();
+        publish(st, r, n);
+        r.view = "preview";
+        draw();
+        tell();
+        say(n + ".pdf is ready. It looks like these pages. (This page makes no real file. Access does.)");
+        btn.pdf.focus({ preventScroll: true });
+      }
+      ask("Publish as PDF or XPS", [x[0], elx("p", "acc-propnote acc-wnote", "Save as type: PDF"), msg], [button("quiz-button acc-ok", "Publish", yes), button("quiz-button pdf-secondary acc-cancel", "Cancel", no)], escTo(no, yes));
+      x[1].focus({ preventScroll: true });
+      x[1].select();
+    }
+    function sources() { return st.tabs.filter(function (t) { return !t.unsaved; }).map(function (t) { return [t.name, "Table: " + t.name]; }).concat(st.qs.filter(function (q) { return !q.unsaved && !runQuery(st, q).bad; }).map(function (q) { return [q.name, "Query: " + q.name]; })); }
+    function source() { var names = sources().map(function (x) { return x[0]; }); return [picked, st.act].filter(function (n) { return names.indexOf(n) >= 0; })[0] || ""; }   // the table or query that is selected in the Navigation Pane, or open
+    function makeReport() {   // the Report tool
+      if (!commit(true)) { back(); return; }
+      var of = source();
+      if (!of) { say("Click a table or a query in the Navigation Pane first. Then click Report.", true); return; }
+      newReport(st, of);
+      newFormShown("A report with all the fields of " + of + " is open in Layout View. It is not saved yet.");
+      toTab();
+    }
+    function reportWizard() {   // five pages: the fields, the groups, the order, the paper, the title
+      if (!commit(true)) { back(); return; }
+      var names = sources(), of = source() || rob() && rob().of || names[0][0], on = [], grp = "", sort = [], land = false;
+      function src() { return srcOf(st, { of: of }); }
+      function chosen() { var t = src(); return { fields: on.map(function (n) { return t.fields[fieldAt(t, n)]; }) }; }   // only the fields that are on the report
+      function no() { shut(); say("No report was made."); btn.rwizard.focus({ preventScroll: true }); }
+      function page(words, parts, before, next, last) {
+        ask("Report Wizard", (words ? [elx("p", "acc-ask", words)] : []).concat(parts), [button("quiz-button acc-next", last || "Next", next)].concat(before ? [button("quiz-button pdf-secondary acc-back", "Back", before)] : [], button("quiz-button pdf-secondary acc-cancel", "Cancel", no)), escTo(no, next));
+      }
+      function one() {
+        var msg = message(), p = fieldPicker(names, of, on, function (a, b) { if (a !== of) { grp = ""; sort = []; } of = a; on = b; msg.textContent = ""; });
+        page("Which fields do you want on your report?", p.parts.concat(msg), null, function () { if (!on.length) { msg.textContent = "Choose at least one field."; return; } shut(); two(); });
+        p.focus();
+      }
+      function two() {
+        var g = groupRow(chosen(), on.indexOf(grp) >= 0 ? grp : "");
+        function take() { grp = g[1].value; shut(); }
+        page("Do you want to add any grouping levels?", [g[0], elx("p", "acc-propnote acc-wnote", "Leave this as it is when you want one long list.")], function () { take(); one(); }, function () { take(); three(); });
+        g[1].focus({ preventScroll: true });
+      }
+      function three() {
+        var c = chosen(), a, b;
+        c.fields = c.fields.filter(function (f) { return f.n !== grp; });
+        sort = sort.filter(function (x) { return fieldAt(c, x[0]) >= 0; });
+        a = sortRow(c, "Sort by", sort[0], "(no sort)"); b = sortRow(c, "Then by", sort[1], "(no sort)");
+        function take() { sort = [a[1](), b[1]()].filter(function (x) { return x[0]; }); shut(); }
+        page("What sort order do you want for your records?", [a[0], b[0]], function () { take(); two(); }, function () { take(); four(); });
+        a[0].querySelector("select").focus({ preventScroll: true });
+      }
+      function four() {
+        var a = option("radio", "acc-way", "Portrait", !land), b = option("radio", "acc-way", "Landscape", land);
+        function take() { land = b[1].checked; shut(); }
+        page("How would you like to lay out your report?", [a[0], b[0], elx("p", "acc-propnote acc-wnote", "Access also has a few layouts to choose from here. The first one is fine.")], function () { take(); three(); }, function () { take(); five(); });
+        (land ? b : a)[1].focus({ preventScroll: true });
+      }
+      function five() {
+        var x = textField("What title do you want for your report?", of), msg = message();
+        page("", [x[0], elx("p", "acc-propnote acc-wnote", "Access uses the title as the name of the report too."), msg], function () { shut(); four(); }, function () {
+          var n = tidy(x[1].value), bad = objectProblem(n, "report");
+          if (bad) { msg.textContent = bad; x[1].focus(); return; }
+          shut();
+          keepForm(st, newReport(st, of, { columns: on, group: grp, sort: sort.map(function (y) { return [y[0], y[1] < 0 ? "desc" : ""]; }), landscape: land, title: n }), n);
+          newFormShown("The report " + n + " is saved, and it is open in Print Preview.");
+          btn.shutp.focus({ preventScroll: true });
+        }, "Finish");
         x[1].focus({ preventScroll: true });
         x[1].select();
       }
@@ -2654,7 +3050,7 @@
     }
     function doSave() {   // Ctrl + S: the record, and the design of a new table
       var t = tab();
-      if (fob()) { if (commit(true)) { saveForm(fob()); } else { back(); } return; }
+      if (fob() || rob()) { if (commit(true)) { saveForm(fob() || rob()); } else { back(); } return; }
       if (queryOf(st, st.act)) { if (commit(true)) { saveQuery(queryOf(st, st.act)); } else { back(); } return; }
       if (des()) { propNow(); if (dirty(des()) || des().unsaved) { saveDesign(des()); } else { say("The design of " + des().name + " is saved already."); } return; }
       if (!commit(true)) { back(); return; }
@@ -2807,6 +3203,7 @@
     COARSE = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
     function resize() {
       var s = app.clientWidth < 600;
+      if (st && rob()) { fitPages(); }
       if (!app.clientWidth || s === small) { return; }
       small = s;
       app.classList.toggle("is-small", s);
@@ -2961,7 +3358,7 @@
   }
 
   var api = { colour: escHtml, editor: makeEditor, buildBase: buildBase, runChecks: runChecks, parseSolution: parseSolution, startState: startState, readEdits: readEdits, writeEdits: writeEdits,
-    parseRule: parseRule, parseCriteria: parseCriteria, runQuery: runQuery, readQuery: readQuery, importFile: importFile, readValue: readValue, showValue: showValue, tableOf: tableOf };
+    parseRule: parseRule, parseCriteria: parseCriteria, runQuery: runQuery, readQuery: readQuery, repHtml: repHtml, repOf: repOf, importFile: importFile, readValue: readValue, showValue: showValue, tableOf: tableOf };
   if (typeof window !== "undefined") { window.AccessCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

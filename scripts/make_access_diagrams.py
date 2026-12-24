@@ -807,6 +807,127 @@ def section_7():
     write("which-form-button-do-i-need", "All the fields, quickly: Form. Only some fields: Form Wizard. Change labels, order and size: Layout View. Read and type records: Form View. A new record: the button with a star. Find one record: the Search box", p)
 
 
+def sheet(x, y, w, h, title="", size=20, fold=22):
+    """A sheet of paper with a folded corner, and the title of a report."""
+    return [f'<path d="M{x} {y}H{x + w - fold}L{x + w} {y + fold}V{y + h}H{x}z" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', f'<path d="M{x + w - fold} {y}V{y + fold}H{x + w}" fill="{PALE}" stroke="{LINE}" stroke-width="3"/>'] + ([text(x + 14, y + 32, title, size=size + 1, anchor="start", bold=True, fill=AC)] if title else [])
+
+
+def rlines(x, y, widths, lines, rh=30, size=18, right=(), hot=()):
+    """The lines of a report, with no grid. lines: (kind, words); kind: h heading, g group, r record, t total, e grand total. hot: numbers of the lines on amber."""
+    p, W = [], sum(widths)
+    for i, (kind, words) in enumerate(lines):
+        t = y + i * rh
+        if i in hot:
+            p.append(f'<rect x="{x}" y="{t + 2}" width="{W}" height="{rh - 3}" rx="4" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="2"/>')
+        if kind in "ht":
+            p.append(f'<path d="M{x} {t + rh if kind == "h" else t}H{x + W}" stroke="{AC if kind == "h" else "#94a3b8"}" stroke-width="{3 if kind == "h" else 2}"/>')
+        if kind == "e":
+            p.append(f'<path d="M{x} {t}H{x + W}M{x} {t + 4}H{x + W}" stroke="{INK}" stroke-width="2"/>')
+        cx = x
+        for c, w in enumerate(widths):
+            if c < len(words) and words[c]:
+                p.append(text(cx + w - 6 if c in right else cx + 6, t + rh / 2 + size * 0.38, words[c], size=size, anchor="end" if c in right else "start", bold=kind in "hgte", fill=AC if kind == "g" else INK))
+            cx += w
+    return p
+
+
+def section_8():
+    write("section-8-reports", "A printed report with the title Our animals. The records are in two groups, Cat and Dog, and each group has a count", [
+        *sheet(60, 16, 360, 308, "Our animals", 24, 30), *rlines(76, 66, [110, 120, 90], [("h", ["Species", "Name", "Age"]), ("g", ["Cat"]), ("r", ["", "Misty", "2"]), ("t", ["", "Count: 1"]), ("g", ["Dog"]), ("r", ["", "Biscuit", "4"]), ("r", ["", "Rolo", "7"]), ("t", ["", "Count: 2"])], 31, 20, right=(2,))], h=340, w=480)
+
+    # 1. Table, form or report
+    p = [text(320, 38, "Three ways to show the same data", size=26, bold=True)]
+    for x, name, use1, use2, col in ((16, "Table", "stores the", "data", BLUE), (226, "Form", "is for typing", "one record", GREEN), (436, "Report", "is for reading", "and printing", AMBER)):
+        p += [text(x + 94, 82, name, size=23, bold=True), box(x, 352, 188, 96, col, rx=10), text(x + 94, 392, use1, size=22, bold=True), text(x + 94, 424, use2, size=22, bold=True)]
+    write("table-form-or-report", "Three pictures of the same data. A table with small rows stores the data. A form with big boxes is for typing in one record. A report on a sheet of paper is for reading and printing", p + [
+        *grid(16, 104, [104, 84], [["Name", "Kind"], ["Misty", "Cat"], ["Biscuit", "Dog"], ["Rolo", "Dog"], ["Pepper", "Rabbit"]], 42, 19), *formbox(226, 104, 188, "Animals", [("Name", "Misty", 98), ("Kind", "Cat", 98), ("Age", "2", 50)], 76, 48, 19, bar=False),
+        *sheet(436, 100, 188, 226, "Our animals", 19), *rlines(446, 146, [94, 74], [("h", ["Name", "Kind"]), ("r", ["Biscuit", "Dog"]), ("r", ["Misty", "Cat"]), ("r", ["Pepper", "Rabbit"]), ("r", ["Rolo", "Dog"])], 33, 19)])
+
+    # 2. The record source
+    write("a-report-shows-the-newest-data", "The table Animals is the record source of a report. The fee for Rolo changes from $70 to $60 in the table. When you open the report again, it shows $60 too", [
+        text(320, 38, "The data comes from the record source", size=26, bold=True), text(140, 86, "Table Animals", size=21, bold=True), *grid(20, 100, [110, 130], [["Name", "Fee"], ["Biscuit", "$90.00"], ["Rolo", "$60.00"], ["Smudge", "$40.00"]], 42, 20, fills={(2, 1): AMBER[0]}, right=(1,)), text(140, 296, "was $70.00", size=19),
+        arrow("M276 184H346", color=AC), text(311, 168, "reads", size=19, bold=True), *sheet(362, 72, 258, 226, "Fee list", 21), *rlines(378, 120, [110, 116], [("h", ["Name", "Fee"]), ("r", ["Biscuit", "$90.00"]), ("r", ["Rolo", "$60.00"]), ("r", ["Smudge", "$40.00"])], 38, 20, right=(1,), hot=(2,)),
+        box(16, 322, 608, 140, BLUE, rx=12), text(320, 360, "Change the data in the table, not in the report.", size=22, bold=True), text(320, 396, "Then open the report again.", size=21), text(320, 430, "It shows the data as it is now.", size=21)])
+
+    # 3. One click
+    write("report-in-one-click", "Step 1: click the table Animals in the Navigation Pane. Step 2: click Report on the Create tab. Step 3: Access makes a report with a column for each field and a line for each record", [
+        text(320, 38, "From a table to a report", size=26, bold=True), text(110, 82, "1. Click the table", size=20, bold=True), rect(16, 96, 188, 150, "#ffffff", LINE, 3, 8), text(32, 128, "Tables", size=20, anchor="start", bold=True), rect(26, 142, 168, 40, PALE, AC, 3, 5), text(40, 169, "Animals", size=21, anchor="start"), text(40, 218, "Volunteers", size=21, anchor="start"),
+        arrow("M110 254V290", color=AC), text(116, 318, "2. Click Create > Report", size=18, bold=True), rect(36, 334, 148, 104, "#f1f5f9", LINE, 3, 8), f'<path d="M92 346h26l12 12v32H92zM118 346v12h12M100 368h22M100 379h22" fill="#ffffff" stroke="{AC}" stroke-width="4" stroke-linejoin="round"/>', text(110, 422, "Report", size=22, bold=True),
+        arrow("M212 386C248 386 236 240 270 240", color=AC), text(456, 82, "3. Access makes the report", size=20, bold=True), *sheet(282, 96, 342, 262, "Animals", 22), *rlines(296, 146, [58, 110, 96, 50], [("h", ["ID", "Name", "Species", "Age"]), ("r", ["1", "Biscuit", "Dog", "4"]), ("r", ["2", "Misty", "Cat", "2"]), ("r", ["3", "Pepper", "Rabbit", "1"]), ("r", ["4", "Rolo", "Dog", "7"])], 38, 20, right=(3,)),
+        text(453, 400, "One column for each field,", size=21, bold=True), text(453, 432, "one line for each record", size=21, bold=True)])
+
+    # 4. The views
+    p = [text(320, 38, "Three views of a report", size=26, bold=True)]
+    for i, (a, b, c, col) in enumerate((("Report View", "Read it on the screen", "You cannot change the data", BLUE), ("Layout View", "Change how it looks", "Title, headings, widths, groups", AMBER), ("Print Preview", "See the pages", "This is how it looks on paper", GREEN))):
+        y = 62 + i * 134
+        p += [box(16, y, 608, 118, col, rx=12), text(136, y + 68, a, size=25, bold=True), text(272, y + 50, b, size=23, anchor="start", bold=True), text(272, y + 84, c, size=21, anchor="start")]
+    write("three-views-of-a-report", "Report View: read the report on the screen, you cannot change the data. Layout View: change how it looks, such as the title, headings, widths and groups. Print Preview: see the pages as they look on paper", p)
+
+    # 5. The wizard
+    p = [text(320, 38, "Five questions in the Report Wizard", size=26, bold=True)]
+    for i, (b, c, col) in enumerate((("Which fields?", "AnimalName, Species, Age", AMBER), ("Any groups?", "Species, or no groups", BLUE), ("Which sort order?", "AnimalName, A to Z", GREEN), ("Which layout?", "Portrait or Landscape", BLUE), ("What title?", "Animals by species", AMBER))):
+        y = 58 + i * 66
+        p += [box(16, y, 304, 56, col, rx=10), text(44, y + 37, str(i + 1), size=26, bold=True), text(70, y + 36, b, size=22, anchor="start", bold=True), text(340, y + 36, c, size=21, anchor="start")]
+    write("report-wizard-steps", "The Report Wizard asks five questions. 1: which fields? 2: any groups? 3: which sort order? 4: which layout, Portrait or Landscape? 5: what title? Then you click Finish, and the report is saved", p + [
+        box(16, 394, 608, 70, ("#f8fafc", "#94a3b8"), rx=10), text(320, 424, "Then click Finish.", size=22, bold=True), text(320, 452, "The report is saved, and you see it in Print Preview.", size=20)])
+
+    # 6. Its own order
+    write("a-report-has-its-own-order", "The table has the animals in the order of their ID: Biscuit $90, Misty $60, Pepper $25, Rolo $70. The report has the same animals sorted by fee: Pepper $25, Misty $60, Rolo $70, Biscuit $90. The table does not change", [
+        text(320, 38, "A report has its own order", size=26, bold=True), text(148, 86, "Table: in order of ID", size=20, bold=True), *grid(16, 100, [48, 110, 106], [["ID", "Name", "Fee"], ["1", "Biscuit", "$90.00"], ["2", "Misty", "$60.00"], ["3", "Pepper", "$25.00"], ["4", "Rolo", "$70.00"]], 42, 20, right=(2,)),
+        arrow("M292 206H350", color=AC), *sheet(364, 72, 260, 246, "Sorted by fee", 21), *rlines(380, 118, [110, 116], [("h", ["Name", "Fee"]), ("r", ["Pepper", "$25.00"]), ("r", ["Misty", "$60.00"]), ("r", ["Rolo", "$70.00"]), ("r", ["Biscuit", "$90.00"])], 38, 20, right=(1,)),
+        box(16, 344, 608, 116, BLUE, rx=12), text(320, 384, "Sort the report, not the table.", size=23, bold=True), text(320, 420, "The table stays in the same order.", size=21)])
+
+    # 7. Groups
+    write("put-the-records-in-groups", "On the left, one long list: Biscuit Dog, Misty Cat, Rolo Dog, Smudge Cat, Bruno Dog. On the right, the same animals in two groups. The group header Cat is above Misty and Smudge, and the group header Dog is above Biscuit, Bruno and Rolo", [
+        text(320, 38, "One long list, or groups", size=26, bold=True), *sheet(16, 62, 252, 268, "Animals", 21), *rlines(30, 110, [110, 100], [("h", ["Name", "Species"]), ("r", ["Biscuit", "Dog"]), ("r", ["Misty", "Cat"]), ("r", ["Rolo", "Dog"]), ("r", ["Smudge", "Cat"]), ("r", ["Bruno", "Dog"])], 34, 20),
+        arrow("M278 196H330", color=AC), *sheet(342, 62, 282, 346, "Animals by species", 21), *rlines(356, 110, [110, 120], [("h", ["Species", "Name"]), ("g", ["Cat"]), ("r", ["", "Misty"]), ("r", ["", "Smudge"]), ("g", ["Dog"]), ("r", ["", "Biscuit"]), ("r", ["", "Bruno"]), ("r", ["", "Rolo"])], 34, 20, hot=(1, 4)),
+        box(16, 352, 300, 108, AMBER, rx=10), text(166, 388, "Group header", size=22, bold=True), text(166, 418, "It says which group", size=20), text(166, 444, "comes next.", size=20)])
+
+    # 8. Which field
+    write("which-field-makes-good-groups", "Species is a good field for groups: Dog has 3 animals, Cat has 2 and Rabbit has 2. AnimalName is a bad field for groups: Biscuit, Misty and Rolo are groups of 1", [
+        text(320, 38, "Which field makes good groups?", size=26, bold=True), box(16, 60, 296, 330, GREEN, rx=12), text(164, 96, "Species", size=24, bold=True), *[y for i, (a, n) in enumerate((("Dog", 3), ("Cat", 2), ("Rabbit", 2))) for y in [text(36, 154 + i * 74, a, size=22, anchor="start", bold=True)] + [rect(128 + k * 56, 126 + i * 74, 46, 44, "#ffffff", GREEN[1], 3, 6) for k in range(n)]], text(164, 366, "A few big groups", size=22, bold=True),
+        box(328, 60, 296, 330, RED, rx=12), text(476, 96, "AnimalName", size=24, bold=True), *[y for i, a in enumerate(("Biscuit", "Misty", "Rolo")) for y in [text(348, 154 + i * 74, a, size=22, anchor="start", bold=True), rect(446, 126 + i * 74, 46, 44, "#ffffff", RED[1], 3, 6)]], text(476, 366, "Groups of only 1", size=22, bold=True),
+        text(320, 428, "Choose a field that has the same value", size=22, bold=True), text(320, 458, "in many records.", size=22, bold=True)])
+
+    # 9. Count or sum
+    write("count-or-sum", "Three fees: $25, $60 and $70. Count Records gives 3, because there are three records. Sum gives $155, because it adds up the numbers", [
+        text(320, 38, "Count Records or Sum?", size=26, bold=True), *grid(190, 62, [130, 130], [["Name", "Fee"], ["Pepper", "$25.00"], ["Misty", "$60.00"], ["Rolo", "$70.00"]], 42, 20, right=(1,)), arrow("M230 238C214 262 176 262 164 282", color=AC), arrow("M410 238C426 262 464 262 476 282", color=AC),
+        box(16, 292, 296, 168, BLUE, rx=12), text(164, 328, "Count Records", size=24, bold=True), text(164, 384, "3", size=46, bold=True), text(164, 418, "How many records", size=20), text(164, 444, "are there?", size=20),
+        box(328, 292, 296, 168, GREEN, rx=12), text(476, 328, "Sum", size=24, bold=True), text(476, 384, "$155.00", size=42, bold=True), text(476, 418, "How much is it", size=20), text(476, 444, "all together?", size=20)])
+
+    # 10. Group total and grand total
+    write("group-totals-and-the-grand-total", "A report with fees in two groups. Under the group Cat there is a group total of $100. Under the group Dog there is a group total of $250. At the end there is the grand total of $350", [
+        text(320, 38, "Group totals and the grand total", size=26, bold=True), *sheet(16, 58, 372, 402, "Fees by species", 22), *rlines(32, 108, [96, 110, 130], [("h", ["Species", "Name", "Fee"]), ("g", ["Cat"]), ("r", ["", "Misty", "$60.00"]), ("r", ["", "Smudge", "$40.00"]), ("t", ["", "", "$100.00"]), ("g", ["Dog"]), ("r", ["", "Biscuit", "$90.00"]), ("r", ["", "Bruno", "$90.00"]), ("r", ["", "Rolo", "$70.00"]), ("t", ["", "", "$250.00"]), ("e", ["", "", "$350.00"])], 31, 19, right=(2,), hot=(4, 9)),
+        box(420, 223, 204, 48, AMBER, rx=10), text(522, 254, "Group total", size=22, bold=True), arrow("M416 247H382", color=AC), box(420, 346, 204, 48, AMBER, rx=10), text(522, 377, "Group total", size=22, bold=True), arrow("M416 380L382 398", color=AC),
+        box(420, 410, 204, 48, GREEN, rx=10), text(522, 441, "Grand total", size=22, bold=True), arrow("M416 433H382", color=AC)])
+
+    # 11. What Print Preview shows
+    write("print-preview-finds-problems", "Three problems that you can see in Print Preview. A cut-off word: Guinea pig shows only Guine. A column that is too narrow for its numbers shows number signs. A report that is too wide puts its last column on a second page", [
+        text(320, 38, "Look for these three problems", size=26, bold=True),
+        text(108, 86, "Cut-off words", size=20, bold=True), *sheet(16, 100, 184, 178, "", 20), *rlines(26, 126, [70, 92], [("h", ["Speci", "Name"]), ("r", ["Dog", "Biscuit"]), ("r", ["Guine", "Hazel"])], 42, 21, hot=(2,)),
+        text(320, 86, "Number signs", size=20, bold=True), *sheet(228, 100, 184, 178, "", 20), *rlines(238, 126, [92, 70], [("h", ["Name", "Fee"]), ("r", ["Biscuit", "####"]), ("r", ["Hazel", "####"])], 42, 21, right=(1,), hot=(1, 2)),
+        text(532, 86, "An extra page", size=20, bold=True), *sheet(440, 100, 104, 178, "", 20, 16), *rlines(446, 126, [84], [("h", ["Name"]), ("r", ["Biscuit"]), ("r", ["Hazel"])], 42, 20), *sheet(556, 100, 68, 178, "", 20, 16), *rlines(560, 126, [56], [("h", ["Age"]), ("r", ["4"]), ("r", ["1"])], 42, 20, right=(0,)),
+        box(16, 306, 396, 154, GREEN, rx=12), text(214, 346, "Too narrow?", size=23, bold=True), text(214, 382, "Go to Layout View and make", size=21), text(214, 412, "the column wider.", size=21), box(428, 306, 196, 154, BLUE, rx=12), text(526, 346, "Too wide?", size=23, bold=True), text(526, 382, "Narrower columns", size=20), text(526, 412, "or Landscape.", size=20)])
+
+    # 12. Portrait or landscape
+    write("portrait-or-landscape", "A tall page is portrait and a wide page is landscape. Four columns fit on the portrait page. Seven columns need the landscape page", [
+        text(320, 38, "Which way up?", size=26, bold=True), text(140, 86, "Portrait: tall", size=22, bold=True), *sheet(50, 102, 180, 254, "", 20), *[rect(66 + k * 38, 142, 32, 190, PALE if k % 2 else "#ffffff", AC, 2, 3) for k in range(4)], text(140, 392, "A few columns,", size=21), text(140, 420, "a long list", size=21),
+        text(458, 86, "Landscape: wide", size=22, bold=True), *sheet(330, 138, 254, 180, "", 20), *[rect(344 + k * 33, 178, 28, 118, PALE if k % 2 else "#ffffff", AC, 2, 3) for k in range(7)], text(458, 392, "Many columns", size=21), text(458, 420, "next to each other", size=21)])
+
+    # 13. PDF
+    write("a-pdf-for-people-without-access", "A database file opens only in Access. A PDF of the report opens on a phone, a tablet and any computer", [
+        text(320, 38, "Send a PDF, not the database", size=26, bold=True), box(16, 66, 180, 120, ("#ffffff", AC), rx=10), text(106, 116, "animals", size=22, bold=True), text(106, 148, ".accdb", size=22, bold=True, fill=AC), arrow("M206 126H270", color=AC), box(282, 66, 342, 120, RED, rx=10), text(453, 116, "Opens only with Access", size=22, bold=True), text(453, 150, "on a Windows computer", size=21),
+        *sheet(16, 216, 180, 130), text(106, 276, "animals", size=22, bold=True), text(106, 308, ".pdf", size=22, bold=True, fill=AC), arrow("M206 280H270", color=AC), box(282, 216, 342, 130, GREEN, rx=10), text(453, 270, "Opens on a phone, a tablet", size=22, bold=True), text(453, 304, "and any computer", size=22, bold=True),
+        box(16, 372, 608, 88, AMBER, rx=10), text(320, 408, "A PDF is like a photo of the report.", size=22, bold=True), text(320, 440, "Make a new one when the data changes.", size=21)])
+
+    # 14. Which button
+    p = [text(320, 38, "Which button do I need?", size=26, bold=True)]
+    for i, (q, a, col) in enumerate((("Every field, fast", "Report", BLUE), ("Choose the fields and groups", "Report Wizard", AMBER), ("Groups and order", "Group & Sort", GREEN), ("How many? How much?", "Totals", BLUE), ("Wider, new title", "Layout View", AMBER), ("Does it fit the page?", "Print Preview", GREEN))):
+        y = 58 + i * 68
+        p += [text(20, y + 37, q, size=21, anchor="start"), arrow(f"M340 {y + 30}H384", color=AC, width=3), box(396, y, 228, 58, col, rx=10), text(510, y + 37, a, size=22, bold=True)]
+    write("which-report-button-do-i-need", "Every field, fast: Report. Choose the fields and groups: Report Wizard. Groups and order: Group and Sort. How many, how much: Totals. Wider columns or a new title: Layout View. Does it fit the page: Print Preview", p)
+
+
 section_1()
 section_2()
 section_3()
@@ -814,5 +935,6 @@ section_4()
 section_5()
 section_6()
 section_7()
+section_8()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")
