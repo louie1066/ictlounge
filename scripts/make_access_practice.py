@@ -12,6 +12,7 @@ from pathlib import Path
 from make_access_section1 import PROJECT, PROJECT_ROWS, animals
 from make_access_section2 import FRIENDS, FRIENDS_DONE, GAMES
 from make_access_section3 import MEMBERS, MEMBERS_CSV, MEMBERS_DONE
+from make_access_section4 import ANSWERS, ANSWERS_DONE, PLANTS, PLANTS_DONE
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "access-course"
 LIB = Path.home() / ".cache" / "jackcess-5.3.0"
@@ -81,7 +82,12 @@ def section_3():   # Members with no rules and one wrong age, a text file to imp
     print("made", MEMBERS_CSV["name"])
 
 
-SECTIONS = {1: section_1, 2: section_2, 3: section_3}
+def section_4():   # a sort or a filter leaves nothing to compare, so the answers go in a table of their own
+    make("section-4-practice", PLANTS, ANSWERS)
+    make("section-4-model-answer", PLANTS_DONE, ANSWERS_DONE)
+
+
+SECTIONS = {1: section_1, 2: section_2, 3: section_3, 4: section_4}
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     CLASSES = tool()
