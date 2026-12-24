@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The expression X = (A NOR B) XOR C with a label for each part. The brackets hold the first gate, A NOR B. The last gate is XOR. Below: brackets first, P = A NOR B. Then X = P XOR C.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Brackets first, last gate last</text>
+  <rect x="102" y="195" width="37" height="57" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <path d="M120 149V187" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#a)"/>
+  <text x="120" y="139" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Output</text>
+  <text x="107.6" y="236" font-size="41" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="25" xml:space="preserve">X</text>
+  <text x="146.2" y="236" font-size="41" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="25" xml:space="preserve">=</text>
+  <rect x="179" y="195" width="233" height="57" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M295 149V187" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
+  <text x="295" y="139" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">First gate</text>
+  <text x="184.7" y="236" font-size="41" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="221" xml:space="preserve">(A NOR B)</text>
+  <rect x="414" y="195" width="86" height="57" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M457 298V260" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+  <text x="457" y="322" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Last gate</text>
+  <text x="420.0" y="236" font-size="41" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="74" xml:space="preserve">XOR</text>
+  <rect x="502" y="195" width="37" height="57" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M520 149V187" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+  <text x="520" y="139" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Input</text>
+  <text x="507.8" y="236" font-size="41" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="25" xml:space="preserve">C</text>
+  <rect x="40" y="342" width="560" height="58" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="380" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Brackets first: P = A NOR B</text>
+  <rect x="40" y="408" width="560" height="58" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="446" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Last gate: X = P XOR C</text>
+</svg>

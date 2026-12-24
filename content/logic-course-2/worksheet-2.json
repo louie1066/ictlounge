@@ -1,0 +1,148 @@
+{
+ "gates": [
+  "AND",
+  "OR",
+  "NOT",
+  "NAND",
+  "NOR",
+  "XOR"
+ ],
+ "match": [
+  [
+   "(NOT A) NAND B",
+   "NOT (A NAND B)",
+   "A NAND (NOT B)"
+  ],
+  [
+   "(A XOR B) NAND C",
+   "A XOR (B NAND C)",
+   "(A NAND B) XOR C"
+  ],
+  [
+   "A NOR (B AND C)",
+   "(A NOR B) AND C",
+   "A AND (B NOR C)"
+  ]
+ ],
+ "outputs": [
+  [
+   "NOT (1 NAND 1)",
+   1
+  ],
+  [
+   "(NOT 0) NAND 1",
+   0
+  ],
+  [
+   "(0 NOR 0) XOR 1",
+   0
+  ],
+  [
+   "(1 XOR 0) NAND 0",
+   1
+  ],
+  [
+   "(1 AND 0) NOR 0",
+   1
+  ],
+  [
+   "1 NAND (1 NAND 0)",
+   0
+  ]
+ ],
+ "tables": [
+  {
+   "expr": "(NOT A) NOR B",
+   "work": [
+    "NOT A"
+   ]
+  },
+  {
+   "expr": "(A XOR B) NOR C",
+   "work": [
+    "A XOR B"
+   ]
+  },
+  {
+   "expr": "(A OR B) NAND C",
+   "work": [
+    "A OR B"
+   ]
+  }
+ ],
+ "words": [
+  [
+   "NOT after NAND gives the same output as",
+   ".",
+   [
+    "AND",
+    "OR",
+    "NOR"
+   ]
+  ],
+  [
+   "XOR with 1 will",
+   "a signal.",
+   [
+    "invert",
+    "keep",
+    "remove"
+   ]
+  ],
+  [
+   "The gate outside the brackets is the",
+   "gate.",
+   [
+    "last",
+    "first",
+    "NOT"
+   ]
+  ],
+  [
+   "Circuits with the same output in every row are",
+   ".",
+   [
+    "equivalent",
+    "exclusive",
+    "inverted"
+   ]
+  ]
+ ],
+ "stories": [
+  [
+   "A “Please wait” light is on unless the lift is here and the doors are not closed.",
+   [
+    "D = 1 when the doors are closed.",
+    "L = 1 when the lift is here."
+   ],
+   "(NOT D) NAND L"
+  ],
+  [
+   "A field is ready only when neither of these is true: it rains, or both teams are late.",
+   [
+    "A = 1 when team A is late.",
+    "B = 1 when team B is late.",
+    "R = 1 when it rains."
+   ],
+   "(A AND B) NOR R"
+  ],
+  [
+   "Two switches change a stairs light. The light is on when they are different. A party button, B, makes the light do the opposite.",
+   [
+    "B = 1 when the party button is on.",
+    "D = 1 when the downstairs switch is on.",
+    "U = 1 when the upstairs switch is on."
+   ],
+   "(D XOR U) XOR B"
+  ]
+ ],
+ "mistake": {
+  "text": "Ela writes: “I can move the brackets in (A AND B) AND C, and nothing changes. So I can move them in (A NAND B) NAND C too.” What is wrong?",
+  "options": [
+   "With NAND, moving the brackets changes the output in some rows. So the two circuits are not equivalent.",
+   "You cannot move the brackets with AND. The output changes in every row.",
+   "NAND gates never need brackets. The order is always from left to right.",
+   "Nothing is wrong. All gates work in the same way."
+  ]
+ }
+}

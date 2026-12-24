@@ -158,8 +158,17 @@
   },
   {
    "number": 2,
+     "picture": {"src": "logic-course-2/section-2-pairs.svg", "width": 480, "height": 340,
+                 "alt": "A NAND gate joined to an XOR gate, with the inputs A, B and C and a lamp. Below, two striped socks match, and Glitch the gremlin has a plain sock with no partner"},
    "title": "Pairs",
-   "summary": "Join two gates, use three inputs, and find out when brackets change the answer."
+   "summary": "Join two gates, use three inputs, and find out when brackets change the answer.",
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "worksheet": {
+    "online": "worksheet-2.json",
+    "file": "logic-course-2/section-2-worksheet.pdf",
+    "answer": "logic-course-2/section-2-answers.pdf"
+   }
   },
   {
    "number": 3,

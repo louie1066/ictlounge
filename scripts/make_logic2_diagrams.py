@@ -1,13 +1,14 @@
 """Draws the SVG diagrams for Logic Gates Advanced into images/logic-course-2/. Run: python3 scripts/make_logic2_diagrams.py
 The helpers and the look come from make_logic_diagrams.py (Logic Gates Basic). The alt text is ALT2 in make_logic2_section1.py.
 Add a function for each new section. New file names only (browser cache)."""
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_logic_diagrams as D   # noqa: E402
 from make_logic_diagrams import AMBER, BLUE, GREEN, GREY, INK, LINE, ON, PURPLE, RED, WHITE, arrow, bit, box, circuit, gate, head, lamp, split_circuit, switch, table_stages, text, tt, wire   # noqa: E402,F401
-from make_logic2_section1 import ALT2   # noqa: E402
+from make_logic2_section2 import ALT2   # noqa: E402   (the list of Section 1, with the lines of Section 2 added)
 
 OUT2 = Path(__file__).resolve().parent.parent / "images" / "logic-course-2"
 D.ALT.update(ALT2)
@@ -201,5 +202,139 @@ def section_1():
     write("six-hidden-gates", "boxes", parts)
 
 
+def stripes(x, y, striped, s=1.0):
+    """A sock, 48 x 74 at size 1, with its top left corner at x, y."""
+    lines = '<path d="M2 11h22M2 22h22M2 33h22M7 46l21 -8M15 59l22 -10" stroke="#dc2626" stroke-width="5"/>' if striped else ""
+    return f'<g transform="translate({x} {y}) scale({s})"><path d="M0 0h26v34l20 14q6 14 -8 16h-18q-20 -6 -20 -22z" fill="{"#fef3c7" if striped else "#60a5fa"}" stroke="{INK}" stroke-width="{2.6 / s:.1f}" stroke-linejoin="round"/>{lines}</g>'
+
+
+def glitch_art():
+    art = (D.OUT / "glitch-loose.svg").read_text(encoding="utf-8")
+    return art[art.index("</title>") + 8:art.rindex("</svg>")]
+
+
+def parts_page(n, short, expr, first, second):
+    """The parts of an expression with two gates. first: the gate in the brackets. second: the name of the last gate."""
+    inner = f"({first})"
+    words = expr.split(inner)
+    before, after = words[0].strip(), words[1].strip()
+    label = [("X", AMBER, ["Output"], "up"), ("=", None, [], "")]
+    label += [(w, BLUE, ["Last gate"] if w == second else ["Input"], "down" if w == second else "up") for w in before.split()] + [(inner, PURPLE, ["First gate"], "up")] + [(w, BLUE, ["Last gate"] if w == second else ["Input"], "down" if w == second else "up") for w in after.split()]
+    last = expr.replace(inner, "P")
+    size = 48 if len(expr) < 15 else 41 if len(expr) < 17 else 38
+    D.expression_parts(f"pairs-parts-{short}", f"s2-parts-{n}", "Brackets first, last gate last", label, [(f"1. Brackets first: P = {first}", PURPLE), (f"2. Last gate: X = {last}", BLUE)], size, folder=OUT2)
+
+
+def table_page(n, short, expr, first, last):
+    p, low = table_stages("", "", f"X = {expr}, step by step", expr, [first])
+    rows = 8 if low > 380 else 4
+    lines = ["Yellow boxes show what you write in each step."] if rows == 4 else []
+    lines += [f"P = {first}. Then X = {last}."]
+    write(f"pairs-table-{short}", f"s2-table-{n}", p + [text(320, (low + 44 if rows == 4 else min(low + 28, 456)) + k * 32, t, size=23, bold=True, fill=PURPLE[1] if t.startswith("P") else INK) for k, t in enumerate(lines)])
+
+
+def to_expression_page(n, short, expr, first, says):
+    three = len(set(re.findall(r"\b[A-Z]\b", expr))) == 3
+    opts = dict(gap=50, sw=4, size=30, name=False)
+    s, row = (1.7, 46) if three else (2.0, None)
+    inner = f"({first})" if first in expr and expr != first else first
+    drawing, right, where = circuit(expr, 0, 0, s, row=row, **opts)
+    x, y = round((640 - right) / 2), 158 - (46 if three else 0) - (0 if three else (34 * s / 2))
+    drawing, right, where = circuit(expr, x, y, s, row=row, **opts)
+    parts = [head("From circuit to expression"), box(16, 58, 608, 194, WHITE), *drawing]
+    for part, k, col in ((first, 1, PURPLE), (expr, 2, BLUE)):
+        gx, gy = where[part]
+        cx, cy = round(gx - (49 if part.startswith("NOT") else 40 if " XOR " in part.replace(inner, "P") else 45) * s), round(gy)   # inside the gate, where its name would be
+        parts += [f'<circle cx="{cx}" cy="{cy}" r="16" fill="{col[1]}"/>', text(cx, cy + 8, k, size=21, bold=True, fill="#ffffff")]
+    for k, (say, e, col) in enumerate(says):
+        yy = 264 + k * 68
+        parts += [box(16, yy, 608, 60, col), text(36, yy + 38, f"{k + 1}. {say}", size=22, bold=True, anchor="start"), mono(604, yy + 38, e, 23, anchor="end")]
+    write(f"pairs-to-expression-{short}", f"s2-expr-{n}", parts)
+
+
+def to_circuit_page(n, short, expr, first, one, two, last):
+    """The same circuit three times: the gate in the brackets, then the last gate, then X."""
+    letters = re.findall(r"\b[A-Z]\b", expr)
+    three = len(letters) == 3
+    row, s = (32, 1.35) if three else (48, 1.35)
+    parts = [head(f"Build X = {expr}")]
+    line = lambda d: f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    for k, (title, more, col) in enumerate((("1. Brackets first", one, PURPLE), ("2. The last gate", two, BLUE), ("3. The output", f"Join {last} to X", GREEN))):
+        y = 58 + k * 137
+        top = y + (32 if three else 41)
+        opts = dict(row=row, gap=20, sw=3, size=24)
+        draw, _, _ = circuit(expr if k else first, 306, top, s, ins=letters, out="X" if k == 2 else "", **opts)
+        parts += [box(16, y, 608, 128, col), text(34, y + 56, title, size=24, bold=True, anchor="start"), *[text(34, y + 88 + j * 25, t, size=20, anchor="start") for j, t in enumerate(more.split("|"))], *draw]
+        if not k:   # the letter that is not in the brackets waits for its gate
+            parts += [text(306, top + letters.index(c) * row + 24 * .36, c, size=24, bold=True) for c in letters if not re.search(rf"\b{c}\b", first)]
+    write(f"pairs-to-circuit-{short}", f"s2-circuit-{n}", parts)
+
+
+def section_2():
+    g1, g2, g3 = "Write gate 1", "Put it in brackets", "Write gate 2"
+    for n, short, expr, first, second, last in ((1, "not-nand", "NOT (A NAND B)", "A NAND B", "NOT", "NOT P"), (2, "not-a-nand", "(NOT A) NAND B", "NOT A", "NAND", "P NAND B"), (3, "nand-xor", "(A NAND B) XOR C", "A NAND B", "XOR", "P XOR C"),
+                                                (4, "nor-xor", "(A NOR B) XOR C", "A NOR B", "XOR", "P XOR C"), (5, "or-nand", "(A OR B) NAND C", "A OR B", "NAND", "P NAND C"), (6, "nand-nand", "A NAND (B NAND C)", "B NAND C", "NAND", "A NAND P"), (7, "not-xor", "NOT (A XOR B)", "A XOR B", "NOT", "NOT P")):
+        parts_page(n, short, expr, first, second)
+        if n < 7:
+            table_page(n, short, expr, first, last)
+            to_expression_page(n, short, expr, first, ((g1, first, PURPLE), (g2, f"({first})", PURPLE), (g3, expr, BLUE)))
+    for n, short, expr, first, one, two, last in ((1, "not-nor", "NOT (A NOR B)", "A NOR B", "NOR gate, joined|to A and B", "NOT gate, joined|to the NOR gate", "NOT"), (2, "not-a-nor", "(NOT A) NOR B", "NOT A", "NOT gate,|joined to A", "NOR gate, joined|to NOT and B", "NOR"),
+                                                  (3, "xor-nand", "(A XOR B) NAND C", "A XOR B", "XOR gate, joined|to A and B", "NAND gate, joined|to XOR and C", "NAND"), (4, "xor-nor", "(A XOR B) NOR C", "A XOR B", "XOR gate, joined|to A and B", "NOR gate, joined|to XOR and C", "NOR"),
+                                                  (5, "and-nor", "(A AND B) NOR C", "A AND B", "AND gate, joined|to A and B", "NOR gate, joined|to AND and C", "NOR"), (6, "nand-nand", "(A NAND B) NAND C", "A NAND B", "NAND gate, joined|to A and B", "Another NAND gate,|joined to C too", "gate 2")):
+        to_circuit_page(n, short, expr, first, one, two, last)
+
+    # The FULL sign
+    parts = [head("Add NOT, and SPACE becomes FULL")]
+    for x, expr, sign, on, col in ((16, "A NAND B", "SPACE", 0, GREY), (326, "NOT (A NAND B)", "FULL", 1, GREEN)):
+        parts += [box(x, 60, 298, 400, col), car(x + 66, 78, "#60a5fa"), car(x + 160, 78, "#f97316"), text(x + 149, 222, "Both spaces are full", size=22, bold=True)]
+        draw, right, _ = circuit(expr, x + 14, 262, .95 if on else 1.2, row=34, gap=10 if on else 22, sw=3, size=23, name=False)
+        parts += [*draw, f'<rect x="{x + 49}" y="342" width="200" height="52" rx="8" fill="{ON if on else "#475569"}" stroke="{INK}" stroke-width="3.5"/>', text(x + 149, 379, sign, size=31, bold=True, fill="#ffffff" if on else "#94a3b8"), text(x + 149, 436, f"The sign is {'on' if on else 'off'}: X = {on}", size=23, bold=True)]
+    write("not-after-nand-sign", "full-sign", parts)
+
+    # NOT after, NOT before
+    parts = [head("The same gates in a different place")]
+    for y, expr, label, col in ((58, "NOT (A NAND B)", "NOT after NAND", PURPLE), (262, "(NOT A) NAND B", "NOT before NAND", BLUE)):
+        draw, _, _ = circuit(expr, 40, y + 92, 1.35, row=48, gap=26, sw=3.5, size=26)
+        parts += [box(16, y, 608, 196, col), text(34, y + 36, label, size=24, bold=True, anchor="start", fill=col[1]), *draw, *tt(expr, 472, y + 14, cw=44, rh=33, size=20)]
+    write("not-before-or-after", "not-places", parts)
+
+    # The flip switch
+    parts = [head("XOR can keep a signal or invert it")]
+    for x, v, label, col in ((16, 0, "Switch = 0: keep", GREEN), (326, 1, "Switch = 1: invert", PURPLE)):
+        parts += [box(x, 58, 298, 402, col), text(x + 149, 96, label, size=25, bold=True, fill=col[1])]
+        for k, a in enumerate((0, 1)):
+            y = 176 + k * 150
+            g, ox, ys = gate("XOR", x + 78, y, 1.7, sw=3.5)
+            parts += [bit(x + 50, ys[0] - 14, a, 20), wire(f"M{x + 70} {ys[0] - 14}H{x + 82}V{ys[0]}", a, 4), bit(x + 50, ys[1] + 14, v, 20), wire(f"M{x + 70} {ys[1] + 14}H{x + 82}V{ys[1]}", v, 4), *g, bit(ox + 20, y, a ^ v, 20), text(x + 149, y + 66, f"{a} {'stays' if not v else 'becomes'} {a ^ v}", size=23, bold=True)]
+    write("xor-flip-switch", "flip", parts)
+
+    # The ninja
+    ninja = ('<g transform="translate(60 78)"><path d="M10 150V96q0 -22 26 -22t26 22v54z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="36" cy="44" r="34" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><path d="M8 38h56v16H8z" fill="#fcd9b6"/><circle cx="25" cy="46" r="4" fill="#0f172a"/><circle cx="47" cy="46" r="4" fill="#0f172a"/>'
+             '<path d="M68 34l26 -12l-6 16l12 10z" fill="#dc2626"/><path d="M10 116h52" stroke="#dc2626" stroke-width="8"/><path d="M60 100L104 112" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/></g>')
+    biscuits = "".join(f'<circle cx="{x}" cy="{y}" r="19" fill="#d97706" stroke="{INK}" stroke-width="3"/><circle cx="{x - 6}" cy="{y - 4}" r="3" fill="#451a03"/><circle cx="{x + 6}" cy="{y + 2}" r="3" fill="#451a03"/><circle cx="{x - 1}" cy="{y + 9}" r="3" fill="#451a03"/>' for x, y in ((222, 196), (258, 196), (240, 170)))
+    parts = [head("Is it safe to take a biscuit?"), box(16, 58, 608, 190, WHITE), ninja, f'<ellipse cx="240" cy="218" rx="58" ry="10" fill="#e2e8f0" stroke="{INK}" stroke-width="3"/>', biscuits]
+    for k, (letter, name) in enumerate((("D", "the dog is there"), ("G", "the guard is there"), ("L", "the light is on"))):
+        parts += [box(340, 74 + k * 54, 268, 46, GREY, sw=2), mono(364, 106 + k * 54, letter, 28), text(388, 105 + k * 54, f"= 1: {name}", size=21, anchor="start")]
+    for k, (d, g, l, say) in enumerate(((0, 0, 1, "Nobody sees you"), (1, 0, 0, "Too dark to see"), (1, 0, 1, "The dog sees you!"))):
+        y = 260 + k * 68
+        x = 1 - ((d | g) & l)
+        parts += [box(16, y, 608, 60, GREEN if x else RED), *[t for j, (n, v) in enumerate((("D", d), ("G", g), ("L", l))) for t in (text(46 + j * 74, y + 39, n, size=24, bold=True), bit(74 + j * 74, y + 30, v, 17))], text(256, y + 38, say, size=21, anchor="start"), text(568, y + 38, "Safe: X =" if x else "Not safe: X =", size=21, bold=True, anchor="end"), bit(594, y + 30, x, 17)]
+    write("ninja-biscuits", "ninja", parts)
+
+    # Two NAND gates: brackets matter
+    parts = [head("NAND twice: the brackets matter")]
+    for x, expr, work in ((24, "(A NAND B) NAND C", "A NAND B"), (334, "A NAND (B NAND C)", "B NAND C")):
+        parts += [mono(x + 141, 84, expr, 24), *tt(expr, x + 1, 100, cw=56, rh=35, size=21, marks=(1, 3, 4, 6), work=[work])]
+    write("nand-brackets-matter", "two-nands", parts + [box(70, 428, 36, 28, ("#fef3c7", LINE), rx=4, sw=2), text(118, 450, "These four rows are different in column X.", size=22, bold=True, anchor="start")])
+
+    # The odd sock factory
+    parts = [head("Do the socks match?")]
+    for y, a, b, col in ((62, 1, 1, GREEN), (196, 0, 0, GREEN), (330, 1, 0, RED)):
+        parts += [box(16, y, 390, 124, col), stripes(44, y + 26, a, 1.05), stripes(136, y + 26, b, 1.05), text(308, y + 50, "Match" if a == b else "No match", size=25, bold=True, fill=col[1]), text(290, y + 92, "X =", size=25, bold=True), bit(336, y + 83, int(a == b), 20)]
+    parts += [box(422, 62, 202, 392, PURPLE), f'<g transform="translate(464 118) scale(1.25)">{glitch_art()}</g>', *[stripes(x, y, v, .8) for x, y, v in ((440, 316, 0), (492, 300, 1), (548, 318, 0), (462, 366, 1), (518, 362, 0), (568, 372, 1), (434, 390, 1), (490, 392, 0), (542, 394, 1))]]
+    write("odd-sock-factory", "socks", parts)
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()
