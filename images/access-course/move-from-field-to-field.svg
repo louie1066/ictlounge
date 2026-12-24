@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table with the record Misty marked as the current record. Arrows show the Tab key moving from Name to Species to Age. Tab goes to the next field, Shift and Tab goes to the field before, Down goes to the next record and Up goes to the record before</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Move from field to field</text>
+  <rect x="156" y="66" width="40" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <rect x="196" y="66" width="150" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="205" y="96.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="346" y="66" width="150" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="355" y="96.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="496" y="66" width="120" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="505" y="96.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="156" y="112" width="40" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="196" y="112" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="205" y="142.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <rect x="346" y="112" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="355" y="142.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <rect x="496" y="112" width="120" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="607" y="142.92" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="156" y="158" width="40" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="196" y="158" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="205" y="188.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Pepper</text>
+  <rect x="346" y="158" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="355" y="188.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Rabbit</text>
+  <rect x="496" y="158" width="120" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="607" y="188.92" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="156" y="204" width="40" height="46" rx="0" fill="#a4373a" stroke="#64748b" stroke-width="2"/>
+  <rect x="196" y="204" width="150" height="46" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="205" y="234.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <rect x="346" y="204" width="150" height="46" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="355" y="234.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat</text>
+  <rect x="496" y="204" width="120" height="46" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="607" y="234.92" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="196" y="204" width="150" height="46" rx="0" fill="none" stroke="#a4373a" stroke-width="5"/>
+  <path d="M270 258C300 288 380 288 412 262" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M430 258C460 288 520 288 552 262" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <text x="76" y="222" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Current</text>
+  <text x="76" y="247" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">record</text>
+  <path d="M120 227H150" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <text x="341" y="304" font-size="19" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Tab</text>
+  <text x="491" y="304" font-size="19" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Tab</text>
+  <rect x="40" y="338" width="84" height="46" rx="8" fill="#475569" stroke="#475569" stroke-width="2"/>
+  <rect x="40" y="334" width="84" height="46" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="82.0" y="364.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tab</text>
+  <text x="138" y="364" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">next field</text>
+  <rect x="330" y="338" width="140" height="46" rx="8" fill="#475569" stroke="#475569" stroke-width="2"/>
+  <rect x="330" y="334" width="140" height="46" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="400.0" y="364.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shift + Tab</text>
+  <text x="484" y="364" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">field before</text>
+  <rect x="40" y="412" width="84" height="46" rx="8" fill="#475569" stroke="#475569" stroke-width="2"/>
+  <rect x="40" y="408" width="84" height="46" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="82.0" y="438.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Down</text>
+  <text x="138" y="438" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">next record</text>
+  <rect x="330" y="412" width="140" height="46" rx="8" fill="#475569" stroke="#475569" stroke-width="2"/>
+  <rect x="330" y="408" width="140" height="46" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="400.0" y="438.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Up</text>
+  <text x="484" y="438" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">record before</text>
+</svg>

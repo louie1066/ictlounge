@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four boxes. A table holds the data in rows and columns. A query asks a question, such as which are dogs, and shows Biscuit and Rolo. A form shows one record at a time with a box for each field. A report is a neat list, ready to print</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four kinds of object</text>
+  <rect x="16" y="60" width="296" height="196" rx="10" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="32" y="94" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Table</text>
+  <text x="296" y="94" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">holds the data</text>
+  <rect x="328" y="60" width="296" height="196" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="344" y="94" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Query</text>
+  <text x="608" y="94" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">asks a question</text>
+  <rect x="16" y="268" width="296" height="196" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+  <text x="32" y="302" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Form</text>
+  <text x="296" y="302" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">shows one record</text>
+  <rect x="328" y="268" width="296" height="196" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
+  <text x="344" y="302" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Report</text>
+  <text x="608" y="302" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">is ready to print</text>
+  <rect x="32" y="110" width="96" height="32" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="41" y="132.48" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="128" y="110" width="96" height="32" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="137" y="132.48" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="224" y="110" width="72" height="32" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="233" y="132.48" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="32" y="142" width="96" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="41" y="164.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <rect x="128" y="142" width="96" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="137" y="164.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <rect x="224" y="142" width="72" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="287" y="164.48" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="32" y="174" width="96" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="41" y="196.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <rect x="128" y="174" width="96" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="137" y="196.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat</text>
+  <rect x="224" y="174" width="72" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="287" y="196.48" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="32" y="206" width="96" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="41" y="228.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo</text>
+  <rect x="128" y="206" width="96" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="137" y="228.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <rect x="224" y="206" width="72" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="287" y="228.48" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">7</text>
+  <text x="476" y="130" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which are dogs?</text>
+  <path d="M476 138V158" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="380" y="166" width="110" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="188.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <rect x="490" y="166" width="82" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="563" y="188.48" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="380" y="198" width="110" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="220.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo</text>
+  <rect x="490" y="198" width="82" height="32" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="563" y="220.48" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">7</text>
+  <text x="36" y="342" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Name</text>
+  <rect x="122" y="320" width="160" height="32" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="132" y="342" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <text x="36" y="384" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Species</text>
+  <rect x="122" y="362" width="160" height="32" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="132" y="384" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <text x="36" y="426" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Age</text>
+  <rect x="122" y="404" width="160" height="32" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="132" y="426" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="392" y="316" width="168" height="138" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="476" y="344" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Our animals</text>
+  <text x="408" y="374" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit, dog</text>
+  <text x="408" y="402" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty, cat</text>
+  <text x="408" y="430" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo, dog</text>
+</svg>

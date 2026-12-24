@@ -1,0 +1,2174 @@
+{
+ "title": "Section 1 Notes: Meet Access",
+ "summary": "Detailed notes for Access Basic Section 1: what a database is, the Access window, tables, records and fields, moving around, adding, changing and deleting records, and saving, with diagrams, databases to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-database-is",
+   "lesson": "what-a-database-is",
+   "title": "What a database is",
+   "intro": "<p>Data means facts. A database keeps a lot of facts in order, so that you can find the ones you need.</p><p>Microsoft Access is a program for making databases on a Windows computer. All the data is in tables, and each table is about one kind of thing.</p>",
+   "terms": [
+    {
+     "term": "Data",
+     "say": "Facts, such as names, dates and prices."
+    },
+    {
+     "term": "Database",
+     "say": "An organised store of data that you can search quickly."
+    }
+   ],
+   "steps": [
+    "Think about what you want to keep facts about, such as animals, books or members.",
+    "Give each kind of thing its own table.",
+    "Decide which facts you need about each one.",
+    "Type the facts in, one thing in each row."
+   ],
+   "images": [
+    {
+     "src": "access-course/what-a-database-is.svg",
+     "alt": "On the left, three paper cards for the animals Rolo, Misty and Biscuit lie on top of each other in a box. On the right, the same facts are in a table with the headings Name, Species and Age",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/spreadsheet-or-database.svg",
+     "alt": "Two boxes side by side. A spreadsheet is good for sums, charts and trying out numbers. A database is good for long lists, checking what people type, and tables that work together",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A book club",
+    "intro": "<p>This database is about books. Click the boxes and find the shortest book.</p>",
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Author",
+         "text"
+        ],
+        [
+         "Pages",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Mina Holt",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Joe Abara",
+         184
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mina Holt",
+         96
+        ],
+        [
+         4,
+         "A Map of Rain",
+         "Lucy Penn",
+         320
+        ]
+       ],
+       "lock": true
+      }
+     ]
+    },
+    "explain": [
+     "The shortest book is Seven Small Keys, with 96 pages.",
+     "Each row is about one book.",
+     "The members of the club are people, not books, so they would go in another table."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Books and members typed in one table",
+     "why": "A member has no pages, and a book has no phone number. Half of the boxes stay empty.",
+     "right": "One table for books and one table for members"
+    },
+    {
+     "wrong": "Using a database to add up one shopping list",
+     "why": "A spreadsheet is quicker for a few numbers.",
+     "right": "A database for many records, a spreadsheet for sums"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find an answer",
+     "task": "<p>Which author wrote two of the books? Look down the Author column.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ],
+        "lock": true
+       }
+      ]
+     },
+     "explain": "<p>Mina Holt wrote The Glass Boat and Seven Small Keys.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two facts in the wrong places",
+     "task": "<p>In one record, the title and the author have changed places. Put them right.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "Lucy Penn",
+          "A Map of Rain",
+          320
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is record 4. The title is A Map of Rain and the author is Lucy Penn.</p>",
+     "do": [
+      "Record 4: Title = A Map of Rain, Author = Lucy Penn"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "A database keeps data in order, so you can find it fast.",
+    "Each table is about one kind of thing."
+   ]
+  },
+  {
+   "id": "the-access-window",
+   "lesson": "the-access-window",
+   "title": "The Access window",
+   "intro": "<p>An Access file has many objects inside it.</p><ul><li>The <strong>Navigation Pane</strong> on the left lists the objects.</li><li>The <strong>ribbon</strong> at the top holds the buttons, sorted into tabs such as Home and Create.</li><li>An object that you open fills the space in the middle. Each one has its own tab.</li></ul>",
+   "terms": [
+    {
+     "term": "Object",
+     "say": "A part of an Access database, such as a table, query, form or report."
+    },
+    {
+     "term": "Navigation Pane",
+     "say": "The list on the left that shows every object in the database."
+    },
+    {
+     "term": "Ribbon",
+     "say": "The strip of tabs and buttons across the top of Access."
+    }
+   ],
+   "steps": [
+    "Find the object that you need in the Navigation Pane.",
+    "Double-click its name.",
+    "To go back to another open object, click its tab.",
+    "To close an object, click the × on its tab.",
+    "If the Navigation Pane is hidden, press <kbd>F11</kbd>."
+   ],
+   "access": {
+    "mouse": "double-click the object in the Navigation Pane.",
+    "win": "F11 (show or hide the Navigation Pane)",
+    "note": "Each object that you open gets its own tab. Click the × on a tab to close it."
+   },
+   "images": [
+    {
+     "src": "access-course/access-window.svg",
+     "alt": "A drawing of the Access window with labels: the ribbon across the top, the Navigation Pane on the left with the headings Tables, Queries, Forms and Reports, and the open table Animals in the middle",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/four-kinds-of-object.svg",
+     "alt": "Four boxes. A table holds the data in rows and columns. A query asks a question, such as which are dogs, and shows Biscuit and Rolo. A form shows one record at a time with a box for each field. A report is a neat list, ready to print",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One set of data, four objects",
+    "intro": "<p>Open all four objects. Then change Misty's age in the table and open the form, the query or the report again.</p>",
+    "base": {
+     "file": "willow-lane",
+     "tables": [
+      {
+       "name": "Animals",
+       "fields": [
+        [
+         "AnimalID",
+         "auto"
+        ],
+        [
+         "AnimalName",
+         "text"
+        ],
+        [
+         "Species",
+         "text"
+        ],
+        [
+         "Age",
+         "number"
+        ],
+        [
+         "Adopted",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Biscuit",
+         "Dog",
+         4,
+         false
+        ],
+        [
+         2,
+         "Misty",
+         "Cat",
+         2,
+         true
+        ],
+        [
+         3,
+         "Pepper",
+         "Rabbit",
+         1,
+         false
+        ],
+        [
+         4,
+         "Rolo",
+         "Dog",
+         7,
+         false
+        ],
+        [
+         5,
+         "Clover",
+         "Rabbit",
+         3,
+         true
+        ]
+       ]
+      }
+     ],
+     "queries": [
+      {
+       "name": "Dogs",
+       "of": "Animals",
+       "fields": [
+        "AnimalName",
+        "Species",
+        "Age"
+       ],
+       "where": {
+        "Species": "Dog"
+       }
+      }
+     ],
+     "forms": [
+      {
+       "name": "Animal form",
+       "of": "Animals"
+      }
+     ],
+     "reports": [
+      {
+       "name": "Animal list",
+       "of": "Animals",
+       "title": "Our animals",
+       "fields": [
+        "AnimalName",
+        "Species",
+        "Age"
+       ]
+      }
+     ],
+     "open": "Animals"
+    },
+    "explain": [
+     "The query Dogs shows only the dogs.",
+     "The report shows the new age, because it gets its data from the table.",
+     "On this page you can only look at the query, the form and the report. In later sections you will make your own."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing in a report",
+     "why": "A report is only for reading and printing.",
+     "right": "Open the table, or a form, to change data"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Open and close",
+     "task": "<p>Open the query <strong>Dogs</strong>. How many dogs are there? Then close it and go back to the table.</p>",
+     "starter": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          true
+         ]
+        ]
+       }
+      ],
+      "queries": [
+       {
+        "name": "Dogs",
+        "of": "Animals",
+        "fields": [
+         "AnimalName",
+         "Species",
+         "Age"
+        ],
+        "where": {
+         "Species": "Dog"
+        }
+       }
+      ]
+     },
+     "explain": "<p>There are 3 dogs: Biscuit, Rolo and Bruno. Click the × on the tab Dogs to close the query. The data is still safe in the table.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Which table?",
+     "task": "<p>Tom cannot come on Friday now. Open the right table and change his day to <strong>Saturday</strong>.</p>",
+     "starter": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Volunteers",
+        "fields": [
+         [
+          "VolunteerID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "HelpDay",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ines",
+          "Monday"
+         ],
+         [
+          2,
+          "Tom",
+          "Friday"
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     },
+     "explain": "<p>Tom is a person, so he is in the table Volunteers.</p>",
+     "do": [
+      "[Open Volunteers]",
+      "Record 2 (Tom): HelpDay = Saturday"
+     ],
+     "solution": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Volunteers",
+        "fields": [
+         [
+          "VolunteerID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "HelpDay",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ines",
+          "Monday"
+         ],
+         [
+          2,
+          "Tom",
+          "Saturday"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Double-click an object in the Navigation Pane to open it.",
+    "Tables hold the data."
+   ]
+  },
+  {
+   "id": "tables-records-and-fields",
+   "lesson": "tables-records-and-fields",
+   "title": "Tables, records and fields",
+   "intro": "<p>A table has rows and columns. A row is a <strong>record</strong> and a column is a <strong>field</strong>. The field names are at the top, and they are not a record.</p>",
+   "terms": [
+    {
+     "term": "Table",
+     "say": "Data in rows and columns, all about one kind of thing."
+    },
+    {
+     "term": "Record",
+     "say": "One row of a table. It holds all the facts about one thing."
+    },
+    {
+     "term": "Field",
+     "say": "One column of a table. It holds one kind of fact."
+    },
+    {
+     "term": "Datasheet View",
+     "say": "The view that shows a table as rows and columns."
+    }
+   ],
+   "steps": [
+    "Read the field names first. They tell you which facts the table holds.",
+    "Read across a row to learn everything about one thing.",
+    "Read down a column to compare one fact, such as age.",
+    "Check that each field holds only one kind of fact."
+   ],
+   "access": {
+    "path": "Home > View > Datasheet View",
+    "note": "A table opens in this view by itself. You need the ribbon only if you see a different view."
+   },
+   "images": [
+    {
+     "src": "access-course/table-record-field.svg",
+     "alt": "A table called Animals with the fields Name, Species and Age. One row, Misty, Cat, 2, is marked as a record. One column, Species, is marked as a field",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/one-fact-in-each-field.svg",
+     "alt": "Two tables. In the wrong one, the Species field says Cat, 9 years and the Age field is empty. In the right one, Species says Cat and Age says 9",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Count the records and fields",
+    "intro": "<p>Count the records, then the fields. The bar at the bottom of the table helps with one of them.</p>",
+    "base": {
+     "file": "willow-lane",
+     "tables": [
+      {
+       "name": "Animals",
+       "fields": [
+        [
+         "AnimalID",
+         "auto"
+        ],
+        [
+         "AnimalName",
+         "text"
+        ],
+        [
+         "Species",
+         "text"
+        ],
+        [
+         "Age",
+         "number"
+        ],
+        [
+         "Adopted",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Biscuit",
+         "Dog",
+         4,
+         false
+        ],
+        [
+         2,
+         "Misty",
+         "Cat",
+         2,
+         true
+        ],
+        [
+         3,
+         "Pepper",
+         "Rabbit",
+         1,
+         false
+        ],
+        [
+         4,
+         "Rolo",
+         "Dog",
+         7,
+         false
+        ],
+        [
+         5,
+         "Clover",
+         "Rabbit",
+         3,
+         true
+        ],
+        [
+         6,
+         "Smudge",
+         "Cat",
+         9,
+         false
+        ]
+       ],
+       "lock": true
+      }
+     ]
+    },
+    "explain": [
+     "There are 6 records, one for each animal.",
+     "There are 5 fields: AnimalID, AnimalName, Species, Age and Adopted.",
+     "Adopted has tick boxes. A tick means yes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ines Costa in a field called FullName",
+     "why": "You cannot sort by last name when both names are in one field.",
+     "right": "Ines in FirstName and Costa in LastName"
+    },
+    {
+     "wrong": "nine in the Age field",
+     "why": "Access cannot work with a number that is typed as a word.",
+     "right": "9"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fill the gap",
+     "task": "<p>One book has no author. Type <strong>Joe Abara</strong> in the right place.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          null,
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is record 2, Night Train North.</p>",
+     "do": [
+      "Record 2: Author = Joe Abara"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "One fact in each field",
+     "task": "<p>One record has the number of pages in the wrong field. Put it in the Pages field, as a number.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys (96 pages)",
+          "Mina Holt",
+          null
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The title of record 3 is only Seven Small Keys. The number 96 goes in Pages. The word pages is not needed.</p>",
+     "do": [
+      "Record 3: Title = Seven Small Keys, Pages = 96"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "A record is a row.",
+    "A field is a column."
+   ]
+  },
+  {
+   "id": "move-around-a-table",
+   "lesson": "move-around-a-table",
+   "title": "Moving around a table",
+   "intro": "<p>The row that you are in is the <strong>current record</strong>. Access marks it with a colour at the start of the row.</p><p>Use the keyboard to go from field to field. Use the record buttons at the bottom to jump to other records.</p>",
+   "terms": [
+    {
+     "term": "Current record",
+     "say": "The record you are working on now."
+    },
+    {
+     "term": "Record buttons",
+     "say": "The arrows at the bottom of a table that move you between records."
+    }
+   ],
+   "steps": [
+    "Click a field to start.",
+    "Press <kbd>Tab</kbd> for the next field, or <kbd>Shift</kbd> + <kbd>Tab</kbd> to go back.",
+    "Press the <kbd>Down arrow</kbd> for the same field in the next record.",
+    "To jump, click a record button, or type a number in the box and press <kbd>Enter</kbd>."
+   ],
+   "access": {
+    "win": "Tab (next field)",
+    "note": "<kbd>Shift</kbd> + <kbd>Tab</kbd> goes back. The arrow keys work too. <kbd>Ctrl</kbd> + <kbd>Home</kbd> goes to the first field of the first record, and <kbd>Ctrl</kbd> + <kbd>End</kbd> to the last field of the last record."
+   },
+   "images": [
+    {
+     "src": "access-course/move-from-field-to-field.svg",
+     "alt": "A table with the record Misty marked as the current record. Arrows show the Tab key moving from Name to Species to Age. Tab goes to the next field, Shift and Tab goes to the field before, Down goes to the next record and Up goes to the record before",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/record-buttons.svg",
+     "alt": "The bar at the bottom of a table with its buttons: first record, the record before, a box that says 3 of 8 for the current record, next record, last record, and new record with a star",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A race with the keyboard",
+    "intro": "<p>Click Biscuit. Go to Bruno's age without the mouse. How few keys do you need?</p>",
+    "base": {
+     "file": "willow-lane",
+     "tables": [
+      {
+       "name": "Animals",
+       "fields": [
+        [
+         "AnimalID",
+         "auto"
+        ],
+        [
+         "AnimalName",
+         "text"
+        ],
+        [
+         "Species",
+         "text"
+        ],
+        [
+         "Age",
+         "number"
+        ],
+        [
+         "Adopted",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Biscuit",
+         "Dog",
+         4,
+         false
+        ],
+        [
+         2,
+         "Misty",
+         "Cat",
+         2,
+         true
+        ],
+        [
+         3,
+         "Pepper",
+         "Rabbit",
+         1,
+         false
+        ],
+        [
+         4,
+         "Rolo",
+         "Dog",
+         7,
+         false
+        ],
+        [
+         5,
+         "Clover",
+         "Rabbit",
+         3,
+         true
+        ],
+        [
+         6,
+         "Smudge",
+         "Cat",
+         9,
+         false
+        ],
+        [
+         7,
+         "Hazel",
+         "Guinea pig",
+         1,
+         false
+        ],
+        [
+         8,
+         "Bruno",
+         "Dog",
+         5,
+         true
+        ]
+       ]
+      }
+     ],
+     "tools": []
+    },
+    "explain": [
+     "One way: press Tab twice to get to Age, then the Down arrow seven times.",
+     "A quicker way: press Tab twice, then <kbd>Ctrl</kbd> + <kbd>Down arrow</kbd> for the last record.",
+     "On a phone, use the record buttons and tap the field."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing before you look at the name",
+     "why": "You can change the wrong record, and Access saves it when you move on.",
+     "right": "Check which record you are in, then type"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Last, then first",
+     "task": "<p>Use the record buttons to go to the last record and then to the first. Which animals are they?</p>",
+     "starter": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          true
+         ]
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "explain": "<p>The last one is Bruno and the first one is Biscuit.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two birthdays",
+     "task": "<p>Clover is now <strong>4</strong> and Hazel is now <strong>2</strong>. Change both ages. Use only the keyboard if you have one.</p>",
+     "starter": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          true
+         ]
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "explain": "<p>Clover is record 5 and Hazel is record 7. From Clover's age, press the Down arrow twice.</p>",
+     "do": [
+      "Record 5 (Clover): Age = 4",
+      "Record 7 (Hazel): Age = 2"
+     ],
+     "solution": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Adopted",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          false
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          true
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          false
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          false
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          4,
+          true
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          false
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          2,
+          false
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          true
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Press Tab to go to the next field.",
+    "Use the record buttons to go to another record."
+   ]
+  },
+  {
+   "id": "add-change-and-delete-records",
+   "lesson": "add-change-and-delete-records",
+   "title": "Adding, changing and deleting records",
+   "intro": "<p>You add a record in the row with the star. A pencil at the start of a row means that the record is not saved yet.</p><p>While you see the pencil, <kbd>Esc</kbd> can take your change back.</p>",
+   "terms": [
+    {
+     "term": "New record row",
+     "say": "The empty row at the end of a table, marked with a star (*). Type here to add a record."
+    }
+   ],
+   "steps": [
+    "<strong>Add:</strong> press <kbd>Ctrl</kbd> + <kbd>+</kbd>, or click the row with the star. Type each fact and press <kbd>Tab</kbd>.",
+    "<strong>Change:</strong> click the field and type. Press <kbd>Esc</kbd> if it was a mistake.",
+    "<strong>Delete:</strong> click the record and press <kbd>Ctrl</kbd> + <kbd>-</kbd>. Read the question before you click Yes.",
+    "Go to another record to save."
+   ],
+   "access": {
+    "path": "Home > New",
+    "win": "Ctrl + +",
+    "mouse": "click the row with the star.",
+    "note": "New is in the Records group. In a web browser, <kbd>Ctrl</kbd> + <kbd>+</kbd> makes the page bigger, but it adds a record while you work in the practice table here."
+   },
+   "images": [
+    {
+     "src": "access-course/add-a-record.svg",
+     "alt": "Three steps. One: click the row with the star at the end of the table. Two: type Poppy and Goat. A pencil at the start of the row means the record is not saved yet. Three: go to another record. The pencil goes away and Poppy is saved with the number 9",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/undo-or-delete.svg",
+     "alt": "Top: while you are still in the record, press Esc once to put this field back, or twice to put the whole record back. Bottom: when you delete a record, Access asks first. Check the name before you click Yes, because the record may be gone for good",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Watch the pencil",
+    "intro": "<p>Add an animal of your own. Watch the start of the row and the bar at the bottom while you type.</p>",
+    "base": {
+     "file": "willow-lane",
+     "tables": [
+      {
+       "name": "Animals",
+       "fields": [
+        [
+         "AnimalID",
+         "auto"
+        ],
+        [
+         "AnimalName",
+         "text"
+        ],
+        [
+         "Species",
+         "text"
+        ],
+        [
+         "Age",
+         "number"
+        ],
+        [
+         "Adopted",
+         "yesno"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Biscuit",
+         "Dog",
+         4,
+         false
+        ],
+        [
+         2,
+         "Misty",
+         "Cat",
+         2,
+         true
+        ],
+        [
+         3,
+         "Pepper",
+         "Rabbit",
+         1,
+         false
+        ],
+        [
+         4,
+         "Rolo",
+         "Dog",
+         7,
+         false
+        ],
+        [
+         5,
+         "Clover",
+         "Rabbit",
+         3,
+         true
+        ]
+       ]
+      }
+     ]
+    },
+    "access": {
+     "path": "Home > Delete",
+     "win": "Ctrl + -",
+     "mouse": "click the box at the start of the row, then press <kbd>Delete</kbd>.",
+     "note": "Already in another record? <kbd>Ctrl</kbd> + <kbd>Z</kbd> can often undo your last change. Do not count on it for a record that you deleted."
+    },
+    "explain": [
+     "The star turns into a pencil when you start to type.",
+     "AnimalID gets the next number by itself.",
+     "The bar says <strong>All records saved</strong> after you go to another record."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting a record because one fact is wrong",
+     "why": "You lose all the other facts too.",
+     "right": "Change only the field that is wrong"
+    },
+    {
+     "wrong": "Typing a new animal over an old one",
+     "why": "The old animal is gone from the table.",
+     "right": "Use the row with the star"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new book",
+     "task": "<p>Add this book: Title <strong>The Quiet Bee</strong>, Author <strong>Sam Osei</strong>, Pages <strong>150</strong>.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The new record is number 5. You do not type the BookID.</p>",
+     "do": [
+      "New record: Title = The Quiet Bee, Author = Sam Osei, Pages = 150"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ],
+         [
+          5,
+          "The Quiet Bee",
+          "Sam Osei",
+          150
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The same book twice",
+     "task": "<p>One book is in the table twice. Delete the second record. Then change the pages of A Map of Rain to <strong>302</strong>.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ],
+         [
+          5,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The Glass Boat has the numbers 1 and 5. Delete number 5, because it is the second one.</p>",
+     "do": [
+      "Delete record 5",
+      "Record 4: Pages = 302"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          302
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Press Esc to undo a change before you leave the record.",
+    "Check before you delete: you may not get the record back."
+   ]
+  },
+  {
+   "id": "saving-in-access",
+   "lesson": "saving-in-access",
+   "title": "Saving in Access",
+   "intro": "<p>Access saves each record for you when you leave it. You save the design of the objects yourself with <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p><p>Everything is in one file that ends in .accdb.</p>",
+   "terms": [
+    {
+     "term": ".accdb",
+     "say": "The ending of a normal Access file name."
+    },
+    {
+     "term": "Enable Content",
+     "say": "A button that turns on all parts of a database. Click it only if you trust the file."
+    }
+   ],
+   "steps": [
+    "Choose <strong>File</strong> &gt; <strong>New</strong> &gt; <strong>Blank database</strong>.",
+    "Type a file name that says what is in it, choose a folder and click <strong>Create</strong>.",
+    "Type your records. Access saves each one when you go to the next.",
+    "Press <kbd>Ctrl</kbd> + <kbd>S</kbd> when you change the design, and give a new table a clear name."
+   ],
+   "access": {
+    "win": "Ctrl + S",
+    "mouse": "click <strong>Save</strong>, the small disk near the top of the window.",
+    "note": "To save a record and stay in it, press <kbd>Shift</kbd> + <kbd>Enter</kbd>."
+   },
+   "images": [
+    {
+     "src": "access-course/who-saves-what.svg",
+     "alt": "Two boxes. Records: Access saves a record for you when you go to another one. Design: you save the design of a table with Ctrl and S, such as giving a new table its name",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/accdb-and-enable-content.svg",
+     "alt": "Top: the file name willow-lane.accdb. The name willow-lane says what is in the file, and the ending .accdb shows it is an Access database. Bottom: a yellow bar with the button Enable Content. Click it only if you know who made the file",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two kinds of saving",
+    "intro": "<p>Add a record to this new table, then press Ctrl + S and call the table <strong>Members</strong>.</p>",
+    "access": {
+     "path": "File > New > Blank database",
+     "note": "Type a file name, choose a folder and click <strong>Create</strong>. Access asks for the name first, because it saves your records while you work. To save a copy with a new name later, use <strong>File</strong> &gt; <strong>Save As</strong> &gt; <strong>Save Database As</strong>."
+    },
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Table1",
+       "fields": [
+        [
+         "MemberID",
+         "auto"
+        ],
+        [
+         "FirstName",
+         "text"
+        ],
+        [
+         "Town",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Ada",
+         "Elmford"
+        ],
+        [
+         2,
+         "Bilal",
+         "Westbridge"
+        ]
+       ],
+       "unsaved": true
+      }
+     ],
+     "tools": [
+      "new"
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "Clubs"
+      ]
+     }
+    },
+    "explain": [
+     "The record was saved when you left it. Access did not ask you anything.",
+     "The table needed a name, so Access asked you for one.",
+     "The file name in the red bar did not change. The file and the table each have their own name."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Table1",
+     "why": "This name does not say what is in the table.",
+     "right": "Members"
+    },
+    {
+     "wrong": "Clicking Enable Content in a file from a stranger",
+     "why": "The file could hold a harmful program.",
+     "right": "Close the file. Click the button only if you trust it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A clear name",
+     "task": "<p>Save this new table with a name that says what is in it.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Table1",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ]
+        ],
+        "unsaved": true
+       }
+      ],
+      "tools": []
+     },
+     "explain": "<p>Press Ctrl + S. <strong>Books</strong> is a good name. The Navigation Pane shows the new name.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A copy for today",
+     "task": "<p>Save the whole database with the name <strong>book-club-may</strong> in the <strong>Clubs</strong> folder. Then change the pages of The Glass Boat to <strong>212</strong>.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Clubs"
+       ]
+      }
+     },
+     "explain": "<p>Click Save Database As first. In Access, the change then goes into the new file, and the old file stays as it was.</p>",
+     "do": [
+      "[Save the database as book-club-may in Clubs]",
+      "Record 1: Pages = 212"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Author",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Mina Holt",
+          212
+         ],
+         [
+          2,
+          "Night Train North",
+          "Joe Abara",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mina Holt",
+          96
+         ],
+         [
+          4,
+          "A Map of Rain",
+          "Lucy Penn",
+          320
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Access saves a record when you move to another one.",
+    "Press Ctrl + S to save changes to the design of a table."
+   ]
+  }
+ ]
+}
