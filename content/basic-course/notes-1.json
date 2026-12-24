@@ -1,0 +1,450 @@
+{
+ "title": "Section 1 Notes: Meet BASIC",
+ "summary": "Detailed notes for Section 1 of Code Like It's 1982: what BASIC is, PRINT and RUN, line numbers, REM and CLS, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-basic-is",
+   "lesson": "where-basic-came-from",
+   "title": "What BASIC is",
+   "intro": "<p><strong>BASIC</strong> is a programming language made for beginners. John Kemeny and Thomas Kurtz made it at Dartmouth College in the USA, and the first program ran on 1 May 1964. In the 1980s, home computers such as the ZX Spectrum were ready for BASIC as soon as you switched them on, so many people learned to code at home. Most new programs today use other languages, but the ideas are the same.</p>",
+   "terms": [
+    {
+     "term": "Program",
+     "say": "A list of instructions that a computer follows."
+    },
+    {
+     "term": "BASIC",
+     "say": "A programming language made for beginners. The letters stand for Beginner's All-purpose Symbolic Instruction Code."
+    },
+    {
+     "term": "Home computer",
+     "say": "A computer made for people to use at home. Many 1980s ones plugged into a TV.",
+     "eg": "ZX Spectrum"
+    }
+   ],
+   "steps": [
+    "You write a <strong>program</strong>: a list of numbered lines.",
+    "You start it. The computer follows the lines one by one.",
+    "The result shows on the <strong>screen</strong>.",
+    "If BASIC finds a mistake, it stops and tells you the line. You fix the line and run the program again."
+   ],
+   "images": [
+    {
+     "src": "basic-course/basic-timeline.svg",
+     "alt": "Timeline. 1964: the first BASIC program runs at Dartmouth College in the USA. 1980: the ZX80 home computer. 1981: the ZX81. 1982: the ZX Spectrum, with colour and sound."
+    },
+    {
+     "src": "basic-course/home-computer-1982.svg",
+     "alt": "A home computer set from the 1980s in three parts. The computer is inside the keyboard. One cable goes to a TV, which is the screen. Another cable goes to a cassette recorder, which saves programs on tape."
+    }
+   ],
+   "example": {
+    "title": "a program from 1964",
+    "intro": "<p>This was line 10 of the first BASIC program. Click <strong>Try it</strong>, then press <strong>▶ Run</strong>.</p>",
+    "code": [
+     "10 PRINT 2+2"
+    ],
+    "explain": [
+     "<code>10</code> is the line number.",
+     "<code>PRINT</code> means: show this on the screen.",
+     "<code>2+2</code> is a sum, so BASIC works it out. The screen shows 4."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "PRINT 2+2",
+     "why": "In the code box, every line needs a line number. Without one, BASIC does not know where the line belongs.",
+     "right": "10 PRINT 2+2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Take away",
+     "task": "<p>Change the program so that it works out <strong>100-37</strong>.</p>",
+     "starter": [
+      "10 PRINT 2+2"
+     ],
+     "solution": [
+      "10 PRINT 100-37"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The minus sign takes away.</li><li>The screen shows 63.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "How old is BASIC?",
+     "task": "<p>BASIC started in 1964. Work out how old it was in <strong>1982</strong>.</p>",
+     "starter": [
+      "10 PRINT"
+     ],
+     "solution": [
+      "10 PRINT 1982-1964"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Take the first year away from the later one.</li><li>The screen shows 18.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three numbers",
+     "task": "<p>A player scores 120, then 45, then 85. Show the <strong>total</strong> with one line of BASIC.</p>",
+     "starter": [
+      "10 PRINT 120"
+     ],
+     "solution": [
+      "10 PRINT 120+45+85"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can add as many numbers as you like in one sum.</li><li>The screen shows 250.</li></ul>"
+    }
+   ],
+   "remember": [
+    "BASIC was made in 1964 to help beginners write programs.",
+    "In the 1980s, many people learned to code by typing BASIC at home."
+   ]
+  },
+  {
+   "id": "print-and-run",
+   "lesson": "your-first-program",
+   "title": "PRINT and RUN",
+   "intro": "<p><code>PRINT</code> shows text and numbers. <code>RUN</code> starts the program. On this site, the <strong>▶ Run</strong> button types <code>RUN</code> for you.</p>",
+   "terms": [
+    {
+     "term": "PRINT",
+     "say": "Shows text or numbers on the screen.",
+     "eg": "PRINT \"Hello\"",
+     "mark": "PRINT"
+    },
+    {
+     "term": "RUN",
+     "say": "Starts your program from the first line.",
+     "eg": "RUN",
+     "mark": "RUN"
+    }
+   ],
+   "steps": [
+    "Type a line number and <code>PRINT</code>.",
+    "For <strong>text</strong>, put quote marks at the start and at the end: <code>\"Hello\"</code>.",
+    "For a <strong>sum</strong>, use no quote marks: <code>50+70</code>.",
+    "Press <strong>▶ Run</strong>. Each <code>PRINT</code> starts on a new row."
+   ],
+   "images": [
+    {
+     "src": "basic-course/print-parts.svg",
+     "alt": "The three parts of the line 10 PRINT \"Hello\". 10 is the line number. PRINT is the command. \"Hello\" is the text, inside quote marks. The screen shows Hello, without the quote marks."
+    },
+    {
+     "src": "basic-course/quotes-or-sum.svg",
+     "alt": "Two lines side by side. PRINT \"2+2\" has quote marks, so the screen shows 2+2. PRINT 2+2 has no quote marks, so the screen shows the answer, 4."
+    }
+   ],
+   "example": {
+    "title": "text and a sum",
+    "intro": "<p>Two lines that look almost the same, with different results.</p>",
+    "code": [
+     "10 PRINT \"50+70\"",
+     "20 PRINT 50+70"
+    ],
+    "explain": [
+     "Line 10 has quote marks, so the screen shows <strong>50+70</strong>.",
+     "Line 20 has none, so BASIC works it out and shows <strong>120</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 PRINT Hello",
+     "why": "Without quote marks, BASIC thinks Hello is the name of something it has stored. It cannot find it, so it stops.",
+     "right": "10 PRINT \"Hello\""
+    },
+    {
+     "wrong": "10 PRINT \"Hello",
+     "why": "Text needs a quote mark at both ends.",
+     "right": "10 PRINT \"Hello\""
+    },
+    {
+     "wrong": "10 PRNT \"Hello\"",
+     "why": "Commands must be spelled exactly right. Small letters are fine: <code>print</code> works too.",
+     "right": "10 PRINT \"Hello\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Your favourite food",
+     "task": "<p>Show the name of your favourite food.</p>",
+     "starter": [
+      "10 PRINT"
+     ],
+     "solution": [
+      "10 PRINT \"Pizza\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The text goes inside quote marks.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix two lines",
+     "task": "<p>This program should show Lives, then 3. Find the <strong>two</strong> mistakes.</p>",
+     "starter": [
+      "10 PRINT \"Lives",
+      "20 PRIN 3"
+     ],
+     "solution": [
+      "10 PRINT \"Lives\"",
+      "20 PRINT 3"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 10 needs a second quote mark.</li><li>Line 20 has a spelling mistake in PRINT.</li><li>A number needs no quote marks.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Show the sum and the answer",
+     "task": "<p>Show the text <strong>12+30 is</strong> on one row, and the answer on the next row. BASIC must work out the answer.</p>",
+     "starter": [
+      "10 PRINT"
+     ],
+     "solution": [
+      "10 PRINT \"12+30 is\"",
+      "20 PRINT 12+30"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 10 is text, so it has quote marks.</li><li>Line 20 is a sum, so BASIC shows 42.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>PRINT</code> shows a message. Text goes inside quote marks.",
+    "Without quote marks, BASIC works out the answer: <code>PRINT 2+2</code> shows 4.",
+    "<code>RUN</code> starts the program."
+   ]
+  },
+  {
+   "id": "line-numbers-notes",
+   "lesson": "line-numbers",
+   "title": "Line numbers",
+   "intro": "<p>Every line starts with a number. BASIC follows the numbers from smallest to biggest. In 1982 you also used the numbers to change and delete lines.</p>",
+   "terms": [
+    {
+     "term": "Line number",
+     "say": "The number at the start of a line. BASIC follows the lines from the smallest number to the biggest.",
+     "eg": "10 PRINT \"Hi\"",
+     "mark": "10"
+    },
+    {
+     "term": "LIST",
+     "say": "Shows the lines of your program on the screen.",
+     "eg": "LIST",
+     "mark": "LIST"
+    }
+   ],
+   "steps": [
+    "Number your lines <strong>10, 20, 30</strong>. The gaps leave room for new lines.",
+    "To <strong>add</strong> a line, pick a number in the gap, such as 15.",
+    "To <strong>change</strong> a line, type its number again with new code.",
+    "To <strong>delete</strong> a line, type its number and nothing else.",
+    "Type <code>LIST</code> to see the whole program."
+   ],
+   "images": [
+    {
+     "src": "basic-course/line-order.svg",
+     "alt": "On the left, lines typed in the order 30, 10, 20. On the right, BASIC puts them in number order, 10, 20, 30, so the screen shows Three, Two, One."
+    },
+    {
+     "src": "basic-course/count-in-tens.svg",
+     "alt": "Lines 10 and 20 have a gap between them. A new line, 15, fits in the gap, so the program runs 10, 15, 20."
+    },
+    {
+     "src": "basic-course/change-or-delete.svg",
+     "alt": "Two ways to edit the program 10 PRINT \"Hi\", 20 PRINT \"Oops\". Typing 20 PRINT \"Bye\" changes line 20. Typing 20 on its own deletes line 20."
+    }
+   ],
+   "example": {
+    "title": "lines in the wrong order",
+    "intro": "<p>Read the numbers, not the order on the page. What will the screen show?</p>",
+    "code": [
+     "20 PRINT \"middle\"",
+     "30 PRINT \"end\"",
+     "10 PRINT \"start\""
+    ],
+    "explain": [
+     "Line 10 runs first, so the screen shows <strong>start</strong>.",
+     "Then line 20 shows <strong>middle</strong> and line 30 shows <strong>end</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "1 PRINT \"A\"\n2 PRINT \"B\"",
+     "why": "This works, but there is no room for a new line between 1 and 2.",
+     "right": "10 PRINT \"A\"\n20 PRINT \"B\""
+    },
+    {
+     "wrong": "10 PRINT \"A\"\n10 PRINT \"B\"",
+     "why": "Two lines cannot have the same number. In our code box you get a message. In 1982, the second line took the place of the first.",
+     "right": "10 PRINT \"A\"\n20 PRINT \"B\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a line",
+     "task": "<p>Add a line that shows <strong>Lunch</strong> between Breakfast and Dinner. Do not change the other two lines.</p>",
+     "starter": [
+      "10 PRINT \"Breakfast\"",
+      "20 PRINT \"Dinner\""
+     ],
+     "solution": [
+      "10 PRINT \"Breakfast\"",
+      "20 PRINT \"Dinner\"",
+      "15 PRINT \"Lunch\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Any number from 11 to 19 works.</li><li>You can type the new line at the end. BASIC sorts the lines.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Small, medium, large",
+     "task": "<p>Change <strong>only the line numbers</strong> so that the screen shows Small, Medium, Large.</p>",
+     "starter": [
+      "10 PRINT \"Large\"",
+      "20 PRINT \"Small\"",
+      "30 PRINT \"Medium\""
+     ],
+     "solution": [
+      "40 PRINT \"Large\"",
+      "20 PRINT \"Small\"",
+      "30 PRINT \"Medium\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Large needs the biggest number, so 10 becomes 40.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Backwards",
+     "task": "<p>Change <strong>one line number</strong> so that the screen shows A, B, C, D.</p>",
+     "starter": [
+      "10 PRINT \"B\"",
+      "20 PRINT \"C\"",
+      "30 PRINT \"D\"",
+      "40 PRINT \"A\""
+     ],
+     "solution": [
+      "10 PRINT \"B\"",
+      "20 PRINT \"C\"",
+      "30 PRINT \"D\"",
+      "5 PRINT \"A\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A must run first, so it needs a number smaller than 10.</li></ul>"
+    }
+   ],
+   "remember": [
+    "BASIC follows line numbers from smallest to biggest, not the order you typed them.",
+    "Count in tens, so you can add lines in between.",
+    "Type a line number again to change that line. Type the number alone to delete it."
+   ]
+  },
+  {
+   "id": "rem-and-cls",
+   "lesson": "notes-and-a-clean-screen",
+   "title": "REM and CLS",
+   "intro": "<p>Good programs start tidily: a note that says what the program is, then a clean screen.</p>",
+   "terms": [
+    {
+     "term": "REM",
+     "say": "A note for people. BASIC skips it. REM is short for remark.",
+     "eg": "10 REM My first game",
+     "mark": "REM"
+    },
+    {
+     "term": "CLS",
+     "say": "Clears the screen. Your program is not deleted.",
+     "eg": "10 CLS",
+     "mark": "CLS"
+    }
+   ],
+   "steps": [
+    "Start with <code>REM</code> and the name of your program.",
+    "Next, use <code>CLS</code> to clear the screen.",
+    "Then use <code>PRINT</code> to show your messages."
+   ],
+   "images": [
+    {
+     "src": "basic-course/rem-note.svg",
+     "alt": "The program 10 REM My first game, 20 PRINT \"Ready?\". BASIC skips line 10, so the screen shows only Ready?"
+    },
+    {
+     "src": "basic-course/cls-screen.svg",
+     "alt": "Three screens in a row. First the screen is full of old text. Then CLS clears it, so it is empty. Then PRINT shows new text at the top. The program is still in the computer."
+    }
+   ],
+   "example": {
+    "title": "a tidy start",
+    "intro": "<p>The first line is only for people who read the code.</p>",
+    "code": [
+     "10 REM Space quiz",
+     "20 CLS",
+     "30 PRINT \"Space quiz\""
+    ],
+    "explain": [
+     "BASIC skips line 10.",
+     "Line 20 clears the screen.",
+     "Line 30 shows the title at the top left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 PRINT \"Hi\"\n20 CLS",
+     "why": "The message is cleared before you can read it. <code>CLS</code> must run first.",
+     "right": "10 CLS\n20 PRINT \"Hi\""
+    },
+    {
+     "wrong": "10 My first game",
+     "why": "A note must start with <code>REM</code>. Without it, BASIC tries to follow the words as a command.",
+     "right": "10 REM My first game"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a note",
+     "task": "<p>Add a note at the start that says <strong>Weather report</strong>.</p>",
+     "starter": [
+      "20 PRINT \"Sunny today\""
+     ],
+     "solution": [
+      "10 REM Weather report",
+      "20 PRINT \"Sunny today\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The note needs a number smaller than 20.</li><li>The screen does not change.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the end",
+     "task": "<p>Use <code>CLS</code> so that the screen shows <strong>only</strong> The end. Do not delete any lines.</p>",
+     "starter": [
+      "10 PRINT \"Chapter 1\"",
+      "20 PRINT \"Chapter 2\"",
+      "30 PRINT \"The end\""
+     ],
+     "solution": [
+      "10 PRINT \"Chapter 1\"",
+      "20 PRINT \"Chapter 2\"",
+      "25 CLS",
+      "30 PRINT \"The end\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>CLS must run after line 20 and before line 30.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Switch a line off",
+     "task": "<p>A quick trick: put <code>REM</code> in front of a command to switch it off. Switch off line 20 so that the screen shows only One and Three.</p>",
+     "starter": [
+      "10 PRINT \"One\"",
+      "20 PRINT \"Two\"",
+      "30 PRINT \"Three\""
+     ],
+     "solution": [
+      "10 PRINT \"One\"",
+      "20 REM PRINT \"Two\"",
+      "30 PRINT \"Three\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>BASIC skips everything after REM on that line.</li><li>Take REM away again to switch the line back on.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>REM</code> is a note. BASIC skips everything after it on that line.",
+    "<code>CLS</code> clears the screen but keeps your program."
+   ]
+  }
+ ]
+}
