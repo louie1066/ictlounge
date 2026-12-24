@@ -32,10 +32,7 @@
   <path d="M256 162H374" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
   <path d="M256 210H374" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
   <rect x="90" y="262" width="460" height="50" rx="10" fill="#0b1220"/>
-  <text x="110" y="294.0" font-size="23" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COALESCE</text>
-  <text x="220.39999999999998" y="294.0" font-size="23" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(city, </text>
-  <text x="317.0" y="294.0" font-size="23" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'Not given'</text>
-  <text x="468.79999999999995" y="294.0" font-size="23" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <text x="110.0 123.8 137.6 151.4 165.2 179.0 192.8 206.6 220.4 234.2 248.0 261.8 275.6 289.4 303.2 317.0 330.8 344.6 358.4 372.2 386.0 399.8 413.6 427.4 441.2 455.0 468.8" y="294.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">COALESCE</tspan><tspan fill="#e2e8f0">(city, </tspan><tspan fill="#86efac">'Not given'</tspan><tspan fill="#e2e8f0">)</tspan></text>
   <text x="320" y="350" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is the city NULL?</text>
   <text x="320" y="380" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">No: use the city.    Yes: use the fallback value.</text>
   <rect x="16" y="408" width="608" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>

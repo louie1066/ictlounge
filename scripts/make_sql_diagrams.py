@@ -132,16 +132,12 @@ def section_1():
     # 5. The parts of a query
     parts = [text(320, 40, "The parts of a query", size=26, bold=True),
              f'<rect x="150" y="100" width="340" height="120" rx="10" fill="#0b1220"/>',
-             text(176, 148, "SELECT", size=34, mono=True, fill=KW, anchor="start"),
-             text(326, 148, "*", size=34, mono=True, fill=PUN, anchor="start"),
-             text(176, 198, "FROM", size=34, mono=True, fill=KW, anchor="start"),
-             text(286, 198, "games", size=34, mono=True, fill=NAME, anchor="start"),
-             text(388, 198, ";", size=34, mono=True, fill=PUN, anchor="start"),
+             *code_lines(176, 148, [[("SELECT ", KW), ("*", PUN)], [("FROM ", KW), ("games", NAME), (";", PUN)]], size=34, lh=50),
              arrow("M170 136H70V96", head=False), text(70, 86, "show", size=20, bold=True, fill=BLUE[1]),
-             arrow("M346 128V96H470", head=False), text(476, 102, "every column", size=20, bold=True, fill=PURPLE[1], anchor="start"),
+             arrow("M329 128V96H470", head=False), text(476, 102, "every column", size=20, bold=True, fill=PURPLE[1], anchor="start"),
              arrow("M170 186H70V250", head=False), text(70, 274, "look in", size=20, bold=True, fill=BLUE[1]),
-             arrow("M336 214V256", head=False), text(336, 280, "this table", size=20, bold=True, fill=GREEN[1]),
-             arrow("M406 190H560V250", head=False), text(560, 274, "end", size=20, bold=True, fill=RED[1]),
+             arrow("M329 214V256", head=False), text(329, 280, "this table", size=20, bold=True, fill=GREEN[1]),
+             arrow("M402 190H560V250", head=False), text(560, 274, "end", size=20, bold=True, fill=RED[1]),
              arrow("M320 300V330"),
              *grid(110, 340, ["game_id", "title", "price"], [[1, "Space Racer", 19.99], [2, "Drum Planet", 29.99]], [110, 190, 120], size=18, rh=34),
              text(320, 470, "...every row: 40 rows", size=19, fill=LINE)]
@@ -200,15 +196,14 @@ FADE = ("#f1f5f9", "#cbd5e1")
 
 
 def code_lines(x, y, lines, size=20, lh=None):
-    """Coloured code on a dark panel: lines is a list of lists of (text, colour). Mono width is about 0.6 of the size."""
+    """Coloured code on a dark panel: lines is a list of lists of (text, colour). Every letter gets its own x (0.6 of the size apart),
+    so there are no gaps between colours and pointers meet the right letter in every font (Consolas is narrower than DejaVu Sans Mono)."""
     lh = lh or size * 1.5
-    w = size * 0.6
     out = []
     for i, segs in enumerate(lines):
-        cx = x
-        for t, col in segs:
-            out.append(text(cx, y + i * lh, t, size=size, mono=True, fill=col, anchor="start"))
-            cx += len(t) * w
+        xs = " ".join(f"{x + k * size * 0.6:.1f}" for k in range(sum(len(t) for t, _ in segs)))
+        spans = "".join(f'<tspan fill="{col}">{t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")}</tspan>' for t, col in segs)
+        out.append(f'<text x="{xs}" y="{y + i * lh}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>')
     return out
 
 
@@ -756,7 +751,7 @@ def section_7():
              arrow("M270 214H300"),
              *grid(320, 160, ["pet_id", "name", "colour"], [[1, "Rex", "NULL"], [2, "Mia", "NULL"]], [90, 100, 110], size=18, rh=36, hl={(0, 2): AMBER, (1, 2): AMBER}),
              text(320, 296, "With a DEFAULT, old rows get it instead:", size=20, bold=True),
-             panel(30, 318, 250, 66), *code_lines(44, 346, [[("ADD COLUMN ", KW), ("colour TEXT", NAME)], [("  DEFAULT ", KW), ("'brown'", STR)]], size=18, lh=26),
+             panel(30, 318, 250, 66), *code_lines(44, 346, [[("ADD COLUMN ", KW), ("colour TEXT", NAME)], [("  DEFAULT ", KW), ("'brown'", STR)]], size=17, lh=26),
              arrow("M285 352H312"),
              *grid(320, 308, ["pet_id", "name", "colour"], [[1, "Rex", "brown"], [2, "Mia", "brown"]], [90, 100, 110], size=18, rh=36, hl={(0, 2): GRN2, (1, 2): GRN2}),
              box(40, 428, 560, 44, AMBER, rx=10), text(320, 457, "NULL means empty. The old rows were first.", size=21, bold=True)]

@@ -4,25 +4,11 @@
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Short table names</text>
   <rect x="90" y="60" width="460" height="196" rx="10" fill="#0b1220"/>
-  <text x="112" y="94" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
-  <text x="196.0" y="94" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">o</text>
-  <text x="208.0" y="94" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">.order_id, </text>
-  <text x="340.0" y="94" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">c</text>
-  <text x="352.0" y="94" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">.first_name</text>
-  <text x="112" y="128" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
-  <text x="172.0" y="128" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">orders </text>
-  <text x="256.0" y="128" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AS </text>
-  <text x="292.0" y="128" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">o</text>
-  <text x="112" y="162" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INNER JOIN </text>
-  <text x="244.0" y="162" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customers </text>
-  <text x="364.0" y="162" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AS </text>
-  <text x="400.0" y="162" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">c</text>
-  <text x="112" y="196" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ON </text>
-  <text x="148.0" y="196" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">o</text>
-  <text x="160.0" y="196" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">.customer_id</text>
-  <text x="112" y="230" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  = </text>
-  <text x="160.0" y="230" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">c</text>
-  <text x="172.0" y="230" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">.customer_id;</text>
+  <text x="112.0 124.0 136.0 148.0 160.0 172.0 184.0 196.0 208.0 220.0 232.0 244.0 256.0 268.0 280.0 292.0 304.0 316.0 328.0 340.0 352.0 364.0 376.0 388.0 400.0 412.0 424.0 436.0 448.0 460.0 472.0" y="94" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">SELECT </tspan><tspan fill="#86efac">o</tspan><tspan fill="#e2e8f0">.order_id, </tspan><tspan fill="#86efac">c</tspan><tspan fill="#e2e8f0">.first_name</tspan></text>
+  <text x="112.0 124.0 136.0 148.0 160.0 172.0 184.0 196.0 208.0 220.0 232.0 244.0 256.0 268.0 280.0 292.0" y="128" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">FROM </tspan><tspan fill="#e2e8f0">orders </tspan><tspan fill="#93c5fd">AS </tspan><tspan fill="#86efac">o</tspan></text>
+  <text x="112.0 124.0 136.0 148.0 160.0 172.0 184.0 196.0 208.0 220.0 232.0 244.0 256.0 268.0 280.0 292.0 304.0 316.0 328.0 340.0 352.0 364.0 376.0 388.0 400.0" y="162" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">INNER JOIN </tspan><tspan fill="#e2e8f0">customers </tspan><tspan fill="#93c5fd">AS </tspan><tspan fill="#86efac">c</tspan></text>
+  <text x="112.0 124.0 136.0 148.0 160.0 172.0 184.0 196.0 208.0 220.0 232.0 244.0 256.0 268.0 280.0 292.0" y="196" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">ON </tspan><tspan fill="#86efac">o</tspan><tspan fill="#e2e8f0">.customer_id</tspan></text>
+  <text x="112.0 124.0 136.0 148.0 160.0 172.0 184.0 196.0 208.0 220.0 232.0 244.0 256.0 268.0 280.0 292.0 304.0 316.0" y="230" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">  = </tspan><tspan fill="#86efac">c</tspan><tspan fill="#e2e8f0">.customer_id;</tspan></text>
   <rect x="20" y="276" width="292" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="166" y="314" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">o = orders</text>
   <rect x="328" y="276" width="292" height="60" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>

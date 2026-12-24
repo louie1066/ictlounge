@@ -4,11 +4,8 @@
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="32" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">ADD COLUMN on a table with rows</text>
   <rect x="100" y="46" width="440" height="66" rx="10" fill="#0b1220"/>
-  <text x="120" y="76" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ALTER TABLE </text>
-  <text x="264.0" y="76" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pets</text>
-  <text x="120" y="104" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ADD COLUMN </text>
-  <text x="252.0" y="104" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">colour TEXT</text>
-  <text x="384.0" y="104" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <text x="120.0 132.0 144.0 156.0 168.0 180.0 192.0 204.0 216.0 228.0 240.0 252.0 264.0 276.0 288.0 300.0" y="76" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">ALTER TABLE </tspan><tspan fill="#e2e8f0">pets</tspan></text>
+  <text x="120.0 132.0 144.0 156.0 168.0 180.0 192.0 204.0 216.0 228.0 240.0 252.0 264.0 276.0 288.0 300.0 312.0 324.0 336.0 348.0 360.0 372.0 384.0" y="104" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">ADD COLUMN </tspan><tspan fill="#e2e8f0">colour TEXT</tspan><tspan fill="#e2e8f0">;</tspan></text>
   <text x="150" y="148" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
   <text x="470" y="148" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
   <rect x="30" y="160" width="230" height="108" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
@@ -42,10 +39,8 @@
   <path d="M320 232H620" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="320" y="296" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With a DEFAULT, old rows get it instead:</text>
   <rect x="30" y="318" width="250" height="66" rx="10" fill="#0b1220"/>
-  <text x="44" y="346" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ADD COLUMN </text>
-  <text x="162.79999999999998" y="346" font-size="18" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">colour TEXT</text>
-  <text x="44" y="372" font-size="18" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  DEFAULT </text>
-  <text x="152.0" y="372" font-size="18" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'brown'</text>
+  <text x="44.0 54.2 64.4 74.6 84.8 95.0 105.2 115.4 125.6 135.8 146.0 156.2 166.4 176.6 186.8 197.0 207.2 217.4 227.6 237.8 248.0 258.2" y="346" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">ADD COLUMN </tspan><tspan fill="#e2e8f0">colour TEXT</tspan></text>
+  <text x="44.0 54.2 64.4 74.6 84.8 95.0 105.2 115.4 125.6 135.8 146.0 156.2 166.4 176.6 186.8 197.0 207.2" y="372" font-size="17" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">  DEFAULT </tspan><tspan fill="#86efac">'brown'</tspan></text>
   <path d="M285 352H312" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
   <rect x="320" y="308" width="300" height="108" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
   <rect x="321" y="309" width="298" height="35" fill="#f1f5f9"/>
