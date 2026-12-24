@@ -171,7 +171,21 @@
   {
    "number": 9,
    "title": "Two Tables",
-   "summary": "Link two tables, so you type each fact only once."
+   "summary": "Link two tables, so you type each fact only once.",
+   "picture": {
+    "src": "access-course/section-9-two-tables.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Two tables, Animals and Visits. A line goes from AnimalID in Animals to AnimalID in Visits. It has a 1 at the side of Animals and the sign for many at the side of Visits"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "access-course/section-9-practice.accdb",
+    "answer": "access-course/section-9-model-answer.accdb",
+    "text": "Mend one wrong number, link the tables Cottages and Bookings, and make a query on both. There are two model answers: the linked tables as an Access file, and the finished query as a PDF.",
+    "answer2": "access-course/section-9-model-answer.pdf"
+   }
   },
   {
    "number": 10,

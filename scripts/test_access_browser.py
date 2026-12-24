@@ -73,7 +73,7 @@ async def main():
             head = lambda f: CUR + f".acc-grid thead th[data-h] >> text=/^{f}$/"
             async def menu(f, op):   # the arrow beside a field name, and a line in its menu
                 await press(CUR + f".acc-colbtn[aria-label*=' {f}']"); await press(CUR + f".acc-card .acc-menuline >> text={op}")
-            async def column(f): return await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-q-f [data-q^='f']\")].findIndex(x=>x.value===n)", [CUR.strip(), f])
+            async def column(f): return await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-q-f [data-q^='f']\")].findIndex(x=>x.value.split('.').pop()===n)", [CUR.strip(), f])
             for l in st["solution"]:
                 m = re.match(r"\[Create a form for (.+)\]", l)
                 if m:   # a click selects the table in the Navigation Pane. A tap opens it
@@ -147,7 +147,22 @@ async def main():
                     continue
                 if l == "[Create a query in Design View]": await press(CUR + ".acc-rb-qcreate"); continue
                 m = re.match(r"\[Add table (.+)\]", l)
-                if m: await press(CUR + f".acc-card .acc-option >> text=/^{m[1]}$/"); await press(CUR + ".acc-ok"); continue
+                if m:
+                    if not await pg.locator(CUR + ".acc-card:visible").count(): await press(CUR + ".acc-rb-addt")   # the second table
+                    await press(CUR + f".acc-card .acc-option >> text=/^{m[1]}$/"); await press(CUR + ".acc-ok"); continue
+                if l == "[Open Relationships]": await press(CUR + ".acc-rb-relate"); continue
+                m = re.match(r"\[Link (\S+) to (\S+?)(, Enforce Referential Integrity)?\]", l)
+                if m:   # a computer drags one key onto the other, a phone taps them both
+                    one, two = (CUR + f".acc-relbox [data-of='{x}']" for x in (m[1], m[2]))
+                    if phone: await pg.tap(one); await pg.tap(two)
+                    else:
+                        await pg.locator(one).scroll_into_view_if_needed(); b1, b2 = await pg.locator(one).bounding_box(), await pg.locator(two).bounding_box()
+                        await pg.mouse.move(b1["x"] + 40, b1["y"] + 12); await pg.mouse.down(); await pg.mouse.move(b2["x"] + 30, b2["y"] + 14, steps=6); await pg.mouse.up()
+                    ok("one-to-many" in (await pg.inner_text(CUR + ".acc-relkind")).lower(), "the box knows the type: " + l)
+                    if m[3]: await pg.check(CUR + ".acc-rel-e")
+                    await press(CUR + ".acc-ok"); ok(await pg.locator(CUR + ".acc-lines .acc-line" + (".is-thick" if m[3] else "")).count() == 1, "there is a line: " + l); continue
+                if l.startswith("[Edit the link"): await press(CUR + ".acc-rb-reledit"); await pg.check(CUR + ".acc-rel-e"); await press(CUR + ".acc-ok"); ok(await pg.locator(CUR + ".acc-line.is-thick").count() == 1, "a thick line"); continue
+                if l.startswith("[Delete the link"): await press(CUR + ".acc-rellink"); await press(CUR + ".acc-reldel"); await press(CUR + ".acc-yes"); ok(await pg.locator(CUR + ".acc-line").count() == 0, "the line is gone"); continue
                 m = re.match(r"\[Add field (\w+)\]", l)
                 if m: o = pg.locator(CUR + ".acc-qfield", has_text=re.compile(f"^{m[1]}$")); await (o.tap() if phone else o.dblclick()); continue
                 m = re.match(r"\[Delete column (\w+)\]", l)
@@ -279,7 +294,7 @@ async def main():
                     pg = await page(w, theme, les, 0); steps = await pg.locator(".pc-step").count()
                     for k in range(max(1, steps)):
                         if steps: await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", k); await pg.wait_for_timeout(50)
-                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar,.acc-qtop,.acc-fpanel,.acc-one,.acc-scroll.is-desk').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
+                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar,.acc-qtop,.acc-fpanel,.acc-one,.acc-scroll.is-desk,.acc-scroll.is-rel').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
                         ok(over <= 1, f"too wide: {les} step {k + 1} at {w} {theme}", over)
                         cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid input.acc-cell:not([data-d=d]),.acc-grid thead th,.acc-qgrid th,.acc-qtext,.acc-qfield,.acc-llabel,.acc-ltitle')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
                         ok(not cut, f"cut-off words: {les} step {k + 1} at {w}", cut)

@@ -928,6 +928,126 @@ def section_8():
     write("which-report-button-do-i-need", "Every field, fast: Report. Choose the fields and groups: Report Wizard. Groups and order: Group and Sort. How many, how much: Totals. Wider columns or a new title: Layout View. Does it fit the page: Print Preview", p)
 
 
+def tbox(x, y, w, name, fields, key="", rh=36, size=20, hot=()):
+    """A table as it looks in the Relationships window: its name, and its fields under each other. key: the primary key. hot: fields with a colour. Row k has its middle at y + 38 + (k + 0.5) * rh."""
+    p = [rect(x, y, w, 38 + rh * len(fields), "#ffffff", LINE, 3, 6), f'<path d="M{x} {y + 38}V{y + 6}a6 6 0 0 1 6 -6h{w - 12}a6 6 0 0 1 6 6v32z" fill="{AC}"/>', text(x + w / 2, y + 27, name, size=size + 1, bold=True, fill="#ffffff")]
+    for k, f in enumerate(fields):
+        t = y + 38 + k * rh
+        if f in hot:
+            p.append(rect(x + 3, t + 2, w - 6, rh - 4, AMBER[0], AMBER[1], 2, 4))
+        if f == key:
+            p.append(keymark(x + 9, t + rh / 2 - 7, 0.9))
+        p.append(text(x + 38, t + rh / 2 + size * 0.36, f, size=size, anchor="start", bold=f in hot))
+    return p
+
+
+def link(x1, y1, x2, y2, marks=True, col=AC):   # the line between two tables, with 1 and the sign for many
+    return [f'<path d="M{x1} {y1}h20L{x2 - 20} {y2}h20" fill="none" stroke="{col}" stroke-width="{5 if marks else 3}"/>'] + ([text(x1 + 13, y1 - 10, "1", size=24, bold=True), text(x2 - 14, y2 - 10, "\u221e", size=28, bold=True)] if marks else [])
+
+
+def section_9():
+    write("section-9-two-tables", "Two tables, Animals and Visits. A line goes from AnimalID in Animals to AnimalID in Visits. It has a 1 at the side of Animals and the sign for many at the side of Visits", [
+        *tbox(20, 56, 174, "Animals", ["AnimalID", "AnimalName", "Species", "Age"], "AnimalID", 44, 20, ("AnimalID",)), *tbox(286, 56, 174, "Visits", ["VisitID", "AnimalID", "VisitDate", "Reason"], "VisitID", 44, 20, ("AnimalID",)), *link(194, 116, 286, 160)], h=340, w=480)
+
+    # 1. Repeated data
+    write("repeated-data-in-one-table", "One big table with vet visits. Misty, Cat, 2 is there three times, and Rolo, Dog, 7 is there twice. The same facts are typed again for each visit", [
+        text(320, 38, "One big table", size=26, bold=True), *grid(16, 62, [112, 100, 70, 156, 170], [["Name", "Species", "Age", "Visit", "Reason"], ["Misty", "Cat", "2", "3-Feb-2026", "Check-up"], ["Rolo", "Dog", "7", "10-Feb-2026", "Sore paw"], ["Misty", "Cat", "2", "24-Mar-2026", "Vaccination"], ["Rolo", "Dog", "7", "31-Mar-2026", "Check-up"], ["Misty", "Cat", "2", "19-May-2026", "Check-up"]], 44, 20,
+                                                                fills={**{(r, c): AMBER[0] for r in (1, 3, 5) for c in range(3)}, **{(r, c): BLUE[0] for r in (2, 4) for c in range(3)}}, right=(2,)),
+        f'<path d="M20 338v12h274v-12" fill="none" stroke="{INK}" stroke-width="3"/>', box(16, 366, 608, 96, RED, rx=12), text(320, 404, "Repeated data", size=24, bold=True), text(320, 438, "The name, the species and the age are typed for each visit.", size=20)])
+
+    # 2. Data that does not agree
+    write("facts-that-do-not-agree", "In one big table, somebody changed the age of Misty to 3 in one record, but two other records still say 2. How old is Misty? In two tables, her age is there only once", [
+        text(320, 38, "How old is Misty?", size=26, bold=True), text(156, 84, "One big table", size=21, bold=True), *grid(16, 98, [96, 66, 124], [["Name", "Age", "Reason"], ["Misty", "2", "Check-up"], ["Misty", "3", "Vaccination"], ["Misty", "2", "Check-up"]], 44, 20, fills={(1, 1): RED[0], (2, 1): RED[0], (3, 1): RED[0]}, right=(1,)),
+        box(16, 296, 286, 60, RED, rx=10), text(159, 334, "2 or 3? Nobody knows.", size=22, bold=True),
+        text(484, 84, "A table for the animals", size=21, bold=True), *grid(344, 98, [96, 104, 80], [["Name", "Species", "Age"], ["Misty", "Cat", "3"], ["Rolo", "Dog", "7"]], 44, 20, fills={(1, 2): GREEN[0]}, right=(2,)),
+        box(344, 296, 280, 60, GREEN, rx=10), text(484, 334, "3. It is there once.", size=22, bold=True), box(16, 384, 608, 76, BLUE, rx=12), text(320, 431, "Type each fact once, in one place.", size=24, bold=True)])
+
+    # 3. Primary key and foreign key
+    write("a-foreign-key-points-to-a-record", "In the table Visits, the visit about a sore paw has the AnimalID 4. In the table Animals, the record with the AnimalID 4 is Rolo. So the visit was for Rolo", [
+        text(320, 38, "Who had the sore paw?", size=26, bold=True), text(148, 82, "Animals", size=22, bold=True), *grid(16, 96, [104, 160], [["AnimalID", "AnimalName"], ["1", "Biscuit"], ["2", "Misty"], ["3", "Pepper"], ["4", "Rolo"]], 44, 20, fills={(4, 0): AMBER[0], (4, 1): AMBER[0]}, right=(0,)),
+        text(500, 82, "Visits", size=22, bold=True), *grid(376, 96, [108, 140], [["AnimalID", "Reason"], ["2", "Check-up"], ["4", "Sore paw"], ["1", "Check-up"]], 44, 20, fills={2: AMBER[0]}, right=(0,)),
+        arrow("M374 206C320 206 336 294 290 294", color=AC),
+        box(16, 344, 296, 116, AMBER, rx=12), text(164, 382, "Primary key", size=23, bold=True), text(164, 414, "A different number", size=20), text(164, 440, "in every record", size=20),
+        box(328, 344, 296, 116, BLUE, rx=12), text(476, 382, "Foreign key", size=23, bold=True), text(476, 414, "Says which animal", size=20), text(476, 440, "the visit is about", size=20)])
+
+    # 4. The same kind of data
+    p = [text(320, 38, "Can you link these two fields?", size=26, bold=True), text(150, 82, "Primary key", size=21, bold=True), text(414, 82, "Foreign key", size=21, bold=True)]
+    for i, (n1, t1, n2, t2, on) in enumerate((("AnimalID", "AutoNumber", "AnimalID", "Number, Long Integer", True), ("AnimalID", "AutoNumber", "PetNumber", "Number, Long Integer", True), ("AnimalID", "AutoNumber", "AnimalID", "Short Text", False))):
+        y = 98 + i * 96
+        p += [box(16, y, 238, 80, AMBER, rx=10), text(135, y + 33, n1, size=22, bold=True), text(135, y + 62, t1, size=19), f'<path d="M258 {y + 40}H294" stroke="{INK}" stroke-width="4"/>', box(298, y, 244, 80, BLUE, rx=10), text(420, y + 33, n2, size=22, bold=True), text(420, y + 62, t2, size=19), (good if on else cross)(588, y + 40, 1.5)]
+    write("the-two-keys-must-match", "An AutoNumber links to a Number field with the size Long Integer, also when the field names are different. An AutoNumber does not link to a Short Text field", p + [
+        box(16, 392, 608, 72, ("#f8fafc", "#94a3b8"), rx=12), text(320, 422, "The names can be different.", size=21, bold=True), text(320, 450, "The kind of data must be the same.", size=21, bold=True)])
+
+    # 5. One to many
+    p = [text(320, 38, "One animal, many visits", size=26, bold=True), text(116, 84, "One record", size=21, bold=True), text(456, 84, "Many records", size=21, bold=True), box(16, 178, 200, 118, AMBER, rx=12), text(116, 220, "Rolo", size=28, bold=True), text(116, 252, "Dog, 7 years", size=20), text(116, 280, "AnimalID 4", size=20)]
+    for i, (d, why) in enumerate((("10-Feb-2026", "Sore paw"), ("31-Mar-2026", "Check-up"), ("5-May-2026", "Vaccination"))):
+        y = 100 + i * 96
+        p += [box(328, y, 296, 80, BLUE, rx=10), text(476, y + 34, d, size=22, bold=True), text(476, y + 63, f"{why}, AnimalID 4", size=19), arrow(f"M220 237C276 237 268 {y + 40} 318 {y + 40}", color=AC)]
+    write("one-animal-many-visits", "Rolo has one record in the table Animals, with AnimalID 4. Three records in the table Visits have the AnimalID 4: a sore paw on 10 February, a check-up on 31 March and a vaccination on 5 May 2026", p + [
+        box(16, 402, 608, 62, GREEN, rx=12), text(320, 441, "Each visit is for only one animal.", size=22, bold=True)])
+
+    # 6. Where the foreign key goes
+    write("where-the-foreign-key-goes", "Not good: the table Animals has the fields Visit1, Visit2 and Visit3. A fourth visit does not fit, and most boxes are empty. Good: the table Visits has a field AnimalID, and each visit is a new record", [
+        text(320, 38, "Where does the foreign key go?", size=26, bold=True), cross(34, 78, 1.1), text(56, 86, "Visits in the table Animals", size=21, anchor="start", bold=True),
+        *grid(16, 100, [122, 122, 122, 122], [["Name", "Visit1", "Visit2", "Visit3"], ["Rolo", "Sore paw", "Check-up", "Vaccination"], ["Bruno", "Sore paw", "", ""], ["Hazel", "", "", ""]], 40, 19, fills={(r, c): RED[0] for r, c in ((2, 2), (2, 3), (3, 1), (3, 2), (3, 3))}), text(568, 160, "Visit 4?", size=20, bold=True), text(568, 188, "No room", size=20),
+        good(34, 296, 1.1), text(56, 304, "AnimalID in the table Visits", size=21, anchor="start", bold=True), *grid(16, 318, [96, 116, 160], [["VisitID", "AnimalID", "Reason"], ["2", "4", "Sore paw"], ["6", "4", "Check-up"], ["10", "4", "Vaccination"]], 36, 19, fills={(1, 1): GREEN[0], (2, 1): GREEN[0], (3, 1): GREEN[0]}, right=(0, 1)),
+        box(404, 318, 220, 144, GREEN, rx=12), text(514, 360, "A new visit is", size=21, bold=True), text(514, 392, "a new record.", size=21, bold=True), text(514, 430, "There is always room.", size=19)])
+
+    # 7. The Relationships window
+    write("the-relationships-window", "The Relationships window shows the tables Animals and Visits as two boxes with their fields. The primary key of each table has a key sign. There is no line between them yet", [
+        text(320, 38, "The Relationships window", size=26, bold=True), rect(16, 58, 608, 300, "#e2e8f0", LINE, 3, 10), f'<path d="M16 96V68a10 10 0 0 1 10-10h588a10 10 0 0 1 10 10v28z" fill="{AC}"/>', text(34, 84, "Relationships", size=20, anchor="start", fill="#ffffff", bold=True),
+        *tbox(48, 116, 200, "Animals", ["AnimalID", "AnimalName", "Species", "Age", "Fee"], "AnimalID"), *tbox(392, 116, 200, "Visits", ["VisitID", "AnimalID", "VisitDate", "Reason", "Cost"], "VisitID"), text(320, 210, "no line", size=20, bold=True), text(320, 236, "yet", size=20, bold=True),
+        box(16, 378, 608, 84, BLUE, rx=12), text(320, 412, "Each table is a box with its fields.", size=22, bold=True), text(320, 444, "The key sign shows the primary key.", size=21)])
+
+    # 8. Drag, check, create
+    write("drag-one-key-onto-the-other", "Step 1: drag AnimalID from the table Animals onto AnimalID in the table Visits. Step 2: check the two fields in the box Edit Relationships. Step 3: click Create. A line links the two tables", [
+        text(320, 38, "Make a relationship", size=26, bold=True), text(16, 78, "1. Drag the primary key onto the foreign key", size=21, anchor="start", bold=True), *tbox(16, 92, 196, "Animals", ["AnimalID", "AnimalName"], "AnimalID", 34, 19, ("AnimalID",)), *tbox(428, 92, 196, "Visits", ["VisitID", "AnimalID"], "VisitID", 34, 19, ("AnimalID",)), arrow("M216 147C300 147 330 181 420 181", color=AC),
+        text(16, 240, "2. Check the two fields", size=21, anchor="start", bold=True), rect(16, 254, 440, 130, "#ffffff", LINE, 3, 8), text(34, 284, "Edit Relationships", size=20, anchor="start", bold=True), text(34, 316, "Animals", size=19, anchor="start"), text(236, 316, "Visits", size=19, anchor="start"), rect(34, 326, 184, 42, AMBER[0], AMBER[1], 2, 4), text(46, 354, "AnimalID", size=20, anchor="start"), rect(236, 326, 184, 42, AMBER[0], AMBER[1], 2, 4), text(248, 354, "AnimalID", size=20, anchor="start"),
+        text(478, 240, "3. Click Create", size=21, anchor="start", bold=True), box(490, 288, 122, 56, (AC, AC), rx=8), text(551, 324, "Create", size=23, bold=True, fill="#ffffff"),
+        box(16, 402, 608, 62, GREEN, rx=12), text(320, 441, "Now a line links the two tables.", size=22, bold=True)])
+
+    # 9. The signs on the line
+    write("the-signs-on-the-line", "Without referential integrity, the line between Animals and Visits is thin and has no signs. With referential integrity, it is thick, with a 1 at the side of Animals and the sign for many at the side of Visits", [
+        text(320, 38, "Look at the line", size=26, bold=True), text(320, 78, "Referential integrity is off", size=21, bold=True), *tbox(40, 92, 190, "Animals", ["AnimalID"], "AnimalID", 40, 20), *tbox(410, 92, 190, "Visits", ["AnimalID"], "", 40, 20), *link(230, 150, 410, 150, False), text(320, 134, "a plain line", size=20),
+        text(320, 222, "Referential integrity is on", size=21, bold=True), *tbox(40, 236, 190, "Animals", ["AnimalID"], "AnimalID", 40, 20), *tbox(410, 236, 190, "Visits", ["AnimalID"], "", 40, 20), *link(230, 294, 410, 294), text(320, 342, "a thick line with signs", size=20),
+        box(16, 360, 296, 102, AMBER, rx=12), text(56, 425, "1", size=44, bold=True), text(192, 404, "The one side:", size=21, bold=True), text(192, 436, "each animal once", size=20), box(328, 360, 296, 102, BLUE, rx=12), text(370, 426, "\u221e", size=48, bold=True), text(508, 404, "The many side:", size=21, bold=True), text(508, 436, "many visits", size=20)])
+
+    # 10. What it stops
+    p = [text(320, 38, "What does referential integrity stop?", size=26, bold=True)]
+    for i, (a, b, c, on) in enumerate((("Add a visit for animal 12", "There is no animal 12.", "", False), ("Delete Rolo", "He still has 3 visits.", "", False), ("Add a visit for animal 4", "Animal 4 is Rolo.", "", True), ("Delete Hazel", "She has no visits.", "", True))):
+        y = 62 + i * 82
+        p += [box(16, y, 608, 70, GREEN if on else RED, rx=10), (good if on else cross)(52, y + 35, 1.3), text(88, y + 43, a, size=22, anchor="start", bold=True), text(372, y + 43, b, size=21, anchor="start")]
+    write("what-referential-integrity-stops", "Access stops a visit for animal 12, because there is no animal 12. It stops you when you delete Rolo, because he still has 3 visits. A visit for animal 4 is fine, because that is Rolo. Deleting Hazel is fine, because she has no visits", p + [
+        box(16, 396, 608, 68, BLUE, rx=12), text(320, 438, "First the animal, then its visits.", size=23, bold=True)])
+
+    # 11. An orphan record
+    write("an-orphan-record", "The table Animals has the records 1, 2, 3 and 4. A visit has the AnimalID 12, and no animal has that number. The visit is an orphan record: nobody knows which animal it is about", [
+        text(320, 38, "A visit for nobody", size=26, bold=True), text(148, 82, "Animals", size=22, bold=True), *grid(16, 96, [104, 160], [["AnimalID", "AnimalName"], ["1", "Biscuit"], ["2", "Misty"], ["3", "Pepper"], ["4", "Rolo"]], 44, 20, right=(0,)),
+        text(500, 82, "Visits", size=22, bold=True), *grid(376, 96, [108, 140], [["AnimalID", "Reason"], ["2", "Check-up"], ["4", "Sore paw"], ["12", "Check-up"]], 44, 20, fills={3: RED[0]}, right=(0,)),
+        f'<path d="M372 250H330" fill="none" stroke="{RED[1]}" stroke-width="4" stroke-dasharray="10 8"/>', text(304, 262, "?", size=36, bold=True, fill=RED[1]), text(500, 306, "Animal 12 is not there.", size=20, bold=True),
+        box(16, 344, 608, 116, RED, rx=12), text(320, 386, "Orphan record", size=24, bold=True), text(320, 424, "Its foreign key has no match in the other table.", size=21)])
+
+    # 12. A query on two tables
+    write("a-query-on-two-tables", "The query has the tables Animals and Visits, with a join line from AnimalID to AnimalID. The grid has AnimalName from Animals, and VisitDate and Reason from Visits. The row Table shows where each field comes from", [
+        text(320, 38, "One question, two tables", size=26, bold=True), *tbox(96, 58, 180, "Animals", ["AnimalID", "AnimalName"], "AnimalID", 32, 19), *tbox(366, 58, 180, "Visits", ["AnimalID", "VisitDate", "Reason"], "", 32, 19), *link(276, 112, 366, 112), text(320, 160, "join line", size=19, bold=True),
+        *[q for r, row in enumerate((("Field:", "AnimalName", "VisitDate", "Reason"), ("Table:", "Animals", "Visits", "Visits"), ("Show:", "", "", ""))) for q in grid(16, 212 + r * 44, [92, 172, 172, 172], [row], 44, 20, head=False, fills={(0, 0): "#e2e8f0", **({(0, 1): AMBER[0], (0, 2): BLUE[0], (0, 3): BLUE[0]} if r == 1 else {})})], *tick(194, 322, True), *tick(366, 322, True), *tick(538, 322, True),
+        box(16, 362, 608, 100, BLUE, rx=12), text(320, 402, "The join line puts each visit", size=22, bold=True), text(320, 434, "beside the right animal.", size=22, bold=True)])
+
+    # 13. Only the records that match
+    write("only-records-that-match", "Animals has Misty 2, Rolo 4 and Hazel 7. Visits has two visits for animal 2 and one for animal 4. The result has Misty twice and Rolo once. Hazel has no visits, so she is not in the result", [
+        text(320, 38, "Only the records that match", size=26, bold=True), text(126, 80, "Animals", size=21, bold=True), *grid(16, 92, [106, 124], [["AnimalID", "Name"], ["2", "Misty"], ["4", "Rolo"], ["7", "Hazel"]], 40, 19, fills={1: AMBER[0], 2: BLUE[0], 3: "#ffffff"}, right=(0,)),
+        text(490, 80, "Visits", size=21, bold=True), *grid(348, 92, [106, 170], [["AnimalID", "Reason"], ["2", "Check-up"], ["4", "Sore paw"], ["2", "Vaccination"]], 40, 19, fills={1: AMBER[0], 2: BLUE[0], 3: AMBER[0]}, right=(0,)),
+        arrow("M150 258L214 296", color=AC), arrow("M490 258L426 296", color=AC), text(320, 292, "Result", size=21, bold=True), *grid(172, 304, [130, 170], [["Name", "Reason"], ["Misty", "Check-up"], ["Misty", "Vaccination"], ["Rolo", "Sore paw"]], 40, 19, fills={1: AMBER[0], 2: AMBER[0], 3: BLUE[0]}),
+        box(490, 304, 134, 160, RED, rx=12), text(557, 344, "Hazel", size=22, bold=True), text(557, 376, "has no", size=20), text(557, 402, "visits, so", size=20), text(557, 428, "she is not", size=20), text(557, 453, "there.", size=20)])
+
+    # 14. The steps
+    p = [text(320, 38, "Two tables, step by step", size=26, bold=True)]
+    for i, (a, b, col) in enumerate((("Split the facts", "A table for each kind of thing", BLUE), ("Add a foreign key", "In the table on the many side", BLUE), ("Mend the data", "Every foreign key has a match", AMBER), ("Link the tables", "Drag key to key", GREEN), ("Switch the rule on", "Enforce Referential Integrity", GREEN), ("Ask questions", "A query on both tables", BLUE))):
+        y = 58 + i * 68
+        p += [box(16, y, 284, 58, col, rx=10), text(42, y + 38, str(i + 1), size=26, bold=True), text(66, y + 37, a, size=22, anchor="start", bold=True), text(318, y + 37, b, size=21, anchor="start")]
+    write("two-tables-step-by-step", "1: split the facts, a table for each kind of thing. 2: add a foreign key in the table on the many side. 3: mend the data, so every foreign key has a match. 4: link the tables, drag key to key. 5: switch on Enforce Referential Integrity. 6: ask questions with a query on both tables", p)
+
+
 section_1()
 section_2()
 section_3()
@@ -936,5 +1056,6 @@ section_5()
 section_6()
 section_7()
 section_8()
+section_9()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")

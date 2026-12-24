@@ -17,6 +17,7 @@ from make_access_section5 import BIKES
 from make_access_section6 import VOLUNTEERS
 from make_access_section7 import BOOKINGS
 from make_access_section8 import SALES
+from make_access_section9 import BOOKED, BOOKED_DONE, BOOKED_LINK, COTTAGES
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "access-course"
 LIB = Path.home() / ".cache" / "jackcess-5.3.0"
@@ -43,7 +44,7 @@ def cell(v):
     return "\\N" if v is None else ("1" if v else "0") if isinstance(v, bool) else str(v)
 
 
-def make(name, *tables):
+def make(name, *tables, link=None):   # link: [table, primary key, table, foreign key]
     lines = []
     for t in tables:
         lines += [f"TABLE\t{t['name']}"]
@@ -53,6 +54,7 @@ def make(name, *tables):
         key = t.get("key") or next((f[0] for f in t["fields"] if f[1] == "auto"), None)
         lines += [f"KEY\t{key}"] if key else []
         lines += ["ROW\t" + "\t".join(cell(v) for v in r) for r in t["rows"]]
+    lines += ["LINK\t" + "\t".join(link[:4])] if link else []
     path = OUT / f"{name}.accdb"
     with tempfile.NamedTemporaryFile("w", suffix=".txt", encoding="utf-8") as f:
         f.write("\n".join(lines))
@@ -63,6 +65,10 @@ def make(name, *tables):
         want = [[f[0] for f in t["fields"]]] + [["" if v is None else f"{v:.4f}" if f[1] == "money" else cell(v) for f, v in zip(t["fields"], r)] for r in t["rows"]]
         if got != want:
             sys.exit(f"{path.name}: {t['name']} is not what was written\n{got}\n{want}")
+    if link:   # the relationship is in a hidden table of Access. 0 in grbit: referential integrity, with no cascade
+        got = list(csv.DictReader(io.StringIO(subprocess.run(["mdb-export", str(path), "MSysRelationships"], check=True, capture_output=True, text=True).stdout)))
+        if [(r["szReferencedObject"], r["szReferencedColumn"], r["szObject"], r["szColumn"], r["grbit"]) for r in got] != [(*link[:4], "0")]:
+            sys.exit(f"{path.name}: the relationship is not what was written: {got}")
     print("made", path.name, f"({path.stat().st_size // 1024} KB):", ", ".join(f'{t["name"]}, {len(t["rows"])} records' for t in tables))
 
 
@@ -107,7 +113,12 @@ def section_8():   # nor reports
     make("section-8-practice", SALES)
 
 
-SECTIONS = {1: section_1, 2: section_2, 3: section_3, 4: section_4, 5: section_5, 6: section_6, 7: section_7, 8: section_8}
+def section_9():   # the model answer has the relationship. Its query is in a PDF
+    make("section-9-practice", COTTAGES, BOOKED)
+    make("section-9-model-answer", COTTAGES, BOOKED_DONE, link=BOOKED_LINK)
+
+
+SECTIONS = {1: section_1, 2: section_2, 3: section_3, 4: section_4, 5: section_5, 6: section_6, 7: section_7, 8: section_8, 9: section_9}
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     CLASSES = tool()
