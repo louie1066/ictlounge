@@ -1,0 +1,1905 @@
+{
+ "title": "Section 4 Notes: Programs That Repeat",
+ "summary": "Counters, totals, input checks, trace tables and Python code, with worked examples and programs to draw.",
+ "concepts": [
+  {
+   "id": "counting-loops",
+   "lesson": "count-with-a-loop",
+   "title": "Counting loops",
+   "intro": "<p>A loop does the same steps again and again. This is called <strong>iteration</strong>. A <strong>counter</strong> is a variable that keeps count, so the program knows when to stop.</p><p><strong>Count ← Count - 1</strong> means: take the old count, take away 1, and store the answer back in Count.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Count down from 5</th><th scope=\"col\">Count up to 5</th></tr></thead><tbody><tr><td>Starting value</td><td>Count ← 5</td><td>Count ← 1</td></tr><tr><td>Change</td><td>Count ← Count - 1</td><td>Count ← Count + 1</td></tr><tr><td>Question</td><td>Count = 0?</td><td>Count &gt; 5?</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Iteration",
+     "say": "Doing steps again and again in a loop.",
+     "eg": "Count from 5 to 1"
+    },
+    {
+     "term": "Counter",
+     "say": "A variable that counts. It changes by the same amount each time.",
+     "eg": "Count ← Count + 1"
+    }
+   ],
+   "steps": [
+    "Start: give the counter its first value, before the loop.",
+    "Do: do the step, such as an output.",
+    "Change: add to the counter or take away from it.",
+    "Ask: is it finished? No goes back to the step. Yes goes on.",
+    "Test it: is the first number right? Is the last number right?"
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/counting-loop.svg",
+     "alt": "A counting loop with four labels. 1, Count ← 5: the starting value. 2, OUTPUT Count: do the step. 3, Count ← Count - 1: change the counter. 4, Count = 0? Ask if it is finished. The No arrow goes back up to step 2. The Yes arrow goes on.",
+     "height": 580
+    },
+    {
+     "src": "flowchart-course/counter-parts.svg",
+     "alt": "The parts of Count ← Count - 1. Start on the right: Count is 5, the old value. Take 1 away: 5 - 1 = 4. Then store 4 back in Count. The box Count changes from 5 to 4.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "rocket countdown",
+    "intro": "<p>Watch the counter go from 5 to 0.</p>",
+    "watch": {
+     "name": "Rocket countdown",
+     "code": "Count ← 5\nREPEAT\nOUTPUT Count\nCount ← Count - 1\nUNTIL Count = 0?\nOUTPUT \"Lift off!\"",
+     "pick": "Input",
+     "tries": [
+      {
+       "label": "Run",
+       "in": []
+      }
+     ],
+     "scene": "rocket"
+    },
+    "explain": [
+     "Count begins at 5.",
+     "The program shows 5. Then Count is 4.",
+     "4 is not 0, so the program goes back to the output.",
+     "This happens five times. The last number on the screen is 1.",
+     "Now Count is 0. The program leaves the loop and shows the message."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Count ← 5 is inside the loop",
+     "why": "The counter goes back to 5 each time, so the loop never ends.",
+     "right": "Put Count ← 5 before the loop"
+    },
+    {
+     "wrong": "No box changes the counter",
+     "why": "The answer to the question is always No.",
+     "right": "Count ← Count - 1 in the loop"
+    },
+    {
+     "wrong": "To show 1 to 5, ask Count = 5?",
+     "why": "Count is already 5 before the program shows 5. So 5 is missing.",
+     "right": "Count > 5?"
+    }
+   ],
+   "remember": [
+    "Give the counter a starting value before the loop.",
+    "Change the counter inside the loop, or the loop never stops."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Clap three times",
+     "task": "<p>This program should show 1, 2, 3 and then Well done. But it stops too early. Tap the diamond and choose the right question.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Claps ← 1\nREPEAT\nOUTPUT Claps\nClaps ← Claps + 1\nUNTIL Claps > 3?\nOUTPUT \"Well done\"",
+       "symbols": [
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          1,
+          2,
+          3,
+          "Well done"
+         ]
+        }
+       ],
+       "start": "Claps ← 1\nREPEAT\nOUTPUT Claps\nClaps ← Claps + 1\nUNTIL Claps = 3?\nOUTPUT \"Well done\"",
+       "extra": [
+        "Claps = 3?",
+        "Claps < 3?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Clap three times",
+      "code": "Claps ← 1\nREPEAT\nOUTPUT Claps\nClaps ← Claps + 1\nUNTIL Claps > 3?\nOUTPUT \"Well done\""
+     },
+     "explain": "<ul class=\"pc-points\"><li>After 3, Claps is 4. So 4 is the first Yes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count in tens",
+     "task": "<p>Draw the whole program. It shows 10, 20, 30, 40 and 50. Then it stops.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Count ← 10\nREPEAT\nOUTPUT Count\nCount ← Count + 10\nUNTIL Count > 50?",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          10,
+          20,
+          30,
+          40,
+          50
+         ]
+        }
+       ],
+       "extra": [
+        "Count ← Count + 1",
+        "Count = 50?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Count in tens",
+      "code": "Count ← 10\nREPEAT\nOUTPUT Count\nCount ← Count + 10\nUNTIL Count > 50?"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The counter begins at 10 and adds 10 each time.</li><li>After 50, Count is 60. So ask if it is more than 50.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Laps to go",
+     "task": "<p>Draw the whole program. You type the number of laps in a race. It counts down to 1. Then it shows: Finish.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Laps\nREPEAT\nOUTPUT Laps\nLaps ← Laps - 1\nUNTIL Laps = 0?\nOUTPUT \"Finish\"",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          3
+         ],
+         "out": [
+          3,
+          2,
+          1,
+          "Finish"
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          1,
+          "Finish"
+         ]
+        },
+        {
+         "in": [
+          4
+         ],
+         "out": [
+          4,
+          3,
+          2,
+          1,
+          "Finish"
+         ]
+        }
+       ],
+       "extra": [
+        "Laps ← Laps + 1",
+        "Laps = 1?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Laps to go",
+      "code": "INPUT Laps\nREPEAT\nOUTPUT Laps\nLaps ← Laps - 1\nUNTIL Laps = 0?\nOUTPUT \"Finish\""
+     },
+     "explain": "<ul class=\"pc-points\"><li>The input gives the counter its starting value.</li><li>Show the number before you change it.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "totals",
+   "lesson": "keep-a-total",
+   "title": "Totals",
+   "intro": "<p>A <strong>total</strong> adds up values, one at a time. The most important box is <strong>Total ← Total + Price</strong>. Say it like this: take the old total, add the price, store it back in Total.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Old total</th><th scope=\"col\">Price</th><th scope=\"col\">New total</th></tr></thead><tbody><tr><td>0</td><td>4</td><td>0 + 4 = 4</td></tr><tr><td>4</td><td>3</td><td>4 + 3 = 7</td></tr><tr><td>7</td><td>2</td><td>7 + 2 = 9</td></tr></tbody></table></div><p>The first sum needs an old total too. So give Total the <strong>starting value</strong> 0 before the loop.</p><p>If nobody knows how many values there are, use 0 to stop. Type 0 when there is nothing more.</p>",
+   "terms": [
+    {
+     "term": "Total",
+     "say": "A variable that adds up values, one at a time.",
+     "eg": "Total ← Total + Price"
+    },
+    {
+     "term": "Starting value",
+     "say": "The value a variable has before the loop begins.",
+     "eg": "Total ← 0"
+    }
+   ],
+   "steps": [
+    "Before the loop: Total ← 0.",
+    "In the loop: input a value.",
+    "In the loop: add the value to the total.",
+    "Ask if it is the last value. For No, go back to the input.",
+    "After the loop: show the total."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/total-parts.svg",
+     "alt": "The parts of Total ← Total + Price. The old total is 4. The price is 3. 4 + 3 = 7. The new total, 7, goes back into the box Total.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "the shop till",
+    "intro": "<p>You buy three things. Type 0 to finish.</p>",
+    "watch": {
+     "name": "The shop till",
+     "code": "Total ← 0\nREPEAT\nINPUT Price\nTotal ← Total + Price\nUNTIL Price = 0?\nOUTPUT Total",
+     "pick": "Prices",
+     "tries": [
+      {
+       "label": "4, 3, 2, 0",
+       "in": [
+        4,
+        3,
+        2,
+        0
+       ]
+      },
+      {
+       "label": "10, 5, 0",
+       "in": [
+        10,
+        5,
+        0
+       ]
+      }
+     ],
+     "scene": "till"
+    },
+    "explain": [
+     "Total begins at 0.",
+     "4 goes in. 0 + 4 is 4.",
+     "3 goes in. 4 + 3 is 7. Then 2 goes in, and the total is 9.",
+     "0 means no more. Adding 0 changes nothing.",
+     "The program leaves the loop and shows 9."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Total ← 0 inside the loop",
+     "why": "The program forgets all the old prices, each time round.",
+     "right": "Total ← 0 before the loop"
+    },
+    {
+     "wrong": "Total ← Price",
+     "why": "This keeps only the last price. It does not add.",
+     "right": "Total ← Total + Price"
+    },
+    {
+     "wrong": "OUTPUT Total inside the loop",
+     "why": "The screen shows every total on the way, not only the answer.",
+     "right": "OUTPUT Total after the loop"
+    }
+   ],
+   "remember": [
+    "Set the total to 0 before the loop, not inside it.",
+    "<strong>Total ← Total + Price</strong> means: take the old total, add the price, store it back in Total."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Step counter",
+     "task": "<p>You type how many steps you walk each hour, and 0 to finish. The box that adds the steps is wrong. Tap it and put it right.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Total ← 0\nREPEAT\nINPUT Steps\nTotal ← Total + Steps\nUNTIL Steps = 0?\nOUTPUT Total",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          500,
+          200,
+          0
+         ],
+         "out": [
+          700
+         ]
+        },
+        {
+         "in": [
+          1000,
+          0
+         ],
+         "out": [
+          1000
+         ]
+        },
+        {
+         "in": [
+          10,
+          20,
+          30,
+          0
+         ],
+         "out": [
+          60
+         ]
+        }
+       ],
+       "start": "Total ← 0\nREPEAT\nINPUT Steps\nTotal ← Total + 1\nUNTIL Steps = 0?\nOUTPUT Total",
+       "extra": [
+        "Total ← Total + 1",
+        "Total ← Steps"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Step counter",
+      "code": "Total ← 0\nREPEAT\nINPUT Steps\nTotal ← Total + Steps\nUNTIL Steps = 0?\nOUTPUT Total"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Add the new steps to the old total.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count your coins",
+     "task": "<p>Draw the whole program. Type the value of each coin, and 0 to finish. It shows how much money you have.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Total ← 0\nREPEAT\nINPUT Coin\nTotal ← Total + Coin\nUNTIL Coin = 0?\nOUTPUT Total",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          5,
+          2,
+          1,
+          0
+         ],
+         "out": [
+          8
+         ]
+        },
+        {
+         "in": [
+          10,
+          0
+         ],
+         "out": [
+          10
+         ]
+        },
+        {
+         "in": [
+          2,
+          2,
+          2,
+          2,
+          0
+         ],
+         "out": [
+          8
+         ]
+        },
+        {
+         "in": [
+          0
+         ],
+         "out": [
+          0
+         ]
+        }
+       ],
+       "extra": [
+        "Total ← Coin",
+        "Total = 0?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Count your coins",
+      "code": "Total ← 0\nREPEAT\nINPUT Coin\nTotal ← Total + Coin\nUNTIL Coin = 0?\nOUTPUT Total"
+     },
+     "explain": "<ul class=\"pc-points\"><li>It works like the shop till.</li><li>The total begins at 0, before the loop.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three jumps",
+     "task": "<p>Draw the whole program. In a contest, each person jumps 3 times. Type how far each jump is. The program shows the total. You need a total <strong>and</strong> a counter.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Total ← 0\nCount ← 0\nREPEAT\nINPUT Jump\nTotal ← Total + Jump\nCount ← Count + 1\nUNTIL Count = 3?\nOUTPUT Total",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          4,
+          5,
+          3
+         ],
+         "out": [
+          12
+         ]
+        },
+        {
+         "in": [
+          2,
+          2,
+          2
+         ],
+         "out": [
+          6
+         ]
+        },
+        {
+         "in": [
+          10,
+          0,
+          1
+         ],
+         "out": [
+          11
+         ]
+        }
+       ],
+       "extra": [
+        "Count ← Count + Jump",
+        "Jump = 3?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Three jumps",
+      "code": "Total ← 0\nCount ← 0\nREPEAT\nINPUT Jump\nTotal ← Total + Jump\nCount ← Count + 1\nUNTIL Count = 3?\nOUTPUT Total"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Total adds the jumps. Count adds 1 each time.</li><li>Stop when Count is 3. Both variables begin at 0.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "check-and-ask-again",
+   "lesson": "ask-again",
+   "title": "Check and ask again",
+   "intro": "<p>People make mistakes when they type. A good program checks the answer. If it is wrong, the program asks again.</p><p>The question in the diamond describes a <strong>good</strong> answer. Yes is the way out. No goes back to the <strong>input</strong>.</p><p>If nothing in the loop can change the answer, the loop never stops. This is an <strong>infinite loop</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">A good answer</th><th scope=\"col\">Question</th></tr></thead><tbody><tr><td>The password is tiger7</td><td>Password = \"tiger7\"?</td></tr><tr><td>From 1 to 6</td><td>Number &gt;= 1 AND Number &lt;= 6?</td></tr><tr><td>10 or more</td><td>Number &gt;= 10?</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Infinite loop",
+     "say": "A loop that never stops.",
+     "eg": "The answer is always No"
+    }
+   ],
+   "steps": [
+    "Ask for the value. This is an input.",
+    "Write a condition that is true for a good answer.",
+    "Join the No arrow back to the input.",
+    "Put the next step on the Yes arrow.",
+    "Test it with a good answer. Then test it with two bad answers and a good one."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/back-to-the-input.svg",
+     "alt": "Two flowcharts side by side. Each one asks: Right? Wrong: the No arrow goes back to an output, so the program checks the same answer for ever. Right: the No arrow goes back to the input, so the user can type a new answer.",
+     "height": 626
+    }
+   ],
+   "example": {
+    "title": "the password",
+    "intro": "<p>The password is tiger7. Get it wrong once and see what happens.</p>",
+    "watch": {
+     "name": "The password",
+     "code": "REPEAT\nINPUT Password\nUNTIL Password = \"tiger7\"?\nOUTPUT \"Welcome\"",
+     "pick": "Type",
+     "tries": [
+      {
+       "label": "tiger7",
+       "in": [
+        "tiger7"
+       ]
+      },
+      {
+       "label": "cat, tiger7",
+       "in": [
+        "cat",
+        "tiger7"
+       ]
+      }
+     ],
+     "scene": "password"
+    },
+    "explain": [
+     "cat goes into Password.",
+     "cat is not tiger7, so the answer is No. Go back to the input.",
+     "tiger7 goes into Password. It takes the place of cat.",
+     "Now the answer is Yes. The program shows Welcome."
+    ]
+   },
+   "watch": {
+    "name": "Roll the dice",
+    "code": "REPEAT\nINPUT Number\nUNTIL Number >= 1 AND Number <= 6?\nOUTPUT \"Move \", Number",
+    "pick": "Type",
+    "tries": [
+     {
+      "label": "3",
+      "in": [
+       3
+      ]
+     },
+     {
+      "label": "7, 0, 6",
+      "in": [
+       7,
+       0,
+       6
+      ]
+     }
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No goes back to the diamond or a message",
+     "why": "The user cannot type a new answer, so the loop never stops.",
+     "right": "No goes back to the input"
+    },
+    {
+     "wrong": "Number >= 1 OR Number <= 6?",
+     "why": "Every number gets a Yes, even 100.",
+     "right": "Number >= 1 AND Number <= 6?"
+    },
+    {
+     "wrong": "Password = tiger7?",
+     "why": "The password is text, so it needs speech marks.",
+     "right": "Password = \"tiger7\"?"
+    }
+   ],
+   "remember": [
+    "Go back to the input, so the user can type a new answer.",
+    "Every loop needs a way out."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A real age",
+     "task": "<p>Nobody is younger than 0! The program must ask again if the age is under 0. The No arrow is missing. Tap the diamond and join it to the right symbol.</p>",
+     "starter": {
+      "flow": {
+       "answer": "REPEAT\nINPUT Age\nUNTIL Age >= 0?\nOUTPUT \"Age: \", Age",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          12
+         ],
+         "out": [
+          "Age: 12"
+         ]
+        },
+        {
+         "in": [
+          -5,
+          12
+         ],
+         "out": [
+          "Age: 12"
+         ]
+        },
+        {
+         "in": [
+          -1,
+          -2,
+          0
+         ],
+         "out": [
+          "Age: 0"
+         ]
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 140,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "io",
+          "text": "INPUT Age",
+          "x": 140,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "decision",
+          "text": "Age >= 0?",
+          "x": 140,
+          "y": 206
+         },
+         {
+          "id": 7,
+          "type": "io",
+          "text": "OUTPUT \"Age: \", Age",
+          "x": 140,
+          "y": 328
+         },
+         {
+          "id": 9,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 140,
+          "y": 420
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 8,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 7,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 10,
+          "from": 7,
+          "fromSide": "bottom",
+          "to": 9,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       }
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "A real age",
+      "code": "REPEAT\nINPUT Age\nUNTIL Age >= 0?\nOUTPUT \"Age: \", Age"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Go back to the input, so the user can type again.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Your birthday month",
+     "task": "<p>Draw the whole program. You type the number of a month, from 1 to 12. The program asks again until the number is good. Then it shows: Thank you.</p>",
+     "starter": {
+      "flow": {
+       "answer": "REPEAT\nINPUT Month\nUNTIL Month >= 1 AND Month <= 12?\nOUTPUT \"Thank you\"",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          "Thank you"
+         ]
+        },
+        {
+         "in": [
+          13,
+          12
+         ],
+         "out": [
+          "Thank you"
+         ]
+        },
+        {
+         "in": [
+          0,
+          6
+         ],
+         "out": [
+          "Thank you"
+         ]
+        }
+       ],
+       "extra": [
+        "Month >= 1 OR Month <= 12?",
+        "Month > 1 AND Month < 12?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Your birthday month",
+      "code": "REPEAT\nINPUT Month\nUNTIL Month >= 1 AND Month <= 12?\nOUTPUT \"Thank you\""
+     },
+     "explain": "<ul class=\"pc-points\"><li>The month must be 1 or more, and it must also be 12 or less.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "How many guesses?",
+     "task": "<p>Draw the whole program. The secret number is 7. You guess until you find it. The program shows <strong>only</strong> how many guesses you made.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Tries ← 0\nREPEAT\nINPUT Guess\nTries ← Tries + 1\nUNTIL Guess = 7?\nOUTPUT Tries",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          7
+         ],
+         "out": [
+          1
+         ]
+        },
+        {
+         "in": [
+          3,
+          7
+         ],
+         "out": [
+          2
+         ]
+        },
+        {
+         "in": [
+          1,
+          9,
+          5,
+          7
+         ],
+         "out": [
+          4
+         ]
+        }
+       ],
+       "extra": [
+        "Tries ← 1",
+        "Tries = 7?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "How many guesses?",
+      "code": "Tries ← 0\nREPEAT\nINPUT Guess\nTries ← Tries + 1\nUNTIL Guess = 7?\nOUTPUT Tries"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Tries is a counter. It begins at 0 and adds 1 for each guess.</li><li>Add 1 before you ask the question. Then the right guess counts too.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "tracing",
+   "lesson": "trace-tables",
+   "title": "Trace tables",
+   "intro": "<p>A <strong>trace table</strong> shows how the variables change while a program runs. You fill it in by hand, one symbol at a time. It helps you to see what a program does and where it goes wrong.</p><p>This is the trace table for a countdown from 3:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Count</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td>3</td><td>3</td></tr><tr><td>2</td><td>2</td></tr><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>Lift off!</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Trace table",
+     "say": "A table that shows how the variables change, step by step.",
+     "eg": "One column for each variable"
+    }
+   ],
+   "steps": [
+    "Make a column for each variable, and one for OUTPUT.",
+    "Begin at START. Do one symbol at a time.",
+    "When a variable changes, write its new value.",
+    "When there is an output, write it in the last column.",
+    "Go from left to right. When you go back to the left, begin a new row.",
+    "At a diamond, use the newest values to choose the arrow. Write nothing."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/trace-table-parts.svg",
+     "alt": "A trace table with columns for Cans, Row and OUTPUT. The first row holds the starting values, 0 and 1. Each time round the loop has its own row. The output 10 is in the last column. Empty boxes mean that nothing changed.",
+     "height": 490
+    }
+   ],
+   "example": {
+    "title": "a pyramid of cans",
+    "intro": "<p>The top row has 1 can, and the next rows have 2, 3 and 4. Press Next and watch the table.</p>",
+    "watch": {
+     "name": "A pyramid of cans",
+     "code": "Cans ← 0\nRow ← 1\nREPEAT\nCans ← Cans + Row\nRow ← Row + 1\nUNTIL Row > 4?\nOUTPUT Cans",
+     "pick": "Input",
+     "tries": [
+      {
+       "label": "Run",
+       "in": []
+      }
+     ],
+     "trace": [
+      "Cans",
+      "Row",
+      "OUTPUT"
+     ]
+    },
+    "explain": [
+     "The starting values go in the first row: 0 and 1.",
+     "0 + 1 is 1, so Cans is 1. Then Row is 2.",
+     "1 + 2 is 3, so Cans is 3. Then Row is 3.",
+     "3 + 3 is 6. Then 6 + 4 is 10.",
+     "Row is now 5. 5 &gt; 4 is true, so the program shows 10."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Finish the trace table. This program counts in twos.",
+     "chart": {
+      "name": "Count in twos",
+      "code": "Number ← 2\nREPEAT\nOUTPUT Number\nNumber ← Number + 2\nUNTIL Number > 8?"
+     },
+     "columns": [
+      "Number",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "The last value of Number is 10. 10 > 8 is true, so the program does not show it.",
+     "rows": [
+      [
+       "2",
+       "2"
+      ],
+      [
+       "4",
+       "4"
+      ],
+      [
+       "6",
+       "6"
+      ],
+      [
+       "8",
+       "8"
+      ],
+      [
+       "10",
+       ""
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    },
+    {
+     "ask": "You type 6, 4 and 0. Finish the trace table.",
+     "chart": {
+      "name": "Count your coins",
+      "code": "Total ← 0\nREPEAT\nINPUT Coin\nTotal ← Total + Coin\nUNTIL Coin = 0?\nOUTPUT Total"
+     },
+     "columns": [
+      "Coin",
+      "Total",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "Total is 6, then 10. Adding 0 changes nothing. Then the program shows 10.",
+     "rows": [
+      [
+       null,
+       "0",
+       null
+      ],
+      [
+       "6",
+       "6",
+       ""
+      ],
+      [
+       "4",
+       "10",
+       ""
+      ],
+      [
+       "0",
+       "",
+       "10"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    },
+    {
+     "ask": "You type 30, then 25. Finish the trace table.",
+     "chart": {
+      "name": "The money box",
+      "code": "Total ← 0\nWeeks ← 0\nREPEAT\nINPUT Amount\nTotal ← Total + Amount\nWeeks ← Weeks + 1\nUNTIL Total >= 50?\nOUTPUT Weeks"
+     },
+     "columns": [
+      "Amount",
+      "Total",
+      "Weeks",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "30 + 25 is 55. 55 >= 50 is true, so the loop ends after 2 weeks.",
+     "rows": [
+      [
+       null,
+       "0",
+       "0",
+       null
+      ],
+      [
+       "30",
+       "30",
+       "1",
+       ""
+      ],
+      [
+       "25",
+       "55",
+       "2",
+       "2"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Write 0 + 1 in the table",
+     "why": "The variable keeps the answer, not the sum.",
+     "right": "Write 1"
+    },
+    {
+     "wrong": "Use the first value in the column",
+     "why": "The old value is gone.",
+     "right": "Use the newest value, at the bottom"
+    },
+    {
+     "wrong": "Write what you think it will do",
+     "why": "Then you miss the bug.",
+     "right": "Do exactly what each symbol says"
+    }
+   ],
+   "remember": [
+    "Be the computer: do one symbol at a time, in order.",
+    "Write a new value only when a variable changes."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One number too many",
+     "task": "<p>Trace this program. It should show 2, 4, 6 and 8, but it shows 10 too. Find the bug and put it right.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Number ← 2\nREPEAT\nOUTPUT Number\nNumber ← Number + 2\nUNTIL Number > 8?",
+       "symbols": [
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          2,
+          4,
+          6,
+          8
+         ]
+        }
+       ],
+       "start": "Number ← 2\nREPEAT\nOUTPUT Number\nNumber ← Number + 2\nUNTIL Number > 10?",
+       "extra": [
+        "Number > 10?",
+        "Number < 8?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "One number too many",
+      "code": "Number ← 2\nREPEAT\nOUTPUT Number\nNumber ← Number + 2\nUNTIL Number > 8?"
+     },
+     "explain": "<ul class=\"pc-points\"><li>When Number is 10, the answer must be Yes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A magic tree",
+     "task": "<p>Draw the whole program. A magic tree is 1 metre high. Each year, its height doubles. The program shows how many years it takes to be more than 10 metres high. Trace it first.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Height ← 1\nYear ← 0\nREPEAT\nHeight ← Height * 2\nYear ← Year + 1\nUNTIL Height > 10?\nOUTPUT Year",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          4
+         ]
+        }
+       ],
+       "extra": [
+        "Height ← Height + 2",
+        "Year > 10?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "A magic tree",
+      "code": "Height ← 1\nYear ← 0\nREPEAT\nHeight ← Height * 2\nYear ← Year + 1\nUNTIL Height > 10?\nOUTPUT Year"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The heights are 1, 2, 4, 8 and 16.</li><li>Height doubles, so multiply it by 2. Year is a counter.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Fold the paper",
+     "task": "<p>Draw the whole program. A sheet of paper has 1 layer. Each fold doubles the layers. You type how many folds you make. The program shows how many layers there are. Use the variable Answer for the layers. Trace it with 3: the answer is 8.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Number\nAnswer ← 1\nREPEAT\nAnswer ← Answer * 2\nNumber ← Number - 1\nUNTIL Number = 0?\nOUTPUT Answer",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          3
+         ],
+         "out": [
+          8
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          2
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          32
+         ]
+        }
+       ],
+       "extra": [
+        "Answer ← 0",
+        "Answer ← Answer + 2"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Fold the paper",
+      "code": "INPUT Number\nAnswer ← 1\nREPEAT\nAnswer ← Answer * 2\nNumber ← Number - 1\nUNTIL Number = 0?\nOUTPUT Answer"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Number counts down. Answer doubles each time.</li><li>Answer begins at 1, not at 0. Two times 0 is always 0.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "from-flowchart-to-code",
+   "lesson": "flowchart-to-python",
+   "title": "From flowchart to Python",
+   "intro": "<p>A flowchart is a plan for people. <strong>Code</strong> is the same plan in a language that a computer can run, such as Python.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Flowchart</th><th scope=\"col\">Python</th></tr></thead><tbody><tr><td>INPUT Name</td><td>name = input()</td></tr><tr><td>INPUT Score</td><td>score = int(input())</td></tr><tr><td>Total ← 0</td><td>total = 0</td></tr><tr><td>OUTPUT Total</td><td>print(total)</td></tr><tr><td>Score &gt;= 50?</td><td>if score &gt;= 50:</td></tr><tr><td>Count &gt; 0? with a loop</td><td>while count &gt; 0:</td></tr><tr><td>Count = 0?</td><td>count == 0</td></tr><tr><td>Count &lt;&gt; 0?</td><td>count != 0</td></tr></tbody></table></div><p>An <strong>indent</strong> is 4 spaces at the start of a line. The lines with an indent are in the loop.</p>",
+   "terms": [
+    {
+     "term": "Code",
+     "say": "A program written in a language that a computer can run.",
+     "eg": "print(\"Hello\")"
+    },
+    {
+     "term": "Indent",
+     "say": "Spaces at the start of a line. In Python they show which lines are in the loop.",
+     "eg": "4 spaces, then print(count)"
+    }
+   ],
+   "steps": [
+    "Write one line for each symbol, from top to bottom.",
+    "START and STOP have no line.",
+    "For a loop, write while and the question. End the line with a colon.",
+    "Indent every line that is in the loop.",
+    "After the loop, go back to the left.",
+    "Run it. Does it show the same as the flowchart?"
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/loop-in-python.svg",
+     "alt": "Python code with labels. while count > 0: is the question. The next two lines have spaces in front, so they are in the loop. print Lift off has no spaces, so it is after the loop.",
+     "height": 410
+    }
+   ],
+   "example": {
+    "title": "the rocket in Python",
+    "intro": "<div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Python</p><pre class=\"pc-code\"><code>count = 5\nwhile count &gt; 0:\n    print(count)\n    count = count - 1\nprint(\"Lift off!\")</code></pre></div></div>",
+    "chart": {
+     "name": "Rocket countdown",
+     "code": "Count ← 5\nWHILE Count > 0? DO\nOUTPUT Count\nCount ← Count - 1\nENDWHILE\nOUTPUT \"Lift off!\""
+    },
+    "explain": [
+     "Count ← 5 is the line count = 5.",
+     "The diamond is the line while count &gt; 0:",
+     "The two boxes on the Yes path have an indent. They are in the loop.",
+     "Python goes back to the question by itself.",
+     "The No path goes on to the message. This line has no indent."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "while count = 0:",
+     "why": "One = sign means: put into. To compare, Python needs two.",
+     "right": "while count == 0:"
+    },
+    {
+     "wrong": "print(\"total\")",
+     "why": "This shows the word total, not the value.",
+     "right": "print(total)"
+    },
+    {
+     "wrong": "while count > 0",
+     "why": "The colon at the end is missing.",
+     "right": "while count > 0:"
+    }
+   ],
+   "remember": [
+    "The flowchart is the plan. The code is the same plan in words.",
+    "In Python, indent the lines that are in the loop."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bus stops",
+     "task": "<p>This code shows 1, 2, 3 and then School.</p><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Python</p><pre class=\"pc-code\"><code>stop = 1\nwhile stop &lt;= 3:\n    print(stop)\n    stop = stop + 1\nprint(\"School\")</code></pre></div><p>The flowchart should do the same, but its question is wrong. Put it right.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Stop ← 1\nWHILE Stop <= 3? DO\nOUTPUT Stop\nStop ← Stop + 1\nENDWHILE\nOUTPUT \"School\"",
+       "symbols": [
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          1,
+          2,
+          3,
+          "School"
+         ]
+        }
+       ],
+       "start": "Stop ← 1\nWHILE Stop < 3? DO\nOUTPUT Stop\nStop ← Stop + 1\nENDWHILE\nOUTPUT \"School\"",
+       "extra": [
+        "Stop < 3?",
+        "Stop > 3?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Bus stops",
+      "code": "Stop ← 1\nWHILE Stop <= 3? DO\nOUTPUT Stop\nStop ← Stop + 1\nENDWHILE\nOUTPUT \"School\""
+     },
+     "explain": "<ul class=\"pc-points\"><li>The sign &lt;= in the code is the same in the flowchart.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Laps in Python",
+     "task": "<p>Read this code. Then draw its flowchart. The question comes first.</p><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Python</p><pre class=\"pc-code\"><code>laps = int(input())\nwhile laps &gt; 0:\n    print(laps)\n    laps = laps - 1\nprint(\"Finish\")</code></pre></div><p>Join the last box in the loop back to the diamond.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Laps\nWHILE Laps > 0? DO\nOUTPUT Laps\nLaps ← Laps - 1\nENDWHILE\nOUTPUT \"Finish\"",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          3
+         ],
+         "out": [
+          3,
+          2,
+          1,
+          "Finish"
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          1,
+          "Finish"
+         ]
+        },
+        {
+         "in": [
+          0
+         ],
+         "out": [
+          "Finish"
+         ]
+        }
+       ],
+       "extra": [
+        "Laps = 0?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Laps in Python",
+      "code": "INPUT Laps\nWHILE Laps > 0? DO\nOUTPUT Laps\nLaps ← Laps - 1\nENDWHILE\nOUTPUT \"Finish\""
+     },
+     "explain": "<ul class=\"pc-points\"><li>The two lines with an indent are on the Yes path.</li><li>With 0, the first answer is No. So the screen shows only Finish.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Boxes of eggs",
+     "task": "<p>A farmer puts 6 eggs in each box. The code shows Box for each full box. Then it shows how many eggs are left. Draw its flowchart.</p><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Python</p><pre class=\"pc-code\"><code>eggs = int(input())\nwhile eggs &gt;= 6:\n    print(\"Box\")\n    eggs = eggs - 6\nprint(eggs)</code></pre></div><p>With 14 eggs it shows Box, Box and 2.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Eggs\nWHILE Eggs >= 6? DO\nOUTPUT \"Box\"\nEggs ← Eggs - 6\nENDWHILE\nOUTPUT Eggs",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          14
+         ],
+         "out": [
+          "Box",
+          "Box",
+          2
+         ]
+        },
+        {
+         "in": [
+          6
+         ],
+         "out": [
+          "Box",
+          0
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          5
+         ]
+        }
+       ],
+       "extra": [
+        "Eggs > 6?",
+        "Eggs ← Eggs - 1"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Boxes of eggs",
+      "code": "INPUT Eggs\nWHILE Eggs >= 6? DO\nOUTPUT \"Box\"\nEggs ← Eggs - 6\nENDWHILE\nOUTPUT Eggs"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The question is about 6 eggs, because a full box needs 6.</li><li>Take away 6 eggs each time round the loop.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "plan-a-loop",
+   "lesson": "money-box",
+   "title": "Plan a program that repeats",
+   "intro": "<p>A bigger program can have a total and a counter in the same loop. Make a table by hand first. It shows you the variables, their starting values and the question.</p><p><strong>Problem:</strong> You save some money each week. How many weeks does it take to save 50?</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Time</th><th scope=\"col\">Amount</th><th scope=\"col\">Total</th><th scope=\"col\">Weeks</th><th scope=\"col\">Total &gt;= 50?</th></tr></thead><tbody><tr><td>Start</td><td>-</td><td>0</td><td>0</td><td>-</td></tr><tr><td>Week 1</td><td>20</td><td>20</td><td>1</td><td>No</td></tr><tr><td>Week 2</td><td>20</td><td>40</td><td>2</td><td>No</td></tr><tr><td>Week 3</td><td>15</td><td>55</td><td>3</td><td>Yes</td></tr></tbody></table></div>",
+   "steps": [
+    "Read the problem. What goes in? What must come out?",
+    "Which variables grow? Give each one a starting value before the loop.",
+    "What happens each time? Put these steps in the loop.",
+    "When is it finished? Write the question.",
+    "Join No to the first step of the loop.",
+    "Show the answer after the loop.",
+    "Test a loop that runs once, a loop that runs many times, and the edge value."
+   ],
+   "example": {
+    "title": "money box",
+    "intro": "<p>Press Next symbol to draw it.</p>",
+    "grow": {
+     "name": "Money box",
+     "code": "Total ← 0\nWeeks ← 0\nREPEAT\nINPUT Amount\nTotal ← Total + Amount\nWeeks ← Weeks + 1\nUNTIL Total >= 50?\nOUTPUT Weeks",
+     "why": [
+      "Every flowchart begins with START.",
+      "The box is empty, so Total begins at 0.",
+      "No weeks have passed, so Weeks begins at 0 too.",
+      "Each week has a new amount. This is the first step in the loop.",
+      "Add the amount to the old total.",
+      "One more week has passed. Add 1.",
+      "50 is enough, so use more than or equal to. No goes back to the next amount.",
+      "Yes: the loop is over. The answer is the number of weeks.",
+      "Test it with 20, 20, 15 and with only 50."
+     ]
+    },
+    "explain": [
+     "Total is a total: it adds a different amount each week.",
+     "Weeks is a counter: it always adds 1.",
+     "20, 20 and 15 gives 3.",
+     "50 gives 1. This tests the edge value, and a loop that runs once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Total > 50?",
+     "why": "With exactly 50, the program asks for more money.",
+     "right": "Total >= 50?"
+    },
+    {
+     "wrong": "Total = 50?",
+     "why": "20, 20 and 15 is 55. The program never sees 50, so it does not stop.",
+     "right": "Total >= 50?"
+    },
+    {
+     "wrong": "Weeks ← 1 before the loop",
+     "why": "The first week is counted two times.",
+     "right": "Weeks ← 0 before the loop"
+    }
+   ],
+   "remember": [
+    "Test a loop that runs once and a loop that runs many times."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fill the bath",
+     "task": "<p>A bath holds 100 litres. Type how much water is in each bucket. When the bath has 100 litres or more, the program shows: Full. The question is wrong. Put it right.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Water ← 0\nREPEAT\nINPUT Bucket\nWater ← Water + Bucket\nUNTIL Water >= 100?\nOUTPUT \"Full\"",
+       "symbols": [
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          50,
+          50
+         ],
+         "out": [
+          "Full"
+         ]
+        },
+        {
+         "in": [
+          40,
+          40,
+          40
+         ],
+         "out": [
+          "Full"
+         ]
+        },
+        {
+         "in": [
+          100
+         ],
+         "out": [
+          "Full"
+         ]
+        }
+       ],
+       "start": "Water ← 0\nREPEAT\nINPUT Bucket\nWater ← Water + Bucket\nUNTIL Water > 100?\nOUTPUT \"Full\"",
+       "extra": [
+        "Water > 100?",
+        "Bucket >= 100?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Fill the bath",
+      "code": "Water ← 0\nREPEAT\nINPUT Bucket\nWater ← Water + Bucket\nUNTIL Water >= 100?\nOUTPUT \"Full\""
+     },
+     "explain": "<ul class=\"pc-points\"><li>100 is enough, so the sign needs the equal part.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A long walk",
+     "task": "<p>Draw the whole program. You want to walk 20 km. Type how many km you walk each day. The program shows only how many days it takes.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Total ← 0\nDays ← 0\nREPEAT\nINPUT Km\nTotal ← Total + Km\nDays ← Days + 1\nUNTIL Total >= 20?\nOUTPUT Days",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          10,
+          5,
+          6
+         ],
+         "out": [
+          3
+         ]
+        },
+        {
+         "in": [
+          20
+         ],
+         "out": [
+          1
+         ]
+        },
+        {
+         "in": [
+          19,
+          1
+         ],
+         "out": [
+          2
+         ]
+        }
+       ],
+       "extra": [
+        "Total > 20?",
+        "Days ← Days + Km"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "A long walk",
+      "code": "Total ← 0\nDays ← 0\nREPEAT\nINPUT Km\nTotal ← Total + Km\nDays ← Days + 1\nUNTIL Total >= 20?\nOUTPUT Days"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Total adds the km. Days is a counter.</li><li>Test it with 20, and with 19 and 1.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Spend it all",
+     "task": "<p>Draw the whole program. Type how much money you have. Then type the price of each thing you buy. When you have 0 or less, stop. Show only how many things you bought.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Money\nItems ← 0\nREPEAT\nINPUT Price\nMoney ← Money - Price\nItems ← Items + 1\nUNTIL Money <= 0?\nOUTPUT Items",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          10,
+          4,
+          6
+         ],
+         "out": [
+          2
+         ]
+        },
+        {
+         "in": [
+          5,
+          5
+         ],
+         "out": [
+          1
+         ]
+        },
+        {
+         "in": [
+          20,
+          5,
+          5,
+          5,
+          5
+         ],
+         "out": [
+          4
+         ]
+        }
+       ],
+       "extra": [
+        "Money ← Money + Price",
+        "Price = 0?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Spend it all",
+      "code": "INPUT Money\nItems ← 0\nREPEAT\nINPUT Price\nMoney ← Money - Price\nItems ← Items + 1\nUNTIL Money <= 0?\nOUTPUT Items"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The first input is before the loop, because you type your money only once.</li><li>This time, the money goes down: Money ← Money - Price.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

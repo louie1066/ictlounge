@@ -60,8 +60,17 @@
   },
   {
    "number": 4,
+     "picture": {"src": "flowchart-course/section-4-programs-that-repeat.svg", "width": 480, "height": 340,
+                 "alt": "A countdown program with a loop: OUTPUT Count, Count ← Count - 1, then Count = 0? The No arrow goes back up to the output, and the Yes arrow goes on. Beside it, a rocket lifts off"},
    "title": "Programs That Repeat",
-   "summary": "Count, keep a total and ask again until the answer is right."
+   "summary": "Count, keep a total and ask again until the answer is right.",
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "worksheet": {
+    "online": "worksheet-4.json",
+    "file": "flowchart-course/section-4-worksheet.pdf",
+    "answer": "flowchart-course/section-4-answers.pdf"
+   }
   }
  ]
 }

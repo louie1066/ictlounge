@@ -35,6 +35,11 @@ ok(/parallelogram/.test(why(C.mark(c, twice, P))), "INPUT in a process box fails
 r = C.mark(draw("INPUT Number\nOUTPUT 14"), twice, P);
 ok(/^For 0: it should show 0\. Yours shows 14/.test(why(r)), "always 14 fails", why(r));
 
+// Trace tables: a new row begins when a value goes back to the left, and a sum that changes nothing stays empty
+const till = draw("Total <- 0\nREPEAT\nINPUT Price\nTotal <- Total + Price\nUNTIL Price = 0\nOUTPUT Total"), rowsOf = (i, cols) => JSON.stringify(C.traceRows(C.frames(till, { in: i }), cols).rows);
+ok(rowsOf([5, 2, 0], ["Price", "Total", "OUTPUT"]) === '[[null,"0",null],["5","5",null],["2","7",null],["0",null,"7"]]', "the trace table of the till", rowsOf([5, 2, 0], ["Price", "Total", "OUTPUT"]));
+ok(rowsOf([5, 5, 0], ["Price", "Total"]) === '[[null,"0"],["5","5"],["5","10"],["0",null]]', "an input is always written, even when it is the same");
+
 // Every draw task: the start fails, the answer passes, the scene exists and the help lists every symbol
 const dir = path.join(__dirname, "..", "content", "flowchart-course");
 let tasks = 0;
@@ -45,8 +50,12 @@ fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => 
     const chart = st[k].chart ? F.clean(st[k].chart) : draw(st[k].code);
     ok(F.check(chart).some((x) => !x.tip) === !!st[k].broken, at + ": the " + k + " flowchart has " + (st[k].broken ? "a mistake on purpose" : "no mistakes"));
     if (k === "grow") { ok(st.grow.why.length === chart.shapes.length, at + ": one reason for each symbol", chart.shapes.map((s) => s.text)); }
-    if (k === "watch") { if (st.watch.scene) { ok(S.SCENES[st.watch.scene], at + ": scene"); } st.watch.tries.forEach((t) => { const l = C.frames(chart, t); ok(l.length && (st.watch.stuck ? l.some((x) => x.error) : !l.some((x) => x.error) && /finished/.test(l[l.length - 1].text)), at + ": try " + t.label, l[l.length - 1].text); }); }
+    if (k === "watch") { if (st.watch.scene) { ok(S.SCENES[st.watch.scene], at + ": scene"); } st.watch.tries.forEach((t) => { const l = C.frames(chart, t); ok(l.length && (st.watch.forever ? l.length === 400 && st.watch.forever <= 14 : st.watch.stuck ? l.some((x) => x.error) : !l.some((x) => x.error) && /finished/.test(l[l.length - 1].text)), at + ": try " + t.label, l[l.length - 1].text); }); }
   });
+  if (st.type === "trace") {      // the table holds what the flowchart does. "ins" is not in the content, so look for the inputs in the first column that is an input
+    const chart = draw(st.chart.code), io = (chart.shapes.find((s) => /^INPUT/.test(s.text)) || { text: "" }).text.slice(6), at2 = st.columns.indexOf(io), ins = at2 < 0 ? [] : st.rows.map((x) => x[at2]).filter(Boolean).map(Number);
+    ok(JSON.stringify(C.traceRows(C.frames(chart, { in: ins }), st.columns).rows.map((x) => x.map((v) => v || ""))) === JSON.stringify(st.rows.map((x) => x.map((v) => v || ""))), at + ": the trace table");
+  }
   if (!st.flow) { return; }
   tasks++;
   const flow = st.flow, right = draw(flow.answer), start = flow.start ? (typeof flow.start === "string" ? draw(flow.start) : F.clean(flow.start)) : { words: ["Yes", "No"], shapes: [], lines: [] };

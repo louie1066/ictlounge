@@ -306,6 +306,38 @@
           say: !big ? "The gate is shut." : "Height: " + short(h, 6) + " cm." + (a === undefined ? "" : " Age: " + short(a, 4) + "."), end: wrong ? "Oh no! " + (want === "short" ? "This rider is too short. It is not safe." : want === "adult" ? "This rider needs an adult." : said === "short" ? "This rider is tall enough." : "This rider can ride alone.") : said === "short" ? "The gate stays shut. This rider is too short." : said === "adult" ? "The gate opens for two." : go ? "The gate opens. Enjoy the ride!" : !big ? "Who is next?" : "The flowchart will decide." };
       }
     },
+    rocket: {      // Section 4, Lessons 1 and 5: the countdown
+      art: when("!UP", sky("#1e3a8a", "#475569")) + when("UP", sky("#1e3a8a", "#475569") + confetti()) + [[20, 20], [60, 48], [128, 14], [300, 26], [286, 74], [150, 60]].map(function (p) { return dot(p[0], p[1], 1.8, "#ffffff", ""); }).join("") + rect(196, 112, 78, 8, "#94a3b8") + rect(262, 40, 8, 74, "#94a3b8") + when("!UP", line("M262 62H246M262 86H246", "#94a3b8", 4)) +
+        when("UP", '<g class="fs-steam">' + [[198, 116, 10], [214, 122, 12], [234, 124, 13], [254, 122, 12], [270, 116, 10]].map(function (p) { return dot(p[0], p[1], p[2], "#e2e8f0", ""); }).join("") + "</g>") +
+        move("lbs-go", when("UP", line("M226 104L234 134L242 104Z", "#f97316", 3, "#facc15")) + line("M222 94l-14 18h14zM246 94l14 18h-14z", INK, 2, "#ef4444") + line("M222 106V58Q222 32 234 22Q246 32 246 58V106Z", INK, 2, "#f8fafc") + dot(234, 60, 7, "#38bdf8") + rect(222, 84, 24, 6, "#ef4444"), "--go:translateY(-24px)") + rect(18, 24, 120, 84, "#0f172a", 'rx="8" stroke="#94a3b8" stroke-width="3"') + slot("count"),
+      see: function (m) {
+        const nums = m.outs.filter(function (t) { return t !== "" && isFinite(Number(t)); }).map(Number), up = !!m.last && /lift|blast|go!/i.test(m.last), n = nums[nums.length - 1], right = up && n === 1 && nums.every(function (v, k) { return !k || v === nums[k - 1] - 1; });
+        return { on: right, flags: { UP: right }, slots: { count: up ? word(78, 74, short(m.last, 9), 22, right ? "#4ade80" : "#f87171") : n === undefined ? word(78, 74, "Ready", 24, "#cbd5e1") : word(78, 86, short(n, 4), 56, "#facc15") },
+          say: n === undefined ? "The rocket is ready." : "Numbers so far: " + nums.length + ".", end: right ? "Lift off! There it goes!" : up ? "Oh no! The count must go down to 1, one at a time." : n === undefined ? "The count has not begun." : "The board shows " + short(n, 6) + "." };
+      }
+    },
+    cans: {      // Section 4, Lesson 4: a pyramid of cans, counted from the top row down
+      art: sky("#fef9c3", "#d6a77a") + slot("pile") + rect(226, 34, 80, 56, "#0f172a", 'rx="6" ' + EDGE) + slot("total"),
+      see: function (m) {
+        const c = m.v("Cans"), out = m.last, big = typeof c === "number" && c >= 0;
+        let rows = 0, s = "", k = 0;
+        while (big && (rows + 1) * (rows + 2) / 2 <= c && rows < 5) { rows++; }
+        const tall = Math.max(4, rows), right = out !== null && big && Number(out) === c && c > 0 && rows * (rows + 1) / 2 === c, wrong = out !== null && !right, h = 104 / tall;
+        for (let r = 1; r <= tall; r++) { for (let i = 0; i < r; i++) { const x = 106 - r * 17 + i * 34, y = 14 + (r - 1) * h, on = big && k < c; k++; s += rect(x + 2, y + 1, 30, h - 2, on ? ["#ef4444", "#3b82f6", "#22c55e", "#f59e0b", "#a855f7"][r - 1] : "#ffffff", 'rx="4" stroke="' + (on ? INK : "#94a3b8") + '" stroke-width="2"' + (on ? "" : ' stroke-dasharray="4 4"')) + (on ? rect(x + 3, y + h * 0.35, 28, h * 0.28, "#ffffff", "") : ""); } }
+        return { on: right, flags: {}, slots: { pile: s, total: word(266, 52, "Cans", 13, "#f8fafc") + word(266, 80, c === undefined ? "-" : short(c, 5), 26, wrong ? "#f87171" : "#facc15") },
+          say: !big || !c ? "No cans counted yet." : "Rows counted: " + rows + ".", end: right ? "There are " + short(out, 6) + " cans in the pyramid." : wrong ? "Oh no! That is not the number of cans in these rows." : c ? "Cans so far: " + short(c, 6) + "." : "Count from the top row." };
+      }
+    },
+    moneybox: {      // Section 4, Lesson 6: the project. Save 50
+      art: sky("#dcfce7", "#86efac") + slot("coins") + line("M96 14V118H206V14", "#0369a1", 4) + rect(88, 8, 126, 8, "#0369a1", 'rx="3"') + rect(136, 6, 30, 5, "#0f172a", "") + line("M90 36H212", "#dc2626", 3) + word(238, 41, "50", 16, "#b91c1c") + slot("child") + slot("weeks"),
+      see: function (m) {
+        const t = m.v("Total"), w = m.v("Weeks"), a = m.v("Amount"), out = m.last, big = typeof t === "number", n = m.ins.length, full = big && t >= 50, counts = out !== null && isFinite(Number(out)), right = out !== null && full && (counts ? Number(out) === n : w === undefined), wrong = out !== null && !right, h = big ? num(t, 0, 62) * 1.6 : 0;
+        let s = h ? rect(98, 116 - h, 106, h, "#facc15", "") : "";
+        for (let y = 112, r = 0; y > 118 - h; y -= 9, r++) { for (let i = 0; i < 5; i++) { s += dot(109 + i * 20 + (r % 2 ? 4 : 0), y, 6, "#fde047", 'stroke="#a16207" stroke-width="1.5"'); } }
+        return { on: right, flags: {}, slots: { coins: s, child: person(46, 120, 78, "#3b82f6", right ? true : wrong ? false : undefined) + (right ? confetti() : ""), weeks: n ? rect(232, 62, 74, 46, "#ffffff", 'rx="6" ' + EDGE) + rect(232, 62, 74, 15, "#dc2626", 'rx="4" ' + EDGE) + word(269, 74, "WEEK", 11, "#ffffff") + word(269, 101, String(n), 22) : "" },
+          say: !big ? "The money box is empty." : "In the box: " + short(t, 7) + "." + (a === undefined || !n ? "" : " This week: " + short(a, 6) + "."), end: right ? (counts ? "You saved 50 in " + n + (n === 1 ? " week!" : " weeks!") : "The money box is full!") : wrong ? "Oh no! " + (!full ? "The box does not have 50 yet." : "That is not the number of weeks.") : full ? "The money is over the red line." : n ? "Not 50 yet." : "Can you save 50?" };
+      }
+    },
     ride: {
       art: sky("#e0f2fe", "#86efac") + wheel(250, 62, 44) +
         rect(12, 14, 14, 104, "#fef9c3") + line("M26 48H72", "#dc2626", 3) + word(51, 43, "140 cm", 12, "#b91c1c") + line("M12 83h7M12 31h7M12 66h5M12 100h5", INK, 2) +
@@ -437,6 +469,12 @@
   }
   SCENES.bigwheel = strict(SCENES.ride, "Height", 140, "This rider is tall enough, but the gate stays shut.", "This rider is too short.");
   SCENES.testscore = strict(SCENES.pass, "Score", 50, "This score is a pass.", "This score is not a pass yet.");
+
+  SCENES.till = { art: SCENES.total.art, see: function (m) {      // Section 4, Lesson 2: the shop till, which says when the total is wrong
+    const g = SCENES.total.see(m), sum = m.ins.reduce(function (t, i) { return typeof i.value === "number" ? t + i.value : t; }, 0);
+    if (m.last !== null && Number(m.last) !== sum) { g.end = "Oh no! These things cost " + short(sum, 8) + ", not " + short(m.last, 8) + "."; }
+    return g;
+  } };
 
   function look(chart, vars, list, outs, now, waiting) {
     const m = { ins: [], did: [], answers: {}, outs: outs, last: outs.length ? outs[outs.length - 1] : null, now: now ? now.text : "", went: null, waiting: waiting, v: function (n) { return vars[n.toLowerCase()]; } };

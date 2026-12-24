@@ -1,0 +1,310 @@
+{
+ "symbols": [
+  "process",
+  "decision",
+  "io"
+ ],
+ "order": {
+  "text": "A program counts from 1 to 3 and then stops. Put the symbols in the order that you meet them for the first time. Write a number for each one.",
+  "steps": [
+   "Count ← 1",
+   "OUTPUT Count",
+   "Count ← Count + 1",
+   "Count > 3?"
+  ],
+  "shown": [
+   "Count > 3?",
+   "Count ← 1",
+   "Count ← Count + 1",
+   "OUTPUT Count"
+  ]
+ },
+ "follow": {
+  "name": "Add until it is more than 10",
+  "code": "Total ← 0\nREPEAT\nINPUT Number\nTotal ← Total + Number\nUNTIL Total > 10?\nOUTPUT Total",
+  "asks": [
+   [
+    "You type 5, 2 and 4. What does the screen show?",
+    [
+     "11",
+     "4",
+     "7"
+    ]
+   ],
+   [
+    "You type 12 first. How many times does the program ask for a number?",
+    [
+     "1",
+     "2",
+     "12"
+    ]
+   ],
+   [
+    "You type 5 and then 5. What does the program do next?",
+    [
+     "It asks for another number",
+     "It shows 10",
+     "It stops"
+    ]
+   ]
+  ]
+ },
+ "words": [
+  [
+   "A variable that adds the same number each time is a",
+   ".",
+   [
+    "counter",
+    "condition",
+    "terminator"
+   ]
+  ],
+  [
+   "Set a total to",
+   "before the loop.",
+   [
+    "0",
+    "1",
+    "10"
+   ]
+  ],
+  [
+   "A loop that never stops is an",
+   "loop.",
+   [
+    "infinite",
+    "indent",
+    "input"
+   ]
+  ],
+  [
+   "A table that shows how variables change is a",
+   ".",
+   [
+    "trace table",
+    "times table",
+    "flowchart"
+   ]
+  ]
+ ],
+ "gaps": {
+  "name": "A secret number",
+  "chart": {
+   "words": [
+    "Yes",
+    "No"
+   ],
+   "shapes": [
+    {
+     "id": 1,
+     "type": "terminator",
+     "text": "START",
+     "x": 140,
+     "y": 30
+    },
+    {
+     "id": 2,
+     "type": "io",
+     "text": "(1)",
+     "x": 140,
+     "y": 114
+    },
+    {
+     "id": 4,
+     "type": "decision",
+     "text": "(2)",
+     "x": 140,
+     "y": 206
+    },
+    {
+     "id": 7,
+     "type": "io",
+     "text": "(3)",
+     "x": 140,
+     "y": 328
+    },
+    {
+     "id": 9,
+     "type": "terminator",
+     "text": "STOP",
+     "x": 140,
+     "y": 420
+    }
+   ],
+   "lines": [
+    {
+     "id": 3,
+     "from": 1,
+     "fromSide": "bottom",
+     "to": 2,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 5,
+     "from": 2,
+     "fromSide": "bottom",
+     "to": 4,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 6,
+     "from": 4,
+     "fromSide": "left",
+     "to": 2,
+     "toSide": "top",
+     "label": "no"
+    },
+    {
+     "id": 8,
+     "from": 4,
+     "fromSide": "bottom",
+     "to": 7,
+     "toSide": "top",
+     "label": "yes"
+    },
+    {
+     "id": 10,
+     "from": 7,
+     "fromSide": "bottom",
+     "to": 9,
+     "toSide": "top",
+     "label": ""
+    }
+   ]
+  },
+  "text": "The secret number is 9. The program asks for a guess until it is 9. Then it shows: You win. Which words go in each symbol?",
+  "right": [
+   "INPUT Guess",
+   "Guess = 9?",
+   "OUTPUT \"You win\""
+  ],
+  "extra": []
+ },
+ "draw": [
+  {
+   "text": "Type a number. Count down from this number to 1. Then show: Go.",
+   "flow": {
+    "answer": "INPUT Count\nREPEAT\nOUTPUT Count\nCount ← Count - 1\nUNTIL Count = 0?\nOUTPUT \"Go\"",
+    "symbols": [
+     "terminator",
+     "input",
+     "output",
+     "process",
+     "decision"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "in": [
+       3
+      ],
+      "out": [
+       3,
+       2,
+       1,
+       "Go"
+      ]
+     },
+     {
+      "in": [
+       1
+      ],
+      "out": [
+       1,
+       "Go"
+      ]
+     },
+     {
+      "in": [
+       4
+      ],
+      "out": [
+       4,
+       3,
+       2,
+       1,
+       "Go"
+      ]
+     }
+    ],
+    "extra": [
+     "Count ← Count + 1"
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "decision",
+    "loop",
+    "output"
+   ]
+  },
+  {
+   "text": "Type how many minutes you read each day. Type 0 to finish. Show the total.",
+   "flow": {
+    "answer": "Total ← 0\nREPEAT\nINPUT Minutes\nTotal ← Total + Minutes\nUNTIL Minutes = 0?\nOUTPUT Total",
+    "symbols": [
+     "terminator",
+     "input",
+     "output",
+     "process",
+     "decision"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "in": [
+       10,
+       20,
+       0
+      ],
+      "out": [
+       30
+      ]
+     },
+     {
+      "in": [
+       15,
+       0
+      ],
+      "out": [
+       15
+      ]
+     },
+     {
+      "in": [
+       5,
+       5,
+       5,
+       0
+      ],
+      "out": [
+       15
+      ]
+     }
+    ],
+    "extra": [
+     "Total ← Minutes"
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "decision",
+    "loop",
+    "output"
+   ]
+  }
+ ],
+ "mistake": {
+  "text": "Leo wants to add up his points. In his loop he has “Total ← 0”, then “INPUT Points”, then “Total ← Total + Points”. He types 5, 3 and 0. The screen shows 0, not 8. What is wrong?",
+  "options": [
+   "Total goes back to 0 each time round the loop. This box must be before the loop.",
+   "He must type 0 first. Then the total can begin.",
+   "The output must be inside the loop. Then the screen shows 8.",
+   "Nothing is wrong. 5 + 3 + 0 is 0."
+  ]
+ }
+}

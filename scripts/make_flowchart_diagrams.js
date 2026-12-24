@@ -169,4 +169,42 @@ const GREEN = "#15803d", RED = "#b91c1c", mid = { at: "middle" };
   grid("and-range", [7, 8, 12, 13], ["Age >= 8", (a) => a >= 8], ["Age <= 12", (a) => a <= 12], "AND");
   grid("or-range", [4, 5, 64, 65], ["Age < 5", (a) => a < 5], ["Age >= 65", (a) => a >= 65], "OR");
 }
+// ---------- Section 4 ----------
+// Lesson 1: what happens in Count <- Count - 1, and the four parts of a counting loop
+const sumPicture = (name, box, sum, parts, was, now) => save(name, mono(320, 62, box, 34) + `<rect x="30" y="92" width="580" height="78" rx="10" fill="#f1f5f9"/>` + mono(320, 145, sum, 44) + cap(parts[0][0], 208, parts[0][1], mid) + cap(parts[1][0], 208, parts[1][1], mid) + cap(parts[2][0], 208, parts[2][1], mid) +
+  boxOf(50, 280, 190, 130, was[0], was[1]) + boxOf(400, 280, 190, 130, now[0], now[1]) + `<path d="M256 345H366" stroke="${ARROW}" stroke-width="6"/><path d="M382 345l-22 -14v28z" fill="${ARROW}"/>` + cap(145, 456, "Before", mid) + cap(495, 456, "After", mid));
+sumPicture("counter-parts", "Count \u2190 Count - 1", "5 - 1 = 4", [[150, "Old value"], [320, "Take 1 away"], [494, "New value"]], ["Count", "5"], ["Count", "4"]);
+sumPicture("total-parts", "Total \u2190 Total + Price", "4 + 3 = 7", [[150, "Old total"], [320, "Add the price"], [494, "New total"]], ["Total", "4"], ["Total", "7"]);
+{
+  const k = 1.75, x = 230, a = high("process", "Count \u2190 5", k), z = F.size({ type: "decision", text: "Count = 0?" }), h = z.h * k, y1 = 10, y2 = y1 + a + 50, y3 = y2 + a + 40, y4 = y3 + a + 40, left = x - z.w * k / 2, io = F.size({ type: "io", text: "OUTPUT Count" }).w * k / 2 - 14, end = y4 + h + 52;
+  save("counting-loop", symbol("process", "Count \u2190 5", x, y1, k) + arrow(x, y1 + a, y2) + symbol("io", "OUTPUT Count", x, y2, k) + arrow(x, y2 + a, y3) + symbol("process", "Count \u2190 Count - 1", x, y3, k) + arrow(x, y3 + a, y4) + symbol("decision", "Count = 0?", x, y4, k) + arrow(x, y4 + h, end) +
+    `<path d="M${left} ${y4 + h / 2}H34V${y2 + a / 2}H${x - io - 12}" stroke="#ea580c" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M${x - io + 2} ${y2 + a / 2}l-16 -9v18z" fill="#ea580c"/>` + text(left - 6, y4 + h / 2 + 36, "No", { size: 28, bold: true, at: "end" }) + text(x + 14, y4 + h + 36, "Yes: go on", { size: 28, bold: true }) +
+    [[y1, "1", "Start"], [y2, "2", "Do"], [y3, "3", "Change"], [y4 + h / 2 - a / 2, "4", "Ask"]].map(([y, n, t]) => `<circle cx="454" cy="${y + a / 2}" r="25" fill="#1d4ed8"/>` + text(454, y + a / 2 + 11, n, { size: 30, bold: true, at: "middle", fill: "#ffffff" }) + text(490, y + a / 2 + 11, t, { size: 31, bold: true })).join(""), 580);
+}
+// Lesson 3: where the No arrow goes
+{
+  const k = 1.7, q = high("io", "INPUT", k), z = F.size({ type: "decision", text: "Right?" }), h = z.h * k, y1 = 122, y2 = y1 + q + 36, y3 = y2 + q + 36, box = (x, y, t) => `<path d="M${x - 84} ${y}H${x + 104}L${x + 84} ${y + q}H${x - 104}Z" fill="${COLOURS.io[0]}" stroke="${COLOURS.io[1]}" stroke-width="3" stroke-linejoin="round"/>` + mono(x, y + q / 2 + 9, t, 26), orange = (x, y, dir) => `<path d="M${x} ${y}l${-14 * dir} -9v18z" fill="#ea580c"/>`;
+  const side = (x, good) => {
+    const L = x - z.w * k / 2, X = x - 142, to = good ? y1 : y2, w = 95;
+    const mids = good ? "" : arrow(x, y1 + q, y2) + box(x, y2, "OUTPUT"), dy = good ? y2 + 40 : y3;
+    return (good ? rightMark : wrongMark)(x, 40) + cap(x, 98, good ? "Back to the input" : "Back to the output", mid) + box(x, y1, "INPUT") + mids + arrow(x, good ? y1 + q : y2 + q, dy) + symbol("decision", "Right?", x, dy, k) + arrow(x, dy + h, dy + h + 46) + text(x + 12, dy + h + 32, "Yes", { size: 24, bold: true }) +
+      `<path d="M${L} ${dy + h / 2}H${X}V${to + q / 2}H${x - w - 8}" stroke="#ea580c" stroke-width="4" fill="none" stroke-linejoin="round"/>` + orange(x - w + 2, to + q / 2, 1) + text(X + 6, dy + h / 2 + 34, "No", { size: 24, bold: true });
+  };
+  save("back-to-the-input", `<path d="M320 16V610" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 8"/>` + side(168, false) + side(488, true) + cap(160, 576, "Checks the same", mid) + cap(160, 608, "answer for ever", mid) + cap(480, 576, "The user can type", mid) + cap(480, 608, "a new answer", mid), 626);
+}
+// Lesson 4: the parts of a trace table (the pyramid of cans)
+{
+  const X = [150, 290, 430], W = 140, H = 52, top = 74, rowsOf = [["0", "1", ""], ["1", "2", ""], ["3", "3", ""], ["6", "4", ""], ["10", "5", "10"]];
+  save("trace-table-parts", cap(290, 44, "One column for each variable", mid) + ["Cans", "Row", "OUTPUT"].map((t, i) => `<rect x="${X[i]}" y="${top}" width="${W}" height="${H}" fill="#fde047" stroke="${INK}" stroke-width="3"/>` + mono(X[i] + W / 2, top + 36, t, 28)).join("") +
+    rowsOf.map((r, j) => r.map((t, i) => `<rect x="${X[i]}" y="${top + H * (j + 1)}" width="${W}" height="${H}" fill="${j ? "#ffffff" : "#dbeafe"}" stroke="${INK}" stroke-width="3"/>` + (t ? mono(X[i] + W / 2, top + H * (j + 1) + 37, t, 32) : "")).join("")).join("") +
+    cap(134, top + H + 24, "Starting", { at: "end" }) + cap(134, top + H + 52, "values", { at: "end" }) + `<path d="M138 ${top + 2 * H + 8}h-14V${top + 6 * H - 6}h14" stroke="#c2410c" stroke-width="4" fill="none"/>` + cap(112, top + 4 * H - 8, "A row", { at: "end", fill: "#c2410c", size: 25 }) + cap(112, top + 4 * H + 22, "each", { at: "end", fill: "#c2410c", size: 25 }) + cap(112, top + 4 * H + 52, "time", { at: "end", fill: "#c2410c", size: 25 }) +
+    cap(360, 432, "An empty box:", mid) + cap(360, 466, "nothing changed here", mid), 490);
+}
+// Lesson 5: the spaces show the loop
+{
+  const y = (n) => 74 + n * 56, code = ["count = 5", "while count > 0:", "    print(count)", "    count = count - 1", 'print("Lift off!")'];
+  save("loop-in-python", `<rect x="16" y="22" width="608" height="296" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/><rect x="26" y="${y(2) - 38}" width="588" height="110" rx="8" fill="#ffedd5"/>` +
+    [2, 3].map((n) => `<rect x="36" y="${y(n) - 30}" width="72" height="42" rx="4" fill="#fdba74"/>`).join("") + code.map((t, n) => `<text xml:space="preserve" x="36" y="${y(n)}" font-size="32" font-weight="700" fill="${INK}" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace">${esc(t)}</text>`).join("") +
+    cap(604, y(2) - 2, "In the loop", { at: "end", fill: "#c2410c" }) + `<rect x="30" y="350" width="50" height="34" rx="4" fill="#fdba74"/>` + cap(94, 377, "4 spaces: this line is in the loop", { size: 28 }), 410);
+}
 console.log("Pictures drawn in images/flowchart-course/");

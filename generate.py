@@ -7363,7 +7363,7 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: \"vfiles\" maps .txt file names in small letters to lists of lines")
                 for tr in concept.get("trace", []):
                     rows, cols = tr.get("rows"), tr.get("columns")
-                    if not (tr.get("ask") and tr.get("code") and tr.get("explain") and cols and rows
+                    if not (tr.get("ask") and (tr.get("code") or tr.get("chart")) and tr.get("explain") and cols and rows
                             and all(isinstance(r, list) and len(r) == len(cols) for r in rows)):
                         sys.exit(f"{where}: a notes trace needs ask, code, explain, columns and rows (one value or null per column)")
                 if concept.get("remember") and not (isinstance(concept["remember"], list) and 1 <= len(concept["remember"]) <= 5):
@@ -8400,9 +8400,10 @@ def pc_step_html(lesson, number, step):
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "trace":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step)
+        body += f'<div class="fa-tracestep">{pc_flowart(step)}<div>' if step.get("chart") else ""   # Flowcharts: the flowchart to trace, beside its table
         body += pc_pair(step.get("code"), step.get("pseudo"), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"), numbered=bool(step.get("lines")))
         body += pc_trace_table(sid, step)
-        body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
+        body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n' + ("</div></div>\n" if step.get("chart") else "")
     elif kind == "table":   # Logic Gates: a truth table to tap in
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_circuit(step.get("circuit")) + pc_logic_table(step["table"])
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
@@ -8792,7 +8793,7 @@ def pc_notes_concept(section, concept, number):
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         ex = None
     if ex and section["course"]["lang"] == "flow":   # Flowcharts: the worked example is a flowchart ("chart", "grow" or "watch") with its reasons
-        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_flowart(ex)}')
+        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex["intro"].replace("<!--flow-->", pc_flowart(ex)) if "<!--flow-->" in ex.get("intro", "") else ex.get("intro", "") + pc_flowart(ex)}')
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         ex = None
     if ex:
@@ -8804,8 +8805,8 @@ def pc_notes_concept(section, concept, number):
         out.append('<h3 class="section-divider">Trace it yourself</h3>')
         for tr in concept["trace"]:
             out.append(f'<div class="pc-notes-trace" data-pc-notes-trace><p class="pc-ask">{esc(tr["ask"])}</p>\n'
-                       + pc_pair(tr["code"], tr.get("pseudo"), vfiles=tr.get("vfiles")) + pc_trace_table(cid, tr)
-                       + f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(tr["explain"])}</p></div></div>')
+                       + (f'<div class="fa-tracestep">{pc_flowart(tr)}<div>' if tr.get("chart") else "") + pc_pair(tr.get("code"), tr.get("pseudo"), vfiles=tr.get("vfiles")) + pc_trace_table(cid, tr)
+                       + f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(tr["explain"])}</p></div>' + ("</div></div>" if tr.get("chart") else "") + "</div>")
     if concept.get("mistakes"):
         rows = "".join(
             '<li class="pc-mistake">'

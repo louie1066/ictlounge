@@ -12,6 +12,8 @@
        name    what the flowchart does, for screen readers
        scene   a live picture that follows the run (js/flowchart-scenes.js)
        chart   a chart with its own layout (see flowchart-core.js), in place of code
+       trace   ["Price", "Total", "OUTPUT"]: a trace table fills in beside the flowchart, in place of the variable boxes and the screen
+       forever 12: a loop that never stops, on purpose. The animation stops after 12 steps and says why
        wait    true: only the flowchart shows, until the question on the page is right. Then the learner can run it
      It gives back { go(k), choose(n), frames() } for tests.
      window.FlowchartCourse.frames(chart, try) works in Node too: every step as data, so Back and the tests need no drawing.
@@ -89,6 +91,29 @@
       if (f.error || r.state === "done") { break; }
     }
     return list;
+  }
+
+  // The trace table of a run: { rows: [[text or null, ...]], cells: [[row, column] for each step, or null] }. columns: variable names and OUTPUT.
+  // Write from left to right. When a value belongs further left, or its box is full, begin a new row (so each time round the loop gets its own row).
+  // A sum that gives the same value again is not a change, so its box stays empty
+  function traceRows(list, columns) {
+    const rows = [], cells = [], names = columns.map(function (c) { return c.toLowerCase(); });
+    let last = columns.length;      // the column that was used last
+    function write(name, value) {
+      const c = names.indexOf(name.toLowerCase());
+      if (c < 0) { return null; }
+      if (c <= last) { rows.push(columns.map(function () { return null; })); }
+      last = c;
+      rows[rows.length - 1][c] = String(value);
+      return [rows.length - 1, c];
+    }
+    list.forEach(function (f) {
+      let at = null;
+      f.set.forEach(function (n) { if (f.kind === "process" && f.was[n] === f.vars[n]) { return; } at = write(n, F.showValue(f.vars[n])) || at; });
+      if (f.out !== null) { at = write("OUTPUT", f.out) || at; }
+      cells.push(at);
+    });
+    return { rows: rows, cells: cells };
   }
 
   /* ---------- 2. The player ---------- */
@@ -179,6 +204,13 @@
     o.tries.forEach(function (t) { const f = frames(chart, t); Object.keys((f[f.length - 1] || {}).vars || {}).forEach(function (n) { if (names.indexOf(n) < 0) { names.push(n); } }); });
     chart.shapes.forEach(function (x) { const m = /^\s*(?:INPUT\s+([A-Za-z]\w*)|([A-Za-z]\w*)\s*\u2190)/i.exec(x.text), n = m && (m[1] || m[2]); if (n && !names.some(function (y) { return y.toLowerCase() === n.toLowerCase(); })) { names.push(n); } });      // a run that stops at a bug: its variables stay empty
     const boxes = {};
+    let table = null, traced = null;
+    if (o.trace) {      // a trace table in place of the variable boxes and the screen
+      names.length = 0;
+      host.classList.add("fa--trace");
+      el("p", "fa-label", "Trace table", side);
+      table = el("table", "fa-trace", null, el("div", "fa-tracebox", null, side));
+    }
     if (names.length) {
       el("p", "fa-label", names.length > 1 ? "Variables" : "Variable", side);
       const row = el("div", names.length > 3 ? "fa-vars fa-vars--4" : "fa-vars", null, side);
@@ -190,7 +222,7 @@
       });
     }
     let screen = null;
-    if (chart.shapes.some(function (s) { return kindOf(s) === "output"; })) { const place = el("div", "fa-screenrow", null, side); el("p", "fa-label", "Screen", place); screen = el("div", "fa-screen", null, place); }
+    if (!table && chart.shapes.some(function (s) { return kindOf(s) === "output"; })) { const place = el("div", "fa-screenrow", null, side); el("p", "fa-label", "Screen", place); screen = el("div", "fa-screen", null, place); }
 
     const bar = el("div", "fa-bar", null, host);
     function control(text, fn, main2) { const b = el("button", main2 ? "fa-go" : "fa-step", text, bar); b.type = "button"; b.addEventListener("click", fn); return b; }
@@ -199,6 +231,21 @@
     function say(text) { words.textContent = text; }
     function later(fn, ms) { const mine = turn; timer = window.setTimeout(function () { if (mine === turn) { fn(); } }, ms); }
     function halt() { turn++; window.clearTimeout(timer); moving.forEach(function (m) { m.remove(); }); moving = []; dot.setAttribute("visibility", "hidden"); }
+
+    // The trace table: every row is there from the start (empty), so nothing on the page moves while it fills
+    function makeTable() {
+      traced = traceRows(list, o.trace);
+      table.textContent = "";
+      const head = el("tr", "", null, el("thead", "", null, table)), body = el("tbody", "", null, table);
+      o.trace.forEach(function (c) { el("th", "", c, head).scope = "col"; });
+      traced.boxes = traced.rows.map(function (r) { const line = el("tr", "", null, body); return r.map(function () { return el("td", "", "", line); }); });
+    }
+    function fillTable(n, early) {
+      const now = traced.cells[n], row = now && now[0];
+      traced.boxes.forEach(function (r, i) { r.forEach(function (b, k) { b.textContent = ""; b.className = i === row ? "fa-now-row" : ""; }); });
+      traced.cells.slice(0, early ? n : n + 1).forEach(function (c) { if (c) { traced.boxes[c[0]][c[1]].textContent = traced.rows[c[0]][c[1]]; } });
+      if (now && !early) { traced.boxes[now[0]][now[1]].className = "fa-now-row fa-now-cell"; }
+    }
 
     // Everything on the page for step n. early: the value has not arrived yet, so the old data is still shown
     function draw(n, early) {
@@ -214,6 +261,7 @@
         b.box.classList.toggle("fa-read", !!f && !fresh && f.reads.indexOf(x) >= 0);
         b.was.textContent = fresh && x in f.was ? "was " + show(f.was[x]) : "";
       });
+      if (table) { fillTable(n, early); }
       if (screen) {
         screen.textContent = "";
         (old ? old.screen : []).forEach(function (t, i, all) { el("div", f && !early && f.out !== null && i === all.length - 1 ? "fa-fresh" : "", t, screen); });
@@ -264,7 +312,7 @@
       if (!slowly || still.matches || !f) { finish(); follow(n); return; }
       function arrive() {
         follow(n);
-        const to = f.set.length ? boxes[f.set[f.set.length - 1]].box : f.out !== null ? screen : null;
+        const cell = table && traced.cells[n], to = table ? cell && traced.boxes[cell[0]][cell[1]] : f.set.length ? boxes[f.set[f.set.length - 1]].box : f.out !== null ? screen : null;
         if (!to) { finish(); return; }
         draw(n, true);
         later(function () { fly(shapes[f.shape], to, f.set.length ? show(f.vars[f.set[f.set.length - 1]]) : f.out, finish); }, f.sum.length ? 1100 : 350);
@@ -296,6 +344,8 @@
       stop();
       tried = k;
       list = frames(chart, given || o.tries[k]);
+      if (o.forever && list.length > o.forever) { list = list.slice(0, o.forever); list[list.length - 1].text += " This loop goes on for ever, so the animation stops here."; }
+      if (table) { makeTable(); }
       tryButtons.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === tried)); });
       go(-1);
       buttonWords();
@@ -669,11 +719,32 @@
 
   function colour(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }      // js/py-course.js asks for this: the cheat sheet has no code to colour
 
+  // The certificate on the last lesson: type a name, then print only the certificate. The same markup and print rules as the Logic Gates course (generate.py, pc_certificate)
+  function certificate(box) {
+    const input = box.querySelector("[data-lc-cert-input]"), name = box.querySelector("[data-lc-cert-name]");
+    try { const saved = localStorage.getItem("lc-cert-name"); if (saved) { input.value = saved; name.textContent = saved; } } catch (e) { /* storage may be off */ }
+    input.addEventListener("input", function () {
+      name.textContent = input.value.trim() || "Your name";
+      try { localStorage.setItem("lc-cert-name", input.value); } catch (e) { /* storage may be off */ }
+    });
+    function cleanUp() { document.body.classList.remove("lc-print-cert"); document.querySelectorAll(".lc-print-copy").forEach(function (x) { x.remove(); }); }
+    box.querySelector("[data-lc-cert-print]").addEventListener("click", function () {
+      const copy = el("div", "lc-print-copy", null, document.body), cert = box.querySelector("[data-lc-cert]").cloneNode(true);
+      cert.removeAttribute("data-lc-cert");
+      copy.appendChild(cert);
+      document.body.classList.add("lc-print-cert");
+      window.print();
+      window.setTimeout(cleanUp, 0);
+    });
+    window.addEventListener("afterprint", cleanUp);
+  }
+
   function begin() {
     const all = function (name, fn) { document.querySelectorAll("[data-fa-" + name + "]").forEach(function (box) { fn(box, JSON.parse(box.getAttribute("data-fa-" + name))); }); };
     all("still", still);
     all("grow", grow);
     document.querySelectorAll("[data-fa-sheet]").forEach(worksheet);
+    document.querySelectorAll("[data-lc-cert-box]").forEach(certificate);
     const kit = { progress: { code: {} }, saveProgress: function () { /* notes pages: nothing is saved */ }, reveal: function (e) { e.scrollIntoView({ block: "nearest" }); } };
     all("practice", function (box, task) { editor(box, { task: task, taskId: "notes" }, kit); });
     all("watch", function (box, o) {
@@ -691,5 +762,5 @@
   if (typeof document !== "undefined") { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", begin); } else { begin(); } }
 
 
-  return { frames: frames, watch: watch, grow: grow, still: still, mark: mark, walk: walk, editor: editor, colour: colour };
+  return { frames: frames, traceRows: traceRows, watch: watch, grow: grow, still: still, mark: mark, walk: walk, editor: editor, colour: colour };
 });
