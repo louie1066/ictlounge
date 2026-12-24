@@ -79,6 +79,42 @@ async def main():
                 if m:   # a click selects the table in the Navigation Pane. A tap opens it
                     if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
                     await press(CUR + f".acc-obj >> text=/^{m[1]}$/"); await press(CUR + ".acc-rb-form"); continue
+                m = re.match(r"\[Create a report for (.+)\]", l)
+                if m:
+                    if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
+                    await press(CUR + f".acc-obj >> text=/^{m[1]}$/"); await press(CUR + ".acc-rb-report"); continue
+                m = re.match(r"\[Report Wizard: (.+)\]", l)
+                if m:
+                    p = m[1].split("; "); nx, sel = CUR + ".acc-next", CUR + ".acc-card select"; await press(CUR + ".acc-rb-rwizard")
+                    for f in p[1].split(", "): o = pg.locator(CUR + f".acc-qfield[aria-label='Choose {f}']"); await (o.tap() if phone else o.dblclick())
+                    opt = dict(x.split(" = ") for x in p[2:-2]); await press(nx); await pg.select_option(sel, opt.get("Group", "")); await press(nx)
+                    if "Sort" in opt: await pg.select_option(sel + " >> nth=0", opt["Sort"].replace(" (desc)", "")); await pg.select_option(sel + " >> nth=1", "-1" if "(desc)" in opt["Sort"] else "1")
+                    await press(nx); await press(CUR + f".acc-card .acc-option >> text={p[-2]}"); await press(nx); await pg.fill(CUR + ".acc-card input", p[-1]); await press(nx); ok(await pg.locator(CUR + ".acc-page").count() == 1, "the wizard opens Print Preview"); continue
+                if l in ("[Go to Report View]", "[Go to Layout View]", "[Go to Print Preview]") and await pg.locator(CUR + ".acc-rep," + CUR + ".acc-pages").count():
+                    if await pg.locator(CUR + ".acc-pages").count(): await press(CUR + ".acc-rb-shutp")
+                    await press(CUR + {"R": ".acc-rb-rview", "L": ".acc-rb-rlay", "P": ".acc-rb-preview"}[l[7]]); continue
+                if l in ("[Portrait]", "[Landscape]"): await press(CUR + (".acc-rb-port" if l == "[Portrait]" else ".acc-rb-land")); continue
+                m = re.match(r"\[Publish PDF: (.+)\]", l)
+                if m: await press(CUR + ".acc-rb-pdf"); await pg.fill(CUR + ".acc-card input", m[1]); await press(CUR + ".acc-ok"); ok("no real file" in await pg.inner_text(CUR + ".wd-status"), "the page says that it makes no file"); continue
+                m = re.match(r"Report title: (.+)", l)
+                if m: await pg.fill(CUR + ".acc-ltitle", m[1]); continue
+                async def rcell(f): return CUR + f"td[data-c='{await pg.evaluate("([c,f])=>[...document.querySelectorAll(c+' .acc-rhead')].findIndex(x=>x.getAttribute('aria-label')==='Heading of '+f)", [CUR.strip(), f])}'] >> nth=1"
+                m = re.match(r"\[Group On (\w+)\]", l)
+                if m:   # a computer right-clicks, a phone uses Group & Sort
+                    if phone: await press(CUR + ".acc-rb-group"); await pg.select_option(CUR + ".acc-card select >> nth=0", m[1]); await press(CUR + ".acc-ok")
+                    else: await pg.click(await rcell(m[1]), button="right"); await press(CUR + f".acc-menuline >> text=Group On {m[1]}")
+                    continue
+                m = re.match(r"\[Sort by (\w+)( \(desc\))?\]", l)
+                if m: await press(CUR + ".acc-rb-group"); await pg.select_option(CUR + ".acc-card select >> nth=1", m[1]); await pg.select_option(CUR + ".acc-card select >> nth=2", "-1" if m[2] else "1"); await press(CUR + ".acc-ok"); continue
+                m = re.match(r"\[(Take away total|Total) (\w+): (.+)\]", l)
+                if m: await press(await rcell(m[2])); await press(CUR + ".acc-rb-total"); await press(CUR + f".acc-menuline >> text={'Take away Total' if m[1] != 'Total' else 'Total'} {m[2]}: {m[3]}"); continue
+                m = re.match(r"Column (\w+): ((?:Heading|Width) = .+)", l)
+                if m:
+                    a, v = m[2].split(" = ", 1)
+                    if a == "Heading": await pg.fill(CUR + f".acc-rhead[aria-label='Heading of {m[1]}']", v); continue
+                    await press(await rcell(m[1]))
+                    while await pg.locator(CUR + ".wd-status >> text=wide enough").count() == 0: await press(CUR + ".acc-fb-more")
+                    continue
                 m = re.match(r"\[Form Wizard: (.+?); (.+?); (Columnar|Tabular); (.+)\]", l)
                 if m:
                     nx = CUR + ".acc-next"; await press(CUR + ".acc-rb-wizard")
@@ -136,7 +172,7 @@ async def main():
                     if await pg.locator(CUR + ".acc-card .acc-no").count(): await press(CUR + ".acc-no")   # a new form that is not kept
                     continue
                 m = re.match(r"\[Save (.+?)(?: as (.+))?\]", l)
-                if m and await pg.locator(CUR + ".acc-qgrid," + CUR + ".acc-lay," + CUR + ".acc-one").count():
+                if m and await pg.locator(CUR + ".acc-qgrid," + CUR + ".acc-lay," + CUR + ".acc-one," + CUR + ".acc-rep," + CUR + ".acc-pages").count():
                     if phone: await pg.tap(CUR + ".acc-rb-save")
                     else: await pg.keyboard.press("Control+s")
                     if m[2]: await pg.fill(CUR + ".acc-card input", m[2]); await press(CUR + ".acc-ok")
@@ -243,7 +279,7 @@ async def main():
                     pg = await page(w, theme, les, 0); steps = await pg.locator(".pc-step").count()
                     for k in range(max(1, steps)):
                         if steps: await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", k); await pg.wait_for_timeout(50)
-                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar,.acc-qtop,.acc-fpanel,.acc-one').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
+                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar,.acc-qtop,.acc-fpanel,.acc-one,.acc-scroll.is-desk').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
                         ok(over <= 1, f"too wide: {les} step {k + 1} at {w} {theme}", over)
                         cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid input.acc-cell:not([data-d=d]),.acc-grid thead th,.acc-qgrid th,.acc-qtext,.acc-qfield,.acc-llabel,.acc-ltitle')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
                         ok(not cut, f"cut-off words: {les} step {k + 1} at {w}", cut)
