@@ -659,6 +659,38 @@
       when("L", dot(294, 26, 16, "#fde047", 'stroke="#a16207" stroke-width="2.5"') + word(294, 32, "L", 17)) + when("!L", dot(294, 26, 16, "#ffffff") + word(294, 32, "L", 17, "#64748b")) + tag(294, 100, "J") + tag(48, 128, "M")
   };
 
+  // The pirate's toucan in its cage. A blanket can cover the top half of the cage
+  function sailor(x, y) { return line("M" + (x - 13) + " " + (y + 44) + "V" + (y + 22) + "q0 -8 13 -8t13 8V" + (y + 44) + "Z", INK, 2.5, "#ffffff") + line("M" + (x - 12) + " " + (y + 26) + "h24M" + (x - 12) + " " + (y + 34) + "h24", "#2563eb", 4) + dot(x, y, 14, "#fcd9b6") + line("M" + (x - 15) + " " + (y - 5) + "h30l-3 -12h-24z", INK, 2, "#ffffff") + eyes(x, y + 2, 5) + oval(x, y + 8, 4, 3, INK, NONE); }
+  function toucan(awake) {
+    return line("M150 88L140 108L152 102Z", INK, 2, "#111827") + oval(160, 74, 15, 21, "#111827") + oval(163, 64, 9, 10, "#fef9c3", NONE) + (awake ? line("M166 54q34 -12 40 14q-16 -6 -38 2z", INK, 2, "#f97316") + line("M168 70q14 0 22 8q-16 4 -24 -4z", INK, 2, "#ea580c") + dot(161, 57, 6, "#ffffff") + dot(162, 57, 2.6, INK, NONE) :
+      line("M164 60q28 0 28 26q-14 -14 -30 -14z", INK, 2, "#f97316") + line("M154 59q5 4 10 0", "#38bdf8", 3)) + line("M154 94v8M164 94v8", "#0284c7", 3);
+  }
+  SCENES.toucan = {
+    say: { B: ["The cage has no blanket.", "A blanket is on the cage."], C: ["There is no cat.", "A cat is there."], S: ["There is no sailor.", "A sailor is there."], X: ["SQUAWK! The toucan is awake.", "Zzz. The toucan sleeps."] },
+    art: sky("#bae6fd", "#b45309") + line("M0 116H320M54 116V140M140 116V140M226 116V140", "#78350f", 2) + dot(292, 22, 12, "#facc15", 'stroke="#ca8a04" stroke-width="2"') + line("M160 4V14", INK, 4) + line("M112 114V52Q112 14 160 14T208 52V114Z", INK, 3, "#f8fafc") + line("M118 102H202", "#92400e", 5) +
+      either("X", moves("wobble", toucan(true)), toucan(false)) + line("M128 114V34M144 114V20M176 114V20M192 114V34", "#64748b", 2) + when("B", line("M106 66V50Q108 8 160 8T214 50V66q-9 8 -18 0t-18 0t-18 0t-18 0t-18 0t-18 0Z", INK, 2.5, "#a855f7") + star(136, 40, 6) + star(160, 26, 6) + star(184, 42, 6)) + rect(104, 112, 112, 8, "#475569", 'rx="3" stroke="' + INK + '" stroke-width="2"') +
+      either("X", word(248, 48, "SQUAWK!", 16, "#b91c1c"), word(228, 78, "z", 14) + word(240, 68, "z", 18) + word(254, 56, "Z", 23)) + when("C", blackCat(52, 100)) + when("S", sailor(284, 70)) + tag(92, 24, "B") + tag(20, 128, "C") + tag(302, 128, "S")
+  };
+
+  // Lola the llama. You stand on the left and can wear a silly hat. The two snacks are in front of her
+  SCENES.llama = {
+    say: { A: ["Lola gets no apple.", "Lola gets an apple."], C: ["Lola gets no carrot.", "Lola gets a carrot."], H: ["You wear no hat.", "You wear a silly hat."], X: ["Lola is calm. You stay dry.", "Splat! Lola spits at you."] },
+    art: sky("#e0f2fe", "#65a30d") + line("M0 116L70 70L130 116ZM190 116L262 56L320 104V116Z", "#64748b", 2, "#cbd5e1") + person(64, 64, "#f97316", "#7c2d12") + when("H", line("M44 54H84L76 48L72 22Q64 14 56 22L52 48Z", INK, 2, "#ec4899") + line("M53 44H75", "#facc15", 5) + line("M70 20q12 -18 16 -4", "#22c55e", 4)) + either("X", line("M59 72q5 4 10 0", INK, 2), oval(64, 74, 3, 4, INK)) +
+      line("M236 100V122M250 100V122M276 100V122M290 100V122", INK, 10) + line("M236 100V122M250 100V122M276 100V122M290 100V122", "#fef3c7", 6) + line("M296 78q12 -2 10 12", INK, 8) + line("M296 78q12 -2 10 12", "#fef3c7", 4) + line("M228 104Q222 78 232 72V36q0 -10 12 -10t12 10V68Q300 62 300 84Q302 106 290 106Z", INK, 2.5, "#fef3c7") + line("M236 28l-2 -16l9 13M248 26l3 -15l5 16", INK, 2, "#fef3c7") + oval(230, 42, 14, 10, "#fef3c7") + dot(242, 34, 2.4, INK, NONE) +
+      either("X", line("M218 45q6 4 12 1", INK, 2), line("M236 28l10 3", INK, 3) + oval(220, 46, 4, 4, INK)) + rect(250, 78, 34, 14, "#ef4444", 'rx="3" stroke="' + INK + '" stroke-width="2"') + word(267, 89, "LOLA", 11, "#ffffff") +
+      when("X", moves("wobble", oval(192, 52, 13, 7, "#86efac") + oval(158, 58, 11, 6, "#86efac") + oval(126, 63, 8, 5, "#86efac")) + line("M80 62q12 -6 16 4q-2 12 -14 8q-8 -4 -2 -12z", "#15803d", 2, "#86efac") + word(116, 40, "SPLAT!", 16, "#166534")) +
+      when("A", dot(150, 104, 10, "#ef4444") + line("M150 94q1 -6 5 -8", "#78350f", 3)) + when("C", line("M176 98L206 104L178 110Z", INK, 2, "#f97316") + line("M176 104l-10 -6M176 104h-11M176 104l-9 6", "#16a34a", 3)) + tag(150, 128, "A") + tag(190, 128, "C") + tag(24, 40, "H")
+  };
+
+  // The volcano with its siren. G shakes the ground, L is high lava, S is smoke
+  SCENES.volcano = {
+    say: { G: ["The ground is still.", "The ground shakes."], L: ["The lava is low.", "The lava is high."], S: ["There is no smoke.", "There is smoke."], X: ["The siren is quiet. The goat eats grass.", "WEE-OO! The goat runs away."] },
+    art: sky("#fef3c7", "#4d7c0f") + when("S", oval(150, 18, 26, 13, "#94a3b8") + oval(126, 12, 20, 10, "#cbd5e1") + oval(176, 10, 22, 11, "#cbd5e1")) + line("M56 116L122 38H178L244 116Z", INK, 3, "#78716c") + oval(150, 38, 28, 7, "#292524") +
+      when("L", oval(150, 38, 25, 6, "#f97316") + line("M136 40q-6 20 -14 30M152 42q4 22 0 40M166 40q8 16 16 28", "#ea580c", 7) + line("M136 40q-6 20 -14 30M152 42q4 22 0 40M166 40q8 16 16 28", "#fde047", 2.5)) + when("!L", oval(150, 40, 14, 3, "#b91c1c", NONE)) + when("G", moves("wobble", line("M70 126l14 -6l10 10l14 -10l12 8", INK, 3) + line("M178 128l12 -8l12 10l14 -10l12 6", INK, 3) + line("M48 104l-8 -8M250 104l8 -8", "#b45309", 4))) +
+      line("M286 116V58", INK, 5) + either("X", line("M272 58q0 -18 14 -18t14 18z", INK, 2.5, "#94a3b8"), moves("flash", dot(286, 46, 26, "#ef4444", 'opacity=".35"')) + line("M272 58q0 -18 14 -18t14 18z", INK, 2.5, "#ef4444") + word(268, 24, "WEE-OO!", 15, "#b91c1c")) + rect(268, 57, 36, 6, "#334155") +
+      either("X", goat(30, 98, .8, "#e7e5e4"), moves("wobble", goat(262, 100, .8, "#e7e5e4")) + line("M236 92H222M238 100H220", "#64748b", 3)) + tag(150, 128, "G") + tag(204, 50, "L") + tag(94, 24, "S")
+  };
+
   // Makes the picture. set(values, outs) shows a row; outs is { X: 1 }, or { C: 1, S: 0 }. An output is null when it is not known yet. win() adds the stars
   function make(name) {
     var s = SCENES[name], box = document.createElement("div"), text = document.createElement("p");

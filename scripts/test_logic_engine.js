@@ -12,7 +12,9 @@ const PLAN = [["NOT A", "10"], ["A AND B", "0001"], ["A OR B", "0111"], ["NOT (A
   ["(A AND B) AND C", "00000001"], ["(A AND B) OR C", "01010111"], ["A AND (B OR C)", "00000111"], ["(A OR B) AND (NOT C)", "00101010"], ["(A AND B) OR (NOT C)", "10101011"],
   ["(NOT A) AND (NOT B)", "1000"], ["(A OR B) AND (NOT (A AND B))", "0110"], ["((A OR B) AND C) OR (NOT A)", "11110101"], ["((A AND B) OR (B AND C)) OR (A AND C)", "00010111"],
   ["((A XOR B) NAND C) XOR (NOT B)", "00100111"], ["(A NAND (A NAND B)) NAND (B NAND (A NAND B))", "0110"], ["(A NOR B) NAND (A XOR C)", "10111111"],
-  ["((A XOR B) OR C) NAND (NOT A)", "10001111"], ["(C XOR W) AND ((NOT R) OR W)", "01011000"], ["(D AND F) NOR ((NOT F) AND S)", "10111000"], ["A NAND A", "10"], ["(A NAND B) NAND (A NAND B)", "0001"], ["(A NAND A) NAND (B NAND B)", "0111"]];
+  ["((A XOR B) OR C) NAND (NOT A)", "10001111"], ["(C XOR W) AND ((NOT R) OR W)", "01011000"], ["(D AND F) NOR ((NOT F) AND S)", "10111000"], ["A NAND A", "10"], ["(A NAND B) NAND (A NAND B)", "0001"], ["(A NAND A) NAND (B NAND B)", "0111"],
+  ["(NOT (A XOR B)) AND C", "01000001"], ["(NOT (C OR S)) OR B", "10001111"], ["(A XOR B) AND (B OR C)", "00110100"], ["(A NAND C) AND H", "01010100"], ["(A NAND (NOT B)) XOR (B OR C)", "10000100"], ["((NOT A) NOR B) OR C", "01011101"],
+  ["((A AND B) NOR C) XOR (NOT B)", "01100100"], ["(A NOR (NOT C)) OR (A XOR B)", "01111100"], ["(((NOT A) AND B) AND (NOT C)) OR ((A AND (NOT B)) AND C)", "00100100"], ["L AND (G OR S)", "00010011"]];
 const inputsOf = t => [...new Set(t.match(/\b[A-Z]\b/g))].sort();
 function second(tree, v) {
   if (tree.input) { return !!v[tree.input]; }
