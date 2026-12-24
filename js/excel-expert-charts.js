@@ -1,28 +1,32 @@
-/* Excel Expert, Section 8: expert charts (Histogram, Box and Whisker, Waterfall). Only the excel-expert/ pages load this file, before js/excel-advanced.js, which calls it
+/* Excel Expert, Section 8: expert charts (Histogram, Box and Whisker, Waterfall, Funnel, Sunburst). Only the excel-expert/ pages load this file, before js/excel-advanced.js, which calls it
    (window.ExcelExpertCharts) when a sheet has "expcharts" in its "adv" list, or "expchart" in its "state". The exam charts of Excel Advanced stay in js/excel-charts.js.
    A sheet holds one expert chart, which is drawn under the cells.
 
    A sheet can start with a chart: "state": {"expchart": ["Histogram of B1:B23", "Bins: width 20"]}. The list holds solution lines.
    Solution lines: "Histogram of B1:B23", "Box and Whisker chart of A1:B23", "Waterfall chart of A1:B8",
+     "Funnel chart of A1:B6", "Sunburst chart of A1:D9",
      "Bins: width 20, underflow 40, overflow 100", "Bins: count 5", "Bins: automatic",
      "Quartiles: Inclusive median" (or Exclusive), "Outlier points: on", "Inner points: on", "Mean markers: off", "Mean line: on",
      "Set as total: Opening balance, Closing balance", "Clear total: Closing balance", "Connector lines: off",
      "The chart title is ...", "The horizontal axis title is ...", "The vertical axis title is ...", "The legend is off", "The data labels are on", "Delete the expert chart".
-   Check expert_chart (the "cell" is not used), any of: "kind" (hist, box, fall), "n" (how many numbers it draws), "groups" (the names of the boxes or columns, in order),
+   Check expert_chart (the "cell" is not used), any of: "kind" (hist, box, fall, funnel, sun), "n" (how many numbers it draws), "groups" (the names of the boxes, columns or stages, in order; for a sunburst, the inside ring, biggest first),
      "title", "x", "y" (true, or text it must hold), "legend", "labels" (true or false), "bins": {"width", "count", "under", "over"} (null: must be off), "counts": [1, 11, 7, 2, 1],
-     "quart": "inc" or "exc", "outliers": [132], "show": {"out", "inner", "mean", "line", "conn": true or false}, "totals": ["Opening balance"] (exactly these).
+     "quart": "inc" or "exc", "outliers": [132], "show": {"out", "inner", "mean", "line", "conn": true or false}, "totals": ["Opening balance"] (exactly these),
+     "vals": [4000, 1800] (the stages of a funnel, in order), "levels": 3 (rings of a sunburst), "sizes": {"Cafe > Drinks": 2500} (parts of a sunburst and their totals).
 
    The maths: a bin holds its right edge, not its left one, and the first bin holds both. Automatic bins use Scott's rule (3.5 x standard deviation / cube root of n), rounded to 2 digits.
    Exclusive quartiles are at (n + 1) x 1/4, and inclusive ones at (n - 1) x 1/4 + 1, as in QUARTILE.EXC and QUARTILE.INC. A whisker ends at the last number within 1.5 box lengths of the box.
    A waterfall total is drawn from 0 to the number in its cell, and the next column starts there.
+   A funnel keeps the order of the rows. A sunburst puts the biggest part first at every level, from the top and clockwise. In a sunburst, an empty cell with a filled cell to its right means
+   "the same group as the row above"; empty cells at the end of a row mean that the item has fewer levels. A name that has no room is left out, as in Excel.
 
    Parts: 1. The numbers   2. Drawing   3. Changes   4. Solution lines and checks   5. The chart on the page */
 (function () {
   "use strict";
   var X = null, K = null, SC = null;   // the helpers of js/excel-course.js, its chart helpers, and the axis scale of js/excel-charts.js
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
-  var NAMES = { hist: "Histogram", box: "Box and Whisker", fall: "Waterfall" }, TYPES = ["hist", "box", "fall"];
-  var FULL = { hist: "histogram", box: "box and whisker chart", fall: "waterfall chart" };
+  var NAMES = { hist: "Histogram", box: "Box and Whisker", fall: "Waterfall", funnel: "Funnel", sun: "Sunburst" }, TYPES = ["hist", "box", "fall", "funnel", "sun"];
+  var FULL = { hist: "histogram", box: "box and whisker chart", fall: "waterfall chart", funnel: "funnel chart", sun: "sunburst chart" };
   var COL = { up: "#4472C4", down: "#ED7D31", total: "#A5A5A5" }, KIND = { up: "Increase", down: "Decrease", total: "Total" };
   function num(v) { return typeof v === "number"; }
   function empty(v) { return v === null || v === undefined || v === ""; }
@@ -40,15 +44,48 @@
     names = cols.length > 1 && !cols[0].nums ? cols[0].vals.map(function (v) { return empty(v) ? "" : X.display(v); }) : null;
     return { names: names, text: names ? cols[0].name : "", series: cols.slice(names ? 1 : 0).filter(function (c) { return c.nums; }), words: cols.slice(names ? 1 : 0).filter(function (c) { return !c.nums; }).length };
   }
+  // The groups of a sunburst: one text column for each level and the numbers on the right. nodes: every part, each group before the parts inside it
+  function tree(src, read) {
+    var b = X.boxOf(src), rows = b ? read(X.boxText(b)) : [], L = rows.length ? rows[0].length - 1 : 0, out = { bad: "", nodes: [], levels: 0, total: 0, n: 0 }, root = { kids: [], v: 0 }, last = [];
+    if (rows.length > 1 && !rows[0].some(num)) { rows = rows.slice(1); }
+    if (!rows.some(function (r) { return r.some(num); })) { out.bad = src + " has no numbers to draw."; return out; }
+    if (rows.some(function (r) { return r.slice(0, L).some(num); })) { out.bad = "A sunburst chart needs the words first and one column of numbers on the right."; return out; }
+    if (!L) { out.bad = "Select the names too, so that each part of the chart has a label."; return out; }
+    if (!rows.some(function (r) { return num(r[L]); })) { out.bad = "The numbers of a sunburst chart go in the column on the right."; return out; }
+    rows.forEach(function (r) {
+      var deep = -1, at = root, v = num(r[L]) && r[L] > 0 ? r[L] : 0, k, t, kid;
+      for (k = 0; k < L; k++) { if (!empty(r[k])) { deep = k; if (last[k] !== X.display(r[k])) { last[k] = X.display(r[k]); last.length = k + 1; } } else if (last[k] === undefined) { last[k] = ""; } }
+      if (deep < 0) { deep = last.length - 1; }
+      if (!v) { return; }
+      root.v += v; out.n++;
+      for (k = 0; k <= deep; k++) {
+        t = last[k]; kid = at.kids.filter(function (q) { return X.loose(q.name) === X.loose(t); })[0];
+        if (!kid) { kid = { name: t, v: 0, kids: [], level: k, path: (at.path ? at.path + " > " : "") + t }; at.kids.push(kid); }
+        kid.v = round(kid.v + v); at = kid;
+      }
+    });
+    if (!root.v) { out.bad = "A sunburst chart needs numbers above 0."; return out; }
+    out.total = round(root.v);
+    (function walk(at, from, top) {
+      at.kids.map(function (q, i) { return [q, i]; }).sort(function (a, z) { return z[0].v - a[0].v || a[1] - z[1]; }).forEach(function (x, i) {
+        var q = x[0];
+        q.a = from; q.z = from += q.v / root.v * 360; q.top = top === null ? i : top;
+        out.levels = Math.max(out.levels, q.level + 1); out.nodes.push(q); walk(q, q.a, q.top);
+      });
+    }(root, 0, null));
+    out.nodes.forEach(function (q) { delete q.kids; });
+    return out;
+  }
+  function whyNot(type, src, read) { return type === "sun" ? tree(src, read).bad : why(type, read_(src, read), src); }
   function why(type, d, src) {   // why this range cannot make the chart, or ""
     if (!d || !d.series.length) { return src + " has no numbers to draw."; }
     if (type === "hist") {
       if (d.names) { return "A histogram needs only the column of numbers. Leave out the column with words" + (d.text ? " (" + d.text + ")" : "") + "."; }
       if (d.series.length > 1) { return "A histogram needs only one column of numbers. Select one column."; }
     }
-    if (type === "fall") {
-      if (d.series.length > 1) { return "A waterfall chart needs one column of names and one column of numbers."; }
-      if (!d.names) { return "Select the names too, so that each column in the chart has a label."; }
+    if (type === "fall" || type === "funnel") {
+      if (d.series.length > 1) { return "A " + FULL[type] + " needs one column of names and one column of numbers."; }
+      if (!d.names) { return "Select the names too, so that each " + (type === "funnel" ? "stage" : "column in the chart") + " has a label."; }
     }
     return "";
   }
@@ -87,6 +124,7 @@
   function count(a, z, both) { return function (v) { return (both ? v >= a - 1e-9 : v > a + 1e-9) && v <= z + 1e-9; }; }
   // What the chart draws now
   function data(ch, read) {
+    if (ch.type === "sun") { return tree(ch.src, read); }
     var d = read_(ch.src, read), bad = why(ch.type, d, ch.src), out = { bad: bad }, run = 0;
     if (bad) { return out; }
     var vals = d.series[0].vals;
@@ -106,6 +144,12 @@
       return out;
     }
     out.steps = [];
+    if (ch.type === "funnel") {
+      out.name = d.series[0].name;
+      d.names.forEach(function (t, i) { if (t || num(vals[i])) { out.steps.push({ name: t || String(i + 1), v: num(vals[i]) ? vals[i] : 0 }); } });
+      out.n = out.steps.length;
+      return out;
+    }
     d.names.forEach(function (t, i) {
       var v = num(vals[i]) ? vals[i] : 0, tot = (ch.totals || []).indexOf(i) !== -1, from = tot ? 0 : run;
       run = round(tot ? v : run + v);
@@ -115,8 +159,8 @@
     return out;
   }
 
-  /* ---------- 2. Drawing: SVG text in a viewBox of 440 by 320, white in both themes, like a chart in Excel ---------- */
-  var W = 440, H = 320;
+  /* ---------- 2. Drawing: SVG text in a viewBox of 440 by 320 (a sunburst: 410), white in both themes, like a chart in Excel ---------- */
+  var W = 440, HIGH = 320, HSUN = 410;
   function n1(v) { return v.toFixed(1); }
   function T(x, y, s, cls, anchor, more) { return K.text(x, y, s, ' class="' + (cls || "xl-ch-text") + '" text-anchor="' + (anchor || "middle") + '"' + (more || "")); }
   function line(cls, x1, y1, x2, y2, more) { return '<line class="' + cls + '" x1="' + n1(x1) + '" y1="' + n1(y1) + '" x2="' + n1(x2) + '" y2="' + n1(y2) + '"' + (more || "") + "/>"; }
@@ -124,10 +168,11 @@
   function legendOf(ch, d) {
     if (ch.type === "fall") { return ["up", "down", "total"].map(function (k) { return [KIND[k], COL[k]]; }); }
     if (ch.type === "box") { return d.series.map(function (s, i) { return [s, K.colours[i % K.colours.length]]; }); }
+    if (ch.type === "sun") { return d.nodes.filter(function (q) { return !q.level; }).map(function (q) { return [q.name, K.colours[q.top % K.colours.length]]; }); }
     return [[d.name || "Series1", COL.up]];
   }
   function svg(ch, d, picked) {
-    var out = ['<rect class="xl-ch-bg" x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="3"/>'], b = { x1: 12, x2: W - 12, y1: 14, y2: H - 10 };
+    var H = ch.type === "sun" ? HSUN : HIGH, out = ['<rect class="xl-ch-bg" x="0.5" y="0.5" width="' + (W - 1) + '" height="' + (H - 1) + '" rx="3"/>'], b = { x1: 12, x2: W - 12, y1: 14, y2: H - 10 };
     var wrap = function () { return '<svg class="xl-ch-svg" viewBox="0 0 ' + W + " " + H + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' + out.join("") + "</svg>"; };
     if (ch.title) { out.push(T(W / 2, 28, K.fit(ch.title, W - 20), "xl-ch-title")); b.y1 = 44; }
     if (d.bad) { K.fit(d.bad, 1e4).match(/.{1,52}(\s|$)/g).forEach(function (t, i) { out.push(T(W / 2, 140 + i * 20, t.trim())); }); return wrap(); }
@@ -136,6 +181,7 @@
       b.y2 -= 21;
       items.forEach(function (i) { out.push(rect(x, b.y2 + 7, 12, 12, i.c)); out.push(T(x + 17, b.y2 + 17, i.t, "", "start")); x += i.w; });
     }
+    if (ch.type === "funnel" || ch.type === "sun") { (ch.type === "sun" ? drawSun : drawFunnel)(ch, d, out, b, function (i) { return ' data-part="' + i + '" class="ec-part' + (picked === i ? " is-picked" : "") + '"'; }); return wrap(); }
     if (ch.x) { out.push(T(W / 2, b.y2 - 3, K.fit(ch.x, W - 40), "xl-ch-axt")); b.y2 -= 20; }
     if (ch.y) { var my = n1((b.y1 + b.y2) / 2); out.push(T(b.x1 + 8, Number(my), K.fit(ch.y, b.y2 - b.y1), "xl-ch-axt", "middle", ' transform="rotate(-90 ' + (b.x1 + 8) + " " + my + ')"')); b.x1 += 20; }
     var cats = ch.type === "hist" ? d.bins.map(function (q) { return q.t; }) : ch.type === "box" ? d.cats : d.steps.map(function (s) { return s.name; });
@@ -184,15 +230,62 @@
       }
     });
   }
+  function drawFunnel(ch, d, out, b, part) {   // bars in the order of the rows, each one in the middle
+    var most = Math.max.apply(null, d.steps.map(function (q) { return q.v; }).concat(1e-9)), names = Math.min(170, Math.max.apply(null, d.steps.map(function (q) { return q.name.length; })) * 7.2), pl = b.x1 + names + 10, full = b.x2 - pl, high = (b.y2 - b.y1) / d.steps.length;
+    d.steps.forEach(function (q, i) {
+      var w = Math.max(0, q.v) / most * full, x = pl + (full - w) / 2, y = b.y1 + high * i, t = tick(q.v), fits = t.length * 8 + 6 < w;
+      out.push(T(pl - 8, y + high / 2 + 4.5, K.fit(q.name, 172), "", "end") + rect(x, y + high * 0.05, w, high * 0.9, COL.up, part(i)));
+      if (ch.labels) { out.push(T(fits ? pl + full / 2 : x + w + 5, y + high / 2 + 4.5, t, "xl-ch-text xl-ch-lab" + (fits ? " ec-on" : ""), fits ? "middle" : "start", ' pointer-events="none"')); }
+    });
+    out.push(line("xl-ch-axis", pl, b.y1, pl, b.y2));
+  }
+  function drawSun(ch, d, out, b, part) {
+    var cx = W / 2, cy = (b.y1 + b.y2) / 2, R = Math.min(b.y2 - b.y1, b.x2 - b.x1) / 2, ring = R / (d.levels + 0.45), hole = R - ring * d.levels, marks = [];
+    var xy = function (a, r) { return n1(cx + r * Math.sin(a * Math.PI / 180)) + " " + n1(cy - r * Math.cos(a * Math.PI / 180)); };
+    d.nodes.forEach(function (q, i) {
+      var r1 = hole + ring * q.level, r2 = r1 + ring, m = (q.a + q.z) / 2, c = K.colours[q.top % K.colours.length], arc = function (r, way, a) { return "A" + n1(r) + " " + n1(r) + " 0 0 " + way + " " + xy(a, r); }, l;
+      out.push('<path d="M' + xy(q.a, r2) + arc(r2, 1, m) + arc(r2, 1, q.z) + "L" + xy(q.z, r1) + arc(r1, 0, m) + arc(r1, 0, q.a) + 'Z"' + ' fill="' + c + '" stroke="#ffffff" stroke-width="1.5"' + part(i) + "/>");
+      if (/is-picked/.test(part(i))) { marks.unshift(out[out.length - 1].replace(/ data-part="\d+"/, "").replace(/ fill="[^"]*"/, ' fill="none"')); }   // the outline again, on top of the parts beside it
+      l = ch.labels ? room(q, r1, r2) : null;
+      if (l) { l.t.forEach(function (t, k) { marks.push(T(0, 4.7 + (k - (l.t.length - 1) / 2) * 14.5, t, "xl-ch-text" + (K.light(c) ? " ec-dark" : " ec-on"), "middle", ' transform="translate(' + xy(m, (r1 + r2) / 2) + ") rotate(" + n1(l.r) + ')"')); }); }
+    });
+    out.push('<g pointer-events="none">' + marks.join("") + "</g>");
+  }
+  // Where a name fits inside its part of a ring: flat first, then along the ring, then from the middle outwards, on one line or two. null: no room
+  function room(q, r1, r2) {
+    var m = (q.a + q.z) / 2, half = (q.z - q.a) / 2, w = q.name.split(" "), two = null, best = 1e9, k, a, c, i, j, got = null;
+    for (k = 1; k < w.length; k++) { a = w.slice(0, k).join(" "); c = w.slice(k).join(" "); if (Math.max(a.length, c.length) < best) { best = Math.max(a.length, c.length); two = [a, c]; } }
+    var along = m > 90 && m < 270 ? m + 180 : m, across = m > 180 ? m + 90 : m - 90, mid = (r1 + r2) / 2;
+    [0, along, across].forEach(function (r) {
+      [[q.name], two].forEach(function (t) {
+        if (got || !t) { return; }
+        var hw = Math.max.apply(null, t.map(function (s) { return s.length; })) * 3.7 + 1, hh = t.length * 7.2, turn = (r - m) * Math.PI / 180, ok = true;
+        for (i = -4; i <= 4 && ok; i++) {
+          for (j = -1; j <= 1; j++) {   // points of the text's box, seen with the middle of the part at the top
+            var x = i / 4 * hw * Math.cos(turn) - j * hh * Math.sin(turn), y = mid - (i / 4 * hw * Math.sin(turn) + j * hh * Math.cos(turn)), far = Math.sqrt(x * x + y * y);
+            if (far < r1 + 1 || far > r2 - 1 || half < 179.9 && Math.abs(Math.atan2(x, y)) * 180 / Math.PI > half - 0.5) { ok = false; }
+          }
+        }
+        if (ok) { got = { t: t, r: r }; }
+      });
+    });
+    return got;
+  }
+  function share(v, all) { var p = v / all * 100; return (p && p < 1 ? "less than 1" : String(Math.round(p))) + "%"; }
   // One part of the chart in words: a bin, a box or a column
   function partWords(ch, d, i) {
     var q;
     if (ch.type === "hist") { q = d.bins[i]; return q.say + ": " + q.n + (q.n === 1 ? " number" : " numbers"); }
     if (ch.type === "box") { q = d.boxes[i]; return (q.name || "The box") + ": median " + tick(q.med) + ", box from " + tick(q.q1) + " to " + tick(q.q3) + ", whiskers from " + tick(q.lo) + " to " + tick(q.hi) + ", mean " + tick(q.mean) + (q.out.length ? ", outlier" + (q.out.length > 1 ? "s " : " ") + q.out.map(tick).join(" and ") : ", no outliers"); }
+    if (ch.type === "sun") { q = d.nodes[i]; return q.path + ": " + tick(q.v) + ", " + share(q.v, d.total) + " of the total"; }
     q = d.steps[i];
+    if (ch.type === "funnel") {
+      var less = i ? round(d.steps[i - 1].v - q.v) : 0;
+      return q.name + ": " + tick(q.v) + (i ? (d.steps[0].v > 0 ? ", " + share(q.v, d.steps[0].v) + " of the first stage" : "") + ", " + (less < 0 ? tick(-less) + " more than" : tick(less) + " fewer than") + " the stage before" : "");
+    }
     return q.name + ": " + (q.kind === "total" ? "total " + tick(q.v) : (q.v < 0 ? "decrease of " : "increase of ") + tick(Math.abs(q.v)) + ", from " + tick(q.from) + " to " + tick(q.to));
   }
-  function parts(ch, d) { return ch.type === "hist" ? d.bins : ch.type === "box" ? d.boxes : d.steps; }
+  function parts(ch, d) { return ch.type === "hist" ? d.bins : ch.type === "box" ? d.boxes : ch.type === "sun" ? d.nodes : d.steps; }
   function words(ch, d) {   // for screen readers
     var t = [NAMES[ch.type] + " chart of " + ch.src, ch.title ? "title: " + ch.title : "no title"];
     if (d.bad) { return t.concat(d.bad).join(". "); }
@@ -204,8 +297,8 @@
 
   /* ---------- 3. Changes ---------- */
   function fresh(type, src) {   // a new chart, with Excel's first choices
-    var fall = type === "fall";
-    return { type: type, src: src, title: "Chart Title", x: null, y: null, legend: fall, labels: fall, bins: { mode: "auto", width: null, count: null, under: null, over: null }, quart: "exc", show: { out: true, inner: false, mean: true, line: false, conn: true }, totals: [] };
+    var fall = type === "fall", names = fall || type === "funnel" || type === "sun";
+    return { type: type, src: src, title: "Chart Title", x: null, y: null, legend: fall, labels: names, bins: { mode: "auto", width: null, count: null, under: null, over: null }, quart: "exc", show: { out: true, inner: false, mean: true, line: false, conn: true }, totals: [] };
   }
   function start(lines, read) {
     var s = { ec: null };
@@ -219,9 +312,9 @@
       b = X.boxOf(op.ins.src);
       if (!b) { return "Type one range, such as B1:B23."; }
       n = fresh(op.ins.type, X.boxText(b));
-      d = read_(n.src, read); bad = why(n.type, d, n.src);
+      bad = whyNot(n.type, n.src, read);
       if (bad) { return bad; }
-      if (n.type === "box") { n.legend = d.series.length > 1; }
+      if (n.type === "box") { n.legend = read_(n.src, read).series.length > 1; }
       s.ec = n;
       return "";
     }
@@ -231,7 +324,7 @@
     if (op.src) {
       b = X.boxOf(op.src);
       if (!b) { return "Type one range, such as B1:B23."; }
-      n.src = X.boxText(b); bad = why(n.type, read_(n.src, read), n.src);
+      n.src = X.boxText(b); bad = whyNot(n.type, n.src, read);
       if (bad) { return bad; }
       n.totals = [];
     }
@@ -269,7 +362,7 @@
   /* ---------- 4. Solution lines and checks ---------- */
   function parseLine(t) {   // {ec: op}, null (a mistake in the line) or undefined (not one of these lines)
     var m, o = {}, w = function (op) { return { ec: op }; }, on = function (v) { return /^on$/i.test(v); };
-    if ((m = /^(Histogram|Box and Whisker chart|Waterfall chart) of ([A-Za-z]{1,3}\d+:[A-Za-z]{1,3}\d+)$/i.exec(t))) { return w({ ins: { type: { h: "hist", b: "box", w: "fall" }[m[1].charAt(0).toLowerCase()], src: m[2].toUpperCase() } }); }
+    if ((m = /^(Histogram|Box and Whisker chart|Waterfall chart|Funnel chart|Sunburst chart) of ([A-Za-z]{1,3}\d+:[A-Za-z]{1,3}\d+)$/i.exec(t))) { return w({ ins: { type: { h: "hist", b: "box", w: "fall", f: "funnel", s: "sun" }[m[1].charAt(0).toLowerCase()], src: m[2].toUpperCase() } }); }
     if ((m = /^Bins: (.+)$/i.exec(t))) {
       o = { mode: "auto" };
       return m[1].split(/, ?/).every(function (p) {
@@ -287,7 +380,7 @@
     if ((m = /^The legend is (on|off)$/i.exec(t))) { return w({ set: { legend: on(m[1]) } }); }
     if ((m = /^The data labels are (on|off)$/i.exec(t))) { return w({ set: { labels: on(m[1]) } }); }
     if (/^Delete the expert chart$/i.test(t)) { return w({ del: true }); }
-    return /^(Histogram of|Box and Whisker|Waterfall chart|Bins:|Quartiles:|Set as total|Clear total)/i.test(t) ? null : undefined;
+    return /^(Histogram of|Box and Whisker|Waterfall chart|Funnel chart|Sunburst chart|Bins:|Quartiles:|Set as total|Clear total)/i.test(t) ? null : undefined;
   }
   var SHOWN = { out: "Show outlier points", inner: "Show inner points", mean: "Show mean markers", line: "Show mean line", conn: "Show connector lines" };
   function check(c, s, read) {
@@ -297,7 +390,7 @@
     if (c.kind && c.kind !== ch.type) { return { ok: false, got: "It is a " + FULL[ch.type] }; }
     d = data(ch, read);
     if (d.bad) { return { ok: false, got: d.bad }; }
-    var names = ch.type === "hist" ? d.bins.map(function (q) { return q.t; }) : ch.type === "box" ? d.boxes.map(function (q) { return q.name; }) : d.steps.map(function (q) { return q.name; }), n = ch.type === "hist" ? d.vals.length : d.n;
+    var names = ch.type === "hist" ? d.bins.map(function (q) { return q.t; }) : ch.type === "box" ? d.boxes.map(function (q) { return q.name; }) : (ch.type === "sun" ? d.nodes.filter(function (q) { return !q.level; }) : d.steps).map(function (q) { return q.name; }), n = ch.type === "hist" ? d.vals.length : d.n;
     if ("n" in c && n !== c.n) { fail("The chart draws " + n + " numbers, but it should draw " + c.n); }
     if (c.groups && low(names) !== low(c.groups)) { fail("The chart shows: " + list(names)); }
     if (c.bins) {
@@ -309,6 +402,9 @@
       }
     }
     if (c.counts && (ch.type !== "hist" || low(d.bins.map(function (q) { return q.n; })) !== low(c.counts))) { fail(ch.type === "hist" ? "The columns show " + d.bins.map(function (q) { return q.n; }).join(", ") : "There are no bins"); }
+    if (c.vals && (ch.type !== "funnel" || low(d.steps.map(function (q) { return q.v; })) !== low(c.vals))) { fail(ch.type === "funnel" ? "The stages show " + d.steps.map(function (q) { return tick(q.v); }).join(", ") : "It is not a funnel chart"); }
+    if (c.levels && c.levels !== d.levels) { fail("The chart has " + (d.levels || 0) + (d.levels === 1 ? " ring" : " rings")); }
+    Object.keys(c.sizes || {}).forEach(function (k) { var q = (d.nodes || []).filter(function (x) { return X.loose(x.path) === X.loose(k); })[0]; if (!q || Math.abs(q.v - c.sizes[k]) > 1e-6) { fail(q ? k + " shows " + tick(q.v) : "There is no part called " + k); } });
     if (c.quart && ch.quart !== c.quart) { fail("The quartile calculation is " + (ch.quart === "inc" ? "Inclusive" : "Exclusive") + " median"); }
     if (c.outliers) { var o = ch.type === "box" && ch.show.out ? d.boxes.reduce(function (a, q) { return a.concat(q.out); }, []) : []; if (low(sorted(o)) !== low(sorted(c.outliers))) { fail("Outliers in the chart: " + list(o.map(tick))); } }
     Object.keys(c.show || {}).forEach(function (k) { if (ch.show[k] !== c.show[k]) { fail(SHOWN[k] + " is " + (ch.show[k] ? "on" : "off")); } });
@@ -385,10 +481,10 @@
     function openElements() {
       var ch = C(), got = {}, body = openBox("Chart Elements", "elements", function () {
         var n = { legend: got.legend.inp.checked, labels: got.labels.inp.checked };
-        ["title", "x", "y"].forEach(function (k) { n[k] = got[k].t.checked ? got[k].inp.value.trim() || (k === "title" ? "Chart Title" : "Axis Title") : null; });
+        ["title", "x", "y"].forEach(function (k) { if (!got[k]) { return; } n[k] = got[k].t.checked ? got[k].inp.value.trim() || (k === "title" ? "Chart Title" : "Axis Title") : null; });
         return go({ set: n }, "The chart is changed.");
       });
-      [["title", "Chart Title"], ["x", "Horizontal axis title"], ["y", "Vertical axis title"]].forEach(function (x) { got[x[0]] = withBox(tickbox(x[1], !!ch[x[0]]), x[1] + " text", ch[x[0]], true); body.appendChild(got[x[0]].el); });
+      [["title", "Chart Title"]].concat(ch.type === "funnel" || ch.type === "sun" ? [] : [["x", "Horizontal axis title"], ["y", "Vertical axis title"]]).forEach(function (x) { got[x[0]] = withBox(tickbox(x[1], !!ch[x[0]]), x[1] + " text", ch[x[0]], true); body.appendChild(got[x[0]].el); });
       got.labels = tickbox("Data Labels", ch.labels); body.appendChild(got.labels.el);
       got.legend = tickbox("Legend", ch.legend); body.appendChild(got.legend.el);
       reveal(panel, got.title.inp);
@@ -465,7 +561,7 @@
       bar.textContent = "";
       if (lock) { bar.hidden = true; return; }
       bar.appendChild(button("+ Elements", "Chart Elements: titles, data labels and the legend", openElements, "elements"));
-      if (ch.type === "hist") { bar.appendChild(button("Format Axis\u2026", "Format Axis: the bins", openBins, "bins")); } else {
+      if (ch.type === "hist") { bar.appendChild(button("Format Axis\u2026", "Format Axis: the bins", openBins, "bins")); } else if (ch.type === "box" || ch.type === "fall") {
         if (ch.type === "fall") { bar.appendChild(button("Set as Total\u2026", "Format Data Point: set one column as a total", openTotal, "total")); }
         bar.appendChild(button("Format Data Series\u2026", ch.type === "box" ? "Format Data Series: points, mean and quartiles" : "Format Data Series: connector lines", openSeries, "series"));
       }
@@ -491,6 +587,7 @@
       box.hidden = !ch;
       shut();
       if (!ch) { pick = null; return; }
+      if (ch.type === "sun") { pick = null; }   // new numbers can put the parts in another order
       drawBar(); draw();
       if (had && bar.querySelector("[data-ec='" + had + "']")) { bar.querySelector("[data-ec='" + had + "']").focus({ preventScroll: true }); }
     }

@@ -22,7 +22,7 @@
                     "subt"     Data > Outline > Subtotal, with Remove All (it needs "outline" too, and empty rows under the table for the new rows)
                     "pivot"    Insert > PivotTable and PivotChart (js/excel-pivot.js, which also explains "state": {"pivot": {...}}, its solution lines and checks)
                     "charts"   Insert > Charts with separate ranges, combo charts, axis scales and pie sectors (js/excel-charts.js, which also explains "state": {"chart": {...}}, its solution lines and checks)
-                    "expcharts" Insert > Charts with Histogram, Box and Whisker and Waterfall (js/excel-expert-charts.js, Excel Expert only)
+                    "expcharts" Insert > Charts with Histogram, Box and Whisker, Waterfall, Funnel and Sunburst (js/excel-expert-charts.js, Excel Expert only)
                     "goalseek" Data > Forecast > What-If Analysis > Goal Seek (js/excel-goalseek.js, which also explains its solution line and check)
                     "tables"   Insert > Table and Table Design (js/excel-tables.js, Excel Expert, which also explains "tables": {...}, its solution lines and checks)
                     "series", "flash", "codes", "manage"   Fill Series, Flash Fill, format codes and the Rules Manager (js/excel-entry.js, Excel Expert, which also explains them)
@@ -70,7 +70,7 @@
   var AY = typeof window !== "undefined" ? window.ExcelArrays : globalThis.ExcelArrays;   // dynamic arrays (Excel Expert only, so it can be missing)
   var AU = typeof window !== "undefined" ? window.ExcelAudit : globalThis.ExcelAudit;   // find and fix errors (Excel Expert only, so it can be missing)
   var WI = typeof window !== "undefined" ? window.ExcelWhatIf : globalThis.ExcelWhatIf;   // scenarios and Data Tables (Excel Expert only, so it can be missing)
-  var EC = typeof window !== "undefined" ? window.ExcelExpertCharts : globalThis.ExcelExpertCharts;   // histogram, box and whisker and waterfall charts (Excel Expert only, so it can be missing)
+  var EC = typeof window !== "undefined" ? window.ExcelExpertCharts : globalThis.ExcelExpertCharts;   // histogram, box and whisker, waterfall, funnel and sunburst charts (Excel Expert only, so it can be missing)
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
 
   /* ---------- 1. State ----------

@@ -25,6 +25,15 @@ TRY = {
     (2, 1): [(["Set as total: End", "Set as total: Start"], ["End: total 690", "Start: total 800"])],
     (2, 3): [(["B7: 1000"], ["End: total 1000"]), (["B7: 690", "Connector lines: off"], ["End: total 690"])],
     (2, 5): [(["Set as total: Net sales", "Set as total: Profit"], ["Net sales: total 800", "Profit: total 200"])],
+    (3, 0): [(["Funnel chart of A1:B6", "part 4"], ["Funnel chart of A1:B6", "Paid: 280, 23% of the first stage, 40 fewer than the stage before"])],
+    (3, 2): [([], ["no legend. Typed an address: 320. Opened"]), (["sort B2"], ["no legend. Opened the web shop: 1200. Looked at a towel: 1000", "Paid: 280"])],
+    (3, 4): [(["part 2"], ["Put it in the basket: 400, 33% of the first stage, 600 fewer"]), (["B4: 700"], ["Typed an address: 320, 27% of the first stage, 380 fewer"])],
+    (3, 6): [(["part 2"], ["Red towels: 50, 56% of the first stage, 20 fewer"])],
+    (4, 0): [(["Sunburst chart of A1:D9", "part 0"], ["Beach: 2000, 59% of the total", "Food: 1400, 41% of the total"])],
+    (4, 2): [(["part 7", "part 8", "part 9"], ["Food > Ice cream > Cones: 700, 21% of the total"]), (["D6: 2000"], ["no legend. Food: 2700"])],
+    (4, 3): [(["A4: Beach"], ["Beach: 2000", "Food: 1400"]), (["A4: Food"], ["Food > Toys > Buckets: 400", "Beach: 1400"]), (["undo"], ["Beach > Toys > Buckets: 400"])],
+    (4, 5): [(["Sunburst chart of A1:B5"], ["Cones: 700, 50% of the total"])],
+    (5, 4): [(["Waterfall chart of A1:B6", "Set as total: Grand Total"], ["Grand Total: total 3400", "Drinks: increase of 400, from 3000 to 3400"])],
 }
 with sync_playwright() as p:
     ch = "/usr/bin/google-chrome"
@@ -41,16 +50,19 @@ with sync_playwright() as p:
         hit = lambda x: (x.scroll_into_view_if_needed(), x.tap() if ph else x.click(), pg.wait_for_timeout(50))
         panel = lambda: st().locator(".ec .cx-panel:visible").first
         tool = lambda k: hit(st().locator(f"[data-ec='{k}']").first)
+        def inside(x):   # the middle of a ring is a hole, so look for a point that is on the part itself
+            x.scroll_into_view_if_needed(); at = x.evaluate("e=>{const r=e.getBoundingClientRect();for(const n of [2,4,8,16])for(let i=1;i<n;i++)for(let j=1;j<n;j++){const x=r.left+r.width*i/n,y=r.top+r.height*j/n;if(document.elementFromPoint(x,y)===e)return [x,y]}return null}")
+            pg.touchscreen.tap(*at) if ph else pg.mouse.click(*at); pg.wait_for_timeout(50)
         def close(): ok("panel width", wide() <= 1, wide()); hit(panel().locator(".xl-panel-ok"))
         tick = lambda lab, on=True: panel().get_by_label(lab, exact=True).set_checked(on)
         def do(line):
-            if (m := re.match(r"(Histogram|Box and Whisker chart|Waterfall chart) of (.+)$", line)):
+            if (m := re.match(r"(Histogram|Box and Whisker chart|Waterfall chart|Funnel chart|Sunburst chart) of (.+)$", line)):
                 if not ph and st().locator("td.xl-cell[data-key='" + m[2].split(":")[1] + "']").is_visible():   # a real drag with the mouse
                     a, z = (st().locator(f"td.xl-cell[data-key='{k}']").first for k in m[2].split(":")); a.scroll_into_view_if_needed(); p1, p2 = a.bounding_box(), z.bounding_box()
                     pg.mouse.move(p1["x"] + 12, p1["y"] + 10); pg.mouse.down(); pg.mouse.move(p2["x"] + 14, p2["y"] + 8, steps=8); pg.mouse.up()
                     if st().locator(".xl-namebox").input_value() != m[2]: f = st().locator(".xl-namebox"); f.fill(m[2]); f.press("Enter")
                 else: f = st().locator(".xl-namebox"); f.fill(m[2]); f.press("Enter")
-                hit(st().locator("button.xl-rb-adv", has_text={"H": "Histogram", "B": "Box and Whisker", "W": "Waterfall"}[line[0]]).first)
+                hit(st().locator("button.xl-rb-adv", has_text={"H": "Histogram", "B": "Box and Whisker", "W": "Waterfall", "F": "Funnel", "S": "Sunburst"}[line[0]]).first)
             elif (m := re.match(r"Bins: (.+)$", line)):
                 if not st().locator("[data-ec='bins']").count(): raise SystemExit("no histogram")
                 tool("bins"); have = m[1]
@@ -65,10 +77,12 @@ with sync_playwright() as p:
                 for t in m[1].split(", "): tool("total"); panel().locator("select").select_option(label=t); tick("Set as total"); close()
             elif (m := re.match(r"The (chart|horizontal axis|vertical axis) title is (.+)$", line)): tool("elements"); panel().get_by_label({"c": "Chart Title", "h": "Horizontal axis title", "v": "Vertical axis title"}[m[1][0]] + " text").fill(m[2]); close()
             elif (m := re.match(r"The (legend|data labels?) (?:is|are) (on|off)$", line)): tool("elements"); tick("Legend" if m[1] == "legend" else "Data Labels", m[2] == "on"); close()
-            elif (m := re.match(r"part (\d+)$", line)): hit(st().locator(f".ec [data-part='{m[1]}']"))
+            elif (m := re.match(r"part (\d+)$", line)): inside(st().locator(f".ec [data-part='{m[1]}']"))
+            elif (m := re.match(r"(?:sort |Sort A2:B5 by )([A-Z])", line)): hit(st().locator(f"td.xl-cell[data-key='{m[1]}2']").first); hit(st().get_by_role("button", name=re.compile("^Sort Z to A")).first)
             elif line == "undo": hit(st().get_by_role("button", name=re.compile("Undo")).first)
             elif (m := re.match(r"([A-Z]\d+): (.+)$", line)):
-                hit(st().locator(f"td.xl-cell[data-key='{m[1]}']").first); f = st().locator(".xl-formulabar").first
+                hit(st().locator(f"td.xl-cell[data-key='{m[1]}']").first)
+                f = st().locator(".xl-formulabar").first
                 if ph: f.fill(m[2]); f.press("Enter")
                 else: pg.keyboard.type(m[2]); pg.keyboard.press("Enter")
                 pg.wait_for_timeout(50)
@@ -97,6 +111,14 @@ with sync_playwright() as p:
                 ok(name + " chart text inside", not small, small)
                 ok(name + " after width", wide() <= 1, wide())
                 if SHOTS and "sheet" in s and (w, theme) in ((390, "light"), (1280, "dark"), (768, "light")): st().screenshot(path=f"{SHOTS}/{li + 1}-{i + 1:02}-{w}.png")
+        for page in ("notes-8", "section-8-notes"):   # the notes page: width, charts and cut text
+            if not (Path(R) / "build/excel-expert" / (page + ".html")).exists(): continue
+            pg.goto(B + page + ".html"); pg.wait_for_timeout(600); pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)"); pg.wait_for_timeout(300)
+            ok(f"{w} notes width", wide() <= 1, wide())
+            ok(f"{w} notes charts", pg.locator(".ec svg").count() >= 20, pg.locator(".ec svg").count())
+            cut = pg.evaluate("()=>[...document.querySelectorAll('td.xl-cell[data-key]')].filter(c=>c.offsetParent&&c.innerText.trim()&&(()=>{const r=document.createRange();r.selectNodeContents(c);return r.getBoundingClientRect().width>c.clientWidth-2})()).map(c=>c.innerText)")
+            ok(f"{w} notes cut text", not cut, cut)
+            if SHOTS and theme == "light": pg.screenshot(path=f"{SHOTS}/notes-{w}.png", full_page=True)
         pg.goto(B + "index.html"); pg.wait_for_timeout(400); ok(f"{w} index width", wide() <= 1, wide())
         ok(f"{w} {theme} errors", not errs, errs[:3]); print(w, theme, "done", n, bad, flush=True); ctx.close()
 print("total", n, "bad", bad)

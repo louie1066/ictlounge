@@ -8798,6 +8798,8 @@ button.pv-chip { cursor: pointer; }
 .ec-meanline { stroke-width: 2; }
 .ec-conn { stroke: #7f7f7f; stroke-width: 1.4; }
 .ec-small { font-size: 11.5px; }
+.cx-pic .ec-on { fill: #ffffff; font-weight: 700; }
+.cx-pic .ec-dark { fill: #1f1f1f; font-weight: 600; }
 .cx-pic .ec-part { cursor: pointer; }
 .cx-pic .ec-part.is-picked { stroke: #1f1f1f; stroke-width: 3; }
 @media (max-width: 767.98px) { .cx { padding: 8px; } .cx-bar .xl-rb { min-height: 40px; } }

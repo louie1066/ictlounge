@@ -18,7 +18,7 @@ COURSE = {
     "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
     "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
     "level": "Professional",
-    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles, dashboards, histograms, box and whisker charts and waterfall charts",
+    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles, dashboards, histograms, box and whisker charts, waterfall charts, funnel charts and sunburst charts",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
     "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -85,10 +85,11 @@ COURSE = {
                      "alt": "A long list of dates goes into a small pivot table with three months. Each month shows its sales and its share of the total"},
          "file": "section-7.json", "notes": "notes-7.json",
          "practice": {"file": "excel-expert/section-7-practice.xlsx", "answer": "excel-expert/section-7-model-answer.xlsx"}},
-        {"number": 8, "title": "Expert Charts", "summary": "Draw histograms with your own bins, compare groups with box and whisker charts, and show how a total goes up and down with a waterfall chart. Funnel and sunburst charts and a project are coming next.",
+        {"number": 8, "title": "Expert Charts", "summary": "Draw histograms with your own bins, compare groups with box and whisker charts, and show how a total goes up and down with a waterfall chart. Then find where people stop with a funnel chart, show groups inside groups with a sunburst chart, and choose the right chart for each question.",
          "picture": {"src": "excel-expert/section-8-expert-charts.svg", "width": 480, "height": 340,
                      "alt": "Three small charts side by side: a histogram, a box and whisker chart with one dot, and a waterfall chart"},
-         "file": "section-8.json"},
+         "file": "section-8.json", "notes": "notes-8.json",
+         "practice": {"file": "excel-expert/section-8-practice.xlsx", "answer": "excel-expert/section-8-model-answer.xlsx"}},
     ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 9)],
 }
 

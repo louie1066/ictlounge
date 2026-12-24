@@ -1,0 +1,2068 @@
+{
+ "title": "Section 8 Notes: Expert Charts",
+ "summary": "Notes for Excel Expert Section 8: histograms, box and whisker, waterfall, funnel and sunburst charts, and how to choose the right one.",
+ "concepts": [
+  {
+   "id": "histogram",
+   "lesson": "histogram",
+   "title": "Histogram",
+   "intro": "<p>A long list of numbers is hard to read. A histogram counts them in ranges, so you see the shape at once.</p>",
+   "terms": [
+    {
+     "term": "Histogram",
+     "say": "A chart that shows how many numbers fall in each range.",
+     "eg": "11 visitors took 40 to 60 minutes"
+    },
+    {
+     "term": "Bin",
+     "say": "One range of numbers. Each bin gets one column.",
+     "eg": "40 to 60"
+    },
+    {
+     "term": "Bin width",
+     "say": "The size of each range.",
+     "eg": "20"
+    },
+    {
+     "term": "Number of bins",
+     "say": "How many columns the chart has.",
+     "eg": "5"
+    },
+    {
+     "term": "Overflow bin",
+     "say": "One column for everything above a number.",
+     "eg": "More than 100"
+    },
+    {
+     "term": "Underflow bin",
+     "say": "One column for a number and everything below it.",
+     "eg": "40 or less"
+    }
+   ],
+   "steps": [
+    "Select one column of numbers, with its heading.",
+    "Choose Insert > Insert Statistic Chart > Histogram.",
+    "Double-click the horizontal axis to open Format Axis.",
+    "Type a bin width, or choose the number of bins.",
+    "Add an overflow bin and an underflow bin for tidy edges."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/histogram-counts-numbers.svg",
+     "alt": "Twenty numbers drop into three boxes for small, medium and large amounts. The box with the most numbers becomes the tallest column",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/histogram-bin-width.svg",
+     "alt": "Three histograms of the same numbers. With a bin width of 50 there is one wide column. With 10 you see a clear shape. With 2 there are many thin columns with gaps",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/histogram-overflow-underflow.svg",
+     "alt": "A histogram with five columns: 10 or less has 5, 10 to 20 has 11, 20 to 30 has 2, 30 to 40 has 1 and more than 40 has 1. The first is the underflow bin and the last is the overflow bin",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/histogram-edge.svg",
+     "alt": "The number 20 stands on the line between two bins. An arrow shows that it goes in the lower bin, 10 to 20",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Insert Statistic Chart > Histogram",
+    "note": "Automatic bins use a formula called Scott's rule. The bins on this page can be a little different from the ones in your Excel."
+   },
+   "example": {
+    "title": "Hilltop Observatory",
+    "intro": "<p>Hilltop Observatory has star evenings. The list shows the ages of 16 visitors. The bins are <strong>15</strong> wide.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Age",
+      "A2": "9",
+      "A3": "14",
+      "A4": "11",
+      "A5": "35",
+      "A6": "42",
+      "A7": "8",
+      "A8": "38",
+      "A9": "27",
+      "A10": "12",
+      "A11": "51",
+      "A12": "10",
+      "A13": "33",
+      "A14": "66",
+      "A15": "13",
+      "A16": "29",
+      "A17": "40"
+     },
+     "cols": 2,
+     "rows": 18,
+     "adv": [
+      "expcharts"
+     ],
+     "open": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17"
+     ],
+     "widths": {
+      "A": 60
+     },
+     "bold": [
+      "A1"
+     ],
+     "state": {
+      "expchart": [
+       "Histogram of A1:A17",
+       "Bins: width 15, underflow 15, overflow 60",
+       "The chart title is Many visitors are 15 or younger",
+       "The data labels are on"
+      ]
+     }
+    },
+    "explain": [
+     "7 visitors are 15 or younger.",
+     "5 visitors are older than 30 and up to 45.",
+     "Only one visitor is older than 60."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A histogram of the column with order numbers",
+     "why": "It counts the numbers of the orders, not the ages.",
+     "right": "Select the column that answers the question"
+    },
+    {
+     "wrong": "A bin width of 100 for ages",
+     "why": "Everybody is in one column.",
+     "right": "A smaller width, such as 10 or 15"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Waiting for the telescope",
+     "task": "<p>Make a histogram of the waiting times. Use a bin width of <strong>5</strong>, an underflow bin of <strong>5</strong> and an overflow bin of <strong>15</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Minutes",
+       "A2": "4",
+       "A3": "7",
+       "A4": "9",
+       "A5": "12",
+       "A6": "6",
+       "A7": "15",
+       "A8": "8",
+       "A9": "11",
+       "A10": "5",
+       "A11": "18"
+      },
+      "cols": 2,
+      "rows": 12,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "A8",
+       "A9",
+       "A10",
+       "A11"
+      ],
+      "widths": {
+       "A": 72
+      },
+      "bold": [
+       "A1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Minutes",
+       "A2": "4",
+       "A3": "7",
+       "A4": "9",
+       "A5": "12",
+       "A6": "6",
+       "A7": "15",
+       "A8": "8",
+       "A9": "11",
+       "A10": "5",
+       "A11": "18"
+      },
+      "cols": 2,
+      "rows": 12,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 72
+      },
+      "bold": [
+       "A1"
+      ],
+      "state": {
+       "expchart": [
+        "Histogram of A1:A11",
+        "Bins: width 5, underflow 5, overflow 15"
+       ]
+      }
+     },
+     "explain": "<p>The columns show 2, 4, 3, 1. Most people wait 5 to 10 minutes. The time of 15 minutes is in the bin 10 to 15.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Four columns",
+     "task": "<p>Change the histogram of the ages: use <strong>4</strong> bins and no overflow or underflow bin. Add the horizontal axis title <strong>Age</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Age",
+       "A2": "9",
+       "A3": "14",
+       "A4": "11",
+       "A5": "35",
+       "A6": "42",
+       "A7": "8",
+       "A8": "38",
+       "A9": "27",
+       "A10": "12",
+       "A11": "51",
+       "A12": "10",
+       "A13": "33",
+       "A14": "66",
+       "A15": "13",
+       "A16": "29",
+       "A17": "40"
+      },
+      "cols": 2,
+      "rows": 18,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "A8",
+       "A9",
+       "A10",
+       "A11",
+       "A12",
+       "A13",
+       "A14",
+       "A15",
+       "A16",
+       "A17"
+      ],
+      "widths": {
+       "A": 60
+      },
+      "bold": [
+       "A1"
+      ],
+      "state": {
+       "expchart": [
+        "Histogram of A1:A17",
+        "Bins: width 2"
+       ]
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Age",
+       "A2": "9",
+       "A3": "14",
+       "A4": "11",
+       "A5": "35",
+       "A6": "42",
+       "A7": "8",
+       "A8": "38",
+       "A9": "27",
+       "A10": "12",
+       "A11": "51",
+       "A12": "10",
+       "A13": "33",
+       "A14": "66",
+       "A15": "13",
+       "A16": "29",
+       "A17": "40"
+      },
+      "cols": 2,
+      "rows": 18,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 60
+      },
+      "bold": [
+       "A1"
+      ],
+      "state": {
+       "expchart": [
+        "Histogram of A1:A17",
+        "Bins: width 2",
+        "Bins: count 4",
+        "The horizontal axis title is Age"
+       ]
+      }
+     },
+     "explain": "<p>In Format Axis, choose Number of bins and type 4. The first bin starts at 8, the smallest age.</p>"
+    }
+   ],
+   "remember": [
+    "A histogram needs only one column of numbers. Excel does the counting.",
+    "A histogram counts numbers in ranges. A column chart compares separate things.",
+    "A number on the edge goes in the lower bin: 60 goes in 40 to 60, not in 60 to 80.",
+    "Bins that are too wide hide the shape. Bins that are too narrow make it hard to see."
+   ]
+  },
+  {
+   "id": "box-and-whisker",
+   "lesson": "box-and-whisker",
+   "title": "Box and Whisker",
+   "intro": "<p>This chart shows the middle, the spread and the unusual numbers of a list. It is best for comparing groups.</p>",
+   "terms": [
+    {
+     "term": "Box and whisker chart",
+     "say": "Shows how spread out the numbers are, so you can compare groups.",
+     "eg": "Weekday and Weekend"
+    },
+    {
+     "term": "Median",
+     "say": "The middle number when the numbers are in order.",
+     "eg": "38, 45, 52, 60, 65: the median is 52"
+    },
+    {
+     "term": "Quartiles",
+     "say": "Three numbers that split an ordered list into four equal parts.",
+     "eg": "45, 52 and 60"
+    },
+    {
+     "term": "Box",
+     "say": "The middle half of the numbers.",
+     "eg": "From 45 to 60"
+    },
+    {
+     "term": "Whiskers",
+     "say": "The lines that reach to the lowest and highest normal numbers.",
+     "eg": "38 and 65"
+    },
+    {
+     "term": "Outlier",
+     "say": "A number that is very far from the others. Excel shows it as a dot.",
+     "eg": "132"
+    },
+    {
+     "term": "Mean marker",
+     "say": "The x that shows the average.",
+     "eg": "74"
+    }
+   ],
+   "steps": [
+    "Put the group names in one column and the numbers in the next one.",
+    "Select both columns and choose Insert > Insert Statistic Chart > Box and Whisker.",
+    "Compare the lines in the boxes: they are the medians.",
+    "Compare the length of the boxes: a long box means more spread.",
+    "Look for dots, and check those numbers."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/box-from-ordered-list.svg",
+     "alt": "Seven numbers in order: 3, 5, 6, 8, 9, 12 and 13. The box goes from 5 to 12, the line in the box is at 8 and the whiskers reach 3 and 13",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/box-parts.svg",
+     "alt": "The parts of a box and whisker chart: the top whisker, the box, the median line, the x for the mean, the bottom whisker and a dot for an outlier",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/box-mean-and-median.svg",
+     "alt": "The same list twice. With 73 in the list the mean is 22 and the median is 14. With 17 in place of 73, the mean is 14 and the median is still 14",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Right-click a box in the chart &gt; <strong>Format Data Series</strong>.",
+    "note": "<strong>Exclusive</strong> and <strong>Inclusive</strong> are two ways to find the quartiles. The box can be a little different, but the median is the same. Use the same one for every chart in a report."
+   },
+   "example": {
+    "title": "Clear and cloudy nights",
+    "intro": "<p>How many people come on clear nights and on cloudy nights? Click each box.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Sky",
+      "B1": "Visitors",
+      "A2": "Clear",
+      "B2": "44",
+      "A3": "Clear",
+      "B3": "52",
+      "A4": "Clear",
+      "B4": "39",
+      "A5": "Clear",
+      "B5": "60",
+      "A6": "Clear",
+      "B6": "48",
+      "A7": "Clear",
+      "B7": "57",
+      "A8": "Clear",
+      "B8": "41",
+      "A9": "Cloudy",
+      "B9": "12",
+      "A10": "Cloudy",
+      "B10": "18",
+      "A11": "Cloudy",
+      "B11": "9",
+      "A12": "Cloudy",
+      "B12": "15",
+      "A13": "Cloudy",
+      "B13": "21",
+      "A14": "Cloudy",
+      "B14": "11",
+      "A15": "Cloudy",
+      "B15": "14"
+     },
+     "cols": 3,
+     "rows": 16,
+     "adv": [
+      "expcharts"
+     ],
+     "open": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3",
+      "A4",
+      "B4",
+      "A5",
+      "B5",
+      "A6",
+      "B6",
+      "A7",
+      "B7",
+      "A8",
+      "B8",
+      "A9",
+      "B9",
+      "A10",
+      "B10",
+      "A11",
+      "B11",
+      "A12",
+      "B12",
+      "A13",
+      "B13",
+      "A14",
+      "B14",
+      "A15",
+      "B15"
+     ],
+     "widths": {
+      "A": 70,
+      "B": 74
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "state": {
+      "expchart": [
+       "Box and Whisker chart of A1:B15",
+       "The chart title is Clear nights bring more people"
+      ]
+     }
+    },
+    "explain": [
+     "The median is 48 on clear nights and 14 on cloudy nights.",
+     "The box for clear nights goes from 41 to 57, so it is longer."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You delete every outlier.",
+     "why": "It can be a real number.",
+     "right": "Check it first, and keep it if it is right"
+    },
+    {
+     "wrong": "\"The line in the box is the average.\"",
+     "why": "The line is the median. The x is the average.",
+     "right": "Read the line and the x separately"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How long are the talks?",
+     "task": "<p>Make a box and whisker chart of the times. Give it the title <strong>Length of the talks</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Minutes",
+       "A2": "30",
+       "A3": "32",
+       "A4": "29",
+       "A5": "31",
+       "A6": "33",
+       "A7": "30",
+       "A8": "95"
+      },
+      "cols": 2,
+      "rows": 9,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "A8"
+      ],
+      "widths": {
+       "A": 72
+      },
+      "bold": [
+       "A1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Minutes",
+       "A2": "30",
+       "A3": "32",
+       "A4": "29",
+       "A5": "31",
+       "A6": "33",
+       "A7": "30",
+       "A8": "95"
+      },
+      "cols": 2,
+      "rows": 9,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 72
+      },
+      "bold": [
+       "A1"
+      ],
+      "state": {
+       "expchart": [
+        "Box and Whisker chart of A1:A8",
+        "The chart title is Length of the talks"
+       ]
+      }
+     },
+     "explain": "<p>One talk took 95 minutes, so there is a dot. The mean is 40, but the median is only 31.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Every night in the chart",
+     "task": "<p>Show the <strong>inner points</strong> and the <strong>mean line</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Sky",
+       "B1": "Visitors",
+       "A2": "Clear",
+       "B2": "44",
+       "A3": "Clear",
+       "B3": "52",
+       "A4": "Clear",
+       "B4": "39",
+       "A5": "Clear",
+       "B5": "60",
+       "A6": "Clear",
+       "B6": "48",
+       "A7": "Clear",
+       "B7": "57",
+       "A8": "Clear",
+       "B8": "41",
+       "A9": "Cloudy",
+       "B9": "12",
+       "A10": "Cloudy",
+       "B10": "18",
+       "A11": "Cloudy",
+       "B11": "9",
+       "A12": "Cloudy",
+       "B12": "15",
+       "A13": "Cloudy",
+       "B13": "21",
+       "A14": "Cloudy",
+       "B14": "11",
+       "A15": "Cloudy",
+       "B15": "14"
+      },
+      "cols": 3,
+      "rows": 16,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5",
+       "A6",
+       "B6",
+       "A7",
+       "B7",
+       "A8",
+       "B8",
+       "A9",
+       "B9",
+       "A10",
+       "B10",
+       "A11",
+       "B11",
+       "A12",
+       "B12",
+       "A13",
+       "B13",
+       "A14",
+       "B14",
+       "A15",
+       "B15"
+      ],
+      "widths": {
+       "A": 70,
+       "B": 74
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "expchart": [
+        "Box and Whisker chart of A1:B15"
+       ]
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Sky",
+       "B1": "Visitors",
+       "A2": "Clear",
+       "B2": "44",
+       "A3": "Clear",
+       "B3": "52",
+       "A4": "Clear",
+       "B4": "39",
+       "A5": "Clear",
+       "B5": "60",
+       "A6": "Clear",
+       "B6": "48",
+       "A7": "Clear",
+       "B7": "57",
+       "A8": "Clear",
+       "B8": "41",
+       "A9": "Cloudy",
+       "B9": "12",
+       "A10": "Cloudy",
+       "B10": "18",
+       "A11": "Cloudy",
+       "B11": "9",
+       "A12": "Cloudy",
+       "B12": "15",
+       "A13": "Cloudy",
+       "B13": "21",
+       "A14": "Cloudy",
+       "B14": "11",
+       "A15": "Cloudy",
+       "B15": "14"
+      },
+      "cols": 3,
+      "rows": 16,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 70,
+       "B": 74
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "expchart": [
+        "Box and Whisker chart of A1:B15",
+        "Inner points: on",
+        "Mean line: on"
+       ]
+      }
+     },
+     "explain": "<p>Both choices are in Format Data Series. The line joins the two x marks.</p>"
+    }
+   ],
+   "remember": [
+    "A long box means the middle numbers are spread out. A short box means they are close together.",
+    "The line in the box is the median. The x is the mean.",
+    "One very large number moves the mean a lot, but it hardly moves the median.",
+    "An outlier is not always a mistake. Check it before you delete it."
+   ]
+  },
+  {
+   "id": "waterfall-chart",
+   "lesson": "waterfall-chart",
+   "title": "Waterfall",
+   "intro": "<p>A waterfall chart answers the question: \"How did we get from this total to that total?\"</p>",
+   "terms": [
+    {
+     "term": "Waterfall chart",
+     "say": "Shows how a total goes up and down, step by step.",
+     "eg": "From 5,000 to 10,000"
+    },
+    {
+     "term": "Increase and Decrease",
+     "say": "Columns that add to the total or take away from it.",
+     "eg": "+6,200 and -4,300"
+    },
+    {
+     "term": "Set as total",
+     "say": "Makes a column start at 0 and show a whole amount.",
+     "eg": "Right-click > Set as Total"
+    },
+    {
+     "term": "Connector lines",
+     "say": "Thin lines that join each column to the next one.",
+     "eg": "Show connector lines"
+    }
+   ],
+   "steps": [
+    "Type the start, every step and the end in one column.",
+    "Use a minus sign for the amounts that go down.",
+    "Select the names and the numbers and insert the chart.",
+    "Set the first and the last column as totals.",
+    "Set each subtotal in the middle as a total too."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/waterfall-steps.svg",
+     "alt": "A waterfall chart. It starts at 800, goes up by 450 and 320, goes down by 500 and 380 and ends at 690",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/waterfall-set-as-total.svg",
+     "alt": "Before: the End column floats from 690 to 1,380. After Set as Total: the End column starts at 0 and stops at 690",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/waterfall-connector-lines.svg",
+     "alt": "On the left, the line to the End column is flat, so the total is right. On the right, the line goes up, so the total does not match the steps",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/waterfall-subtotal.svg",
+     "alt": "A waterfall chart with three whole columns: Sales 900, Net sales 800 and Profit 200. Refunds, Stock and Staff float between them",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Click the column once: Excel selects all the columns. Click it again: now only that column is selected. Then right-click &gt; <strong>Set as Total</strong>.",
+    "note": "On this page, use the <strong>Set as Total</strong> button above the chart."
+   },
+   "example": {
+    "title": "A month of money",
+    "intro": "<p>The observatory started with 600 and ended with 900. Start and End are totals.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Item",
+      "B1": "Amount",
+      "A2": "Start",
+      "B2": "600",
+      "A3": "Tickets",
+      "B3": "900",
+      "A4": "Shop",
+      "B4": "250",
+      "A5": "Repairs",
+      "B5": "-700",
+      "A6": "Power",
+      "B6": "-150",
+      "A7": "End",
+      "B7": "900"
+     },
+     "cols": 3,
+     "rows": 8,
+     "adv": [
+      "expcharts"
+     ],
+     "open": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3",
+      "A4",
+      "B4",
+      "A5",
+      "B5",
+      "A6",
+      "B6",
+      "A7",
+      "B7"
+     ],
+     "widths": {
+      "A": 104,
+      "B": 84
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "state": {
+      "expchart": [
+       "Waterfall chart of A1:B7",
+       "Set as total: Start, End",
+       "The chart title is From 600 to 900 in one month"
+      ]
+     }
+    },
+    "explain": [
+     "Tickets and Shop go up: 600 + 900 + 250 = 1,750.",
+     "Repairs and Power go down: 1,750 - 700 - 150 = 900."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The last column goes up to 1,800.",
+     "why": "End is not set as a total, so Excel adds it on top.",
+     "right": "Set End as a total"
+    },
+    {
+     "wrong": "Repairs is typed as 700.",
+     "why": "The chart goes up, but the money went out.",
+     "right": "Type -700"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fix the end",
+     "task": "<p>The last column is wrong. Set <strong>Start</strong> and <strong>End</strong> as totals.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Amount",
+       "A2": "Start",
+       "B2": "600",
+       "A3": "Tickets",
+       "B3": "900",
+       "A4": "Shop",
+       "B4": "250",
+       "A5": "Repairs",
+       "B5": "-700",
+       "A6": "Power",
+       "B6": "-150",
+       "A7": "End",
+       "B7": "900"
+      },
+      "cols": 3,
+      "rows": 8,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5",
+       "A6",
+       "B6",
+       "A7",
+       "B7"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "expchart": [
+        "Waterfall chart of A1:B7"
+       ]
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Amount",
+       "A2": "Start",
+       "B2": "600",
+       "A3": "Tickets",
+       "B3": "900",
+       "A4": "Shop",
+       "B4": "250",
+       "A5": "Repairs",
+       "B5": "-700",
+       "A6": "Power",
+       "B6": "-150",
+       "A7": "End",
+       "B7": "900"
+      },
+      "cols": 3,
+      "rows": 8,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "expchart": [
+        "Waterfall chart of A1:B7",
+        "Set as total: Start, End"
+       ]
+      }
+     },
+     "explain": "<p>Now both columns start at 0, and End stops at 900.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A year of members",
+     "task": "<p>Make a waterfall chart of the members. <strong>January</strong>, <strong>June</strong> and <strong>December</strong> are totals.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Members",
+       "A2": "January",
+       "B2": "120",
+       "A3": "Joined",
+       "B3": "45",
+       "A4": "Left",
+       "B4": "-25",
+       "A5": "June",
+       "B5": "140",
+       "A6": "Joined later",
+       "B6": "30",
+       "A7": "Left later",
+       "B7": "-10",
+       "A8": "December",
+       "B8": "160"
+      },
+      "cols": 3,
+      "rows": 9,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5",
+       "A6",
+       "B6",
+       "A7",
+       "B7",
+       "A8",
+       "B8"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Members",
+       "A2": "January",
+       "B2": "120",
+       "A3": "Joined",
+       "B3": "45",
+       "A4": "Left",
+       "B4": "-25",
+       "A5": "June",
+       "B5": "140",
+       "A6": "Joined later",
+       "B6": "30",
+       "A7": "Left later",
+       "B7": "-10",
+       "A8": "December",
+       "B8": "160"
+      },
+      "cols": 3,
+      "rows": 9,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "expchart": [
+        "Waterfall chart of A1:B8",
+        "Set as total: January, June, December"
+       ]
+      }
+     },
+     "explain": "<p>June is a subtotal in the middle: 120 + 45 - 25 = 140. The year ends with 160 members.</p>"
+    }
+   ],
+   "remember": [
+    "Type a minus sign for every amount that goes down.",
+    "Excel does not know which columns are totals. Set the first and last columns as totals yourself.",
+    "If you forget to set the last total, Excel adds it on top and the chart is wrong.",
+    "A subtotal in the middle must be set as a total too."
+   ]
+  },
+  {
+   "id": "funnel-chart",
+   "lesson": "funnel-chart",
+   "title": "Funnel",
+   "intro": "<p>In many processes, some people stop at each stage. A funnel chart shows where.</p>",
+   "terms": [
+    {
+     "term": "Funnel chart",
+     "say": "Shows how many are left at each stage.",
+     "eg": "4,000 visits, then 720 bookings"
+    },
+    {
+     "term": "Stage",
+     "say": "One step in a process.",
+     "eg": "Paid"
+    }
+   ],
+   "steps": [
+    "Type the stages in one column, from the first to the last.",
+    "Type how many are left at each stage in the next column.",
+    "Select both columns and insert the chart.",
+    "Look for the biggest drop between two bars."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/funnel-web-shop.svg",
+     "alt": "A funnel with five bars: 1,200 people opened the web shop, 1,000 looked at a towel, 400 put it in the basket, 320 typed an address and 280 paid",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/funnel-order.svg",
+     "alt": "On the left, bars in the order of a mixed list: they jump in and out. On the right, the same bars from the first stage to the last look like a funnel",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/funnel-biggest-drop.svg",
+     "alt": "A funnel with 1,200, 1,000, 400, 320 and 280 people. An arrow points at the step from 1,000 to 400, where 600 people leave",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/funnel-not-a-process.svg",
+     "alt": "Two lists. Visited, Chose and Paid is a process, so a funnel is right. Blue, Green and Red are separate things, so a column chart is right",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Insert Waterfall, Funnel, Stock, Surface or Radar Chart > Funnel",
+    "note": "You need Microsoft 365, or Excel 2021 or later. In Excel, point at a bar to see its number. The percentages are extra help on this page."
+   },
+   "example": {
+    "title": "From the poster to a ticket",
+    "intro": "<p>How many people who saw the poster bought a ticket?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Stage",
+      "B1": "People",
+      "A2": "Saw the poster",
+      "B2": "600",
+      "A3": "Visited the page",
+      "B3": "240",
+      "A4": "Chose a night",
+      "B4": "150",
+      "A5": "Paid",
+      "B5": "120"
+     },
+     "cols": 3,
+     "rows": 6,
+     "adv": [
+      "expcharts"
+     ],
+     "open": [
+      "A1",
+      "B1",
+      "A2",
+      "B2",
+      "A3",
+      "B3",
+      "A4",
+      "B4",
+      "A5",
+      "B5"
+     ],
+     "widths": {
+      "A": 132,
+      "B": 62
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "state": {
+      "expchart": [
+       "Funnel chart of A1:B5",
+       "The chart title is 20% of the readers buy a ticket"
+      ]
+     }
+    },
+    "explain": [
+     "The biggest drop is after the poster: 600 - 240 = 360 people.",
+     "120 of 600 people paid. That is 20%."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A funnel of the sales of four shops",
+     "why": "The shops are not stages.",
+     "right": "A column chart or a bar chart"
+    },
+    {
+     "wrong": "The stages in A to Z order",
+     "why": "The bars follow the rows, so they jump in and out.",
+     "right": "The order in which things happen"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Your first funnel",
+     "task": "<p>Make a funnel chart of the four stages. Give it the title <strong>Star evening sign-ups</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Stage",
+       "B1": "People",
+       "A2": "Saw the poster",
+       "B2": "600",
+       "A3": "Visited the page",
+       "B3": "240",
+       "A4": "Chose a night",
+       "B4": "150",
+       "A5": "Paid",
+       "B5": "120"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5"
+      ],
+      "widths": {
+       "A": 132,
+       "B": 62
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Stage",
+       "B1": "People",
+       "A2": "Saw the poster",
+       "B2": "600",
+       "A3": "Visited the page",
+       "B3": "240",
+       "A4": "Chose a night",
+       "B4": "150",
+       "A5": "Paid",
+       "B5": "120"
+      },
+      "cols": 3,
+      "rows": 6,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 132,
+       "B": 62
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "expchart": [
+        "Funnel chart of A1:B5",
+        "The chart title is Star evening sign-ups"
+       ]
+      }
+     },
+     "explain": "<p>Select A1:B5 and click Funnel. The title is in + Elements.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The right order",
+     "task": "<p>The rows are in the wrong order. Put them right, and make a funnel chart.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Stage",
+       "B1": "People",
+       "A2": "Came to a talk",
+       "B2": "80",
+       "A3": "Joined the club",
+       "B3": "20",
+       "A4": "Asked for a form",
+       "B4": "50"
+      },
+      "cols": 3,
+      "rows": 5,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4"
+      ],
+      "widths": {
+       "A": 132,
+       "B": 62
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Stage",
+       "B1": "People",
+       "A2": "Came to a talk",
+       "B2": "80",
+       "A3": "Asked for a form",
+       "B3": "50",
+       "A4": "Joined the club",
+       "B4": "20"
+      },
+      "cols": 3,
+      "rows": 5,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 132,
+       "B": 62
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "sort": true,
+      "state": {
+       "expchart": [
+        "Funnel chart of A1:B4"
+       ]
+      }
+     },
+     "explain": "<p>People come to a talk (80), ask for a form (50) and join the club (20).</p>"
+    }
+   ],
+   "remember": [
+    "Put the stages in order, from the first to the last. Excel does not sort them for you.",
+    "Look for the biggest drop between two stages. That is the first place to improve.",
+    "Use a funnel only when each stage is a part of the stage before it."
+   ]
+  },
+  {
+   "id": "sunburst-chart",
+   "lesson": "sunburst-chart",
+   "title": "Sunburst",
+   "intro": "<p>A sunburst chart shows groups inside groups. Read it from the middle to the outside.</p>",
+   "terms": [
+    {
+     "term": "Sunburst chart",
+     "say": "Shows groups inside groups, as rings.",
+     "eg": "Cafe > Drinks > Cold drinks"
+    },
+    {
+     "term": "Hierarchy",
+     "say": "Data in levels, with small groups inside bigger ones.",
+     "eg": "Area, type, item"
+    },
+    {
+     "term": "Ring",
+     "say": "One level of the data. The inside ring is the top level.",
+     "eg": "Tickets and Cafe"
+    }
+   ],
+   "steps": [
+    "Put the biggest groups in the first column.",
+    "Put the smaller groups in the next columns, and the numbers on the right.",
+    "Leave a cell empty if the group is the same as in the row above.",
+    "Select all the columns and choose Insert > Insert Hierarchy Chart > Sunburst.",
+    "Check that the inside ring has the right groups."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/sunburst-from-list.svg",
+     "alt": "A list with the columns Area, Type, Item and Sales. Arrows show that Area makes the inside ring, Type the middle ring and Item the outside ring",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/sunburst-rings.svg",
+     "alt": "A sunburst with three rings. Inside: Beach and Food. Middle: Towels, Toys, Ice cream and Drinks. Outside: the items",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/sunburst-empty-cells.svg",
+     "alt": "The word Beach is in the first row. Grey arrows show that the three empty cells under it mean Beach too. Food starts a new group",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/sunburst-one-level.svg",
+     "alt": "On the left, a sunburst with one level is one ring, like a doughnut chart. On the right, a bar chart of the same numbers is easier to compare",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Insert Hierarchy Chart > Sunburst",
+    "note": "<strong>Treemap</strong> is in the same menu. It shows the same kind of list as boxes inside boxes."
+   },
+   "example": {
+    "title": "What the observatory sells",
+    "intro": "<p>Click a part of the inside ring, and then a part of the middle ring.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Area",
+      "B1": "Type",
+      "C1": "Item",
+      "D1": "Sales",
+      "A2": "Tickets",
+      "B2": "Evening",
+      "C2": "Adult",
+      "D2": "500",
+      "C3": "Child",
+      "D3": "300",
+      "B4": "Day",
+      "C4": "School",
+      "D4": "200",
+      "A5": "Shop",
+      "B5": "Books",
+      "C5": "Star maps",
+      "D5": "150",
+      "C6": "Guides",
+      "D6": "100",
+      "B7": "Gifts",
+      "C7": "Posters",
+      "D7": "50"
+     },
+     "cols": 5,
+     "rows": 8,
+     "adv": [
+      "expcharts"
+     ],
+     "open": [
+      "A1",
+      "B1",
+      "C1",
+      "D1",
+      "A2",
+      "B2",
+      "C2",
+      "D2",
+      "C3",
+      "D3",
+      "B4",
+      "C4",
+      "D4",
+      "A5",
+      "B5",
+      "C5",
+      "D5",
+      "C6",
+      "D6",
+      "B7",
+      "C7",
+      "D7"
+     ],
+     "widths": {
+      "A": 62,
+      "B": 72,
+      "C": 84,
+      "D": 56
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "state": {
+      "expchart": [
+       "Sunburst chart of A1:D7",
+       "The chart title is Tickets bring in the most"
+      ]
+     }
+    },
+    "explain": [
+     "Tickets is 1,000 and Shop is 300.",
+     "Evening is 800 of the 1,000 for Tickets."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The items are in the first column.",
+     "why": "The items make the inside ring, and the groups are lost.",
+     "right": "Area first, item last"
+    },
+    {
+     "wrong": "Shop, shop and Shops in column A",
+     "why": "Two spellings make two groups.",
+     "right": "The same name every time, or empty cells"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three rings",
+     "task": "<p>Make a sunburst chart of the list. Give it the title <strong>Our sales</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Area",
+       "B1": "Type",
+       "C1": "Item",
+       "D1": "Sales",
+       "A2": "Tickets",
+       "B2": "Evening",
+       "C2": "Adult",
+       "D2": "500",
+       "C3": "Child",
+       "D3": "300",
+       "B4": "Day",
+       "C4": "School",
+       "D4": "200",
+       "A5": "Shop",
+       "B5": "Books",
+       "C5": "Star maps",
+       "D5": "150",
+       "C6": "Guides",
+       "D6": "100",
+       "B7": "Gifts",
+       "C7": "Posters",
+       "D7": "50"
+      },
+      "cols": 5,
+      "rows": 8,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "C3",
+       "D3",
+       "B4",
+       "C4",
+       "D4",
+       "A5",
+       "B5",
+       "C5",
+       "D5",
+       "C6",
+       "D6",
+       "B7",
+       "C7",
+       "D7"
+      ],
+      "widths": {
+       "A": 62,
+       "B": 72,
+       "C": 84,
+       "D": 56
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Area",
+       "B1": "Type",
+       "C1": "Item",
+       "D1": "Sales",
+       "A2": "Tickets",
+       "B2": "Evening",
+       "C2": "Adult",
+       "D2": "500",
+       "C3": "Child",
+       "D3": "300",
+       "B4": "Day",
+       "C4": "School",
+       "D4": "200",
+       "A5": "Shop",
+       "B5": "Books",
+       "C5": "Star maps",
+       "D5": "150",
+       "C6": "Guides",
+       "D6": "100",
+       "B7": "Gifts",
+       "C7": "Posters",
+       "D7": "50"
+      },
+      "cols": 5,
+      "rows": 8,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 62,
+       "B": 72,
+       "C": 84,
+       "D": 56
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "state": {
+       "expchart": [
+        "Sunburst chart of A1:D7",
+        "The chart title is Our sales"
+       ]
+      }
+     },
+     "explain": "<p>Select A1:D7. The chart has three rings and six items.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Stars are not planets",
+     "task": "<p>The list shows what visitors want to see. Orion and The Plough are not planets! Type <strong>Stars</strong> in the right cell.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Group",
+       "B1": "Name",
+       "C1": "Votes",
+       "A2": "Planets",
+       "B2": "Mars",
+       "C2": "40",
+       "B3": "Venus",
+       "C3": "30",
+       "B4": "Orion",
+       "C4": "60",
+       "B5": "The Plough",
+       "C5": "20"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "A2",
+       "B2",
+       "C2",
+       "B3",
+       "C3",
+       "B4",
+       "C4",
+       "B5",
+       "C5",
+       "A3",
+       "A4",
+       "A5"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 88,
+       "C": 56
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "expchart": [
+        "Sunburst chart of A1:C5"
+       ]
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Group",
+       "B1": "Name",
+       "C1": "Votes",
+       "A2": "Planets",
+       "B2": "Mars",
+       "C2": "40",
+       "B3": "Venus",
+       "C3": "30",
+       "B4": "Orion",
+       "C4": "60",
+       "B5": "The Plough",
+       "C5": "20",
+       "A4": "Stars"
+      },
+      "cols": 4,
+      "rows": 6,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 88,
+       "C": 56
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "state": {
+       "expchart": [
+        "Sunburst chart of A1:C5"
+       ]
+      }
+     },
+     "explain": "<p>Type it in A4. The empty cell A5 now means Stars too. Stars has 80 votes and Planets has 70.</p>"
+    }
+   ],
+   "remember": [
+    "Put the biggest group in the first column and the smallest group in the last text column.",
+    "The numbers go in the column on the right.",
+    "An empty cell means \"the same group as the row above\".",
+    "If there is only one level, a sunburst looks like a doughnut chart. Use a simpler chart."
+   ]
+  },
+  {
+   "id": "choosing-an-expert-chart",
+   "lesson": "choosing-an-expert-chart",
+   "title": "Choosing an Expert Chart",
+   "intro": "<p>The question decides the chart. Sometimes the best answer is a simple column chart.</p>",
+   "terms": [
+    {
+     "term": "Distribution",
+     "say": "How a set of numbers is spread out.",
+     "eg": "Most visits take 40 to 80 minutes"
+    },
+    {
+     "term": "Part of a whole",
+     "say": "How much each piece adds to the total.",
+     "eg": "Tickets are 75% of the takings"
+    }
+   ],
+   "steps": [
+    "Write down the question that the reader has.",
+    "Is it about spread, change, stages or groups?",
+    "Choose the chart for that kind of question.",
+    "Do the numbers come from a pivot table? Copy them and paste the values first.",
+    "Ask yourself: is a simple chart enough?"
+   ],
+   "images": [
+    {
+     "src": "excel-expert/choose-by-question.svg",
+     "alt": "Five questions with a small chart beside each one: spread, histogram. Compare spread, box and whisker. Change, waterfall. Stages, funnel. Groups in groups, sunburst",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/copy-pivot-results.svg",
+     "alt": "Three steps: a pivot table, then Copy and Paste Values into ordinary cells, then a waterfall chart of those cells",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/simple-chart-first.svg",
+     "alt": "The question: which stall sold the most? On the left, a box and whisker chart needs an explanation. On the right, a column chart answers at once",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "You need Microsoft 365, or Excel 2021 or later, on Windows or on a Mac. Can you not find one of these charts in your browser? Open the file in the Excel app."
+   },
+   "example": {
+    "title": "Four questions, four charts",
+    "intro": "<p>Read the important words in each question.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Question",
+      "B1": "Chart",
+      "A2": "How old are the visitors?",
+      "A3": "Which guide's talks vary more?",
+      "A4": "How did the cash change?",
+      "A5": "Where do sign-ups stop?",
+      "B2": "Histogram",
+      "B3": "Box and Whisker",
+      "B4": "Waterfall",
+      "B5": "Funnel"
+     },
+     "cols": 2,
+     "rows": 5,
+     "adv": [
+      "expcharts"
+     ],
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "target": [
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ],
+     "widths": {
+      "A": 170,
+      "B": 134
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fmt": {
+      "A2": {
+       "wr": true
+      },
+      "A3": {
+       "wr": true
+      },
+      "A4": {
+       "wr": true
+      },
+      "A5": {
+       "wr": true
+      }
+     },
+     "dv": [
+      {
+       "range": "B2:B5",
+       "type": "list",
+       "source": "Histogram, Box and Whisker, Waterfall, Funnel, Sunburst, Column"
+      }
+     ]
+    },
+    "explain": [
+     "\"How old\" needs ranges.",
+     "\"Vary more\" is about spread.",
+     "\"Change\" goes step by step.",
+     "\"Stop\" is about stages."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You choose the chart that looks best.",
+     "why": "It may not answer the question.",
+     "right": "Start with the question"
+    },
+    {
+     "wrong": "A box and whisker chart for one total from each shop",
+     "why": "There is no spread to show.",
+     "right": "A column chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Choose three",
+     "task": "<p>Choose the best chart for each question from the list in column B.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Question",
+       "B1": "Chart",
+       "A2": "What is in each area and type?",
+       "A3": "Which month had most visitors?",
+       "A4": "How long do people queue?"
+      },
+      "cols": 2,
+      "rows": 4,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "widths": {
+       "A": 170,
+       "B": 134
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       }
+      },
+      "dv": [
+       {
+        "range": "B2:B4",
+        "type": "list",
+        "source": "Histogram, Box and Whisker, Waterfall, Funnel, Sunburst, Column"
+       }
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Question",
+       "B1": "Chart",
+       "A2": "What is in each area and type?",
+       "A3": "Which month had most visitors?",
+       "A4": "How long do people queue?",
+       "B2": "Sunburst",
+       "B3": "Column",
+       "B4": "Histogram"
+      },
+      "cols": 2,
+      "rows": 4,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 170,
+       "B": 134
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       }
+      },
+      "dv": [
+       {
+        "range": "B2:B4",
+        "type": "list",
+        "source": "Histogram, Box and Whisker, Waterfall, Funnel, Sunburst, Column"
+       }
+      ]
+     },
+     "explain": "<p>Groups inside groups need a sunburst. Months are separate things, so a column chart is enough. Times go in ranges.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Answer the question",
+     "task": "<p>The question is: \"How did we get from 600 to 900?\" Make the right chart, and set its totals.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Amount",
+       "A2": "Start",
+       "B2": "600",
+       "A3": "Tickets",
+       "B3": "900",
+       "A4": "Shop",
+       "B4": "250",
+       "A5": "Repairs",
+       "B5": "-700",
+       "A6": "Power",
+       "B6": "-150",
+       "A7": "End",
+       "B7": "900"
+      },
+      "cols": 3,
+      "rows": 8,
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5",
+       "A6",
+       "B6",
+       "A7",
+       "B7"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Amount",
+       "A2": "Start",
+       "B2": "600",
+       "A3": "Tickets",
+       "B3": "900",
+       "A4": "Shop",
+       "B4": "250",
+       "A5": "Repairs",
+       "B5": "-700",
+       "A6": "Power",
+       "B6": "-150",
+       "A7": "End",
+       "B7": "900"
+      },
+      "cols": 3,
+      "rows": 8,
+      "adv": [
+       "expcharts"
+      ],
+      "widths": {
+       "A": 104,
+       "B": 84
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "state": {
+       "expchart": [
+        "Waterfall chart of A1:B7",
+        "Set as total: Start, End"
+       ]
+      }
+     },
+     "explain": "<p>The question is about a change from one total to another, so use a waterfall chart.</p>"
+    }
+   ],
+   "remember": [
+    "Start with the question, not with the chart.",
+    "These five charts cannot use a pivot table directly. Copy the results to ordinary cells first.",
+    "If a simple column chart answers the question, use the column chart."
+   ]
+  }
+ ]
+}

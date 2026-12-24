@@ -1,5 +1,5 @@
 """Writes the Excel Expert practice files and model answers into files/excel-expert/ (one pair per section).
-Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 7: pip install openpyxl XlsxWriter)
+Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 8: pip install openpyxl XlsxWriter; section 8 also needs node, playwright and Chrome)
 Each practice file has the same task as the section's project, so learners can try it in Excel itself. All data is original."""
 import sys
 from pathlib import Path
@@ -544,6 +544,137 @@ def section_7():
         print("wrote", path)
 
 
+def chart_pictures(jobs):
+    """PNG pictures of the page's own charts, for charts that a script cannot make in Excel. jobs: [(cells, solution lines)]."""
+    import json
+    import subprocess
+    from playwright.sync_api import sync_playwright
+    js = """const R=process.argv[1]+'/';globalThis.ExcelExpertCharts=require(R+'excel-expert-charts.js');globalThis.ExcelAdvanced=require(R+'excel-advanced.js');require(R+'excel-course.js');const E=globalThis.ExcelExpertCharts;
+const col=c=>c.charCodeAt(0)-65,read=cells=>b=>{const m=/([A-Z])(\\d+):([A-Z])(\\d+)/.exec(b),o=[];for(let r=+m[2];r<=+m[4];r++){const w=[];for(let c=col(m[1]);c<=col(m[3]);c++){const v=cells[String.fromCharCode(65+c)+r];w.push(v===undefined?null:v===''||isNaN(v)?v:Number(v));}o.push(w);}return o;};
+console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0,'utf8')).map(([cells,lines])=>{const rd=read(cells),ch=E.start(lines,rd);return [E.svg(ch,E.data(ch,rd),null),E.words(ch,E.data(ch,rd))];})))"""
+    run = subprocess.run(["node", "-e", js, str(OUT.parent.parent / "js")], input=json.dumps(jobs), capture_output=True, text=True, check=True)
+    css = (OUT.parent.parent / "css" / "styles.css").read_text(encoding="utf-8")
+    out = []
+    with sync_playwright() as p:
+        chrome = Path("/usr/bin/google-chrome")
+        b = p.chromium.launch(executable_path=str(chrome) if chrome.exists() else None, args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": 520, "height": 520}, device_scale_factor=2)
+        for svg_, words in json.loads(run.stdout):
+            pg.set_content(f'<style>{css}</style><style>body{{margin:0;background:#fff}}text{{font-family:Arial,sans-serif}}</style><div class="cx-pic" style="width:500px">{svg_}</div>')
+            out.append((pg.locator("svg").screenshot(), words))
+        b.close()
+    return out
+
+
+def section_8():
+    """The project of Section 8 (Treetop Trail). A script cannot make these five chart types, so the model answer has a picture of each finished chart, beside the finished numbers (formulas)."""
+    from io import BytesIO
+    import xlsxwriter
+    from make_excel_expert_section8 import VISITS, WEEKDAY, WEEKEND, MONEY, BOOKING, TAKINGS, TRAIL_ASKS, FINDINGS, TITLES, bins, box
+    from make_excel_advanced_section2 import table
+    steps = ["Project: Treetop Trail",
+             "Treetop Trail is a walk high in the trees, with a cafe. The manager wants five charts for the end-of-season report. All the data is made up.",
+             "You need Microsoft 365, or Excel 2021 or later, on Windows or on a Mac. In a browser, open the file in the Excel app if you cannot find a chart.",
+             "1. Visits sheet: make a histogram of the minutes (B1:B23). Use a bin width of 20, an underflow bin of 40 and an overflow bin of 100. The columns show 1, 11, 7, 2 and 1.",
+             "2. Visits sheet: make a box and whisker chart of A1:B23. The weekday median is 52 and the weekend median is 71. Excel uses Exclusive median. If your boxes are different, check Format Data Series.",
+             "3. Check that the outlier points and the mean markers show. The unusual visit is 132 minutes. The weekend mean is 74.",
+             "4. Money sheet: make a waterfall chart of A1:B8. The last column goes up to 20,000. That is wrong.",
+             "5. Set Opening balance and Closing balance as totals: click the column two times, then right-click > Set as Total. Now the chart goes from 5,000 to 10,000.",
+             "6. Booking sheet: make a funnel chart of A1:B6. In B8, work out the biggest drop (2,200). In B9, work out what part of the visitors pay (18%).",
+             "7. Takings sheet: make a sunburst chart of A1:D9. Tickets is 18,400 and Cafe is 6,200.",
+             "8. Questions sheet: choose the best chart for each question from the list in column B.",
+             "9. Give every chart a title that says what it shows. Findings sheet: write one sentence for each chart.",
+             "10. Save your work: Ctrl + S (Mac: Command + S)."]
+    hb, wd, we = bins(WEEKDAY + WEEKEND, 40, 20, 100), box(WEEKDAY), box(WEEKEND)
+    num = lambda rows: [[int(v) if v.lstrip("-").isdigit() else v for v in row] for row in rows]
+    pics = chart_pictures([
+        (table(["Day", "Minutes"], VISITS), ["Histogram of B1:B23", "Bins: width 20, underflow 40, overflow 100", "The data labels are on", "The horizontal axis title is Minutes", "The chart title is " + TITLES["hist"]]),
+        (table(["Day", "Minutes"], VISITS), ["Box and Whisker chart of A1:B23", "The data labels are on", "The vertical axis title is Minutes", "The chart title is " + TITLES["box"]]),
+        (table(["Item", "Amount"], MONEY), ["Waterfall chart of A1:B8", "Set as total: Opening balance, Closing balance", "The chart title is " + TITLES["fall"]]),
+        (table(["Stage", "People"], BOOKING), ["Funnel chart of A1:B6", "The chart title is " + TITLES["funnel"]]),
+        (table(["Area", "Type", "Item", "Takings"], TAKINGS), ["Sunburst chart of A1:D9", "The chart title is " + TITLES["sun"]])])
+    for answer in (False, True):
+        path = OUT / f"section-8-{'model-answer' if answer else 'practice'}.xlsx"
+        wb = xlsxwriter.Workbook(str(path))
+        fm = lambda **k: wb.add_format(k)
+        bold, note, n0, pct, wrap, fill = fm(bold=True), fm(italic=True, font_color="#1F4E79"), fm(num_format="#,##0"), fm(num_format="0%"), fm(text_wrap=True, valign="top"), fm(bg_color="#FFF2CC", border=1, border_color="#D6B656")
+        info = wb.add_worksheet("Task")
+        info.set_column("A:A", 170)
+        lines = ["Model answer: compare it with your own work.", "The charts here are pictures, so you cannot click them. The numbers beside them are formulas. Your charts can have other colours."] if answer else steps
+        for r, line in enumerate(lines):
+            info.write_string(r, 0, line, note if answer or r in (1, 2) else bold if r == 0 else None)
+
+        def sheet_(name, heads, rows, widths):
+            ws = wb.add_worksheet(name)
+            for c, w in enumerate(widths):
+                ws.set_column(c, c, w)
+            for c, h in enumerate(heads):
+                ws.write_string(0, c, h, bold)
+            for r, row in enumerate(num(rows), 1):
+                for c, v in enumerate(row):
+                    if v != "":
+                        ws.write(r, c, v, n0 if isinstance(v, int) else None)
+            return ws
+
+        def pic(ws, at, k):
+            ws.insert_image(at, f"chart{k}.png", {"image_data": BytesIO(pics[k][0]), "x_scale": 0.5, "y_scale": 0.5, "description": "Picture of the finished chart. " + pics[k][1]})
+
+        vs = sheet_("Visits", ["Day", "Minutes"], VISITS, [11, 9] + ([3, 20, 11, 11, 3] if answer else []))
+        mo = sheet_("Money", ["Item", "Amount"], MONEY, [18, 10] + ([14, 3] if answer else []))
+        bo = sheet_("Booking", ["Stage", "People"], BOOKING, [26, 9] + ([3] if answer else []))
+        ta = sheet_("Takings", ["Area", "Type", "Item", "Takings"], TAKINGS, [10, 10, 14, 10] + ([3, 12, 10, 10, 3] if answer else []))
+        bo.write_string("A8", "Biggest drop")
+        bo.write_string("A9", "Paid, of all visitors")
+        for c in ("B8", "B9"):
+            bo.write_blank(c, None, fill)
+        qs = wb.add_worksheet("Questions")
+        qs.set_column("A:A", 36)
+        qs.set_column("B:B", 20)
+        qs.write_row("A1", ["Question", "Chart"], bold)
+        for r, (q, a) in enumerate(TRAIL_ASKS, 1):
+            qs.write_string(r, 0, q)
+            qs.write(r, 1, a if answer else None, fill)
+        qs.data_validation("B2:B5", {"validate": "list", "source": ["Histogram", "Box and Whisker", "Waterfall", "Funnel", "Sunburst", "Column"]})
+        fi = wb.add_worksheet("Findings")
+        fi.set_column("A:A", 20)
+        fi.set_column("B:B", 60)
+        fi.write_row("A1", ["Chart", "What to notice"], bold)
+        for r, (n, t) in enumerate(FINDINGS, 1):
+            fi.write_string(r, 0, n)
+            fi.write(r, 1, t if answer else None, fm(text_wrap=True, bg_color="#FFF2CC", border=1, border_color="#D6B656"))
+        if answer:
+            vs.write_row("D1", ["Bin", "Visits"], bold)
+            for r, (t, f, v) in enumerate((("40 or less", '=COUNTIF(B2:B23,"<=40")', hb[0]), ("40 to 60", '=COUNTIFS(B2:B23,">40",B2:B23,"<=60")', hb[1]), ("60 to 80", '=COUNTIFS(B2:B23,">60",B2:B23,"<=80")', hb[2]), ("80 to 100", '=COUNTIFS(B2:B23,">80",B2:B23,"<=100")', hb[3]), ("More than 100", '=COUNTIF(B2:B23,">100")', hb[4])), 1):
+                vs.write_string(r, 3, t)
+                vs.write_formula(r, 4, f, None, v)
+            vs.write_row("D9", ["", "Weekday", "Weekend"], bold)
+            for r, (t, f, k) in enumerate((("Quartile 1", "QUARTILE.EXC({},1)", "q1"), ("Median", "MEDIAN({})", "med"), ("Quartile 3", "QUARTILE.EXC({},3)", "q3"), ("Mean", "AVERAGE({})", "mean"), ("Longest visit", "MAX({})", None)), 9):
+                vs.write_string(r, 3, t)
+                for c, rng, q, l in ((4, "B2:B12", wd, WEEKDAY), (5, "B13:B23", we, WEEKEND)):
+                    vs.write_formula(r, c, "=" + f.format(rng).replace("QUARTILE.EXC", "_xlfn.QUARTILE.EXC"), None, q[k] if k else max(l))
+            vs.write_string("D16", "The weekend outlier is 132.", note)
+            pic(vs, "H1", 0)
+            pic(vs, "H20", 1)
+            mo.write_string("C1", "Balance", bold)
+            run = 0
+            for r, (_, v) in enumerate(MONEY[:-1], 2):
+                run += int(v)
+                mo.write_formula(f"C{r}", f"=SUM(B$2:B{r})", n0, run)
+            mo.write_formula("C8", "=B8", n0, 10000)
+            pic(mo, "E1", 2)
+            bo.write_formula("B8", "=B2-B3", n0, 2200)
+            bo.write_formula("B9", "=B6/B2", pct, 0.18)
+            pic(bo, "D1", 3)
+            ta.write_row("F1", ["Area", "Total", "Share"], bold)
+            for r, (n, rng, v) in enumerate((("Tickets", "D2:D5", 18400), ("Cafe", "D6:D9", 6200), ("Total", "D2:D9", 24600)), 2):
+                ta.write_string(f"F{r}", n)
+                ta.write_formula(f"G{r}", f"=SUM({rng})", n0, v)
+                ta.write_formula(f"H{r}", f"=G{r}/G$4", pct, v / 24600)
+            pic(ta, "J1", 4)
+        wb.close()
+        print("wrote", path)
+
+
 def what_if(path, sheet, answers, row, col, scens):
     """Turns typed answers into a real Data Table and adds scenarios. In the file, the first answer holds <f t="dataTable" .../>, and every answer keeps its value."""
     import re
@@ -585,5 +716,5 @@ def add_ranges(path, sheet, ranges):
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8"]:
         globals()[f"section_{n}"]()
