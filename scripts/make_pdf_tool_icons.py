@@ -603,6 +603,28 @@ def _(i):
     ])
 
 
+@tool("flowchart-creator")            # a small flowchart: a green start, a yellow decision, two white steps
+def _(i):
+    art(i, [
+        "................",
+        "....NNNNNNNN....",
+        "...NNNNNNNNNN...",
+        "....NNNNNNNN....",
+        ".......KK.......",
+        ".......AA.......",
+        ".....AAAAAA.....",
+        "...AAAAAAAAAAKK.",
+        ".....AAAAAA...K.",
+        ".......AA.....K.",
+        ".......KK.....K.",
+        ".......KK.....K.",
+        ".WWWWWWWW..WWWWW",
+        ".WGGGGGGW..WGGGW",
+        ".WWWWWWWW..WWWWW",
+        "................",
+    ])
+
+
 @tool("qr-code-generator")            # a small QR code: three finder squares and a scatter of data squares
 def _(i):
     art(i, [

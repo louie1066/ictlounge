@@ -258,6 +258,22 @@
     ]
   },
   {
+    "id": "flowchart-creator",
+    "title": "Flowchart Creator",
+    "group": "Coding tools",
+    "blurb": "Draw flowcharts and run them step by step",
+    "page_title": "Flowchart Creator: Draw and Run Flowcharts Free Online",
+    "summary": "Draw a flowchart with the standard symbols, join the steps with arrows, then run it and watch each step. A trace table shows how the values change. You can also turn pseudocode into a flowchart. It runs in your browser, so nothing is sent anywhere.",
+    "description": "Free online flowchart maker for students. Draw flowcharts with standard symbols, run them step by step with a trace table, or turn pseudocode into a flowchart.",
+    "pdf": false,
+    "scripts": [
+      "flowchart-core.js",
+      "flowchart-examples.js",
+      "flowchart-board.js",
+      "flowchart-creator.js"
+    ]
+  },
+  {
     "id": "python-editor",
     "title": "Python Editor",
     "group": "Coding tools",

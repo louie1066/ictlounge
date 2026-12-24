@@ -5898,6 +5898,123 @@ html.js .share { display: block; }
 .lg-results .tt-table tr.lg-now td.tt-in { background: #fef3c7; color: #1f2937; }
 @media print { .lg-palette, .lg-tools, .lg-row .quiz-button { display: none; } }
 
+/* Flowchart Creator (content/tools/flowchart-creator.html, js/flowchart-board.js). The frame, zoom buttons and selection box are the .lg- styles above.
+   Each kind of symbol has its own colour; .fc--plain (Colours not ticked) is black and white, like an exam paper. */
+.fc { --fc-start: #dcfce7; --fc-start-edge: #15803d; --fc-io: #dbeafe; --fc-io-edge: #1d4ed8; --fc-process: #fef9c3; --fc-process-edge: #a16207;
+  --fc-decision: #f3e8ff; --fc-decision-edge: #7e22ce; --fc-sub: #ccfbf1; --fc-sub-edge: #0f766e; --fc-wire: #1f2937; --fc-now: #ea580c; }
+:root[data-theme="dark"] .fc { --fc-start: #14532d; --fc-start-edge: #4ade80; --fc-io: #1e3a8a; --fc-io-edge: #93c5fd; --fc-process: #5b3a09; --fc-process-edge: #fcd34d;
+  --fc-decision: #4c1d79; --fc-decision-edge: #d8b4fe; --fc-sub: #134e4a; --fc-sub-edge: #5eead4; --fc-wire: #cbd5e1; --fc-now: #fb923c; }
+.fc-shape { stroke-width: 2; stroke-linejoin: round; }
+.fc-terminator { fill: var(--fc-start); stroke: var(--fc-start-edge); }
+.fc-io { fill: var(--fc-io); stroke: var(--fc-io-edge); }
+.fc-process { fill: var(--fc-process); stroke: var(--fc-process-edge); }
+.fc-decision { fill: var(--fc-decision); stroke: var(--fc-decision-edge); }
+.fc-subroutine { fill: var(--fc-sub); stroke: var(--fc-sub-edge); }
+.fc-shape.fc-inner { fill: none; pointer-events: none; }
+.fc--plain .fc-shape:not(.fc-inner) { fill: var(--surface); }
+.fc--plain .fc-shape { stroke: var(--text); }
+.fc-text, .fc-answer { font: 13px Consolas, Menlo, "DejaVu Sans Mono", monospace; fill: var(--text); pointer-events: none; }
+:root[data-theme="light"] .fc-text, :root[data-theme="light"] .fc-answer { fill: #111827; }
+.fc-text { text-anchor: middle; }
+.fc-answer { font-weight: 700; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.fc-part { cursor: grab; touch-action: none; }
+.fc-part[role="img"] { cursor: default; touch-action: auto; }
+.fc-part:focus { outline: none; }
+.fc-part:focus-visible .fc-shape:not(.fc-inner) { stroke: var(--accent-cyan); stroke-width: 4; }
+.fc-wire { fill: none; stroke: var(--fc-wire, var(--text)); stroke-width: 2; stroke-linejoin: round; pointer-events: none; }
+.fc-head { fill: var(--fc-wire, var(--text)); pointer-events: none; }
+.fc-line { cursor: pointer; }
+.fc-line.fc-picked .fc-wire { stroke: #2563eb; stroke-width: 4; stroke-dasharray: 7 5; }
+.fc-line.fc-picked .fc-head { fill: #2563eb; }
+:root[data-theme="dark"] .fc-line.fc-picked .fc-wire { stroke: #60a5fa; }
+:root[data-theme="dark"] .fc-line.fc-picked .fc-head { fill: #60a5fa; }
+.fc-now-line .fc-wire { stroke: var(--fc-now); stroke-width: 4; }
+.fc-now-line .fc-head { fill: var(--fc-now); }
+.fc-now-part .fc-shape:not(.fc-inner) { stroke: var(--fc-now); stroke-width: 5; }
+/* Joining points: on the selected symbol, under the mouse, and on every symbol while an arrow is being joined */
+.fc-pin { visibility: hidden; cursor: crosshair; }
+.fc-picked .fc-pin, .fc-joining .fc-pin { visibility: visible; }
+@media (hover: hover) and (pointer: fine) { .fc-part:hover .fc-pin { visibility: visible; } }
+.fc-dot { fill: var(--surface); stroke: #2563eb; stroke-width: 2.5; }
+.fc-joining .fc-dot, .fc-pin:hover .fc-dot { fill: #2563eb; }
+.fc-pin-first .fc-dot { fill: #f59e0b; }
+.fc-rubber { fill: none; stroke: #2563eb; stroke-width: 3; stroke-dasharray: 7 5; pointer-events: none; }
+.fc-hint { max-width: min(340px, calc(100vw - 16px)); white-space: normal; }
+
+.fc-code { margin: 0 0 14px; }
+.fc-codetext { width: 100%; min-height: 9rem; font-family: Consolas, Menlo, "DejaVu Sans Mono", monospace; resize: vertical; }
+.fc-code .tt-buttons { margin-top: 8px; }
+.fc-palette .fc-add { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 6.2rem; padding: 5px 8px; }
+.fc-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); gap: 6px 14px; margin: 0 0 10px; }
+.fc-edit label, .fc-files label { display: block; margin: 0 0 4px; font-weight: 700; }
+.fc-edit .pdf-text { max-width: none; }
+.fc-edit textarea { height: 3.6rem; min-height: 0; resize: none; line-height: 1.35; }
+.fc-edit .lg-row .quiz-button { align-self: stretch; min-width: 44px; font-size: 1.2rem; }
+.fc-joinbox select { width: 100%; min-height: 44px; }
+.fc-edit :is(select, button):disabled { opacity: 0.6; }
+.fc-edit textarea::placeholder { color: var(--text-muted); opacity: 1; }
+.fc-words { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; }
+.fc-words select { width: auto; }
+.fc-problems { margin: 6px 0 10px; }
+.fc-find { padding: 4px 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fc-find:hover { background: var(--current-row); }
+.fc-find:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.fc-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0 0 16px; }
+.fc-main .lg-frame { margin: 0; }
+.fc-run { min-width: 0; }
+.fc-runbuttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fc-runbuttons .quiz-button { min-height: 44px; }
+.fc-speed { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 0.92rem; }
+.fc-speed input { flex: 1 1 auto; min-width: 0; min-height: 32px; accent-color: var(--btn-main-bg); }
+.fc-now { min-height: 4.2em; margin: 6px 0; padding: 6px 10px; border-left: 4px solid var(--fc-now); background: var(--bg); overflow-wrap: anywhere; }
+.fc-ask { margin: 8px 0 10px; }
+.fc-ask[hidden], .fc-ask .lg-row[hidden] { display: none; }
+.fc-ask label { display: block; margin: 0 0 4px; font-weight: 700; overflow-wrap: anywhere; }
+.fc-ask .quiz-button { min-height: 44px; min-width: 4.5rem; }
+.fc-label { margin: 8px 0 4px; font-weight: 700; }
+.fc-output, .fc-trace { overflow: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.fc-output { height: 5.6rem; padding: 6px 10px; white-space: pre-wrap; overflow-wrap: anywhere; font: 0.95rem/1.45 Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+.fc-trace { max-height: 15rem; }
+.fc-trace .nt-note { margin: 6px 10px; }
+.fc :is(.fc-output, .fc-trace):focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.fc-table { width: max-content; min-width: 100%; margin: 0; border-collapse: collapse; font: 0.92rem/1.4 Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+.fc-table :is(th, td) { padding: 5px 8px; border: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.fc-table th { position: sticky; top: 0; background: var(--table-head); color: var(--title); }
+.fc-table .fc-newrow td { background: var(--current-row); }
+.fc-files { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin: 16px 0 0; }
+.fc-files > div:first-child { flex: 1 1 14rem; max-width: 24rem; }
+.fc-files .pdf-text { width: 100%; }
+.fc-files .tt-buttons { margin: 0; }
+.fc-key td { vertical-align: middle; }
+.fc-key td:first-child { width: 190px; text-align: center; }
+.fc-key svg { display: inline-block; max-width: 100%; height: auto; }
+.fc-write code { white-space: nowrap; }
+@media (min-width: 900px) { .fc-main:not(.fc-main--wide) { grid-template-columns: minmax(0, 1fr) 290px; } }
+.fc-stage.lg--full > * { flex-shrink: 0; }
+.fc-stage.lg--full .fc-main { flex: 1 1 0; min-height: 340px; margin: 0; grid-template-rows: minmax(0, 1fr); }
+.fc-stage.lg--full .fc-frame { height: 100%; }
+.fc-stage.lg--full .fc-run { overflow: auto; }
+/* Phones and tablets: the board comes straight after the buttons, and the text box is right above it, so a tapped symbol and its text are seen together */
+@media (max-width: 899.98px) {
+  .fc-stage { display: flex; flex-direction: column; }
+  .fc-stage .fc-main { display: contents; }
+  .fc-stage :is(.fc-frame, .fc-edit) { order: 1; margin: 0 0 12px; }
+  .fc-stage .lg-tools { order: 2; margin: 0 0 14px; }
+  .fc-stage .fc-run { order: 3; margin: 0 0 14px; }
+  .fc-stage.lg--full .fc-frame { flex: 0 0 auto; height: 48vh; }
+  .fc-runbuttons { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 767.98px) {
+  .fc-palette { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fc-palette .fc-add { min-width: 0; padding: 5px 2px; }
+  .fc-edit { grid-template-columns: minmax(0, 1fr); }
+  .fc-runbuttons .quiz-button { padding: 6px 2px; }
+  .fc-now { min-height: 3em; }
+  .fc-key td:first-child { width: 38%; }
+  .fc-write code { white-space: normal; }
+}
+@media print { .fc { display: none; } }
+
 /* ---------- Header menu redesign (13 Dec 2026) ----------
    Tablet and up only (768px+). Phones keep the slide-in menu. This block comes last so it overrides the older chip and panel
    rules above; those stay as the fallback for visitors without JavaScript. No JavaScript changes: main.js still opens and closes
