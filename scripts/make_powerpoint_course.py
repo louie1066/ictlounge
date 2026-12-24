@@ -7,7 +7,8 @@ from pathlib import Path
 from make_powerpoint_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "powerpoint-course"
-BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides", 3: "section-3-text-on-slides", 4: "section-4-themes-and-backgrounds", 5: "section-5-pictures", 6: "section-6-shapes-and-text-boxes"}   # section number -> its picture
+BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides", 3: "section-3-text-on-slides", 4: "section-4-themes-and-backgrounds", 5: "section-5-pictures", 6: "section-6-shapes-and-text-boxes", 7: "section-7-tables-and-charts"}   # section number -> its picture
+HALF = {7}   # sections with lessons but no notes page and practice files yet (PR 7b adds them)
 PRACTICE_TEXT = {2: "It has another mixed-up talk, about starting a book club, so you can do the same jobs in the real program.",
                  3: "It is another talk with too much text, about baking bread, so you can do the same jobs in the real program.",
                  4: "It is another talk with a mix of looks, about looking after a bike, so you can do the same jobs in the real program.",
@@ -20,7 +21,7 @@ SECTIONS = [
     ("Themes and Backgrounds", "Give every slide the same look with a theme, change its colours and fonts, and choose a clear background."),
     ("Pictures", "Insert, resize, move and crop pictures, write alt text, and find pictures you are allowed to use."),
     ("Shapes and Text Boxes", "Draw with shapes, line them up, group them, and make a simple diagram."),
-    ("Tables and Charts", "Choose between words, a table and a chart, and make each one easy to read."),
+    ("Tables and Charts", "Choose between words, a table and a chart, and make each one easy to read. The table lessons are ready. Charts, the quiz and the project are coming next."),
     ("Transitions and Animations", "Make slides and points appear one at a time, and learn when movement gets in the way."),
     ("Ready to Present", "Write speaker notes, add slide numbers, check your slides, practise your talk and print handouts."),
     ("Final Project: Join Our Community Garden", "Plan and build a whole talk with a picture, a diagram and a chart, then print your certificate."),
@@ -57,6 +58,8 @@ for n, (title, summary) in enumerate(SECTIONS, 1):
         sec.update({"picture": {"src": f"powerpoint-course/{BUILT[n]}.svg", "width": 480, "height": 340, "alt": ALT[BUILT[n]]},
                     "file": f"section-{n}.json", "notes": f"notes-{n}.json",
                     "practice": {"file": f"powerpoint-course/section-{n}-practice.pptx", "answer": f"powerpoint-course/section-{n}-model-answer.pptx"}})
+    if n in HALF:
+        del sec["notes"], sec["practice"]
     if n in PRACTICE_TEXT:
         sec["practice"]["text"] = PRACTICE_TEXT[n]
     course["sections"].append(sec)

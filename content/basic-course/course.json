@@ -65,12 +65,22 @@
    "title": "Repeat, Colour and Sound",
    "summary": "Repeat lines, change the colours, place text anywhere on the screen and play notes. Ends with a moving title screen.",
    "file": "section-3.json",
-   "notes": "notes-3.json"
+   "notes": "notes-3.json",
+   "picture": {
+    "src": "basic-course/section-3-repeat-colour-and-sound.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A TV with a blue edge and a black screen full of stars, with STAR RESCUE in yellow and GET READY in light blue. Under it, the lines FOR and NEXT with an arrow back, and piano keys with a note"
+   }
   },
   {
    "number": 4,
+     "picture": {"src": "basic-course/section-4-draw-your-ship.svg", "width": 480, "height": 340,
+                 "alt": "The Star Rescue ship on a grid of 16 x 16 pixels, with the line DATA 1,1,3,3 under it, and a black TV screen with a red meteor, a green alien, a yellow astronaut and a white ship"},
    "title": "Draw Your Ship",
-   "summary": "Draw your own pictures on a grid of 8 x 8 dots, and turn them into letters that BASIC can print."
+   "summary": "Draw your own pictures on a grid of 8 x 8 pixels, and print them like letters. Ends with the ship, meteor, alien and astronaut of Star Rescue.",
+   "file": "section-4.json",
+   "notes": "notes-4.json"
   },
   {
    "number": 5,

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A heart on a grid of 8 x 8 pixels. Beside each row is the same row as text, with # for on and a dot for off, such as .##..##. for row 1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan a picture: on or off</text>
+  <rect x="80" y="76" width="320" height="320" fill="#ffffff"/>
+  <path d="M120 116h40v40h-40zM160 116h40v40h-40zM280 116h40v40h-40zM320 116h40v40h-40zM80 156h40v40h-40zM120 156h40v40h-40zM160 156h40v40h-40zM200 156h40v40h-40zM240 156h40v40h-40zM280 156h40v40h-40zM320 156h40v40h-40zM360 156h40v40h-40zM80 196h40v40h-40zM120 196h40v40h-40zM160 196h40v40h-40zM200 196h40v40h-40zM240 196h40v40h-40zM280 196h40v40h-40zM320 196h40v40h-40zM360 196h40v40h-40zM120 236h40v40h-40zM160 236h40v40h-40zM200 236h40v40h-40zM240 236h40v40h-40zM280 236h40v40h-40zM320 236h40v40h-40zM160 276h40v40h-40zM200 276h40v40h-40zM240 276h40v40h-40zM280 276h40v40h-40zM200 316h40v40h-40zM240 316h40v40h-40z" fill="#b91c1c"/>
+  <path d="M80 76v320M120 76v320M160 76v320M200 76v320M240 76v320M280 76v320M320 76v320M360 76v320M400 76v320M80 76h320M80 116h320M80 156h320M80 196h320M80 236h320M80 276h320M80 316h320M80 356h320M80 396h320" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <text x="58" y="104" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">0</text>
+  <text x="420" y="104" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">........</text>
+  <text x="58" y="144" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">1</text>
+  <text x="420" y="144" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">.##..##.</text>
+  <text x="58" y="184" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">2</text>
+  <text x="420" y="184" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">########</text>
+  <text x="58" y="224" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">3</text>
+  <text x="420" y="224" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">########</text>
+  <text x="58" y="264" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">4</text>
+  <text x="420" y="264" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">.######.</text>
+  <text x="58" y="304" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">5</text>
+  <text x="420" y="304" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">..####..</text>
+  <text x="58" y="344" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">6</text>
+  <text x="420" y="344" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">...##...</text>
+  <text x="58" y="384" font-size="22" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">7</text>
+  <text x="420" y="384" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">........</text>
+  <text x="240" y="432" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">The grid</text>
+  <text x="492" y="432" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">The same in text</text>
+  <text x="320" y="466" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve"># is on, and . is off</text>
+</svg>

@@ -10,6 +10,7 @@ from make_html_diagrams import INK, LINE, BLUE, PURPLE, GREEN, AMBER, RED, C_TEX
 from make_basic_section1 import ALT   # noqa: E402
 import make_basic_section2   # noqa: E402,F401  (adds its alt text to ALT)
 import make_basic_section3   # noqa: E402,F401
+import make_basic_section4 as s4   # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "basic-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -482,7 +483,170 @@ def section_3():
 
 
 
+def grid(x, y, cell, squares, wide=1, on=INK, off="#ffffff", line="#94a3b8"):
+    """A picture on squared paper. squares: 8 numbers for each character square, as in DATA. wide: how many squares side by side.
+    on: a colour, or a list with one colour for each square."""
+    out, n = [], len(squares) // 8
+    tall = n // wide
+    out.append(f'<rect x="{x}" y="{y}" width="{cell * 8 * wide}" height="{cell * 8 * tall}" fill="{off}"/>')
+    for q in range(n):
+        d = "".join(f"M{x + (q % wide * 8 + c) * cell:g} {y + (q // wide * 8 + r) * cell:g}h{cell:g}v{cell:g}h-{cell:g}z" for r in range(8) for c in range(8) if squares[q * 8 + r] >> (7 - c) & 1)
+        out.append(f'<path d="{d}" fill="{on if isinstance(on, str) else on[q]}"/>')
+    if line:
+        d = "".join(f"M{x + k * cell:g} {y}v{cell * 8 * tall:g}" for k in range(8 * wide + 1)) + "".join(f"M{x} {y + k * cell:g}h{cell * 8 * wide:g}" for k in range(8 * tall + 1))
+        out.append(f'<path d="{d}" stroke="{line}" stroke-width="1.5" fill="none"/>')
+    return out
+
+
+def four_squares(name, title, rows, letters, first, col, foot):
+    """A big picture cut into its four character squares, with the letter and the number of each."""
+    parts = [head(title), *grid(176, 72, 18, rows, 2, on=col), f'<path d="M176 72h288v288h-288zM320 72v288M176 216h288" stroke="{PURPLE[1]}" stroke-width="5" fill="none"/>']
+    for k, letter in enumerate(letters):
+        x, y = (88, 552)[k % 2], (128, 272)[k // 2]
+        parts += [text(x, y, letter, size=40, bold=True, mono=True, fill=PURPLE[1]), text(x, y + 38, f"CHR$ {first + k}", size=24, bold=True, mono=True)]
+    write(name, parts + [text(320, 402, foot[0], size=24, bold=True), text(320, 438, foot[1], size=22)])
+
+
+CREW_COLOURS = ("#cd0000", "#00cd00", "#cdcd00", "#cdcdcd")   # INK 2, 4, 6 and 7
+
+
+def section_4():
+    letter_a = [120, 204, 204, 252, 204, 204, 204, 0]   # the letter A of js/basic-run.js
+    # 1. Pixels of a letter
+    write("letter-on-the-grid", [
+        head("A letter is made of pixels"), *screen(20, 110, 220, 170, [], size=20), *grid(42, 134, 4, letter_a, line=None), text(130, 322, "On the screen", size=23, bold=True, fill=BLUE[1]),
+        arrow("M84 150H296", width=5), *grid(312, 74, 37, letter_a), text(460, 406, "8 rows and 8 columns", size=24, bold=True, fill=PURPLE[1]), text(320, 450, "A dark square is a pixel that is on.", size=24, bold=True)])
+
+    # 2. The heart as a plan
+    parts = [head("Plan a picture: on or off"), *grid(80, 76, 40, s4.HEART, on=RED[1])]
+    for k, n in enumerate(s4.HEART):
+        parts += [text(58, 104 + k * 40, str(k), size=22, bold=True, fill=LINE), text(420, 104 + k * 40, s4.dots(n), size=30, bold=True, mono=True, anchor="start")]
+    write("heart-grid", parts + [text(240, 432, "The grid", size=23, bold=True, fill=RED[1]), text(492, 432, "The same in text", size=23, bold=True, fill=BLUE[1]), text(320, 466, "# is on, and . is off", size=22)])
+
+    # 3. The size of the screen
+    parts = [head("How big is the screen?"), f'<rect x="110" y="106" width="352" height="264" fill="#ffffff" stroke="{INK}" stroke-width="4"/>',
+             '<path d="' + "".join(f"M{110 + k * 11} 106v264" for k in range(1, 32)) + "".join(f"M110 {106 + k * 11}h352" for k in range(1, 24)) + '" stroke="#cbd5e1" stroke-width="1" fill="none"/>',
+             f'<rect x="231" y="205" width="11" height="11" fill="{PURPLE[1]}"/>', arrow("M244 210H484", width=4, color=PURPLE[1]), *grid(494, 160, 12, letter_a), text(542, 288, "1 square is", size=20, bold=True, fill=PURPLE[1]), text(542, 312, "8 x 8 pixels", size=20, bold=True, fill=PURPLE[1]),
+             text(286, 92, "32 squares across", size=22, bold=True, fill=BLUE[1]), text(54, 226, "24", size=26, bold=True, fill=GREEN[1]), text(54, 252, "squares", size=20, bold=True, fill=GREEN[1]), text(54, 276, "down", size=20, bold=True, fill=GREEN[1]),
+             text(320, 412, "Across: 32 x 8 = 256 pixels", size=24, bold=True, fill=BLUE[1]), text(320, 448, "Down: 24 x 8 = 192 pixels", size=24, bold=True, fill=GREEN[1])]
+    write("screen-in-pixels", parts)
+
+    # 4. The small ship
+    write("small-ship-grid", [head("The small ship"), *grid(150, 66, 44, s4.SMALL, on=BLUE[1]), *[text(124, 96 + k * 44, str(k), size=24, bold=True, fill=LINE) for k in range(8)], text(62, 236, "row", size=24, bold=True, fill=LINE), text(320, 454, "Count the squares in each row.", size=24, bold=True)])
+
+    # 5. One row in binary
+    parts = [head("One row becomes a binary number"), text(320, 88, "Row 1 of the heart", size=23, fill=LINE)]
+    for k, b in enumerate("01100110"):
+        x = 80 + k * 60
+        parts += [f'<rect x="{x}" y="106" width="60" height="60" fill="{RED[1] if b == "1" else "#ffffff"}" stroke="#94a3b8" stroke-width="2"/>', text(x + 30, 196, "on" if b == "1" else "off", size=21, bold=b == "1", fill=RED[1] if b == "1" else LINE),
+                  arrow(f"M{x + 30} 206V234", width=4), text(x + 30, 278, b, size=42, bold=True, mono=True, fill=RED[1] if b == "1" else INK)]
+    write("row-to-binary", parts + [*prog4(140, 312, 360, ["BIN 01100110"], size=36, pad=20), text(320, 440, "On is 1, and off is 0.", size=25, bold=True)])
+
+    # 6. The value of each place
+    parts = [head("What each place is worth")]
+    for k, b in enumerate("00111000"):
+        x, c = 28 + k * 73, (GREEN if b == "1" else GREY)
+        parts += [box(x, 84, 68, 60, c, rx=8), text(x + 34, 123, str(128 >> k), size=26, bold=True, fill=c[1]), text(x + 34, 200, b, size=44, bold=True, mono=True, fill=c[1] if b == "1" else INK)]
+        if b == "1":
+            parts.append(arrow(f"M{x + 34} 214V252", width=5, color=GREEN[1]))
+    parts += [text(x, 296, s, size=38, bold=True, fill=GREEN[1]) for x, s in ((208, "32"), (281, "16"), (354, "8"))] + [text(x, 294, "+", size=34, bold=True) for x in (246, 320)]
+    write("column-values", parts + [text(394, 296, "= 56", size=38, bold=True, anchor="start"), text(320, 368, "Add the values that have a 1 under them.", size=25, bold=True), text(320, 410, "BIN 00111000 is 56.", size=24)])
+
+    # 7. Letters and numbers of the pictures
+    parts = [head("Your 21 pictures"), text(56, 116, "Letter", size=21, bold=True, fill=PURPLE[1]), text(56, 338, "Number", size=21, bold=True, fill=BLUE[1])]
+    for k, (letter, n) in enumerate((("a", 144), ("b", 145), ("c", 146), ("d", 147), ("u", 164))):
+        x = 112 + k * 84 + (92 if k == 4 else 0)
+        parts += [text(x + 36, 118, letter, size=38, bold=True, mono=True, fill=PURPLE[1]), *grid(x, 146, 9, [0] * 8), box(x - 3, 304, 78, 50, BLUE, rx=8, sw=2), text(x + 36, 338, str(n), size=26, bold=True, mono=True), arrow(f"M{x + 36} 226V294", width=4)]
+    write("picture-letters", parts + [text(488, 190, "...", size=40, bold=True), text(320, 402, "PRINT CHR$ 144 shows picture a.", size=25, bold=True), text(320, 440, "Count on by 1 for each letter.", size=23)])
+
+    # 8. The parts of POKE USR
+    code_x, cw = 22, 22.2
+    pieces = (("POKE USR ", WORD), ('"a"', STR), ("+1", C_TEXT), (",", C_TEXT), ("BIN 01100110", WORD))
+    parts, k = [head("Set one row of a picture"), '<rect x="6" y="76" width="628" height="84" rx="10" fill="#0b1220"/>'], 0
+    for s, col in pieces:
+        parts.append(f'<text x="{code_x + k * cw:.1f}" y="130" font-size="37" font-family="Consolas, \'DejaVu Sans Mono\', monospace" fill="{col}" xml:space="preserve" textLength="{len(s) * cw:.1f}">{s.replace(chr(34), "&quot;")}</text>')
+        k += len(s)
+    for x, a, b, c in ((255, "which", "picture", GREEN), (346, "which", "row", AMBER), (500, "which pixels", "are on", PURPLE)):
+        parts += [f'<path d="M{x} 164V194" stroke="{c[1]}" stroke-width="4"/>', text(x, 222, a, size=22, bold=True, fill=c[1]), text(x, 248, b, size=22, bold=True, fill=c[1])]
+    parts += [*grid(230, 276, 18, [0, 102, 0, 0, 0, 0, 0, 0], on=RED[1]), f'<rect x="228" y="294" width="148" height="18" fill="none" stroke="{AMBER[1]}" stroke-width="4"/>', arrow("M170 303H218", width=5, color=AMBER[1]), text(120, 310, '"a"+1', size=26, bold=True, mono=True, fill=AMBER[1]),
+              text(400, 300, "Row 0 is at the top,", size=22, anchor="start"), text(400, 328, "so row 1 is the", size=22, anchor="start"), text(400, 356, "second row.", size=22, anchor="start"), text(320, 460, "One POKE USR line sets one row.", size=24, bold=True)]
+    write("poke-usr-parts", parts)
+
+    # 9. All eight rows
+    parts = [head("Eight rows make one picture")]
+    for k, n in enumerate(s4.HEART):
+        y = 72 + k * 40
+        parts += [text(24, y + 30, '"a"' + (f"+{k}" if k else ""), size=26, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(124, y + 30, s4.bits(n), size=28, bold=True, mono=True, anchor="start"), arrow(f"M266 {y + 20}H294", width=3)]
+    write("heart-eight-rows", parts + [*grid(304, 72, 40, s4.HEART, on=RED[1]), text(320, 440, "The top row comes first.", size=25, bold=True)])
+
+    # 10. READ and DATA
+    parts = [head("READ takes the next value"), *prog4(190, 62, 260, ["DATA 5,7,9"], size=30, pad=16)]
+    for k, (n, col) in enumerate(((5, BLUE), (7, GREEN), (9, AMBER))):
+        x = 62 + k * 190
+        parts += [text(x + 68, 178, ("1st READ b", "2nd READ b", "3rd READ b")[k], size=23, bold=True, fill=col[1]), arrow(f"M{x + 68} 190V222", width=5, color=col[1]), *var_box(x, 252, 136, 90, "b", str(n), col, size=44)]
+    write("read-and-data", parts + [box(60, 368, 520, 88, RED, rx=12), text(320, 404, "A 4th READ has nothing to take.", size=23, bold=True), text(320, 436, "The program stops with an error.", size=22)])
+
+    # 11. Ten lines or seven
+    parts = [head("The same ship, with fewer lines"), text(166, 82, "10 lines", size=24, bold=True, fill=RED[1]), text(490, 82, "7 lines", size=24, bold=True, fill=GREEN[1]),
+             *prog4(24, 96, 284, ["10 CLS", *[f'{20 + k * 10} POKE USR "a"{f"+{k}" if k else ""},{n}' for k, n in enumerate(s4.SMALL)], "100 PRINT CHR$ 144"], size=19, pad=10), *prog4(350, 96, 282, s4.SMALL_SHORT, size=20, pad=14)]
+    write("poke-loop", parts + [*grid(292, 402, 8, s4.SMALL, on=BLUE[1]), arrow("M166 396V428H280", width=5), arrow("M490 334V428H368", width=5), text(126, 460, "8 POKE lines", size=21, bold=True), text(510, 460, "1 POKE line in a loop", size=21, bold=True)])
+
+    # 12. The ship
+    four_squares("big-ship-squares", "The big ship has four squares", s4.SHIP, "mnop", 156, BLUE[1], ("m and n are the top half. o and p are the bottom half.", "Together they have 16 x 16 pixels."))
+
+    # 13. Join and print
+    parts = [head("Join the squares, then print two rows")]
+    for k, (name, a, row, col) in enumerate((("u$", 156, 20, BLUE), ("d$", 158, 21, GREEN))):
+        y = 78 + k * 160
+        parts += [text(40, y + 52, name, size=34, bold=True, mono=True, fill=col[1]), *grid(80, y, 10, s4.SHIP[k * 16:k * 16 + 8], on=INK), text(177, y + 52, "+", size=36, bold=True), *grid(194, y, 10, s4.SHIP[k * 16 + 8:k * 16 + 16], on=INK),
+                  text(120, y + 110, str(a), size=22, bold=True, mono=True), text(234, y + 110, str(a + 1), size=22, bold=True, mono=True), arrow(f"M284 {y + 40}H384", width=5, color=col[1]), text(334, y + 24, f"row {row}", size=22, bold=True, fill=col[1])]
+    parts += ['<rect x="396" y="70" width="236" height="270" rx="12" fill="#1e293b"/><rect x="406" y="80" width="216" height="250" rx="4" fill="#ffffff"/>', *grid(446, 126, 9, s4.SHIP[:16], 2, on=BLUE[1], line=None), *grid(446, 198, 9, s4.SHIP[16:], 2, on=GREEN[1], line=None),
+              f'<path d="M412 198H616" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>', *prog4(20, 376, 292, ["PRINT AT 20,15;u$"], size=24, pad=12), *prog4(328, 376, 292, ["PRINT AT 21,15;d$"], size=24, pad=12), text(320, 464, "One row lower, in the same column", size=23, bold=True)]
+    write("join-top-and-bottom", parts)
+
+    # 14. One loop, four pictures
+    parts = [head("One loop fills four pictures"), *prog4(150, 58, 340, ['40 POKE USR "m"+n,b'], size=25, pad=14)]
+    for k, (letter, col) in enumerate(zip("mnop", (BLUE, PURPLE, AMBER, GREEN))):
+        x = 20 + k * 154
+        parts += [box(x, 140, 138, 236, col, rx=12), text(x + 69, 172, "n is", size=20), text(x + 69, 202, f"{k * 8} to {k * 8 + 7}", size=25, bold=True), *grid(x + 21, 216, 12, s4.SHIP[k * 8:k * 8 + 8], on=col[1]), text(x + 69, 356, "picture " + letter, size=24, bold=True, fill=col[1])]
+    write("one-loop-four-pictures", parts + [text(320, 420, "4 pictures x 8 rows = 32 numbers", size=25, bold=True), text(320, 454, "FOR n=0 TO 31", size=24, mono=True, bold=True)])
+
+    # 15 to 17. Meteor, alien, astronaut
+    four_squares("meteor-squares", "The meteor", s4.METEOR, "abcd", 144, RED[1], ("The meteor uses pictures a to d.", "The white squares inside are holes."))
+    four_squares("alien-squares", "The alien", s4.ALIEN, "efgh", 148, GREEN[1], ("The alien uses pictures e to h.", "It has two eyes and two feet."))
+    four_squares("astronaut-squares", "The astronaut", s4.ASTRONAUT, "ijkl", 152, AMBER[1], ("The astronaut uses pictures i to l.", "Catch the astronaut. Do not shoot!"))
+
+    # 18. Colours in squares
+    yellow, cyan = "#cdcd00", "#00cdcd"
+    parts = [head("One INK for each square")]
+    for x, cols, c in ((42, (yellow,) * 4, "All yellow"), (358, (cyan, cyan, yellow, yellow), "Cyan helmet, yellow suit")):
+        parts += [*grid(x, 84, 15, s4.ASTRONAUT, 2, on=cols, off="#000000", line="#334155"), f'<path d="M{x} 84h240v240h-240zM{x + 120} 84v240M{x} 204h240" stroke="#ffffff" stroke-width="4" fill="none"/>', text(x + 120, 354, c, size=23, bold=True)]
+    parts += [text(320, 140, "INK 5", size=21, bold=True), text(320, 264, "INK 6", size=21, bold=True), arrow("M292 152H350", width=4), arrow("M292 276H350", width=4)]
+    write("two-colours-per-square", parts + [text(320, 402, "Each square has one INK and one PAPER.", size=24, bold=True), text(320, 438, "Different squares can have different colours.", size=23)])
+
+    # 19. The plan for the project
+    parts = [head("Plan: Meet the crew")]
+    for k, (a, b, col) in enumerate((("1. Set the colours", "lines 20 to 40", BLUE), ("2. Load 128 numbers", "lines 50 to 80", PURPLE), ("3. Show each picture", "lines 90 to 210", GREEN))):
+        y = 84 + k * 112
+        parts += [box(16, y, 276, 78, col, rx=10), text(154, y + 33, a, size=23, bold=True), text(154, y + 62, b, size=20)] + ([arrow(f"M154 {y - 30}V{y - 8}", width=5)] if k else [])
+    parts += ['<rect x="312" y="70" width="316" height="334" rx="12" fill="#1e293b"/><rect x="322" y="80" width="296" height="314" fill="#000000"/>']
+    for k, (name, rows) in enumerate(zip(("METEOR", "ALIEN", "ASTRONAUT", "YOUR SHIP"), (s4.METEOR, s4.ALIEN, s4.ASTRONAUT, s4.SHIP))):
+        y = 96 + k * 74
+        parts += [*grid(346, y, 3.5, rows, 2, on=CREW_COLOURS[k], off="#000000", line=None), text(424, y + 30, name, size=30, bold=True, mono=True, anchor="start", fill=CREW_COLOURS[k])]
+    write("meet-the-crew-plan", parts + [text(154, 416, "Part 3 runs four times.", size=22, bold=True, fill=GREEN[1]), text(470, 440, "Your screen", size=24, bold=True, fill=GREEN[1])])
+
+
+WORD_RE4 = re.compile(r'"[^"]*"|\b(?:CLS|POKE USR|USR|BIN|PRINT AT|PRINT|CHR|FOR|TO|NEXT|READ|DATA|LET|INK)\b\$?|^\d+|[^"A-Z]+|.')
+
+
+def prog4(x, y, w, rows, size=21, pad=14):
+    """Like prog3, with the words of Section 4."""
+    lines = [[(t, STR if t[0] == '"' else NUM if k == 0 and t.isdigit() else WORD if t[0].isupper() and len(t) > 1 else C_TEXT) for k, t in enumerate(WORD_RE4.findall(r))] for r in rows]
+    return code_panel(x, y, w, round(pad * 2 + size * 1.45 * len(rows)), lines, size=size, pad=pad)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

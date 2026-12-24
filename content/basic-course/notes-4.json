@@ -1,0 +1,1271 @@
+{
+ "title": "Section 4 Notes: Draw Your Ship",
+ "summary": "Detailed notes for Section 4 of Code Like It's 1982: pixels, binary, BIN, POKE USR, CHR$, READ and DATA, and how to draw the ship, meteor, alien and astronaut of Star Rescue, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "grid-notes",
+   "lesson": "the-8-by-8-grid",
+   "title": "Pixels and the 8 x 8 grid",
+   "intro": "<p>Everything on the screen is made of tiny dots, called <strong>pixels</strong>. A letter fills one <strong>character square</strong>, and so does a small picture.</p>",
+   "terms": [
+    {
+     "term": "Pixel",
+     "say": "One tiny dot on the screen. Pictures and letters are made of pixels."
+    },
+    {
+     "term": "Character square",
+     "say": "The space for one letter on the screen. It is 8 pixels wide and 8 pixels tall."
+    }
+   ],
+   "steps": [
+    "Draw a grid with 8 rows and 8 columns on squared paper.",
+    "Colour the pixels that are on. Keep the shape simple.",
+    "Number the rows from <strong>0</strong> at the top to <strong>7</strong> at the bottom.",
+    "To check the shape on the screen, print each row as text. Use <code>#</code> for on and <code>.</code> for off.",
+    "Count the characters. Each row has exactly 8."
+   ],
+   "images": [
+    {
+     "src": "basic-course/letter-on-the-grid.svg",
+     "alt": "The capital letter A, small on a TV screen and then very big on a grid of 8 rows and 8 columns. The dark squares are pixels that are on. The white squares are pixels that are off."
+    },
+    {
+     "src": "basic-course/heart-grid.svg",
+     "alt": "A heart on a grid of 8 x 8 pixels. Beside each row is the same row as text, with # for on and a dot for off, such as .##..##. for row 1."
+    },
+    {
+     "src": "basic-course/screen-in-pixels.svg",
+     "alt": "The screen is 32 character squares wide and 24 tall. Each square is 8 pixels wide and 8 tall, so the screen has 256 x 192 pixels."
+    },
+    {
+     "src": "basic-course/small-ship-grid.svg",
+     "alt": "The small ship on a grid of 8 x 8 pixels. From the top, the rows are ...#...., ...#...., ..###..., ..#.#..., .#####.., #######., ##.#.##. and ........"
+    }
+   ],
+   "example": {
+    "title": "a plan of a diamond",
+    "intro": "<p>Row 3 is the widest row. The rows above and below it have the same shape.</p>",
+    "code": [
+     "10 PRINT \"...#....\"",
+     "20 PRINT \"..###...\"",
+     "30 PRINT \".#####..\"",
+     "40 PRINT \"#######.\"",
+     "50 PRINT \".#####..\"",
+     "60 PRINT \"..###...\"",
+     "70 PRINT \"...#....\"",
+     "80 PRINT \"........\""
+    ],
+    "explain": [
+     "Each line shows one row of the picture.",
+     "Row 7 and column 7 are empty, so there is a small gap beside the next picture."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 PRINT \".##..##\"\n20 PRINT \"########\"",
+     "why": "This runs, but row 0 has only 7 characters. The last dot is missing.",
+     "right": "10 PRINT \".##..##.\"\n20 PRINT \"########\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Plus sign",
+     "task": "<p>Rows 0 to 4 are ready. Add rows 5, 6 and 7, so that the plus sign has the same shape above and below its thick bar.</p>",
+     "starter": [
+      "10 PRINT \"...##...\"",
+      "20 PRINT \"...##...\"",
+      "30 PRINT \"...##...\"",
+      "40 PRINT \"########\"",
+      "50 PRINT \"########\""
+     ],
+     "solution": [
+      "10 PRINT \"...##...\"",
+      "20 PRINT \"...##...\"",
+      "30 PRINT \"...##...\"",
+      "40 PRINT \"########\"",
+      "50 PRINT \"########\"",
+      "60 PRINT \"...##...\"",
+      "70 PRINT \"...##...\"",
+      "80 PRINT \"...##...\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The bar is in rows 3 and 4.</li><li>Rows 5 to 7 are the same as rows 0 to 2.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Big letter",
+     "task": "<p>Plan the letter <strong>T</strong>. Rows 0 and 1 are the bar on top.</p>",
+     "starter": [
+      "10 PRINT \"########\""
+     ],
+     "solution": [
+      "10 PRINT \"########\"",
+      "20 PRINT \"########\"",
+      "30 PRINT \"...##...\"",
+      "40 PRINT \"...##...\"",
+      "50 PRINT \"...##...\"",
+      "60 PRINT \"...##...\"",
+      "70 PRINT \"...##...\"",
+      "80 PRINT \"...##...\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The leg uses the two pixels in the middle: ...##...</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Count them",
+     "task": "<p>Work out how many pixels the whole screen has. Let BASIC do the sum.</p>",
+     "starter": [
+      "10 PRINT \"Pixels: \";"
+     ],
+     "solution": [
+      "10 PRINT \"Pixels: \";256*192"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The screen has 256 pixels across and 192 down.</li><li>The answer is 49152.</li></ul>"
+    }
+   ],
+   "remember": [
+    "One character square has 8 rows of 8 pixels.",
+    "Each pixel is on or off."
+   ]
+  },
+  {
+   "id": "binary-notes",
+   "lesson": "rows-in-binary",
+   "title": "Binary and BIN",
+   "intro": "<p>The computer stores each row of a picture as one number. <strong>Binary</strong> makes it easy to see the pixels in that number.</p>",
+   "terms": [
+    {
+     "term": "Binary",
+     "say": "A way to write numbers with only two digits, 0 and 1.",
+     "eg": "00111000"
+    },
+    {
+     "term": "BIN",
+     "say": "Tells BASIC that the next number is in binary.",
+     "eg": "PRINT BIN 00111000",
+     "mark": "BIN"
+    }
+   ],
+   "steps": [
+    "Look at one row of your grid, from left to right.",
+    "Write <strong>1</strong> for each pixel that is on and <strong>0</strong> for each pixel that is off.",
+    "Put <code>BIN</code> in front: <code>BIN 01100110</code>.",
+    "To find the ordinary number, add the values of the places that have a 1: 128, 64, 32, 16, 8, 4, 2, 1. Or let <code>PRINT BIN</code> do it."
+   ],
+   "images": [
+    {
+     "src": "basic-course/row-to-binary.svg",
+     "alt": "One row of the heart with 8 pixels: off, on, on, off, off, on, on, off. Under them are the digits 0 1 1 0 0 1 1 0. In BASIC, write BIN 01100110."
+    },
+    {
+     "src": "basic-course/column-values.svg",
+     "alt": "The value of each place in a binary number: 128, 64, 32, 16, 8, 4, 2, 1. In 00111000, the places 32, 16 and 8 have a 1, and 32+16+8 is 56."
+    }
+   ],
+   "example": {
+    "title": "the values of the places",
+    "intro": "<p>Each line has only one pixel on. It moves one place to the left each time.</p>",
+    "code": [
+     "10 PRINT BIN 00000001",
+     "20 PRINT BIN 00000010",
+     "30 PRINT BIN 00000100",
+     "40 PRINT BIN 00001000"
+    ],
+    "explain": [
+     "The screen shows 1, 2, 4 and 8.",
+     "Each place is worth double the place on its right."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 PRINT 00111000",
+     "why": "This runs, but without <code>BIN</code> it is the ordinary number 111000.",
+     "right": "10 PRINT BIN 00111000"
+    },
+    {
+     "wrong": "10 PRINT BIN 00311000",
+     "why": "Binary has only the digits 0 and 1.",
+     "right": "10 PRINT BIN 00111000"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two rows",
+     "task": "<p>Show the numbers of the rows <strong>...##...</strong> and <strong>#......#</strong>.</p>",
+     "starter": [
+      "10 PRINT BIN 00011000"
+     ],
+     "solution": [
+      "10 PRINT BIN 00011000",
+      "20 PRINT BIN 10000001"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The answers are 24 and 129.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Work it out first",
+     "task": "<p>Work out <strong>BIN 00010101</strong> on paper. Then check it with BASIC.</p>",
+     "starter": [
+      "10 PRINT 16"
+     ],
+     "solution": [
+      "10 PRINT 16+4+1",
+      "20 PRINT BIN 00010101"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The 1s are under 16, 4 and 1.</li><li>Both lines show 21.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Double and double again",
+     "task": "<p>Use a loop to show the values <strong>1, 2, 4</strong> and so on, up to <strong>128</strong>.</p>",
+     "starter": [
+      "10 LET v=1",
+      "20 FOR n=1 TO 8",
+      "30 PRINT v"
+     ],
+     "solution": [
+      "10 LET v=1",
+      "20 FOR n=1 TO 8",
+      "30 PRINT v",
+      "40 LET v=v*2",
+      "50 NEXT n"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There are 8 places, so the loop has 8 turns.</li><li>Line 40 doubles the value.</li></ul>"
+    }
+   ],
+   "remember": [
+    "1 means the pixel is on. 0 means it is off.",
+    "Write all 8 digits, so the row is easy to check.",
+    "Each row is also a number from 0 to 255."
+   ]
+  },
+  {
+   "id": "poke-usr-notes",
+   "lesson": "draw-your-first-picture",
+   "title": "POKE USR and CHR$",
+   "intro": "<p>You can draw 21 pictures of your own. Set their rows with <code>POKE USR</code>, then show them with <code>CHR$</code>.</p>",
+   "terms": [
+    {
+     "term": "User-defined graphic",
+     "say": "A picture that you draw yourself and print like a letter. UDG for short.",
+     "eg": "CHR$ 144"
+    },
+    {
+     "term": "POKE USR",
+     "say": "Sets one row of your picture. The letter says which picture.",
+     "eg": "POKE USR \"a\",BIN 00111000",
+     "mark": "POKE USR"
+    },
+    {
+     "term": "CHR$",
+     "say": "Gives the letter or picture that has this number.",
+     "eg": "PRINT CHR$ 144",
+     "mark": "CHR$"
+    }
+   ],
+   "steps": [
+    "Choose a letter from <code>\"a\"</code> to <code>\"u\"</code> for your picture.",
+    "Set the top row: <code>POKE USR \"a\",BIN 00011000</code>.",
+    "Set the other rows with <code>\"a\"+1</code> to <code>\"a\"+7</code>.",
+    "Show the picture: <code>PRINT CHR$ 144</code> for a, 145 for b, and so on up to 164 for u.",
+    "Use <code>INK</code> and <code>PRINT AT</code> with it, just as with a letter."
+   ],
+   "images": [
+    {
+     "src": "basic-course/picture-letters.svg",
+     "alt": "The first four pictures and the last one. Picture a is CHR$ 144, b is CHR$ 145, c is CHR$ 146, d is CHR$ 147, and so on up to u, which is CHR$ 164."
+    },
+    {
+     "src": "basic-course/poke-usr-parts.svg",
+     "alt": "The parts of POKE USR \"a\"+1,BIN 01100110. The letter a chooses the picture, +1 chooses the row, and the number after the comma says which pixels are on."
+    },
+    {
+     "src": "basic-course/heart-eight-rows.svg",
+     "alt": "The eight rows of picture a, from \"a\" at the top to \"a\"+7 at the bottom, with the binary number of each row. Together they make a heart."
+    }
+   ],
+   "example": {
+    "title": "draw a heart",
+    "intro": "<p>One line sets one row.</p>",
+    "code": [
+     "10 CLS",
+     "20 POKE USR \"a\",BIN 00000000",
+     "30 POKE USR \"a\"+1,BIN 01100110",
+     "40 POKE USR \"a\"+2,BIN 11111111",
+     "50 POKE USR \"a\"+3,BIN 11111111",
+     "60 POKE USR \"a\"+4,BIN 01111110",
+     "70 POKE USR \"a\"+5,BIN 00111100",
+     "80 POKE USR \"a\"+6,BIN 00011000",
+     "90 POKE USR \"a\"+7,BIN 00000000",
+     "100 PRINT CHR$ 144"
+    ],
+    "explain": [
+     "Lines 20 to 90 set the rows from top to bottom.",
+     "Line 100 shows picture a. It comes after all the <code>POKE</code> lines."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 POKE USR a,255\n20 PRINT CHR$ 144",
+     "why": "The letter needs quote marks. Without them, BASIC looks for a variable called <code>a</code>.",
+     "right": "10 POKE USR \"a\",255\n20 PRINT CHR$ 144"
+    },
+    {
+     "wrong": "10 PRINT CHR$ 144\n20 POKE USR \"a\",255",
+     "why": "This runs, but the picture on the screen does not change. Set the rows first, then print.",
+     "right": "10 POKE USR \"a\",255\n20 PRINT CHR$ 144"
+    },
+    {
+     "wrong": "10 POKE USR \"b\",255\n20 PRINT CHR$ 144",
+     "why": "This sets picture b but shows picture a. Picture b is 145.",
+     "right": "10 POKE USR \"b\",255\n20 PRINT CHR$ 145"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A letter with a hat",
+     "task": "<p>Change only the <strong>top</strong> row of picture h, so that every pixel is on. Then show picture h.</p>",
+     "starter": [
+      "20 PRINT CHR$ 151"
+     ],
+     "solution": [
+      "10 POKE USR \"h\",BIN 11111111",
+      "20 PRINT CHR$ 151"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Picture h is number 144+7, which is 151.</li><li>The other rows still show the letter H.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A flag",
+     "task": "<p>Rows 0 to 3 of a flag are ready. Add rows 4 to 7, the pole: only the <strong>first</strong> pixel is on.</p>",
+     "starter": [
+      "10 POKE USR \"a\",BIN 10000000",
+      "20 POKE USR \"a\"+1,BIN 11111100",
+      "30 POKE USR \"a\"+2,BIN 11111110",
+      "40 POKE USR \"a\"+3,BIN 11111100",
+      "90 PRINT CHR$ 144"
+     ],
+     "solution": [
+      "10 POKE USR \"a\",BIN 10000000",
+      "20 POKE USR \"a\"+1,BIN 11111100",
+      "30 POKE USR \"a\"+2,BIN 11111110",
+      "40 POKE USR \"a\"+3,BIN 11111100",
+      "50 POKE USR \"a\"+4,BIN 10000000",
+      "60 POKE USR \"a\"+5,BIN 10000000",
+      "70 POKE USR \"a\"+6,BIN 10000000",
+      "80 POKE USR \"a\"+7,BIN 10000000",
+      "90 PRINT CHR$ 144"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each new row is BIN 10000000.</li><li>The rows are \"a\"+4 to \"a\"+7.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A row of lives",
+     "task": "<p>Line 90 shows one small heart. Change the program so that it shows <strong>three</strong> red hearts at the top right of the screen, in row 0.</p>",
+     "starter": [
+      "10 POKE USR \"a\",BIN 00000000",
+      "20 POKE USR \"a\"+1,BIN 01100110",
+      "30 POKE USR \"a\"+2,BIN 11111111",
+      "40 POKE USR \"a\"+3,BIN 11111111",
+      "50 POKE USR \"a\"+4,BIN 01111110",
+      "60 POKE USR \"a\"+5,BIN 00111100",
+      "70 POKE USR \"a\"+6,BIN 00011000",
+      "80 POKE USR \"a\"+7,BIN 00000000",
+      "90 PRINT CHR$ 144"
+     ],
+     "solution": [
+      "5 CLS",
+      "10 POKE USR \"a\",BIN 00000000",
+      "20 POKE USR \"a\"+1,BIN 01100110",
+      "30 POKE USR \"a\"+2,BIN 11111111",
+      "40 POKE USR \"a\"+3,BIN 11111111",
+      "50 POKE USR \"a\"+4,BIN 01111110",
+      "60 POKE USR \"a\"+5,BIN 00111100",
+      "70 POKE USR \"a\"+6,BIN 00011000",
+      "80 POKE USR \"a\"+7,BIN 00000000",
+      "90 INK 2",
+      "100 FOR c=29 TO 31",
+      "110 PRINT AT 0,c;CHR$ 144",
+      "120 NEXT c"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The last column is 31, so use columns 29 to 31.</li><li>You draw the picture once and print it in a loop.</li></ul>"
+    }
+   ],
+   "remember": [
+    "You can draw 21 pictures, from <code>\"a\"</code> to <code>\"u\"</code>.",
+    "<code>\"a\"</code> is the top row, and <code>\"a\"+7</code> is the bottom row.",
+    "<code>CHR$ 144</code> shows picture a, and <code>CHR$ 164</code> shows picture u."
+   ]
+  },
+  {
+   "id": "read-data-notes",
+   "lesson": "read-and-data",
+   "title": "READ and DATA",
+   "intro": "<p><code>DATA</code> holds a list of values. <code>READ</code> takes them one by one. With a loop, a few lines can load a whole picture.</p>",
+   "terms": [
+    {
+     "term": "DATA",
+     "say": "Holds a list of values for the program to use.",
+     "eg": "DATA 16,16,56,40",
+     "mark": "DATA"
+    },
+    {
+     "term": "READ",
+     "say": "Takes the next value from DATA and puts it in a variable.",
+     "eg": "READ b",
+     "mark": "READ"
+    }
+   ],
+   "steps": [
+    "Put the 8 numbers of the picture in <code>DATA</code> lines, from the top row to the bottom row.",
+    "Start a loop: <code>FOR n=0 TO 7</code>.",
+    "Take the next number: <code>READ b</code>.",
+    "Put it in row n: <code>POKE USR \"a\"+n,b</code>.",
+    "End the loop with <code>NEXT n</code>, then print the picture."
+   ],
+   "images": [
+    {
+     "src": "basic-course/read-and-data.svg",
+     "alt": "The line DATA 5,7,9 and three turns of READ b. The first READ takes 5, the second takes 7 and the third takes 9. A fourth READ has nothing to take, so the program stops with an error."
+    },
+    {
+     "src": "basic-course/poke-loop.svg",
+     "alt": "Two programs that draw the same small ship. One has eight POKE lines, 10 lines in all. The other has a loop with READ and POKE and two DATA lines, 7 lines in all."
+    }
+   ],
+   "example": {
+    "title": "the small ship in 7 lines",
+    "intro": "<p>This does the same job as eight <code>POKE</code> lines.</p>",
+    "code": [
+     "10 FOR n=0 TO 7",
+     "20 READ b",
+     "30 POKE USR \"a\"+n,b",
+     "40 NEXT n",
+     "50 PRINT CHR$ 144",
+     "60 DATA 16,16,56,40",
+     "70 DATA 124,254,214,0"
+    ],
+    "explain": [
+     "Each turn reads one number and sets one row.",
+     "Lines 60 and 70 hold the 8 numbers. Two short lines are easier to read than one long line."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 READ a\n20 READ b\n30 PRINT a+b\n40 DATA 5",
+     "why": "There are two <code>READ</code> commands but only one value.",
+     "right": "10 READ a\n20 READ b\n30 PRINT a+b\n40 DATA 5,6"
+    },
+    {
+     "wrong": "10 READ n\n20 PRINT n\n30 DATA \"Zog\"",
+     "why": "Text needs a text variable, such as <code>n$</code>.",
+     "right": "10 READ n$\n20 PRINT n$\n30 DATA \"Zog\""
+    },
+    {
+     "wrong": "10 FOR n=1 TO 8\n20 READ b\n30 POKE USR \"a\"+n,b\n40 NEXT n\n50 PRINT CHR$ 144\n60 DATA 255,129,129,129\n70 DATA 129,129,129,255",
+     "why": "This runs, but the picture is one row too low. The rows go from 0 to 7, not from 1 to 8.",
+     "right": "10 FOR n=0 TO 7\n20 READ b\n30 POKE USR \"a\"+n,b\n40 NEXT n\n50 PRINT CHR$ 144\n60 DATA 255,129,129,129\n70 DATA 129,129,129,255"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Three planets",
+     "task": "<p>The <code>DATA</code> line has three empty texts. Fill in the names <strong>Mars</strong>, <strong>Venus</strong> and <strong>Saturn</strong>.</p>",
+     "starter": [
+      "10 FOR n=1 TO 3",
+      "20 READ p$",
+      "30 PRINT p$",
+      "40 NEXT n",
+      "50 DATA \"\",\"\",\"\""
+     ],
+     "solution": [
+      "10 FOR n=1 TO 3",
+      "20 READ p$",
+      "30 PRINT p$",
+      "40 NEXT n",
+      "50 DATA \"Mars\",\"Venus\",\"Saturn\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Text in DATA goes in quote marks, with a comma between the values.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A cup",
+     "task": "<p>The numbers of a cup are ready. Write the loop that puts them in picture <strong>c</strong>, then show it.</p>",
+     "starter": [
+      "100 DATA 0,252,134,133",
+      "110 DATA 133,134,252,0",
+      "50 PRINT CHR$ 146"
+     ],
+     "solution": [
+      "10 FOR n=0 TO 7",
+      "20 READ b",
+      "30 POKE USR \"c\"+n,b",
+      "40 NEXT n",
+      "50 PRINT CHR$ 146",
+      "100 DATA 0,252,134,133",
+      "110 DATA 133,134,252,0"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use USR \"c\"+n in the loop.</li><li>Picture c is CHR$ 146.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two pictures, one loop",
+     "task": "<p>Load a heart into picture <strong>a</strong> and a diamond into picture <strong>b</strong> with <strong>one</strong> loop. Show them side by side.</p>",
+     "starter": [
+      "100 DATA 0,102,255,255",
+      "110 DATA 126,60,24,0",
+      "120 DATA 16,56,124,254",
+      "130 DATA 124,56,16,0"
+     ],
+     "solution": [
+      "10 FOR n=0 TO 15",
+      "20 READ b",
+      "30 POKE USR \"a\"+n,b",
+      "40 NEXT n",
+      "50 PRINT CHR$ 144;CHR$ 145",
+      "100 DATA 0,102,255,255",
+      "110 DATA 126,60,24,0",
+      "120 DATA 16,56,124,254",
+      "130 DATA 124,56,16,0"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two pictures have 16 rows, so the loop goes from 0 to 15.</li><li>The first 8 numbers fill a, and the next 8 fill b.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Each <code>READ</code> takes the next value from <code>DATA</code>.",
+    "There must be enough values, or the program stops with an error.",
+    "<code>FOR n=0 TO 7</code> fills the 8 rows of one picture."
+   ]
+  },
+  {
+   "id": "big-ship-notes",
+   "lesson": "build-the-big-ship",
+   "title": "Big pictures from four squares",
+   "intro": "<p>The big pictures in Star Rescue have 16 x 16 pixels. Each one uses four character squares: two on top and two below.</p>",
+   "terms": [
+    {
+     "term": "Join text",
+     "say": "Use + to put two pieces of text together.",
+     "eg": "LET u$=CHR$ 156+CHR$ 157",
+     "mark": "+"
+    }
+   ],
+   "steps": [
+    "Draw a grid with 16 rows and 16 columns, and cut it into four squares.",
+    "Give the squares four letters in a row, such as m, n, o and p.",
+    "Write 8 numbers for each square, in the order top left, top right, bottom left, bottom right.",
+    "Load all 32 numbers with one loop: <code>FOR n=0 TO 31</code>.",
+    "Join the top squares in <code>u$</code> and the bottom squares in <code>d$</code>.",
+    "Print <code>u$</code>, then print <code>d$</code> one row lower in the same column."
+   ],
+   "images": [
+    {
+     "src": "basic-course/big-ship-squares.svg",
+     "alt": "The big ship on a grid of 16 x 16 pixels, cut into four character squares. The top squares are m, CHR$ 156, and n, CHR$ 157. The bottom squares are o, CHR$ 158, and p, CHR$ 159."
+    },
+    {
+     "src": "basic-course/one-loop-four-pictures.svg",
+     "alt": "One loop fills four pictures. When n is 0 to 7, USR \"m\"+n is picture m. 8 to 15 is picture n, 16 to 23 is picture o, and 24 to 31 is picture p."
+    },
+    {
+     "src": "basic-course/join-top-and-bottom.svg",
+     "alt": "u$ holds the two top squares of the ship and d$ holds the two bottom squares. PRINT AT 20,15 shows u$, and PRINT AT 21,15 shows d$ one row lower, so the four squares make one ship."
+    }
+   ],
+   "example": {
+    "title": "the ship from Star Rescue",
+    "intro": "<p>The ship starts at the bottom of the screen, as in the game.</p>",
+    "code": [
+     "10 CLS",
+     "20 FOR n=0 TO 31",
+     "30 READ b",
+     "40 POKE USR \"m\"+n,b",
+     "50 NEXT n",
+     "60 LET u$=CHR$ 156+CHR$ 157",
+     "70 LET d$=CHR$ 158+CHR$ 159",
+     "80 PRINT AT 20,15;u$",
+     "90 PRINT AT 21,15;d$",
+     "100 DATA 1,1,3,3",
+     "110 DATA 6,4,6,15",
+     "120 DATA 128,128,192,192",
+     "130 DATA 96,32,96,240",
+     "140 DATA 143,159,191,254",
+     "150 DATA 253,238,198,130",
+     "160 DATA 241,249,253,127",
+     "170 DATA 191,119,99,65"
+    ],
+    "explain": [
+     "Lines 20 to 50 load 32 numbers into pictures m to p.",
+     "Lines 60 and 70 join the squares, and lines 80 and 90 show them.",
+     "Two <code>DATA</code> lines hold the numbers of one square."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 LET u$=CHR$ 156,CHR$ 157\n20 PRINT u$",
+     "why": "Use <code>+</code> to join text, not a comma.",
+     "right": "10 LET u$=CHR$ 156+CHR$ 157\n20 PRINT u$"
+    },
+    {
+     "wrong": "10 LET u$=\"AB\"\n20 LET d$=\"CD\"\n30 PRINT AT 5,9;u$\n40 PRINT AT 5,11;d$",
+     "why": "This runs, but the halves are side by side. The bottom half goes one row lower, in the same column.",
+     "right": "10 LET u$=\"AB\"\n20 LET d$=\"CD\"\n30 PRINT AT 5,9;u$\n40 PRINT AT 6,9;d$"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Move the ship",
+     "task": "<p>Show the ship at the <strong>left</strong> of the screen, at rows 20 and 21, column 0.</p>",
+     "starter": [
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"m\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 156+CHR$ 157",
+      "70 LET d$=CHR$ 158+CHR$ 159",
+      "80 PRINT AT 20,15;u$",
+      "90 PRINT AT 21,15;d$",
+      "100 DATA 1,1,3,3",
+      "110 DATA 6,4,6,15",
+      "120 DATA 128,128,192,192",
+      "130 DATA 96,32,96,240",
+      "140 DATA 143,159,191,254",
+      "150 DATA 253,238,198,130",
+      "160 DATA 241,249,253,127",
+      "170 DATA 191,119,99,65"
+     ],
+     "solution": [
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"m\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 156+CHR$ 157",
+      "70 LET d$=CHR$ 158+CHR$ 159",
+      "80 PRINT AT 20,0;u$",
+      "90 PRINT AT 21,0;d$",
+      "100 DATA 1,1,3,3",
+      "110 DATA 6,4,6,15",
+      "120 DATA 128,128,192,192",
+      "130 DATA 96,32,96,240",
+      "140 DATA 143,159,191,254",
+      "150 DATA 253,238,198,130",
+      "160 DATA 241,249,253,127",
+      "170 DATA 191,119,99,65"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the column changes, in lines 80 and 90.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A cyan ship",
+     "task": "<p>In the game, the ship turns <strong>cyan</strong> when its shield is on. Make the ship cyan on a <strong>black</strong> screen.</p>",
+     "starter": [
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"m\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 156+CHR$ 157",
+      "70 LET d$=CHR$ 158+CHR$ 159",
+      "80 PRINT AT 20,15;u$",
+      "90 PRINT AT 21,15;d$",
+      "100 DATA 1,1,3,3",
+      "110 DATA 6,4,6,15",
+      "120 DATA 128,128,192,192",
+      "130 DATA 96,32,96,240",
+      "140 DATA 143,159,191,254",
+      "150 DATA 253,238,198,130",
+      "160 DATA 241,249,253,127",
+      "170 DATA 191,119,99,65"
+     ],
+     "solution": [
+      "5 PAPER 0",
+      "10 CLS",
+      "15 INK 5",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"m\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 156+CHR$ 157",
+      "70 LET d$=CHR$ 158+CHR$ 159",
+      "80 PRINT AT 20,15;u$",
+      "90 PRINT AT 21,15;d$",
+      "100 DATA 1,1,3,3",
+      "110 DATA 6,4,6,15",
+      "120 DATA 128,128,192,192",
+      "130 DATA 96,32,96,240",
+      "140 DATA 143,159,191,254",
+      "150 DATA 253,238,198,130",
+      "160 DATA 241,249,253,127",
+      "170 DATA 191,119,99,65"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Black is 0 and cyan is 5.</li><li>PAPER 0 must come before CLS.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Launch!",
+     "task": "<p>Make the ship fly up from row 20 to row 0, in column 15. Rub out the row under it in each turn.</p>",
+     "starter": [
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"m\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 156+CHR$ 157",
+      "70 LET d$=CHR$ 158+CHR$ 159",
+      "100 DATA 1,1,3,3",
+      "110 DATA 6,4,6,15",
+      "120 DATA 128,128,192,192",
+      "130 DATA 96,32,96,240",
+      "140 DATA 143,159,191,254",
+      "150 DATA 253,238,198,130",
+      "160 DATA 241,249,253,127",
+      "170 DATA 191,119,99,65"
+     ],
+     "solution": [
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"m\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 156+CHR$ 157",
+      "70 LET d$=CHR$ 158+CHR$ 159",
+      "75 FOR r=19 TO 0 STEP -1",
+      "80 PRINT AT r,15;u$",
+      "85 PRINT AT r+1,15;d$",
+      "90 PRINT AT r+2,15;\"  \"",
+      "95 PAUSE 4",
+      "98 NEXT r",
+      "100 DATA 1,1,3,3",
+      "110 DATA 6,4,6,15",
+      "120 DATA 128,128,192,192",
+      "130 DATA 96,32,96,240",
+      "140 DATA 143,159,191,254",
+      "150 DATA 253,238,198,130",
+      "160 DATA 241,249,253,127",
+      "170 DATA 191,119,99,65"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start the loop at 19, because row r+2 must be on the screen: 19+2 is 21, the last row.</li><li>Two spaces rub out the old bottom half.</li></ul>"
+    }
+   ],
+   "remember": [
+    "The big ship uses four squares: two on top and two below.",
+    "Print the top half first. Print the bottom half one row lower.",
+    "Four squares need 32 numbers."
+   ]
+  },
+  {
+   "id": "meteor-alien-notes",
+   "lesson": "meteor-and-alien",
+   "title": "Two pictures, two colours",
+   "intro": "<p>The meteor and the alien use eight pictures, <strong>a to h</strong>. One loop can load both, and each one gets its own <code>INK</code>.</p>",
+   "terms": [],
+   "steps": [
+    "Put the 32 numbers of the meteor first in <code>DATA</code>, then the 32 numbers of the alien.",
+    "Load them with <code>FOR n=0 TO 63</code> and <code>USR \"a\"+n</code>.",
+    "Set <code>INK 2</code>, join pictures 144 to 147 and print the meteor.",
+    "Set <code>INK 4</code>, join pictures 148 to 151 and print the alien."
+   ],
+   "images": [
+    {
+     "src": "basic-course/meteor-squares.svg",
+     "alt": "The meteor on a grid of 16 x 16 pixels, cut into four character squares: a and b on top, c and d below, CHR$ 144 to CHR$ 147."
+    },
+    {
+     "src": "basic-course/alien-squares.svg",
+     "alt": "The alien on a grid of 16 x 16 pixels, cut into four character squares: e and f on top, g and h below, CHR$ 148 to CHR$ 151."
+    }
+   ],
+   "example": {
+    "title": "a meteor and an alien",
+    "intro": "<p>In the game, you shoot both.</p>",
+    "code": [
+     "5 PAPER 0",
+     "10 CLS",
+     "20 FOR n=0 TO 63",
+     "30 READ b",
+     "40 POKE USR \"a\"+n,b",
+     "50 NEXT n",
+     "60 INK 2",
+     "70 LET u$=CHR$ 144+CHR$ 145",
+     "80 LET d$=CHR$ 146+CHR$ 147",
+     "90 PRINT AT 5,8;u$",
+     "100 PRINT AT 6,8;d$",
+     "110 INK 4",
+     "120 LET u$=CHR$ 148+CHR$ 149",
+     "130 LET d$=CHR$ 150+CHR$ 151",
+     "140 PRINT AT 5,20;u$",
+     "150 PRINT AT 6,20;d$",
+     "200 DATA 7,27,47,110",
+     "210 DATA 126,254,223,143",
+     "220 DATA 192,240,88,60",
+     "230 DATA 190,54,254,253",
+     "240 DATA 222,252,126,119",
+     "250 DATA 61,63,15,3",
+     "260 DATA 253,127,254,246",
+     "270 DATA 220,252,208,192",
+     "280 DATA 16,8,15,63",
+     "290 DATA 127,103,195,219",
+     "300 DATA 8,16,240,252",
+     "310 DATA 254,230,195,219",
+     "320 DATA 219,231,255,126",
+     "330 DATA 63,54,99,192",
+     "340 DATA 219,231,255,126",
+     "350 DATA 252,108,198,3"
+    ],
+    "explain": [
+     "Lines 20 to 50 load all eight pictures.",
+     "Lines 60 to 100 show the red meteor, and lines 110 to 150 show the green alien.",
+     "<code>u$</code> and <code>d$</code> get new values in lines 120 and 130. The meteor stays on the screen."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 PRINT CHR$ 144\n20 INK 2",
+     "why": "This runs, but the picture is black. <code>INK</code> must come before <code>PRINT</code>.",
+     "right": "10 INK 2\n20 PRINT CHR$ 144"
+    },
+    {
+     "wrong": "10 LET d$=CHR$ 145+CHR$ 146\n20 PRINT d$",
+     "why": "This runs, but it joins the wrong squares. The bottom half of the meteor is c and d, 146 and 147.",
+     "right": "10 LET d$=CHR$ 146+CHR$ 147\n20 PRINT d$"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A magenta alien",
+     "task": "<p>Show the alien in <strong>magenta</strong>, not green.</p>",
+     "starter": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 63",
+      "30 READ b",
+      "40 POKE USR \"a\"+n,b",
+      "50 NEXT n",
+      "60 INK 2",
+      "70 LET u$=CHR$ 144+CHR$ 145",
+      "80 LET d$=CHR$ 146+CHR$ 147",
+      "90 PRINT AT 5,8;u$",
+      "100 PRINT AT 6,8;d$",
+      "110 INK 4",
+      "120 LET u$=CHR$ 148+CHR$ 149",
+      "130 LET d$=CHR$ 150+CHR$ 151",
+      "140 PRINT AT 5,20;u$",
+      "150 PRINT AT 6,20;d$",
+      "200 DATA 7,27,47,110",
+      "210 DATA 126,254,223,143",
+      "220 DATA 192,240,88,60",
+      "230 DATA 190,54,254,253",
+      "240 DATA 222,252,126,119",
+      "250 DATA 61,63,15,3",
+      "260 DATA 253,127,254,246",
+      "270 DATA 220,252,208,192",
+      "280 DATA 16,8,15,63",
+      "290 DATA 127,103,195,219",
+      "300 DATA 8,16,240,252",
+      "310 DATA 254,230,195,219",
+      "320 DATA 219,231,255,126",
+      "330 DATA 63,54,99,192",
+      "340 DATA 219,231,255,126",
+      "350 DATA 252,108,198,3"
+     ],
+     "solution": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 63",
+      "30 READ b",
+      "40 POKE USR \"a\"+n,b",
+      "50 NEXT n",
+      "60 INK 2",
+      "70 LET u$=CHR$ 144+CHR$ 145",
+      "80 LET d$=CHR$ 146+CHR$ 147",
+      "90 PRINT AT 5,8;u$",
+      "100 PRINT AT 6,8;d$",
+      "110 INK 3",
+      "120 LET u$=CHR$ 148+CHR$ 149",
+      "130 LET d$=CHR$ 150+CHR$ 151",
+      "140 PRINT AT 5,20;u$",
+      "150 PRINT AT 6,20;d$",
+      "200 DATA 7,27,47,110",
+      "210 DATA 126,254,223,143",
+      "220 DATA 192,240,88,60",
+      "230 DATA 190,54,254,253",
+      "240 DATA 222,252,126,119",
+      "250 DATA 61,63,15,3",
+      "260 DATA 253,127,254,246",
+      "270 DATA 220,252,208,192",
+      "280 DATA 16,8,15,63",
+      "290 DATA 127,103,195,219",
+      "300 DATA 8,16,240,252",
+      "310 DATA 254,230,195,219",
+      "320 DATA 219,231,255,126",
+      "330 DATA 63,54,99,192",
+      "340 DATA 219,231,255,126",
+      "350 DATA 252,108,198,3"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Magenta is 3.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Swap places",
+     "task": "<p>Show the <strong>alien</strong> on the left, in column 8, and the <strong>meteor</strong> on the right, in column 20.</p>",
+     "starter": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 63",
+      "30 READ b",
+      "40 POKE USR \"a\"+n,b",
+      "50 NEXT n",
+      "60 INK 2",
+      "70 LET u$=CHR$ 144+CHR$ 145",
+      "80 LET d$=CHR$ 146+CHR$ 147",
+      "90 PRINT AT 5,8;u$",
+      "100 PRINT AT 6,8;d$",
+      "110 INK 4",
+      "120 LET u$=CHR$ 148+CHR$ 149",
+      "130 LET d$=CHR$ 150+CHR$ 151",
+      "140 PRINT AT 5,20;u$",
+      "150 PRINT AT 6,20;d$",
+      "200 DATA 7,27,47,110",
+      "210 DATA 126,254,223,143",
+      "220 DATA 192,240,88,60",
+      "230 DATA 190,54,254,253",
+      "240 DATA 222,252,126,119",
+      "250 DATA 61,63,15,3",
+      "260 DATA 253,127,254,246",
+      "270 DATA 220,252,208,192",
+      "280 DATA 16,8,15,63",
+      "290 DATA 127,103,195,219",
+      "300 DATA 8,16,240,252",
+      "310 DATA 254,230,195,219",
+      "320 DATA 219,231,255,126",
+      "330 DATA 63,54,99,192",
+      "340 DATA 219,231,255,126",
+      "350 DATA 252,108,198,3"
+     ],
+     "solution": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 63",
+      "30 READ b",
+      "40 POKE USR \"a\"+n,b",
+      "50 NEXT n",
+      "60 INK 2",
+      "70 LET u$=CHR$ 144+CHR$ 145",
+      "80 LET d$=CHR$ 146+CHR$ 147",
+      "90 PRINT AT 5,20;u$",
+      "100 PRINT AT 6,20;d$",
+      "110 INK 4",
+      "120 LET u$=CHR$ 148+CHR$ 149",
+      "130 LET d$=CHR$ 150+CHR$ 151",
+      "140 PRINT AT 5,8;u$",
+      "150 PRINT AT 6,8;d$",
+      "200 DATA 7,27,47,110",
+      "210 DATA 126,254,223,143",
+      "220 DATA 192,240,88,60",
+      "230 DATA 190,54,254,253",
+      "240 DATA 222,252,126,119",
+      "250 DATA 61,63,15,3",
+      "260 DATA 253,127,254,246",
+      "270 DATA 220,252,208,192",
+      "280 DATA 16,8,15,63",
+      "290 DATA 127,103,195,219",
+      "300 DATA 8,16,240,252",
+      "310 DATA 254,230,195,219",
+      "320 DATA 219,231,255,126",
+      "330 DATA 63,54,99,192",
+      "340 DATA 219,231,255,126",
+      "350 DATA 252,108,198,3"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change only the columns, in lines 90, 100, 140 and 150.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Meteor storm",
+     "task": "<p>Show <strong>eight</strong> red meteors in random places. Use rows 0 to 20 and columns 0 to 30.</p>",
+     "starter": [
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"a\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 144+CHR$ 145",
+      "70 LET d$=CHR$ 146+CHR$ 147",
+      "100 DATA 7,27,47,110",
+      "110 DATA 126,254,223,143",
+      "120 DATA 192,240,88,60",
+      "130 DATA 190,54,254,253",
+      "140 DATA 222,252,126,119",
+      "150 DATA 61,63,15,3",
+      "160 DATA 253,127,254,246",
+      "170 DATA 220,252,208,192"
+     ],
+     "solution": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"a\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 144+CHR$ 145",
+      "70 LET d$=CHR$ 146+CHR$ 147",
+      "75 INK 2",
+      "80 FOR m=1 TO 8",
+      "82 LET r=INT (RND*21)",
+      "84 LET c=INT (RND*31)",
+      "86 PRINT AT r,c;u$",
+      "88 PRINT AT r+1,c;d$",
+      "90 NEXT m",
+      "100 DATA 7,27,47,110",
+      "110 DATA 126,254,223,143",
+      "120 DATA 192,240,88,60",
+      "130 DATA 190,54,254,253",
+      "140 DATA 222,252,126,119",
+      "150 DATA 61,63,15,3",
+      "160 DATA 253,127,254,246",
+      "170 DATA 220,252,208,192"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The meteor is two squares tall and wide, so its top left square cannot be in the last row or column.</li><li>INT (RND*21) gives 0 to 20.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Pictures a to d make the meteor, and e to h make the alien.",
+    "Set <code>INK</code> before you print, to choose the picture's colour."
+   ]
+  },
+  {
+   "id": "astronaut-notes",
+   "lesson": "draw-the-astronaut",
+   "title": "The astronaut and square colours",
+   "intro": "<p>The astronaut uses pictures <strong>i to l</strong>. A character square has one <code>INK</code> and one <code>PAPER</code>, so you can colour a big picture square by square.</p>",
+   "terms": [],
+   "steps": [
+    "Load 32 numbers into pictures i to l.",
+    "Join 152 and 153 in <code>u$</code>, and 154 and 155 in <code>d$</code>.",
+    "For one colour, set <code>INK</code> once, before you print.",
+    "For two colours, set <code>INK</code> before <code>u$</code> and again before <code>d$</code>.",
+    "Do not try to put two ink colours in one square. It is not possible."
+   ],
+   "images": [
+    {
+     "src": "basic-course/astronaut-squares.svg",
+     "alt": "The astronaut on a grid of 16 x 16 pixels, cut into four character squares: i and j on top, k and l below, CHR$ 152 to CHR$ 155."
+    },
+    {
+     "src": "basic-course/two-colours-per-square.svg",
+     "alt": "Two astronauts. One is all yellow. The other has a cyan helmet and a yellow suit, because the two top squares use INK 5 and the two bottom squares use INK 6. A square cannot have two INK colours."
+    },
+    {
+     "src": "basic-course/meet-the-crew-plan.svg",
+     "alt": "The plan for Meet the crew. 1, set the colours. 2, load 128 numbers into pictures a to p. 3, in a loop, show each picture in its own colour with its name. The screen shows a red meteor, a green alien, a yellow astronaut and a white ship."
+    }
+   ],
+   "example": {
+    "title": "meet the crew",
+    "intro": "<p>This is the project from the end of the section. It loads all 16 pictures with one loop.</p>",
+    "code": [
+     "10 REM Meet the crew",
+     "20 BORDER 0",
+     "30 PAPER 0",
+     "40 CLS",
+     "50 FOR n=0 TO 127",
+     "60 READ b",
+     "70 POKE USR \"a\"+n,b",
+     "80 NEXT n",
+     "90 FOR p=1 TO 4",
+     "100 READ i",
+     "110 READ n$",
+     "120 INK i",
+     "130 LET r=p*4",
+     "140 LET k=140+p*4",
+     "150 LET u$=CHR$ k+CHR$ (k+1)",
+     "160 LET k=k+2",
+     "170 LET d$=CHR$ k+CHR$ (k+1)",
+     "180 PRINT AT r,8;u$",
+     "190 PRINT AT r+1,8;d$",
+     "200 PRINT AT r,12;n$",
+     "210 NEXT p",
+     "300 DATA 7,27,47,110",
+     "305 DATA 126,254,223,143",
+     "310 DATA 192,240,88,60",
+     "315 DATA 190,54,254,253",
+     "320 DATA 222,252,126,119",
+     "325 DATA 61,63,15,3",
+     "330 DATA 253,127,254,246",
+     "335 DATA 220,252,208,192",
+     "340 DATA 16,8,15,63",
+     "345 DATA 127,103,195,219",
+     "350 DATA 8,16,240,252",
+     "355 DATA 254,230,195,219",
+     "360 DATA 219,231,255,126",
+     "365 DATA 63,54,99,192",
+     "370 DATA 219,231,255,126",
+     "375 DATA 252,108,198,3",
+     "380 DATA 7,15,24,19",
+     "385 DATA 150,216,111,63",
+     "390 DATA 224,240,24,8",
+     "395 DATA 9,27,246,252",
+     "400 DATA 14,13,14,15",
+     "405 DATA 14,12,28,60",
+     "410 DATA 112,176,112,240",
+     "415 DATA 112,48,56,60",
+     "420 DATA 1,1,3,3",
+     "425 DATA 6,4,6,15",
+     "430 DATA 128,128,192,192",
+     "435 DATA 96,32,96,240",
+     "440 DATA 143,159,191,254",
+     "445 DATA 253,238,198,130",
+     "450 DATA 241,249,253,127",
+     "455 DATA 191,119,99,65",
+     "500 DATA 2,\"METEOR\"",
+     "510 DATA 4,\"ALIEN\"",
+     "520 DATA 6,\"ASTRONAUT\"",
+     "530 DATA 7,\"YOUR SHIP\""
+    ],
+    "explain": [
+     "Lines 50 to 80 load 128 numbers into pictures a to p.",
+     "Lines 90 to 210 run four times, once for each big picture.",
+     "Lines 100 and 110 read the colour and the name.",
+     "Line 140 works out the first square: 144, 148, 152 or 156."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 INK 5\n20 INK 6\n30 PRINT \"A\"\n40 PRINT \"B\"",
+     "why": "This runs, but both letters are yellow. Each <code>INK</code> must come just before its own <code>PRINT</code>.",
+     "right": "10 INK 5\n20 PRINT \"A\"\n30 INK 6\n40 PRINT \"B\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two in a row",
+     "task": "<p>This program shows three astronauts. Change it to show only <strong>two</strong>, at columns 5 and 15.</p>",
+     "starter": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"i\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 152+CHR$ 153",
+      "70 LET d$=CHR$ 154+CHR$ 155",
+      "80 INK 6",
+      "90 FOR c=5 TO 25 STEP 10",
+      "100 PRINT AT 10,c;u$",
+      "110 PRINT AT 11,c;d$",
+      "120 NEXT c",
+      "200 DATA 7,15,24,19",
+      "210 DATA 150,216,111,63",
+      "220 DATA 224,240,24,8",
+      "230 DATA 9,27,246,252",
+      "240 DATA 14,13,14,15",
+      "250 DATA 14,12,28,60",
+      "260 DATA 112,176,112,240",
+      "270 DATA 112,48,56,60"
+     ],
+     "solution": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"i\"+n,b",
+      "50 NEXT n",
+      "60 LET u$=CHR$ 152+CHR$ 153",
+      "70 LET d$=CHR$ 154+CHR$ 155",
+      "80 INK 6",
+      "90 FOR c=5 TO 15 STEP 10",
+      "100 PRINT AT 10,c;u$",
+      "110 PRINT AT 11,c;d$",
+      "120 NEXT c",
+      "200 DATA 7,15,24,19",
+      "210 DATA 150,216,111,63",
+      "220 DATA 224,240,24,8",
+      "230 DATA 9,27,246,252",
+      "240 DATA 14,13,14,15",
+      "250 DATA 14,12,28,60",
+      "260 DATA 112,176,112,240",
+      "270 DATA 112,48,56,60"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the last number of the loop in line 90 changes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Four corners",
+     "task": "<p>Give the <strong>four</strong> squares of the alien four different colours. Show each square with its own <code>PRINT AT</code>.</p>",
+     "starter": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"e\"+n,b",
+      "50 NEXT n",
+      "200 DATA 16,8,15,63",
+      "210 DATA 127,103,195,219",
+      "220 DATA 8,16,240,252",
+      "230 DATA 254,230,195,219",
+      "240 DATA 219,231,255,126",
+      "250 DATA 63,54,99,192",
+      "260 DATA 219,231,255,126",
+      "270 DATA 252,108,198,3"
+     ],
+     "solution": [
+      "5 PAPER 0",
+      "10 CLS",
+      "20 FOR n=0 TO 31",
+      "30 READ b",
+      "40 POKE USR \"e\"+n,b",
+      "50 NEXT n",
+      "60 INK 2",
+      "70 PRINT AT 10,15;CHR$ 148",
+      "80 INK 4",
+      "90 PRINT AT 10,16;CHR$ 149",
+      "100 INK 5",
+      "110 PRINT AT 11,15;CHR$ 150",
+      "120 INK 6",
+      "130 PRINT AT 11,16;CHR$ 151",
+      "200 DATA 16,8,15,63",
+      "210 DATA 127,103,195,219",
+      "220 DATA 8,16,240,252",
+      "230 DATA 254,230,195,219",
+      "240 DATA 219,231,255,126",
+      "250 DATA 63,54,99,192",
+      "260 DATA 219,231,255,126",
+      "270 DATA 252,108,198,3"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The right squares are one column further on.</li><li>Each INK comes before its own PRINT AT.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Your own crew member",
+     "task": "<p>Draw your own picture with 8 x 8 pixels on paper. Load it into picture <strong>q</strong> and show it in a colour you like.</p>",
+     "starter": [
+      "10 FOR n=0 TO 7",
+      "20 READ b"
+     ],
+     "solution": [
+      "10 FOR n=0 TO 7",
+      "20 READ b",
+      "30 POKE USR \"q\"+n,b",
+      "40 NEXT n",
+      "50 INK 3",
+      "60 PRINT CHR$ 160",
+      "100 DATA 28,34,34,28",
+      "110 DATA 8,24,8,24"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Picture q is number 160.</li><li>This answer shows a key. Yours will be different.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Each character square has one <code>INK</code> colour and one <code>PAPER</code> colour.",
+    "The pictures and the numbers are the same as in Star Rescue."
+   ]
+  }
+ ]
+}

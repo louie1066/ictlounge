@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of pets with their age and food. A row goes across, a column goes down, and a cell is one box, such as the box with the word Fish</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rows, columns and cells</text>
+  <rect x="130" y="110" width="140" height="58" fill="#156082" stroke="#ffffff" stroke-width="2"/>
+  <text x="139" y="147.64" font-size="24" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Pet</text>
+  <rect x="270" y="110" width="110" height="58" fill="#156082" stroke="#ffffff" stroke-width="2"/>
+  <text x="371" y="147.64" font-size="24" text-anchor="end" fill="#ffffff" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="380" y="110" width="140" height="58" fill="#156082" stroke="#ffffff" stroke-width="2"/>
+  <text x="389" y="147.64" font-size="24" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Food</text>
+  <rect x="130" y="168" width="140" height="58" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="139" y="205.64" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Rabbit</text>
+  <rect x="270" y="168" width="110" height="58" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="371" y="205.64" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="380" y="168" width="140" height="58" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="389" y="205.64" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Hay</text>
+  <rect x="130" y="226" width="140" height="58" fill="#e8eff3" stroke="#ffffff" stroke-width="2"/>
+  <text x="139" y="263.64" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Parrot</text>
+  <rect x="270" y="226" width="110" height="58" fill="#e8eff3" stroke="#ffffff" stroke-width="2"/>
+  <text x="371" y="263.64" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="380" y="226" width="140" height="58" fill="#e8eff3" stroke="#ffffff" stroke-width="2"/>
+  <text x="389" y="263.64" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Seeds</text>
+  <rect x="130" y="284" width="140" height="58" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="139" y="321.64" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat</text>
+  <rect x="270" y="284" width="110" height="58" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="371" y="321.64" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">7</text>
+  <rect x="380" y="284" width="140" height="58" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="389" y="321.64" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">Fish</text>
+  <rect x="130" y="168" width="390" height="58" fill="none" stroke="#b45309" stroke-width="6"/>
+  <rect x="270" y="110" width="110" height="232" fill="none" stroke="#166534" stroke-width="6"/>
+  <rect x="380" y="284" width="140" height="58" fill="none" stroke="#b7472a" stroke-width="6"/>
+  <text x="62" y="204" font-size="24" text-anchor="middle" fill="#92400e" font-weight="700" xml:space="preserve">Row</text>
+  <path d="M90 197H122" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#a)"/>
+  <text x="325" y="78" font-size="24" text-anchor="middle" fill="#166534" font-weight="700" xml:space="preserve">Column</text>
+  <path d="M325 84V104" fill="none" stroke="#166534" stroke-width="5" marker-end="url(#a)"/>
+  <text x="585" y="320" font-size="24" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">Cell</text>
+  <path d="M556 313H528" fill="none" stroke="#b7472a" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="40" y="374" width="560" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="408" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A row goes across. A column goes down.</text>
+  <text x="320" y="440" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">A cell is one box.</text>
+</svg>

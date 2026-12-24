@@ -89,6 +89,54 @@ async def main():
                 await press(CUR + f".ppt-thumb >> nth={at - 1}")
                 await press(CUR + ".ppt-rb-new")
                 have.insert(at, {"title": [""], "body": [], "layout": ["content"]}); locks.insert(at, [])
+            # Section 7: tables
+            td = lambda r, c: CUR + f".ppt-slide.is-live .ppt-tr:nth-child({r}) .ppt-td:nth-child({c})"
+            tt = CUR + ".ppt-tabletab "
+            async def cell(r, c):   # the cursor goes into a cell
+                if phone:
+                    if not await pg.locator(CUR + ".ppt-tcell").count(): await pg.locator(CUR + ".ppt-slide.is-live .ppt-table").tap(force=True)
+                    wide = await pg.locator(CUR + ".ppt-slide.is-live .ppt-tr:first-child .ppt-td").count(); await press(CUR + f".ppt-tcell >> nth={(r - 1) * wide + c - 1}"); return
+                await pg.locator(td(r, c)).evaluate("e => e.scrollIntoView({block: 'center', behavior: 'instant'})"); q = await pg.locator(td(r, c)).bounding_box(); await pg.mouse.click(q["x"] + q["width"] / 2, q["y"] + q["height"] / 2)
+            async def put_in(words):
+                await pg.keyboard.press("Control+a"); await (pg.keyboard.type(words) if words else pg.keyboard.press("Delete"))
+            pick7 = lambda t: press(CUR + f".ppt-textbox .wd-opt >> text=/^{re.escape(t)}$/")
+            async def table_line(l):   # True when it was a line about tables
+                m = re.match(r"\[Insert Table on slide (\d+): (\d) columns?, (\d) rows?\]$", l)
+                if m:
+                    i = int(m[1]) - 1
+                    if await pg.get_attribute(thumb(i), "aria-current") is None: await press(thumb(i))
+                    if [x for x in have[i].get("body", []) if x] and "body" not in want[i]: await press(CUR + ".ppt-slide.is-live .ppt-box-body"); await pg.keyboard.press("Control+a"); await pg.keyboard.press("Delete")
+                    await press(CUR + ".ppt-rb-table")
+                    if phone: await pg.fill(CUR + ".ppt-textbox input >> nth=0", m[2]); await pg.fill(CUR + ".ppt-textbox input >> nth=1", m[3]); await press(CUR + ".ppt-table-ok")
+                    else: await pg.click(CUR + f".wd-tsq >> nth={(int(m[3]) - 1) * 5 + int(m[2]) - 1}")
+                    return True
+                m = re.match(r"\[Delete Table \d+ from slide \d+\]$", l)
+                if m: await cell(1, 1); await press(tt + ".ppt-pb-tdel"); await pick7("Delete Table"); return True
+                m = re.match(r"\[Fill in Table \d+, slide \d+: (.+)\]$", l)
+                if m:   # Tab from cell to cell
+                    await cell(1, 1); await pg.keyboard.press("Control+a"); all7 = [x.strip() for r in m[1].split(" / ") for x in r.split("|")]
+                    for k, x in enumerate(all7):
+                        if k: await (press(CUR + ".ppt-panel-tab") if phone else pg.keyboard.press("Tab"))
+                        await put_in(x)
+                    return True
+                m = re.match(r"\[Type in Table \d+, row (\d), column (\d), slide \d+: (.+)\]$", l)
+                if m: await cell(int(m[1]), int(m[2])); await put_in(m[3]); return True
+                m = re.match(r"\[Change Table \d+, slide \d+: (.+)\]$", l)
+                if not m: return False
+                for w in m[1].split(", "):
+                    n = int(re.search(r"\d+|$", w)[0] or 0)
+                    if re.match("(Insert|Delete) (Above |Below )?row", w):
+                        await cell(n, 1)
+                        if w.startswith("Delete"): await press(tt + ".ppt-pb-tdel"); await pick7("Delete Rows")
+                        else: await press(tt + (".ppt-pb-tabove" if "Above" in w else ".ppt-pb-tbelow"))
+                    elif w.startswith("Delete column"): await cell(1, n); await press(tt + ".ppt-pb-tdel"); await pick7("Delete Columns")
+                    elif w.startswith("Align column"): await cell(2, n); await press(tt + {"Left": ".ppt-pb-tl", "Center": ".ppt-pb-tc", "Right": ".ppt-pb-tr"}[w.split()[-1]])
+                    elif w == "Header Row on": await press(tt + ".ppt-pb-thead")
+                    elif w.startswith("Text"): await press(tt + ".ppt-pb-tsize"); await pick7(str(n))
+                    elif w.startswith("Style"): await press(tt + ".ppt-pb-tstyle"); await pick7(w[6:])
+                    else: raise SystemExit("no hands for: " + w)
+                return True
+            for l in [x for x in extra if x.startswith("[Delete Table")]: await table_line(l); extra.remove(l)   # its box comes back, and words go there
             for i, w in enumerate(want):
                 lay = {"Two Content": "two", "Section Header": "section", "Title Only": "only", "Title and Content": "content"}.get(w.pop("layout", [""])[0])
                 if lay and [lay] != have[i]["layout"]:
@@ -204,7 +252,7 @@ async def main():
                     return True
                 return False
             for l in extra:
-                if await shape_line(l): continue
+                if await table_line(l) or await shape_line(l): continue
                 m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
                 if m:
                     i, name = int(m[3]) - 1, m[2]
