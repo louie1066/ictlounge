@@ -20,6 +20,12 @@
      no_line       there is no line with the number "n"
      typed         typein tasks: a command that matches "pattern" was typed, such as LIST
      code_has / code_lacks   the program matches "pattern" ("min" times), or does not
+     at            the screen shows "text" with its first letter at "row", "col" (0, 0 is the top left corner)
+     colour        "part" is "ink", "paper" or "border" and "n" the colour number. ink and paper look at the first letter of "text"
+                   on the screen. paper without "text": the whole picture has that paper colour
+     notes         BEEP played at least "min" notes. With "list", such as [0, 4, 7], the first notes are these
+     lasts         the program takes at least "min" fiftieths of a second (PAUSE and BEEP take time)
+     endless       "yes" true: the program is still running after 30 seconds. false: it ends by itself
      again         runs the program once more, typing "inputs", with "seed" for RND, then every check in "checks" must pass on that run
 
    Random numbers: a task's "seed" (1 if not given) decides what RND gives on Submit, so marking is the same every time. For the first
@@ -57,15 +63,29 @@
 
   // Runs a whole program at once. Returns { text (the screen), error: {line, message} or null, endless, lines }
   function run(text, inputs, seed) {
-    var m = new Basic.Machine({ seed: seed || 1 }), errors = m.load(text), answers = (inputs || []).slice(), i = 0;
-    if (errors.length) { return { text: "", error: errors[0], endless: false, lines: m.lines }; }
+    var m = new Basic.Machine({ seed: seed || 1 }), errors = m.load(text), answers = (inputs || []).slice(), i = 0, notes = [];
+    if (errors.length) { return { text: "", error: errors[0], endless: false, lines: m.lines, m: m, notes: notes, frames: 0 }; }
+    m.onBeep = function (secs, freq) { notes.push(Math.round(12 * Math.log(freq / 261.63) / Math.LN2)); };
     m.start();
     for (; i < LIMIT; i++) {
       if (m.state === "running") { m.frame(); }
       else if (m.state === "asking" && answers.length) { m.answer(String(answers.shift())); }
       else { break; }
     }
-    return { text: m.text(), error: m.state === "error" ? m.error : null, endless: i >= LIMIT, lines: m.lines };
+    return { text: m.text(), error: m.state === "error" ? m.error : null, endless: i >= LIMIT, lines: m.lines, m: m, notes: notes, frames: i };
+  }
+  // Where a text starts on the screen: the square's number, or -1. Capitals do not matter
+  function whereIs(m, text) {
+    var rows = m.text().split("\n"), r, c;
+    for (r = 0; r < Math.min(22, rows.length); r++) { c = rows[r].toLowerCase().indexOf(text.toLowerCase()); if (c !== -1) { return r * 32 + c; } }
+    return -1;
+  }
+  function hasColour(m, c) {
+    if (c.part === "border") { return m.border === c.n; }
+    var shift = c.part === "paper" ? 3 : 0, at = c.text ? whereIs(m, c.text) : -1, k;
+    if (c.text) { return at !== -1 && ((m.attr[at] >> shift) & 7) === c.n; }
+    for (k = 0; k < 704; k++) { if (((m.attr[k] >> shift) & 7) !== c.n) { return false; } }
+    return true;
   }
   function loose(text) {
     return String(text).toLowerCase().replace(/[,;:!?"'()]/g, " ").replace(/\.(?!\d)/g, " ").replace(/\s+/g, " ").trim();
@@ -94,6 +114,14 @@
           hits = text.match(new RegExp(c.pattern, "gim")) || [];
           ok = hits.length >= (c.min || 1);
           break;
+        case "at":
+          line = (res.text.split("\n")[c.row] || "").toLowerCase();
+          ok = line.substr(c.col, c.text.length) === c.text.toLowerCase() && !(c.col && line.charAt(c.col - 1).trim());
+          break;
+        case "colour": ok = !res.error && hasColour(res.m, c); break;
+        case "notes": ok = res.notes.length >= (c.min || 1) && (c.list || []).every(function (p, k) { return res.notes[k] === p; }); break;
+        case "lasts": ok = !res.error && res.frames >= c.min; break;
+        case "endless": ok = !res.error && res.lines.length > 0 && res.endless === c.yes; break;
         case "again": ok = mark(c.checks, text, c.inputs, typed, c.seed).marks.every(function (k) { return k.ok; }); break;
         case "code_lacks": ok = !new RegExp(c.pattern, "im").test(text); break;
       }

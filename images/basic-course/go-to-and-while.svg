@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same loop twice. In BASIC: 10 PRINT "Hi", 20 GO TO 10. In Python: while True, then print Hi, moved in under it. Both show Hi again and again.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same loop, then and now</text>
+  <rect x="20" y="72" width="285" height="46" rx="23" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="162" y="103" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">BASIC, 1982</text>
+  <text x="162" y="268" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">jumps to a line number</text>
+  <rect x="335" y="72" width="285" height="46" rx="23" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="477" y="103" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Python, today</text>
+  <text x="477" y="268" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">repeats the lines under it</text>
+  <rect x="20" y="136" width="285" height="108" rx="8" fill="#0b1220"/>
+  <text x="38" y="179.0" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"Hi"</tspan></text>
+  <text x="38" y="215.25" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">GO TO</tspan><tspan fill="#f8fafc"> 10</tspan></text>
+  <rect x="335" y="136" width="285" height="108" rx="8" fill="#0b1220"/>
+  <text x="353" y="179.0" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">while </tspan><tspan fill="#93c5fd">True:</tspan></text>
+  <text x="353" y="215.25" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">    print(</tspan><tspan fill="#86efac">"Hi"</tspan><tspan fill="#f8fafc">)</tspan></text>
+  <path d="M162 284V320H214" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M478 284V320H426" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="224" y="290" width="192" height="116" rx="12" fill="#1e293b"/>
+  <rect x="234" y="300" width="172" height="96" rx="4" fill="#ffffff"/>
+  <text x="246" y="338.0" font-size="28" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Hi</text>
+  <text x="246" y="377.2" font-size="28" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Hi</text>
+  <text x="376" y="380" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">...</text>
+  <text x="320" y="446" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both loops go on until you stop them.</text>
+</svg>
