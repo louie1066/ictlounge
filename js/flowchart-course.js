@@ -211,13 +211,16 @@
     }
 
     function travel(line, done) {     // the dot goes along the arrow
-      const wire = lines[line].wire, long = wire.getTotalLength(), ms = Math.min(1100, Math.max(350, long * 3.2)), start = performance.now(), mine = turn;
+      const wire = lines[line].wire, long = wire.getTotalLength(), ms = Math.min(2000, Math.max(450, long * 3.6)), start = performance.now(), mine = turn;
       lines[line].g.classList.add("fa-went");
       dot.setAttribute("visibility", "visible");
       (function tick(t) {
         if (mine !== turn) { return; }
         const k = Math.min(1, Math.max(0, (t - start) / ms)), p = wire.getPointAtLength(long * k);
         dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+        const d = dot.getBoundingClientRect(), v = frame.getBoundingClientRect(), room = v.height * 0.25;      // a long arrow, such as a loop, can leave the frame: keep the dot in sight
+        if (d.top < v.top + room) { frame.scrollTop -= v.top + room - d.top; } else if (d.bottom > v.bottom - room) { frame.scrollTop += d.bottom - v.bottom + room; }
+        if (d.left < v.left + 20) { frame.scrollLeft -= v.left + 20 - d.left; } else if (d.right > v.right - 20) { frame.scrollLeft += d.right - v.right + 20; }
         if (k < 1) { window.requestAnimationFrame(tick); } else { dot.setAttribute("visibility", "hidden"); done(); }
       })(start);
     }
