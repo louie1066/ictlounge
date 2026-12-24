@@ -454,6 +454,57 @@
     art: socks(rect(52, 2, 100, 20, "#ffffff", 'rx="5" stroke="' + INK + '" stroke-width="2"') + either("S", word(102, 17, "ODD SOCK DAY", 12, "#b91c1c"), word(102, 17, "MATCHING", 13, "#166534")) + tag(170, 12, "S"))
   };
 
+  // The robot chef: a mixing bowl on the left, the stove on the right, and an alarm bell on top
+  SCENES.chef = {
+    say: { E: ["There are no eggs in the bowl.", "The eggs are in the bowl."], M: ["There is no milk in the bowl.", "The milk is in the bowl."], S: ["The stove is off.", "The stove is on."], X: ["Quiet. The pancake flips!", "Ring ring! The chef has forgotten something."] },
+    art: sky("#ffedd5", "#fdba74") + rect(12, 92, 96, 26, "#92400e") + rect(212, 78, 96, 40, "#64748b", 'rx="4" stroke="' + INK + '" stroke-width="2.5"') + rect(222, 90, 76, 22, "#1e293b", 'rx="3"') +
+      when("M", rect(86, 58, 20, 34, "#f8fafc", 'rx="3" stroke="' + INK + '" stroke-width="2" transform="rotate(-58 96 74) translate(2 -22)"') + line("M72 58Q66 62 66 72", "#ffffff", 5)) + when("!M", rect(86, 58, 20, 34, "#f8fafc", 'rx="3" stroke="' + INK + '" stroke-width="2"') + rect(86, 70, 20, 10, "#38bdf8", NONE)) +
+      when("E", oval(44, 66, 9, 6, "#facc15", NONE) + oval(56, 63, 8, 6, "#facc15", NONE)) + line("M24 68H76Q74 92 50 92T24 68Z", INK, 2.5, "#e0f2fe") + when("!E", oval(20, 86, 7, 9, "#fde68a")) +
+      when("S", moves("wobble", line("M236 78q-6 -8 2 -14q8 6 2 14zM256 78q-6 -8 2 -14q8 6 2 14zM276 78q-6 -8 2 -14q8 6 2 14z", "#c2410c", 1.5, "#fb923c"))) + line("M226 60H288Q286 66 280 66H234Q228 66 226 60ZM288 61H312", INK, 3, "#334155") +
+      either("X", moves("wobble", oval(257, 34, 22, 6, "#fbbf24") + line("M240 48q17 8 34 0", "#94a3b8", 2.5)), "") +
+      line("M150 100V118M170 100V118", INK, 7) + rect(138, 60, 44, 44, "#f1f5f9", 'rx="8" stroke="' + INK + '" stroke-width="3"') + rect(140, 30, 40, 28, "#cbd5e1", 'rx="8" stroke="' + INK + '" stroke-width="3"') + line("M144 30V20q-8 -14 6 -14q10 -8 20 0q14 0 6 14V30Z", INK, 2.5, "#ffffff") + dot(151, 42, 4.5, "#1d4ed8", NONE) + dot(169, 42, 4.5, "#1d4ed8", NONE) +
+      either("X", line("M151 50q9 7 18 0", INK, 2), oval(160, 52, 5, 3.5, INK)) + line("M182 76L226 62", INK, 7) + line("M182 76L226 62", "#94a3b8", 3.5) + line("M138 76L116 88", INK, 7) + line("M138 76L116 88", "#94a3b8", 3.5) +
+      either("X", line("M200 28q0 -14 9 -14t9 14l4 5h-26z", INK, 2, "#cbd5e1"), moves("wobble", line("M200 28q0 -14 9 -14t9 14l4 5h-26z", INK, 2, "#ef4444") + dot(209, 36, 3, INK, NONE)) + line("M192 16l-7 -6M190 26h-9M226 16l7 -6M228 26h9", "#dc2626", 3.5)) + tag(50, 106, "E") + tag(96, 106, "M") + tag(260, 101, "S")
+  };
+
+  // The bat cave. Three bats hang from the roof, or fly about
+  function hanging(x, y) { return line("M" + (x - 3) + " " + (y - 20) + "v8M" + (x + 3) + " " + (y - 20) + "v8", INK, 2) + line("M" + (x - 9) + " " + (y - 12) + "h18l3 20l-12 12l-12 -12z", INK, 2, "#7c3aed") + dot(x, y + 14, 8, "#a78bfa") + line("M" + (x - 5) + " " + (y + 14) + "h4M" + (x + 1) + " " + (y + 14) + "h4", INK, 1.8); }
+  function flying(x, y) { return line("M" + x + " " + y + "l-10 -10l-16 2l6 12l10 -2l10 8l10 -8l10 2l6 -12l-16 -2z", INK, 2, "#7c3aed") + dot(x, y - 4, 7, "#a78bfa") + line("M" + (x - 6) + " " + (y - 8) + "l-1 -7l5 3M" + (x + 6) + " " + (y - 8) + "l1 -7l-5 3", INK, 2) + dot(x - 3, y - 5, 2, "#ffffff", NONE) + dot(x + 3, y - 5, 2, "#ffffff", NONE); }
+  SCENES.bats = {
+    say: { D: ["The cave door is closed.", "The cave door is open."], L: ["It is dark outside.", "There is light outside."], N: ["It is quiet outside.", "There is noise outside."], X: ["Flap flap! The bats are awake.", "Zzz. The bats stay asleep."] },
+    art: either("L", rect(0, 0, 320, 140, "#334155", NONE) + dot(292, 24, 10, "#e2e8f0", NONE), rect(0, 0, 320, 140, "#bae6fd", NONE) + dot(292, 24, 13, "#facc15", 'stroke="#ca8a04" stroke-width="2"')) + rect(0, 118, 320, 22, "#57534e", NONE) +
+      line("M0 118V0H214Q222 30 204 48V118Z", INK, 3, "#44403c") + line("M14 118V34Q26 12 100 12T184 34V118Z", "#1c1917", 2, "#292524") + when("D", when("L", glow("M204 48V116H40L150 48Z", ".3"))) +
+      either("D", rect(182, 40, 24, 78, "#92400e", 'rx="3" stroke="' + INK + '" stroke-width="3"') + dot(188, 82, 3, "#facc15", NONE), rect(200, 40, 8, 78, "#92400e", 'rx="2" stroke="' + INK + '" stroke-width="2"')) +
+      either("X", moves("wobble", flying(52, 50) + flying(104, 80) + flying(150, 46)) + word(100, 112, "FLAP!", 15, "#fde047"), hanging(56, 38) + hanging(100, 34) + hanging(144, 38) + word(78, 88, "z", 13, "#c4b5fd") + word(122, 84, "z", 16, "#c4b5fd") + word(170, 74, "z", 19, "#c4b5fd")) +
+      rect(238, 82, 46, 36, "#0f766e", 'rx="5" stroke="' + INK + '" stroke-width="2.5"') + dot(261, 100, 12, "#334155") + dot(261, 100, 4, "#94a3b8", NONE) + when("N", moves("wobble", word(244, 76, "\u266a", 22, "#dc2626") + word(270, 72, "\u266b", 24, "#dc2626") + word(298, 78, "\u266a", 22, "#dc2626"))) + tag(222, 62, "D") + tag(262, 24, "L") + tag(302, 100, "N")
+  };
+
+  // The tightrope walker carries two buckets on a yoke. S is a long stick for balance
+  function bucket(x, y, name) { return line("M" + (x - 9) + " " + (y + 2) + "L" + x + " " + (y - 14) + "L" + (x + 9) + " " + (y + 2), INK, 2) + line("M" + (x - 11) + " " + y + "h22l-3 20h-16z", INK, 2.5, "#94a3b8") + when(name, oval(x, y, 11, 4, "#38bdf8") + line("M" + (x - 5) + " " + (y - 8) + "l-3 4M" + (x + 6) + " " + (y - 8) + "l3 4", "#0284c7", 2.5)); }
+  function walker() {
+    return line("M156 80L150 100M164 80L170 100", INK, 9) + line("M156 80L150 100M164 80L170 100", "#1d4ed8", 5) + line("M148 82V58q0 -8 12 -8t12 8V82Z", INK, 2.5, "#ef4444") + dot(160, 36, 13, "#fcd9b6") + line("M147 34a13 13 0 0 1 26 0q-13 -8 -26 0z", INK, 2, "#111827") + eyes(160, 38, 5) + either("X", oval(160, 45, 3, 3.5, INK), line("M155 43q5 4 10 0", INK, 2)) +
+      line("M118 56H202", INK, 7) + line("M118 56H202", "#d97706", 3.5) + bucket(120, 72, "L") + bucket(200, 72, "R") + when("S", line("M82 68L238 68", INK, 6) + line("M82 68L238 68", "#fde68a", 3));
+  }
+  SCENES.tightrope = {
+    say: { L: ["The left bucket is empty.", "The left bucket is full."], R: ["The right bucket is empty.", "The right bucket is full."], S: ["There is no stick.", "The walker holds the stick."], X: ["Whoops! The walker falls into the custard.", "The walker stays on the rope. Bravo!"] },
+    art: sky("#fce7f3") + line("M0 0H40L0 60ZM320 0H280L320 60Z", "#be185d", 2, "#f472b6") + rect(22, 58, 10, 72, "#92400e") + rect(288, 58, 10, 72, "#92400e") + rect(10, 100, 34, 6, "#b45309") + rect(276, 100, 34, 6, "#b45309") + line("M44 102H276", INK, 4) +
+      either("X", '<g transform="translate(46 22) rotate(38 160 90)">' + walker() + "</g>" + word(80, 40, "WHOOPS!", 17, "#b91c1c"), moves("wobble", walker())) + line("M70 122Q160 112 250 122L240 140H80Z", INK, 2.5, "#fde047") + word(160, 135, "CUSTARD", 11, "#854d0e") + tag(62, 78, "L") + tag(258, 78, "R") + tag(238, 24, "S")
+  };
+
+  // The pizza machine: three topping tubes, and an oven on the right
+  function topping(x, name, colour, label) { return rect(x - 21, 6, 42, 26, colour, 'rx="4" stroke="' + INK + '" stroke-width="2"') + word(x, 23, label, 10) + line("M" + (x - 8) + " 32V40H" + (x + 8) + "V32", INK, 2, "#94a3b8") + tag(x + 35, 20, name); }
+  function pizza(x, y, s) {
+    var spots = function (list, art) { return list.map(function (p) { return art(p[0], p[1]); }).join(""); };
+    return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">' + oval(0, 0, 50, 17, "#d97706") + oval(0, -2, 42, 12, "#dc2626", NONE) + when("C", oval(0, -2, 40, 11, "#fde047", NONE) + line("M-26 4v7M8 7v7M28 3v7", "#fde047", 4)) +
+      when("H", spots([[-22, -4], [4, -8], [22, -2], [-6, 3]], function (a, b) { return rect(a - 5, b - 3, 10, 6, "#f9a8d4", 'rx="1" stroke="#be185d" stroke-width="1.5"'); })) + when("T", spots([[-12, -8], [14, 4], [30, -4], [-30, 2]], function (a, b) { return line("M" + (a - 5) + " " + b + "q5 -5 9 0l4 -3v6l-4 -3q-4 5 -9 0z", "#1e3a8a", 1.3, "#93c5fd"); })) + "</g>";
+  }
+  SCENES.pizza = {
+    say: { C: ["There is no cheese.", "There is cheese."], H: ["There is no ham.", "There is ham."], T: ["There is no tuna.", "There is tuna."], X: ["The oven stays off. Glitch wants a snack!", "Ding! The pizza bakes. It smells great."] },
+    art: sky("#dcfce7", "#64748b") + topping(36, "C", "#fef08a", "cheese") + topping(118, "H", "#fbcfe8", "ham") + topping(200, "T", "#bfdbfe", "tuna") + rect(16, 92, 190, 12, "#334155", 'rx="6" stroke="' + INK + '" stroke-width="2"') + [34, 72, 110, 148, 186].map(function (x) { return dot(x, 98, 4, "#cbd5e1", NONE); }).join("") + rect(28, 104, 8, 14, "#475569") + rect(184, 104, 8, 14, "#475569") +
+      rect(222, 46, 88, 72, "#b45309", 'rx="8" stroke="' + INK + '" stroke-width="3"') + either("X", rect(232, 62, 68, 40, "#1e293b", 'rx="5" stroke="' + INK + '" stroke-width="2.5"') + pizza(110, 80, 1), moves("flash", rect(232, 62, 68, 40, "#fb923c", 'rx="5" stroke="' + INK + '" stroke-width="2.5"')) + pizza(266, 86, 0.6) + line("M246 40q-6 -8 0 -14M266 40q-6 -8 0 -14M286 40q-6 -8 0 -14", "#94a3b8", 4)) +
+      dot(242, 110, 4, "#f8fafc") + either("X", dot(290, 110, 5, "#94a3b8"), dot(290, 110, 5, "#22c55e"))
+  };
+
   // Makes the picture. set(values, x) shows a row; x is null when the output is not known yet. win() adds the stars
   function make(name) {
     var s = SCENES[name], box = document.createElement("div"), text = document.createElement("p");

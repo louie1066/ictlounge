@@ -1,0 +1,1485 @@
+{
+ "lessons": [
+  {
+   "id": "table-from-a-circuit",
+   "title": "Truth Table from a Circuit",
+   "summary": "Read a circuit with three gates, give each gate its own column, and fill in all eight rows.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three gates, three columns",
+     "html": "<p>In an exam you often get a circuit and an empty truth table. You must fill in column X.</p><p>Three gates are too many to do in your head. So give each gate its own column.</p><!--term--><ul><li><strong>P</strong> is the output of the NAND gate.</li><li><strong>Q</strong> is the output of the NOT gate.</li><li><strong>X</strong> is the output of the XOR gate. It is the last gate.</li></ul>",
+     "terms": [
+      {
+       "word": "First gates",
+       "say": "Gates that are joined only to inputs. Work them out first.",
+       "eg": "NAND and NOT in (A NAND B) XOR (NOT C)"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/threes-gate-columns.svg",
+      "alt": "A circuit with three gates. The NAND gate has the letter P at its output, and the NOT gate has the letter Q. Both go into an XOR gate, which gives X. Below, the headings of the truth table: A, B, C, P for NAND, Q for NOT and X for XOR.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "P, Q, X",
+       "say": "One column for each gate. X is the last gate"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The parts of the expression",
+     "html": "<p>Here is the same circuit as an expression:<br><code>X = (A NAND B) XOR (NOT C)</code></p><ul><li><strong>Gate 1:</strong> A NAND B, in the first brackets. Its output is P.</li><li><strong>Gate 2:</strong> NOT C, in the second brackets. Its output is Q.</li><li><strong>Last gate:</strong> XOR, between the brackets. Its inputs are P and Q.</li></ul><p>If you move the brackets, you get a different circuit. Try A = 0, B = 0 and C = 0:</p><ul><li><code>(A NAND B) XOR (NOT C)</code><br>P is 1 and Q is 1. 1 XOR 1 is <strong>0</strong>.</li><li><code>A NAND (B XOR (NOT C))</code><br>0 XOR 1 is 1. 0 NAND 1 is <strong>1</strong>.</li></ul>",
+     "image": {
+      "src": "logic-course-2/threes-parts-nand-xor-not.svg",
+      "alt": "The expression X = (A NAND B) XOR (NOT C) with a label for each part. Gate 1 is A NAND B, column P. Gate 2 is NOT C, column Q. The last gate, XOR, is between the brackets. Below: X = P XOR Q.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Fill in one column at a time",
+     "html": "<p>First write the inputs, from 000 to 111. Then finish one column before you start the next.</p><ol><li><strong>Column P.</strong> Look at A and B. P is 0 only when both are 1.</li><li><strong>Column Q.</strong> Look at C only. Write its opposite.</li><li><strong>Column X.</strong> Look at P and Q. Are they different? Yes: write 1. No: write 0.</li></ol><p>Read row 2: “When A is 0, B is 0 and C is 1, P is 1, Q is 0 and X is 1.”</p>",
+     "image": {
+      "src": "logic-course-2/threes-table-nand-xor-not.svg",
+      "alt": "The truth table for X = (A NAND B) XOR (NOT C), written one column at a time. First column P, A NAND B: 1, 1, 1, 1, 1, 1, 0, 0. Then column Q, NOT C: 1, 0, 1, 0, 1, 0, 1, 0. Last, column X, P XOR Q: 0, 1, 0, 1, 0, 1, 1, 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: show your working",
+     "html": "<p><strong>Exam-style question (3 marks):</strong> A is 1, B is 1 and C is 0. Work out X for this circuit. Show your working.</p><ol><li><strong>Do gate 1.</strong> 1 NAND 1 is 0. Write P = 0. (1 mark)</li><li><strong>Do gate 2.</strong> NOT 0 is 1. Write Q = 1. (1 mark)</li><li><strong>Do the last gate.</strong> 0 XOR 1 is 1. Write X = 1. (1 mark)</li></ol><p><strong>Answer:</strong> P = 0, Q = 1, X = 1.</p>",
+     "circuit": {
+      "expr": "(A NAND B) XOR (NOT C)",
+      "mode": "plain",
+      "table": false,
+      "work": [
+       "A NAND B",
+       "NOT C"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Leave <strong>A</strong> and <strong>B</strong> off. Tap <strong>C</strong>. The lamp follows C.</p><p>Now turn on A and B, and tap C again. The lamp does the opposite of C.</p>",
+     "circuit": {
+      "expr": "(A NAND B) XOR (NOT C)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "A NAND B",
+       "NOT C"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A circuit has three gates. The last gate gives X. How many working columns do you need?",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "8"
+     ],
+     "answer": 0,
+     "explain": "Each gate before X gets a working column. Three gates, less the last one, is 2: P and Q.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 0, B is 1 and C is 1. What is X?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "011"
+     ],
+     "answer": 0,
+     "explain": "P = 0 NAND 1, so P is 1. Q = NOT 1, so Q is 0. X = 1 XOR 0, so X is 1.",
+     "pos": 2,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(A NAND B) XOR (NOT C)",
+      "mode": "predict",
+      "at": {
+       "A": 0,
+       "B": 1,
+       "C": 1
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p>Start with the first gates. They are joined only to inputs.</p><ol><li><strong>Write gate 1 in brackets:</strong> (A NAND B).</li><li><strong>Write gate 2 in brackets:</strong> (NOT C).</li><li><strong>Join them with gate 3.</strong> The extra curved line means XOR. Write XOR between the brackets.</li><li><strong>Write the output:</strong><br><code>X = (A NAND B) XOR (NOT C)</code></li></ol>",
+     "image": {
+      "src": "logic-course-2/threes-to-expression-nand-xor-not.svg",
+      "alt": "A circuit with three gates, numbered 1 to 3. Below, three steps. Gate 1 is (A NAND B). Gate 2 is (NOT C). Gate 3 is XOR and joins them, so X = (A NAND B) XOR (NOT C).",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Put gate 1 and gate 2 in brackets.",
+     "write": {
+      "expr": "(D OR E) NAND (NOT F)",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "given": true
+     },
+     "explain": "D and E go into an OR gate: (D OR E). F goes into a NOT gate: (NOT F). NAND joins them. So X = (D OR E) NAND (NOT F).",
+     "circuit": {
+      "expr": "(D OR E) NAND (NOT F)",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "table",
+     "ask": "Fill in P, Q and X for this circuit. P comes from the OR gate, and Q comes from the NOT gate.",
+     "table": {
+      "expr": "(A OR B) XOR (NOT C)",
+      "given": 0,
+      "work": [
+       "A OR B",
+       "NOT C"
+      ]
+     },
+     "explain": "P is 1 when A or B is 1. Q is the opposite of C. X is 1 when P and Q are different.",
+     "circuit": {
+      "expr": "(A OR B) XOR (NOT C)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p>Build the circuit for this expression:<br><code>X = (A NAND B) XOR (NOT C)</code></p><ol><li><strong>Count the gate words.</strong> NAND, XOR and NOT are three gates.</li><li><strong>Do the brackets first.</strong> Add a NAND gate for A and B. Add a NOT gate for C.</li><li><strong>Add the last gate.</strong> It is XOR. Join the NAND gate and the NOT gate to it.</li><li><strong>Join the XOR gate to X.</strong></li></ol>",
+     "image": {
+      "src": "logic-course-2/threes-to-circuit-nand-xor-not.svg",
+      "alt": "Two steps to draw the circuit for X = (A NAND B) XOR (NOT C). Step 1: draw the gates in the brackets, A NAND B and NOT C. Step 2: join both gates to the last gate, XOR, and join XOR to X.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "X = (A NAND B) XOR (NOT C)",
+      "P = A [[NAND]] B",
+      "Q = [[NOT]] C",
+      "X = P [[XOR]] Q",
+      "Fill in column [[X]] last."
+     ],
+     "extra": [
+      "OR",
+      "P",
+      "Q"
+     ],
+     "explain": "The two brackets are P and Q. The last gate, XOR, joins them and gives X."
+    },
+    {
+     "type": "code",
+     "title": "Build it: three gates",
+     "html": "<p>Build the circuit for this expression:<br><code>X = (A OR B) NAND (NOT C)</code></p><ol><li>Build the first brackets. Then build the second brackets.</li><li>Add the last gate. Join the first two gates to it.</li><li>Join the last gate to X.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A OR B) NAND (NOT C)"
+     },
+     "hint": "The brackets hold OR and NOT. NAND is between the brackets, so it is the last gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap OR to add an OR gate.",
+      "2. Join A and B to the OR gate.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join C to the NOT gate.",
+      "5. Tap NAND to add a NAND gate.",
+      "6. Join the OR gate and the NOT gate to the NAND gate.",
+      "7. Join the NAND gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a small gate",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “NOT is such a small gate. Nobody will miss it.”</p></div><p>This circuit must do <strong>X = (A NAND B) XOR (NOT C)</strong>. But all eight rows are wrong.</p><ol><li>Count the gate words in the expression. Count the gates on the board.</li><li>Add the missing gate.</li><li>Join it in the right place.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A NAND B) XOR (NOT C)",
+      "start": "(A NAND B) XOR C"
+     },
+     "hint": "C must go through a NOT gate before it gets to the XOR gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add a NOT gate.",
+      "2. Join C to the NOT gate.",
+      "3. Join the NOT gate to the bottom dot of the XOR gate. The old wire goes away."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the robot chef",
+     "html": "<p>A robot chef makes pancakes. His alarm rings when one of these is true:</p><ul><li>the eggs and the milk are <strong>not both</strong> in the bowl, <strong>or</strong></li><li>the stove is <strong>not</strong> on.</li></ul><p>What each letter means:</p><ul><li><strong>E</strong> = 1 when the eggs are in the bowl.</li><li><strong>M</strong> = 1 when the milk is in the bowl.</li><li><strong>S</strong> = 1 when the stove is on.</li><li><strong>X</strong> = 1 when the alarm rings.</li></ul><p>Find the gates:</p><ul><li>“Not both” is NAND.</li><li>“Not on” is NOT.</li><li>“Or” joins the two parts. It is the last gate.</li></ul><p>Build the circuit. Then make a pancake!</p>",
+     "logic": {
+      "inputs": [
+       "E",
+       "M",
+       "S"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(E NAND M) OR (NOT S)",
+      "scene": "chef"
+     },
+     "hint": "Join E and M to a NAND gate. Join S to a NOT gate. Then join both gates to an OR gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NAND to add a NAND gate.",
+      "2. Join E and M to the NAND gate.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join S to the NOT gate.",
+      "5. Tap OR to add an OR gate.",
+      "6. Join the NAND gate and the NOT gate to the OR gate.",
+      "7. Join the OR gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can read a circuit with three gates. Pancakes are ready.</p>",
+     "remember": [
+      "Give each gate before X its own column.",
+      "Fill in P, then Q, then X."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "table-from-an-expression",
+   "title": "Truth Table from an Expression",
+   "summary": "Take an expression with two brackets, put P and Q in their place, and work out column X.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Make a long expression short",
+     "html": "<p>This expression looks long:<br><code>X = (A NOR B) XOR (NOT C)</code></p><p>But it is only two brackets and one last gate. Call the first brackets P and the second brackets Q.</p><!--term--><p>Now it is short: <code>X = P XOR Q</code></p>",
+     "terms": [
+      {
+       "word": "Substitute",
+       "say": "To put one thing in place of another. Here, P and Q take the place of the brackets.",
+       "eg": "X = P XOR Q"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/threes-substitute.svg",
+      "alt": "The expression X = (A NOR B) XOR (NOT C). An arrow goes from the first brackets to P, and from the second brackets to Q. Below: X = P XOR Q. For column X, look at P and Q only.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "X = P XOR Q",
+       "say": "P and Q take the place of the brackets"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The parts of the expression",
+     "html": "<ul><li><strong>Gate 1:</strong> A NOR B. Its output is P.</li><li><strong>Gate 2:</strong> NOT C. Its output is Q.</li><li><strong>Last gate:</strong> XOR. It uses P and Q.</li></ul><p>Say: “X is, open bracket, A NOR B, close bracket, XOR, open bracket, NOT C, close bracket.”</p><p>The brackets are important. Move them, and try A = 1, B = 0 and C = 0:</p><ul><li><code>(A NOR B) XOR (NOT C)</code><br>P is 0 and Q is 1. 0 XOR 1 is <strong>1</strong>.</li><li><code>A NOR (B XOR (NOT C))</code><br>0 XOR 1 is 1. 1 NOR 1 is <strong>0</strong>.</li></ul>",
+     "image": {
+      "src": "logic-course-2/threes-parts-nor-xor-not.svg",
+      "alt": "The expression X = (A NOR B) XOR (NOT C) with a label for each part. Gate 1 is A NOR B, column P. Gate 2 is NOT C, column Q. The last gate, XOR, is between the brackets. Below: X = P XOR Q.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "One bracket at a time",
+     "html": "<p>Write the headings: A, B, C, P, Q, X. Write the eight input rows. Then:</p><ol><li><strong>Column P.</strong> P is 1 only when A and B are both 0. That is the first two rows.</li><li><strong>Column Q.</strong> Q is the opposite of C: 1, 0, 1, 0, to the end.</li><li><strong>Column X.</strong> Cover A, B and C with your hand. Look at P and Q only. Write 1 when they are different.</li></ol><p>Read row 1: “When A, B and C are all 0, P is 1, Q is 1 and X is 0.”</p>",
+     "image": {
+      "src": "logic-course-2/threes-table-nor-xor-not.svg",
+      "alt": "The truth table for X = (A NOR B) XOR (NOT C), written one column at a time. First column P, A NOR B: 1, 1, 0, 0, 0, 0, 0, 0. Then column Q, NOT C: 1, 0, 1, 0, 1, 0, 1, 0. Last, column X, P XOR Q: 0, 1, 1, 0, 1, 0, 1, 0.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: one row, three marks",
+     "html": "<p><strong>Exam-style question (3 marks):</strong> X = (A NOR B) XOR (NOT C). A is 0, B is 0 and C is 1. Work out X. Show your working.</p><ol><li><strong>Put in the numbers:</strong> (0 NOR 0) XOR (NOT 1).</li><li><strong>First brackets:</strong> 0 NOR 0 is 1, so P = 1. (1 mark)</li><li><strong>Second brackets:</strong> NOT 1 is 0, so Q = 0. (1 mark)</li><li><strong>Last gate:</strong> 1 XOR 0 is 1, so X = 1. (1 mark)</li></ol><p>Take care: a common mistake is to use C, not Q, in the last step.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Leave <strong>A</strong> and <strong>B</strong> off, and tap <strong>C</strong>. Watch Q change. P does not change.</p><p>Now turn on A. P becomes 0. What does the lamp do when you tap C?</p>",
+     "circuit": {
+      "expr": "(A NOR B) XOR (NOT C)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "A NOR B",
+       "NOT C"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "X = (A NOR B) XOR (NOT C). Which columns do you look at to fill in X?",
+     "options": [
+      "P and Q",
+      "A, B and C",
+      "P and C",
+      "A and Q"
+     ],
+     "answer": 0,
+     "explain": "The last gate is XOR. Its inputs are the two brackets, which are P and Q.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 1, B is 1 and C is 1. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "111"
+     ],
+     "answer": 0,
+     "explain": "P = 1 NOR 1, so P is 0. Q = NOT 1, so Q is 0. X = 0 XOR 0, so X is 0.",
+     "pos": 3,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(A NOR B) XOR (NOT C)",
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 1,
+       "C": 1
+      }
+     }
+    },
+    {
+     "type": "table",
+     "ask": "Fill in P, Q and X for X = (A XOR B) NOR (NOT C). The first two rows are done for you.",
+     "table": {
+      "expr": "(A XOR B) NOR (NOT C)",
+      "given": 2,
+      "work": [
+       "A XOR B",
+       "NOT C"
+      ]
+     },
+     "explain": "NOR gives 1 only when P and Q are both 0. That is in rows 001 and 111."
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p>Look at the symbols. Name each gate, and write the first gates in brackets.</p><ol><li><strong>Gate 1:</strong> a curved back and a small circle. It is NOR: (A NOR B).</li><li><strong>Gate 2:</strong> a triangle and a small circle. It is NOT: (NOT C).</li><li><strong>Gate 3:</strong> an extra line at the back. It is XOR. It goes between the brackets.</li><li><strong>Write the output:</strong><br><code>X = (A NOR B) XOR (NOT C)</code></li></ol>",
+     "image": {
+      "src": "logic-course-2/threes-to-expression-nor-xor-not.svg",
+      "alt": "A circuit with three gates, numbered 1 to 3. Below, three steps. Gate 1 is (A NOR B). Gate 2 is (NOT C). Gate 3 is XOR and joins them, so X = (A NOR B) XOR (NOT C).",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Name each gate from its symbol.",
+     "write": {
+      "expr": "(D XOR E) OR (NOT F)",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "given": true
+     },
+     "explain": "Gate 1 has an extra line, so it is XOR: (D XOR E). Gate 2 is (NOT F). OR joins them. So X = (D XOR E) OR (NOT F).",
+     "circuit": {
+      "expr": "(D XOR E) OR (NOT F)",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p>Build the circuit for this expression:<br><code>X = (A NOR B) XOR (NOT C)</code></p><ol><li><strong>First brackets.</strong> Add a NOR gate. Join A and B to it.</li><li><strong>Second brackets.</strong> Add a NOT gate. Join C to it.</li><li><strong>Last gate.</strong> Add an XOR gate. Join the NOR gate and the NOT gate to it. Then join it to X.</li></ol><p>Check one row. When all three inputs are 0, P is 1 and Q is 1. Then 1 XOR 1 is 0.</p>",
+     "image": {
+      "src": "logic-course-2/threes-to-circuit-nor-xor-not.svg",
+      "alt": "Two steps to draw the circuit for X = (A NOR B) XOR (NOT C). Step 1: draw the gates in the brackets, A NOR B and NOT C. Step 2: join both gates to the last gate, XOR, and join XOR to X.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "X = (A NOR B) XOR (NOT C)",
+      "P = [[A NOR B]]",
+      "Q = [[NOT C]]",
+      "X = [[P XOR Q]]"
+     ],
+     "extra": [
+      "B XOR C",
+      "P NOR Q",
+      "A NOT C"
+     ],
+     "explain": "P and Q take the place of the brackets. Only the last gate, XOR, is left."
+    },
+    {
+     "type": "code",
+     "title": "Build it: two brackets",
+     "html": "<p>Build the circuit for this expression:<br><code>X = (A NAND B) AND (NOT C)</code></p><ol><li>Build each set of brackets.</li><li>Find the gate word between the brackets. Add that gate last.</li><li>Join it to X.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A NAND B) AND (NOT C)"
+     },
+     "hint": "NAND and NOT are in the brackets. AND joins them.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap NAND to add a NAND gate.",
+      "2. Join A and B to the NAND gate.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join C to the NOT gate.",
+      "5. Tap AND to add an AND gate.",
+      "6. Join the NAND gate and the NOT gate to the AND gate.",
+      "7. Join the AND gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: row 000",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “I checked seven rows. Seven is nearly eight!”</p></div><p>This circuit must do <strong>X = (A NOR B) XOR (NOT C)</strong>. Only one row is wrong: 000.</p><ol><li>Leave all the switches off. X should be 0.</li><li>In this row P is 1 and Q is 1. Which gate gives 0 for 1 and 1?</li><li>Change the last gate.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A NOR B) XOR (NOT C)",
+      "start": "(A NOR B) OR (NOT C)"
+     },
+     "hint": "OR and XOR are different only when both inputs are 1. The expression says XOR.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap the OR gate, then tap Delete.",
+      "2. Tap XOR to add an XOR gate.",
+      "3. Join the NOR gate and the NOT gate to the XOR gate.",
+      "4. Join the XOR gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the bat cave",
+     "html": "<p>The bats stay asleep when one of these is true:</p><ul><li>the cave door is <strong>not</strong> open, <strong>or</strong></li><li>there is <strong>neither</strong> light <strong>nor</strong> noise.</li></ul><p>What each letter means:</p><ul><li><strong>D</strong> = 1 when the cave door is open.</li><li><strong>L</strong> = 1 when there is light.</li><li><strong>N</strong> = 1 when there is noise.</li><li><strong>X</strong> = 1 when the bats stay asleep.</li></ul><p>Find the gates:</p><ul><li>“Not open” is NOT D.</li><li>“Neither light nor noise” is L NOR N.</li><li>“Or” joins the two parts. It is the last gate.</li></ul><p>Build the circuit. Can you wake the bats?</p>",
+     "logic": {
+      "inputs": [
+       "D",
+       "L",
+       "N"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(NOT D) OR (L NOR N)",
+      "scene": "bats"
+     },
+     "hint": "Join D to a NOT gate. Join L and N to a NOR gate. Then join both gates to an OR gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap NOT to add a NOT gate.",
+      "2. Join D to the NOT gate.",
+      "3. Tap NOR to add a NOR gate.",
+      "4. Join L and N to the NOR gate.",
+      "5. Tap OR to add an OR gate.",
+      "6. Join the NOT gate and the NOR gate to the OR gate.",
+      "7. Join the OR gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can turn an expression into a truth table. Sleep well, bats.</p>",
+     "remember": [
+      "Work out the brackets first.",
+      "X uses columns P and Q, not the letters inside the brackets."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "circuit-from-an-expression",
+   "title": "Circuit from an Expression",
+   "summary": "Draw a circuit exactly as the expression says, with every gate in its place, as the exam asks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Draw what you see",
+     "html": "<p>In the exam you may have to draw a circuit from an expression. The examiner looks for each gate in the expression.</p><!--term--><p>Look at the two circuits. Both give the right output. But only the first one is as given.</p><p>The second one uses AND and then NOT. The expression says NAND, so draw NAND.</p>",
+     "terms": [
+      {
+       "word": "As given",
+       "say": "Draw every gate in the expression, in the same place. Do not make the circuit simpler.",
+       "eg": "3 gates in the expression, 3 gates in the drawing"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/threes-as-given.svg",
+      "alt": "Two circuits for X = (A XOR B) NAND (NOT C). The first has a tick. It has three gates: XOR, NOT and NAND. The second has a cross. It uses AND and then NOT in place of NAND, so it has four gates. Its output is the same, but it is not as given.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "As given",
+       "say": "Draw every gate in the expression. Do not simplify"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The parts of the expression",
+     "html": "<p>Read the expression before you draw:<br><code>X = (A XOR B) NAND (NOT C)</code></p><ul><li><strong>Gate 1:</strong> A XOR B, in the first brackets.</li><li><strong>Gate 2:</strong> NOT C, in the second brackets.</li><li><strong>Last gate:</strong> NAND, between the brackets.</li></ul><p>If you move the brackets, you must draw a different circuit. Try A = 1, B = 0 and C = 1:</p><ul><li><code>(A XOR B) NAND (NOT C)</code><br>P is 1 and Q is 0. 1 NAND 0 is <strong>1</strong>.</li><li><code>A XOR (B NAND (NOT C))</code><br>0 NAND 0 is 1. 1 XOR 1 is <strong>0</strong>.</li></ul>",
+     "image": {
+      "src": "logic-course-2/threes-parts-xor-nand-not.svg",
+      "alt": "The expression X = (A XOR B) NAND (NOT C) with a label for each part. Gate 1 is A XOR B, column P. Gate 2 is NOT C, column Q. The last gate, NAND, is between the brackets. Below: X = P NAND Q.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p>Work from the inputs to the output.</p><ol><li><strong>Count the gate words.</strong> XOR, NAND and NOT are three gates.</li><li><strong>Write the letters</strong> A, B and C on the left.</li><li><strong>Draw the brackets.</strong> XOR takes A and B. NOT takes C.</li><li><strong>Draw the last gate.</strong> NAND takes the outputs of XOR and NOT.</li><li><strong>Write X</strong> at the end of the last wire.</li></ol>",
+     "image": {
+      "src": "logic-course-2/threes-to-circuit-xor-nand-not.svg",
+      "alt": "Two steps to draw the circuit for X = (A XOR B) NAND (NOT C). Step 1: draw the gates in the brackets, A XOR B and NOT C. Step 2: join both gates to the last gate, NAND, and join NAND to X.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: where the marks are",
+     "html": "<p><strong>Exam-style question (3 marks):</strong> Draw the logic circuit for X = (A XOR B) NAND (NOT C). Do not simplify it.</p><ul><li>The XOR gate is there, with inputs A and B. (1 mark)</li><li>The NOT gate is there, with input C. (1 mark)</li><li>The NAND gate is there. Its inputs come from XOR and NOT, and its output goes to X. (1 mark)</li></ul><p>Each gate is worth a mark. So a wrong symbol, or a missing small circle, loses a mark.</p>",
+     "circuit": {
+      "expr": "(A XOR B) NAND (NOT C)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Check your drawing with a table",
+     "html": "<p>A truth table helps you to check your circuit.</p><ol><li><strong>Column P</strong> is A XOR B. Write 1 when A and B are different.</li><li><strong>Column Q</strong> is NOT C. Write the opposite of C.</li><li><strong>Column X</strong> is P NAND Q. Write 0 only when P and Q are both 1.</li></ol><p>Read row 3: “When A is 0, B is 1 and C is 0, P is 1, Q is 1 and X is 0.”</p>",
+     "image": {
+      "src": "logic-course-2/threes-table-xor-nand-not.svg",
+      "alt": "The truth table for X = (A XOR B) NAND (NOT C), written one column at a time. First column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Then column Q, NOT C: 1, 0, 1, 0, 1, 0, 1, 0. Last, column X, P NAND Q: 1, 1, 0, 1, 0, 1, 1, 1.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Find the two rows that turn the lamp <strong>off</strong>.</p><p>Here is a clue: P and Q must both be 1.</p>",
+     "circuit": {
+      "expr": "(A XOR B) NAND (NOT C)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "A XOR B",
+       "NOT C"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "An expression has three gate words. Sam draws two gates, and the output is right. The question says “do not simplify”. What is wrong?",
+     "options": [
+      "He did not draw it as given",
+      "Nothing is wrong",
+      "His truth table has too many rows",
+      "He needs four gates"
+     ],
+     "answer": 0,
+     "explain": "The circuit must have every gate in the expression. Sam made it simpler, so he can lose marks.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 1, B is 0 and C is 0. What is X?",
+     "options": [
+      "0",
+      "1",
+      "2",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "P = 1 XOR 0, so P is 1. Q = NOT 0, so Q is 1. X = 1 NAND 1, so X is 0.",
+     "pos": 1,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(A XOR B) NAND (NOT C)",
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 0,
+       "C": 0
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p>Read your own drawing back. If you get the same expression, the drawing is as given.</p><ol><li><strong>Gate 1:</strong> (A XOR B).</li><li><strong>Gate 2:</strong> (NOT C).</li><li><strong>Gate 3</strong> has a flat back and a small circle. It is NAND. It joins the brackets.</li><li><strong>Write the output:</strong><br><code>X = (A XOR B) NAND (NOT C)</code></li></ol>",
+     "image": {
+      "src": "logic-course-2/threes-to-expression-xor-nand-not.svg",
+      "alt": "A circuit with three gates, numbered 1 to 3. Below, three steps. Gate 1 is (A XOR B). Gate 2 is (NOT C). Gate 3 is NAND and joins them, so X = (A XOR B) NAND (NOT C).",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit, exactly as it is drawn.",
+     "write": {
+      "expr": "(D NOR E) AND (NOT F)",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "given": true
+     },
+     "explain": "Gate 1 is (D NOR E). Gate 2 is (NOT F). The last gate has a flat back and no circle, so it is AND.",
+     "circuit": {
+      "expr": "(D NOR E) AND (NOT F)",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "table",
+     "ask": "Fill in P, Q and X for X = (A AND B) NOR (NOT C).",
+     "table": {
+      "expr": "(A AND B) NOR (NOT C)",
+      "given": 0,
+      "work": [
+       "A AND B",
+       "NOT C"
+      ]
+     },
+     "explain": "NOR gives 1 only when P and Q are both 0. That is in rows 001, 011 and 101."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "Draw the gates in the [[brackets]] first.",
+      "The [[last]] gate joins to X.",
+      "Three gate words: [[3]] gates.",
+      "Do not [[simplify]] the circuit."
+     ],
+     "extra": [
+      "label",
+      "2",
+      "first"
+     ],
+     "explain": "Draw every gate that you read, from the inputs to the output."
+    },
+    {
+     "type": "code",
+     "title": "Build it: as given",
+     "html": "<p>Build this circuit <strong>exactly as given</strong>:<br><code>X = (A AND B) XOR (NOT C)</code></p><ol><li>Count the gate words.</li><li>Build the brackets. Then add the last gate.</li><li>Before you submit, read your circuit back as an expression.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A AND B) XOR (NOT C)"
+     },
+     "hint": "AND takes A and B. NOT takes C. XOR joins the two gates.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap AND to add an AND gate.",
+      "2. Join A and B to the AND gate.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join C to the NOT gate.",
+      "5. Tap XOR to add an XOR gate.",
+      "6. Join the AND gate and the NOT gate to the XOR gate.",
+      "7. Join the XOR gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: is it as given?",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “Every row is right. Why are you still looking at me?”</p></div><p>The expression is <strong>X = (A XOR B) NAND (NOT C)</strong>. Glitch’s circuit gives the right output in every row. But it is not as given.</p><ol><li>Count the gate words in the expression. Count the gates on the board.</li><li>Which two gates do the job of one NAND gate?</li><li>Delete them, and add the NAND gate.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A XOR B) NAND (NOT C)",
+      "start": "NOT ((A XOR B) AND (NOT C))"
+     },
+     "hint": "AND, then NOT, does the job of NAND. Put one NAND gate in their place.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap the AND gate, then tap Delete.",
+      "2. Tap the NOT gate next to X, then tap Delete.",
+      "3. Tap NAND to add a NAND gate.",
+      "4. Join the XOR gate and the other NOT gate to the NAND gate.",
+      "5. Join the NAND gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the tightrope",
+     "html": "<p>A walker carries two buckets. She stays on the rope <strong>unless</strong> only one bucket is full <strong>and</strong> she has <strong>no</strong> stick.</p><ul><li><strong>L</strong> = 1 when the left bucket is full.</li><li><strong>R</strong> = 1 when the right bucket is full.</li><li><strong>S</strong> = 1 when the walker holds a stick.</li><li><strong>X</strong> = 1 when the walker stays on the rope.</li></ul><p>Here is the expression. Build it as given:<br><code>X = (L XOR R) NAND (NOT S)</code></p><p>Then try to make her fall into the custard!</p>",
+     "logic": {
+      "inputs": [
+       "L",
+       "R",
+       "S"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(L XOR R) NAND (NOT S)",
+      "scene": "tightrope"
+     },
+     "hint": "XOR finds “only one bucket”. NOT S means “no stick”. NAND joins them.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap XOR to add an XOR gate.",
+      "2. Join L and R to the XOR gate.",
+      "3. Tap NOT to add a NOT gate.",
+      "4. Join S to the NOT gate.",
+      "5. Tap NAND to add a NAND gate.",
+      "6. Join the XOR gate and the NOT gate to the NAND gate.",
+      "7. Join the NAND gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can draw a circuit as given. The custard is safe.</p>",
+     "remember": [
+      "Draw the circuit as given. Do not simplify it.",
+      "Count the gates in the expression, then in your drawing."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expression-from-a-circuit",
+   "title": "Expression from a Circuit",
+   "summary": "Follow every wire, find the junctions, and write the expression for a circuit with three gates.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One input, two gates",
+     "html": "<p>One input can go to two gates. Its wire splits at a dot.</p><!--term--><p>In this circuit, A goes to the NOR gate and to the XOR gate. So you write A <strong>twice</strong> in the expression.</p><p>If two wires cross and there is no dot, they are not joined.</p>",
+     "terms": [
+      {
+       "word": "Junction",
+       "say": "A dot where one wire splits, so one signal goes to two gates.",
+       "eg": "A goes to NOR and to XOR"
+      }
+     ],
+     "image": {
+      "src": "logic-course-2/threes-junction.svg",
+      "alt": "A circuit where input A goes to a NOR gate and to an XOR gate. A red ring shows the junction, a dot where the wire splits. Below: a dot means that wires are joined. With no dot, the wires only cross.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Dot on a wire",
+       "say": "A junction: the signal goes both ways"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The parts of the expression",
+     "html": "<p>This expression has the letter A in both brackets:<br><code>X = (A NOR B) NAND (A XOR C)</code></p><ul><li><strong>Gate 1:</strong> A NOR B. Its output is P.</li><li><strong>Gate 2:</strong> A XOR C. Its output is Q.</li><li><strong>Last gate:</strong> NAND. It uses P and Q.</li></ul><p>Without the right brackets, the answer changes. Try A = 0, B = 0 and C = 0:</p><ul><li><code>(A NOR B) NAND (A XOR C)</code><br>P is 1 and Q is 0. 1 NAND 0 is <strong>1</strong>.</li><li><code>A NOR (B NAND (A XOR C))</code><br>0 NAND 0 is 1. 0 NOR 1 is <strong>0</strong>.</li></ul>",
+     "image": {
+      "src": "logic-course-2/threes-parts-nor-nand-xor.svg",
+      "alt": "The expression X = (A NOR B) NAND (A XOR C) with a label for each part. Gate 1 is A NOR B, column P. Gate 2 is A XOR C, column Q. The last gate, NAND, is between the brackets. Below: X = P NAND Q.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from circuit to expression",
+     "html": "<p>For each gate, put your finger on an input. Follow the wire back to its letter.</p><ol><li><strong>Gate 1:</strong> its wires come from A and B. It is NOR: (A NOR B).</li><li><strong>Gate 2:</strong> its top wire goes back to a junction on A. The other wire comes from C. It is XOR: (A XOR C).</li><li><strong>Gate 3:</strong> it is NAND. It joins the brackets.</li><li><strong>Write the output:</strong><br><code>X = (A NOR B) NAND (A XOR C)</code></li></ol>",
+     "image": {
+      "src": "logic-course-2/threes-to-expression-nor-nand-xor.svg",
+      "alt": "A circuit with three gates, numbered 1 to 3. Below, three steps. Gate 1 is (A NOR B). Gate 2 is (A XOR C). Gate 3 is NAND and joins them, so X = (A NOR B) NAND (A XOR C).",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Circuit to expression",
+       "say": "Follow each wire back to its letter"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: where the marks are",
+     "html": "<p><strong>Exam-style question (3 marks):</strong> Write the logic expression for this circuit.</p><ul><li>(A NAND B) is right, with its brackets. (1 mark)</li><li>(B OR C) is right, with its brackets. (1 mark)</li><li>XOR is between the two brackets. (1 mark)</li></ul><p><strong>Answer:</strong><br><code>X = (A NAND B) XOR (B OR C)</code></p><p>Here the junction is on B, so B is in both brackets.</p>",
+     "circuit": {
+      "expr": "(A NAND B) XOR (B OR C)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Check it with a truth table",
+     "html": "<ol><li><strong>Column P</strong> is A NOR B. Write 1 only when A and B are both 0.</li><li><strong>Column Q</strong> is A XOR C. Look at A and C. Do not look at B.</li><li><strong>Column X</strong> is P NAND Q. Write 0 only when P and Q are both 1.</li></ol><p>Read row 2: “When A is 0, B is 0 and C is 1, P is 1, Q is 1 and X is 0.” It is the only 0 in column X.</p>",
+     "image": {
+      "src": "logic-course-2/threes-table-nor-nand-xor.svg",
+      "alt": "The truth table for X = (A NOR B) NAND (A XOR C), written one column at a time. First column P, A NOR B: 1, 1, 0, 0, 0, 0, 0, 0. Then column Q, A XOR C: 0, 1, 0, 1, 1, 0, 1, 0. Last, column X, P NAND Q: 1, 0, 1, 1, 1, 1, 1, 1.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try the switches",
+     "html": "<p>Tap <strong>A</strong>. It changes two gates at the same time.</p><p>Now find the only row that turns the lamp <strong>off</strong>.</p>",
+     "circuit": {
+      "expr": "(A NOR B) NAND (A XOR C)",
+      "mode": "live",
+      "table": true,
+      "work": [
+       "A NOR B",
+       "A XOR C"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a dot on a wire mean in a circuit?",
+     "options": [
+      "The signal goes both ways",
+      "The signal is inverted",
+      "The wire stops there",
+      "The signal is always 1"
+     ],
+     "answer": 0,
+     "explain": "The dot is a junction. The same signal goes to two gates. A small circle on a gate is the one that inverts.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A is 1, B is 0 and C is 0. What is X?",
+     "options": [
+      "1",
+      "0",
+      "2",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "P = 1 NOR 0, so P is 0. Q = 1 XOR 0, so Q is 1. X = 0 NAND 1, so X is 1.",
+     "pos": 0,
+     "title": "Predict, then switch on",
+     "circuit": {
+      "expr": "(A NOR B) NAND (A XOR C)",
+      "mode": "predict",
+      "at": {
+       "A": 1,
+       "B": 0,
+       "C": 0
+      }
+     }
+    },
+    {
+     "type": "write",
+     "ask": "Write the expression for this circuit. Which input goes to two gates?",
+     "write": {
+      "expr": "(A NAND B) OR (B XOR C)",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "given": true
+     },
+     "explain": "The junction is on B. Gate 1 is (A NAND B). Gate 2 is (B XOR C). OR joins them.",
+     "circuit": {
+      "expr": "(A NAND B) OR (B XOR C)",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "write",
+     "ask": "One more. Follow every wire back to its letter.",
+     "write": {
+      "expr": "(D XOR E) NOR (D AND F)",
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "given": true
+     },
+     "explain": "The junction is on D. Gate 1 is (D XOR E). Gate 2 is (D AND F). NOR joins them.",
+     "circuit": {
+      "expr": "(D XOR E) NOR (D AND F)",
+      "mode": "plain",
+      "table": false,
+      "unnamed": true
+     }
+    },
+    {
+     "type": "table",
+     "ask": "Fill in P, Q and X for this circuit. P is A AND B. Q is A XOR C.",
+     "table": {
+      "expr": "(A AND B) OR (A XOR C)",
+      "given": 0,
+      "work": [
+       "A AND B",
+       "A XOR C"
+      ]
+     },
+     "explain": "X is 0 only when P and Q are both 0. That is in rows 000, 010 and 101.",
+     "circuit": {
+      "expr": "(A AND B) OR (A XOR C)",
+      "mode": "plain",
+      "table": false
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from expression to circuit",
+     "html": "<p>Build the circuit for this expression:<br><code>X = (A NOR B) NAND (A XOR C)</code></p><ol><li><strong>First brackets.</strong> Add a NOR gate. Join A and B to it.</li><li><strong>Second brackets.</strong> Add an XOR gate. Join A to it <strong>again</strong>, and join C. The board draws the dot for you.</li><li><strong>Last gate.</strong> Add a NAND gate. Join NOR and XOR to it. Then join it to X.</li></ol>",
+     "image": {
+      "src": "logic-course-2/threes-to-circuit-nor-nand-xor.svg",
+      "alt": "Two steps to draw the circuit for X = (A NOR B) NAND (A XOR C). Step 1: draw the gates in the brackets, A NOR B and A XOR C. Step 2: join both gates to the last gate, NAND, and join NAND to X.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each line.",
+     "code": [
+      "A dot on a wire is a [[junction]].",
+      "A is in both brackets,",
+      "so A goes to [[two]] gates.",
+      "Put [[brackets]] around each gate,",
+      "before you join it to the next."
+     ],
+     "extra": [
+      "output",
+      "three",
+      "letters"
+     ],
+     "explain": "Follow each wire back to its letter. A junction means that you write the letter twice."
+    },
+    {
+     "type": "code",
+     "title": "Build it: use A twice",
+     "html": "<p>Build this circuit as given:<br><code>X = (A OR B) NAND (A XOR C)</code></p><ol><li>Build each set of brackets. A goes to both gates.</li><li>Add the last gate and join it to X.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A OR B) NAND (A XOR C)"
+     },
+     "hint": "Join A to the OR gate. Then join A to the XOR gate too.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap OR to add an OR gate.",
+      "2. Join A and B to the OR gate.",
+      "3. Tap XOR to add an XOR gate.",
+      "4. Join A and C to the XOR gate.",
+      "5. Tap NAND to add a NAND gate.",
+      "6. Join the OR gate and the XOR gate to the NAND gate.",
+      "7. Join the NAND gate to X."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: follow the wire",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “A, B... they both go to the NOR gate anyway.”</p></div><p>The expression is <strong>X = (A NOR B) NAND (A XOR C)</strong>. Glitch’s circuit has the right gates, and every row is right. But one wire starts at the wrong letter.</p><ol><li>Read the second brackets. Which letters go into the XOR gate?</li><li>Follow the two wires of the XOR gate on the board.</li><li>Join the right letter to it.</li></ol>",
+     "logic": {
+      "inputs": [
+       "A",
+       "B",
+       "C"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(A NOR B) NAND (A XOR C)",
+      "start": "(A NOR B) NAND (B XOR C)"
+     },
+     "hint": "The XOR gate needs A and C. Its top wire comes from B.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      },
+      {
+       "type": "given",
+       "label": "Is drawn as given",
+       "fail": "The gates are not the ones in the expression, or they are in a different place."
+      }
+     ],
+     "solution": [
+      "1. Tap the dot of A.",
+      "2. Tap the top dot of the XOR gate. The wire from B goes away."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the pizza machine",
+     "html": "<p>A pizza machine bakes when both of these are true:</p><ul><li>there is cheese <strong>or</strong> ham, <strong>and</strong></li><li>ham and tuna are <strong>not both</strong> on the pizza.</li></ul><p>What each letter means:</p><ul><li><strong>C</strong> = 1 when there is cheese.</li><li><strong>H</strong> = 1 when there is ham.</li><li><strong>T</strong> = 1 when there is tuna.</li><li><strong>X</strong> = 1 when the machine bakes the pizza.</li></ul><p>Find the gates:</p><ul><li>“Cheese or ham” is C OR H.</li><li>“Ham and tuna, not both” is H NAND T.</li><li>“And” joins the two parts. It is the last gate.</li></ul><p>H goes to two gates. Build the circuit, and bake a pizza!</p>",
+     "logic": {
+      "inputs": [
+       "C",
+       "H",
+       "T"
+      ],
+      "outputs": [
+       "X"
+      ],
+      "gates": [
+       "AND",
+       "OR",
+       "NOT",
+       "NAND",
+       "NOR",
+       "XOR"
+      ],
+      "answer": "(C OR H) AND (H NAND T)",
+      "scene": "pizza"
+     },
+     "hint": "Join H to the OR gate and to the NAND gate. Then join both gates to an AND gate.",
+     "checks": [
+      {
+       "type": "joined",
+       "label": "Has a wire at every dot",
+       "fail": "A part has no wire."
+      },
+      {
+       "type": "output",
+       "label": "Gives the right output in every row",
+       "fail": "A row is wrong."
+      },
+      {
+       "type": "gates",
+       "max": 3,
+       "label": "Uses 3 gates",
+       "fail": "There are too many gates."
+      }
+     ],
+     "solution": [
+      "1. Tap OR to add an OR gate.",
+      "2. Join C and H to the OR gate.",
+      "3. Tap NAND to add a NAND gate.",
+      "4. Join H and T to the NAND gate.",
+      "5. Tap AND to add an AND gate.",
+      "6. Join the OR gate and the NAND gate to the AND gate.",
+      "7. Join the AND gate to X."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can follow every wire. Enjoy your pizza.</p>",
+     "remember": [
+      "Start with the gates that are joined only to inputs.",
+      "Put brackets around each gate before you join it to the next."
+     ]
+    }
+   ]
+  }
+ ]
+}
