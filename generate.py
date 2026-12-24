@@ -4916,6 +4916,16 @@ def bc_check_game(puzzle, where):
             raise SystemExit(f"{where}: the test plays also work with a block missing from {src}, or another number")
 
 
+def bc_check_make(puzzle, where):
+    """Section 6, "make": a game of the child's own. It starts with only Tobbo on the snow and the arrow cards, so there is nothing to test here:
+    js/blocks-game.js checks the child's code and looks for a way to win (faults and findWin)."""
+    arrows = ["key-up", "key-left", "key-right", "key-down"]
+    if any(puzzle.get(k) for k in ("presents", "things", "seal", "plays", "solution")) or any(not puzzle.get(k) for k in ("solve", "tip", "win", "play")):
+        raise SystemExit(f"{where}: a make puzzle starts with only Tobbo on the snow and needs \"solve\", \"tip\", \"win\" and \"play\"")
+    if puzzle.get("events") != ["get"] + arrows or puzzle.get("ready") != arrows or puzzle.get("start") != {k: [k[4:]] for k in arrows} or not set(puzzle["blocks"]) <= BC_BLOCKS.union(BC_TWO, *BC_NUMBER_BLOCKS.values()):
+        raise SystemExit(f"{where}: a make puzzle has the get card and the four arrow cards, which are ready")
+
+
 def bc_check_game_lesson(lesson, where):
     """A lesson about buttons: one map, "events" and "program" (the cards). "tap" is one button or a list of taps."""
     if not (lesson.get("title") and lesson.get("steps") and set(lesson.get("events") or ["?"]) <= BC_GAME_CARDS) or "boards" in lesson:
@@ -5027,7 +5037,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     if kind == "event":
         return bc_check_event_puzzle(puzzle, where)
     if kind == "game":
-        return bc_check_game(puzzle, where)
+        return (bc_check_make if puzzle.get("make") else bc_check_game)(puzzle, where)
     if need_present and len(maps) == 1 and not puzzle.get("presents"):
         raise SystemExit(f"{where}: every puzzle needs at least one present")
     if any(t["type"] not in BC_THINGS for t in puzzle.get("things", [])):

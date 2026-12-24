@@ -18,6 +18,9 @@
    Section 5: one if block with two questions, {"if": "number", "see": "and" (or "or"), "ask": ["score", "dice"], "n": [2, 3], "do": [...]},
    or with one question turned round, "see": "not", "ask": ["dice"], "n": [3]. "ask" in the puzzle says what the child's new blocks ask
    about: {"two": ["score", "dice"], "not": ["dice"]}. A tap on the word changes and into or.
+   Section 6: "make": "game" is a game of the child's own. First the child puts things on the snow, chooses the parts (score, lives, dice,
+   star button) and a name; then the child writes the cards. There is no right answer, so Go checks the code (faults) and Tobbo looks for
+   a way to win (findWin) and plays it. "blocks" lists every block; PARTS says which card and which part a block belongs to.
    tap(), beat(), test() and goal() are the rule book: generate.py has the same rules (bc_game_tap, bc_game_beat, bc_game_test).
    Styles: "Tobbo's Game Workshop" block at the end of css/styles.css. */
 (function () {
@@ -133,7 +136,7 @@
     return met(p, r, meet, get);
   }
 
-  function winBlock(p) { return p.blocks.indexOf("win") >= 0; }
+  function winBlock(p) { return p.make ? !!p.wins : p.blocks.indexOf("win") >= 0; }
   function goal(p, now) { return winBlock(p) ? now.over === "won" : !now.over && !now.left.length && (!p.tree || now.x === p.tree[0] && now.y === p.tree[1]); }
 
   function same(a, b) { return a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && (a.gs !== undefined || a.left.length === b.left.length); }
@@ -172,13 +175,90 @@
     return { ok: true, reason: "" };
   }
 
+  var NAME = { "key-up": "the up button", "key-down": "the down button", "key-left": "the left button", "key-right": "the right button", "key-star": "the star button", beat: "the seal", meet: "the meeting", get: "the {gift}" };
+
+  // ---------- Section 6: a game of the child's own (rules) ----------
+  // The blocks for each card. A block in NEEDS is there only when the game has all of those parts.
+  var PARTS = {
+    get: ["score-up", "new-gift", "roll", "if-score", "if-dice", "if-and", "if-not", "win", "lose-life", "if-lives", "game-over"],
+    meet: ["back-to-start", "score-up", "lose-life", "roll", "if-score", "if-dice", "if-not", "if-lives", "win", "game-over"],
+    beat: ["up", "left", "right", "down", "repeat"],
+    "key-star": ["up", "left", "right", "down", "roll", "if-score", "if-dice", "if-and", "score-up", "new-gift", "win", "lose-life", "if-lives", "game-over"]
+  };
+  var NEEDS = { "score-up": ["score"], "if-score": ["score"], "if-not": ["score"], "lose-life": ["lives"], "if-lives": ["lives"], roll: ["dice"], "if-dice": ["dice"], "if-and": ["score", "dice"], "if-or": ["score", "dice"] };
+  function cardBlocks(p, src) {
+    return (PARTS[src] || []).filter(function (op) { return (NEEDS[op] || []).every(function (part) { return p[part] !== undefined; }); });
+  }
+  function hasBlock(p, scripts, test) {      // the first open card with such a block, in its boxes too
+    function any(list) { return list.some(function (b) { return test(b) || any(b.body || []); }); }
+    return p.events.filter(function (src) { return p.ready.indexOf(src) < 0 && any(scripts[src] || []); })[0] || "";
+  }
+  function uses(p, scripts, op) { return hasBlock(p, scripts, function (b) { return b.op === op; }); }
+
+  // What is not finished in the code: {src, msg}, or null. Things that a search for a way to win cannot say clearly.
+  function faults(p, scripts) {
+    var empty = p.events.filter(function (src) { return src !== "get" && !core.flatten(scripts[src] || []).length; })[0];
+    if (empty) return { src: empty, msg: "The card for " + NAME[empty] + " is empty. Put a block in it." };
+    var box = hasBlock(p, scripts, function (b) { return b.body && !b.body.length; });
+    if (box) return { src: box, msg: "Look at the card for " + NAME[box] + ". There is an empty box in it. Put a block inside." };
+    if (p.score !== undefined && !uses(p, scripts, "score-up")) return { src: "get", msg: "Your game has a score, but nothing gives points. Use the Score +1 block." };
+    if (p.dice !== undefined && !uses(p, scripts, "roll")) return { src: "get", msg: "Your game has a dice, but nobody rolls it. Use the Roll block." };
+    var life = uses(p, scripts, "lose-life");
+    if (p.lives !== undefined && !life) return { src: p.seal ? "meet" : "get", msg: "Your game has lives, but nothing takes one away. Use the Lose a life block." };
+    if (life && !uses(p, scripts, "game-over")) return { src: life, msg: "What happens when there are 0 lives? Use If lives, and put Game over inside." };
+    var more = uses(p, scripts, "new-gift");
+    if (more && !p.wins) return { src: more, msg: "A new {gift} comes every time, so the game never ends. Use the You win block." };
+    if (more && !core.canReach(Object.assign({}, p, { presents: free(p, begin(p, 0)) }))) return { src: more, msg: "A new {gift} can come where Tobbo can't go. Tap Change my game, and open the way." };
+    if (!p.wins && !p.presents.length) return { src: "get", msg: "How does the player win? Use the You win block, or put a {gift} on the snow." };
+    return null;
+  }
+
+  // Tobbo looks for a way to win: every tap and beat from every place, the best places first (more points, nearer to a {gift}).
+  // Returns {ok, taps, seed, sure, best}. sure: every way was tried, so nobody can win. best: the most points anybody can get.
+  var MOST_PLACES = 6000;
+  function findWin(p, scripts, most) {
+    var acts = p.events.filter(function (s) { return s !== "get" && s !== "meet"; }), luck = uses(p, scripts, "roll") || uses(p, scripts, "new-gift"), out = { ok: false, sure: true, best: 0 };
+    var size = core.flatten(scripts.beat || []).length || 1, seeds = luck ? [11, 2024, 40961] : [0];
+    for (var n = 0; n < seeds.length; n++) {
+      var seen = {}, rows = {}, low = 0, count = 0, first = { now: begin(p, seeds[n]), far: 0, got: 0 };
+      var add = function (node) {
+        var w = node.now, near = w.left.reduce(function (d, a) { return Math.min(d, Math.abs(a[0] - w.x) + Math.abs(a[1] - w.y)); }, 20);
+        var id = [w.x, w.y, w.sx, w.sy, (w.beat || 0) % size, Math.min(w.score || 0, 10), w.lives, w.dice, luck && w.ds, luck && w.gs, w.left.map(String).sort().join(" ")].join("|");
+        if (seen[id]) return;
+        seen[id] = true; count++;
+        var at = Math.max(0, 400 + node.far + near - 12 * (node.got + (w.score || 0)));
+        (rows[at] = rows[at] || []).push(node);
+        low = Math.min(low, at);
+      };
+      add(first);
+      while (count < (most || MOST_PLACES)) {
+        while (low < 2000 && !(rows[low] && rows[low].length)) low++;
+        if (low >= 2000) break;
+        var node = rows[low].shift();
+        for (var k = 0; k < acts.length; k++) {
+          var r = (acts[k] === "beat" ? beat : tap)(p, node.now, scripts[acts[k]] || [], scripts.meet, scripts.get);
+          var next = { now: r.now, far: node.far + 1, got: node.got + (r.got ? 1 : 0), from: node, act: acts[k] };
+          out.best = Math.max(out.best, r.now.score || 0);
+          if (goal(p, r.now)) {
+            for (var taps = [], b = next; b.from; b = b.from) taps.unshift(b.act);
+            return { ok: true, taps: taps, seed: seeds[n], sure: true, best: out.best };
+          }
+          if (!r.now.over) add(next);
+        }
+        low = 0;
+      }
+      if (low < 2000) out.sure = false;
+    }
+    if (luck) out.sure = false;
+    return out;
+  }
+
   var KEYS = ["key-up", "key-left", "key-right", "key-down", "key-star"];
-  var RULES = { begin: begin, tap: tap, beat: beat, goal: goal, test: test };
+  var RULES = { begin: begin, tap: tap, beat: beat, goal: goal, test: test, faults: faults, findWin: findWin, cardBlocks: cardBlocks };
   if (core) { module.exports = RULES; return; }
 
   // ---------- The game on the page ----------
   var ARROW = { "key-up": "up", "key-down": "down", "key-left": "left", "key-right": "right" };
-  var NAME = { "key-up": "the up button", "key-down": "the down button", "key-left": "the left button", "key-right": "the right button", "key-star": "the star button", beat: "the seal", meet: "the meeting", get: "the {gift}" };
   var SLOW = "computelounge-blocks-slower";                      // the Slower switch, remembered in this browser
   var KEYBOARD = { ArrowUp: "key-up", ArrowDown: "key-down", ArrowLeft: "key-left", ArrowRight: "key-right", s: "key-star", S: "key-star" };
 
@@ -942,6 +1022,262 @@
         });
       });
       return chain;
+    });
+
+    // ---------- Section 6: make a game ("make": "game") ----------
+    // g.custom is the child's game: the puzzle with its own snow, parts and name. It is saved with the cards and stays after a win.
+    function wrapMake(name, fn) {
+      wrap(name, function (old) { return !this.lesson && this.data.puzzles[this.index].make ? fn.apply(this, arguments) : old.apply(null, [].slice.call(arguments, 1)); });
+    }
+    var SIZES = [["Small", 5, 4], ["Middle", 6, 5], ["Big", 7, 6]], MOST_GIFTS = 8, MOST_THINGS = 10;
+    var TOOLS = [["gift", "{gift}", "Tap the snow to put a {gift} there."], ["snowman", "snowman", "Tap the snow. A snowman blocks the way."], ["ice", "hole", "Tap the snow. Nobody can walk on a hole in the ice."],
+      ["seal", "seal", "Tap the snow. The seal starts there, and you write its code."], ["pip", "Tobbo", "Tap the square where Tobbo starts."]];
+    var PART = [["score", "Score", "Count points"], ["lives", "Lives", "Start with 3"], ["dice", "Dice", "A lucky number"], ["star", "Star button", "It does what you want"]];
+    var STEPS = [["Snow", ""], ["Parts", "Which parts does your game need? Tap the ones you want."], ["Name", "What is the name of your game?"]];
+    var NAMES = [["Snowy", "Icy", "Frosty", "Speedy", "Sneaky", "Lucky", "Super"], ["Snow Dash", "Ice Quest", "Treasure Hunt", "Polar Race", "Penguin Run", "Snow Maze"]];
+    var ARROWS = ["key-up", "key-left", "key-right", "key-down"];
+
+    // The cards and blocks that go with the snow and the parts. Blocks of a part that is gone leave the code.
+    P.shape = function () {
+      var g = this, c = g.custom;
+      c.events = ["get"].concat(c.seal ? ["meet", "beat"] : [], c.star ? ["key-star"] : [], ARROWS);
+      c.ready = ARROWS;
+      function clean(list, can) {
+        return list.filter(function (b) { return can.indexOf(b.op === "if" ? b.see === "or" ? "if-and" : "if-" + b.see : b.op) >= 0; }).map(function (b) { if (b.body) b.body = clean(b.body, can); return b; });
+      }
+      c.events.forEach(function (src) { g.scripts[src] = ARROWS.indexOf(src) >= 0 ? core.fromJSON([ARROW[src]]) : clean(g.scripts[src] || [], cardBlocks(c, src)); });
+      if (c.events.indexOf(g.current) < 0) g.current = "get";
+      g.program = g.scripts[g.current]; g.target = null;
+    };
+    wrap("restore", function (old, saved) { if (this.data.puzzles[this.index].make) this.mine = saved; else old(saved); });
+    wrapMake("keep", function () {
+      var g = this, c = g.custom, p = g.data.puzzles[g.index], s = K.store();
+      if (!c) return;
+      s.code[p.id] = { ready: !g.making, scripts: g.scripts, game: { cols: c.cols, rows: c.rows, pip: c.pip, presents: c.presents, things: c.things, seal: c.seal, score: c.score, lives: c.lives, dice: c.dice, star: c.star, name: c.name } };
+      K.save();
+    });
+    var open = P.load;
+    P.load = function (i, quiet) {
+      var g = this, p = g.data.puzzles[i];
+      g.mine = null;
+      open.call(g, i, quiet);
+      g.root.classList.toggle("bc-app--make", !!p.make);
+      if (g.panel) g.panel.hidden = !p.make;
+      g.remake.textContent = p.make ? "Change my game" : "Change my puzzle";
+      if (!p.make) return;
+      if (!g.panel) { g.panel = el("div", "bc-make"); g.maker.appendChild(g.panel); }
+      var mine = g.mine || {};
+      g.custom = Object.assign({ name: "" }, p, { presents: [], things: [], seeds: [] }, JSON.parse(JSON.stringify(mine.game || {})));
+      Object.keys(mine.scripts || {}).forEach(function (src) { g.scripts[src] = mine.scripts[src]; });
+      g.shape();
+      g.restart.hidden = true;
+      g.setMaking(!mine.ready);
+    };
+    // The maker (true) or the code (false).
+    P.setMaking = function (on) {
+      var g = this;
+      g.making = on; g.tested = "";
+      g.root.classList.toggle("bc-app--making", on);
+      g.maker.hidden = !on; g.code.hidden = on; g.remake.hidden = on;
+      g.tool = "gift"; g.step = 0;
+      g.shape(); g.drawBoard(); g.drawStrip();
+      g.say.textContent = words(g.instruction());
+      if (on) g.drawMaker();
+    };
+    wrapMake("startMaking", function () { this.setMaking(true); this.keep(); this.tell(this.custom.say); this.showWords(); });
+    wrap("startLesson", function (old, i) {
+      old(i);
+      this.making = false;
+      this.maker.hidden = this.remake.hidden = true;
+      this.root.classList.remove("bc-app--making");
+    });
+    wrapMake("tapPip", function () { if (this.making) this.place(this.custom.pip[0], this.custom.pip[1]); });
+
+    // The three steps of the maker: the snow, the parts and the name.
+    P.drawMaker = function () {
+      var g = this, c = g.custom, box = g.panel, tabs = el("div", "bc-make-steps"), body = el("div", "bc-make-body bc-make-body--" + g.step);
+      box.innerHTML = "";
+      g.root.classList.toggle("bc-app--no-snow", g.step > 0);
+      function button(cls, html, on, fn) {
+        var b = el("button", cls + (on ? " is-picked" : ""), html);
+        b.type = "button";
+        if (on !== undefined) b.setAttribute("aria-pressed", String(!!on));
+        b.addEventListener("click", function () { K.unlockAudio(); SOUND.tap(); fn(b); });
+        return b;
+      }
+      function goTo(n) { g.step = n; g.drawMaker(); g.tell(STEPS[n][1] || c.say); g.showWords(); }
+      STEPS.forEach(function (s, n) { tabs.appendChild(button("bc-make-step", '<span class="bc-make-num">' + (n + 1) + '</span>' + s[0], n === g.step, function () { goTo(n); })); });
+      if (g.step === 0) {
+        var sizes = el("div", "bc-make-sizes"), tools = el("div", "bc-make-tools");
+        SIZES.forEach(function (s) { sizes.appendChild(button("bc-make-size", s[0], c.cols === s[1], function () { g.resize(s[1], s[2]); })); });
+        TOOLS.forEach(function (t) {
+          tools.appendChild(button("bc-make-tool", (t[0] === "pip" ? g.pip.querySelector("svg").outerHTML : K.ART[{ gift: "get", seal: "beat" }[t[0]] || t[0]]) + '<span>' + words(t[1]) + '</span>', g.tool === t[0], function () { g.tool = t[0]; g.drawMaker(); g.tell(t[2]); }));
+        });
+        body.appendChild(sizes); body.appendChild(tools);
+      } else if (g.step === 1) {
+        PART.forEach(function (t) {
+          var on = t[0] === "star" ? !!c.star : c[t[0]] !== undefined;
+          var pic = { score: picture(STAR, "bc-hud-star"), lives: picture(HEART, "bc-hud-heart"), dice: '<svg class="bc-hud-dice" viewBox="0 0 60 60" aria-hidden="true">' + dice(5, 'class="bc-hud-face"', "#4c1d95") + '</svg>', star: K.ART["key-star"] }[t[0]];
+          body.appendChild(button("bc-make-part", pic + '<span><strong>' + t[1] + '</strong>' + t[2] + '</span><span class="bc-map-tick" aria-hidden="true">&#10003;</span>', on, function () {
+            c[t[0]] = on ? undefined : { score: 0, lives: 3, dice: 0, star: true }[t[0]];
+            g.shape(); g.keep(); g.drawBoard(); g.drawMaker();
+          }));
+        });
+      } else {
+        var name = el("input", "bc-make-name");
+        name.type = "text"; name.maxLength = 24; name.value = c.name; name.placeholder = "My game";
+        name.setAttribute("aria-label", "The name of your game"); name.autocomplete = "off";
+        name.addEventListener("input", function () { c.name = name.value; g.keep(); g.drawTests(); });
+        body.appendChild(name);
+        body.appendChild(button("bc-small-button", "Pick a name for me", undefined, function () {
+          c.name = NAMES.map(function (list) { return list[Math.floor(Math.random() * list.length)]; }).join(" ");
+          name.value = c.name; g.keep(); g.drawTests(); g.tell(c.name + "!");
+        }));
+      }
+      box.appendChild(tabs); box.appendChild(body);
+      box.appendChild(button("bc-big-button bc-make-next", g.step < 2 ? "Next" : "Ready", undefined, function () { if (g.step < 2) goTo(g.step + 1); else g.ready(); }));
+    };
+    // The words of the next step are at the top of the screen, just under the header.
+    P.showWords = function () {
+      var head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--brand-h")) || 0, top = this.top.getBoundingClientRect().top;
+      if (top < head + 8) window.scrollTo({ top: window.pageYOffset + top - head - 8, behavior: "auto" });
+    };
+    P.resize = function (cols, rows) {
+      var g = this, c = g.custom;
+      function fits(a) { return a[0] < cols && a[1] < rows; }
+      c.cols = cols; c.rows = rows;
+      c.pip = [Math.min(c.pip[0], cols - 1), Math.min(c.pip[1], rows - 1)];
+      function stays(a) { return fits(a) && String(a) !== String(c.pip); }
+      c.presents = c.presents.filter(stays);
+      c.things = c.things.filter(function (t) { return stays(t.at); });
+      if (c.seal && !stays(c.seal)) c.seal = undefined;
+      g.shape(); g.keep(); g.drawBoard(); g.drawMaker();
+    };
+    // A tap on an empty square puts the chosen thing there; a tap on a thing takes it away.
+    wrapMake("place", function (old, x, y) {
+      var g = this, c = g.custom, tool = g.tool;
+      if (!g.making) return;
+      K.unlockAudio();
+      function here(a) { return !!a && a[0] === x && a[1] === y; }
+      function no(msg) { SOUND.oops(); g.tell(msg); }
+      if (here(c.pip)) { no("Tobbo starts here. Tap another square."); return; }
+      var had = c.presents.some(here) || c.things.some(function (t) { return here(t.at); }) || here(c.seal);
+      c.presents = c.presents.filter(function (a) { return !here(a); });
+      c.things = c.things.filter(function (t) { return !here(t.at); });
+      if (here(c.seal)) c.seal = undefined;
+      if (tool === "pip") c.pip = [x, y];
+      else if (!had) {
+        if (tool === "seal") c.seal = [x, y];
+        else if (tool === "gift") { if (c.presents.length >= MOST_GIFTS) { no("The snow is full! Tap a {gift} to take it away."); return; } c.presents.push([x, y]); }
+        else if (c.things.length >= MOST_THINGS) { no("That is enough! Tap a snowman or a hole to take it away."); return; }
+        else c.things.push({ type: tool, at: [x, y] });
+      }
+      SOUND.tap();
+      g.shape(); g.keep(); g.drawBoard();
+      if (g.cells[x + "," + y]) g.cells[x + "," + y].focus({ preventScroll: true });
+    });
+    wrapMake("ready", function () {
+      var g = this, c = g.custom;
+      if (!core.canReach(c)) { SOUND.oops(); g.step = 0; g.drawMaker(); g.tell("Oops! Tobbo can't get to every {gift}. Open the way."); return; }
+      SOUND.pick();
+      if (!c.name.trim()) c.name = "My game";
+      g.setMaking(false); g.keep();
+      g.tell(c.solve);
+      g.root.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+
+    // The code: the blocks to choose from go with the card that is open.
+    wrapMake("drawPalette", function (old) {
+      var p = this.puzzle(), all = p.blocks;
+      if (this.custom) p.blocks = cardBlocks(p, this.current);
+      old();
+      p.blocks = all;
+    });
+    wrapMake("drawStrip", function (old) {
+      if (!this.custom) return;                              // load() is still busy: it draws the code at the end
+      this.custom.wins = !!uses(this.custom, this.scripts, "win");
+      old();
+      this.drawPalette();
+    });
+    wrapMake("guide", function (old) {
+      var p = this.data.puzzles[this.index], all = p.blocks;
+      p.blocks = cardBlocks(this.custom, this.current);
+      old();
+      p.blocks = all;
+    });
+    wrapMake("drawTests", function () {
+      this.tests.innerHTML = "";
+      this.tests.hidden = false;
+      this.tests.appendChild(el("li", "bc-game-name")).textContent = this.custom && this.custom.name || "My game";
+    });
+
+    // Go: is the code finished? Then Tobbo looks for a way to win and plays it, and it is the child's turn.
+    wrapMake("run", function () {
+      var g = this, p = g.custom, id = ++g.runId, bad = faults(p, g.scripts);
+      if (g.running) return;
+      K.unlockAudio();
+      if (bad) { SOUND.oops(); g.pick(bad.src); g.target = emptyBox(g.program); g.drawStrip(); g.tell(bad.msg); return; }
+      var found = findWin(p, g.scripts), chain = Promise.resolve();
+      if (!found.ok && found.sure) { SOUND.oops(); g.tell(g.whyNot(found)); return; }
+      function then(fn) { chain = chain.then(function () { if (id === g.runId) return fn(); }); }
+      function yourTurn(msg) {
+        g.running = g.testing = false;
+        g.root.classList.remove("is-running");
+        g.tested = JSON.stringify(g.scripts);
+        g.placePip(p.pip, true); g.drawStrip(); g.tell(msg);
+      }
+      if (!found.ok) { yourTurn("I tried many ways, but I did not win. Can you do it? If not, make the game easier."); return; }
+      g.running = g.testing = true;
+      g.tested = "";
+      g.root.classList.remove("is-your-turn");
+      g.root.classList.add("is-running");
+      g.showBoard();
+      var ms = Math.max(110, Math.min(380, 7000 / found.taps.length));      // a long game is played faster
+      then(function () { g.placePip(p.pip, true); g.now = begin(p, found.seed); g.tell("I can win this game! Watch me."); return g.pause(1500); });
+      found.taps.forEach(function (src) {
+        then(function () { if (src === "beat") return g.beatStep().done.then(function () { return g.pause(ms); }); SOUND.tap(); return g.tapKey(src, ms); });
+        then(function () { return g.pause(ms / 3); });
+      });
+      then(function () { SOUND.pick(); return g.pause(900); });
+      then(function () { yourTurn((found.taps.length < 3 ? "That was very easy! You can make it harder. Or play it now." : "Your game works! Now you play. " + p.play)); });
+    });
+    P.whyNot = function (found) {
+      var p = this.custom;
+      if (p.score !== undefined && p.wins) return "Nobody can win this game. The player can only get " + found.best + (found.best === 1 ? " point" : " points") + ". Look at the number in your If block.";
+      return "Nobody can win this game yet. Look at your cards, or tap Change my game.";
+    };
+    wrapMake("reached", function (old, p) {
+      var g = this, id = g.runId;
+      if (!g.isTested()) { old(p); return; }
+      g.setBeat(false);
+      g.running = true;
+      g.pip.classList.add("bc-happy");
+      SOUND.win();
+      g.tell(p.win);
+      K.wait(1600).then(function () {
+        if (id !== g.runId) return;
+        g.pip.classList.remove("bc-happy");
+        g.running = false;
+        g.solved(3);
+      });
+    });
+    wrapMake("solved", function (old, stars) {                 // the game is not cleared, so the child can play it and change it later
+      var g = this, s = K.store(), id = g.data.puzzles[g.index].id, mine = s.code[id];
+      old(stars);
+      s.code[id] = mine; K.save();
+    });
+    wrapMake("hint", function () {
+      var g = this, bad = faults(g.custom, g.scripts), msg = g.tipped ? bad ? bad.msg : "Your code is finished. Tap Go!" : g.custom.tip;
+      SOUND.tap();
+      if (g.running) return;
+      if (g.tipped && bad) g.pick(bad.src);
+      g.hintBox.innerHTML = "";
+      g.hintBox.appendChild(el("p", "bc-hint-text", words(msg)));
+      if (!g.tipped) g.hintBox.appendChild(el("p", "bc-hint-small", "Still stuck? Tap Hint again."));
+      g.tipped = true;
+      g.tell(msg);
+      g.hintBox.hidden = false;
+      g.showHint();
     });
   }
 

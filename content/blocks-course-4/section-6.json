@@ -1,0 +1,13 @@
+{
+ "puzzles": [
+  {"id": "own-4", "kind": "game", "make": "game", "cols": 6, "rows": 5, "pip": [0, 4], "blocks": ["score-up", "new-gift", "roll", "if-score", "if-dice", "if-and", "if-not", "win", "lose-life", "back-to-start", "if-lives", "game-over", "up", "left", "right", "down", "repeat"], "ask": {"two": ["score", "dice"], "not": ["score"]},
+   "events": ["get", "key-up", "key-left", "key-right", "key-down"], "ready": ["key-up", "key-left", "key-right", "key-down"], "into": "get",
+   "start": {"key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "Now you make a game! First make the snow. Choose a thing, then tap the squares.",
+   "solve": "Now write the code. What happens when Tobbo gets a {gift}? Fill the cards, then tap Go.",
+   "tip": "A game needs a way to win and something that makes it hard. Start small. Test it, then add one more thing.",
+   "play": "Can you win your own game?",
+   "win": "You won a game that you made! You are a real game maker."}
+ ],
+ "grownups": {"learn": "Draft.", "words": [["Design", "to plan."]], "help": ["Draft."], "activity": {"title": "Draft", "need": "Paper.", "steps": ["Draft."], "why": "Draft."}}
+}
