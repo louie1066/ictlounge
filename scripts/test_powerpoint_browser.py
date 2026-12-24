@@ -340,6 +340,24 @@ async def main():
                         if not m[2]: await pick("all")
                         await pick("close")
                     continue
+                m = re.match(r"\[Transition of (?:slide (\d+)|all slides): (\w+)(?:, ([\d.]+) seconds?)?(?:, (From \w+))?\]$", l)   # Section 8
+                if m:
+                    if m[1]: await go(int(m[1]) - 1)
+                    await press(CUR + ".ppt-mb-trans"); await pick7(m[2])
+                    if m[4]: await press(CUR + ".ppt-mb-topt"); await pick7(m[4])
+                    if m[3] and await pg.locator(CUR + ".ppt-moverow input").count(): await pg.fill(CUR + ".ppt-moverow input", m[3]); await pg.keyboard.press("Enter")
+                    if not m[1]: await press(CUR + ".ppt-mb-tall")
+                    continue
+                m = re.match(r"\[(Animate|Move Earlier|Move Later) (.+?), slide (\d+)(?:: (.+))?\]$", l)
+                if m:
+                    await go(int(m[3]) - 1)
+                    if m[2] in ("title", "text"): await press(CUR + f".ppt-slide.is-live .ppt-box-{ {'text': 'body'}.get(m[2], m[2]) }", position={"x": 12, "y": 12})
+                    else: await press(CUR + ".ppt-slide.is-live .ppt-pic >> nth=" + str(await pg.evaluate("([d, i, name]) => { const P = PowerPointCourse; return P.startSlides(d)[i].pics.map(P.objName).indexOf(name); }", [st["deck"], int(m[3]) - 1, m[2]])), force=True)
+                    if m[1] != "Animate": await press(CUR + (".ppt-mb-early" if m[1].endswith("Earlier") else ".ppt-mb-late")); continue
+                    w = m[4].split(", "); await press(CUR + ".ppt-mb-anim"); await pick7(w[0])
+                    for x in w[1:]:
+                        await press(CUR + ".ppt-mb-aopt"); await pick7(x)
+                    continue
                 m = re.match(r'\[Format slide (\d+), (title|subtitle|text)(?: line (\d+))?(?: "(.+)")?: (.+)\]$', l)
                 if m:
                     i, box = int(m[1]) - 1, {"text": "body"}.get(m[2], m[2])
@@ -364,7 +382,9 @@ async def main():
                 elif l.startswith("[Run"):
                     if phone: await press(CUR + ".ppt-rb-show")
                     else: await pg.click(CUR + ".ppt-slide.is-live", position={"x": 4, "y": 4}); await pg.keyboard.press("F5")
-                    for _ in want: await press(".ppt-show-bar >> text=Next")
+                    for _ in range(40):
+                        if await pg.is_visible(".ppt-show-end"): break
+                        await press(".ppt-show-bar >> text=Next")
                     await press(".ppt-stage")
                     await pg.wait_for_timeout(150)
                 else:

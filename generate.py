@@ -6820,7 +6820,7 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
 # From Section 6: shape (one of the objects "of" on slide "slide" is as asked, with any of PPT_SHAPE_KEYS, see badShape), shapes (how many objects "of", and the same keys for all of them), row (the
 # objects "of" are in a line, "how", with equal "gaps": "across" or "down", and the words in "order") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart"}
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks"}
 PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
             "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
 PPT_PIC_KEYS = {"gone", "whole", "inside", "clear", "min_w", "max_w", "box", "side", "level", "crop", "deco", "alt", "described"}
@@ -6834,6 +6834,11 @@ PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Ta
 PPT_TABLE_KEYS = {"gone", "cols", "rows", "max_cols", "max_rows", "cells", "any", "filled", "header", "style", "min_size", "align", "fits", "inside", "clear", "apart"}
 # Charts: chart (the same for a chart, with any of PPT_CHART_KEYS, see badChart). "cells": the words and numbers of the grid, "title": true for a title of its own or a list of words that may be in it
 PPT_CHARTS = {"column": "Column", "pie": "Pie"}   # as CHARTS there
+# From Section 8: transition (slide "slide", or every slide: "is", "min" and "max" seconds, "to", "none", "same"), animation (the box or object "of" on slide "slide": "is", "by", "to", "none"), reveal (the
+# things in "order" appear in that order) and clicks (how many clicks slide "slide" needs). A slide has its transition and the animations of its boxes in "mov", an object has its animation in "an".
+PPT_TRANS = {"fade": (), "push": ("bottom", "left", "right", "top"), "wipe": ("right", "left", "top", "bottom"), "checker": ()}   # as TRANS there
+PPT_ANIMS = {"appear": (), "fade": (), "fly": ("bottom", "left", "right", "top"), "bounce": ()}   # as ANIMS there
+PPT_MOVE_KEYS = {"transition": {"is", "min", "max", "to", "none", "same"}, "animation": {"of", "is", "by", "to", "none"}, "reveal": {"order", "all"}, "clicks": {"is", "min", "max"}}
 PPT_CHART_KEYS = {"gone", "kind", "cells", "max_cats", "title", "labels", "alt", "inside", "clear", "apart"}
 PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
 PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
@@ -6934,7 +6939,13 @@ def ppt_deck_problem(deck):
             return f'slide {n} needs a "layout" from {", ".join(PPT_LAYOUTS)}'
         if not PPT_SKIN.fullmatch(s.get("skin", "")) or s.get("skin", "") != s.get("skin", "").strip():
             return f'slide {n} has a skin that js/powerpoint-course.js does not know: {s["skin"]}'
-        if set(s) - {"layout", "lock", "skin", "pics", *PPT_LAYOUTS[s["layout"]]}:
+        anims = [*s.get("mov", {}).get("box", {}).values(), *(p["an"] for p in s.get("pics", []) if "an" in p)]   # Section 8
+        mov = s.get("mov", {})
+        if set(mov) - {"tr", "du", "to", "box"} or mov.get("tr", "fade") not in PPT_TRANS or not 0.1 <= mov.get("du", 1) <= 59 or mov.get("to") and mov["to"] not in PPT_TRANS[mov["tr"]] or set(mov.get("box", {})) - set(PPT_LAYOUTS[s["layout"]]) \
+                or any(set(a) - {"k", "n", "to", "by"} or a.get("k") not in PPT_ANIMS or a.get("n", 0) < 1 or a.get("to") and a["to"] not in PPT_ANIMS[a["k"]] for a in anims):
+            return f"slide {n} has a transition or an animation that js/powerpoint-course.js does not know: {mov} {anims}"
+        s = {**s, "pics": [{k: v for k, v in p.items() if k != "an"} for p in s.get("pics", [])]}
+        if set(s) - {"layout", "lock", "skin", "pics", "mov", *PPT_LAYOUTS[s["layout"]]}:
             return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", "skin", "pics", *PPT_LAYOUTS[s["layout"]]}))}'
         for p in (p for p in s.get("pics", []) if "shape" in p):   # Section 6
             if p["shape"] not in PPT_SHAPES or not {"x", "y", "w"} <= set(p) or p["shape"] != "text" and "h" not in p or set(p) - {"shape", "id", "x", "y", "w", "h", "text", "fill", "line", "wt", "ts", "tc", "b", "grp"} \
@@ -7013,6 +7024,8 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a {check['type']} check needs \"slide\", \"of\" and some of {', '.join(sorted(PPT_SHAPE_KEYS))}")
                     if check["type"] == "table" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_TABLE_KEYS):
                         sys.exit(f"{where}: a table check needs \"slide\" and some of {', '.join(sorted(PPT_TABLE_KEYS))}")
+                    if course["lang"] == "slides" and check["type"] in PPT_MOVE_KEYS and (set(check) - {"type", "label", "fail", "slide"} - PPT_MOVE_KEYS[check["type"]] or check["type"] != "transition" and not check.get("slide")):
+                        sys.exit(f"{where}: a {check['type']} check has a key that js/powerpoint-course.js does not know, or no \"slide\"")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
                         sys.exit(f"{where}: a chart check needs \"slide\" and some of {', '.join(sorted(PPT_CHART_KEYS))}")
                     if course["lang"] == "word":

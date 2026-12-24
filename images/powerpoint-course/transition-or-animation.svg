@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A transition moves the whole slide: slide 2 comes in and slide 1 goes away. An animation moves one thing on a slide: the words An octopus come in under the question Who has eight arms?</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Transition or animation?</text>
+  <rect x="16" y="60" width="608" height="192" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="94" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Transition</text>
+  <text x="36" y="126" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The whole slide</text>
+  <text x="36" y="152" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">moves.</text>
+  <rect x="230" y="92" width="168" height="94" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="314" y="146" font-size="22" text-anchor="middle" fill="#64748b" xml:space="preserve">Slide 1</text>
+  <rect x="430" y="92" width="168" height="94" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4"/>
+  <text x="514" y="146" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Slide 2</text>
+  <path d="M596 216H440" fill="none" stroke="#1d4ed8" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="16" y="268" width="608" height="196" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="302" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Animation</text>
+  <text x="36" y="334" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">One thing on a</text>
+  <text x="36" y="360" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">slide moves.</text>
+  <rect x="300" y="288" width="270" height="152" rx="3" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+  <text x="318" y="324" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Who has eight arms?</text>
+  <rect x="330" y="368" width="180" height="44" rx="4" fill="#fde8e1" stroke="#b7472a" stroke-width="3"/>
+  <text x="420" y="397" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">An octopus</text>
+  <path d="M232 390H322" fill="none" stroke="#1d4ed8" stroke-width="6" marker-end="url(#a)"/>
+</svg>
