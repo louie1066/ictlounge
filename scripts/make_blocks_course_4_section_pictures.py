@@ -41,4 +41,38 @@ p.path(f"M{tx + 10} {ty}L{tx + 27} {ty - 13}V{ty + 13}Z", "#c2410c", "#fb923c");
 key(p, 322, 222, 64, "up"); key(p, 402, 222, 64, "right")
 c.add(1, "section-1-control.svg", p)
 
+
+def penguin(p, x, y):
+    p.circle(x, y, 23, ("#1f2937", "#0f2a44"), 3); p.circle(x, y + 5, 13, ("#ffffff", "#ffffff"), 1)
+    for k in (-6, 6):
+        p.circle(x + k, y - 5, 4, ("#ffffff", "#ffffff"), 1); p.circle(x + k, y - 5, 1.8, ("#1f2937", "#1f2937"), 1)
+    p.poly([(x - 5, y), (x + 5, y), (x, y + 7)], ("#f59e0b", "#f59e0b"), 1)
+
+
+def seal(p, x, y, r=25):
+    u = r / 25
+    p.poly([(x - 14 * u, y + 16 * u), (x - 32 * u, y + 25 * u), (x - 10 * u, y + 25 * u)], ("#475569", "#334155"), 1)
+    p.poly([(x + 14 * u, y + 16 * u), (x + 32 * u, y + 25 * u), (x + 10 * u, y + 25 * u)], ("#475569", "#334155"), 1)
+    p.circle(x, y, r, ("#64748b", "#334155"), 3); p.circle(x, y + 9 * u, 11 * u, ("#e2e8f0", "#e2e8f0"), 1)
+    for k in (-9, 9):
+        p.circle(x + k * u, y - 6 * u, 3.6 * u, ("#0f172a", "#0f172a"), 1)
+    p.circle(x, y + 4 * u, 3.6 * u, ("#0f172a", "#0f172a"), 1)
+
+
+# 2 Everybody Moves
+p = Pic("The seal's card, Each beat: right, then left. The seal walks to the next square and back while Tobbo waits on the row below. A second card, When we meet, sends Tobbo back to the start")
+for y, word in ((14, "Each beat"), (94, "When we meet")):
+    p.rect(14, y, 452, 70, PURPLE, 14)
+    p.text(80 if y == 14 else 28, y + 45, word, 28, True, anchor="start")
+seal(p, 48, 48, 20)
+for x, word in ((246, "Right"), (352, "Left")):
+    p.rect(x, 23, 100, 52, BLUE, 10); p.text(x + 50, 60, word, 28, True)
+p.rect(246, 103, 206, 52, RED, 10); p.text(349, 139, "Back to start", 28, True)
+board(p, X, Y, 6, 2, S)
+(sx, sy), (ex, ey) = at(2, 0), at(3, 0)
+seal(p, sx, sy)
+p.line(f"M{sx + 40} {sy - 9}H{ex + 18}", stroke=BLUE[1]); p.line(f"M{ex + 18} {sy + 11}H{sx + 40}", stroke=BLUE[1])
+penguin(p, *at(0, 1))
+c.add(2, "section-2-seal.svg", p)
+
 c.patch()
