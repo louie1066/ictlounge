@@ -4,8 +4,10 @@
    In a lesson: "logic": { ..., "scene": "ghost" } for a task, or "circuit": { "expr": ..., "mode": "live", "scene": "ghost" } for a circuit.
    One entry in SCENES:
      say    what each letter means in words, for 0 and for 1. The words are shown under the picture, so colour and movement are never the only sign
-     art    the picture (320 x 140). data-when="L !M X" shows a part only when L is 1, M is 0 and X is 1. No output yet counts as 0
+     art    the picture (320 x 140). data-when="L !M X" shows a part only when L is 1, M is 0 and X is 1. No output yet counts as 0; "?C" shows a part when lamp C has no value yet
             class "lbs-go" with style "--go:translateY(-60px)" moves a part when X is 1. class "lbs-spin" or "lbs-wobble" moves it all the time while X is 1
+     tell   only for a circuit with two outputs: a function that turns { C: 1, S: 0 } into the closing sentence. It names both outputs. "say" then has only
+            the inputs. In the art, C and S work like X, and parts that move do so while one of the outputs is 1
    Visitors who ask for less movement see the same pictures without the movement (css .lbs). The letters must be the inputs of the circuit;
    scripts/test_logic_engine.js checks this. */
 (function () {
@@ -616,7 +618,48 @@
       when("!L", panda(38, 118)) + when("!R", panda(282, 118)) + tag(88, 128, "L") + tag(232, 128, "R")
   };
 
-  // Makes the picture. set(values, x) shows a row; x is null when the output is not known yet. win() adds the stars
+  // --- Two outputs (Logic Gates Advanced, Section 4): the half adder, the full adder and the cookie thief ---
+  function cookie(x, y, s) {
+    return '<g transform="translate(' + x + " " + y + ") scale(" + (s || 1) + ')">' + dot(0, 0, 11, "#d97706") + dot(-4, -4, 2.2, "#451a03", NONE) + dot(4, -3, 2.2, "#451a03", NONE) + dot(-2, 4, 2.2, "#451a03", NONE) + dot(5, 5, 1.8, "#451a03", NONE) + "</g>";
+  }
+  // A round, furry monster, 52 wide, that stands on y. face: the art of its mouth
+  function monster(x, y, colour, face) {
+    return '<g transform="translate(' + x + " " + y + ')">' + line("M-12 -48l-7 -13M12 -48l7 -13", INK, 5) + dot(-20, -62, 4, "#facc15") + dot(20, -62, 4, "#facc15") + line("M-24 0Q-30 -26 -22 -40L-16 -46L-9 -45L-3 -52L4 -46L12 -49L17 -42L23 -38Q30 -24 24 0L15 -5L8 0L0 -5L-8 0L-15 -5Z", INK, 2.5, colour) +
+      dot(-8, -32, 7, "#ffffff") + dot(8, -32, 7, "#ffffff") + eyes(0, -31, 7) + face + "</g>";
+  }
+  function smile() { return line("M-9 -20q9 10 18 0z", INK, 2, "#7f1d1d"); }
+  function calm() { return line("M-6 -17h12", INK, 2.5); }
+  function digit(x, y, name) { return either(name, rect(x - 13, y - 15, 26, 30, "#0f172a", 'rx="3" stroke="#64748b" stroke-width="2"') + word(x, y + 8, "0", 22, "#cbd5e1"), rect(x - 13, y - 15, 26, 30, "#fde047", 'rx="3" stroke="#a16207" stroke-width="2.5"') + word(x, y + 8, "1", 22)) + when("?" + name, rect(x - 13, y - 15, 26, 30, "#0f172a", 'rx="3" stroke="#64748b" stroke-width="2"') + word(x, y + 8, "?", 22, "#cbd5e1")); }
+  function counted(o) {
+    var n = 2 * o.C + o.S;
+    return "C is " + o.C + " and S is " + o.S + ". The number " + o.C + o.S + " means " + (n === 1 ? "1 cookie." : n + " cookies.");
+  }
+  SCENES.cookiecounter = {
+    say: { A: ["Monster A puts no cookie on the plate.", "Monster A puts a cookie on the plate."], B: ["Monster B puts no cookie on the plate.", "Monster B puts a cookie on the plate."] },
+    tell: counted,
+    art: sky("#fef3c7", "#b45309") + monster(44, 118, "#38bdf8", either("A", calm(), smile())) + monster(276, 118, "#f472b6", either("B", calm(), smile())) + tag(84, 60, "A") + tag(236, 60, "B") +
+      rect(118, 8, 84, 58, "#475569", 'rx="8" stroke="' + INK + '" stroke-width="2.5"') + digit(142, 44, "C") + digit(178, 44, "S") + word(142, 23, "C", 13, "#ffffff") + word(178, 23, "S", 13, "#ffffff") +
+      oval(160, 112, 54, 9, "#ffffff") + oval(160, 110, 36, 5, "#e2e8f0", NONE) + moves("wobble", when("A", cookie(143, 98, 1.15)) + when("B", cookie(177, 98, 1.15)))
+  };
+  SCENES.addingmachine = {
+    say: { A: ["Monster A has no cookie.", "Monster A brings a cookie."], B: ["Monster B has no cookie.", "Monster B brings a cookie."], E: ["Monster E has no cookie.", "Monster E brings a cookie."] },
+    tell: counted,
+    art: sky("#ede9fe", "#7c2d12") + [["A", 30, "#38bdf8"], ["B", 88, "#f472b6"], ["E", 146, "#a3e635"]].map(function (m) { return monster(m[1], 118, m[2], either(m[0], calm(), smile())) + tag(m[1], 128, m[0]); }).join("") +
+      rect(190, 92, 122, 26, "#64748b", 'rx="4" stroke="' + INK + '" stroke-width="2.5"') + rect(202, 26, 98, 68, "#dc2626", 'rx="8" stroke="' + INK + '" stroke-width="2.5"') + digit(232, 66, "C") + digit(270, 66, "S") + word(232, 44, "C", 13, "#ffffff") + word(270, 44, "S", 13, "#ffffff") +
+      [["!C !S", "0"], ["!C S", "1"], ["C !S", "2"], ["C S", "3"]].map(function (t) { return when(t[0], rect(218, 2, 66, 22, "#ffffff", 'rx="4" stroke="' + INK + '" stroke-width="2"') + word(251, 18, "Total " + t[1], 14)); }).join("") + ["C", "S"].map(function (n) { return when("?" + n, rect(218, 2, 66, 22, "#ffffff", 'rx="4" stroke="' + INK + '" stroke-width="2"') + word(251, 18, "Total ?", 14)); }).join("") +
+      oval(251, 111, 52, 7, "#ffffff") + moves("wobble", when("A", cookie(222, 103)) + when("B", cookie(251, 103)) + when("E", cookie(280, 103)))
+  };
+  SCENES.cookiethief = {
+    say: { J: ["The jar is empty.", "There is a cookie in the jar."], M: ["The monster does not want a cookie.", "The monster wants a cookie."] },
+    tell: function (o) { return "H is " + o.H + ": the monster is " + (o.H ? "still hungry" : "not hungry") + ". L is " + o.L + ": " + (o.L ? "a cookie is left." : "no cookie is left."); },
+    art: sky("#cffafe", "#92400e") + rect(196, 34, 74, 84, "#e0f2fe", 'rx="12" stroke="' + INK + '" stroke-width="3"') + rect(204, 22, 58, 14, "#ef4444", 'rx="4" stroke="' + INK + '" stroke-width="2.5"') + rect(208, 58, 50, 20, "#ffffff", 'rx="3" stroke="' + INK + '" stroke-width="1.5"') + word(233, 73, "COOKIE", 11) +
+      when("J !M", cookie(233, 98, 1.3)) + when("!J", line("M222 104l22 0M228 98l10 0", "#94a3b8", 2)) +
+      '<g transform="translate(28 -8) scale(1.08)">' + monster(66, 117, "#a855f7", either("M", calm(), either("J", line("M-9 -14q9 -10 18 0", INK, 2.5), dot(0, -16, 6, "#7f1d1d")))) + "</g>" + when("J M", moves("wobble", cookie(99, 109, .85)) + line("M136 106l3 2M144 100l3 1M150 111l3 1", "#92400e", 3.5) + word(160, 52, "YUM!", 17, "#166534")) + when("!J M", word(160, 30, "RUMBLE", 14, "#991b1b") + line("M134 100q6 -5 10 0t10 0M134 90q6 -5 10 0t10 0", "#991b1b", 2.5)) +
+      when("H", dot(30, 26, 16, "#fecaca", 'stroke="#991b1b" stroke-width="2.5"') + word(30, 32, "H", 17, "#7f1d1d")) + when("!H", dot(30, 26, 16, "#ffffff") + word(30, 32, "H", 17, "#64748b")) +
+      when("L", dot(294, 26, 16, "#fde047", 'stroke="#a16207" stroke-width="2.5"') + word(294, 32, "L", 17)) + when("!L", dot(294, 26, 16, "#ffffff") + word(294, 32, "L", 17, "#64748b")) + tag(294, 100, "J") + tag(48, 128, "M")
+  };
+
+  // Makes the picture. set(values, outs) shows a row; outs is { X: 1 }, or { C: 1, S: 0 }. An output is null when it is not known yet. win() adds the stars
   function make(name) {
     var s = SCENES[name], box = document.createElement("div"), text = document.createElement("p");
     if (!s) { return null; }
@@ -628,13 +671,15 @@
     var parts = Array.prototype.map.call(box.querySelectorAll("[data-when]"), function (e) { return { e: e, need: e.getAttribute("data-when").split(" ") }; }), last = "";
     return {
       root: box,
-      set: function (values, x) {
+      set: function (values, outs) {
+        var names = Object.keys(outs);
         parts.forEach(function (p) {
-          var on = p.need.every(function (n) { var no = n.charAt(0) === "!", k = no ? n.slice(1) : n; return (k === "X" ? x === 1 : !!values[k]) !== no; });
+          var on = p.need.every(function (n) { if (n.charAt(0) === "?") { return outs[n.slice(1)] === null; } var no = n.charAt(0) === "!", k = no ? n.slice(1) : n; return (k in outs ? outs[k] === 1 : !!values[k]) !== no; });
           p.e.style.display = on ? "" : "none";
         });
-        box.classList.toggle("is-on", x === 1);
-        var inputs = Object.keys(s.say).filter(function (k) { return k !== "X"; }).map(function (k) { return s.say[k][values[k] ? 1 : 0]; }).join(" "), end = x === null ? "What will happen?" : s.say.X[x];
+        box.classList.toggle("is-on", names.some(function (n) { return outs[n] === 1; }));
+        var unknown = names.some(function (n) { return outs[n] === null; });
+        var inputs = Object.keys(s.say).filter(function (k) { return k !== "X"; }).map(function (k) { return s.say[k][values[k] ? 1 : 0]; }).join(" "), end = unknown ? "What will happen?" : s.tell ? s.tell(outs) : s.say.X[outs.X];
         if (inputs + end === last) { return; }   // the same words again are not read out again
         last = inputs + end;
         text.textContent = inputs + " ";

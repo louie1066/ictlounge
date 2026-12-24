@@ -29,11 +29,11 @@ def symbol(kind, name=False, a="", b="", x="", scale=1.0):
     return pic(g + labels, 210, 100, scale)
 
 
-def table(expr, done, work=()):
-    ins = len(set(re.findall(r"\b[A-Z]\b", expr)))
-    n, rows, cw, rh = ins + len(work) + 1, 2 ** ins, *((30, 23) if len(work) > 2 else (35, 26) if len(work) > 1 else (40, 26) if work else (46, 31))
+def table(expr, done, work=(), outs=("X",)):
+    ins = len(set(re.findall(r"\b[A-Z]\b", expr if isinstance(expr, str) else " ".join(expr))))
+    n, rows, cw, rh = ins + len(work) + len(outs), 2 ** ins, *((30, 23) if len(work) > 2 else (35, 26) if len(work) > 1 else (40, 26) if work else (46, 31))
     grey = {"#bfdbfe": "#e5e7eb", "#dbeafe": "#ffffff", "#e2e8f0": "#e5e7eb", "#ddd6fe": "#e5e7eb", "#ede9fe": "#ffffff"}
-    return pic([re.sub("#bfdbfe|#dbeafe|#e2e8f0|#ddd6fe|#ede9fe", lambda m: grey[m.group()], p) for p in tt(expr, 2, 2, cw=cw, rh=rh, size=18, blank=not done, work=work)], cw * n + 4, rh * (rows + 1) + 4)
+    return pic([re.sub("#bfdbfe|#dbeafe|#e2e8f0|#ddd6fe|#ede9fe", lambda m: grey[m.group()], p) for p in tt(expr, 2, 2, cw=cw, rh=rh, size=18, blank=not done, work=work, outs=outs)], cw * n + 4, rh * (rows + 1) + 4)
 
 
 def drawing(expr, w=212, h=100):
@@ -52,7 +52,7 @@ def line(answer, done, width="100%"):
 
 
 # The questions of each worksheet. The PDF files and the online worksheet on the notes page (content/logic-course/worksheet-N.json) both use this list.
-# In "words" and "mistake" the right answer comes first in the options.
+# A table with "outputs" ["C", "S"] has a list of expressions (Advanced Section 4). In "words" and "mistake" the right answer comes first in the options.
 SHEETS = {1: {
     "names": ["OR", "NOT", "AND"],
     "outputs": [["NOT 1", 0], ["1 AND 0", 0], ["0 OR 1", 1], ["1 AND 1", 1], ["0 OR 0", 0], ["1 OR 1", 1]],
@@ -155,9 +155,24 @@ SHEETS2 = {1: {
                 ["A magic hat makes a rabbit when the wand and the hat are not both broken, and it is not raining.", ["H = 1 when the hat is broken.", "R = 1 when it is raining.", "W = 1 when the wand is broken."], "(H NAND W) AND (NOT R)"]],
     "mistake": {"text": "The question says: draw the circuit for X = (A OR B) NAND (NOT C), and do not simplify it. Max draws an AND gate and a NOT gate in place of the NAND gate. He writes: \u201cEvery row is right, so I get full marks.\u201d What is wrong?",
                 "options": ["The circuit is not as given. The expression has a NAND gate, so he must draw a NAND gate.", "The output is not the same. AND and then NOT gives a different output from NAND.",
-                            "He must take out the NOT gate on C. A circuit can have only two gates.", "Nothing is wrong. Only the truth table gets marks."]}}}
+                            "He must take out the NOT gate on C. A circuit can have only two gates.", "Nothing is wrong. Only the truth table gets marks."]}},
+           4: {
+    "gates": ["AND", "OR", "NOT", "NAND", "NOR", "XOR"],
+    "write": ["((A NAND B) XOR C) OR (NOT A)", "((A XOR B) NOR C) OR (NOT B)", "(A NAND A) NAND (B NAND B)"],
+    "outputs": [["((1 XOR 0) NAND 1) OR (NOT 1)", 0], ["((0 NOR 0) AND 1) XOR (NOT 0)", 0], ["((1 AND 1) NOR 0) OR (NOT 0)", 1], ["(1 NAND 1) NAND (0 NAND 0)", 1], ["(1 NAND 0) NAND (1 NAND 0)", 0], ["(1 AND 0) OR (1 AND (1 XOR 0))", 1]],
+    "tables": [{"expr": "((A XOR B) OR C) AND (NOT A)", "work": ["A XOR B", "(A XOR B) OR C", "NOT A"]}, {"expr": "(A NAND A) NAND B", "work": ["A NAND A"]}, {"expr": ["A AND B", "A XOR B"], "outputs": ["C", "S"]}],
+    "words": [["To trace a wrong row, check column", "first.", ["P", "Q", "X"]],
+              ["NAND can make all the other gates, so it is a", "gate.", ["universal", "middle", "broken"]],
+              ["The number of NAND gates that you need for XOR is", ".", ["4", "2", "3"]],
+              ["In a half adder, the carry comes from", ".", ["AND", "XOR", "NOR"]]],
+    "stories": [["A garden light is on when it is dark, and only one of these is true: someone moves, or the party switch is on.", ["D = 1 when it is dark.", "M = 1 when someone moves.", "S = 1 when the party switch is on."], "D AND (M XOR S)"],
+                ["A bell rings when only one of two children sits on a see-saw. It also rings when Kim sits on it and does not wear a helmet.", ["H = 1 when Kim wears a helmet.", "K = 1 when Kim sits on it.", "L = 1 when Leo sits on it."], "(K XOR L) OR (K AND (NOT H))"],
+                ["A museum light turns red when neither guard is there, or when guard A is there and the alarm is not on.", ["A = 1 when guard A is there.", "B = 1 when guard B is there.", "S = 1 when the alarm is on."], "(A NOR B) OR (A AND (NOT S))"]],
+    "mistake": {"text": "A circuit must do X = ((A XOR B) OR C) NAND (NOT A). In a wrong row, P is right, Q is wrong and R is right. Nina writes: \u201cX is wrong, so I must change the last gate.\u201d What is wrong?",
+                "options": ["Q is the first wrong column. So she must check the OR gate and its wires.", "P comes before Q. So she must check the XOR gate and its wires.",
+                            "R is next to X in the table. So she must check the NOT gate and its wire.", "Nothing is wrong. A wrong X always means that the last gate is wrong."]}}}
 COURSES = [("logic-course", "Logic Gates Basic", SHEETS, ((1, "One Gate at a Time"), (2, "Pairs"), (3, "Threes"), (4, "Bigger Circuits"))),
-           ("logic-course-2", "Logic Gates Advanced", SHEETS2, ((1, "Six Gates, One at a Time"), (2, "Pairs"), (3, "Threes: the Exam Skills")))]
+           ("logic-course-2", "Logic Gates Advanced", SHEETS2, ((1, "Six Gates, One at a Time"), (2, "Pairs"), (3, "Threes: the Exam Skills"), (4, "Bigger Circuits")))]
 
 
 def sheet_html(q, done):
@@ -169,8 +184,8 @@ def sheet_html(q, done):
         names = cells(drawing(m[0]) + "".join(f'<div class="opt{" yes" if done and o == m[0] else ""}">{o}</div>' for o in sorted(m)) for m in q["match"])
     else:
         first, names = "<h2>1. Name each gate</h2>", cells(symbol(k) + line(k, done, "70%") for k in q["names"])
-    working = max(len(e["work"]) if isinstance(e, dict) else 0 for e in q["tables"])
-    tables = cells(f" X = {e['expr']}<br>{", ".join(f"{n} = {w}" for n, w in zip("PQR", e["work"]))}<br>{table(e['expr'], done, e['work'])}" if isinstance(e, dict) else f" X = {e}<br>{table(e, done)}" for e in q["tables"])
+    working = max(len(e.get("work", [])) if isinstance(e, dict) else 0 for e in q["tables"])
+    tables = cells("".join(f" {o} = {t}<br>" for o, t in zip(e["outputs"], e["expr"])) + table(e["expr"], done, outs=e["outputs"]) if "outputs" in e else f" X = {e['expr']}<br>{", ".join(f"{n} = {w}" for n, w in zip("PQR", e["work"]))}<br>{table(e['expr'], done, e['work'])}" if isinstance(e, dict) else f" X = {e}<br>{table(e, done)}" for e in q["tables"])
     sums = "".join(f'<li>{e} = {line(str(a), done, "3rem")}</li>' for e, a in q["outputs"])
     words = "".join(f'<li>{a} {line(o[0], done, f"{max(4, len(o[0]) * .8):.0f}rem")}{" " if b[0].isalpha() else ""}{b}</li>' for a, b, o in q["words"])
     stories = ""
@@ -182,7 +197,7 @@ def sheet_html(q, done):
                     f'<div class="draw">{drawn if done else "<small>Draw the circuit here.</small>"}</div></div></div>')
     return f'''{first}<div class="three">{names}</div>
 <h2>2. Work out the output</h2><ol class="cols{" cols--two" if len(q["outputs"][0][0]) > 16 else ""}" type="a">{sums}</ol>
-<h2>3. Fill in {"the working columns and column X" if working > 2 else "columns P, Q and X" if working > 1 else "columns P and X" if working else "column X"}</h2><div class="three">{tables}</div>
+<h2>3. Fill in {"the empty columns" if any("outputs" in e for e in q["tables"]) else "the working columns and column X" if working > 2 else "columns P, Q and X" if working > 1 else "columns P and X" if working else "column X"}</h2><div class="three">{tables}</div>
 <h2>4. Finish the sentences</h2><ol type="a">{words}</ol>
 <h2 class="new">5. Read the story. Write the expression and draw the circuit</h2>{stories}
 <h2>6. Find the mistake</h2><p>{q["mistake"]["text"]}</p>{line(q["mistake"]["options"][0] if done else "", done)}{"" if done else line("", False)}'''

@@ -10009,6 +10009,8 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-proof { margin-top: 10px; }
 .lb-proof .lesson-table { width: auto; min-width: 0; margin: 8px 0 0; }
 .lb-proof :is(th, td) { width: 3.2rem; padding: 6px 8px; text-align: center; }
+@media (max-width: 479.98px) { .lb-proof .lb-table:has(th:nth-child(8)) :is(th, td) { width: auto; min-width: 1.8rem; padding: 6px 2px; } }   /* a full adder: three inputs, P, Q, R, C and S */
+@media (max-width: 359.98px) { .lb-proof .lb-table:has(th:nth-child(6)) :is(th, td) { width: auto; min-width: 1.8rem; padding: 6px 2px; } }
 /* Full screen: a shorter board, and Undo, zoom and Submit share a row, so the buttons stay on screen. The picture stays in view */
 .lb--full { display: flex; flex-flow: row wrap; align-content: flex-start; align-items: flex-start; gap: 8px 16px; }
 .lb--full > * { flex: 1 1 100%; min-width: 0; margin-top: 0; margin-bottom: 0; }
@@ -10127,6 +10129,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-pick--long label { font-weight: 400; }
 .lb-select, .lb-expr { min-height: 44px; padding: 6px 10px; font: 700 1rem Consolas, monospace; color: var(--text); background: var(--surface); border: 2px solid var(--text-muted); border-radius: 6px; }
 .lb-expr { width: min(16rem, calc(100% - 3rem)); }
+.lb-q-list--seven .lb-expr { width: min(21rem, calc(100% - 3rem)); }   /* a circuit with four gates: about 30 characters */
 .lb-write { margin-top: 14px; }
 .lb-write .lb-sum { margin: 0 0 12px; font-weight: 700; }   /* the "write an expression" step */
 .lb-write .lb-expr { width: min(26rem, calc(100% - 3rem)); }

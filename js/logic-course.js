@@ -26,6 +26,8 @@
      "wires"   "square" for right angles. Leave it out for curved wires
      "answer"  what the circuit must do. It is also the solution for the help ladder
      "scene"   a live picture that follows the learner's circuit, from js/logic-scenes.js ("ghost", "door"...). "circuit" can have one too
+     Two outputs: "outputs": ["C", "S"], and "answer" is a list with one expression for each output, in the same order. "start" is a list too; "" leaves
+               that lamp with no wire. "work" (optional) sets the order of the columns P, Q, R in the table after a right answer
    For any other step: "circuit": { "expr": "A AND B", "mode": "live", "table": true }. The inputs come from the expression.
      "mode"    "live" (switches work, the default), "predict" (fixed at "at": {"A": 1, "B": 0}, the lamp shows ? until the question is
                right, then the switches work), "plain" (letters and symbols only, as in an exam paper) or "table" (only the truth table)
@@ -35,11 +37,13 @@
                question is right. Leave it out when the question asks for the gate
      "work"    ["A AND B"]: working columns in the truth table, named P, Q, R in this order. The same letter is written at the gate's output
      "order"   as above
+     "outputs" ["C", "S"], with a list of expressions in "expr". Leave it out for one output, X. A working column never gets the letter of an output
    For a table step: "table": { "expr": "A OR B", "given": 1 }. "given" rows are filled in already. "work" adds working columns to fill in,
-   and "workGiven": true fills them in for the learner.
+   and "workGiven": true fills them in for the learner (["P"] fills in only column P). "outputs" as above.
    For a write step: "write": { "expr": "(A AND B) OR (NOT C)" }. The learner types the expression or taps word tiles. Any expression that gives
    the same output in every row passes. "gates": ["AND", "OR", "NOT"] sets the gate tiles (these three if left out).
    "given": true also asks for the same gates with the same inputs as the circuit on the page. A AND B or B AND A are both fine.
+   "output": "C" when the expression is for lamp C, not X.
    Checks: joined (no loose parts), output (every row is right), gates ("max": n), given (the circuit is exactly the answer; A AND B or
    B AND A). Each has "label", as in the other courses. */
 (function () {
@@ -227,9 +231,9 @@
     return out;
   }
 
-  // Working columns: the output of each gate in the middle, named P, Q, R. A letter that is an input already is left out.
-  function workList(texts, inputs) {
-    var names = ["P", "Q", "R", "S", "T"].filter(function (n) { return inputs.indexOf(n) < 0; });
+  // Working columns: the output of each gate in the middle, named P, Q, R. A letter that is an input or an output already is left out.
+  function workList(texts, taken) {
+    var names = ["P", "Q", "R", "S", "T"].filter(function (n) { return taken.indexOf(n) < 0; });
     return (texts || []).map(function (t, k) { return { name: names[k], tree: parse(t), text: expression(parse(t), false) }; });
   }
   function withWork(tree, work, inside) {   // the expression with P in place of the part that P stands for: X = NOT P
@@ -239,13 +243,14 @@
     var t = tree.op === "NOT" ? "NOT " + withWork(tree.a, work, true) : withWork(tree.a, work, true) + " " + tree.op + " " + withWork(tree.b, work, true);
     return inside ? "(" + t + ")" : t;
   }
-  function workLines(tree, work) {   // ["P = A AND B", "X = NOT P"]
-    return work.map(function (w, k) { return w.name + " = " + withWork(w.tree, work.slice(0, k)); }).concat(["X = " + withWork(tree, work)]);
+  function workLines(trees, work, outputs) {   // ["P = A AND B", "X = NOT P"]. One tree, or one for each output
+    return work.map(function (w, k) { return w.name + " = " + withWork(w.tree, work.slice(0, k)); })
+      .concat([].concat(trees).map(function (t, k) { return (outputs || ["X"])[k] + " = " + withWork(t, work); }));
   }
 
   /* ---------- 3. A circuit from an expression ---------- */
 
-  // texts: one expression, or one for each output. A part that is written twice is one gate with two wires from it.
+  // texts: one expression, or one for each output ("" for a lamp with no wire). A part that is written twice is one gate with two wires from it.
   function fromExpression(texts, inputs, outputs) {
     var c = newCircuit(inputs, outputs), seen = {};
     function make(t) {
@@ -261,7 +266,7 @@
       seen[key] = g.id;
       return g.id;
     }
-    [].concat(texts).forEach(function (t, k) { c.wires.push({ from: make(parse(t)), to: outputs[k], pin: 0 }); });
+    [].concat(texts).forEach(function (t, k) { if (t) { c.wires.push({ from: make(parse(t)), to: outputs[k], pin: 0 }); } });
     return settle(c);
   }
 
@@ -625,7 +630,7 @@
       picked = pending = null;
       changed();
     }
-    function flip(id) { values[id] = 1 - values[id]; red = null; say("Switch " + id + " is now " + values[id] + "." + (fixed ? " Lamp " + o.outputs[0] + " is " + valueOf(c, o.outputs[0], values) + "." : "")); render(); if (o.onFlip) { o.onFlip(values); } }
+    function flip(id) { values[id] = 1 - values[id]; red = null; say("Switch " + id + " is now " + values[id] + "." + (fixed ? o.outputs.map(function (n) { return " Lamp " + n + " is " + valueOf(c, n, values) + "."; }).join("") : "")); render(); if (o.onFlip) { o.onFlip(values); } }
 
     // Two dots, one on the right of a part and one on the left of a part, make a wire
     function joinDots(a, b) {
@@ -705,7 +710,7 @@
       if (bits.checked && (!fixed || mode === "live")) { gatesOf(c).forEach(drawBits); }
       if (o.work && o.work.length) { gatesOf(c).forEach(drawName); }
       rubber = svg("path", { "class": "lb-rubber", d: "" }, board);
-      if (scene) { scene.set(values, seen(o.outputs[0])); }
+      if (scene) { var outs = {}; o.outputs.forEach(function (n) { outs[n] = seen(n); }); scene.set(values, outs); }
       showWhy();
       showPop();
       undoBtn.disabled = !undo.length;
@@ -971,7 +976,7 @@
       reveal: function (text) {   // a puzzle is solved: the real gates replace the blank ones, and the expression is written under the board
         o.mystery = false;
         answer = elx("p", "lb-revealed", "The hidden circuit: ");
-        answer.appendChild(elx("code", null, "X = " + text));
+        answer.appendChild(elx("code", null, o.outputs[0] + " = " + text));
         root.appendChild(answer);
         if (o.why) { root.appendChild(why); why.hidden = false; }
         render();
@@ -988,9 +993,11 @@
       circuit: function () { return c; },
       set: function (next) { c = next; undo = []; picked = pending = red = null; render(); startTip(); },
       replace: function (next) { before(); c = next; picked = pending = null; render(); },   // Undo goes back to the learner's own work
-      win: function () {   // the circuit is right: show a row where X is 1, so the picture comes to life
+      win: function () {   // the circuit is right: show a row where X is 1, so the picture comes to life. Two outputs: the last row with the most lamps on
         if (!scene) { return; }
-        var row = rowsOf(o.inputs).filter(function (v) { return valueOf(c, o.outputs[0], v) === 1; })[0];
+        var on = function (v) { return o.outputs.filter(function (n) { return valueOf(c, n, v) === 1; }).length; }, rows = rowsOf(o.inputs), most = Math.max.apply(null, rows.map(on));
+        rows = rows.filter(function (v) { return most && on(v) === most; });
+        var row = rows[o.outputs.length > 1 ? rows.length - 1 : 0];
         if (row) { o.inputs.forEach(function (n) { values[n] = row[n]; }); render(); }
         scene.win(true);
       },
@@ -1001,16 +1008,19 @@
 
   /* ---------- 7. Task editor ---------- */
 
-  function resultTable(c, inputs, outputs) {
+  function resultTable(c, inputs, outputs, order) {   // order: the working columns of the task, in the order P, Q, R
     var wrap = elx("div", "lb-proof");
-    outputs.forEach(function (o) {
-      var p = elx("p", null, "Your circuit: ");
+    outputs.forEach(function (o, k) {
+      var p = elx("p", null, k ? "and " : "Your circuit: ");
       p.appendChild(elx("code", null, o + " = " + expression(treeOf(c, o), false)));
       wrap.appendChild(p);
     });
-    var middle = outputs.length > 1 ? [] : gatesOf(c).sort(function (a, b) { return a.col - b.col || a.row - b.row; }).slice(0, -1).slice(0, 3);   // the last gate gives X. P, Q and R are enough: the rest is written out, as in X = (P OR Q) OR R
-    var work = workList(middle.map(function (g) { return expression(treeOf(c, g.id), false); }), inputs);
-    if (work.length) { wrap.appendChild(workNote(treeOf(c, outputs[0]), work)); }
+    var middle = gatesOf(c).sort(function (a, b) { return a.col - b.col || a.row - b.row; });
+    middle = outputs.length > 1 ? middle.filter(function (g) { return !wiresFrom(c, g.id).some(function (w) { return outputs.indexOf(w.to) >= 0; }); }) : middle.slice(0, -1);   // a gate that goes to a lamp has that lamp's column
+    var texts = middle.map(function (g) { return expression(treeOf(c, g.id), false); }), place = function (t) { var k = (order || []).indexOf(t); return k < 0 ? 99 : k; };
+    texts = texts.map(function (t, k) { return [t, k]; }).sort(function (a, b) { return place(a[0]) - place(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+    var work = workList(texts.slice(0, 3), inputs.concat(outputs));   // P, Q and R are enough: the rest is written out, as in X = (P OR Q) OR R
+    if (work.length) { wrap.appendChild(workNote(outputs.map(function (o) { return treeOf(c, o); }), work, outputs)); }
     wrap.appendChild(truthTable(inputs, function (v, k, name) {
       var w = work.filter(function (x) { return x.name === name; })[0], x = w ? LE.evaluate(w.tree, v) : valueOf(c, name, v);
       return elx("td", w ? "lb-work" : "tt-out" + (name === outputs[0] ? " tt-first" : "") + (x ? " tt-one" : ""), x);
@@ -1101,7 +1111,7 @@
       p.appendChild(kit.el("strong", null, bad.length ? "Not yet. " : "Great work! "));
       p.appendChild(DOC.createTextNode(bad.length ? bad[0].message : "Every row is right."));
       result.appendChild(p);
-      if (!bad.length) { result.appendChild(resultTable(bd.circuit(), L.inputs, L.outputs)); }
+      if (!bad.length) { result.appendChild(resultTable(bd.circuit(), L.inputs, L.outputs, task.logic.work)); }
       bd.say(bad.length ? "Look at the message under the board." : "Your circuit passed.", !!bad.length);
       if (!bad.length) { bd.win(); catchGlitch(); }
       if (!bad.length && opts.onPass) { opts.onPass(); }
@@ -1151,7 +1161,15 @@
 
   /* ---------- 8. Circuits in the lessons and notes ---------- */
 
-  function inputsIn(expr) { return LE.collect(parse(expr)).inputs; }
+  function inputsIn(expr) {   // one expression, or a list
+    var seen = {};
+    [].concat(expr).forEach(function (t) { LE.collect(parse(t)).inputs.forEach(function (n) { seen[n] = 1; }); });
+    return Object.keys(seen).sort();
+  }
+  // What a circuit, a table or a worksheet question asks for: [{ name: "X", tree }], or one for each letter in "outputs"
+  function outsOf(o) { return [].concat(o.expr).map(function (t, k) { return { name: (o.outputs || ["X"])[k], tree: parse(t), text: t }; }); }
+  function namesOf(outs) { return outs.map(function (x) { return x.name; }); }
+  function treesOf(outs) { return outs.map(function (x) { return x.tree; }); }
 
   // A truth table: inputs, then working columns, then outputs. cell(values, row number, column name) makes each box after the inputs
   function truthTable(inputs, cell, label, work, outputs) {
@@ -1174,22 +1192,22 @@
     t.appendChild(tb);
     return { table: t, rows: rows };
   }
-  function valueIn(tree, work, v, name) {   // the right value for column P, Q, R or X
-    var w = work.filter(function (x) { return x.name === name; })[0];
-    return LE.evaluate(w ? w.tree : tree, v);
+  function valueIn(outs, work, v, name) {   // the right value for column P, Q, R or an output
+    return LE.evaluate(work.concat(outs).filter(function (x) { return x.name === name; })[0].tree, v);
   }
-  function outCell(tree, work) {
-    return function (v, k, name) { var x = valueIn(tree, work, v, name); return elx("td", name === "X" ? "tt-out tt-first" + (x ? " tt-one" : "") : "lb-work", x); };
+  function cellClass(outs, name) { var k = namesOf(outs).indexOf(name); return k < 0 ? "lb-work" : "tt-out" + (k ? "" : " tt-first"); }
+  function outCell(outs, work) {
+    return function (v, k, name) { var x = valueIn(outs, work, v, name), cls = cellClass(outs, name); return elx("td", cls + (x && cls !== "lb-work" ? " tt-one" : ""), x); };
   }
-  function workNote(tree, work) {   // what each letter stands for
+  function workNote(trees, work, outputs) {   // what each letter stands for
     var p = elx("p", "lb-work-note");
-    workLines(tree, work).forEach(function (t) { p.appendChild(elx("code", null, t)); p.appendChild(DOC.createTextNode(" ")); });
+    workLines(trees, work, outputs).forEach(function (t) { p.appendChild(elx("code", null, t)); p.appendChild(DOC.createTextNode(" ")); });
     return p;
   }
   // The boxes to fill in, one for each row and column. Adds { b, want } to cells
-  function askCell(tree, work, inputs, cells, onChange, given) {
+  function askCell(outs, work, inputs, cells, onChange, given) {
     return function (v, k, name) {
-      var x = valueIn(tree, work, v, name), td = elx("td", name === "X" ? "tt-out tt-first" : "lb-work");
+      var x = valueIn(outs, work, v, name), td = elx("td", cellClass(outs, name));
       if (given && given(k, name)) { td.textContent = x; return td; }
       var b = bitBox(inputs.map(function (n) { return n + " = " + v[n]; }).join(", ") + ". " + name + " is ", onChange);
       cells.push({ b: b, want: String(x) });
@@ -1199,7 +1217,7 @@
   }
 
   function initCircuit(box) {
-    var o = JSON.parse(box.getAttribute("data-lb-circuit")), tree = parse(o.expr), inputs = inputsIn(o.expr), mode = o.mode || "live", tt = null, bd = null, work = workList(o.work, inputs);
+    var o = JSON.parse(box.getAttribute("data-lb-circuit")), outs = outsOf(o), tree = outs[0].tree, names = namesOf(outs), inputs = inputsIn(o.expr), mode = o.mode || "live", tt = null, bd = null, work = workList(o.work, inputs.concat(names));
     box.textContent = "";
     box.classList.add("is-ready");
     var shown = false, solved = false;   // solved: the question is right, so the gates stay on show
@@ -1209,16 +1227,16 @@
       if (tt) { tt.rows.forEach(function (r) { var on = mode === "live" && inputs.every(function (n) { return r.values[n] === v[n]; }); r.tr.classList.toggle("lg-now", on); if (on) { r.tr.setAttribute("aria-current", "true"); } else { r.tr.removeAttribute("aria-current"); } }); }
     }
     if (mode !== "table") {
-      bd = buildBoard(box, { inputs: o.order || inputs, outputs: ["X"], gates: [], wires: o.wires || (mode === "plain" ? "square" : ""), circuit: fromExpression(o.expr, o.order || inputs, ["X"]), mode: mode, at: o.at,
+      bd = buildBoard(box, { inputs: o.order || inputs, outputs: names, gates: [], wires: o.wires || (mode === "plain" ? "square" : ""), circuit: fromExpression(o.expr, o.order || inputs, names), mode: mode, at: o.at,
         unnamed: o.unnamed, mystery: o.mystery, scene: o.scene, work: work, why: gatesIn(tree) > 0 && mode !== "plain", onFlip: function (v) {
           mark(v);
           if (o.opens) { if (LE.evaluate(tree, v) === 1) { showGates(); } else { hideGates(); } }
         } });
     }
     if (o.table || mode === "table") {
-      tt = truthTable(inputs, outCell(tree, work), "Truth table" + (o.unnamed || o.mystery || mode === "table" ? "" : " for " + expression(tree, false)), work);
+      tt = truthTable(inputs, outCell(outs, work), "Truth table" + (o.unnamed || o.mystery || mode === "table" ? "" : " for " + (outs.length > 1 ? outs.map(function (x) { return x.name + " = " + expression(x.tree, false); }).join(" and ") : expression(tree, false))), work, names);
       var side = elx("div", "lb-side");
-      if (work.length) { side.appendChild(workNote(tree, work)); }
+      if (work.length || (outs.length > 1 && mode !== "table")) { side.appendChild(workNote(treesOf(outs), work, names)); }
       side.appendChild(tt.table);
       box.appendChild(side);
       if (bd) { box.classList.add("has-table"); }
@@ -1255,14 +1273,15 @@
 
   // The truth table. kit: el and reveal (js/py-course.js). feedback: the step's feedback box
   function fillTable(box, feedback, onPass, kit) {
-    var o = JSON.parse(box.getAttribute("data-lb-table")), tree = parse(o.expr), inputs = inputsIn(o.expr), cells = [], tries = 0, work = workList(o.work, inputs);
+    var o = JSON.parse(box.getAttribute("data-lb-table")), outs = outsOf(o), names = namesOf(outs), inputs = inputsIn(o.expr), cells = [], tries = 0, work = workList(o.work, inputs.concat(names));
+    function workGiven(name) { return names.indexOf(name) < 0 && (Array.isArray(o.workGiven) ? o.workGiven.indexOf(name) >= 0 : !!o.workGiven); }   // P can be given when Q is not
     box.textContent = "";
-    var tt = truthTable(inputs, askCell(tree, work, inputs, cells, function () { if (!check.hidden) { feedback.hidden = true; } }, function (k, name) {
-      return k < (o.given || 0) || (o.workGiven && name !== "X");
-    }), "Truth table to fill in", work);
-    var asked = (o.workGiven ? [] : work.map(function (w) { return w.name; })).concat(["X"]);
-    if (work.length) { box.appendChild(workNote(tree, work)); }
-    box.appendChild(elx("p", "lb-table-how", (asked.length > 1 ? "Fill in column " + asked[0] + " first. " : "") + "Tap a box" + (asked.length > 1 ? "" : " in column X") + ". It changes from empty to 0, then to 1."));
+    var tt = truthTable(inputs, askCell(outs, work, inputs, cells, function () { if (!check.hidden) { feedback.hidden = true; } }, function (k, name) {
+      return k < (o.given || 0) || workGiven(name);
+    }), "Truth table to fill in", work, names);
+    var asked = work.map(function (w) { return w.name; }).concat(names).filter(function (n) { return !workGiven(n); });
+    if (work.length || names.length > 1) { box.appendChild(workNote(treesOf(outs), work, names)); }
+    box.appendChild(elx("p", "lb-table-how", (asked.length > 1 ? "Fill in column " + asked[0] + " first. " : "") + "Tap a box" + (asked.length > 1 ? "" : " in column " + asked[0]) + ". It changes from empty to 0, then to 1."));
     box.appendChild(tt.table);
     var row = elx("p", "quiz-buttons"), check = button("quiz-button", "Check", go), showBtn = button("quiz-button pdf-secondary", "Show the answers", function () {
       cells.forEach(function (c) { c.b.setBit(c.want); });
@@ -1300,10 +1319,11 @@
   /* The expression to write. */
 
   // What is wrong with an expression, as { message, row }, or null when it gives the right output in every row. "X =" can be written or left out
-  // given: it must match the circuit too, gate by gate
-  function expressionProblem(text, want, gates, given) {
-    var ins = inputsIn(want), t, used, seen = {}, odd = null, wrong = null, words = list(gates), body;
-    try { body = LE.splitName(text).expression; } catch (e) { return { message: e.text }; }
+  // given: it must match the circuit too, gate by gate. output: the letter of the lamp, when it is not X
+  function expressionProblem(text, want, gates, given, output) {
+    var ins = inputsIn(want), t, used, seen = {}, odd = null, wrong = null, words = list(gates), body, named, out = output || "X";
+    try { named = LE.splitName(text); body = named.expression; } catch (e) { return { message: e.text }; }
+    if (output && text.indexOf("=") >= 0 && named.name !== out) { return { message: "This expression is for lamp " + out + ". Start with " + out + " =, or write only the part after it." }; }
     if (!body.trim()) { return { message: "Write the expression first. Type it, or tap the tiles." }; }
     (body.match(/[A-Za-z]{2,}/g) || []).forEach(function (w) { if (!odd && gates.indexOf(w.toUpperCase()) < 0) { odd = w; } });
     if (odd) { return { message: "\u201c" + odd + "\u201d is not one of the gates here. Use " + words + ", with a space on each side." }; }
@@ -1321,22 +1341,22 @@
     if (missing.length) { return { message: "Input " + list(missing) + (missing.length > 1 ? " are" : " is") + " not in your expression yet." }; }
     rowsOf(ins).forEach(function (v) {
       var a = LE.evaluate(parse(want), v), b = LE.evaluate(t, v);
-      if (!wrong && a !== b) { wrong = { row: v, message: "When " + list(ins.map(function (i) { return i + " = " + v[i]; })) + ", X should be " + a + ". Yours gives " + b + "." }; }
+      if (!wrong && a !== b) { wrong = { row: v, message: "When " + list(ins.map(function (i) { return i + " = " + v[i]; })) + ", " + out + " should be " + a + ". Yours gives " + b + "." }; }
     });
     if (!wrong && given && !sameShape(t, parse(want))) { return { message: "Your output is right in every row, but your expression does not match this circuit. Check the name of each gate, and the letters that go into it." }; }
     return wrong;
   }
 
-  // The box to type in. label: what it is for. Returns { row, input }
-  function expressionBox(id, onChange) {
-    var row = elx("p", "lb-sum"), label = elx("label", null, "X = "), input = elx("input", "lb-expr");
+  // The box to type in. output: the letter in front of it, X if left out. Returns { row, input }
+  function expressionBox(id, onChange, output) {
+    var row = elx("p", "lb-sum"), label = elx("label", null, (output || "X") + " = "), input = elx("input", "lb-expr");
     label.htmlFor = input.id = id;
     input.type = "text";
     input.maxLength = 60;
     input.autocomplete = "off";
     input.spellcheck = false;
     input.setAttribute("autocapitalize", "characters");
-    input.setAttribute("aria-label", "X equals. Write the expression");
+    input.setAttribute("aria-label", (output || "X") + " equals. Write the expression");
     row.appendChild(label);
     row.appendChild(input);
     input.addEventListener("input", onChange);
@@ -1344,12 +1364,12 @@
   }
 
   function fillWrite(box, feedback, onPass, kit, id) {
-    var o = JSON.parse(box.getAttribute("data-lb-write")), gates = o.gates || ["AND", "OR", "NOT"], tries = 0;
+    var o = JSON.parse(box.getAttribute("data-lb-write")), gates = o.gates || ["AND", "OR", "NOT"], tries = 0, out = o.output || "X";
     var answer = expression(parse(o.expr), false), said = elx("p", "visually-hidden");
     box.textContent = "";
     box.classList.add("is-ready");
     box.appendChild(elx("p", "lb-table-how", "Tap the tiles in order, or type in the box."));
-    var line = expressionBox(id, changed), input = line.input;
+    var line = expressionBox(id, changed, out), input = line.input;
     box.appendChild(line.row);
     said.setAttribute("role", "status");
     box.appendChild(said);
@@ -1357,7 +1377,7 @@
     function put(before, after) {   // the cursor stays where the tile went in, so a learner can work in the middle too
       input.value = before + after;
       input.setSelectionRange(before.length, before.length);
-      said.textContent = "X = " + (input.value || "empty");
+      said.textContent = out + " = " + (input.value || "empty");
       changed();
     }
     var tiles = elx("ul", "pc-tiles lb-tiles");
@@ -1408,11 +1428,11 @@
       if (onPass) { onPass(); }
     }
     function go() {
-      var bad = expressionProblem(input.value, o.expr, gates, o.given);
+      var bad = expressionProblem(input.value, o.expr, gates, o.given, o.output);
       if (!bad) {   // the letters are checked by now, so the text is safe to show
         var clear = expression(parse(LE.splitName(input.value).expression), false), same = clear === answer, tidy = clear === LE.splitName(input.value).expression.toUpperCase().replace(/\s+/g, " ").trim();
-        done("<strong>Correct!</strong> " + (o.given ? "It matches the circuit, gate by gate." : "It gives the right output in every row.") + (tidy ? "" : " With all its brackets, yours is <strong>X = " + clear + "</strong>.") +
-          (same ? "" : " Another right answer is <strong>X = " + answer + "</strong>."));
+        done("<strong>Correct!</strong> " + (o.given ? "It matches the circuit, gate by gate." : "It gives the right output in every row.") + (tidy ? "" : " With all its brackets, yours is <strong>" + out + " = " + clear + "</strong>.") +
+          (same ? "" : " Another right answer is <strong>" + out + " = " + answer + "</strong>."));
         return;
       }
       tries++;
@@ -1516,14 +1536,15 @@
       item.show = function () { b.setBit(String(o[1])); };
     });
 
-    var working = Math.max.apply(null, q.tables.map(function (t) { return (t.work || []).length; }));   // a table is an expression, or { expr, work } with working columns
-    list = part(working > 2 ? "Fill in the working columns and column X" : working > 1 ? "Fill in columns P, Q and X" : working ? "Fill in columns P and X" : "Fill in column X", working > 1 ? "lb-q-list--wide lb-q-list--six" + (working > 2 ? " lb-q-list--seven" : "") : working ? "lb-q-list--wide" : "lb-q-list--tables");
+    var working = Math.max.apply(null, q.tables.map(function (t) { return (t.work || []).length; }));   // a table is an expression, or { expr, work } with working columns. "outputs": ["C", "S"] with a list of expressions
+    list = part(q.tables.some(function (t) { return t.outputs; }) ? "Fill in the empty columns" : working > 2 ? "Fill in the working columns and column X" : working > 1 ? "Fill in columns P, Q and X" : working ? "Fill in columns P and X" : "Fill in column X", working > 1 ? "lb-q-list--wide lb-q-list--six" + (working > 2 ? " lb-q-list--seven" : "") : working ? "lb-q-list--wide" : "lb-q-list--tables");
     q.tables.forEach(function (t, k) {
-      var expr = t.expr || t, item = add(list, ABC[k]), tree = parse(expr), ins = inputsIn(expr), cells = [], work = workList(t.work, ins);
-      item.put(elx("p", "lb-sum", "X = " + expr));
+      var outs = outsOf(t.expr ? t : { expr: t }), names = namesOf(outs), item = add(list, ABC[k]), ins = inputsIn(t.expr || t), cells = [], work = workList(t.work, ins.concat(names));
+      var titles = outs.map(function (x) { return x.name + " = " + x.text; });
+      titles.forEach(function (x) { item.put(elx("p", "lb-sum", x)); });
       var wrap = item.put(elx("div", "lb-fill"));
-      if (work.length) { wrap.appendChild(workNote(tree, work)); }
-      wrap.appendChild(truthTable(ins, askCell(tree, work, ins, cells, changed(item)), "Truth table for X = " + expr, work).table);
+      if (work.length) { wrap.appendChild(workNote(treesOf(outs), work, names)); }
+      wrap.appendChild(truthTable(ins, askCell(outs, work, ins, cells, changed(item)), "Truth table for " + titles.join(" and "), work, names).table);
       item.get = function () { return cells.map(function (c) { return c.b.textContent || "-"; }).join(""); };
       item.set = function (v) { cells.forEach(function (c, i) { c.b.setBit(/[01]/.test(String(v)[i]) ? String(v)[i] : ""); }); };
       item.empty = function () { return /^-+$/.test(item.get()); };

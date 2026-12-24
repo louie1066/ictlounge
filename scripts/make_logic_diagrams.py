@@ -68,20 +68,22 @@ def bit(x, y, v, r=20):
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' + text(x, y + r * .38, v, size=round(r * 1.15), bold=True, fill="#ffffff")
 
 
-def tt(expr, x, y, cw=62, rh=44, size=24, marks=(), blank=False, work=()):
-    """A truth table with its top left corner at x, y. marks: rows to colour. work: the expressions of working columns P, Q, R."""
-    rows = values(expr)
+def tt(expr, x, y, cw=62, rh=44, size=24, marks=(), blank=False, work=(), outs=("X",)):
+    """A truth table with its top left corner at x, y. marks: rows to colour. work: the expressions of working columns P, Q, R.
+    outs: ("C", "S") when expr is a list with one expression for each output."""
+    exprs = [expr] if isinstance(expr, str) else expr
+    rows = [(v, [run(tree(e), v) for e in exprs]) for v, _ in values(" ".join(exprs) if len(exprs) == 1 else "(" + ") AND (".join(exprs) + ")")]
     mid = [[run(tree(w), v) for w in work] for v, _ in rows]
-    names = list(rows[0][0]) + list("PQR"[:len(work)]) + ["X"]
-    is_work = lambda k: len(rows[0][0]) <= k < len(names) - 1
+    names = list(rows[0][0]) + list("PQR"[:len(work)]) + list(outs)
+    is_work = lambda k: len(rows[0][0]) <= k < len(names) - len(outs)
     out = []
     for k, n in enumerate(names):
-        last = k == len(names) - 1
+        last = k >= len(names) - len(outs)
         out.append(f'<rect x="{x + k * cw}" y="{y}" width="{cw}" height="{rh}" fill="{"#bfdbfe" if last else "#ddd6fe" if is_work(k) else "#e2e8f0"}" stroke="{LINE}" stroke-width="2"/>')
         out.append(text(x + (k + .5) * cw, y + rh * .68, n, size=size, bold=True))
     for r, (v, o) in enumerate(rows):
-        for k, val in enumerate(list(v.values()) + mid[r] + [o]):
-            last = k == len(names) - 1
+        for k, val in enumerate(list(v.values()) + mid[r] + o):
+            last = k >= len(names) - len(outs)
             fill = "#fef3c7" if r in marks else "#dbeafe" if last else "#ede9fe" if is_work(k) else "#ffffff"
             out.append(f'<rect x="{x + k * cw}" y="{y + (r + 1) * rh}" width="{cw}" height="{rh}" fill="{fill}" stroke="{LINE}" stroke-width="2"/>')
             if not (blank and (last or is_work(k))):

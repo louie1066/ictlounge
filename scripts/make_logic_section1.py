@@ -103,9 +103,10 @@ def fill(ask, lines, extra, explain):
     return {"type": "fill", "title": "Fill in the blanks", "ask": ask, "code": lines, "extra": extra, "explain": explain}
 
 
-def table(ask, expr, explain, given=0, work=None, work_given=False, **more):
-    """work: the working columns, such as ["A AND B"]. work_given: they are filled in already, so only X is asked."""
-    spec = {"expr": expr, "given": given, **({"work": work} if work else {}), **({"workGiven": True} if work_given else {})}
+def table(ask, expr, explain, given=0, work=None, work_given=False, outputs=None, **more):
+    """work: the working columns, such as ["A AND B"]. work_given: they are filled in already, so only X is asked (["P"]: only column P is filled in).
+    outputs: ["C", "S"] when expr is a list, or ["S"] when the output is not X."""
+    spec = {"expr": expr, "given": given, **({"outputs": outputs} if outputs else {}), **({"work": work} if work else {}), **({"workGiven": work_given} if work_given else {})}
     return {"type": "table", "ask": ask, "table": spec, "explain": explain, **more}
 
 
@@ -187,9 +188,12 @@ def glitch(says):
             f"<p><strong>Glitch was here!</strong> \u201c{says}\u201d</p></div>")
 
 
-def build(title, html, answer, hint, gates=("AND", "OR", "NOT"), start=None, steps=None, most=1, order=None, scene=None, **more):
-    """A circuit to build ("start": a circuit with a mistake to fix). scene: a live picture from js/logic-scenes.js."""
-    logic = {"inputs": sorted(set(re.findall(r"\b[A-Z]\b", answer))), "outputs": ["X"], "gates": list(gates), "answer": answer}
+def build(title, html, answer, hint, gates=("AND", "OR", "NOT"), start=None, steps=None, most=1, order=None, scene=None, outputs=("X",), work=None, **more):
+    """A circuit to build ("start": a circuit with a mistake to fix). scene: a live picture from js/logic-scenes.js.
+    outputs: ("C", "S") when answer (and start) is a list; then "steps" is needed too. work: the order of columns P, Q, R in the table after a right answer."""
+    logic = {"inputs": sorted(set(re.findall(r"\b[A-Z]\b", " ".join([answer] if isinstance(answer, str) else answer)))), "outputs": list(outputs), "gates": list(gates), "answer": answer}
+    if work:
+        logic["work"] = work
     if start:
         logic["start"] = start
     if order:   # where the switches sit, so that wires do not cross
@@ -199,7 +203,7 @@ def build(title, html, answer, hint, gates=("AND", "OR", "NOT"), start=None, ste
     checks = [{"type": "joined", "label": "Has a wire at every dot", "fail": "A part has no wire."},
               {"type": "output", "label": "Gives the right output in every row", "fail": "A row is wrong."}]
     if gates:
-        checks.append({"type": "gates", "max": most, "label": f"Uses {most} gate{'s' if most > 1 else ''}", "fail": "There are too many gates."})
+        checks.append({"type": "gates", "max": most, "label": f"Uses {most} gate{'s' if most > 1 else ''}{' or fewer' if most > 5 else ''}", "fail": "There are too many gates."})
     return {"type": "code", "title": title, "html": html, "logic": logic, "hint": hint, "checks": checks, "solution": steps or solution(answer), **more}
 
 
