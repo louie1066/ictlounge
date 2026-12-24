@@ -28,13 +28,15 @@
   // becomes {op: "repeat", n: "number", body}: repeat as many times as the number the move was given.
   // Section 5: a puzzle (or each of its maps) with "power": 3 has a power number that starts at 3. "power-up" adds one, "power-down"
   // takes one away (0 to MOST_POWER). {"until": "zero"} and {"if": "ahead", "see": "zero"} ask "is the power 0?" instead of looking ahead.
+  // Tobbo's Game Workshop Section 3: {"if": "number", "see": "score", "n": 4, "do": [...]} asks "is the score more than 4?", and
+  // "see": "lives" asks "is lives n?". Only js/blocks-game.js runs these ("n" is undefined in every other if block).
   function fromJSON(list) {
     return (list || []).map(function (b) {
       if (typeof b === "string") return { op: b };
       if (b.magic) return { op: "magic", n: b.magic };
       if (b.until) return { op: "until", see: b.until, body: fromJSON(b["do"]) };
       if (b["if"] === "ahead") return { op: "if", dir: "ahead", see: b.see, body: fromJSON(b["do"]), not: { op: "else", body: fromJSON(b["else"]) } };
-      if (b["if"]) return { op: "if", dir: b["if"], see: b.see, body: fromJSON(b["do"]) };
+      if (b["if"]) return { op: "if", dir: b["if"], see: b.see, n: b.n, body: fromJSON(b["do"]) };
       return { op: "repeat", n: b.repeat, body: fromJSON(b["do"]) };
     });
   }
@@ -310,7 +312,8 @@
   var UNTIL_SAY = { snowman: "there is a snowman ahead", edge: "the edge is ahead", tree: "Tobbo is at the {home}", zero: "the power is 0" };
   function blockWord(b) { return b.op === "magic" && b.n ? "my move " + b.n : CODE_WORD[b.op] || b.op; }
   function ifSay(b) { return b.see === "gift" ? "there is a {gift} ahead" : UNTIL_SAY[b.see]; }      // the question of an if / else block, spoken
-  function ifWords(b) { return b.see === "zero" ? "if power is 0" : "if " + SEE_WORD[b.see] + " " + WAY[b.dir]; }
+  function numWords(b) { return b.see === "score" ? "score is more than " + b.n : "lives is " + b.n; }      // the question of an if block with a number
+  function ifWords(b) { return b.n !== undefined ? "if " + numWords(b) : b.see === "zero" ? "if power is 0" : "if " + SEE_WORD[b.see] + " " + WAY[b.dir]; }
   function codeWords(list) {
     return list.map(function (b) {
       return b.op === "repeat" ? "repeat " + b.n + " times { " + codeWords(b.body) + " }"     // n can be "counter" (Section 5) or "number"
@@ -1417,6 +1420,7 @@
     var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : op === "repeat-counter" ? { op: "repeat", n: "counter", body: [] }
       : op === "repeat-number" ? { op: "repeat", n: "number", body: [] } : op === "magic-number" ? { op: "magic", n: 2 }
       : isUntil ? { op: "until", see: op.slice(6), body: [] }
+      : isIf && (op === "if-score" || op === "if-lives") ? { op: "if", dir: "number", see: op.slice(3), n: 1, body: [] }     // js/blocks-game.js
       : isIf && g.puzzle().facing ? { op: "if", see: op.slice(3), dir: "ahead", body: [], not: { op: "else", body: [] } }     // turning puzzles: if / else
       : isIf ? { op: "if", see: op.slice(3), dir: "right", body: [] } : { op: op };
     (g.target ? g.target.body : card).push(block);
@@ -1581,7 +1585,8 @@
           rm.addEventListener("click", function (e) { e.stopPropagation(); if (!g.justDragged) g.remove(list, i); });
           g.dragOut(rm, list, i);
           head.appendChild(rm);
-          if (isUntil || b.not) head.appendChild(g.asks(b));       // turning puzzles: what Tobbo looks for, ahead (tap to hear the question)
+          if (isIf && b.n !== undefined) head.appendChild(g.askNumber(b, path));      // js/blocks-game.js: a question about the score or the lives
+          else if (isUntil || b.not) head.appendChild(g.asks(b));       // turning puzzles: what Tobbo looks for, ahead (tap to hear the question)
           else if (isIf) {                         // the thing Tobbo looks for and the way Tobbo looks: tap to turn the arrow
             var pic = b.see === "snowman" ? ART.snowman : xmasOn() ? ART.present : ART.fish;
             var look = el("button", "bc-if-look", '<span class="bc-if-pic">' + pic + '</span>' +
@@ -1982,7 +1987,7 @@
       if (b.body) {
         var box = el("span", "bc-chip-loop" + (b.op === "if" ? " bc-chip-loop--if" : ""));
         box.appendChild(el("span", "bc-block bc-block--mini bc-block--" + paletteOp(b), blockIcon(paletteOp(b))));
-        box.appendChild(el("span", "bc-chip-note", b.op === "until" ? words(UNTIL_WORD[b.see]).replace("Christmas ", "") : b.op === "if" ? (b.see === "zero" ? UNTIL_WORD.zero : WAY[b.dir]) : b.n === "counter" || b.n === "number" ? b.n : "&times;" + b.n));
+        box.appendChild(el("span", "bc-chip-note", b.op === "until" ? words(UNTIL_WORD[b.see]).replace("Christmas ", "") : b.op === "if" ? (b.n !== undefined ? numWords(b) : b.see === "zero" ? UNTIL_WORD.zero : WAY[b.dir]) : b.n === "counter" || b.n === "number" ? b.n : "&times;" + b.n));
         box.appendChild(hintChips(b.body));
         if (b.not && b.not.body.length) { box.appendChild(el("span", "bc-chip-note", "else")); box.appendChild(hintChips(b.not.body)); }
         wrap.appendChild(box);
@@ -2028,6 +2033,7 @@
       if (b.op === "repeat") return "repeat " + (b.n === "counter" ? "as many times as the counter says" : b.n === "number" ? "number times" : b.n + " times") + ": " + planWords(b.body);
       if (b.op === "until") return "repeat until " + UNTIL_SAY[b.see] + ": " + planWords(b.body);
       if (b.not) return "if " + ifSay(b) + ": " + (planWords(b.body) || "do nothing") + (b.not.body.length ? ", else: " + planWords(b.not.body) : "");
+      if (b.n !== undefined && b.op === "if") return "if " + numWords(b) + ": " + planWords(b.body);
       if (b.op === "if") return "if Tobbo sees a " + SEE_WORD[b.see] + " " + WAY[b.dir] + ": " + planWords(b.body);
       if (b.op === "magic" && b.n) return "my move " + b.n;
       return (BLOCK_NAME[b.op] || b.op).toLowerCase();

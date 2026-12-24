@@ -8,6 +8,10 @@
    after the last block it starts again. The card "meet" (When we meet) runs when Tobbo and the seal come to the same square; it
    ends the card that was running. In "plays" the word "beat" is one beat. While the child plays, the beat starts with the
    first tap or the Start button; Pause stops it and Slower makes it 2 seconds.
+   Section 3: "score": 0 and "lives": 3 are the numbers a game starts with (the box above the snow). The card "get" (When I get a
+   {gift}) runs each time Tobbo gets one. Blocks: "score-up", "lose-life", "win" and "game-over" (the last two end the game), and
+   {"if": "number", "see": "score", "n": 4, "do": [...]} (is the score more than 4?) or "see": "lives" (is lives n?). A game with the
+   win block is won by that block, the others by getting everything. "ready": cards that are done and cannot be changed.
    tap(), beat(), test() and goal() are the rule book: generate.py has the same rules (bc_game_tap, bc_game_beat, bc_game_test).
    Styles: "Tobbo's Game Workshop" block at the end of css/styles.css. */
 (function () {
@@ -19,6 +23,8 @@
   function begin(p) {
     var now = { x: p.pip[0], y: p.pip[1], left: (p.presents || []).slice() };
     if (p.seal) { now.sx = p.seal[0]; now.sy = p.seal[1]; now.beat = 0; }
+    if (p.score !== undefined) now.score = p.score;
+    if (p.lives !== undefined) now.lives = p.lives;
     return now;
   }
 
@@ -35,34 +41,61 @@
     return step;
   }
 
-  // Runs a card from where Tobbo is now. Returns {steps, reason, met, now}. A step that is blocked ends the card ("edge" or
-  // "bump"), and Tobbo stays on the last square. meets: stop on the seal's square.
-  function runCard(p, start, program, meets) {
-    var now = Object.assign({}, start), ops = core.flatten(program), r = { steps: [], reason: ops.length ? "" : "empty", met: false, now: now };
-    ops.every(function (b) {
+  // Runs a card from where Tobbo is now. Returns {steps, reason, met, got, now}. A step that is blocked ends the card ("edge" or
+  // "bump"), and Tobbo stays on the last square. meets: stop on the seal's square. get: the "When I get a {gift}" card, which runs
+  // as soon as Tobbo gets one (its steps have src "get"). You win and Game over end the card and the game (now.over).
+  var OVER = { win: "won", "game-over": "lost" };
+  function asks(b, now) { return b.see === "score" ? now.score > b.n : now.lives === b.n; }
+  function runCard(p, start, program, meets, get) {
+    var now = Object.assign({}, start), r = { steps: [], reason: core.flatten(program).length ? "" : "empty", met: false, got: false, now: now };
+    function run(list, path, src) {                          // false: the card stops here
+      return list.every(function (b, i) {
+        var at = path + i;
+        if (b.op === "repeat") {
+          for (var k = 0; k < b.n; k++) if (!run(b.body, at + ".", src)) return false;
+          return true;
+        }
+        if (b.op === "if") {
+          var yes = asks(b, now);
+          r.steps.push({ op: "if", path: at, src: src, see: b.see, n: b.n, yes: yes });
+          return !yes || run(b.body, at + ".", src);
+        }
+        return one({ op: b.op, path: at }, src);
+      });
+    }
+    function one(b, src) {
       var step = move(p, now.x, now.y, b, p.pip), moved = step.x !== now.x || step.y !== now.y;
+      step.src = src;
       r.steps.push(step);
       if (step.fail) { r.reason = step.fail; return false; }
+      if (b.op === "score-up") step.score = ++now.score;
+      if (b.op === "lose-life") step.lives = now.lives = Math.max(0, now.lives - 1);
+      if (OVER[b.op]) { step.over = now.over = OVER[b.op]; return false; }
       now.x = step.x; now.y = step.y;
       if (!moved) return true;
       step.pick = now.left.some(function (a) { return a[0] === now.x && a[1] === now.y; });
-      if (step.pick) now.left = now.left.filter(function (a) { return a[0] !== now.x || a[1] !== now.y; });
+      if (step.pick) {
+        now.left = now.left.filter(function (a) { return a[0] !== now.x || a[1] !== now.y; });
+        r.got = true;
+        if (get && !run(get, "", "get")) return false;
+      }
       r.met = !!meets && now.x === now.sx && now.y === now.sy;
       return !r.met;
-    });
+    }
+    run(program, "");
     return r;
   }
 
   // One tap runs one card. meet: the "When we meet" card, if the game has one. When they meet, "at" is the game just before
   // that card and "then" is what the card did.
-  function met(p, r, meet) {
-    if (r.met) { r.at = r.now; r.then = runCard(p, r.now, meet); r.now = r.then.now; }
+  function met(p, r, meet, get) {
+    if (r.met) { r.at = r.now; r.then = runCard(p, r.now, meet, false, get); r.now = r.then.now; }
     return r;
   }
-  function tap(p, now, program, meet) { return met(p, runCard(p, now, program, !!meet), meet); }
+  function tap(p, now, program, meet, get) { return met(p, runCard(p, now, program, !!meet, get), meet, get); }
 
   // One beat runs the next block of the seal's card.
-  function beat(p, start, program, meet) {
+  function beat(p, start, program, meet, get) {
     var now = Object.assign({}, start), ops = core.flatten(program), r = { steps: [], reason: "empty", met: false, now: now };
     if (!ops.length) return r;
     var step = move(p, now.sx, now.sy, ops[now.beat % ops.length], p.seal), moved = step.x !== now.sx || step.y !== now.sy;
@@ -70,12 +103,18 @@
     r.reason = step.fail || "";
     now.beat++; now.sx = step.x; now.sy = step.y;
     r.met = !!meet && moved && now.x === now.sx && now.y === now.sy;
-    return met(p, r, meet);
+    return met(p, r, meet, get);
   }
 
-  function goal(p, now) { return !now.left.length && (!p.tree || now.x === p.tree[0] && now.y === p.tree[1]); }
+  function winBlock(p) { return p.blocks.indexOf("win") >= 0; }
+  function goal(p, now) { return winBlock(p) ? now.over === "won" : !now.over && !now.left.length && (!p.tree || now.x === p.tree[0] && now.y === p.tree[1]); }
 
   function same(a, b) { return a.x === b.x && a.y === b.y && a.sx === b.sx && a.sy === b.sy && a.left.length === b.left.length; }
+  // What is not as it should be: "over" (the game ended, or did not), "wrong" (a square), "score" or "lives". "" = all the same.
+  // Where Tobbo stands does not matter when the game is over.
+  function differs(a, b) {
+    return a.over !== b.over ? "over" : !a.over && !same(a, b) ? "wrong" : a.score !== b.score ? "score" : a.lives !== b.lives ? "lives" : "";
+  }
 
   // All the test plays, up to the first tap or beat that goes wrong. Returns {ok, reason, src, play, at, want}: src is the card
   // to look at and want is the right square. An "own" card is always right, so the solution plays with the child's own card.
@@ -83,17 +122,20 @@
     var right = core.scriptsFromJSON(p.solution, p.events), own = p.own || [], bad = null;
     own.forEach(function (src) { right[src] = scripts[src]; if (!bad && !core.flatten(scripts[src]).length) bad = { ok: false, reason: "empty", src: src, play: -1, at: -1 }; });
     if (bad) return bad;
-    function go(now, src, cards) { return (src === "beat" ? beat : tap)(p, now, cards[src] || [], cards.meet); }
+    function go(now, src, cards) { return (src === "beat" ? beat : tap)(p, now, cards[src] || [], cards.meet, cards.get); }
+    // The card to look at: the get card when it ran and the card that was tapped (or the meeting) is as it should be.
+    function blame(src, ran) { return ran.got && scripts.get && JSON.stringify(scripts[src]) === JSON.stringify(right[src]) ? "get" : src; }
     for (var i = 0; i < p.plays.length; i++) {
       var a = begin(p), b = begin(p);
       for (var k = 0; k < p.plays[i].length; k++) {
         var src = p.plays[i][k], r = go(a, src, scripts), w = go(b, src, right), end = w.at || w.now;
-        var why = r.reason && !w.reason ? r.reason : !same(r.at || r.now, end) || r.met !== w.met ? "wrong" : "";
-        if (!why && r.met) {
-          why = r.then.reason && !w.then.reason ? r.then.reason : same(r.now, w.now) ? "" : "wrong";
-          if (why) { src = "meet"; end = w.now; }
+        var why = r.reason && !w.reason ? r.reason : differs(r.at || r.now, end) || (r.met !== w.met ? "wrong" : "");
+        if (why) src = blame(src, r);
+        else if (r.met) {
+          why = r.then.reason && !w.then.reason ? r.then.reason : differs(r.now, w.now);
+          if (why) { src = blame("meet", r.then); end = w.now; }
         }
-        if (why) return { ok: false, reason: why, src: src, play: i, at: k, want: src === "beat" ? [end.sx, end.sy] : [end.x, end.y] };
+        if (why) return { ok: false, reason: why, src: src, play: i, at: k, want: src === "beat" ? [end.sx, end.sy] : [end.x, end.y], end: end };
         a = r.now; b = w.now;
       }
     }
@@ -106,7 +148,7 @@
 
   // ---------- The game on the page ----------
   var ARROW = { "key-up": "up", "key-down": "down", "key-left": "left", "key-right": "right" };
-  var NAME = { "key-up": "the up button", "key-down": "the down button", "key-left": "the left button", "key-right": "the right button", "key-star": "the star button", beat: "the seal", meet: "the meeting" };
+  var NAME = { "key-up": "the up button", "key-down": "the down button", "key-left": "the left button", "key-right": "the right button", "key-star": "the star button", beat: "the seal", meet: "the meeting", get: "the {gift}" };
   var SLOW = "computelounge-blocks-slower";                      // the Slower switch, remembered in this browser
   var KEYBOARD = { ArrowUp: "key-up", ArrowDown: "key-down", ArrowLeft: "key-left", ArrowRight: "key-right", s: "key-star", S: "key-star" };
 
@@ -134,11 +176,24 @@
     K.ART.meet = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="translate(40 26) scale(.6)">' + SEAL + '</g><g transform="translate(0 26) scale(.6)"><ellipse cx="50" cy="56" rx="38" ry="42" fill="#1f2937"/>' +
       '<ellipse cx="50" cy="66" rx="26" ry="29" fill="#fff"/><ellipse cx="50" cy="42" rx="28" ry="18" fill="#fff"/><circle cx="39" cy="40" r="5.5" fill="#1f2937"/><circle cx="61" cy="40" r="5.5" fill="#1f2937"/><path d="M42 50 H58 L50 61Z" fill="#f59e0b"/></g>' +
       '<path d="M50 4 V20 M34 8 L40 21 M66 8 L60 21" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>';
-    K.SRC_NAME.beat = NAME.beat; K.SRC_NAME.meet = NAME.meet;
+    K.SRC_NAME.beat = NAME.beat; K.SRC_NAME.meet = NAME.meet; K.SRC_NAME.get = NAME.get;
+    Object.defineProperty(K.ART, "get", { get: function () { return K.ART[words("{gift}")]; } });      // the present or the fish, as on the snow
     K.BLOCK_ICON["back-to-start"] = '<path d="M12 8 V52" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M20 30 L38 14 V24 H53 V36 H38 V46Z"/>';
     K.BLOCK_NAME["back-to-start"] = "Back to start";
     K.BLOCK_HELP["back-to-start"] = "Tobbo goes back to the first square. In the seal's card, the seal goes back to its first square.";
+    // Section 3: the score, the lives and the end of the game.
+    var STAR = 'M30 5 L37 22 L55 23 L41 35 L46 53 L30 43 L14 53 L19 35 L5 23 L23 22Z', HEART = 'M30 53 Q5 35 5 20 Q5 7 17 7 Q26 7 30 16 Q34 7 43 7 Q55 7 55 20 Q55 35 30 53Z';
+    var ASK = '<path d="M7 19 Q7 6 18 6 Q29 6 29 16 Q29 23 20 27 L20 34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="45" r="4.5"/>';
+    [["score-up", "Score +1", "The score goes up by 1.", '<path d="M4 30 H24 M14 20 V40" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path transform="translate(24 12) scale(.6)" d="' + STAR + '"/>'],
+     ["lose-life", "Lose a life", "The lives go down by 1.", '<path d="M4 30 H21" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path transform="translate(24 13) scale(.6)" d="' + HEART + '"/>'],
+     ["win", "You win", "The game ends, and the player wins.", '<path d="M18 6 H42 V26 Q42 38 30 38 Q18 38 18 26Z"/><path d="M18 11 H8 Q8 25 20 27 M42 11 H52 Q52 25 40 27" stroke="currentColor" stroke-width="4.5" fill="none"/><rect x="26" y="36" width="8" height="10"/><rect x="16" y="45" width="28" height="8" rx="2"/>'],
+     ["game-over", "Game over", "The game ends, and the player loses.", '<path d="M13 8 V54" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M16 9 Q29 3 36 10 Q44 15 53 10 V34 Q44 39 36 34 Q29 27 16 33Z"/>'],
+     ["if-score", "If score", "Tobbo looks at the score. Is it more than the number? If yes, the blocks inside run.", ASK + '<path transform="translate(29 18) scale(.5)" d="' + STAR + '"/>'],
+     ["if-lives", "If lives", "Tobbo looks at the lives. Is it the same as the number? If yes, the blocks inside run.", ASK + '<path transform="translate(30 19) scale(.48)" d="' + HEART + '"/>']
+    ].forEach(function (b) { K.BLOCK_NAME[b[0]] = b[1]; K.BLOCK_HELP[b[0]] = b[2]; K.BLOCK_ICON[b[0]] = b[3]; });
+    function picture(shape, cls) { return '<svg class="' + cls + '" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path d="' + shape + '"/></svg>'; }
     var CARD = {
+      get: { when: "When I get a {gift}", say: "When Tobbo gets a {gift}.", help: "Nobody taps this card. Each time Tobbo gets a {gift}, all of its blocks run." },
       beat: { when: "Each beat", say: "Each beat: the seal's card.", help: "Nobody taps this card. On each beat, the seal does the next block. After the last block, the card starts again." },
       meet: { when: "When we meet", say: "When Tobbo meets the seal.", help: "This card waits until Tobbo and the seal are on the same square. Then all of its blocks run." }
     };
@@ -160,10 +215,14 @@
       load.call(g, i, quiet);
       g.stage.classList.toggle("bc-stage--game", g.game);
       g.root.classList.toggle("bc-app--game", g.game);
+      g.root.classList.toggle("bc-app--numbers", p.score !== undefined || p.lives !== undefined);
       g.tests.hidden = g.pad.hidden = !g.game;
       if (!g.game) return;
       g.go.hidden = false;
-      if (p.into) { g.current = p.into; g.program = g.scripts[p.into]; }
+      if (p.into) {
+        g.current = p.into; g.program = g.scripts[p.into];
+        g.target = g.program.filter(function (b) { return b.op === "if" && !b.body.length; })[0] || null;      // an if block with an empty box: the next block goes in it
+      }
       g.drawStrip();
     };
 
@@ -175,7 +234,10 @@
       g.pad = el("div", "bc-pad");
       g.pad.setAttribute("role", "group");
       g.pad.setAttribute("aria-label", "Game buttons");
+      g.hud = el("div", "bc-hud");                             // Section 3: the score and the lives
+      g.hud.setAttribute("role", "status");
       g.stage.insertBefore(g.tests, g.board);
+      g.stage.insertBefore(g.hud, g.board);
       g.stage.appendChild(g.pad);
       document.addEventListener("keydown", function (e) { g.onKey(e); });
     };
@@ -187,6 +249,76 @@
       if (at && at !== document.body && !g.root.contains(at) || g.puzzle().events.indexOf(src) < 0 || r.top < 0 || r.bottom > window.innerHeight) return;
       e.preventDefault();
       if (!e.repeat || !g.running) g.fire(src);
+    };
+
+    // ---------- Section 3: the score and the lives ----------
+    // changed: "score" or "lives", the one that just changed (it jumps).
+    P.showHud = function (now, changed) {
+      var g = this, p = g.puzzle(), html = "", hearts = "";
+      g.hud.hidden = p.score === undefined && p.lives === undefined;
+      if (p.score !== undefined) html += '<span class="bc-hud-part" data-hud="score">' + picture(STAR, "bc-hud-star") + 'Score <strong>' + now.score + '</strong></span>';
+      for (var i = 0; i < p.lives; i++) hearts += picture(HEART, "bc-hud-heart" + (i < now.lives ? "" : " is-gone"));
+      if (hearts) html += '<span class="bc-hud-part" data-hud="lives">Lives <strong>' + now.lives + '</strong>' + hearts + '</span>';
+      g.hud.innerHTML = html;
+      if (changed) g.hud.querySelector('[data-hud="' + changed + '"]').classList.add("is-pop");
+    };
+    wrap("point", function (old, where) {
+      var part = this.hud.querySelector('[data-hud="' + where + '"]');
+      this.hud.querySelectorAll(".bc-point").forEach(function (n) { n.classList.remove("bc-point"); });
+      old(part ? "" : where);
+      if (part) part.classList.add("bc-point");
+    });
+    // The question of an if block about a number: "more than 4" or "is 0", with buttons to change the number.
+    P.askNumber = function (b, path) {
+      var g = this, score = b.see === "score", most = score ? 9 : 5, box = el("div", "bc-ask-num"), steps = el("span", "bc-loop-steps");
+      function button(cls, html, label, n) {
+        var btn = el("button", cls, html);
+        btn.type = "button";
+        btn.setAttribute("aria-label", label);
+        btn.disabled = n < 0 || n > most;
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (g.running || g.lesson) return;
+          SOUND.tap();
+          b.n = n;
+          g.placePip(g.puzzle().pip, true); g.keep(); g.drawStrip();
+          g.tell("If " + question(b) + ".");
+          var again = g.strip.querySelector('[data-path="' + path + '"] [aria-label="' + label + '"]');
+          if (again) again.focus({ preventScroll: true });
+        });
+        return btn;
+      }
+      box.appendChild(button("bc-loop-count", '<span class="bc-loop-word">' + (score ? "more than" : "is") + '</span><span class="bc-loop-num">' + b.n + '</span>', "If " + question(b) + ". Tap to change the number.", b.n >= most ? 0 : b.n + 1));
+      steps.appendChild(button("bc-loop-step", "&minus;", "Smaller number", b.n - 1));
+      steps.appendChild(button("bc-loop-step", "+", "Bigger number", b.n + 1));
+      box.appendChild(steps);
+      return box;
+    };
+    function question(b) { return b.see === "score" ? "the score is more than " + b.n : "the number of lives is " + b.n; }
+    // The answer of an if block, on its box while it is lit.
+    wrap("light", function (old, step) {
+      this.strip.querySelectorAll("[data-answer]").forEach(function (n) { n.removeAttribute("data-answer"); });
+      old(step);
+      var box = step && step.yes !== undefined && this.strip.querySelector('.bc-loop[data-path="' + step.path + '"]');
+      if (box) box.setAttribute("data-answer", step.yes ? "Yes" : "No");
+    });
+    // The blocks of Section 3 on screen. Returns what Tobbo says about the step in a lesson, or "" for a block of the other sections.
+    P.showNumber = function (step) {
+      var g = this;
+      if (step.op === "if") {
+        (step.yes ? SOUND.yes : SOUND.no)();
+        return (step.see === "score" ? "Is the score more than " : "Is the number of lives ") + step.n + "? " + (step.yes ? "Yes!" : "No.");
+      }
+      if (step.score !== undefined) { SOUND.yes(); g.showHud(Object.assign({}, g.shownNow, step), "score"); }
+      else if (step.lives !== undefined) { SOUND.no(); g.showHud(Object.assign({}, g.shownNow, step), "lives"); }
+      else if (step.over) {
+        (step.over === "won" ? SOUND.pick : SOUND.oops)();
+        var end = el("span", "bc-end" + (step.over === "won" ? " is-won" : ""), step.over === "won" ? "You win!" : "Game over");
+        end.setAttribute("aria-hidden", "true");
+        g.board.appendChild(end);
+      } else return "";
+      ["score", "lives"].forEach(function (k) { if (step[k] !== undefined) g.shownNow[k] = step[k]; });
+      return K.BLOCK_NAME[step.op] + (step.over ? "!" : ".");
     };
 
     wrap("drawBoard", function (old) {
@@ -226,7 +358,9 @@
       this.atGoal = false;
       this.setBeat(false);
       if (this.seal && this.puzzle().seal) this.placeSeal(this.puzzle().seal, true);
-      this.board.querySelectorAll(".bc-want").forEach(function (n) { n.remove(); });
+      this.shownNow = { score: this.now.score, lives: this.now.lives };
+      this.showHud(this.now);
+      this.board.querySelectorAll(".bc-want, .bc-end").forEach(function (n) { n.remove(); });
     });
 
     // ---------- The seal and the beat ----------
@@ -291,12 +425,13 @@
       step.done.then(function () {
         if (id !== g.runId) return;
         g.running = false;
+        if (g.now.over) { g.ended(); return; }
         g.fireNext();
       });
     };
     // One beat on screen: the next block of the seal's card lights up and the seal does it. Then the meeting, if there is one.
     P.beatStep = function (say) {
-      var g = this, id = g.runId, r = beat(g.puzzle(), g.now, g.scripts.beat || [], g.scripts.meet), step = r.steps[0], done = Promise.resolve();
+      var g = this, id = g.runId, r = beat(g.puzzle(), g.now, g.scripts.beat || [], g.scripts.meet, g.scripts.get), step = r.steps[0], done = Promise.resolve();
       g.now = r.now;
       if (step) {
         g.light({ path: "beat." + step.path });
@@ -314,28 +449,39 @@
       if (g.lesson) { g.lessonTell("They meet!"); first = g.read("They meet!"); }
       return first.then(function () { if (id === g.runId) return g.showSteps("meet", r.then.steps, ms, !!g.lesson); });
     };
-    // The two new cards say when they run.
+    // The new cards say when they run. The ready cards are small, side by side under the others, and cannot be changed.
     wrap("drawEvents", function (old, draw) {
       old(draw);
-      var g = this;
-      ["beat", "meet"].forEach(function (src) {
+      var g = this, ready = !g.lesson && g.puzzle().ready, row = el("div", "bc-ready-cards", '<p class="bc-ready-title">These cards are ready</p>');
+      if (ready) {
+        ready.forEach(function (src) {
+          var card = g.strip.querySelector('.bc-event[data-src="' + src + '"]');
+          card.setAttribute("inert", "");
+          row.appendChild(card);
+        });
+        g.strip.appendChild(row);
+      }
+      ["beat", "meet", "get"].forEach(function (src) {
         var head = g.strip.querySelector('[data-src="' + src + '"] .bc-event-head');
         if (!head) return;
-        head.querySelector(".bc-event-when").textContent = CARD[src].when;
-        head.setAttribute("aria-label", CARD[src].say + " Tap to put blocks here.");
+        head.querySelector(".bc-event-when").textContent = words(CARD[src].when);
+        head.setAttribute("aria-label", words(CARD[src].say) + " Tap to put blocks here.");
       });
     });
     wrap("drawPeek", function (old) {
       old();
-      this.peek.textContent = this.peek.textContent.replace("when the seal is tapped", "on each beat, the seal does the next of").replace("when the meeting is tapped", "when Tobbo meets the seal");
+      this.peek.textContent = this.peek.textContent.replace("when the seal is tapped", "on each beat, the seal does the next of").replace("when the meeting is tapped", "when Tobbo meets the seal").replace(/when the (present|fish) is tapped/, "when Tobbo gets a $1");
     });
     wrap("describe", function (old) {
       var s = this.puzzle().seal;
-      return old() + (s ? " A seal is at row " + (s[1] + 1) + ", square " + (s[0] + 1) + "." : "");
+      return old() + (s ? " A seal is at row " + (s[1] + 1) + ", square " + (s[0] + 1) + "." : "") + (this.puzzle().score === undefined ? "" : " The score starts at " + this.puzzle().score + ".") +
+        (this.puzzle().lives === undefined ? "" : " The player has " + this.puzzle().lives + " lives.");
     });
 
     P.isTested = function () { return !!this.tested && this.tested === JSON.stringify(this.scripts); };
     wrap("drawStrip", function (old) {
+      var g = this, p = g.puzzle();
+      if (!g.lesson) (p.ready || []).forEach(function (src) { g.scripts[src] = core.fromJSON(p.start[src]); });      // the bin does not empty the ready cards
       old();
       if (!this.isTested()) this.testsDone = 0;               // the code changed: test it again
       this.root.classList.toggle("is-your-turn", !this.lesson && this.isTested());
@@ -370,7 +516,7 @@
 
     // One tap on screen: the button goes down, its card lights up and Tobbo does the blocks. ms: time for each block.
     P.tapKey = function (src, ms, say) {
-      var g = this, id = g.runId, r = tap(g.puzzle(), g.now, g.scripts[src] || [], g.scripts.meet), key = g.srcEl[src];
+      var g = this, id = g.runId, r = tap(g.puzzle(), g.now, g.scripts[src] || [], g.scripts.meet, g.scripts.get), key = g.srcEl[src];
       g.now = r.now;
       key.classList.add("is-down");
       return g.showSteps(src, r.steps, ms, say).then(function () {
@@ -387,9 +533,14 @@
       steps.forEach(function (step) {
         chain = chain.then(function () {
           if (id !== g.runId) return;
-          g.light({ path: src + "." + step.path });
-          var told = null;
-          if (say) { g.lessonTell(K.BLOCK_NAME[step.op] + "."); told = g.read(K.BLOCK_NAME[step.op] + "."); }
+          g.light({ path: (step.src || src) + "." + step.path, yes: step.yes });
+          var told = null, number = g.showNumber(step);
+          if (number) {                                      // the score, the lives, a question or the end
+            if (!g.lesson) return g.pause(Math.max(ms, 380));
+            g.lessonTell(number);
+            return g.read(number);
+          }
+          if (say || step.src && g.lesson) { g.lessonTell(K.BLOCK_NAME[step.op] + "."); told = g.read(K.BLOCK_NAME[step.op] + "."); }
           if (core.ACTION[step.op]) return g.act(step.op);
           if (step.fail) {                                   // blocked: a little bump, then back to the square
             g.pip.style.setProperty("--x", step.x + (step.tx - step.x) * 0.3);
@@ -430,7 +581,9 @@
         if (id !== g.runId) return;
         g.running = false;
         if (goal(p, g.now)) { g.next = ""; g.reached(p); return; }
+        if (g.now.over) { g.ended(); return; }
         if (r.reason) SOUND.oops();
+        else if (r.got && winBlock(p) && !g.now.left.length) g.tell("Every {gift} is gone, but the game goes on! Look at your code again.");
         g.fireNext();
       });
     });
@@ -440,6 +593,15 @@
       if (next) this.fire(next);
     };
 
+    // Section 3: You win or Game over ended the game the child is playing. The next tap starts it again.
+    P.ended = function () {
+      var g = this;
+      g.next = "";
+      g.setBeat(false);
+      if (goal(g.puzzle(), g.now)) { g.reached(g.puzzle()); return; }
+      g.atGoal = true;
+      g.tell("Game over! Tap a button to play again.");
+    };
     P.reached = function (p) {
       var g = this, id = g.runId;
       g.setBeat(false);
@@ -509,12 +671,18 @@
     var SEAL_WHY = { empty: "did not move. Its card is empty", edge: "can't go that way", bump: "bumped into something", wrong: "went to the wrong square" };
     P.testFailed = function (p, result) {
       var g = this, id = g.runId, card = g.strip.querySelector('[data-src="' + result.src + '"]');
-      var cell = g.cells[result.want.join(",")], msg = (result.src === "beat" ? "Oops! The seal " + SEAL_WHY[result.reason]
-        : (result.src === "meet" ? "Oops! Tobbo met the seal" : "Oops! I tapped " + NAME[result.src]) + ", " + WHY[result.reason]) +
+      var cell = g.cells[result.want.join(",")], end = result.end, part = g.hud.querySelector('[data-hud="' + result.reason + '"]');
+      var lead = { meet: "Tobbo met the seal", get: "Tobbo got a {gift}", beat: "The seal moved" }[result.src] || "I tapped " + NAME[result.src];
+      var number = { score: "but the score is wrong. It should be " + end.score + ".", lives: "but the number of lives is wrong. It should be " + end.lives + ".",
+        over: end.over ? "but the game did not end. It should say " + (end.over === "won" ? "You win." : "Game over.") : "but the game ended too early." }[result.reason];
+      var msg = number ? "Oops! " + lead + ", " + number : (result.src === "beat" ? "Oops! The seal " + SEAL_WHY[result.reason] : "Oops! " + lead + ", " + WHY[result.reason]) +
         ". Look for the green ring. " + (result.src === "beat" ? "The seal" : "Tobbo") + " should be there.";
-      var ring = el("span", "bc-look is-yes bc-want");
-      ring.setAttribute("aria-hidden", "true");
-      cell.appendChild(ring);
+      if (part) part.classList.add("is-wrong");
+      if (!number) {
+        var ring = el("span", "bc-look is-yes bc-want");
+        ring.setAttribute("aria-hidden", "true");
+        cell.appendChild(ring);
+      }
       SOUND.oops();
       g.tell(msg);
       g.pip.classList.add("bc-oops");
@@ -540,18 +708,20 @@
     });
 
     // ---------- Hints: the idea, then the card and block to look at, then the whole plan ----------
+    function blockOf(b) { return b.op === "if" ? "if-" + b.see : b.op; }      // the block among the blocks to choose from
     function nextStep(have, want) {
       var k = 0;
       while (k < have.length && k < want.length && K.sameKind(have[k], want[k])) {
         if (want[k].body) {
           var inside = nextStep(have[k].body, want[k].body);
-          if (inside.msg) return { msg: "Look inside the Repeat block. " + inside.msg, op: inside.op };
-          if (have[k].n !== want[k].n) return { msg: "Change the Repeat number to " + want[k].n + "." };
+          var isIf = want[k].op === "if";
+          if (inside.msg) return { msg: "Look inside the " + K.BLOCK_NAME[blockOf(want[k])] + " block. " + inside.msg, op: inside.op };
+          if (have[k].n !== want[k].n) return { msg: isIf ? "The question is not right yet. Change its number to " + want[k].n + "." : "Change the Repeat number to " + want[k].n + "." };
         }
         k++;
       }
       if (k < have.length) return { msg: k < want.length ? "Block " + (k + 1) + " is not right. Tap it to take it away." : "There are too many blocks. Tap block " + (k + 1) + " to take it away." };
-      if (k < want.length) return { msg: (k ? "Next, use the " : "Start with the ") + K.BLOCK_NAME[want[k].op] + " block.", op: want[k].op };
+      if (k < want.length) return { msg: (k ? "Next, use the " : "Start with the ") + K.BLOCK_NAME[blockOf(want[k])] + " block.", op: blockOf(want[k]) };
       return {};
     }
     wrap("hint", function () {
@@ -578,7 +748,7 @@
         if (btn) { btn.classList.add("bc-hint-pulse"); setTimeout(function () { btn.classList.remove("bc-hint-pulse"); }, 3500); }
       } else {
         line("bc-hint-text", "Here is the plan:");
-        var plan = p.events.map(function (src) {
+        var plan = p.events.filter(function (src) { return (p.ready || []).indexOf(src) < 0; }).map(function (src) {
           var list = core.fromJSON(p.solution[src]), row = el("div", "bc-hint-card", '<span class="bc-hint-key">' + K.ART[src] + '</span>');
           row.appendChild(K.hintChips(list));
           box.appendChild(row);
@@ -619,9 +789,9 @@
       b.addEventListener("click", function () { K.speak("When I tap. " + help); });
       li.appendChild(b);
       list.insertBefore(li, list.firstChild);
-      ["meet", "beat"].forEach(function (src) {              // Section 2: the seal's card and the meeting card
+      ["meet", "beat", "get"].forEach(function (src) {       // the cards that nobody taps
         if (g.puzzle().events.indexOf(src) < 0) return;
-        var row = el("li"), c = CARD[src], t = el("button", "bc-guide-row", '<span class="bc-guide-key" aria-hidden="true">' + K.ART[src] + '</span><span><strong>' + c.when + ':</strong> ' + c.help + '</span>');
+        var row = el("li"), c = CARD[src], t = el("button", "bc-guide-row", '<span class="bc-guide-key" aria-hidden="true">' + K.ART[src] + '</span><span><strong>' + words(c.when) + ':</strong> ' + words(c.help) + '</span>');
         t.type = "button";
         t.addEventListener("click", function () { K.speak(c.when + ". " + c.help); });
         row.appendChild(t);
@@ -644,7 +814,7 @@
         src = core.flatten(g.scripts.beat).map(function () { return "beat"; });
       } else
       if (g.childTaps) {
-        if (tap(g.puzzle(), g.now, g.scripts[src], g.scripts.meet).reason) g.placePip(g.puzzle().pip, true);      // no room left: from the start again
+        if (g.now.over || tap(g.puzzle(), g.now, g.scripts[src], g.scripts.meet, g.scripts.get).reason) g.placePip(g.puzzle().pip, true);      // no room left: from the start again
         return g.tapKey(src, 400, true);
       }
       [].concat(src).forEach(function (s) {
