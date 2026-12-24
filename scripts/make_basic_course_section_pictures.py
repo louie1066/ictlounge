@@ -86,4 +86,21 @@ for rows, x, y, col in ((METEOR, 316, 64, "#ff0000"), (ALIEN, 392, 64, "#00ff00"
 p.text(378, 274, "4 pictures", 22, True, fill="#15803d")
 c.add(4, "section-4-draw-your-ship.svg", p)
 
+# 6 Things That Fall: an array as a row of boxes, and the falling things above the ship
+p = Pic("The line DIM y(6) with an arrow to six boxes in a row that hold 3, 9, 1, 6, 2 and 8, and a black TV screen with two red meteors, a green alien and two yellow astronauts falling towards a white ship")
+p.rect(18, 40, 190, 50, ("#0b1220", "#334155"), 8, 2)
+p.text(36, 73, "DIM", 24, True, mono=True, anchor="start", fill="#f0abfc")
+p.text(90, 73, "y(6)", 24, True, mono=True, anchor="start", fill="#f1f5f9")
+p.line("M113 96V130")
+for k, v in enumerate("391628"):
+    p.rect(18 + k % 3 * 64, 140 + k // 3 * 88, 64, 54, BLUE, 4, 3)
+    p.text(50 + k % 3 * 64, 176 + k // 3 * 88, v, 28, True, mono=True)
+    p.text(50 + k % 3 * 64, 214 + k // 3 * 88, f"y({k + 1})", 18, True, mono=True, fill="#1d4ed8")
+p.line("M222 184H250")
+p.rect(262, 24, 204, 292, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(272, 34, 184, 272, ("#000000", "#000000"), 4, 1)
+for rows, x, y, col in ((METEOR, 286, 46, "#ff0000"), (ALIEN, 390, 72, "#00ff00"), (ASTRONAUT, 336, 118, "#ffff00"), (METEOR, 398, 162, "#ff0000"), (ASTRONAUT, 284, 184, "#ffff00"), (SHIP, 340, 252, "#ffffff")):
+    pixels(rows, x, y, 3, col)
+c.add(6, "section-6-things-that-fall.svg", p)
+
 c.patch()

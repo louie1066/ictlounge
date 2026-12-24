@@ -207,6 +207,29 @@ with sync_playwright() as p:
             pg.screenshot(path=f"/tmp/t/guess-{w}.png")
             c.close()
 
+    # 3d. programs that read the keys have left, right and fire buttons on touch screens. Two fingers work together
+    if any(l["id"] == "section-6-quiz-and-project" for l in LES):
+        for w, touch in ((390, True), (768, True), (1280, False)):
+            c = b.new_context(viewport={"width": w, "height": 844}, has_touch=touch, is_mobile=w < 700)
+            c.route("**/*", lambda r: r.continue_() if "localhost" in r.request.url or r.request.url.startswith(("data:", "blob:")) else r.abort())
+            pg = page("section-6-quiz-and-project.html", c)
+            pg.evaluate("i=[...document.querySelectorAll('[data-pc-step]')].findIndex(s=>s.querySelector('[data-pc-task]'));document.querySelectorAll('[data-pc-step]').forEach((s,k)=>s.classList.toggle('is-current',k===i))")
+            pg.evaluate("window.keys=[];['keyDown','keyUp'].forEach(n=>{const f=BasicRun.Machine.prototype[n];BasicRun.Machine.prototype[n]=function(k){keys.push(n+k);return f.apply(this,arguments)}})")
+            box = pg.locator(".is-current [data-pc-task]")
+            box.locator("textarea.ce-area").fill(json.loads(box.get_attribute("data-task"))["solution"])
+            box.locator(".py-run").click()
+            pg.wait_for_timeout(3000)
+            pad = box.locator(".bs-pad")
+            chk(pad.is_visible() == touch, w, "touch buttons show only on touch screens")
+            if touch:
+                for zone in (".bs-key[data-k=p]", ".bs-key[data-k=' ']"):
+                    chk(pg.evaluate("e=>{const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width*.8,r.y+r.height*.7);return r.bottom<=innerHeight&&e.contains(t)}", box.locator(zone).element_handle()), w, "in view and not covered", zone)
+                pg.evaluate("""([m,f])=>{const go=(e,t,id,k)=>{const r=e.getBoundingClientRect();e.dispatchEvent(new PointerEvent(t,{pointerId:id,bubbles:true,clientX:r.x+r.width*k,clientY:r.y+9}))};
+                    go(m,'pointerdown',1,.9);go(f,'pointerdown',2,.5);go(m,'pointerup',1,.9);go(f,'pointerup',2,.5)}""", [box.locator(".bs-move").element_handle(), box.locator(".bs-fire").element_handle()])
+                chk(pg.evaluate("keys.join()") == "keyDownp,keyDown ,keyUpp,keyUp ", w, "two fingers", pg.evaluate("keys.join()"))
+            pg.screenshot(path=f"/tmp/t/pad-{w}.png")
+            c.close()
+
     # 4. a learner's way through lesson 3: only the buttons on the page
     pg = page("line-numbers.html")
     pg.evaluate("localStorage.clear()")

@@ -113,6 +113,32 @@ for (const f of fs.readdirSync(COURSE).filter(f => /^section-\d+\.json$/.test(f)
     }
   }
 }
+// Section 6: plays the falling programs with the keys held down. No picture may leave a trail, and every turn takes 3 frames
+{
+  const les = require("../content/basic-course/section-6.json").lessons, last = (k) => les[k].steps.filter((s) => s.type === "code").pop().solution.join("\n");
+  for (const [k, loop] of [[2, 130], [3, 180], [4, 400], [5, 300]]) {
+    let trail = 0, slow = 0, most = 0, left = 99, right = -1, high = 0; const kinds = {};
+    for (let seed = 1; seed <= 6; seed++) {
+      const m = new Machine({ seed }); m.load(last(k)); const top = m.code.find((c) => c.line === loop), was = top.run; let at = -1;
+      top.run = (x) => { if (at >= 0 && x.frames - at > 3) { slow++; } at = x.frames; was(x); };
+      m.start();
+      for (let f = 0; f < 3000; f++) {
+        if (f % 700 === 0) { m.keyDown("o"); } if (f % 700 === 250) { m.keyUp("o"); m.keyDown("p"); } if (f % 700 === 550) { m.keyUp("p"); }
+        if (f % 60 === 0) { m.keyDown(" "); } if (f % 60 === 20) { m.keyUp(" "); }
+        m.frame(); if (f < 100 || !m.wait) { continue; }
+        const v = m.vars, a = m.arrays, here = {}, big = (r, c) => { r = Math.floor(r) * 32 + c; [r, r + 1, r + 32, r + 33].forEach((q) => { here[q] = 1; }); };
+        if (!a.y) { big(v.y, v.c); } else { a.y.data.forEach((y, i) => { if (!a.t || a.t.data[i]) { big(y, a.c.data[i]); } }); }
+        if (a.t) { most = Math.max(most, a.t.data.filter((t) => t).length); a.t.data.forEach((t) => { kinds[t] = 1; }); }
+        if (k === 5) { big(20, v.x); left = Math.min(left, v.x); right = Math.max(right, v.x); if (v.l) { high += v.l === 2; here[v.l * 32 + v.lx] = here[v.l * 32 + v.lx + 1] = 1; } }
+        for (let q = 0; q < 704; q++) { if (!here[q] && m.pix.subarray(q * 8, q * 8 + 8).some((b) => b)) { trail++; } }
+      }
+      ok("Section 6 lesson " + (k + 1) + " runs", m.state === "running", m.error);
+    }
+    ok("Section 6 lesson " + (k + 1) + " leaves no trail and keeps its speed", !trail && !slow, { trail, slow });
+    if (k > 3) { ok("all three kinds, six at once", most === 6 && kinds[1] && kinds[2] && kinds[3], { most, kinds }); }
+    if (k === 5) { ok("the ship reaches both edges and the laser the top", left === 0 && right === 30 && high > 0, { left, right, high }); }
+  }
+}
 module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
 const game = path.join(__dirname, "test_basic_game.js");
 if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }

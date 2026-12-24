@@ -11,6 +11,7 @@ from make_basic_section1 import ALT   # noqa: E402
 import make_basic_section2   # noqa: E402,F401  (adds its alt text to ALT)
 import make_basic_section3   # noqa: E402,F401
 import make_basic_section4 as s4   # noqa: E402
+import make_basic_section6   # noqa: E402,F401
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "basic-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -645,8 +646,153 @@ def prog4(x, y, w, rows, size=21, pad=14):
     return code_panel(x, y, w, round(pad * 2 + size * 1.45 * len(rows)), lines, size=size, pad=pad)
 
 
+WORD_RE6 = re.compile(r'"[^"]*"|\b(?:GO TO|PRINT AT|PRINT|LET|FOR|TO|NEXT|IF|THEN|INK|PAUSE|INT|RND|DIM|CHR)\b\$?|^\d+|[^"A-Z]+|.')
+
+
+def prog6(x, y, w, rows, size=21, pad=14):
+    """Like prog4, with the words of Section 6."""
+    lines = [[(t, STR if t[0] == '"' else NUM if k == 0 and t.isdigit() else WORD if t[0].isupper() and len(t) > 1 else C_TEXT) for k, t in enumerate(WORD_RE6.findall(r))] for r in rows]
+    return code_panel(x, y, w, round(pad * 2 + size * 1.45 * len(rows)), lines, size=size, pad=pad)
+
+
+def thing(kind, x, y, cell=3):
+    """One of the four pictures in its colour, with no lines. kind: 1 meteor, 2 alien, 3 astronaut, 4 ship."""
+    return grid(x, y, cell, (s4.METEOR, s4.ALIEN, s4.ASTRONAUT, s4.SHIP)[kind - 1], 2, on=CREW_COLOURS[kind - 1], off="#000000", line=None)
+
+
+def boxes(x, y, w, h, values, name, col, marked=(), size=34):
+    """An array: a row of boxes with a value in each, and name(1), name(2) under them. marked: the numbers of the boxes to colour."""
+    out = []
+    for k, v in enumerate(values):
+        c = col if k + 1 in marked else ("#ffffff", col[1])
+        out += [box(x + k * w, y, w, h, c, rx=4), text(x + (k + .5) * w, y + h / 2 + size * .35, v, size=size, bold=True, mono=True)] + ([text(x + (k + .5) * w, y + h + 30, f"{name}({k + 1})", size=23, bold=True, mono=True, fill=col[1])] if name else [])
+    return out
+
+
+def section_6():
+    # 1. An array is a row of boxes
+    write("six-boxes-one-name", [
+        head("One name, six boxes"), *prog6(210, 66, 220, ["DIM y(6)"], size=30, pad=16), arrow("M320 146V184", width=5), *boxes(35, 200, 95, 90, ("5", "12", "0", "0", "0", "0"), "y", BLUE, (1, 2), size=40),
+        text(320, 378, "Every box has the name y and its own number.", size=24, bold=True), text(320, 418, "A new array is full of zeros.", size=23)])
+
+    # 2. The parts of LET y(3)=8
+    cw = 33
+    parts, k = [head("Which box, and which value?"), '<rect x="110" y="72" width="420" height="92" rx="10" fill="#0b1220"/>'], 0
+    for s, col in (("LET ", WORD), ("y", C_TEXT), ("(", C_TEXT), ("3", NUM), (")", C_TEXT), ("=", C_TEXT), ("8", STR)):
+        parts.append(f'<text x="{155 + k * cw}" y="137" font-size="55" font-family="Consolas, \'DejaVu Sans Mono\', monospace" fill="{col}" xml:space="preserve" textLength="{len(s) * cw}">{s}</text>')
+        k += len(s)
+    for cx, tx, a, c in ((303, 206, "name", PURPLE), (369, 369, "index", BLUE), (468, 500, "value", GREEN)):
+        parts += [f'<path d="M{cx} 154L{tx} 196" stroke="{c[1]}" stroke-width="4"/>', text(tx, 222, a, size=26, bold=True, fill=c[1])]
+    write("parts-of-an-array", parts + [*boxes(35, 262, 95, 80, ("0", "0", "8", "0", "0", "0"), "y", BLUE, (3,), size=38), text(320, 426, "The index says which box.", size=25, bold=True, fill=BLUE[1]), text(320, 460, "The value is what goes in the box.", size=25, bold=True, fill=GREEN[1])])
+
+    # 3. y(i) in a loop
+    parts = [head("When i changes, y(i) changes"), *prog6(180, 60, 280, ["60 PRINT y(i)"], size=27, pad=14)]
+    for k, v in enumerate(("4", "9", "15")):
+        y = 146 + k * 94
+        parts += [text(24, y + 46, f"i is {k + 1}", size=26, bold=True, anchor="start", fill=PURPLE[1]), text(142, y + 46, f"y(i) means y({k + 1})", size=24, bold=True, anchor="start"), *boxes(400, y, 72, 66, ("4", "9", "15"), None, BLUE, (k + 1,), size=30)]
+    write("index-in-a-loop", parts + [text(320, 456, "One line of code can look in every box.", size=24, bold=True)])
+
+    # 4. Two columns wide
+    parts = [head("Why the last column is 30")]
+    for x0, cols, at, note, col in ((30, (0, 1, 2, 3), 0, "Column 0 is the first place.", GREEN), (354, (28, 29, 30, 31), 2, "Column 30 is the last place.", BLUE)):
+        parts += [f'<rect x="{x0}" y="130" width="256" height="128" fill="#000000"/>', *thing(1, x0 + at * 64, 130, 8)]
+        parts += [f'<rect x="{x0 + k * 64}" y="130" width="64" height="128" fill="none" stroke="#94a3b8" stroke-width="2"/>' + text(x0 + k * 64 + 32, 114, str(c), size=25, bold=True, fill=col[1] if k == at else LINE) for k, c in enumerate(cols)]
+        parts += [f'<rect x="{x0 + at * 64}" y="130" width="128" height="128" fill="none" stroke="{col[1]}" stroke-width="6"/>', text(x0 + 128, 300, note, size=20, bold=True, fill=col[1])]
+    write("two-columns-wide", parts + [text(320, 202, "...", size=34, bold=True), *prog6(150, 336, 340, ["INT (RND*31)"], size=32, pad=16), text(320, 446, "This gives a whole number from 0 to 30.", size=24, bold=True)])
+
+    # 5. A quarter of a row
+    parts = [head("Four turns to move down one row"), box(50, 66, 540, 50, GREY, rx=6), text(135, 100, "turn", size=25, bold=True), text(320, 100, "y", size=25, bold=True, mono=True), text(500, 100, "INT y", size=25, bold=True, mono=True)]
+    for k, (y, n) in enumerate((("5", "5"), ("5.25", "5"), ("5.5", "5"), ("5.75", "5"), ("6", "6"))):
+        c = GREEN if n == "6" else ("#ffffff", "#94a3b8")
+        parts += [box(50, 116 + k * 54, 540, 54, c, rx=4, sw=2), text(135, 152 + k * 54, "start" if not k else str(k), size=25), text(320, 152 + k * 54, y, size=27, bold=True, mono=True), text(500, 152 + k * 54, n, size=27, bold=True, mono=True, fill=GREEN[1] if n == "6" else INK)]
+    write("quarter-steps", parts + [text(320, 424, "INT y is the row for PRINT AT.", size=25, bold=True), text(320, 458, "It changes only when y gets to the next whole number.", size=22)])
+
+    # 6. Rub out both rows
+    parts = [head("Rub out, then draw one row lower")]
+    for k, (a, b, col) in enumerate((("1. The old meteor", "at row r", BLUE), ("2. Print spaces", "on two rows", RED), ("3. Draw it again", "at row n", GREEN))):
+        x = 34 + k * 208
+        parts += [f'<rect x="{x}" y="76" width="156" height="208" fill="#000000"/>']
+        if k != 1:
+            parts += thing(1, x + 26, 76 + (52 if k == 0 else 104), 6.5)
+        else:
+            parts += [f'<rect x="{x + 26 + q % 2 * 52}" y="{128 + q // 2 * 52}" width="52" height="52" fill="#000000" stroke="#fca5a5" stroke-width="3" stroke-dasharray="7 5"/>' for q in range(4)]
+        parts += [f'<path d="M{x} {76 + q * 52}h156" stroke="#64748b" stroke-width="1.5"/>' for q in range(5)] + [text(x + 78, 316, a, size=21, bold=True, fill=col[1]), text(x + 78, 344, b, size=21, bold=True, fill=col[1])]
+    parts += [text(18, 162, "r", size=24, bold=True, mono=True), text(434, 214, "n", size=24, bold=True, mono=True)]
+    write("rub-out-both-rows", parts + [*prog6(150, 356, 340, ['PRINT AT r,15;"  "', 'PRINT AT r+1,15;"  "'], size=22, pad=10), text(320, 466, "Two spaces, because the meteor is two columns wide", size=20)])
+
+    # 7. The loop for one meteor
+    parts = [head("The loop for one meteor")]
+    for x, y, w, h, rows, col in ((40, 62, 300, 56, ("New column, row 0",), PURPLE), (40, 142, 300, 82, ("Old row in r. Add 0.25.", "New row in n."), BLUE), (40, 248, 300, 56, ("Is n the same as r?",), AMBER), (40, 328, 300, 56, ("Rub out the old one",), RED), (40, 408, 300, 56, ("Is n more than 20?",), AMBER), (420, 248, 180, 82, ("Draw at row n,", "then PAUSE 3"), GREEN)):
+        parts += [box(x, y, w, h, col, rx=10)] + [text(x + w / 2, y + (h / 2 + 8 if len(rows) == 1 else 34 + k * 30), r, size=22, bold=True) for k, r in enumerate(rows)]
+    parts += [arrow(f"M190 {a}V{b}", width=5) for a, b in ((118, 138), (224, 244), (304, 324), (384, 404))]
+    parts += [arrow("M340 276H414", width=5), text(376, 264, "yes", size=21, bold=True, fill=GREEN[1]), text(216, 322, "no", size=19, bold=True, fill=RED[1]), arrow("M340 436H510V336", width=5), text(420, 426, "no", size=21, bold=True, fill=RED[1]),
+              arrow("M510 248V183H346", width=5), text(560, 214, "next turn", size=21, bold=True), arrow("M40 436H16V90H34", width=5), text(44, 402, "yes", size=19, bold=True, fill=GREEN[1], anchor="start")]
+    write("one-meteor-plan", parts)
+
+    # 8. Three arrays
+    parts = [head("The same index, the same thing")]
+    for k in range(6):
+        parts.append(text(207 + k * 74, 98, str(k + 1), size=27, bold=True, fill=BLUE[1] if k == 1 else LINE))
+    for j, (name, what, vals) in enumerate((("c", "column", ("4", "12", "27", "0", "19", "8")), ("y", "row", ("9", "5", "14", "2", "17", "11")), ("f", "speed", ("0.2", "0.3", "0.1", "0.4", "0.2", "0.1")))):
+        y = 116 + j * 76
+        parts += [text(28, y + 44, name, size=34, bold=True, mono=True, anchor="start", fill=PURPLE[1]), text(62, y + 42, what, size=23, anchor="start"), *boxes(170, y, 74, 64, vals, None, BLUE, (2,), size=26)]
+    write("three-arrays-one-thing", parts + [f'<rect x="240" y="70" width="82" height="280" rx="10" fill="none" stroke="{BLUE[1]}" stroke-width="5"/>', text(96, 98, "thing", size=24, bold=True, fill=LINE), text(320, 394, "Thing 2 is at column 12, row 5.", size=25, bold=True, fill=BLUE[1]), text(320, 432, "It falls 0.3 of a row in each turn.", size=24)])
+
+    # 9. One loop moves six
+    parts = [head("One loop moves all six"), *prog6(30, 66, 270, ["FOR i=1 TO 6"], size=25, pad=14), box(30, 146, 270, 120, GREEN, rx=10), text(165, 184, "Move meteor i:", size=23, bold=True), text(165, 214, "rub it out, add", size=22), text(165, 242, "its speed, draw it", size=22), *prog6(30, 286, 270, ["NEXT i"], size=25, pad=14),
+             arrow("M300 318H330V98H308", width=5), box(30, 384, 270, 60, AMBER, rx=10), text(165, 422, "PAUSE 3, then again", size=23, bold=True), arrow("M165 352V378", width=5)]
+    for k, r in enumerate((3, 40, 70, 22, 60, 12)):
+        x = 364 + (k % 3) * 90
+        top = 92 + (k // 3) * 176
+        parts += [f'<rect x="{x}" y="{top}" width="76" height="138" fill="#000000"/>', *thing(1, x + 6, top + min(r, 70), 4), text(x + 38, top - 8, f"i is {k + 1}", size=22, bold=True, fill=BLUE[1])]
+    write("one-loop-moves-six", parts + [text(490, 446, "Six turns, six meteors", size=23, bold=True)])
+
+    # 10. A text array
+    parts = [head("Every text has the same length"), *prog6(210, 60, 220, ["DIM n$(3,9)"], size=27, pad=14)]
+    for j, word in enumerate(("METEOR", "ALIEN", "ASTRONAUT")):
+        y = 158 + j * 72
+        parts.append(text(26, y + 38, f"n$({j + 1})", size=27, bold=True, mono=True, anchor="start", fill=PURPLE[1]))
+        for k, ch in enumerate(word.ljust(9)):
+            parts += [box(132 + k * 54, y, 54, 54, GREY if ch == " " else BLUE, rx=2, sw=2), text(159 + k * 54, y + 38, ch, size=30, bold=True, mono=True)]
+    write("text-array-rows", parts + [text(320, 408, "3 texts with 9 characters each", size=25, bold=True), text(320, 446, "BASIC fills the grey squares with spaces.", size=23)])
+
+    # 11. Four kinds, two arrays
+    parts = [head("Four pictures in two arrays"), text(24, 176, "u$", size=34, bold=True, mono=True, anchor="start", fill=BLUE[1]), text(24, 204, "top", size=21, anchor="start"), text(24, 286, "d$", size=34, bold=True, mono=True, anchor="start", fill=GREEN[1]), text(24, 314, "bottom", size=21, anchor="start")]
+    for k, (name, col, rows) in enumerate((("meteor", RED[1], s4.METEOR), ("alien", GREEN[1], s4.ALIEN), ("astronaut", AMBER[1], s4.ASTRONAUT), ("ship", BLUE[1], s4.SHIP))):
+        x = 112 + k * 132
+        parts += [text(x + 56, 92, str(k + 1), size=32, bold=True, mono=True), text(x + 56, 120, name, size=21, bold=True), *grid(x, 138, 7, rows[:16], 2, on=col, line=None), *grid(x, 246, 7, rows[16:], 2, on=col, line=None),
+                  f'<rect x="{x - 4}" y="134" width="120" height="64" fill="none" stroke="{BLUE[1]}" stroke-width="3"/>', text(x + 56, 224, f"u$({k + 1})", size=21, bold=True, mono=True, fill=BLUE[1]), f'<rect x="{x - 4}" y="242" width="120" height="64" fill="none" stroke="{GREEN[1]}" stroke-width="3"/>', text(x + 56, 332, f"d$({k + 1})", size=21, bold=True, mono=True, fill=GREEN[1])]
+    write("four-kinds-in-two-arrays", parts + [text(320, 392, "The kind k chooses the picture.", size=25, bold=True), text(320, 430, "u$(k) goes on top, and d$(k) goes below it.", size=23)])
+
+    # 12. What t(i) says
+    parts = [head("What does t(i) say?"), f'<rect x="20" y="66" width="600" height="284" rx="12" fill="#1e293b"/><rect x="30" y="76" width="580" height="264" fill="#000000"/>']
+    for k, (n, name, ink, col) in enumerate((("0", "empty", "", "#e2e8f0"), ("1", "meteor", "INK 2", "#ff6b6b"), ("2", "alien", "INK 4", "#4ade80"), ("3", "astronaut", "INK 6", "#fde047"))):
+        x = 102 + k * 145
+        parts += [text(x, 126, n, size=46, bold=True, mono=True, fill="#ffffff")] + (thing(k, x - 40, 150, 5) if k else [f'<rect x="{x - 40}" y="150" width="80" height="80" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>']) + [text(x, 270, name, size=24, bold=True, fill=col), text(x, 308, ink, size=24, bold=True, mono=True, fill=col)]
+    write("what-t-says", parts + [text(320, 396, "The colour is 2 times the kind: INK 2*k", size=26, bold=True), text(320, 436, "A new thing can start only in an empty place.", size=23)])
+
+    # 13. The wait
+    parts = [head("Wait 14 turns between things"), f'<path d="M40 232H606" stroke="{LINE}" stroke-width="5"/>']
+    for k in range(3):
+        x = 70 + k * 238
+        parts += [f'<rect x="{x - 36}" y="92" width="72" height="72" fill="#000000"/>', *thing(k + 1, x - 32, 96, 4), arrow(f"M{x} 170V208", width=5), f'<circle cx="{x}" cy="232" r="14" fill="{GREEN[1]}"/>', text(x, 280, f"turn {1 + 14 * k}", size=23, bold=True, fill=GREEN[1])]
+        if k < 2:
+            parts += [f'<circle cx="{x + j * 17}" cy="232" r="5" fill="{LINE}"/>' for j in range(1, 14)] + [text(x + 119, 210, "14, 13 ... 2, 1", size=19, bold=True, fill=AMBER[1]), text(x + 119, 184, "gap", size=22, bold=True, mono=True, fill=AMBER[1])]
+    write("wait-between-things", parts + [*prog6(120, 312, 400, ["LET gap=gap-1", "IF gap>0 THEN GO TO 60"], size=24, pad=14), text(320, 446, "A new thing starts only when gap gets to 0.", size=24, bold=True)])
+
+    # 14. The plan for the project
+    parts = [head("Plan: Falling sky")]
+    for k, (a, b, col) in enumerate((("1. Move the ship", "lines 300 to 330", BLUE), ("2. Move the laser", "lines 340 to 395", PURPLE), ("3. Move the things", "lines 400 to 620", RED), ("4. Draw the ship", "lines 630 to 680", GREEN))):
+        y = 66 + k * 92
+        parts += [box(44, y, 252, 70, col, rx=10), text(170, y + 31, a, size=22, bold=True), text(170, y + 57, b, size=19)] + ([arrow(f"M170 {y - 22}V{y - 5}", width=5)] if k else [])
+    parts += [arrow("M44 377H18V101H38", width=5), text(170, 446, "Line 700 waits. Line 710 goes", size=18, bold=True), text(170, 468, "back to part 1.", size=18, bold=True), '<rect x="322" y="66" width="300" height="350" rx="12" fill="#1e293b"/><rect x="332" y="76" width="280" height="330" fill="#000000"/>',
+              *thing(1, 352, 100, 3.5), *thing(2, 526, 134, 3.5), *thing(3, 432, 204, 3.5), *thing(4, 482, 346, 3.5), '<path d="M505 282v28M515 282v28" stroke="#00cdcd" stroke-width="4"/>', text(472, 446, "Your screen", size=24, bold=True, fill=GREEN[1])]
+    write("falling-sky-plan", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_6()
