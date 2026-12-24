@@ -3907,11 +3907,11 @@ BLOG_CATEGORIES = {
         "image_caption": 'Photo: Rob Boudon, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0<span class="visually-hidden"> (opens in a new tab)</span></a>, via <a href="https://commons.wikimedia.org/wiki/File:Four_Arcade_Games.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons<span class="visually-hidden"> (opens in a new tab)</span></a>',
     },    "video-game-articles": {
         "label": "Top 10 Bestselling Games",
-        "description": "The ten best-selling games on each classic Nintendo, Sega and Sony console, one article for each console.",
+        "description": "The ten best-selling games on each classic console, one article for each console, plus the best sellers of all time.",
         "menu_blurb": "The ten best-selling games on each classic console",   # header menu card (2 lines at most)
         "intro": "The ten best-selling games on each classic console: what they were, who made them, how well they sold and what players and magazines thought of them. Every article lists its sources and the credit for every picture.",
         "body": [
-            "Each article is a top-10 list for one classic console, from the Sega Master System to the PlayStation. Each game has its own section covering its release, its makers, the kind of game it is, its sales and its reviews.",
+            "Each article is a top-10 list for one classic console, from the Sega Master System to the PlayStation, and one more covers every console together. Each game has its own section covering its release, its makers, the kind of game it is, its sales and its reviews.",
             "Sales figures for games from the 1980s and 1990s are not always exact. Some count copies sold to shops rather than to players, and some include copies packed in the box with the console. Each article explains how its figures were counted and says where sources disagree.",
         ],
         "image": "images/blog/vga-landing-ps2-games.webp",
@@ -3976,7 +3976,8 @@ VGA_CONSOLES = [("biggest-master-system-games", "Sega Master System"), ("best-se
                 ("best-selling-sega-saturn-games", "Sega Saturn"),
                 ("best-selling-dreamcast-games", "Dreamcast"),
                 ("best-selling-atari-2600-games", "Atari 2600"),
-                ("biggest-pc-engine-games", "PC Engine")]
+                ("biggest-pc-engine-games", "PC Engine"),
+                ("best-selling-video-games-of-all-time", "All-Time Best Sellers")]   # every console together, kept last (Mark, 24 Dec 2026)
 # Card photo used instead of the article's own top picture (file, alt text). Mark, 21 Dec 2026.
 VGA_CARD_IMAGES = {
     "best-selling-mega-drive-games": ("images/blog/vga-card-mega-drive.webp",
@@ -4031,7 +4032,7 @@ def vga_series_card(key):
     n = sum(1 for p in BLOG["posts"] if p["category"] == key)
     count = f"A series of {plural(n, 'article')}" if n else "A series, first article coming soon"
     if key == VGA_LANDING["category"]:
-        count += ", one for each console"
+        count += ", one for each console and one for all time"
     href = f"../{key}/index.html"
     return ('<div class="series">'
             f'<a class="series-pic" href="{href}" tabindex="-1" aria-hidden="true"><img src="../../{category["image"]}" alt="" width="720" height="540"></a>'
