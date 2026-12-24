@@ -70,7 +70,37 @@ async def main():
             head = lambda f: CUR + f".acc-grid thead th[data-h] >> text=/^{f}$/"
             async def menu(f, op):   # the arrow beside a field name, and a line in its menu
                 await press(CUR + f".acc-colbtn[aria-label*=' {f}']"); await press(CUR + f".acc-card .acc-menuline >> text={op}")
+            async def column(f): return await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-q-f [data-q^='f']\")].findIndex(x=>x.value===n)", [CUR.strip(), f])
             for l in st["solution"]:
+                if l == "[Create a query in Design View]": await press(CUR + ".acc-rb-qcreate"); continue
+                m = re.match(r"\[Add table (.+)\]", l)
+                if m: await press(CUR + f".acc-card .acc-option >> text=/^{m[1]}$/"); await press(CUR + ".acc-ok"); continue
+                m = re.match(r"\[Add field (\w+)\]", l)
+                if m: o = pg.locator(CUR + ".acc-qfield", has_text=re.compile(f"^{m[1]}$")); await (o.tap() if phone else o.dblclick()); continue
+                m = re.match(r"\[Delete column (\w+)\]", l)
+                if m: await press(CUR + f"[data-q='00'] >> nth=0" if await column(m[1]) == 0 else CUR + f"[data-q='0{await column(m[1])}']"); await press(CUR + ".acc-rb-delcol"); continue
+                m = re.match(r"\[Move column (\w+) to (\d+)\]", l)
+                if m:
+                    while await column(m[1]) > int(m[2]) - 1: await press(CUR + f".acc-qmove[aria-label='Move {m[1]} to the left']")
+                    continue
+                m = re.match(r"Column (\w+): (.+)", l)
+                if m:
+                    k = await column(m[1])
+                    for x in re.split(r", (?=(?:Sort|Show|Criteria|or) = )", m[2]):
+                        a, v = x.split(" = ", 1); c = CUR + f"[data-q='{dict(Sort='s', Show='o', Criteria='0', **{'or': '1'})[a]}{k}']"
+                        if a == "Sort": await pg.select_option(c, label=v)
+                        elif a == "Show": await pg.set_checked(c, v == "Yes")
+                        else: await press(c); await pg.keyboard.press("Control+a"); await pg.keyboard.press("Delete"); await pg.keyboard.type("" if v == "(empty)" else v); await pg.keyboard.press("Enter")
+                    continue
+                if l == "[Run]": await press(CUR + ".acc-rb-run"); continue
+                m = re.match(r"\[Close (.+)\]", l)
+                if m: await press(CUR + ".acc-tab.is-on .acc-tabclose"); continue
+                m = re.match(r"\[Save (.+?)(?: as (.+))?\]", l)
+                if m and await pg.locator(CUR + ".acc-qgrid").count():
+                    if phone: await pg.tap(CUR + ".acc-rb-save")
+                    else: await pg.keyboard.press("Control+s")
+                    if m[2]: await pg.fill(CUR + ".acc-card input", m[2]); await press(CUR + ".acc-ok")
+                    continue
                 m = re.match(r"\[Sort (\w+): (.+)\]", l)
                 if m:   # the ribbon on a computer, the arrow beside the name on a phone
                     if phone: await menu(m[1], "Sort " + m[2])
@@ -172,9 +202,9 @@ async def main():
                     pg = await page(w, theme, les, 0); steps = await pg.locator(".pc-step").count()
                     for k in range(max(1, steps)):
                         if steps: await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", k); await pg.wait_for_timeout(50)
-                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
+                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-find,.acc-recbar,.acc-qtop').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
                         ok(over <= 1, f"too wide: {les} step {k + 1} at {w} {theme}", over)
-                        cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid input.acc-cell:not([data-d=d]),.acc-grid thead th')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
+                        cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid input.acc-cell:not([data-d=d]),.acc-grid thead th,.acc-qgrid th,.acc-qtext,.acc-qfield')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
                         ok(not cut, f"cut-off words: {les} step {k + 1} at {w}", cut)
                         if SHOTS and ((w, theme) in ((390, "light"), (1280, "dark"), (768, "light"))) and steps: await pg.screenshot(path=SHOTS / f"{les}-{k + 1}-{w}-{theme}.png", full_page=True)
                     if SHOTS and not steps and w in (390, 1280): await pg.screenshot(path=SHOTS / f"{les}-{w}-{theme}.png", full_page=True)

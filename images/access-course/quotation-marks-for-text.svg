@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Text criteria have quotation marks, such as Dog in quotation marks. Number criteria are digits only, such as 4. Currency criteria are digits only too, such as 25 with no dollar sign</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Quotation marks or not?</text>
+  <rect x="16" y="62" width="608" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="108" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Text</text>
+  <rect x="180" y="75" width="150" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <text x="255" y="108" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">“Dog”</text>
+  <text x="356" y="107" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">with quotation marks</text>
+  <rect x="16" y="150" width="608" height="74" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="196" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Number</text>
+  <rect x="180" y="163" width="150" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <text x="255" y="196" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="356" y="195" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">digits only</text>
+  <rect x="16" y="238" width="608" height="74" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="284" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Currency</text>
+  <rect x="180" y="251" width="150" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <text x="255" y="284" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">25</text>
+  <text x="356" y="283" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">digits only, with no $</text>
+  <rect x="16" y="334" width="608" height="126" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="370" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The value must match the whole field.</text>
+  <text x="320" y="404" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">“pig” does not find Guinea pig.</text>
+  <text x="320" y="434" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">“guinea pig” does. Capital letters do not matter.</text>
+</svg>

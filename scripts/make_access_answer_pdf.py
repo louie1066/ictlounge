@@ -1,0 +1,69 @@
+"""Makes the model answer PDFs of Access Basic for sections with queries (files/access-course/section-N-model-answer.pdf, A4): the design grid of each query and the
+result that you should get. The results come from the same code as the practice window (runQuery in js/access-course.js), so they cannot be different.
+Needs Node, Playwright and Chrome. Run: python3 scripts/make_access_answer_pdf.py [section numbers]"""
+import html
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from make_access_section5 import BIKES, BIKES_DONE, QUERIES
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "files" / "access-course"
+CSS = """@page { size: A4; margin: 15mm 16mm; } body { font: 11.5pt/1.45 Arial, sans-serif; color: #1f2937; margin: 0; } h1 { font-size: 20pt; margin: 0 0 2mm; color: #8f2f33; } h2 { font-size: 14.5pt; margin: 0 0 2mm; color: #8f2f33; }
+section { break-inside: avoid; margin: 0 0 8mm; } p { margin: 0 0 3mm; } table { border-collapse: collapse; margin: 0 0 4mm; } th, td { border: 1px solid #64748b; padding: 1.4mm 3mm; text-align: left; min-width: 22mm; } th { background: #e2e8f0; }
+tbody th { text-align: right; min-width: 0; } .num { text-align: right; } .new td { background: #fff1b8; } .pair { display: flex; flex-wrap: wrap; gap: 0 10mm; align-items: flex-start; } .cap { font-weight: 700; margin: 0 0 1mm; } .box { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1px solid #475569; text-align: center; line-height: 3.6mm; font-size: 9pt; }
+.foot { margin-top: 6mm; font-size: 9.5pt; color: #475569; }"""
+
+
+def run(table, query):
+    """The result of a query: (field names, [(type, text)] for each record)."""
+    js = ("const A=require('./js/access-course.js'),[t,q]=JSON.parse(require('fs').readFileSync(0,'utf8')),st=A.startState({query:true,tables:[t]}),r=A.runQuery(st,A.readQuery(q));"
+          "if(r.bad){throw new Error(r.bad)}console.log(JSON.stringify([r.fields.map(f=>f.n),r.rows.map(x=>x.v.map((v,i)=>[r.fields[i].t,A.showValue(r.fields[i].t,v,r.fields[i].f)]))]))")
+    return json.loads(subprocess.run(["node", "-e", js], input=json.dumps([table, query]), check=True, capture_output=True, text=True, cwd=ROOT).stdout)
+
+
+def grid(query):
+    cols = [(c[0], c[1] if len(c) > 1 else {}) for c in query["grid"]]
+    lines = [("Field", lambda f, x: f), ("Table", lambda f, x: query["of"]), ("Sort", lambda f, x: x.get("sort", "")), ("Show", lambda f, x: x.get("show", True)), ("Criteria", lambda f, x: x.get("criteria", "")), ("or", lambda f, x: x.get("or", ""))]
+    cell = lambda v: f'<td><span class="box">{"&#10003;" if v else "&nbsp;"}</span> {"" if v else "(no tick)"}</td>' if isinstance(v, bool) else f"<td>{html.escape(v)}</td>"
+    return "<table><tbody>" + "".join(f'<tr><th scope="row">{n}:</th>{"".join(cell(get(f, x)) for f, x in cols)}</tr>' for n, get in lines) + "</tbody></table>"
+
+
+def result(table, query, new=""):
+    names, rows = run(table, query)
+    body = "".join(f'<tr{" class=new" if new and any(v == new for _, v in r) else ""}>' + "".join(f'<td class="{"num" if k in ("number", "money", "auto") else ""}">{html.escape(v)}</td>' for k, v in r) + "</tr>" for r in rows)
+    return len(rows), f'<table><thead><tr>{"".join(f"<th scope=col>{n}</th>" for n in names)}</tr></thead><tbody>{body}</tbody></table>'
+
+
+def block(title, words, query, *tables):   # tables: (caption, table, the new value to mark)
+    out = f"<section><h2>{html.escape(title)}</h2><p>{words}</p><p class=cap>Design View</p>{grid(query)}<div class=pair>"
+    for cap, table, new in tables:
+        n, t = result(table, query, new)
+        out += f"<div><p class=cap>{cap}: {n} records</p>{t}</div>"
+    return out + "</div></section>"
+
+
+def section_5():
+    road, under, price = QUERIES
+    return "Section 5: Your First Queries", "Second-hand bikes. Compare your three queries with these.", [
+        block("1. Road bikes", "Which road bikes do you have?", road, ("Result", BIKES, "")),
+        block("2. Under 100", "What costs less than $100? The two results are from the same query, before and after you change the price of Night Owl to 95.", under, ("Before", BIKES, ""), ("After", BIKES_DONE, "Night Owl")),
+        block("3. Price list", "All the bikes, by type and then by price. Type is on the left of Price, because it is the main sort field. It has no tick in Show, so you do not see it in the result.", price, ("Result, with the new price of Night Owl", BIKES_DONE, ""))]
+
+
+SECTIONS = {5: section_5}
+if __name__ == "__main__":
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        g = b.new_page()
+        for n in [int(x) for x in sys.argv[1:]] or SECTIONS:
+            title, intro, parts = SECTIONS[n]()
+            g.set_content(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Access Basic, {title}. Model answer</title><style>{CSS}</style></head><body><h1>{title}. Model answer</h1><p>Access Basic. {intro}</p>{"".join(parts)}'
+                          '<p class="foot">Compute Lounge, computelounge.com. Microsoft and Access are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.</p></body></html>')
+            g.pdf(path=str(OUT / f"section-{n}-model-answer.pdf"), prefer_css_page_size=True, print_background=True, tagged=True)
+            print("wrote", f"section-{n}-model-answer.pdf")
+        b.close()

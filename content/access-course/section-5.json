@@ -1,0 +1,4745 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-query-is",
+   "title": "What a Query Is",
+   "summary": "Ask your data a question, and see only the records and fields that answer it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask the data a question",
+     "html": "<p>The table Animals holds everything about every animal. But most of the time you want to know only one thing. Which animals are dogs? Which ones cost less than $50?</p><!--term--><!--term--><p>Try it: open the query <strong>Dogs</strong>, under Queries in the Navigation Pane. Then open <strong>Young animals</strong>.</p>",
+     "terms": [
+      {
+       "word": "Query",
+       "say": "A question you ask the database, such as “Which animals are dogs?”"
+      },
+      {
+       "word": "Query result",
+       "say": "The records and fields that answer the question."
+      }
+     ],
+     "image": {
+      "src": "access-course/table-question-result.svg",
+      "alt": "The table Animals has five records. The query asks: Which animals are dogs? The result has two records, Biscuit and Rolo. The table does not change",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Dogs",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Dog\""
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Young animals",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species"
+         ],
+         [
+          "Age",
+          {
+           "criteria": "<=2"
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "Animals",
+      "tools": []
+     },
+     "after": "<p>The two queries use the same table, but they ask different questions. So you get different results.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a good question for a query?",
+     "options": [
+      "Which animals are younger than 3?",
+      "How do I print a table?",
+      "What colour is the ribbon?",
+      "Where is the Save button?"
+     ],
+     "answer": 0,
+     "explain": "A query asks about the data in your tables. Age is a field, so the query can find the answer.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Three parts of every question",
+     "html": "<p>Before you build a query, ask yourself three things:</p><ul><li><strong>Which table</strong> has the data?</li><li><strong>Which fields</strong> do I want to see?</li><li><strong>Which records</strong> do I want?</li></ul><p>Here is the result of the query Dogs. Try it: click <strong>Design View</strong> to see how the query is made. Can you find the three parts? Click <strong>Datasheet View</strong> to go back.</p>",
+     "image": {
+      "src": "access-course/three-parts-of-a-question.svg",
+      "alt": "The question, What are the names and ages of the dogs, has three parts. Which table? Animals. Which fields? AnimalName and Age. Which records? Those where Species is Dog",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Dogs",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Dog\""
+          }
+         ],
+         [
+          "Age"
+         ]
+        ]
+       }
+      ],
+      "open": "Dogs",
+      "tools": []
+     },
+     "after": "<p>A query has two views, like a table. <strong>Datasheet View</strong> shows the result. <strong>Design View</strong> shows the question.</p>",
+     "access": {
+      "mouse": "double-click a query in the Navigation Pane to see its result.",
+      "path": "Home > View > Design View",
+      "note": "The same button takes you back: <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Datasheet View</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Query",
+       "say": "Asks the data in a table a question"
+      },
+      {
+       "code": "Design View",
+       "say": "Shows how the query is made"
+      },
+      {
+       "code": "Datasheet View",
+       "say": "Shows the result"
+      }
+     ],
+     "remember": [
+      "A table holds the data.",
+      "A query asks the data a question."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A query asks this table for all the rabbits. It shows only the field AnimalName. What do you see?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9
+         ]
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Pepper and Clover",
+      "Pepper, Clover and their ages",
+      "The word Rabbit two times",
+      "All six names"
+     ],
+     "answer": 0,
+     "explain": "Two records are rabbits, and the query shows only their names.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about queries.",
+     "code": [
+      "A [[table]] holds the data.",
+      "A [[query]] asks a question.",
+      "The [[result]] has the records",
+      "that answer it."
+     ],
+     "extra": [
+      "ribbon",
+      "filter"
+     ],
+     "explain": "The query does not hold any data of its own. The data stays in the table."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong question",
+     "html": "<p>A family can pay up to $40 for a pet. A volunteer opened the query <strong>Dogs</strong>, but that is a different question.</p><p>Open the query that answers this one: which animals have a fee of $40 or less?</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Cats",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Cat\""
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Dogs",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Dog\""
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Low fees",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species"
+         ],
+         [
+          "Fee",
+          {
+           "criteria": "<=40"
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "Dogs",
+      "tools": []
+     },
+     "hint": "Look at the names under Queries. Which one is about money?",
+     "checks": [
+      {
+       "type": "open",
+       "label": "The query about the fees is open",
+       "fail": "The query that you see now is: {got}. Open the one that is about the fee.",
+       "name": "Low fees"
+      }
+     ],
+     "solution": [
+      "[Open Low fees]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: from the question to the result",
+     "html": "<p>Somebody left the query <strong>Cats</strong> open in Design View. The question is there, but you cannot see the answer.</p><p>Go to the <strong>result</strong>. Which cats live at Willow Lane?</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Cats",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Cat\""
+          }
+         ],
+         [
+          "Age"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Cats",
+      "tools": []
+     },
+     "hint": "The first button on the ribbon changes the view.",
+     "checks": [
+      {
+       "type": "query_view",
+       "label": "You see the result of the query Cats",
+       "fail": "The query is still {got}. Change the view to see the result.",
+       "name": "Cats",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "[Go to Datasheet View]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose-the-fields",
+   "title": "Choose the Fields",
+   "summary": "Make your first query: choose a table, add the fields you need, and run it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start a new query",
+     "html": "<p>Now you make a query of your own. It shows only the names and the ages.</p><!--term--><!--term--><ol><li>Click <strong>Query Design</strong>.</li><li>Choose the table <strong>Animals</strong> and click <strong>Add Selected Tables</strong>.</li><li>Double-click <strong>AnimalName</strong> in the list of fields. It goes into the grid.</li><li>Double-click <strong>Age</strong>.</li></ol><p>On a phone, tap a field once.</p>",
+     "terms": [
+      {
+       "word": "Query Design",
+       "say": "The button on the Create tab that starts a new query."
+      },
+      {
+       "word": "Design grid",
+       "say": "The rows and columns where you build a query. Each column holds one field."
+      }
+     ],
+     "image": {
+      "src": "access-course/fields-go-in-the-grid.svg",
+      "alt": "At the top is the list of fields of the table Animals: AnimalID, AnimalName, Species and Age. Arrows go from AnimalName and Age down to the design grid, where each one has its own column",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "open": "",
+      "tools": []
+     },
+     "after": "<p>There is a second way: open the list in the row <strong>Field</strong> of an empty column and choose a field there.</p>",
+     "access": {
+      "path": "Create > Query Design",
+      "mouse": "double-click the table in the list of tables, then double-click each field that you need.",
+      "note": "You can also drag a field to the grid. The <strong>Query Wizard</strong>, beside Query Design, makes a query with a few questions, but it has no step for criteria."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does one column of the design grid hold?",
+     "options": [
+      "One field",
+      "One record",
+      "One table",
+      "One answer"
+     ],
+     "answer": 0,
+     "explain": "In the grid, each column is for one field of the table.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Run the query",
+     "html": "<p>The grid holds only the question. To see the answer, you run the query.</p><!--term--><p>Try it:</p><ol><li>Click <strong>Run</strong>.</li><li>Click <strong>Design View</strong> to go back to the grid.</li><li>Add the field <strong>Species</strong>, and run the query again.</li></ol>",
+     "terms": [
+      {
+       "word": "Run",
+       "say": "To ask the question and see the result."
+      }
+     ],
+     "image": {
+      "src": "access-course/run-shows-the-result.svg",
+      "alt": "In Design View, the grid has the fields AnimalName and Age. Click Run, and Datasheet View shows the result: Biscuit 4, Misty 2 and Pepper 1. Click Design View to go back",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Names and ages",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Age"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Names and ages",
+      "tools": []
+     },
+     "after": "<p>The columns in the result have the same order as in the grid.</p><p>A field in the wrong place? Click its column and then <strong>Delete Columns</strong>. The field leaves the query, but it stays in the table.</p>",
+     "access": {
+      "path": "Query Design > Run",
+      "mouse": "to take a field out, click the thin grey bar over its column and press <kbd>Delete</kbd>.",
+      "note": "Go back to the grid with <strong>Home</strong> &gt; <strong>View</strong> &gt; <strong>Design View</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Query Design",
+       "say": "Starts a new query"
+      },
+      {
+       "code": "Double-click a field",
+       "say": "Puts it in the grid"
+      },
+      {
+       "code": "Run",
+       "say": "Shows the result"
+      },
+      {
+       "code": "Delete Columns",
+       "say": "Takes a field out of the query"
+      }
+     ],
+     "remember": [
+      "Add only the fields you need.",
+      "Click Run to see the result."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You run this query. How big is the result?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Fees",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Fee"
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "tools": []
+     },
+     "options": [
+      "5 records with 2 fields",
+      "2 records with 5 fields",
+      "5 records with 5 fields",
+      "1 record with 2 fields"
+     ],
+     "answer": 0,
+     "explain": "There are two fields in the grid. The query has no other rules, so you see all 5 records.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in the right words.",
+     "code": [
+      "1. Click Query [[Design]].",
+      "2. Add a [[table]].",
+      "3. Double-click the [[fields]].",
+      "4. Click [[Run]]."
+     ],
+     "extra": [
+      "records",
+      "Undo"
+     ],
+     "explain": "Table first, then the fields, then Run."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: numbers, but no names",
+     "html": "<p>A volunteer wants a list of <strong>names</strong> and <strong>ages</strong>. This query shows the AnimalID and the age, so nobody knows which animal it is.</p><ul><li>Take <strong>AnimalID</strong> out of the grid.</li><li>Put <strong>AnimalName</strong> in.</li><li>Run the query.</li></ul>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Ages",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalID"
+         ],
+         [
+          "Age"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Ages",
+      "tools": []
+     },
+     "hint": "Click a box in the column AnimalID, then Delete Columns. Or open the list in the row Field and choose AnimalName there.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows AnimalName and Age",
+       "fail": "The result should show AnimalName and Age, and no other field. Now it shows: {got}.",
+       "is": [
+        "AnimalName",
+        "Age"
+       ]
+      },
+      {
+       "type": "query_view",
+       "label": "You ran the query and see the result",
+       "fail": "The query is still {got}. Click Run to see the result.",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "[Delete column AnimalID]",
+      "[Add field AnimalName]",
+      "[Run]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a price list",
+     "html": "<p>The centre wants a list for the front door. Make a <strong>new query</strong> on the table Animals. It shows these fields, in this order:</p><ol><li><strong>AnimalName</strong></li><li><strong>Species</strong></li><li><strong>Fee</strong></li></ol><p>Then run it.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "open": "Animals",
+      "tools": []
+     },
+     "hint": "Start with the button Query Design. Double-click the fields in the right order.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows AnimalName, Species and Fee, in this order",
+       "fail": "The result should show AnimalName, Species and Fee, in this order. Now it shows: {got}.",
+       "is": [
+        "AnimalName",
+        "Species",
+        "Fee"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_view",
+       "label": "You ran the query and see the result",
+       "fail": "The query is still {got}. Click Run to see the result.",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Animals]",
+      "[Add field AnimalName]",
+      "[Add field Species]",
+      "[Add field Fee]",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-an-exact-match",
+   "title": "Criteria: Find an Exact Match",
+   "summary": "Choose which records you get: only the dogs, or only the animals that are 1 year old.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A rule for the records",
+     "html": "<p>So far, your queries showed all the records. Now you choose. The row <strong>Criteria</strong> in the grid is the place for your rule.</p><!--term--><p>Try it:</p><ol><li>Click the row <strong>Criteria</strong> in the column <strong>Species</strong>.</li><li>Type <strong>Dog</strong> and press <kbd>Enter</kbd>.</li><li>Click <strong>Run</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Criteria",
+       "say": "The rules a record must pass to be in the result."
+      }
+     ],
+     "image": {
+      "src": "access-course/criteria-choose-the-records.svg",
+      "alt": "The word Dog is in the Criteria row, under the field Species. Biscuit and Rolo pass the test. Misty is a cat and Pepper is a rabbit, so they are not in the result",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Animals by species",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species"
+         ],
+         [
+          "Age"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Animals by species",
+      "tools": []
+     },
+     "after": "<p>You see three dogs. The other animals are still in the table. They are only not in this result.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want only the cats. Where do you type Cat?",
+     "options": [
+      "In the Criteria row, under Species",
+      "In the Criteria row, under AnimalName",
+      "In the Sort row, under Species",
+      "In the Field row"
+     ],
+     "answer": 0,
+     "explain": "The word Cat is in the field Species, so the rule goes under Species.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Text and numbers",
+     "html": "<p>Look at the grid: <strong>\"Dog\"</strong> has quotation marks, because it is text.</p><!--term--><p>Try it:</p><ol><li>Take <strong>\"Dog\"</strong> away and type <strong>1</strong> under <strong>Age</strong>. Run the query. Who is 1 year old?</li><li>Go back. Take the 1 away, and type <strong>pig</strong> under <strong>Species</strong>. Run it again. Is there a guinea pig?</li></ol>",
+     "terms": [
+      {
+       "word": "Quotation marks",
+       "say": "The marks \" \" around text in criteria, such as \"Dog\". Numbers do not need them."
+      }
+     ],
+     "image": {
+      "src": "access-course/quotation-marks-for-text.svg",
+      "alt": "Text criteria have quotation marks, such as Dog in quotation marks. Number criteria are digits only, such as 4. Currency criteria are digits only too, such as 25 with no dollar sign",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Dogs",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Dog\""
+          }
+         ],
+         [
+          "Age"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Dogs",
+      "tools": []
+     },
+     "after": "<p>The word pig finds nothing, because the field says <strong>Guinea pig</strong>. Type <strong>guinea pig</strong>, and you find Hazel. Capital letters do not matter.</p>",
+     "access": {
+      "mouse": "click the <strong>Criteria</strong> row under the field and type the value.",
+      "note": "You can type Dog with no quotation marks. When you leave the box, Access adds them for you. The row <strong>or</strong> is for a second value. You learn that in Section 6."
+     },
+     "cheat": [
+      {
+       "code": "\"Dog\"",
+       "say": "Text criteria: the whole field must be Dog"
+      },
+      {
+       "code": "1",
+       "say": "Number criteria: digits only"
+      }
+     ],
+     "remember": [
+      "Type the criteria under the field you want to test.",
+      "The value must match the whole field."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You run this query. Which names do you see?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "My query",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Cat\""
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "tools": []
+     },
+     "options": [
+      "Misty and Smudge",
+      "Only Misty",
+      "Biscuit and Rolo",
+      "All six names"
+     ],
+     "answer": 0,
+     "explain": "The rule is about Species. Two records have Cat there: Misty and Smudge.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about criteria.",
+     "code": [
+      "Text needs [[quotation]] marks.",
+      "A [[number]] does not.",
+      "The value must match the",
+      "[[whole]] field."
+     ],
+     "extra": [
+      "question",
+      "first"
+     ],
+     "explain": "“pig” is only a part of Guinea pig, so it does not match."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: no rabbits?",
+     "html": "<p>A volunteer wants to see the <strong>rabbits</strong>, but her query finds nothing. There are rabbits in the table! Look at the grid. Where is the word Rabbit?</p><p>Mend the query and run it.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Rabbits",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName",
+          {
+           "criteria": "\"Rabbit\""
+          }
+         ],
+         [
+          "Species"
+         ],
+         [
+          "Age"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Rabbits",
+      "tools": []
+     },
+     "hint": "No animal has the name Rabbit. Take the word away there, and type it under the field that holds the kind of animal.",
+     "checks": [
+      {
+       "type": "query_records",
+       "label": "The result has all the rabbits, and only rabbits",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Species": "Rabbit"
+       },
+       "also": [
+        [
+         9,
+         "Dot",
+         "Rabbit",
+         2,
+         25
+        ],
+        [
+         10,
+         "Rabbit",
+         "Dog",
+         1,
+         90
+        ]
+       ]
+      },
+      {
+       "type": "query_view",
+       "label": "You ran the query and see the result",
+       "fail": "The query is still {got}. Click Run to see the result.",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "Column AnimalName: Criteria = (empty)",
+      "Column Species: Criteria = Rabbit",
+      "[Run]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the guinea pigs",
+     "html": "<p>A family loves guinea pigs. Make a <strong>new query</strong> on Animals:</p><ul><li>fields: <strong>AnimalName</strong>, <strong>Species</strong> and <strong>Age</strong></li><li>only the <strong>guinea pigs</strong></li></ul><p>Then run it.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "open": "Animals",
+      "tools": []
+     },
+     "hint": "The value must match the whole field, so type both words: Guinea pig.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows AnimalName, Species and Age",
+       "fail": "The result should show AnimalName, Species and Age, and no other field. Now it shows: {got}.",
+       "is": [
+        "AnimalName",
+        "Species",
+        "Age"
+       ]
+      },
+      {
+       "type": "query_records",
+       "label": "The result has the guinea pigs, and no other animals",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Species": "Guinea pig"
+       },
+       "also": [
+        [
+         9,
+         "Nibbles",
+         "Guinea pig",
+         2,
+         20
+        ]
+       ]
+      },
+      {
+       "type": "query_view",
+       "label": "You ran the query and see the result",
+       "fail": "The query is still {got}. Click Run to see the result.",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Animals]",
+      "[Add field AnimalName]",
+      "[Add field Species]",
+      "[Add field Age]",
+      "Column Species: Criteria = Guinea pig",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "compare-numbers",
+   "title": "Compare Numbers",
+   "summary": "Ask for more than, less than, or anything but one value.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More than, less than",
+     "html": "<p>Which animals are older than 5? You cannot type every age. You use a sign.</p><!--term--><ul><li><strong>&gt;5</strong> means more than 5</li><li><strong>&gt;=5</strong> means 5 or more</li><li><strong>&lt;5</strong> means less than 5</li><li><strong>&lt;=5</strong> means 5 or less</li></ul><p>Try it: type <strong>&gt;5</strong> under Age and run the query. Then try <strong>&gt;=5</strong>. Which animal is new in the result?</p>",
+     "terms": [
+      {
+       "word": "Comparison operator",
+       "say": "A sign that compares two values, such as &gt; (more than) or &lt; (less than)."
+      }
+     ],
+     "image": {
+      "src": "access-course/four-comparison-signs.svg",
+      "alt": "The ages 3, 4, 5, 6 and 7. More than 5 finds 6 and 7. More than or equal to 5 finds 5, 6 and 7. Less than 5 finds 3 and 4. Less than or equal to 5 finds 3, 4 and 5",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Older animals",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Age"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Older animals",
+      "tools": []
+     },
+     "after": "<p>Bruno is 5. With &gt;5 he is not in the result. With &gt;=5 he is.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want every animal that is 3 years old or older. What do you type under Age?",
+     "options": [
+      ">=3",
+      ">3",
+      "<=3",
+      "<3"
+     ],
+     "answer": 0,
+     "explain": "3 years old counts too, so you need the = sign.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Anything but this",
+     "html": "<p>A volunteer is afraid of dogs. He can help with every animal that is <strong>not</strong> a dog.</p><!--term--><p>Try it: type <strong>&lt;&gt;Dog</strong> under Species and run the query. Then go back and add <strong>&lt;50</strong> under Fee.</p>",
+     "terms": [
+      {
+       "word": "Not equal to (<>)",
+       "say": "A sign that finds every value except the one you type."
+      }
+     ],
+     "image": {
+      "src": "access-course/not-equal-to.svg",
+      "alt": "The criteria are not equal to Dog. Misty the cat, Pepper the rabbit and Hazel the guinea pig are in the result. Biscuit and Rolo are dogs, so they are left out",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Not a dog",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species"
+         ],
+         [
+          "Fee"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Not a dog",
+      "tools": []
+     },
+     "after": "<p>With two rules in the same row, a record must pass both. You learn more about that in Section 6.</p>",
+     "access": {
+      "mouse": "type the sign and the number in the <strong>Criteria</strong> row, with no space, such as <strong>&gt;=5</strong>.",
+      "note": "For money, type only the number. Leave out the money sign."
+     },
+     "cheat": [
+      {
+       "code": ">5",
+       "say": "More than 5"
+      },
+      {
+       "code": ">=5",
+       "say": "5 or more"
+      },
+      {
+       "code": "<5",
+       "say": "Less than 5"
+      },
+      {
+       "code": "<=5",
+       "say": "5 or less"
+      },
+      {
+       "code": "<>\"Dog\"",
+       "say": "Anything but Dog"
+      }
+     ],
+     "remember": [
+      "&gt; and &lt; leave out the number you type.",
+      "&gt;= and &lt;= include it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You run this query. Which names do you see?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "My query",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Age",
+          {
+           "criteria": "<4"
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "tools": []
+     },
+     "options": [
+      "Misty, Pepper and Clover",
+      "Misty, Pepper, Clover and Biscuit",
+      "Rolo and Smudge",
+      "Only Biscuit"
+     ],
+     "answer": 0,
+     "explain": "Their ages are 2, 1 and 3. Biscuit is 4, and <4 leaves out the number 4.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Which sign? Complete the lines.",
+     "code": [
+      "7 or more: [[>=]]7",
+      "under 50: [[<]]50",
+      "not a cat: [[<>]]\"Cat\""
+     ],
+     "extra": [
+      ">",
+      "<="
+     ],
+     "explain": "“7 or more” includes 7. “Under 50” leaves out 50."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Bruno is missing",
+     "html": "<p>The vet checks all animals that are <strong>5 years old or older</strong>. Bruno is 5, but he is not in the result.</p><p>Mend the criteria and run the query.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Check-up",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species"
+         ],
+         [
+          "Age",
+          {
+           "criteria": ">5"
+          }
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Check-up",
+      "tools": []
+     },
+     "hint": "The sign > leaves out the number itself. Which sign includes it?",
+     "checks": [
+      {
+       "type": "query_records",
+       "label": "The result has every animal of 5 or older",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Age": ">=5"
+       },
+       "also": [
+        [
+         9,
+         "Dot",
+         "Cat",
+         6,
+         60
+        ],
+        [
+         10,
+         "Juno",
+         "Dog",
+         5,
+         90
+        ]
+       ]
+      },
+      {
+       "type": "query_view",
+       "label": "You ran the query and see the result",
+       "fail": "The query is still {got}. Click Run to see the result.",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "Column Age: Criteria = >=5",
+      "[Run]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: under $50",
+     "html": "<p>A family can pay <strong>less than $50</strong>. Make a <strong>new query</strong> on Animals:</p><ul><li>fields: <strong>AnimalName</strong>, <strong>Species</strong> and <strong>Fee</strong></li><li>only animals with a fee of less than $50</li></ul><p>Then run it.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "open": "Animals",
+      "tools": []
+     },
+     "hint": "Type the sign and the number under Fee. Leave out the $ sign.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows AnimalName, Species and Fee",
+       "fail": "The result should show AnimalName, Species and Fee, and no other field. Now it shows: {got}.",
+       "is": [
+        "AnimalName",
+        "Species",
+        "Fee"
+       ]
+      },
+      {
+       "type": "query_records",
+       "label": "The result has every animal with a fee of less than $50",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Fee": "<50"
+       },
+       "also": [
+        [
+         9,
+         "Dot",
+         "Cat",
+         2,
+         50
+        ],
+        [
+         10,
+         "Juno",
+         "Dog",
+         5,
+         49.5
+        ]
+       ]
+      },
+      {
+       "type": "query_view",
+       "label": "You ran the query and see the result",
+       "fail": "The query is still {got}. Click Run to see the result.",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Animals]",
+      "[Add field AnimalName]",
+      "[Add field Species]",
+      "[Add field Fee]",
+      "Column Fee: Criteria = <50",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort-a-query-and-hide-a-field",
+   "title": "Sort a Query and Hide a Field",
+   "summary": "Put the result in order, and leave out a field that you only need for the question.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Put the result in order",
+     "html": "<p>In Section 4 you sorted a table. A query can sort its own result, every time that you run it.</p><!--term--><p>Try it: under <strong>Species</strong>, choose <strong>Ascending</strong> in the row Sort. Do the same under <strong>Age</strong>. Then run the query.</p>",
+     "terms": [
+      {
+       "word": "Sort row",
+       "say": "The row of the design grid where you choose Ascending or Descending."
+      }
+     ],
+     "image": {
+      "src": "access-course/sort-from-the-left.svg",
+      "alt": "The grid has Species on the left and Age on the right, both ascending. The result is in order of Species first: Cat 2, Cat 9, Dog 4, Dog 5, Dog 7. Inside each species, the youngest is first",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Animals in order",
+        "of": "Animals",
+        "grid": [
+         [
+          "Species"
+         ],
+         [
+          "Age"
+         ],
+         [
+          "AnimalName"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Animals in order",
+      "tools": []
+     },
+     "after": "<p>Species is on the left, so it is the main sort field. Inside each species, the youngest animal comes first.</p><p>This is different from a table. In a table, you sort the main field <strong>last</strong>. In a query, you put it on the <strong>left</strong>.</p><p>Is a field in the wrong place? The small arrows over the grid move the column.</p>",
+     "access": {
+      "mouse": "click the <strong>Sort</strong> row under a field and choose <strong>Ascending</strong> or <strong>Descending</strong>.",
+      "note": "To move a field, click the thin grey bar over its column. Then drag the bar to the left or to the right. On this page, use the small arrows on the bar."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In the grid, Type is on the left and Price is on the right. Both say Ascending. Which is the main sort field?",
+     "options": [
+      "Type, because it is on the left",
+      "Price, because it is a number",
+      "Price, because it is on the right",
+      "Both are the main field"
+     ],
+     "answer": 0,
+     "explain": "A query looks at the sorts from left to right.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Use it, but do not show it",
+     "html": "<p>This query finds the dogs. The word Dog is on every line, and that tells you nothing new.</p><!--term--><p>Try it:</p><ol><li>Run the query and look at the column Species.</li><li>Go back to Design View. Under <strong>Species</strong>, take the tick out of the box <strong>Show</strong>.</li><li>Run the query again.</li></ol>",
+     "terms": [
+      {
+       "word": "Show box",
+       "say": "A tick box in the design grid. Clear the tick to hide the field in the result."
+      }
+     ],
+     "image": {
+      "src": "access-course/hide-a-field.svg",
+      "alt": "Species has the criteria Dog, but its Show box is empty. The result shows only the names and ages of the dogs. The field Species still chooses the records",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Dogs",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Age"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Dog\""
+          }
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Dogs",
+      "tools": []
+     },
+     "after": "<p>You still see only the dogs. Do not delete the column Species: then the rule is gone too, and you see all the animals.</p>",
+     "access": {
+      "mouse": "click the box in the <strong>Show</strong> row to take the tick away.",
+      "note": "When you save and close a query, Access may move a hidden field to the right side of the grid. The result stays the same."
+     },
+     "cheat": [
+      {
+       "code": "Sort: Ascending",
+       "say": "Puts the result in order. The field on the left is the main one"
+      },
+      {
+       "code": "Show: no tick",
+       "say": "Hides the field, but its criteria and sort still work"
+      }
+     ],
+     "remember": [
+      "A query sorts by the field on the left first.",
+      "A hidden field can still have criteria or a sort."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You run this query. What do you see first?",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "My query",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Age",
+          {
+           "sort": "Descending",
+           "show": false
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "tools": []
+     },
+     "options": [
+      "Smudge",
+      "Smudge and the number 9",
+      "Pepper",
+      "Pepper and the number 1"
+     ],
+     "answer": 0,
+     "explain": "Smudge is the oldest, so this record is first. The field Age is hidden, so you do not see the number.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The main sort field is on",
+      "the [[left]].",
+      "No tick in [[Show]] hides",
+      "a field.",
+      "A hidden field can still",
+      "have [[criteria]]."
+     ],
+     "extra": [
+      "right",
+      "Run"
+     ],
+     "explain": "Hide a field when you need it for the question, but not in the result."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the species are mixed up",
+     "html": "<p>The centre wants a list by <strong>Species</strong>, with the youngest animal of each species first. This query sorts by Age first, so the species are mixed up.</p><p>Move <strong>Species</strong> to the left of <strong>Age</strong>, and run the query.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Species and age",
+        "of": "Animals",
+        "grid": [
+         [
+          "Age",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "Species",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "AnimalName"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Species and age",
+      "tools": []
+     },
+     "hint": "Use the small arrow over the column Species. It moves the column to the left.",
+     "checks": [
+      {
+       "type": "query_sorted",
+       "label": "The main sort field is Species, and the second one is Age",
+       "fail": "The query should sort by Species first and then by Age, both ascending. Now it is: {got}.",
+       "by": [
+        [
+         "Species"
+        ],
+        [
+         "Age"
+        ]
+       ]
+      },
+      {
+       "type": "query_view",
+       "label": "You ran the query and see the result",
+       "fail": "The query is still {got}. Click Run to see the result.",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "[Move column Species to 1]",
+      "[Run]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the oldest dogs first",
+     "html": "<p>A family wants an older dog. Make a <strong>new query</strong> on Animals:</p><ul><li>only the <strong>dogs</strong></li><li>the <strong>oldest</strong> dog first</li><li>the result shows only <strong>AnimalName</strong> and <strong>Age</strong></li></ul><p>Then run it.</p>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "open": "Animals",
+      "tools": []
+     },
+     "hint": "You need three fields in the grid: AnimalName, Age and Species. One of them has no tick in Show.",
+     "checks": [
+      {
+       "type": "query_records",
+       "label": "The result has all the dogs, and only dogs",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Species": "Dog"
+       },
+       "also": [
+        [
+         9,
+         "Dot",
+         "Cat",
+         6,
+         60
+        ],
+        [
+         10,
+         "Juno",
+         "Dog",
+         1,
+         90
+        ]
+       ]
+      },
+      {
+       "type": "query_sorted",
+       "label": "The oldest dog comes first",
+       "fail": "The query should sort by Age, descending. Now it is: {got}.",
+       "by": [
+        [
+         "Age",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows AnimalName and Age",
+       "fail": "The result should show AnimalName and Age, and no other field. Now it shows: {got}.",
+       "is": [
+        "AnimalName",
+        "Age"
+       ]
+      },
+      {
+       "type": "query_view",
+       "label": "You ran the query and see the result",
+       "fail": "The query is still {got}. Click Run to see the result.",
+       "is": "result"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Animals]",
+      "[Add field AnimalName]",
+      "[Add field Age]",
+      "[Add field Species]",
+      "Column Age: Sort = Descending",
+      "Column Species: Show = No, Criteria = Dog",
+      "[Run]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "save-and-run-again",
+   "title": "Save and Run Again",
+   "summary": "Keep a question, and ask it again when the data has changed.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Keep the question",
+     "html": "<p>People ask the same question again and again: which cats do you have today? You do not build the query every time. You save it once.</p><!--term--><p>Try it:</p><ol><li>Click <strong>Save</strong>.</li><li>Type the name <strong>Cats</strong> and click <strong>OK</strong>.</li><li>Look in the Navigation Pane, under Queries.</li></ol>",
+     "terms": [
+      {
+       "word": "Saved query",
+       "say": "A query kept in the Navigation Pane. It keeps the question, not the answer."
+      }
+     ],
+     "image": {
+      "src": "access-course/a-query-keeps-the-question.svg",
+      "alt": "The saved query Dogs keeps the question: Species is Dog. On Monday the table has 3 dogs, and the result has 3 records. On Friday the table has 4 dogs, and the same query gives 4 records",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Query1",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Age"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Cat\""
+          }
+         ]
+        ],
+        "view": "design",
+        "unsaved": true
+       }
+      ],
+      "open": "Query1",
+      "tools": []
+     },
+     "after": "<p>Choose a name that tells you the question. After a month, nobody knows what Query1 is.</p>",
+     "access": {
+      "path": "File > Save",
+      "win": "Ctrl + S",
+      "note": "Access asks for a name the first time. A table and a query cannot have the same name."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is the best name for a query that finds animals with a fee under $50?",
+     "options": [
+      "Fee under 50",
+      "Query1",
+      "Animals",
+      "My new query"
+     ],
+     "answer": 0,
+     "explain": "The name says what the query finds. Animals is the name of the table, so a query cannot have it.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "New data, new answer",
+     "html": "<p>The query <strong>Cats</strong> is saved. Now the data changes. Try it:</p><ol><li>In the table <strong>Animals</strong>, change the age of <strong>Misty</strong> to <strong>3</strong>.</li><li>Click <strong>New</strong> and add <strong>Poppy</strong>, a <strong>Cat</strong> of <strong>1</strong>, with a fee of <strong>60</strong>.</li><li>Open the query <strong>Cats</strong>.</li></ol><p>Poppy is there, and Misty is 3. Nobody changed the query.</p>",
+     "image": {
+      "src": "access-course/result-and-table-share-the-data.svg",
+      "alt": "In the result of a query, the age of Rolo changes from 7 to 8. The same record in the table Animals changes to 8 too, because there is only one copy of the data",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Cats",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Age"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Cat\""
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "Animals",
+      "tools": [
+       "new"
+      ]
+     },
+     "after": "<p>It works the other way too. Change an age in the result of the query, then look at the table. The table has the new age, because there is only one copy of the data.</p><p>Was the query open already? Then close it and open it again. That is a quick way to run it again.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + S",
+       "say": "Saves the query. A new one needs a name"
+      },
+      {
+       "code": "Open the query again",
+       "say": "Asks the question again, with the data of now"
+      }
+     ],
+     "remember": [
+      "Run a saved query again to get an answer from the data as it is now.",
+      "If you change data in the result, you change the table too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The saved query Dogs shows 3 records. Then somebody adds a new dog to the table. You open the query again. How many records do you see?",
+     "options": [
+      "4",
+      "3",
+      "1",
+      "None, you must make a new query"
+     ],
+     "answer": 0,
+     "explain": "The query keeps the question. It gets the answer from the table each time, so the new dog is there.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about saved queries.",
+     "code": [
+      "A saved query keeps the",
+      "[[question]].",
+      "The data stays in the",
+      "[[table]].",
+      "A change in the result",
+      "also changes the [[table]]."
+     ],
+     "extra": [
+      "answer",
+      "ribbon"
+     ],
+     "explain": "There is only one copy of the data, and it is in the table."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a name that is not true",
+     "html": "<p>The saved query <strong>Rabbits</strong> shows cats! Somebody typed the wrong word when they made it.</p><ul><li>Open the query <strong>Rabbits</strong> in Design View.</li><li>Change the criteria, so that it finds the <strong>rabbits</strong>.</li><li><strong>Save</strong> the query with the same name.</li></ul>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Rabbits",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species",
+          {
+           "criteria": "\"Cat\""
+          }
+         ],
+         [
+          "Age"
+         ]
+        ]
+       }
+      ],
+      "open": "Rabbits",
+      "tools": []
+     },
+     "hint": "The button Design View shows the grid. Change the word under Species, then click Save.",
+     "checks": [
+      {
+       "type": "query_records",
+       "label": "The query Rabbits finds the rabbits",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Species": "Rabbit"
+       },
+       "also": [
+        [
+         9,
+         "Dot",
+         "Rabbit",
+         2,
+         25
+        ]
+       ],
+       "name": "Rabbits"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved with the name Rabbits",
+       "fail": "There should be a saved query with the name Rabbits. Now it is: {got}.",
+       "name": "Rabbits"
+      }
+     ],
+     "solution": [
+      "[Open Rabbits in Design View]",
+      "Column Species: Criteria = Rabbit",
+      "[Save Rabbits]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: small fees, and a new animal",
+     "html": "<p>People often ask for animals with a small fee.</p><ol><li>Make a <strong>new query</strong> on Animals with <strong>AnimalName</strong>, <strong>Species</strong> and <strong>Fee</strong>. It finds a fee of <strong>$25 or less</strong>.</li><li>Save it with the name <strong>Small fees</strong>, and close it.</li><li>A new animal comes in. Open the table <strong>Animals</strong> and add it: <strong>Nibbles</strong>, <strong>Guinea pig</strong>, age <strong>2</strong>, fee <strong>20</strong>.</li><li>Open <strong>Small fees</strong> again. Is Nibbles there?</li></ol>",
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "open": "",
+      "tools": [
+       "new"
+      ]
+     },
+     "hint": "$25 or less needs the sign <=. After you save, close the query with the × on its tab.",
+     "checks": [
+      {
+       "type": "query_saved",
+       "label": "The query is saved with the name Small fees",
+       "fail": "There should be a saved query with the name Small fees. Now it is: {got}.",
+       "name": "Small fees"
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows AnimalName, Species and Fee",
+       "fail": "The result should show AnimalName, Species and Fee, and no other field. Now it shows: {got}.",
+       "is": [
+        "AnimalName",
+        "Species",
+        "Fee"
+       ],
+       "name": "Small fees"
+      },
+      {
+       "type": "query_records",
+       "label": "Small fees finds a fee of $25 or less",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Fee": "<=25"
+       },
+       "also": [
+        [
+         20,
+         "Dot",
+         "Cat",
+         2,
+         25.5
+        ]
+       ],
+       "name": "Small fees"
+      },
+      {
+       "type": "record",
+       "label": "Nibbles is in the table Animals",
+       "fail": "Nibbles should be a guinea pig, age 2, with a fee of 20. Now this is: {got}.",
+       "find": {
+        "AnimalName": "Nibbles"
+       },
+       "is": {
+        "Species": "Guinea pig",
+        "Age": 2,
+        "Fee": 20
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The other animals are the same as before",
+       "fail": "Something else changed too: look at {got}. Click Reset database to start again."
+      },
+      {
+       "type": "query_view",
+       "label": "You opened Small fees again, and you see the result",
+       "fail": "You should see the result of Small fees. Now it is: {got}.",
+       "name": "Small fees",
+       "is": "result"
+      },
+      {
+       "type": "open",
+       "label": "Small fees is the object that you see now",
+       "fail": "Open Small fees at the end. Now you see: {got}.",
+       "name": "Small fees"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Animals]",
+      "[Add field AnimalName]",
+      "[Add field Species]",
+      "[Add field Fee]",
+      "Column Fee: Criteria = <=25",
+      "[Save Query1 as Small fees]",
+      "[Close Small fees]",
+      "[Open Animals]",
+      "New record: AnimalName = Nibbles, Species = Guinea pig, Age = 2, Fee = 20",
+      "[Open Small fees]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Section 5 Quiz and Project",
+   "summary": "Check what you know about queries, then answer three questions for a shop with second-hand bikes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From words to criteria",
+     "html": "<p>People ask questions in words. You change the words into a field and criteria:</p><ul><li><strong>“under 50”</strong> and <strong>“less than 50”</strong>: &lt;50</li><li><strong>“50 or less”</strong> and <strong>“up to 50”</strong>: &lt;=50</li><li><strong>“over 5”</strong> and <strong>“more than 5”</strong>: &gt;5</li><li><strong>“at least 5”</strong> and <strong>“5 or more”</strong>: &gt;=5</li></ul>",
+     "image": {
+      "src": "access-course/from-words-to-criteria.svg",
+      "alt": "The cats: Species, Cat. Not a dog: Species, not equal to Dog. Older than 5: Age, more than 5. At least 5: Age, more than or equal to 5. Under 50 dollars: Fee, less than 50. 50 dollars or less: Fee, less than or equal to 50",
+      "width": 640,
+      "height": 480
+     },
+     "base": {
+      "file": "willow-lane",
+      "tables": [
+       {
+        "name": "Animals",
+        "fields": [
+         [
+          "AnimalID",
+          "auto"
+         ],
+         [
+          "AnimalName",
+          "text"
+         ],
+         [
+          "Species",
+          "text"
+         ],
+         [
+          "Age",
+          "number"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Biscuit",
+          "Dog",
+          4,
+          90
+         ],
+         [
+          2,
+          "Misty",
+          "Cat",
+          2,
+          60
+         ],
+         [
+          3,
+          "Pepper",
+          "Rabbit",
+          1,
+          25
+         ],
+         [
+          4,
+          "Rolo",
+          "Dog",
+          7,
+          70
+         ],
+         [
+          5,
+          "Clover",
+          "Rabbit",
+          3,
+          25
+         ],
+         [
+          6,
+          "Smudge",
+          "Cat",
+          9,
+          40
+         ],
+         [
+          7,
+          "Hazel",
+          "Guinea pig",
+          1,
+          20
+         ],
+         [
+          8,
+          "Bruno",
+          "Dog",
+          5,
+          90
+         ]
+        ],
+        "lock": true
+       }
+      ],
+      "query": true,
+      "queries": [
+       {
+        "name": "Try it",
+        "of": "Animals",
+        "grid": [
+         [
+          "AnimalName"
+         ],
+         [
+          "Species"
+         ],
+         [
+          "Age"
+         ],
+         [
+          "Fee"
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "open": "Try it",
+      "tools": []
+     },
+     "after": "<p>Try each line of the picture here before you start the quiz.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a query do?",
+     "options": [
+      "It asks the data a question",
+      "It makes a copy of the table",
+      "It deletes the records that you do not need",
+      "It prints a list"
+     ],
+     "answer": 0,
+     "explain": "A query shows the records and fields that answer a question. The data stays in the table.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the button Run do?",
+     "options": [
+      "It shows the result",
+      "It saves the query",
+      "It adds a table",
+      "It closes the query"
+     ],
+     "answer": 0,
+     "explain": "In Design View you build the question. Run shows the answer.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which criteria find every bike with the type Road?",
+     "options": [
+      "\"Road\" under Type",
+      "\"Road\" under BikeName",
+      "Road in the Sort row",
+      "<>\"Road\" under Type"
+     ],
+     "answer": 0,
+     "explain": "The rule goes in the Criteria row, under the field that holds the type.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A bike costs exactly $100. Which criteria find it?",
+     "options": [
+      "<=100",
+      "<100",
+      ">100",
+      "<>100"
+     ],
+     "answer": 0,
+     "explain": "<= means 100 or less, so 100 itself is in the result.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A field with no tick in Show cannot have criteria.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A hidden field can still choose the records or sort them."
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a list by Type, and in each type by Price. Where do you put the two fields?",
+     "options": [
+      "Type to the left of Price",
+      "Price to the left of Type",
+      "Both in one column",
+      "The place does not matter"
+     ],
+     "answer": 0,
+     "explain": "A query sorts by the field on the left first.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "In the result of a query, you change a price from 80 to 75. What happens in the table?",
+     "options": [
+      "The price changes to 75 there too",
+      "Nothing, the result is a copy",
+      "The record is deleted",
+      "A second record is added"
+     ],
+     "answer": 0,
+     "explain": "There is only one copy of the data. The result shows the records of the table.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Change the words into criteria.",
+     "code": [
+      "over 200: [[>]]200",
+      "at least 200: [[>=]]200",
+      "up to 200: [[<=]]200"
+     ],
+     "extra": [
+      "<",
+      "<>"
+     ],
+     "explain": "“At least” and “up to” include the number."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Second-hand bikes",
+     "html": "<p>A shop sells second-hand bikes. Customers ask the same three questions every day. Make a query for each one on the table <strong>Bikes</strong>, and save it.</p><ol><li><strong>Road bikes:</strong> “Which road bikes do you have?” Show <strong>BikeName</strong>, <strong>Type</strong> and <strong>Price</strong>, for the type Road only.</li><li><strong>Under 100:</strong> “What costs less than $100?” Show <strong>BikeName</strong> and <strong>Price</strong>.</li><li><strong>Price list:</strong> “Can I see all the bikes, by type?” Sort by <strong>Type</strong> (A to Z), and in each type by <strong>Price</strong> (lowest first). Show only <strong>BikeName</strong> and <strong>Price</strong>.</li><li>The bike <strong>Night Owl</strong> is cheaper now. Open the table and change its price to <strong>95</strong>. Then open <strong>Under 100</strong> again. Is Night Owl there?</li></ol>",
+     "base": {
+      "file": "second-hand-bikes",
+      "query": true,
+      "tables": [
+       {
+        "name": "Bikes",
+        "fields": [
+         [
+          "BikeID",
+          "auto"
+         ],
+         [
+          "BikeName",
+          "text"
+         ],
+         [
+          "Type",
+          "text"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Sold",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Silver Dart",
+          "Road",
+          180,
+          false
+         ],
+         [
+          2,
+          "Mud King",
+          "Mountain",
+          220,
+          false
+         ],
+         [
+          3,
+          "Daisy",
+          "Town",
+          65,
+          true
+         ],
+         [
+          4,
+          "Trail Fox",
+          "Mountain",
+          140,
+          false
+         ],
+         [
+          5,
+          "Blue Swift",
+          "Road",
+          95,
+          false
+         ],
+         [
+          6,
+          "Postman",
+          "Town",
+          80,
+          false
+         ],
+         [
+          7,
+          "Night Owl",
+          "Town",
+          110,
+          false
+         ],
+         [
+          8,
+          "Tiny Rocket",
+          "Child",
+          45,
+          false
+         ],
+         [
+          9,
+          "Rock Hopper",
+          "Mountain",
+          100,
+          true
+         ],
+         [
+          10,
+          "Comet",
+          "Road",
+          250,
+          false
+         ],
+         [
+          11,
+          "Little Star",
+          "Child",
+          30,
+          true
+         ],
+         [
+          12,
+          "Old Faithful",
+          "Town",
+          55,
+          false
+         ]
+        ]
+       }
+      ],
+      "tools": [],
+      "open": "Bikes"
+     },
+     "hint": "Save each query with the name in bold. For the price list, put Type to the left of Price in the grid, and take the tick out of Show under Type. Close a query before you start the next one.",
+     "checks": [
+      {
+       "type": "query_saved",
+       "label": "Road bikes: the query is saved with the name Road bikes",
+       "fail": "There should be a saved query with the name Road bikes. Now it is: {got}.",
+       "name": "Road bikes"
+      },
+      {
+       "type": "query_fields",
+       "label": "Road bikes: the result shows BikeName, Type and Price",
+       "fail": "The result should show BikeName, Type and Price, and no other field. Now it shows: {got}.",
+       "is": [
+        "BikeName",
+        "Type",
+        "Price"
+       ],
+       "name": "Road bikes"
+      },
+      {
+       "type": "query_records",
+       "label": "Road bikes: it finds only the road bikes",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Type": "Road"
+       },
+       "also": [
+        [
+         20,
+         "Dot",
+         "Road",
+         300,
+         false
+        ]
+       ],
+       "name": "Road bikes"
+      },
+      {
+       "type": "query_saved",
+       "label": "Under 100: the query is saved with the name Under 100",
+       "fail": "There should be a saved query with the name Under 100. Now it is: {got}.",
+       "name": "Under 100"
+      },
+      {
+       "type": "query_fields",
+       "label": "Under 100: the result shows BikeName and Price",
+       "fail": "The result should show BikeName and Price, and no other field. Now it shows: {got}.",
+       "is": [
+        "BikeName",
+        "Price"
+       ],
+       "name": "Under 100"
+      },
+      {
+       "type": "query_records",
+       "label": "Under 100: it finds every price of less than $100",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {
+        "Price": "<100"
+       },
+       "also": [
+        [
+         20,
+         "Dot",
+         "Road",
+         100,
+         false
+        ],
+        [
+         21,
+         "Dash",
+         "Town",
+         99.5,
+         false
+        ]
+       ],
+       "name": "Under 100"
+      },
+      {
+       "type": "query_saved",
+       "label": "Price list: the query is saved with the name Price list",
+       "fail": "There should be a saved query with the name Price list. Now it is: {got}.",
+       "name": "Price list"
+      },
+      {
+       "type": "query_sorted",
+       "label": "Price list: the main sort is Type, and the second one is Price",
+       "fail": "The query should sort by Type first and then by Price, both ascending. Now it is: {got}.",
+       "by": [
+        [
+         "Type"
+        ],
+        [
+         "Price"
+        ]
+       ],
+       "name": "Price list"
+      },
+      {
+       "type": "query_fields",
+       "label": "Price list: the result shows BikeName and Price",
+       "fail": "The result should show BikeName and Price, and no other field. Now it shows: {got}.",
+       "is": [
+        "BikeName",
+        "Price"
+       ],
+       "name": "Price list"
+      },
+      {
+       "type": "query_records",
+       "label": "Price list: it finds all the bikes",
+       "fail": "These are not the right records yet. Now the result has {got}.",
+       "where": {},
+       "name": "Price list"
+      },
+      {
+       "type": "record",
+       "label": "The price of Night Owl is 95 in the table",
+       "fail": "Night Owl should cost 95. Now the price is: {got}.",
+       "find": {
+        "BikeName": "Night Owl"
+       },
+       "is": {
+        "Price": 95
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The other bikes are the same as before",
+       "fail": "Something else changed too: look at {got}. Click Reset database to start again.",
+       "except": [
+        {
+         "BikeName": "Night Owl"
+        }
+       ]
+      },
+      {
+       "type": "open",
+       "label": "You opened Under 100 again at the end",
+       "fail": "Open the query Under 100 at the end. Now you see: {got}.",
+       "name": "Under 100"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Bikes]",
+      "[Add field BikeName]",
+      "[Add field Type]",
+      "[Add field Price]",
+      "Column Type: Criteria = Road",
+      "[Save Query1 as Road bikes]",
+      "[Close Road bikes]",
+      "[Create a query in Design View]",
+      "[Add table Bikes]",
+      "[Add field BikeName]",
+      "[Add field Price]",
+      "Column Price: Criteria = <100",
+      "[Save Query1 as Under 100]",
+      "[Close Under 100]",
+      "[Create a query in Design View]",
+      "[Add table Bikes]",
+      "[Add field BikeName]",
+      "[Add field Type]",
+      "[Add field Price]",
+      "Column Type: Sort = Ascending, Show = No",
+      "Column Price: Sort = Ascending",
+      "[Save Query1 as Price list]",
+      "[Close Price list]",
+      "[Open Bikes]",
+      "Record 7 (Night Owl): Price = 95",
+      "[Open Under 100]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Access",
+     "practice": true,
+     "html": "<p>Now make the same three queries in the real program. You need a Windows computer with Access. If you do not have one, you can go on to the next section.</p><p><strong>Start:</strong> open the practice file in Access. If a yellow bar says that macros are blocked, click <strong>Enable Content</strong>, or close the bar. There are no macros in this file. Choose <strong>File</strong> &gt; <strong>Save As</strong> &gt; <strong>Save Database As</strong>, click <strong>Save As</strong> and give the copy the name <strong>my-bikes</strong>.</p><p><strong>Part 1: Road bikes</strong></p><ol><li>Choose <strong>Create</strong> &gt; <strong>Query Design</strong>. Double-click <strong>Bikes</strong> in the list of tables.</li><li>Double-click <strong>BikeName</strong>, <strong>Type</strong> and <strong>Price</strong>.</li><li>Type <strong>Road</strong> in the row Criteria, under Type.</li><li>Click <strong>Run</strong>. How many road bikes are there?</li><li>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> and type the name <strong>Road bikes</strong>.</li></ol><p><strong>Part 2: two more queries</strong></p><ol><li>Make <strong>Under 100</strong> with BikeName and Price. The criteria are <strong>&lt;100</strong>.</li><li>Make <strong>Price list</strong> with BikeName, Type and Price. Sort Type and Price in ascending order, and take the tick out of <strong>Show</strong> under Type.</li></ol><p><strong>Part 3: new data</strong></p><ol><li>Close the queries. Open the table <strong>Bikes</strong> and change the price of <strong>Night Owl</strong> to <strong>95</strong>.</li><li>Open <strong>Under 100</strong> again. It has one more record.</li></ol><p>The model answer is a PDF. It shows the design grid of each query, and the result that you should get.</p>"
+    }
+   ]
+  }
+ ]
+}
