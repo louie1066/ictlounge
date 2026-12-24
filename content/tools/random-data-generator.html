@@ -1,0 +1,62 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div class="rd" data-random-data hidden>
+<div data-form>
+<fieldset class="pdf-options rd-box"><legend>1. Choose your data</legend>
+<div class="bk-types rd-sets" data-sets></div>
+<p class="pdf-hint" data-columns aria-live="polite"></p>
+</fieldset>
+<fieldset class="pdf-options rd-box"><legend>2. How many records?</legend>
+<div class="rd-sizes">
+<label class="rd-size"><input type="radio" name="rd-size" value="100" checked><span>100</span></label>
+<label class="rd-size"><input type="radio" name="rd-size" value="250"><span>250</span></label>
+<label class="rd-size"><input type="radio" name="rd-size" value="500"><span>500</span></label>
+<label class="rd-size"><input type="radio" name="rd-size" value="1000"><span>1,000</span></label>
+<label class="rd-size"><input type="radio" name="rd-size" value="10000"><span>10,000</span></label>
+<label class="rd-size"><input type="radio" name="rd-size" value="50000"><span>50,000</span></label>
+<label class="rd-size"><input type="radio" name="rd-size" value="100000"><span>100,000</span></label>
+</div>
+</fieldset>
+<div class="quiz-buttons"><button type="button" class="quiz-button" data-make>Make the data</button></div>
+</div>
+<div class="pdf-progress" data-progress data-kind="data" hidden><svg class="pdf-anim pdf-anim--data" viewBox="0 0 200 90" aria-hidden="true" focusable="false"><g class="rd-die"><rect x="12" y="25" width="40" height="40" rx="8"/><circle cx="23" cy="36" r="3.5"/><circle cx="41" cy="36" r="3.5"/><circle cx="32" cy="45" r="3.5"/><circle cx="23" cy="54" r="3.5"/><circle cx="41" cy="54" r="3.5"/></g><circle class="rd-dot" cx="62" cy="45" r="4"/><circle class="rd-dot" cx="62" cy="45" r="4"/><circle class="rd-dot" cx="62" cy="45" r="4"/><g class="rd-sheet"><rect x="110" y="8" width="80" height="74" rx="3"/><path d="M110 24h80M110 43.5h80M110 63h80M137 8v74M164 8v74"/></g><path class="rd-line" d="M116 34h15M143 34h15M170 34h14"/><path class="rd-line" d="M116 53.5h15M143 53.5h15M170 53.5h14"/><path class="rd-line" d="M116 73h15M143 73h15M170 73h14"/></svg><div class="pdf-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-bar></span></div><p class="pdf-progress-text" data-progress-text></p></div>
+<p class="pdf-status" data-status role="status" aria-live="polite"></p>
+<div class="eb-done" data-done role="region" aria-label="Your data" hidden>
+<h3>Your data is ready</h3>
+<p id="rd-made" data-made></p>
+<div class="quiz-buttons rd-actions"><a class="quiz-button" data-download href="#" aria-describedby="rd-made">Download CSV</a>
+<button type="button" class="quiz-button pdf-secondary" data-again>Make new random data</button></div>
+<h3 class="rd-first">The first 10 records</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="The first 10 records"><table class="lesson-table rd-table" data-table><thead></thead><tbody></tbody></table></div>
+</div>
+</div>
+
+<h2>How to use it</h2>
+<ol>
+<li>Choose the kind of data you want, such as <strong>Online shop sales</strong>. The columns are listed under the choices.</li>
+<li>Choose how many records you want, from 100 to 100,000. A record is one row of data, such as one order or one student.</li>
+<li>Press <strong>Make the data</strong>. The table shows the first 10 records.</li>
+<li>Press <strong>Download CSV</strong> to save the file. Press <strong>Make new random data</strong> if you want different records.</li>
+<li>Open the file in Excel, Google Sheets, Access or Python. In Excel, save it as an Excel Workbook (.xlsx) if you add formulas, charts or colours, because a CSV file cannot keep them.</li>
+</ol>
+<aside class="callout callout-blue"><p>CSV stands for comma separated values. It is a plain text file with a comma between each value, so almost every spreadsheet, database and programming language can open it.</p></aside>
+
+<h2>Ideas for using the data</h2>
+<ul>
+<li><strong>Spreadsheets:</strong> sort and filter the records, count them with COUNTIF, or make a pivot table of sales in each country.</li>
+<li><strong>Databases:</strong> import the file as a table, choose the ID column as the primary key, then write queries.</li>
+<li><strong>Programming:</strong> read the file in Python and work out totals and averages.</li>
+<li><strong>Searching and sorting:</strong> run the same program on 100 records and on 100,000 records, and compare the times.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>All the people, companies and books are made up. Any match with a real person is by chance.</li>
+<li>The email addresses end in example.com, which is kept for examples, so they do not belong to anyone.</li>
+<li>Values that belong together agree. For example, the total of an order matches its price, quantity and discount, and a customer has the same name on every order.</li>
+<li>Every ID in the first column is different. Names can appear more than once, as they do in real life.</li>
+<li>Dates are written as year, month, day, such as 2026-12-25, so they mean the same in every country.</li>
+<li>Some values are empty on purpose. For example, a library book that is still on loan has no return date.</li>
+<li>To give a whole class the same data, download one file and share it. Each press of the button makes different records.</li>
+<li>The largest files are about 10 MB. A phone may need a moment to open one.</li>
+<li>The data is made in your own browser. Nothing is sent anywhere.</li>
+</ul>

@@ -691,6 +691,28 @@ def _(i):
     ])
 
 
+@tool("random-data-generator")        # a table of data with an amber die on its corner
+def _(i):
+    art(i, [
+        "................",
+        ".SSSSSSSSSSSS...",
+        ".SSSSSSSSSSSS...",
+        ".WWWWLWWWLWWW...",
+        ".WGGWLWGWLGGW...",
+        ".WWWWLWWWLWWW...",
+        ".LLLLLLLLLLLL...",
+        ".WWWWLWAAAAAAAA.",
+        ".WGGWLWAKAAAAKA.",
+        ".WWWWLWAAAAAAAA.",
+        ".LLLLLLAAAKKAAA.",
+        ".WWWWLWAAAKKAAA.",
+        ".WGGWLWAAAAAAAA.",
+        ".WWWWLWAKAAAAKA.",
+        ".......OOOOOOOO.",
+        "................",
+    ])
+
+
 def main():
     out = ROOT / "images" / "pdf-tools"
     out.mkdir(exist_ok=True)
