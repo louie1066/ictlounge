@@ -16,6 +16,7 @@ import base64
 import csv
 import hashlib
 import html
+import importlib
 import json
 import random
 import math
@@ -6217,26 +6218,101 @@ SHARE_ICON = ('<svg class="tool-share-ico" viewBox="0 0 24 24" aria-hidden="true
               '<path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>')
 
 
-def write_blast_off(template_dir):
-    """Blast Off Quiz: the players' page (/play/, from content/play/index.html) and the ready-made question sets, one small
-    JSON file for each unit test (tools/quiz-sets/<unit>.json). q = question, c = right answer, w = wrong answers, e = why."""
-    write(OUT_DIR / "play" / "index.html", (template_dir / "index.html").read_text(encoding="utf-8").replace("{{version}}", asset_version()))
-    options = []
-    for path in sorted((ROOT / "content" / "tests").glob("*.json")):
-        test = json.loads(path.read_text(encoding="utf-8"))
+# Course questions that only make sense beside their lesson. Blast Off Quiz leaves them out.
+QUIZ_SET_SKIP = re.compile(r"\b(this (course|site|case)|than by 100 here|(the|this) shop|shop database|yellow Fix this box|Where does the language name go|"
+                           r"Why is total = 0 inside|The question and the buttons are empty|"
+                           r"(games|customers|orders|order_items|flat_orders|staff|visits) table|(FROM|points at the) games)\b", re.I)
+
+
+def quiz_set_row(ask, right, wrong, explain, secs=0):
+    """One ready-made question for Blast Off Quiz, or None if it does not fit on the game screen.
+    q = question, c = right answer, w = wrong answers (none for True or False), e = why, s = seconds, for questions that need working out."""
+    row = {"q": ask, "c": right, "e": explain or ""}
+    if {right, *wrong} != {"True", "False"}:
+        row["w"] = wrong
+    if secs:
+        row["s"] = secs
+    fits = len(ask) <= 240 and all(len(a) <= 120 for a in [right, *wrong])
+    return row if fits and len({a.strip().lower() for a in [right, *wrong]}) == len(wrong) + 1 else None   # the quiz builder treats T and t as the same answer
+
+
+def quiz_set_tests(course_key):
+    """The unit tests of one school course, in menu order: [(unit, rows)]. A new file in content/tests joins by itself."""
+    out = []
+    for _, topics in MENU[course_key]:
+        for topic in topics:
+            path = ROOT / "content" / "tests" / (topic.lower().replace(" ", "-") + ".json")
+            if path.exists():
+                test = json.loads(path.read_text(encoding="utf-8"))
+                out.append((topic, [quiz_set_row(q["q"], *((str(q["tf"]), [str(not q["tf"])]) if "tf" in q else (q["correct"], q["wrong"])), q.get("explain"))
+                                    for q in test["questions"] + test.get("questions_b", [])]))
+    return out
+
+
+def quiz_set_cs_lessons():
+    """The IGCSE Computer Science lesson activities (scripts/cs_lessons/<lesson>_data.py): [(lesson, rows)]."""
+    folder, out = ROOT / "scripts" / "cs_lessons", []
+    sys.path.insert(0, str(folder))
+    for lesson in json.loads(LESSONS_FILE.read_text(encoding="utf-8")):
+        name = lesson["id"].replace("-", "_") + "_data"
+        if lesson.get("course_key") == "igcse-cs" and lesson.get("status") == "published" and (folder / f"{name}.py").exists():
+            rows = []
+            for q in (q for activity in importlib.import_module(name).ACTIVITIES for q in activity["items"]):
+                right, wrong = (str(q["tf"]), [str(not q["tf"])]) if "tf" in q else (q["correct"], q["wrong"])
+                rows.append(quiz_set_row(q["ask"] + (" " + q["code"] if q.get("code") else ""), right, wrong, q["explain"], 60 if q.get("code") else 0))
+            out.append((lesson["title"], rows))
+    sys.path.remove(str(folder))
+    return out
+
+
+def quiz_set_course(slug):
+    """The quick questions of one online course, section by section: [(section, rows)]. Questions about a program, sheet, page
+    or circuit shown beside them are left out, because the game shows only words."""
+    folder, out = ROOT / "content" / slug, []
+    for number, section in enumerate(json.loads((folder / "course.json").read_text(encoding="utf-8"))["sections"], 1):
         rows = []
-        for q in test["questions"] + test.get("questions_b", []):
-            row = {"q": q["q"], "c": ("True" if q["tf"] else "False") if "tf" in q else q["correct"], "e": q.get("explain", "")}
-            if "tf" not in q:
-                row["w"] = q["wrong"]
-            if len(row["q"]) <= 240 and all(len(a) <= 120 for a in [row["c"], *row.get("w", [])]):   # what fits on the game screen
-                rows.append(row)
-        write(OUT_DIR / "tools" / "quiz-sets" / f"{path.stem}.json", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
-        options.append((path.stem, path.stem.replace("-", " ").capitalize().replace("ict", "ICT").replace("Ict", "ICT")))
-    for tool in TOOLS:   # the list of units, and the stylesheet's version, on the tool page
+        for lesson in json.loads((folder / section["file"]).read_text(encoding="utf-8"))["lessons"] if section.get("file") else []:
+            for step in lesson["steps"]:
+                if step["type"] != "quiz" or set(step) - {"type", "ask", "options", "answer", "explain", "pos", "title", "remember", "project"} or QUIZ_SET_SKIP.search(step["ask"]):
+                    continue
+                words = [step["ask"], *step["options"], step["explain"]]
+                if slug in ("css-course", "html-course-2"):   # these two mark code words with tags, which the game would show as text
+                    words = [html.unescape(re.sub(r"<code>(.*?)</code>", r"\1", w)) if "</code>" in w else w for w in words]
+                    words[0] = re.sub(r"<strong>(\w.*?)</strong>", r"\1", words[0])
+                if slug.startswith("sql-"):   # an ER line typed as &lt;
+                    words = [html.unescape(w) for w in words]
+                ask, *options, explain = words
+                rows.append(quiz_set_row(ask, options[step["answer"]], [o for k, o in enumerate(options) if k != step["answer"]], explain))
+        out.append((f"{number}. {section['title']}", rows))
+    return out
+
+
+def write_blast_off(template_dir):
+    """Blast Off Quiz: the players' page (/play/, from content/play/index.html) and the ready-made questions, one JSON file for
+    each part of the site (tools/quiz-sets/<part>.json): [{"n": unit, lesson or section, "qs": [quiz_set_row, ...]}, ...].
+    A part is listed on the page as soon as it has questions, so KS3 ICT appears with its first unit test."""
+    write(OUT_DIR / "play" / "index.html", (template_dir / "index.html").read_text(encoding="utf-8").replace("{{version}}", asset_version()))
+    groups = [("School courses", [(key, label, lambda key=key: quiz_set_tests(key) + (quiz_set_cs_lessons() if key == "igcse-cs" else []))
+                                  for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT"))])]
+    groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
+    groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys]))
+    options = ""
+    for heading, parts in groups:
+        listed = ""
+        for key, label, read in parts:
+            units, seen = [], set()
+            for name, rows in read():
+                rows = [r for r in rows if r and not ((r["q"], r["c"]) in seen or seen.add((r["q"], r["c"])))]   # the same question is used once
+                if rows:
+                    units.append({"n": name, "qs": rows})
+            if units:
+                write(OUT_DIR / "tools" / "quiz-sets" / f"{key}.json", json.dumps(units, ensure_ascii=False, separators=(",", ":")))
+                listed += f'<option value="{key}">{esc(label)}</option>'
+        if listed:
+            options += f'<optgroup label="{esc(heading)}">{listed}</optgroup>'
+    for tool in TOOLS:   # the list of parts, and the stylesheet's version, on the tool page
         if tool["id"] == "blast-off-quiz":
-            tool["body"] = (tool["body"].replace("{{version}}", asset_version())
-                            .replace("{{quiz_sets}}", "".join(f'<option value="{value}">{esc(label)}</option>' for value, label in options)))
+            tool["body"] = tool["body"].replace("{{version}}", asset_version()).replace("{{quiz_sets}}", options)
 
 
 def tool_heading(tool):

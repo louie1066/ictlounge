@@ -236,14 +236,28 @@
     open = -1; draw();
   }
   const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  $("[data-ready]").addEventListener("click", async () => {
-    const pick = $("[data-ready-pick]"), n = Number($("[data-ready-count]").value); if (!pick.value) return say("Choose a unit first.", true);
+  // Ready-made questions: choosing a part of the site loads its units (quiz-sets/<part>.json, made by generate.py) into the second list.
+  let units = [];
+  $("[data-ready-part]").addEventListener("change", async (e) => {
+    const part = e.target.value, pick = $("[data-ready-pick]"), option = (v, text) => '<option value="' + v + '">' + esc(text) + "</option>";
+    units = []; pick.disabled = true; pick.innerHTML = option("", part ? "Loading..." : "Choose a part of the site first");
+    if (!part) return;
     try {
-      const r = await fetch("quiz-sets/" + pick.value + ".json"); if (!r.ok) throw new Error("load");
-      const all = mix(await r.json()).slice(0, n);
-      if (!quiz.title) quiz.title = pick.options[pick.selectedIndex].text;
-      add(all.map((x) => { const q = blank(); q.q = x.q; q.explain = x.e || ""; const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
-    } catch (e) { say("The questions could not be loaded. Check your internet connection.", true); }
+      const r = await fetch("quiz-sets/" + part + ".json"); if (!r.ok) throw new Error("load");
+      const all = await r.json(); if (e.target.value !== part) return;   // another part was chosen while this one was loading
+      units = all; const total = all.reduce((n, u) => n + u.qs.length, 0);
+      pick.innerHTML = (all.length > 1 ? option("all", "All of them (" + total + " questions)") : "") + all.map((u, i) => option(i, u.n + " (" + u.qs.length + ")")).join(""); pick.disabled = false;
+    } catch (err) { if (e.target.value === part) { e.target.value = ""; pick.innerHTML = option("", "Choose a part of the site first"); say("The questions could not be loaded. Check your internet connection.", true); } }
+  });
+  $("[data-ready]").addEventListener("click", () => {
+    const part = $("[data-ready-part]"), pick = $("[data-ready-pick]").value, n = Number($("[data-ready-count]").value);
+    if (!part.value) return say("Choose a part of the site first.", true);
+    if (!units.length) return say("The questions are still loading. Try again in a moment.", true);
+    const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct])));
+    const left = (pick === "all" ? units.flatMap((u) => u.qs) : units[pick].qs).filter((x) => !used.has(key(x.q, x.c))), some = mix(left).slice(0, n);
+    if (!some.length) return say("All of these questions are already in your quiz. Choose another unit or section.", true);
+    if (!quiz.title) quiz.title = (pick === "all" ? part.options[part.selectedIndex].text : units[pick].n.replace(/^\d+\. /, "")).slice(0, 80);
+    add(some.map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
   });
   $("[data-clear]").addEventListener("click", () => { undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw("textarea"); say("Started a new quiz."); $("[data-undo-all]").hidden = false; });
   let undoAll = null;
