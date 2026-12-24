@@ -172,9 +172,17 @@
   },
   {
    "number": 3,
+     "picture": {"src": "logic-course-2/section-3-threes.svg", "width": 480, "height": 340,
+                 "alt": "A circuit with three gates: XOR and NOT join to an AND gate, with the inputs A, B and S and a lamp. Below, Glitch the gremlin wears a mask and holds a key next to a safe with two keys"},
    "title": "Threes: the Exam Skills",
-   "summary": "Go between circuits, expressions, truth tables and problem statements, just as in the exam. The first four lessons are here now. Four more are coming soon.",
-   "file": "section-3.json"
+   "summary": "Go between circuits, expressions, truth tables and problem statements, just as in the exam. Then build the warning light of a two-key safe.",
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "worksheet": {
+    "online": "worksheet-3.json",
+    "file": "logic-course-2/section-3-worksheet.pdf",
+    "answer": "logic-course-2/section-3-answers.pdf"
+   }
   },
   {
    "number": 4,
