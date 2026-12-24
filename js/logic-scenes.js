@@ -367,6 +367,93 @@
   function choc(x, y) { return rect(x, y, 22, 28, "#7c2d12", 'rx="2" stroke="' + INK + '" stroke-width="2"') + line("M" + (x + 11) + " " + (y + 2) + "V" + (y + 14) + "M" + (x + 2) + " " + (y + 8) + "H" + (x + 20), "#fdba74", 1.5) + rect(x, y + 14, 22, 14, "#ef4444", 'stroke="' + INK + '" stroke-width="1.5"'); }
   function bar(x, name) { return when(name, '<g transform="translate(' + x + ' 79)">' + choc(0, 0) + "</g>") + when("!" + name, rect(x, 100, 22, 7, "none", 'stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3"')); }
 
+  /* ---- Logic Gates Advanced, Section 2 ---- */
+
+  // The dragon again, with a bell that rings when it is awake: the same picture with X turned round
+  SCENES.bell = {
+    say: { L: SCENES.dragon.say.L, N: SCENES.dragon.say.N, X: ["Zzz. The dragon sleeps, and the bell is quiet.", "Ding dong! The dragon is awake. Run!"] },
+    art: SCENES.dragon.art.replace(/data-when="(!?)X"/g, function (m, no) { return 'data-when="' + (no ? "" : "!") + 'X"'; }) +
+      '<g transform="translate(-24 0)">' + line("M232 0V18", INK, 5) + moves("wobble", line("M212 50q8 -6 8 -20a12 12 0 0 1 24 0q0 14 8 20z", INK, 2.5, "#facc15") + dot(232, 54, 5, "#a16207")) + when("X", line("M204 28q-7 10 0 20M194 24q-10 14 0 28M260 28q7 10 0 20M270 24q10 14 0 28", "#dc2626", 3)) + "</g>"
+  };
+
+  // The robot waiter. tray(angle): his tray, with or without the soup
+  function tray(angle) {
+    return '<g transform="rotate(' + angle + ' 206 62)">' + rect(168, 60, 78, 6, "#94a3b8", 'rx="3" stroke="' + INK + '" stroke-width="2"') + when("S", line("M186 42h42q-2 18 -21 18t-21 -18z", INK, 2, "#ffffff") + oval(207, 42, 21, 5, "#f97316")) + "</g>";
+  }
+  SCENES.waiter = {
+    say: { L: ["The tray is not level.", "The tray is level."], S: ["There is no soup.", "There is soup on the tray."], X: ["Stop! The robot waits, and the soup stays in the bowl.", "The robot walks to your table."] },
+    art: sky("#fef3c7", "#b45309") + '<g transform="translate(236 0)">' + rect(20, 88, 62, 6, "#7c2d12") + line("M50 94V118M36 118H64", "#7c2d12", 5) + dot(50, 62, 14, "#fcd9b6") + line("M36 60a14 14 0 0 1 28 0q-14 -8 -28 0z", INK, 2, "#111827") + eyes(50, 63, 5) + line("M45 70q5 4 10 0", INK, 2) + rect(36, 76, 28, 12, "#3b82f6") + "</g>" +
+      moves("wobble", line("M146 100V114H138M166 100V114H174", INK, 6) + rect(134, 58, 44, 44, "#38bdf8", 'rx="8" stroke="' + INK + '" stroke-width="3"') + rect(136, 26, 40, 28, "#e2e8f0", 'rx="8" stroke="' + INK + '" stroke-width="3"') + line("M156 26v-10", INK, 3) + dot(156, 14, 4, "#ef4444") + dot(147, 38, 4.5, "#1d4ed8", NONE) + dot(165, 38, 4.5, "#1d4ed8", NONE) +
+        either("X", line("M148 48h16", INK, 2), line("M147 46q9 7 18 0", INK, 2)) + line("M150 62l6 4l6 -4v8l-6 -4l-6 4z", INK, 1.5, "#dc2626") + line("M178 74L206 66", INK, 8) + line("M178 74L206 66", "#38bdf8", 4) + either("L", tray(16), tray(0))) +
+      when("X", line("M118 74h-20M118 88h-28M118 102h-20", "#b45309", 4)) + when("!X", dot(64, 56, 23, "#dc2626", 'stroke="#ffffff" stroke-width="3"') + word(64, 61, "STOP", 13, "#ffffff")) + tag(202, 98, "L") + tag(229, 98, "S")
+  };
+
+  // The canoe from the side. Each person has a paddle
+  function paddler(x, name, shirt, hair, side) {
+    return line("M" + (x - 10) + " 92V70q0 -9 10 -9t10 9V92Z", INK, 2, shirt) + dot(x, 47, 13, "#fcd9b6") + line("M" + (x - 13) + " 46a13 13 0 0 1 26 0q-13 -8 -26 0z", INK, 2, hair) + eyes(x, 49, 5) + either("X", oval(x, 56, 3, 3.5, INK), line("M" + (x - 5) + " 55q5 4 10 0", INK, 2)) +
+      either(name, line("M" + (x - 14) + " 78H" + (x + 20), "#92400e", 5), line("M" + (x + 4 * side) + " 62L" + (x + 26 * side) + " 116", "#92400e", 5) + oval(x + 28 * side, 119, 6, 11, "#facc15"));
+  }
+  function waves(y, big, c) { var d = "M0 " + y; for (var k = 0; k < 8; k++) { d += "q10 " + -big + " 20 0t20 0"; } return '<path d="' + d + 'V140H0Z" fill="' + c + '" fill-opacity=".9"/>'; }
+  SCENES.canoe = {
+    say: { L: ["The person on the left rests.", "The person on the left paddles."], R: ["The person on the right rests.", "The person on the right paddles."], W: ["The water is calm.", "The water is wild."], X: ["Splash! The canoe tips over. Everyone is wet.", "Everyone is dry. Well done!"] },
+    art: either("W", sky("#bae6fd"), sky("#94a3b8") + line("M250 6l-10 16h12l-8 16", "#facc15", 4)) + when("!W", dot(286, 26, 13, "#facc15", 'stroke="#ca8a04" stroke-width="2"')) + when("W", waves(98, 16, "#0369a1")) + when("!W", waves(104, 5, "#38bdf8")) +
+      either("X", '<g transform="rotate(-24 160 100)">' + canoe() + "</g>" + line("M70 74q-12 -14 -22 -2M86 62q-4 -16 -18 -14M236 60q8 -16 22 -10M250 78q14 -10 22 4", "#e0f2fe", 5), canoe()) + when("W", waves(118, 14, "#0284c7")) + when("!W", waves(120, 4, "#0ea5e9")) + tag(104, 18, "L") + tag(216, 18, "R") + tag(22, 22, "W")
+  };
+  function canoe() { return paddler(116, "L", "#ef4444", "#7c2d12", -1) + paddler(204, "R", "#22c55e", "#111827", 1) + line("M52 82Q66 116 100 116H220Q254 116 268 82Q240 94 160 94T52 82Z", INK, 3, "#b45309"); }
+
+  // The shy yeti behind his rock
+  SCENES.yeti = {
+    say: { L: ["Nobody is on the left path.", "Someone is on the left path."], R: ["Nobody is on the right path.", "Someone is on the right path."], S: ["The spell is off.", "The spell is on."], X: ["The yeti hides behind his rock.", "The yeti comes out and waves!"] },
+    art: either("S", sky("#bfdbfe", "#f8fafc"), sky("#ddd6fe", "#f8fafc")) + line("M30 116L88 30L120 78L160 14L204 80L238 36L296 116Z", "#64748b", 2, "#cbd5e1") + line("M74 50L88 30L101 50q-7 -6 -13 0t-14 0zM145 38L160 14L176 38q-8 -7 -15 0t-16 0zM225 54L238 36L250 54q-7 -5 -12 0t-13 0z", "#64748b", 1.5, "#ffffff") +
+      go("0,-52px", moves("wobble", line("M136 196V94q0 -26 24 -26t24 26V196Z", INK, 2.5, "#ffffff") + line("M138 104L118 86M182 104L202 86", INK, 13) + line("M138 104L118 86M182 104L202 86", "#ffffff", 9) + oval(160, 91, 16, 13, "#93c5fd") + eyes(160, 88, 6) + either("X", line("M155 96h10", INK, 2), line("M153 95q7 7 14 0", INK, 2)) + line("M146 72l-6 -8M174 72l6 -8", INK, 3))) +
+      line("M112 128Q108 104 128 98Q142 82 164 90Q192 86 200 104Q214 112 208 128Z", INK, 3, "#78716c") + line("M134 108l14 -6M176 104l12 6", "#44403c", 3) + rect(0, 126, 320, 14, "#f8fafc", NONE) +
+      when("L", '<g transform="translate(-4 20) scale(.86)">' + person(52, 60, "#ef4444", "#7c2d12") + "</g>") + when("R", '<g transform="translate(44 20) scale(.86)">' + person(264, 60, "#2563eb", "#111827") + "</g>") + when("S", moves("flash", star(120, 22, 8) + star(206, 26, 8) + star(182, 10, 6))) +
+      tag(80, 128, "L") + tag(240, 128, "R") + tag(300, 18, "S")
+  };
+
+  // A goat from the side, looking right. s: its size
+  function goat(x, y, s, coat) {
+    return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">' + line("M-14 8V24M-6 8V24M8 8V24M15 8V24", INK, 5) + line("M-14 8V24M-6 8V24M8 8V24M15 8V24", coat, 2.5) + oval(0, 0, 21, 12, coat) + line("M-20 -4l-7 -7", INK, 3) + line("M12 -6L20 -22L36 -16L34 -9L24 -7L19 4Z", INK, 2, coat) + line("M22 -22q-2 -12 -12 -11M27 -21q1 -12 -8 -15", INK, 3) + dot(27, -16, 1.8, INK, NONE) + line("M30 -8l1 8", INK, 2.5) + "</g>";
+  }
+  SCENES.goats = {
+    say: { B: ["The big goat waits.", "The big goat is on the bridge."], L: ["The little goat waits.", "The little goat is on the bridge."], S: ["The weather is fine.", "There is a storm!"], X: ["Creak! The bridge is not safe.", "The bridge is safe."] },
+    art: either("S", sky("#bae6fd"), sky("#64748b")) + when("!S", dot(160, 22, 13, "#facc15", 'stroke="#ca8a04" stroke-width="2"')) + when("S", oval(150, 18, 32, 12, "#334155") + oval(178, 22, 28, 11, "#334155") + line("M160 32l-9 13h11l-7 13", "#facc15", 4) + line("M120 36l-5 12M134 40l-5 12M192 38l-5 12M206 34l-5 12", "#bae6fd", 2.5)) +
+      rect(84, 128, 152, 12, "#0ea5e9", NONE) + rect(0, 88, 84, 52, "#65a30d") + rect(236, 88, 84, 52, "#65a30d") + rect(80, 58, 7, 32, "#78350f") + rect(233, 58, 7, 32, "#78350f") +
+      either("X", line("M84 90Q160 124 236 90", INK, 8) + line("M84 90Q160 124 236 90", "#d97706", 5) + line("M84 62Q160 100 236 62", "#78350f", 3) + rect(124, 111, 72, 19, "#b91c1c", 'rx="5" stroke="#ffffff" stroke-width="2"') + word(160, 126, "CREAK!", 14, "#ffffff"), line("M84 90Q160 100 236 90", INK, 8) + line("M84 90Q160 100 236 90", "#d97706", 5) + line("M84 62Q160 76 236 62", "#78350f", 3)) +
+      when("!B", goat(36, 64, 1, "#e7e5e4")) + when("B", either("X", goat(120, 78, 1, "#e7e5e4"), goat(120, 69, 1, "#e7e5e4"))) + when("!L", goat(280, 71, 0.7, "#d6a77a")) + when("L", either("X", goat(196, 84, 0.7, "#d6a77a"), goat(196, 76, 0.7, "#d6a77a"))) + tag(36, 114, "B") + tag(284, 114, "L") + tag(24, 20, "S")
+  };
+
+  // The astronaut at the airlock. On the left the inside of the ship, on the right the door to space
+  SCENES.astronaut = {
+    say: { A: ["The airlock is closed.", "The airlock is open."], G: ["The gloves are off.", "The gloves are on."], H: ["The helmet is off.", "The helmet is on."], X: ["Danger! The suit is not complete.", "All clear!"] },
+    art: sky("#cbd5e1", "#64748b") + rect(206, 14, 90, 104, "#0f172a", 'rx="8" stroke="' + INK + '" stroke-width="4"') + [[222, 32], [250, 26], [280, 40], [232, 66], [270, 78], [246, 100], [284, 104]].map(function (p) { return dot(p[0], p[1], 1.8, "#ffffff", NONE); }).join("") + dot(258, 54, 11, "#f97316", 'stroke="#7c2d12" stroke-width="2"') + line("M241 60q18 0 34 -13", "#fcd34d", 3) +
+      when("!A", rect(209, 17, 84, 98, "#94a3b8", 'rx="6" stroke="' + INK + '" stroke-width="3"') + dot(251, 52, 15, "#1e293b", 'stroke="' + INK + '" stroke-width="3"') + rect(224, 86, 54, 9, "#facc15")) +
+      rect(16, 12, 84, 30, "#0f172a", 'rx="6" stroke="' + INK + '" stroke-width="3"') + either("X", moves("flash", rect(19, 15, 78, 24, "#dc2626", 'rx="4"') + word(58, 32, "DANGER", 14, "#ffffff")), rect(19, 15, 78, 24, "#166534", 'rx="4"') + word(58, 32, "ALL CLEAR", 13, "#ffffff")) +
+      line("M144 100V118M164 100V118", INK, 17) + line("M144 100V118M164 100V118", "#f8fafc", 12) + line("M132 74L116 92M176 74L192 92", INK, 15) + line("M132 74L116 92M176 74L192 92", "#f8fafc", 10) + rect(130, 62, 48, 42, "#f8fafc", 'rx="10" stroke="' + INK + '" stroke-width="3"') + rect(142, 76, 24, 14, "#38bdf8", 'rx="3" stroke="' + INK + '" stroke-width="2"') +
+      either("G", dot(113, 96, 6, "#fcd9b6") + dot(195, 96, 6, "#fcd9b6"), dot(113, 96, 9, "#f97316") + dot(195, 96, 9, "#f97316")) + dot(154, 46, 14, "#fcd9b6") + line("M140 45a14 14 0 0 1 28 0q-14 -9 -28 0z", INK, 2, "#7c2d12") + eyes(154, 48, 5) + either("X", oval(154, 55, 3, 3.5, INK), line("M149 53q5 4 10 0", INK, 2)) +
+      when("H", dot(154, 43, 23, "#bae6fd", 'fill-opacity=".45" stroke="' + INK + '" stroke-width="4"') + line("M140 32q5 -7 13 -7", "#ffffff", 4)) + when("!H", '<g transform="translate(54 98)">' + dot(0, 0, 19, "#bae6fd", 'fill-opacity=".6" stroke="' + INK + '" stroke-width="4"') + "</g>") + tag(304, 128, "A") + tag(92, 74, "G") + tag(190, 28, "H")
+  };
+
+  // The match checker: two socks on a machine. 1 = striped, 0 = plain
+  function sock(x, striped) {
+    var d = "M" + x + " 34h26v34l20 14q6 14 -8 16h-18q-20 -6 -20 -22z";
+    return line(d, INK, 2.5, striped ? "#fef3c7" : "#60a5fa") + (striped ? line("M" + (x + 2) + " 44h22M" + (x + 2) + " 55h22M" + (x + 2) + " 66h22M" + (x + 6) + " 79l22 -8M" + (x + 14) + " 92l22 -10", "#dc2626", 5) : "");
+  }
+  function socks(more) {
+    return sky("#e0e7ff", "#6366f1") + rect(14, 22, 176, 94, "#cbd5e1", 'rx="12" stroke="' + INK + '" stroke-width="3"') + rect(24, 28, 156, 78, "#f8fafc", 'rx="8" stroke="' + INK + '" stroke-width="2"') + either("L", sock(38, false), sock(38, true)) + either("R", sock(116, false), sock(116, true)) +
+      either("X", dot(216, 46, 15, "#dc2626") + line("M209 39l14 14m0 -14l-14 14", "#ffffff", 4), dot(216, 46, 15, "#16a34a") + line("M208 46l6 7l10 -13", "#ffffff", 4)) + tag(32, 128, "L") + tag(172, 128, "R") + more +
+      when("X", rect(246, 78, 60, 40, "#d97706", 'rx="4" stroke="' + INK + '" stroke-width="3"') + word(276, 103, "YES", 17, "#ffffff") + moves("wobble", '<g transform="translate(236 30) scale(.55)">' + either("L", sock(24, false), sock(24, true)) + either("R", sock(70, false), sock(70, true)) + "</g>")) +
+      when("!X", '<g transform="translate(238 52) scale(.74)">' + line("M20 78Q14 40 28 34L30 20L38 30L46 14L54 30L64 20L64 34Q78 42 72 78Q66 84 60 79Q53 86 46 79Q39 86 32 79Q26 84 20 78Z", INK, 2.5, "#a855f7") + [[32, 48, 7], [46, 42, 8], [60, 48, 7]].map(function (e) { return dot(e[0], e[1], e[2], "#ffffff") + dot(e[0], e[1] + 1, 3, INK, NONE); }).join("") + line("M34 62q12 -8 24 0", INK, 3) + "</g>" + '<g transform="translate(244 28) scale(.42) rotate(24)">' + either("L", sock(24, false), sock(24, true)) + "</g>");
+  }
+  SCENES.socks = {
+    say: { L: ["The left sock is plain.", "The left sock is striped."], R: ["The right sock is plain.", "The right sock is striped."], X: ["No match. A sock lands on Glitch!", "It is a match! The pair goes into the box."] },
+    art: socks("")
+  };
+  SCENES.oddsocks = {
+    say: { L: SCENES.socks.say.L, R: SCENES.socks.say.R, S: ["Today is Odd Sock Day.", "Today is a normal day."], X: ["No. A sock lands on Glitch!", "Yes! The pair goes into the box."] },
+    art: socks(rect(52, 2, 100, 20, "#ffffff", 'rx="5" stroke="' + INK + '" stroke-width="2"') + either("S", word(102, 17, "ODD SOCK DAY", 12, "#b91c1c"), word(102, 17, "MATCHING", 13, "#166534")) + tag(170, 12, "S"))
+  };
+
   // Makes the picture. set(values, x) shows a row; x is null when the output is not known yet. win() adds the stars
   function make(name) {
     var s = SCENES[name], box = document.createElement("div"), text = document.createElement("p");

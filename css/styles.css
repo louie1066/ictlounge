@@ -9932,6 +9932,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 /* Logic Gates Advanced has up to six gate buttons: three to a row on phones, and two rows in full screen when one row is too wide */
 @media (max-width: 767.98px) { .lb-add:first-child:nth-last-child(n+4), .lb-add:first-child:nth-last-child(n+4) ~ .lb-add { flex: 0 0 calc((100% - 16px) / 3); } }
 @media (max-width: 359.98px) { .lb-add:first-child:nth-last-child(n+4) svg, .lb-add:first-child:nth-last-child(n+4) ~ .lb-add svg { width: 32px; } }
+@media (max-width: 359.98px) { .lb-bar:has(> .lb-add[aria-label*="NAND"]) > .lb-add svg { width: 32px; } }   /* three buttons with the long name NAND */
 @media (min-width: 640px) and (max-width: 899.98px) { .lb--full > .lb-bar:not(.lb-edit):has(> .lb-add:nth-child(4)) { flex: 0 1 auto; flex-wrap: wrap; } }
 
 /* Circuits in lessons and notes, and the truth table to fill in */

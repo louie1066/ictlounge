@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A circuit with two gates. Gate 1 and gate 2 have a number. Below, three steps: 1, write gate 1, A OR B. 2, put it in brackets. 3, write NAND C after it. So X = (A OR B) NAND C.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From circuit to expression</text>
+  <rect x="16" y="58" width="608" height="194" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="112" y="122.8" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="112" y="168.8" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M132.5 112.0H158.0V118.0H184.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M132.5 158.0H158.0V152.0H184.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M183.0 118.0H211.1" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M183.0 152.0H211.1" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M291.8 135.0H315.6" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(186.4 92.5) scale(1.7)" fill="#ffffff" stroke="#1e293b" stroke-width="2.35" stroke-linejoin="round"/>
+  <text x="112" y="214.8" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <path d="M315.1 135.0H337.2V152.5H363.2" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M132.5 204.0H337.2V186.5H363.2" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M362.2 152.5H382.6" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M362.2 186.5H382.6" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M474.4 169.5H494.8" stroke="#1e293b" stroke-width="4" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(365.6 127.0) scale(1.7)" fill="#ffffff" stroke="#1e293b" stroke-width="2.35" stroke-linejoin="round"/>
+  <circle cx="467.6" cy="169.5" r="6.8" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
+  <text x="514.3" y="180.3" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <circle cx="239" cy="135" r="16" fill="#6d28d9"/>
+  <text x="239" y="143" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <circle cx="418" cy="170" r="16" fill="#1d4ed8"/>
+  <text x="418" y="178" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <rect x="16" y="264" width="608" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="36" y="302" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Write gate 1</text>
+  <text x="604" y="302" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A OR B</text>
+  <rect x="16" y="332" width="608" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="36" y="370" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Put it in brackets</text>
+  <text x="604" y="370" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A OR B)</text>
+  <rect x="16" y="400" width="608" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="438" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Write gate 2</text>
+  <text x="604" y="438" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A OR B) NAND C</text>
+</svg>

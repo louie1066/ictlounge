@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three steps to draw the circuit for X = NOT (A NOR B). Step 1: do the brackets first. Draw a NOR gate and join A and B to it. Step 2: draw the last gate. It is NOT. Join the NOR gate to it. Step 3: join the last gate to X.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Build X = NOT (A NOR B)</text>
+  <rect x="16" y="58" width="608" height="128" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="34" y="114" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Brackets first</text>
+  <text x="34" y="146" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">NOR gate, joined</text>
+  <text x="34" y="171" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">to A and B</text>
+  <text x="306" y="107.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="306" y="155.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M322.3 99.0H332.8V109.5H343.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M322.3 147.0H332.8V136.5H343.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M342.8 109.5H363.7" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M342.8 136.5H363.7" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M431.9 123.0H448.1" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M9 5C17 16 17 34 9 45H24C39 45 50 37 56 25C50 13 39 5 24 5Z" transform="translate(345.5 89.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.22" stroke-linejoin="round"/>
+  <circle cx="426.5" cy="123.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="388.7" y="127.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOR</text>
+  <text x="463.70000000000005" y="131.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve"></text>
+  <rect x="16" y="195" width="608" height="128" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="251" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. The last gate</text>
+  <text x="34" y="283" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">NOT gate, joined</text>
+  <text x="34" y="308" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">to the NOR gate</text>
+  <text x="306" y="244.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="306" y="292.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M322.3 236.0H332.8V246.5H343.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M322.3 284.0H332.8V273.5H343.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M342.8 246.5H363.7" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M342.8 273.5H363.7" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M431.9 260.0H448.1" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M9 5C17 16 17 34 9 45H24C39 45 50 37 56 25C50 13 39 5 24 5Z" transform="translate(345.5 226.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.22" stroke-linejoin="round"/>
+  <circle cx="426.5" cy="260.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="388.7" y="264.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOR</text>
+  <path d="M447.6 260.0H466.4" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M465.4 260.0H487.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M549.1 260.0H570.7" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(468.1 226.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.22" stroke-linejoin="round"/>
+  <circle cx="543.7" cy="260.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="504.55" y="264.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="586.3000000000001" y="268.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve"></text>
+  <rect x="16" y="332" width="608" height="128" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="388" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. The output</text>
+  <text x="34" y="420" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Join NOT to X</text>
+  <text x="306" y="381.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="306" y="429.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M322.3 373.0H332.8V383.5H343.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M322.3 421.0H332.8V410.5H343.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M342.8 383.5H363.7" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M342.8 410.5H363.7" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M431.9 397.0H448.1" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M9 5C17 16 17 34 9 45H24C39 45 50 37 56 25C50 13 39 5 24 5Z" transform="translate(345.5 363.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.22" stroke-linejoin="round"/>
+  <circle cx="426.5" cy="397.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="388.7" y="401.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOR</text>
+  <path d="M447.6 397.0H466.4" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M465.4 397.0H487.0" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M549.1 397.0H570.7" stroke="#1e293b" stroke-width="3" fill="none"/>
+  <path d="M14 6L52 25L14 44Z" transform="translate(468.1 363.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.22" stroke-linejoin="round"/>
+  <circle cx="543.7" cy="397.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="504.55" y="401.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="586.3000000000001" y="405.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+</svg>
