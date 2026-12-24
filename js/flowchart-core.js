@@ -777,7 +777,7 @@
     }
     return block([], "", 0).list;
   }
-  function arrow(t) { return t.replace(new RegExp("^(" + NAME + "\\s*(?:\\[[^\\]]*\\])?)\\s*(?:<-|\u2190|:=|=(?!=))\\s*"), "$1 \u2190 "); }
+  function arrow(t) { return t.replace(new RegExp("^(" + NAME + "(?:\\s*\\[[^\\]]*\\])?)\\s*(?:<-|\u2190|:=|=(?!=))\\s*"), "$1 \u2190 "); }
 
   function fromPseudocode(text) {
     const list = readPseudocode(text), chart = { words: ["Yes", "No"], shapes: [], lines: [] };

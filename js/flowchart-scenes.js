@@ -215,6 +215,53 @@
           end: good ? "The robot is ready for the day!" : s.end ? (rusty ? "Oh no! The robot gets rusty." : dirty ? "Oh no! The robot wears dirty clothes." : !dressed ? "Oh no! The robot forgot its clothes." : "The robot stops here.") : s.none ? "Zzz." : out ? "Off it goes." : brolly ? "It has an umbrella." : /wardrobe/i.test(now) ? "Are these clean?" : dressed ? (dirty ? "But the clothes are dirty!" : wet === undefined ? "It looks smart." : wet ? "What does it need?" : "No umbrella today.") : looks ? (clean ? "Now it can get dressed." : "Look again.") : up ? "Good morning! Beep, beep." : "" };
       }
     },
+    hello: {      // Section 2, Lesson 1: the robot says what the flowchart outputs
+      art: sky("#e0f2fe", "#a3e635") + line("M70 22V12", INK, 3) + dot(70, 10, 5, "#ef4444") + rect(36, 22, 68, 48, "#cbd5e1", 'rx="8" ' + EDGE) + rect(40, 74, 60, 46, "#a78bfa", 'rx="6" ' + EDGE) + line("M38 81l-14 22M102 81l15 -13", INK, 7) + slot("face") + slot("words"),
+      see: function (m) {
+        const typed = m.ins.length ? String(m.ins[m.ins.length - 1].value) : "", out = m.last, end = /^stop/i.test(m.now), known = !typed || (!!out && out.toLowerCase().indexOf(typed.toLowerCase()) >= 0), good = !!out && known, sad = !!out && !known;
+        const size = function (t, most) { return Math.max(11, Math.min(20, Math.floor(most / Math.max(1, t.length * 0.58)))); };
+        const bubble = out ? line("M118 52l-14 8l18 6z", INK, 2, "#ffffff") + rect(120, 22, 192, 58, "#ffffff", 'rx="12" ' + EDGE) + line("M119 53v12", "#ffffff", 3) + word(216, 57, short(out, 26), size(out, 178), sad ? "#b91c1c" : INK)
+          : typed ? dot(116, 48, 4, "#ffffff") + dot(128, 42, 6, "#ffffff") + rect(140, 18, 150, 46, "#ffffff", 'rx="23" ' + EDGE) + word(215, 47, short(typed, 14), 18) : "";
+        return { on: good, flags: {}, slots: { face: dot(56, 42, 6, typed || out ? "#22d3ee" : "#ffffff") + dot(84, 42, 6, typed || out ? "#22d3ee" : "#ffffff") + line(good ? "M56 57q14 9 28 0" : sad ? "M56 61q14 -9 28 0" : "M58 58h24", INK, 2.5), words: bubble },
+          say: out ? "The robot speaks." : typed ? "The robot keeps the word." : "The robot is ready.", end: good ? "It says: " + short(out, 40) : sad ? "Oh no! It does not say " + short(typed, 14) + "." : end ? "It says nothing." : typed ? "It thinks: " + short(typed, 14) : "It waits." };
+      }
+    },
+    score: {      // Section 2, Lesson 2: the scoreboard shows the value in the variable
+      art: sky("#dcfce7", "#4ade80") + rect(70, 108, 10, 14, "#475569") + rect(240, 108, 10, 14, "#475569") + rect(46, 8, 228, 102, "#1e293b", 'rx="10" ' + EDGE) + slot("board"),
+      see: function (m) {
+        const name = ["Score", "Level", "Lives", "Points", "Goals"].find(function (n) { return m.v(n) !== undefined; }), v = name && m.v(name), out = m.last;
+        return { on: !!out, flags: {}, slots: { board: word(160, 32, name || "Score", 18, "#f8fafc") + rect(106, 42, 108, 58, "#0f172a", 'rx="6" stroke="' + (name ? "#4ade80" : "#94a3b8") + '" stroke-width="3"' + (name ? "" : ' stroke-dasharray="7 5"')) + (name ? word(160, 88, short(v, 5), 44, "#facc15") : word(160, 77, "empty", 18, "#cbd5e1")) },
+          say: name ? "The box holds " + short(v, 8) + "." : "The box is empty.", end: out ? "The screen shows " + short(out, 20) + "." : name ? "One value at a time." : "It has no value yet." };
+      }
+    },
+    double: {      // Section 2, Lessons 3 and 5: the doubling machine
+      art: sky("#fef3c7", "#d97706") + rect(0, 96, 320, 12, "#334155", "") + line("M92 20h136l-18 26h-100z", INK, 2, "#94a3b8") + rect(100, 44, 120, 60, "#60a5fa", 'rx="8" ' + EDGE) + slot("sum") + slot("in") + slot("out"),
+      see: function (m) {
+        const n = m.v("Number"), out = m.last, num1 = typeof n === "number", right = out !== null && num1 && Number(out) === n * 2, wrong = out !== null && !right, a = m.v("Answer"), ball = function (x, y, t, c) { return rect(x - 27, y - 19, 54, 38, c, 'rx="8" ' + EDGE) + word(x, y + 7, short(t, 5), 20); };
+        return { on: right, flags: {}, slots: { sum: word(160, 81, a !== undefined ? short(a, 6) : "x 2", 26, "#ffffff"), in: n === undefined ? "" : a === undefined ? ball(160, 20, n, "#ffffff") : ball(48, 77, n, "#ffffff"), out: out !== null ? ball(272, 77, out, right ? "#86efac" : "#fca5a5") : "" },
+          say: n === undefined ? "The machine is empty." : "In goes " + short(n, 8) + ".", end: right ? "Out comes " + short(out, 8) + "." : wrong ? "Oh no! " + (num1 ? "Double " + short(n, 6) + " is " + short(n * 2, 8) + "." : "This is not a double.") : a !== undefined ? "The answer is ready." : n === undefined ? "It needs a number." : "Now it can work." };
+      }
+    },
+    pizza: {      // Section 2, Lesson 6: the project
+      art: sky("#ffedd5", "#fb923c") + slot("table"),
+      see: function (m) {
+        const p = m.v("Pizzas"), n = m.v("People"), all = m.v("Slices"), each = m.v("Share"), out = m.last, asked = n === undefined ? all : each, big = typeof p === "number" && p > 0, cut = big && (all === p * 10 ? 10 : 8), want = !big ? undefined : n === undefined ? p * cut : p * cut / n, right = out !== null && Math.abs(Number(out) - want) < 0.001, wrong = out !== null && !right;
+        let s = "";
+        const show = big ? Math.min(5, Math.floor(p)) : 0;
+        for (let k = 0; k < show; k++) {
+          const x = 36 + k * 62, y = 34;
+          s += dot(x, y, 26, "#d97706") + dot(x, y, 21, "#fde047", "") + dot(x - 8, y - 9, 4, "#dc2626", "") + dot(x + 9, y - 6, 4, "#dc2626", "") + dot(x + 1, y + 11, 4, "#dc2626", "");
+          if (all !== undefined) { for (let j = 0; j < cut; j++) { const a = 2 * Math.PI * j / cut; s += line("M" + x + " " + y + "l" + (26 * Math.cos(a)).toFixed(1) + " " + (26 * Math.sin(a)).toFixed(1), INK, 1.5); } }
+        }
+        if (big && p > 5) { s += rect(268, 4, 48, 24, "#ffffff", 'rx="12" ' + EDGE) + word(292, 21, "+" + short(p - 5, 4), 14); }
+        const people = typeof n === "number" && n > 0 ? Math.min(10, Math.floor(n)) : 0;
+        for (let k = 0; k < people; k++) { s += person((people > 5 ? 20 : 34) + k * (people > 5 ? 31 : 62), 124, 50, ["#3b82f6", "#22c55e", "#a855f7", "#ef4444", "#14b8a6"][k % 5], right ? true : wrong ? false : undefined); }
+        if (n > 10) { s += rect(268, 64, 48, 22, "#ffffff", 'rx="11" ' + EDGE) + word(292, 80, "+" + short(n - 10, 4), 14); }
+        if (all !== undefined && !people) { s += rect(80, 74, 160, 36, "#ffffff", 'rx="8" ' + EDGE) + word(160, 99, short(all, 6) + " slices", 20); }
+        return { on: right && n !== undefined, flags: {}, slots: { table: s || word(160, 60, "Pizza party!", 24) }, say: p === undefined ? "No pizza yet." : "Pizzas: " + short(p, 5) + "." + (n === undefined ? "" : " People: " + short(n, 5) + "."),
+          end: right ? (n === undefined ? short(out, 8) + " slices in total." : "Slices each: " + short(out, 8) + ". Yum!") : wrong ? "Oh no! " + (big ? "The answer should be " + short(want, 6) + "." : "Check the numbers.") : asked !== undefined ? "The sum is done." : all !== undefined ? "Slices in total: " + short(all, 6) + "." : p === undefined ? "How many will you order?" : n === undefined ? "Not cut yet." : "Everyone is hungry." };
+      }
+    },
     ride: {
       art: sky("#e0f2fe", "#86efac") + wheel(250, 62, 44) +
         rect(12, 14, 14, 104, "#fef9c3") + line("M26 48H72", "#dc2626", 3) + word(51, 43, "140 cm", 12, "#b91c1c") + line("M12 83h7M12 31h7M12 66h5M12 100h5", INK, 2) +

@@ -7285,7 +7285,7 @@ def load_pycourse(slug):
                     flow, cases = step.get("flow") or {}, (step.get("flow") or {}).get("cases", [])
                     if step["type"] == "code" and not (flow.get("answer") and cases and step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a flowchart task needs \"flow\" (with answer and cases), \"checks\" and \"solution\"")
-                    if any("in" in c for c in cases) and len(cases) < 3:   # one test can be passed by a flowchart that always shows the same answer
+                    if any(c.get("in") for c in cases) and len(cases) < 3:   # one test can be passed by a flowchart that always shows the same answer
                         sys.exit(f"{where}: a program needs at least 3 test inputs in \"cases\", with the edge values")
                     if any(c["type"] == "most" for c in step.get("checks", [])) and not flow.get("most"):
                         sys.exit(f"{where}: a \"most\" check needs \"most\" in \"flow\"")

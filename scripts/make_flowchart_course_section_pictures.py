@@ -33,4 +33,23 @@ p.raw(f'<svg x="250" y="68" width="220" height="204" viewBox="106 10 140 130" fo
 p.rect(250, 68, 220, 204, ("none", INK), 2)
 c.add(1, "section-1-everyday-flowcharts.svg", p)
 
+# 2 Your First Programs: input, process, output, and the doubling machine (from js/flowchart-scenes.js)
+SKY = ("#dbeafe", "#1d4ed8")
+p = Pic("A program in three symbols: INPUT Number, Answer \u2190 Number * 2, OUTPUT Answer. Beside it, the doubling machine takes in 7 and gives out 14")
+js2 = """const S=require('./js/flowchart-scenes.js').SCENES.double,v={Number:7,Answer:14};
+const g=S.see({v:n=>v[n],last:'14',outs:['14'],ins:[],did:[],answers:{},now:'STOP'});
+console.log(S.art.replace(/<g data-slot="(\\w+)"><\\/g>/g,(m,k)=>'<g>'+(g.slots[k]||'')+'</g>'))"""
+art = subprocess.run(["node", "-e", js2], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+for y, words, kind in ((20, "INPUT Number", SKY), (134, "Answer \u2190 Number * 2", YELLOW), (248, "OUTPUT Answer", SKY)):
+    if kind is SKY:
+        p.raw(f'<path d="M36 {y}H226L200 {y + 60}H10Z" fill="{kind[0]}" stroke="{kind[1]}" stroke-width="2.5" stroke-linejoin="round"/>')
+    else:
+        p.rect(10, y, 216, 60, kind, 2)
+    p.text(118, y + 37, words, 18, True)
+p.line("M118 80V132")
+p.line("M118 194V246")
+p.raw(f'<svg x="240" y="112" width="234" height="102" viewBox="0 0 320 140" font-family="Arial, Helvetica, sans-serif">{art}</svg>')
+p.rect(240, 112, 234, 102, ("none", INK), 2)
+c.add(2, "section-2-your-first-programs.svg", p)
+
 c.patch()

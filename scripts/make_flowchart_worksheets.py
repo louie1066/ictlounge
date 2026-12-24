@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.sync_api import sync_playwright   # noqa: E402
 from make_flowchart_section1 import FC, ALL, chart, choose, draw, until   # noqa: E402
+from make_flowchart_section2 import IO, io_chart, program   # noqa: E402
 from make_logic_worksheets import CSS, line   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +20,11 @@ CROSS, HUNGRY, DOOR = "Is the shop open?", "Is the bird hungry?", "Is the balloo
 
 def story(text, code, cases, *checks):
     d = draw("", "", code, "", symbols=ALL, cases=cases, checks=checks)
+    return {"text": text, "flow": d["flow"], "checks": [c["type"] for c in d["checks"]]}
+
+
+def sums(text, code, cases, *extra):      # a program to draw
+    d = program("", "", code, "", cases, symbols=IO, extra=extra)
     return {"text": text, "flow": d["flow"], "checks": [c["type"] for c in d["checks"]]}
 
 
@@ -42,12 +48,31 @@ SHEETS = {1: {
              story("Blow into the balloon until it is big. Then tie a knot.", [*until(DOOR, "Blow into the balloon"), "Tie a knot"],
                    {"Big after 1 blow": {DOOR: ["yes"]}, "Big after 3 blows": {DOOR: ["no", "no", "yes"]}}, "loop")],
     "mistake": {"text": "Ella draws a loop: \u201cEat a grape. Is the bowl empty?\u201d Her Yes arrow and her No arrow both go back to \u201cEat a grape\u201d. What is wrong?",
-                "options": ["The loop has no way out. The Yes arrow must go on to the next step.", "A loop must not have a question. She must take the diamond away.", "The arrows must go back to START. Then the flowchart begins again.", "Nothing is wrong. She eats grapes until the bowl is empty."]}}}
+                "options": ["The loop has no way out. The Yes arrow must go on to the next step.", "A loop must not have a question. She must take the diamond away.", "The arrows must go back to START. Then the flowchart begins again.", "Nothing is wrong. She eats grapes until the bowl is empty."]}},
+ 2: {
+    "symbols": ["io", "process", "terminator"],
+    "order": {"text": "A program works out the cost of some ice creams. One ice cream costs 2 dollars. Which step is first? Write a number for each step.",
+              "steps": ["START", "INPUT Cones", "Cost ← Cones * 2", "OUTPUT Cost", "STOP"],
+              "shown": ["Cost ← Cones * 2", "STOP", "INPUT Cones", "START", "OUTPUT Cost"]},
+    "follow": {**chart("A program with two inputs", "INPUT Days", "INPUT Pages", "Total ← Days * Pages", 'OUTPUT "Pages: ", Total'),
+               "asks": [["Days is 5 and Pages is 10. What does the screen show?", ["Pages: 50", "Pages: 15", "Pages: Total"]],
+                        ["Days is 7 and Pages is 1. What is in the variable Total at the end?", ["7", "8", "71"]],
+                        ["What is the purpose of this flowchart?", ["It works out how many pages you read", "It inputs two numbers", "It works out how many days are in a week"]]]},
+    "words": [["A named box that keeps a value is a", ".", ["variable", "bug", "program"]],
+              ["The sign for divide is", ".", ["/", "*", "-"]],
+              ["Text in an output goes in", ".", ["speech marks", "brackets", "a rectangle"]],
+              ["A mistake in a program is a", ".", ["bug", "test", "value"]]],
+    "gaps": {**io_chart(("terminator", "START"), ("io", "(1)"), ("process", "(2)"), ("io", "(3)"), ("terminator", "STOP"), name="Wheels"), "text": "One car has 4 wheels. A program asks how many cars there are. It works out the number of wheels and shows it. Which words go in each symbol?",
+             "right": ["INPUT Cars", "Wheels ← Cars * 4", "OUTPUT Wheels"], "extra": []},
+    "draw": [sums("Type the number of tables. Each table has 6 chairs. Show how many chairs there are.", ["INPUT Tables", "Chairs ← Tables * 6", "OUTPUT Chairs"], [([1], [6]), ([3], [18]), ([10], [60])], "Chairs ← Tables + 6"),
+             sums("Type the number of balloons. Then type the number of children. Show how many balloons each child gets.", ["INPUT Balloons", "INPUT Children", "Each ← Balloons / Children", "OUTPUT Each"], [([12, 3], [4]), ([20, 4], [5]), ([7, 1], [7])], "Each ← Children / Balloons")],
+    "mistake": {"text": "Omar draws START, then \u201cTotal ← Apples + Pears\u201d, then \u201cINPUT Apples\u201d, then \u201cINPUT Pears\u201d, then \u201cOUTPUT Total\u201d, then STOP. What is wrong?",
+                "options": ["The sum comes too early. Apples and Pears have no values yet, so the inputs must come first.", "OUTPUT Total must come before the sum. Then the screen shows the answer sooner.", "There are two inputs. A program can have only one input.", "Nothing is wrong. The order of the symbols does not matter."]}}}
 
 
 def picture(spec, width=None):
     """A flowchart (or one empty symbol) as SVG, from js/flowchart-core.js."""
-    js = "const F=require('./js/flowchart-core.js'),s=JSON.parse(process.argv[1]);console.log(F.toSvg(s.type?{words:['Yes','No'],shapes:[{id:1,type:s.type,text:'',x:200,y:26}],lines:[]}:F.fromPseudocode(s.code)))"
+    js = "const F=require('./js/flowchart-core.js'),s=JSON.parse(process.argv[1]);console.log(F.toSvg(s.type?{words:['Yes','No'],shapes:[{id:1,type:s.type,text:'',x:200,y:26}],lines:[]}:s.chart||F.fromPseudocode(s.code)))"
     svg = subprocess.run(["node", "-e", js, json.dumps(spec)], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     return svg.replace("<svg ", f'<svg style="width:{width};height:auto;max-width:100%" ', 1) if width else svg
 
@@ -57,7 +82,7 @@ def options(o, done):
 
 
 def sheet_html(q, done):
-    names = {"terminator": "Terminator", "process": "Process", "decision": "Decision"}
+    names = {"terminator": "Terminator", "process": "Process", "decision": "Decision", "io": "Input / output"}
     symbols = "".join(f'<div class="cell"><b>{"abc"[k]}</b>{picture({"type": s})}{line(names[s], done, "70%")}</div>' for k, s in enumerate(q["symbols"]))
     order = "".join(f'<div class="row">{line(str(q["order"]["steps"].index(s) + 1), done, "2.6rem")} {s}</div>' for s in q["order"]["shown"])
     asks = "".join(f'<div class="ask"><p><b>{"abc"[k]}</b> {a}</p>{options(o, done)}</div>' for k, (a, o) in enumerate(q["follow"]["asks"]))
@@ -89,7 +114,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         g = b.new_page()
-        for number, title in ((1, "Everyday Flowcharts"),):
+        for number, title in ((1, "Everyday Flowcharts"), (2, "Your First Programs")):
             (FC / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             for done, end in ((False, "worksheet"), (True, "answers")):
                 g.set_content(page(number, title, sheet_html(SHEETS[number], done), done))
