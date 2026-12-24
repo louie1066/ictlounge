@@ -73,4 +73,13 @@ p.text(96, 206, "by itself", 21, True)
 p.rect(14, 276, 452, 46, BLUE); p.text(240, 308, "One change, two jobs done", 21, True)
 c.add(6, "section-6-trigger.svg", p)
 
+# 7 Faster Queries
+p = Pic("A two-column index on game and date. The rows for game 77 are together in date order, and a lightning bolt shows that they are found fast")
+for k, (g, d, col) in enumerate((("76", "10-02", GREY), ("77", "03-15", AMBER), ("77", "07-01", AMBER), ("77", "11-09", AMBER), ("78", "05-20", GREY))):
+    y = 22 + k * 60
+    p.rect(20, y, 100, 50, col); p.text(70, y + 33, g, 22, True)
+    p.rect(128, y, 140, 50, col); p.text(198, y + 33, d, 21)
+p.poly([(400, 50), (330, 190), (385, 190), (352, 300), (450, 140), (392, 140), (430, 50)], GREEN)
+c.add(7, "section-7-index.svg", p)
+
 c.patch()

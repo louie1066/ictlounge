@@ -1,18 +1,20 @@
 """Draws the SVG diagrams for SQL Advanced into images/sql-course-3/. Run: python3 scripts/make_sql3_diagrams.py
 Same look and helpers as SQL Intermediate (scripts/make_sql2_diagrams.py): 640 x 480, text 17px or larger, new file names only.
-The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py, ALT4 in make_sql3_section4.py, ALT5 in make_sql3_section5.py, ALT6 in make_sql3_section6.py). Add a function for each new section."""
+The <title> of each picture is its alt text (ALT1 in make_sql3_section1.py, ALT2 in make_sql3_section2.py, ALT3 in make_sql3_section3.py, ALT4 in make_sql3_section4.py, ALT5 in make_sql3_section5.py, ALT6 in make_sql3_section6.py, ALT7 in make_sql3_section7.py). Add a function for each new section."""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_sql_diagrams import (LINE, BLUE, PURPLE, AMBER, RED, svg, text, box, arrow,  # noqa: E402
                                grid, panel, code_lines, KW, NAME, STR, NUM, PUN, GRN2)
+from make_sql_diagrams import RED as RED_  # noqa: E402
 from make_sql3_section1 import ALT1  # noqa: E402
 from make_sql3_section2 import ALT2  # noqa: E402
 from make_sql3_section3 import ALT3  # noqa: E402
 from make_sql3_section4 import ALT4  # noqa: E402
 from make_sql3_section5 import ALT5  # noqa: E402
 from make_sql3_section6 import ALT6  # noqa: E402
+from make_sql3_section7 import ALT7  # noqa: E402
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "sql-course-3"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -522,6 +524,72 @@ def section_6():
     write("sql3-choose-tool.svg", ALT6["choose"], parts + note("Try the simplest tool first."))
 
 
+def section_7():
+    """Section 7 Faster Queries. The plan lines are what the site's SQLite engine shows for the lesson queries."""
+    white, grey = ("#ffffff", LINE), ("#f1f5f9", LINE)
+    # 1. a longer plan
+    parts = [text(320, 38, "Read the plan from the top", size=26, bold=True)]
+    for k, (line, say, col) in enumerate((("SCAN i", "read every order item", RED_), ("SEARCH g", "find its game", GRN2),
+                                          ("TEMP B-TREE (GROUP BY)", "group the rows", AMBER), ("TEMP B-TREE (ORDER BY)", "sort the result", AMBER))):
+        y = 58 + k * 86
+        parts += [box(16, y, 608, 64, col, rx=10), text(36, y + 40, str(k + 1), size=24, bold=True), text(70, y + 39, line, size=19, bold=True, mono=True, anchor="start"), text(608, y + 40, say, size=19, anchor="end")]
+        if k < 3:
+            parts.append(arrow(f"M320 {y + 66}V{y + 82}"))
+    write("sql3-long-plan.svg", ALT7["plan"], parts + note("One line, one job."))
+
+    # 2. a two-column index
+    parts = [text(320, 38, "Sorted by game, then by date", size=26, bold=True), text(170, 80, "game_id", size=20, bold=True, mono=True), text(420, 80, "visit_date", size=20, bold=True, mono=True)]
+    for k, (g, d) in enumerate((("76", "2026-10-02"), ("77", "2024-03-15"), ("77", "2025-07-01"), ("77", "2026-11-09"), ("78", "2023-05-20"))):
+        y = 94 + k * 60
+        col = AMBER if g == "77" else grey
+        parts += [box(60, y, 220, 50, col, rx=8), text(170, y + 33, g, size=22, bold=True, mono=True), box(290, y, 260, 50, col, rx=8), text(420, y + 33, d, size=21, mono=True)]
+    write("sql3-two-column.svg", ALT7["two"], parts + note("Game 77 is together, in date order."))
+
+    # 3. column order
+    parts = [text(320, 38, "Index on (game_id, visit_date)", size=25, bold=True)]
+    for k, (ask, a, b, col) in enumerate((("WHERE game_id = 77", "Jumps to one block", "SEARCH", GRN2), ("WHERE visit_date = '2026-11-01'", "The date is in every block", "SCAN", RED_))):
+        y = 62 + k * 172
+        parts += [box(16, y, 608, 156, col, rx=12), text(320, y + 34, ask, size=21, bold=True, mono=True)]
+        for i in range(8):
+            on = i == 3 if k == 0 else True
+            parts += [box(40 + i * 71, y + 52, 62, 42, AMBER if on else white, rx=6)]
+        parts += [text(40, y + 130, a, size=20, anchor="start"), text(600, y + 130, b, size=23, bold=True, mono=True, anchor="end", fill=col[1])]
+    write("sql3-column-order.svg", ALT7["order"], parts + note("The first column matters most."))
+
+    # 4. a function stops an index
+    parts = [text(320, 38, "Leave the column alone", size=26, bold=True),
+             box(16, 58, 608, 160, RED_, rx=12), text(34, 90, "Function on the column: SCAN", size=21, bold=True, anchor="start", fill=RED_[1]),
+             panel(34, 104, 572, 64), *code_lines(50, 130, [[("WHERE ", KW), ("strftime", KW), ("('%Y-%m',", STR)], [("      visit_date) = ", NAME), ("'2026-11'", STR)]], size=20, lh=28),
+             text(320, 200, "Every date is changed first", size=20),
+             box(16, 232, 608, 164, GRN2, rx=12), text(34, 264, "A range: SEARCH", size=21, bold=True, anchor="start", fill=GRN2[1]),
+             panel(34, 278, 572, 64), *code_lines(50, 304, [[("WHERE ", KW), ("visit_date >= ", NAME), ("'2026-11-01'", STR)], [("  AND ", KW), ("visit_date < ", NAME), ("'2026-12-01'", STR)]], size=20, lh=28),
+             text(320, 376, "Jump to the start, stop at the end", size=20)]
+    write("sql3-function-stops.svg", ALT7["function"], parts + note("No function around the column."))
+
+    # 5. rewrite
+    write("sql3-rewrite.svg", ALT7["rewrite"], [
+        text(320, 38, "Same rows, less work", size=26, bold=True),
+        box(16, 58, 294, 290, RED_, rx=12), text(163, 92, "Subquery", size=23, bold=True, fill=RED_[1]),
+        *[x for k in range(3) for x in (box(32, 112 + k * 66, 108, 46, white, rx=8), text(86, 142 + k * 66, f"customer {k + 1}", size=17), arrow(f"M144 {135 + k * 66}H184"),
+                                         box(188, 112 + k * 66, 108, 46, AMBER, rx=8), text(242, 142 + k * 66, "all orders", size=17))],
+        text(163, 328, "read again each time", size=19, bold=True),
+        box(330, 58, 294, 290, GRN2, rx=12), text(477, 92, "LEFT JOIN", size=23, bold=True, fill=GRN2[1]),
+        box(370, 112, 214, 46, white, rx=8), text(477, 142, "customers + orders", size=18), arrow("M477 162V190"),
+        box(370, 196, 214, 46, AMBER, rx=8), text(477, 226, "match them", size=18), arrow("M477 246V274"),
+        box(370, 280, 214, 46, white, rx=8), text(477, 310, "count each group", size=18),
+        text(320, 384, "Check: both give the same answer", size=21, bold=True),
+        *note("Rewrite, then compare.")])
+
+    # 6. four steps
+    parts = [text(320, 38, "Fix a slow report", size=26, bold=True)]
+    for k, (what, col) in enumerate((("Read the plan", BLUE), ("Change one thing", AMBER), ("Read the plan again", BLUE), ("Check the answer", GRN2))):
+        y = 58 + k * 86
+        parts += [box(90, y, 460, 64, col, rx=12), text(128, y + 41, str(k + 1), size=25, bold=True), text(340, y + 41, what, size=23, bold=True)]
+        if k < 3:
+            parts.append(arrow(f"M320 {y + 66}V{y + 82}"))
+    write("sql3-fix-report.svg", ALT7["fix"], parts + note("Faster, and still right."))
+
+
 # Games for each genre on Console, Handheld, PC and Phone, read from the file
 def _grid():
     import sqlite3
@@ -539,3 +607,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
