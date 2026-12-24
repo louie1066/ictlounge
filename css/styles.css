@@ -8792,6 +8792,19 @@ button.pv-chip { cursor: pointer; }
 .cx .cx-num { width: 7rem; max-width: 100%; }
 .cx-pic [data-slice].is-picked { stroke: #1f1f1f; stroke-width: 3; }
 .xl-cell.is-picked { background-color: var(--xl-sel-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xl-green) 45%, transparent); }
+/* VBA code (Excel Expert, Section 9): the box to type or paste in (js/excel-vba.js) and the examples (pc_vba in generate.py). Excel green edge */
+.pc-vba { border-left-color: #107c41; }
+.vba-tag { color: var(--text); }
+.vba-label { display: block; margin: 0 0 6px; font-weight: 700; }
+.vba-wrap { height: 21rem; border: 2px solid var(--border); border-left: 6px solid #107c41; border-radius: 6px; background: var(--ce-bg); overflow: hidden; }
+.vba-wrap:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.vba-wrap .ce-area::placeholder { color: var(--text-muted); opacity: 1; }
+.vba-tools { margin: 10px 0 0; }
+.vba-status { margin: 6px 0 0; }
+.vba-status:empty { margin: 0; }
+.vba-copy { margin-top: 8px; }
+span.vba-status { margin: 0 0 0 10px; }
+@media (max-width: 599px) { .pc-vba { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; } .vba-wrap { height: 18rem; } }
 /* Expert charts (js/excel-expert-charts.js) */
 .ec-line { stroke: #404040; stroke-width: 1.6; }
 .ec-med { stroke-width: 2.4; }

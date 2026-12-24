@@ -1790,7 +1790,7 @@
       if (box.xlSheet) {   // Excel Basic: the solution's cells go into the spreadsheet
         undoText = box.xlSheet.get();
         box.xlSheet.set(solution);
-        message = "The solution is in your spreadsheet. Click Submit to check it. Undo copy brings your own cells back.";
+        message = "The solution is in your " + (box.xlSheet.what || "spreadsheet") + ". Click Submit to check it. Undo copy brings your own " + (box.xlSheet.mine || "cells") + " back.";
         render("undo");
         return;
       }
@@ -1823,7 +1823,7 @@
       if (box.xlSheet && undoText !== null) {
         box.xlSheet.set(undoText);
         undoText = null;
-        message = "Your own cells are back.";
+        message = "Your own " + (box.xlSheet.mine ? box.xlSheet.mine + " is" : "cells are") + " back.";
         render("copy");
         return;
       }

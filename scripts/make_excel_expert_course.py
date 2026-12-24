@@ -8,8 +8,7 @@ from pathlib import Path
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
 A = "../excel-advanced/"
 
-SOON = [("Macros and VBA", "Record a macro, read and change its code, and stay safe with files that hold macros."),
-        ("Practice Exams and Certificate", "Do two full practice exams, take the final quiz and get your certificate."),
+SOON = [("Practice Exams and Certificate", "Do two full practice exams, take the final quiz and get your certificate."),
         ("Bonus: Power Query", "Clean and combine lists with steps that Excel remembers. You need Excel for this section."),
         ("Bonus: Power Pivot and Python", "Build a data model, write your first measures and try a little Python. You need Excel for this section.")]
 COURSE = {
@@ -18,7 +17,7 @@ COURSE = {
     "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
     "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
     "level": "Professional",
-    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles, dashboards, histograms, box and whisker charts, waterfall charts, funnel charts and sunburst charts",
+    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles, dashboards, histograms, box and whisker charts, waterfall charts, funnel charts, sunburst charts, macros, absolute and relative recording, macro security, the Visual Basic Editor, VBA code, If statements and loops in VBA and copying a macro to another workbook",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
     "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -90,7 +89,14 @@ COURSE = {
                      "alt": "Three small charts side by side: a histogram, a box and whisker chart with one dot, and a waterfall chart"},
          "file": "section-8.json", "notes": "notes-8.json",
          "practice": {"file": "excel-expert/section-8-practice.xlsx", "answer": "excel-expert/section-8-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 9)],
+        {"number": 9, "title": "Macros and VBA", "summary": "Record macros that repeat your steps, and learn when it is safe to enable them. Then read and change the VBA code, write a macro that checks every row of a list, and copy it to another workbook. You need Excel on a computer for some lessons.",
+         "picture": {"src": "excel-expert/section-9-macros-and-vba.svg", "width": 480, "height": 340,
+                     "alt": "A plain list, a key press and the same list with coloured headings and a late job marked. Under them is a line of VBA code"},
+         "file": "section-9.json", "notes": "notes-9.json",
+         "practice": {"name": "Project: Red Kite Couriers", "file": "excel-expert/Deliveries.xlsx", "answer": "excel-expert/section-9-model-answer.xlsx", "data": "excel-expert/Wednesday.xlsx", "data_name": "Second workbook", "code": "excel-expert/section-9-project-code.txt",
+                      "more": [{"name": "Lessons 2 to 7: Copper Kettle Tea Shop", "file": "excel-expert/CopperKettle.xlsx", "answer": "excel-expert/section-9-lesson-code.txt", "data": "excel-expert/RiverShop.xlsx", "data_name": "Second workbook",
+                                "text": "You make the macros yourself, so the files have none. The model answer is the code as text."}]}},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 10)],
 }
 
 

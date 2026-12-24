@@ -718,6 +718,77 @@ def add_ranges(path, sheet, ranges):
             z.writestr(i, data)
 
 
+def section_9():
+    """Section 9 (macros). Two sets: the lessons (Copper Kettle Tea Shop) and the project (Red Kite Couriers). All files are .xlsx with no macros, because Windows blocks macros in downloaded files.
+    The macros are .txt files. The headings are plain on purpose: the learner's macro formats them."""
+    import make_excel_expert_section9 as S
+
+    def book(name, sheets, look=False, notes=()):
+        wb = Workbook()
+        wb.remove(wb.active)
+        for title, lines in notes:
+            ws = wb.create_sheet(title)
+            ws.column_dimensions["A"].width = 130
+            for r, line in enumerate(lines, 1):
+                ws.cell(row=r, column=1).value = line
+                ws.cell(row=r, column=1).data_type = "s"
+                ws.cell(row=r, column=1).font = BOLD if r == 1 else Font()
+        for title, head, rows in sheets:
+            ws = wb.create_sheet(title)
+            ws.append(head)
+            for row in rows:
+                ws.append(list(row))
+            if look:
+                for c in ws[1]:
+                    c.font, c.fill = BOLD, PatternFill("solid", fgColor="A9D08E")
+                for r in range(2, ws.max_row + 1):
+                    if ws.cell(r, 4).value is not None:
+                        ws.cell(r, 4).number_format = "0.00"
+                for c, w in zip("ABCDEF", (6, 15, 9, 7, 10, 10)):
+                    ws.column_dimensions[c].width = w
+        wb.active = 0
+        wb.save(OUT / name)
+        print("wrote", name)
+
+    shop = lambda rows: [(a, n, p, f"=B{r}*C{r}") for r, (a, n, p) in enumerate(rows, 2)]
+    book("CopperKettle.xlsx", [("Saturday", S.SHOP_HEAD, shop(S.SATURDAY)), ("Sunday", S.SHOP_HEAD, shop(S.SUNDAY)), ("Stock", S.STOCK_HEAD, S.STOCK)])
+    book("RiverShop.xlsx", [("Stock", S.STOCK_HEAD, S.RIVER)])
+    jobs = lambda day, first, limit=None: [(first + k, *j, *(["Late" if j[3] > limit else "On time"] if limit else [])) for k, j in enumerate(S.DAYS[day])]
+    first = {"Monday": 501, "Tuesday": 513, "Wednesday": 528}
+    steps = ["Project: Red Kite Couriers",
+             "Red Kite Couriers delivers parcels in one town. Every evening, someone formats the list and marks the late jobs by hand. Make macros that do it. All the data is made up.",
+             "You need Excel on a computer. Excel for the web cannot make or run macros. The full steps are in the lesson on the website.",
+             "1. Save this file as an Excel Macro-Enabled Workbook (.xlsm).",
+             "2. Monday sheet, Use Relative References off: record FormatReport (Ctrl+Shift+Q). Bold headings with a yellow fill, column D with 2 decimals, column widths.",
+             "3. Run FormatReport on the Tuesday sheet.",
+             "4. Monday sheet, select B15, Use Relative References on: record AddSignOff. Type Checked by, Enter, Depot manager, Enter.",
+             "5. Tuesday sheet, select B18: run AddSignOff.",
+             "6. Edit the code: a colour of your own with RGB, and Night manager in place of Depot manager.",
+             "7. Add the macro MarkLateJobs (more than 45 minutes is late). Run it on both days.",
+             "8. Change the limit to 40 and run it again.",
+             "9. Copy the module to Wednesday.xlsm and run the macro there."]
+    book("Deliveries.xlsx", [(d, S.JOB_HEAD, jobs(d, first[d])) for d in ("Monday", "Tuesday")], notes=[("Task", steps)])
+    book("Wednesday.xlsx", [("Wednesday", S.JOB_HEAD, jobs("Wednesday", first["Wednesday"]))])
+    done = ["Model answer: compare it with your own work.", "This file has no macros, so Excel shows no warning. The code is in the file section-9-project-code.txt.", "The status uses the last limit: more than 40 minutes is late."]
+    done += [f"{d}: {S.late(d, 45)} late jobs with the limit 45, and {S.late(d, 40)} with the limit 40." for d in S.DAYS]
+    sign = [(None,) * 6, (None, "Checked by"), (None, "Night manager")]
+    book("section-9-model-answer.xlsx", [(d, S.JOB_HEAD, jobs(d, first[d], 40) + (sign if d != "Wednesday" else [])) for d in S.DAYS], look=True, notes=[("Results", done)])
+
+    def code(name, title, parts):
+        out = [f"' {title}", "' Paste this into a module: Alt + F11, then Insert > Module.", "' ComputeLounge, Excel Expert, Section 9 (computelounge.com)", ""]
+        for note, macro in parts:
+            out += [f"' {note}", *macro, "", ""]
+        (OUT / name).write_text("\r\n".join(out).rstrip() + "\r\n", encoding="ascii", newline="")
+        print("wrote", name)
+
+    code("section-9-lesson-code.txt", "Copper Kettle Tea Shop: the macros of lessons 2 to 7", [
+        ("Lesson 2: recorded with Use Relative References off", S.TIDY), ("Lesson 3: always goes to A9", S.NOTE_FIXED), ("Lesson 3: recorded with Use Relative References on", S.NOTE_HERE),
+        ("Lessons 6 and 7: the limit 12 gives 6 in CopperKettle and 5 in RiverShop", S.low_stock(12))])
+    cut = S.EDITED.index("")
+    code("section-9-project-code.txt", "Red Kite Couriers: the finished macros", [
+        ("Parts 2 and 6", S.EDITED[:cut]), ("Parts 4 and 6", S.EDITED[cut + 1:]), ("Parts 7 to 9: the limit is 40 now", S.late_jobs(40))])
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
         globals()[f"section_{n}"]()
