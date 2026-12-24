@@ -852,12 +852,14 @@ PYTHON_CARDS = [
      "M3 5h18v14H3zM7 10l3 2-3 2M12 15h5"),
     ("logic-course", "Logic Gates Basic", "Build circuits that decide",
      "M2 9h5M2 15h5M7 5h5a7 7 0 0 1 0 14H7zM19 12h3"),
+    ("logic-course-2", "Logic Gates Advanced", "All six gates for GCSE and IGCSE",
+     "M1.5 9h4M1.5 15h4M5.5 5h5a7 7 0 0 1 0 14h-5zM21.5 12a2 2 0 1 0-4 0 2 2 0 0 0 4 0zM21.5 12h1.5"),
 ]
 
 
 def python_courses():
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
-             "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
+             "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
 
@@ -867,7 +869,7 @@ COURSE_SUBGROUPS = [
     ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2", "blocks-course-3", "blocks-course-4")), ("Logo", ("logo-course", "logo-course-2"))]),
     ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("Markdown", ("markdown-course",)), ("JavaScript", ("js-course",)), ("Databases", ("sql-course", "sql-course-2", "sql-course-3"))]),
     ("Programming", [("Python", ("python-course", "python-course-2"))]),
-    ("Computer Science", [("Logic Gates", ("logic-course",))]),
+    ("Computer Science", [("Logic Gates", ("logic-course", "logic-course-2"))]),
 ]
 COURSE_GROUPS = [(heading, tuple(k for _, keys in subs for k in keys)) for heading, subs in COURSE_SUBGROUPS]
 
@@ -2449,6 +2451,7 @@ HOME_COURSE_LINES = {
     "python-course": "Start from nothing and learn by drawing with the Python turtle. Ages 12 and up.",
     "python-course-2": "Real projects, with Cambridge pseudocode beside every program.",
     "logic-course": "Join AND, OR and NOT gates, tap the switches and see the lamp light up. Ages 11 and up.",
+    "logic-course-2": "Add NAND, NOR and XOR, and name six hidden gates. For GCSE and IGCSE Computer Science.",
     "excel-course": "Never used a spreadsheet? Practise on the page, with instant checks.",
     "excel-igcse": "Models, lookups and CSV files, with tasks in the style of the exam.",
     "excel-advanced": "Several sheets, protection and grid formulas, for A-Level IT and adults.",
@@ -2521,7 +2524,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE, "access-course": ACCESSCOURSE}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE, "access-course": ACCESSCOURSE}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -2819,6 +2822,7 @@ FOOTER_EXPLORE = [
         ("Python Basic", "python-course/index.html"),
         ("Python Intermediate", "python-course-2/index.html"),
         ("Logic Gates Basic", "logic-course/index.html"),
+        ("Logic Gates Advanced", "logic-course-2/index.html"),
     ]),
     ("Computer Skills", [
         ("Excel Basic", "excel-course/index.html"),
@@ -3069,7 +3073,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "access-course": "Access Basic, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "access-course": "Access Basic, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -4360,7 +4364,7 @@ BC_CODE_BLOCKS |= set(BC_POWER) | {"until-zero", "if-zero"}
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
-BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS)
+BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS) | {"back-to-start"}     # back-to-start: only in games (js/blocks-game.js)
 BC_THINGS = {"snowman", "ice", "star", "bell"}       # snowman and ice block the way; a star is a bonus; a bell is for events
 BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
                "compass", "loops", "magic", "signpost", "abacus", "sleigh",     # Tobbo's Coding Quest
@@ -4640,30 +4644,59 @@ def bc_check_event_puzzle(puzzle, where):
 
 # ---------- Tobbo's Game Workshop: "kind": "game" (rules and format: the comment at the top of js/blocks-game.js) ----------
 BC_KEYS = {"key-up", "key-down", "key-left", "key-right", "key-star"}
+BC_GAME_CARDS = BC_KEYS | {"beat", "meet"}     # the seal's card (one block on each beat) and "when Tobbo meets the seal"
 
 
 def bc_game_begin(puzzle):
-    """Tobbo's square and what is still on the snow."""
-    return tuple(puzzle["pip"]), frozenset(tuple(p) for p in puzzle.get("presents", []))
+    """(Tobbo's square, what is still on the snow, the seal's square or None, how many beats have gone)."""
+    return tuple(puzzle["pip"]), frozenset(tuple(p) for p in puzzle.get("presents", [])), tuple(puzzle["seal"]) if puzzle.get("seal") else None, 0
 
 
-def bc_game_tap(puzzle, now, program):
-    """One tap runs one card. Returns (reason, now): "empty", "edge", "bump" or "". Same rules as tap() in js/blocks-game.js."""
-    (x, y), left = now
-    blocked = {tuple(t["at"]) for t in puzzle.get("things", []) if t["type"] in ("snowman", "ice")}
+def bc_game_move(puzzle, at, op, first):
+    """One block from a square: (reason, square). Same as move() in js/blocks-game.js."""
+    if op == "back-to-start":
+        return "", tuple(first)
+    if op not in BC_MOVES:              # an action such as dance stays on the square
+        return "", at
+    x, y = at[0] + BC_MOVES[op][0], at[1] + BC_MOVES[op][1]
+    if not (0 <= x < puzzle["cols"] and 0 <= y < puzzle["rows"]):
+        return "edge", at
+    if [x, y] in [list(t["at"]) for t in puzzle.get("things", []) if t["type"] in ("snowman", "ice")]:
+        return "bump", at
+    return "", (x, y)
+
+
+def bc_game_card(puzzle, now, program, meets=False):
+    """Runs a card. Returns (reason, now, met); meets: stop on the seal's square. Same as runCard() in js/blocks-game.js."""
+    at, left, seal, beats = now
     ops = bc_flatten(program)
     if not ops:
-        return "empty", now
+        return "empty", now, False
     for op in ops:
-        if op not in BC_MOVES:          # an action such as dance: Tobbo stays on the square
-            continue
-        nx, ny = x + BC_MOVES[op][0], y + BC_MOVES[op][1]
-        if not (0 <= nx < puzzle["cols"] and 0 <= ny < puzzle["rows"]):
-            return "edge", ((x, y), left)
-        if (nx, ny) in blocked:
-            return "bump", ((x, y), left)
-        x, y, left = nx, ny, left - {(nx, ny)}
-    return "", ((x, y), left)
+        why, new = bc_game_move(puzzle, at, op, puzzle["pip"])
+        if why:
+            return why, (at, left, seal, beats), False
+        if new != at:
+            at, left = new, left - {new}
+            if meets and at == seal:
+                return "", (at, left, seal, beats), True
+    return "", (at, left, seal, beats), False
+
+
+def bc_game_step(puzzle, now, src, cards):
+    """One tap ("key-up" ...) or one "beat". Returns (reason, now, met, reason of the meeting card, now after it).
+    Same as tap() and beat() in js/blocks-game.js."""
+    program, meet = cards.get(src) or [], cards.get("meet")
+    if src != "beat":
+        why, now, met = bc_game_card(puzzle, now, program, meet is not None)
+    elif not bc_flatten(program):
+        why, met = "empty", False
+    else:
+        (at, left, seal, beats), ops = now, bc_flatten(program)
+        why, new = bc_game_move(puzzle, seal, ops[beats % len(ops)], puzzle["seal"])
+        now, met = (at, left, new, beats + 1), meet is not None and new != seal and new == at
+    then, after = bc_game_card(puzzle, now, meet)[:2] if met else ("", now)
+    return why, now, met, then, after
 
 
 def bc_game_goal(puzzle, now):
@@ -4671,16 +4704,26 @@ def bc_game_goal(puzzle, now):
 
 
 def bc_game_test(puzzle, scripts):
-    """(True, "") when every test play works: after each tap Tobbo is where the solution puts Tobbo. Same as test() in js/blocks-game.js."""
-    if any(not bc_flatten(scripts[src]) for src in puzzle.get("own", [])):
+    """(True, "") when every test play works: after each tap and beat, Tobbo and the seal are where the solution puts them.
+    An "own" card is always right. Same as test() in js/blocks-game.js."""
+    own = puzzle.get("own", [])
+    if any(not bc_flatten(scripts[src]) for src in own):
         return False, "empty"
-    for taps in puzzle["plays"]:
-        mine = right = bc_game_begin(puzzle)
-        for src in taps:
-            why, mine = bc_game_tap(puzzle, mine, scripts.get(src, []))
-            _, right = bc_game_tap(puzzle, right, puzzle["solution"][src])
-            if why or mine[0] != right[0] or len(mine[1]) != len(right[1]):
-                return False, why or "wrong"
+    right = {**puzzle["solution"], **{src: scripts[src] for src in own}}
+    place = lambda now: (now[0], len(now[1]), now[2])
+    for play in puzzle["plays"]:
+        a = b = bc_game_begin(puzzle)
+        for src in play:
+            why, mid, met, then, a = bc_game_step(puzzle, a, src, scripts)
+            why2, mid2, met2, then2, b = bc_game_step(puzzle, b, src, right)
+            if why and not why2:
+                return False, why
+            if place(mid) != place(mid2) or met != met2:
+                return False, "wrong"
+            if then and not then2:
+                return False, then
+            if place(a) != place(b):
+                return False, "wrong"
     return True, ""
 
 
@@ -4696,14 +4739,16 @@ def bc_one_less(program):
 def bc_check_game(puzzle, where):
     """A game can be won, its test plays use every button, and they fail for the starter and for code with one block missing."""
     events, own = puzzle.get("events") or [], puzzle.get("own", [])
-    if not events or not set(events) <= BC_KEYS or len(set(events)) != len(events) or not set(own) <= set(events):
-        raise SystemExit(f"{where}: \"events\" lists the buttons, from {sorted(BC_KEYS)}, and \"own\" is some of them")
+    if not events or not set(events) <= BC_GAME_CARDS or len(set(events)) != len(events) or not set(own) <= set(events):
+        raise SystemExit(f"{where}: \"events\" lists the cards, from {sorted(BC_GAME_CARDS)}, and \"own\" is some of them")
     if puzzle.get("into", events[0]) not in events:
         raise SystemExit(f"{where}: \"into\" is the button whose card gets the first new blocks")
+    if {"beat", "meet"} & set(events) and not puzzle.get("seal") or puzzle.get("seal") and "beat" not in events:
+        raise SystemExit(f"{where}: a seal has a \"beat\" card, and the beat and meet cards need a \"seal\" on the grid")
     for key in ("tip", "win", "play"):
         if not puzzle.get(key):
             raise SystemExit(f"{where}: a game needs \"{key}\"")
-    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat"} | ({"jump", "dance", "sing"} if own else set()):
+    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat"} | ({"jump", "dance", "sing"} if own else set()) | ({"back-to-start"} if "meet" in events else set()):
         raise SystemExit(f"{where}: a game uses arrow blocks and repeat (and jump, dance and sing when it has an \"own\" card)")
     if not puzzle.get("presents"):
         raise SystemExit(f"{where}: a game needs at least one present to get")
@@ -4716,17 +4761,20 @@ def bc_check_game(puzzle, where):
     if not set().union(*(bc_used(p) for p in [*solution.values(), *start.values()])) <= set(puzzle["blocks"]):
         raise SystemExit(f"{where}: the solution or the starter uses a block the child does not have")
     plays = puzzle.get("plays") or []
-    if not 1 <= len(plays) <= 3 or {s for taps in plays for s in taps} != set(events) - set(own):
-        raise SystemExit(f"{where}: \"plays\" is 1 to 3 lists of taps that use every button (not the \"own\" ones)")
+    if not 1 <= len(plays) <= 3 or {s for taps in plays for s in taps} - {"beat"} != set(events) - set(own) - {"beat", "meet"} or "beat" in events and not any("beat" in taps for taps in plays):
+        raise SystemExit(f"{where}: \"plays\" is 1 to 3 lists of taps that use every button (not the \"own\" ones), and the beat if there is one")
     puzzle = {**puzzle, "solution": solution}
-    won = False
+    won = meeting = False
     for taps in plays:
         now = bc_game_begin(puzzle)
         for src in taps:
-            why, now = bc_game_tap(puzzle, now, solution[src])
-            if why:
+            why, _, met, then, now = bc_game_step(puzzle, now, src, solution)
+            meeting = meeting or met
+            if why or then:
                 raise SystemExit(f"{where}: the solution does not work in a test play ({src}: {why})")
         won = won or bc_game_goal(puzzle, now)
+    if "meet" in events and not meeting:
+        raise SystemExit(f"{where}: Tobbo and the seal must meet in one test play")
     if not won:
         raise SystemExit(f"{where}: one test play must win the game, so the child knows it can be won")
     if not bc_game_test(puzzle, solution)[0]:
@@ -4740,10 +4788,12 @@ def bc_check_game(puzzle, where):
 
 def bc_check_game_lesson(lesson, where):
     """A lesson about buttons: one map, "events" and "program" (the cards). "tap" is one button or a list of taps."""
-    if not (lesson.get("title") and lesson.get("steps") and set(lesson.get("events") or ["?"]) <= BC_KEYS) or "boards" in lesson:
+    if not (lesson.get("title") and lesson.get("steps") and set(lesson.get("events") or ["?"]) <= BC_GAME_CARDS) or "boards" in lesson:
         raise SystemExit(f"{where}: a lesson about buttons needs a title, steps and events, and has one map")
     bc_check_lesson_steps(lesson, [lesson], where, set(BC_MOVES))
-    places = [lesson["pip"]] + lesson.get("presents", []) + [t["at"] for t in lesson.get("things", [])]
+    places = [lesson["pip"]] + lesson.get("presents", []) + [t["at"] for t in lesson.get("things", [])] + ([lesson["seal"]] if lesson.get("seal") else [])
+    if {"beat", "meet"} & set(lesson["events"]) and not lesson.get("seal"):
+        raise SystemExit(f"{where} lesson: the beat and meet cards need a \"seal\"")
     if len({tuple(p) for p in places}) != len(places) or not all(0 <= x < lesson["cols"] and 0 <= y < lesson["rows"] for x, y in places):
         raise SystemExit(f"{where} lesson: something is outside the grid or on top of something else")
     for n, step in enumerate(lesson["steps"], 1):
@@ -4756,8 +4806,8 @@ def bc_check_game_lesson(lesson, where):
             raise SystemExit(f"{where} lesson step {n}: \"point\" is a card or a block in it, like key-up or key-up.0")
         now = bc_game_begin(lesson)
         for src in taps:
-            why, now = bc_game_tap(lesson, now, cards.get(src, []))
-            if why:
+            why, _, _, then, now = bc_game_step(lesson, now, src, cards)
+            if why or then:
                 raise SystemExit(f"{where} lesson step {n}: the tap on {src} does not work ({why})")
 
 
@@ -4825,7 +4875,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
     maps = bc_boards(puzzle)
     for n, board in enumerate(maps, 1):
         at = f"{where}{f' map {n}' if len(maps) > 1 else ''}"
-        places = [board["pip"]] + board.get("presents", []) + ([board["tree"]] if board.get("tree") else []) + [t["at"] for t in board.get("things", [])]
+        places = [board["pip"]] + board.get("presents", []) + ([board["tree"]] if board.get("tree") else []) + ([board["seal"]] if board.get("seal") else []) + [t["at"] for t in board.get("things", [])]
         if not all(inside(p) for p in places):
             raise SystemExit(f"{at}: something is outside the grid")
         if len({tuple(p) for p in places}) != len(places):
@@ -6333,7 +6383,10 @@ SQLCOURSE3 = {}
 # js/logic-expression.js). Code steps are circuits to build: "logic" gives the switches, the gate buttons, a starting circuit and the answer, and checks are
 # the LOGIC_CHECK_TYPES. Any step can show a "circuit", a "table" step is a truth table to tap in and a "write" step is an expression to write. A section can have a "worksheet" (two PDF files).
 LOGICCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, PPTCOURSE, ACCESSCOURSE, LOGICCOURSE]
+# Logic Gates Advanced (/logic-course-2/, 23 Dec 2026): the same player and board with all six gates, to the standard of Cambridge IGCSE Computer Science 0478,
+# topic 10. Its worksheets have "gates": all six (js/logic-course.js, initWorksheet), and its start page has a "Check what you know" quiz on Basic.
+LOGICCOURSE2 = {}
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, PPTCOURSE, ACCESSCOURSE, LOGICCOURSE, LOGICCOURSE2]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -6369,6 +6422,8 @@ PC_COURSE_SETUP = {
                      "app": "computelounge-excel-expert", "script_course": "excel-expert", "lang": "sheet"},
     "logic-course": {"nav": "logic-course", "crumb": "Logic Gates Basic", "store": "computelounge-logicgates-v1",
                      "app": "computelounge-logic-course", "script_course": "logic-course", "lang": "logic"},
+    "logic-course-2": {"nav": "logic-course-2", "crumb": "Logic Gates Advanced", "store": "computelounge-logicgates-v2",
+                       "app": "computelounge-logic-course-2", "script_course": "logic-course-2", "lang": "logic"},
     "word-course": {"nav": "word-course", "crumb": "Word Basic", "store": "computelounge-wordcourse-v1",
                     "app": "computelounge-word-course", "script_course": "word-course", "lang": "word"},
     "powerpoint-course": {"nav": "powerpoint-course", "crumb": "PowerPoint Basic", "store": "computelounge-powerpointcourse-v1",
@@ -7599,13 +7654,13 @@ def pc_device_note(course):
     return f'<p class="xl-device-note">{note}</p>\n' if note else ""
 
 
-SELFCHECK_POS = [1, 3, 0, 2, 3, 1, 2, 0]   # the place (0 = A) of the right answer in each "Check what you know" question, so no letter is favoured. js/excel-course.js shuffles them again on every visit; this order shows when scripts are off
+SELFCHECK_POS = [1, 3, 0, 2, 3, 1, 2, 0]   # the place (0 = A) of the right answer in each "Check what you know" question, so no letter is favoured. js/self-check.js shuffles them again on every visit; this order shows when scripts are off
 
 
 def pc_before_you_start(course):
     """Excel for IGCSE ICT landing page: "Before you start" with the skills the course assumes (course.json "should_know": {"intro",
     "items": [{"text", "link", "href"}]}) and a short "Check what you know" quiz ("selfcheck": {"intro", "questions": [{"ask", "options"
-    (the right one first), "skill", "href"}]}). A wrong answer points to the Excel Basic lesson that teaches the skill (js/excel-course.js)."""
+    (the right one first), "skill", "href", "circuit" (Logic Gates only)}]}). A wrong answer points to the Excel Basic lesson that teaches the skill (js/self-check.js, loaded on the start page of a course with this quiz)."""
     know, check = course.get("should_know"), course.get("selfcheck")
     if not (know or check):
         return ""
@@ -7622,7 +7677,7 @@ def pc_before_you_start(course):
             lis = "".join(f'<li><label class="quiz-option"><input type="radio" name="sc-{n}" value="{k}"><span class="quiz-letter">{"ABCD"[k]}</span>'
                           f'<span class="quiz-text">{esc(t)}</span></label></li>' for k, t in enumerate(opts))
             qs += (f'<li class="xl-sc-q" data-answer="{pos}" data-skill="{esc(q["skill"])}" data-href="{esc(q["href"])}">'
-                   f'<p class="pc-ask">{esc(q["ask"])}</p><ul class="quiz-options">{lis}</ul><p class="quiz-feedback xl-sc-fb" hidden></p></li>')
+                   f'<p class="pc-ask">{esc(q["ask"])}</p>{pc_circuit(q.get("circuit"))}<ul class="quiz-options">{lis}</ul><p class="quiz-feedback xl-sc-fb" hidden></p></li>')
         # Closed on every page load; the visitor opens it if they want it
         out += (f'<details class="xl-selfcheck" data-xl-selfcheck="{esc(course["slug"])}"><summary><h3>Check what you know</h3></summary><p>{check["intro"]}</p>'
                 f'<ol class="xl-sc-list">{qs}</ol><p class="quiz-buttons"><button type="button" class="quiz-button" data-xl-sc-check>Check my answers</button></p>'
@@ -8257,8 +8312,8 @@ MD_SCRIPTS = ("vendor/markdown-it/markdown-it-15.2.0.umd.min.js", "vendor/markdo
               "vendor/markdown-it/markdown-it-task-lists-2.1.1.min.js", "md-run.js")
 
 
-def pc_scripts(course):
-    """The two scripts of a course page. py-course.js reads data-course (the course folder) to pick the course's own progress key."""
+def pc_scripts(course, start=False):
+    """The two scripts of a course page (start: the start page, which can have a "Check what you know" quiz). py-course.js reads data-course (the course folder) to pick the course's own progress key."""
     mark = f' data-course="{course["script_course"]}"' if course["script_course"] else ""
     helper = {"html": "html-course.js", "md": "html-course.js", "js": "html-course.js", "sql": "html-course.js", "logo": "logo-course.js", "sheet": "excel-course.js", "word": "word-course.js", "slides": "powerpoint-course.js", "database": "access-course.js", "logic": "logic-course.js"}.get(course["lang"], "py-help.js")   # HTML: preview and page checks; Logo: turtle drawing and checks
     runner = ('<script src="../js/js-run.js" defer></script>\n  ' if course["lang"] == "js" else   # JavaScript Basic: runs the code safely
@@ -8267,7 +8322,8 @@ def pc_scripts(course):
               '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
               '<script src="../js/logic-expression.js" defer></script>\n  <script src="../js/logic-scenes.js" defer></script>\n  ' if course["lang"] == "logic" else
               '<script src="../js/word-course.js" defer></script>\n  ' if course["lang"] == "slides" else "")   # SQL Basic: SQLite in a worker
-    return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  '
+    quiz = '<script src="../js/self-check.js" defer></script>\n  ' if start and course.get("selfcheck") else ""
+    return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  {quiz}'
 
 
 
@@ -8318,7 +8374,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('access-course', 0) + sections.get('logic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('access-course', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -8381,6 +8437,7 @@ def main():
     PPTCOURSE.update(load_pycourse("powerpoint-course"))
     ACCESSCOURSE.update(load_pycourse("access-course"))
     LOGICCOURSE.update(load_pycourse("logic-course"))
+    LOGICCOURSE2.update(load_pycourse("logic-course-2"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
     BLOCKSCOURSE.update(load_blocks_course("blocks-course"))
@@ -8644,7 +8701,7 @@ def main():
         write(OUT_DIR / slug / "index.html", render_page(
             template, root="../", title=f"{course['page_title']} | Compute Lounge", description=course["description"],
             nav_active=course["nav"], content=pycourse_index_content(course), path=f"{slug}/",
-            extra_head=pycourse_json_ld(course) + scripts))
+            extra_head=pycourse_json_ld(course) + pc_scripts(course, start=True)))
         paths.append(f"{slug}/")
         page_count += 1
         for section, lesson in pc_lessons(course):

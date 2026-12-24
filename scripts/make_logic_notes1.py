@@ -51,8 +51,8 @@ def table_html(heads, *rows):
             + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table></div>")
 
 
-def save_notes(number, title, summary, concepts):
-    (LC / f"notes-{number}.json").write_text(json.dumps({"title": title, "summary": summary, "concepts": concepts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+def save_notes(number, title, summary, concepts, folder=LC):
+    (folder / f"notes-{number}.json").write_text(json.dumps({"title": title, "summary": summary, "concepts": concepts}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"notes {number}: {len(concepts)} parts, {sum(len(c['practice']) for c in concepts)} practice tasks")
 
 

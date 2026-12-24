@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>How to write the truth table for X = A NAND B in steps. First the headings A, B, P and X. Then the inputs 00, 01, 10 and 11. Then column P, which is A AND B: 0, 0, 0, 1. Last, column X, the opposite of P: 1, 1, 1, 0.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X = A NAND B, step by step</text>
+  <circle cx="22" cy="88" r="18" fill="#6d28d9"/>
+  <text x="22" y="96" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="48" y="96" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Headings</text>
+  <rect x="11.0" y="128" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="28.25" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="45.5" y="128" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="62.75" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="80.0" y="128" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="97.25" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">P</text>
+  <rect x="114.5" y="128" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="131.75" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="11.0" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="45.5" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="80.0" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="114.5" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="11.0" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="45.5" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="80.0" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="114.5" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="11.0" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="45.5" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="80.0" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="114.5" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="11.0" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="45.5" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="80.0" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="114.5" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="182" cy="88" r="18" fill="#6d28d9"/>
+  <text x="182" y="96" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="208" y="96" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Inputs</text>
+  <rect x="171.0" y="128" width="34.5" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="188.25" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="205.5" y="128" width="34.5" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="222.75" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="240.0" y="128" width="34.5" height="46" fill="#ddd6fe" stroke="#475569" stroke-width="2"/>
+  <text x="257.25" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">P</text>
+  <rect x="274.5" y="128" width="34.5" height="46" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <text x="291.75" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="171.0" y="174" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="188.25" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="205.5" y="174" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="222.75" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="240.0" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="274.5" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="171.0" y="220" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="188.25" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="205.5" y="220" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="222.75" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="240.0" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="274.5" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="171.0" y="266" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="188.25" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="205.5" y="266" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="222.75" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="240.0" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="274.5" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="171.0" y="312" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="188.25" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="205.5" y="312" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="222.75" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="240.0" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="274.5" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="342" cy="88" r="18" fill="#6d28d9"/>
+  <text x="342" y="96" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="368" y="96" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
+  <rect x="331.0" y="128" width="34.5" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="348.25" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="365.5" y="128" width="34.5" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="382.75" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="400.0" y="128" width="34.5" height="46" fill="#ddd6fe" stroke="#475569" stroke-width="2"/>
+  <text x="417.25" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">P</text>
+  <rect x="434.5" y="128" width="34.5" height="46" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <text x="451.75" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="331.0" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="348.25" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="365.5" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="382.75" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="400.0" y="174" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="417.25" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="434.5" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="331.0" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="348.25" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="365.5" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="382.75" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="400.0" y="220" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="417.25" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="434.5" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="331.0" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="348.25" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="365.5" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="382.75" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="400.0" y="266" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="417.25" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="434.5" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="331.0" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="348.25" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="365.5" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="382.75" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="400.0" y="312" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="417.25" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="434.5" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="502" cy="88" r="18" fill="#6d28d9"/>
+  <text x="502" y="96" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <text x="528" y="96" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">X</text>
+  <rect x="491.0" y="128" width="34.5" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="508.25" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="525.5" y="128" width="34.5" height="46" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="542.75" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="560.0" y="128" width="34.5" height="46" fill="#ddd6fe" stroke="#475569" stroke-width="2"/>
+  <text x="577.25" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">P</text>
+  <rect x="594.5" y="128" width="34.5" height="46" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <text x="611.75" y="159.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="491.0" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="508.25" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="525.5" y="174" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="542.75" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="560.0" y="174" width="34.5" height="46" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="577.25" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="594.5" y="174" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="611.75" y="205.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="491.0" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="508.25" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="525.5" y="220" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="542.75" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="560.0" y="220" width="34.5" height="46" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="577.25" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="594.5" y="220" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="611.75" y="251.27999999999997" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="491.0" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="508.25" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="525.5" y="266" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="542.75" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="560.0" y="266" width="34.5" height="46" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="577.25" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="594.5" y="266" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="611.75" y="297.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="491.0" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="508.25" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="525.5" y="312" width="34.5" height="46" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="542.75" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="560.0" y="312" width="34.5" height="46" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="577.25" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="594.5" y="312" width="34.5" height="46" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="611.75" y="343.28" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="320" y="394" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Yellow boxes show what you write in each step.</text>
+  <text x="320" y="423" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">3. P is a helper. It is A AND B.</text>
+  <text x="320" y="452" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">4. X is the opposite of P.</text>
+</svg>

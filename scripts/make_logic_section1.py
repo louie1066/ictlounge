@@ -63,12 +63,11 @@ def img(name, key):
 
 def values(expr):
     """[({"A": 0, "B": 0}, 0), ...] for every row, worked out in Python (js/logic-course.js works it out again)."""
-    names = sorted(set(re.findall(r"\b[A-Z]\b", expr)))
-    code = re.sub(r"\b(AND|OR|NOT)\b", lambda m: m.group(1).lower(), expr)
+    names, t = sorted(set(re.findall(r"\b[A-Z]\b", expr))), tree(expr)
     rows = []
     for k in range(2 ** len(names)):
         v = {n: k >> (len(names) - 1 - i) & 1 for i, n in enumerate(names)}
-        rows.append((v, int(bool(eval(code, {}, {n: bool(x) for n, x in v.items()})))))
+        rows.append((v, run(t, v)))
     return rows
 
 
@@ -116,7 +115,15 @@ def write_expr(ask, expr, explain, **more):
 
 
 def an(gate):
-    return ("an " if gate[0] in "AO" else "a ") + gate
+    return ("an " if gate[0] in "AOX" else "a ") + gate
+
+
+PAIRS = {"AND": lambda a, b: a & b, "OR": lambda a, b: a | b, "NAND": lambda a, b: 1 - (a & b), "NOR": lambda a, b: 1 - (a | b), "XOR": lambda a, b: a ^ b}
+
+
+def run(t, v):
+    """The output, 0 or 1, of a tree from tree(). v: the value of each input, such as {"A": 1, "B": 0}."""
+    return v[t] if isinstance(t, str) else 1 - run(t[1], v) if t[0] == "NOT" else PAIRS[t[0]](run(t[1], v), run(t[2], v))
 
 
 def tree(expr):
@@ -135,7 +142,7 @@ def tree(expr):
 
     def whole():
         a = part()
-        while words and words[0] in ("AND", "OR"):
+        while words and words[0] in PAIRS:
             a = (words.pop(0), a, part())
         return a
     return whole()
@@ -163,7 +170,7 @@ def long_solution(answer):
 
 def solution(answer):
     """The help ladder for a circuit, one move on each line."""
-    m = re.fullmatch(r"([A-Z]) (AND|OR) ([A-Z])", answer)
+    m = re.fullmatch(r"([A-Z]) (AND|OR|NAND|NOR|XOR) ([A-Z])", answer)
     if m:
         a, gate, b = m.groups()
         return [f"1. Tap {gate} to add {an(gate)} gate.", f"2. Join the dot of {a} to the top dot of the {gate} gate.", f"3. Join the dot of {b} to the bottom dot of the {gate} gate.", f"4. Join the {gate} gate to X."]
@@ -200,9 +207,9 @@ def remember(n, line):
     return learn("Remember", f"<p>{line}</p>", remember=REM[n])
 
 
-def save(number, lessons):
+def save(number, lessons, folder=LC):
     text = json.dumps({"lessons": lessons}, ensure_ascii=False, indent=1)
-    (LC / f"section-{number}.json").write_text(text + "\n", encoding="utf-8")
+    (folder / f"section-{number}.json").write_text(text + "\n", encoding="utf-8")
     steps = [s for les in lessons for s in les["steps"]]
     letters = ["ABCD"[s["pos"]] for s in steps if s["type"] == "quiz" and "pos" in s]
     runs = [i for i in range(len(letters) - 2) if letters[i] == letters[i + 1] == letters[i + 2]]

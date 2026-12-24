@@ -1,5 +1,5 @@
-"""Makes the printable worksheet and answers for a section of Logic Gates Basic (files/logic-course/section-N-worksheet.pdf and -answers.pdf, A4),
-printed by Chrome with Playwright. Run: python3 scripts/make_logic_worksheets.py. The same list also makes the online
+"""Makes the printable worksheet and answers for a section of the Logic Gates courses (files/logic-course/section-N-worksheet.pdf and -answers.pdf, A4),
+printed by Chrome with Playwright. Run: python3 scripts/make_logic_worksheets.py, or add a course folder (logic-course-2) to make only that course. The same list also makes the online
 worksheet (content/logic-course/worksheet-N.json, shown on the notes page by js/logic-course.js), so all three always match."""
 import json
 import re
@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright   # noqa: E402
 from make_logic_diagrams import circuit, gate, split_circuit, tt, text   # noqa: E402
 from make_logic_section1 import LC   # noqa: E402
 
-OUT = Path(__file__).resolve().parent.parent / "files" / "logic-course"
+FILES = Path(__file__).resolve().parent.parent / "files"
 INK = "#111827"
 
 
@@ -110,6 +110,26 @@ SHEETS = {1: {
                             "Only circuits with a NOT gate can be equivalent. She must add one.", "Nothing is wrong. Different gates always give different outputs."]}}}
 
 
+# Logic Gates Advanced. "gates": all six, for the answers to choose from and the buttons on the boards
+SHEETS2 = {1: {
+    "gates": ["AND", "OR", "NOT", "NAND", "NOR", "XOR"],
+    "names": ["XOR", "NAND", "NOR"],
+    "outputs": [["1 NAND 0", 1], ["0 NOR 1", 0], ["1 XOR 1", 0], ["0 NOR 0", 1], ["1 NAND 1", 0], ["0 XOR 1", 1]],
+    "tables": ["A NAND B", "A NOR B", "A XOR B"],
+    "words": [["To change a signal to its opposite is to", "it.", ["invert", "join", "test"]],
+              ["A small circle on a symbol is at the", ".", ["output", "input", "back"]],
+              ["OR and XOR are different in only one row:", ".", ["11", "00", "01"]],
+              ["An extra curved line at the back means", ".", ["XOR", "NOR", "NAND"]]],
+    "stories": [["A \u201cBring a jacket\u201d light is on unless it is both warm and dry.", ["D = 1 when it is dry.", "W = 1 when it is warm."], "D NAND W"],
+                ["A robot cleaner starts only when there is no person and no pet in the room.", ["H = 1 when a person is there.", "P = 1 when a pet is there."], "H NOR P"],
+                ["A quiz light comes on when the red team or the blue team presses, but not both.", ["B = 1 when the blue team presses.", "R = 1 when the red team presses."], "B XOR R"]],
+    "mistake": {"text": "Ben writes: \u201cNAND and NOR both have a small circle. So they have the same truth table.\u201d What is wrong?",
+                "options": ["The circle inverts two different gates. NAND inverts AND, and NOR inverts OR.", "Only NAND has a small circle. NOR has an extra curved line.",
+                            "The circle inverts the inputs. So both gates give 0 in every row.", "Nothing is wrong. NAND and NOR give the same output in every row."]}}}
+COURSES = [("logic-course", "Logic Gates Basic", SHEETS, ((1, "One Gate at a Time"), (2, "Pairs"), (3, "Threes"), (4, "Bigger Circuits"))),
+           ("logic-course-2", "Logic Gates Advanced", SHEETS2, ((1, "Six Gates, One at a Time"),))]
+
+
 def sheet_html(q, done):
     cells = lambda items: "".join(f'<div class="cell"><b>{"abcdef"[k]}</b>{x}</div>' for k, x in enumerate(items))
     if q.get("write"):   # the expression for each drawing
@@ -125,7 +145,7 @@ def sheet_html(q, done):
     words = "".join(f'<li>{a} {line(o[0], done, f"{max(4, len(o[0]) * .8):.0f}rem")}{" " if b[0].isalpha() else ""}{b}</li>' for a, b, o in q["words"])
     stories = ""
     for k, (story, means, expr) in enumerate(q["stories"]):
-        kind = next(g for g in ("AND", "OR", "NOT") if g in expr.split() or "(" in expr)
+        kind = next(g for g in ("AND", "OR", "NOT", "NAND", "NOR", "XOR") if g in expr.split() or "(" in expr)
         ins = [x for x in expr.split() if x != kind]
         drawn = drawing(expr, 250) if "(" in expr else symbol(kind, True, *(ins + [""])[:2], "X")
         stories += (f'<div class="story"><p><b>{"abc"[k]}</b> {story} {" ".join(m.replace(" = ", "&nbsp;=&nbsp;") for m in means)}</p><div class="two"><div>Expression: {line("X = " + expr, done, "15.5rem" if len(expr) > 17 else "11rem")}</div>'
@@ -144,22 +164,25 @@ CSS = '''@page{size:A4;margin:14mm 15mm}body{font:15px/1.45 Arial,Helvetica,sans
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.draw{border:1.5px solid #9ca3af;border-radius:6px;height:112px;padding:6px}small{color:#4b5563;font-size:13px}.foot{margin-top:18px;font-size:13px;color:#4b5563}'''
 
 
-def page(number, title, body, done):
+def page(number, title, body, done, course="Logic Gates Basic"):
     name = "" if done else '<div class="top"><div>Name: <span class="line" style="width:16rem">&nbsp;</span></div><div>Date: <span class="line" style="width:9rem">&nbsp;</span></div></div>'
     kind = "Answers" if done else "Worksheet"
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Logic Gates Basic, Section {number}: {title}. {kind}</title><style>{CSS}</style></head><body>'
-            f'<h1>Section {number}: {title}. {kind}</h1><div>Logic Gates Basic</div>{name}{body}<p class="foot">Compute Lounge, computelounge.com</p></body></html>')
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{course}, Section {number}: {title}. {kind}</title><style>{CSS}</style></head><body>'
+            f'<h1>Section {number}: {title}. {kind}</h1><div>{course}</div>{name}{body}<p class="foot">Compute Lounge, computelounge.com</p></body></html>')
 
 
 if __name__ == "__main__":
-    OUT.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         g = b.new_page()
-        for number, title in ((1, "One Gate at a Time"), (2, "Pairs"), (3, "Threes"), (4, "Bigger Circuits")):
-            (LC / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-            for done, end in ((False, "worksheet"), (True, "answers")):
-                g.set_content(page(number, title, sheet_html(SHEETS[number], done), done))
-                g.pdf(path=str(OUT / f"section-{number}-{end}.pdf"), prefer_css_page_size=True, print_background=True, tagged=True)
-                print("wrote", f"section-{number}-{end}.pdf")
+        for folder, course, sheets, sections in COURSES:
+            if len(sys.argv) > 1 and folder not in sys.argv[1:]:
+                continue
+            (FILES / folder).mkdir(parents=True, exist_ok=True)
+            for number, title in sections:
+                (LC.parent / folder / f"worksheet-{number}.json").write_text(json.dumps(sheets[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                for done, end in ((False, "worksheet"), (True, "answers")):
+                    g.set_content(page(number, title, sheet_html(sheets[number], done), done, course))
+                    g.pdf(path=str(FILES / folder / f"section-{number}-{end}.pdf"), prefer_css_page_size=True, print_background=True, tagged=True)
+                    print("wrote", folder, f"section-{number}-{end}.pdf")
         b.close()

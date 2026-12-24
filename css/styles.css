@@ -9920,6 +9920,10 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 @media (min-width: 640px) { .lb--full > .lb-bar:not(.lb-edit) { flex: 0 0 auto; flex-wrap: nowrap; } .lb--full .lb-add { flex: 0 0 8rem; } }   /* the gate buttons stay on one row */
 @media (max-width: 639.98px) { .lb--full > .lbs { width: 12rem; } }
 @media (max-width: 767.98px) { .lb-add { flex: 1 1 0; padding: 2px 4px; gap: 3px; font-size: 0.95rem; } .lb-tools .pc-submit { flex: 1 1 auto; } .lb-zoom { margin-left: 0; gap: 4px; } .lb-edit { gap: 6px; } .lb-edit .quiz-button { min-width: 44px; padding-left: 8px; padding-right: 8px; } .lb .lg-zoom-level { min-width: 2.8rem; } }
+/* Logic Gates Advanced has up to six gate buttons: three to a row on phones, and two rows in full screen when one row is too wide */
+@media (max-width: 767.98px) { .lb-add:first-child:nth-last-child(n+4), .lb-add:first-child:nth-last-child(n+4) ~ .lb-add { flex: 0 0 calc((100% - 16px) / 3); } }
+@media (max-width: 359.98px) { .lb-add:first-child:nth-last-child(n+4) svg, .lb-add:first-child:nth-last-child(n+4) ~ .lb-add svg { width: 32px; } }
+@media (min-width: 640px) and (max-width: 899.98px) { .lb--full > .lb-bar:not(.lb-edit):has(> .lb-add:nth-child(4)) { flex: 0 1 auto; flex-wrap: wrap; } }
 
 /* Circuits in lessons and notes, and the truth table to fill in */
 .lb-live { margin: 14px 0; }
@@ -10487,3 +10491,27 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 @media (prefers-reduced-motion: reduce) { .is-your-turn .bc-key { animation: none; } }
 :root[data-theme="dark"] .bc-app--game .bc-event:not(.is-target) { border-color: #5d5480; }     /* dark: the card that gets the next block is the bright one */
 :root[data-theme="dark"] .bc-app--game .bc-event.is-target { border-color: #c4b5fd; box-shadow: 0 0 0 4px rgba(196, 181, 253, .35); }
+/* Section 2, Everybody Moves: the seal, its Start / Pause and Slower buttons, and the Back to start block. */
+.bc-seal { position: absolute; top: 0; left: 0; width: calc(100% / var(--cols)); height: calc(100% / var(--rows)); padding: calc(var(--cell) * .07);
+  transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%)); transition: transform .4s ease-in-out; pointer-events: none; }
+.bc-seal svg { display: block; width: 100%; height: 100%; }
+.bc-seal.bc-no-move { transition: none; }
+.bc-seal svg, .bc-app--game .bc-pip svg { transition: transform .2s ease; }
+.bc-together .bc-seal svg { transform: translateX(22%) scale(.8); }
+.bc-app--game .bc-together .bc-pip svg { transform: translateX(-20%) scale(.84); }
+.bc-pad-time { grid-area: 3 / 1 / auto / -1; display: flex; justify-content: center; gap: 8px; }
+.bc-pad-time ~ .bc-pad-keys { grid-row: 4; }
+.bc-pad .bc-pad-time .bc-small-button { min-height: 44px; min-width: 112px; padding: 4px 14px; font-size: 1rem; }
+.bc-pad-time svg { width: 20px; height: 20px; }
+.bc-pad-slow[aria-pressed="true"] { border-color: var(--bc-if); background: var(--bc-if); color: #fff; }
+@media (min-width: 900px) {     /* beside the arrows, so the words, the snow and the buttons fit on a laptop screen */
+  .bc-pad-time { grid-area: 1 / 5 / span 2 / auto; flex-direction: column; margin-left: 14px; }
+  .bc-pad-time ~ .bc-pad-keys { grid-row: 3; margin: -2px 0 0; line-height: 1.2; }
+}
+main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); color: #fff; }
+.bc-test-taps span { font-size: .85rem; line-height: 22px; }
+.bc-block--back-to-start { background: var(--bc-stop, #b91c1c); box-shadow: 0 5px 0 var(--bc-stop-edge, #7f1d1d); }
+.bc-block--back-to-start:active { box-shadow: 0 2px 0 var(--bc-stop-edge, #7f1d1d); }
+@media (prefers-reduced-motion: reduce) { .bc-seal, .bc-seal svg, .bc-app--game .bc-pip svg { transition-duration: .15s; } }
+.bc-block--back-to-start .bc-block-word { line-height: 1; white-space: normal; text-align: center; }     /* a long name: two lines, with a smaller picture */
+.bc-block--back-to-start:not(.bc-block--mini) .bc-block-ico { height: 42%; }

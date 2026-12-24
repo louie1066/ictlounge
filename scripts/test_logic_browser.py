@@ -1,6 +1,6 @@
 """Logic Gates courses: does every lesson of the built sections in Chrome (taps at 390, keyboard at 1280), answers each question wrong and then right, checks that
 every starting circuit fails and every finished one passes, tests saved work, Reset and the help ladder, then opens every screen at four widths in light and dark.
-Build the site first. Run: python3 scripts/test_logic_browser.py [folder for pictures]"""
+Build the site first. Run: python3 scripts/test_logic_browser.py [folder for pictures] for Logic Gates Basic. Add --advanced for Logic Gates Advanced."""
 import functools, http.server, json, re, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -10,8 +10,10 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "build")))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-COURSE = "logic-course"
-B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/{COURSE}/", "computelounge-logicgates-v1", ".pc-step.is-current "
+ADVANCED = "--advanced" in sys.argv
+if ADVANCED: sys.argv.remove("--advanced")
+COURSE = "logic-course-2" if ADVANCED else "logic-course"
+B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/{COURSE}/", "computelounge-logicgates-v2" if ADVANCED else "computelounge-logicgates-v1", ".pc-step.is-current "
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 course = json.loads((ROOT / "content" / COURSE / "course.json").read_text(encoding="utf-8"))
 LESSONS = [les for s in course["sections"] if s.get("file") for les in json.loads((ROOT / "content" / COURSE / s["file"]).read_text(encoding="utf-8"))["lessons"]]
@@ -25,7 +27,7 @@ def ok(good, label, extra=""):
         print("FAIL", label, extra)
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from make_logic_section1 import gates_in, tree   # noqa: E402
+from make_logic_section1 import gates_in, run, tree   # noqa: E402
 
 def columns(t):   # the right 0s and 1s of a table step that are asked, row by row: working columns, then X
     names = sorted(set(re.findall(r"\b[A-Z]\b", t["expr"])))
@@ -34,8 +36,7 @@ def columns(t):   # the right 0s and 1s of a table step that are asked, row by r
 
 def values(expr, names=None):
     names = names or sorted(set(re.findall(r"\b[A-Z]\b", expr)))
-    code = re.sub(r"\b(AND|OR|NOT)\b", lambda m: m.group(1).lower(), expr)
-    return [int(bool(eval(code, {}, {x: bool(k >> (len(names) - 1 - i) & 1) for i, x in enumerate(names)}))) for k in range(2 ** len(names))]
+    return [run(tree(expr), {x: k >> (len(names) - 1 - i) & 1 for i, x in enumerate(names)}) for k in range(2 ** len(names))]
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
@@ -59,7 +60,7 @@ with sync_playwright() as p:
                 if w < 768: gate.first.locator(".lb-body, .lg-select-box").first.tap(position={"x": 30, "y": 8}); g.locator(CUR + ".lb-edit button:has-text('Delete')").tap()
                 else: gate.first.focus(); g.keyboard.press("Delete")
             ans = step["logic"]["answer"]
-            m = re.search(r"AND|OR|NOT", ans)
+            m = re.search(r"[A-Z]{2,}", ans)
             ins = step["logic"]["inputs"]
             dot = lambda k: press(CUR + f'[data-dot="{k}"]')
             if not m:
@@ -69,7 +70,7 @@ with sync_playwright() as p:
             made = {}
             for t in gates_in(tree(ans)):   # from the inputs to the output, as in the help ladder
                 was = ids()
-                press(CUR + f'.lb-add[aria-label="Add {"an" if t[0][0] in "AO" else "a"} {t[0]} gate"]')
+                press(CUR + f'.lb-add[aria-label="Add {"an" if t[0][0] in "AOX" else "a"} {t[0]} gate"]')
                 made[t] = (ids() - was).pop()
                 for k, kid in enumerate(t[1:]): dot(f"{made.get(kid, kid)}|-1"); dot(f"{made[t]}|{k}")
             dot(f"{made[t]}|-1"); dot("X|0")
@@ -122,7 +123,8 @@ with sync_playwright() as p:
                 if st["type"] == "write":   # an expression: empty, wrong, then right. By tiles on the phone, by typing on the computer
                     ans, box = st["write"]["expr"], g.locator(CUR + ".lb-expr")
                     press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and "Write the expression first" in g.inner_text(CUR + "[data-pc-feedback]"), where + ": an empty box fails")
-                    box.fill(re.sub(r"\bNOT\b", "", ans) if "NOT" in ans else ans.replace("AND", "+").replace("OR", "AND").replace("+", "OR")); press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and "should be" in g.inner_text(CUR + "[data-pc-feedback]"), where + ": a wrong expression names its first wrong row", g.inner_text(CUR + "[data-pc-feedback]"))
+                    swap = {"AND": "OR", "OR": "AND", "NAND": "AND", "NOR": "OR", "XOR": "OR"}   # the wrong gate, but one that the task allows
+                    box.fill(re.sub(r"\bNOT\b", "", ans) if re.search(r"\bNOT\b", ans) else re.sub(r"[A-Z]{2,}", lambda m: swap[m[0]], ans)); press(CUR + "[data-pc-action]"); ok(not cont.is_enabled() and "should be" in g.inner_text(CUR + "[data-pc-feedback]"), where + ": a wrong expression names its first wrong row", g.inner_text(CUR + "[data-pc-feedback]"))
                     ok(g.locator(CUR + "button:has-text('Show the answer')").is_visible(), where + ": help after two tries")
                     if w < 768:
                         tap = lambda t: g.locator(CUR + ".lb-tiles .pc-tile").get_by_text(t, exact=True).tap()
@@ -212,6 +214,7 @@ with sync_playwright() as p:
                     g.wait_for_timeout(60)
                     ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w} {theme} {les['id']} step {k}: too wide")
                     ok(g.evaluate("[...document.querySelectorAll('.pc-step.is-current :is(.lb-fill, .lb-side)')].every(e => e.scrollWidth <= e.clientWidth + 1)"), f"{w} {theme} {les['id']} step {k}: a table is too wide")
+                    ok(g.evaluate("[...document.querySelectorAll('.pc-step.is-current .lb-add')].every(e => e.scrollWidth <= e.clientWidth + 1)"), f"{w} {theme} {les['id']} step {k}: a gate button is cut off")
                     if SHOTS and (w, theme) in ((390, "light"), (1280, "light"), (390, "dark")):
                         g.locator(CUR).screenshot(path=str(SHOTS / f"{w}-{theme}-{les['id']}-{k:02d}.png"))
                 ok(not g.errs, f"{w} {theme} {les['id']}: no script errors", g.errs)
