@@ -2,12 +2,12 @@
 Diagrams: section_8() in scripts/make_excel_expert_diagrams.py. Test the tasks with: node scripts/test_excel_tasks.js excel-expert. Engine: js/excel-expert-charts.js
 (tests: node scripts/test_excel_expert_charts.js).
 
-PR 8a holds lessons 1 to 3. Lessons 4 to 7 (Funnel, Sunburst, Choosing an Expert Chart, project Treetop Trail) come in PR 8b: add their cards to T, set LAST_REM to 24 and add the lessons to main().
-All data is original (Sandcastle Beach Shop, made up). The key word cards (T) and Remember sentences (REM) are as Mark approved them on 24 Dec 2026
+All data is original (Sandcastle Beach Shop in lessons 1 to 6, Treetop Trail in the project, both made up). The key word cards (T) and Remember sentences (REM) are as Mark approved them on 24 Dec 2026
 (claude/excel-expert-section8-proposal.md): do not reword them. The numbers in the text are worked out here with Python, not copied from the engine.
 Checked on 24 Dec 2026. Microsoft support: bin options, overflow (above) and underflow (that number or below), Scott's rule for Automatic, the box and whisker options, Set as total, connector
 lines, the three legend entries. Microsoft 365 blog: what the brackets in a bin label mean; a connector line slopes when a total does not match. Other sites: a number on the edge goes in the
-lower bin (Microsoft Q&A), the first bin starts at the smallest number (Microsoft community), Excel does not know the totals (mrexcel.com), 1.5 box lengths and where a whisker ends (excel.tv)."""
+lower bin (Microsoft Q&A), the first bin starts at the smallest number (Microsoft community), Excel does not know the totals (mrexcel.com), 1.5 box lengths and where a whisker ends (excel.tv).
+Funnel and sunburst: the menus, the versions, the rings and "one level looks like a doughnut" (Microsoft support); a funnel keeps the order of the rows, and a sunburst sorts itself and leaves out names that do not fit (sumproduct.com)."""
 import json
 import math
 import statistics
@@ -39,6 +39,13 @@ T = {
     "Increase and Decrease": ("Columns that add to the total or take away from it.", "+6,200 and -4,300"),
     "Set as total": ("Makes a column start at 0 and show a whole amount.", "Right-click > Set as Total"),
     "Connector lines": ("Thin lines that join each column to the next one.", "Show connector lines"),
+    "Funnel chart": ("Shows how many are left at each stage.", "4,000 visits, then 720 bookings"),
+    "Stage": ("One step in a process.", "Paid"),
+    "Sunburst chart": ("Shows groups inside groups, as rings.", "Cafe > Drinks > Cold drinks"),
+    "Hierarchy": ("Data in levels, with small groups inside bigger ones.", "Area, type, item"),
+    "Ring": ("One level of the data. The inside ring is the top level.", "Tickets and Cafe"),
+    "Distribution": ("How a set of numbers is spread out.", "Most visits take 40 to 80 minutes"),
+    "Part of a whole": ("How much each piece adds to the total.", "Tickets are 75% of the takings"),
 }
 REM = [None,
        "A histogram needs only one column of numbers. Excel does the counting.",
@@ -65,7 +72,7 @@ REM = [None,
        "If a simple column chart answers the question, use the column chart.",
        "Give every chart a title that says what it shows.",
        "Write one sentence under each chart that tells the reader what to notice."]
-LAST_REM = 12
+LAST_REM = 24
 
 
 def term(word):
@@ -82,8 +89,13 @@ def img(name, alt):
 
 
 def chart(heads, rows, start=None, widths=None, **kw):
-    """A list with the three chart buttons. start: solution lines for the chart it starts with."""
+    """A list with the five chart buttons. start: solution lines for the chart it starts with."""
     return sheet(table(heads, rows), len(heads) + 1, len(rows) + 2, adv=["expcharts"], open=list(table(heads, rows)), widths=widths or {}, bold=[f"{'ABCD'[c]}1" for c in range(len(heads))], **({"state": {"expchart": start}} if start else {}), **kw)
+
+
+def plus(sh, cells, open_=(), rows=0, **kw):
+    """More cells beside or under a list. open_: the cells to type in."""
+    return sh | {"cells": sh["cells"] | cells, "open": sh["open"] + list(open_), "cols": max(sh["cols"], *("ABCDEFG".index(c[0]) + 1 for c in [*cells, *open_])), "rows": max(sh["rows"], rows)} | kw
 
 
 def ec(label, **kw):
@@ -128,6 +140,14 @@ SERIES_BOX = {"mouse": "Right-click a box in the chart &gt; <strong>Format Data 
 FALL_BOX = {"path": "Insert > Insert Waterfall, Funnel, Stock, Surface or Radar Chart > Waterfall"}
 TOTAL_BOX = {"mouse": "Click the column once: Excel selects all the columns. Click it again: now only that column is selected. Then right-click &gt; <strong>Set as Total</strong>.", "note": "On this page, use the <strong>Set as Total</strong> button above the chart."}
 CONN_BOX = {"mouse": "Right-click a column &gt; <strong>Format Data Series</strong> &gt; <strong>Show connector lines</strong>."}
+
+
+FUNNEL_BOX = {"path": "Insert > Insert Waterfall, Funnel, Stock, Surface or Radar Chart > Funnel", "note": "You need Microsoft 365, or Excel 2021 or later. In Excel, point at a bar to see its number. The percentages are extra help on this page."}
+ORDER_BOX = {"mouse": "Is each stage smaller than the one before it? Then <strong>Data &gt; Sort Largest to Smallest</strong> puts the stages in order. If not, move the rows yourself."}
+SUN_BOX = {"path": "Insert > Insert Hierarchy Chart > Sunburst", "note": "<strong>Treemap</strong> is in the same menu. It shows the same kind of list as boxes inside boxes."}
+RING_BOX = {"mouse": "Excel puts the biggest group first, from the top and clockwise. You cannot change this order. A name that has no room is left out, so point at the small parts to read them."}
+VERSION_BOX = {"mouse": "You need Microsoft 365, or Excel 2021 or later, on Windows or on a Mac. Can you not find one of these charts in your browser? Open the file in the Excel app."}
+COPY_BOX = {"mouse": "Select the results in the pivot table and copy them: <kbd>Ctrl</kbd> + <kbd>C</kbd> (Mac: <kbd>Command</kbd> + <kbd>C</kbd>). Click an empty cell, then use <strong>Home &gt; Paste &gt; Values</strong>.", "note": "The copy does not change when the pivot table changes. Copy the results again after a refresh."}
 
 
 def histogram():
@@ -380,8 +400,363 @@ def waterfall():
         ]}
 
 
+STAGE_W = {"A": 168, "B": 62}
+
+
+def funnel():
+    order = [["Opened the web shop", "1200"], ["Looked at a towel", "1000"], ["Put it in the basket", "400"], ["Typed an address", "320"], ["Paid", "280"]]
+    v = [int(x[1]) for x in order]
+    drop = [a - b for a, b in zip(v, v[1:])]
+    assert drop == [200, 600, 80, 40] and max(drop) / 1000 == 0.6 and round(280 / 1200 * 100) == 23 and max(range(4), key=lambda k: drop[k] / v[k]) == 1
+    mixed = [order[k] for k in (3, 0, 4, 2, 1)]
+    left = plus(chart(["Stage", "People"], order, ["Funnel chart of A1:B6", "The chart title is From the web shop to a sale"], widths=STAGE_W | {"C": 56}), {"C1": "Left"} | {f"C{k}": f"=B{k - 1}-B{k}" for k in range(3, 7)}, bold=["A1", "B1", "C1"])
+    colour = [["Blue towels", "90"], ["Green towels", "70"], ["Red towels", "50"], ["White towels", "20"]]
+    surf = [["Asked about lessons", "150"], ["Tried a free lesson", "90"], ["Booked a course", "36"], ["Finished the course", "30"]]
+    assert 30 / 150 == 0.2
+    club = [["Got the email", "800"], ["Clicked the link", "120"], ["Opened the email", "300"], ["Joined the club", "60"]]
+    app = [["Installed the app", "500"], ["Made an account", "420"], ["Saved an item", "180"], ["Bought an item", "150"]]
+    assert [500 - 420, 420 - 180, 180 - 150] == [80, 240, 30]
+    return {
+        "id": "funnel-chart", "title": "Funnel",
+        "summary": "Show how many people are left at each stage, and find the place where most of them stop.",
+        "steps": [
+            {"type": "learn", "title": "Where do the buyers go?",
+             "html": "<p>Sandcastle Beach Shop sells towels on its website too. 1,200 people opened the web shop, but only 280 paid. Where did the others stop?</p><!--term--><!--term-->"
+                     "<ol><li>Select <strong>A1:B6</strong> and click <strong>Funnel</strong>.</li><li>Click the bar for <strong>Paid</strong> to read its numbers.</li></ol>",
+             "terms": [term("Funnel chart"), term("Stage")],
+             "image": img("funnel-web-shop", "A funnel with five bars: 1,200 people opened the web shop, 1,000 looked at a towel, 400 put it in the basket, 320 typed an address and 280 paid"),
+             "sheet": chart(["Stage", "People"], order, widths=STAGE_W),
+             "excel": FUNNEL_BOX,
+             "after": "<p>The first bar is the widest. Every bar after it is shorter, so the chart looks like a funnel. Only <strong>23%</strong> of the people paid.</p>",
+             "cheat": [{"code": "Insert > Funnel", "say": "Show how many are left at each stage"}]},
+            {"type": "quiz", "ask": "Which list is good for a funnel chart?",
+             "options": ["People who asked for a job, had an interview and got the job", "The sales of five shops in one month", "The temperature at noon for a week", "Money in and money out for a week"], "answer": 0, "explain": "Asking, the interview and the job are stages. Everybody in the last stage was in the stages before it."},
+            {"type": "learn", "title": "The order of the stages",
+             "html": "<p>Somebody typed the stages in the wrong order. The chart is not a funnel now. It is hard to read!</p>"
+                     "<ol><li>Look at the bars. They are in the same order as the rows.</li><li>Click <strong>B2</strong>. Then click <strong>Z\u2192A</strong> (Sort Z to A). It puts the largest number first.</li><li>Look at the chart again.</li></ol>",
+             "image": img("funnel-order", "On the left, bars in the order of a mixed list: they jump in and out. On the right, the same bars from the first stage to the last look like a funnel"),
+             "sheet": chart(["Stage", "People"], mixed, ["Funnel chart of A1:B6"], widths=STAGE_W, sort=True),
+             "excel": ORDER_BOX,
+             "after": "<p>Now the stages go from <strong>Opened the web shop</strong> to <strong>Paid</strong>. Sorting works here because each stage is smaller than the one before it.</p>",
+             "remember": rem(13)},
+            {"type": "quiz", "title": "Predict the result", "ask": "In your list, the rows are: Paid 50, Visited 400, Chose 120. You insert a funnel chart. Which bar is at the top?",
+             "options": ["Paid, because it is in the first row", "Visited, because it is the biggest", "Chose, because it is in the middle", "Excel asks you which one"], "answer": 0, "explain": "The bars are in the same order as the rows. Put the rows in order first."},
+            {"type": "learn", "title": "Find the biggest drop",
+             "html": "<p>Column C shows how many people <strong>left</strong> before each stage. C3 is =B2-B3.</p>"
+                     "<ol><li>Click the bars one by one and read the numbers.</li><li>Find the biggest number in column C.</li><li>The shop makes the basket button bigger. Change <strong>B4</strong> from 400 to <strong>700</strong>. What happens to the chart?</li></ol>",
+             "image": img("funnel-biggest-drop", "A funnel with 1,200, 1,000, 400, 320 and 280 people. An arrow points at the step from 1,000 to 400, where 600 people leave"),
+             "sheet": left,
+             "after": "<p>At first, <strong>600</strong> people stopped before the basket. No other stage lost so many. With 700 in the basket, the biggest drop is before <strong>Typed an address</strong>: 380 people. That is the next place to improve.</p>",
+             "remember": rem(14)},
+            {"type": "quiz", "ask": "A funnel shows 500, 450, 200 and 180 people. What should the owner look at first?",
+             "options": ["Why people stop between stage 2 and stage 3", "Why people stop between stage 1 and stage 2", "Why people stop between stage 3 and stage 4", "How to get more people in stage 1"], "answer": 0, "explain": "From 450 to 200 is a drop of 250. The other drops are 50 and 20."},
+            {"type": "learn", "title": "When a funnel is the wrong chart",
+             "html": "<p>This funnel shows towels in four colours. It looks fine, but it tells a story that is not true.</p>"
+                     "<ol><li>Click the bar for <strong>Red towels</strong>. The page says how many \"fewer\" there are.</li><li>Ask yourself: were the red towels blue before? Of course not!</li></ol>",
+             "image": img("funnel-not-a-process", "Two lists. Visited, Chose and Paid is a process, so a funnel is right. Blue, Green and Red are separate things, so a column chart is right"),
+             "sheet": chart(["Towel", "Sold"], colour, ["Funnel chart of A1:B5", "The chart title is Towels sold"], widths={"A": 112, "B": 56}),
+             "after": "<p>The colours are separate things. They are not stages. A <strong>column chart</strong> or a <strong>bar chart</strong> compares them better.</p>",
+             "remember": rem(15)},
+            {"type": "fill", "ask": "A beach club has a new sign-up page. Finish the plan for the funnel chart.",
+             "code": ["First row: [[Opened]] the page", "Second row: [[Started]] the form", "Last row: [[Sent]] the form", "The biggest number is in the [[first]] row"], "extra": ["last", "Red"],
+             "explain": "The stages go from the first to the last. Everybody opens the page, so that number is the biggest."},
+            {"type": "code", "title": "Your turn: surf lessons",
+             "html": "<p>The shop has a surf school. The list shows how many people are left at each stage. Make a <strong>funnel chart</strong> with the title <strong>From question to surfer</strong>.</p><p>Then work out in <strong>B7</strong> what part of the people who asked also finished the course. Use a formula: the last number divided by the first.</p>",
+             "sheet": plus(chart(["Stage", "People"], surf, widths=STAGE_W), {"A7": "Finished, of all"}, ["B7"], 8, target=["B7"]),
+             "hint": "Select A1:B5 for the chart. The title is in + Elements. The formula in B7 is =B5/B2.",
+             "checks": [ec("It is a funnel chart of the 4 stages", kind="funnel", n=4, vals=[150, 90, 36, 30]), ec("The title is From question to surfer", title="From question to surfer"), fix(chk("value", "B7", "B7 works out 0.2, which is 20%", "B7 should be a formula that shows 0.2. It shows {got}.", is_=0.2, tol=0.001, formula=True))],
+             "solution": ["Funnel chart of A1:B5", "The chart title is From question to surfer", "B7: =B5/B2"]},
+            {"type": "code", "title": "Find the mistake: the bump in the middle",
+             "html": "<p>The shop sent an email about its new club. The funnel has a bump: more people opened the email than clicked the link, but the chart shows them the other way round. Put the four stages in the right order.</p>",
+             "sheet": chart(["Stage", "People"], club, ["Funnel chart of A1:B5", "The chart title is Our club email"], widths=STAGE_W, sort=True),
+             "hint": "Click B2 and then Z\u2192A, so that the largest number comes first. You can also type the two rows again.",
+             "checks": [ec("The stages go from Got the email to Joined the club", kind="funnel", groups=["Got the email", "Opened the email", "Clicked the link", "Joined the club"]), ec("Every stage has its own number: 800, 300, 120 and 60", vals=[800, 300, 120, 60])],
+             "solution": ["Sort A2:B5 by B: Largest to Smallest"]},
+            {"type": "code", "title": "Your turn: the shop's app",
+             "html": "<p>The owner asks: \"Where do we lose the most people in our app?\" Make a <strong>funnel chart</strong> of the list. Then type in <strong>B7</strong> how many people stop at the <strong>biggest</strong> drop.</p>",
+             "sheet": plus(chart(["Stage", "People"], app, widths=STAGE_W), {"A7": "Biggest drop"}, ["B7"], 8, target=["B7"]),
+             "hint": "Click each bar and read how many fewer people there are. The biggest drop is before Saved an item.",
+             "checks": [ec("It is a funnel chart of the 4 stages", kind="funnel", n=4, vals=[500, 420, 180, 150]), fix(chk("value", "B7", "B7 shows how many people stop at the biggest drop", "B7 should show the biggest drop. It shows {got}.", is_=240))],
+             "solution": ["Funnel chart of A1:B5", "B7: =B3-B4"]},
+        ]}
+
+
+SALES = [["Beach", "Towels", "Big towel", "900"], ["", "", "Small towel", "500"], ["", "Toys", "Buckets", "400"], ["", "", "Spades", "200"], ["Food", "Ice cream", "Cones", "700"], ["", "", "Tubs", "300"], ["", "Drinks", "Water", "250"], ["", "", "Juice", "150"]]
+SALES_W = {"A": 58, "B": 80, "C": 92, "D": 56}
+
+
+def sums(rows, *path):
+    """The total of the rows in a group. An empty cell means the same group as the row above."""
+    up, total = [""] * (len(rows[0]) - 1), 0
+    for row in rows:
+        up = [c or u for c, u in zip(row[:-1], up)]
+        if up[:len(path)] == list(path):
+            total += int(row[-1])
+    return total
+
+
+def sunburst():
+    beach, food, ice, all_ = sums(SALES, "Beach"), sums(SALES, "Food"), sums(SALES, "Food", "Ice cream"), sums(SALES)
+    assert (beach, food, ice, all_) == (2000, 1400, 1000, 3400)
+    heads = ["Area", "Type", "Item", "Sales"]
+    one_level = [["Cones", "700"], ["Tubs", "300"], ["Water", "250"], ["Juice", "150"]]
+    hire = [["Water", "Boards", "Surfboard", "480"], ["", "", "Paddleboard", "620"], ["", "Boats", "Kayak", "540"], ["", "", "Pedal boat", "360"], ["Sand", "Shade", "Umbrella", "450"], ["", "", "Tent", "250"], ["", "Seats", "Chair", "300"]]
+    assert (sums(hire, "Water"), sums(hire, "Sand"), sums(hire, "Water", "Boards")) == (2000, 1000, 1100)
+    kiosk = [["Drinks", "Water", "90"], ["Drinks", "Juice", "60"], ["Drink", "Cola", "50"], ["Snacks", "Crisps", "70"], ["Snacks", "Nuts", "30"]]
+    toys = [["Toys", "Bucket", "40"], ["", "Spade", "35"], ["", "Ball", "25"], ["", "Cone", "80"], ["", "Tub", "45"], ["", "Lolly", "75"]]
+    assert sums(toys, "Toys") == 300 and 40 + 35 + 25 == 100
+    w3 = {"A": 80, "B": 72, "C": 56}
+    return {
+        "id": "sunburst-chart", "title": "Sunburst",
+        "summary": "Show groups inside groups as rings, and set up the list so that Excel understands it.",
+        "steps": [
+            {"type": "learn", "title": "Groups inside groups",
+             "html": "<p>The shop has two areas: Beach and Food. Each area has types, and each type has items. How can one chart show all three levels?</p><!--term--><!--term-->"
+                     "<ol><li>Look at the list. The biggest groups are in column A. The items are in column C.</li><li>Select <strong>A1:D9</strong> and click <strong>Sunburst</strong>.</li><li>Click <strong>Beach</strong> in the middle of the chart.</li></ol>",
+             "terms": [term("Sunburst chart"), term("Hierarchy")],
+             "image": img("sunburst-from-list", "A list with the columns Area, Type, Item and Sales. Arrows show that Area makes the inside ring, Type the middle ring and Item the outside ring"),
+             "sheet": chart(heads, SALES, widths=SALES_W),
+             "excel": SUN_BOX,
+             "after": f"<p>Beach sells for <strong>{beach:,}</strong> and Food for <strong>{food:,}</strong>. You did not type these totals. The chart adds up the items for you.</p>",
+             "cheat": [{"code": "Insert > Sunburst", "say": "Show groups inside groups as rings"}],
+             "remember": rem(16)},
+            {"type": "quiz", "ask": "A list has the columns City, Country, Continent and People. You want a sunburst chart. What is the right order of the columns?",
+             "options": ["Continent, Country, City, People", "City, Country, Continent, People", "People, Continent, Country, City", "Country, Continent, City, People"], "answer": 0, "explain": "The biggest group comes first and the smallest one is last. The numbers go on the right."},
+            {"type": "learn", "title": "Read the rings",
+             "html": "<p>Start in the middle and go out. Each step takes you from a big group to a smaller one.</p><!--term-->"
+                     "<ol><li>Click <strong>Food</strong>. Then click <strong>Ice cream</strong>, and then <strong>Cones</strong>.</li><li>Look at the colours. All the parts of one area have the same colour.</li><li>Change <strong>D6</strong> from 700 to <strong>2000</strong>. Which area is first now?</li></ol>",
+             "terms": [term("Ring")],
+             "image": img("sunburst-rings", "A sunburst with three rings. Inside: Beach and Food. Middle: Towels, Toys, Ice cream and Drinks. Outside: the items"),
+             "sheet": chart(heads, SALES, ["Sunburst chart of A1:D9"], widths=SALES_W),
+             "excel": RING_BOX,
+             "after": f"<p>Ice cream was <strong>{ice:,}</strong> of the {food:,} for Food. With 2,000 cones, Food is bigger than Beach. So Food moves to the first place, at the top right.</p>",
+             "remember": rem(17)},
+            {"type": "learn", "title": "The empty cells",
+             "html": "<p>The list has empty cells. Are they a mistake? No! Excel reads them for you.</p>"
+                     "<ol><li>Type <strong>Beach</strong> in <strong>A4</strong>. The chart does not change.</li><li>Now type <strong>Food</strong> in <strong>A4</strong>. Look at the chart. The toys are Food now!</li><li>Click <strong>Undo</strong> to bring Beach back.</li></ol>",
+             "image": img("sunburst-empty-cells", "The word Beach is in the first row. Grey arrows show that the three empty cells under it mean Beach too. Food starts a new group"),
+             "sheet": plus(chart(heads, SALES, ["Sunburst chart of A1:D9"], widths=SALES_W), {}, ["A4"]),
+             "after": "<p>Excel uses the last name above an empty cell. One wrong name can move many rows, so check the first row of every group.</p>",
+             "remember": rem(18)},
+            {"type": "quiz", "title": "Predict the result", "ask": "Column A holds: Fruit, (empty), (empty), Bread, (empty). Column B holds five items. How many items are in the group Fruit?",
+             "options": ["3", "1", "5", "2"], "answer": 0, "explain": "The two empty cells under Fruit mean Fruit too. The next group starts at Bread."},
+            {"type": "learn", "title": "Only one level",
+             "html": "<p>This list has only items. There are no groups.</p><ol><li>Select <strong>A1:B5</strong> and click <strong>Sunburst</strong>.</li><li>How many rings do you see?</li></ol>",
+             "image": img("sunburst-one-level", "On the left, a sunburst with one level is one ring, like a doughnut chart. On the right, a bar chart of the same numbers is easier to compare"),
+             "sheet": chart(["Item", "Sales"], one_level, widths={"A": 76, "B": 60}),
+             "after": "<p>There is only one ring. It works, but it does not tell you more than a doughnut chart. A <strong>bar chart</strong> makes it easier to compare the items.</p>",
+             "remember": rem(19)},
+            {"type": "fill", "ask": "A library wants a sunburst chart of its books. Finish the headings, from left to right.",
+             "code": ["Column A: [[Floor]]", "Column B: [[Shelf]]", "Column C: [[Book]]", "Column D: [[Loans]]"], "extra": ["Total", "Page"],
+             "explain": "A floor has many shelves, and a shelf has many books. The number of loans goes on the right."},
+            {"type": "code", "title": "Your turn: things to hire",
+             "html": "<p>The shop hires out things for the water and the sand. Make a <strong>sunburst chart</strong> of the list. Give it the title <strong>What people hire</strong>.</p><p>Then click the chart to find the total for <strong>Boards</strong>. Type it in <strong>D10</strong>.</p>",
+             "sheet": plus(chart(["Place", "Type", "Item", "Takings"], hire, widths={"A": 58, "B": 66, "C": 106, "D": 72}), {"C10": "Boards"}, ["D10"], 11, target=["D10"]),
+             "hint": "Select A1:D8, not row 10. Boards is in the middle ring.",
+             "checks": [ec("It is a sunburst chart with 3 rings and 7 items", kind="sun", n=7, levels=3), ec("Water is 2,000 and Sand is 1,000", sizes={"Water": 2000, "Sand": 1000}), ec("The title is What people hire", title="What people hire"), fix(chk("value", "D10", "D10 shows the total for Boards", "D10 should show the total for Boards. It shows {got}.", is_=1100))],
+             "solution": ["Sunburst chart of A1:D8", "The chart title is What people hire", "D10: 1100"]},
+            {"type": "code", "title": "Find the mistake: one group too many",
+             "html": "<p>The kiosk sells drinks and snacks. That is <strong>two</strong> groups, but the chart has <strong>three</strong>. Find the cell with the mistake and correct it. Then give the chart the title <strong>Sold at the kiosk</strong>.</p>",
+             "sheet": chart(["Group", "Item", "Sold"], kiosk, ["Sunburst chart of A1:C6"], widths=w3),
+             "hint": "Read column A slowly. One name has a letter missing.",
+             "checks": [ec("The chart has two groups: Drinks and Snacks", kind="sun", groups=["Drinks", "Snacks"]), ec("Drinks is 200 and Snacks is 100", sizes={"Drinks": 200, "Snacks": 100}), ec("The title is Sold at the kiosk", title="Sold at the kiosk")],
+             "solution": ["A4: Drinks", "The chart title is Sold at the kiosk"]},
+            {"type": "code", "title": "Find the mistake: a cone is not a toy",
+             "html": "<p>In this chart, everything is in the group <strong>Toys</strong>. But the last three items are ice cream! One name is missing in column A. Type <strong>Ice cream</strong> in the right cell.</p>",
+             "sheet": plus(chart(["Group", "Item", "Sold"], toys, ["Sunburst chart of A1:C7", "The chart title is Toys and ice cream"], widths=w3), {}, ["A3", "A4", "A5", "A6", "A7"]),
+             "hint": "The first ice cream item is Cone, in row 5. An empty cell means \"the same group as the row above\".",
+             "checks": [ec("The chart has two groups: Ice cream and Toys", kind="sun", n=6, groups=["Ice cream", "Toys"]), ec("Ice cream is 200 and Toys is 100", sizes={"Ice cream": 200, "Toys": 100})],
+             "solution": ["A5: Ice cream"]},
+        ]}
+
+
+KINDS = "Histogram, Box and Whisker, Waterfall, Funnel, Sunburst, Column"
+
+
+def asks(rows):
+    """A list of questions with a drop-down list of charts beside each one."""
+    n = len(rows) + 1
+    return sheet({"A1": "Question", "B1": "Chart"} | {f"A{k}": q for k, (q, _) in enumerate(rows, 2)}, 2, n, adv=["expcharts"], open=[f"B{k}" for k in range(2, n + 1)], target=[f"B{k}" for k in range(2, n + 1)], widths={"A": 170, "B": 134}, bold=["A1", "B1"], fmt={f"A{k}": {"wr": True} for k in range(2, n + 1)},
+                 dv=[{"range": f"B2:B{n}", "type": "list", "source": KINDS}])
+
+
+def right(rows, why):
+    return [fix(chk("text", f"B{k}", f"B{k} has the best chart for question {k - 1}", f"B{k} has {{got}}. {w}", is_=a)) for k, ((_, a), w) in enumerate(zip(rows, why), 2)]
+
+
+def choosing():
+    pasted = [["Towels", "1400"], ["Ice cream", "1000"], ["Toys", "600"], ["Drinks", "400"], ["Grand Total", "3400"]]
+    assert 1400 + 1000 + 600 + 400 == 3400
+    shop_asks = [("How long do people queue?", "Histogram"), ("Which stall is steadier?", "Box and Whisker"), ("Why did the cash go down?", "Waterfall"), ("Where do sign-ups stop?", "Funnel"), ("Sales by area and item?", "Sunburst"), ("Which town sells most?", "Column")]
+    why = ["Count the times in ranges.", "Compare how spread out two lists are.", "Show the money in and out, step by step.", "Sign-ups go through stages.", "Items are inside areas.", "The towns are separate things, so use a simple chart."]
+    stay = [12, 25, 8, 31, 17, 22, 14, 45, 19, 27, 11, 23, 16, 36, 21, 9]
+    till = [["Morning cash", "100"], ["Sales", "540"], ["Refunds", "-40"], ["To the bank", "-450"], ["Evening cash", "150"]]
+    assert 100 + 540 - 40 - 450 == 150
+    return {
+        "id": "choosing-an-expert-chart", "title": "Choosing an Expert Chart",
+        "summary": "Start with the question, choose the chart that answers it, and know when a simple chart is better.",
+        "steps": [
+            {"type": "learn", "title": "What do you want to know?",
+             "html": "<p>You know five new charts. Which one do you need? The question tells you.</p><!--term--><!--term-->"
+                     "<ul><li><strong>How are the numbers spread out?</strong> Histogram.</li><li><strong>Is one group more spread out than another?</strong> Box and Whisker.</li><li><strong>How did the total change, step by step?</strong> Waterfall.</li><li><strong>How many are left at each stage?</strong> Funnel.</li><li><strong>What is inside each group?</strong> Sunburst.</li></ul>",
+             "terms": [term("Distribution"), term("Part of a whole")],
+             "image": img("choose-by-question", "Five questions with a small chart beside each one: spread, histogram. Compare spread, box and whisker. Change, waterfall. Stages, funnel. Groups in groups, sunburst"),
+             "excel": VERSION_BOX,
+             "after": "<p>A histogram and a box and whisker chart show a <strong>distribution</strong>. A sunburst shows <strong>parts of a whole</strong>.</p>",
+             "remember": rem(20)},
+            {"type": "quiz", "ask": "The owner asks: \"Do small orders or big orders come in more often?\" You have a list of 300 orders. Which chart do you use?",
+             "options": ["Histogram", "Funnel", "Sunburst", "Waterfall"], "answer": 0, "explain": "A histogram counts how many orders are in each range, such as 0 to 10 and 10 to 20."},
+            {"type": "quiz", "ask": "A report must show the takings by country, then by city, then by shop. Which chart shows all three levels?",
+             "options": ["Sunburst", "Histogram", "Box and Whisker", "Funnel"], "answer": 0, "explain": "Shops are inside cities, and cities are inside countries. Each level gets its own ring."},
+            {"type": "quiz", "ask": "Two buses take the same time on average. You want to know which one is late more often by a lot. Which chart helps?",
+             "options": ["Box and Whisker", "Sunburst", "Waterfall", "Funnel"], "answer": 0, "explain": "The boxes, the whiskers and the dots show how spread out the times of each bus are."},
+            {"type": "learn", "title": "From a pivot table to an expert chart",
+             "html": "<p>These numbers come from a pivot table. Somebody copied the results and pasted them as values. Now they are ordinary cells, so every chart works.</p>"
+                     "<ol><li>Select <strong>A1:B6</strong> and click <strong>Waterfall</strong>.</li><li>Set <strong>Grand Total</strong> as a total.</li></ol>",
+             "image": img("copy-pivot-results", "Three steps: a pivot table, then Copy and Paste Values into ordinary cells, then a waterfall chart of those cells"),
+             "sheet": chart(["Type", "Sales"], pasted, widths={"A": 98, "B": 60}),
+             "excel": COPY_BOX,
+             "after": "<p>The chart builds the total from its four parts: 1,400, then 2,400, 3,000 and <strong>3,400</strong>.</p>",
+             "cheat": [{"code": "Home > Paste > Values", "say": "Turn pivot table results into ordinary cells"}],
+             "remember": rem(21)},
+            {"type": "quiz", "ask": "You click in a pivot table and want a sunburst chart of its results. What do you do first?",
+             "options": ["Copy the results and paste them as values", "Refresh the pivot table", "Add a slicer", "Group the dates by Months"], "answer": 0, "explain": "The five charts in this section need ordinary cells."},
+            {"type": "learn", "title": "Do you need an expert chart?",
+             "html": "<p>A special chart is not always a better chart. Many readers have never seen a box and whisker chart. Everybody can read a column chart.</p>"
+                     "<ul><li>To compare separate things, use a <strong>column</strong> or <strong>bar</strong> chart.</li><li>To show a change over time, use a <strong>line</strong> chart.</li><li>To show two kinds of numbers, such as visitors and temperature, use a <strong>combination chart</strong> with a <strong>secondary axis</strong>. The Microsoft exam asks for this too. See <a href=\"../excel-advanced/combination-charts-and-secondary-axis.html\">Combination Chart with a Secondary Axis</a> in Excel Advanced.</li></ul>",
+             "image": img("simple-chart-first", "The question: which stall sold the most? On the left, a box and whisker chart needs an explanation. On the right, a column chart answers at once"),
+             "remember": rem(22)},
+            {"type": "fill", "ask": "Match each question with its chart.",
+             "code": ["How many paid after they visited? [[Funnel]]", "How did 900 become 650? [[Waterfall]]", "How many people are 20 to 30 years old? [[Histogram]]", "Which of three shops sold the most? [[Column]]"], "extra": ["Sunburst", "Line"],
+             "explain": "Stages need a funnel, steps to a new total need a waterfall and ranges need a histogram. Separate shops need only a column chart."},
+            {"type": "code", "title": "Your turn: six questions",
+             "html": "<p>The owner of Sandcastle Beach Shop has six questions. Choose the best chart for each one from the list in column B. Use each chart <strong>once</strong>.</p>",
+             "sheet": asks(shop_asks),
+             "hint": "Look for the important words: how long, steadier, go down, stop, area and item. The last question needs a simple chart.",
+             "checks": right(shop_asks, why),
+             "solution": [f"B{k}: {a}" for k, (_, a) in enumerate(shop_asks, 2)]},
+            {"type": "code", "title": "Your turn: you choose",
+             "html": "<p>The owner asks: \"<strong>How long do most customers stay in the shop?</strong>\" The list shows the minutes for 16 customers. Choose the chart that counts them in ranges, and make it. Then give it a title of your own.</p>",
+             "sheet": chart(["Minutes"], one(stay), widths={"A": 76}),
+             "hint": "The question is about the spread of one list. Lesson 1 has the right chart. The title is in + Elements.",
+             "checks": [ec("The chart counts the 16 numbers in ranges", kind="hist", n=16), ec("The chart has a title of your own", title=True)],
+             "solution": ["Histogram of A1:A17", "The chart title is How long customers stay"]},
+            {"type": "code", "title": "Find the mistake: the wrong chart",
+             "html": "<p>The question is: \"<strong>How did the cash in the till change today?</strong>\" Somebody made a funnel chart, but these rows are not stages. Make the right chart in its place, and set the <strong>two</strong> totals.</p>",
+             "sheet": chart(["Item", "Cash"], till, ["Funnel chart of A1:B6", "The chart title is Cash today"], widths={"A": 108, "B": 56}),
+             "hint": "Money goes in and out, step by step, so use a waterfall chart. Morning cash and Evening cash are totals.",
+             "checks": [ec("It is a waterfall chart of the 5 rows", kind="fall", n=5), ec("Morning cash and Evening cash are totals", totals=["Morning cash", "Evening cash"])],
+             "solution": ["Waterfall chart of A1:B6", "Set as total: Morning cash, Evening cash"]},
+        ]}
+
+
+# ---------- The project ----------
+WEEKDAY, WEEKEND = [38, 42, 45, 47, 50, 52, 54, 57, 60, 62, 65], [48, 55, 58, 62, 66, 71, 74, 78, 82, 88, 132]
+VISITS = [["Weekday", str(v)] for v in WEEKDAY] + [["Weekend", str(v)] for v in WEEKEND]
+MONEY = [["Opening balance", "5000"], ["Tickets", "18400"], ["Cafe", "6200"], ["Staff", "-12500"], ["Repairs", "-4300"], ["Insurance", "-2800"], ["Closing balance", "10000"]]
+BOOKING = [["Visited the website", "4000"], ["Opened the booking page", "1800"], ["Chose a time", "1200"], ["Typed their details", "900"], ["Paid", "720"]]
+TAKINGS = [["Tickets", "Day", "Adult day", "7200"], ["", "", "Child day", "5600"], ["", "Night", "Adult night", "3600"], ["", "", "Child night", "2000"], ["Cafe", "Food", "Hot food", "2400"], ["", "", "Cakes", "1300"], ["", "Drinks", "Hot drinks", "1500"], ["", "", "Cold drinks", "1000"]]
+TRAIL_ASKS = [("How old are our visitors?", "Histogram"), ("Which guide's walks vary more?", "Box and Whisker"), ("How did member numbers change?", "Waterfall"), ("Which month was the busiest?", "Column")]
+TRAIL_WHY = ["Count the ages in ranges.", "Compare how spread out the times of the guides are.", "Members join and leave, so show each step.", "The months are separate things, so a simple chart is enough."]
+FINDINGS = [("Visit times", "Half of the visits take 40 to 60 minutes."), ("Visits by day", "Weekend visits are longer and more spread out."), ("Season money", "The balance doubled, but staff cost the most."), ("Online booking", "Most people stop before the booking page."), ("Takings", "Tickets bring in 75% of the takings.")]
+TITLES = {"hist": "Half of the visits take 40 to 60 minutes", "box": "Weekend visits are longer", "fall": "From 5,000 to 10,000 in one season", "funnel": "18% of the website visitors pay", "sun": "Tickets bring in most of the money"}
+TRAIL_W = {"A": 80, "B": 74, "C": 14, "D": 136, "E": 56}
+
+
+def trail():
+    hb = bins(WEEKDAY + WEEKEND, 40, 20, 100)
+    wd, we = box(WEEKDAY), box(WEEKEND)
+    assert hb == [1, 11, 7, 2, 1] and hb[1] * 2 == 22
+    assert (wd["q1"], wd["med"], wd["q3"], wd["mean"], wd["out"]) == (45, 52, 60, 52, []) and (we["q1"], we["med"], we["q3"], we["mean"], we["out"]) == (58, 71, 82, 74, [132])
+    assert statistics.quantiles(sorted(WEEKEND), n=4, method="inclusive") == [60, 71, 80]
+    m = [int(x[1]) for x in MONEY]
+    assert sum(m[:6]) == m[6] == 10000 and sum(m[:3]) == 29600
+    b = [int(x[1]) for x in BOOKING]
+    assert [p - q for p, q in zip(b, b[1:])] == [2200, 600, 300, 180] and b[4] / b[0] == 0.18
+    assert (sums(TAKINGS, "Tickets"), sums(TAKINGS, "Cafe"), sums(TAKINGS)) == (m[1], m[2], 24600) and round(18400 / 24600 * 100) == 75
+    visits, money = (lambda *lines: chart(["Day", "Minutes"], VISITS, list(lines) or None, widths={"A": 80, "B": 74})), {"A": 134, "B": 76}
+    bx, fl = "Box and Whisker chart of A1:B23", "Waterfall chart of A1:B8"
+    sizes = {"Tickets": 18400, "Cafe": 6200, "Tickets > Day": 12800, "Cafe > Drinks": 2500}
+    report = plus(chart(["Area", "Type", "Item", "Takings"], TAKINGS, ["Sunburst chart of A1:D9"], widths={"A": 124, "B": 62, "C": 92, "D": 76}), {"A11": "Chart", "B11": "What to notice"} | {f"A{k}": n for k, (n, _) in enumerate(FINDINGS, 12)}, [f"B{k}" for k in range(12, 17)], 17, target=[f"B{k}" for k in range(12, 17)],
+                  bold=["A1", "B1", "C1", "D1", "A11", "B11"], fmt={f"B{k}": {"mg": f"B{k}:D{k}", "wr": True} for k in range(12, 17)} | {"B11": {"mg": "B11:D11"}})
+    return {
+        "id": "treetop-trail", "title": "Quiz and Project: Treetop Trail",
+        "summary": "Check the whole section with a quiz, then make five charts for the end-of-season report of a walk in the trees.",
+        "steps": [
+            {"type": "learn", "title": "Section 8 in a nutshell",
+             "html": "<ul><li>A <strong>histogram</strong> counts numbers in ranges.</li><li>A <strong>box and whisker</strong> chart shows the middle, the spread and the unusual numbers.</li><li>A <strong>waterfall</strong> chart goes from one total to the next, step by step.</li><li>A <strong>funnel</strong> chart shows how many are left at each stage.</li><li>A <strong>sunburst</strong> chart shows groups inside groups.</li></ul><p>A good chart also needs good words. \"Chart Title\" tells the reader nothing.</p>",
+             "image": img("chart-title-and-finding", "Two funnel charts. The first has the title Chart Title. The second says 18% of the website visitors pay, with one sentence under it"),
+             "remember": rem(23)},
+            {"type": "quiz", "ask": "A histogram has the bins (20, 30] and (30, 40]. In which bin is the number 30?",
+             "options": ["(20, 30]", "(30, 40]", "In both bins", "In no bin"], "answer": 0, "explain": "The square bracket means \"this number too\". A number on the edge goes in the lower bin."},
+            {"type": "quiz", "ask": "In a box and whisker chart, the x is far above the line in the box. What does that tell you?",
+             "options": ["A few very big numbers pull the mean up", "Most of the numbers are above the box", "The list has an even number of rows", "The chart uses Inclusive median"], "answer": 0, "explain": "The x is the mean and the line is the median. Very big numbers move the mean much more."},
+            {"type": "quiz", "title": "Predict the result", "ask": "A waterfall chart has Start 50, then +30, -20 and End 60. You set only Start as a total. Where does the last column stop?",
+             "options": ["120", "60", "110", "0"], "answer": 0, "explain": "After -20, the chart is at 60. End is not a total, so Excel adds 60 on top: 120."},
+            {"type": "quiz", "ask": "In the list for a sunburst chart, a cell in column A is empty. What does Excel do with that row?",
+             "options": ["It uses the group of the row above", "It leaves the row out", "It makes a group with no name", "It shows an error"], "answer": 0, "explain": "An empty cell means the same group as the row above."},
+            {"type": "quiz", "ask": "You have a chart of the bookings. Which sentence under the chart helps the manager most?",
+             "options": ["\"More than half of the people leave before the booking page.\"", "\"This is a funnel chart with five blue bars.\"", "\"The data comes from column B.\"", "\"See the chart above.\""], "answer": 0, "explain": "It tells the reader what to notice. The other sentences only describe the picture.",
+             "remember": rem(24)},
+            {"type": "code", "title": "Project, part 1: how long are the visits?",
+             "html": "<p><strong>Treetop Trail</strong> is a walk high in the trees, with a cafe. The manager wants five charts for the end-of-season report.</p><p>First question: \"How long do most visits take?\" The list holds 22 visits in minutes.</p><ol><li>Make a <strong>histogram</strong> of the minutes.</li><li>Use a bin width of <strong>20</strong>, an underflow bin of <strong>40</strong> and an overflow bin of <strong>100</strong>.</li><li>Give the chart a title that says what it shows.</li></ol>",
+             "sheet": visits(),
+             "hint": "Select B1:B23, without column A. The bins are in Format Axis, and the title is in + Elements.",
+             "checks": [ec("It is a histogram of all 22 visits", kind="hist", n=22), ec("The bins are 20 wide, with an underflow bin of 40 and an overflow bin of 100", bins={"width": 20, "under": 40, "over": 100}), ec("The columns show 1, 11, 7, 2, 1", counts=hb), ec("The chart has a title of its own", title=True)],
+             "solution": ["Histogram of B1:B23", "Bins: width 20, underflow 40, overflow 100", "The chart title is " + TITLES["hist"]]},
+            {"type": "code", "title": "Project, part 2: weekday or weekend?",
+             "html": "<p>The tallest column is 40 to 60 minutes. But are weekend visits different?</p><ol><li>Make a <strong>box and whisker chart</strong> that compares Weekday and Weekend.</li><li>Click the two boxes. Type the <strong>medians</strong> in <strong>E1</strong> and <strong>E2</strong>.</li><li>Give the chart a title that says what it shows.</li></ol>",
+             "sheet": plus(visits(), {"D1": "Weekday median", "D2": "Weekend median"}, ["E1", "E2"], widths=TRAIL_W, target=["E1", "E2"]),
+             "hint": "Select A1:B23, with both columns. Click a box to read its median under the sheet.",
+             "checks": [ec("The chart has one box for Weekday and one for Weekend", kind="box", n=22, groups=["Weekday", "Weekend"], quart="exc"), fix(chk("value", "E1", "E1 shows the weekday median", "E1 should show the weekday median. It shows {got}.", is_=52)), fix(chk("value", "E2", "E2 shows the weekend median", "E2 should show the weekend median. It shows {got}.", is_=71)), ec("The chart has a title of its own", title=True)],
+             "solution": [bx, "E1: 52", "E2: 71", "The chart title is " + TITLES["box"]]},
+            {"type": "code", "title": "Project, part 3: the unusual visit",
+             "html": "<p>One visit was very long, but this chart hides it.</p><ol><li>Show the <strong>outlier points</strong> and the <strong>mean markers</strong>.</li><li>Type the length of the unusual visit in <strong>E1</strong>.</li><li>Type the <strong>mean</strong> of the weekend in <strong>E2</strong>. It is higher than the median, 71. Do you see why?</li></ol>",
+             "sheet": plus(visits(bx, "Outlier points: off", "Mean markers: off", "The chart title is " + TITLES["box"]), {"D1": "Unusual visit", "D2": "Weekend mean"}, ["E1", "E2"], widths=TRAIL_W, target=["E1", "E2"]),
+             "hint": "Use Format Data Series. Then click the weekend box to read its outlier and its mean.",
+             "checks": [ec("The chart shows the outlier", kind="box", outliers=[132]), ec("The mean markers are on", show={"mean": True}), fix(chk("value", "E1", "E1 shows the length of the unusual visit", "E1 should show the outlier. It shows {got}.", is_=132)), fix(chk("value", "E2", "E2 shows the weekend mean", "E2 should show the weekend mean. It shows {got}.", is_=74))],
+             "solution": ["Outlier points: on", "Mean markers: on", "E1: 132", "E2: 74"]},
+            {"type": "code", "title": "Project, part 4: the money",
+             "html": "<p>The visit of 132 minutes was real: a family had lunch in the cafe. Now the money. Treetop Trail started the season with 5,000 and ended it with 10,000.</p><p>Make a <strong>waterfall chart</strong> that shows how the balance changed. Do not set the totals yet.</p>",
+             "sheet": chart(["Item", "Amount"], MONEY, widths=money),
+             "hint": "Select A1:B8 and click Waterfall.",
+             "checks": [ec("It is a waterfall chart of the 7 rows", kind="fall", n=7)],
+             "solution": [fl]},
+            {"type": "code", "title": "Project, part 5: the first and last columns",
+             "html": "<p>The last column goes up to 20,000. That is wrong!</p><ol><li>Set <strong>Opening balance</strong> and <strong>Closing balance</strong> as totals.</li><li>Give the chart a title that says what it shows.</li></ol>",
+             "sheet": chart(["Item", "Amount"], MONEY, [fl], widths=money),
+             "hint": "Use Set as Total two times, one time for each column.",
+             "checks": [ec("Opening balance and Closing balance are totals, and the other columns are not", kind="fall", n=7, totals=["Opening balance", "Closing balance"]), ec("The chart has a title of its own", title=True)],
+             "solution": ["Set as total: Opening balance, Closing balance", "The chart title is " + TITLES["fall"]]},
+            {"type": "code", "title": "Project, part 6: where do people stop booking?",
+             "html": "<p>The balance goes up to 29,600 and then down to 10,000. More bookings would help. Where do most people stop?</p><ol><li>Make a <strong>funnel chart</strong> of the five stages. Give it a title that says what it shows.</li><li>In <strong>B8</strong>, work out how many people leave at the biggest drop.</li><li>In <strong>B9</strong>, use a formula to work out what part of the website visitors pay.</li></ol>",
+             "sheet": plus(chart(["Stage", "People"], BOOKING, widths={"A": 194, "B": 64}), {"A8": "Biggest drop", "A9": "Paid, of all visitors"}, ["B8", "B9"], 9, target=["B8", "B9"]),
+             "hint": "Select A1:B6 for the chart. The biggest drop is after the first stage: =B2-B3. The part that pays is =B6/B2.",
+             "checks": [ec("It is a funnel chart of the 5 stages", kind="funnel", n=5, vals=b), ec("The chart has a title of its own", title=True), fix(chk("value", "B8", "B8 shows how many people leave at the biggest drop", "B8 should show the biggest drop. It shows {got}.", is_=2200)), fix(chk("value", "B9", "B9 has a formula for the part of the visitors who pay", "B9 should be a formula that shows 0.18. It shows {got}.", is_=0.18, tol=0.001, formula=True))],
+             "solution": ["Funnel chart of A1:B6", "The chart title is " + TITLES["funnel"], "B8: =B2-B3", "B9: =B6/B2"]},
+            {"type": "code", "title": "Project, part 7: inside the takings",
+             "html": "<p>Where do the takings come from? Make a <strong>sunburst chart</strong> that shows the area, the type and the item.</p><p>Click <strong>Tickets</strong> and <strong>Cafe</strong> in the chart. Compare them with the waterfall chart: 18,400 and 6,200.</p>",
+             "sheet": chart(["Area", "Type", "Item", "Takings"], TAKINGS, widths={"A": 66, "B": 62, "C": 92, "D": 76}),
+             "hint": "Select all four columns, A1:D9. The empty cells are not a mistake.",
+             "checks": [ec("It is a sunburst chart with 3 rings and 8 items", kind="sun", n=8, levels=3), ec("Tickets is 18,400 and Cafe is 6,200", sizes=sizes)],
+             "solution": ["Sunburst chart of A1:D9"]},
+            {"type": "code", "title": "Project, part 8: next year's questions",
+             "html": "<p>The manager has four new questions for next year. Choose the best chart for each one from the list in column B.</p>",
+             "sheet": asks(TRAIL_ASKS),
+             "hint": "Ages go in ranges. Two guides can have different spreads. Members join and leave. Months are separate things.",
+             "checks": right(TRAIL_ASKS, TRAIL_WHY),
+             "solution": [f"B{k}: {a}" for k, (_, a) in enumerate(TRAIL_ASKS, 2)]},
+            {"type": "code", "title": "Project, part 9: finish the report",
+             "html": "<p>Four of your charts have a title now. Finish the report.</p><ol><li>Give the sunburst chart a title that says what it shows.</li><li>Under the list, write <strong>one sentence</strong> for each of the five charts, in <strong>B12</strong> to <strong>B16</strong>. What should the manager notice?</li></ol><p>The page checks only that every cell is filled. Read your sentences again: does each one tell the manager something useful?</p>",
+             "sheet": report,
+             "hint": "Use the numbers from parts 1 to 7. For example: Half of the visits take 40 to 60 minutes.",
+             "checks": [ec("The sunburst chart has a title of its own", kind="sun", title=True), *[chk("text", f"B{k}", f"B{k} has a sentence about: {n}", f"B{k} is empty. Write one sentence about: {n}.", has="") for k, (n, _) in enumerate(FINDINGS, 12)]],
+             "solution": ["The chart title is " + TITLES["sun"], *[f"B{k}: {t}" for k, (_, t) in enumerate(FINDINGS, 12)]]},
+        ]}
+
+
 def main():
-    data = {"lessons": [histogram(), whisker(), waterfall()]}
+    data = {"lessons": [histogram(), whisker(), waterfall(), funnel(), sunburst(), choosing(), trail()]}
     balance(data["lessons"])
     used = [(t["word"], t["say"]) for les in data["lessons"] for st in les["steps"] for t in st.get("terms", [])]
     said = [r for les in data["lessons"] for st in les["steps"] for r in st.get("remember", [])]

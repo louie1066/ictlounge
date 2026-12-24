@@ -1670,6 +1670,159 @@ def section_8():
     write("waterfall-subtotal.svg", svg(alt, [text(320, 40, "Three totals, two parts of the story", size=26, bold=True), *fall(20, 60, 600, 330, [("Sales", 900, "t"), ("Refunds", -100), ("Net sales", 800, "t"), ("Stock", -350), ("Staff", -250), ("Profit", 200, "t")], size=22)] + banner("Set every grey column as a total")))
 
 
+def funnel_pic(x, y, w, h, steps, size=22, names=0, nums=True, hot=()):
+    """A funnel chart. steps: (name, number). names: the width of the column with names (0: no names)."""
+    most, out, high, full = max(v for _, v in steps), [frame(x, y, w, h)], (h - 20) / len(steps), w - 20 - names
+    for k, (n, v) in enumerate(steps):
+        bw, by, cx = max(3, v / most * full), y + 10 + high * k, x + 10 + names + full / 2
+        out.append(f'<rect x="{cx - bw / 2:.1f}" y="{by + high * 0.06:.1f}" width="{bw:.1f}" height="{high * 0.88:.1f}" fill="{C_DOWN if k in hot else C_UP}"/>')
+        if nums:
+            inside = bw > len(f"{v:,}") * size * 0.62 + 6
+            out.append(text(cx if inside else cx + bw / 2 + 6, by + high / 2 + size * 0.36, f"{v:,}", size=size, bold=True, fill="#ffffff" if inside and k not in hot else INK, anchor="middle" if inside else "start"))
+        if names:
+            out.append(text(x + names, by + high / 2 + size * 0.36, n, size=size, anchor="end"))
+    return out
+
+
+def sun_pic(cx, cy, R, groups, size=20, names=True, cols=(C_UP, C_DOWN, C_TOT, "#ffc000")):
+    """A sunburst chart. groups: (name, number) or (name, [groups inside]). The biggest part comes first, from the top and clockwise."""
+    from math import cos, pi, sin
+
+    def total(g):
+        return g[1] if isinstance(g[1], (int, float)) else sum(total(q) for q in g[1])
+
+    def deep(g):
+        return 1 if isinstance(g[1], (int, float)) else 1 + max(deep(q) for q in g[1])
+    levels, all_, out, marks = max(deep(g) for g in groups), sum(total(g) for g in groups), [], []
+    ring = R / (levels + 0.45)
+
+    def at(a, r):
+        return f"{cx + r * sin(a * pi / 180):.1f} {cy - r * cos(a * pi / 180):.1f}"
+
+    def draw(gs, a, level, top):
+        for i, g in enumerate(sorted(gs, key=total, reverse=True)):
+            z = a + total(g) / all_ * 360
+            m, r1 = (a + z) / 2, R - ring * (levels - level)
+            r2, t = r1 + ring, i if top is None else top
+            out.append(f'<path d="M{at(a, r2)}A{r2:.1f} {r2:.1f} 0 0 1 {at(m, r2)}A{r2:.1f} {r2:.1f} 0 0 1 {at(z, r2)}L{at(z, r1)}A{r1:.1f} {r1:.1f} 0 0 0 {at(m, r1)}A{r1:.1f} {r1:.1f} 0 0 0 {at(a, r1)}Z" fill="{cols[t]}" stroke="#ffffff" stroke-width="2"/>')
+            if names and g[0]:
+                px, py = (float(v) for v in at(m, (r1 + r2) / 2).split())
+                words = g[0].split("|")
+                for k, w in enumerate(words):
+                    marks.append(text(round(px, 1), round(py + size * 0.36 + (k - (len(words) - 1) / 2) * size * 1.05, 1), w, size=size, bold=True, fill="#ffffff" if t == 0 else INK))
+            if isinstance(g[1], list):
+                draw(g[1], a, level + 1, t)
+            a = z
+    draw(groups, 0, 0, None)
+    return out + marks
+
+
+WEB = [("Opened the web shop", 1200), ("Looked at a towel", 1000), ("Put it in the basket", 400), ("Typed an address", 320), ("Paid", 280)]
+SHOP = [("Beach", [("Towels", [("Big|towel", 900), ("Small|towel", 500)]), ("Toys", [("Buckets", 400), ("Spades", 200)])]), ("Food", [("Ice|cream", [("Cones", 700), ("Tubs", 300)]), ("Drinks", [("Water", 250), ("Juice", 150)])])]   # as in make_excel_expert_section8.py
+
+
+def section_8b():
+    # L4, 1. The web shop
+    alt = "A funnel with five bars: 1,200 people opened the web shop, 1,000 looked at a towel, 400 put it in the basket, 320 typed an address and 280 paid"
+    write("funnel-web-shop.svg", svg(alt, [text(320, 40, "How many are left at each stage?", size=26, bold=True), *funnel_pic(20, 60, 600, 330, WEB, size=24, names=246)] + banner("1,200 people came in. 280 paid")))
+
+    # L4, 2. The order
+    alt = "On the left, bars in the order of a mixed list: they jump in and out. On the right, the same bars from the first stage to the last look like a funnel"
+    short = [("Opened", 1200), ("Looked", 1000), ("Basket", 400), ("Address", 320), ("Paid", 280)]
+    parts = [text(165, 44, "\u2717 Mixed rows", size=26, bold=True), text(475, 44, "\u2713 Rows in order", size=26, bold=True), *funnel_pic(20, 62, 290, 322, [short[k] for k in (3, 0, 4, 2, 1)], size=21, names=96), *funnel_pic(330, 62, 290, 322, short, size=21, names=96)]
+    write("funnel-order.svg", svg(alt, parts + banner("The bars follow the order of the rows")))
+
+    # L4, 3. The biggest drop
+    alt = "A funnel with 1,200, 1,000, 400, 320 and 280 people. An arrow points at the step from 1,000 to 400, where 600 people leave"
+    parts = [text(320, 40, "Where do most people stop?", size=26, bold=True), *funnel_pic(20, 60, 400, 330, WEB, size=26), box(444, 160, 176, 104, RED, rx=10, sw=3), text(532, 200, "600 people", size=27, bold=True), text(532, 238, "leave here", size=25), arrow("M440 212L312 196", width=6)]
+    write("funnel-biggest-drop.svg", svg(alt, parts + banner("1,000 \u2212 400 = 600: the biggest drop")))
+
+    # L4, 4. Not a process
+    alt = "Two lists. Visited, Chose and Paid is a process, so a funnel is right. Blue, Green and Red are separate things, so a column chart is right"
+    parts = [text(165, 44, "Stages: funnel", size=26, bold=True), text(475, 44, "Things: columns", size=26, bold=True)]
+    for x, names in ((20, ("Visited", "Chose", "Paid")), (330, ("Blue", "Green", "Red"))):
+        for k, n in enumerate(names):
+            parts += [box(x + k * 99, 64, 92, 48, BLUE if x == 20 else WHITE_BOX, rx=8, sw=2), text(x + 46 + k * 99, 96, n, size=23, bold=True)]
+    parts += [*funnel_pic(20, 130, 290, 256, [("", 90), ("", 50), ("", 20)], nums=False), frame(330, 130, 290, 256)]
+    for k, v in enumerate((90, 70, 50)):
+        parts.append(f'<rect x="{352 + k * 90}" y="{372 - v * 2.4:.0f}" width="64" height="{v * 2.4:.0f}" fill="{C_UP}"/>')
+    write("funnel-not-a-process.svg", svg(alt, parts + [f'<path d="M340 372H610" stroke="{INK}" stroke-width="2.5"/>'] + banner("A red towel was never a blue towel")))
+
+    # L5, 1. From the list to the rings
+    alt = "A list with the columns Area, Type, Item and Sales. Arrows show that Area makes the inside ring, Type the middle ring and Item the outside ring"
+    rows = [["Area", "Type", "Item", "Sales"], ["Beach", "Towels", "Big towel", 900], ["", "", "Small towel", 500], ["", "Toys", "Buckets", 400], ["", "", "Spades", 200], ["Food", "Ice cream", "Cones", 700], ["", "", "Tubs", 300], ["", "Drinks", "Water", 250], ["", "", "Juice", 150]]
+    parts = [text(320, 38, "Each text column makes one ring", size=26, bold=True), *tbl(16, 56, [66, 96, 112, 68], rows, h=31, size=18.5, plain=True), *sun_pic(494, 194, 130, SHOP, names=False),
+             box(16, 344, 196, 50, BLUE, rx=8, sw=2), text(114, 377, "1. Area: inside", size=23, bold=True), box(222, 344, 196, 50, AMBER, rx=8, sw=2), text(320, 377, "2. Type: middle", size=23, bold=True), box(428, 344, 196, 50, GREEN, rx=8, sw=2), text(526, 377, "3. Item: outside", size=23, bold=True)]
+    write("sunburst-from-list.svg", svg(alt, parts + banner("Big groups on the left, numbers on the right")))
+
+    # L5, 2. The rings
+    alt = "A sunburst with three rings. Inside: Beach and Food. Middle: Towels, Toys, Ice cream and Drinks. Outside: the items"
+    parts = [*sun_pic(226, 240, 218, SHOP, size=18)]
+    for y, t, u, col in ((60, "Inside ring", "2 areas", BLUE), (190, "Middle ring", "4 types", AMBER), (320, "Outside ring", "8 items", GREEN)):
+        parts += [box(462, y, 164, 92, col, rx=10, sw=2), text(544, y + 39, t, size=23, bold=True), text(544, y + 72, u, size=23)]
+    write("sunburst-rings.svg", svg(alt, parts))
+
+    # L5, 3. Empty cells
+    alt = "The word Beach is in the first row. Grey arrows show that the three empty cells under it mean Beach too. Food starts a new group"
+    parts = [text(320, 40, "What does an empty cell mean?", size=26, bold=True)]
+    for k, (a, c) in enumerate((("Beach", "Big towel"), ("", "Small towel"), ("", "Buckets"), ("", "Spades"), ("Food", "Cones"), ("", "Tubs"))):
+        y, col = 62 + k * 55, "#dbeafe" if k < 4 else "#ffedd5"
+        parts += [f'<rect x="60" y="{y}" width="230" height="55" fill="{col}" stroke="{EDGE}" stroke-width="2"/><rect x="290" y="{y}" width="290" height="55" fill="#ffffff" stroke="{EDGE}" stroke-width="2"/>',
+                  text(84, y + 37, a or ("(Beach)" if k < 4 else "(Food)"), size=27, bold=bool(a), anchor="start", fill=INK if a else "#4b5563"), text(312, y + 37, c, size=26, anchor="start")]
+        if not a:
+            parts.append(arrow(f"M250 {y - 22}V{y + 34}", width=4))
+    write("sunburst-empty-cells.svg", svg(alt, parts + banner("The same group as the row above")))
+
+    # L5, 4. One level
+    alt = "On the left, a sunburst with one level is one ring, like a doughnut chart. On the right, a bar chart of the same numbers is easier to compare"
+    items = [("Cones", 700), ("Tubs", 300), ("Water", 250), ("Juice", 150)]
+    parts = [text(165, 44, "Sunburst: one ring", size=25, bold=True), text(475, 44, "Bar chart: clearer", size=25, bold=True), frame(20, 62, 290, 326), frame(330, 62, 290, 326), *sun_pic(165, 225, 136, items, size=22)]
+    for k, (n, v) in enumerate(items):
+        parts += [text(406, 116 + k * 78, n, size=23, anchor="end"), f'<rect x="416" y="{84 + k * 78}" width="{v * 0.19:.0f}" height="48" fill="{C_UP}"/>', text(424 + v * 0.19, 116 + k * 78, str(v), size=23, bold=True, anchor="start")]
+    write("sunburst-one-level.svg", svg(alt, parts + banner("One level? Use a simpler chart")))
+
+    # L6, 1. Start with the question
+    alt = "Five questions with a small chart beside each one: spread, histogram. Compare spread, box and whisker. Change, waterfall. Stages, funnel. Groups in groups, sunburst"
+    parts = [text(320, 36, "The question chooses the chart", size=26, bold=True)]
+    for k, (q, c) in enumerate((("How are the numbers spread out?", "Histogram"), ("Which group is more spread out?", "Box and Whisker"), ("How did the total change?", "Waterfall"), ("How many are left at each stage?", "Funnel"), ("What is inside each group?", "Sunburst"))):
+        y = 54 + k * 84
+        parts += [box(16, y, 480, 76, BLUE if k % 2 else GREY_BOX, rx=10, sw=2), text(34, y + 32, q, size=23, anchor="start"), text(34, y + 62, c, size=24, bold=True, anchor="start")]
+        pic = {0: lambda: hist(510, y, 114, 76, [2, 5, 8, 4, 1], nums=False), 2: lambda: fall(510, y, 114, 76, [("", 40, "t"), ("", 50), ("", 25), ("", -45), ("", 70, "t")], nums=False, names=False), 3: lambda: funnel_pic(510, y, 114, 76, [("", 9), ("", 6), ("", 4), ("", 2)], nums=False),
+               4: lambda: [frame(510, y, 114, 76), *sun_pic(567, y + 38, 35, SHOP, names=False)]}.get(k)
+        if pic:
+            parts += pic()
+        else:   # two boxes lying down
+            parts.append(frame(510, y, 114, 76))
+            for by, (a, b, m, c_, d, col) in ((y + 12, (532, 548, 560, 572, 588, C_UP)), (y + 44, (518, 538, 566, 592, 616, C_DOWN))):
+                parts.append(f'<path d="M{a} {by + 10}H{d}M{a} {by + 3}v14M{d} {by + 3}v14" stroke="{INK}" stroke-width="2.5"/><rect x="{b}" y="{by}" width="{c_ - b}" height="20" fill="{col}" stroke="{INK}" stroke-width="2"/><path d="M{m} {by}v20" stroke="#ffffff" stroke-width="3"/>')
+    write("choose-by-question.svg", svg(alt, parts))
+
+    # L6, 2. Copy the results
+    alt = "Three steps: a pivot table, then Copy and Paste Values into ordinary cells, then a waterfall chart of those cells"
+    rows = [["Type", "Sales"], ["Towels", "1,400"], ["Ice cream", "1,000"], ["Toys", 600], ["Drinks", 400], ["Total", "3,400"]]
+    parts = [text(320, 38, "Copy the results, then draw", size=26, bold=True)]
+    for x, t, col, w in ((14, "1. Pivot table", GREY_BOX, 184), (226, "2. Paste Values", GREEN, 184), (438, "3. Chart", BLUE, 188)):
+        parts += [box(x, 58, w, 48, col, rx=8, sw=2), text(x + w / 2, 90, t, size=23, bold=True)]
+    parts += [*tbl(14, 124, [110, 74], rows, h=42, size=21, total=True, arrows=False), *tbl(226, 124, [110, 74], rows, h=42, size=21, plain=True), *fall(438, 124, 188, 252, [("", 1400), ("", 1000), ("", 600), ("", 400), ("", 3400, "t")], nums=False, names=False)]
+    write("copy-pivot-results.svg", svg(alt, parts + [arrow("M200 250H222", width=6), arrow("M412 250H434", width=6)] + banner("The charts need ordinary cells")))
+
+    # L6, 3. A simple chart first
+    alt = "The question: which stall sold the most? On the left, a box and whisker chart needs an explanation. On the right, a column chart answers at once"
+    parts = [text(320, 40, "\u201cWhich stall sold the most?\u201d", size=27, bold=True), text(165, 84, "You must explain it", size=23, bold=True), text(475, 84, "Everybody can read it", size=23, bold=True), frame(20, 98, 290, 290), frame(330, 98, 290, 290)]
+    for k, (cx, q, col) in enumerate(((66, (20, 40, 52, 64, 80, 50, []), C_UP), (165, (40, 60, 70, 84, 96, 72, []), C_DOWN), (264, (10, 24, 34, 50, 66, 38, []), C_TOT))):
+        parts += [*boxplot(cx, 58, lambda v: 366 - v * 2.5, q, col), f'<rect x="{352 + k * 90}" y="{374 - (160, 230, 110)[k]}" width="64" height="{(160, 230, 110)[k]}" fill="{C_UP}"/>']
+    write("simple-chart-first.svg", svg(alt, parts + [f'<path d="M340 374H610" stroke="{INK}" stroke-width="2.5"/>'] + banner("Simple is often better")))
+
+    # L7. A title and a finding
+    alt = "Two funnel charts. The first has the title Chart Title. The second says 18% of the website visitors pay, with one sentence under it"
+    book = [("", 4000), ("", 1800), ("", 1200), ("", 900), ("", 720)]
+    parts = [text(165, 40, "\u2717 Says nothing", size=26, bold=True), text(475, 40, "\u2713 Tells the story", size=26, bold=True)]
+    for x, t in ((20, ("Chart Title",)), (330, ("18% of the website", "visitors pay"))):
+        parts += [frame(x, 56, 290, 334 if x == 20 else 250), *[text(x + 145, 88 + k * 27, u, size=23, bold=x > 20) for k, u in enumerate(t)], *funnel_pic(x + 8, 126 if x > 20 else 104, 274, 172 if x > 20 else 278, book, size=20)[1:]]
+    parts += [box(330, 314, 290, 76, AMBER, rx=8, sw=2), text(475, 345, "Most people stop before", size=22), text(475, 374, "the booking page.", size=22)]
+    write("chart-title-and-finding.svg", svg(alt, parts + banner("A clear title and one sentence")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -1683,3 +1836,4 @@ if __name__ == "__main__":
     section_7()
     section_7b()
     section_8()
+    section_8b()
