@@ -272,8 +272,13 @@
 
     function buttonWords() { playButton.textContent = playing ? "Pause" : at >= list.length - 1 && at >= 0 ? "Play again" : "Play"; }
     function stop() { playing = false; buttonWords(); }
+    function inSight() {      // phones: glide so that the flowchart, the picture and the buttons are all on the screen
+      const r = host.getBoundingClientRect(), under = parseFloat(window.getComputedStyle(host).scrollMarginTop) || 0;
+      if (r.top < under - 8 || r.bottom > window.innerHeight) { host.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" }); }
+    }
     function play() {
       if (at >= list.length - 1) { go(-1); }
+      inSight();
       playing = true;
       buttonWords();
       (function more() {

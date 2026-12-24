@@ -5929,6 +5929,9 @@ html.js .share { display: block; }
 :root[data-theme="dark"] .fc-line.fc-picked .fc-head { fill: #60a5fa; }
 .fc-now-line .fc-wire { stroke: var(--fc-now); stroke-width: 4; }
 .fc-now-line .fc-head { fill: var(--fc-now); }
+.fc-went-line .fc-wire { stroke: #16a34a; stroke-width: 4; }     /* lessons: the path so far, as in the "Watch it run" animation */
+.fc-went-line .fc-head { fill: #16a34a; }
+.fc-running :is(.lg-select-box, .fc-pin) { display: none; }
 .fc-now-part .fc-shape:not(.fc-inner) { stroke: var(--fc-now); stroke-width: 5; }
 /* Joining points: on the selected symbol, under the mouse, and on every symbol while an arrow is being joined */
 .fc-pin { visibility: hidden; cursor: crosshair; }
@@ -6060,6 +6063,19 @@ html.js .share { display: block; }
   .fc-scene .lbs-text { min-height: 2.8em; }
   .fc-key td:first-child { width: 38%; }
   .fc-write code { white-space: normal; }
+}
+/* Lessons on phones and small tablets, while the flowchart runs: the board, the live picture, the words and the buttons fit on one screen */
+@media (max-width: 899.98px) {
+  .fc--task.fc-running .fc-edit, .fc--task.fc-running .fc-run > .fc-title { display: none; }
+  body:has(.pc-step.is-current .fc-running) .pc-cheat-fab { display: none; }     /* it would cover the Stop button */
+  .fc--task.fc-running .fc-main { gap: 8px; }
+  .fc--task.fc-running .fc-main .fc-frame { height: clamp(180px, calc(100svh - var(--brand-h, 64px) - 350px), 460px) !important; }     /* !important: the script sets a height for drawing */
+  .fc--task.fc-running .fc-run { display: flex; flex-direction: column; }
+  .fc--task.fc-running .fc-scene { order: -1; }
+  .fc--task.fc-running .fc-scene .lbs { margin: 0 auto; }
+  .fc--task.fc-running .fc-scene svg { max-height: 20svh; }
+  .fc--task.fc-running .fc-runbuttons { order: 1; }
+  .fc--task.fc-running .fc-now { min-height: 3.6em; margin: 6px 0; }
 }
 @media print { .fc { display: none; } }
 
@@ -11152,6 +11168,13 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .fa--scene .lbs { margin: 10px 0 0; }
 .fa--scene .lbs-text { min-height: 4em; margin: 0; padding: 5px 10px; font-size: 0.95rem; line-height: 1.35; }
 @media (min-width: 700px) { .fa--grow .fa-frame { height: 440px; } }
+@media (max-width: 699.98px) {     /* phones: the whole animation fits on one screen under the header */
+  .fa { scroll-margin-top: calc(var(--brand-h, 64px) + 8px); }
+  .fa--scene:not(.fa--wait) .fa-frame { height: clamp(150px, calc(100svh - 500px), 252px); }
+  .fa--scene .fa-main { gap: 6px; }
+  .fa--scene .lbs { margin: 0; }
+  .fa--scene .lbs svg { max-height: 18svh; }
+}
 /* The worksheet on a notes page: the .lb-q questions of the Logic Gates worksheet, with flowcharts in them */
 .fa-q { flex-wrap: wrap; }
 .fa-q > .lb-q-body { flex-basis: calc(100% - 3rem); }
