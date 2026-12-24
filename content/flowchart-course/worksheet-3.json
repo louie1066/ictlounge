@@ -1,0 +1,318 @@
+{
+ "symbols": [
+  "decision",
+  "io",
+  "terminator"
+ ],
+ "order": {
+  "text": "A program checks if a parcel is too heavy for the post. Every parcel in this story is too heavy. Which step is first? Write a number for each step.",
+  "steps": [
+   "START",
+   "INPUT Weight",
+   "Weight > 30?",
+   "OUTPUT \"Too heavy\"",
+   "STOP"
+  ],
+  "shown": [
+   "OUTPUT \"Too heavy\"",
+   "Weight > 30?",
+   "START",
+   "STOP",
+   "INPUT Weight"
+  ]
+ },
+ "follow": {
+  "name": "Weather clothes",
+  "code": "INPUT Rain\nIF Rain > 20? THEN\nOUTPUT \"Stay in\"\nELSE\nIF Rain > 0? THEN\nOUTPUT \"Umbrella\"\nELSE\nOUTPUT \"Sunglasses\"\nENDIF\nENDIF",
+  "asks": [
+   [
+    "Rain is 0. What does the screen show?",
+    [
+     "Sunglasses",
+     "Umbrella",
+     "Stay in"
+    ]
+   ],
+   [
+    "Rain is 20. What does the screen show?",
+    [
+     "Umbrella",
+     "Stay in",
+     "Sunglasses"
+    ]
+   ],
+   [
+    "Rain is 21. How many questions does the program ask?",
+    [
+     "1",
+     "2",
+     "0"
+    ]
+   ]
+  ]
+ },
+ "words": [
+  [
+   "A question that is true or false is a",
+   ".",
+   [
+    "condition",
+    "range",
+    "process"
+   ]
+  ],
+  [
+   "The sign for “more than or equal to” is",
+   ".",
+   [
+    ">=",
+    "<=",
+    "<>"
+   ]
+  ],
+  [
+   "When both conditions must be true, join them with",
+   ".",
+   [
+    "AND",
+    "OR",
+    "STOP"
+   ]
+  ],
+  [
+   "To test Age >= 16, use 16 and",
+   ".",
+   [
+    "15",
+    "0",
+    "100"
+   ]
+  ]
+ ],
+ "gaps": {
+  "name": "Water the garden",
+  "chart": {
+   "words": [
+    "Yes",
+    "No"
+   ],
+   "shapes": [
+    {
+     "id": 1,
+     "type": "terminator",
+     "text": "START",
+     "x": 120,
+     "y": 30
+    },
+    {
+     "id": 2,
+     "type": "io",
+     "text": "(1)",
+     "x": 120,
+     "y": 114
+    },
+    {
+     "id": 4,
+     "type": "decision",
+     "text": "(2)",
+     "x": 120,
+     "y": 206
+    },
+    {
+     "id": 6,
+     "type": "io",
+     "text": "(3)",
+     "x": 120,
+     "y": 328
+    },
+    {
+     "id": 8,
+     "type": "io",
+     "text": "(4)",
+     "x": 350,
+     "y": 328
+    },
+    {
+     "id": 10,
+     "type": "terminator",
+     "text": "STOP",
+     "x": 120,
+     "y": 420
+    }
+   ],
+   "lines": [
+    {
+     "id": 3,
+     "from": 1,
+     "fromSide": "bottom",
+     "to": 2,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 5,
+     "from": 2,
+     "fromSide": "bottom",
+     "to": 4,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 7,
+     "from": 4,
+     "fromSide": "bottom",
+     "to": 6,
+     "toSide": "top",
+     "label": "yes"
+    },
+    {
+     "id": 9,
+     "from": 4,
+     "fromSide": "right",
+     "to": 8,
+     "toSide": "top",
+     "label": "no"
+    },
+    {
+     "id": 11,
+     "from": 6,
+     "fromSide": "bottom",
+     "to": 10,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 12,
+     "from": 8,
+     "fromSide": "bottom",
+     "to": 10,
+     "toSide": "top",
+     "label": ""
+    }
+   ]
+  },
+  "text": "You type how much rain there was. Under 5, the program shows: Water. If not, it shows: Wait. Which words go in each symbol?",
+  "right": [
+   "INPUT Rain",
+   "Rain < 5?",
+   "OUTPUT \"Water\"",
+   "OUTPUT \"Wait\""
+  ],
+  "extra": []
+ },
+ "draw": [
+  {
+   "text": "Type how many friends come. A boat holds 6 people. If there are more than 6, show: Take two boats. If not, show: Take one boat.",
+   "flow": {
+    "answer": "INPUT Friends\nIF Friends > 6? THEN\nOUTPUT \"Take two boats\"\nELSE\nOUTPUT \"Take one boat\"\nENDIF",
+    "symbols": [
+     "terminator",
+     "input",
+     "output",
+     "decision"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "in": [
+       7
+      ],
+      "out": [
+       "Take two boats"
+      ]
+     },
+     {
+      "in": [
+       6
+      ],
+      "out": [
+       "Take one boat"
+      ]
+     },
+     {
+      "in": [
+       2
+      ],
+      "out": [
+       "Take one boat"
+      ]
+     }
+    ],
+    "extra": [
+     "Friends >= 6?"
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "decision",
+    "output"
+   ]
+  },
+  {
+   "text": "Type an age. The youth ticket is for ages 13 to 17. Show: Youth ticket. For all other ages, show: Other ticket.",
+   "flow": {
+    "answer": "INPUT Age\nIF Age >= 13 AND Age <= 17? THEN\nOUTPUT \"Youth ticket\"\nELSE\nOUTPUT \"Other ticket\"\nENDIF",
+    "symbols": [
+     "terminator",
+     "input",
+     "output",
+     "decision"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "in": [
+       13
+      ],
+      "out": [
+       "Youth ticket"
+      ]
+     },
+     {
+      "in": [
+       12
+      ],
+      "out": [
+       "Other ticket"
+      ]
+     },
+     {
+      "in": [
+       17
+      ],
+      "out": [
+       "Youth ticket"
+      ]
+     },
+     {
+      "in": [
+       18
+      ],
+      "out": [
+       "Other ticket"
+      ]
+     }
+    ],
+    "extra": [
+     "Age >= 13 OR Age <= 17?"
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "decision",
+    "output"
+   ]
+  }
+ ],
+ "mistake": {
+  "text": "The rule is: you must be 18 or older to drive. Nora writes the condition Age > 18. She tests it with 10 and 30, and both answers are right. What is wrong?",
+  "options": [
+   "A person who is 18 gets No. The sign must be >=, and she must test 17 and 18.",
+   "The sign must be <. Then older people can drive.",
+   "She must use two diamonds, because she has two tests.",
+   "Nothing is wrong. Both of her tests are right."
+  ]
+ }
+}
