@@ -406,6 +406,85 @@ def section_7():
         save(d, name)
 
 
+P14 = "http://schemas.microsoft.com/office/powerpoint/2010/main"
+NSP = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+
+
+def transition(s, kind, seconds, to=""):
+    """The transition of a slide, as PowerPoint writes it: with p14:dur for its exact Duration, and a plain one for older programs."""
+    side = {"left": "r", "right": "l", "top": "d", "bottom": "u"}.get(to, "")   # the file says where the movement goes to. PowerPoint's button says where it comes from
+    move = {"fade": "<p:fade/>", "push": f'<p:push dir="{side}"/>', "wipe": f'<p:wipe dir="{side}"/>', "checker": '<p:checker dir="horz"/>'}[kind]
+    speed = "fast" if seconds <= 0.5 else "med" if seconds <= 0.75 else "slow"
+    x = (f'<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" {NSP}><mc:Choice xmlns:p14="{P14}" Requires="p14"><p:transition spd="{speed}" p14:dur="{round(seconds * 1000)}">{move}</p:transition></mc:Choice>'
+         f'<mc:Fallback><p:transition spd="{speed}">{move}</p:transition></mc:Fallback></mc:AlternateContent>')
+    el = s._element
+    after = el.find(qn("p:clrMapOvr"))
+    (after if after is not None else el.find(qn("p:cSld"))).addnext(etree.fromstring(x))
+
+
+def animate(s, *moves):
+    """The animations of a slide, all On Click, in order. Each one: (shape, "appear", "fade" or "fly", by). by: True for By Paragraph. Fly In comes from the bottom."""
+    ids, clicks, builds = [2], [], []
+
+    def nid():
+        ids[0] += 1
+        return ids[0]
+
+    for shape, kind, by in moves:
+        sid, paras = shape.shape_id, range(len(shape.text_frame.paragraphs)) if by else [None]
+        for n in paras:
+            what = f'<p:tgtEl><p:spTgt spid="{sid}">' + ("" if n is None else f'<p:txEl><p:pRg st="{n}" end="{n}"/></p:txEl>') + "</p:spTgt></p:tgtEl>"
+            a, b, c, d = nid(), nid(), nid(), nid()
+            inside = f'<p:set><p:cBhvr><p:cTn id="{d}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>{what}<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>'
+            if kind == "fade":
+                inside += f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{nid()}" dur="500"/>{what}</p:cBhvr></p:animEffect>'
+            if kind == "fly":
+                for attr, frm, to in (("ppt_x", "#ppt_x", "#ppt_x"), ("ppt_y", "1+#ppt_h/2", "#ppt_y")):
+                    inside += (f'<p:anim calcmode="lin" valueType="num"><p:cBhvr additive="base"><p:cTn id="{nid()}" dur="500" fill="hold"/>{what}<p:attrNameLst><p:attrName>{attr}</p:attrName></p:attrNameLst></p:cBhvr>'
+                               f'<p:tavLst><p:tav tm="0"><p:val><p:strVal val="{frm}"/></p:val></p:tav><p:tav tm="100000"><p:val><p:strVal val="{to}"/></p:val></p:tav></p:tavLst></p:anim>')
+            preset, sub = {"appear": (1, 0), "fade": (10, 0), "fly": (2, 4)}[kind]
+            clicks.append(f'<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{b}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+                          f'<p:par><p:cTn id="{c}" presetID="{preset}" presetClass="entr" presetSubtype="{sub}" fill="hold" {"grpId='0' " if shape.has_text_frame else ""}nodeType="clickEffect"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>{inside}</p:childTnLst></p:cTn></p:par>'
+                          '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>')
+        builds.append(f'<p:bldP spid="{sid}" grpId="0"{" build='p'" if by else ""}/>')
+    x = (f'<p:timing {NSP}><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{"".join(clicks)}</p:childTnLst></p:cTn>'
+         '<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq></p:childTnLst></p:cTn></p:par></p:tnLst>'
+         f'<p:bldLst>{"".join(builds)}</p:bldLst></p:timing>')
+    s._element.append(etree.fromstring(x))   # p:timing comes after the transition
+
+
+def section_8():
+    """A quiz night in a library, before and after (the last step of scripts/make_powerpoint_section8.py lists the jobs). Real transitions and animations."""
+    for name, title, done in (("section-8-practice.pptx", "Library quiz night (practice)", False), ("section-8-model-answer.pptx", "Library quiz night (model answer)", True)):
+        d = new_deck(title)
+
+        def answer(s, words):   # a text box, as from Insert > Text Box
+            b = s.shapes.add_textbox(Cm(2.33), Cm(13.5), Cm(24), Cm(1.8))
+            b.text_frame.text = "Answer: " + words
+            r = b.text_frame.paragraphs[0].runs[0]
+            r.font.size, r.font.bold = Pt(32), True
+            r._r.get_or_add_rPr().set("lang", "en-GB")
+            return b
+
+        s1 = add(d, TITLE, "Library Quiz Night", ["Books, words and numbers"])
+        s2 = add(d, CONTENT, "How many days are in a leap year?", ["364", "365", "366"])
+        a2 = answer(s2, "366")
+        s3 = add(d, CONTENT, "How many legs does a spider have?", ["Six", "Eight", "Ten"])
+        a3 = answer(s3, "eight")
+        s4 = add(d, CONTENT, "The rules", ["Work in teams of four", "Write your answers on paper", "No phones, please"])
+        for s, busy in ((s1, ("wipe", 1, "right")), (s2, ("checker", 2.5)), (s3, ("push", 5, "left")), (s4, ("fade", 3))):
+            transition(s, *(("fade", 0.7) if done else busy))
+        box = lambda s: s.placeholders[1]
+        if done:
+            animate(s2, (a2, "fade", False))
+            animate(s3, (box(s3), "fade", False), (a3, "fade", False))
+            animate(s4, (box(s4), "fade", True))
+        else:
+            animate(s3, (a3, "fade", False), (box(s3), "fade", False))
+            animate(s4, (s4.shapes.title, "fly", False), (box(s4), "fade", False))
+        save(d, name)
+
+
 def save(d, name):
     d.save(OUT / name)
     print("wrote", name)

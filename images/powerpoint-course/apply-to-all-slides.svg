@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Before: four slides with Fade, Push, no transition and Wipe. Slide 1, with Fade, is open. After a click on Apply To All, all four slides have Fade, with the same speed</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Apply To All</text>
+  <text x="320" y="74" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <rect x="16" y="88" width="140" height="79" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="5"/>
+  <text x="86" y="136" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="86" y="194" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fade</text>
+  <rect x="16" y="296" width="140" height="79" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4"/>
+  <text x="86" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="86" y="402" font-size="21" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">Fade</text>
+  <rect x="172" y="88" width="140" height="79" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="242" y="136" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="242" y="194" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Push</text>
+  <rect x="172" y="296" width="140" height="79" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4"/>
+  <text x="242" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="242" y="402" font-size="21" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">Fade</text>
+  <rect x="328" y="88" width="140" height="79" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="398" y="136" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="398" y="194" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">none</text>
+  <rect x="328" y="296" width="140" height="79" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4"/>
+  <text x="398" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="398" y="402" font-size="21" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">Fade</text>
+  <rect x="484" y="88" width="140" height="79" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="554" y="136" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="554" y="194" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Wipe</text>
+  <rect x="484" y="296" width="140" height="79" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4"/>
+  <text x="554" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="554" y="402" font-size="21" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">Fade</text>
+  <rect x="120" y="212" width="250" height="46" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="245" y="242" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Click Apply To All</text>
+  <path d="M400 214V262" fill="none" stroke="#1d4ed8" stroke-width="6" marker-end="url(#a)"/>
+  <text x="520" y="242" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slide 1 is open</text>
+  <text x="320" y="284" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Now every slide has the same transition and speed.</text>
+</svg>

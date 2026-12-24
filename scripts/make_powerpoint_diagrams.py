@@ -883,6 +883,94 @@ def section_7():
     write("alt-text-for-a-chart", "A pie chart with the slices Walk, Bus, Bike and Car. The alt text Chart does not help anybody. The alt text Pie chart: most pupils walk or take the bus is good, because it says the kind of chart and the most important thing that it shows", p)
 
 
+def section_8():
+    MOVE = "#1d4ed8"
+
+    def tick(x, y, good, r=17):
+        return [f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GREEN[1] if good else RED[1]}"/>', f'<path d="M{x - 8} {y}l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>' if good else f'<path d="M{x - 7} {y - 7}l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>']
+
+    def num(x, y, n, col=PP):   # an animation number
+        return [f'<rect x="{x}" y="{y}" width="28" height="28" rx="4" fill="#ffffff" stroke="{col}" stroke-width="3"/>', text(x + 14, y + 21, str(n), size=20, bold=True)]
+
+    def mouse(x, y):   # a pointer
+        return f'<path d="M{x} {y}l0 34 9-8 6 15 8-3-6-15 12 0z" fill="{INK}" stroke="#ffffff" stroke-width="2"/>'
+
+    # Course page picture
+    write("section-8-transitions-and-animations", "One slide pushes another slide away, and under them three points appear one after the other with the numbers 1, 2 and 3", [
+        text(240, 38, "Movement on slides", size=25, bold=True), slide(24, 62, 170, "#94a3b8"), text(109, 116, "Old slide", size=20, fill="#64748b"), slide(214, 62, 242, PP, 4), text(335, 138, "New slide", size=28, bold=True), arrow("M206 176H150", color=MOVE, width=6),
+        *[q for k, s in enumerate(("First point", "Second point", "Third point")) for q in (*num(90, 216 + k * 36, k + 1), text(132, 238 + k * 36, s, size=21, anchor="start", bold=not k, fill=INK if k < 2 else "#64748b"))], text(388, 262, "One click", size=20, bold=True), text(388, 288, "at a time", size=20, bold=True)], h=340, w=480)
+
+    # 1. Transition or animation
+    p = [text(320, 38, "Transition or animation?", size=26, bold=True), box(16, 60, 608, 192, BLUE, rx=12), text(36, 94, "Transition", size=24, anchor="start", bold=True), text(36, 126, "The whole slide", size=20, anchor="start"), text(36, 152, "moves.", size=20, anchor="start")]
+    p += [slide(230, 92, 168, "#94a3b8"), text(314, 146, "Slide 1", size=22, fill="#64748b"), slide(430, 92, 168, PP, 4), text(514, 146, "Slide 2", size=24, bold=True), arrow("M596 216H440", color=MOVE, width=6)]
+    p += [box(16, 268, 608, 196, GREEN, rx=12), text(36, 302, "Animation", size=24, anchor="start", bold=True), text(36, 334, "One thing on a", size=20, anchor="start"), text(36, 360, "slide moves.", size=20, anchor="start")]
+    p += [slide(300, 288, 270, LINE, 4), text(318, 324, "Who has eight arms?", size=22, anchor="start", bold=True), f'<rect x="330" y="368" width="180" height="44" rx="4" fill="#fde8e1" stroke="{PP}" stroke-width="3"/>', text(420, 397, "An octopus", size=22, bold=True), arrow("M232 390H322", color=MOVE, width=6)]
+    write("transition-or-animation", "A transition moves the whole slide: slide 2 comes in and slide 1 goes away. An animation moves one thing on a slide: the words An octopus come in under the question Who has eight arms?", p)
+
+    # 2. Which slide has the transition
+    p = [text(320, 38, "The transition is on the slide that comes in", size=25, bold=True)]
+    for x, n, s, on in ((16, 1, "Boats", 0), (228, 2, "Fish", 1), (440, 3, "Birds", 0)):
+        p += [slide(x, 100, 184, PP if on else LINE, 6 if on else 3), text(x + 92, 160, s, size=30, bold=True), text(x + 92, 232, f"Slide {n}", size=21, bold=True)]
+    p += [arrow("M108 94C140 74 250 74 284 92", color=MOVE, width=6), text(197, 68, "Fade", size=22, bold=True, fill=MOVE), text(426, 88, "no transition", size=20), text(320, 266, "Fade is on this slide", size=21, bold=True, fill=PP)]
+    p += [box(24, 292, 592, 74, GREEN, rx=10), text(320, 322, "You see Fade when Fish comes in.", size=22, bold=True), text(320, 350, "Boats goes away softly at the same time.", size=20), box(24, 382, 592, 74, AMBER, rx=10), text(320, 412, "You do not see Fade when Birds comes in.", size=22, bold=True), text(320, 440, "Birds has no transition of its own.", size=20)]
+    write("which-slide-has-the-transition", "Three slides: Boats, Fish and Birds. The transition Fade is on slide 2, Fish. You see it when Fish comes in after Boats. When Birds comes in there is no transition, because Birds does not have one", p)
+
+    # 3. Duration
+    p = [text(320, 38, "Duration: how long the movement takes", size=25, bold=True)]
+    for y, sec, col, good, a, b in ((64, 1, GREEN, True, "1 second", "People keep listening to you."), (260, 5, RED, False, "5 seconds", "Everyone waits, and you stop talking.")):
+        p += [box(16, y, 608, 180, col, rx=12), *tick(48, y + 34, good), text(80, y + 42, a, size=24, anchor="start", bold=True), f'<path d="M60 {y + 98}H580" stroke="{LINE}" stroke-width="3"/>', f'<rect x="60" y="{y + 82}" width="{sec * 104}" height="32" fill="{PP}"/>']
+        p += [q for k in range(6) for q in (f'<path d="M{60 + k * 104} {y + 74}V{y + 122}" stroke="{LINE}" stroke-width="3"/>', text(60 + k * 104, y + 70, str(k), size=18))] + [text(320, y + 158, b, size=21, bold=True)]
+    write("short-and-long-duration", "Two time lines in seconds. A transition of 1 second is short, and people keep listening to you. A transition of 5 seconds is long: everyone waits, and you stop talking", p)
+
+    # 4. Apply To All
+    p = [text(320, 38, "Apply To All", size=26, bold=True), text(320, 74, "Before", size=22, bold=True)]
+    for x, n, s in ((16, 1, "Fade"), (172, 2, "Push"), (328, 3, "none"), (484, 4, "Wipe")):
+        p += [slide(x, 88, 140, PP if n == 1 else LINE, 5 if n == 1 else 3), text(x + 70, 136, str(n), size=26, bold=True), text(x + 70, 194, s, size=21, bold=n == 1), slide(x, 296, 140, PP, 4), text(x + 70, 344, str(n), size=26, bold=True), text(x + 70, 402, "Fade", size=21, bold=True, fill=PP)]
+    p += [box(120, 212, 250, 46, AMBER, rx=8), text(245, 242, "Click Apply To All", size=21, bold=True), arrow("M400 214V262", color=MOVE, width=6), text(520, 242, "Slide 1 is open", size=20), text(320, 284, "After", size=22, bold=True), text(320, 448, "Now every slide has the same transition and speed.", size=21, bold=True)]
+    write("apply-to-all-slides", "Before: four slides with Fade, Push, no transition and Wipe. Slide 1, with Fade, is open. After a click on Apply To All, all four slides have Fade, with the same speed", p)
+
+    # 5. On a click
+    p = [text(320, 38, "The answer waits for your click", size=26, bold=True)]
+    for x, done in ((16, False), (344, True)):
+        p += [slide(x, 100, 280, LINE, 4), text(x + 16, 140, "What has keys but", size=22, anchor="start", bold=True), text(x + 16, 168, "opens no doors?", size=22, anchor="start", bold=True)]
+        p += [f'<rect x="{x + 60}" y="196" width="160" height="42" rx="4" fill="#fde8e1" stroke="{PP}" stroke-width="3"/>', text(x + 140, 224, "A piano", size=23, bold=True)] if done else [dashed(x + 60, 196, 160, 42)]
+    p += [text(156, 82, "First", size=22, bold=True), text(484, 82, "After one click", size=22, bold=True), arrow("M300 180H338", color=MOVE, width=6), mouse(308, 200)]
+    p += [box(16, 282, 280, 172, AMBER, rx=12), text(156, 318, "You ask the question.", size=21, bold=True), text(156, 352, "People have time", size=21), text(156, 380, "to think.", size=21), box(344, 282, 280, 172, GREEN, rx=12), text(484, 318, "You click.", size=21, bold=True), text(484, 352, "The answer appears", size=21), text(484, 380, "when you want it.", size=21)]
+    write("the-answer-waits-for-a-click", "The same slide twice. First it shows only the question What has keys but opens no doors?, so people have time to think. After one click the answer appears: A piano", p)
+
+    # 6. Click by click
+    p = [text(320, 38, "By Paragraph: one point for each click", size=25, bold=True)]
+    pts = ("Tent", "Torch", "Warm socks")
+    for k in range(4):
+        x, y = 16 + (k % 2) * 316, 72 + (k // 2) * 200
+        p += [text(x + 146, y + 4, ("At first", "Click 1", "Click 2", "Click 3")[k], size=21, bold=True, fill=INK if not k else MOVE), slide(x, y + 14, 292, LINE, 4), text(x + 16, y + 50, "What to pack", size=23, anchor="start", bold=True)]
+        p += [text(x + 24, y + 86 + j * 32, "\u2022 " + s, size=22, anchor="start", bold=j == k - 1, fill=PP if j == k - 1 else INK) for j, s in enumerate(pts[:k])]
+    write("one-point-for-each-click", "The slide What to pack four times. At first there is only the title. Click 1 brings Tent, click 2 brings Torch, and click 3 brings Warm socks", p)
+
+    # 7. Numbers and order
+    p = [text(320, 38, "The numbers show the order", size=26, bold=True)]
+    for y, good, order_, a in ((60, False, (3, 1, 2), "Rinse comes before Wet."), (262, True, (1, 2, 3), "The steps come in the right order.")):
+        p += [box(16, y, 608, 190, GREEN if good else RED, rx=12), *tick(48, y + 34, good), text(80, y + 41, a if good else "The last step comes first.", size=22, anchor="start", bold=True)]
+        for k, s in enumerate(("Wet", "Soap", "Rinse")):
+            x = 62 + k * 182
+            p += [f'<rect x="{x}" y="{y + 92}" width="140" height="70" rx="6" fill="#156082" stroke="#0a3041" stroke-width="3"/>', text(x + 70, y + 136, s, size=25, bold=True, fill="#ffffff"), *num(x - 14, y + 76, order_[k] if good else (2, 3, 1)[k])]
+    write("animation-numbers-show-the-order", "Two slides with the steps Wet, Soap and Rinse. In the first one the numbers are 2, 3 and 1, so Rinse, the last step, comes first. In the second one the numbers are 1, 2 and 3, so the steps come in the right order", p)
+
+    # 8. Busy and calm
+    p = [text(320, 38, "Where do people look?", size=26, bold=True), text(160, 80, "Everything moves", size=22, bold=True), text(480, 80, "One thing appears", size=22, bold=True)]
+    p += [slide(16, 94, 288, "#b91c1c", 4), text(36, 132, "Our bake sale", size=24, anchor="start", bold=True), *[text(44, 164 + k * 30, "\u2022 " + s, size=20, anchor="start") for k, s in enumerate(("Cakes", "Bread", "Tea"))]]
+    p += [f'<path d="M{x} {y}q14 -34 28 0q12 -22 24 0q8 -12 16 0" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round"/>' for x, y in ((210, 128), (124, 166), (124, 198), (108, 228))] + [f'<circle cx="236" cy="196" r="28" fill="#f59e0b" stroke="{LINE}" stroke-width="3"/>', arrow("M196 232C220 262 266 250 280 214", color="#b91c1c", width=5)]
+    p += [slide(336, 94, 288, "#166534", 4), text(356, 132, "Our bake sale", size=24, anchor="start", bold=True), *[text(364, 164 + k * 30, "\u2022 " + s, size=20, anchor="start", bold=k == 2, fill=PP if k == 2 else INK) for k, s in enumerate(("Cakes", "Bread", "Tea"))], f'<circle cx="556" cy="196" r="28" fill="#f59e0b" stroke="{LINE}" stroke-width="3"/>', arrow("M486 218H436", color=MOVE, width=5)]
+    p += [box(16, 284, 288, 172, RED, rx=12), *tick(44, 314, False), text(160, 322, "Hard to follow", size=22, bold=True), text(160, 360, "People watch the show.", size=20), text(160, 390, "They stop listening", size=20), text(160, 418, "to you.", size=20), box(336, 284, 288, 172, GREEN, rx=12), *tick(364, 314, True), text(480, 322, "Easy to follow", size=22, bold=True), text(480, 360, "People look at Tea,", size=20), text(480, 390, "because you talk", size=20), text(480, 418, "about it now.", size=20)]
+    write("busy-slide-and-calm-slide", "Two slides about a bake sale. In the first, the title, the points and the picture all move, so people watch the show and stop listening. In the second, only the point Tea appears, so people look at what the speaker is talking about", p)
+
+    # 9. Does it need movement?
+    p = [text(320, 38, "Does it need movement?", size=26, bold=True), box(100, 60, 440, 84, AMBER, rx=12), text(320, 94, "Should people see this", size=22, bold=True), text(320, 124, "later than the rest of the slide?", size=22, bold=True)]
+    p += [arrow("M210 146V196", color=MOVE, width=6), arrow("M430 146V196", color=MOVE, width=6), text(180, 180, "No", size=22, bold=True), text(466, 180, "Yes", size=22, bold=True), box(16, 204, 290, 176, BLUE, rx=12), text(161, 242, "No animation", size=24, bold=True), text(161, 278, "Titles, pictures, and", size=20), text(161, 306, "words that can be there", size=20), text(161, 334, "from the start", size=20)]
+    p += [box(334, 204, 290, 176, GREEN, rx=12), text(479, 242, "Appear or Fade", size=24, bold=True), text(479, 278, "Answers, steps,", size=20), text(479, 306, "and one point", size=20), text(479, 334, "at a time", size=20), box(16, 396, 608, 66, RED, rx=12), text(320, 437, "\u201cIt looks fun\u201d is not a good reason.", size=22, bold=True)]
+    write("does-it-need-movement", "A choice: should people see this later than the rest of the slide? If no, use no animation: titles, pictures and words can be there from the start. If yes, use Appear or Fade, for answers, steps and one point at a time. It looks fun is not a good reason", p)
+
+
 section_1()
 section_2()
 section_3()
@@ -890,5 +978,6 @@ section_4()
 section_5()
 section_6()
 section_7()
+section_8()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)
