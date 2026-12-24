@@ -39,6 +39,7 @@
    and "workGiven": true fills them in for the learner.
    For a write step: "write": { "expr": "(A AND B) OR (NOT C)" }. The learner types the expression or taps word tiles. Any expression that gives
    the same output in every row passes. "gates": ["AND", "OR", "NOT"] sets the gate tiles (these three if left out).
+   "given": true also asks for the same gates with the same inputs as the circuit on the page. A AND B or B AND A are both fine.
    Checks: joined (no loose parts), output (every row is right), gates ("max": n), given (the circuit is exactly the answer; A AND B or
    B AND A). Each has "label", as in the other courses. */
 (function () {
@@ -1299,7 +1300,8 @@
   /* The expression to write. */
 
   // What is wrong with an expression, as { message, row }, or null when it gives the right output in every row. "X =" can be written or left out
-  function expressionProblem(text, want, gates) {
+  // given: it must match the circuit too, gate by gate
+  function expressionProblem(text, want, gates, given) {
     var ins = inputsIn(want), t, used, seen = {}, odd = null, wrong = null, words = list(gates), body;
     try { body = LE.splitName(text).expression; } catch (e) { return { message: e.text }; }
     if (!body.trim()) { return { message: "Write the expression first. Type it, or tap the tiles." }; }
@@ -1321,6 +1323,7 @@
       var a = LE.evaluate(parse(want), v), b = LE.evaluate(t, v);
       if (!wrong && a !== b) { wrong = { row: v, message: "When " + list(ins.map(function (i) { return i + " = " + v[i]; })) + ", X should be " + a + ". Yours gives " + b + "." }; }
     });
+    if (!wrong && given && !sameShape(t, parse(want))) { return { message: "Your output is right in every row, but your expression does not match this circuit. Check the name of each gate, and the letters that go into it." }; }
     return wrong;
   }
 
@@ -1405,10 +1408,10 @@
       if (onPass) { onPass(); }
     }
     function go() {
-      var bad = expressionProblem(input.value, o.expr, gates);
+      var bad = expressionProblem(input.value, o.expr, gates, o.given);
       if (!bad) {   // the letters are checked by now, so the text is safe to show
         var clear = expression(parse(LE.splitName(input.value).expression), false), same = clear === answer, tidy = clear === LE.splitName(input.value).expression.toUpperCase().replace(/\s+/g, " ").trim();
-        done("<strong>Correct!</strong> It gives the right output in every row." + (tidy ? "" : " With all its brackets, yours is <strong>X = " + clear + "</strong>.") +
+        done("<strong>Correct!</strong> " + (o.given ? "It matches the circuit, gate by gate." : "It gives the right output in every row.") + (tidy ? "" : " With all its brackets, yours is <strong>X = " + clear + "</strong>.") +
           (same ? "" : " Another right answer is <strong>X = " + answer + "</strong>."));
         return;
       }

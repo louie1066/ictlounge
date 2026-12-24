@@ -1,14 +1,16 @@
 """Draws the SVG diagrams for Logic Gates Advanced into images/logic-course-2/. Run: python3 scripts/make_logic2_diagrams.py
 The helpers and the look come from make_logic_diagrams.py (Logic Gates Basic). The alt text is ALT2 in make_logic2_section1.py.
 Add a function for each new section. New file names only (browser cache)."""
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_logic_diagrams as D   # noqa: E402
 from make_logic_diagrams import AMBER, BLUE, GREEN, GREY, INK, LINE, ON, PURPLE, RED, WHITE, arrow, bit, box, circuit, gate, head, lamp, split_circuit, switch, table_stages, text, tt, wire   # noqa: E402,F401
-from make_logic2_section2 import ALT2   # noqa: E402   (the list of Section 1, with the lines of Section 2 added)
+from make_logic2_section3 import ALT2   # noqa: E402   (the list of Section 1, with the lines of Sections 2 and 3 added)
 
 OUT2 = Path(__file__).resolve().parent.parent / "images" / "logic-course-2"
 D.ALT.update(ALT2)
@@ -335,6 +337,132 @@ def section_2():
     write("odd-sock-factory", "socks", parts)
 
 
+def number(x, y, n, col, r=16):
+    return [f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{col[1]}"/>', text(round(x), round(y + r * .5), n, size=round(r * 1.3), bold=True, fill="#ffffff")]
+
+
+def staged(expr, x, y, s, stage=3, numbers=False, tags=False, size=30):
+    """A circuit with three gates (gate 1 and gate 2, then the last gate), also when an input goes to two gates. The places come from the build board.
+    stage 1: only gates 1 and 2. 2: the last gate too. 3: X too. numbers: 1, 2, 3 in the gates, not their names. tags: P and Q at their outputs.
+    x, y: the letters' left edge and the height of the first letter. Returns (parts, right edge, {id: (x, y)} for each part)."""
+    order = sorted(set(re.findall(r"\b[A-Z]\b", expr)))
+    m = json.loads(subprocess.run(["node", str(Path(__file__).with_name("logic_layout.js")), json.dumps([expr, order, 0])], capture_output=True, text=True, check=True).stdout)
+    X, Y = lambda v: x + (v - 46) * s, lambda v: y + (v - 38) * s
+    gates = [p for p in m["parts"] if p["type"] not in ("in", "out")]
+    level = {gates[-1]["id"]: 2, "X": 3}
+    parts, where, right = [], {}, 0
+    for w in m["wires"]:
+        if level.get(w["to"], 1) <= stage:
+            d = re.sub(r"([MHV])([\d.]+)(?: ([\d.]+))?", lambda k: f"M{X(float(k[2])):.1f} {Y(float(k[3])):.1f}" if k[1] == "M" else f"H{X(float(k[2])):.1f}" if k[1] == "H" else f"V{Y(float(k[2])):.1f}", w["d"])
+            parts.append(f'<path d="{d}" stroke="{INK}" stroke-width="3.5" fill="none" stroke-linejoin="round"/>')
+    parts += [f'<circle cx="{X(d["x"]):.1f}" cy="{Y(d["y"]):.1f}" r="7" fill="{INK}"/>' for d in m["dots"]]
+    for p in m["parts"]:
+        px, py = X(p["x"]), Y(p["y"])
+        where[p["id"]] = (px, py)
+        if p["type"] == "in":
+            parts.append(text(round(X(39)), round(py + size * .36), p["id"], size=size, bold=True))
+        elif p["type"] == "out":
+            right = px + size * 1.1
+            parts += [text(round(px + size * .6), round(py + size * .36), "X", size=size, bold=True)] if stage > 2 else []
+        elif level.get(p["id"], 1) <= stage:
+            k = gates.index(p)
+            parts += gate(p["type"], px, py, 1.2 * s, name=not numbers, sw=3.5, lead=6)[0]
+            if numbers:
+                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, (PURPLE, PURPLE, BLUE)[k], 15)
+            if tags and k < 2:
+                parts.append(text(round(px + 79 * s), round(py - 12), "PQ"[k], size=28, bold=True, fill=PURPLE[1]))
+    where["dots"] = [(X(d["x"]), Y(d["y"])) for d in m["dots"]]
+    return parts, right, where
+
+
+def three_pages(n, short, p, last, q):
+    """The four diagrams of a circuit with three gates (p) last (q): the parts, the table column by column, to the expression, to the circuit."""
+    expr, a, b = f"({p}) {last} ({q})", f"P = {p}", f"Q = {q}"
+    D.expression_parts(f"threes-parts-{short}", f"s3-parts-{n}", "Two brackets and a last gate", [("X =", AMBER, ["Output"], "down"), (f"({p})", PURPLE, ["Gate 1", "column P"], "up"), (last, BLUE, ["Last gate"], "down"), (f"({q})", PURPLE, ["Gate 2", "column Q"], "up")],
+                       [(f"First: {a} and {b}", PURPLE), (f"Last: X = P {last} Q", BLUE)], 38 if len(expr) < 23 else 37, folder=OUT2)
+
+    parts = [head(f"X = {expr}")]
+    cw, rh = 33, 34
+    for k, (label, how) in enumerate((("Column P", p), ("Column Q", q), ("Column X", f"P {last} Q"))):
+        x, y = 213 * k + 8, 146
+        parts += [*number(x + 26, 80, k + 1, PURPLE, 17), text(x + 52, 89, label, size=24, bold=True, anchor="start", fill=PURPLE[1]), text(x + 99, 126, how, size=22, bold=True)]
+        done = tt(expr, x, y, cw=cw, rh=rh, size=22, work=[p, q])
+        for r in range(9):
+            for c in range(6):
+                cell, value = done[2 * (r * 6 + c)], done[2 * (r * 6 + c) + 1]
+                if r and c >= 3:
+                    cell = re.sub(r'fill="[^"]+"', f'fill="{"#fef3c7" if c == 3 + k else "#ffffff" if c > 3 + k else "#ede9fe"}"', cell, count=1)
+                parts += [cell, value if not r or c <= 3 + k else ""]
+    write(f"threes-table-{short}", f"s3-table-{n}", parts + [text(320, 473, "Yellow boxes show what you write in each step.", size=21, bold=True, fill=PURPLE[1])])
+
+    s = 1.06
+    _, right, _ = staged(expr, 0, 0, s)
+    draw, _, _ = staged(expr, (640 - right) / 2, 82, s, numbers=True)
+    parts = [head("From circuit to expression"), box(16, 56, 608, 218, WHITE), *draw]
+    for k, (say, e, col) in enumerate((("Gate 1", f"({p})", PURPLE), ("Gate 2", f"({q})", PURPLE), ("Join", expr, BLUE))):
+        y = 284 + k * 63
+        parts += [box(16, y, 608, 57, col), *number(46, y + 29, k + 1, col, 15), text(72, y + 37, say if k < 2 else f"Gate 3, {last}", size=22, bold=True, anchor="start"), mono(608, y + 37, e, 22, anchor="end")]
+    write(f"threes-to-expression-{short}", f"s3-expr-{n}", parts)
+
+    parts = [head(f"Build X = {expr}")]
+    for k, (title, lines, col) in enumerate((("1. Brackets first", [f"Gate 1: {p}", f"Gate 2: {q}"], PURPLE), ("2. The last gate", [f"Join gates 1 and 2", f"to {last}. Then join", f"{last} to X."], BLUE))):
+        y = 56 + k * 208
+        parts += [box(16, y, 608, 200, col), text(34, y + 44, title, size=24, bold=True, anchor="start"), *[text(34, y + 82 + j * 31, t, size=22, anchor="start") for j, t in enumerate(lines)], *staged(expr, 290, y + 26, .95, 1 if k == 0 else 3, size=27)[0]]
+    write(f"threes-to-circuit-{short}", f"s3-circuit-{n}", parts)
+
+
+def cross(x, y, good):
+    c = GREEN[1] if good else RED[1]
+    return f'<circle cx="{x}" cy="{y}" r="20" fill="{c}"/>' + (f'<path d="M{x - 9} {y}l7 8l12 -15" fill="none" stroke="#ffffff" stroke-width="5"/>' if good else f'<path d="M{x - 8} {y - 8}l16 16m0 -16l-16 16" stroke="#ffffff" stroke-width="5"/>')
+
+
+def section_3a():
+    """Section 3, lessons 1 to 4 (24 Dec 2026)."""
+    for n, short, p, last, q in ((1, "nand-xor-not", "A NAND B", "XOR", "NOT C"), (2, "nor-xor-not", "A NOR B", "XOR", "NOT C"), (3, "xor-nand-not", "A XOR B", "NAND", "NOT C"), (4, "nor-nand-xor", "A NOR B", "NAND", "A XOR C")):
+        three_pages(n, short, p, last, q)
+
+    # 1. A column for each gate
+    expr = "(A NAND B) XOR (NOT C)"
+    draw, _, _ = staged(expr, 90, 86, 1.2, tags=True, size=32)
+    parts = [head("Each gate gets a column"), box(16, 58, 608, 250, WHITE), *draw]
+    cw = 92
+    for k, (t, a, col) in enumerate((("A", "input", GREY), ("B", "input", GREY), ("C", "input", GREY), ("P", "NAND gate", PURPLE), ("Q", "NOT gate", PURPLE), ("X", "XOR gate", BLUE))):
+        x = 44 + k * cw
+        parts += [f'<rect x="{x}" y="326" width="{cw}" height="56" fill="{col[0]}" stroke="{LINE}" stroke-width="2.5"/>', text(x + cw / 2, 364, t, size=30, bold=True), text(x + cw / 2, 408, a, size=17 if k > 2 else 19, bold=k > 2, fill=INK if k < 3 else col[1])]
+    write("threes-gate-columns", "gate-columns", parts + [text(320, 454, "First gates: P and Q. Last gate: X.", size=25, bold=True, fill=PURPLE[1])])
+
+    # 2. Substitute
+    parts = [head("Put P and Q in place of the brackets"), mono(320, 110, "X = (A NOR B) XOR (NOT C)", 34)]
+    cw = 34 * .6
+    left = 320 - 25 * cw / 2
+    for a, b, letter, y in ((4, 13, "P", 0), (18, 25, "Q", 0)):
+        x1, x2 = left + a * cw, left + b * cw
+        mid = (x1 + x2) / 2
+        parts += [f'<rect x="{x1 - 3:.0f}" y="76" width="{x2 - x1 + 6:.0f}" height="48" rx="8" fill="none" stroke="{PURPLE[1]}" stroke-width="4"/>', arrow(f"M{mid:.0f} 130V190", color=PURPLE[1], width=4), box(round(mid - 40), 198, 80, 66, PURPLE), text(round(mid), 243, letter, size=36, bold=True, fill=PURPLE[1])]
+    mid = left + 15.5 * cw
+    parts += [text(round(mid), 243, "XOR", size=32, bold=True, fill=BLUE[1]), box(110, 296, 420, 70, BLUE), mono(320, 342, "X = P XOR Q", 36), box(40, 388, 560, 72, GREEN), text(320, 420, "For column X, look at P and Q only.", size=24, bold=True), text(320, 448, "Do not look at A, B or C again.", size=22)]
+    write("threes-substitute", "substitute", parts)
+
+    # 3. As given, and not as given
+    parts = [head("X = (A XOR B) NAND (NOT C)")]
+    good, _, _ = staged("(A XOR B) NAND (NOT C)", 80, 82, .9, size=26)
+    bad, _, _ = split_circuit("NOT ((A XOR B) AND (NOT C))", 48, 288, .9, sw=3.2, size=26)[:3]
+    for y, col, label, more, ok_, d in ((56, GREEN, "As given", ["3 gate words,", "3 gates"], True, good), (264, RED, "Not as given", ["Same output,", "but 4 gates"], False, bad)):
+        parts += [box(16, y, 608, 200, col), *d, cross(596, y + 28, ok_), text(530, y + 78, label, size=24, bold=True, fill=col[1]), *[text(530, y + 112 + k * 28, t, size=21) for k, t in enumerate(more)]]
+    write("threes-as-given", "as-given", parts)
+
+    # 4. A junction, and wires that only cross
+    draw, _, where = staged("(A NOR B) NAND (A XOR C)", 70, 96, 1.2, size=32)
+    jx, jy = where["dots"][0]
+    parts = [head("One input, two gates"), box(16, 56, 608, 240, WHITE), *draw, ring(jx, jy, 17), text(548, 96, "Junction", size=25, bold=True, fill=RED[1]), text(548, 124, "A goes to", size=20), text(548, 148, "both gates", size=20)]
+    line = lambda d: f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="5"/>'
+    for x, col, dot_, a, b in ((16, GREEN, True, "Dot: joined", "The signal goes both ways."), (326, GREY, False, "No dot: not joined", "The wires only cross.")):
+        parts += [box(x, 310, 298, 150, col), line(f"M{x + 40} 360H{x + 258}"), line(f"M{x + 149} {360 if dot_ else 326}V400"), f'<circle cx="{x + 149}" cy="360" r="10" fill="{INK}"/>' if dot_ else "", text(x + 149, 425, a, size=23, bold=True, fill=col[1] if dot_ else INK), text(x + 149, 450, b, size=20)]
+    write("threes-junction", "junction", parts)
+
+
 if __name__ == "__main__":
-    section_1()
-    section_2()
+    if "3a" not in sys.argv:   # "python3 scripts/make_logic2_diagrams.py 3a" draws only Section 3, lessons 1 to 4
+        section_1()
+        section_2()
+    section_3a()

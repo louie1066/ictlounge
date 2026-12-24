@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A circuit where input A goes to a NOR gate and to an XOR gate. A red ring shows the junction, a dot where the wire splits. Below: a dot means that wires are joined. With no dot, the wires only cross.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One input, two gates</text>
+  <rect x="16" y="56" width="608" height="240" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M84.4 96.0H95.2V127.2H127.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M84.4 96.0H95.2V213.6H127.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M84.4 182.4H106.0V151.2H127.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M84.4 268.8H116.8V237.6H127.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M216.4 139.2H227.2V170.4H248.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M216.4 225.6H238.0V194.4H248.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M337.6 182.4H364.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="95.2" cy="127.2" r="7" fill="#1e293b"/>
+  <text x="62" y="108" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="62" y="194" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="62" y="280" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="383" y="194" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M127.6 124.8H138.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M127.6 153.6H138.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M211.1 139.2H216.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M9 5C17 16 17 34 9 45H24C39 45 50 37 56 25C50 13 39 5 24 5Z" transform="translate(119.0 103.2) scale(1.44)" fill="#ffffff" stroke="#1e293b" stroke-width="2.43" stroke-linejoin="round"/>
+  <circle cx="205.4" cy="139.2" r="5.8" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="165.04" y="144.09599999999998" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOR</text>
+  <path d="M127.6 211.2H139.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M127.6 240.0H139.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M211.1 225.6H216.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(119.0 189.6) scale(1.44)" fill="#ffffff" stroke="#1e293b" stroke-width="2.43" stroke-linejoin="round"/>
+  <text x="176.56" y="230.49599999999998" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <path d="M248.8 168.0H254.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M248.8 196.8H254.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M332.3 182.4H338.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(240.2 146.4) scale(1.44)" fill="#ffffff" stroke="#1e293b" stroke-width="2.43" stroke-linejoin="round"/>
+  <circle cx="326.6" cy="182.39999999999998" r="5.8" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="284.79999999999995" y="187.29599999999996" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <circle cx="95" cy="127" r="17" fill="none" stroke="#b91c1c" stroke-width="4" stroke-dasharray="7 5"/>
+  <text x="548" y="96" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Junction</text>
+  <text x="548" y="124" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A goes to</text>
+  <text x="548" y="148" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">both gates</text>
+  <rect x="16" y="310" width="298" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <path d="M56 360H274" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <path d="M165 360V400" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <circle cx="165" cy="360" r="10" fill="#1e293b"/>
+  <text x="165" y="425" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Dot: joined</text>
+  <text x="165" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The signal goes both ways.</text>
+  <rect x="326" y="310" width="298" height="150" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <path d="M366 360H584" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <path d="M475 326V400" fill="none" stroke="#1e293b" stroke-width="5"/>
+  <text x="475" y="425" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No dot: not joined</text>
+  <text x="475" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The wires only cross.</text>
+</svg>

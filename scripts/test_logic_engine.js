@@ -112,6 +112,15 @@ ok(says("NOT (A OR B)", "(NOT A) AND (NOT B)") === "ok", "two different expressi
   ["A AND B", /Input C is not/], ["(A XOR B) OR (NOT C)", /XOR/], ["(A ^ B) OR (NOT C)", /Use only AND, OR and NOT/], ["(A AND B) OR", /./], ["A B OR C", /./], [")A AND B( OR C", /./], ["A AND B = X OR C", /./], ["(A AND B) OR NOT 5 C", /./]].forEach(([t, r]) => {
   ok(says(t) !== "ok" && r.test(says(t)), JSON.stringify(t) + " says: " + says(t)); if (process.argv[2]) { console.log(t, "->", says(t)); } });
 
+// "given": the expression must match the circuit too, not only its output (Advanced Section 3)
+const SIX = ["AND", "OR", "NOT", "NAND", "NOR", "XOR"], asGiven = (t, want, g) => { const r = L.expressionProblem(t, want, SIX, g); return r ? r.message : "ok"; };
+[["(A NOR B) NAND (A XOR C)", "(A NOR B) NAND (B XOR C)"], ["(A XOR B) NAND (NOT C)", "NOT ((A XOR B) AND (NOT C))"]].forEach(([want, other]) => {
+  ok(asGiven(other, want) === "ok" && /does not match this circuit/.test(asGiven(other, want, true)), other + " has the same output as " + want + ", but is not as given");
+  ok(asGiven(want, want, true) === "ok", want + " is as given");
+});
+ok(asGiven("(c xor a) nand (b nor a)", "(A NOR B) NAND (A XOR C)", true) === "ok", "swapped inputs are as given");
+ok(/^When A = /.test(asGiven("(A OR B) NAND (A XOR C)", "(A NOR B) NAND (A XOR C)", true)), "a wrong row is named first");
+
 // --- 4. 4000 circuits built at random, as a learner might: gates added, joined, moved and deleted in any order
 let seed = 7;
 const rnd = k => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % k; };
