@@ -17,6 +17,12 @@
        "mark": "INKEY$"
       }
      ],
+     "image": {
+      "src": "basic-course/inkey-or-input.svg",
+      "alt": "INPUT and INKEY$ side by side. INPUT waits until the player presses Enter, so the game stands still. INKEY$ looks once and goes on at once, so the game keeps moving. If p is held, INKEY$ gives p. If no key is pressed, it gives empty text.",
+      "width": 640,
+      "height": 480
+     },
      "code": [
       "10 LET x=15",
       "20 PRINT AT 20,x;\"*\"",
@@ -44,6 +50,12 @@
      "type": "learn",
      "title": "Left and right",
      "html": "<p>In Star Rescue, <strong>o</strong> moves left and <strong>p</strong> moves right. The test is the same for each key. Only the change is different.</p>",
+     "image": {
+      "src": "basic-course/keys-o-and-p.svg",
+      "alt": "The small ship at column 15. The key o takes 1 from x, so the ship moves left to column 14. The key p adds 1 to x, so the ship moves right to column 16.",
+      "width": 640,
+      "height": 480
+     },
      "code": [
       "10 IF INKEY$=\"o\" THEN LET x=x-1",
       "20 IF INKEY$=\"p\" THEN LET x=x+1"
@@ -52,6 +64,60 @@
      "remember": [
       "<code>INKEY$</code> reads the keyboard without waiting for a key.",
       "A key you hold is read again on every turn of the loop."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: stuck in one place",
+     "html": "<p>Run this program and hold down <strong>p</strong>. The star should move right, but it stays in one place. Fix <strong>one</strong> line.</p><p>When it works, let go of the key before the right edge. Lesson 3 shows how to stop there.</p>",
+     "starter": [
+      "10 LET x=5",
+      "20 PRINT AT 10,x;\"*\"",
+      "30 IF INKEY$=\"p\" THEN LET x=x+1",
+      "40 PAUSE 3",
+      "50 GO TO 10"
+     ],
+     "hint": "What does line 10 do to x? It must run only once, before the loop starts.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 10,
+       "pattern": "^LET\\s+x\\s*=\\s*5\\s*$",
+       "label": "Line 10 still sets the start",
+       "fail": "Line 10 should be LET x=5."
+      },
+      {
+       "type": "line",
+       "n": 50,
+       "pattern": "^GO\\s*TO\\s+20\\s*$",
+       "label": "Line 50 does not go back to the start value",
+       "fail": "Line 50 goes back too far. It sets x to 5 again on every turn."
+      },
+      {
+       "type": "line",
+       "n": 30,
+       "pattern": "^IF\\s+INKEY\\$\\s*=\\s*\"p\"\\s+THEN\\s+LET\\s+x\\s*=\\s*x\\s*\\+\\s*1\\s*$",
+       "label": "Line 30 still moves right with p",
+       "fail": "Line 30 should be IF INKEY$=\"p\" THEN LET x=x+1."
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The loop keeps running",
+       "fail": "Line 50 should be GO TO and a line number."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 LET x=5",
+      "20 PRINT AT 10,x;\"*\"",
+      "30 IF INKEY$=\"p\" THEN LET x=x+1",
+      "40 PAUSE 3",
+      "50 GO TO 20"
      ]
     },
     {
@@ -149,6 +215,12 @@
        "eg": "PRINT AT 20,old;\" \""
       }
      ],
+     "image": {
+      "src": "basic-course/rub-out-one-star.svg",
+      "alt": "Three steps with a star. 1, the star is at column 15, and old is 15. 2, a space is printed at old, so the star disappears. 3, the star is drawn at x, which is now 16.",
+      "width": 640,
+      "height": 480
+     },
      "code": [
       "10 LET x=15",
       "20 LET old=x",
@@ -176,6 +248,64 @@
      "pos": 0,
      "explain": "The space covers the old star. Line 50 then draws the star at its new place.",
      "hint": "Where was the star a moment ago?"
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the trail is back",
+     "html": "<p>This program rubs out the old star, but it still leaves a trail. Run it and hold down <strong>p</strong>. Two lines are in the wrong order. <strong>Swap</strong> them.</p>",
+     "starter": [
+      "10 LET x=5",
+      "20 IF INKEY$=\"p\" THEN LET x=x+1",
+      "30 LET old=x",
+      "40 PRINT AT 10,old;\" \"",
+      "50 PRINT AT 10,x;\"*\"",
+      "60 PAUSE 3",
+      "70 GO TO 20"
+     ],
+     "hint": "Save the old position before x changes. So LET old=x must come first, in line 20, and the IF line goes in line 30.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 20,
+       "pattern": "^LET\\s+old\\s*=\\s*x\\s*$",
+       "label": "Line 20 saves the old position first",
+       "fail": "Save the old position before the key is read."
+      },
+      {
+       "type": "line",
+       "n": 30,
+       "pattern": "^IF\\s+INKEY\\$\\s*=\\s*\"p\"\\s+THEN\\s+LET\\s+x\\s*=\\s*x\\s*\\+\\s*1\\s*$",
+       "label": "Line 30 then reads the key",
+       "fail": "Line 30 should be IF INKEY$=\"p\" THEN LET x=x+1."
+      },
+      {
+       "type": "line",
+       "n": 40,
+       "pattern": "^PRINT\\s+AT\\s+10\\s*,\\s*old\\s*;\\s*\" \"\\s*$",
+       "label": "Line 40 still rubs out the old star",
+       "fail": "Line 40 should be PRINT AT 10,old;\" \"."
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The loop keeps running",
+       "fail": "Line 70 should be GO TO 20."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 LET x=5",
+      "20 LET old=x",
+      "30 IF INKEY$=\"p\" THEN LET x=x+1",
+      "40 PRINT AT 10,old;\" \"",
+      "50 PRINT AT 10,x;\"*\"",
+      "60 PAUSE 3",
+      "70 GO TO 20"
+     ]
     },
     {
      "type": "code",
@@ -281,6 +411,12 @@
        "mark": "OR"
       }
      ],
+     "image": {
+      "src": "basic-course/both-or-either.svg",
+      "alt": "A table with two tests. When x is 5, x>0 is true and x<30 is true, so AND is true. When x is -1, x>0 is false and x<30 is true, so AND is false. When x is 5, x<0 is false and x>30 is false, so OR is false. When x is -1, x<0 is true and x>30 is false, so OR is true.",
+      "width": 640,
+      "height": 480
+     },
      "code": [
       "10 LET x=20",
       "20 IF x>0 AND x<30 THEN PRINT 1",
@@ -344,8 +480,64 @@
     },
     {
      "type": "code",
+     "title": "Spot the bug: two answers",
+     "html": "<p>This program should show <strong>1</strong> when <code>x</code> is between 10 and 20, and <strong>2</strong> when it is outside. Here <code>x</code> is 25, but the screen shows both numbers. Fix <strong>one</strong> word.</p>",
+     "starter": [
+      "10 LET x=25",
+      "20 IF x>10 OR x<20 THEN PRINT 1",
+      "30 IF x<10 OR x>20 THEN PRINT 2"
+     ],
+     "hint": "25 is more than 10, so one test in line 20 is true. To be between 10 and 20, both tests must be true.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 10,
+       "pattern": "^LET\\s+x\\s*=\\s*25\\s*$",
+       "label": "x is still 25",
+       "fail": "Line 10 should be LET x=25."
+      },
+      {
+       "type": "line",
+       "n": 20,
+       "pattern": "^IF\\s+(x\\s*>\\s*10\\s+AND\\s+x\\s*<\\s*20|x\\s*<\\s*20\\s+AND\\s+x\\s*>\\s*10)\\s+THEN\\s+PRINT\\s+1\\s*$",
+       "label": "Line 20 needs both tests to be true",
+       "fail": "Look at the word between the two tests in line 20."
+      },
+      {
+       "type": "line",
+       "n": 30,
+       "pattern": "^IF\\s+x\\s*<\\s*10\\s+OR\\s+x\\s*>\\s*20\\s+THEN\\s+PRINT\\s+2\\s*$",
+       "label": "Line 30 is still the same",
+       "fail": "Line 30 should be IF x<10 OR x>20 THEN PRINT 2."
+      },
+      {
+       "type": "output_has",
+       "text": "2",
+       "label": "Shows 2",
+       "fail": "The screen should show 2."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 LET x=25",
+      "20 IF x>10 AND x<20 THEN PRINT 1",
+      "30 IF x<10 OR x>20 THEN PRINT 2"
+     ]
+    },
+    {
+     "type": "code",
      "title": "Your turn: keep it on the screen",
      "html": "<p>Without a check, the ship can move off the screen. Add line 45. If <code>x</code> is less than 0 or more than 30, put it back at <code>old</code>.</p>",
+     "image": {
+      "src": "basic-course/back-to-old.svg",
+      "alt": "The ship at the right edge in three steps. 1, the ship is at column 30, and old is 30. 2, the key p makes x 31, which is too far. 3, x>30 is true, so x goes back to old, which is 30.",
+      "width": 640,
+      "height": 480
+     },
      "starter": [
       "5 FOR n=0 TO 7",
       "6 READ b",
@@ -428,6 +620,12 @@
      "type": "learn",
      "title": "One laser moving up",
      "html": "<p>A laser is a shot that moves up the screen. In this example, it goes from row 18 to row 2, two rows each turn.</p>",
+     "image": {
+      "src": "basic-course/laser-goes-up.svg",
+      "alt": "A laser on a black screen. It starts at row 18 and moves up two rows in each turn: 16, 14, 12 and so on, up to row 2. In each turn, the program draws the laser, waits, rubs it out and takes 2 from l.",
+      "width": 640,
+      "height": 480
+     },
      "code": [
       "10 FOR l=18 TO 2 STEP -2",
       "20 PRINT AT l,15;\"|\"",
@@ -435,12 +633,75 @@
       "40 PRINT AT l,15;\" \"",
       "50 NEXT l"
      ],
-     "after": "<ul><li>Line 40 rubs out the laser before it moves on.</li><li>In the game, the laser is one variable, <code>l</code>. The value 0 means there is no laser.</li></ul>"
+     "after": "<ul><li>Line 40 rubs out the laser before it moves on.</li><li>In the game, the laser is one variable, <code>l</code>. The value 0 means there is no laser.</li></ul>",
+     "remember": [
+      "The laser is one variable, and 0 means there is no laser.",
+      "Space fires only when no laser is on the screen."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the laser gets stuck",
+     "html": "<p>Run this program and hold down <strong>space</strong>. The laser does not fly up. It starts again on every turn. Fix <strong>one</strong> line, so that space fires only when there is no laser.</p>",
+     "starter": [
+      "10 LET l=0",
+      "20 LET s$=INKEY$",
+      "30 IF s$=\" \" THEN LET l=18",
+      "40 PRINT AT l,15;\" \"",
+      "50 IF l>0 THEN LET l=l-2",
+      "60 IF l>0 THEN PRINT AT l,15;\"|\"",
+      "70 PAUSE 3",
+      "80 GO TO 20"
+     ],
+     "hint": "Which line starts the laser? Add a second test with AND. There is no laser when l is 0.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 30,
+       "pattern": "^IF\\s+(s\\$\\s*=\\s*\" \"\\s+AND\\s+l\\s*=\\s*0|l\\s*=\\s*0\\s+AND\\s+s\\$\\s*=\\s*\" \")\\s+THEN\\s+LET\\s+l\\s*=\\s*18\\s*$",
+       "label": "Line 30 fires only when there is no laser",
+       "fail": "Line 30 needs two tests: space is pressed, and l is 0."
+      },
+      {
+       "type": "line",
+       "n": 50,
+       "pattern": "^IF\\s+l\\s*>\\s*0\\s+THEN\\s+LET\\s+l\\s*=\\s*l\\s*-\\s*2\\s*$",
+       "label": "Line 50 still moves the laser up",
+       "fail": "Line 50 should be IF l>0 THEN LET l=l-2."
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The loop keeps running",
+       "fail": "Line 80 should be GO TO 20."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 LET l=0",
+      "20 LET s$=INKEY$",
+      "30 IF s$=\" \" AND l=0 THEN LET l=18",
+      "40 PRINT AT l,15;\" \"",
+      "50 IF l>0 THEN LET l=l-2",
+      "60 IF l>0 THEN PRINT AT l,15;\"|\"",
+      "70 PAUSE 3",
+      "80 GO TO 20"
+     ]
     },
     {
      "type": "code",
      "title": "Your turn: fire with space",
      "html": "<p>The program moves the ship and rubs out the old ship. Add the laser:</p><ol><li>Line 9: there is no laser at the start, so <code>l</code> is 0.</li><li>Line 55: while there is no laser, remember the ship's column.</li><li>Line 56: read the key into <code>s$</code>.</li><li>Line 57: press <strong>space</strong> with no laser on the screen, and start it at row 18.</li><li>Line 58: rub out the laser at its old row.</li><li>Line 59: move the laser up two rows.</li><li>Line 61: draw the laser at its new row, if it is still on the screen.</li></ol>",
+     "image": {
+      "src": "basic-course/one-laser-loop.svg",
+      "alt": "The life of one laser. When l is 0, there is no laser. Space sets l to 18, and the laser starts. In each turn, l goes down by 2 and the laser goes up. When l gets to 0, the laser is gone and space can fire again.",
+      "width": 640,
+      "height": 480
+     },
      "starter": [
       "5 FOR n=0 TO 7",
       "6 READ b",
@@ -611,6 +872,12 @@
      "project": true,
      "title": "Project: Move and fire",
      "html": "<p>Change your Star Rescue ship, and explain what you changed:</p><ol><li>Line 61: the laser is drawn with <strong>!</strong> instead of <strong>|</strong>.</li><li>Line 30: press <strong>o</strong> to move the ship <strong>2</strong> columns left, not 1.</li><li>Line 40: press <strong>p</strong> to move the ship <strong>2</strong> columns right, not 1.</li></ol><p>Keep the other lines the same. The ship must still stay on the screen.</p>",
+     "image": {
+      "src": "basic-course/move-and-fire-plan.svg",
+      "alt": "The plan for Move and fire. 1, lines 20 to 45 read the keys and move the ship. 2, line 50 rubs out the old ship. 3, lines 55 to 57 fire the laser. 4, lines 58 and 59 move the laser. 5, lines 60 and 61 draw the ship and the laser. Line 65 waits, and line 70 goes back to line 20.",
+      "width": 640,
+      "height": 480
+     },
      "starter": [
       "5 FOR n=0 TO 7",
       "6 READ b",

@@ -113,6 +113,14 @@ for (const f of fs.readdirSync(COURSE).filter(f => /^section-\d+\.json$/.test(f)
     }
   }
 }
+// Section 5, Spot the bug: with the key held down, the starter shows the mistake and the solution puts it right
+{
+  const bugs = require("../content/basic-course/section-5.json").lessons.map((l) => l.steps.find((s) => /^Spot the bug/.test(s.title))).filter((s) => s);
+  const held = (rows, key, frames) => { const m = new Machine({ seed: 1 }); m.load(rows.join("\n")); m.start(); m.keyDown(key); for (let i = 0; i < frames; i++) { m.frame(); } return { v: m.vars, shown: m.text().replace(/\s+/g, "") }; };
+  const both = (k, key, frames = 30) => [bugs[k].starter, bugs[k].solution].map((r) => held(r, key, frames)), a = both(0, "p"), b = both(1, "p"), c = both(2, "p"), d = both(3, " ", 18);   // 6 turns: the laser has not yet reached the top
+  ok("bug 1: the star stays, then moves", a[0].v.x <= 6 && a[1].v.x > 12, a); ok("bug 2: a trail, then one star", b[0].shown.length > 5 && b[1].shown === "*", b);
+  ok("bug 3: two answers, then one", c[0].shown === "12" && c[1].shown === "2", c); ok("bug 4: the laser is stuck, then flies", d[0].v.l === 16 && d[1].v.l < 10 && d[1].shown === "|", d);
+}
 // Section 6: plays the falling programs with the keys held down. No picture may leave a trail, and every turn takes 3 frames
 {
   const les = require("../content/basic-course/section-6.json").lessons, last = (k) => les[k].steps.filter((s) => s.type === "code").pop().solution.join("\n");
