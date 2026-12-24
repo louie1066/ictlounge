@@ -121,7 +121,7 @@ LESSONS = [
           "<p><strong>Story:</strong> You are thirsty. You get a glass, fill it with water and drink the water.</p>"
           "<p>Press <strong>Next symbol</strong> to draw it, one symbol at a time.</p>",
           grow=grow(WATER, "Every flowchart begins with START.", "What do you do first? You need a glass. Draw an arrow and write the first step.",
-                    "Now you have a glass, so you can fill it. This step comes second.", "The glass is full, so you can drink. This step must come after the water.",
+                    "Now you have a glass, so you can fill it. This step comes second.", "The glass is full, so you can drink. You could not do this step first.",
                     "You are not thirsty any more. The job is finished, so the flowchart ends with STOP.")),
     learn("Watch it run",
           "<p>Press <strong>Play</strong>. The dot follows the arrows. The picture shows what each step does.</p><!--flow-->"
