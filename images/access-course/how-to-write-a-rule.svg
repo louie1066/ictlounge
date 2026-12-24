@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Six validation rules. &gt;=0 lets in 0 or more. &lt;=30 lets in 30 or less. &gt;0 lets in more than 0. Between 0 And 30 lets in 0 to 30. &gt;=0 And &lt;=30 is the same. Dog Or Cat, in quotation marks, lets in only these two words</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How to write a rule</text>
+  <rect x="16" y="62" width="300" height="50" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="94.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">You type</text>
+  <rect x="316" y="62" width="308" height="50" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="94.92" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">It lets in</text>
+  <rect x="16" y="112" width="300" height="50" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="144.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">&gt;=0</text>
+  <rect x="316" y="112" width="308" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="144.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">0 or more</text>
+  <rect x="16" y="162" width="300" height="50" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="194.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;=30</text>
+  <rect x="316" y="162" width="308" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="194.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">30 or less</text>
+  <rect x="16" y="212" width="300" height="50" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="244.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">&gt;0</text>
+  <rect x="316" y="212" width="308" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="244.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">more than 0, not 0</text>
+  <rect x="16" y="262" width="300" height="50" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="294.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Between 0 And 30</text>
+  <rect x="316" y="262" width="308" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="294.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">0 to 30, both included</text>
+  <rect x="16" y="312" width="300" height="50" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="344.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">&gt;=0 And &lt;=30</text>
+  <rect x="316" y="312" width="308" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="344.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">the same as Between</text>
+  <rect x="16" y="362" width="300" height="50" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="394.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">“Dog” Or “Cat”</text>
+  <rect x="316" y="362" width="308" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="394.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">only these two words</text>
+  <rect x="16" y="426" width="608" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="454" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Words go in quotation marks. Numbers do not.</text>
+</svg>

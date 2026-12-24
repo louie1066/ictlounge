@@ -1,0 +1,1969 @@
+{
+ "title": "Section 3 Notes: Keep Data Correct",
+ "summary": "Detailed notes for Access Basic Section 3: valid and accurate data, required fields, default values, validation rules and text, drop-down lists, and importing a CSV file, with diagrams, databases to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "why-wrong-data-is-a-problem",
+   "lesson": "why-wrong-data-is-a-problem",
+   "title": "Why wrong data is a problem",
+   "intro": "<p>Access finds exactly what you ask for. If a word is spelled wrong, or a number is in the wrong record, the answer is wrong too.</p><p><strong>Valid</strong> data follows the rules of the table. <strong>Accurate</strong> data is true. Good data is both.</p>",
+   "terms": [
+    {
+     "term": "Accurate data",
+     "say": "Data that is true and has no mistakes."
+    },
+    {
+     "term": "Valid data",
+     "say": "Data that follows the rules of the table. It can still be wrong."
+    }
+   ],
+   "steps": [
+    "Decide which mistakes can happen: an empty field, a wrong number, two spellings.",
+    "Set up the table so that Access stops them.",
+    "Compare new records with the paper form or the email.",
+    "Look through the table now and then for strange values."
+   ],
+   "access": {
+    "win": "Ctrl + F (find a value)",
+    "note": "Access cannot know if a fact is true. Compare new records with the paper form or the email that they came from."
+   },
+   "images": [
+    {
+     "src": "access-course/wrong-data-wrong-answers.svg",
+     "alt": "A table with three dogs: Biscuit, Rolo and Juno. The species of Rolo is typed as Dgo. A search for Dog finds only Biscuit and Juno, so the answer is 2 and not 3",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/valid-or-accurate.svg",
+     "alt": "Biscuit is 4 years old and the rule is 0 to 30. If you type 4, it is valid and accurate. If you type 14, it is valid but not accurate, and the rule cannot see this. If you type 400, it is not valid and the rule stops it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Valid, but not accurate",
+    "intro": "<p>Night Train North has 184 pages. Look at the number in the table. No rule could find this mistake.</p>",
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Genre",
+         "text"
+        ],
+        [
+         "Pages",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Adventure",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Mystery",
+         148
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mystery",
+         96
+        ]
+       ],
+       "lock": true
+      }
+     ]
+    },
+    "explain": [
+     "148 is a normal number of pages, so it is valid.",
+     "It is not accurate: two digits changed places.",
+     "Only a person with the book in hand can see this."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing xxx in a field to go on quickly",
+     "why": "The field looks full, but the fact is not there.",
+     "right": "Leave it empty, and ask for the fact"
+    },
+    {
+     "wrong": "Trusting data because it follows the rules",
+     "why": "Valid data can still be wrong.",
+     "right": "Compare it with the form"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Valid or accurate?",
+     "task": "<p>The rule for Pages is: from 1 to 2000. Seven Small Keys has 96 pages, but somebody types 69. Is that valid? Is it accurate?</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ],
+        "lock": true
+       }
+      ]
+     },
+     "explain": "<p>It is valid, because 69 is from 1 to 2000. It is not accurate, because the book has 96 pages.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "One genre, two spellings",
+     "task": "<p>A search for Mystery finds only one book. Mend the record with the wrong spelling.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mistery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is record 2. The right word is Mystery, with a y.</p>",
+     "do": [
+      "Record 2: Genre = Mystery"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Wrong data gives wrong answers.",
+    "It is easier to stop a mistake than to find it later."
+   ]
+  },
+  {
+   "id": "required-fields-and-default-values",
+   "lesson": "required-fields-and-default-values",
+   "title": "Required fields and default values",
+   "intro": "<p><strong>Required</strong> stops people from leaving a field empty. A <strong>default value</strong> fills in the usual answer, so there is less to type.</p>",
+   "terms": [
+    {
+     "term": "Required field",
+     "say": "A field that you must fill in before Access saves the record."
+    },
+    {
+     "term": "Default value",
+     "say": "A value that Access puts in each new record for you. You can change it."
+    }
+   ],
+   "steps": [
+    "Open the table in Design View and click the field.",
+    "Set <strong>Required</strong> to Yes, if you will always know this fact.",
+    "Type the usual answer in <strong>Default Value</strong>, if there is one.",
+    "Save the table.",
+    "Add a record to see how it works."
+   ],
+   "access": {
+    "path": "Home > View > Design View",
+    "mouse": "click the field, then set <strong>Required</strong> to <strong>Yes</strong> on the General tab below.",
+    "win": "F6 (go to the Field Properties and back)",
+    "note": "An AutoNumber field has no Required setting, because Access always fills it in."
+   },
+   "images": [
+    {
+     "src": "access-course/required-field.svg",
+     "alt": "A new record has a species and an age, but AnimalName is empty. AnimalName is required, so Access does not save the record. With the name Juno, it is saved",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/default-value.svg",
+     "alt": "The Default Value of Species is Dog. The new record row shows Dog before you type. The old records Misty, Cat and Pepper, Rabbit do not change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "See both settings",
+    "intro": "<p>Look at the row with the star: Mystery is there already. Now choose that row, type <strong>300</strong> under Pages and click a different record. What does Access ask for?</p>",
+    "access": {
+     "mouse": "click the field in Design View, then type in <strong>Default Value</strong> on the General tab.",
+     "note": "Access puts quotation marks around words for you. In a date field, type <strong>Date()</strong> to get today's date."
+    },
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text",
+         {
+          "required": true
+         }
+        ],
+        [
+         "Genre",
+         "text",
+         {
+          "default": "Mystery"
+         }
+        ],
+        [
+         "Pages",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Adventure",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Mystery",
+         184
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mystery",
+         96
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "Mystery is the default value of Genre.",
+     "Title is required, so Access does not save a book without one.",
+     "Type a title, or press <kbd>Esc</kbd> until the new record is gone."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Required = Yes for a second phone number",
+     "why": "Many people do not have one, so they type anything.",
+     "right": "Required = No"
+    },
+    {
+     "wrong": "Expecting a new default to fill old records",
+     "why": "It goes only in new records.",
+     "right": "Change the old records yourself"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Names, please",
+     "task": "<p>A member without a first name is no use. Make <strong>FirstName</strong> required and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "HasPaid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ada",
+          "0555 0121",
+          true
+         ],
+         [
+          2,
+          "Bilal",
+          "0555 0146",
+          false
+         ],
+         [
+          3,
+          "Chen",
+          null,
+          true
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true,
+      "rules": true
+     },
+     "explain": "<p>Click FirstName and set Required to Yes. All the old records have a name, so the test finds no problems.</p>",
+     "do": [
+      "Field FirstName: Required = Yes",
+      "[Save Members]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "auto"
+         ],
+         [
+          "FirstName",
+          "text",
+          {
+           "required": true
+          }
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "HasPaid",
+          "yesno"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ada",
+          "0555 0121",
+          true
+         ],
+         [
+          2,
+          "Bilal",
+          "0555 0146",
+          false
+         ],
+         [
+          3,
+          "Chen",
+          null,
+          true
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The usual genre",
+     "task": "<p>Most new books are adventures. Set the Default Value of <strong>Genre</strong> to <strong>Adventure</strong> and save. Then add the book <strong>Red Kite Summer</strong> with 150 pages.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true,
+      "rules": true
+     },
+     "explain": "<p>You type only the title and the pages. Adventure is there already.</p>",
+     "do": [
+      "Field Genre: Default Value = Adventure",
+      "[Save Books]",
+      "[Go to Datasheet View]",
+      "New record: Title = Red Kite Summer, Pages = 150"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text",
+          {
+           "default": "Adventure"
+          }
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ],
+         [
+          4,
+          "Red Kite Summer",
+          "Adventure",
+          150
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Make a field required only if you will always know what to type.",
+    "A default value goes in new records only, not in old ones."
+   ]
+  },
+  {
+   "id": "validation-rules",
+   "lesson": "validation-rules",
+   "title": "Validation rules",
+   "intro": "<p>A validation rule tests each value that somebody types. If the value does not pass, Access does not save it.</p><ul><li><strong>&gt;=0</strong> means 0 or more</li><li><strong>&lt;=30</strong> means 30 or less</li><li><strong>&gt;0</strong> means more than 0</li><li><strong>Between 0 And 30</strong> means 0 to 30, with both ends</li><li><strong>\"Dog\" Or \"Cat\"</strong> means one of these words</li></ul>",
+   "terms": [
+    {
+     "term": "Validation rule",
+     "say": "A test that data must pass before Access accepts it, such as &gt;=0."
+    },
+    {
+     "term": "Between",
+     "say": "A word for a range of values. Between 0 And 30 includes 0 and 30."
+    }
+   ],
+   "steps": [
+    "Think of the smallest and the biggest value that can be right.",
+    "Click the field in Design View.",
+    "Type the rule in <strong>Validation Rule</strong>.",
+    "Save, and let Access test the old records.",
+    "Try a good value and a bad value."
+   ],
+   "access": {
+    "mouse": "click the field in Design View, then type in <strong>Validation Rule</strong> on the General tab.",
+    "note": "The button with three dots opens the Expression Builder, which helps with long rules. You do not need it for these."
+   },
+   "images": [
+    {
+     "src": "access-course/validation-rule-tests-values.svg",
+     "alt": "The rule of Age is Between 0 And 30. The values 4 and 30 pass and are saved. The values -2 and 31 are stopped",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/how-to-write-a-rule.svg",
+     "alt": "Six validation rules. >=0 lets in 0 or more. <=30 lets in 30 or less. >0 lets in more than 0. Between 0 And 30 lets in 0 to 30. >=0 And <=30 is the same. Dog Or Cat, in quotation marks, lets in only these two words",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try the edges",
+    "intro": "<p>Pages has the rule <strong>Between 1 And 2000</strong>. Type these values for a book, one at a time: <strong>0</strong>, <strong>1</strong>, <strong>2000</strong> and <strong>2001</strong>. Which ones pass?</p>",
+    "access": {
+     "path": "Table Design > Test Validation Rules",
+     "note": "This tests the records that are in the table already."
+    },
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Genre",
+         "text"
+        ],
+        [
+         "Pages",
+         "number",
+         {
+          "required": true,
+          "rule": "Between 1 And 2000"
+         }
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Adventure",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Mystery",
+         184
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mystery",
+         96
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "1 and 2000 pass, because Between has both ends in it.",
+     "0 and 2001 are stopped.",
+     "Always test a rule at its edges."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=>0",
+     "why": "The signs are the wrong way round.",
+     "right": ">=0"
+    },
+    {
+     "wrong": ">0 for a price, when some things are free",
+     "why": "This rule stops 0.",
+     "right": ">=0"
+    },
+    {
+     "wrong": "0 to 30",
+     "why": "Access does not understand this.",
+     "right": "Between 0 And 30"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No empty books",
+     "task": "<p>A book has 1 page or more. Give <strong>Pages</strong> the rule <strong>&gt;=1</strong> and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true,
+      "rules": true
+     },
+     "explain": "<p>Every book in the table has more than 1 page, so all the old records pass the test.</p>",
+     "do": [
+      "Field Pages: Validation Rule = >=1",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number",
+          {
+           "rule": ">=1"
+          }
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "A range, and an old mistake",
+     "task": "<p>Give <strong>Pages</strong> the rule <strong>Between 1 And 2000</strong> and save. Let Access test the old records. Then correct the wrong one: The Glass Boat has <strong>210</strong> pages.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          21000
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true,
+      "rules": true
+     },
+     "explain": "<p>The test finds 21000. The rule stops new mistakes, but you must mend the old one yourself.</p>",
+     "do": [
+      "Field Pages: Validation Rule = Between 1 And 2000",
+      "[Save Books]",
+      "[Go to Datasheet View]",
+      "Record 1: Pages = 210"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number",
+          {
+           "rule": "Between 1 And 2000"
+          }
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "A validation rule stops values that cannot be right.",
+    "It cannot find every mistake, so check your data too."
+   ]
+  },
+  {
+   "id": "validation-text",
+   "lesson": "validation-text",
+   "title": "Validation text",
+   "intro": "<p>Validation text is your own message. Access shows it when a value breaks the rule. A good message says what to type.</p>",
+   "terms": [
+    {
+     "term": "Validation text",
+     "say": "The message that Access shows when data breaks a validation rule."
+    }
+   ],
+   "steps": [
+    "Write the rule first.",
+    "Type a short sentence in <strong>Validation Text</strong>.",
+    "Start with a word such as Type or Choose.",
+    "Use the same numbers as in the rule.",
+    "Save, then type a wrong value to see your message."
+   ],
+   "access": {
+    "mouse": "click the field in Design View, then type in <strong>Validation Text</strong>, under Validation Rule.",
+    "note": "If you leave it empty, Access shows a message of its own, which is longer and harder to read."
+   },
+   "images": [
+    {
+     "src": "access-course/rule-and-message.svg",
+     "alt": "Somebody types the age 300. The validation rule Between 0 And 30 stops it. Then Access shows the validation text: Type an age from 0 to 30. The person types 3",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/a-message-that-helps.svg",
+     "alt": "Two poor messages: Wrong, and Error 12. Two good messages: Type an age from 0 to 30, and Type a fee of 0 or more. The good ones say what to do",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Read the message",
+    "intro": "<p>Type <strong>5000</strong> as the pages of a book and press <kbd>Tab</kbd>. Read the message. Then press <kbd>Esc</kbd>.</p>",
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Genre",
+         "text"
+        ],
+        [
+         "Pages",
+         "number",
+         {
+          "required": true,
+          "rule": "Between 1 And 2000",
+          "message": "Type a number of pages from 1 to 2000."
+         }
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Adventure",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Mystery",
+         184
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mystery",
+         96
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "The message says which numbers are allowed.",
+     "Nobody has to ask what went wrong.",
+     "<kbd>Esc</kbd> puts the old number back."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Wrong value!",
+     "why": "The person does not know what to type.",
+     "right": "Type a number of pages from 1 to 2000."
+    },
+    {
+     "wrong": "Changing the rule, but not the text",
+     "why": "The message then has the wrong numbers.",
+     "right": "Change both"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a message",
+     "task": "<p>Pages has a rule already. Give it the text <strong>Type 1 or more.</strong> and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number",
+          {
+           "rule": ">=1"
+          }
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true,
+      "rules": true
+     },
+     "explain": "<p>Click Pages and type the sentence in Validation Text, under the rule.</p>",
+     "do": [
+      "Field Pages: Validation Text = Type 1 or more.",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number",
+          {
+           "rule": ">=1",
+           "message": "Type 1 or more."
+          }
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Rule and text together",
+     "task": "<p>Give Pages the rule <strong>Between 1 And 900</strong> and the text <strong>Type a number from 1 to 900.</strong> Save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true,
+      "rules": true
+     },
+     "explain": "<p>The rule and the text have the same two numbers.</p>",
+     "do": [
+      "Field Pages: Validation Rule = Between 1 And 900, Validation Text = Type a number from 1 to 900.",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number",
+          {
+           "rule": "Between 1 And 900",
+           "message": "Type a number from 1 to 900."
+          }
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Good validation text says how to fix the mistake, such as “Type an age from 0 to 30.”"
+   ]
+  },
+  {
+   "id": "drop-down-lists",
+   "lesson": "drop-down-lists",
+   "title": "Drop-down lists",
+   "intro": "<p>With a drop-down list, people choose a value and do not have to type it. It is quicker, and there is only one way to spell each word.</p>",
+   "terms": [
+    {
+     "term": "Drop-down list",
+     "say": "A list of choices that opens when you click an arrow."
+    },
+    {
+     "term": "Lookup Wizard",
+     "say": "A tool that helps you make a drop-down list, step by step."
+    },
+    {
+     "term": "Limit to List",
+     "say": "A setting that stops people typing anything that is not in the list."
+    }
+   ],
+   "steps": [
+    "Open the table in Design View.",
+    "In the <strong>Data Type</strong> list of the field, choose <strong>Lookup Wizard</strong>.",
+    "Choose <strong>I will type in the values that I want</strong> and click Next.",
+    "Type each value in its own row and click Next.",
+    "Tick <strong>Limit to List</strong> if other values are not allowed. Click Finish.",
+    "Save the table."
+   ],
+   "access": {
+    "mouse": "in Design View, open the <strong>Data Type</strong> list of the field and choose <strong>Lookup Wizard</strong>.",
+    "note": "To change the list later, click the field and then the <strong>Lookup</strong> tab below. Row Source has the values, and Limit To List is there too."
+   },
+   "images": [
+    {
+     "src": "access-course/drop-down-list.svg",
+     "alt": "Without a list, people type the species as Dog, Dgo and Doggy. With a drop-down list, they click the arrow and choose Dog, Cat or Rabbit, so it is always spelled the same",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/lookup-wizard-steps.svg",
+     "alt": "Four steps. One: choose Lookup Wizard as the data type. Two: choose, I will type in the values that I want. Three: type each value in its own row. Four: tick Limit to List and click Finish",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try to break the list",
+    "intro": "<p>Change the genre of a book with the arrow. Then type <strong>Scary</strong> and press <kbd>Tab</kbd>.</p>",
+    "access": {
+     "mouse": "click the arrow in the field, then a value.",
+     "win": "Alt + Down arrow (open the list)",
+     "note": "You can also type the value. That is often quicker."
+    },
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Genre",
+         "text",
+         {
+          "list": [
+           "Adventure",
+           "Mystery",
+           "Funny"
+          ],
+          "only": true
+         }
+        ],
+        [
+         "Pages",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Adventure",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Mystery",
+         184
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mystery",
+         96
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "You can choose Adventure, Mystery or Funny.",
+     "Scary is not in the list, so Access stops it.",
+     "To allow it, somebody must add it to the list in Design View."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A list for first names",
+     "why": "There are far too many names.",
+     "right": "A list only for a few answers"
+    },
+    {
+     "wrong": "Forgetting Limit to List",
+     "why": "People can still type a word that is not there.",
+     "right": "Tick it, or set Limit To List to Yes"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Close the gap",
+     "task": "<p>Genre has a list, but people can type other words. Set <strong>Limit To List</strong> to <strong>Yes</strong> and save the table.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text",
+          {
+           "list": [
+            "Adventure",
+            "Mystery",
+            "Funny"
+           ]
+          }
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true,
+      "rules": true
+     },
+     "explain": "<p>Click Genre. Limit To List is the last setting below.</p>",
+     "do": [
+      "Field Genre: Limit to List = Yes",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text",
+          {
+           "list": [
+            "Adventure",
+            "Mystery",
+            "Funny"
+           ],
+           "only": true
+          }
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Make the list",
+     "task": "<p>Use the Lookup Wizard to give <strong>Genre</strong> a list with <strong>Adventure</strong>, <strong>Mystery</strong> and <strong>Funny</strong>. Tick Limit to List and save.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ],
+        "view": "design"
+       }
+      ],
+      "design": true,
+      "rules": true
+     },
+     "explain": "<p>Type the three words, each on its own line.</p>",
+     "do": [
+      "Field Genre: List = Adventure; Mystery; Funny, Limit to List = Yes",
+      "[Save Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text",
+          {
+           "list": [
+            "Adventure",
+            "Mystery",
+            "Funny"
+           ],
+           "only": true
+          }
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Use a drop-down list when there are only a few answers.",
+    "Everyone then spells them the same way."
+   ]
+  },
+  {
+   "id": "import-a-csv-file",
+   "lesson": "import-a-csv-file",
+   "title": "Importing a list",
+   "intro": "<p>A CSV file is a table in plain text. The first line often has the names of the fields. Each other line is one record, with commas between the values.</p><p>You can import it as a new table, or append the records to a table that you have.</p>",
+   "terms": [
+    {
+     "term": "CSV file",
+     "say": "A plain text file that holds a table, with commas between the values."
+    },
+    {
+     "term": "Import",
+     "say": "To copy data from another file into your database."
+    },
+    {
+     "term": "Append",
+     "say": "To add records to the end of a table that you already have."
+    }
+   ],
+   "steps": [
+    "Open the CSV file and look at it. Do the names match the fields of your table?",
+    "Close the file.",
+    "In Access, choose <strong>Text File</strong> and find the file.",
+    "Choose a new table, or append to a table.",
+    "Choose <strong>Comma</strong> and tick <strong>First Row Contains Field Names</strong>.",
+    "Finish, read the message and check the new records."
+   ],
+   "access": {
+    "path": "External Data > New Data Source > From File > Text File",
+    "note": "Close the CSV file and the table first. At the end, Access asks if you want to save the import steps. Click <strong>Close</strong> if you do not need them again."
+   },
+   "images": [
+    {
+     "src": "access-course/csv-file-to-table.svg",
+     "alt": "A CSV file has the lines AnimalName,Species,Age and Poppy,Goat,2 and Juno,Dog,3. The first line becomes the field names and each other line becomes a record. The commas split the values",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/field-names-must-match.svg",
+     "alt": "The names in the file, AnimalName, Kind and Age, are compared with the fields of the table, AnimalName, Species and Age. Kind has no match, so Access cannot add the records. Change Kind to Species in the file",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "With and without the tick",
+    "intro": "<p>Click <strong>Text File</strong>, choose <strong>a new table</strong> and click OK. Look at the preview. Then tick <strong>First Row Contains Field Names</strong> and look again.</p>",
+    "access": {
+     "path": "External Data > New Data Source > From File > Excel",
+     "note": "An Excel workbook works in almost the same way. Put the field names in the first row, and leave no empty rows above them."
+    },
+    "base": {
+     "file": "book-club",
+     "tables": [
+      {
+       "name": "Books",
+       "fields": [
+        [
+         "BookID",
+         "auto"
+        ],
+        [
+         "Title",
+         "text"
+        ],
+        [
+         "Genre",
+         "text"
+        ],
+        [
+         "Pages",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "The Glass Boat",
+         "Adventure",
+         210
+        ],
+        [
+         2,
+         "Night Train North",
+         "Mystery",
+         184
+        ],
+        [
+         3,
+         "Seven Small Keys",
+         "Mystery",
+         96
+        ]
+       ]
+      }
+     ],
+     "import": [
+      {
+       "name": "new-books.csv",
+       "text": "Title,Genre,Pages\nThe Loud Library,Funny,132\nA Map of Fog,Mystery,240\n"
+      }
+     ]
+    },
+    "explain": [
+     "Without the tick, the names are a record, and the fields are called Field1, Field2 and Field3.",
+     "With the tick, the names are at the top, where they belong.",
+     "Go on to the last page to make the new table, or click Cancel."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Forgetting First Row Contains Field Names",
+     "why": "The names come into the table as a record.",
+     "right": "Tick it when line 1 has the names"
+    },
+    {
+     "wrong": "Importing the same file twice",
+     "why": "Every record is there two times.",
+     "right": "Look at the table before you import again"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Read a CSV file",
+     "task": "<p>A file has these three lines: <strong>Title,Pages</strong> then <strong>Blue Door,88</strong> then <strong>Ten Lamps,120</strong>. How many records will you get, and how many fields?</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Two records with two fields each. The first line has the names, so it is not a record.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add the new books",
+     "task": "<p>Append the file <strong>new-books.csv</strong> to the table Books. The first row has the field names.</p>",
+     "starter": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ]
+        ]
+       }
+      ],
+      "import": [
+       {
+        "name": "new-books.csv",
+        "text": "Title,Genre,Pages\nThe Loud Library,Funny,132\nA Map of Fog,Mystery,240\n"
+       }
+      ]
+     },
+     "explain": "<p>Books has 5 records now. Access gave the new ones the numbers 4 and 5.</p>",
+     "do": [
+      "[Import new-books.csv into Books]"
+     ],
+     "solution": {
+      "file": "book-club",
+      "tables": [
+       {
+        "name": "Books",
+        "fields": [
+         [
+          "BookID",
+          "auto"
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Genre",
+          "text"
+         ],
+         [
+          "Pages",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "The Glass Boat",
+          "Adventure",
+          210
+         ],
+         [
+          2,
+          "Night Train North",
+          "Mystery",
+          184
+         ],
+         [
+          3,
+          "Seven Small Keys",
+          "Mystery",
+          96
+         ],
+         [
+          4,
+          "The Loud Library",
+          "Funny",
+          132
+         ],
+         [
+          5,
+          "A Map of Fog",
+          "Mystery",
+          240
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Before you import, check that the field names in the file match your table.",
+    "After you import, check the new records."
+   ]
+  }
+ ]
+}

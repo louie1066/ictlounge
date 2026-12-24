@@ -269,7 +269,106 @@ def section_2():
     write("what-can-be-lost", "Three changes that lose data. Delete a field: all its data goes. Make the size smaller: Guinea pig in size 6 becomes Guinea. Change the data type: about 4 cannot be a number, so the box is empty. Make a backup first", p)
 
 
+def cross(x, y, s=1.0, col=RED[1]):   # a cross, (x, y) is its middle
+    return f'<path transform="translate({x} {y}) scale({s})" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="{col}" stroke-width="4.5" stroke-linecap="round"/>'
+
+
+def good(x, y, s=1.0, col=GREEN[1]):   # a tick, (x, y) is its middle
+    return f'<path transform="translate({x} {y}) scale({s})" d="M-11 1L-3 9L12 -9" fill="none" stroke="{col}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def arrowhead(x, y, col=INK):   # the arrow of a drop-down list
+    return f'<path d="M{x - 7} {y - 4}h14l-7 9z" fill="{col}"/>'
+
+
+def section_3():
+    # Course page picture
+    write("section-3-keep-data-correct", "A table of club members. The Club field has an open list with Art, Chess and Coding. The age 61 is stopped, with the message: Type an age from 11 to 16", [
+        rect(20, 24, 440, 292, "#ffffff", LINE, 3, 10), f'<path d="M20 60V34a10 10 0 0 1 10-10h420a10 10 0 0 1 10 10v26z" fill="{AC}"/>', text(38, 49, "Members", size=20, anchor="start", fill="#ffffff", bold=True),
+        *grid(36, 76, [150, 170, 88], [["FirstName", "Club", "Age"], ["Omar", "Chess", "61"]], 42, 21, fills={(1, 2): RED[0]}, right=(2,)), arrowhead(338, 140), *grid(186, 160, [170], [["Art"], ["Chess"], ["Coding"]], 34, 20, head=False, fills={1: PALE}),
+        cross(400, 184, 1.5), rect(36, 270, 408, 36, RED[0], RED[1], 2, 6), text(240, 295, "Type an age from 11 to 16.", size=20, bold=True)], h=340, w=480)
+
+    # 1. Wrong data, wrong answers
+    write("wrong-data-wrong-answers", "A table with three dogs: Biscuit, Rolo and Juno. The species of Rolo is typed as Dgo. A search for Dog finds only Biscuit and Juno, so the answer is 2 and not 3", [
+        text(320, 38, "One typing mistake, one wrong answer", size=25, bold=True), *grid(16, 66, [150, 130], [["Name", "Species"], ["Biscuit", "Dog"], ["Misty", "Cat"], ["Rolo", "Dgo"], ["Juno", "Dog"]], 46, 22, fills={(1, 1): GREEN[0], (3, 1): RED[0], (4, 1): GREEN[0]}),
+        arrow("M304 180H352", color=AC), box(362, 66, 262, 92, BLUE, rx=10), text(493, 102, "The question:", size=21, bold=True), text(493, 136, "How many dogs?", size=22),
+        box(362, 172, 262, 124, RED, rx=10), text(493, 208, "The answer: 2", size=23, bold=True), text(493, 244, "Rolo is missing,", size=20), text(493, 272, "because of Dgo.", size=20),
+        box(16, 326, 608, 130, GREEN, rx=10), text(320, 364, "Stop the mistake when it is typed", size=23, bold=True), text(320, 400, "Mending one record now takes a second.", size=20), text(320, 430, "Finding it later in 500 records takes hours.", size=20)])
+
+    # 2. Valid or accurate
+    p = [text(320, 38, "Biscuit is 4 years old. The rule: 0 to 30", size=25, bold=True)]
+    for i, (v, a, b, c, col) in enumerate((("4", True, True, "Right.", GREEN), ("14", True, False, "The rule cannot see this.", AMBER), ("400", False, False, "The rule stops it.", RED))):
+        y = 100 + i * 104
+        p += [box(16, y, 608, 90, col, rx=10), text(90, y + 58, v, size=34, bold=True), (good if a else cross)(190, y + 34), (good if b else cross)(318, y + 34), text(190, y + 72, "valid" if a else "not valid", size=19), text(318, y + 72, "accurate" if b else "not accurate", size=19), text(412, y + 38, *(["Right."] if i == 0 else ["The rule"]), size=20, anchor="start", bold=True)]
+        p += [text(412, y + 66, "Nothing to do.", size=20, anchor="start")] if i == 0 else [text(412, y + 66, "cannot see this." if i == 1 else "stops it.", size=20, anchor="start", bold=True)]
+    p += [text(90, 84, "You type", size=20, bold=True), text(320, 444, "Valid: it follows the rules. Accurate: it is true.", size=22, bold=True)]
+    write("valid-or-accurate", "Biscuit is 4 years old and the rule is 0 to 30. If you type 4, it is valid and accurate. If you type 14, it is valid but not accurate, and the rule cannot see this. If you type 400, it is not valid and the rule stops it", p)
+
+    # 3. Required
+    write("required-field", "A new record has a species and an age, but AnimalName is empty. AnimalName is required, so Access does not save the record. With the name Juno, it is saved", [
+        text(320, 38, "A required field must have a value", size=26, bold=True), text(16, 88, "AnimalName is empty", size=21, anchor="start", bold=True, fill=RED[1]), *grid(16, 102, [180, 120, 80], [["AnimalName", "Species", "Age"], ["", "Dog", "3"]], 46, 22, fills={(1, 0): RED[0]}, right=(2,)), arrow("M404 148H448", color=RED[1]), box(456, 102, 168, 92, RED, rx=10), cross(540, 128), text(540, 174, "Not saved", size=22, bold=True),
+        text(16, 252, "AnimalName has a value", size=21, anchor="start", bold=True, fill=GREEN[1]), *grid(16, 266, [180, 120, 80], [["AnimalName", "Species", "Age"], ["Juno", "Dog", "3"]], 46, 22, fills={(1, 0): GREEN[0]}, right=(2,)), arrow("M404 312H448", color=GREEN[1]), box(456, 266, 168, 92, GREEN, rx=10), good(540, 292), text(540, 338, "Saved", size=22, bold=True),
+        box(16, 396, 608, 62, BLUE, rx=10), text(320, 435, "In Design View: Required = Yes", size=23, bold=True)])
+
+    # 4. Default value
+    write("default-value", "The Default Value of Species is Dog. The new record row shows Dog before you type. The old records Misty, Cat and Pepper, Rabbit do not change", [
+        text(320, 38, "A default value is typed for you", size=26, bold=True), box(16, 64, 608, 62, AMBER, rx=10), text(320, 103, "Species: Default Value = \u201cDog\u201d", size=23, bold=True), *grid(16, 152, [44, 190, 150], [["", "AnimalName", "Species"], ["", "Misty", "Cat"], ["", "Pepper", "Rabbit"], ["*", "", "Dog"]], 48, 22, fills={(3, 2): GREEN[0]}),
+        text(418, 220, "The old records", size=20, anchor="start"), text(418, 248, "do not change.", size=20, anchor="start"), arrow("M456 320H410", color=GREEN[1]), text(466, 316, "The new record", size=20, anchor="start", bold=True), text(466, 344, "starts with Dog.", size=20, anchor="start", bold=True),
+        box(16, 376, 608, 82, BLUE, rx=10), text(320, 410, "Is the new animal a cat?", size=21, bold=True), text(320, 440, "Type Cat over it. A default is only a start.", size=20)])
+
+    # 5. The rule as a gate
+    p = [text(320, 38, "A rule tests every value", size=26, bold=True), box(228, 66, 184, 330, (PALE, AC), rx=12), text(320, 110, "Age", size=24, bold=True), text(320, 216, "Between", size=23, bold=True), text(320, 248, "0 And 30", size=23, bold=True), text(320, 356, "the rule", size=20)]
+    for i, (v, on) in enumerate((("4", True), ("-2", False), ("30", True), ("31", False))):
+        y = 72 + i * 84
+        p += [box(40, y, 110, 62, BLUE, rx=8), text(95, y + 42, v, size=27, bold=True), arrow(f"M156 {y + 31}H220"), arrow(f"M418 {y + 31}H476", color=GREEN[1] if on else RED[1]), box(484, y, 140, 62, GREEN if on else RED, rx=8), text(554, y + 40, "Saved" if on else "Stopped", size=21, bold=True)]
+    write("validation-rule-tests-values", "The rule of Age is Between 0 And 30. The values 4 and 30 pass and are saved. The values -2 and 31 are stopped", p + [text(320, 444, "0 and 30 are in the range too.", size=22, bold=True)])
+
+    # 6. How to write a rule
+    p = [text(320, 38, "How to write a rule", size=26, bold=True), *grid(16, 62, [300, 308], [["You type", "It lets in"], [">=0", "0 or more"], ["<=30", "30 or less"], [">0", "more than 0, not 0"], ["Between 0 And 30", "0 to 30, both included"], [">=0 And <=30", "the same as Between"], ["\u201cDog\u201d Or \u201cCat\u201d", "only these two words"]], 50, 22, fills={(r, 0): PALE for r in range(1, 7)}),
+         box(16, 426, 608, 42, BLUE, rx=8), text(320, 454, "Words go in quotation marks. Numbers do not.", size=20, bold=True)]
+    write("how-to-write-a-rule", "Six validation rules. >=0 lets in 0 or more. <=30 lets in 30 or less. >0 lets in more than 0. Between 0 And 30 lets in 0 to 30. >=0 And <=30 is the same. Dog Or Cat, in quotation marks, lets in only these two words", p)
+
+    # 7. Rule and text work together
+    write("rule-and-message", "Somebody types the age 300. The validation rule Between 0 And 30 stops it. Then Access shows the validation text: Type an age from 0 to 30. The person types 3", [
+        text(320, 38, "The rule stops, the text helps", size=26, bold=True), box(16, 66, 250, 70, BLUE, rx=10), text(141, 109, "You type 300", size=23, bold=True), arrow("M272 101H338", color=AC), box(346, 66, 278, 70, RED, rx=10), text(485, 94, "Validation rule", size=20, bold=True), text(485, 122, "Between 0 And 30", size=21), arrow("M485 142V182", color=AC),
+        rect(140, 190, 484, 146, "#ffffff", AC, 3, 8), f'<path d="M140 226v-28a8 8 0 0 1 8-8h468a8 8 0 0 1 8 8v28z" fill="{AC}"/>', text(158, 215, "Microsoft Access", size=18, anchor="start", fill="#ffffff"), text(382, 268, "Type an age from 0 to 30.", size=23, bold=True), box(336, 286, 92, 38, ("#f1f5f9", LINE), rx=5, sw=2), text(382, 312, "OK", size=20), text(16, 256, "Validation", size=20, anchor="start", bold=True), text(16, 282, "text", size=20, anchor="start", bold=True),
+        arrow("M382 342V376", color=GREEN[1]), box(140, 384, 484, 70, GREEN, rx=10), text(382, 427, "Now you know what to do: 3", size=23, bold=True)])
+
+    # 8. Good and poor messages
+    p = [text(320, 38, "Which message helps?", size=26, bold=True)]
+    for i, (a, b, on) in enumerate((("Wrong!", "What is wrong?", False), ("Error 12", "Nobody knows what this is.", False), ("Type an age from 0 to 30.", "It says what to do.", True), ("Type a fee of 0 or more.", "It says what to do.", True))):
+        y = 62 + i * 88
+        p += [box(16, y, 608, 76, GREEN if on else RED, rx=10), (good if on else cross)(52, y + 38, 1.3), text(88, y + 33, a, size=23, anchor="start", bold=True), text(88, y + 62, b, size=20, anchor="start")]
+    write("a-message-that-helps", "Two poor messages: Wrong, and Error 12. Two good messages: Type an age from 0 to 30, and Type a fee of 0 or more. The good ones say what to do", p + [text(320, 448, "Good validation text says how to mend it.", size=22, bold=True)])
+
+    # 9. The list
+    write("drop-down-list", "Without a list, people type the species as Dog, Dgo and Doggy. With a drop-down list, they click the arrow and choose Dog, Cat or Rabbit, so it is always spelled the same", [
+        text(320, 38, "Choose, do not type", size=26, bold=True), text(145, 84, "Without a list", size=22, bold=True, fill=RED[1]), *grid(30, 98, [230], [["Species"], ["Dog"], ["Dgo"], ["Doggy"]], 48, 23, fills={1: "#ffffff", 2: RED[0], 3: RED[0]}), text(145, 322, "Three ways to write it", size=20),
+        text(485, 84, "With a list", size=22, bold=True, fill=GREEN[1]), *grid(360, 98, [250], [["Species"], ["Dog"]], 48, 23), rect(566, 146, 44, 48, PALE, "#64748b", 2), arrowhead(588, 170), *grid(360, 196, [250], [["Dog"], ["Cat"], ["Rabbit"]], 42, 22, head=False, fills={0: PALE}), text(485, 350, "One way to write it", size=20),
+        box(16, 380, 608, 78, BLUE, rx=10), text(320, 412, "A list is right when there are only a few answers.", size=21, bold=True), text(320, 442, "A name or a phone number needs no list.", size=20)])
+
+    # 10. The wizard
+    p = [text(320, 38, "The Lookup Wizard", size=26, bold=True)]
+    for i, (a, b) in enumerate((("Choose Lookup Wizard as the data type", "It is the last one in the list of types."), ("\u201cI will type in the values that I want\u201d", "Then click Next."), ("Type each value in its own row", "Dog, Cat, Rabbit. Then click Next."), ("Tick Limit to List and click Finish", "Now nobody can type anything else."))):
+        y = 62 + i * 102
+        p += [box(16, y, 608, 88, ("#ffffff", AC if i % 3 else BLUE[1]), rx=10), f'<circle cx="60" cy="{y + 44}" r="25" fill="{AC}"/>', text(60, y + 53, str(i + 1), size=26, fill="#ffffff", bold=True), text(104, y + 38, a, size=22, anchor="start", bold=True), text(104, y + 68, b, size=20, anchor="start")]
+    write("lookup-wizard-steps", "Four steps. One: choose Lookup Wizard as the data type. Two: choose, I will type in the values that I want. Three: type each value in its own row. Four: tick Limit to List and click Finish", p)
+
+    # 11. CSV
+    write("csv-file-to-table", "A CSV file has the lines AnimalName,Species,Age and Poppy,Goat,2 and Juno,Dog,3. The first line becomes the field names and each other line becomes a record. The commas split the values", [
+        text(320, 38, "From a CSV file to a table", size=26, bold=True), box(70, 62, 500, 166, ("#fffdf5", AMBER[1]), rx=8), text(90, 92, "new-animals.csv", size=19, anchor="start", bold=True), *[text(90, y, t, size=23, anchor="start") for y, t in ((130, "AnimalName,Species,Age"), (168, "Poppy,Goat,2"), (206, "Juno,Dog,3"))],
+        arrow("M320 234V276", color=AC), text(342, 262, "import", size=20, anchor="start", bold=True), *grid(70, 284, [220, 170, 110], [["AnimalName", "Species", "Age"], ["Poppy", "Goat", "2"], ["Juno", "Dog", "3"]], 42, 22, fills={0: AMBER[0]}, right=(2,)),
+        text(320, 436, "The first line has the names of the fields.", size=20), text(320, 462, "Each comma starts a new field.", size=20)])
+
+    # 12. Names must match
+    write("field-names-must-match", "The names in the file, AnimalName, Kind and Age, are compared with the fields of the table, AnimalName, Species and Age. Kind has no match, so Access cannot add the records. Change Kind to Species in the file", [
+        text(320, 38, "Do the names match?", size=26, bold=True), text(140, 86, "In the file", size=22, bold=True), text(500, 86, "In the table", size=22, bold=True),
+        *[x for i, (a, b, on) in enumerate((("AnimalName", "AnimalName", True), ("Kind", "Species", False), ("Age", "Age", True))) for x in (box(16, 104 + i * 76, 248, 60, GREEN if on else RED, rx=8), text(140, 143 + i * 76, a, size=23, bold=True), box(376, 104 + i * 76, 248, 60, GREEN if on else RED, rx=8), text(500, 143 + i * 76, b, size=23, bold=True), (good if on else cross)(320, 134 + i * 76, 1.5))],
+        box(16, 346, 608, 112, BLUE, rx=10), text(320, 384, "Change Kind to Species in the file.", size=22, bold=True), text(320, 416, "The columns can be in a different order,", size=20), text(320, 442, "but each name must be the same.", size=20)])
+
+
 section_1()
 section_2()
+section_3()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")

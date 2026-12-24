@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of club members. The Club field has an open list with Art, Chess and Coding. The age 61 is stopped, with the message: Type an age from 11 to 16</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="24" width="440" height="292" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M20 60V34a10 10 0 0 1 10-10h420a10 10 0 0 1 10 10v26z" fill="#a4373a"/>
+  <text x="38" y="49" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <rect x="36" y="76" width="150" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="45" y="104.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">FirstName</text>
+  <rect x="186" y="76" width="170" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="104.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Club</text>
+  <rect x="356" y="76" width="88" height="42" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="365" y="104.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="36" y="118" width="150" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="45" y="146.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Omar</text>
+  <rect x="186" y="118" width="170" height="42" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="146.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Chess</text>
+  <rect x="356" y="118" width="88" height="42" rx="0" fill="#fee2e2" stroke="#64748b" stroke-width="2"/>
+  <text x="435" y="146.56" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">61</text>
+  <path d="M331 136h14l-7 9z" fill="#1e293b"/>
+  <rect x="186" y="160" width="170" height="34" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="184.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Art</text>
+  <rect x="186" y="194" width="170" height="34" rx="0" fill="#f6dfe0" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="218.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Chess</text>
+  <rect x="186" y="228" width="170" height="34" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="252.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Coding</text>
+  <path transform="translate(400 184) scale(1.5)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="36" y="270" width="408" height="36" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="240" y="295" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Type an age from 11 to 16.</text>
+</svg>

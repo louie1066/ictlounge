@@ -53,13 +53,18 @@ async def main():
             async def row_of(name): return 1 + await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-design [data-d='n']\")].findIndex(x=>x.value===n)", [CUR.strip(), name])
             async def design(row, pairs):   # one row of Design View, and the properties under it
                 at = lambda col: CUR + f".acc-design tbody tr:nth-child({row}) [data-d='{col}']"
-                for x in re.split(r", (?=(?:Field Name|Data Type|Field Size|Format|Description) = )", pairs):
+                for x in re.split(r", (?=(?:Field Name|Data Type|Field Size|Format|Description|Default Value|Validation Rule|Validation Text|Required|List|Limit to List) = )", pairs):
                     k, v = x.split(" = ", 1)
                     if k in ("Field Name", "Description"): await press(at("n" if k == "Field Name" else "d")); await pg.keyboard.press("Control+a"); await pg.keyboard.type(v)
                     elif k == "Data Type": await pg.select_option(at("t"), label=v); await pg.focus(at("t"))
+                    elif k == "List":   # the three pages of the Lookup Wizard
+                        await pg.select_option(at("t"), label="Lookup Wizard..."); nx = CUR + ".acc-next"; await press(nx); await pg.fill(CUR + ".acc-values", v.replace("; ", "\n")); await press(nx)
+                        if "Limit to List = Yes" in pairs: await pg.check(CUR + ".acc-card input[type=checkbox]")
+                        await press(nx)
+                    elif k == "Limit to List" and pairs.startswith("List = "): continue
                     else:
                         if await pg.locator(at("n")).evaluate("e=>!e.closest('tr').classList.contains('is-cur')"): await press(at("n"))
-                        p1 = CUR + f".acc-props [data-p='{'s' if k == 'Field Size' else 'f'}']"
+                        p1 = CUR + f".acc-props [data-p='{dict(zip(('Field Size', 'Format', 'Default Value', 'Validation Rule', 'Validation Text', 'Required', 'Limit to List'), ('s', 'f', 'dv', 'vr', 'vt', 'q', 'lo')))[k]}']"
                         if await pg.locator(p1).evaluate("e=>e.tagName") == "SELECT": await pg.select_option(p1, label=v)
                         else: await pg.fill(p1, v); await pg.keyboard.press("Tab")
             for l in st["solution"]:
@@ -78,8 +83,12 @@ async def main():
                     if phone: await pg.tap(CUR + ".acc-rb-save")
                     else: await pg.keyboard.press("Control+s")
                     if m[2]: await pg.fill(CUR + ".acc-card input", m[2]); await press(CUR + ".acc-ok")
-                    if await pg.locator(CUR + ".acc-card:visible").count(): await press(CUR + ".acc-no")   # no primary key for now
+                    while await pg.locator(CUR + ".acc-card:visible").count(): await press(CUR + ".acc-no")   # no primary key for now, no test of the old records
                     continue
+                m = re.match(r"\[Import (\S+) into (.+)\]", l)
+                if m:
+                    nx = CUR + ".acc-next"; await press(CUR + ".acc-rb-import"); await pg.check(CUR + ".acc-card input[type=radio] >> nth=1"); await pg.select_option(CUR + ".acc-card select >> nth=1", label=m[2]); await press(nx)
+                    await pg.check(CUR + ".acc-card input[type=checkbox]"); await press(nx); await press(CUR + ".acc-ok"); continue
                 m = re.match(r"\[Open (.+)\]", l)
                 if m:
                     if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
