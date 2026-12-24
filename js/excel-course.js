@@ -52,6 +52,8 @@
   function FN() { return (typeof window !== "undefined" ? window.ExcelFunctions : typeof globalThis !== "undefined" ? globalThis.ExcelFunctions : null) || null; }
   // Tracing, Evaluate Formula, green triangles and the Watch Window (js/excel-audit.js, Excel Expert only): null on the pages of the other courses
   function AUD() { return (typeof window !== "undefined" ? window.ExcelAudit : typeof globalThis !== "undefined" ? globalThis.ExcelAudit : null) || null; }
+  // Scenario Manager and Data Tables (js/excel-whatif.js, Excel Expert only): null on the pages of the other courses
+  function WIF() { return (typeof window !== "undefined" ? window.ExcelWhatIf : typeof globalThis !== "undefined" ? globalThis.ExcelWhatIf : null) || null; }
   function ADV() { return (typeof window !== "undefined" ? window.ExcelAdvanced : typeof globalThis !== "undefined" ? globalThis.ExcelAdvanced : null) || null; }
 
   var MAX_COL = 16384, MAX_ROW = 1048576;   // XFD1048576, the last cell of an Excel sheet
@@ -902,6 +904,7 @@
         busy[key] = true;
         try {
           if (sp.at[here]) { v = sp.at[here].arr ? sp.at[here].v : value(sp.at[here].from); }   // filled by TRANSPOSE; an empty cell gives 0 below
+          else if (WIF() && WIF().isTable(raw)) { v = WIF().answer(here, far ? other.cells : cells, names, far ? null : other, far ? function (k) { return value(other.key + "!" + k); } : value); }   // an answer of a Data Table
           else {
           var ast = named(parseFormula(raw.slice(1)), { cells: far ? other.cells : cells, key: here });
           v = evalNode(far ? onSheet(ast, other.key) : ast, value);
@@ -4895,6 +4898,7 @@
       else if (k === "F2" || (e.ctrlKey && (k === "u" || k === "U"))) { e.preventDefault(); startEdit("edit"); }
       else if (k === "Delete") {
         e.preventDefault();
+        if (adv && adv.del && adv.del()) { return; }   // the answers of a Data Table go together
         if (locked(selKey())) { lockedMsg(selKey()); } else if (cells[selKey()]) { setCell(selKey(), ""); say(selKey() + " is now empty."); }
       } else if (k === "Backspace") {
         e.preventDefault();
@@ -5276,7 +5280,7 @@
     if (FN()) { FN().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, argValues: argValues, compare: compare, toNum: toNum, refKey: refKey, isFormula: isFormula, parseFormula: parseFormula, syntaxProblem: syntaxProblem, nameProblem: nameProblem, display: display, FUNCS: FUNCS }); }
     if (AUD()) { AUD().use({ XlError: XlError, isErr: isErr, evalNode: evalNode, isFormula: isFormula, parseFormula: parseFormula, parseRef: parseRef, refKey: refKey, numToCol: numToCol, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, inBox: inBox,
       makeSheet: makeSheet, display: display, fmtValue: fmtValue, shiftFormula: shiftFormula, findName: findName, nameParts: nameParts, quoteSheet: quoteSheet, sheetKey: sheetKey }); }
-    ADV().use({ startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
+    ADV().use({ XlError: XlError, startCf: startCf, parseRef: parseRef, numToCol: numToCol, refKey: refKey, normKey: normKey, boxOf: boxOf, boxKeys: boxKeys, boxText: boxText, normSheet: normSheet, startFmts: startFmts,
       startDv: startDv, normDv: normDv, dvPut: dvPut, startPage: startPage, makeSheet: makeSheet, runChecks: runChecks, tokenize: tokenize, parseFormula: parseFormula, effFmt: effFmt, fmtValue: fmtValue, codeParts: codeParts, dateKind: dateKind, isFormula: isFormula, sheetKey: sheetKey, nameProblem: nameProblem,
       quoteSheet: quoteSheet, nameParts: nameParts, inBox: inBox, display: display, sameValue: sameValue, loose: loose, isErr: isErr, typedValue: typedValue, currentRegion: currentRegion, shiftFormula: shiftFormula, insDelCells: insDelCells, startFilter: startFilter, rowsOff: rowsOff,
       parseDataOps: parseDataOps, applyDataOps: applyDataOps, parseFormatOps: parseFormatOps, applyFormatOps: applyFormatOps,

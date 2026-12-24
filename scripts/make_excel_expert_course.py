@@ -20,7 +20,7 @@ COURSE = {
     "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
     "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
     "level": "Professional",
-    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, and loan tables",
+    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager and Data Tables",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
     "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -77,10 +77,11 @@ COURSE = {
                      "alt": "Two cells with blue arrows to a total. The total has a green triangle, and a magnifying glass is over it"},
          "file": "section-5.json", "notes": "notes-5.json",
          "practice": {"file": "excel-expert/section-5-practice.xlsx", "answer": "excel-expert/section-5-model-answer.xlsx"}},
-        {"number": 6, "title": "Money and Forecasts", "summary": "Work out loan payments with PMT, find out how long a loan takes with NPER, test plans against your limits and build a loan table. Scenario Manager, Data Tables and the project are coming next.",
+        {"number": 6, "title": "Money and Forecasts", "summary": "Work out loan payments with PMT, find out how long a loan takes with NPER, test plans against your limits and build a loan table. Then compare good and bad months with Scenario Manager, and try many values with a Data Table.",
          "picture": {"src": "excel-expert/section-6-money-and-forecasts.svg", "width": 480, "height": 340,
                      "alt": "Five bars, one for each year of a loan. Each bar is lower than the one before. Above them is the formula =PMT(6%/12,5*12,-18000)"},
-         "file": "section-6.json"},
+         "file": "section-6.json", "notes": "notes-6.json",
+         "practice": {"file": "excel-expert/section-6-practice.xlsx", "answer": "excel-expert/section-6-model-answer.xlsx"}},
     ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 7)],
 }
 

@@ -34,7 +34,7 @@ def tbl(x, y, ws, rows, h=34, size=19, total=False, hot=(), arrows=True, plain=F
                 fill = "#fde68a"
             ink = "#ffffff" if r == 0 and not plain and (r, c) not in hot else INK
             out.append(f'<rect x="{cx}" y="{y + r * h}" width="{ws[c]}" height="{h}" fill="{fill}" stroke="{EDGE}" stroke-width="1.5"/>')
-            num = str(v).replace(".", "").replace(",", "").isdigit()
+            num = str(v).lstrip("-").replace(".", "").replace(",", "").isdigit()
             mark = arrows and r == 0 and not plain
             out.append(text(cx + (ws[c] - 9 if num else 9), y + r * h + h / 2 + size * 0.35, str(v), size=size, bold=r == 0 and not bare or last, anchor="end" if num else "start", fill=ink))
             if mark:
@@ -1225,6 +1225,59 @@ def section_6():
     write("loan-table-check.svg", svg(alt, parts + banner("If one is wrong, look for a mistake")))
 
 
+def section_6b():
+    # L5, 1. Three scenarios
+    alt = "Three cards: Quiet month with 40 dogs at 28, Normal month with 60 dogs at 30, and Busy month with 80 dogs at 32. All three fill the same two cells, B11 and B12"
+    parts = [text(320, 40, "Three scenarios, two cells", size=26, bold=True)]
+    for k, (n, d, p, col) in enumerate((("Quiet month", "40", "28", BLUE), ("Normal month", "60", "30", GREEN), ("Busy month", "80", "32", AMBER))):
+        x = 20 + k * 204
+        parts += [box(x, 62, 192, 172, col, rx=12, sw=2), text(x + 96, 100, n, size=25, bold=True), text(x + 96, 156, f"{d} dogs", size=28, bold=True), text(x + 96, 204, f"{p} each", size=28, bold=True)]
+    parts += [arrow("M116 240L236 284", width=5), arrow("M320 240V282", width=5), arrow("M524 240L404 284", width=5),
+              *tbl(150, 292, [220, 120], [["B11: Dogs", "60"], ["B12: Price", "30"]], h=48, size=25, plain=True, bare=True, hot=[(0, 1), (1, 1)])]
+    write("scenario-three-months.svg", svg(alt, parts + banner("One scenario at a time fills the cells")))
+
+    # L5, 2. Show
+    alt = "The Scenario Manager has a list: Normal month and Quiet month. Show puts 40 and 28 in the cells B11 and B12, and B14 changes to -127.99"
+    parts = [text(320, 40, "Show fills the cells for you", size=26, bold=True), f'<rect x="20" y="70" width="270" height="300" rx="6" fill="#f8fafc" stroke="{INK}" stroke-width="3"/>', text(155, 106, "Scenario Manager", size=24, bold=True), f'<path d="M20 122h270" stroke="{INK}" stroke-width="2"/>',
+             text(44, 164, "Normal month", size=25, anchor="start"), f'<rect x="32" y="182" width="246" height="44" fill="#bfdbfe"/>', text(44, 213, "Quiet month", size=25, bold=True, anchor="start"), box(86, 288, 140, 54, WHITE_BOX, rx=8, sw=3), text(156, 324, "Show", size=27, bold=True),
+             arrow("M236 315H352", width=6), *tbl(362, 110, [140, 116], [["B11", "40"], ["B12", "28"]], h=54, size=27, plain=True, bare=True, hot=[(0, 1), (1, 1)]), arrow("M560 224V262", width=5), *tbl(362, 268, [116, 140], [["B14", "-127.99"]], h=62, size=29, plain=True, bare=True), text(490, 366, "Money left", size=23)]
+    write("scenario-show.svg", svg(alt, parts + banner("The old numbers in B11 and B12 are gone")))
+
+    # L5, 3. The summary
+    alt = "A scenario summary. The changing cells B11 and B12 and the result B14 are in rows, and each scenario has its own column: -127.99, 552.01 and 1,312.01"
+    parts = [text(320, 40, "All the scenarios in one report", size=26, bold=True), *tbl(20, 76, [120, 160, 160, 160], [["", "Quiet month", "Normal month", "Busy month"]], h=56, size=20, plain=True), text(24, 160, "Changing cells", size=22, bold=True, anchor="start"),
+             *tbl(20, 172, [120, 160, 160, 160], [["$B$11", "40", "60", "80"], ["$B$12", "28", "30", "32"]], h=50, size=25, plain=True, bare=True), text(24, 302, "Result cell", size=22, bold=True, anchor="start"), *tbl(20, 314, [120, 160, 160, 160], [["$B$14", "-127.99", "552.01", "1,312.01"]], h=58, size=27, plain=True, bare=True, hot=[(0, 1), (0, 2), (0, 3)])]
+    write("scenario-summary-report.svg", svg(alt, parts + banner("It holds typed numbers, so it does not update")))
+
+    # L5, 4. Names
+    alt = "Two summaries. The first shows $B$11 and $B$14. The second shows the names Dogs and Money_left, so it is easy to read"
+    parts = [text(320, 40, "Name the cells first", size=26, bold=True)]
+    for y, col, a, b, say in ((64, GREY_BOX, "$B$11", "$B$14", "What is this?"), (232, GREEN, "Dogs", "Money_left", "Now it is clear ✓")):
+        parts += [box(20, y, 600, 154, col, rx=12, sw=2), *tbl(40, y + 18, [190, 130], [[a, "60"], [b, "552.01"]], h=58, size=26, plain=True, bare=True), text(490, y + 86, say, size=26, bold=True)]
+    write("scenario-names.svg", svg(alt, parts + banner("Use the Name Box, then make the summary")))
+
+    # L6, 1. One input
+    alt = "Four rates in a column. Excel puts each one in B6, reads the payment and writes it beside the rate: 339.68, 347.99, 356.42 and 364.98"
+    parts = [text(320, 40, "Every rate takes a turn in B6", size=26, bold=True), *tbl(20, 80, [110, 150], [["", "=B8"], ["5%", "339.68"], ["6%", "347.99"], ["7%", "356.42"], ["8%", "364.98"]], h=58, size=27, plain=True, bare=True, hot=[(2, 0), (2, 1)]),
+             box(400, 84, 220, 86, AMBER, rx=10, sw=2), text(510, 118, "Yearly rate, B6", size=23), text(510, 154, "6%", size=30, bold=True), arrow("M510 176V226", width=6), box(400, 234, 220, 86, BLUE, rx=10, sw=2), text(510, 268, "Payment, B8", size=23), text(510, 304, "347.99", size=30, bold=True),
+             arrow("M290 210C330 130 350 128 392 128", width=5), arrow("M392 278C340 278 320 262 290 236", width=5)]
+    write("data-table-one-input.svg", svg(alt, parts + banner("Column input cell: B6")))
+
+    # L6, 2. Two inputs
+    alt = "A table with years along the top and rates down the side. The corner holds =B8. The years go to B7, the row input cell, and the rates go to B6, the column input cell"
+    parts = [text(320, 36, "Two inputs, nine answers", size=26, bold=True), box(196, 54, 424, 46, AMBER, rx=8, sw=2), text(408, 86, "Years: row input cell B7", size=25, bold=True), *tbl(82, 110, [114, 141, 141, 142], [["=B8", "3", "4", "5"], ["5%", "539.48", "414.53", "339.68"], ["6%", "547.59", "422.73", "347.99"], ["7%", "555.79", "431.03", "356.42"]], h=60, size=26, plain=True, bare=True, hot=[(0, 0)]),
+             box(20, 170, 52, 180, BLUE, rx=8, sw=2), f'<text x="54" y="260" font-size="25" font-weight="700" text-anchor="middle" fill="{INK}" transform="rotate(-90 54 260)">Rates</text>', text(320, 386, "Rates: column input cell B6", size=25, bold=True)]
+    write("data-table-two-inputs.svg", svg(alt, parts + banner("The corner holds the formula")))
+
+    # L6, 3. All together
+    alt = "You cannot change one answer in a Data Table. When you select all nine answers and press Delete, they all go"
+    nine = [["539.48", "414.53", "339.68"], ["547.59", "422.73", "347.99"], ["555.79", "431.03", "356.42"]]
+    parts = [text(320, 40, "All the answers, or none", size=26, bold=True)]
+    for x, col, t, hot, say in ((20, RED, "One answer", [(1, 1)], "✗ Excel says no"), (330, GREEN, "All nine", [(r, c) for r in range(3) for c in range(3)], "✓ press Delete")):
+        parts += [box(x, 62, 290, 322, col, rx=12, sw=2), text(x + 145, 106, t, size=27, bold=True), *tbl(x + 13, 130, [88, 88, 88], nine, h=56, size=22, plain=True, bare=True, hot=hot), text(x + 145, 354, say, size=27, bold=True)]
+    write("data-table-all-together.svg", svg(alt, parts + banner("Select all the answers first")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -1234,3 +1287,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_6b()

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A scenario summary. The changing cells B11 and B12 and the result B14 are in rows, and each scenario has its own column: -127.99, 552.01 and 1,312.01</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">All the scenarios in one report</text>
+  <rect x="20" y="76" width="120" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="111.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve"></text>
+  <rect x="140" y="76" width="160" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="149" y="111.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Quiet month</text>
+  <rect x="300" y="76" width="160" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="309" y="111.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Normal month</text>
+  <rect x="460" y="76" width="160" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="469" y="111.0" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Busy month</text>
+  <text x="24" y="160" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Changing cells</text>
+  <rect x="20" y="172" width="120" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="205.75" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">$B$11</text>
+  <rect x="140" y="172" width="160" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="291" y="205.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">40</text>
+  <rect x="300" y="172" width="160" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="451" y="205.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">60</text>
+  <rect x="460" y="172" width="160" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="205.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">80</text>
+  <rect x="20" y="222" width="120" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="255.75" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">$B$12</text>
+  <rect x="140" y="222" width="160" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="291" y="255.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">28</text>
+  <rect x="300" y="222" width="160" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="451" y="255.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">30</text>
+  <rect x="460" y="222" width="160" height="50" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="255.75" font-size="25" text-anchor="end" fill="#1e293b" xml:space="preserve">32</text>
+  <text x="24" y="302" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Result cell</text>
+  <rect x="20" y="314" width="120" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="352.45" font-size="27" text-anchor="start" fill="#1e293b" xml:space="preserve">$B$14</text>
+  <rect x="140" y="314" width="160" height="58" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="291" y="352.45" font-size="27" text-anchor="end" fill="#1e293b" xml:space="preserve">-127.99</text>
+  <rect x="300" y="314" width="160" height="58" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="451" y="352.45" font-size="27" text-anchor="end" fill="#1e293b" xml:space="preserve">552.01</text>
+  <rect x="460" y="314" width="160" height="58" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="352.45" font-size="27" text-anchor="end" fill="#1e293b" xml:space="preserve">1,312.01</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">It holds typed numbers, so it does not update</text>
+</svg>
