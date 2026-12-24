@@ -157,6 +157,7 @@ with sync_playwright() as p:
                     if "in" in st["flow"]["cases"][0]:
                         want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] not in ("terminator", "decision") and not s["text"].startswith("OUTPUT")}
                         ok(set(g.locator(CUR + ".fc-datum:not(.fc-datum--screen) > b").all_inner_texts()) == want, where + ": a box for each variable", want)
+                    g.wait_for_timeout(200)      # phones: the page scrolls to Continue 120 ms after a pass, and a tap at that moment misses
                     press(CUR + "[data-end]")      # Run to end, and answer Yes to each question
                     typed = list(st["flow"]["cases"][0].get("in", []))
                     while typed:      # a program: type the values of the first test
