@@ -119,4 +119,22 @@ for k, r in ((0, 0), (2, 0), (4, 0), (5, 1)):
     x, y = at(k, r); p.text(x, y + 15, "?", 44, True, fill="#6d28d9")
 c.add(4, "section-4-surprise.svg", p)
 
+# 5 And, Or, Not
+p = Pic("An if block with two questions and the word and between them: is the score more than 2, and is the dice more than 3? The score is 4, so the first answer is yes. The dice shows 2, so the second answer is no. Tobbo waits, two squares from a fish")
+p.rect(14, 14, 452, 172, ("#cffafe", "#0e7490"), 16)
+for y, q, ans, col in ((26, "score more than 2 ?", "Yes", "#15803d"), (124, "dice more than 3 ?", "No", "#475569")):
+    p.rect(90, y, 268, 50, ("#ffffff", "#0e7490"), 10, 3); p.text(106, y + 34, q, 25, True, anchor="start")
+    p.rect(372, y + 3, 80, 44, (col, col), 14); p.text(412, y + 34, ans, 25, True, fill="#ffffff")
+p.text(52, 60, "If", 32, True)
+p.rect(90, 82, 84, 36, ("#0e7490", "#155e75"), 18); p.text(132, 109, "and", 26, True, fill="#ffffff")
+board(p, X, 200, 3, 1, 90)
+penguin(p, X + 45, 245); fish(p, X + 225, 245)
+p.poly([(330, 208), (337, 224), (354, 226), (341, 237), (345, 254), (330, 245), (315, 254), (319, 237), (306, 226), (323, 224)], ("#fbbf24", "#b45309"), 3)
+p.text(366, 243, "4", 34, True, anchor="start")
+p.rect(396, 202, 62, 62, ("#ffffff", "#6d28d9"), 13, 5)
+for x, y in ((412, 218), (442, 248)):
+    p.circle(x, y, 7, ("#4c1d95", "#4c1d95"), 1)
+p.text(240, 325, "Only one yes, so Tobbo waits", 26, True)
+c.add(5, "section-5-and-or-not.svg", p)
+
 c.patch()

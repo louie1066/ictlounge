@@ -10645,3 +10645,24 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .bc-new-gift { animation: bc-new-gift .4s ease-out; }
 @keyframes bc-new-gift { from { transform: scale(0); } 70% { transform: scale(1.25); } }
 @media (prefers-reduced-motion: reduce) { .bc-new-gift { animation: none; } }
+/* Section 5, And, Or, Not: one if block with two questions. The block and the word (and / or, a button) are on the left, the two questions on the right. */
+.bc-block--if-and, .bc-block--if-or, .bc-block--if-not { background: var(--bc-if); box-shadow: 0 5px 0 var(--bc-if-edge); border-radius: 8px 24px 8px 24px; }
+.bc-block--if-and:active, .bc-block--if-or:active, .bc-block--if-not:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
+.bc-ask-two { display: contents; }
+.bc-if > .bc-loop-head:has(> .bc-ask-two) { display: grid; grid-template-columns: auto auto; justify-items: center; align-items: center; gap: 8px 6px; }
+.bc-ask-word { min-width: 50px; min-height: 44px; padding: 2px 8px; border: 2px solid var(--bc-if); border-radius: 22px; background: var(--bc-if); color: #fff; font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.bc-ask-word:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bc-app--lesson .bc-ask-word { cursor: default; }
+.bc-ask-two .bc-ask-num { position: relative; }
+.bc-ask-two .bc-loop-count { min-width: 104px; }
+.bc-ask-num[data-answer] .bc-loop-count { border-color: #64748b; box-shadow: 0 0 0 2px #64748b; }
+.bc-ask-num[data-answer="Yes"] .bc-loop-count { border-color: #15803d; box-shadow: 0 0 0 2px #15803d; }
+.bc-ask-num[data-answer]::after { content: attr(data-answer); position: absolute; bottom: -7px; left: -5px; z-index: 2; padding: 0 7px; border-radius: 10px; background: #475569; color: #fff; font-size: .8rem; font-weight: 800; }
+.bc-ask-num[data-answer="Yes"]::after { background: #15803d; }
+@media (max-width: 420px), (min-width: 900px) and (max-width: 1199px) {     /* score / more than / 2 on three lines, so a question and its two buttons fit on one row */
+  .bc-app:not(.bc-app--lesson) .bc-ask-two .bc-loop-count { min-width: 56px; line-height: 1.15; }
+  .bc-app:not(.bc-app--lesson) .bc-ask-two .bc-loop-word > span { display: block; text-align: center; }
+  .bc-app--lesson .bc-ask-two .bc-loop-count { min-width: 92px; }
+  .bc-if > .bc-loop-head:has(> .bc-ask-two) { gap: 6px 2px; }
+}
+@media (max-width: 360px) { .bc-app:not(.bc-app--lesson) .bc-if > .bc-loop-head:has(> .bc-ask-two) { grid-template-columns: auto; } .bc-ask-two .bc-ask-num { flex-wrap: wrap; justify-content: center; } }     /* the smallest phones: one under the other */

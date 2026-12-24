@@ -4366,6 +4366,7 @@ BC_CODE_BLOCKS |= set(BC_POWER) | {"until-zero", "if-zero"}
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
 BC_NUMBER_BLOCKS = {"score": {"score-up", "if-score", "win"}, "lives": {"lose-life", "if-lives", "game-over"}, "dice": {"roll", "if-dice"}}     # Tobbo's Game Workshop Sections 3 and 4
+BC_TWO = {"if-and": "two", "if-or": "two", "if-not": "not"}      # Section 5: two questions in one if block, or one question turned round; the puzzle's "ask" says what they are about
 BC_RANDOM = {"new-gift", "roll"}      # Section 4: blocks that use random numbers
 BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS) | {"back-to-start", "score-up", "lose-life", "win", "game-over"} | BC_RANDOM     # only in games (js/blocks-game.js)
 BC_THINGS = {"snowman", "ice", "star", "bell"}       # snowman and ice block the way; a star is a bonus; a bell is for events
@@ -4571,6 +4572,12 @@ def bc_program(raw, where, depth=1, routine=False):
             if nest and depth > nest:
                 raise SystemExit(f"{where}: blocks go only {nest} deep inside each other")
             out.append({**block, **{k: bc_program(block[k], where, depth + 1, routine) for k in ("do", "else") if k in block}})
+        elif isinstance(block, dict) and block.get("if") == "number" and "ask" in block:     # two questions, or one turned round (Tobbo's Game Workshop Section 5)
+            ask, n = block["ask"], block["n"]
+            if set(block) != {"if", "see", "ask", "n", "do"} or "if-" + block["see"] not in BC_TWO or len(ask) != len(n) or len(set(ask)) != (1 if block["see"] == "not" else 2) or len(ask) > 2 \
+                    or any(s not in BC_NUMBER_BLOCKS or k not in range(10 if s == "score" else 6) for s, k in zip(ask, n)) or nest and depth > nest:
+                raise SystemExit(f"{where}: an and / or question needs \"ask\" (two of score, lives and dice; one for not), \"n\" (a number for each) and \"do\", and goes only {nest} deep")
+            out.append({**block, "do": bc_program(block["do"], where, depth + 1, routine)})
         elif isinstance(block, dict) and block.get("if") == "number":     # a question about the score or the lives (js/blocks-game.js)
             if set(block) != {"if", "see", "n", "do"} or block["see"] not in BC_NUMBER_BLOCKS or block["n"] not in range(10 if block["see"] == "score" else 6) or nest and depth > nest:
                 raise SystemExit(f"{where}: a number question needs \"see\" (score, lives or dice), \"n\" (0 to 9, lives and dice 0 to 5) and \"do\", and goes only {nest} deep")
@@ -4688,13 +4695,19 @@ def bc_game_card(puzzle, now, program, meets=False, get=None):
     at, left, seal, beats, score, lives, over, dice, dice_seed, gift_seed = now
     met, why = False, "" if bc_flatten(program) else "empty"
 
+    def asks(b):
+        if "ask" in b:
+            answers = [asks({"see": s, "n": n}) for s, n in zip(b["ask"], b["n"])]
+            return not answers[0] if b["see"] == "not" else all(answers) if b["see"] == "and" else any(answers)
+        return lives == b["n"] if b["see"] == "lives" else {"score": score, "dice": dice}[b["see"]] > b["n"]
+
     def run(blocks):
         """False: the card stops here."""
         for b in blocks:
             if not isinstance(b, dict):
                 go = one(b)
             elif "if" in b:
-                go = not (lives == b["n"] if b["see"] == "lives" else {"score": score, "dice": dice}[b["see"]] > b["n"]) or run(b["do"])
+                go = not asks(b) or run(b["do"])
             else:
                 go = all(run(b["do"]) for _ in range(b["repeat"]))
             if not go:
@@ -4800,11 +4813,16 @@ def bc_one_less(program):
 
 
 def bc_other_numbers(program):
-    """Every program with the number of one question changed by one."""
+    """Every program with the number of one question changed by one, or with "or" in the place of "and" (and the other way round)."""
     out = []
     for i, b in enumerate(program):
         if isinstance(b, dict):
-            changed = [{**b, "do": inner} for inner in bc_other_numbers(b["do"])] + ([{**b, "n": n} for n in (b["n"] - 1, b["n"] + 1) if n >= 0] if "n" in b else [])
+            changed = [{**b, "do": inner} for inner in bc_other_numbers(b["do"])]
+            if "ask" in b:
+                changed += [{**b, "n": b["n"][:k] + [n + d] + b["n"][k + 1:]} for k, n in enumerate(b["n"]) for d in (-1, 1) if n + d >= 0]
+                changed += [{**b, "see": {"and": "or", "or": "and"}[b["see"]]}] if b["see"] != "not" else []
+            else:
+                changed += [{**b, "n": n} for n in (b["n"] - 1, b["n"] + 1) if n >= 0] if "n" in b else []
             out += [program[:i] + [c] + program[i + 1:] for c in changed]
     return out
 
@@ -4822,6 +4840,12 @@ def bc_check_game(puzzle, where):
         if not puzzle.get(key):
             raise SystemExit(f"{where}: a game needs \"{key}\"")
     numbers = set().union(*(blocks for k, blocks in BC_NUMBER_BLOCKS.items() if k in puzzle))
+    two = {b for b in puzzle["blocks"] if b in BC_TWO}      # Section 5
+    ask = puzzle.get("ask", {})
+    if set(ask) != {BC_TWO[b] for b in two} or any(s not in puzzle or s not in BC_NUMBER_BLOCKS for a in ask.values() for s in a) \
+            or any("ask" in b and b["ask"] != ask.get(BC_TWO["if-" + b["see"]]) for k in ("solution", "start") for p in (puzzle.get(k) or {}).values() for b in bc_dicts(p)):
+        raise SystemExit(f"{where}: and / or / not blocks need \"ask\" in the puzzle ({{\"two\": [\"score\", \"dice\"], \"not\": [\"dice\"]}}), and every such block asks about the same things")
+    numbers = numbers | two
     ready = puzzle.get("ready", [])
     if not set(ready) <= set(events) - set(own) or any(puzzle["solution"].get(src) != (puzzle.get("start") or {}).get(src) for src in ready):
         raise SystemExit(f"{where}: a \"ready\" card has the same blocks in \"start\" and \"solution\"")
@@ -4901,6 +4925,8 @@ def bc_check_game_lesson(lesson, where):
             raise SystemExit(f"{where} lesson step {n}: \"point\" is a card or a block in it, like key-up or key-up.0, or the score or the lives")
         if any(bc_used(p) & blocks for p in cards.values() for k, blocks in BC_NUMBER_BLOCKS.items() if k not in lesson):
             raise SystemExit(f"{where} lesson step {n}: blocks about the score or the lives need \"score\" or \"lives\" in the lesson")
+        if any(s not in lesson for p in cards.values() for b in bc_dicts(p) for s in b.get("ask", [])):
+            raise SystemExit(f"{where} lesson step {n}: a question is about something the lesson does not have")
         if (lesson.get("seed") is None) == any(bc_used(p) & BC_RANDOM for q in [lesson, *lesson["steps"]] for p in q.get("program", {}).values()):
             raise SystemExit(f"{where} lesson: random blocks (only) need a \"seed\" in the lesson")
         now = bc_game_begin({**lesson, **{k: step[k] for k in ("seed",) if k in step}})
