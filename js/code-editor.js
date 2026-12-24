@@ -497,6 +497,15 @@
     return null;
   }
 
+  // A picture name that was not added would make the preview ask our server for /tools/NAME. It gets an empty stand-in instead,
+  // which keeps the name so the "could not be loaded" message can still show it.
+  var MISSING = "data:,missing:";
+  function missing(name) {
+    name = name.trim();
+    if (!name || name.charAt(0) === "/" || isOnline(name) || !IMAGE_EXT.test(name.replace(/[?#].*$/, ""))) { return ""; }
+    return MISSING + encodeURIComponent(name);
+  }
+
   // Replaces exact file names in src="NAME" and url(NAME) with the picture's data URL.
   var SRC_ATTR_RE = /(\bsrc\s*=\s*)(["'])([^"'\n]*)\2/gi;
   var URL_FN_RE = /(url\(\s*)(["']?)([^"')\n]*?)\2(\s*\))/gi;
@@ -505,11 +514,13 @@
     return text
       .replace(SRC_ATTR_RE, function (all, head, quote, name) {
         var img = findImage(name.trim());
-        return img ? head + quote + img.dataUrl + quote : all;
+        var url = img ? img.dataUrl : missing(name);
+        return url ? head + quote + url + quote : all;
       })
       .replace(URL_FN_RE, function (all, head, quote, name, tail) {
         var img = findImage(name.trim());
-        return img ? head + quote + img.dataUrl + quote + tail : all;
+        var url = img ? img.dataUrl : missing(name);
+        return url ? head + quote + url + quote + tail : all;
       });
   }
 
@@ -578,7 +589,7 @@
     return "<script>(function(){function s(o){o.ce=" + id + ";parent.postMessage(o,\"*\");}" +
       "window.onerror=function(m,u,l){s({type:\"error\",message:String(m),line:l});return false;};" +
       "document.addEventListener(\"error\",function(e){var t=e.target;if(t&&t.tagName===\"IMG\"){" +
-      "var v=t.getAttribute(\"src\")||\"\";s({type:\"img\",src:v.indexOf(\"data:\")===0?\"\":v});}},true);" +
+      "var v=t.getAttribute(\"src\")||\"\";s({type:\"img\",src:v.indexOf(\"" + MISSING + "\")===0?decodeURIComponent(v.slice(" + MISSING.length + ")):v.indexOf(\"data:\")===0?\"\":v});}},true);" +
       "document.addEventListener(\"click\",function(e){var a=e.target&&e.target.closest?e.target.closest(\"a[href]\"):null;if(!a){return;}" +
       "var h=a.getAttribute(\"href\")||\"\";" +
       "if(/^(?:https?:)?\\/\\//i.test(h)){var u=h.indexOf(\"//\")===0?\"https:\"+h:h;if(a.getAttribute(\"target\")!==\"_blank\"){e.preventDefault();window.open(u,\"_blank\");}s({type:\"ext\",href:u});return;}" +
@@ -607,7 +618,11 @@
     var js = code.js.replace(/<\/script/gi, "<\\/script");
     var css = code.css.replace(/<\/style/gi, "<\\/style");
     var scriptTag = "<script>\n" + js + "\n<\/script>\n";
-    var page = assemble(swapNames(code.html),
+    // The editor adds the CSS and JavaScript boxes itself, so the user's own style.css and script.js links would only be requests that fail.
+    var html = code.html
+      .replace(/<link\b[^>]*\bhref\s*=\s*(["'])(?:\.\/)?style\.css\1[^>]*>/gi, "")
+      .replace(/<script\b[^>]*\bsrc\s*=\s*(["'])(?:\.\/)?script\.js\1[^>]*>\s*<\/script>/gi, "");
+    var page = assemble(swapNames(html),
       reporterScript(id) + "\n<style>\n" + swapNames(css) + "\n</style>\n", scriptTag);
     var at = page.lastIndexOf(scriptTag);
     jsStartLine = at === -1 ? 0 : page.slice(0, at + "<script>\n".length).split("\n").length - 1;
