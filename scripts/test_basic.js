@@ -89,6 +89,19 @@ err('10 IF 1=1 PRINT 2', "needs THEN"); err('10 IF 1=1 THEN 50', "THEN GO TO 50"
   ok("lasts", is("10 PAUSE 50", { type: "lasts", min: 50 }) && !is("10 PAUSE 5", { type: "lasts", min: 50 }));
   ok("endless", is("10 GO TO 10", { type: "endless", yes: true }) && !is("10 GO TO 10", { type: "endless", yes: false }) && is("10 PRINT 1", { type: "endless", yes: false }) && !is("", { type: "endless", yes: false }));
 }
+// Submit: pictures in memory and on the screen (Section 4)
+{
+  const { mark } = require("../js/basic-course.js"), get = (src, c) => mark([Object.assign({ fail: "No." }, c)], src).marks[0], is = (src, c) => get(src, c).ok;
+  const box = [255, 129, 129, 129, 129, 129, 129, 255], full = Array(8).fill(255);
+  const load = '10 FOR n=0 TO 15: READ b: POKE USR "t"+n,b: NEXT n\n20 DATA ' + box.concat(full) + "\n", show = load + "30 INK 2: PRINT AT 5,30;CHR$ 163;CHR$ 164";
+  ok("picture", is(load, { type: "picture", letter: "t", rows: box }) && is(load, { type: "picture", letter: "t", rows: box.concat(full) }) && !is(load, { type: "picture", letter: "s", rows: box }));
+  ok("picture names the wrong row", get(load, { type: "picture", letter: "t", rows: box.concat([255, 255, 0, 255, 255, 255, 255, 255]) }).message === "No. Look at row 2 of picture u. Row 0 is the top row.");
+  ok("drawn", is(show, { type: "drawn", rows: box.concat(full) }) && is(show, { type: "drawn", rows: box.concat(full), row: 5, col: 30, ink: 2 }) && !is(show, { type: "drawn", rows: box, row: 5, col: 31 }) && !is(show, { type: "drawn", rows: box, ink: 4 }) && !is(load, { type: "drawn", rows: box }));
+  ok("drawn does not run over the end of a row", !is(load + '30 PRINT AT 5,31;CHR$ 163;CHR$ 164', { type: "drawn", rows: box.concat(full) }));
+  const g = fs.readFileSync(path.join(__dirname, "../content/basic-course/star-rescue.bas"), "utf8"), crew = require("../content/basic-course/section-4.json").lessons[7].steps.filter((s) => s.project)[0];
+  const nums = (rows) => rows.join("\n").match(/DATA [\d,]+$/gm).join(",").replace(/DATA /g, "").split(",");
+  ok("the project has the numbers of the game", nums(crew.solution.filter((r) => +r.split(" ")[0] < 500)).join() === g.split("\n").filter((r) => /^96[0-7]\d DATA/.test(r)).map((r) => /DATA ([\d,]+)/.exec(r)[1]).join());
+}
 module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
 const game = path.join(__dirname, "test_basic_game.js");
 if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }

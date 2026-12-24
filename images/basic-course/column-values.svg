@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The value of each place in a binary number: 128, 64, 32, 16, 8, 4, 2, 1. In 00111000, the places 32, 16 and 8 have a 1, and 32+16+8 is 56.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What each place is worth</text>
+  <rect x="28" y="84" width="68" height="60" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="62" y="123" font-size="26" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">128</text>
+  <text x="62" y="200" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="101" y="84" width="68" height="60" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="135" y="123" font-size="26" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">64</text>
+  <text x="135" y="200" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="174" y="84" width="68" height="60" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="208" y="123" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">32</text>
+  <text x="208" y="200" font-size="44" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <path d="M208 214V252" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="247" y="84" width="68" height="60" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="281" y="123" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">16</text>
+  <text x="281" y="200" font-size="44" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <path d="M281 214V252" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="320" y="84" width="68" height="60" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="354" y="123" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">8</text>
+  <text x="354" y="200" font-size="44" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <path d="M354 214V252" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="393" y="84" width="68" height="60" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="427" y="123" font-size="26" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">4</text>
+  <text x="427" y="200" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="466" y="84" width="68" height="60" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="500" y="123" font-size="26" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">2</text>
+  <text x="500" y="200" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="539" y="84" width="68" height="60" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="573" y="123" font-size="26" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">1</text>
+  <text x="573" y="200" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="208" y="296" font-size="38" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">32</text>
+  <text x="281" y="296" font-size="38" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">16</text>
+  <text x="354" y="296" font-size="38" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">8</text>
+  <text x="246" y="294" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <text x="320" y="294" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <text x="394" y="296" font-size="38" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">= 56</text>
+  <text x="320" y="368" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Add the values that have a 1 under them.</text>
+  <text x="320" y="410" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">BIN 00111000 is 56.</text>
+</svg>

@@ -4,12 +4,12 @@ import json
 from pathlib import Path
 
 BC = Path(__file__).resolve().parent.parent / "content" / "basic-course"
-BUILT = (1, 2, 3)
+BUILT = (1, 2, 3, 4)
 SECTIONS = [   # title, summary
     ("Meet BASIC", "Find out where BASIC came from, run a program from 1964, and write your own programs with PRINT, RUN, LIST, REM and CLS."),
     ("Talk to the Computer", "Store numbers and words, ask the player a question, make decisions and use random numbers. Ends with a guessing game."),
     ("Repeat, Colour and Sound", "Repeat lines, change the colours, place text anywhere on the screen and play notes. Ends with a moving title screen."),
-    ("Draw Your Ship", "Draw your own pictures on a grid of 8 x 8 dots, and turn them into letters that BASIC can print."),
+    ("Draw Your Ship", "Draw your own pictures on a grid of 8 x 8 pixels, and print them like letters. Ends with the ship, meteor, alien and astronaut of Star Rescue."),
     ("Move and Fire", "Read the keys, move the ship left and right, keep it on the screen and fire a laser."),
     ("Things That Fall", "Use an array to move several meteors, aliens and astronauts at the same time."),
     ("Hit or Catch", "Check what the laser and the ship touch, catch the astronauts and count the lives."),
