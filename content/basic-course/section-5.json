@@ -12,8 +12,8 @@
      "terms": [
       {
        "word": "INKEY$",
-       "say": "Reads the key being pressed at this moment. If no key is pressed, it gives empty text.",
-       "eg": "IF INKEY$=\"p\" THEN ...",
+       "say": "Reads the key being pressed at this moment, without waiting. If no key is pressed, it gives empty text.",
+       "eg": "IF INKEY$=\"o\" THEN LET x=x-1",
        "mark": "INKEY$"
       }
      ],
@@ -21,9 +21,10 @@
       "10 LET x=15",
       "20 PRINT AT 20,x;\"*\"",
       "30 IF INKEY$=\"p\" THEN LET x=x+1",
-      "40 GO TO 20"
+      "40 PAUSE 3",
+      "50 GO TO 20"
      ],
-     "after": "<ul><li>Run it and hold down <strong>p</strong>. The star moves right.</li><li>Look at the trail of stars. Lesson 2 fixes it.</li><li>Press <strong>Stop</strong> to end the program. A loop with <code>GO TO</code> never ends by itself.</li></ul>"
+     "after": "<ul><li>Run it and hold down <strong>p</strong>. The star moves right.</li><li>Look at the trail of stars. Lesson 2 fixes it.</li><li>Line 40 waits a moment on every turn. Without it, the star moves too fast to see.</li><li>At the right edge, BASIC stops with a message, because there is no column 32. Lesson 3 fixes this.</li><li>Press <strong>Stop</strong> to end the program. A loop with <code>GO TO</code> never ends by itself.</li></ul>"
     },
     {
      "type": "quiz",
@@ -47,7 +48,11 @@
       "10 IF INKEY$=\"o\" THEN LET x=x-1",
       "20 IF INKEY$=\"p\" THEN LET x=x+1"
      ],
-     "after": "<ul><li>Each <code>IF</code> checks one key. If the key is not pressed, the line does nothing.</li><li>The ship can be pushed off the screen. Section 5 lesson 3 stops this.</li></ul>"
+     "after": "<ul><li>Each <code>IF</code> checks one key. If the key is not pressed, the line does nothing.</li><li>The ship can be pushed off the screen. Lesson 3 stops this.</li></ul>",
+     "remember": [
+      "<code>INKEY$</code> reads the keyboard without waiting for a key.",
+      "A key you hold is read again on every turn of the loop."
+     ]
     },
     {
      "type": "code",
@@ -63,6 +68,7 @@
       "10 LET x=15",
       "20 CLS",
       "30 PRINT AT 20,x;CHR$ 164",
+      "55 PAUSE 3",
       "60 GO TO 20"
      ],
      "hint": "Copy the lines of the example and change the key and the change.",
@@ -121,6 +127,7 @@
       "30 PRINT AT 20,x;CHR$ 164",
       "40 IF INKEY$=\"o\" THEN LET x=x-1",
       "50 IF INKEY$=\"p\" THEN LET x=x+1",
+      "55 PAUSE 3",
       "60 GO TO 20"
      ]
     }
@@ -134,7 +141,7 @@
     {
      "type": "learn",
      "title": "Why the trail?",
-     "html": "<p>Each turn, the program prints the ship in a new place. But it never rubs out the old one, so the trail stays on the screen.</p><p>The fix has three steps: keep the <strong>old</strong> position, print a space over it, and draw the ship again.</p><!--term-->",
+     "html": "<p>In Lesson 1, the star left a trail. Each turn, the program printed it in a new place, but never rubbed out the old one.</p><p>The fix has three steps: keep the <strong>old</strong> position, print a space over it, and draw the star again.</p><!--term-->",
      "terms": [
       {
        "word": "Rub out",
@@ -147,29 +154,33 @@
       "20 LET old=x",
       "30 IF INKEY$=\"p\" THEN LET x=x+1",
       "40 PRINT AT 20,old;\" \"",
-      "50 PRINT AT 20,x;CHR$ 164",
-      "60 GO TO 20"
+      "50 PRINT AT 20,x;\"*\"",
+      "60 PAUSE 3",
+      "70 GO TO 20"
      ],
-     "after": "<ul><li>Line 20 saves the old position before the key is read.</li><li>Line 40 prints a space over the old ship. Line 60 draws it again.</li></ul>"
+     "after": "<ul><li>Line 20 saves the old position before the key is read.</li><li>Line 40 prints a space over the old star. Line 50 draws the star at its new place.</li></ul>",
+     "remember": [
+      "Print spaces over the old picture before you draw it in a new place."
+     ]
     },
     {
      "type": "quiz",
      "ask": "Why does line 40 print a space at old?",
      "options": [
-      "To rub out the ship before it moves",
+      "To rub out the old star",
       "To count the keys pressed",
       "To stop the loop",
       "To set the colour"
      ],
      "answer": 0,
      "pos": 0,
-     "explain": "The space covers the old ship. Line 50 then draws the ship at its new place.",
-     "hint": "Where was the ship a moment ago?"
+     "explain": "The space covers the old star. Line 50 then draws the star at its new place.",
+     "hint": "Where was the star a moment ago?"
     },
     {
      "type": "code",
      "title": "Your turn: no more trail",
-     "html": "<p>The ship moves, but the trail stays. Add two lines:</p><ol><li>Line 20: save the old position in <code>old</code>.</li><li>Line 50: print a space at <code>old</code>, to rub out the old ship.</li></ol>",
+     "html": "<p>This ship moves, but it leaves a trail. Add two lines:</p><ol><li>Line 20: save the old position in <code>old</code>.</li><li>Line 50: print a space at <code>old</code>, to rub out the old ship.</li></ol>",
      "starter": [
       "5 FOR n=0 TO 7",
       "6 READ b",
@@ -181,6 +192,7 @@
       "30 IF INKEY$=\"o\" THEN LET x=x-1",
       "40 IF INKEY$=\"p\" THEN LET x=x+1",
       "60 PRINT AT 20,x;CHR$ 164",
+      "65 PAUSE 3",
       "70 GO TO 20"
      ],
      "hint": "Line 20 is LET old=x. Line 50 is PRINT AT 20,old, then a space in quote marks.",
@@ -240,6 +252,7 @@
       "40 IF INKEY$=\"p\" THEN LET x=x+1",
       "50 PRINT AT 20,old;\" \"",
       "60 PRINT AT 20,x;CHR$ 164",
+      "65 PAUSE 3",
       "70 GO TO 20"
      ]
     }
@@ -257,14 +270,14 @@
      "terms": [
       {
        "word": "AND",
-       "say": "Both conditions must be true.",
-       "eg": "IF x>0 AND x<30 THEN ...",
+       "say": "Joins two conditions. Both must be true.",
+       "eg": "IF x>0 AND x<30 THEN PRINT \"On screen\"",
        "mark": "AND"
       },
       {
        "word": "OR",
-       "say": "One true condition is enough.",
-       "eg": "IF x<0 OR x>30 THEN ...",
+       "say": "Joins two conditions. One true condition is enough.",
+       "eg": "IF x<0 OR x>30 THEN LET x=old",
        "mark": "OR"
       }
      ],
@@ -273,7 +286,10 @@
       "20 IF x>0 AND x<30 THEN PRINT 1",
       "30 IF x<0 OR x>30 THEN PRINT 2"
      ],
-     "after": "<ul><li>Line 20 is true, so it prints 1.</li><li>Line 30 is false, so it prints nothing. Change line 10 to 31 and run it again.</li></ul>"
+     "after": "<ul><li>Line 20 is true, so it prints 1.</li><li>Line 30 is false, so it prints nothing. Change the 20 in line 10 to 31 and run it again.</li></ul>",
+     "remember": [
+      "<code>AND</code> needs both conditions to be true. <code>OR</code> needs only one."
+     ]
     },
     {
      "type": "quiz",
@@ -298,8 +314,8 @@
      "type": "quiz",
      "ask": "What does this show when x is 31?",
      "options": [
-      "1",
       "2",
+      "1",
       "31",
       "nothing"
      ],
@@ -343,6 +359,7 @@
       "40 IF INKEY$=\"p\" THEN LET x=x+1",
       "50 PRINT AT 20,old;\" \"",
       "60 PRINT AT 20,x;CHR$ 164",
+      "65 PAUSE 3",
       "70 GO TO 20"
      ],
      "hint": "Line 45 goes between lines 40 and 50. Use OR, and LET x=old.",
@@ -396,6 +413,7 @@
       "45 IF x<0 OR x>30 THEN LET x=old",
       "50 PRINT AT 20,old;\" \"",
       "60 PRINT AT 20,x;CHR$ 164",
+      "65 PAUSE 3",
       "70 GO TO 20"
      ]
     }
@@ -409,7 +427,7 @@
     {
      "type": "learn",
      "title": "One laser moving up",
-     "html": "<p>A laser is a shot that moves up one row at a time. This example shows the idea. The laser moves up from row 18 to row 2, two rows each turn.</p>",
+     "html": "<p>A laser is a shot that moves up the screen. In this example, it goes from row 18 to row 2, two rows each turn.</p>",
      "code": [
       "10 FOR l=18 TO 2 STEP -2",
       "20 PRINT AT l,15;\"|\"",
@@ -437,9 +455,10 @@
       "45 IF x<0 OR x>30 THEN LET x=old",
       "50 PRINT AT 20,old;\" \"",
       "60 PRINT AT 20,x;CHR$ 164",
+      "65 PAUSE 3",
       "70 GO TO 20"
      ],
-     "hint": "Copy the examples of this lesson. Line 56 uses INKEY$=\" \" with a space between the quote marks.",
+     "hint": "Copy the examples of this lesson. Line 56 is LET s$=INKEY$. In line 57, put a space between the quote marks.",
      "checks": [
       {
        "type": "line",
@@ -518,6 +537,7 @@
       "59 IF l>0 THEN LET l=l-2",
       "60 PRINT AT 20,x;CHR$ 164",
       "61 IF l>0 THEN PRINT AT l,lx;\"|\"",
+      "65 PAUSE 3",
       "70 GO TO 20"
      ]
     }
@@ -530,28 +550,31 @@
    "steps": [
     {
      "type": "quiz",
-     "ask": "Which key does INKEY$ check in this line?",
+     "ask": "Which key does this line check?",
      "options": [
-      "x",
-      "IF INKEY$=\"p\" THEN LET x=x+1",
       "p",
-      "LET"
+      "x",
+      "o",
+      "the space bar"
      ],
      "answer": 0,
      "pos": 1,
-     "explain": "The text in quote marks after INKEY$= is the key. Here it is \"p\", so the ship moves right."
+     "explain": "The text in quote marks after INKEY$= is the key. Here it is \"p\", so the ship moves right.",
+     "code": [
+      "10 IF INKEY$=\"p\" THEN LET x=x+1"
+     ]
     },
     {
      "type": "quiz",
      "ask": "What does this program show?",
      "options": [
-      "2",
       "1",
+      "2",
       "3",
       "nothing"
      ],
      "answer": 0,
-     "pos": 1,
+     "pos": 3,
      "explain": "x is 5, so both x>0 and x<10 are true. AND is true, so 1 is shown.",
      "predict": true,
      "code": [
@@ -572,11 +595,11 @@
     },
     {
      "type": "quiz",
-     "ask": "Why does a rubbed-out ship need PRINT AT 20,old;\" \"?",
+     "ask": "What does PRINT AT 20,old;\" \" do?",
      "options": [
+      "It covers the old ship",
       "It counts the moves",
       "It starts the laser",
-      "It prints spaces over the old ship",
       "It stops the loop"
      ],
      "answer": 0,
@@ -609,6 +632,7 @@
       "59 IF l>0 THEN LET l=l-2",
       "60 PRINT AT 20,x;CHR$ 164",
       "61 IF l>0 THEN PRINT AT l,lx;\"|\"",
+      "65 PAUSE 3",
       "70 GO TO 20"
      ],
      "hint": "Only the numbers and the character inside quote marks change. Check the lines in lesson 4 for the old version.",
@@ -690,6 +714,7 @@
       "59 IF l>0 THEN LET l=l-2",
       "60 PRINT AT 20,x;CHR$ 164",
       "61 IF l>0 THEN PRINT AT l,lx;\"!\"",
+      "65 PAUSE 3",
       "70 GO TO 20"
      ]
     }

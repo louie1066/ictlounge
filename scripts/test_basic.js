@@ -102,6 +102,17 @@ err('10 IF 1=1 PRINT 2', "needs THEN"); err('10 IF 1=1 THEN 50', "THEN GO TO 50"
   const nums = (rows) => rows.join("\n").match(/DATA [\d,]+$/gm).join(",").replace(/DATA /g, "").split(",");
   ok("the project has the numbers of the game", nums(crew.solution.filter((r) => +r.split(" ")[0] < 500)).join() === g.split("\n").filter((r) => /^96[0-7]\d DATA/.test(r)).map((r) => /DATA ([\d,]+)/.exec(r)[1]).join());
 }
+// Quizzes: when one option is exactly what the program shows, it must be the option marked right
+const COURSE = path.join(__dirname, "..", "content", "basic-course");
+for (const f of fs.readdirSync(COURSE).filter(f => /^section-\d+\.json$/.test(f))) {
+  for (const l of JSON.parse(fs.readFileSync(path.join(COURSE, f), "utf8")).lessons) {
+    for (const s of l.steps.filter(s => s.type === "quiz" && s.predict && s.code)) {
+      const shown = run(s.code.join("\n")).text.trim().split(/\s*\n\s*/).join(", ") || "nothing";
+      const same = s.options.findIndex(o => o.toLowerCase() === shown.toLowerCase());
+      if (same >= 0) { ok(f + " " + l.id + ": " + s.ask, same === s.answer, shown); }
+    }
+  }
+}
 module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
 const game = path.join(__dirname, "test_basic_game.js");
 if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }
