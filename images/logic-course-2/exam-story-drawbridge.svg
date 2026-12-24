@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The drawbridge story turned into an expression in three steps. Step 1: write the letters. E is 1 when an enemy is near, K is 1 when a knight waits, N is 1 at night. Step 2: change each part. A knight waits and no enemy is near is K AND (NOT E). Neither an enemy nor night is E NOR N. Step 3: join the parts with OR, so X = (K AND (NOT E)) OR (E NOR N).</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From a story to an expression</text>
+  <rect x="16" y="58" width="608" height="142" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="34" y="90" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">1. Letters</text>
+  <text x="40" y="122" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">E = 1</text>
+  <text x="134" y="122" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">an enemy is near</text>
+  <text x="40" y="153" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">K = 1</text>
+  <text x="134" y="153" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">a knight waits</text>
+  <text x="40" y="184" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">N = 1</text>
+  <text x="134" y="184" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">it is night</text>
+  <rect x="400" y="170" width="206" height="18" fill="#0284c7"/><path d="M500 188V98h14v-12h16v12h14v-24h14v-10h16v10h16v-10h16V188z" fill="#a8a29e" stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round"/><path d="M512 170v-26q0 -16 16 -16t16 16v26z" fill="#292524"/><path d="M500 168H408" stroke="#1e293b" stroke-width="13" stroke-linecap="round"/><path d="M500 168H408" stroke="#b45309" stroke-width="8" stroke-linecap="round"/><path d="M414 162L506 126" stroke="#1e293b" stroke-width="3"/>
+  <rect x="16" y="210" width="608" height="152" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="34" y="242" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">2. Change each part</text>
+  <text x="34" y="274" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">A knight waits</text>
+  <text x="34" y="300" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">and no enemy is near</text>
+  <path d="M286 280H326" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
+  <text x="606" y="289" font-size="27" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">K AND (NOT E)</text>
+  <text x="34" y="342" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Neither an enemy nor night</text>
+  <path d="M338 334H378" fill="none" stroke="#6d28d9" stroke-width="4" marker-end="url(#a)"/>
+  <text x="606" y="343" font-size="27" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">E NOR N</text>
+  <rect x="16" y="372" width="608" height="96" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="404" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">3. Join the parts. The story says “or”.</text>
+  <text x="320" y="448" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = (K AND (NOT E)) OR (E NOR N)</text>
+</svg>
