@@ -230,7 +230,8 @@
     if (isTask) { result = el("div", "pc-result"); result.hidden = true; result.tabIndex = -1; root.appendChild(result); }
     mount.appendChild(root);
 
-    var screen = G.BasicScreen.mount(stage, { embed: true, name: "lesson", loading: typein ? "" : "My program", label: "The screen of your BASIC program", onStop: ended });
+    // A program that reads the keys gets the left, right and fire buttons of the game on touch screens (keys o, p and space)
+    var screen = G.BasicScreen.mount(stage, { embed: true, pad: /INKEY\$/i.test(opts.code + (task.solution || "")), name: "lesson", loading: typein ? "" : "My program", label: "The screen of your BASIC program", onStop: ended });
     var cover = el("p", "bsc-cover", "Press ▶ Run to see your program here.");
     if (!typein) { stage.querySelector(".bs-view").appendChild(cover); }
 

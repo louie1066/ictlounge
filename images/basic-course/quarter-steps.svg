@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of five turns. y goes 5, 5.25, 5.5, 5.75, 6. INT y stays 5 for the first four and then becomes 6, so the meteor moves down one row after four turns.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four turns to move down one row</text>
+  <rect x="50" y="66" width="540" height="50" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="135" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">turn</text>
+  <text x="320" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y</text>
+  <text x="500" y="100" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INT y</text>
+  <rect x="50" y="116" width="540" height="54" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="135" y="152" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">start</text>
+  <text x="320" y="152" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <text x="500" y="152" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="50" y="170" width="540" height="54" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="135" y="206" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="320" y="206" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5.25</text>
+  <text x="500" y="206" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="50" y="224" width="540" height="54" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="135" y="260" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="320" y="260" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5.5</text>
+  <text x="500" y="260" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="50" y="278" width="540" height="54" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="135" y="314" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="320" y="314" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5.75</text>
+  <text x="500" y="314" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <rect x="50" y="332" width="540" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="135" y="368" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="320" y="368" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <text x="500" y="368" font-size="27" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
+  <text x="320" y="424" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">INT y is the row for PRINT AT.</text>
+  <text x="320" y="458" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">It changes only when y gets to the next whole number.</text>
+</svg>

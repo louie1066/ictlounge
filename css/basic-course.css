@@ -91,6 +91,8 @@
 .bs--embed .bs-canvas { border: 2px solid var(--border); box-sizing: border-box; border-radius: 6px; }
 .bs--embed .bs-status { min-height: 0; } .bs--embed .bs-status:empty, .bs--embed .bs-status.is-error { display: none; }
 .bs--embed .bs-bar { justify-content: flex-start; max-width: 544px; width: 100%; margin: 0 auto; }
+.bs--embed .bs-pad { max-width: 544px; width: 100%; margin: 0 auto; }
+@media (any-pointer: coarse) { body:has(.bs--embed.bs--pad.is-busy) .pc-cheat-fab { visibility: hidden; } }   /* the round Cheat sheet button would cover Fire */
 .lesson .bsc-cover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84%; margin: 0; text-align: center; font-weight: 700; color: #1e293b; }
 .lesson .bsc-cover[hidden] { display: none; }
 .pc-editor--basic .ce-panel { grid-template-columns: minmax(0, 1fr); }                    /* no column of row numbers */

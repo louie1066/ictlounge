@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An array called y drawn as six boxes in a row, with the numbers 1 to 6 under them. y(1) holds 5, y(2) holds 12 and the other four hold 0. DIM y(6) makes the six boxes.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One name, six boxes</text>
+  <rect x="210" y="66" width="220" height="76" rx="8" fill="#0b1220"/>
+  <text x="226" y="112.0" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">DIM</tspan><tspan fill="#f8fafc"> y(6)</tspan></text>
+  <path d="M320 146V184" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="35" y="200" width="95" height="90" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="82.5" y="259.0" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <text x="82.5" y="320" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y(1)</text>
+  <rect x="130" y="200" width="95" height="90" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="177.5" y="259.0" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">12</text>
+  <text x="177.5" y="320" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y(2)</text>
+  <rect x="225" y="200" width="95" height="90" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="272.5" y="259.0" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="272.5" y="320" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y(3)</text>
+  <rect x="320" y="200" width="95" height="90" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="367.5" y="259.0" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="367.5" y="320" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y(4)</text>
+  <rect x="415" y="200" width="95" height="90" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="462.5" y="259.0" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="462.5" y="320" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y(5)</text>
+  <rect x="510" y="200" width="95" height="90" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="557.5" y="259.0" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="557.5" y="320" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">y(6)</text>
+  <text x="320" y="378" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every box has the name y and its own number.</text>
+  <text x="320" y="418" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">A new array is full of zeros.</text>
+</svg>
