@@ -312,7 +312,7 @@
   var UNTIL_SAY = { snowman: "there is a snowman ahead", edge: "the edge is ahead", tree: "Tobbo is at the {home}", zero: "the power is 0" };
   function blockWord(b) { return b.op === "magic" && b.n ? "my move " + b.n : CODE_WORD[b.op] || b.op; }
   function ifSay(b) { return b.see === "gift" ? "there is a {gift} ahead" : UNTIL_SAY[b.see]; }      // the question of an if / else block, spoken
-  function numWords(b) { return b.see === "score" ? "score is more than " + b.n : "lives is " + b.n; }      // the question of an if block with a number
+  function numWords(b) { return b.see === "lives" ? "lives is " + b.n : b.see + " is more than " + b.n; }      // the question of an if block with a number
   function ifWords(b) { return b.n !== undefined ? "if " + numWords(b) : b.see === "zero" ? "if power is 0" : "if " + SEE_WORD[b.see] + " " + WAY[b.dir]; }
   function codeWords(list) {
     return list.map(function (b) {
@@ -1420,7 +1420,7 @@
     var block = op === "repeat" ? { op: "repeat", n: 2, body: [] } : op === "repeat-counter" ? { op: "repeat", n: "counter", body: [] }
       : op === "repeat-number" ? { op: "repeat", n: "number", body: [] } : op === "magic-number" ? { op: "magic", n: 2 }
       : isUntil ? { op: "until", see: op.slice(6), body: [] }
-      : isIf && (op === "if-score" || op === "if-lives") ? { op: "if", dir: "number", see: op.slice(3), n: 1, body: [] }     // js/blocks-game.js
+      : isIf && (op === "if-score" || op === "if-lives" || op === "if-dice") ? { op: "if", dir: "number", see: op.slice(3), n: 1, body: [] }     // js/blocks-game.js
       : isIf && g.puzzle().facing ? { op: "if", see: op.slice(3), dir: "ahead", body: [], not: { op: "else", body: [] } }     // turning puzzles: if / else
       : isIf ? { op: "if", see: op.slice(3), dir: "right", body: [] } : { op: op };
     (g.target ? g.target.body : card).push(block);
