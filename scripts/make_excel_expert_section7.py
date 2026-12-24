@@ -1,12 +1,14 @@
 """Builds content/excel-expert/section-7.json (Excel Expert, Section 7 Expert Pivot Tables). Run: python3 scripts/make_excel_expert_section7.py
-Diagrams: section_7() in scripts/make_excel_expert_diagrams.py. Test the tasks with: node scripts/test_excel_tasks.js excel-expert. Engine: js/excel-pivot.js and js/excel-pivot-plus.js
-(tests: node scripts/test_excel_pivot_plus.js).
+Diagrams: section_7() in scripts/make_excel_expert_diagrams.py. Test the tasks with: node scripts/test_excel_tasks.js excel-expert. Engine: js/excel-pivot.js, js/excel-pivot-plus.js
+and js/excel-pivot-dash.js (tests: node scripts/test_excel_pivot_plus.js and node scripts/test_excel_pivot_dash.js). Notes: scripts/make_excel_expert_notes7.py. Practice files: scripts/make_excel_expert_practice.py 7.
 
 All data is original (Odd Socks, a made-up online sock shop). The key word cards (T) and Remember sentences (REM) are as Mark approved them on 24 Dec 2026
 (claude/excel-expert-section7-proposal.md): do not reword them. Every number in the text is worked out here from the lists, not copied from the engine.
-Lessons 1 to 3 are here (PR 7a). Lessons 4 to 6 (slicers, pivot chart styles and drill down, the project) come in PR 7b:
+The project is Moonlight Mini Golf (GOLF, made up). Its answers are asserted in project().
 Checked on 24 Dec 2026. Microsoft support: the Grouping box, Show Values As, the same field twice, calculated fields work with totals, no cell references, quotes round names of more than one
-word. Other sites: two months in one row and text in the date column (helpdeskgeek.com, wps.com), pivot tables that share groups (mrexcel.com, Microsoft community), "PivotTable field name already exists" (exceldemy.com)."""
+word. Other sites: two months in one row and text in the date column (helpdeskgeek.com, wps.com), pivot tables that share groups (mrexcel.com, Microsoft community), "PivotTable field name already exists" (exceldemy.com).
+Lessons 4 to 6: Microsoft support (slicer steps, Report Connections, timelines); a deleted slicer leaves its filter on (mrexcel.com, podcast 1915); a Show Details sheet is not connected to the list or the
+pivot table (exceljet.net); field buttons are printed with the chart (introtopivot.weebly.com, Excel 2016)."""
 import json
 import sys
 from pathlib import Path
@@ -33,6 +35,16 @@ T = {
     "Calculated field": ("A new field that you make with a formula.", "Profit"),
     "Field formula": ("A formula that uses field names, not cells.", "=Sales-Costs"),
     "Insert Calculated Field": ("The box where you type the name and the formula.", "PivotTable Analyze > Fields, Items, & Sets"),
+    "Slicer": ("A box of buttons that filters a pivot table.", "Insert > Slicer"),
+    "Multi-Select": ("Lets you choose more than one button.", "Ctrl + click also works"),
+    "Clear Filter": ("Shows everything again.", "The button at the top of the slicer"),
+    "Report Connections": ("Links one slicer to more than one pivot table.", "Slicer > Report Connections"),
+    "Chart style": ("A ready-made look for the whole chart.", "Design > Chart Styles"),
+    "Field buttons": ("The grey buttons on a pivot chart. Use them to filter, or hide them.", "PivotChart Analyze > Field Buttons"),
+    "Expand": ("Shows the next level of detail.", "Quarter 3 opens to July, August, September"),
+    "Collapse": ("Hides the detail again.", "Back to Quarter 3"),
+    "Show Details": ("Lists the rows behind one number on a new sheet.", "Double-click the number"),
+    "Dashboard": ("One sheet that shows the most important numbers and charts together.", "2 pivot tables, 1 chart, 1 slicer"),
 }
 REM = [None,
        "Right-click one date or number in the pivot table, then choose Group.",
@@ -46,7 +58,17 @@ REM = [None,
        "Use field names in the formula. You cannot use cell references.",
        "A calculated field adds up each field first. Then it does the formula.",
        "For a percentage, divide the totals. Do not average the percentages.",
-       "Put single quotes around a field name that has a space, such as 'Tickets sold'."]
+       "Put single quotes around a field name that has a space, such as 'Tickets sold'.",
+       "A slicer does the same job as a filter, but you can see what is chosen.",
+       "One slicer can control many pivot tables, if they all use the same source data.",
+       "Deleting a slicer and clearing its filter are different. Clear the filter first.",
+       "If numbers seem to be missing, check the slicers.",
+       "A pivot chart always shows what its pivot table shows.",
+       "You need two fields in Rows before you can expand or collapse.",
+       "Show Details makes a copy. Changing the copy does not change your list.",
+       "Hide the field buttons before you print or share the chart.",
+       "Start with the questions the reader wants answered. Then choose the tables and charts.",
+       "Test the slicer before you share the dashboard. Every table and chart should change."]
 
 
 def term(word):
@@ -77,6 +99,14 @@ CALC_BOX = {"path": "PivotTable Analyze > Fields, Items, & Sets > Calculated Fie
 PCT_BOX = {"mouse": "Right-click a number &gt; <strong>Number Format</strong> &gt; <strong>Percentage</strong>.", "note": "A calculated field always uses Sum. You cannot change it to Average or Count."}
 AVG_BOX = {"mouse": "A percentage column in the list is fine for one row. For a total, always use a calculated field."}
 QUOTE_BOX = {"mouse": "In the Fields list of the box, <strong>double-click</strong> a name. Excel puts it in the formula, with the quotes if it needs them."}
+SLICE_BOX = {"path": "Insert > Slicer", "note": "Excel also has a <strong>timeline</strong>: a slicer for dates only. Choose PivotTable Analyze &gt; Insert Timeline, then drag over the months that you want."}
+MULTI_BOX = {"mouse": "Hold <strong>Ctrl</strong> (Mac: <strong>Command</strong>) and click the buttons, or turn on <strong>Multi-Select</strong>.", "note": "Click the slicer, then press <strong>Alt + C</strong> to clear the filter."}
+LINK_BOX = {"path": "Slicer > Report Connections", "note": "You can also right-click the slicer. The list shows the pivot tables on every sheet, so check their names."}
+DEL_BOX = {"mouse": "Click the edge of the slicer and press <strong>Delete</strong>.", "note": "To clear the filters without a slicer, choose <strong>PivotTable Analyze &gt; Clear &gt; Clear Filters</strong>."}
+STYLE_BOX = {"path": "Design > Chart Styles", "note": "Excel has more styles than this page. <strong>Change Colors</strong> is beside them, for a new set of colours with the same style."}
+BUTTON_BOX = {"path": "PivotChart Analyze > Field Buttons", "mouse": "Or right-click a field button on the chart &gt; <strong>Hide All Field Buttons on Chart</strong>.", "note": "On this page, the field buttons are above the chart. In Excel, they are on it."}
+OPEN_BOX = {"path": "PivotTable Analyze > Expand Field or Collapse Field", "mouse": "Click the small <strong>+</strong> or <strong>\u2212</strong> in front of a row, or double-click its name."}
+DETAIL_BOX = {"mouse": "Double-click the number, or right-click it &gt; <strong>Show Details</strong>.", "note": "Every double-click makes one more sheet. Delete the sheets that you do not need. Excel can also add columns for your groups, such as Months."}
 
 # ---------- Data (all made up): Odd Socks sells ankle socks at 9, knee socks at 11 and sport socks at 12 a pack ----------
 PRICE = {"Ankle": 9, "Knee": 11, "Sport": 12}
@@ -414,8 +444,300 @@ def calc_lesson():
         ]}
 
 
+def slicer(is_, label, to=None, field="Sock", **kw):
+    return pc("slicer", label, field=field, **({"is_": is_} if is_ else {}), **({"to": to} if to else {}), **kw)
+
+
+def slicer_lesson():
+    sock = {k: tot(HALF, 3, lambda r, k=k: r[1] == k) for k in PRICE}
+    assert sock == {"Ankle": 171, "Knee": 121, "Sport": 216} and sum(sock.values()) == 508, sock
+    ank = months([r for r in HALF if r[1] == "Ankle"])
+    aut = by(AUT, 1, 3)
+    town = [["Leeds", "Ankle", "Card", "72"], ["York", "Sport", "Cash", "48"], ["Hull", "Knee", "Card", "55"], ["Leeds", "Sport", "Card", "84"], ["York", "Ankle", "Card", "27"], ["Hull", "Ankle", "Cash", "36"], ["Leeds", "Knee", "Cash", "44"], ["York", "Knee", "Card", "33"], ["Hull", "Sport", "Card", "60"]]
+    tw = by(town, 0, 3)
+    assert tw == {"Hull": 151, "Leeds": 200, "York": 108}, tw
+    TW, TH = {"A": 68, "B": 68, "C": 62, "D": 62}, ["Town", "Sock", "Paid", "Sales"]
+    two = {"rows": ["Sock"], "values": ["Sum of Sales"], "then": ["Pivot table 2 from A1:D10", "Pivot table 2: Pivot rows: Paid", "Pivot table 2: Pivot values: Sum of Sales", "Slicer Town"]}
+    leeds = by([r for r in town if r[0] == "Leeds"], 2, 3)
+    assert leeds == {"Card": 156, "Cash": 44}, leeds
+    why = [["Too small", "Ankle", "4"], ["Colour", "Knee", "2"], ["Too small", "Sport", "3"], ["Late", "Ankle", "1"], ["Too small", "Ankle", "5"], ["Late", "Knee", "2"], ["Colour", "Sport", "1"], ["Too small", "Knee", "2"]]
+    small = by([r for r in why if r[0] == "Too small"], 1, 2)
+    assert small == {"Ankle": 9, "Knee": 2, "Sport": 3}, small
+    return {
+        "id": "slicers", "title": "Slicers",
+        "summary": "Filter pivot tables with big, clear buttons, and control two pivot tables with one slicer.",
+        "steps": [
+            {"type": "learn", "title": "A filter that you can see",
+             "html": "<p>A filter works well, but it hides in a small menu. Other people do not notice it. A <strong>slicer</strong> puts the choices on the sheet as buttons.</p><!--term-->"
+                     "<ol><li>Click <strong>Slicer</strong> above the sheet. Tick <strong>Sock</strong> and click <strong>OK</strong>.</li><li>In the slicer, click <strong>Ankle</strong>. Look at the pivot table.</li><li>Click <strong>Sport</strong>. The numbers change at once.</li></ol>",
+             "terms": [term("Slicer")],
+             "image": img("slicer-buttons", "A slicer called Sock has three buttons. Ankle is blue, so the pivot table shows only the ankle socks: Jan 45, Mar 63, Apr 36, Jun 27 and a total of 171"),
+             "sheet": shop(HALF, {"rows": ["Date"], "values": ["Sum of Sales"], "then": ["Group Date by Months"]}, adv=["slicer"]),
+             "excel": SLICE_BOX,
+             "after": f"<p>Ankle socks sold <strong>{num(sock['Ankle'])}</strong> and sport socks sold <strong>{num(sock['Sport'])}</strong>. Some months are gone, because nobody bought that kind of sock then.</p>",
+             "cheat": [{"code": "Insert > Slicer", "say": "Add a box of buttons that filters a pivot table"}],
+             "remember": rem(13)},
+            {"type": "learn", "title": "Two buttons, or all of them",
+             "html": "<p>One click chooses one button. Do you want two? Use the small buttons at the top of the slicer.</p><!--term--><!--term-->"
+                     "<ol><li>The slicer shows only <strong>Ankle</strong>. Click <strong>Multi-Select</strong>, the button with two ticks.</li><li>Click <strong>Knee</strong>. Now both are blue.</li><li>Click <strong>Clear Filter</strong>, the button with the red cross. Everything is back.</li></ol>",
+             "terms": [term("Multi-Select"), term("Clear Filter")],
+             "image": img("slicer-multi-select", "Two slicers. In the first one, Multi-Select is on, and Ankle and Knee are blue: 171 + 121 = 292. In the second one, Clear Filter was clicked, so all three buttons are blue: 508"),
+             "sheet": shop(HALF, {"rows": ["Date"], "values": ["Sum of Sales"], "then": ["Group Date by Months", "Slicer Sock", "Slicer Sock shows Ankle"]}, adv=["slicer"]),
+             "excel": MULTI_BOX,
+             "after": f"<p>Ankle and knee socks together sold <strong>{num(sock['Ankle'] + sock['Knee'])}</strong>. After Clear Filter, the total is <strong>508</strong> again.</p>"},
+            {"type": "quiz", "ask": "A slicer has the buttons Red, Blue and Green. Only Blue is coloured in. What does the pivot table show?",
+             "options": ["Only the rows for Blue", "Everything except Blue", "Red, Blue and Green", "Nothing"], "answer": 0, "explain": "The coloured buttons are the ones that are chosen."},
+            {"type": "learn", "title": "One slicer, two pivot tables",
+             "html": "<p>There are two pivot tables under this list. The first one shows the sales of each <strong>sock</strong>. The second one shows how people <strong>paid</strong>. The slicer <strong>Town</strong> controls only the first one.</p><!--term-->"
+                     "<ol><li>In the slicer, click <strong>Leeds</strong>. Only PivotTable1 changes.</li><li>Click <strong>Report Connections</strong> under the slicer. Tick <strong>PivotTable2</strong> as well. Click <strong>OK</strong>.</li><li>Look at PivotTable2. Now it shows Leeds too.</li></ol>",
+             "terms": [term("Report Connections")],
+             "image": img("slicer-two-tables", "One slicer called Town with arrows to two pivot tables. Leeds is chosen, and both pivot tables have a grand total of 200"),
+             "sheet": shop(town, two, heads=TH, widths=TW, adv=["slicer"]),
+             "excel": LINK_BOX,
+             "after": f"<p>Both grand totals are <strong>{num(tw['Leeds'])}</strong>. In Leeds, <strong>{num(leeds['Card'])}</strong> was paid by card and <strong>{num(leeds['Cash'])}</strong> in cash. If the two totals are different, one table is not connected.</p>",
+             "remember": rem(14)},
+            {"type": "quiz", "title": "Predict the result", "ask": "A sheet has three pivot tables. One slicer is connected to two of them. You click a button in the slicer. How many pivot tables change?",
+             "options": ["2", "1", "3", "0"], "answer": 0, "explain": "A slicer filters only the pivot tables that are ticked in Report Connections."},
+            {"type": "learn", "title": "The slicer is gone, but the filter is not",
+             "html": "<p>The slicer shows only <strong>Knee</strong>, and the total is 88. Somebody does not like the slicer and deletes it. What happens to the total?</p>"
+                     "<ol><li>Click <strong>Delete slicer</strong>. The total is still 88!</li><li>Click <strong>Slicer</strong>, tick <strong>Sock</strong> and click <strong>OK</strong>. The slicer still shows only Knee.</li><li>Click <strong>Clear Filter</strong> first. Then click <strong>Delete slicer</strong>.</li></ol>",
+             "image": img("slicer-delete-filter-stays", "Two ways to take away a slicer. Delete it at once: the total stays 88, which is wrong. Clear the filter first and then delete it: the total is 457"),
+             "sheet": shop(AUT, {"rows": ["Date"], "values": ["Sum of Sales"], "then": ["Group Date by Months", "Slicer Sock", "Slicer Sock shows Knee"]}, adv=["slicer"]),
+             "excel": DEL_BOX,
+             "after": f"<p>The real total is <strong>{num(sum(aut.values()))}</strong>. A hidden filter is dangerous: the table looks complete, but it is not.</p>",
+             "remember": rem(15)},
+            {"type": "quiz", "ask": "Your manager says: \"Half of the sales are missing in this pivot table!\" The list is complete. What do you check first?",
+             "options": ["Is a slicer button still on?", "Is the printer on?", "Is the chart too small?", "Is the font too big?"], "answer": 0, "explain": "A slicer hides numbers, but it never deletes them. Click Clear Filter and look again.",
+             "remember": rem(16)},
+            {"type": "fill", "ask": "Match each job with the right button.",
+             "code": ["Choose two towns: [[Multi-Select]]", "Show every town again: [[Clear Filter]]", "Control another pivot table: [[Report Connections]]"], "extra": ["Refresh", "Ungroup"],
+             "explain": "Refresh reads the list again, and Ungroup is for dates and numbers."},
+            {"type": "code", "title": "Your turn: why did the socks come back?",
+             "html": "<p>The pivot table shows how many packs customers sent back. Add a slicer for <strong>Reason</strong>. Then show only the packs that were <strong>Too small</strong>.</p>",
+             "sheet": shop(why, {"rows": ["Sock"], "values": ["Sum of Packs"]}, heads=["Reason", "Sock", "Packs"], widths={"A": 84, "B": 68, "C": 62}, adv=["slicer"]),
+             "hint": "Click Slicer and tick Reason. Then click the button Too small in the slicer.",
+             "checks": [slicer(["Too small"], "There is a slicer for Reason, and it shows only Too small", field="Reason"), pcell({}, "Sum of Packs", sum(small.values()), f"The grand total is {num(sum(small.values()))}")],
+             "solution": ["Slicer Reason", "Slicer Reason shows Too small"]},
+            {"type": "code", "title": "Your turn: two towns, two tables",
+             "html": "<p>Here are the two pivot tables again. The slicer controls only PivotTable1.</p><ol><li>Connect the slicer to <strong>both</strong> pivot tables.</li><li>Show <strong>Hull</strong> and <strong>York</strong> together.</li></ol>",
+             "sheet": shop(town, two, heads=TH, widths=TW, adv=["slicer"]),
+             "hint": "Use Report Connections first. Then turn on Multi-Select and turn off Leeds.",
+             "checks": [slicer(None, "The slicer controls both pivot tables", [1, 2], "Town"), slicer(["Hull", "York"], "The slicer shows Hull and York", field="Town"), pcell({}, "Sum of Sales", tw["Hull"] + tw["York"], f"The total of PivotTable2 is {num(tw['Hull'] + tw['York'])}") | {"table": 2}],
+             "solution": ["Connect slicer Town to 1, 2", "Slicer Town shows Hull, York"]},
+            {"type": "code", "title": "Find the mistake: the missing sales",
+             "html": f"<p>The owner knows that the shop sold <strong>{num(sum(aut.values()))}</strong> in the autumn. This pivot table says <strong>{num(aut['Ankle'] + aut['Knee'])}</strong>. Nothing is wrong with the list. Fix the total, but <strong>keep</strong> the slicer.</p>",
+             "sheet": shop(AUT, {"rows": ["Date"], "values": ["Sum of Sales"], "then": ["Group Date by Months", "Slicer Sock", "Slicer Sock shows Ankle, Knee"]}, adv=["slicer"]),
+             "hint": "Look at the buttons in the slicer. One of them is white. Which small button shows everything again?",
+             "checks": [slicer("all", "The slicer is still there and shows everything"), pcell({}, "Sum of Sales", sum(aut.values()), "The grand total is 457")],
+             "solution": ["Slicer Sock shows all"]},
+        ]}
+
+
+def chart_lesson():
+    m = months(AUT)
+    sport = months([r for r in AUT if r[1] == "Sport"])
+    assert sport == {"Sep": 24, "Oct": 60, "Nov": 96}, sport
+    q = [tot(HALF, 3, lambda r: month(r) <= 3), tot(HALF, 3, lambda r: month(r) > 3)]
+    knee = [r for r in AUT if r[1] == "Knee"]
+    assert AUT[2][1] == "Knee" and AUT[2][3] == "44" and tot(knee, 3) == 88, knee
+    ads = [["Email", "96"], ["Poster", "54"], ["Email", "120"], ["Video", "210"], ["Poster", "38"], ["Video", "150"]]
+    year = [["15/01/2026", "120"], ["20/02/2026", "90"], ["11/04/2026", "150"], ["06/05/2026", "110"], ["08/07/2026", "95"], ["19/08/2026", "130"], ["02/10/2026", "160"], ["14/11/2026", "210"], ["05/12/2026", "240"]]
+    q4 = tot(year, 1, lambda r: month(r) > 9)
+    post = [["Hull", "P1", "6"], ["York", "P2", "7"], ["Leeds", "P3", "5"], ["York", "P4", "58"], ["Hull", "P5", "8"], ["Leeds", "P6", "6"], ["York", "P7", "6"], ["Hull", "P8", "7"]]
+    cost = by(post, 0, 2)
+    assert cost == {"Hull": 21, "Leeds": 11, "York": 71}, cost
+    chart = {"type": "column", "title": "Autumn sales"}
+    return {
+        "id": "pivot-chart-styles-and-drill-down", "title": "Pivot Chart Styles and Drill Down",
+        "summary": "Give a pivot chart a clean look, open and close the detail, and see the rows behind any number.",
+        "steps": [
+            {"type": "learn", "title": "A new look with one click",
+             "html": "<p>You do not have to colour a chart piece by piece. A <strong>chart style</strong> changes the background, the lines and the colours together.</p><!--term-->"
+                     "<ol><li>Under the pivot table, find <strong>Chart Styles</strong>. Click <strong>Style 2</strong>.</li><li>Try Style 3 and Style 4 as well. The numbers never change.</li><li>Which one is easy to read on paper? A dark background uses a lot of ink.</li></ol>",
+             "terms": [term("Chart style")],
+             "image": img("chart-style-same-numbers", "The same column chart with sales of 95, 143 and 219, in a light style and in a dark style"),
+             "sheet": shop(AUT, {"rows": ["Date"], "values": ["Sum of Sales"], "chart": chart, "then": ["Group Date by Months"]}),
+             "excel": STYLE_BOX,
+             "after": "<p>A style changes only the look. Choose one style and use it for every chart in the same report.</p>",
+             "cheat": [{"code": "Design > Chart Styles", "say": "Change the look of the whole chart"}]},
+            {"type": "learn", "title": "The grey buttons",
+             "html": "<p>A pivot chart has a button for each of its fields. You can filter with them, but on paper they are only in the way.</p><!--term-->"
+                     "<ol><li>Next to <strong>Field buttons</strong>, click <strong>Sock</strong>. Leave only <strong>Sport</strong> ticked and click <strong>OK</strong>.</li><li>Look at the chart and at the pivot table. Both show only sport socks.</li><li>Now click <strong>Field Buttons</strong> to hide the grey buttons. The filter still works.</li></ol>",
+             "terms": [term("Field buttons")],
+             "image": img("field-buttons-hide", "On the left, a chart with grey field buttons on it. On the right, the same chart without the buttons. It is ready to print"),
+             "sheet": shop(AUT, {"rows": ["Date"], "filters": ["Sock"], "values": ["Sum of Sales"], "chart": chart, "then": ["Group Date by Months"]}),
+             "excel": BUTTON_BOX,
+             "after": f"<p>Sport socks sold <strong>{num(sport['Sep'])}</strong>, <strong>{num(sport['Oct'])}</strong> and <strong>{num(sport['Nov'])}</strong>. The title still says \"Autumn sales\", so tell your reader that a filter is on.</p>",
+             "remember": rem(17, 20)},
+            {"type": "quiz", "ask": "You filter a pivot table so that it shows only 2026. What does its pivot chart show?",
+             "options": ["Only 2026", "Every year", "An error", "The last chart that you saved"], "answer": 0, "explain": "The chart draws the pivot table. It cannot show anything else."},
+            {"type": "learn", "title": "Open and close",
+             "html": "<p>This pivot table has quarters, with the months under them. Your manager wants the short version. You want the long version. You can have both!</p><!--term--><!--term-->"
+                     "<ol><li>Click the small <strong>\u2212</strong> in front of <strong>Qtr1</strong>. Its three months are hidden.</li><li>Click <strong>Collapse Field</strong>. Now both quarters are closed, and the chart has only two columns.</li><li>Click the <strong>+</strong> in front of <strong>Qtr2</strong>. Its months are back, in the chart too.</li></ol>",
+             "terms": [term("Expand"), term("Collapse")],
+             "image": img("expand-and-collapse", f"On the left, both quarters are closed: Qtr1 {num(q[0])} and Qtr2 {num(q[1])}. On the right, Qtr2 is open and shows April 108, May 55 and June 135"),
+             "sheet": shop(HALF, {"rows": ["Date"], "values": ["Sum of Sales"], "chart": {"type": "column", "title": "Sales by quarter"}, "then": ["Group Date by Months, Quarters"]}, adv=["drill"]),
+             "excel": OPEN_BOX,
+             "after": f"<p>Quarter 1 stays <strong>{num(q[0])}</strong> and Quarter 2 stays <strong>{num(q[1])}</strong>. You hide only the detail, and the totals do not change.</p>",
+             "remember": rem(18)},
+            {"type": "learn", "title": "What is behind this number?",
+             "html": "<p>Knee socks sold 88. Which orders make that number? Ask the pivot table.</p><!--term-->"
+                     "<ol><li>Double-click the number <strong>88</strong>. On a phone, tap 88 and then <strong>Show Details</strong>.</li><li>A new sheet opens at the bottom. It lists the orders for knee socks.</li><li>Now change <strong>D4</strong> in your list from 44 to <strong>50</strong>. Look at the new sheet: it still says 44.</li></ol>",
+             "terms": [term("Show Details")],
+             "image": img("show-details", "A double-click on the number 88 opens a new sheet with three orders for knee socks: 44, 11 and 33"),
+             "sheet": shop(AUT, {"rows": ["Sock"], "values": ["Sum of Sales"]}, adv=["drill"]),
+             "excel": DETAIL_BOX,
+             "after": f"<p>Three orders make the number: 44 + 11 + 33 = <strong>{num(tot(knee, 3))}</strong>. The new sheet is a copy of those rows. It has no link to your list.</p>",
+             "cheat": [{"code": "Double-click a number", "say": "Show Details: list the rows behind it on a new sheet"}],
+             "remember": rem(19)},
+            {"type": "quiz", "title": "Predict the result", "ask": "A pivot table counts the orders. It shows Hull 4, Leeds 6 and a grand total of 10. You double-click the 6. How many orders are on the new sheet?",
+             "options": ["6", "10", "4", "1"], "answer": 0, "explain": "Show Details lists only the rows behind the number that you double-click."},
+            {"type": "fill", "ask": "Which tool do you need for each job?",
+             "code": ["Hide the months under every quarter: [[Collapse Field]]", "List the orders behind one number: [[Show Details]]", "Give the whole chart new colours: [[Chart Styles]]"], "extra": ["Field Buttons", "Expand Field"],
+             "explain": "Expand Field shows the months again. Field Buttons are for filters on the chart."},
+            {"type": "code", "title": "Your turn: a chart for the wall",
+             "html": "<p>Odd Socks wants to print a chart of its adverts.</p><ol><li>Make a <strong>column</strong> pivot chart from the pivot table.</li><li>Give it the title <strong>Sales by advert</strong>.</li><li>Choose any style <strong>except Style 1</strong>.</li><li>Hide the field buttons.</li></ol>",
+             "sheet": shop(ads, {"rows": ["Advert"], "values": ["Sum of Sales"]}, heads=["Advert", "Sales"], widths={"A": 72, "B": 62}),
+             "hint": "Click PivotChart first. The title is in + Elements. Chart Styles and Field Buttons are above the chart.",
+             "checks": [pc("chart", "There is a column chart with the title Sales by advert", kind="column", title="Sales by advert"), pc("chart", "The chart has a new style", style="new"), pc("chart", "The field buttons are hidden", buttons=False)],
+             "solution": ["Pivot chart: Column", "Pivot chart title: Sales by advert", "Pivot chart style 3", "Pivot chart field buttons: off"]},
+            {"type": "code", "title": "Your turn: only the last quarter",
+             "html": "<p>The table shows the visits to the website. The owner wants <strong>one</strong> row for each quarter, but the months of <strong>Quarter 4</strong> must show.</p>",
+             "sheet": shop(year, {"rows": ["Date"], "values": ["Sum of Visits"], "then": ["Group Date by Months, Quarters"]}, heads=["Date", "Visits"], widths={"A": 98, "B": 64}, adv=["drill"]),
+             "hint": "Click Collapse Field to close every quarter. Then click the + in front of Qtr4.",
+             "checks": [pc("open", "Quarters 1, 2 and 3 are closed, and Quarter 4 is open", field="Quarters (Date)", open=["Qtr4"], shut=["Qtr1", "Qtr2", "Qtr3"]), pcell({"Quarters (Date)": "Qtr4"}, "Sum of Visits", q4, f"Quarter 4 has {num(q4)} visits")],
+             "solution": ["Collapse Quarters (Date)", "Expand Quarters (Date): Qtr4"]},
+            {"type": "code", "title": "Find the mistake: expensive York",
+             "html": f"<p>Sending parcels to York cost <strong>{num(cost['York'])}</strong>. That is much more than the other towns. Somebody typed one cost wrong.</p><ol><li>Use <strong>Show Details</strong> on the York number to see its parcels.</li><li>One cost is almost ten times too big: it should be <strong>5</strong>. Correct it in the <strong>list</strong>, not in the copy.</li><li>Click <strong>Refresh</strong>.</li></ol>",
+             "sheet": shop(post, {"rows": ["Town"], "values": ["Sum of Cost"]}, heads=["Town", "Parcel", "Cost"], widths={"A": 68, "B": 68, "C": 58}, adv=["drill"]),
+             "hint": "Parcel P4 is in row 5 of the list, so change C5.",
+             "checks": [pc("details", "The new sheet lists the 3 parcels for York", at={"Town": "York"}, rows=3), pc("fresh", "The pivot table is up to date"), pcell({"Town": "York"}, "Sum of Cost", cost["York"] - 53, f"York costs {num(cost['York'] - 53)} now")],
+             "solution": ["Show Details of Sum of Cost: Town = York", "C5: 5", "Refresh the pivot table"]},
+        ]}
+
+
+# ---------- The project ----------
+GOLF_HEAD = ["Date", "Course", "Players", "Takings", "Costs"]
+GOLF = [[f"{d.split('/')[0]:0>2}/{d.split('/')[1]:0>2}/2026", c, str(p), str(p * (14 if c == "Space" else 12)), str(k)] for d, c, p, k in (
+    ("4/4", "Jungle", 4, 20), ("11/4", "Pirate", 6, 30), ("18/4", "Space", 2, 15), ("25/4", "Jungle", 8, 38), ("2/5", "Pirate", 5, 27), ("9/5", "Space", 7, 40), ("16/5", "Jungle", 3, 18), ("30/5", "Pirate", 10, 45),
+    ("6/6", "Space", 4, 25), ("13/6", "Jungle", 6, 28), ("20/6", "Pirate", 2, 16), ("27/6", "Space", 9, 50), ("4/7", "Jungle", 12, 52), ("11/7", "Pirate", 8, 38), ("18/7", "Space", 6, 34), ("25/7", "Jungle", 5, 24),
+    ("1/8", "Pirate", 11, 50), ("8/8", "Space", 10, 54), ("15/8", "Jungle", 7, 32), ("29/8", "Pirate", 4, 24), ("5/9", "Space", 3, 21), ("12/9", "Jungle", 10, 44), ("19/9", "Pirate", 7, 34), ("26/9", "Space", 8, 45))]
+SIZES = [("1-4", 1, 4), ("5-8", 5, 8), ("9-12", 9, 12)]
+
+
+def golf(k, course=None, size=None, months_=None):
+    """The total of column k (3 Takings, 4 Costs) of the bookings that match."""
+    return tot(GOLF, k, lambda r: (not course or r[1] == course) and (not size or size[1] <= int(r[2]) <= size[2]) and (not months_ or month(r) in months_))
+
+
+def project():
+    m = months(GOLF)
+    size = {s[0]: (golf(3, size=s), golf(3, size=s) - golf(4, size=s)) for s in SIZES}
+    T0, P0 = golf(3), golf(3) - golf(4)
+    assert list(m.values()) == [244, 314, 278, 384, 404, 358] and T0 == 1982 and P0 == 1178, (m, T0, P0)
+    assert size == {"1-4": (282, 143), "5-8": (918, 548), "9-12": (782, 487)}, size
+    marg = {k: p / t for k, (t, p) in size.items()}
+    assert [f"{x * 100:.1f}" for x in [*marg.values(), P0 / T0, sum(marg.values()) / 3]] == ["50.7", "59.7", "62.3", "59.4", "57.6"], marg
+    sp, spp = golf(3, "Space"), golf(3, "Space") - golf(4, "Space")
+    assert (sp, spp, f"{spp / sp * 100:.1f}") == (686, 402, "58.6")
+    Q2, Q3 = golf(3, months_=(4, 5, 6)), golf(3, months_=(7, 8, 9))
+    space3 = [r for r in GOLF if r[1] == "Space" and month(r) > 6]
+    assert (Q2, Q3) == (836, 1146) and [r[3] for r in space3] == ["84", "140", "42", "112"] and tot(space3, 3) == 378
+    GW = {"A": 98, "B": 70, "C": 68, "D": 72, "E": 62}
+
+    def g(then, rows=("Date",), values=("Sum of Takings",), adv=("slicer", "drill")):
+        return shop(GOLF, {"rows": list(rows), "values": list(values), "then": then} if then is not None else None, heads=GOLF_HEAD, extra_rows=1, widths=GW, adv=list(adv))
+    t2 = lambda *lines: ["Pivot table 2: " + x for x in lines]
+    BYM, THREE = ["Group Date by Months"], ("Sum of Takings", "Sum of Takings", "Sum of Takings")
+    AS = ["Show Sum of Takings2 as % of Grand Total", "Show Sum of Takings3 as Running Total In Date"]
+    SIZE2 = ["Pivot table 2 from A1:E25", *t2("Pivot rows: Players", "Pivot values: Sum of Takings", "Group Players from 1 to 12 by 4")]
+    PROF, MARG = t2("Calculated field Profit = Takings-Costs"), t2("Calculated field Margin = Profit/Takings", "Pivot value format Sum of Margin: Percentage")
+    LINK = ["Slicer Course", "Connect slicer Course to 1, 2"]
+    CH = ["Slicer Course shows all", "Group Date by Months, Quarters", "Collapse Quarters (Date)", "Pivot chart: Column", "Pivot chart title: Takings by quarter", "Pivot chart style 3", "Pivot chart field buttons: off"]
+    QF = "Quarters (Date)"
+    return {
+        "id": "moonlight-mini-golf", "title": "Quiz and Project: Moonlight Mini Golf",
+        "summary": "Check the whole section with a quiz, then build a dashboard for the manager of a mini golf centre.",
+        "steps": [
+            {"type": "learn", "title": "Section 7 in a nutshell",
+             "html": "<ul><li><strong>Group</strong> turns many dates or numbers into a few rows.</li><li><strong>Show Values As</strong> shows a percentage, a running total or a difference.</li><li>A <strong>calculated field</strong> makes a new field from a formula.</li>"
+                     "<li>A <strong>slicer</strong> filters one or more pivot tables with buttons.</li><li><strong>Expand</strong>, <strong>Collapse</strong> and <strong>Show Details</strong> take you from the total to the detail.</li></ul><p>Put these tools together, and you have a dashboard.</p><!--term-->",
+             "terms": [term("Dashboard")],
+             "image": img("dashboard-parts", "A dashboard on one sheet: a slicer at the top left, two pivot tables beside it and a chart under them. Each part answers one question"),
+             "remember": rem(21)},
+            {"type": "quiz", "ask": "A list has orders from three years. You want one row for each month of each year. How do you group the dates?",
+             "options": ["By Months and Years", "By Months only", "By Years only", "By Quarters only"], "answer": 0, "explain": "With Months only, the same month of all three years goes in one row."},
+            {"type": "quiz", "ask": "You want to see each town's sales as a part of all the sales. What do you change?",
+             "options": ["Show Values As", "Summarize Values By", "The chart style", "The slicer"], "answer": 0, "explain": "Choose % of Grand Total in Show Values As. The calculation is still Sum."},
+            {"type": "quiz", "title": "Predict the result", "ask": "A calculated field is =Profit/Sales. Row 1 has a profit of 20 and sales of 100. Row 2 has a profit of 30 and sales of 400. What does the grand total show?",
+             "options": ["10%", "13.75%", "27.5%", "50%"], "answer": 0, "explain": "Excel adds first: a profit of 50 and sales of 500. Then it divides: 50 / 500 = 10%."},
+            {"type": "quiz", "ask": "You click a slicer button. One pivot table changes, and the other one does not. Both use the same list. What do you do?",
+             "options": ["Tick both in Report Connections", "Refresh the second pivot table", "Delete the slicer", "Group the dates again"], "answer": 0, "explain": "A slicer controls only the pivot tables that it is connected to.",
+             "remember": rem(22)},
+            {"type": "quiz", "ask": "You double-click a number in a pivot table and correct a mistake on the new sheet. What happens to the pivot table?",
+             "options": ["Nothing, because the sheet is a copy", "It changes at once", "It changes after Refresh", "It shows an error"], "answer": 0, "explain": "Correct the mistake in the list. Then refresh."},
+            {"type": "quiz", "ask": "What is the best first step when you plan a dashboard?",
+             "options": ["Ask what the reader wants to know", "Choose the colours", "Make as many charts as you can", "Hide the field buttons"], "answer": 0, "explain": "The questions tell you which tables and charts you need."},
+            {"type": "code", "title": "Project, part 1: takings by month",
+             "html": "<p><strong>Moonlight Mini Golf.</strong> A mini golf centre has 3 courses. The manager wants one sheet that shows which course and which group size make the most money. The list has 24 group bookings, from April to September 2026.</p><p>Make a pivot table that shows the total <strong>Takings</strong> for each <strong>month</strong>.</p>",
+             "sheet": g(None),
+             "hint": "Click a cell in the list, then PivotTable and OK. Put Date in Rows and Takings in Values. Then group the dates by Months.",
+             "checks": [grouped("Date", ["Months"], "The dates are grouped by Months"), pcell({"Date": "Aug"}, "Sum of Takings", m["Aug"], "August has takings of 404"), pcell({}, "Sum of Takings", T0, "The grand total is 1982")],
+             "solution": ["Pivot table from A1:E25", "Pivot rows: Date", "Pivot values: Sum of Takings", *BYM]},
+            {"type": "code", "title": "Project, part 2: shares and a running total",
+             "html": "<p>Which month was the best, and how fast did the money come in?</p><ol><li>Add <strong>Takings</strong> to Values two more times.</li><li>Show <strong>Sum of Takings2</strong> as <strong>% of Grand Total</strong>.</li><li>Show <strong>Sum of Takings3</strong> as a <strong>running total</strong> in Date.</li></ol>",
+             "sheet": g(BYM),
+             "hint": "Use the arrow beside Takings in the field list, then Add to Values. The other two steps are in Value Field Settings.",
+             "checks": [shown("Sum of Takings2", "% of Grand Total", "The second value is the share of each month"), shown("Sum of Takings3", "Running Total In", "The third value is a running total", base="Date"), pcell({"Date": "Sep"}, "Sum of Takings3", T0, "In September, the running total is 1982")],
+             "solution": ["Pivot values: " + ", ".join(THREE), *AS]},
+            {"type": "code", "title": "Project, part 3: small, medium and big groups",
+             "html": "<p>Now a <strong>second</strong> pivot table. It goes under the first one.</p><ol><li>Click a cell in the list, then <strong>PivotTable</strong> and <strong>OK</strong>.</li><li>Put <strong>Players</strong> in <strong>Rows</strong> and <strong>Takings</strong> in <strong>Values</strong>.</li><li>Group the players from <strong>1</strong> to <strong>12</strong>, by <strong>4</strong>.</li></ol>",
+             "sheet": g(BYM + AS, values=THREE),
+             "hint": "Players is a number, so the tick puts it in Values. Use its arrow and choose Add to Rows. Then click a number of players, and Group Selection.",
+             "checks": [grouped("Players", {"from": 1, "to": 12, "by": 4}, "PivotTable2 groups the players from 1 to 12 by 4") | {"table": 2}, *[pcell({"Players": k}, "Sum of Takings", v[0], f"Groups of {k} players: {num(v[0])}") | {"table": 2} for k, v in size.items()]],
+             "solution": SIZE2},
+            {"type": "code", "title": "Project, part 4: profit",
+             "html": "<p>Big takings are good, but the manager wants to know the <strong>profit</strong>. In <strong>PivotTable2</strong>, make a calculated field called <strong>Profit</strong>: the takings minus the costs.</p>",
+             "sheet": g(BYM + AS + SIZE2, values=THREE),
+             "hint": "Click a number in PivotTable2 first. Then click Calculated Field. The formula is =Takings-Costs.",
+             "checks": [calc("Profit", "Takings-Costs", "Profit is the takings minus the costs") | {"table": 2}, pcell({}, "Sum of Profit", P0, f"PivotTable2 shows a total profit of {num(P0)}") | {"table": 2}],
+             "solution": PROF},
+            {"type": "code", "title": "Project, part 5: margin",
+             "html": f"<p>What part of the takings is profit? In <strong>PivotTable2</strong>, make a calculated field called <strong>Margin</strong>: the profit divided by the takings. Show it as a <strong>percentage</strong>.</p><p>Then look at the grand total. It is not the average of the three rows!</p>",
+             "sheet": g(BYM + AS + SIZE2 + PROF, values=THREE),
+             "hint": "Click a number in PivotTable2, then Calculated Field: =Profit/Takings. The number format is in Value Field Settings.",
+             "checks": [calc("Margin", "Profit/Takings", "Margin is the profit divided by the takings") | {"table": 2}, pcell({"Players": "9-12"}, "Sum of Margin", marg["9-12"], "The biggest groups have the best margin: 62.28%") | {"table": 2}, pcell({}, "Sum of Margin", P0 / T0, "The margin of all the bookings is 59.43%") | {"table": 2}],
+             "solution": MARG},
+            {"type": "code", "title": "Project, part 6: one slicer for everything",
+             "html": "<p>The manager wants to look at one course at a time.</p><ol><li>Add a slicer for <strong>Course</strong>.</li><li>Connect it to <strong>both</strong> pivot tables.</li><li>Show only <strong>Space</strong>.</li></ol>",
+             "sheet": g(BYM + AS + SIZE2 + PROF + MARG, values=THREE),
+             "hint": "Click Slicer and tick Course. Then use Report Connections under the slicer.",
+             "checks": [slicer(None, "The slicer controls both pivot tables", [1, 2], "Course"), slicer(["Space"], "The slicer shows only Space", field="Course"), pcell({}, "Sum of Takings", sp, f"PivotTable1: Space has takings of {num(sp)}"), pcell({}, "Sum of Profit", spp, f"PivotTable2: Space has a profit of {num(spp)}") | {"table": 2}],
+             "solution": [*LINK, "Slicer Course shows Space"]},
+            {"type": "code", "title": "Project, part 7: the chart",
+             "html": "<p>A picture is faster than a table. PivotTable1 shows only the takings now, so the chart stays simple.</p><ol><li>Clear the filter of the slicer.</li><li>In PivotTable1, group the dates by <strong>Months</strong> and <strong>Quarters</strong>. Then <strong>collapse</strong> the quarters.</li><li>Make a <strong>column</strong> pivot chart with the title <strong>Takings by quarter</strong>.</li><li>Choose a new style and hide the field buttons.</li></ol>",
+             "sheet": g(BYM + SIZE2 + PROF + MARG + LINK + ["Slicer Course shows Space"]),
+             "hint": "Click a month in PivotTable1 before you use Group Selection, Collapse Field and PivotChart. The buttons work for the pivot table that you clicked last.",
+             "checks": [slicer("all", "The slicer shows every course", field="Course"), pc("open", "Both quarters are closed", field=QF, shut=["Qtr2", "Qtr3"]), pcell({QF: "Qtr3"}, "Sum of Takings", Q3, "Quarter 3 has takings of 1146"), pc("chart", "The chart is a column chart with the title Takings by quarter", kind="column", title="Takings by quarter"),
+                        pc("chart", "The chart has a new style and no field buttons", style="new", buttons=False)],
+             "solution": CH},
+            {"type": "code", "title": "Project, part 8: open Quarter 3",
+             "html": "<p>Quarter 3 was the better one. The manager asks: \"Which month was the best?\" Open <strong>Quarter 3</strong> to see its months, but keep Quarter 2 closed. The chart changes too.</p>",
+             "sheet": g(BYM + SIZE2 + PROF + MARG + LINK + CH),
+             "hint": "Click the + in front of Qtr3 in PivotTable1.",
+             "checks": [pc("open", "Quarter 3 is open, and Quarter 2 is closed", field=QF, open=["Qtr3"], shut=["Qtr2"]), pcell({QF: "Qtr3", "Date": "Aug"}, "Sum of Takings", m["Aug"], "August is the best month: 404")],
+             "solution": ["Expand Quarters (Date): Qtr3"]},
+            {"type": "code", "title": "Project, part 9: the rows behind the number",
+             "html": "<p>Last question: which bookings make the number for the Space course in Quarter 3?</p><ol><li>In the slicer, choose <strong>Space</strong>.</li><li>In PivotTable1, use <strong>Show Details</strong> on the number beside <strong>Qtr3</strong>.</li></ol>",
+             "sheet": g(BYM + SIZE2 + PROF + MARG + LINK + CH + ["Expand Quarters (Date): Qtr3"]),
+             "hint": "Double-click the number beside Qtr3. On a phone, tap it and then Show Details.",
+             "checks": [slicer(["Space"], "The slicer shows only Space", field="Course"), pcell({QF: "Qtr3"}, "Sum of Takings", tot(space3, 3), f"Space has takings of {num(tot(space3, 3))} in Quarter 3"), pc("details", "The new sheet lists the 4 bookings: 84, 140, 42 and 112", at={QF: "Qtr3"}, rows=4)],
+             "solution": ["Slicer Course shows Space", "Show Details of Sum of Takings: Quarters (Date) = Qtr3"]},
+        ]}
+
+
 def main():
-    data = {"lessons": [group_lesson(), show_lesson(), calc_lesson()]}
+    data = {"lessons": [group_lesson(), show_lesson(), calc_lesson(), slicer_lesson(), chart_lesson(), project()]}
     balance(data["lessons"])
     used = [(t["word"], t["say"]) for les in data["lessons"] for st in les["steps"] for t in st.get("terms", [])]
     said = [r for les in data["lessons"] for st in les["steps"] for r in st.get("remember", [])]

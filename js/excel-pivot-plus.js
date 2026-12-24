@@ -317,10 +317,11 @@
     }
     function row() { var r = elx("div", "xl-panel-row"); Array.prototype.forEach.call(arguments, function (x) { r.appendChild(x.el); }); return r; }
     function ribbon(btn, g) {
-      btn(g, "xl-rb-adv", "Group Selection", "Group Selection: put dates or numbers into bigger groups", function () { openGroup(); });
-      btn(g, "xl-rb-adv", "Ungroup", "Ungroup: show the separate dates or numbers again", function () { ungroup(); });
-      btn(g, "xl-rb-adv", "Calculated Field\u2026", "Fields, Items, & Sets > Calculated Field: make a new field with a formula", function () { openCalc(); });
+      btn(g, "xl-rb-adv", "Group Selection", "Group Selection: put dates or numbers into bigger groups", function () { who().openGroup(); });
+      btn(g, "xl-rb-adv", "Ungroup", "Ungroup: show the separate dates or numbers again", function () { who().ungroup(); });
+      btn(g, "xl-rb-adv", "Calculated Field\u2026", "Fields, Items, & Sets > Calculated Field: make a new field with a formula", function () { who().openCalc(); });
     }
+    function who() { return k.who && k.who() || me; }   // with two pivot tables: the one that was used last
     function field() {   // the field of the date or number that was clicked last
       var P = k.P();
       if (picked && P.rows.concat(P.cols).indexOf(picked) !== -1) { return picked; }
@@ -417,6 +418,7 @@
       var P = k.P(), f = td.getAttribute("data-f"), i = td.getAttribute("data-i"), list = [];
       if (f) { picked = f; list = [["Group\u2026", openGroup], ["Ungroup", ungroup], ["Filter\u2026", function () { k.openFilter([f]); }]]; }
       else if (i !== null) { list = [["Summarize Values By\u2026", function () { k.openValue(+i); }], ["Show Values As\u2026", function () { k.openValue(+i); }], ["Value Field Settings\u2026", function () { k.openValue(+i); }]]; }
+      if (k.more) { list = list.concat(k.more(td)); }
       if (!list.length || !P) { return false; }
       k.panel.textContent = ""; k.panel.hidden = false;
       k.panel.appendChild(elx("p", "xl-panel-title", f ? "Menu for " + f : "Menu for " + K.valName(P.vals[+i])));
@@ -427,7 +429,8 @@
       k.reveal(k.panel, ul.querySelector("button"));
       return true;
     }
-    return { ribbon: ribbon, openValue: openValue, context: context, pick: function (f) { picked = f; }, picked: function () { return picked; } };
+    var me = { ribbon: ribbon, openGroup: openGroup, ungroup: ungroup, openCalc: openCalc, openValue: openValue, context: context, pick: function (f) { picked = f; }, picked: function () { return picked; } };
+    return me;
   }
 
   var api = { use: function (lib, core) { X = lib; K = core; }, derive: derive, isDate: isDate, calcOf: calcOf, calculate: calculate, order: order, show: show, isPct: isPct, uniq: uniq, plain: plain, findVal: findVal, apply: apply, parseLine: parseLine,
