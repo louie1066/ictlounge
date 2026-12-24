@@ -6820,7 +6820,7 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
 # From Section 6: shape (one of the objects "of" on slide "slide" is as asked, with any of PPT_SHAPE_KEYS, see badShape), shapes (how many objects "of", and the same keys for all of them), row (the
 # objects "of" are in a line, "how", with equal "gaps": "across" or "down", and the words in "order") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks"}
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access"}
 PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
             "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
 PPT_PIC_KEYS = {"gone", "whole", "inside", "clear", "min_w", "max_w", "box", "side", "level", "crop", "deco", "alt", "described"}
@@ -6839,6 +6839,9 @@ PPT_CHARTS = {"column": "Column", "pie": "Pie"}   # as CHARTS there
 PPT_TRANS = {"fade": (), "push": ("bottom", "left", "right", "top"), "wipe": ("right", "left", "top", "bottom"), "checker": ()}   # as TRANS there
 PPT_ANIMS = {"appear": (), "fade": (), "fly": ("bottom", "left", "right", "top"), "bounce": ()}   # as ANIMS there
 PPT_MOVE_KEYS = {"transition": {"is", "min", "max", "to", "none", "same"}, "animation": {"of", "is", "by", "to", "none"}, "reveal": {"order", "all"}, "clicks": {"is", "min", "max"}}
+# From Section 9: notes (the speaker notes of slide "slide": "min" and "max" words, "has"), number and footer (slide "slide", or every slide; "title": also on title slides or not; "is": false for none), reading (the objects in "order" are read
+# in that order) and access (the accessibility checker finds nothing)
+PPT_END_KEYS = {"notes": {"min", "max", "has"}, "number": {"title", "is"}, "footer": {"title", "is", "has"}, "reading": {"order"}, "access": set()}
 PPT_CHART_KEYS = {"gone", "kind", "cells", "max_cats", "title", "labels", "alt", "inside", "clear", "apart"}
 PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
 PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
@@ -6945,6 +6948,9 @@ def ppt_deck_problem(deck):
                 or any(set(a) - {"k", "n", "to", "by"} or a.get("k") not in PPT_ANIMS or a.get("n", 0) < 1 or a.get("to") and a["to"] not in PPT_ANIMS[a["k"]] for a in anims):
             return f"slide {n} has a transition or an animation that js/powerpoint-course.js does not know: {mov} {anims}"
         s = {**s, "pics": [{k: v for k, v in p.items() if k != "an"} for p in s.get("pics", [])]}
+        if not isinstance(s.get("notes", ""), str) or not isinstance(s.get("footer", ""), str) or s.get("number", True) is not True or len(s.get("notes", "")) > 1500 or len(s.get("footer", "")) > 60:   # Section 9
+            return f'slide {n}: "notes" and "footer" are text, and "number" is true or left out'
+        s = {k: v for k, v in s.items() if k not in ("notes", "number", "footer")}
         if set(s) - {"layout", "lock", "skin", "pics", "mov", *PPT_LAYOUTS[s["layout"]]}:
             return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", "skin", "pics", *PPT_LAYOUTS[s["layout"]]}))}'
         for p in (p for p in s.get("pics", []) if "shape" in p):   # Section 6
@@ -7025,6 +7031,8 @@ def load_pycourse(slug):
                     if check["type"] == "table" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_TABLE_KEYS):
                         sys.exit(f"{where}: a table check needs \"slide\" and some of {', '.join(sorted(PPT_TABLE_KEYS))}")
                     if course["lang"] == "slides" and check["type"] in PPT_MOVE_KEYS and (set(check) - {"type", "label", "fail", "slide"} - PPT_MOVE_KEYS[check["type"]] or check["type"] != "transition" and not check.get("slide")):
+                        sys.exit(f"{where}: a {check['type']} check has a key that js/powerpoint-course.js does not know, or no \"slide\"")
+                    if course["lang"] == "slides" and check["type"] in PPT_END_KEYS and (set(check) - {"type", "label", "fail", "slide"} - PPT_END_KEYS[check["type"]] or check["type"] in ("notes", "reading") and not check.get("slide")):
                         sys.exit(f"{where}: a {check['type']} check has a key that js/powerpoint-course.js does not know, or no \"slide\"")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
                         sys.exit(f"{where}: a chart check needs \"slide\" and some of {', '.join(sorted(PPT_CHART_KEYS))}")
@@ -8026,8 +8034,13 @@ def ppt_chart_html(o):
             f'<svg viewBox="0 0 {w:g} {h:g}"{said}>{"".join(out)}</svg></span>')
 
 
-def ppt_slide_html(slide):
-    """The boxes of one slide as plain HTML: the same as slideHtml() in js/powerpoint-course.js."""
+def ppt_foot_html(slide, n):
+    """The footer and the number of a slide (Section 9): the same as footHtml() in js/powerpoint-course.js."""
+    return (f'<span class="ppt-foot">{esc(slide["footer"])}</span>' if slide.get("footer") else "") + (f'<span class="ppt-foot is-number">{n}</span>' if slide.get("number") else "")
+
+
+def ppt_slide_html(slide, n):
+    """The boxes of slide n as plain HTML: the same as slideHtml() in js/powerpoint-course.js."""
     out = ""
     held = {p.get("box") for p in slide.get("pics", []) if "shape" not in p}   # a box with a picture in it is not drawn
     for b in (b for b in PPT_LAYOUTS[slide["layout"]] if b not in held):
@@ -8035,7 +8048,7 @@ def ppt_slide_html(slide):
         empty = not "".join(x["t"] for x in lines).strip()
         text = "".join(f'<span class="ppt-line{"" if x["t"].strip() else " is-empty"}{ppt_line_class(x["f"], b.startswith("body") and slide["layout"] != "section")}">{ppt_parts(x) or "<br>"}</span>' for x in lines)
         out += f'<span class="ppt-box ppt-box-{b} ppt-in-{slide["layout"]}{" is-empty" if empty else ""}">' + ("" if empty else f'<span class="ppt-text">{text}</span>') + "</span>"
-    return out + "".join(ppt_shape_html(p) if "shape" in p else ppt_table_html(p) if "table" in p else ppt_chart_html(p) if "chart" in p else ppt_pic_html(p) for p in slide.get("pics", []))
+    return out + "".join(ppt_shape_html(p) if "shape" in p else ppt_table_html(p) if "table" in p else ppt_chart_html(p) if "chart" in p else ppt_pic_html(p) for p in slide.get("pics", [])) + ppt_foot_html(slide, n)
 
 
 def pc_deck_static(deck, caption=""):
@@ -8043,7 +8056,7 @@ def pc_deck_static(deck, caption=""):
     label = f' role="group" aria-label="{esc(caption)}"' if caption else ""
     one = len(deck["slides"]) == 1
     return (f'<div class="ppt-static{" is-one" if one else ""}"{label}>' + "".join(
-        f'<div class="ppt-static-item"><div class="ppt-slide{ppt_skin_class(s.get("skin", ""))}">{ppt_slide_html(s)}</div>' + ("" if one else f'<p class="ppt-static-n">Slide {n}</p>') + "</div>"
+        f'<div class="ppt-static-item"><div class="ppt-slide{ppt_skin_class(s.get("skin", ""))}">{ppt_slide_html(s, n)}</div>' + ("" if one else f'<p class="ppt-static-n">Slide {n}</p>') + "</div>"
         for n, s in enumerate(deck["slides"], 1)) + "</div>\n")
 
 

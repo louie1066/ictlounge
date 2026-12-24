@@ -7,8 +7,8 @@ from pathlib import Path
 from make_powerpoint_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "powerpoint-course"
-BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides", 3: "section-3-text-on-slides", 4: "section-4-themes-and-backgrounds", 5: "section-5-pictures", 6: "section-6-shapes-and-text-boxes", 7: "section-7-tables-and-charts", 8: "section-8-transitions-and-animations"}   # section number -> its picture
-HALF = set()   # sections with lessons but no notes page and practice files yet
+BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides", 3: "section-3-text-on-slides", 4: "section-4-themes-and-backgrounds", 5: "section-5-pictures", 6: "section-6-shapes-and-text-boxes", 7: "section-7-tables-and-charts", 8: "section-8-transitions-and-animations", 9: "section-9-ready-to-present"}   # section number -> its picture
+HALF = {9}   # sections with lessons but no notes page and practice files yet
 PRACTICE_TEXT = {2: "It has another mixed-up talk, about starting a book club, so you can do the same jobs in the real program.",
                  3: "It is another talk with too much text, about baking bread, so you can do the same jobs in the real program.",
                  4: "It is another talk with a mix of looks, about looking after a bike, so you can do the same jobs in the real program.",
