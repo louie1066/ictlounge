@@ -21,7 +21,9 @@
   const ICONS = { terminator: "M11 6H29A8 8 0 0 1 29 22H11A8 8 0 0 1 11 6Z", input: "M9 6H37L31 22H3Z", output: "M9 6H37L31 22H3Z", process: "M4 6H36V22H4Z", decision: "M20 2L37 14L20 26L3 14Z", subroutine: "M4 6H36V22H4ZM9 6V22M31 6V22" };
   const ABOUT = { terminator: "Terminator: where the flowchart starts or stops", process: "Process: something is worked out or done", io: "Input / output: a value goes in, or something is shown", decision: "Decision: a question with two answers", subroutine: "Subroutine: a job with its own flowchart" };
   const ZOOMS = [0.25, 0.33, 0.5, 0.67, 0.8, 1, 1.25, 1.5, 2, 2.5, 3];
+  const HOW = "Press Run to watch the flowchart, or Step to follow it one symbol at a time.";
   const STILL = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const MOUSE = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
   let boards = 0;
 
   function svg(tag, attrs, parent) {
@@ -38,6 +40,7 @@
   function create(host, options) {
     const o = Object.assign({ examples: [], symbols: Object.keys(ADD), edit: true, run: true, check: true }, options);
     const id = "fc" + (++boards);
+    function checkHtml() { return o.edit && o.check ? '<div class="fc-checkbox">' + button("data-check", "Check my flowchart") + '<p class="fc-checked" data-checked role="status" aria-live="polite" hidden></p><ul class="fc-problems" data-problems hidden></ul></div>' : ""; }
     host.classList.add("fc");
     host.innerHTML =
       (o.examples.length ? '<div class="nt-controls"><div><label for="' + id + '-ex">Start from an example</label><select id="' + id + '-ex" class="pdf-text" data-example><option value="">Choose an example</option></select></div></div>' : "") +
@@ -46,34 +49,33 @@
         '<textarea id="' + id + '-code" class="pdf-text fc-codetext" data-code rows="9" maxlength="6000" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>' +
         '<div class="nt-buttons tt-buttons"><button type="button" class="quiz-button" data-draw>Draw flowchart</button></div><p class="nt-message nt-error" data-codemessage role="status" aria-live="polite"></p></div></details>' : "") +
       '<div class="lg-stage fc-stage" data-stage>' +
-      (o.edit ? '<p class="lg-add-title">Add a symbol</p><div class="lg-palette fc-palette" role="group" aria-label="Add a symbol">' +
-        o.symbols.map(function (k) { return '<button type="button" class="quiz-button pdf-secondary fc-add" data-add="' + k + '"><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true" focusable="false"><path class="fc-shape fc-' + ADD[k][0] + '" d="' + ICONS[k] + '"/></svg><span>' + ADD[k][1] + "</span></button>"; }).join("") + "</div>" +
-        '<div class="fc-edit"><div class="fc-textbox"><label for="' + id + '-text" data-textlabel>Text in the symbol</label><div class="lg-row"><textarea id="' + id + '-text" class="pdf-text tt-input" data-text rows="2" maxlength="' + F.MAX_TEXT + '" spellcheck="false" autocomplete="off" autocapitalize="off" disabled></textarea>' +
+      // Add a symbol, then change it. The buttons for the whole board are under it, and Run is beside it (under it on phones).
+      (o.edit ? '<p class="fc-title">Add a symbol</p><div class="fc-palette" role="group" aria-label="Add a symbol">' +
+        o.symbols.map(function (k) { return '<button type="button" class="lb-add fc-add" data-add="' + k + '"><svg viewBox="0 0 40 28" width="40" height="28" aria-hidden="true" focusable="false"><path class="fc-shape fc-' + k + '" d="' + ICONS[k] + '"/></svg><span>' + ADD[k][1] + "</span></button>"; }).join("") + "</div>" +
+        '<p class="fc-title">Change the selected symbol</p><div class="fc-edit"><div class="fc-textbox"><label for="' + id + '-text" data-textlabel>Text in the symbol</label><div class="lg-row"><textarea id="' + id + '-text" class="pdf-text tt-input" data-text rows="2" maxlength="' + F.MAX_TEXT + '" spellcheck="false" autocomplete="off" autocapitalize="off" disabled></textarea>' +
         button('data-arrow aria-label="Put in the arrow sign, which gives a variable a value" title="Gives a variable a value: Total \u2190 5" disabled', "\u2190") + "</div></div>" +
-        '<div class="fc-joinbox"><label for="' + id + '-join">Join an arrow to</label><select id="' + id + '-join" class="pdf-text" data-join disabled><option value="">Choose a symbol</option></select></div></div>' +
-        '<div class="nt-buttons tt-buttons fc-actions">' + button("data-undo disabled", "Undo") + button("data-redo disabled", "Redo") + button("data-delete disabled", "Delete selected") +
-        button("data-swap hidden", "Swap") + button("data-clear", "Clear the board") + (o.check ? button("data-check", "Check my flowchart") : "") + '<label class="fc-words">Answers <select class="pdf-text" data-words autocomplete="off"><option value="Yes">Yes / No</option><option value="True">True / False</option></select></label></div>' : "") +
-      '<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p><ul class="fc-problems" data-problems hidden></ul>' +
-      '<div class="lg-tools"><div class="lg-tool-group" role="group" aria-label="Zoom">' + button('data-zoom="out" aria-label="Zoom out"', "&minus;") + '<span class="lg-zoom-level" data-zoom-level>100%</span>' +
-      button('data-zoom="in" aria-label="Zoom in"', "+") + button('data-zoom="fit"', "Fit") + "</div>" +
-      '<div class="lg-tool-group" role="group" aria-label="Board size">' + button('data-height="150"', "Bigger board").replace("pdf-secondary", "pdf-secondary lg-height") + button('data-height="-150"', "Smaller board").replace("pdf-secondary", "pdf-secondary lg-height") + button("data-full", "Full screen") + "</div>" +
-      '<label class="lg-bits"><input type="checkbox" data-colour checked autocomplete="off"> Colours</label>' +
-      "</div>" +
+        '<div class="fc-joinbox"><label for="' + id + '-join">Join an arrow to</label><select id="' + id + '-join" class="pdf-text" data-join disabled><option value="">Choose a symbol</option></select></div>' +
+        '<div class="fc-editbuttons">' + button("data-swap hidden", "Swap") + button("data-delete disabled", "Delete") + "</div></div>" : "") +
+      '<p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>' + (o.run ? "" : checkHtml()) +
       '<div class="fc-main' + (o.run ? "" : " fc-main--wide") + '"><div class="lg-frame fc-frame" data-frame tabindex="0" role="region" aria-label="Flowchart board"><svg class="lg-board fc-board" data-board xmlns="' + NS + '" role="group" aria-label="Flowchart"></svg></div>' +
-      (o.run ? '<div class="fc-run" role="group" aria-label="Run the flowchart"><p class="lg-add-title">Run the flowchart</p><div class="fc-runbuttons">' + button("data-step", "Step") + button("data-auto", "Run") + button("data-end", "Run to end") + button("data-stop disabled", "Stop") + "</div>" +
-        '<label class="fc-speed">Slow <input type="range" data-speed min="1" max="10" value="5" autocomplete="off" aria-label="Speed"> Fast</label>' +
-        '<p class="fc-now" data-now role="status" aria-live="polite">Press Step to follow the flowchart one symbol at a time, or Run to watch it.</p>' +
+      '<div class="fc-bar">' + (o.edit ? '<div class="lg-tool-group" role="group" aria-label="Changes">' + button("data-undo disabled", "Undo") + button("data-redo disabled", "Redo") + button("data-clear", "Clear board") + "</div>" : "") +
+      '<div class="lg-tool-group" role="group" aria-label="Zoom">' + button('data-zoom="out" aria-label="Zoom out"', "&minus;") + '<span class="lg-zoom-level" data-zoom-level>100%</span>' +
+      button('data-zoom="in" aria-label="Zoom in"', "+") + button('data-zoom="fit"', "Fit") + "</div>" +
+      '<div class="lg-tool-group" role="group" aria-label="Board size">' + button('data-height="150"', "Bigger board").replace("pdf-secondary", "pdf-secondary lg-height") + button('data-height="-150"', "Smaller board").replace("pdf-secondary", "pdf-secondary lg-height") + button("data-full", "Full screen") + "</div></div>" +
+      (o.run ? '<div class="fc-run" role="group" aria-label="Run the flowchart"><p class="fc-title">Run the flowchart</p><div class="fc-runbuttons"><button type="button" class="quiz-button" data-auto>Run</button>' + button("data-step", "Step") + button("data-end", "Run to end") + button("data-stop disabled", "Stop") + "</div>" +
+        '<p class="fc-now" data-now role="status" aria-live="polite">' + HOW + "</p>" +
         '<form class="fc-ask" data-ask hidden><label for="' + id + '-ans" data-asklabel></label><div class="lg-row" data-asktyped><input type="text" id="' + id + '-ans" class="pdf-text tt-input" data-answer maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" class="quiz-button">Enter</button></div>' +
         '<div class="lg-row" data-askyes hidden><button type="button" class="quiz-button" data-yes></button><button type="button" class="quiz-button" data-no></button></div></form>' +
+        '<label class="fc-speed">Slow <input type="range" data-speed min="1" max="10" value="5" autocomplete="off" aria-label="Speed"> Fast</label>' + checkHtml() +
         '<p class="fc-label">Output</p><div class="fc-output" data-output tabindex="0" role="log" aria-label="Output"></div>' +
         '<p class="fc-label">Trace table</p><div class="fc-trace" data-trace tabindex="0" role="region" aria-label="Trace table"></div></div>' : "") + "</div></div>" +
       (o.run ? '<details class="nt-working lg-why" data-why><summary>Click to see what happened at each step, and why</summary><div class="nt-working-body" data-whybody></div></details>' : "") +
-      (o.files ? '<div class="fc-files"><div><label for="' + id + '-name">Name of your flowchart</label><input type="text" id="' + id + '-name" class="pdf-text" data-name value="My flowchart" maxlength="60" autocomplete="off"></div><div class="nt-buttons tt-buttons">' +
+      (o.files ? '<div class="fc-files"><div><label for="' + id + '-name">Name of your flowchart</label><input type="text" id="' + id + '-name" class="pdf-text" data-name value="My flowchart" maxlength="60" autocomplete="off"></div>' + (o.edit ? '<div class="fc-words"><label for="' + id + '-words">Decision answers</label><select id="' + id + '-words" class="pdf-text" data-words autocomplete="off"><option value="Yes">Yes / No</option><option value="True">True / False</option></select></div>' : "") + '<div class="nt-buttons tt-buttons">' +
         button("data-save", "Save") + button("data-open", "Open") + '<button type="button" class="quiz-button" data-picture>Download picture</button></div><input type="file" data-file accept=".json,application/json" hidden></div>' : "");
 
     function $(name) { return host.querySelector("[data-" + name + "]"); }
     function on(name, event, fn) { const e = $(name); if (e) { e.addEventListener(event, fn); } }
-    const board = $("board"), frame = $("frame"), stage = $("stage"), message = $("message"), textBox = $("text"), joinBox = $("join"), problems = $("problems");
+    const board = $("board"), frame = $("frame"), stage = $("stage"), message = $("message"), textBox = $("text"), joinBox = $("join"), problems = $("problems"), checked = $("checked");
 
     let chart = { words: ["Yes", "No"], shapes: [], lines: [] }, paths = {};
     let picked = null;       // { kind: "shape" | "line", id }
@@ -100,8 +102,9 @@
       changed();
     }
     function remember(before) { past.push(before); if (past.length > 100) { past.shift(); } future = []; }
+    function hideProblems() { if (problems) { problems.hidden = checked.hidden = true; } }
     function changed() {
-      problems.hidden = true;
+      hideProblems();
       stopRun();
       render();
       if (o.onChange) { o.onChange(); }
@@ -154,7 +157,7 @@
       zoom = Math.min(isFull() && !whole ? 1.25 : 1, c.w ? w / c.w : 1);
       if (whole) { zoom = Math.min(zoom, frame.clientHeight / c.h); }
       zoom = Math.max(whole ? ZOOMS[0] : 0.7, zoom);
-      fitHeight = Math.min(620, Math.max(w < 500 ? 380 : 460, Math.ceil(c.h * zoom) + 4));
+      fitHeight = Math.min(w < 500 ? 400 : 620, Math.max(w < 500 ? 360 : 460, Math.ceil(c.h * zoom) + 4));
       autoFit = !whole;
     }
     function setZoom(z, cx, cy) {      // keeps the same spot of the chart under the point (cx, cy) of the frame
@@ -192,7 +195,6 @@
       const focused = document.activeElement && board.contains(document.activeElement) && document.activeElement.getAttribute("data-shape");
       paths = F.routes(chart);
       sizeBoard();
-      board.classList.toggle("fc--plain", !$("colour").checked);
       while (board.firstChild) { board.removeChild(board.firstChild); }
       chart.lines.forEach(function (l) {
         const p = paths[l.id];
@@ -207,8 +209,8 @@
         const g = svg("g", { "data-shape": s.id, transform: "translate(" + s.x + " " + s.y + ")", tabindex: "0", role: o.edit ? "button" : "img",
           "class": "fc-part" + (pick ? " fc-picked" : "") + (runner && runner.at === s.id ? " fc-now-part" : ""), "aria-label": F.NAMES[s.type] + ": " + (s.text.replace(/\s+/g, " ").trim() || "empty") + (pick ? ", selected" : "") }, board);
         if (pick) { svg("rect", { x: -z.w / 2 - 6, y: -6, width: z.w + 12, height: z.h + 12, rx: 6, "class": "lg-select-box" }, g); }
-        svg("path", { d: d[0], "class": "fc-shape fc-" + s.type }, g);
-        if (d[1]) { svg("path", { d: d[1], "class": "fc-shape fc-inner fc-" + s.type }, g); }
+        svg("path", { d: d[0], "class": "fc-shape fc-" + kindOf(s) }, g);
+        if (d[1]) { svg("path", { d: d[1], "class": "fc-shape fc-inner fc-" + kindOf(s) }, g); }
         z.lines.forEach(function (t, i) { svg("text", { x: 0, y: F.textY(z, i), "class": "fc-text" }, g).textContent = t; });
         if (o.edit) {
           F.SIDES.forEach(function (side) {        // joining points: shown on the selected symbol, under the mouse, and on every symbol while joining
@@ -230,6 +232,7 @@
       showEdit();
       showTip();
     }
+    function kindOf(s) { return s.type === "io" ? (/^\s*(output|print|display)\b/i.test(s.text) ? "output" : "input") : s.type; }
     function isPicked(kind, id2) { return !!picked && picked.kind === kind && picked.id === id2; }
 
     function showEdit() {
@@ -245,7 +248,7 @@
       $("delete").disabled = !picked;
       $("swap").hidden = !(l && l.label);
       $("swap").textContent = "Swap " + w[0] + " and " + w[1];
-      $("words").value = w[0];
+      if ($("words")) { $("words").value = w[0]; }
       joinBox.disabled = !s || F.isStop(s) || chart.shapes.length < 2;
       while (joinBox.options.length > 1) { joinBox.remove(1); }
       if (!joinBox.disabled) { chart.shapes.forEach(function (t) { if (t !== s && !(t.type === "terminator" && F.isStart(t))) { joinBox.add(new Option(shortText(t), t.id)); } }); }
@@ -311,7 +314,7 @@
       if (autoFit) { paths = F.routes(chart); fit(); render(); }
       say(what[1] + " symbol added." + words + (s.type === "terminator" ? "" : " Now change its text."));
       reveal(s, Infinity);
-      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && s.type !== "terminator") { textBox.focus({ preventScroll: true }); textBox.select(); }
+      if (MOUSE && s.type !== "terminator") { textBox.focus({ preventScroll: true }); textBox.select(); }
     }
 
     function bestSide(a, b) {      // the side of b that faces a
@@ -380,13 +383,15 @@
       const list = F.check(chart), bad = list.filter(function (f) { return !f.tip; });
       problems.innerHTML = "";
       problems.hidden = !list.length;
-      say(!list.length ? "No problems found. Now run it to see if it gives the right answers." : bad.length ? plural(bad.length, "problem") + " found. Tap one to see where it is." : "It is ready to run. " + plural(list.length, "tip") + " below.", bad.length > 0);
+      checked.hidden = false;
+      checked.classList.toggle("nt-error", bad.length > 0);
+      checked.textContent = !list.length ? "No problems found. Now run it to see if it gives the right answers." : bad.length ? plural(bad.length, "problem") + " found. Tap one to see where it is." : "It is ready to run. " + plural(list.length, "tip") + " below.";
       list.forEach(function (f) {
         const li = el("li", f.tip ? "fc-tip" : ""), text = (f.tip ? "Tip: " : "") + f.text;
         if (!f.shape) { li.textContent = text; } else {
           const b = el("button", "fc-find", text);
           b.type = "button";
-          b.addEventListener("click", function () { picked = { kind: "shape", id: f.shape }; render(); reveal(find(f.shape), Infinity); });
+          b.addEventListener("click", function () { picked = { kind: "shape", id: f.shape }; render(); showBoard(); reveal(find(f.shape), Infinity); });
           li.appendChild(b);
         }
         problems.appendChild(li);
@@ -394,6 +399,13 @@
     }
 
     // ---------- Running ----------
+
+    // Run, Step, an answer or a problem in the list: glide to the board, unless all of it can be seen already
+    function showBoard() {
+      const r = frame.getBoundingClientRect(), under = isFull() ? 0 : parseFloat(window.getComputedStyle(frame).scrollMarginTop) || 0;
+      if (r.top >= under - 14 && r.bottom <= window.innerHeight) { return; }
+      frame.scrollIntoView({ behavior: STILL ? "auto" : "smooth", block: "start" });
+    }
 
     function stopRun() {
       if (!o.run) { return; }
@@ -434,7 +446,7 @@
       render();
       $("stop").disabled = !r;
       $("step").disabled = $("end").disabled = asks;
-      $("now").textContent = !r ? "Press Step to follow the flowchart one symbol at a time, or Run to watch it." : r.error || (r.state === "input" ? "The flowchart is waiting for a value." : r.state === "ask" ? "You decide." : last ? last.text : "");
+      $("now").textContent = !r ? HOW : r.error || (r.state === "input" ? "The flowchart is waiting for a value." : r.state === "ask" ? "You decide." : last ? last.text : "");
       $("now").classList.toggle("nt-error", !!r && r.state === "error");
       $("ask").hidden = !asks;
       if (asks) {
@@ -443,7 +455,7 @@
         $("asklabel").textContent = typedAnswer ? "Type a value for " + r.wants : r.wants;
         $("yes").textContent = chart.words[0]; $("no").textContent = chart.words[1];
         if (typedAnswer) { $("answer").value = ""; }
-        if (follow) { (typedAnswer ? $("answer") : $("yes")).focus({ preventScroll: window.innerWidth >= 1024 }); }
+        if (follow && MOUSE) { (typedAnswer ? $("answer") : $("yes")).focus({ preventScroll: true }); }      // on a phone the keyboard would cover the board
       }
       const out = $("output");
       out.textContent = r ? r.output.join("\n") : "";
@@ -563,7 +575,7 @@
         else if (pending.id === d.pin.id) { pending = null; say("Arrow cancelled."); }
         else { const a = pending; pending = null; join(a.id, a.side, d.pin.id, Math.hypot(d.sx - d.from[0], d.sy - d.from[1]) < 11 ? d.pin.side : null); }    // a finger in the middle of the symbol means the symbol, not its dot
       } else if (d.shape) {
-        if (d.moved) { if (JSON.stringify(chart) !== d.before) { remember(d.before); if (o.onChange) { o.onChange(); } } problems.hidden = true; picked = { kind: "shape", id: d.shape.id }; }
+        if (d.moved) { if (JSON.stringify(chart) !== d.before) { remember(d.before); if (o.onChange) { o.onChange(); } } hideProblems(); picked = { kind: "shape", id: d.shape.id }; }
         else if (pending) { const a = pending; pending = null; if (a.id === d.shape.id) { say("Arrow cancelled."); } else { join(a.id, a.side, d.shape.id); } }
         else {
           picked = { kind: "shape", id: d.shape.id };
@@ -608,7 +620,6 @@
     on("text", "blur", function () { typing = null; });
     on("arrow", "click", function () { textBox.setRangeText(" \u2190 ", textBox.selectionStart, textBox.selectionEnd, "end"); textBox.value = textBox.value.replace(/ {2,}\u2190/g, " \u2190").replace(/\u2190 {2,}/g, "\u2190 "); typed(); textBox.focus(); });
     on("join", "change", function () { const s = pickedShape(); if (s && joinBox.value) { join(s.id, null, Number(joinBox.value)); } });
-    on("colour", "change", render);
     host.querySelectorAll("[data-zoom]").forEach(function (b) {
       b.addEventListener("click", function () {
         const what = b.getAttribute("data-zoom");
@@ -635,11 +646,11 @@
     }, { passive: false });
 
     if (o.run) {
-      on("step", "click", function () { pause(); moveOn(); });
-      on("auto", "click", function () { if (timer) { pause(); } else if (runner && (runner.state === "input" || runner.state === "ask")) { timer = -1; $("auto").textContent = "Pause"; } else { auto(); } });
-      on("end", "click", toEnd);
+      on("step", "click", function () { pause(); showBoard(); moveOn(); });
+      on("auto", "click", function () { if (timer) { pause(); return; } showBoard(); if (runner && (runner.state === "input" || runner.state === "ask")) { timer = -1; $("auto").textContent = "Pause"; } else { auto(); } });
+      on("end", "click", function () { showBoard(); toEnd(); });
       on("stop", "click", stopRun);
-      on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "") { $("now").textContent = "Type a value first."; } else { reply(v); } } });
+      on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "") { $("now").textContent = "Type a value first."; } else { const phone = !MOUSE; if (phone) { $("answer").blur(); } reply(v); window.setTimeout(showBoard, phone ? 350 : 0); } } });      // on a phone, wait for the keyboard to close
       on("yes", "click", function () { reply("yes"); });
       on("no", "click", function () { reply("no"); });
       on("why", "toggle", showWhy);
@@ -697,7 +708,7 @@
     });
     on("picture", "click", function () {
       if (!chart.shapes.length) { say("The board is empty, so there is no picture to download.", true); return; }
-      const code = F.toSvg(chart, { colour: $("colour").checked }), img = new Image();
+      const code = F.toSvg(chart, {}), img = new Image();
       img.onload = function () {
         const scale = Math.min(2, 8000 / Math.max(img.width, img.height)), c = el("canvas");      // twice the size, so it is sharp when printed
         c.width = img.width * scale; c.height = img.height * scale;
