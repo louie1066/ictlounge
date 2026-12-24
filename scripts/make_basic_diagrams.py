@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from make_html_diagrams import INK, LINE, BLUE, PURPLE, GREEN, AMBER, RED, C_TEXT, svg, text, box, arrow, code_panel   # noqa: E402
 from make_basic_section1 import ALT   # noqa: E402
 import make_basic_section2   # noqa: E402,F401  (adds its alt text to ALT)
+import make_basic_section3   # noqa: E402,F401
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "basic-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -278,6 +279,210 @@ def section_2():
         box(190, 376, 300, 56, GREY, rx=10), text(340, 412, "Show the number", size=23, bold=True)])
 
 
+WORD_RE = re.compile(r'"[^"]*"|\b(?:GO TO|PRINT|LET|FOR|TO|NEXT|STEP|IF|THEN|INK|PAPER|BORDER|CLS|AT|BEEP|PAUSE|INT|RND|STOP|INPUT)\b|^\d+|[^"A-Z]+|.')
+
+
+def prog3(x, y, w, rows, size=21, pad=14, h=None):
+    """Like prog, but every BASIC word in the line has its colour."""
+    lines = [[(t, STR if t[0] == '"' else NUM if k == 0 and t.isdigit() else WORD if t[0].isupper() and len(t) > 1 else C_TEXT) for k, t in enumerate(WORD_RE.findall(r))] for r in rows]
+    return code_panel(x, y, w, h or round(pad * 2 + size * 1.45 * len(rows)), lines, size=size, pad=pad)
+
+
+COLOURS = (("black", "#000000"), ("blue", "#0000cd"), ("red", "#cd0000"), ("magenta", "#cd00cd"), ("green", "#00cd00"), ("cyan", "#00cdcd"), ("yellow", "#cdcd00"), ("white", "#cdcdcd"))   # as js/basic-run.js draws them
+
+
+def tv(x, y, w, h, border, paper, edge=16):
+    """A TV screen in the colours of BASIC: the border and the paper."""
+    return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#1e293b"/>', f'<rect x="{x + 8}" y="{y + 8}" width="{w - 16}" height="{h - 16}" fill="{border}"/>',
+            f'<rect x="{x + 8 + edge}" y="{y + 8 + edge}" width="{w - 16 - 2 * edge}" height="{h - 16 - 2 * edge}" fill="{paper}"/>']
+
+
+def number_line(y, x0, gap, last, on, col, size=22):
+    """A line of numbers 0 to last. The ones in on are in coloured circles, with a hop from one to the next."""
+    out = [f'<path d="M{x0} {y}H{x0 + gap * last}" stroke="{LINE}" stroke-width="4"/>']
+    for a, b in zip(on, on[1:]):
+        xa, xb = x0 + gap * a, x0 + gap * b
+        out.append(arrow(f"M{xa} {y - 22}Q{(xa + xb) / 2} {y - 34 - 9 * (b - a)} {xb - 3} {y - 25}", width=3, color=col[1]))
+    for n in range(last + 1):
+        x = x0 + gap * n
+        out += [f'<circle cx="{x}" cy="{y}" r="18" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>', text(x, y + 8, str(n), size=size, bold=True, fill=col[1])] if n in on else [
+            f'<path d="M{x} {y - 9}V{y + 9}" stroke="{LINE}" stroke-width="3"/>', text(x, y + 36, str(n), size=19, fill=LINE)]
+    return out
+
+
+def section_3():
+    # 1. GO TO makes a loop
+    write("go-to-loop", [
+        head("GO TO jumps back"), *prog3(70, 110, 260, ['10 PRINT "Hi"', "20 GO TO 10"], size=28, pad=24), arrow("M70 194H34V146H60", width=6, color=PURPLE[1]),
+        text(190, 280, "Line 20 sends BASIC", size=23, bold=True, fill=PURPLE[1]), text(190, 310, "back to line 10.", size=23, bold=True, fill=PURPLE[1]), arrow("M344 160H404", width=6), *screen(416, 84, 200, 262, ["Hi"] * 6, size=26),
+        text(320, 400, "The two lines run again and again.", size=25, bold=True), text(320, 438, "Press Stop to end the program.", size=24)])
+
+    # 2. The right line
+    parts = [head("Where should the jump go?")]
+    for x, to, out, col, a, b, top in ((44, 20, ["1", "2", "3"], GREEN, "Right: line 10 runs", "only once", 154), (364, 10, ["1", "1", "1"], RED, "Wrong: line 10 sets n", "to 1 each time", 122)):
+        parts += [*prog3(x, 76, 246, ["10 LET n=1", "20 PRINT n", "30 LET n=n+1", f"40 GO TO {to}"], size=25, pad=20), arrow(f"M{x} 214H{x - 26}V{top - 8 if to == 20 else 112}H{x - 6}", width=5, color=col[1]),
+                  arrow(f"M{x + 123} 268V296", width=5), *screen(x + 38, 306, 170, 96, out[:2], size=22), text(x + 160, 374, "...", size=30, bold=True), text(x + 116, 434, a, size=22, bold=True, fill=col[1]), text(x + 116, 462, b, size=22, bold=True, fill=col[1])]
+    write("jump-to-the-right-line", parts + ['<path d="M320 70V466" stroke="#cbd5e1" stroke-width="3"/>'])
+
+    # 3. BASIC and Python
+    parts = [head("The same loop, then and now")]
+    for x, t, col, note in ((20, "BASIC, 1982", BLUE, "jumps to a line number"), (335, "Python, today", GREEN, "repeats the lines under it")):
+        parts += [box(x, 72, 285, 46, col, rx=23), text(x + 142, 103, t, size=24, bold=True, fill=col[1]), text(x + 142, 268, note, size=21, bold=True, fill=col[1])]
+    parts += [*prog3(20, 136, 285, ['10 PRINT "Hi"', "20 GO TO 10"], size=25, pad=18), *code_panel(335, 136, 285, 108, [[("while ", WORD), ("True:", NUM)], [("    print(", C_TEXT), ('"Hi"', STR), (")", C_TEXT)]], size=25, pad=18),
+              arrow("M162 284V320H214", width=5), arrow("M478 284V320H426", width=5), *screen(224, 290, 192, 116, ["Hi", "Hi"], size=28), text(376, 380, "...", size=30, bold=True), text(320, 446, "Both loops go on until you stop them.", size=24, bold=True)]
+    write("go-to-and-while", parts)
+
+    # 4. The counter, turn by turn
+    parts = [head("Follow the counter t"), *[text(x, 84, s, size=20, bold=True, fill=LINE) for x, s in ((76, "t"), (212, "Screen shows"), (366, "Add 1"), (538, "Is t less than 4?"))]]
+    for k, (t, col) in enumerate(((1, BLUE), (2, PURPLE), (3, AMBER))):
+        y = 100 + k * 92
+        parts += [box(36, y, 80, 70, col, rx=10), text(76, y + 48, str(t), size=38, bold=True, mono=True), box(134, y, 156, 70, ("#ffffff", LINE), rx=6), text(212, y + 45, f"Try {t}", size=28, mono=True), text(366, y + 45, f"t is now {t + 1}", size=23, bold=True),
+                  arrow(f"M424 {y + 36}H448", width=4), box(458, y, 160, 70, GREEN if t < 3 else RED, rx=10), text(538, y + 31, f"{t + 1}<4 is " + ("true" if t < 3 else "false"), size=22, bold=True), text(538, y + 58, "jump back" if t < 3 else "go on", size=21)]
+    write("counter-steps", parts + [arrow("M538 358V384H432", width=5), box(210, 370, 212, 50, GREY, rx=8), text(316, 403, "End", size=28, mono=True), text(320, 456, "Three turns, and then the loop ends.", size=24, bold=True)])
+
+    # 5. The shorter game
+    parts = [head("Write the guess lines once"), text(160, 86, "Section 2: 18 lines", size=23, bold=True, fill=RED[1]), text(480, 86, "Now: 13 lines", size=23, bold=True, fill=GREEN[1])]
+    for k, (s, col, h) in enumerate((("Pick a number", GREY, 44), ("Lines for guess 1", BLUE, 66), ("Lines for guess 2", BLUE, 66), ("Lines for guess 3", BLUE, 66), ("Show the number", GREY, 44))):
+        y = (102, 156, 232, 308, 384)[k]
+        parts += [box(40, y, 240, h, col, rx=8), text(160, y + h / 2 + 8, s, size=23, bold=True)]
+    for s, col, y, h in (("Pick a number", GREY, 102, 44), ("Set the counter to 1", PURPLE, 156, 50), ("Guess lines", BLUE, 218, 66), ("Add 1 to the counter", PURPLE, 296, 40), ("Under 4? Jump back", PURPLE, 344, 40), ("Show the number", GREY, 396, 44)):
+        parts += [box(350, y, 240, h, col, rx=8), text(470, y + h / 2 + 8, s, size=22, bold=True)]
+    write("guess-shorter", parts + [arrow("M592 364H622V250H602", width=5, color=PURPLE[1]), '<path d="M315 70V440" stroke="#cbd5e1" stroke-width="3"/>'])
+
+    # 6. FOR ... NEXT
+    write("for-next-flow", [
+        head("How FOR and NEXT work"), *prog3(30, 80, 270, ["10 FOR n=1 TO 5", "20 PRINT n", "30 NEXT n", '40 PRINT "Done"'], size=25, pad=22, h=190),
+        box(370, 76, 240, 60, BLUE, rx=30), text(490, 114, "Start: n is 1", size=24, bold=True), arrow("M490 138V162", width=5), box(370, 172, 240, 60, GREEN, rx=10), text(490, 210, "Show n", size=24, bold=True), arrow("M490 234V258", width=5),
+        box(370, 268, 240, 84, AMBER, rx=10), text(490, 302, "Add 1 to n.", size=23, bold=True), text(490, 332, "Is it 5 or less?", size=23, bold=True), arrow("M370 310H336V202H360", width=5, color=GREEN[1]), text(300, 300, "yes", size=23, bold=True, fill=GREEN[1]),
+        arrow("M490 354V390", width=5), text(520, 382, "no", size=23, bold=True, fill=RED[1]), box(370, 400, 240, 54, GREY, rx=10), text(490, 435, "Show Done", size=24, bold=True), *screen(40, 330, 250, 100, []), text(165, 372, "1, 2, 3, 4, 5", size=26, bold=True), text(165, 408, "then Done", size=26, bold=True)])
+
+    # 7. GO TO or FOR
+    parts = [head("Two ways to count to 3")]
+    for x, t, rows, col, n1, n2 in ((20, "With GO TO", ["10 LET n=1", "20 PRINT n", "30 LET n=n+1", "40 IF n<4 THEN GO TO 20"], AMBER, "4 lines:", "you do the counting"), (350, "With FOR...NEXT", ["10 FOR n=1 TO 3", "20 PRINT n", "30 NEXT n"], GREEN, "3 lines:", "BASIC does the counting")):
+        w = 320 if x == 20 else 270
+        parts += [text(x + w / 2, 92, t, size=25, bold=True, fill=col[1]), *prog3(x, 110, w, rows, size=20, pad=16, h=150), text(x + w / 2, 312, n1, size=23, bold=True, fill=col[1]), text(x + w / 2, 340, n2, size=22)]
+    write("counter-or-for", parts + [*screen(240, 360, 160, 96, [], size=20), text(320, 416, "1 2 3", size=30, bold=True, mono=True), arrow("M180 356V408H230", width=5), arrow("M485 356V408H410", width=5)])
+
+    # 8. STEP
+    write("step-hops", [head("STEP makes bigger hops"), text(320, 92, "FOR n=0 TO 10", size=26, bold=True, mono=True, fill=BLUE[1]), *number_line(174, 45, 55, 10, list(range(11)), BLUE), text(320, 232, "Every number", size=23, bold=True),
+                        '<path d="M40 256H600" stroke="#cbd5e1" stroke-width="3"/>', text(320, 300, "FOR n=0 TO 10 STEP 2", size=26, bold=True, mono=True, fill=GREEN[1]), *number_line(384, 45, 55, 10, [0, 2, 4, 6, 8, 10], GREEN), text(320, 452, "Every second number", size=23, bold=True)])
+
+    # 9. Count down
+    write("count-down", [
+        head("STEP -1 counts down"), *prog3(20, 80, 380, ["10 FOR n=3 TO 0 STEP -1", "20 PRINT n", "30 NEXT n", '40 PRINT "Lift off!"'], size=24, pad=22), arrow("M210 270V300", width=5), *screen(90, 310, 240, 150, [], size=20),
+        *[text(116, 346 + k * 24, r, size=21, anchor="start", mono=True) for k, r in enumerate(("3", "2", "1", "0", "Lift off!"))],
+        f'<path d="M520 110C560 160 566 210 566 260V340H474V260C474 210 480 160 520 110Z" fill="#e2e8f0" stroke="{INK}" stroke-width="4"/>', f'<circle cx="520" cy="220" r="22" fill="#bae6fd" stroke="{INK}" stroke-width="4"/>',
+        f'<path d="M474 280L440 350H474ZM566 280L600 350H566Z" fill="#ef4444" stroke="{INK}" stroke-width="4"/>', '<path d="M490 344L520 440L550 344Z" fill="#f59e0b"/><path d="M504 344L520 400L536 344Z" fill="#fde68a"/>'])
+
+    # 10. Where it stops
+    write("step-stops", [head("The counter never goes past the end"), text(320, 94, "FOR n=0 TO 10 STEP 3", size=27, bold=True, mono=True, fill=GREEN[1]), *number_line(234, 50, 45, 12, [0, 3, 6, 9], GREEN),
+                         arrow("M455 212Q522 154 584 208", width=3, color=RED[1]), f'<path d="M578 222L602 246M602 222L578 246" stroke="{RED[1]}" stroke-width="6"/>', f'<path d="M500 170V224" stroke="{AMBER[1]}" stroke-width="4" stroke-dasharray="7 5"/>',
+                         text(500, 306, "the end: 10", size=22, bold=True, fill=AMBER[1]), text(320, 362, "The loop runs for 0, 3, 6 and 9.", size=25, bold=True), text(320, 402, "12 is more than 10, so the loop ends.", size=24)])
+
+    # 11. The eight colours
+    parts = [head("Eight colours, eight numbers")]
+    for k, (name, c) in enumerate(COLOURS):
+        x, y = 24 + (k % 4) * 150, 76 + (k // 4) * 184
+        parts += [f'<rect x="{x}" y="{y}" width="142" height="118" rx="10" fill="{c}" stroke="{INK}" stroke-width="3"/>', text(x + 71, y + 80, str(k), size=60, bold=True, mono=True, fill="#ffffff" if k in (0, 1, 2) else "#000000"), text(x + 71, y + 148, name, size=24, bold=True)]
+    write("colour-numbers", parts + [text(320, 454, "INK 2 makes red text. PAPER 2 makes red paper.", size=23, bold=True)])
+
+    # 12. Border, paper, ink
+    write("screen-colours", [
+        head("Three parts, three colours"), *tv(190, 80, 420, 320, "#cd0000", "#0000cd", edge=42), text(400, 254, "HELLO", size=60, bold=True, mono=True, fill="#cdcd00"),
+        *[p for y, w, n, col, tx in ((110, "BORDER 2", "the edge", RED, 206), (190, "PAPER 1", "behind the text", BLUE, 254), (300, "INK 6", "the text", AMBER, 320)) for p in
+          (text(14, y, w, size=24, bold=True, mono=True, anchor="start", fill=col[1]), text(14, y + 26, n, size=20, anchor="start"))],
+        arrow("M134 102H204", width=5), arrow("M116 182H262", width=5, color="#ffffff"), arrow("M116 182H190", width=5, head=False), arrow("M92 292H190", width=5, head=False), arrow("M190 292H322V262", width=5, color="#ffffff"),
+        text(320, 446, "You can change each one by itself.", size=24, bold=True)])
+
+    # 13. PAPER and CLS
+    parts = [head("CLS fills the screen with the paper")]
+    for x, rows, col, full in ((20, ["10 PAPER 1", "20 INK 7", '30 PRINT "Hello"'], RED, False), (335, ["10 PAPER 1", "20 INK 7", "25 CLS", '30 PRINT "Hello"'], GREEN, True)):
+        parts += [text(x + 142, 88, "With CLS" if full else "Without CLS", size=25, bold=True, fill=col[1]), *prog3(x, 104, 285, rows, size=24, pad=16, h=172), arrow(f"M{x + 142} 282V304", width=5), *tv(x + 32, 314, 220, 124, "#cdcdcd", "#0000cd" if full else "#cdcdcd", edge=10),
+                  *([] if full else [f'<rect x="{x + 50}" y="332" width="92" height="32" fill="#0000cd"/>']), text(x + 53, 358, "Hello", size=29, mono=True, anchor="start", fill="#ffffff")]
+    write("paper-and-cls", parts + ['<path d="M320 70V444" stroke="#cbd5e1" stroke-width="3"/>'])
+
+    # 14. Rows and columns
+    gx, gy, sq = 118, 106, 15
+    parts = [head("Every square has a row and a column"), f'<rect x="{gx}" y="{gy}" width="{32 * sq}" height="{22 * sq * .8:.0f}" fill="#ffffff" stroke="{INK}" stroke-width="3"/>']
+    rh = sq * .8
+    parts.append('<path d="' + "".join(f"M{gx + k * sq} {gy}V{gy + 22 * rh:.0f}" for k in range(1, 32)) + "".join(f"M{gx} {gy + k * rh:.0f}H{gx + 32 * sq}" for k in range(1, 22)) + '" stroke="#cbd5e1" stroke-width="1"/>')
+    parts += [f'<rect x="{gx}" y="{gy + 10 * rh:.0f}" width="{32 * sq}" height="{rh:.0f}" fill="#bfdbfe" opacity="0.7"/>', f'<rect x="{gx + 5 * sq}" y="{gy}" width="{sq}" height="{22 * rh:.0f}" fill="#bbf7d0" opacity="0.7"/>',
+              f'<rect x="{gx + 5 * sq}" y="{gy + 10 * rh:.0f}" width="{2 * sq}" height="{rh:.0f}" fill="#0b1220"/>', text(gx + 6 * sq, gy + 11 * rh - 2, "Hi", size=13, bold=True, mono=True, fill="#ffffff"),
+              text(gx + 7, 98, "0", size=20, bold=True, fill=GREEN[1]), text(gx + 5.5 * sq, 98, "5", size=20, bold=True, fill=GREEN[1]), text(gx + 31.5 * sq, 98, "31", size=20, bold=True, fill=GREEN[1]), text(gx + 18 * sq, 98, "columns", size=22, bold=True, fill=GREEN[1]),
+              text(106, gy + 13, "0", size=20, bold=True, anchor="end", fill=BLUE[1]), text(106, gy + 10.5 * rh + 7, "10", size=20, bold=True, anchor="end", fill=BLUE[1]), text(106, gy + 22 * rh, "21", size=20, bold=True, anchor="end", fill=BLUE[1]), text(44, gy + 5.5 * rh, "rows", size=22, bold=True, fill=BLUE[1]),
+              *prog3(160, 392, 320, ['PRINT AT 10,5;"Hi"'], size=26, pad=14), text(520, 422, "row 10,", size=22, bold=True, anchor="start", fill=BLUE[1]), text(520, 448, "column 5", size=22, bold=True, anchor="start", fill=GREEN[1])]
+    write("rows-and-columns", parts)
+
+    # 15. Centre the text
+    parts = [head("Put GAME OVER in the middle")]
+    parts += [f'<rect x="{32 + k * 18}" y="86" width="18" height="34" fill="{"#fef3c7" if 11 <= k < 20 else "#ffffff"}" stroke="#94a3b8" stroke-width="1.5"/>' for k in range(32)]
+    parts += [text(32 + (11.5 + k) * 18, 111, c, size=21, bold=True, mono=True) for k, c in enumerate("GAME OVER") if c != " "]
+    parts += [text(41, 78, "0", size=18), text(41 + 11 * 18, 78, "11", size=20, bold=True, fill=AMBER[1]), text(41 + 31 * 18, 78, "31", size=18), text(131, 146, "11 squares", size=20, bold=True, fill=BLUE[1]), text(500, 146, "12 squares", size=20, bold=True, fill=BLUE[1])]
+    for k, (a, b, col) in enumerate((("1. Count the letters and spaces", "9", BLUE), ("2. Take it away from 32", "32-9 = 23", PURPLE), ("3. Halve it, and round down", "11", GREEN))):
+        y = 176 + k * 68
+        parts += [box(30, y, 580, 56, col, rx=10, sw=2), text(50, y + 37, a, size=24, bold=True, anchor="start"), text(590, y + 37, b, size=26, bold=True, mono=True, anchor="end", fill=col[1])]
+    write("centre-the-text", parts + prog3(120, 392, 400, ['PRINT AT 10,11;"GAME OVER"'], size=24, pad=14))
+
+    # 16. Random places
+    stars = ((3, 5), (8, 2), (14, 7), (20, 4), (27, 9), (5, 12), (11, 15), (17, 13), (24, 17), (29, 14), (2, 19), (15, 20), (22, 11), (9, 9), (28, 2), (19, 18))
+    parts = [head("A random place on the screen"), *tv(330, 84, 290, 226, "#cdcdcd", "#000000", edge=10), *[f'<circle cx="{352 + c * 7.8:.0f}" cy="{106 + r * 8.2:.0f}" r="2.6" fill="#ffffff"/>' for c, r in stars]]
+    for y, a, b, c, col in ((84, "INT (RND*22)", "a row", "0 to 21", BLUE), (204, "INT (RND*32)", "a column", "0 to 31", GREEN)):
+        parts += [box(20, y, 290, 106, col, rx=10), text(165, y + 40, a, size=27, bold=True, mono=True, fill=col[1]), text(165, y + 82, f"{b}: {c}", size=25, bold=True)]
+    write("random-place", parts + [text(320, 368, "Do not add 1 here.", size=26, bold=True, fill=RED[1]), text(320, 406, "Rows and columns start at 0.", size=25, bold=True)])
+
+    # 17. BEEP
+    write("beep-parts", [
+        head("The two numbers of BEEP"), '<rect x="100" y="84" width="440" height="92" rx="10" fill="#0b1220"/>',
+        *[f'<text x="{x}" y="145" font-size="46" font-family="Consolas, \'DejaVu Sans Mono\', monospace" fill="{c}" textLength="{len(s) * 27.6:.0f}">{s}</text>' for x, s, c in ((140, "BEEP", WORD), (278, "0.5", NUM), (361, ",", C_TEXT), (389, "12", NUM))],
+        *[p for x, a, b, c, tx in ((319, "How long", "0.5 seconds", BLUE, 210), (416, "How high", "note 12", GREEN, 470)) for p in (f'<path d="M{x} 180V204H{tx}V232" stroke="{c[1]}" stroke-width="4" fill="none"/>', box(tx - 110, 234, 220, 88, c, rx=10), text(tx, 270, a, size=25, bold=True, fill=c[1]), text(tx, 304, b, size=24, bold=True))],
+        text(320, 384, "A bigger second number gives a higher note.", size=25, bold=True), text(320, 424, "BASIC waits until the note ends.", size=24)])
+
+    # 18. Note numbers
+    kw = 74
+    parts = [head("The number of each note")]
+    for k, (n, name) in enumerate(((0, "C"), (2, "D"), (4, "E"), (5, "F"), (7, "G"), (9, "A"), (11, "B"), (12, "C"))):
+        x = 24 + k * kw
+        parts += [f'<rect x="{x}" y="76" width="{kw}" height="280" rx="6" fill="{"#dcfce7" if n in (0, 12) else "#ffffff"}" stroke="{INK}" stroke-width="3"/>', text(x + kw / 2, 300, str(n), size=32, bold=True, mono=True, fill=BLUE[1]), text(x + kw / 2, 338, name, size=24, bold=True)]
+    for k, n in ((1, 1), (2, 3), (4, 6), (5, 8), (6, 10)):
+        x = 24 + k * kw - 23
+        parts += [f'<rect x="{x}" y="76" width="46" height="172" rx="5" fill="#0f172a"/>', text(x + 23, 232, str(n), size=25, bold=True, mono=True, fill="#ffffff")]
+    write("note-numbers", parts + [arrow("M150 396H490", width=6), text(74, 404, "lower", size=24, bold=True), text(560, 404, "higher", size=24, bold=True), text(320, 446, "Middle C is 0. The next C is 12.", size=25, bold=True)])
+
+    # 19. PAUSE
+    parts = [head("How long does PAUSE wait?")]
+    for k, (n, s, w, col) in enumerate(((25, "half a second", 100, BLUE), (50, "1 second", 200, GREEN), (100, "2 seconds", 400, PURPLE))):
+        y = 84 + k * 98
+        parts += [text(24, y + 42, f"PAUSE {n}", size=26, bold=True, mono=True, anchor="start"), box(200, y, w, 64, col, rx=8), text(200 + w / 2 if k else 316, y + 41, s, size=24, bold=True, anchor="middle" if k else "start")]
+    parts += [f'<path d="M{200 + k * 200} 366V382" stroke="{INK}" stroke-width="4"/>' for k in range(3)] + [f'<path d="M200 374H600" stroke="{INK}" stroke-width="4"/>', *[text(200 + k * 200, 408, f"{k}", size=22, bold=True) for k in range(3)]]
+    write("pause-times", parts + [text(100, 408, "seconds", size=22, bold=True), text(320, 452, "50 is one second, so 100 is two.", size=25, bold=True)])
+
+    # 20. Moving text
+    parts = [head("How text moves"), text(320, 84, "With a space at the start", size=25, bold=True, fill=GREEN[1])]
+
+    def cells(y, first, chars, trail=()):
+        out = [f'<rect x="{180 + k * 44}" y="{y}" width="44" height="46" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>' for k in range(9)]
+        for k, ch in enumerate(chars):
+            x = 180 + (first + k) * 44
+            out += [f'<rect x="{x}" y="{y}" width="44" height="46" fill="{"#fee2e2" if ch == " " else "#dbeafe"}" stroke="#475569" stroke-width="2"/>', text(x + 22, y + 34, ch, size=32, bold=True, mono=True)]
+        return out + [text(180 + k * 44 + 22, y + 34, "=", size=32, bold=True, mono=True, fill=RED[1]) for k in trail]
+    for k in range(3):
+        parts += [text(24, 134 + k * 58, f"column {k}", size=23, bold=True, anchor="start"), *cells(102 + k * 58, k, " =>")]
+    parts += [text(320, 306, "The pink square is the space. It rubs out the old =.", size=22, bold=True), '<path d="M30 326H610" stroke="#cbd5e1" stroke-width="3"/>', text(320, 360, "With no space, a trail stays", size=25, bold=True, fill=RED[1]), text(24, 412, "column 2", size=23, bold=True, anchor="start"), *cells(380, 2, "=>", trail=(0, 1))]
+    write("move-the-text", parts)
+
+    # 21. The plan for the project
+    parts = [head("Plan: the title screen")]
+    for k, (a, b, col) in enumerate((("1. Set the colours", "lines 20 to 50", BLUE), ("2. Draw 40 stars", "lines 60 to 100", PURPLE), ("3. Slide in the name", "lines 110 to 150", GREEN), ("4. Change GET READY", "lines 160 to 200", AMBER))):
+        y = 70 + k * 90
+        parts += [box(44, y, 256, 74, col, rx=10), text(172, y + 32, a, size=21, bold=True), text(172, y + 60, b, size=20)]
+    parts += [arrow("M44 396H18V362H34", width=5, color=AMBER[1]), text(172, 450, "Line 210 repeats part 4.", size=22, bold=True, fill=AMBER[1]), *tv(322, 100, 304, 244, "#0000cd", "#000000", edge=16),
+              *[f'<circle cx="{350 + c * 8:.0f}" cy="{128 + r * 8.6:.0f}" r="2.6" fill="#cdcdcd"/>' for c, r in stars if r not in (7, 9, 13, 14, 15)], text(474, 206, "STAR RESCUE", size=30, bold=True, mono=True, fill="#cdcd00"), text(474, 264, "GET READY", size=24, bold=True, mono=True, fill="#00cdcd"),
+              text(474, 386, "Your screen", size=24, bold=True, fill=GREEN[1])]
+    write("title-screen-plan", parts)
+
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()

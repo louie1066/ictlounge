@@ -39,4 +39,25 @@ for x, y in ((362, 230), (412, 230), (387, 255), (362, 280), (412, 280)):
     p.circle(x, y, 8, ("#b45309", "#b45309"), 1)
 c.add(2, "section-2-talk-to-the-computer.svg", p)
 
+# 3 Repeat, Colour and Sound: the title screen from the project, a loop and notes
+p = Pic("A TV with a blue edge and a black screen full of stars, with STAR RESCUE in yellow and GET READY in light blue. Under it, the lines FOR and NEXT with an arrow back, and piano keys with a note")
+p.rect(70, 14, 340, 190, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(80, 24, 320, 170, ("#0000cd", "#0000cd"), 4, 1)
+p.rect(98, 40, 284, 138, ("#000000", "#000000"), 1, 1)
+for x, y in ((112, 54), (150, 66), (204, 52), (262, 62), (318, 50), (364, 70), (120, 116), (164, 132), (330, 128), (368, 112), (110, 164), (168, 158), (236, 166), (310, 160), (356, 168)):
+    p.circle(x, y, 1.8, ("#ffffff", "#ffffff"), 1)
+p.text(240, 100, "STAR RESCUE", 32, True, mono=True, fill="#ffff00")
+p.text(240, 144, "GET READY", 22, True, mono=True, fill="#00ffff")
+p.rect(50, 222, 200, 94, ("#0b1220", "#334155"), 8, 2)
+for y, n, word, rest in ((250, "10", "FOR", " c=0 TO 10"), (278, "20", "BEEP", " 0.1,c"), (306, "30", "NEXT", " c")):
+    p.text(62, y, n, 18, mono=True, anchor="start", fill="#93c5fd")
+    p.text(62 + 3 * 10.6, y, word, 18, mono=True, anchor="start", fill="#f0abfc")
+    p.text(62 + (3 + len(word)) * 10.6, y, rest, 18, mono=True, anchor="start", fill="#f1f5f9")
+p.line("M48 300H26V244H44", stroke="#6d28d9")
+for k in range(6):
+    p.rect(290 + k * 26, 226, 26, 90, ("#ffffff", "#1e293b"), 3, 2)
+for k in (1, 2, 4, 5):
+    p.rect(290 + k * 26 - 8, 226, 16, 54, ("#0f172a", "#0f172a"), 2, 1)
+c.add(3, "section-3-repeat-colour-and-sound.svg", p)
+
 c.patch()

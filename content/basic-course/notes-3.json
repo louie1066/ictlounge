@@ -1,0 +1,903 @@
+{
+ "title": "Section 3 Notes: Repeat, Colour and Sound",
+ "summary": "Detailed notes for Section 3 of Code Like It's 1982: GO TO, counters, FOR...NEXT, STEP, INK, PAPER, BORDER, PRINT AT, BEEP and PAUSE, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "go-to-notes",
+   "lesson": "jump-back",
+   "title": "GO TO and loops",
+   "intro": "<p>BASIC follows the lines in number order. <code>GO TO</code> makes it jump to another line. A jump back makes a <strong>loop</strong>.</p>",
+   "terms": [
+    {
+     "term": "GO TO",
+     "say": "Jumps to the line with that number.",
+     "eg": "20 GO TO 10",
+     "mark": "GO TO"
+    },
+    {
+     "term": "Loop",
+     "say": "Lines that the computer runs again and again.",
+     "eg": "10 PRINT \"Hi\"\n20 GO TO 10"
+    }
+   ],
+   "steps": [
+    "Write the lines that you want to repeat.",
+    "After them, write <code>GO TO</code> and the number of the first line to repeat.",
+    "Do not jump back to a line that sets a starting value, such as <code>LET n=1</code>.",
+    "Run the program. Press <strong>Stop</strong> to end it.",
+    "In modern languages, use a loop such as <code>while</code> in Python, not a jump."
+   ],
+   "images": [
+    {
+     "src": "basic-course/go-to-loop.svg",
+     "alt": "The program 10 PRINT \"Hi\", 20 GO TO 10. An arrow goes from line 20 back to line 10. The screen fills with Hi, row after row."
+    },
+    {
+     "src": "basic-course/jump-to-the-right-line.svg",
+     "alt": "Two programs that differ only in line 40. With 40 GO TO 20, line 10 runs once, so the screen shows 1, 2, 3 and so on. With 40 GO TO 10, line 10 sets n back to 1 each time, so the screen shows 1, 1, 1."
+    },
+    {
+     "src": "basic-course/go-to-and-while.svg",
+     "alt": "The same loop twice. In BASIC: 10 PRINT \"Hi\", 20 GO TO 10. In Python: while True, then print Hi, moved in under it. Both show Hi again and again."
+    }
+   ],
+   "example": {
+    "title": "counting sheep",
+    "intro": "<p>The number goes up by 1 in each turn. Press <strong>Stop</strong> to end it.</p>",
+    "code": [
+     "10 LET n=1",
+     "20 PRINT \"Sheep \";n",
+     "30 LET n=n+1",
+     "40 GO TO 20"
+    ],
+    "explain": [
+     "Line 10 runs once and sets the starting value.",
+     "Line 20 shows the text and the number side by side.",
+     "Line 30 adds 1 to <code>n</code>.",
+     "Line 40 jumps back to line 20, not to line 10."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 LET n=1\n20 PRINT n\n30 LET n=n+1\n40 GO TO 10",
+     "why": "The jump runs line 10 again, so <code>n</code> goes back to 1 each time.",
+     "right": "10 LET n=1\n20 PRINT n\n30 LET n=n+1\n40 GO TO 20"
+    },
+    {
+     "wrong": "10 PRINT \"Hi\"\n20 GO 10",
+     "why": "The command has two words: <code>GO TO</code>.",
+     "right": "10 PRINT \"Hi\"\n20 GO TO 10"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two messages",
+     "task": "<p>Add a line so that <strong>Tick</strong> and <strong>Tock</strong> show again and again.</p>",
+     "starter": [
+      "10 PRINT \"Tick\"",
+      "20 PRINT \"Tock\""
+     ],
+     "solution": [
+      "10 PRINT \"Tick\"",
+      "20 PRINT \"Tock\"",
+      "30 GO TO 10"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Jump back to line 10, so that both lines repeat.</li><li>Press Stop to end it.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count in threes",
+     "task": "<p>Show 3, 6, 9 and so on, for ever.</p>",
+     "starter": [
+      "10 LET n=3",
+      "20 PRINT n"
+     ],
+     "solution": [
+      "10 LET n=3",
+      "20 PRINT n",
+      "30 LET n=n+3",
+      "40 GO TO 20"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 30 adds 3 each time.</li><li>The jump goes to line 20, so line 10 runs only once.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Ask again",
+     "task": "<p>Ask for the password. If it is not <strong>open</strong>, ask again. If it is right, show <strong>Welcome</strong>.</p>",
+     "starter": [
+      "10 INPUT \"Password? \";p$"
+     ],
+     "solution": [
+      "10 INPUT \"Password? \";p$",
+      "20 IF p$<>\"open\" THEN GO TO 10",
+      "30 PRINT \"Welcome\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The jump happens only when the password is wrong.</li><li>Type <strong>open</strong> with small letters.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>GO TO</code> jumps to a line number.",
+    "A <code>GO TO</code> that jumps back makes a loop.",
+    "Press <strong>Stop</strong> to end a loop that never ends."
+   ]
+  },
+  {
+   "id": "counter-notes",
+   "lesson": "shorter-guessing-game",
+   "title": "Counters",
+   "intro": "<p>A <strong>counter</strong> lets a loop end after a set number of turns.</p>",
+   "terms": [
+    {
+     "term": "Counter",
+     "say": "A variable that counts how many times something happens.",
+     "eg": "LET t=t+1",
+     "mark": "t"
+    }
+   ],
+   "steps": [
+    "Before the loop, set the counter to 1: <code>LET t=1</code>.",
+    "Write the lines that repeat.",
+    "Add 1 to the counter: <code>LET t=t+1</code>.",
+    "Jump back only while the counter is small enough: <code>IF t&lt;4 THEN GO TO 20</code>.",
+    "For 3 turns, use 4 in the condition. The counter is already 4 when BASIC checks it after turn 3."
+   ],
+   "images": [
+    {
+     "src": "basic-course/counter-steps.svg",
+     "alt": "What happens in each turn of the loop. t is 1: shows Try 1, t becomes 2, jump back. t is 2: shows Try 2, t becomes 3, jump back. t is 3: shows Try 3, t becomes 4. 4 is not less than 4, so BASIC goes on and shows End."
+    },
+    {
+     "src": "basic-course/guess-shorter.svg",
+     "alt": "Two versions of Guess my number. The old one has 18 lines: guess 1, guess 2 and guess 3 each have their own lines. The new one has 13 lines: one set of guess lines, a counter and a jump back."
+    }
+   ],
+   "example": {
+    "title": "Guess my number in 13 lines",
+    "intro": "<p>The Section 2 game had 18 lines. This one does the same job.</p>",
+    "code": [
+     "10 REM Guess my number",
+     "20 CLS",
+     "30 LET n=INT (RND*10)+1",
+     "40 LET t=1",
+     "50 PRINT \"I chose 1 to 10.\"",
+     "60 INPUT \"Guess? \";g",
+     "70 IF g=n THEN PRINT \"Yes!\"",
+     "80 IF g=n THEN STOP",
+     "90 IF g<n THEN PRINT \"Too low\"",
+     "100 IF g>n THEN PRINT \"Too high\"",
+     "110 LET t=t+1",
+     "120 IF t<4 THEN GO TO 60",
+     "130 PRINT \"It was \";n"
+    ],
+    "explain": [
+     "Line 40 starts the counter <code>t</code> at 1.",
+     "Lines 60 to 100 ask for a guess and check it.",
+     "Line 80 stops the game after a right answer.",
+     "Lines 110 and 120 count the guess and jump back to line 60 for the next one.",
+     "After three wrong guesses, line 130 shows the number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 LET t=1\n20 PRINT \"Hi\"\n30 IF t<4 THEN GO TO 20",
+     "why": "Nothing adds 1 to <code>t</code>, so the loop never ends.",
+     "right": "10 LET t=1\n20 PRINT \"Hi\"\n30 LET t=t+1\n40 IF t<4 THEN GO TO 20"
+    },
+    {
+     "wrong": "10 LET t=1\n20 PRINT \"Hi\"\n30 LET t=t+1\n40 IF t<4 THEN 20",
+     "why": "BASIC needs a command after <code>THEN</code>. Write <code>GO TO</code> as well.",
+     "right": "10 LET t=1\n20 PRINT \"Hi\"\n30 LET t=t+1\n40 IF t<4 THEN GO TO 20"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Six cheers",
+     "task": "<p>This program shows Hooray! three times. Change it to show it <strong>six</strong> times.</p>",
+     "starter": [
+      "10 LET t=1",
+      "20 PRINT \"Hooray!\"",
+      "30 LET t=t+1",
+      "40 IF t<4 THEN GO TO 20"
+     ],
+     "solution": [
+      "10 LET t=1",
+      "20 PRINT \"Hooray!\"",
+      "30 LET t=t+1",
+      "40 IF t<7 THEN GO TO 20"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the number in line 40 changes.</li><li>For 6 turns, use 7.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Five guesses",
+     "task": "<p>Change the game in the example so that the player has <strong>five</strong> guesses.</p>",
+     "starter": [
+      "10 REM Guess my number",
+      "20 CLS",
+      "30 LET n=INT (RND*10)+1",
+      "40 LET t=1",
+      "50 PRINT \"I chose 1 to 10.\"",
+      "60 INPUT \"Guess? \";g",
+      "70 IF g=n THEN PRINT \"Yes!\"",
+      "80 IF g=n THEN STOP",
+      "90 IF g<n THEN PRINT \"Too low\"",
+      "100 IF g>n THEN PRINT \"Too high\"",
+      "110 LET t=t+1",
+      "120 IF t<4 THEN GO TO 60",
+      "130 PRINT \"It was \";n"
+     ],
+     "solution": [
+      "10 REM Guess my number",
+      "20 CLS",
+      "30 LET n=INT (RND*10)+1",
+      "40 LET t=1",
+      "50 PRINT \"I chose 1 to 10.\"",
+      "60 INPUT \"Guess? \";g",
+      "70 IF g=n THEN PRINT \"Yes!\"",
+      "80 IF g=n THEN STOP",
+      "90 IF g<n THEN PRINT \"Too low\"",
+      "100 IF g>n THEN PRINT \"Too high\"",
+      "110 LET t=t+1",
+      "120 IF t<6 THEN GO TO 60",
+      "130 PRINT \"It was \";n"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One number changes, in line 120.</li><li>In the Section 2 game, you had to write ten more lines.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Add up four scores",
+     "task": "<p>Ask for <strong>four</strong> scores. Show the total at the end.</p>",
+     "starter": [
+      "10 LET t=1",
+      "20 LET s=0",
+      "30 INPUT \"Score? \";p"
+     ],
+     "solution": [
+      "10 LET t=1",
+      "20 LET s=0",
+      "30 INPUT \"Score? \";p",
+      "40 LET s=s+p",
+      "50 LET t=t+1",
+      "60 IF t<5 THEN GO TO 30",
+      "70 PRINT \"Total: \";s"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>s</code> holds the total so far, and <code>t</code> counts the scores.</li><li>The jump goes to line 30, so <code>s</code> is not set back to 0.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Set the counter to 1 before the loop.",
+    "Add 1 to the counter each time.",
+    "<code>IF t&lt;4 THEN GO TO 60</code> jumps back only while <code>t</code> is less than 4."
+   ]
+  },
+  {
+   "id": "for-next-notes",
+   "lesson": "counting-loops",
+   "title": "FOR...NEXT",
+   "intro": "<p><code>FOR</code> and <code>NEXT</code> make a loop that counts by itself. Use them when you know how many times to repeat.</p>",
+   "terms": [
+    {
+     "term": "FOR...NEXT",
+     "say": "Repeats the lines between FOR and NEXT, and counts each time.",
+     "eg": "FOR n=1 TO 5\nNEXT n",
+     "mark": [
+      "FOR",
+      "NEXT"
+     ]
+    }
+   ],
+   "steps": [
+    "Start with <code>FOR</code>, a counter with a one-letter name, and the first and last numbers: <code>FOR n=1 TO 5</code>.",
+    "Write the lines that repeat.",
+    "End with <code>NEXT</code> and the same letter: <code>NEXT n</code>.",
+    "You can use the counter inside the loop, for example in a sum.",
+    "Lines after <code>NEXT</code> run once, when the loop has ended."
+   ],
+   "images": [
+    {
+     "src": "basic-course/for-next-flow.svg",
+     "alt": "FOR n=1 TO 5 sets n to 1. The lines in the middle run. NEXT n adds 1 and goes back while n is 5 or less. After 5, BASIC goes on to the line after NEXT."
+    },
+    {
+     "src": "basic-course/counter-or-for.svg",
+     "alt": "Two programs that show 1, 2, 3. With GO TO you need four lines: set the counter, show it, add 1, jump back. With FOR and NEXT you need three lines, because FOR and NEXT do the counting."
+    }
+   ],
+   "example": {
+    "title": "square numbers",
+    "intro": "<p>A square number is a number times itself.</p>",
+    "code": [
+     "10 FOR n=1 TO 10",
+     "20 PRINT n;\" x \";n;\" = \";n*n",
+     "30 NEXT n"
+    ],
+    "explain": [
+     "<code>n</code> counts from 1 to 10.",
+     "Line 20 uses <code>n</code> four times.",
+     "The last row shows <strong>10 x 10 = 100</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 FOR n=1 TO 3\n20 PRINT n\n30 NEXT",
+     "why": "<code>NEXT</code> needs the letter of the counter.",
+     "right": "10 FOR n=1 TO 3\n20 PRINT n\n30 NEXT n"
+    },
+    {
+     "wrong": "10 FOR lap=1 TO 3\n20 PRINT lap\n30 NEXT lap",
+     "why": "In this BASIC, the counter of a <code>FOR</code> loop has a name of one letter only.",
+     "right": "10 FOR l=1 TO 3\n20 PRINT l\n30 NEXT l"
+    },
+    {
+     "wrong": "10 FOR n=1 TO 3\n20 PRINT n\n30 PRINT \"End\"\n40 NEXT n",
+     "why": "This runs, but End shows three times, because it is inside the loop.",
+     "right": "10 FOR n=1 TO 3\n20 PRINT n\n30 NEXT n\n40 PRINT \"End\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count to 15",
+     "task": "<p>Change the program so that it counts to <strong>15</strong>.</p>",
+     "starter": [
+      "10 FOR n=1 TO 5",
+      "20 PRINT n",
+      "30 NEXT n"
+     ],
+     "solution": [
+      "10 FOR n=1 TO 15",
+      "20 PRINT n",
+      "30 NEXT n"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The number after <code>TO</code> is the last number.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Your name, eight times",
+     "task": "<p>Ask for a name, then show it <strong>eight</strong> times.</p>",
+     "starter": [
+      "10 INPUT \"Name? \";n$"
+     ],
+     "solution": [
+      "10 INPUT \"Name? \";n$",
+      "20 FOR i=1 TO 8",
+      "30 PRINT n$",
+      "40 NEXT i"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 10 is before the loop, so BASIC asks only once.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Add 1 to 100",
+     "task": "<p>Work out <strong>1+2+3</strong> and so on, up to <strong>100</strong>. Show only the total.</p>",
+     "starter": [
+      "10 LET s=0",
+      "20 FOR n=1 TO 100"
+     ],
+     "solution": [
+      "10 LET s=0",
+      "20 FOR n=1 TO 100",
+      "30 LET s=s+n",
+      "40 NEXT n",
+      "50 PRINT \"Total: \";s"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>s</code> starts at 0 and grows in each turn.</li><li>The total is 5050.</li><li><code>PRINT</code> is after <code>NEXT</code>, so it shows once.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>FOR</code> sets the first and last number. <code>NEXT</code> goes back for the next one.",
+    "Use the same letter after <code>FOR</code> and <code>NEXT</code>.",
+    "Use <code>FOR...NEXT</code> when you know how many times to repeat."
+   ]
+  },
+  {
+   "id": "step-notes",
+   "lesson": "count-in-steps",
+   "title": "STEP",
+   "intro": "<p>Without <code>STEP</code>, a <code>FOR</code> loop adds 1 each time. With <code>STEP</code>, you choose the number, and you can also count down.</p>",
+   "terms": [
+    {
+     "term": "STEP",
+     "say": "Sets how much the counter changes each time.",
+     "eg": "FOR n=10 TO 0 STEP -1",
+     "mark": "STEP -1"
+    }
+   ],
+   "steps": [
+    "Write the <code>FOR</code> line as usual: <code>FOR n=0 TO 20</code>.",
+    "Add <code>STEP</code> and a number at the end: <code>STEP 5</code>.",
+    "To count down, put the bigger number first and use a minus number: <code>FOR n=10 TO 0 STEP -1</code>.",
+    "Check where it stops. The counter never goes past the last number."
+   ],
+   "images": [
+    {
+     "src": "basic-course/step-hops.svg",
+     "alt": "Two number lines from 0 to 10. With no STEP, the counter visits every number from 0 to 10. With STEP 2, it hops to 0, 2, 4, 6, 8 and 10."
+    },
+    {
+     "src": "basic-course/count-down.svg",
+     "alt": "The program FOR n=3 TO 0 STEP -1, PRINT n, NEXT n, PRINT \"Lift off!\". A rocket stands beside a screen that shows 3, 2, 1, 0 and Lift off!"
+    },
+    {
+     "src": "basic-course/step-stops.svg",
+     "alt": "A number line for FOR n=0 TO 10 STEP 3. The counter visits 0, 3, 6 and 9. The next number is 12. It is past 10, so the loop ends."
+    }
+   ],
+   "example": {
+    "title": "years of BASIC",
+    "intro": "<p>This shows one year in every six, from 1964 to 1982.</p>",
+    "code": [
+     "10 FOR y=1964 TO 1982 STEP 6",
+     "20 PRINT \"Year \";y",
+     "30 NEXT y"
+    ],
+    "explain": [
+     "<code>y</code> starts at 1964.",
+     "Each turn adds 6: 1970, 1976 and 1982.",
+     "1982 is the last number, so the loop runs for it too."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 FOR n=5 TO 1\n20 PRINT n\n30 NEXT n",
+     "why": "BASIC counts up when there is no <code>STEP</code>. It cannot count up from 5 to 1, so it skips the loop.",
+     "right": "10 FOR n=5 TO 1 STEP -1\n20 PRINT n\n30 NEXT n"
+    },
+    {
+     "wrong": "10 FOR n=1 TO 10 STEP 2\n20 PRINT n\n30 NEXT n",
+     "why": "This runs, but it shows odd numbers: 1, 3, 5, 7, 9. For even numbers, start at 2.",
+     "right": "10 FOR n=2 TO 10 STEP 2\n20 PRINT n\n30 NEXT n"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count in tens",
+     "task": "<p>Show 0, 10, 20 and so on, up to <strong>100</strong>.</p>",
+     "starter": [
+      "10 FOR n=0 TO 100",
+      "20 PRINT n",
+      "30 NEXT n"
+     ],
+     "solution": [
+      "10 FOR n=0 TO 100 STEP 10",
+      "20 PRINT n",
+      "30 NEXT n"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add STEP 10 to the end of line 10.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Down in threes",
+     "task": "<p>Show 30, 27, 24 and so on, down to <strong>0</strong>.</p>",
+     "starter": [
+      "10 FOR n="
+     ],
+     "solution": [
+      "10 FOR n=30 TO 0 STEP -3",
+      "20 PRINT n",
+      "30 NEXT n"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The step is a minus number, because the counter gets smaller.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "You choose the step",
+     "task": "<p>Ask the player for a number. Count from 0 to 50 in steps of that number.</p>",
+     "starter": [
+      "10 INPUT \"Step? \";s"
+     ],
+     "solution": [
+      "10 INPUT \"Step? \";s",
+      "20 FOR n=0 TO 50 STEP s",
+      "30 PRINT n",
+      "40 NEXT n"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can put a variable after <code>STEP</code>.</li><li>Do not type 0, or the counter never changes and the loop never ends.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Without <code>STEP</code>, the counter goes up by 1.",
+    "To count down, use a minus number, such as <code>STEP -1</code>."
+   ]
+  },
+  {
+   "id": "colour-notes",
+   "lesson": "colours",
+   "title": "INK, PAPER and BORDER",
+   "intro": "<p>BASIC has eight colours, with the numbers 0 to 7. You can colour the text, the screen behind it and the edge.</p>",
+   "terms": [
+    {
+     "term": "INK",
+     "say": "Sets the colour of the text.",
+     "eg": "INK 2",
+     "mark": "INK"
+    },
+    {
+     "term": "PAPER",
+     "say": "Sets the colour behind the text.",
+     "eg": "PAPER 6",
+     "mark": "PAPER"
+    },
+    {
+     "term": "BORDER",
+     "say": "Sets the colour of the edge round the screen.",
+     "eg": "BORDER 1",
+     "mark": "BORDER"
+    }
+   ],
+   "steps": [
+    "Choose the edge: <code>BORDER 1</code>.",
+    "Choose the colour behind the text: <code>PAPER 0</code>.",
+    "Choose the colour of the text: <code>INK 7</code>.",
+    "Use <code>CLS</code> to fill the whole screen with the paper colour.",
+    "Now use <code>PRINT</code>. You can change <code>INK</code> again before the next <code>PRINT</code>."
+   ],
+   "images": [
+    {
+     "src": "basic-course/colour-numbers.svg",
+     "alt": "The eight colours and their numbers: 0 black, 1 blue, 2 red, 3 magenta, 4 green, 5 cyan, 6 yellow, 7 white."
+    },
+    {
+     "src": "basic-course/screen-colours.svg",
+     "alt": "A TV screen with three labels. BORDER is the edge round the screen, here red. PAPER is the colour behind the text, here blue. INK is the colour of the text, here yellow."
+    },
+    {
+     "src": "basic-course/paper-and-cls.svg",
+     "alt": "Two screens after PAPER 1. Without CLS, only the squares behind the new text are blue. With CLS after PAPER, the whole screen is blue."
+    }
+   ],
+   "example": {
+    "title": "traffic lights",
+    "intro": "<p>Each word has its own colour.</p>",
+    "code": [
+     "10 PAPER 0",
+     "20 CLS",
+     "30 INK 2",
+     "40 PRINT \"Stop\"",
+     "50 INK 6",
+     "60 PRINT \"Get ready\"",
+     "70 INK 4",
+     "80 PRINT \"Go\""
+    ],
+    "explain": [
+     "Lines 10 and 20 make the whole screen black.",
+     "<code>INK</code> changes only the text that comes after it.",
+     "So Stop is red, Get ready is yellow and Go is green."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 INK 5\n20 PAPER 5\n30 PRINT \"Hi\"",
+     "why": "This runs, but you cannot see Hi. The text and the paper have the same colour.",
+     "right": "10 INK 0\n20 PAPER 5\n30 PRINT \"Hi\""
+    },
+    {
+     "wrong": "10 CLS\n20 PAPER 1\n30 INK 7\n40 PRINT \"Hi\"",
+     "why": "<code>CLS</code> comes too early, so the rest of the screen stays white.",
+     "right": "10 PAPER 1\n20 INK 7\n30 CLS\n40 PRINT \"Hi\""
+    },
+    {
+     "wrong": "10 INK red\n20 PRINT \"Hi\"",
+     "why": "BASIC does not know the names of colours. Use the number.",
+     "right": "10 INK 2\n20 PRINT \"Hi\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Green text",
+     "task": "<p>Make the word Slime <strong>green</strong>.</p>",
+     "starter": [
+      "20 PRINT \"Slime\""
+     ],
+     "solution": [
+      "10 INK 4",
+      "20 PRINT \"Slime\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>INK</code> must come before <code>PRINT</code>. Green is 4.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Sunny day",
+     "task": "<p>Show <strong>blue</strong> text on a whole <strong>yellow</strong> screen, with a <strong>cyan</strong> edge.</p>",
+     "starter": [
+      "50 PRINT \"Sunny\""
+     ],
+     "solution": [
+      "10 BORDER 5",
+      "20 PAPER 6",
+      "30 INK 1",
+      "40 CLS",
+      "50 PRINT \"Sunny\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Cyan is 5, yellow is 6 and blue is 1.</li><li><code>CLS</code> comes after <code>PAPER</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Stripes",
+     "task": "<p>Use a loop to show a stripe in <strong>each</strong> paper colour, from 0 to 7. Line 30 is ready: it prints 20 spaces. Then go back to white paper and show <strong>Eight stripes</strong>.</p>",
+     "starter": [
+      "30 PRINT \"                    \""
+     ],
+     "solution": [
+      "10 FOR c=0 TO 7",
+      "20 PAPER c",
+      "30 PRINT \"                    \"",
+      "40 NEXT c",
+      "50 PAPER 7",
+      "60 PRINT \"Eight stripes\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The counter chooses the paper colour.</li><li>A space has no ink, so you see only the paper.</li></ul>"
+    }
+   ],
+   "remember": [
+    "Colours have numbers from 0 (black) to 7 (white).",
+    "Use <code>CLS</code> after <code>PAPER</code> to colour the whole screen.",
+    "<code>INK</code> and <code>PAPER</code> must be different, or you cannot see the text."
+   ]
+  },
+  {
+   "id": "print-at-notes",
+   "lesson": "place-text",
+   "title": "PRINT AT",
+   "intro": "<p>The screen is a grid with 22 rows and 32 columns. <code>PRINT AT</code> starts your text at any square.</p>",
+   "terms": [
+    {
+     "term": "PRINT AT",
+     "say": "Shows text at the row and column you choose.",
+     "eg": "PRINT AT 10,5;\"Hi\"",
+     "mark": "PRINT AT"
+    }
+   ],
+   "steps": [
+    "Write <code>PRINT AT</code>, then the row and the column with a comma between them: <code>PRINT AT 10,5</code>.",
+    "Put <code>;</code> and then your text: <code>PRINT AT 10,5;\"Hi\"</code>.",
+    "To put text in the middle, take its length away from 32, then halve the answer.",
+    "For a random place, use <code>INT (RND*22)</code> for the row and <code>INT (RND*32)</code> for the column."
+   ],
+   "images": [
+    {
+     "src": "basic-course/rows-and-columns.svg",
+     "alt": "The screen as a grid. Columns go across from 0 to 31. Rows go down from 0 to 21. The text Hi starts at row 10, column 5, for PRINT AT 10,5;\"Hi\"."
+    },
+    {
+     "src": "basic-course/centre-the-text.svg",
+     "alt": "How to put GAME OVER in the middle of a row. 1, count the letters and spaces: 9. 2, take 9 from 32: 23 squares are left. 3, halve it: 11 and a half, so start at column 11."
+    },
+    {
+     "src": "basic-course/random-place.svg",
+     "alt": "INT (RND*22) gives a row from 0 to 21, and INT (RND*32) gives a column from 0 to 31. No +1 is needed, because rows and columns start at 0. Beside it, a black screen with stars in random places."
+    }
+   ],
+   "example": {
+    "title": "a line of stars",
+    "intro": "<p>The row stays the same, and the counter is the column.</p>",
+    "code": [
+     "10 CLS",
+     "20 FOR c=0 TO 31",
+     "30 PRINT AT 5,c;\"*\"",
+     "40 NEXT c",
+     "50 PRINT AT 7,13;\"STARS!\""
+    ],
+    "explain": [
+     "The loop goes from 0 to 31, so it fills all 32 columns of row 5.",
+     "STARS! has 6 characters. 32-6 is 26, and half of 26 is 13."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 PRINT AT 30,5;\"Hi\"",
+     "why": "The row comes first, and there is no row 30. For row 5, column 30, change the order.",
+     "right": "10 PRINT AT 5,30;\"Hi\""
+    },
+    {
+     "wrong": "10 PRINT AT 5,10 \"Hi\"",
+     "why": "Put <code>;</code> between the place and the text.",
+     "right": "10 PRINT AT 5,10;\"Hi\""
+    },
+    {
+     "wrong": "10 LET r=INT (RND*22)+1\n20 PRINT AT r,0;\"*\"",
+     "why": "This gives 1 to 22. Row 22 is off the screen, so the program sometimes stops with a mistake.",
+     "right": "10 LET r=INT (RND*22)\n20 PRINT AT r,0;\"*\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bottom row",
+     "task": "<p>Show <strong>Coins 5</strong> at the left of the <strong>bottom</strong> row.</p>",
+     "starter": [
+      "10 CLS"
+     ],
+     "solution": [
+      "10 CLS",
+      "20 PRINT AT 21,0;\"Coins 5\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There are 22 rows, and they start at 0. So the last one is 21.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "In the middle",
+     "task": "<p>Show <strong>LEVEL TWO</strong> in the middle of row 11.</p>",
+     "starter": [
+      "10 CLS"
+     ],
+     "solution": [
+      "10 CLS",
+      "20 PRINT AT 11,11;\"LEVEL TWO\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>LEVEL TWO has 9 characters. 32-9 is 23. Half of 23 is 11 and a half, so use 11.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Left and right walls",
+     "task": "<p>Draw a wall of <strong>#</strong> down column 0 and down column 31, on every row.</p>",
+     "starter": [
+      "10 CLS",
+      "20 FOR r=0 TO 21"
+     ],
+     "solution": [
+      "10 CLS",
+      "20 FOR r=0 TO 21",
+      "30 PRINT AT r,0;\"#\"",
+      "40 PRINT AT r,31;\"#\"",
+      "50 NEXT r"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The counter is the row this time.</li><li>One loop can draw both walls.</li></ul>"
+    }
+   ],
+   "remember": [
+    "The row comes first, then the column.",
+    "Rows go from 0 to 21. Columns go from 0 to 31.",
+    "Put <code>;</code> before the text."
+   ]
+  },
+  {
+   "id": "beep-and-pause-notes",
+   "lesson": "notes-and-waiting",
+   "title": "BEEP and PAUSE",
+   "intro": "<p><code>BEEP</code> plays one note. <code>PAUSE</code> waits. With both, you can make tunes, countdowns and moving text.</p>",
+   "terms": [
+    {
+     "term": "BEEP",
+     "say": "Plays a note. The first number is how long, in seconds. The second is how high.",
+     "eg": "BEEP 0.5,12",
+     "mark": "BEEP"
+    },
+    {
+     "term": "PAUSE",
+     "say": "Makes the program wait. PAUSE 50 waits one second.",
+     "eg": "PAUSE 50",
+     "mark": "PAUSE"
+    }
+   ],
+   "steps": [
+    "Write <code>BEEP</code>, the time in seconds, a comma and the note: <code>BEEP 0.5,12</code>.",
+    "Middle C is 0. Bigger numbers are higher, and minus numbers are lower.",
+    "Write <code>PAUSE</code> and the time in fiftieths of a second: <code>PAUSE 50</code> is one second.",
+    "To move text, use a loop with <code>PRINT AT</code>. Start the text with a space to rub out the old one, and add a short <code>PAUSE</code>."
+   ],
+   "images": [
+    {
+     "src": "basic-course/beep-parts.svg",
+     "alt": "The parts of BEEP 0.5,12. The first number, 0.5, is how long the note lasts, in seconds. The second number, 12, is how high the note is."
+    },
+    {
+     "src": "basic-course/note-numbers.svg",
+     "alt": "Piano keys with the BEEP number of each note. The white keys: C is 0, D is 2, E is 4, F is 5, G is 7, A is 9, B is 11 and the next C is 12. The black keys are 1, 3, 6, 8 and 10."
+    },
+    {
+     "src": "basic-course/pause-times.svg",
+     "alt": "Three bars for PAUSE. PAUSE 25 waits half a second, PAUSE 50 waits one second and PAUSE 100 waits two seconds."
+    },
+    {
+     "src": "basic-course/move-the-text.svg",
+     "alt": "Three pictures of a moving ship drawn with the text space, equals, greater than. Each time it is printed one column further right. The space at the start covers the old = sign. Without the space, a trail of = signs stays behind."
+    }
+   ],
+   "example": {
+    "title": "a title screen",
+    "intro": "<p>This is the project from the end of the section. It uses every command in these notes. Press <strong>Stop</strong> to end it.</p>",
+    "code": [
+     "10 REM Title screen",
+     "20 BORDER 1",
+     "30 PAPER 0",
+     "40 INK 7",
+     "50 CLS",
+     "60 FOR n=1 TO 40",
+     "70 LET r=INT (RND*22)",
+     "80 LET c=INT (RND*32)",
+     "90 PRINT AT r,c;\".\"",
+     "100 NEXT n",
+     "110 INK 6",
+     "120 FOR c=0 TO 10",
+     "130 PRINT AT 8,c;\" STAR RESCUE\"",
+     "140 BEEP 0.1,c",
+     "150 NEXT c",
+     "160 FOR i=2 TO 7",
+     "170 INK i",
+     "180 PRINT AT 14,11;\"GET READY\"",
+     "190 PAUSE 25",
+     "200 NEXT i",
+     "210 GO TO 160"
+    ],
+    "explain": [
+     "Lines 20 to 50 set the colours.",
+     "Lines 60 to 100 draw 40 stars in random places.",
+     "Lines 110 to 150 slide the name in. Each step has a higher note.",
+     "Lines 160 to 210 change the colour of GET READY twice a second, again and again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 BEEP 1\n20 PRINT \"Ding\"",
+     "why": "<code>BEEP</code> always needs two numbers: how long and how high.",
+     "right": "10 BEEP 1,0\n20 PRINT \"Ding\""
+    },
+    {
+     "wrong": "10 PAUSE 1\n20 PRINT \"Boo!\"",
+     "why": "This runs, but <code>PAUSE 1</code> is only one fiftieth of a second. For one second, use 50.",
+     "right": "10 PAUSE 50\n20 PRINT \"Boo!\""
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two notes",
+     "task": "<p>Play note <strong>7</strong>, then note <strong>4</strong>, for half a second each. Then show Ding dong.</p>",
+     "starter": [
+      "30 PRINT \"Ding dong\""
+     ],
+     "solution": [
+      "10 BEEP 0.5,7",
+      "20 BEEP 0.5,4",
+      "30 PRINT \"Ding dong\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The time comes first, then the note.</li><li>It sounds like a doorbell.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Falling notes",
+     "task": "<p>Play the notes from <strong>12</strong> down to <strong>0</strong>, for 0.1 seconds each. Then show <strong>Game over</strong>.</p>",
+     "starter": [
+      "10 FOR n="
+     ],
+     "solution": [
+      "10 FOR n=12 TO 0 STEP -1",
+      "20 BEEP 0.1,n",
+      "30 NEXT n",
+      "40 PRINT \"Game over\""
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use <code>STEP -1</code> to count down.</li><li>The counter is the note.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Move up",
+     "task": "<p>Move the letter <strong>A</strong> up column 15, from row 20 to row 0. Rub out the old one each time.</p>",
+     "starter": [
+      "10 CLS",
+      "20 FOR r=20 TO 0 STEP -1",
+      "30 PRINT AT r,15;\"A\""
+     ],
+     "solution": [
+      "10 CLS",
+      "20 FOR r=20 TO 0 STEP -1",
+      "30 PRINT AT r,15;\"A\"",
+      "40 PRINT AT r+1,15;\" \"",
+      "50 PAUSE 5",
+      "60 NEXT r"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The old letter is one row lower, at row r+1.</li><li>Line 40 puts a space there.</li></ul>"
+    }
+   ],
+   "remember": [
+    "<code>BEEP 1,0</code> plays middle C for one second.",
+    "A bigger second number gives a higher note.",
+    "<code>PAUSE 50</code> waits one second, and <code>PAUSE 25</code> waits half a second."
+   ]
+  }
+ ]
+}

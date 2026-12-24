@@ -77,6 +77,18 @@ err('10 IF 1=1 PRINT 2', "needs THEN"); err('10 IF 1=1 THEN 50', "THEN GO TO 50"
   ok("again: seeds 1, 524 and 786 give 1, 4 and 6", again(["0"], 1, "Sum 1") && again(["0"], 524, "Sum 4") && again(["0"], 786, "Sum 6"));
   ok("again types its own answers", again(["10"], 786, "Sum 16") && !again(["10"], 786, "Sum 6")); ok("again without an answer fails", !again([], 1, "Sum 1"));
 }
+// Submit: place, colour, notes, time and endless (Section 3)
+{
+  const { mark } = require("../js/basic-course.js"), is = (src, c) => mark([c], src).marks[0].ok;
+  const hi = '10 PRINT AT 2,24;"Hi"', cls = '10 BORDER 1: PAPER 0: INK 5: CLS: PRINT "Deep"';
+  ok("at", is(hi, { type: "at", row: 2, col: 24, text: "hi" }) && !is(hi, { type: "at", row: 2, col: 25, text: "i" }) && !is(hi, { type: "at", row: 24, col: 2, text: "Hi" }) && !is(hi, { type: "at", row: 2, col: 23, text: "Hi" }));
+  ok("colour", is(cls, { type: "colour", part: "border", n: 1 }) && is(cls, { type: "colour", part: "paper", n: 0 }) && is(cls, { type: "colour", part: "ink", n: 5, text: "deep" }) && !is(cls, { type: "colour", part: "ink", n: 5, text: "Not there" }));
+  ok("paper without CLS is not the whole screen", !is('10 PAPER 1: PRINT "x"', { type: "colour", part: "paper", n: 1 }) && is('10 PAPER 1: PRINT "x"', { type: "colour", part: "paper", n: 1, text: "x" }));
+  const tune = "10 BEEP .1,-60: BEEP .1,0: BEEP .1,12.4: BEEP .1,69";
+  ok("notes", is(tune, { type: "notes", min: 4, list: [-60, 0, 12, 69] }) && !is(tune, { type: "notes", min: 5 }) && !is(tune, { type: "notes", list: [0] }) && !is("10 PRINT 1", { type: "notes" }));
+  ok("lasts", is("10 PAUSE 50", { type: "lasts", min: 50 }) && !is("10 PAUSE 5", { type: "lasts", min: 50 }));
+  ok("endless", is("10 GO TO 10", { type: "endless", yes: true }) && !is("10 GO TO 10", { type: "endless", yes: false }) && is("10 PRINT 1", { type: "endless", yes: false }) && !is("", { type: "endless", yes: false }));
+}
 module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
 const game = path.join(__dirname, "test_basic_game.js");
 if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }
