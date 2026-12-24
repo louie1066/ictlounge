@@ -14,6 +14,8 @@
     // The workflow finds (or creates) this database by name and fills in its id.
     { "binding": "DB", "database_name": "computelounge-views", "database_id": "DATABASE_ID" }
   ],
+  // Blast Off Quiz: questions from the teacher's notes (worker/quiz-ai.js), only after signing in. Free up to 10,000 Neurons a day.
+  "ai": { "binding": "AI" },
   // Blast Off Quiz: each live game is one QuizRoom (worker/quiz-room.js). One connection can start 10 games a minute at most.
   "durable_objects": { "bindings": [{ "name": "QUIZ_ROOM", "class_name": "QuizRoom" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QuizRoom"] }],

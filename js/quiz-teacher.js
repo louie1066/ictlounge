@@ -23,6 +23,10 @@
     password: "That password is not right.",
     busy: "Too many tries. Wait a minute, then try again.",
     setup: "The teacher password is not set up in Cloudflare yet, or it has fewer than 14 characters.",
+    limit: "Today's free AI limit has been used up. It starts again at midnight UTC (8 am in Macau and Hong Kong).",
+    "busy ai": "The AI is busy at the moment. Wait a minute, then try again.",
+    ai: "The AI could not be reached. Try again in a moment.",
+    none: "The AI did not write any questions that match your notes. Try again, or choose different pages.",
     gone: "That quiz is no longer on the server.",
   };
   const why = (e) => WHY[e.error] || "Something went wrong on the server. Try again in a moment.";
@@ -42,7 +46,7 @@
   const hint = (on) => { try { if (on) localStorage.setItem(HINT, "1"); else localStorage.removeItem(HINT); } catch (e) { /* storage is off */ } };
   function show(on) {
     signed = on; hint(on);
-    $("[data-mine]").hidden = $("[data-mine-save]").hidden = !on; $("[data-signin-open]").hidden = on;
+    $("[data-mine]").hidden = $("[data-mine-save]").hidden = $("[data-notes]").hidden = !on; $("[data-signin-open]").hidden = on;
     if (on) state(); else { quizzes = []; removed = null; $("[data-mine-undo]").hidden = true; $("[data-mine-list]").textContent = ""; }
   }
   function openForm(text) { $("[data-signin]").hidden = false; $("[data-signin-open]").setAttribute("aria-expanded", "true"); note("[data-signin-note]", text || "", !!text); $("[data-pass]").focus(); }
@@ -125,6 +129,8 @@
     await ask("POST", "quizzes/" + removed.id + "/restore"); const t = removed.title; removed = null; $("[data-mine-undo]").hidden = true;
     await refresh(); note("[data-mine-note]", t + " is back."); $("[data-mine]").focus({ preventScroll: true });
   }));
+
+  BQ.teacher = { ask: ask, job: job, note: note };   // for js/quiz-notes.js
 
   // Signed in before on this browser? Then check that it still counts.
   let before = null; try { before = localStorage.getItem(HINT); } catch (e) { /* storage is off */ }
