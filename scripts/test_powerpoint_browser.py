@@ -340,6 +340,27 @@ async def main():
                         if not m[2]: await pick("all")
                         await pick("close")
                     continue
+                m = re.match(r"\[Notes of slide (\d+): (.+)\]$", l)   # Section 9
+                if m:
+                    await go(int(m[1]) - 1); await press(CUR + ".ppt-notes-in"); await pg.keyboard.press("Control+a")
+                    for k, x in enumerate(m[2].split(" / ")):
+                        if k: await pg.keyboard.press("Enter")
+                        await pg.keyboard.type(x)
+                    continue
+                m = re.match(r"\[(Slide numbers|Footer): (.+?)(, not on the title slide)?\]$", l)
+                if m:
+                    tick9 = lambda t: pg.check(CUR + f".ppt-textbox .wd-tick:has-text('{t}') input")
+                    await press(CUR + (".ppt-rb-foot" if m[1] == "Footer" else ".ppt-rb-number")); await tick9("Footer" if m[1] == "Footer" else "Slide number")
+                    if m[1] == "Footer": await pg.fill(CUR + ".ppt-footwords input", m[2])
+                    if m[3]: await tick9("show on title slide")
+                    await press(CUR + ".ppt-foot-all"); continue
+                m = re.match(r"\[Reading order of slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[1]) - 1)
+                    if not await pg.is_visible(CUR + ".ppt-rpane"): await press(CUR + ".ppt-rb-reading")
+                    for nm in reversed(m[2].split(" + ")):
+                        while not await pg.is_disabled(CUR + f".ppt-rpane [aria-label='Move Up: {nm}']"): await press(CUR + f".ppt-rpane [aria-label='Move Up: {nm}']")
+                    continue
                 m = re.match(r"\[Transition of (?:slide (\d+)|all slides): (\w+)(?:, ([\d.]+) seconds?)?(?:, (From \w+))?\]$", l)   # Section 8
                 if m:
                     if m[1]: await go(int(m[1]) - 1)

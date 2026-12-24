@@ -9761,6 +9761,15 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .ppt-slide.is-live .ppt-box.is-target { border: 2px solid #b7472a; } .ppt-slide.is-live.is-themed .ppt-box.is-target { border-color: var(--ppt-head); }
 .ppt-star { display: block; margin-top: 3px; line-height: 1; color: var(--wd-blue); } .ppt-start { align-self: center; padding: 0 8px; font-size: 0.95rem; color: var(--text); white-space: nowrap; }
 .ppt-pane-add:disabled { opacity: 0.4; cursor: default; }
+/* Notes, slide numbers and footers (Section 9): .ppt-foot is the footer or the number at the bottom of a slide, .ppt-notes the Notes pane under the slide */
+.ppt-foot { position: absolute; left: 33%; top: 92.5%; width: 34%; height: 5.5%; display: flex; align-items: center; justify-content: center; font-size: 1.25cqw; line-height: 1; white-space: nowrap; pointer-events: none; }
+.ppt-foot.is-number { left: 70.5%; width: 22.5%; justify-content: flex-end; } :is(.ppt-slide.is-live, .ppt-static, .ppt-stage) .ppt-foot { font-size: max(1.25cqw, 10px); }
+.ppt-notes { margin-top: 10px; } .ppt-notes[hidden], .ppt-notes.is-off { display: none; }
+.ppt-notes label { display: block; } .ppt-notes-head { display: block; margin: 0 0 4px; font-weight: 700; color: var(--title); }
+.ppt-notes-in { display: block; width: 100%; min-height: 5.2rem; box-sizing: border-box; padding: 8px 10px; font: inherit; font-size: 1rem; line-height: 1.45; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 6px; resize: vertical; }
+.ppt-notes-in:focus-visible, .ppt-notesbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.ppt-notesbtn { min-height: 36px; margin-left: auto; padding: 2px 14px; font: inherit; font-size: 0.92rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; cursor: pointer; } .ppt-notesbtn[aria-pressed="true"] { border-color: var(--wd-blue); box-shadow: inset 0 0 0 1px var(--wd-blue); }
+.ppt-footwords { display: flex; } .ppt-textbox .wd-tick { margin-right: 18px; }
 .ppt-show .ppt-show-note { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ppt-show .ppt-show-note.is-shown { position: static; width: auto; height: auto; min-height: 2.6em; margin: 0; padding: 4px 12px; clip-path: none; white-space: normal; font-size: 1rem; text-align: center; color: #ffffff; background: #000000; }
 .ppt-show-end { margin: 0; padding: 20px; color: #ffffff; font-size: 1.1rem; text-align: center; }

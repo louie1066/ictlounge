@@ -971,6 +971,66 @@ def section_8():
     write("does-it-need-movement", "A choice: should people see this later than the rest of the slide? If no, use no animation: titles, pictures and words can be there from the start. If yes, use Appear or Fade, for answers, steps and one point at a time. It looks fun is not a good reason", p)
 
 
+def section_9():   # lessons 1 to 3
+    MOVE = "#1d4ed8"
+
+    def tick(x, y, good, r=17):
+        return [f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GREEN[1] if good else RED[1]}"/>', f'<path d="M{x - 8} {y}l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>' if good else f'<path d="M{x - 7} {y - 7}l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>']
+
+    # Course page picture
+    write("section-9-ready-to-present", "A speaker points at a slide with the number 3. The speaker's notes are on a card that the audience does not see", [
+        text(240, 38, "Ready to present", size=25, bold=True), slide(196, 58, 260, PP, 4), text(326, 118, "Feed the birds", size=28, bold=True), text(326, 156, "in winter", size=24), text(440, 194, "3", size=22, bold=True, fill=PP),
+        *person(84, 106, 1.2, PP), f'<path d="M114 142L186 116" stroke="{PP}" stroke-width="12" stroke-linecap="round"/>', box(40, 226, 400, 92, AMBER, rx=10), text(60, 258, "My notes", size=21, anchor="start", bold=True), text(60, 288, "Say hello. Ask: who has a garden?", size=21, anchor="start")], h=340, w=480)
+
+    # 1. On the slide, in the notes
+    p = [text(320, 38, "Few words on the slide, more in the notes", size=25, bold=True), slide(130, 58, 380, LINE, 4), text(154, 106, "Feed the birds", size=30, anchor="start", bold=True), text(160, 158, "\u2022 Seeds", size=25, anchor="start"), text(160, 196, "\u2022 Fresh water", size=25, anchor="start"), text(160, 234, "\u2022 Every morning", size=25, anchor="start")]
+    p += [box(130, 282, 380, 72, AMBER, rx=6), text(146, 311, "Show the bag of seeds.", size=21, anchor="start"), text(146, 340, "Ask: who has a garden?", size=21, anchor="start"), text(66, 160, "Slide", size=22, bold=True, fill=PP), text(66, 324, "Notes", size=22, bold=True, fill=PP)]
+    p += [box(16, 374, 298, 88, BLUE, rx=10), text(165, 410, "Everyone sees the slide.", size=21, bold=True), text(165, 440, "Keep it short.", size=21), box(326, 374, 298, 88, GREEN, rx=10), text(475, 410, "Only you see the notes.", size=21, bold=True), text(475, 440, "They help you to speak.", size=21)]
+    write("words-on-the-slide-and-in-the-notes", "The slide Feed the birds has three short points. The notes under it say: show the bag of seeds, and ask who has a garden. Everyone sees the slide, so keep it short. Only you see the notes, and they help you to speak", p)
+
+    # 2. A script or short cues
+    p = [text(320, 38, "Short cues are easier to use", size=26, bold=True), box(16, 60, 298, 300, RED, rx=12), box(326, 60, 298, 300, GREEN, rx=12), *tick(46, 92, False), *tick(356, 92, True), text(178, 100, "Every word", size=23, bold=True), text(488, 100, "Short cues", size=23, bold=True)]
+    p += [text(32, 142 + k * 29, s, size=19, anchor="start") for k, s in enumerate(("Good morning everybody and", "thank you for coming here", "today. My name is Leo and I", "am going to talk to you", "about the birds that visit our", "garden when it gets cold and", "what they like to eat."))]
+    p += [text(350, 154 + k * 44, "\u2022 " + s, size=23, anchor="start") for k, s in enumerate(("Say hello, my name", "Show the seeds", "Story: the robin", "Ask a question"))]
+    p += [text(165, 396, "You look down and read.", size=21, bold=True), text(475, 396, "One look, then you talk.", size=21, bold=True), text(320, 446, "A cue reminds you. It does not say everything.", size=21)]
+    write("script-or-short-cues", "Two sets of notes. In the first, every word of the talk is written down, so the speaker looks down and reads. The second has four short cues: say hello and my name, show the seeds, the story of the robin, ask a question. One look is enough, and then the speaker talks", p)
+
+    # 3. Where the number and the footer go
+    p = [text(320, 38, "The bottom of a slide", size=26, bold=True), slide(70, 60, 500, LINE, 4), text(100, 118, "What you need", size=34, anchor="start", bold=True), text(108, 176, "\u2022 Three soft balls", size=26, anchor="start"), text(108, 218, "\u2022 Some space", size=26, anchor="start")]
+    p += [text(320, 326, "Learn to Juggle", size=21), text(546, 326, "2", size=24, bold=True), f'<rect x="230" y="300" width="180" height="36" fill="none" stroke="{MOVE}" stroke-width="3"/>', f'<rect x="522" y="300" width="42" height="36" fill="none" stroke="{PP}" stroke-width="3"/>', arrow("M250 382V342", color=MOVE, width=5), arrow("M542 382V342", color=PP, width=5)]
+    p += [box(40, 384, 330, 78, BLUE, rx=10), text(205, 416, "Footer", size=22, bold=True), text(205, 446, "the name of your talk", size=20), box(400, 384, 220, 78, RED, rx=10), text(510, 416, "Slide number", size=22, bold=True), text(510, 446, "which slide it is", size=20)]
+    write("the-footer-and-the-slide-number", "The slide What you need. At the bottom, in the middle, is the footer with the name of the talk, Learn to Juggle. At the bottom right is the slide number, 2", p)
+
+    # 4. Typed number or real slide number
+    p = [text(320, 38, "Slide 4 moves up. What happens to its number?", size=23, bold=True)]
+    for y, good, a, b in ((58, False, "4", "A number in a text box stays the same."), (264, True, "2", "A real slide number changes by itself.")):
+        p += [box(16, y, 608, 196, GREEN if good else RED, rx=12), *tick(46, y + 32, good), text(76, y + 40, b, size=21, anchor="start", bold=True)]
+        for x, t, n, w in ((60, "Slide 4 of the talk", "4", "Before"), (380, "Now it is slide 2", a, "After")):
+            p += [slide(x, y + 62, 180, LINE, 3), text(x + 90, y + 118, w, size=23, bold=True), text(x + 162, y + 154, n, size=26, bold=True, fill=PP), text(x + 90, y + 185, t, size=18)]
+        p += [arrow(f"M262 {y + 112}H360", color=MOVE, width=6)]
+    write("typed-number-or-slide-number", "Slide 4 moves up and becomes slide 2. A number that you typed in a text box still says 4, and that is wrong. A real slide number changes by itself and says 2", p)
+
+    # 5. Four checks
+    p = [text(320, 38, "Four checks before you present", size=26, bold=True)]
+    for k, (t, a, b, col) in enumerate((("Spelling", "Look for red lines.", "Then read every slide.", BLUE), ("Slide titles", "Every slide has one.", "No two are the same.", GREEN), ("Alt text", "Every picture says", "what it shows.", AMBER), ("Reading order", "Title first, then the rest", "in an order that makes sense.", ("#f3e8ff", "#7b3fa0")))):
+        x, y = 16 + (k % 2) * 310, 62 + (k // 2) * 176
+        p += [box(x, y, 298, 160, col, rx=12), f'<circle cx="{x + 34}" cy="{y + 36}" r="20" fill="{PP}"/>', text(x + 34, y + 44, str(k + 1), size=23, bold=True, fill="#ffffff"), text(x + 66, y + 45, t, size=25, anchor="start", bold=True), text(x + 149, y + 96, a, size=20), text(x + 149, y + 126, b, size=20)]
+    p += [text(320, 446, "PowerPoint helps, but you decide.", size=22, bold=True)]
+    write("four-checks-before-you-present", "Four checks before you present. Spelling: look for red lines, then read every slide. Slide titles: every slide has one, and no two are the same. Alt text: every picture says what it shows. Reading order: the title first, then the rest in an order that makes sense. PowerPoint helps, but you decide", p)
+
+    # 6. Reading order
+    def num(x, y, n):
+        return [f'<circle cx="{x}" cy="{y}" r="17" fill="{MOVE}"/>', text(x, y + 7, str(n), size=21, bold=True, fill="#ffffff")]
+    p = [text(320, 38, "What does a screen reader say first?", size=25, bold=True)]
+    for x, good, o in ((16, False, (1, 3, 2)), (344, True, (1, 2, 3))):
+        p += [slide(x, 62, 280, LINE, 4), text(x + 150, 100, "At the farm", size=25, bold=True), f'<rect x="{x + 88}" y="116" width="104" height="58" rx="4" fill="#dcfce7" stroke="{LINE}" stroke-width="3"/>', f'<circle cx="{x + 162}" cy="134" r="9" fill="#f59e0b"/>', f'<path d="M{x + 90} 172l28-34 22 24 14-12 34 22z" fill="#166534"/>', text(x + 140, 203, "The farm in May", size=21)]
+        p += [*num(x + 36, 92, o[0]), *num(x + 64, 146, o[1]), *num(x + 46, 197, o[2]), box(x, 238, 280, 176, GREEN if good else RED, rx=12), *tick(x + 30, 270, good)]
+        p += [text(x + 24, 312 + k * 34, s, size=20, anchor="start") for k, s in enumerate(("1  At the farm",) + (("2  Green hills and the sun", "3  The farm in May") if good else ("2  The farm in May", "3  Green hills and the sun")))]
+        p += [text(x + 58, 277, "This makes sense" if good else "The label is too early", size=21, anchor="start", bold=True)]
+    p += [text(320, 450, "The words for a picture come from its alt text.", size=21)]
+    write("reading-order-one-two-three", "The slide At the farm twice, with a picture and the label The farm in May. In the first one the label is read before the picture, so it is too early. In the second one a screen reader says the title, then the alt text Green hills and the sun, then the label. This makes sense", p)
+
+
 section_1()
 section_2()
 section_3()
@@ -979,5 +1039,6 @@ section_5()
 section_6()
 section_7()
 section_8()
+section_9()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)
