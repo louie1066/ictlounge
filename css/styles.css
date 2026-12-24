@@ -10885,3 +10885,44 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .bc-if > .bc-loop-head:has(> .bc-ask-two) { gap: 6px 2px; }
 }
 @media (max-width: 360px) { .bc-app:not(.bc-app--lesson) .bc-if > .bc-loop-head:has(> .bc-ask-two) { grid-template-columns: auto; } .bc-ask-two .bc-ask-num { flex-wrap: wrap; justify-content: center; } }     /* the smallest phones: one under the other */
+
+/* Section 6, Build Your Own Game: .bc-make is the maker (three steps: snow, parts, name), .bc-game-name the child's name for the game above the snow. */
+.bc-app--make .bc-maker > :not(.bc-make), .bc-make[hidden], .bc-app--making .bc-pad { display: none; }
+.bc-make { display: grid; gap: 12px; }
+.bc-make-steps, .bc-make-sizes, .bc-make-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bc-make-tools { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.bc-make-body { display: grid; gap: 12px; align-content: start; }
+.bc-make-body--1 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bc-make button:where(:not(.bc-big-button)) { min-width: 0; min-height: 48px; padding: 4px 8px; border: 3px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+.bc-make .bc-make-step { display: flex; align-items: center; justify-content: center; gap: 6px; border-width: 0 0 4px; border-radius: 0; background: none; }
+.bc-make-num { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--border); font-size: .95rem; }
+.bc-make .bc-make-step.is-picked { border-color: var(--bc-go); }
+.bc-make .is-picked .bc-make-num { background: var(--bc-go); color: #fff; }
+.bc-make .bc-make-size.is-picked, .bc-make .bc-make-tool.is-picked, .bc-make .bc-make-part.is-picked { border-color: var(--bc-go); box-shadow: 0 0 0 3px rgba(43, 138, 69, .35); }
+.bc-make .bc-make-tool { display: grid; justify-items: center; gap: 2px; padding: 5px 0; font-size: .78rem; }
+.bc-make-tool span { white-space: nowrap; }
+.bc-make-tool svg { width: 42px; height: 42px; }
+.bc-make .bc-make-part { position: relative; display: flex; align-items: center; gap: 8px; min-height: 70px; text-align: left; font-size: .9rem; font-weight: 400; line-height: 1.25; }
+.bc-make-part strong { display: block; font-size: 1.05rem; }
+.bc-make-part svg { flex: none; width: 34px; height: 34px; }
+.bc-make-part.is-picked .bc-map-tick { display: block; }
+.bc-make-name { width: 100%; min-height: 52px; padding: 6px 12px; border: 3px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 1.2rem; font-weight: 700; }
+.bc-make-next { justify-self: center; }
+@media (max-width: 767px) { .bc-app--making.bc-app--no-snow .bc-stage { display: none; } }     /* steps 2 and 3: the words and the choices fit on one screen */
+.bc-app--make:not(.bc-app--ready) .bc-ready-cards .bc-event-when { display: none; }     /* the four arrow cards in one row */
+.bc-app--make:not(.bc-app--ready) .bc-ready-cards .bc-event-head { width: 32px; }
+@media (max-width: 480px) { .bc-make-tools { gap: 4px; } .bc-make .bc-make-tool { border-width: 2px; font-size: .72rem; letter-spacing: -.01em; } .bc-app--make:not(.bc-app--ready) .bc-ready-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(67px, 1fr)); gap: 3px; } .bc-app--make:not(.bc-app--ready) .bc-ready-title { grid-column: 1 / -1; } .bc-app--make:not(.bc-app--ready) .bc-ready-cards .bc-event { gap: 1px; padding: 1px; border-width: 1px; } .bc-app--make:not(.bc-app--ready) .bc-ready-cards .bc-event-head { width: 22px; padding: 0; } .bc-app--make:not(.bc-app--ready) .bc-ready-cards .bc-event-pic { width: 21px; height: 21px; } .bc-app--make:not(.bc-app--ready) .bc-ready-cards .bc-event-body { padding: 2px 0 6px; } .bc-app--make:not(.bc-app--ready) .bc-ready-cards .bc-block:not(.bc-block--mini) { width: 41px; } }
+.bc-game-name { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+.bc-app--ready .bc-clear, .bc-app--ready .bc-palette, .bc-app--gamecode .bc-guide-btn { display: none; }     /* the cards are ready: nothing to add or take away */
+.bc-app--ready .bc-controls { justify-content: center; }
+.bc-app--ready .bc-ready-cards .bc-event.is-target { box-shadow: none; }
+.bc-app--gamecode .bc-reveal { grid-template-columns: minmax(0, 1fr); }
+.bc-app--gamecode .bc-code-line { min-height: 44px; }
+@media (max-width: 480px) { .bc-app--gamecode .bc-code-line { padding: 4px 6px; font-size: 1rem; } .bc-app--gamecode .bc-board { width: 62vw; } }     /* phones: the buttons and the first lines are on screen together */
+@media (max-width: 420px) { [data-bc-course="blocks-course-4"] .bc-realcode { padding: 8px; font-size: .82rem; } }
+/* The lesson "What makes a game?": the two cards with one block sit side by side, so all of it fits on one screen. */
+.bc-app--make.bc-app--lesson .bc-strip--events { display: flex; flex-flow: row wrap; }
+.bc-app--make.bc-app--lesson .bc-event { flex: 1 1 40%; }
+.bc-app--make.bc-app--lesson .bc-event:first-child { flex-basis: 100%; }
+@media (max-width: 360px) { .bc-make-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bc-app--gamecode .bc-code-line, [data-bc-course="blocks-course-4"] .bc-realcode { font-size: .78rem; } }
+@media (min-width: 900px) and (max-height: 820px) { .bc-app--make.bc-app--lesson .bc-strip { zoom: .78; } }
