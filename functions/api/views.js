@@ -2,12 +2,12 @@
 // POST /api/views  body {"path": "/news/2026-11-15.html"}  -> adds 1 and returns {"count": n}
 // Nothing about the visitor is stored: no IP address, cookie or identifier. Only a total per page.
 
-// Only these kinds of page are counted: weekly news, gaming news, blog articles and unit tests.
-const COUNTED = /^\/(news\/[0-9-]+|gaming\/[0-9-]+|blog\/[a-z0-9-]+\/[a-z0-9-]+|lessons\/[a-z0-9-]+-test)$/;
+// Only these kinds of page are counted: weekly news, gaming news, blog articles, unit tests, course start pages and tools.
+const COUNTED = /^\/(news\/[0-9-]+|gaming\/[0-9-]+|blog\/[a-z0-9-]+\/[a-z0-9-]+|lessons\/[a-z0-9-]+-test|[a-z]+-course(-\d)?|excel-(igcse|advanced|expert)|tools\/[a-z0-9-]+)$/;
 
 function clean(path) {
   if (typeof path !== "string" || path.length > 120) return "";
-  const p = path.replace(/\.html$/, "").replace(/\/$/, "");
+  const p = path.replace(/\.html$/, "").replace(/\/(index)?$/, "");   // "/x-course/index.html" counts as "/x-course"
   return COUNTED.test(p) ? p : "";
 }
 

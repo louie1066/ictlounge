@@ -459,11 +459,22 @@ def add_explore_row(path, text):
     return text[:found.end()] + row + text[found.end():]
 
 
+# Course start pages and tool pages are counted without showing the number (js/views.js, functions/api/views.js).
+SILENT_COUNT = re.compile(r"([a-z]+-course(-\d)?|excel-(igcse|advanced|expert))/index\.html|tools/(?!index\.)[a-z0-9-]+\.html")
+
+
+def add_silent_count(path, text):
+    """Add the hidden view count marker. To show the number on these pages later, remove ="silent"."""
+    if SILENT_COUNT.fullmatch(path.relative_to(OUT_DIR).as_posix()):
+        return text.replace("</main>", '<p class="view-count" data-view-count="silent" hidden></p>\n</main>', 1)
+    return text
+
+
 def write(path, text):
     """Create the folder if needed, then write the file as UTF-8."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".html":
-        text = folder_links(add_explore_row(path, text))
+        text = folder_links(add_explore_row(path, add_silent_count(path, text)))
     path.write_text(text, encoding="utf-8")
 
 
