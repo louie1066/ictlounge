@@ -68,4 +68,26 @@ for x, v in ((242, "1"), (304, "0")):
 p.raw(f'<g transform="translate(376 226) scale(.98)">{art[art.index("</title>") + 8:art.rindex("</svg>")]}</g>')
 c.add(4, "section-4-bigger-circuits.svg", p)
 
+# 5 Exam Practice: an exam paper with a circuit and ticks, the certificate, and Glitch with his own mark
+p = Pic("An exam paper with a circuit of two gates, a truth table and a tick. Beside it, a certificate with a gold star, and Glitch the gremlin holds a paper with the mark 3 of 4")
+p.rect(14, 12, 270, 316, WHITE, 8, sw=4)
+p.text(34, 46, "Question 1", 23, True, anchor="start", fill=PURPLE[1])
+p.text(264, 46, "4 marks", 19, True, anchor="end", fill=LINE)
+for s in circuit("NOT (A XOR B)", 38, 88, 1.02, row=48, gap=16, sw=3.5, size=24)[0]:
+    p.raw(s)
+for r, row in enumerate((("A", "B", "X"), "001", "010", "100", "111")):
+    for k, v in enumerate(row):
+        p.rect(34 + k * 44, 188 + r * 25, 44, 25, GREY if not r else BLUE if k == 2 else WHITE, 0, sw=2)
+        p.text(56 + k * 44, 207 + r * 25, v, 18, not r or k == 2)
+p.path("M200 254l20 24l44 -62", stroke=GREEN[1], sw=11)
+p.rect(300, 12, 166, 142, AMBER, 8, sw=4)
+p.rect(309, 21, 148, 124, WHITE, 4, sw=2)
+p.text(383, 50, "Certificate", 23, True, fill=PURPLE[1])
+p.path("M334 64H432M346 76H420", stroke=LINE, sw=3)
+p.poly([(383 + (24 if k % 2 == 0 else 11) * math.sin(math.pi * k / 5), 111 - (24 if k % 2 == 0 else 11) * math.cos(math.pi * k / 5)) for k in range(10)], ("#facc15", "#a16207"))
+p.rect(300, 168, 166, 160, PURPLE, 8, sw=4)
+p.raw(f'<g transform="translate(308 182) scale(1.3)">{art[art.index("</title>") + 8:art.rindex("</svg>")]}</g>')
+p.raw(f'<g transform="rotate(8 430 200)"><rect x="400" y="176" width="56" height="66" rx="4" fill="#ffffff" stroke="{INK}" stroke-width="3"/><text x="428" y="217" font-size="25" font-weight="700" text-anchor="middle" fill="{RED[1]}">3/4</text></g>')
+c.add(5, "section-5-exam-practice.svg", p)
+
 c.patch()

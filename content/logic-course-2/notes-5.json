@@ -1,0 +1,766 @@
+{
+ "title": "Exam Practice: Notes",
+ "summary": "Detailed notes for logic gates exam questions: how marks work, mistakes to avoid, tables, expressions, circuits and stories, with worked examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "other-ways",
+   "lesson": "other-ways-to-write-logic",
+   "title": "Extra: other ways to write logic",
+   "intro": "<p><strong>This part is extra.</strong> The Cambridge IGCSE (0478) logic topic does not say which way to use. Write words, as in this course. But you may see signs in books and in other exams.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Words</th><th scope=\"col\">Signs</th><th scope=\"col\">Other signs</th></tr></thead><tbody><tr><td>A AND B</td><td>A . B</td><td>A ∧ B</td></tr><tr><td>A OR B</td><td>A + B</td><td>A ∨ B</td></tr><tr><td>NOT A</td><td><span class=\"lb-not\" role=\"img\" aria-label=\"a line above A\">A</span></td><td>¬A</td></tr><tr><td>A XOR B</td><td>A ⊕ B</td><td>–</td></tr></tbody></table></div><p><strong>The line works like brackets.</strong> One long line, <span class=\"lb-not\" role=\"img\" aria-label=\"one line above A dot B\">A . B</span>, is NOT (A AND B). Two short lines, <span class=\"lb-not\" role=\"img\" aria-label=\"a line above A\">A</span> . <span class=\"lb-not\" role=\"img\" aria-label=\"a line above B\">B</span>, are (NOT A) AND (NOT B). They give different outputs in rows 01 and 10.</p><p><strong>Take care with +.</strong> In logic, + means OR, so 1 + 1 = 1. In a binary sum, + means add, so 1 + 1 = 10.</p><p>The example here is <code>X = <span class=\"lb-not\" role=\"img\" aria-label=\"NOT (A XOR B)\">A ⊕ B</span> . C</code>. In words, it is X = (NOT (A XOR B)) AND C. P is A XOR B, Q is NOT P, and X is Q AND C.</p><p><strong>Move the bracket, and the answer changes.</strong> When A, B and C are all 0, (NOT (A XOR B)) AND C gives 0. But NOT ((A XOR B) AND C) gives 1.</p><p><strong>From circuit to expression:</strong> write one gate at a time in words. Then change each word into its sign. Draw the line above the whole part that NOT works on.</p><p><strong>From expression to circuit:</strong> change the signs into words first. Then add XOR, then NOT, then AND. Join AND to X.</p>",
+   "terms": [
+    {
+     "term": "Notation",
+     "say": "A way to write something down with signs or words.",
+     "eg": "A + B and A OR B mean the same"
+    },
+    {
+     "term": "Overbar",
+     "say": "A line above a letter or a part. It means NOT.",
+     "eg": "A line above A means NOT A"
+    }
+   ],
+   "steps": [
+    "Change the signs into words. Put brackets under each long line.",
+    "Write the headings: A, B, C, P, Q, X.",
+    "Fill in P from A and B.",
+    "Fill in Q. Write the opposite of P.",
+    "Fill in X from Q and C."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/exam-notation.svg",
+     "alt": "Three ways to write the same logic. A AND B is A dot B, or A with a pointed hat sign and B. A OR B is A plus B, or A with a V sign and B. NOT A is A with a line above it, or a small hook sign and A. A XOR B is A, a plus sign in a circle, and B."
+    },
+    {
+     "src": "logic-course-2/exam-long-and-short-lines.svg",
+     "alt": "One long line above A dot B means NOT (A AND B), with the outputs 1, 1, 1, 0. Two short lines, one above A and one above B, mean (NOT A) AND (NOT B), with the outputs 1, 0, 0, 0. The rows 01 and 10 are different."
+    },
+    {
+     "src": "logic-course-2/exam-parts-xor-not-and.svg",
+     "alt": "The expression X = (NOT (A XOR B)) AND C on two lines, with a line under each pair of brackets. Gate 1 is P = A XOR B. Gate 2 is Q = NOT P. Gate 3 is X = Q AND C. The last gate gives X."
+    },
+    {
+     "src": "logic-course-2/exam-table-xor-not-and.svg",
+     "alt": "The truth table for X = (NOT (A XOR B)) AND C, one colour for each column. Column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Column Q, NOT P: 1, 1, 0, 0, 0, 0, 1, 1. Column X, Q AND C: 0, 1, 0, 0, 0, 0, 0, 1."
+    },
+    {
+     "src": "logic-course-2/exam-to-expression-xor-not-and.svg",
+     "alt": "A circuit with 3 gates, numbered 1 to 3. Below, one step for each gate. Gate 1 is (A XOR B). Gate 2 is (NOT (A XOR B)). The last gate joins the parts, so X = (NOT (A XOR B)) AND C."
+    },
+    {
+     "src": "logic-course-2/exam-to-circuit-xor-not-and.svg",
+     "alt": "The circuit for X = (NOT (A XOR B)) AND C, drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 0, B = 0 and C = 1",
+    "intro": "<p><strong>Question:</strong> <code>X = <span class=\"lb-not\" role=\"img\" aria-label=\"NOT (A XOR B)\">A ⊕ B</span> . C</code>. A is 0, B is 0 and C is 1. What is X?</p>",
+    "circuit": {
+     "expr": "(NOT (A XOR B)) AND C",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A XOR B",
+      "NOT (A XOR B)"
+     ]
+    },
+    "explain": [
+     "Under the line: 0 XOR 0 is 0. So P = 0.",
+     "The line: NOT 0 is 1. So Q = 1.",
+     "The dot: 1 AND 1 is 1. So <strong>X = 1</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A + B means A AND B",
+     "why": "In logic, + means OR. The dot means AND.",
+     "right": "A + B means A OR B"
+    },
+    {
+     "wrong": "One long line is the same as two short lines",
+     "why": "A long line works on the whole part. A short line works on one letter.",
+     "right": "Look at how long the line is"
+    }
+   ],
+   "remember": [
+    "In logic, + means OR and a dot means AND.",
+    "A line above a part means NOT.",
+    "One long line is not the same as two short lines."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One long line",
+     "task": "<p>In signs, there is one line above A . B, then ⊕ C. In words: X = (NOT (A AND B)) XOR C. Fill in P, Q and X.</p>",
+     "starter": {
+      "table": {
+       "expr": "(NOT (A AND B)) XOR C",
+       "work": [
+        "A AND B",
+        "NOT (A AND B)"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(NOT (A AND B)) XOR C",
+      "mode": "table",
+      "work": [
+       "A AND B",
+       "NOT (A AND B)"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 1 only when A and B are both 1.</li><li>Q is the opposite of P. X is 1 when Q and C are different.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Signs into words",
+     "task": "<p>Write this in words: X = (D ⊕ E) . ¬F. The sign ¬ means NOT.</p>",
+     "starter": {
+      "write": {
+       "expr": "(D XOR E) AND (NOT F)",
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(D XOR E) AND (NOT F)",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = (D XOR E) AND (NOT F)</li><li>⊕ is XOR. The dot is AND, and it is the last gate.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Build from signs",
+     "task": "<p>Build X = <span class=\"lb-not\" role=\"img\" aria-label=\"one line above A dot B\">A . B</span> . C. Change it into words first.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": "(NOT (A AND B)) AND C"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 3,
+        "label": "Uses 3 gates",
+        "fail": "There are too many gates."
+       },
+       {
+        "type": "given",
+        "label": "Is drawn as given",
+        "fail": "The gates are not the ones in the expression, or they are in a different place."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(NOT (A AND B)) AND C",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A AND B",
+       "NOT (A AND B)"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>In words, it is (NOT (A AND B)) AND C.</li><li>NOT works on the output of the first AND gate.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "mistakes",
+   "lesson": "mistakes-that-lose-marks",
+   "title": "Mistakes that lose marks",
+   "intro": "<p>A <strong>mark scheme</strong> says what earns each mark. This is how it works in one published Cambridge 0478 mark scheme (June 2023):</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Marks</th></tr></thead><tbody><tr><td>Circuit</td><td>1 mark for each correct gate with the correct inputs</td></tr><tr><td>Table: 8 correct outputs</td><td>4 marks</td></tr><tr><td>Table: 6 or 7 correct</td><td>3 marks</td></tr><tr><td>Table: 4 or 5 correct</td><td>2 marks</td></tr><tr><td>Table: 2 or 3 correct</td><td>1 mark</td></tr></tbody></table></div><p>For an expression, our own questions give 1 mark for each correct gate or part.</p><p>In a story, <strong>not both</strong> is NAND, and <strong>neither</strong> is NOR.</p><p>The example here is X = (A XOR B) AND (B OR C). P is A XOR B, Q is B OR C, and X is P AND Q.</p><p><strong>Lost brackets lose marks.</strong> When A is 1, B is 0 and C is 0, (A XOR B) AND (B OR C) gives 0. But A XOR (B AND (B OR C)) gives 1.</p><p><strong>From circuit to expression:</strong> look at the back and at the tip of each symbol. Write each gate in brackets: (A XOR B), then (B OR C). Join them with AND.</p><p><strong>From expression to circuit:</strong> count the gate words. Draw XOR and OR, and say each name. B goes to both. Join them to AND, and AND to X.</p>",
+   "terms": [
+    {
+     "term": "Mark scheme",
+     "say": "The list of what earns each mark in a question.",
+     "eg": "1 mark for each correct gate"
+    }
+   ],
+   "steps": [
+    "Count the gate words. Then count your gates.",
+    "Check each symbol: small circle, extra curved line, two inputs at most.",
+    "Check that every gate in the expression has its brackets.",
+    "Fill in P and Q before X.",
+    "Check that the table has 8 rows, from 000 to 111."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/exam-how-marks-work.svg",
+     "alt": "How marks work. A circuit gets 1 mark for each correct gate with the correct inputs. A truth table with 8 correct outputs gets 4 marks, 6 or 7 get 3 marks, 4 or 5 get 2 marks, and 2 or 3 get 1 mark."
+    },
+    {
+     "src": "logic-course-2/exam-symbol-mistakes.svg",
+     "alt": "Three mistakes in circuits. AND with no small circle is not NAND. OR with no extra curved line is not XOR. A gate with three inputs is wrong, because a gate has two inputs at most."
+    },
+    {
+     "src": "logic-course-2/exam-parts-xor-and-or.svg",
+     "alt": "The expression X = (A XOR B) AND (B OR C) on two lines, with a line under each pair of brackets. Gate 1 is P = A XOR B. Gate 2 is Q = B OR C. Gate 3 is X = P AND Q. The last gate gives X."
+    },
+    {
+     "src": "logic-course-2/exam-table-xor-and-or.svg",
+     "alt": "The truth table for X = (A XOR B) AND (B OR C), one colour for each column. Column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Column Q, B OR C: 0, 1, 1, 1, 0, 1, 1, 1. Column X, P AND Q: 0, 0, 1, 1, 0, 1, 0, 0."
+    },
+    {
+     "src": "logic-course-2/exam-to-expression-xor-and-or.svg",
+     "alt": "A circuit with 3 gates, numbered 1 to 3. Below, one step for each gate. Gate 1 is (A XOR B). Gate 2 is (B OR C). The last gate joins the parts, so X = (A XOR B) AND (B OR C)."
+    },
+    {
+     "src": "logic-course-2/exam-to-circuit-xor-and-or.svg",
+     "alt": "The circuit for X = (A XOR B) AND (B OR C), drawn in 2 steps. The first gates come first, then the gates that use them, and the last gate joins to X."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 0, B = 1 and C = 0",
+    "intro": "<p><strong>Question:</strong> X = (A XOR B) AND (B OR C). A is 0, B is 1 and C is 0. What is X?</p>",
+    "circuit": {
+     "expr": "(A XOR B) AND (B OR C)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "A XOR B",
+      "B OR C"
+     ]
+    },
+    "explain": [
+     "Gate 1: 0 XOR 1 is 1. So P = 1.",
+     "Gate 2: 1 OR 0 is 1. So Q = 1.",
+     "Last gate: 1 AND 1 is 1. So <strong>X = 1</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "NAND with no small circle",
+     "why": "That is the symbol for AND, so you lose the mark for the gate.",
+     "right": "Draw the small circle at the output"
+    },
+    {
+     "wrong": "One gate with three inputs",
+     "why": "A gate has two inputs at most. NOT has only one.",
+     "right": "Use two gates"
+    },
+    {
+     "wrong": "“Neither” is NAND",
+     "why": "“Neither” means that both are 0. Only NOR gives 1 there, and 0 in every other row.",
+     "right": "“Neither” is NOR"
+    }
+   ],
+   "remember": [
+    "Say the name of each gate as you draw it.",
+    "Count the gate words, then count your gates.",
+    "Fill in P and Q before X."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "P and Q first",
+     "task": "<p>Fill in P, Q and X for X = (A XOR B) OR (A AND C).</p>",
+     "starter": {
+      "table": {
+       "expr": "(A XOR B) OR (A AND C)",
+       "work": [
+        "A XOR B",
+        "A AND C"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(A XOR B) OR (A AND C)",
+      "mode": "table",
+      "work": [
+       "A XOR B",
+       "A AND C"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 1 when A and B are different.</li><li>Q is 1 when A and C are both 1.</li><li>X is 1 when P or Q is 1.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Look for small circles",
+     "task": "<p>Write the expression for this circuit.</p>",
+     "starter": {
+      "write": {
+       "expr": "(D NAND E) OR (E NOR F)",
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "given": true
+      },
+      "circuit": {
+       "expr": "(D NAND E) OR (E NOR F)",
+       "mode": "plain",
+       "table": false,
+       "unnamed": true
+      }
+     },
+     "solution": {
+      "expr": "(D NAND E) OR (E NOR F)",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = (D NAND E) OR (E NOR F)</li><li>Both first gates have a small circle.</li><li>The flat back is NAND. The curved back is NOR.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A lost circle",
+     "task": "<p>This circuit must do X = (A NOR B) XOR (B AND C). One gate has lost its small circle. Fix it.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "A",
+        "B",
+        "C"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": "(A NOR B) XOR (B AND C)",
+       "start": "(A OR B) XOR (B AND C)"
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 3,
+        "label": "Uses 3 gates",
+        "fail": "There are too many gates."
+       },
+       {
+        "type": "given",
+        "label": "Is drawn as given",
+        "fail": "The gates are not the ones in the expression, or they are in a different place."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(A NOR B) XOR (B AND C)",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "A NOR B",
+       "B AND C"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>The gate that takes A and B was OR. It must be NOR.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "set-a",
+   "lesson": "exam-set-a",
+   "title": "Exam-style questions: tables and expressions",
+   "intro": "<p>Show your <strong>working</strong>. Only column X gets marks in a table, but P, Q and R help you to get X right. In a “work out X” question, a middle step can get a mark too.</p><p><strong>Time:</strong> Cambridge 0478 Paper 2 has 75 marks in 1 hour 45 minutes. That is about 1 and a half minutes for each mark.</p><p>The example here is X = (A NAND (NOT B)) XOR (B OR C). P is NOT B, Q is A NAND P, R is B OR C, and X is Q XOR R.</p><p><strong>Move a bracket, and the answer changes.</strong> When A is 0, B is 0 and C is 1, (A NAND (NOT B)) XOR (B OR C) gives 0. But ((A NAND (NOT B)) XOR B) OR C gives 1.</p><p><strong>From circuit to expression:</strong> write (NOT B) first. Then write (A NAND (NOT B)) and (B OR C). Join them with XOR.</p><p><strong>From expression to circuit:</strong> draw NOT and OR first. B goes to both. Then draw NAND. Last, join NAND and OR to XOR.</p><p><strong>From a truth table to an expression:</strong> write one AND part for each row where X is 1. Put NOT on each input that is 0. Join the parts with OR.</p>",
+   "terms": [
+    {
+     "term": "Working",
+     "say": "The steps that you write before the answer.",
+     "eg": "Columns P, Q and R"
+    }
+   ],
+   "steps": [
+    "Read the question twice, and look at the marks.",
+    "Write the headings: A, B, C, P, Q, R, X.",
+    "Fill in P from B. Then fill in Q from A and P.",
+    "Fill in R from B and C.",
+    "Fill in X from Q and R only.",
+    "Check that you have 8 rows."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/exam-working-columns.svg",
+     "alt": "An exam table with the columns A, B, C, P, Q, R and X. A bracket over P, Q and R says: working, it helps you. An arrow to column X says: the answer, it gets the marks."
+    },
+    {
+     "src": "logic-course-2/exam-parts-nand-not-xor-or.svg",
+     "alt": "The expression X = (A NAND (NOT B)) XOR (B OR C) on two lines, with a line under each pair of brackets. Gate 1 is P = NOT B. Gate 2 is Q = A NAND P. Gate 3 is R = B OR C. Gate 4 is X = Q XOR R. The last gate gives X."
+    },
+    {
+     "src": "logic-course-2/exam-table-nand-not-xor-or.svg",
+     "alt": "The truth table for X = (A NAND (NOT B)) XOR (B OR C), one colour for each column. Column P, NOT B: 1, 1, 0, 0, 1, 1, 0, 0. Column Q, A NAND P: 1, 1, 1, 1, 0, 0, 1, 1. Column R, B OR C: 0, 1, 1, 1, 0, 1, 1, 1. Column X, Q XOR R: 1, 0, 0, 0, 0, 1, 0, 0."
+    },
+    {
+     "src": "logic-course-2/exam-to-expression-nand-not-xor-or.svg",
+     "alt": "A circuit with 4 gates, numbered 1 to 4. Below, one step for each gate. Gate 1 is (NOT B). Gate 2 is (A NAND (NOT B)). Gate 3 is (B OR C). The last gate joins the parts, so X = (A NAND (NOT B)) XOR (B OR C)."
+    },
+    {
+     "src": "logic-course-2/exam-to-circuit-nand-not-xor-or.svg",
+     "alt": "The circuit for X = (A NAND (NOT B)) XOR (B OR C), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X."
+    }
+   ],
+   "example": {
+    "title": "find X when A = 1, B = 0 and C = 1",
+    "intro": "<p><strong>Question:</strong> X = (A NAND (NOT B)) XOR (B OR C). A is 1, B is 0 and C is 1. What is X?</p>",
+    "circuit": {
+     "expr": "(A NAND (NOT B)) XOR (B OR C)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "NOT B",
+      "A NAND (NOT B)",
+      "B OR C"
+     ]
+    },
+    "explain": [
+     "Inside brackets: NOT 0 is 1. So P = 1.",
+     "Gate 2: 1 NAND 1 is 0. So Q = 0.",
+     "Gate 3: 0 OR 1 is 1. So R = 1.",
+     "Last gate: 0 XOR 1 is 1. So <strong>X = 1</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Leave P, Q and R empty",
+     "why": "Then you must do four gates in your head, and it is easy to make a mistake.",
+     "right": "Fill in P, Q and R before X"
+    },
+    {
+     "wrong": "Q = A NAND B",
+     "why": "The inside brackets say NOT B. So NAND takes P, not B.",
+     "right": "Q = A NAND P"
+    }
+   ],
+   "remember": [
+    "Read the question twice and look at the marks.",
+    "Write every step. A wrong last step can still leave you some marks.",
+    "Check that your table has 8 rows."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Complete the table (4 marks)",
+     "task": "<p>Fill in P, Q and X for X = ((NOT A) AND C) XOR B.</p>",
+     "starter": {
+      "table": {
+       "expr": "((NOT A) AND C) XOR B",
+       "work": [
+        "NOT A",
+        "(NOT A) AND C"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "((NOT A) AND C) XOR B",
+      "mode": "table",
+      "work": [
+       "NOT A",
+       "(NOT A) AND C"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is the opposite of A. Q is 1 when P and C are both 1.</li><li>X is 1 when Q and B are different: rows 001, 010, 110 and 111.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Circuit to expression (4 marks)",
+     "task": "<p>Write the expression for this circuit. Do not simplify it.</p>",
+     "starter": {
+      "write": {
+       "expr": "(D NAND (NOT E)) AND (E OR F)",
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "given": true
+      },
+      "circuit": {
+       "expr": "(D NAND (NOT E)) AND (E OR F)",
+       "mode": "plain",
+       "table": false,
+       "unnamed": true
+      }
+     },
+     "solution": {
+      "expr": "(D NAND (NOT E)) AND (E OR F)",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = (D NAND (NOT E)) AND (E OR F)</li><li>1 mark for each gate: (NOT E), (D NAND (NOT E)), (E OR F), and AND.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Table to expression (3 marks)",
+     "task": "<p>Write an expression for this truth table.</p>",
+     "starter": {
+      "write": {
+       "expr": "(((NOT A) AND B) AND C) OR ((A AND (NOT B)) AND (NOT C))",
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ]
+      },
+      "circuit": {
+       "expr": "(((NOT A) AND B) AND C) OR ((A AND (NOT B)) AND (NOT C))",
+       "mode": "table"
+      }
+     },
+     "solution": {
+      "expr": "(((NOT A) AND B) AND C) OR ((A AND (NOT B)) AND (NOT C))",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = (((NOT A) AND B) AND C) OR ((A AND (NOT B)) AND (NOT C))</li><li>X is 1 in rows 011 and 100. Each row gets one AND part.</li><li>OR joins the two parts.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "set-b",
+   "lesson": "exam-set-b",
+   "title": "Exam-style questions: circuits and stories",
+   "intro": "<p>A <strong>command word</strong> tells you what to do. <strong>Draw</strong> a circuit. <strong>Write</strong> an expression. <strong>Complete</strong> a truth table.</p><p>The example here is a castle. “The drawbridge comes down when a knight waits <strong>and no</strong> enemy is near, <strong>or</strong> when there is <strong>neither</strong> an enemy <strong>nor</strong> night.” E = 1 when an enemy is near, K = 1 when a knight waits, and N = 1 at night.</p><p>“A knight waits and no enemy is near” is K AND (NOT E). “Neither an enemy nor night” is E NOR N. So X = (K AND (NOT E)) OR (E NOR N).</p><p>P is NOT E, Q is K AND P, R is E NOR N, and X is Q OR R.</p><p><strong>Keep the brackets in the right place.</strong> When E, K and N are all 0, (K AND (NOT E)) OR (E NOR N) gives 1. But K AND ((NOT E) OR (E NOR N)) gives 0.</p><p><strong>From circuit to expression:</strong> write (NOT E) first. Then write (K AND (NOT E)) and (E NOR N). Join them with OR.</p><p><strong>From expression to circuit:</strong> draw NOT and NOR first. E goes to both. Then draw AND, with K and NOT. Last, join AND and NOR to OR.</p><p><strong>Check it against the story:</strong> when an enemy is near, E is 1. In all four of these rows, X is 0. So the bridge stays up.</p>",
+   "terms": [
+    {
+     "term": "Command word",
+     "say": "The word that tells you what to do in a question.",
+     "eg": "Draw, Write, Complete"
+    }
+   ],
+   "steps": [
+    "Find the command word: draw, write or complete.",
+    "Write what 1 and 0 mean for each letter.",
+    "Find the words that name a gate, such as “neither”.",
+    "Write one part in brackets for each part of the story. Then join them.",
+    "Draw each gate with the right inputs.",
+    "Test one row against the story."
+   ],
+   "images": [
+    {
+     "src": "logic-course-2/exam-command-words.svg",
+     "alt": "Three command words. Draw means a circuit: the picture shows a NAND gate with two inputs and the output X. Write means an expression: the picture shows X = A NAND B. Complete means a truth table: the picture shows a table with a question mark in the last cell."
+    },
+    {
+     "src": "logic-course-2/exam-story-drawbridge.svg",
+     "alt": "The drawbridge story turned into an expression in three steps. Step 1: write the letters. E is 1 when an enemy is near, K is 1 when a knight waits, N is 1 at night. Step 2: change each part. A knight waits and no enemy is near is K AND (NOT E). Neither an enemy nor night is E NOR N. Step 3: join the parts with OR, so X = (K AND (NOT E)) OR (E NOR N)."
+    },
+    {
+     "src": "logic-course-2/exam-parts-and-not-or-nor.svg",
+     "alt": "The expression X = (K AND (NOT E)) OR (E NOR N) on two lines, with a line under each pair of brackets. Gate 1 is P = NOT E. Gate 2 is Q = K AND P. Gate 3 is R = E NOR N. Gate 4 is X = Q OR R. The last gate gives X."
+    },
+    {
+     "src": "logic-course-2/exam-table-and-not-or-nor.svg",
+     "alt": "The truth table for X = (K AND (NOT E)) OR (E NOR N), one colour for each column. Column P, NOT E: 1, 1, 1, 1, 0, 0, 0, 0. Column Q, K AND P: 0, 0, 1, 1, 0, 0, 0, 0. Column R, E NOR N: 1, 0, 1, 0, 0, 0, 0, 0. Column X, Q OR R: 1, 0, 1, 1, 0, 0, 0, 0."
+    },
+    {
+     "src": "logic-course-2/exam-to-expression-and-not-or-nor.svg",
+     "alt": "A circuit with 4 gates, numbered 1 to 4. Below, one step for each gate. Gate 1 is (NOT E). Gate 2 is (K AND (NOT E)). Gate 3 is (E NOR N). The last gate joins the parts, so X = (K AND (NOT E)) OR (E NOR N)."
+    },
+    {
+     "src": "logic-course-2/exam-to-circuit-and-not-or-nor.svg",
+     "alt": "The circuit for X = (K AND (NOT E)) OR (E NOR N), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X."
+    }
+   ],
+   "example": {
+    "title": "find X when E = 0, K = 1 and N = 1",
+    "intro": "<p><strong>Question:</strong> No enemy is near, a knight waits, and it is night. Does the drawbridge come down?</p>",
+    "circuit": {
+     "expr": "(K AND (NOT E)) OR (E NOR N)",
+     "mode": "live",
+     "table": true,
+     "work": [
+      "NOT E",
+      "K AND (NOT E)",
+      "E NOR N"
+     ],
+     "order": [
+      "K",
+      "E",
+      "N"
+     ]
+    },
+    "explain": [
+     "Inside brackets: NOT 0 is 1. So P = 1.",
+     "Gate 2: 1 AND 1 is 1. So Q = 1.",
+     "Gate 3: 0 NOR 1 is 0. So R = 0.",
+     "Last gate: 1 OR 0 is 1. So <strong>X = 1</strong>, and the bridge comes down."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“No enemy” is E",
+     "why": "E = 1 means that an enemy is near. The story needs E = 0.",
+     "right": "“No enemy” is NOT E"
+    },
+    {
+     "wrong": "Use other letters, such as A, B and C",
+     "why": "The examiner looks for the letters in the question.",
+     "right": "Use E, K and N"
+    }
+   ],
+   "remember": [
+    "Use the letters in the question.",
+    "Do not simplify.",
+    "Test your circuit with one row from the story."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The snowman (4 marks)",
+     "task": "<p>A snowman smiles when neither the heater nor the sun is on him, or when a child is there and the heater is not on. C = 1 when a child is there. H = 1 when the heater is on. S = 1 when the sun is on him. Write the expression.</p>",
+     "starter": {
+      "write": {
+       "expr": "(H NOR S) OR (C AND (NOT H))",
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(H NOR S) OR (C AND (NOT H))",
+      "mode": "plain",
+      "table": true,
+      "work": [
+       "H NOR S",
+       "NOT H",
+       "C AND (NOT H)"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>X = (H NOR S) OR (C AND (NOT H))</li><li>“Neither the heater nor the sun” is H NOR S.</li><li>“A child is there and the heater is not on” is C AND (NOT H).</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Complete the table (4 marks)",
+     "task": "<p>Fill in P, Q, R and X for X = (A NAND B) AND (B XOR (NOT C)).</p>",
+     "starter": {
+      "table": {
+       "expr": "(A NAND B) AND (B XOR (NOT C))",
+       "work": [
+        "A NAND B",
+        "NOT C",
+        "B XOR (NOT C)"
+       ]
+      }
+     },
+     "solution": {
+      "expr": "(A NAND B) AND (B XOR (NOT C))",
+      "mode": "table",
+      "work": [
+       "A NAND B",
+       "NOT C",
+       "B XOR (NOT C)"
+      ]
+     },
+     "explain": "<ul class=\"pc-points\"><li>P is 0 only when A and B are both 1.</li><li>Q is the opposite of C. R is 1 when B and Q are different.</li><li>X is 1 when P and R are both 1.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The ghost train (4 marks)",
+     "task": "<p>A ghost train starts when both levers are down. It also starts when neither lever is down and a ghost is on board. G = 1 when a ghost is on board. L = 1 when the left lever is down. R = 1 when the right lever is down. Draw the circuit.</p>",
+     "starter": {
+      "logic": {
+       "inputs": [
+        "G",
+        "L",
+        "R"
+       ],
+       "outputs": [
+        "X"
+       ],
+       "gates": [
+        "AND",
+        "OR",
+        "NOT",
+        "NAND",
+        "NOR",
+        "XOR"
+       ],
+       "answer": "(L AND R) OR ((L NOR R) AND G)",
+       "order": [
+        "L",
+        "R",
+        "G"
+       ]
+      },
+      "checks": [
+       {
+        "type": "joined",
+        "label": "Has a wire at every dot",
+        "fail": "A part has no wire."
+       },
+       {
+        "type": "output",
+        "label": "Gives the right output in every row",
+        "fail": "A row is wrong."
+       },
+       {
+        "type": "gates",
+        "max": 4,
+        "label": "Uses 4 gates",
+        "fail": "There are too many gates."
+       }
+      ]
+     },
+     "solution": {
+      "expr": "(L AND R) OR ((L NOR R) AND G)",
+      "mode": "plain",
+      "table": true
+     },
+     "explain": "<ul class=\"pc-points\"><li>“Both levers” is L AND R. “Neither lever” is L NOR R.</li><li>The ghost joins only the second part, with AND. OR joins the two parts.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

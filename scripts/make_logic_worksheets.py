@@ -16,7 +16,7 @@ FILES = Path(__file__).resolve().parent.parent / "files"
 INK = "#111827"
 
 
-ORDER = {"(NOT M) AND (B OR (NOT D))": ["M", "B", "D"], "((A AND B) OR C) AND (NOT A)": ["C", "B", "A"]}   # where the letters sit, so that wires do not cross
+ORDER = {"(NOT M) AND (B OR (NOT D))": ["M", "B", "D"], "((A AND B) OR C) AND (NOT A)": ["C", "B", "A"], "(S AND L) OR ((NOT L) AND B)": ["S", "L", "B"]}   # where the letters sit, so that wires do not cross
 
 
 def pic(parts, w, h, scale=1.0):
@@ -170,9 +170,24 @@ SHEETS2 = {1: {
                 ["A museum light turns red when neither guard is there, or when guard A is there and the alarm is not on.", ["A = 1 when guard A is there.", "B = 1 when guard B is there.", "S = 1 when the alarm is on."], "(A NOR B) OR (A AND (NOT S))"]],
     "mistake": {"text": "A circuit must do X = ((A XOR B) OR C) NAND (NOT A). In a wrong row, P is right, Q is wrong and R is right. Nina writes: \u201cX is wrong, so I must change the last gate.\u201d What is wrong?",
                 "options": ["Q is the first wrong column. So she must check the OR gate and its wires.", "P comes before Q. So she must check the XOR gate and its wires.",
-                            "R is next to X in the table. So she must check the NOT gate and its wire.", "Nothing is wrong. A wrong X always means that the last gate is wrong."]}}}
+                            "R is next to X in the table. So she must check the NOT gate and its wire.", "Nothing is wrong. A wrong X always means that the last gate is wrong."]}},
+           5: {
+    "gates": ["AND", "OR", "NOT", "NAND", "NOR", "XOR"],
+    "write": ["(A AND (B NOR C)) XOR (NOT C)", "(A XOR (NOT B)) NAND (B AND C)", "(A NAND B) OR (B NOR C)"],
+    "outputs": [["((NOT 1) OR 1) NAND 1", 0], ["(1 NOR 0) XOR (NOT 0)", 1], ["(1 NAND (NOT 1)) AND 1", 1], ["((0 XOR 1) AND 1) NOR 0", 0], ["(0 NAND 0) XOR (1 AND 1)", 0], ["(NOT 0) AND (0 NOR 0)", 1]],
+    "tables": [{"expr": "((NOT B) AND C) NOR A", "work": ["NOT B", "(NOT B) AND C"]}, {"expr": "(A XOR B) NAND (B OR C)", "work": ["A XOR B", "B OR C"]}, {"expr": "((A NOR B) XOR C) AND (NOT A)", "work": ["A NOR B", "(A NOR B) XOR C", "NOT A"]}],
+    "words": [["The question says \u201cComplete\u201d. So you fill in a", ".", ["truth table", "circuit", "story"]],
+              ["The list of what earns each mark is the", ".", ["mark scheme", "working", "command word"]],
+              ["A table with 6 correct outputs of 8 gets", "of 4 marks.", ["3", "2", "4"]],
+              ["\u201cDo not simplify\u201d means: draw every gate", ".", ["as given", "as NAND", "in signs"]]],
+    "stories": [["A classroom robot dances when music plays, and neither the head teacher nor the teacher is in the room.", ["H = 1 when the head teacher is there.", "M = 1 when music plays.", "T = 1 when the teacher is there."], "(H NOR T) AND M"],
+                ["An alarm on a boat sounds when there is water inside and the motor pump is not on, or when the boat is too heavy.", ["H = 1 when the boat is too heavy.", "M = 1 when the motor pump is on.", "W = 1 when there is water inside."], "(W AND (NOT M)) OR H"],
+                ["A music box plays when its spring is wound and its lid is open, or when its lid is not open and a child presses the button.", ["B = 1 when a child presses the button.", "L = 1 when the lid is open.", "S = 1 when the spring is wound."], "(S AND L) OR ((NOT L) AND B)"]],
+    "mistake": {"text": "Tom must complete a truth table. He leaves columns P, Q and R empty. He writes: \u201cOnly column X gets the marks, so working is a waste of time.\u201d What is wrong?",
+                "options": ["The working helps him to get column X right. So he must fill in P, Q and R first.", "Columns P, Q and R get more marks than column X. So he can leave column X empty.",
+                            "He must fill in column X first. Then he can work out P, Q and R from it.", "Nothing is wrong. It is easy to do four gates in your head."]}}}
 COURSES = [("logic-course", "Logic Gates Basic", SHEETS, ((1, "One Gate at a Time"), (2, "Pairs"), (3, "Threes"), (4, "Bigger Circuits"))),
-           ("logic-course-2", "Logic Gates Advanced", SHEETS2, ((1, "Six Gates, One at a Time"), (2, "Pairs"), (3, "Threes: the Exam Skills"), (4, "Bigger Circuits")))]
+           ("logic-course-2", "Logic Gates Advanced", SHEETS2, ((1, "Six Gates, One at a Time"), (2, "Pairs"), (3, "Threes: the Exam Skills"), (4, "Bigger Circuits"), (5, "Exam Practice")))]
 
 
 def sheet_html(q, done):

@@ -1,7 +1,7 @@
 """Builds content/logic-course-2/section-5.json (Logic Gates Advanced, Section 5 Exam Practice). Run: python3 scripts/make_logic2_section5.py
-Helpers and the lists T2, REM2 and ALT2 come from make_logic2_section1.py; this file adds to the lists (Remember boxes 51 to 53).
-Diagrams: section_5a() in scripts/make_logic2_diagrams.py. Cards, stories, questions and Glitch were approved by Mark (claude/logic-gates-advanced-section5-proposal.md).
-Lessons 1 to 3 are PR 10a. Lessons 4 and 5, the notes and the worksheet are PR 10b.
+Helpers and the lists T2, REM2 and ALT2 come from make_logic2_section1.py; this file adds to the lists (Remember boxes 51 to 55).
+Diagrams: section_5a() and section_5b() in scripts/make_logic2_diagrams.py. Notes: scripts/make_logic2_notes5.py. Cards, stories, questions and Glitch were approved by Mark (claude/logic-gates-advanced-section5-proposal.md).
+Lessons 1 to 3 were PR 10a. Lessons 4 and 5, the notes and the worksheet were PR 10b. The final quiz asks only exam content, so nobody needs the "Extra" lessons for it.
 RULE for circuits with two or more gates (Mark, 24 Dec 2026): before the task, show the parts of the expression and what the brackets do, a worked
 example of circuit to expression, a worked example of expression to circuit, and the truth table column by column.
 Marks: every exam-style question shows its marks, and a mark scheme comes after the set. Learners add up their own marks. The questions are our own.
@@ -20,29 +20,37 @@ T2.update({
     "Overbar": {"word": "Overbar", "say": "A line above a letter or a part. It means NOT.", "eg": "A line above A means NOT A"},
     "Mark scheme": {"word": "Mark scheme", "say": "The list of what earns each mark in a question.", "eg": "1 mark for each correct gate"},
     "Working": {"word": "Working", "say": "The steps that you write before the answer.", "eg": "Columns P, Q and R"},
+    "Command word": {"word": "Command word", "say": "The word that tells you what to do in a question.", "eg": "Draw, Write, Complete"},
 })
 REM2.update({
     51: ["In logic, + means OR and a dot means AND.", "A line above a part means NOT.", "One long line is not the same as two short lines."],
     52: ["Say the name of each gate as you draw it.", "Count the gate words, then count your gates.", "Fill in P and Q before X."],
     53: ["Read the question twice and look at the marks.", "Write every step. A wrong last step can still leave you some marks.", "Check that your table has 8 rows."],
+    54: ["Use the letters in the question.", "Do not simplify.", "Test your circuit with one row from the story."],
+    55: ["You can go from a story to an expression, a circuit and a truth table.", "You know all six gates."],
 })
 
 ONE = "(NOT (A XOR B)) AND C"
 TWO = "(A XOR B) AND (B OR C)"
 THREE = "(A NAND (NOT B)) XOR (B OR C)"
+BRIDGE = "(K AND (NOT E)) OR (E NOR N)"
 W1 = ["A XOR B", "NOT (A XOR B)"]
 W2 = ["A XOR B", "B OR C"]
 W3 = ["NOT B", "A NAND (NOT B)", "B OR C"]
+W4 = ["NOT E", "K AND (NOT E)", "E NOR N"]
 
 four_alts(1, ONE, [("P", "A XOR B", "A XOR B"), ("Q", "NOT (A XOR B)", "NOT P"), ("X", ONE, "Q AND C")], sec=5, steps=3)
 four_alts(2, TWO, [("P", "A XOR B", "A XOR B"), ("Q", "B OR C", "B OR C"), ("X", TWO, "P AND Q")], sec=5)
 four_alts(3, THREE, [("P", "NOT B", "NOT B"), ("Q", "A NAND (NOT B)", "A NAND P"), ("R", "B OR C", "B OR C"), ("X", THREE, "Q XOR R")], sec=5)
+four_alts(4, BRIDGE, [("P", "NOT E", "NOT E"), ("Q", "K AND (NOT E)", "K AND P"), ("R", "E NOR N", "E NOR N"), ("X", BRIDGE, "Q OR R")], sec=5)
 ALT2.update({
     "s5-notation": "Three ways to write the same logic. A AND B is A dot B, or A with a pointed hat sign and B. A OR B is A plus B, or A with a V sign and B. NOT A is A with a line above it, or a small hook sign and A. A XOR B is A, a plus sign in a circle, and B.",
     "s5-bars": "One long line above A dot B means NOT (A AND B), with the outputs 1, 1, 1, 0. Two short lines, one above A and one above B, mean (NOT A) AND (NOT B), with the outputs 1, 0, 0, 0. The rows 01 and 10 are different.",
     "s5-marks": "How marks work. A circuit gets 1 mark for each correct gate with the correct inputs. A truth table with 8 correct outputs gets 4 marks, 6 or 7 get 3 marks, 4 or 5 get 2 marks, and 2 or 3 get 1 mark.",
     "s5-symbols": "Three mistakes in circuits. AND with no small circle is not NAND. OR with no extra curved line is not XOR. A gate with three inputs is wrong, because a gate has two inputs at most.",
     "s5-working": "An exam table with the columns A, B, C, P, Q, R and X. A bracket over P, Q and R says: working, it helps you. An arrow to column X says: the answer, it gets the marks.",
+    "s5-commands": "Three command words. Draw means a circuit: the picture shows a NAND gate with two inputs and the output X. Write means an expression: the picture shows X = A NAND B. Complete means a truth table: the picture shows a table with a question mark in the last cell.",
+    "s5-story": "The drawbridge story turned into an expression in three steps. Step 1: write the letters. E is 1 when an enemy is near, K is 1 when a knight waits, N is 1 at night. Step 2: change each part. A knight waits and no enemy is near is K AND (NOT E). Neither an enemy nor night is E NOR N. Step 3: join the parts with OR, so X = (K AND (NOT E)) OR (E NOR N).",
 })
 
 
@@ -78,9 +86,28 @@ SET_A = [   # question, what earns the marks, marks
     ("5", "1 mark for each row expression, and 1 mark for OR", 3),
     ("6", "1 mark for A OR B = 1, and 1 mark for X = 0", 2),
 ]
-assert sum(m for _, _, m in SET_A) == 20
+SET_B = [
+    ("1", "1 mark for each gate with the right inputs: (NOT A), ((NOT A) AND B), (NOT C), (B XOR (NOT C)), and NOR as the last gate", 5),
+    ("2", "1 mark for (NOT T), 1 mark for (D AND (NOT T)), 1 mark for (D AND G), and 1 mark for OR", 4),
+    ("3 (a)", "1 mark for each gate with the right inputs: (J XOR K), (K NAND L), and AND as the last gate", 3),
+    ("3 (b)", "8 right outputs in column X get 4 marks. 6 or 7 get 3 marks. 4 or 5 get 2 marks. 2 or 3 get 1 mark", 4),
+    ("4", "1 mark for (NOT A), 1 mark for (NOT C), and 1 mark for each of the two AND gates", 4),
+]
+assert sum(m for _, _, m in SET_A) == 20 and sum(m for _, _, m in SET_B) == 20
 A2, A3, A4 = "((NOT A) NOR B) OR C", "((A AND B) NOR C) XOR (NOT B)", "(A NOR (NOT C)) OR (A XOR B)"
 A5 = "(((NOT A) AND B) AND (NOT C)) OR ((A AND (NOT B)) AND C)"
+B1, B2, B3, B4 = "((NOT A) AND B) NOR (B XOR (NOT C))", "(D AND (NOT T)) OR (D AND G)", "(J XOR K) AND (K NAND L)", "((NOT A) AND B) AND (NOT C)"
+WRONG4 = "(K AND E) OR (E NOR N)"
+CASTLE = rows_table(("Letter", "1 means", "0 means"), ("E", "An enemy is near", "No enemy is near"), ("K", "A knight waits", "No knight waits"), ("N", "It is night", "It is day"), ("X", "The bridge comes down", "The bridge stays up"))
+BRIDGE_STORY = "\u201cThe drawbridge comes down when a knight waits <strong>and no</strong> enemy is near, <strong>or</strong> when there is <strong>neither</strong> an enemy <strong>nor</strong> night.\u201d"
+MUMMY = "<p>What each letter means:</p>" + key("D = 1 when the tomb door is open.", "G = 1 when someone takes the gold.", "T = 1 when a torch is lit.", "X = 1 when the mummy wakes.")
+DISCO = "<p>What each letter means:</p>" + key("J = 1 when DJ Jo plays.", "K = 1 when DJ Kai plays.", "L = 1 when the lamps are on.", "X = 1 when the disco ball spins.")
+
+
+def or_fewer(task):
+    """More than one circuit is right, so the label of the gate check must not ask for one number."""
+    task["checks"][2]["label"] += " or fewer"
+    return task
 
 LESSONS = [
  {"id": "other-ways-to-write-logic", "title": "Extra: Other Ways to Write Logic", "summary": "Read logic that is written in symbols, such as + and a dot, and change it into words and a circuit.", "steps": [
@@ -191,6 +218,61 @@ LESSONS = [
     learn("Bonus: the burned notebook", "<p><strong>This part is a bonus.</strong> You can skip it.</p><p>A volcano has a siren. But hot ash burned the notebook, and only the truth table is left.</p>" + VOLCANO + "<p>One AND for each row needs many gates. Look at the three rows where X is 1. Which letter is <strong>always</strong> 1? What do the other two letters do?</p>", circuit=only_table("L AND (G OR S)")),
     build("Bonus: the volcano siren", "<p>Build the siren from the burned notebook. Use only <strong>two</strong> gates.</p>" + VOLCANO + "<p>X is 1 in rows 011, 110 and 111. The rows go G, L, S.</p>", "L AND (G OR S)", "L is 1 in all three rows. And G or S is 1 too.", most=2, scene="volcano", optional=True, order="GSL"),
     remember(53, "Set A is done. Well done! Glitch got 2 marks. How many did you get?")]},
+ {"id": "exam-set-b", "title": "Exam-Style Set B: Circuits and Stories", "summary": "Warm up at a castle drawbridge, then answer four exam-style questions for 20 marks.", "steps": [
+    learn("How set B works", "<p>First, warm up with one story. Then answer <strong>four questions</strong>. They have <strong>20 marks</strong> in all.</p><!--term-->"
+          "<ul><li>Use paper. Write down the marks you get for your <strong>first</strong> try.</li><li>A mark scheme comes after question 4.</li><li>In an exam, this set takes about 30 minutes. Here you have no timer.</li></ul>",
+          terms=[T2["Command word"]], image=img("exam-command-words", "s5-commands"), cheat=[{"code": "Draw, Write, Complete", "say": "Draw a circuit, write an expression, complete a table"}]),
+    learn("Warm up: read the story", "<p>" + BRIDGE_STORY + "</p>" + CASTLE + "<p>Now find the words that name a gate:</p><ul><li>\u201cAnd no enemy\u201d is AND with NOT.</li><li>\u201cNeither an enemy nor night\u201d is NOR.</li><li>\u201cOr\u201d joins the two parts.</li></ul>", image=img("exam-story-drawbridge", "s5-story")),
+    learn("Warm up: the parts of the expression", "<p>This expression has four gates:<br><code>X = (K AND (NOT E))</code><br><code>OR (E NOR N)</code></p>"
+          "<ul><li><strong>Gate 1, column P:</strong> NOT E. It is in the inside brackets, so do it first.</li><li><strong>Gate 2, column Q:</strong> K AND P.</li><li><strong>Gate 3, column R:</strong> E NOR N.</li><li><strong>Last gate, column X:</strong> Q OR R.</li></ul>"
+          "<p>If you move a bracket, the answer changes. Try E = 0, K = 0 and N = 0:</p>"
+          "<ul><li><code>(K AND (NOT E))</code><br><code>OR (E NOR N)</code><br>Q is 0 and R is 1. 0 OR 1 is <strong>1</strong>.</li><li><code>K AND</code><br><code>((NOT E) OR (E NOR N))</code><br>1 OR 1 is 1. 0 AND 1 is <strong>0</strong>.</li></ul>", image=img("exam-parts-and-not-or-nor", "s5-parts-4")),
+    learn("Warm up: one column at a time", "<ol><li><strong>Column P.</strong> Write the opposite of E.</li><li><strong>Column Q.</strong> Look at K and P. Write 1 only when both are 1.</li><li><strong>Column R.</strong> Look at E and N. Write 1 only when both are 0.</li><li><strong>Column X.</strong> Look at Q and R only. Write 1 when one of them is 1, or both.</li></ol>"
+          "<p>Read row 4: \u201cWhen E is 0, K is 1 and N is 1, P is 1, Q is 1, R is 0 and X is 1.\u201d In the story: no enemy is near and a knight waits, so the bridge comes down.</p>", image=img("exam-table-and-not-or-nor", "s5-table-4")),
+    learn("Warm up: from circuit to expression", "<p>Write one gate at a time. Put brackets around each gate before you use it again.</p>"
+          "<ol><li><strong>Gate 1</strong> takes E: (NOT E).</li><li><strong>Gate 2</strong> takes K and gate 1: (K AND (NOT E)).</li><li><strong>Gate 3</strong> takes E and N: (E NOR N).</li><li><strong>Gate 4</strong> is OR. It joins gates 2 and 3:<br><code>X = (K AND (NOT E))</code><br><code>OR (E NOR N)</code></li></ol>", image=img("exam-to-expression-and-not-or-nor", "s5-expr-4")),
+    learn("Warm up: from expression to circuit", "<ol><li><strong>First gates.</strong> NOT takes E. NOR takes E and N. So E goes to two gates.</li><li><strong>Middle gate.</strong> AND takes K and the NOT gate.</li><li><strong>Last gate.</strong> OR takes AND and NOR. Join it to X.</li></ol>", image=img("exam-to-circuit-and-not-or-nor", "s5-circuit-4")),
+    learn("Check it against the story", "<p>Tap the switches and watch the bridge.</p><p>Turn on <strong>E</strong>, so an enemy is near. Now tap <strong>K</strong> and <strong>N</strong>. The bridge stays up every time. The castle is safe!</p><p>Do this check in an exam too. Choose one row, and ask: does it fit the story?</p>", circuit=live(BRIDGE, work=W4, scene="drawbridge", order=list("KEN"))),
+    quiz("E is 0, K is 0 and N is 1. What is X?", ["0", "1", "2", "001"], 1, "P = NOT 0, so P is 1. Q = 0 AND 1, so Q is 0. R = 0 NOR 1, so R is 0. X = 0 OR 0, so X is 0.", title="Predict, then switch on", circuit={**predict(BRIDGE, E=0, K=0, N=1), "order": list("KEN")}),
+    fill("Tap the words to finish the plan for the drawbridge.", ["X = (K AND (NOT E)) OR (E NOR N)", "P = [[NOT E]]", "Q = [[K AND P]]", "R = [[E NOR N]]", "X = [[Q OR R]]"], ["K AND E", "P OR Q"], "Start with the inside brackets. Column X uses Q and R."),
+    build("Find the mistake: the drawbridge", glitch("An enemy? He said he was a friend.") + "<p>The circuit must do<br><strong>X = (K AND (NOT E)) OR (E NOR N)</strong>.</p><p>Now the bridge comes down for an enemy! Rows 011, 110 and 111 are wrong.</p>"
+          "<ol><li>Turn on E and K. The bridge must stay up, but it comes down.</li><li>Look at the AND gate. What does it take?</li><li>Add the gate that is missing.</li></ol>", BRIDGE, "The story says \u201cno enemy\u201d. So AND must take NOT E, not E.", start=WRONG4, most=4, given=True, scene="drawbridge", order="KEN",
+          steps=["1. Tap NOT to add a NOT gate.", "2. Join E to the NOT gate.", "3. Join the NOT gate to the dot of the AND gate that E goes to. The old wire goes away."]),
+    quiz("The castle must be safe from enemies. Which rows of the truth table do you check?", ["The four rows where E is 1", "The four rows where K is 1", "The four rows where N is 1", "Only the first row, 000"], 3, "When E is 1, an enemy is near. So X must be 0 in all four of these rows."),
+    build("Question 1 of 4 (5 marks)", "<p><strong>Draw</strong> the logic circuit for this expression. Do not simplify it.</p><p><code>X = ((NOT A) AND B)</code><br><code>NOR (B XOR (NOT C))</code></p>", B1, "Count the gate words: NOT, AND, NOR, XOR and NOT. That is five gates. B goes to two of them.", most=5, given=True),
+    write_expr("Write the logic expression for the mummy.", B2, "\u201cThe door is open and no torch is lit\u201d is D AND (NOT T). \u201cThe door is open and someone takes the gold\u201d is D AND G. OR joins them. Marks: 1 for (NOT T), 1 for each AND part, and 1 for OR.", given=False, title="Question 2 of 4 (4 marks)",
+               html="<p>A mummy wakes when the tomb door is open and no torch is lit, or when the tomb door is open and someone takes the gold.</p>" + MUMMY),
+    learn("Meet the mummy", "<p>Here is the circuit from question 2. Can you take the gold and get out?</p><ul><li>Keep the door closed, and take the gold. She sleeps.</li><li>Now open the door to leave...</li></ul><p>D is in both parts of the expression. So she never wakes when the door is closed.</p>", circuit=live(B2, work=["NOT T", "D AND (NOT T)", "D AND G"], scene="mummy", order=list("TDG"))),
+    build("Question 3 (a) of 4 (3 marks)", "<p>At the monster disco, the disco ball spins when <strong>only one</strong> DJ plays, and DJ Kai and the lamps are <strong>not both</strong> on. (Together they blow a fuse.)</p>" + DISCO + "<p><strong>Draw</strong> the logic circuit.</p>", B3,
+          "\u201cOnly one\u201d of two is XOR. \u201cNot both\u201d is NAND. \u201cAnd\u201d joins them.", most=3, scene="disco"),
+    table("Complete the truth table for the disco ball: X = (J XOR K) AND (K NAND L). Columns P and Q are your working. Column X gets the marks.", B3, "P is 1 when only one DJ plays. Q is 0 only when K and L are both 1. X is 1 when P and Q are both 1: rows 010, 100 and 101. Marks: 8 right outputs in column X get 4 marks, 6 or 7 get 3, 4 or 5 get 2, and 2 or 3 get 1.",
+          work=["J XOR K", "K NAND L"], title="Question 3 (b) of 4 (4 marks)"),
+    or_fewer(build("Question 4 of 4 (4 marks)", "<p><strong>Draw</strong> a logic circuit for this truth table.</p>" + rows_table(("A, B, C", "X"), *[(", ".join(str(v[n]) for n in "ABC"), str(x)) for v, x in values(B4)]), B4,
+          "X is 1 only in row 010. There, A is 0, B is 1 and C is 0. Put NOT on each input that is 0.", most=4)),
+    learn("Mark scheme for set B", "<p>Give yourself marks for your <strong>first</strong> try. Then add them up.</p>" + rows_table(("Question", "What gets the marks", "Marks"), *SET_B, ("Total", "", 20))
+          + "<p>In questions 2, 3 (a) and 4, another correct answer gets the marks too. For example, question 4 can also be (A NOR C) AND B.</p>"),
+    learn("Which lesson can help me?", "<p>Did you lose marks in a question? Go back to the lesson that teaches it. Then try the question again.</p>"
+          + rows_table(("Question", "Lesson"), ("1", '<a href="circuit-from-an-expression.html">Circuit from an Expression</a> and <a href="four-gates.html">Four Gates, Step by Step</a>'), ("2", '<a href="expression-from-a-problem-statement.html">Expression from a Problem Statement</a>'),
+                       ("3 (a)", '<a href="circuit-from-a-problem-statement.html">Circuit from a Problem Statement</a>'), ("3 (b)", '<a href="table-from-an-expression.html">Truth Table from an Expression</a>'), ("4", '<a href="expression-from-a-truth-table.html">Expression from a Truth Table</a> and <a href="circuit-from-an-expression.html">Circuit from an Expression</a>'))),
+    remember(54, "Set B is done. You raised a drawbridge, woke a mummy and ran a disco!")]},
+
+ {"id": "final-quiz", "title": "Final Quiz and Certificate", "summary": "Answer 12 questions from all five sections and get your certificate.", "certificate": True,
+  "certificate_text": "and used all six logic gates to answer two sets of exam-style questions.", "steps": [
+    learn("One last challenge", "<p>You started this course with a small circle. Now you can read, write and draw circuits with five gates.</p><p>There are 12 questions, from all five sections. You can try each one again until it is right.</p><p>There are no questions from the \u201cExtra\u201d lessons. Your certificate is waiting at the end. Good luck!</p>"),
+    quiz("Which gate gives 0 only when both inputs are 1?", ["NAND", "NOR", "AND", "XOR"], 2, "NAND is the opposite of AND. AND gives 1 only in row 11, so NAND gives 0 only there.", title="Question 1 of 12"),
+    quiz("Which gate is this?", ["XOR", "OR", "NOR", "NAND"], 0, "It has the shape of OR, with an extra curved line at the back. There is no small circle. So it is XOR.", title="Question 2 of 12", circuit=plain("A XOR B", unnamed=True)),
+    quiz("X = (A NAND B) NOR C. A is 1, B is 1 and C is 0. What is X?", ["1", "0", "2", "110"], 1, "1 NAND 1 is 0. Then 0 NOR 0 is 1. So X is 1.", title="Question 3 of 12"),
+    true_false("True or false? NOT (A NAND B) gives the same output as A AND B.", True, "NAND inverts AND. NOT inverts it again. So you are back at AND.", title="Question 4 of 12"),
+    quiz("Which expression matches this circuit?", ["(A NAND B) AND (B XOR C)", "(A NAND B) AND (B OR C)", "(A NOR B) AND (B XOR C)", "(A NAND B) OR (B XOR C)"], 3, "A and B go into the NAND gate. B and C go into the XOR gate, with its extra line. The last gate is AND.", title="Question 5 of 12", circuit=plain("(A NAND B) AND (B XOR C)", unnamed=True)),
+    quiz("X is 1 only in row 001. The rows go A, B, C. Which expression is right?", ["((NOT A) AND (NOT B)) AND C", "(A AND B) AND (NOT C)", "((NOT A) AND B) AND C", "((NOT A) OR (NOT B)) OR C"], 1, "In row 001, A is 0, B is 0 and C is 1. Put NOT on A and on B, and use AND.", title="Question 6 of 12"),
+    quiz("A robot sleeps when neither arm moves, and its battery is low. B = 1 battery low. L = 1 left arm moves. R = 1 right arm moves. Which expression is right?", ["(L NOR R) AND B", "(L NAND R) AND B", "(L NOR R) OR B", "(L XOR R) AND B"], 2, "\u201cNeither\u201d is NOR, so the arms are L NOR R. \u201cAnd\u201d joins the battery.", title="Question 7 of 12"),
+    quiz("X = ((A XOR B) OR C) AND (NOT B). A is 1, B is 0 and C is 0. What is X?", ["1", "0", "2", "100"], 0, "1 XOR 0 is 1. Then 1 OR 0 is 1. NOT 0 is 1. Last, 1 AND 1 is 1.", title="Question 8 of 12"),
+    quiz("A circuit must do (A XOR B) AND C. Glitch uses OR in place of XOR. Which is the only wrong row? The rows go A, B, C.", ["111", "110", "101", "000"], 3, "OR and XOR are different only when A and B are both 1. In row 110, C is 0, so X is 0 in both circuits. Only row 111 is wrong.", title="Question 9 of 12"),
+    quiz("How many gates do you draw for X = (A OR B) NAND C, as given?", ["2", "3", "1", "4"], 1, "There are two gate words: OR and NAND. NAND is one gate. Do not draw AND and NOT.", title="Question 10 of 12"),
+    {**fill("X = ((NOT A) OR B) NAND C. A, B and C are all 1. Fill in the working.", ["NOT 1 = [[0]]", "0 OR 1 = [[1]]", "1 NAND 1 = [[0]]"], ["10", "11"], "Start with the inside brackets. X is 0."), "title": "Question 11 of 12: fill in the blanks"},
+    {**fill("How do you turn a story into a tested circuit? Fill in the order.", ["1. Write what the [[letters]] mean.", "2. Write the [[expression]].", "3. Draw the [[circuit]].", "4. Check it with a [[truth table]]."], ["lamp", "marks"], "Letters, expression, circuit, truth table. You can do all four!"), "title": "Question 12 of 12: fill in the blanks"},
+    learn("Remember", "<p>You finished Logic Gates Advanced! Tap <strong>Finish lesson</strong> to get your certificate.</p><p><strong>What next?</strong></p><ul><li><a href=\"../python-course-2/logic-gates-as-functions.html\">Extra: Logic Gates as Functions</a>: write gates in Python.</li>"
+          "<li><a href=\"../igcse-cs/boolean-logic.html\">Unit 10 Boolean Logic</a>: read the full IGCSE lesson.</li><li><a href=\"../tools/logic-gate-simulator.html\">Logic Gate Simulator</a>: build anything you like.</li><li><a href=\"../tools/truth-table.html\">Truth Table Generator</a>: check any expression.</li></ul>", remember=REM2[55])]},
 ]
 
 if __name__ == "__main__":
