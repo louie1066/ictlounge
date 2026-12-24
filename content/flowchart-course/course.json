@@ -18,9 +18,13 @@
  "sections": [
   {
    "number": 1,
+     "picture": {"src": "flowchart-course/section-1-everyday-flowcharts.svg", "width": 480, "height": 340,
+                 "alt": "A flowchart asks: Raining? The Yes arrow goes to Take an umbrella, and the No arrow goes past it to STOP. Beside it, a robot stands in the rain under a red umbrella"},
    "title": "Everyday Flowcharts",
    "summary": "Draw jobs that you know, such as brushing your teeth. Learn the symbols and arrows, then make flowcharts that decide and repeat.",
-   "file": "section-1.json"
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "worksheet": {"online": "worksheet-1.json", "file": "flowchart-course/section-1-worksheet.pdf", "answer": "flowchart-course/section-1-answers.pdf"}
   },
   {
    "number": 2,

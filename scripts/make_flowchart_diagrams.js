@@ -50,4 +50,49 @@ const at = (x, y, k, art) => `<g transform="translate(${x} ${y}) scale(${k})">${
     [[y1 + h / 2, 322, "Round ends"], [y1 + h + 34, 184, "An arrow goes out"], [y2 - 44, 184, "An arrow goes in"], [y2 + h / 2, 322, "No arrow goes out"]]
       .map(([y, from, words]) => label(362, y, from, y) + text(372, y + 9, words, { size: 28, bold: true })).join(""));
 }
+
+// Lesson 2: the process symbol, the arrow, and one step in each box
+const lines = (list, x = 372, size = 27) => list.map(([y, from, words, two]) => label(x - 10, y, from, y) + text(x, y + (two ? -7 : 9), words, { size, bold: true }) + (two ? text(x, y + 25, two, { size, bold: true }) : "")).join("");
+{
+  const k = 2.3, x = 170, h = high("process", "Fill the kettle", k), y = 240 - h / 2;
+  save("process-symbol", arrow(x, y - 110, y) + symbol("process", "Fill the kettle", x, y, k) + arrow(x, y + h, y + h + 110) +
+    lines([[y - 62, 180, "One arrow goes in"], [y + h / 2, 334, "One step", "to do"], [y + h + 48, 180, "One arrow goes out"]]));
+}
+{
+  const k = 2.1, x = 170, h = high("process", "Open the door", k), y1 = 20, y2 = 460 - h;
+  save("flow-line", symbol("process", "Open the door", x, y1, k) + arrow(x, y1 + h, y2) + symbol("process", "Go inside", x, y2, k) +
+    lines([[y1 + h / 2, 324, "Do this first"], [(y1 + h + y2) / 2, 180, "The arrow shows", "the way"], [y2 + h / 2, 324, "Then do this"]]));
+}
+{
+  const tick = (x, y) => `<circle cx="${x}" cy="${y}" r="26" fill="#15803d"/><path d="M${x - 12} ${y + 1}l9 10l16 -19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const cross = (x, y) => `<circle cx="${x}" cy="${y}" r="26" fill="#b91c1c"/><path d="M${x - 10} ${y - 10}l20 20m0 -20l-20 20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+  const box = (x, y, w, h, words) => `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${h}" fill="${COLOURS.process[0]}" stroke="${COLOURS.process[1]}" stroke-width="3"/>` + words.map((t, i) => text(x, y + h / 2 + 9 + (i - (words.length - 1) / 2) * 36, t, { size: 27, at: "middle" })).join("");
+  save("one-step-in-each-box", `<path d="M320 20V460" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 8"/>` + cross(160, 44) + text(160, 112, "Three steps in a box", { size: 27, bold: true, at: "middle" }) + box(160, 170, 270, 190, ["Get a glass,", "fill it and", "drink the water"]) +
+    tick(480, 44) + text(480, 112, "One step in each box", { size: 27, bold: true, at: "middle" }) + box(480, 140, 270, 66, ["Get a glass"]) + arrow(480, 206, 258) + box(480, 258, 270, 66, ["Fill it"]) + arrow(480, 324, 376) + box(480, 376, 270, 66, ["Drink the water"]));
+}
+// Lesson 3: the decision symbol
+const bend = (d, x, y) => `<path d="${d}V${y - 12}" stroke="${ARROW}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M${x} ${y}l-9 -16h18z" fill="${ARROW}"/>`;
+{
+  const k = 2.3, x = 230, z = F.size({ type: "decision", text: "Is it raining?" }), h = z.h * k, w = z.w * k, y = 74, right = x + w / 2;
+  save("decision-symbol", arrow(x, 8, y) + symbol("decision", "Is it raining?", x, y, k) + arrow(x, y + h, 400) + bend(`M${right} ${y + h / 2}H${right + 90}`, right + 90, 400) +
+    text(x + 16, y + h + 46, "Yes", { size: 32, bold: true }) + text(right + 14, y + h / 2 - 14, "No", { size: 32, bold: true }) +
+    text(x, 440, "Go this way", { size: 27, bold: true, at: "middle" }) + text(x, 470, "for Yes", { size: 27, bold: true, at: "middle" }) + text(right + 90, 440, "Go this way", { size: 27, bold: true, at: "middle" }) + text(right + 90, 470, "for No", { size: 27, bold: true, at: "middle" }) +
+    label(410, 40, x + 62, y + h / 2 - 40) + text(420, 48, "A question", { size: 27, bold: true }));
+}
+// Lesson 4: two paths that join again
+{
+  const k = 2, top = 14, z = F.size({ type: "decision", text: "Cheese?" }), h = z.h * k, x = 180, x2 = 480, right = x + z.w * k / 2, p = high("process", "Add cheese", k), y2 = top + h + 62, y3 = y2 + p + 92;
+  save("paths-join", symbol("decision", "Cheese?", x, top, k) + arrow(x, top + h, y2) + bend(`M${right} ${top + h / 2}H${x2}`, x2, y2) + text(x + 14, top + h + 36, "Yes", { size: 30, bold: true }) + text(right + 16, top + h / 2 - 12, "No", { size: 30, bold: true }) +
+    symbol("process", "Add cheese", x, y2, k) + symbol("process", "Add tomato", x2, y2, k) + arrow(x, y2 + p, y3) + `<path d="M${x2} ${y2 + p}v44H${x + 4}" stroke="${ARROW}" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="${x}" cy="${y2 + p + 44}" r="8" fill="#ea580c"/>` +
+    symbol("process", "Put the top on", x, y3, k) + text(x + 22, y2 + p + 78, "The paths join here", { size: 27, bold: true, fill: "#c2410c" }) + label(396, y3 + p / 2, 320, y3 + p / 2) + text(404, y3 + p / 2 + 9, "Every time", { size: 27, bold: true }), Math.ceil(y3 + p + 16));
+}
+// Lesson 5: the parts of a loop
+{
+  const k = 2, x = 250, p = high("process", "Wash", k), z = F.size({ type: "decision", text: "Clean?" }), h = z.h * k, y1 = 44, y2 = y1 + p + 66, left = x - z.w * k / 2, pw = F.size({ type: "process", text: "Wash" }).w * k / 2, end = y2 + h + 74;
+  save("loop-parts", arrow(x, 2, y1) + symbol("process", "Wash", x, y1, k) + arrow(x, y1 + p, y2) + symbol("decision", "Clean?", x, y2, k) + arrow(x, y2 + h, end) +
+    `<path d="M${left} ${y2 + h / 2}H70V${y1 + p / 2}H${x - pw - 12}" stroke="#ea580c" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M${x - pw} ${y1 + p / 2}l-16 -9v18z" fill="#ea580c"/>` +
+    text(left - 6, y2 + h / 2 + 38, "No", { size: 30, bold: true, at: "end" }) + text(x + 14, y2 + h + 42, "Yes", { size: 30, bold: true }) + symbol("process", "Hang it up", x, end, k) +
+    lines([[y1 + p / 2, x + pw + 4, "Do the step"], [y2 + h / 2, x + z.w * k / 2 + 4, "Ask: is it done?"]], 404, 26) + text(404, y2 + h + 42, "The way out", { size: 26, bold: true }) + label(396, y2 + h + 33, x + 74, y2 + h + 33) +
+    text(84, y1 + p + 46, "Do it", { size: 27, bold: true, fill: "#c2410c" }) + text(84, y1 + p + 76, "again", { size: 27, bold: true, fill: "#c2410c" }), Math.ceil(end + p + 16));
+}
 console.log("Pictures drawn in images/flowchart-course/");

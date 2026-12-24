@@ -8062,6 +8062,11 @@ def pc_flowart(step):
                    for key, attr in (("chart", "still"), ("grow", "grow"), ("watch", "watch")) if isinstance(step.get(key), dict))
 
 
+def pc_flow_practice(part):
+    """The start of a practice task in the Flowcharts notes: a board to draw on ("flow" and "checks", as in a lesson)."""
+    return f'<div data-fa-practice="{esc(json.dumps({"flow": part["flow"], "checks": part["checks"]}, ensure_ascii=False))}"></div>'
+
+
 def pc_logic_table(spec):
     """A truth table to fill in by tapping (js/logic-course.js)."""
     return (f'<div class="lb-fill" data-lb-table="{esc(json.dumps(spec))}"><noscript><p class="tool-noscript">The truth table needs JavaScript. '
@@ -8086,19 +8091,20 @@ def pc_logic_practice(part):
 
 
 def pc_worksheet_online(section):
-    """Logic Gates: the worksheet as questions on the notes page (js/logic-course.js, initWorksheet). course.json "worksheet": {"online": "worksheet-1.json"}."""
+    """Logic Gates and Flowcharts: the worksheet as questions on the notes page (js/logic-course.js, initWorksheet; js/flowchart-course.js, worksheet). course.json "worksheet": {"online": "worksheet-1.json"}."""
     ws = section.get("worksheet") or {}
     if not ws.get("online"):
         return ""
+    flow = section["course"]["lang"] == "flow"
     data = json.loads((ROOT / "content" / section["course"]["slug"] / ws["online"]).read_text(encoding="utf-8"))
     return ('<section class="lesson-card pc-notes-card lb-sheet-card" id="worksheet" aria-labelledby="worksheet-title"><h2 id="worksheet-title">Worksheet</h2>'
             '<p>Answer the questions here, then press <strong>Check my answers</strong>. Your answers are kept in this browser.</p>'
-            f'<div class="lb-sheet" data-lb-sheet="{esc(json.dumps(data))}" data-key="computelounge-logicgates-sheet-{section["course"]["slug"]}-{section["number"]}">'
+            f'<div class="lb-sheet" data-{"fa" if flow else "lb"}-sheet="{esc(json.dumps(data))}" data-key="computelounge-{"flowcharts" if flow else "logicgates"}-sheet-{section["course"]["slug"]}-{section["number"]}">'
             f'<noscript><p class="tool-noscript">The questions need JavaScript. You can print the <a href="../files/{esc(ws["file"])}">worksheet (PDF)</a> instead.</p></noscript></div></section>\n')
 
 
 def pc_worksheet(section):
-    """Logic Gates: the printable worksheet of a section and its answers (course.json "worksheet": {"file", "answer"}, PDF files in files/)."""
+    """Logic Gates and Flowcharts: the printable worksheet of a section and its answers (course.json "worksheet": {"file", "answer"}, PDF files in files/)."""
     ws = section.get("worksheet")
     if not ws:
         return ""
@@ -8745,6 +8751,8 @@ def pc_notes_concept(section, concept, number):
         out.append(f'<figure class="lesson-figure pc-figure pc-notes-figure"><img src="../images/{esc(img["src"])}" alt="{esc(img["alt"])}" '
                    f'width="{img.get("width", 640)}" height="{img.get("height", 480)}" loading="lazy">{cap}</figure>')
     out.append(pc_circuit(concept.get("circuit")))   # Logic Gates: the symbol and the truth table side by side
+    if section["course"]["lang"] == "flow":
+        out.append(pc_flowart(concept))   # Flowcharts: "chart", "grow" or "watch" under the pictures
     ex = concept.get("example")
     if ex and section["course"]["lang"] == "sheet":   # Excel Basic: the worked example is a spreadsheet to try
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_sheet(ex["sheet"])}{pc_in_excel(ex.get("excel"))}')
@@ -8764,6 +8772,10 @@ def pc_notes_concept(section, concept, number):
         ex = None
     if ex and section["course"]["lang"] == "logic":   # Logic Gates: the worked example is a circuit to try, solved step by step
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_circuit(ex.get("circuit"))}')
+        out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
+        ex = None
+    if ex and section["course"]["lang"] == "flow":   # Flowcharts: the worked example is a flowchart ("chart", "grow" or "watch") with its reasons
+        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_flowart(ex)}')
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         ex = None
     if ex:
@@ -8828,6 +8840,14 @@ def pc_notes_concept(section, concept, number):
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
             f'{pc_circuit(t["solution"])}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Do each task here on the page. Nothing is saved. '
+                   'Try it yourself before you look at the solution.</p>' + tasks)
+    elif concept.get("practice") and section["course"]["lang"] == "flow":   # Flowcharts: each task is a board; the solution is the finished flowchart
+        tasks = "".join(
+            f'<div class="pc-practice pc-practice--{PC_LEVELS[t["level"]]}">'
+            f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}{pc_flow_practice(t["starter"])}'
+            f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
+            f'{pc_flowart({"chart": t["solution"]})}{t.get("explain", "")}</details></div>' for t in concept["practice"])
+        out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Draw each flowchart here on the page. Nothing is saved. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
     elif concept.get("practice") and section["course"]["lang"] in ("html", "md", "logo", "js", "sql", "basic"):
         # The HTML course has its own editor with a live preview, so a task opens its starter code right here (Try it)
@@ -8908,6 +8928,8 @@ def pycourse_notes_content(section):
            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "database" else
            'Tap the switches in each example. You can do each practice task here on the page, '
            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "logic" else
+           'Press Play to watch an example. You can draw each practice task here on the page, '
+           'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "flow" else
            'Click <strong>Try it</strong> to run an example here. Each practice task opens in the '
            '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.') + '</p>\n'
         '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'

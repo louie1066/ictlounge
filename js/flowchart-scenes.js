@@ -64,6 +64,8 @@
     const all = m.did.filter(function (s) { return s.type !== "terminator" && s.type !== "decision"; }).map(function (s) { return s.text; });
     return { at: function (r) { return all.findIndex(function (t) { return r.test(t); }); }, count: function (r) { return all.filter(function (t) { return r.test(t); }).length; }, last: all[all.length - 1] || "", end: /^(stop|end)/i.test(m.now), none: !all.length };
   }
+  // The last answer to a question that matches: true (Yes), false (No) or undefined (not asked yet)
+  function told(m, r) { const q = Object.keys(m.answers).filter(function (k) { return r.test(k); }).pop(); return q === undefined ? undefined : m.answers[q]; }
   // Wrapping a present. A teddy (46 wide, 58 high) and a box (100 wide, 84 high with its lid). All measured from the top left corner
   function teddy() {
     const fur = "#c68642", pale = "#f3d9b1";
@@ -104,6 +106,113 @@
         return { on: good, flags: { ON: good }, slots: { mouth: mouth, brush: tool },
           say: s.none ? "Yellow teeth and a dry brush." : brush < 0 ? (paste >= 0 ? "There is toothpaste on the brush." : "You rinse your mouth.") : !foamy ? "The brush has no toothpaste on it." : foam ? "Brush, brush! There is a lot of foam." : "The foam is gone.",
           end: good ? "Your teeth are clean and shiny!" : s.end ? (foam ? "Oh no! You leave with foam all over your mouth." : "Oh no! Your teeth are still yellow.") : s.none ? "Time to brush." : brush < 0 ? (paste >= 0 ? "Now it can clean." : "Nothing is clean yet.") : !foamy ? "Your teeth stay yellow." : foam ? "The teeth get white." : "Your teeth are white." };
+      }
+    },
+    toast: {      // Lesson 2: bread, lever, wait, butter
+      art: sky("#ffedd5", "#b45309") + slot("bread") + rect(70, 60, 130, 54, "#cbd5e1", 'rx="12" ' + EDGE) + rect(88, 58, 94, 7, INK, 'rx="3"') + line("M206 70V104", INK, 4) + slot("lever") + when("HOT", dot(90, 98, 6, "#ef4444") + '<g class="fs-steam">' + line("M112 46q-8 -8 0 -16t0 -16M158 46q-8 -8 0 -16t0 -16", "#64748b", 3) + "</g>") + when("!HOT", dot(90, 98, 6, "#e2e8f0")) + slot("plate"),
+      see: function (m) {
+        const s = steps(m), put = s.at(/bread/i), push = s.at(/lever/i), pop = s.at(/wait/i), butter = s.at(/butter/i), now = m.now, cooked = put >= 0 && push > put && pop > push, empty = push >= 0 && (put < 0 || put > push), good = s.end && cooked && butter > pop;
+        const slice = function (x, y, c) { return line("M" + x + " " + (y + 14) + "q-10 -14 6 -14h48q16 0 6 14v34h-60z", INK, 2, c); }, hot = push >= 0 && pop < 0;
+        const ready = cooked && butter > pop, white = "#fef3c7", brown = "#d08c45";
+        return { on: good, flags: { HOT: hot }, slots: {
+          bread: put >= 0 && !ready ? slice(105, cooked ? 24 : push > put ? 50 : 34, cooked ? brown : white) : "", lever: rect(198, push >= 0 && pop < 0 ? 96 : 72, 22, 9, "#dc2626", 'rx="3" ' + EDGE),
+          plate: line("M228 112h84l-12 8h-60z", INK, 2, "#ffffff") + (ready ? slice(240, 64, brown) + line("M248 82q12 -10 22 0t24 -2v16q-22 8 -46 0z", "#ca8a04", 1.5, "#fde047") : put < 0 ? slice(240, 64, white) : "") },
+          say: s.none ? "The toaster is cold. The bread is white." : /bread/i.test(now) ? (empty ? "The bread goes in too late." : "The bread goes into the toaster.") : /lever/i.test(now) ? "The lever goes down." : /wait/i.test(now) ? (cooked ? "Pop! The toast jumps up." : "You wait.") : /butter/i.test(now) ? (cooked ? "The butter melts." : "The bread is not toast yet.") : "",
+          end: good ? "Your toast is ready. Yum!" : s.end ? "Oh no! The bread is still white." : s.none ? "Time to make toast." : empty ? (put < 0 ? "The toaster is hot, but it is empty!" : "The bread stays white.") : ready ? "It smells good." : cooked ? "It is hot and brown." : push >= 0 ? "The bread gets hot." : put >= 0 ? "It is still white." : "There is no toast yet." };
+      }
+    },
+    letter: {      // Lesson 2: write, envelope, stamp, post
+      art: sky("#dbeafe", "#4d7c0f") + rect(236, 26, 58, 92, "#dc2626", 'rx="14" ' + EDGE) + rect(246, 46, 38, 8, INK, 'rx="2"') + rect(248, 66, 34, 20, "#ffffff") + word(265, 81, "POST", 11) + slot("mail") + when("ON", confetti()),
+      see: function (m) {
+        const s = steps(m), write = s.at(/write/i), env = s.at(/envelope/i), stamp = s.at(/stamp/i), post = s.at(/^post/i), good = post > stamp && stamp > env && env > write && write >= 0, now = m.now;
+        const paper = rect(60, 26, 92, 84, "#ffffff") + (write >= 0 ? line("M72 44h40M72 58h66M72 72h58M72 86h34", "#2563eb", 3) : "");
+        const cover = rect(44, 40, 124, 70, "#fef3c7") + (stamp >= 0 ? rect(136, 48, 24, 26, "#16a34a", 'stroke="#ffffff" stroke-width="3"') + dot(148, 61, 6, "#facc15", "") : "") + line("M58 78h50M58 90h38", INK, 3);
+        return { on: good && s.end, flags: { ON: good && s.end }, slots: { mail: post >= 0 ? "" : env >= 0 ? cover : paper + (stamp >= 0 ? rect(124, 32, 22, 24, "#16a34a", "") : "") },
+          say: s.none ? "A sheet of paper with no words." : /write/i.test(now) ? (env >= 0 && env < write ? "The paper is already in the envelope." : "You write the letter.") : /envelope/i.test(now) ? "The paper goes into the envelope." : /stamp/i.test(now) ? "You stick on a stamp." : /^post/i.test(now) ? "The letter goes into the post box." : "",
+          end: s.end ? (good ? "Your friend will get your letter!" : post < 0 ? "Oh no! The letter was not sent." : "Oh no! Your friend cannot read this letter.") : s.none ? "Write to a friend." : post >= 0 ? "It is on its way." : stamp >= 0 && env >= 0 ? "It is ready to send." : env >= 0 ? "It needs a stamp." : "What comes next?" };
+      }
+    },
+    rain: {      // Lesson 3: umbrella or sun hat
+      art: when("!WET !SUN", sky("#e2e8f0", "#94a3b8") + word(236, 66, "Look outside", 17)) + when("SUN", sky("#bae6fd", "#86efac") + move("lbs-wobble", dot(262, 36, 20, "#facc15") + line("M262 6v6M262 60v6M232 36h-6M298 36h-6M241 15l-4 -4M283 57l4 4M283 15l4 -4M241 57l-4 4", "#ca8a04", 3))) +
+        when("WET", sky("#94a3b8", "#475569") + line("M206 44a16 16 0 0 1 14 -24a24 24 0 0 1 44 0a16 16 0 0 1 14 24z", INK, 2, "#e2e8f0") + '<g class="fs-drip">' + line([[30, 24], [62, 58], [96, 12], [168, 28], [206, 62], [232, 82], [262, 60], [292, 88], [38, 88], [186, 98], [276, 102]].map(function (p) { return "M" + p[0] + " " + p[1] + "l-4 14"; }).join(""), "#1d4ed8", 3) + "</g>") +
+        slot("child") + when("BROLLY", line("M146 78V34", INK, 4) + line("M96 40q50 -54 100 0q-12 -9 -25 0q-12 -9 -25 0q-12 -9 -25 0q-12 -9 -25 0z", INK, 2, "#dc2626")) + when("HAT", line("M94 52h52l-10 -4q-2 -15 -16 -15t-16 15z", INK, 2, "#fde047")),
+      see: function (m) {
+        const s = steps(m), wet = told(m, /rain/i), brolly = s.at(/umbrella/i) >= 0, hat = s.at(/hat|cap/i) >= 0, soaked = wet === true && !brolly && (hat || s.end), fine = wet === true ? brolly : wet === false && !brolly;
+        return { on: wet === false || (s.end && fine), flags: { WET: wet === true, SUN: wet === false, BROLLY: brolly, HAT: hat }, slots: { child: person(120, 120, 78, "#7c3aed", wet === undefined || !(brolly || hat) ? (s.end ? fine : undefined) : fine) + (brolly ? line("M129 82l17 -6", SKIN, 5) : "") },
+          say: wet === undefined ? "Is it wet outside?" : wet ? "It is raining." : "The sun is shining.",
+          end: wet === undefined ? "The flowchart will ask." : soaked ? "Oh no! You are getting wet." : brolly ? (wet ? "You are dry under your umbrella." : "You do not need an umbrella today!") : hat ? "Your hat keeps the sun off." : "What do you need?" };
+      }
+    },
+    crossing: {      // Lesson 3: the green man
+      art: sky("#e0f2fe", "") + rect(0, 74, 320, 66, "#cbd5e1", "") + line("M112 140L128 40h66l16 100z", "#475569", 1, "#475569") + [124, 144, 164, 184].map(function (x) { return rect(x, 98, 12, 34, "#ffffff", ""); }).join("") + rect(293, 50, 6, 70, INK, "") + rect(277, 4, 38, 58, INK, 'rx="6"') + slot("light") +
+        when("RED", rect(136, 74, 10, 16, INK, 'rx="3"') + rect(176, 74, 10, 16, INK, 'rx="3"') + line("M140 56l7 -20h28l7 20z", INK, 2, "#e0f2fe") + rect(130, 55, 62, 26, "#f97316", 'rx="7" ' + EDGE) + dot(141, 66, 5, "#fef08a") + dot(181, 66, 5, "#fef08a") + rect(152, 64, 18, 9, "#ffffff")) + move("lbs-go", slot("child"), "--go:translateX(196px)"),
+      see: function (m) {
+        const s = steps(m), green = told(m, /green/i), walk = s.at(/walk|cross/i) >= 0, stay = s.at(/stay|wait/i) >= 0, bad = walk && green === false;
+        const man = function (x, y, c) { return dot(x, y, 4, c, "") + line("M" + x + " " + (y + 6) + "v8l-5 6M" + x + " " + (y + 14) + "l5 6M" + (x - 6) + " " + (y + 9) + "h12", c, 3); };
+        return { on: walk && !bad, flags: { RED: green === false }, slots: { light: man(296, 13, green === false ? "#f87171" : "#64748b") + man(296, 38, green ? "#4ade80" : "#64748b"), child: person(50, 122, 70, "#db2777", bad ? false : walk || stay ? true : undefined) },
+          say: green === undefined ? "You are at the crossing." : green ? "The green man is on. The cars stop." : "The red man is on. Cars are coming.", end: walk ? (bad ? "Stop! It is not safe to cross." : "You walk to the other side.") : stay ? "You are safe on the pavement." : green === undefined ? "Look at the light." : "What do you do?" };
+      }
+    },
+    sandwich: {      // Lesson 4: two paths that join
+      art: sky("#fef9c3", "#a16207") + line("M66 112h188l-18 10H84z", INK, 2, "#ffffff") + slot("food") + when("ON", confetti()),
+      see: function (m) {
+        const s = steps(m), butter = s.at(/butter/i) >= 0, cheese = s.at(/cheese/i) >= 0, tomato = s.at(/tomato/i) >= 0, top = s.at(/top slice/i) >= 0, full = cheese || tomato, now = m.now, want = told(m, /cheese/i);
+        let y = 92, a = rect(100, y, 120, 20, "#e0a458", 'rx="6" ' + EDGE);
+        if (butter) { y -= 6; a += rect(104, y, 112, 7, "#fde047", 'rx="3" stroke="#ca8a04" stroke-width="1.5"'); }
+        if (cheese) { y -= 12; a += line("M94 " + y + "h132v12h-24l-10 11l-10 -11h-88z", INK, 2, "#fbbf24"); }
+        if (tomato) { y -= 13; a += [122, 160, 198].map(function (x) { return rect(x - 20, y, 40, 13, "#ef4444", 'rx="6" ' + EDGE) + line("M" + (x - 10) + " " + (y + 6) + "h20", "#fecaca", 3); }).join(""); }
+        if (top) { a += line("M100 " + y + "v-14q0 -18 20 -18h80q20 0 20 18v14z", INK, 2, "#d08c45"); }
+        return { on: s.end && top && full, flags: { ON: s.end && top && full }, slots: { food: a },
+          say: s.none ? "One slice of bread on a plate." : cheese ? "A cheese sandwich." : tomato ? "A tomato sandwich." : want === undefined ? "Bread and butter." : want ? "You want cheese." : "You do not want cheese.",
+          end: s.end ? (top && full ? "Your sandwich is finished. Enjoy it!" : top ? "Oh no! There is nothing inside." : "Oh no! It has no top.") : s.none ? "Time for lunch." : /top slice/i.test(now) ? (full ? "The top goes on, every time." : "There is nothing inside!") : /cheese\s*$|tomato/i.test(now) && full ? "Now it needs a top." : want === undefined ? "What goes inside?" : "The paths are different here." };
+      }
+    },
+    cat: {      // Lesson 4: a path with no steps of its own
+      art: sky("#fce7f3", "#92400e") + slot("cat") + slot("bowl") + when("ON", line("M52 32q-9 -12 -18 -2q-5 9 18 23q23 -14 18 -23q-9 -10 -18 2z", INK, 2, "#ef4444") + line("M262 24q-7 -9 -14 -2q-4 8 14 18q18 -10 14 -18q-7 -7 -14 2z", INK, 2, "#ef4444")),
+      see: function (m) {
+        const s = steps(m), empty = told(m, /empty/i), fill = s.at(/fill/i) >= 0, pat = s.at(/stroke/i) >= 0, food = fill || empty === false, fur = "#fb923c", sad = s.end && !(food && pat);
+        const cat = line("M172 114q34 0 34 -26t-14 -22", INK, 9) + line("M172 114q34 0 34 -26t-14 -22", fur, 5) + rect(108, 66, 66, 52, fur, 'rx="26" ' + EDGE) + line("M108 40l2 -28l20 14h22l20 -14l2 28z", INK, 2, fur) + dot(141, 46, 30, fur) + (pat && !sad ? line("M124 44q6 -7 12 0M146 44q6 -7 12 0", INK, 3) : dot(130, 42, 4, INK, "") + dot(152, 42, 4, INK, "")) + line("M137 53h8l-4 5z", INK, 1, "#f472b6") + line(sad ? "M132 66q9 -7 18 0" : "M132 61q5 6 9 0q4 6 9 0", INK, 2) + line("M118 54l-20 -4M118 60l-20 3M164 54l20 -4M164 60l20 3", INK, 1.5);
+        return { on: s.end && food && pat, flags: { ON: pat }, slots: { cat: cat, bowl: (food ? [232, 246, 260, 274, 239, 253, 267].map(function (x, k) { return dot(x, k < 4 ? 98 : 90, 7, "#a16207", 'stroke="#713f12" stroke-width="1.5"'); }).join("") : "") + (empty === undefined && !fill ? word(253, 88, "?", 24) : "") + line("M214 98h78l-10 24h-58z", INK, 2, "#38bdf8") },
+          say: empty === undefined && !fill ? "The cat looks at you." : fill ? "The bowl is full now." : empty ? "The bowl is empty." : "There is food in the bowl.",
+          end: s.end ? (food && pat ? "Purr! The cat is happy." : food ? "Oh no! The cat got no stroke." : "Oh no! The cat is hungry.") : pat ? "You stroke the cat. Purr!" : fill ? "Crunch, crunch!" : empty === undefined ? "Is there food in the bowl?" : empty ? "The cat needs food." : "No need to fill it." };
+      }
+    },
+    washing: {      // Lesson 5: the same step again and again
+      art: sky("#e0f2fe", "#94a3b8") + '<g data-when="!HUNG">' + rect(30, 12, 108, 106, "#ffffff", 'rx="8" ' + EDGE) + line("M30 34h108", INK, 2) + dot(122, 23, 5, "#22c55e") + rect(40, 18, 36, 10, "#cbd5e1", "") + dot(84, 76, 34, "#94a3b8") + dot(84, 76, 26, "#bae6fd") + "</g>" + when("SPIN !HUNG", move("lbs-spin", line("M66 72q18 -16 34 0q-14 20 -34 0z", INK, 2, "#a78bfa") + dot(74, 90, 5, "#ffffff", 'stroke="#38bdf8" stroke-width="2"') + dot(96, 62, 4, "#ffffff", 'stroke="#38bdf8" stroke-width="2"'))) + slot("shirt"),
+      see: function (m) {
+        const s = steps(m), n = s.count(/wash/i), clean = told(m, /clean/i), hung = s.at(/hang/i) >= 0, now = /wash/i.test(m.now), dirt = clean ? 0 : Math.max(1, 4 - n);
+        const spots = [[-14, 34], [12, 44], [-6, 56], [14, 26]].slice(0, dirt).map(function (p) { return dot(p[0], p[1], 6, "#78350f", ""); }).join("");
+        const shirt = line("M-18 0L-46 16L-36 36L-26 30V74H26V30L36 36L46 16L18 0Q0 12 -18 0z", INK, 2.5, "#a78bfa") + spots;
+        return { on: now || (hung && clean === true), flags: { SPIN: now, HUNG: hung }, slots: { shirt: hung ? line("M10 22Q160 34 310 22", INK, 3) + put(160, 32, 1.05, shirt) + rect(136, 22, 7, 18, "#facc15", EDGE) + rect(177, 22, 7, 18, "#facc15", EDGE) : now ? word(226, 74, "Wash " + n, 26) : put(226, 30, 1, shirt) },
+          say: !n && !hung ? "The shirt is dirty." : now ? "The machine goes round and round." : "Washes: " + n + ".", end: s.end ? (clean ? "A clean, dry shirt!" : "Oh no! The shirt is still dirty.") : hung ? (clean ? "The clean shirt dries in the sun." : "You hang up a dirty shirt!") : now ? "Splash!" : clean ? "The shirt is clean." : clean === false ? "It still has marks. Wash it again." : "It needs a wash." };
+      }
+    },
+    candles: {      // Lesson 5: blow until all the candles are out
+      art: sky("#ede9fe", "#7c3aed") + rect(80, 78, 160, 40, "#f9a8d4", 'rx="6" ' + EDGE) + line("M80 84q10 16 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0", INK, 2, "#ffffff") + line("M66 118h188", INK, 5) + slot("lights") + slot("cut") + when("ON", confetti()),
+      see: function (m) {
+        const s = steps(m), n = s.count(/blow/i), out = told(m, /out/i), cut = s.at(/cut/i) >= 0, lit = out ? 0 : Math.max(1, 5 - 2 * n), now = /blow/i.test(m.now), good = cut && out === true;
+        let a = "";
+        for (let k = 0; k < 5; k++) {
+          const x = 104 + k * 28, on = k < lit;
+          a += rect(x - 4, 46, 8, 32, ["#38bdf8", "#facc15", "#4ade80", "#fb7185", "#a78bfa"][k], EDGE) + (on ? '<g class="fs-steam">' + line("M" + x + " 22q12 14 0 22q-12 -8 0 -22z", "#c2410c", 2, "#fbbf24") + "</g>" : line("M" + x + " 42q-6 -6 0 -12t0 -12", "#64748b", 2));
+        }
+        return { on: good, flags: { ON: good && s.end }, slots: { lights: a + (now ? line("M14 40h40M20 54h46M14 68h36", "#64748b", 4) : ""), cut: cut ? line("M176 78l22 40l22 -40z", INK, 2, "#fde68a") + line("M262 62l-34 40", "#64748b", 7) + line("M284 36l-22 26", "#78350f", 9) : "" },
+          say: !n ? "Five candles burn on the cake." : "Blows: " + n + ". " + (lit ? "Candles still burning: " + lit + "." : "Every candle is out."), end: s.end || cut ? (good ? "Cake for everyone!" : "Oh no! You cut the cake while the candles burn.") : !n ? "Happy birthday!" : now ? "Whoosh!" : out ? "Now you can cut the cake." : "Blow again!" };
+      }
+    },
+    robot: {      // Lesson 6: the project. It does what the flowchart says, even when that is silly
+      art: when("!OUT", sky("#e0e7ff", "#a16207") + rect(214, 8, 84, 110, "#b45309", 'rx="4" ' + EDGE) + line("M256 8V118", INK, 2) + dot(249, 66, 3, "#facc15") + dot(263, 66, 3, "#facc15") + rect(16, 16, 58, 48, "#ffffff") + slot("window")) + when("OUT WET", sky("#94a3b8", "#4d7c0f")) + when("OUT !WET", sky("#bae6fd", "#86efac") + dot(280, 30, 17, "#facc15")) +
+        when("OPEN !OUT", rect(218, 12, 76, 102, "#451a03", "") + slot("clothes")) + when("OUT", rect(10, 44, 66, 74, "#fca5a5") + line("M2 46l41 -32l41 32z", INK, 2, "#b91c1c") + rect(32, 78, 22, 40, "#7c2d12")) + when("BED", rect(88, 92, 112, 26, "#93c5fd", 'rx="6" ' + EDGE) + rect(88, 82, 34, 16, "#ffffff", 'rx="6" ' + EDGE)) + slot("robot") +
+        when("BROLLY", line("M184 84V32", INK, 4) + line("M126 38q58 -56 116 0q-15 -9 -29 0q-15 -9 -29 0q-14 -9 -29 0q-15 -9 -29 0z", INK, 2, "#dc2626")) + when("OUT WET", '<g class="fs-drip">' + line([[100, 20], [118, 66], [96, 96], [250, 26], [274, 70], [302, 34], [246, 96], [298, 100]].map(function (p) { return "M" + p[0] + " " + p[1] + "l-4 14"; }).join(""), "#1d4ed8", 3) + "</g>"),
+      see: function (m) {
+        const s = steps(m), up = s.at(/wake/i) >= 0, looks = s.count(/wardrobe/i), clean = told(m, /clean/i), dressed = s.at(/dressed/i) >= 0, wet = told(m, /rain/i), brolly = s.at(/umbrella/i) >= 0, out = s.at(/leave/i) >= 0, rusty = out && wet === true && !brolly, dirty = dressed && clean !== true, now = m.now, good = s.end && out && up && dressed && !dirty && !rusty;
+        const metal = rusty ? "#c2773d" : "#cbd5e1", eye = up ? dot(-9, 23, 5, "#22d3ee") + dot(9, 23, 5, "#22d3ee") : line("M-14 24h10M4 24h10", INK, 3);
+        const bot = line("M0 8V0", INK, 3) + dot(0, -1, 4, "#ef4444") + rect(-22, 8, 44, 32, metal, 'rx="6" ' + EDGE) + eye + line(rusty || (s.end && !good) ? "M-8 35q8 -6 16 0" : "M-8 32q8 6 16 0", INK, 2) + line("M-26 50l-8 20M26 50l" + (brolly ? "10 -6" : "8 20"), INK, 7) + rect(-22, 44, 44, 34, dressed ? "#a78bfa" : metal, 'rx="4" ' + EDGE) + (dressed ? (dirty ? dot(-8, 56, 5, "#78350f", "") + dot(9, 66, 5, "#78350f", "") : dot(0, 54, 2.5, INK, "") + dot(0, 66, 2.5, INK, "")) : rect(-12, 52, 24, 14, "#1e293b", "") + dot(-5, 59, 3, "#4ade80", "") + dot(5, 59, 3, "#facc15", "")) + line("M-10 78v12M10 78v12", INK, 8);
+        const shirt = line("M-12 0L-28 10L-22 22L-16 19V46H16V19L22 22L28 10L12 0Q0 7 -12 0z", INK, 2, "#a78bfa") + (clean ? "" : dot(-6, 26, 5, "#78350f", "") + dot(7, 36, 5, "#78350f", ""));
+        const pane = wet === undefined ? word(45, 47, "?", 22) : wet ? line("M30 24l-3 9M46 22l-3 9M62 26l-3 9M36 44l-3 9M54 44l-3 9", "#1d4ed8", 3) : dot(45, 40, 13, "#facc15");
+        return { on: good, flags: { OUT: out, WET: wet === true, OPEN: looks > 0 && !dressed, BED: !up && !out, BROLLY: brolly }, slots: { window: pane + line("M16 40h58M45 16v48", INK, 1), clothes: put(256, 40, 1, shirt), robot: up || out ? put(150, 28, 1, bot) : '<g transform="translate(100 76) rotate(-90) scale(0.95)">' + bot + "</g>" },
+          say: /wardrobe/i.test(now) ? "Looks in the wardrobe: " + looks + "." : s.none ? "The robot is asleep." : out ? (rusty ? "Rain falls on the robot." : wet ? "The robot stays dry." : wet === false ? "It is a sunny day." : "The robot is outside.") : wet !== undefined ? (wet ? "It is raining." : "It is not raining.") : dressed ? "The robot is dressed." : looks ? (clean ? "The clothes are clean." : "These clothes are dirty.") : "The robot is awake.",
+          end: good ? "The robot is ready for the day!" : s.end ? (rusty ? "Oh no! The robot gets rusty." : dirty ? "Oh no! The robot wears dirty clothes." : !dressed ? "Oh no! The robot forgot its clothes." : "The robot stops here.") : s.none ? "Zzz." : out ? "Off it goes." : brolly ? "It has an umbrella." : /wardrobe/i.test(now) ? "Are these clean?" : dressed ? (dirty ? "But the clothes are dirty!" : wet === undefined ? "It looks smart." : wet ? "What does it need?" : "No umbrella today.") : looks ? (clean ? "Now it can get dressed." : "Look again.") : up ? "Good morning! Beep, beep." : "" };
       }
     },
     ride: {

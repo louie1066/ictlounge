@@ -56,5 +56,23 @@ fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => 
   ok(!flow.scene || S.SCENES[flow.scene], at + ": scene " + flow.scene);
   ok(st.solution.length === right.shapes.length, at + ": the help has one line for each symbol");
 })));
+
+// Notes: every practice task starts wrong and has a solution that passes. Worksheets: every answer is possible and right
+fs.readdirSync(dir).filter((f) => /^notes-\d+\.json$/.test(f)).forEach((f) => JSON.parse(fs.readFileSync(path.join(dir, f))).concepts.forEach((k) => k.practice.forEach((t) => {
+  const at = f + " " + t.title, { flow, checks } = t.starter;
+  tasks++;
+  const start = !flow.start ? { words: ["Yes", "No"], shapes: [], lines: [] } : typeof flow.start === "string" ? draw(flow.start) : F.clean(flow.start);
+  if (flow.without) { const gone = start.shapes.filter((s) => flow.without.includes(s.text)).map((s) => s.id); start.shapes = start.shapes.filter((s) => !gone.includes(s.id)); start.lines = start.lines.filter((l) => !gone.includes(l.from) && !gone.includes(l.to)); }
+  ok(passes(C.mark(draw(t.solution.code), flow, checks)), at + ": the solution passes", why(C.mark(draw(t.solution.code), flow, checks)));
+  ok(!passes(C.mark(start, flow, checks)), at + ": the start fails");
+  ok(!flow.scene || S.SCENES[flow.scene], at + ": scene");
+})));
+fs.readdirSync(dir).filter((f) => /^worksheet-\d+\.json$/.test(f)).forEach((f) => {
+  const q = JSON.parse(fs.readFileSync(path.join(dir, f)));
+  q.draw.forEach((d) => { tasks++; const t = d.checks.map((type) => ({ type })); ok(passes(C.mark(draw(d.flow.answer), d.flow, t)), f + ": " + d.text); ok(!passes(C.mark(draw("Sit down"), d.flow, t)), f + ": a wrong flowchart fails"); });
+  ok(q.order.steps.slice().sort().join() === q.order.shown.slice().sort().join() && q.order.steps.join() !== q.order.shown.join(), f + ": the same steps in another order");
+  ok(draw(q.gaps.code).shapes.length - 2 === q.gaps.right.length, f + ": one gap for each symbol");
+  ok(!F.check(draw(q.follow.code)).some((x) => !x.tip), f + ": the flowchart to follow has no mistakes");
+});
 console.log(n + " checks, " + tasks + " draw tasks, " + bad + " failed");
 process.exit(bad ? 1 : 0);
