@@ -173,7 +173,7 @@
     if (isTask) { result = el("div", "pc-result"); result.hidden = true; result.tabIndex = -1; root.appendChild(result); }
     mount.appendChild(root);
 
-    var screen = G.BasicScreen.mount(stage, { embed: true, name: "lesson", label: "The screen of your BASIC program", onStop: ended });
+    var screen = G.BasicScreen.mount(stage, { embed: true, name: "lesson", loading: typein ? "" : "My program", label: "The screen of your BASIC program", onStop: ended });
     var cover = el("p", "bsc-cover", "Press ▶ Run to see your program here.");
     if (!typein) { stage.querySelector(".bs-view").appendChild(cover); }
 
@@ -358,7 +358,7 @@
   function initGame() {
     var box = document.querySelector("[data-bsc-game]"), src = document.getElementById("bsc-game-code");
     if (box && src && G.BasicScreen) {
-      G.BasicScreen.mount(box, { program: src.textContent.trim(), name: "star-rescue", pad: true, poster: 90, label: "Star Rescue, a space game. Shoot meteors and aliens, catch astronauts." });
+      G.BasicScreen.mount(box, { program: src.textContent.trim(), name: "star-rescue", pad: true, poster: 90, loading: "Star Rescue", label: "Star Rescue, a space game. Shoot meteors and aliens, catch astronauts." });
     }
   }
   if (typeof document !== "undefined") {

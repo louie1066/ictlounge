@@ -32,7 +32,7 @@ with sync_playwright() as p:
 
     def ran(box):   # waits until the program has ended (the page may glide to the screen before it starts)
         for _ in range(60):
-            if box.locator(".bs-status").inner_text(timeout=1000) or box.locator(".py-help").is_visible():
+            if box.locator(".bs-status").inner_text(timeout=1000) not in ("", "Loading…") or box.locator(".py-help").is_visible():
                 break
             box.page.wait_for_timeout(50)
 
@@ -89,7 +89,7 @@ with sync_playwright() as p:
         pg.locator(".pc-try").first.click()
         pg.wait_for_timeout(400)
         pg.locator(".py-run").first.click()
-        pg.wait_for_timeout(1500)
+        pg.wait_for_timeout(3000)
         chk("finished" in pg.locator(".bs-status").first.inner_text(), "notes Try it")
         pg.close()
 
@@ -105,7 +105,7 @@ with sync_playwright() as p:
     chk(pg.evaluate("()=>{const a=document.activeElement;return a.value.slice(a.selectionStart,a.selectionEnd)}") == "20 PRINT Launch", "Show me line 20")
     box.locator("textarea.ce-area").fill('10 PRINT "x"\n20 GO TO 10')
     box.locator(".py-run").click()
-    pg.wait_for_timeout(1500)
+    pg.wait_for_timeout(3000)
     stop = box.locator(".bs-bar .bs-btn").first
     chk(stop.is_visible() and "Stop" in stop.inner_text(), "Stop shows")
     stop.click()
@@ -119,6 +119,25 @@ with sync_playwright() as p:
     pg.wait_for_timeout(600)
     pg.reload()
     chk("GO TO 10" in pg.locator("[data-pc-task] textarea.ce-area").first.input_value(), "work kept")
+    pg.close()
+
+    # 3b. the loading screen: it shows, a tap skips it, Stop ends it, and the program then runs again
+    pg = page("your-first-program.html")
+    pg.evaluate(SHOW)
+    box = pg.locator("[data-pc-task]").first
+    box.locator("textarea.ce-area").fill('10 PRINT "hi"')
+    words = box.locator(".bs-status")
+    for how in ("wait", "tap", "key", "stop", "wait"):
+        box.locator(".py-run").click()
+        pg.wait_for_function("e=>e.textContent==='Loading…'", arg=words.element_handle())
+        if how == "tap":
+            box.locator(".bs-canvas").click()
+        if how == "key":
+            pg.keyboard.press("a")
+        if how == "stop":
+            box.locator(".bs-bar .bs-btn").first.click()
+        pg.wait_for_timeout(1700 if how == "wait" else 400)
+        chk(("Stopped" if how == "stop" else "finished") in words.inner_text(), "loading", how, words.inner_text())
     pg.close()
 
     # 4. a learner's way through lesson 3: only the buttons on the page
@@ -167,6 +186,9 @@ with sync_playwright() as p:
                     game.scroll_into_view_if_needed()
                     game.locator(".bs-start").click()
                     pg.wait_for_timeout(700)
+                    chk("Loading" in game.locator(".bs-status").inner_text(), "game loads", w)
+                    pg.wait_for_timeout(3000)
+                    chk("Loading" not in game.locator(".bs-status").inner_text(), "game loaded", w)
                     chk("Stop" in game.locator(".bs-bar").inner_text(), "game starts", w)
                     pg.screenshot(path=f"/tmp/t/index-{w}-{theme}.png", full_page=True)
                 pg.close()

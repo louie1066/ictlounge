@@ -9,9 +9,10 @@
             pad      true: show left, right and fire buttons on touch screens (keys o, p and space)
             poster   run this many frames first, in silence, so the picture behind the Play button is the title screen
             onStop   called when a program ends: (why, error)
+            loading  show a short tape loading screen, like a 48K computer's, before the program starts: the name to show, such as "My program"
             embed    true: the screen of a lesson editor (js/basic-course.js), which has its own Run and Full screen buttons
 
-   Parts of this file: 1. sound  2. building the page parts  3. picture and clock  4. keys and touch  5. buttons and full screen */
+   Parts of this file: 1. sound  2. building the page parts  3. picture and clock  3b. loading screen  4. keys and touch  5. buttons and full screen */
 (function () {
   "use strict";
 
@@ -138,7 +139,47 @@
       if (was && opt.onStop) { opt.onStop(machine.why, machine.error); }
     }
 
+    /* ---------- 3b. The loading screen ----------
+       In 1982 a program came from a tape. The border showed red and cyan stripes first, then thin blue and yellow ones while the data came in.
+       The real stripes flickered many times a second. Ours roll slowly (each place changes colour less than 3 times a second), so they are safe to
+       look at, and they stand still for people who turn motion off. A tap or a key skips the loading screen. */
+
+    var tapeRun = null, art = null;                                 // art: the game's title picture, which appears line by line as on the real machine
+    var EDGE = 16, PILOT = [[0, 205, 205], [205, 0, 0]], BYTES = [[0, 0, 205], [205, 205, 0]];
+    function load(done) {
+      var card = new window.BasicRun.Machine({ seed: 1 }), head = art ? 0.8 : 0.5, total = art ? 3 : 1.3, t0 = performance.now(), me = { raf: 0 };
+      card.load('10 PRINT AT 4,3;"Program: ' + opt.loading + '"');
+      card.reset();
+      tapeRun = me;
+      root.classList.add("is-busy"); start.hidden = true; ask.hidden = true;
+      stopBtn.hidden = false; relabel(stopBtn, "stop", "Stop");
+      status.classList.remove("is-error"); status.textContent = "Loading…";
+      me.end = function () { cancelAnimationFrame(me.raf); tapeRun = null; hush(); };
+      me.skip = function () { me.end(); done(); };
+      (function step() {
+        var t = (performance.now() - t0) / 1000, data = t >= head, pair = data ? BYTES : PILOT, high = data ? 3 : 8, roll = steady.matches ? 0 : Math.floor(t * (data ? 15 : 36));
+        if (t >= total) { me.skip(); return; }
+        if (data && card.state === "ready") { card.start(); card.frame(); }
+        card.draw(img.data, SIDE, true);
+        var lines = art && data ? Math.floor((t - head) / (total - head - 0.3) * 192) : 0, x, y, n, c, at;
+        for (y = 0; y < H; y++) {
+          c = pair[Math.floor((y + roll) / high) % 2];
+          n = y - SIDE;                                             // the picture comes in thirds, one dot row of every letter row at a time
+          n = n < 0 || n > 191 ? 999 : (n >> 6) * 64 + (n & 7) * 8 + ((n >> 3) & 7);
+          for (x = 0; x < W; x++) {
+            at = (y * W + x) * 4;
+            if (x < EDGE || x >= W - EDGE || y < EDGE || y >= H - EDGE) { img.data[at] = c[0]; img.data[at + 1] = c[1]; img.data[at + 2] = c[2]; }
+            else if (n < lines) { img.data[at] = art[at]; img.data[at + 1] = art[at + 1]; img.data[at + 2] = art[at + 2]; }
+          }
+        }
+        sharp(); sctx.putImageData(img, 0, 0); ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
+        if (art) { beep(0.02, data ? 900 + Math.random() * 900 : 807); }   // the tape sound, for the game only: too much on every Run in a lesson
+        me.raf = requestAnimationFrame(step);
+      }());
+    }
+
     function run(text) {
+      if (tapeRun) { tapeRun.end(); }
       if (text !== undefined) { opt.program = text; }
       var errors = machine.load(opt.program || "");
       hush(); letGo();
@@ -146,8 +187,9 @@
         machine.reset(); machine.state = "error"; machine.error = errors[0]; machine.why = "error"; paint(); changed();
         return errors;
       }
-      wakeSound(); quiet = false;
-      machine.start(); changed(); go();
+      wakeSound();
+      var begin = function () { quiet = false; machine.start(); state = ""; changed(); go(); };
+      if (opt.loading) { load(begin); } else { begin(); }
       canvas.focus({ preventScroll: true });
       return [];
     }
@@ -170,7 +212,12 @@
       }
       state = machine.state; ask.hidden = true; status.textContent = ""; paint();
     }
-    function stop() { machine.stop(); hush(); if (machine.state !== state) { changed(); } }
+    function stop() {
+      if (tapeRun) {                                                // Stop while it is loading: the program does not start
+        tapeRun.end(); machine.reset(); machine.state = "done"; machine.why = "stopped"; state = "running"; paint(); changed();
+        return;
+      }
+      machine.stop(); hush(); if (machine.state !== state) { changed(); } }
 
     /* ---------- 4. Keys and touch ---------- */
 
@@ -184,12 +231,14 @@
     }
     canvas.addEventListener("keydown", function (e) {
       if (e.key === "Escape") { if (isFull()) { setFull(false); } else { stop(); } e.preventDefault(); return; }
+      if (tapeRun) { if (e.key !== "Tab" && e.key !== "Shift") { e.preventDefault(); if (!e.repeat) { tapeRun.skip(); } } return; }
       if (machine.state !== "running") { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); run(); } return; }
       var k = keyOf(e);
       if (!k) { return; }
       e.preventDefault();
       if (!e.repeat) { down[e.code] = k; machine.keyDown(k); }
     });
+    canvas.addEventListener("click", function () { if (tapeRun) { tapeRun.skip(); } });
     canvas.addEventListener("keyup", function (e) { var k = down[e.code]; if (k !== undefined) { delete down[e.code]; machine.keyUp(k); } });
     function letGo() { down = {}; machine.noKeys(); if (pad) { fingers = {}; pads(); } }
     canvas.addEventListener("blur", letGo);
@@ -211,6 +260,7 @@
       [move, fire].forEach(function (zone) {
         zone.addEventListener("pointerdown", function (e) {
           e.preventDefault();
+          if (tapeRun) { tapeRun.skip(); return; }
           if (machine.state !== "running") { return; }
           wakeSound();
           try { zone.setPointerCapture(e.pointerId); } catch (x) { /* fine without it */ }
@@ -249,7 +299,7 @@
     document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && isFull()) { setFull(false); } });
     function showSound() { relabel(soundBtn, soundOn ? "sound" : "mute", soundOn ? "Sound on" : "Sound off"); soundBtn.setAttribute("aria-pressed", String(soundOn)); }
     start.addEventListener("click", function () { run(); });
-    stopBtn.addEventListener("click", function () { if (machine.state === "running" || machine.state === "asking") { stop(); } else { run(); } });
+    stopBtn.addEventListener("click", function () { if (tapeRun || machine.state === "running" || machine.state === "asking") { stop(); } else { run(); } });
     fullBtn.addEventListener("click", function () { setFull(!isFull()); });
     soundBtn.addEventListener("click", function () {
       soundOn = !soundOn; if (!soundOn) { hush(); }
@@ -266,6 +316,7 @@
       machine.state = "ready";
     }
     showSound(); changed(); paint();
+    if (opt.poster && opt.loading) { machine.draw(img.data, SIDE, true); art = img.data.slice(); }
     return { run: run, type: type, settle: settle, stop: stop, machine: machine, paint: paint };
   }
 
