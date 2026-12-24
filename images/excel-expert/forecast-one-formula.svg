@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The formula has three layers. NPER gives the months, AND joins the two tests, and IF shows Yes or No</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Read it from the inside</text>
+  <rect x="20" y="62" width="600" height="322" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="44" y="104" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3  IF</text>
+  <text x="596" y="104" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">shows Yes or No</text>
+  <rect x="50" y="124" width="540" height="240" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="74" y="166" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2  AND</text>
+  <text x="566" y="166" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">are both tests true?</text>
+  <rect x="74" y="186" width="492" height="58" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="224" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">C2&lt;=$H$3</text>
+  <rect x="74" y="258" width="492" height="88" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="94" y="296" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1  NPER</text>
+  <text x="546" y="296" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">gives the months</text>
+  <text x="320" y="332" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">is it &lt;=$H$4?</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NPER first, then AND, then IF</text>
+</svg>

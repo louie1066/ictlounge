@@ -45,7 +45,15 @@ const F = globalThis.ExcelFunctions; eq("F9 without NOW", F.tick([{ A1: "=TODAY(
 // Check
 const mark = (lines, c) => { const m = A.mark([Object.assign({ fail: "{got}" }, c)], A.solve(T, lines))[0]; return m.ok ? "" : m.message; }, C = { type: "named_function", cell: "E2", name: "PRICE", tests: [[[2, 3], 6], [[5, 1], 5]] };
 eq("check", mark(["Define PRICE: =LAMBDA(x,y,x*y)"], C), ""); eq("check none", mark([], C), "There is no function PRICE yet"); eq("check wrong", mark(["Define PRICE: =LAMBDA(x,y,x+y)"], C), "PRICE(2,3) gives 5, but it should give 6"); eq("check other", mark(["Define COST: =LAMBDA(x,x)"], C), "There is no function PRICE yet. You have COST");
+// Money (Section 6). The first three answers of PMT and NPER are the examples on Microsoft's own pages
+const near = (name, f, v) => eq(name, one("=ROUND(" + f + ",4)"), String(v));
+near("pmt", "PMT(8%/12,10,10000)", -1037.0321); near("pmt start", "PMT(8%/12,10,10000,0,1)", -1030.1643); near("pmt blank", "PMT(8%/12,10,10000,,1)", -1030.1643); near("pmt save", "PMT(6%/12,18*12,0,50000)", -129.0812);
+near("nper start", "NPER(12%/12,-100,-1000,10000,1)", 59.6739); near("nper", "NPER(12%/12,-100,-1000,10000)", 60.0821); near("nper 0", "NPER(12%/12,-100,-1000)", -9.5786);
+near("pmt van", "PMT(6%/12,5*12,-18000)", 347.9904); near("back again", "NPER(6%/12,-PMT(6%/12,60,-18000),18000)", 60); near("save", "NPER(3%/12,-250,0,4000)", 15.7079);
+eq("no interest", all(["=PMT(0,10,-500)", "=NPER(0,-50,500)", "=PMT(0,0,-500)", "=NPER(0,0,500)"]), "50 10 #NUM! #NUM!"); eq("never paid", all(["=NPER(36%/12,-510,20000)", '=IFERROR(NPER(36%/12,-510,20000),"Never")', '=IF(AND(1<2,"Never"<=48),"Yes","No")']), "#NUM! Never No");
+eq("roundup", all(["=ROUNDUP(44.7,0)", "=ROUNDUP(45,0)", "=ROUNDUP(-2.1,0)", "=ROUNDUP(1.1*10,0)", "=ROUNDUP(3.14159,2)", "=ROUNDUP(121,-2)", "=ROUNDUP(0,0)", "=ROUNDUP(B2/3,1)"]), "45 45 -3 11 3.15 200 0 13.4");
+eq("money parts", all(["=PMT(1,2)", "=NPER(1,2)", "=ROUNDUP(2)", '=PMT("x",1,1)', "=PMT(1/0,1,1)"]), "#N/A #N/A #N/A #VALUE! #DIV/0!"); eq("money spills", down("=ROUNDUP(B2:B4/7,0)", 3), "6,5,2"); eq("pmt in let", one("=LET(pay,PMT(0,10,-500),pay*2)"), "100");
 // Without the file, nothing changes
-globalThis.ExcelFunctions = null; eq("off", all(['=SWITCH(1,1,2)', "=TODAY()", "=LET(a,1,a)"]), "#NAME? #NAME? #NAME?"); eq("off call", one("=ABS(1)(2)"), "SYNTAX");
+globalThis.ExcelFunctions = null; eq("off", all(['=SWITCH(1,1,2)', "=TODAY()", "=LET(a,1,a)", "=PMT(1,2,3)"]), "#NAME? #NAME? #NAME? #NAME?"); eq("off call", one("=ABS(1)(2)"), "SYNTAX");
 console.log(bad ? bad + " bad of " + n : "all ok (" + n + ")");
 process.exit(bad ? 1 : 0);

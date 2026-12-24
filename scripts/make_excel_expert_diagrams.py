@@ -34,7 +34,7 @@ def tbl(x, y, ws, rows, h=34, size=19, total=False, hot=(), arrows=True, plain=F
                 fill = "#fde68a"
             ink = "#ffffff" if r == 0 and not plain and (r, c) not in hot else INK
             out.append(f'<rect x="{cx}" y="{y + r * h}" width="{ws[c]}" height="{h}" fill="{fill}" stroke="{EDGE}" stroke-width="1.5"/>')
-            num = str(v).replace(".", "").isdigit()
+            num = str(v).replace(".", "").replace(",", "").isdigit()
             mark = arrows and r == 0 and not plain
             out.append(text(cx + (ws[c] - 9 if num else 9), y + r * h + h / 2 + size * 0.35, str(v), size=size, bold=r == 0 and not bare or last, anchor="end" if num else "start", fill=ink))
             if mark:
@@ -1084,6 +1084,147 @@ def section_5():
     write("iterative-calculation-off.svg", svg(alt, parts))
 
 
+def split_bar(x, y, w, h, part, a, b):
+    """A bar in two parts: the loan (blue) and the interest (amber). part: the width of the interest."""
+    return [f'<rect x="{x}" y="{y}" width="{w - part}" height="{h}" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="2"/><rect x="{x + w - part}" y="{y}" width="{part}" height="{h}" fill="#fde68a" stroke="{AMBER[1]}" stroke-width="2"/>',
+            text(x + (w - part) / 2, y + h / 2 + 9, a, size=26, bold=True), text(x + w - part / 2, y + h / 2 + 8, b, size=22, bold=True)]
+
+
+def section_6():
+    # Course page picture
+    alt = "Five bars, one for each year of a loan. Each bar is lower than the one before. Above them is the formula =PMT(6%/12,5*12,-18000)"
+    parts = [box(30, 20, 420, 54, BLUE, rx=10, sw=2), text(240, 55, "=PMT(6%/12,5*12,-18000)", size=25, bold=True, mono=True)]
+    for k, v in enumerate((190, 156, 120, 82, 42)):
+        parts.append(f'<rect x="{50 + k * 80}" y="{286 - v}" width="62" height="{v}" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="3"/>')
+    parts += [f'<path d="M36 286H446" stroke="{INK}" stroke-width="4"/>', text(240, 322, "What you still owe gets smaller", size=24, bold=True)]
+    write("section-6-money-and-forecasts.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. PMT
+    alt = "The formula =PMT(B2/12,B3*12,B1) in three parts: the rate for one month, the number of monthly payments, and the loan"
+    parts = [text(320, 40, "Rate, payments, loan", size=26, bold=True), *flow("=PMT(B2/12,B3*12,B1)", [("B2/12", "the rate for", "one month"), ("B3*12", "how many", "payments"), ("B1", "the loan", "")])]
+    for k, t in enumerate(("6% ÷ 12", "5 × 12 = 60", "18,000")):
+        parts += [arrow(f"M{116 + k * 204} 276V310", width=5), box(20 + k * 204, 318, 192, 58, WHITE_BOX, rx=8, sw=2), text(116 + k * 204, 356, t, size=25, bold=True)]
+    write("pmt-three-parts.svg", svg(alt, parts + banner("One payment is 347.99 a month")))
+
+    # L1, 2. The minus
+    alt = "With B1 in the formula, the payment is -347.99. With -B1, the payment is 347.99"
+    parts = [text(320, 40, "Money in is +, money out is -", size=26, bold=True)]
+    for y, col, f, a, t in ((64, AMBER, "=PMT(B2/12,B3*12,B1)", "-347.99", "You pay, so it is negative"), (234, GREEN, "=PMT(B2/12,B3*12,-B1)", "347.99", "Easier to use")):
+        parts += [box(20, y, 600, 154, col, rx=12, sw=2), text(320, y + 44, f, size=27, bold=True, mono=True), arrow(f"M320 {y + 56}V{y + 78}", width=4), text(320, y + 112, a, size=33, bold=True), text(320, y + 142, t, size=22)]
+    write("pmt-minus-sign.svg", svg(alt, parts + banner("Put the minus before the loan")))
+
+    # L1, 3. Match the time
+    alt = "Monthly rate with months is right. Yearly rate with years is right. Yearly rate with months is wrong"
+    parts = [text(320, 40, "The two parts must match", size=26, bold=True)]
+    for k, (a, b, col, c, d) in enumerate((("B2/12", "B3*12", GREEN, "✓ both monthly", "347.99 a month"), ("B2", "B3", GREEN, "✓ both yearly", "4,273.14 a year"), ("B2", "B3*12", RED, "✗ mixed up", "1,113.76 is wrong"))):
+        y = 62 + k * 112
+        parts += [box(20, y, 600, 98, col, rx=12, sw=2), box(36, y + 22, 122, 54, WHITE_BOX, rx=8, sw=2), text(97, y + 58, a, size=26, bold=True, mono=True), box(172, y + 22, 122, 54, WHITE_BOX, rx=8, sw=2), text(233, y + 58, b, size=26, bold=True, mono=True), text(314, y + 44, c, size=26, bold=True, anchor="start"), text(314, y + 76, d, size=24, anchor="start")]
+    write("pmt-match-the-time.svg", svg(alt, parts + banner("Excel does not warn you about a mix")))
+
+    # L1, 4. Interest
+    alt = "A long bar of 20,879.43 is all the payments. It has two parts: the loan of 18,000 and the interest of 2,879.43"
+    parts = [text(320, 40, "You pay back more than you borrow", size=26, bold=True), text(320, 98, "All the payments: 20,879.43", size=26, bold=True), f'<path d="M22 126V112H618V126" fill="none" stroke="{LINE}" stroke-width="4"/>', *split_bar(22, 134, 596, 100, 82, "Loan: 18,000.00", ""),
+             arrow("M577 296V242", width=5), text(618, 324, "Interest: 2,879.43", size=26, bold=True, anchor="end"), text(320, 376, "payment × 60 months - loan", size=25)]
+    write("pmt-total-interest.svg", svg(alt, parts + banner("Total paid - loan = interest")))
+
+    # L2, 1. NPER
+    alt = "The formula =NPER(B2/12,-B3,B1) in three parts: the rate for one month, the payment with a minus, and the loan"
+    parts = [text(320, 40, "Rate, payment, loan", size=26, bold=True), *flow("=NPER(B2/12,-B3,B1)", [("B2/12", "the rate for", "one month"), ("-B3", "you pay:", "money out"), ("B1", "you get:", "money in")])]
+    for k, t in enumerate(("6% ÷ 12", "-450", "18,000")):
+        parts += [arrow(f"M{116 + k * 204} 276V310", width=5), box(20 + k * 204, 318, 192, 58, WHITE_BOX, rx=8, sw=2), text(116 + k * 204, 356, t, size=25, bold=True)]
+    write("nper-three-parts.svg", svg(alt, parts + banner("The answer is 44.74 months")))
+
+    # L2, 2. Round up
+    alt = "After payment 44 there is still money to pay. Payment 45 is smaller, and then the loan is finished. 44.74 rounds up to 45"
+    parts = [text(320, 40, "One more small payment", size=26, bold=True)]
+    for k, (n, h, t) in enumerate((("42", 180, "450"), ("43", 180, "450"), ("44", 180, "450"), ("45", 133, "less"))):
+        x = 50 + k * 142
+        parts += [f'<rect x="{x}" y="{290 - h}" width="112" height="{h}" fill="{(GREEN if k == 3 else BLUE)[0]}" stroke="{(GREEN if k == 3 else BLUE)[1]}" stroke-width="3"/>', text(x + 56, 290 - h / 2 + 10, t, size=28, bold=True), text(x + 56, 326, n, size=26, bold=True)]
+    parts += [f'<path d="M30 290H610" stroke="{INK}" stroke-width="4"/>', text(320, 368, "Number of the payment", size=22)]
+    write("nper-round-up.svg", svg(alt, parts + banner("44.74 months means 45 payments")))
+
+    # L2, 3. Savings
+    alt = "Coins grow from 0 to 4,000 in 16 months. The present value is 0 and the future value is 4,000"
+    parts = [text(320, 40, "Start with 0, end with 4,000", size=26, bold=True)]
+    for k, n in enumerate((0, 2, 4, 6, 8)):
+        x = 80 + k * 120
+        parts += [f'<ellipse cx="{x}" cy="{296 - c * 22}" rx="42" ry="14" fill="#fde68a" stroke="{AMBER[1]}" stroke-width="3"/>' for c in range(n)]
+    parts += [f'<path d="M24 316H616" stroke="{INK}" stroke-width="4"/>', text(80, 296, "0", size=34, bold=True), text(80, 346, "start", size=24), text(560, 110, "4,000", size=30, bold=True), text(560, 346, "16 months", size=24), text(320, 384, "250 goes in every month", size=24)]
+    write("nper-save-for-a-goal.svg", svg(alt, parts + banner("=NPER(3%/12,-250,0,4000)")))
+
+    # L2, 4. PMT or NPER
+    alt = "Do you know how long? PMT tells you how much. Do you know how much? NPER tells you how long"
+    parts = [text(320, 40, "Which one do you need?", size=26, bold=True)]
+    for x, col, q, v, name, a, r in ((20, BLUE, "You know the time", "5 years", "PMT", "How much?", "347.99 a month"), (330, AMBER, "You know the payment", "450 a month", "NPER", "How long?", "45 months")):
+        parts += [box(x, 62, 290, 322, col, rx=12, sw=2), text(x + 145, 104, q, size=25, bold=True), text(x + 145, 140, v, size=25), arrow(f"M{x + 145} 154V188", width=5), box(x + 50, 198, 190, 66, WHITE_BOX, rx=10, sw=2), text(x + 145, 244, name, size=36, bold=True, mono=True), arrow(f"M{x + 145} 270V302", width=5), text(x + 145, 334, a, size=25), text(x + 145, 368, r, size=26, bold=True)]
+    write("pmt-or-nper.svg", svg(alt, parts + banner("Use one to check the other")))
+
+    # L3, 1. Three plans
+    alt = "Three bars show how long each plan takes: plan A 52 months, plan B 46 months, plan C 41 months. A line shows the limit of 48 months. Only plan A goes over it"
+    parts = [text(320, 40, "How long does each plan take?", size=26, bold=True)]
+    for k, (n, m, p) in enumerate((("A", 52, "400 a month"), ("B", 46, "440 a month"), ("C", 41, "480 a month"))):
+        y = 112 + k * 88; col = RED if m > 48 else GREEN
+        parts += [text(44, y + 42, n, size=32, bold=True), f'<rect x="76" y="{y}" width="{m * 9.6:.0f}" height="62" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>', text(94, y + 40, p, size=24, anchor="start"), text(76 + 41 * 9.6 - 12, y + 41, f"{m} months", size=26, bold=True, anchor="end")]
+    x = 76 + 48 * 9.6
+    parts += [f'<path d="M{x:.0f} 98V376" stroke="{INK}" stroke-width="4" stroke-dasharray="10 7"/>', text(round(x), 84, "limit: 48 months", size=23, bold=True)]
+    write("forecast-three-plans.svg", svg(alt, parts + banner("Plan A goes over the limit")))
+
+    # L3, 2. AND
+    alt = "Plan A is cheap enough but too long, so No. Plan B passes both tests, so Yes. Plan C is short enough but costs too much, so No"
+    parts = [text(320, 40, "A plan must pass both tests", size=26, bold=True), text(230, 90, "450 or less", size=21, bold=True), text(412, 90, "48 months or less", size=21, bold=True), text(566, 90, "OK?", size=23, bold=True)]
+    for k, (n, a, ag, b, bg, r) in enumerate((("A", "400", True, "52", False, "No"), ("B", "440", True, "46", True, "Yes"), ("C", "480", False, "41", True, "No"))):
+        y = 106 + k * 94
+        parts += [box(20, y, 600, 82, GREEN if r == "Yes" else GREY_BOX, rx=10, sw=2), text(86, y + 53, "Plan " + n, size=27, bold=True)]
+        for x, v, g in ((236, a, ag), (406, b, bg)):
+            parts += [f'<rect x="{x - 66}" y="{y + 14}" width="132" height="54" rx="8" fill="{(GREEN if g else RED)[0]}" stroke="{(GREEN if g else RED)[1]}" stroke-width="2"/>', text(x, y + 51, ("✓ " if g else "✗ ") + v, size=27, bold=True)]
+        parts.append(text(566, y + 53, r, size=30, bold=True))
+    write("forecast-and-two-tests.svg", svg(alt, parts + banner("AND needs two green answers")))
+
+    # L3, 3. Never
+    alt = "The interest is 450, but the payment is 440. The loan grows from 18,000 to 18,010 in the first month, and then it keeps growing"
+    parts = [text(320, 40, "The payment is too small", size=26, bold=True), text(96, 116, "Interest", size=25, bold=True, anchor="middle"), f'<rect x="170" y="76" width="450" height="64" fill="#fde68a" stroke="{AMBER[1]}" stroke-width="3"/>', text(395, 118, "450", size=30, bold=True),
+             text(96, 200, "Payment", size=25, bold=True), f'<rect x="170" y="160" width="420" height="64" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="3"/>', text(380, 202, "440", size=30, bold=True), f'<rect x="590" y="160" width="30" height="64" fill="none" stroke="{RED[1]}" stroke-width="3" stroke-dasharray="6 5"/>', text(620, 256, "10 is not paid", size=23, bold=True, anchor="end")]
+    for k, (t, v) in enumerate((("Start", "18,000.00"), ("Month 1", "18,010.00"), ("Month 2", "18,020.25"))):
+        parts += [box(20 + k * 212, 280, 176, 100, RED if k else GREY_BOX, rx=10, sw=2), text(108 + k * 212, 316, t, size=23), text(108 + k * 212, 356, v, size=28, bold=True)] + ([arrow(f"M{200 + (k - 1) * 212} 330H{226 + (k - 1) * 212}", width=5)] if k else [])
+    write("nper-never-ends.svg", svg(alt, parts + banner("The loan grows, so it never ends", col=RED)))
+
+    # L3, 4. One formula
+    alt = "The formula has three layers. NPER gives the months, AND joins the two tests, and IF shows Yes or No"
+    parts = [text(320, 40, "Read it from the inside", size=26, bold=True), box(20, 62, 600, 322, BLUE, rx=14, sw=3), text(44, 104, "3  IF", size=30, bold=True, mono=True, anchor="start"), text(596, 104, "shows Yes or No", size=24, anchor="end"),
+             box(50, 124, 540, 240, GREEN, rx=14, sw=3), text(74, 166, "2  AND", size=30, bold=True, mono=True, anchor="start"), text(566, 166, "are both tests true?", size=24, anchor="end"), box(74, 186, 492, 58, WHITE_BOX, rx=8, sw=2), text(320, 224, "C2<=$H$3", size=26, bold=True, mono=True),
+             box(74, 258, 492, 88, AMBER, rx=8, sw=2), text(94, 296, "1  NPER", size=30, bold=True, mono=True, anchor="start"), text(546, 296, "gives the months", size=24, anchor="end"), text(320, 332, "is it <=$H$4?", size=24)]
+    write("forecast-one-formula.svg", svg(alt, parts + banner("NPER first, then AND, then IF")))
+
+    # L4, 1. One payment
+    alt = "The payment of 205.28 splits into 9.00 interest and 196.28 loan repaid. The loan goes from 1,200.00 to 1,003.72"
+    parts = [text(320, 40, "One payment has two parts", size=26, bold=True), box(210, 60, 220, 72, WHITE_BOX, rx=10, sw=3), text(320, 90, "Payment", size=22), text(320, 122, "205.28", size=30, bold=True), arrow("M250 138L170 172", width=6), arrow("M390 138L470 172", width=6),
+             box(40, 182, 250, 76, AMBER, rx=10, sw=2), text(165, 213, "Interest", size=23), text(165, 246, "9.00", size=30, bold=True), box(350, 182, 250, 76, GREEN, rx=10, sw=2), text(475, 213, "Loan repaid", size=23), text(475, 246, "196.28", size=30, bold=True), text(165, 288, "for the bank", size=22), arrow("M475 262V310", width=6),
+             box(40, 318, 200, 72, BLUE, rx=10, sw=2), text(140, 348, "Start", size=22), text(140, 380, "1,200.00", size=28, bold=True), text(308, 356, "- 196.28", size=25, bold=True), arrow("M246 374H372", width=5), box(380, 318, 220, 72, BLUE, rx=10, sw=2), text(490, 348, "End", size=22), text(490, 380, "1,003.72", size=28, bold=True)]
+    write("loan-table-one-payment.svg", svg(alt, parts + banner("Only the green part makes the loan smaller", y=406)))
+
+    # L4, 2. The next row
+    alt = "An arrow goes from the end balance of month 1, 1,003.72, to the start of month 2"
+    ws = [84, 122, 108, 140, 122]
+    parts = [text(320, 40, "The end is the next start", size=26, bold=True), *tbl(32, 76, ws, [["Month", "Start", "Interest", "Repaid", "End"], ["1", "1,200.00", "9.00", "196.28", "1,003.72"]], h=56, size=24, plain=True, hot=[(1, 4)]), *tbl(32, 258, ws, [["2", "1,003.72", "7.53", "197.75", "805.96"]], h=56, size=24, plain=True, bare=True, hot=[(0, 1)]),
+             arrow("M546 192V224H180V250", width=6), text(364, 214, "B3: =E2", size=25, bold=True, mono=True), text(320, 362, "Then every row works in the same way", size=24)]
+    write("loan-table-next-row.svg", svg(alt, parts + banner("Fill the row down to the last month")))
+
+    # L4, 3. The two parts
+    alt = "Six bars of the same height, one for each month. The interest part at the top gets smaller and the loan repaid gets bigger. The size of the interest is drawn bigger than it really is"
+    parts = [text(320, 40, "Same payment, different parts", size=26, bold=True)]
+    for k, (a, h) in enumerate((("9.00", 126), ("7.53", 105), ("6.04", 85), ("4.55", 64), ("3.04", 43), ("1.53", 30))):
+        x = 30 + k * 99
+        parts += [f'<rect x="{x}" y="68" width="82" height="{h}" fill="#fde68a" stroke="{AMBER[1]}" stroke-width="2"/><rect x="{x}" y="{68 + h}" width="82" height="{250 - h}" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="2"/>', text(x + 41, 68 + h / 2 + 8, a, size=22, bold=True), text(x + 41, 344, str(k + 1), size=24, bold=True)]
+    parts += [box(40, 360, 26, 26, AMBER, rx=4, sw=2), text(76, 381, "Interest (not to scale)", size=22, anchor="start"), box(380, 360, 26, 26, GREEN, rx=4, sw=2), text(416, 381, "Loan repaid", size=22, anchor="start")]
+    write("loan-table-two-parts.svg", svg(alt, parts + banner("You owe less, so the interest gets smaller")))
+
+    # L4, 4. Checks
+    alt = "Two checks. The last end balance is 0.00. The sum of the interest column is 31.70, the same as payment times months minus loan"
+    parts = [text(320, 40, "Two quick checks", size=26, bold=True), box(20, 64, 600, 118, GREEN, rx=12, sw=2), text(46, 132, "1", size=40, bold=True, anchor="start"), text(96, 114, "The last end balance", size=26, bold=True, anchor="start"), text(96, 150, "E7 must be 0", size=24, anchor="start"), text(590, 136, "✓ 0.00", size=36, bold=True, anchor="end"),
+             box(20, 200, 600, 184, GREEN, rx=12, sw=2), text(46, 300, "2", size=40, bold=True, anchor="start"), text(96, 238, "The total interest", size=26, bold=True, anchor="start"), text(96, 290, "=SUM(C2:C7)", size=27, bold=True, mono=True, anchor="start"), text(590, 290, "31.70", size=32, bold=True, anchor="end"), text(96, 346, "=H3*H4-H1", size=27, bold=True, mono=True, anchor="start"), text(590, 346, "✓ 31.70", size=32, bold=True, anchor="end")]
+    write("loan-table-check.svg", svg(alt, parts + banner("If one is wrong, look for a mistake")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -1092,3 +1233,4 @@ if __name__ == "__main__":
     section_3b()
     section_4()
     section_5()
+    section_6()
