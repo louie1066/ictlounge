@@ -105,7 +105,7 @@
         return function (i) {
           var p = t.person(), year = t.int(7, 11), born = dayOf(start - year - 5, 9, 1), ability = t.bell(62, 13, 15, 95);
           var mark = function () { return Math.round(t.bell(ability, 9, 0, 100)); };
-          return ["S" + pad(i + 1, 6), p.first, p.last, p.gender, iso(born + t.int(0, 364)), t.pick(SCHOOLS), year, year + t.pick(["A", "B", "C", "D"]), email(p, i + 1),
+          return ["S" + c.id(i), p.first, p.last, p.gender, iso(born + t.int(0, 364)), t.pick(SCHOOLS), year, year + t.pick(["A", "B", "C", "D"]), email(p, i + 1),
             t.bell(94, 5, 50, 100).toFixed(1), mark(), mark(), mark(), mark()];
         };
       } },
@@ -118,7 +118,7 @@
           var day = c.spread(i), category = t.pick(CATEGORIES), item = t.pick(CATALOGUE[category]);
           var quantity = t.odds([1, 50, 2, 25, 3, 12, 4, 8, 5, 5]), discount = t.odds([0, 65, 5, 12, 10, 13, 20, 8, 25, 2]);
           var status = c.today - day < 4 ? t.odds(["Processing", 60, "Sent", 40]) : t.odds(["Delivered", 90, "Returned", 6, "Cancelled", 4]);
-          return ["ORD" + pad(i + 1, 6), iso(day), "C" + pad(k, 5), p.first, p.last, country, category, item[0], money(item[1]), quantity, discount,
+          return ["ORD" + c.id(i), iso(day), "C" + c.key(k, customers), p.first, p.last, country, category, item[0], money(item[1]), quantity, discount,
             money(Math.round(item[1] * quantity * (100 - discount) / 100)), t.odds(["Debit Card", 40, "Credit Card", 30, "Digital Wallet", 25, "Gift Card", 5]), status];
         };
       } },
@@ -128,7 +128,7 @@
         return function (i) {
           var p = t.person(), department = t.odds(["Sales", 24, "Warehouse", 22, "Customer Service", 20, "IT", 12, "Marketing", 9, "Finance", 8, "Human Resources", 5]);
           var level = t.odds([0, 62, 1, 28, 2, 10]), job = JOBS[department][level], full = level === 2 || t.chance(75), hours = full ? 40 : t.pick([16, 20, 24, 30]);
-          return ["E" + pad(i + 1, 6), p.first, p.last, p.gender, email(p, i + 1), department, job[0], iso(c.today - t.int(10, 365 * 15)), full ? "Full-time" : "Part-time", hours,
+          return ["E" + c.id(i), p.first, p.last, p.gender, email(p, i + 1), department, job[0], iso(c.today - t.int(10, 365 * 15)), full ? "Full-time" : "Part-time", hours,
             Math.round(t.int(job[1] / 500, job[2] / 500) * 500 * hours / 40), t.int(0, 25)];
         };
       } },
@@ -139,7 +139,7 @@
         return function (i) {
           var category = t.pick(CATEGORIES), item = t.pick(CATALOGUE[category]), price = Math.round(item[1] * t.int(80, 130) / 500) * 5;
           var level = t.int(2, 20) * 5, stock = t.chance(4) ? 0 : t.int(1, level * 5);
-          return ["P" + pad(i + 1, 6), item[0], t.pick(COLOURS), category, t.pick(suppliers), money(Math.round(price * t.int(40, 65) / 100)), money(price), stock, level,
+          return ["P" + c.id(i), item[0], t.pick(COLOURS), category, t.pick(suppliers), money(Math.round(price * t.int(40, 65) / 100)), money(price), stock, level,
             stock <= level ? "Yes" : "No", iso(c.today - t.int(1, 180)), t.pick(["North", "South", "East", "West"])];
         };
       } },
@@ -152,7 +152,7 @@
           var genre = t.pick(genres), title = t.pick(BOOKS[genre][0]) + " " + t.pick(BOOKS[genre][1]);
           var out = c.spread(i), due = out + 21, back = out + (t.chance(1) ? 9999 : t.chance(85) ? t.int(1, 21) : t.int(22, 45)), returned = back <= c.today;
           var late = Math.max(0, (returned ? back : c.today) - due);
-          return ["L" + pad(i + 1, 6), "M" + pad(k, 5), p.first, p.last, type, title, genre, iso(out), iso(due), returned ? iso(back) : "",
+          return ["L" + c.id(i), "M" + c.key(k, members), p.first, p.last, type, title, genre, iso(out), iso(due), returned ? iso(back) : "",
             returned ? "Returned" : late ? "Overdue" : "On loan", money(Math.min(1000, late * 20))];   // 0.20 for each day late, 10.00 at most
         };
       } },
@@ -163,7 +163,7 @@
         return function (i) {
           var p = t.person(), type = t.odds(["Single", 20, "Double", 38, "Twin", 15, "Family", 20, "Suite", 7]), room = rooms[type], day = c.spread(i), nights = t.odds([1, 25, 2, 28, 3, 18, 4, 10, 5, 7, 7, 9, 10, 3]);
           var month = new Date(day * 86400000).getUTCMonth(), price = Math.round(room[0] * (month === 6 || month === 7 || month === 11 ? 1.25 : 1) * t.int(90, 110) / 10000) * 100;   // July, August and December cost more
-          return ["B" + pad(i + 1, 6), p.first, p.last, t.pick(COUNTRIES), type, t.int(1, room[1]), type === "Family" ? t.int(1, 3) : t.int(0, room[2]), iso(day), nights, iso(day + nights),
+          return ["B" + c.id(i), p.first, p.last, t.pick(COUNTRIES), type, t.int(1, room[1]), type === "Family" ? t.int(1, 3) : t.int(0, room[2]), iso(day), nights, iso(day + nights),
             money(price), money(price * nights), t.chance(60) ? "Yes" : "No", t.odds(["Website", 45, "Travel App", 35, "Phone", 12, "Walk-in", 8])];
         };
       } },
@@ -175,7 +175,7 @@
           var k = t.int(1, patients), f = fixed(c.seed, k), p = f.person(), born = c.today - 366 - f.int(0, 365 * 88), day = c.spread(i);
           while (weekend(day)) { day -= 1; }   // the clinic is closed at weekends, so use the Friday
           var came = t.odds(["Yes", 88, "No", 6, "Cancelled", 6]), here = came === "Yes";
-          return ["A" + pad(i + 1, 6), "PT" + pad(k, 5), p.first, p.last, iso(born), iso(day), clock(9 * 60 + 10 * t.int(0, 47)),
+          return ["A" + c.id(i), "PT" + c.key(k, patients), p.first, p.last, iso(born), iso(day), clock(9 * 60 + 10 * t.int(0, 47)),
             t.odds(["Check-up", 35, "Vaccination", 15, "Blood test", 15, "Eye test", 12, "Test results", 13, "Physiotherapy", 10]), t.pick(doctors), came,
             here ? Math.round(t.bell(14, 9, 0, 75)) : "", here ? Math.round(t.bell(12, 4, 3, 40)) : ""];
         };
@@ -192,20 +192,21 @@
             if (out > old || t.chance(10)) { out = 0; what = old < 100000 || t.chance(60) ? ["Wages", "Income"] : ["Refund", "Income"]; into = what[0] === "Wages" ? t.int(1200, 3200) * 100 : t.int(500, 8000); }
           }
           balances[k] = old + into - out;
-          return ["T" + pad(i + 1, 6), iso(c.spread(i)), "ACC" + pad(k, 5), p.first, p.last, what[0], what[1], into ? money(into) : "", out ? money(out) : "", money(balances[k])];
+          return ["T" + c.id(i), iso(c.spread(i)), "ACC" + c.key(k, accounts), p.first, p.last, what[0], what[1], into ? money(into) : "", out ? money(out) : "", money(balances[k])];
         };
       } },
-    { id: "weather-readings", name: "Weather station", about: "A sensor reading for every hour",
+    { id: "weather-readings", name: "Weather station", about: "Temperature, wind and rain readings",
       headers: words("Reading_ID,Date,Time,Temperature_C,Humidity_Percent,Pressure_hPa,Wind_Speed_kmh,Wind_Direction,Rainfall_mm,Conditions"),
       rows: function (t, c) {
-        var first = (c.today * 24) - c.count, warm = 0, wet = 0, wind = 14;   // one reading an hour, ending at 23:00 yesterday
+        var step = c.count > 100000 ? 10 : 60, part = step / 60, first = c.today * 1440 - c.count * step, warm = 0, wet = 0, wind = 14;   // one reading an hour (every 10 minutes in the largest files), ending late yesterday
+        var keepWarm = Math.pow(0.97, part), keepWet = Math.pow(0.95, part), keepWind = Math.pow(0.9, part), jump = Math.sqrt(part);   // readings closer together change less
         return function (i) {
-          var hour = first + i, day = Math.floor(hour / 24), h = hour - day * 24;
-          warm = warm * 0.97 + t.bell(0, 0.8, -3, 3); wet = wet * 0.95 + t.bell(0, 0.3, -1, 1); wind = Math.max(0, wind * 0.9 + 1.4 + t.bell(0, 3, -8, 8));   // each hour is close to the one before
+          var minute = first + i * step, day = Math.floor(minute / 1440), h = (minute - day * 1440) / 60;
+          warm = warm * keepWarm + jump * t.bell(0, 0.8, -3, 3); wet = wet * keepWet + jump * t.bell(0, 0.3, -1, 1); wind = Math.max(0, wind * keepWind + 14 * (1 - keepWind) + jump * t.bell(0, 3, -8, 8));   // each reading is close to the one before
           var season = Math.cos((day - dayOf(2000, 7, 25)) / 365.25 * 2 * Math.PI), temp = 11 + 8 * season + 3.5 * Math.cos((h - 15) / 24 * 2 * Math.PI) + warm;
           var rain = wet > 0.9 ? Math.round((wet - 0.9) * t.int(5, 40)) / 10 : 0;
           var sky = rain ? (temp < 1 ? "Snow" : rain > 2 ? "Heavy rain" : "Light rain") : wet > 0.3 ? "Cloudy" : wet > -0.4 ? "Partly cloudy" : "Clear";
-          return ["R" + pad(i + 1, 6), iso(day), clock(h * 60), (Math.round(temp * 10) / 10 + 0).toFixed(1), Math.round(Math.min(100, Math.max(25, 68 + wet * 14 - (temp - 11) * 0.9 + t.int(-4, 4)))),
+          return ["R" + c.id(i), iso(day), clock(minute - day * 1440), (Math.round(temp * 10) / 10 + 0).toFixed(1), Math.round(Math.min(100, Math.max(25, 68 + wet * 14 - (temp - 11) * 0.9 + t.int(-4, 4)))),
             Math.round(1014 - wet * 9 + t.int(-2, 2)), wind.toFixed(1), t.odds(["N", 8, "NE", 8, "E", 7, "SE", 9, "S", 15, "SW", 25, "W", 18, "NW", 10]), rain.toFixed(1), sky];
         };
       } },
@@ -214,7 +215,7 @@
       rows: function (t, c) {
         return function (i) {
           var device = t.odds(["Phone", 58, "Computer", 35, "Tablet", 7]), fresh = t.chance(65), pages = t.odds([1, 42, 2, 20, 3, 14, 4, 9, 5, 6, 6, 4, 8, 3, 12, 2]);
-          return ["V" + pad(i + 1, 6), iso(c.spread(i)), clock(Math.round(t.bell(15 * 60, 280, 0, 1439))), t.pick(COUNTRIES), device,
+          return ["V" + c.id(i), iso(c.spread(i)), clock(Math.round(t.bell(15 * 60, 280, 0, 1439))), t.pick(COUNTRIES), device,
             t.odds(["Chrome", 62, "Safari", 22, "Edge", 8, "Firefox", 6, "Other", 2]), t.odds(["Search engine", 48, "Typed address", 22, "Social media", 18, "Another website", 8, "Email", 4]),
             t.odds(["Home", 40, "Products", 22, "Blog", 18, "Offers", 12, "Help", 5, "Contact", 3]), pages, Math.round(pages * t.bell(45, 22, 4, 160)), fresh ? "Yes" : "No", pages > 2 && t.chance(12) ? "Yes" : "No"];
         };
@@ -226,7 +227,7 @@
         return function (i) {
           var k = t.int(1, players), f = fixed(c.seed, k), name = f.pick(a) + f.pick(b) + k, country = f.pick(COUNTRIES), platform = f.odds(["Console", 38, "Computer", 34, "Phone", 28]), skill = f.bell(50, 15, 10, 95);
           var level = Math.max(1, Math.round(t.bell(skill / 2, 6, 1, 50))), accuracy = t.bell(skill + 5, 9, 5, 99), mins = t.int(4, 45);
-          return ["G" + pad(i + 1, 6), iso(c.spread(i)), name, country, platform, t.odds(["Solo", 45, "Team", 35, "Time Trial", 20]), level, Math.round(level * 180 + accuracy * 35 + mins * t.int(20, 60)) * 10,
+          return ["G" + c.id(i), iso(c.spread(i)), name, country, platform, t.odds(["Solo", 45, "Team", 35, "Time Trial", 20]), level, Math.round(level * 180 + accuracy * 35 + mins * t.int(20, 60)) * 10,
             accuracy.toFixed(1), mins, t.odds(["Win", skill, "Loss", 95 - skill, "Draw", 5])];
         };
       } },
@@ -236,7 +237,7 @@
         return function (i) {
           var age = t.int(11, 70), young = age < 25, week = Math.round(t.bell(young ? 4.6 : 3.6, 1.6, 0.5, 12) * 2) / 2, end = Math.round(Math.min(14, Math.max(0.5, week + t.bell(1.2, 1.3, -2, 5))) * 2) / 2;
           var sleep = Math.round(t.bell((age < 18 ? 9 : 7.8) - week * 0.12, 0.8, 4, 11) * 2) / 2;
-          return ["Q" + pad(i + 1, 6), iso(c.spread(i)), age, t.pick(["Female", "Male"]), t.pick(COUNTRIES), t.odds(["Phone", 60, "Computer", 18, "Tablet", 12, "Games Console", 10]),
+          return ["Q" + c.id(i), iso(c.spread(i)), age, t.pick(["Female", "Male"]), t.pick(COUNTRIES), t.odds(["Phone", 60, "Computer", 18, "Tablet", 12, "Games Console", 10]),
             t.odds(young ? ["Videos", 30, "Social media", 28, "Games", 24, "School or work", 18] : ["School or work", 32, "Videos", 26, "Social media", 20, "News", 14, "Games", 8]),
             week, end, sleep, t.odds(["Always", 15, "Sometimes", 55, "Never", 30]), Math.round(t.bell(4.6 - week * 0.35, 0.9, 1, 5))];
         };
@@ -248,6 +249,9 @@
   function make(id, count, seed, today) {
     var set = find(id), i = 0, t = tools(seed);
     var row = set.rows(t, { count: count, seed: seed, today: today,
+      // ID numbers in one file all have the same number of digits, so they sort correctly as text
+      id: function (k) { return pad(k + 1, Math.max(6, String(count).length)); },
+      key: function (k, most) { return pad(k, Math.max(5, String(most).length)); },
       spread: function (k) { return today - 364 + Math.floor((k + t.rnd()) / count * 365); } });
     return { headers: set.headers, next: function () { return row(i++); } };
   }

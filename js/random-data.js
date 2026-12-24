@@ -29,7 +29,7 @@
 
   function start(box) {
     var $ = function (sel) { return box.querySelector(sel); };
-    var cards = $("[data-sets]"), columns = $("[data-columns]"), make = $("[data-make]"), status = $("[data-status]"), form = $("[data-form]");
+    var cards = $("[data-sets]"), columns = $("[data-columns]"), big = $("[data-big]"), make = $("[data-make]"), status = $("[data-status]"), form = $("[data-form]");
     var panel = $("[data-progress]"), track = $(".pdf-bar"), bar = $("[data-bar]"), label = $("[data-progress-text]");
     var done = $("[data-done]"), made = $("[data-made]"), link = $("[data-download]"), table = $("[data-table]"), urls = [];
     var extra = $("[data-messy]"), cleanLink = $("[data-clean]"), answersLink = $("[data-answers]"), counts = $("[data-counts]");
@@ -52,6 +52,15 @@
     function showColumns() {
       var set = R.find(chosen("rd-set"));
       columns.textContent = set.headers.length + " columns: " + set.headers.join(", ").replace(/_/g, " ") + ".";
+    }
+    // A note for the largest sizes. The file size is worked out from 200 sample records.
+    function showBig() {
+      var count = Number(chosen("rd-size")), set = chosen("rd-set"), bytes = 0;
+      big.hidden = count < 250000;
+      if (big.hidden) { return; }
+      for (var data = R.make(set, count, 1, today()), i = 0; i < 200; i++) { bytes += R.line(data.next()).length; }
+      big.textContent = "This makes a file of about " + Math.round(bytes / 200 * count / 1048576) + " MB, so use a computer, not a phone. " +
+        (count > 500000 ? "It only just fits in Excel, and Google Sheets may not open it. Python or a database is a better choice." : "Excel can open it, but it may be slow.");
     }
     function progress(part, text) {
       var pct = Math.round(part * 100);
@@ -118,10 +127,10 @@
       if (!done.hidden) { link.focus({ preventScroll: true }); }
     }
 
-    form.addEventListener("change", function () { forget(); showColumns(); });
+    form.addEventListener("change", function () { forget(); showColumns(); showBig(); });
     make.addEventListener("click", run);
     $("[data-again]").addEventListener("click", run);
-    showColumns();
+    showColumns(); showBig();   // the browser may bring back an earlier choice after a reload
     box.hidden = false;
   }
 
