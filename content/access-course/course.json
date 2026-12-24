@@ -117,7 +117,20 @@
   {
    "number": 6,
    "title": "Better Questions",
-   "summary": "Use AND, OR, wildcards, dates and Yes/No fields to ask exactly what you mean."
+   "summary": "Use AND, OR, wildcards, dates and Yes/No fields to ask exactly what you mean.",
+   "picture": {
+    "src": "access-course/section-6-better-questions.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A query with two rules. The design grid has Cat under Species and No under Adopted, in the same row. Smudge and Dusty pass both rules"
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "access-course/section-6-practice.accdb",
+    "answer": "access-course/section-6-model-answer.pdf",
+    "text": "Make four queries on the table Volunteers. The model answer is a PDF with the design grid and the result of each query."
+   }
   },
   {
    "number": 7,

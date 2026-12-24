@@ -14,6 +14,7 @@ from make_access_section2 import FRIENDS, FRIENDS_DONE, GAMES
 from make_access_section3 import MEMBERS, MEMBERS_CSV, MEMBERS_DONE
 from make_access_section4 import ANSWERS, ANSWERS_DONE, PLANTS, PLANTS_DONE
 from make_access_section5 import BIKES
+from make_access_section6 import VOLUNTEERS
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "access-course"
 LIB = Path.home() / ".cache" / "jackcess-5.3.0"
@@ -92,7 +93,11 @@ def section_5():   # queries cannot be put in the file, so the model answer is a
     make("section-5-practice", BIKES)
 
 
-SECTIONS = {1: section_1, 2: section_2, 3: section_3, 4: section_4, 5: section_5}
+def section_6():   # the model answer is a PDF, as in Section 5
+    make("section-6-practice", VOLUNTEERS)
+
+
+SECTIONS = {1: section_1, 2: section_2, 3: section_3, 4: section_4, 5: section_5, 6: section_6}
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     CLASSES = tool()

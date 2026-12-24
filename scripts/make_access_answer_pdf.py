@@ -10,6 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from make_access_section5 import BIKES, BIKES_DONE, QUERIES
+from make_access_section6 import VOL_QUERIES, VOLUNTEERS
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "files" / "access-course"
@@ -55,14 +56,24 @@ def section_5():
         block("3. Price list", "All the bikes, by type and then by price. Type is on the left of Price, because it is the main sort field. It has no tick in Show, so you do not see it in the result.", price, ("Result, with the new price of Night Owl", BIKES_DONE, ""))]
 
 
-SECTIONS = {5: section_5}
+def section_6():
+    words = ["Who works in the kitchen or in the shop? One of the two is enough, so the second job is in the row or.",
+             "Who can drive, and started from 1 March 2026 to 31 May 2026? Both rules are in the same row. Between includes both dates. CanDrive has no tick in Show.",
+             "Who has a job with the word garden in it? The * stands for the letters before and after it.",
+             "Who has no job yet? The field Job is empty, so the criteria are Is Null. It has no tick in Show."]
+    return "Section 6: Better Questions", "Weekend volunteers. Compare your four queries with these. Access may show the dates in the style of your computer.", [
+        block(f"{i}. {x['name']}", w, x, ("Result", VOLUNTEERS, "")) for i, (x, w) in enumerate(zip(VOL_QUERIES, words), 1)]
+
+
+SECTIONS = {5: section_5, 6: section_6}
+TIGHT = {6: "th, td { padding: .7mm 3mm; } table { margin-bottom: 2.5mm; } section { margin-bottom: 5mm; }"}   # four queries on three pages
 if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         g = b.new_page()
         for n in [int(x) for x in sys.argv[1:]] or SECTIONS:
             title, intro, parts = SECTIONS[n]()
-            g.set_content(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Access Basic, {title}. Model answer</title><style>{CSS}</style></head><body><h1>{title}. Model answer</h1><p>Access Basic. {intro}</p>{"".join(parts)}'
+            g.set_content(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Access Basic, {title}. Model answer</title><style>{CSS}{TIGHT.get(n, "")}</style></head><body><h1>{title}. Model answer</h1><p>Access Basic. {intro}</p>{"".join(parts)}'
                           '<p class="foot">Compute Lounge, computelounge.com. Microsoft and Access are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft.</p></body></html>')
             g.pdf(path=str(OUT / f"section-{n}-model-answer.pdf"), prefer_css_page_size=True, print_background=True, tagged=True)
             print("wrote", f"section-{n}-model-answer.pdf")
