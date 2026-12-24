@@ -5899,13 +5899,18 @@ html.js .share { display: block; }
 @media print { .lg-palette, .lg-tools, .lg-row .quiz-button { display: none; } }
 
 /* Flowchart Creator (content/tools/flowchart-creator.html, js/flowchart-board.js). The frame, zoom buttons and selection box are the .lg- styles above.
-   Colours as in the logic gates lessons: start, stop, input and output are grey like switches and lamps, the other symbols are white like gates.
-   While it runs, the arrow just followed and the symbol at work are green (on), and an output lights up yellow like a lamp. */
-.fc { --fc-wire: #64748b; --fc-on: #16a34a; }
-:root[data-theme="dark"] .fc { --fc-wire: #94a3b8; --fc-on: #4ade80; }
-.fc-shape { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
-.fc-shape:is(.fc-terminator, .fc-input, .fc-output) { fill: #e5e7eb; stroke: #6b7280; }
-:root[data-theme="dark"] .fc-shape:is(.fc-terminator, .fc-input, .fc-output) { fill: #334155; stroke: #94a3b8; }
+   Each kind of symbol has its own colour, so learners get used to them. The lesson animation (.fa) uses the same colours: change both together.
+   While it runs, the symbol at work and the arrow just followed have a thick orange edge. */
+.fc { --fc-start: #dcfce7; --fc-start-edge: #15803d; --fc-io: #dbeafe; --fc-io-edge: #1d4ed8; --fc-process: #fef9c3; --fc-process-edge: #a16207;
+  --fc-decision: #f3e8ff; --fc-decision-edge: #7e22ce; --fc-sub: #ccfbf1; --fc-sub-edge: #0f766e; --fc-now: #ea580c; --fc-wire: #1f2937; }
+:root[data-theme="dark"] .fc { --fc-start: #14532d; --fc-start-edge: #4ade80; --fc-io: #1e3a8a; --fc-io-edge: #93c5fd; --fc-process: #5b3a09; --fc-process-edge: #fcd34d;
+  --fc-decision: #4c1d79; --fc-decision-edge: #d8b4fe; --fc-sub: #134e4a; --fc-sub-edge: #5eead4; --fc-now: #fb923c; --fc-wire: #cbd5e1; }
+.fc-shape { stroke-width: 2; stroke-linejoin: round; }
+.fc-terminator { fill: var(--fc-start); stroke: var(--fc-start-edge); }
+:is(.fc-input, .fc-output) { fill: var(--fc-io); stroke: var(--fc-io-edge); }
+.fc-process { fill: var(--fc-process); stroke: var(--fc-process-edge); }
+.fc-decision { fill: var(--fc-decision); stroke: var(--fc-decision-edge); }
+.fc-subroutine { fill: var(--fc-sub); stroke: var(--fc-sub-edge); }
 .fc-shape.fc-inner { fill: none; pointer-events: none; }
 .fc-text, .fc-answer { font: 13px Consolas, Menlo, "DejaVu Sans Mono", monospace; fill: var(--text); pointer-events: none; }
 :root[data-theme="light"] .fc-text, :root[data-theme="light"] .fc-answer { fill: #111827; }
@@ -5922,15 +5927,9 @@ html.js .share { display: block; }
 .fc-line.fc-picked .fc-head { fill: #2563eb; }
 :root[data-theme="dark"] .fc-line.fc-picked .fc-wire { stroke: #60a5fa; }
 :root[data-theme="dark"] .fc-line.fc-picked .fc-head { fill: #60a5fa; }
-.fc-now-line .fc-wire { stroke: var(--fc-on); stroke-width: 4.5; }
-.fc-now-line .fc-head { fill: var(--fc-on); }
-.fc .fc-now-part .fc-shape { stroke: #15803d; stroke-width: 4; }
-.fc .fc-now-part .fc-shape:not(.fc-inner) { fill: #bbf7d0; }
-:root[data-theme="dark"] .fc .fc-now-part .fc-shape { stroke: #4ade80; }
-:root[data-theme="dark"] .fc .fc-now-part .fc-shape:not(.fc-inner) { fill: #166534; }
-:root .fc .fc-now-part .fc-shape.fc-output { fill: #facc15; stroke: #a16207; }
-:root[data-theme="dark"] .fc .fc-now-part .fc-shape.fc-output { fill: #facc15; stroke: #fde68a; }
-:root[data-theme="dark"] .fc-now-part .fc-output ~ .fc-text { fill: #1f2937; }
+.fc-now-line .fc-wire { stroke: var(--fc-now); stroke-width: 4; }
+.fc-now-line .fc-head { fill: var(--fc-now); }
+.fc-now-part .fc-shape:not(.fc-inner) { stroke: var(--fc-now); stroke-width: 5; }
 /* Joining points: on the selected symbol, under the mouse, and on every symbol while an arrow is being joined */
 .fc-pin { visibility: hidden; cursor: crosshair; }
 .fc-picked .fc-pin, .fc-joining .fc-pin { visibility: visible; }
@@ -5976,8 +5975,18 @@ html.js .share { display: block; }
 .fc-runbuttons .quiz-button { min-height: 44px; }
 .fc-speed { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 0.92rem; }
 .fc-speed input { flex: 1 1 auto; min-width: 0; min-height: 32px; accent-color: var(--btn-main-bg); }
-.fc-now { min-height: 4.2em; margin: 6px 0; padding: 6px 10px; border-left: 4px solid var(--fc-on); background: var(--bg); overflow-wrap: anywhere; }
-.fc-ask { margin: 8px 0 10px; }
+.fc-now { min-height: 5.1em; margin: 6px 0; padding: 6px 10px; border-left: 4px solid var(--fc-now); background: var(--bg); overflow-wrap: anywhere; }
+.fc-ask { min-height: 5.1em; margin: 6px 0; }
+/* The live picture (js/flowchart-scenes.js) uses the .lbs styles of the logic gates pictures */
+.fc-scene .lbs { margin: 8px auto; }
+.fc-scene .lbs-text { min-height: 4.1em; margin: 0; padding: 5px 10px; font-size: 0.95rem; line-height: 1.35; }
+.fs-shake { animation: fs-shake 0.5s ease-in-out; transform-box: fill-box; transform-origin: 50% 50%; }
+.fs-steam { animation: fs-steam 1.6s ease-in-out infinite alternate; }
+.fs-load { transform-box: fill-box; transform-origin: 0 50%; animation: fs-load 2.5s ease-out both; }
+@keyframes fs-shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes fs-steam { to { transform: translateY(-5px); opacity: 0.55; } }
+@keyframes fs-load { from { transform: scaleX(0.05); } }
+@media (prefers-reduced-motion: reduce) { .fs-shake, .fs-steam, .fs-load { animation: none; } }
 .fc-ask[hidden], .fc-ask .lg-row[hidden] { display: none; }
 .fc-ask label { display: block; margin: 0 0 4px; font-weight: 700; overflow-wrap: anywhere; }
 .fc-ask .quiz-button { min-height: 44px; min-width: 4.5rem; }
@@ -6025,7 +6034,8 @@ html.js .share { display: block; }
   .fc-bar { gap: 8px 10px; }
   .fc-bar .quiz-button { padding-left: 10px; padding-right: 10px; }
   .fc-runbuttons .quiz-button { padding: 6px 2px; }
-  .fc-now { min-height: 3em; }
+  .fc-now { min-height: 4.9em; }
+  .fc-scene .lbs-text { min-height: 2.8em; }
   .fc-key td:first-child { width: 38%; }
   .fc-write code { white-space: normal; }
 }
@@ -10968,9 +10978,13 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 @media (min-width: 900px) and (max-height: 820px) { .bc-app--make.bc-app--lesson .bc-strip { zoom: .78; } }
 
 /* ---------- Flowchart courses: the "Watch it run" animation (js/flowchart-course.js) ----------
-   Colours as in the Logic Gates lessons: grey ends, inputs and outputs, white processes and decisions, green while running, yellow output. */
-.fa { --fa-wire: #64748b; --fa-on: #16a34a; --fa-edge: #15803d; --fa-fill: #bbf7d0; --fa-grey: #e5e7eb; --fa-grey-edge: #6b7280; --fa-read: #2563eb; position: relative; margin: 0 0 20px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
-:root[data-theme="dark"] .fa { --fa-wire: #94a3b8; --fa-on: #4ade80; --fa-edge: #4ade80; --fa-fill: #166534; --fa-grey: #334155; --fa-grey-edge: #94a3b8; --fa-read: #7ab8fb; }
+   The symbols have the same colours as in the Flowchart Creator (.fc): change both together. The symbol at work has a thick orange edge, and the path taken is green. */
+.fa { --fc-start: #dcfce7; --fc-start-edge: #15803d; --fc-io: #dbeafe; --fc-io-edge: #1d4ed8; --fc-process: #fef9c3; --fc-process-edge: #a16207;
+  --fc-decision: #f3e8ff; --fc-decision-edge: #7e22ce; --fc-sub: #ccfbf1; --fc-sub-edge: #0f766e; --fc-now: #ea580c;
+  --fa-wire: #64748b; --fa-on: #16a34a; --fa-edge: #15803d; --fa-fill: #bbf7d0; --fa-grey: #e5e7eb; --fa-grey-edge: #6b7280; --fa-read: #2563eb; position: relative; margin: 0 0 20px; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+:root[data-theme="dark"] .fa { --fc-start: #14532d; --fc-start-edge: #4ade80; --fc-io: #1e3a8a; --fc-io-edge: #93c5fd; --fc-process: #5b3a09; --fc-process-edge: #fcd34d;
+  --fc-decision: #4c1d79; --fc-decision-edge: #d8b4fe; --fc-sub: #134e4a; --fc-sub-edge: #5eead4; --fc-now: #fb923c;
+  --fa-wire: #94a3b8; --fa-on: #4ade80; --fa-edge: #4ade80; --fa-fill: #166534; --fa-grey: #334155; --fa-grey-edge: #94a3b8; --fa-read: #7ab8fb; }
 .fa-picks, .fa-tries, .fa-own { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .fa-picks { margin: 0 0 10px; }
 .fa-pick { font-weight: 700; }
@@ -10985,13 +10999,14 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .fa-frame { height: 252px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
 .fa-chart { display: block; height: auto; margin: 0 auto; }
 .fa-shape { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; transition: fill 0.25s; }
-.fa-shape.fa-inner { fill: none; }
-.fa-part:is(.fa-terminator, .fa-input, .fa-output) .fa-shape { fill: var(--fa-grey); stroke: var(--fa-grey-edge); }
-.fa-part.fa-on .fa-shape { stroke: var(--fa-edge); stroke-width: 4; }
-.fa-part.fa-on .fa-shape:not(.fa-inner) { fill: var(--fa-fill); }
-.fa-part.fa-output.fa-on .fa-shape { fill: #facc15; stroke: #a16207; }
+.fa-terminator .fa-shape { fill: var(--fc-start); stroke: var(--fc-start-edge); }
+:is(.fa-input, .fa-output) .fa-shape { fill: var(--fc-io); stroke: var(--fc-io-edge); }
+.fa-process .fa-shape { fill: var(--fc-process); stroke: var(--fc-process-edge); }
+.fa-decision .fa-shape { fill: var(--fc-decision); stroke: var(--fc-decision-edge); }
+.fa-subroutine .fa-shape { fill: var(--fc-sub); stroke: var(--fc-sub-edge); }
+.fa-part .fa-shape.fa-inner { fill: none; }
+.fa-part.fa-on .fa-shape { stroke: var(--fc-now); stroke-width: 5; }
 .fa-text, .fa-answer { font: 13px Consolas, Menlo, "DejaVu Sans Mono", monospace; fill: var(--text); }
-.fa-part.fa-output.fa-on .fa-text { fill: #1f2937; }
 .fa-text { text-anchor: middle; }
 .fa-answer { font-weight: 700; }
 .fa-wire { fill: none; stroke: var(--fa-wire); stroke-width: 2.5; stroke-linejoin: round; }

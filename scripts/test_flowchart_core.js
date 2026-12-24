@@ -25,6 +25,7 @@ problem(() => F.parse("Total Cost"), "does not fit", "two names");
 
 // Every example: no problems found, right answers, no symbols on top of each other, no line through a symbol
 const cases = {
+  ride: [{ in: [140], out: ["Ride"] }, { in: [139], out: ["Too short"] }],
   pass: [{ in: [50], out: ["Pass"] }, { in: [49], out: ["Try again"] }], tea: [{ ask: ["no", "no", "yes", "yes"], out: [] }, { ask: ["yes", "no"], out: [] }], area: [{ in: [4, 2.5], out: ["Area: 10"] }],
   table: [{ in: [7], out: ["1 x 7 = 7", "2 x 7 = 14", "3 x 7 = 21", "4 x 7 = 28", "5 x 7 = 35"], vars: { Count: 6 } }], total: [{ in: [5, 8, 0], out: ["Total: 13"] }, { in: [0], out: ["Total: 0"] }],
   password: [{ in: ["a", "tiger7"], out: ["Welcome"] }, { in: ["a", "b", "c"], out: ["Locked out"] }], largest: [{ in: [3, 9, 2, 9, 1], out: ["Largest: 9"] }, { in: [-5, -2, -8, -4, -3], out: ["Largest: -2"] }],
@@ -103,6 +104,33 @@ ok(!F.test(two, [{ in: [2, 5], out: [10] }]).pass, "a wrong answer fails");
 ok(!F.test(two, [{ in: [2, 5, 6], out: [15] }]).pass, "an unused input fails");
 ok(F.test(F.fromPseudocode("OUTPUT Well done"), [{ out: ["well done!"] }]).pass, "plain words, tolerant marking");
 problem(() => F.clean({ a: 1 }), "not a flowchart", "wrong file");
+
+// Live pictures (js/flowchart-scenes.js): every example has one, each run ends with the right words, the words never show "undefined",
+// and the lesson animation (js/flowchart-course.js) gives the same picture as the tool
+const Pics = require(path.join(__dirname, "../js/flowchart-scenes.js")), C = require(path.join(__dirname, "../js/flowchart-course.js"));
+const ends = { ride: [[[140], "wheel turns"], [[139], "stays shut"]], password: [[["tiger7"], "logged in"], [["a", "b", "tiger7"], "logged in"], [["a", "b", "c"], "locked out"]], pass: [[[50], "trophy"], [[49], "Not a pass"]],
+  tea: [[[], "lovely cup", ["no", "yes", "yes"]], [[], "lovely cup", ["yes", "no"]]], area: [[[8, 5], "40"]], table: [[[4], "5 x 4 = 20"], [[-2.5], "-12.5"]], total: [[[5, 12, 0], "17"], [[0], "Total: 0"]],
+  largest: [[[3, 9, 2, 9, -4], "stays on 9"], [[-5, -2, -8, -4, -3], "stays on -2"]], menu: [[[1], "Lift off"], [[2], "loading"], [[3], "settings open"], [["<b>"], "Buzz"]] };
+examples.forEach(function (ex) {
+  ok(!!Pics.SCENES[ex.scene] && !!ends[ex.id], ex.id + ": has a live picture");
+  ends[ex.id].forEach(function (t) {
+    const c = F.fromPseudocode(ex.code), r = F.run(c), ins = t[0].slice(), asks = (t[2] || []).slice(), see = Pics.SCENES[ex.scene].see;
+    let g = see(Pics.read(c, null)), before = JSON.stringify(g);
+    ok(!g.on && !Object.keys(g.flags).some(k => g.flags[k]), ex.id + ": nothing happens before it runs", g);
+    for (let i = 0; i < 300 && r.state !== "done" && r.state !== "error"; i++) {
+      if (r.state === "input") { r.answer(ins.shift()); } else if (r.state === "ask") { r.answer(asks.shift()); } else { r.step(); }
+      g = see(Pics.read(c, r));
+      ok(!/undefined|NaN|null|<b>/.test(JSON.stringify(g)) && g.end, ex.id + ": words", g);
+    }
+    ok(r.state === "done" && g.end.includes(t[1]), ex.id + ": ends with " + t[1], g.end);
+    ok(JSON.stringify(g) !== before, ex.id + ": the picture changes");
+    const list = C.frames(c, { in: t[0], ask: t[2] });
+    same(see(Pics.fromFrames(c, list, list.length - 1)), g, ex.id + ": the same picture in a lesson");
+  });
+});
+const odd = F.fromPseudocode(examples[0].code); odd.scene = "ride";
+same(F.clean(JSON.parse(JSON.stringify(odd))).scene, "ride", "the picture is saved in the file");
+ok(!("scene" in F.clean(Object.assign({}, odd, { scene: "<img>" }))), "a strange picture name is dropped");
 
 console.log(n + " checks, " + bad + " failed");
 process.exit(bad ? 1 : 0);

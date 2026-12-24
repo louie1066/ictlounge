@@ -3,7 +3,7 @@
    Symbols follow the Cambridge IGCSE Computer Science (0478) list: terminator, process, input/output, decision, subroutine, flow line.
 
    A chart is plain data:
-     { words: ["Yes", "No"],
+     { words: ["Yes", "No"], scene: "password" (optional: the live picture, see flowchart-scenes.js),
        shapes: [{ id, type: "terminator" | "process" | "io" | "decision" | "subroutine", text, x, y }],   x = centre, y = top
        lines:  [{ id, from, fromSide, to, toSide, label: "yes" | "no" | "" }] }                           sides: top, right, bottom, left
 
@@ -653,8 +653,8 @@
 
   // ---------- The finished picture ----------
 
-  // The colours of the logic gates lessons: start, stop, input and output are grey like the switches and lamps; the rest are white like the gates
-  const GREY = ["#e5e7eb", "#6b7280"], WHITE = ["#ffffff", "#1f2937"], COLOURS = { terminator: GREY, io: GREY, process: WHITE, decision: WHITE, subroutine: WHITE };
+  // The same colours as .fc in css/styles.css
+  const COLOURS = { terminator: ["#dcfce7", "#15803d"], io: ["#dbeafe", "#1d4ed8"], process: ["#fef9c3", "#a16207"], decision: ["#f3e8ff", "#7e22ce"], subroutine: ["#ccfbf1", "#0f766e"] };
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
   function toSvg(chart, options) {
@@ -872,6 +872,7 @@
       ids[s.id] = true;
       chart.shapes.push({ id: s.id, type: s.type, text: String(s.text || "").slice(0, MAX_TEXT), x: Math.min(8000, Math.max(40, Number(s.x) || 200)), y: Math.min(12000, Math.max(20, Number(s.y) || 26)) });
     });
+    if (typeof data.scene === "string" && /^[a-z]{1,20}$/.test(data.scene)) { chart.scene = data.scene; }
     const used = {};
     data.lines.forEach(function (l) {
       if (!l || !Number.isInteger(l.id) || ids[l.id] || !byId(chart, l.from) || !byId(chart, l.to) || l.from === l.to || SIDES.indexOf(l.fromSide) < 0 || SIDES.indexOf(l.toSide) < 0) { return; }
