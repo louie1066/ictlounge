@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A dashboard on one sheet: a slicer at the top left, two pivot tables beside it and a chart under them. Each part answers one question</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="14" y="54" width="612" height="336" rx="8" fill="#f8fafc" stroke="#1e293b" stroke-width="3"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One sheet, all the answers</text>
+  <rect x="28" y="70" width="180" height="166" rx="5" fill="#ffffff" stroke="#5b87ad" stroke-width="3"/>
+  <text x="40" y="104" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Course</text>
+  <rect x="132" y="79" width="32" height="32" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/><path d="M137 89l4 4 6-7M137 101l4 4 6-7M150 90h9M150 102h9" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="168" y="79" width="32" height="32" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/><path d="M174 86h17l-7 8v9l-3-2v-7z" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M185 97l9 9M194 97l-9 9" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="36" y="120" width="164" height="30" rx="4" fill="#ffffff" stroke="#bfbfbf" stroke-width="2"/>
+  <text x="48" y="143.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Jungle</text>
+  <rect x="36" y="156" width="164" height="30" rx="4" fill="#ffffff" stroke="#bfbfbf" stroke-width="2"/>
+  <text x="48" y="179.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Pirate</text>
+  <rect x="36" y="192" width="164" height="30" rx="4" fill="#bdd7ee" stroke="#5b87ad" stroke-width="2"/>
+  <text x="48" y="215.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Space</text>
+  <rect x="224" y="70" width="92" height="36" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="233" y="95.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Month</text>
+  <rect x="316" y="70" width="96" height="36" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="403" y="95.35" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Takings</text>
+  <rect x="224" y="106" width="92" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="233" y="131.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Apr</text>
+  <rect x="316" y="106" width="96" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="403" y="131.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">28</text>
+  <rect x="224" y="142" width="92" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="233" y="167.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">May</text>
+  <rect x="316" y="142" width="96" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="403" y="167.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">98</text>
+  <rect x="224" y="178" width="92" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="233" y="203.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Jun</text>
+  <rect x="316" y="178" width="96" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="403" y="203.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">182</text>
+  <rect x="430" y="70" width="92" height="36" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="439" y="95.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Players</text>
+  <rect x="522" y="70" width="90" height="36" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="603" y="95.35" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Profit</text>
+  <rect x="430" y="106" width="92" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="439" y="131.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1-4</text>
+  <rect x="522" y="106" width="90" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="603" y="131.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">65</text>
+  <rect x="430" y="142" width="92" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="439" y="167.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">5-8</text>
+  <rect x="522" y="142" width="90" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="603" y="167.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">175</text>
+  <rect x="430" y="178" width="92" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="439" y="203.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">9-12</text>
+  <rect x="522" y="178" width="90" height="36" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="603" y="203.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">162</text>
+  <rect x="224" y="232" width="388" height="146" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <rect x="267" y="282" width="118" height="60" fill="#4472c4"/>
+  <text x="326.0" y="273.7037037037037" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">308</text>
+  <text x="326.0" y="368" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Quarter 2</text>
+  <rect x="451" y="268" width="118" height="74" fill="#4472c4"/>
+  <text x="510.0" y="260.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">378</text>
+  <text x="510.0" y="368" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Quarter 3</text>
+  <path d="M234 342H602" stroke="#1e293b" stroke-width="2.5"/>
+  <text x="118" y="292" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slicer: which</text>
+  <text x="118" y="318" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">course?</text>
+  <text x="118" y="360" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Click and look</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every part answers one question</text>
+</svg>
