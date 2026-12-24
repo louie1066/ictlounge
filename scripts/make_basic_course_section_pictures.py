@@ -141,4 +141,22 @@ for k, (word, n, rows, col, edge) in enumerate((("HITS", "7", METEOR, "#ff0000",
     p.text(388, y + 70, n, 32, True, mono=True)
 c.add(7, "section-7-hit-or-catch.svg", p)
 
+# 8 Score, Sound and Power-ups: the score, an explosion, the double laser and the shield
+from make_basic_section4 import GAME
+p = Pic("A black TV screen with SCORE 320, a yellow explosion and a light blue ship that fires two lasers. Beside it, the lines GO SUB 1600 and RETURN with an arrow between them, and three notes that go up")
+p.rect(18, 24, 224, 292, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(28, 34, 204, 272, ("#000000", "#000000"), 4, 1)
+p.text(38, 60, "SCORE 320", 20, True, mono=True, anchor="start", fill="#ffffff")
+pixels(GAME[128:144] + GAME[136:144] + GAME[128:136], 100, 78, 4, "#ffff00")
+p.path("M108 162V212M124 162V212M140 162V212M156 162V212", "#22d3ee", sw=5)
+pixels(SHIP, 100, 232, 4, "#00ffff")
+for y, word, rest in ((52, "GO SUB", " 1600"), (160, "RETURN", "")):
+    p.rect(270, y - 28, 196, 46, ("#0b1220", "#334155"), 8, 2)
+    p.text(286, y + 2, word, 23, True, mono=True, anchor="start", fill="#f0abfc")
+    p.text(382, y + 2, rest.strip(), 23, True, mono=True, anchor="start", fill="#f1f5f9")
+p.line("M368 76V126")
+for k in range(3):
+    p.rect(286 + k * 60, 278 - k * 32, 48, 30, PURPLE, 6, 3)
+c.add(8, "section-8-score-sound-and-power-ups.svg", p)
+
 c.patch()

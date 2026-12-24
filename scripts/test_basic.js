@@ -197,6 +197,56 @@ for (const f of fs.readdirSync(COURSE).filter(f => /^section-\d+\.json$/.test(f)
   const over = again.text().includes("GAME OVER"); again.keyDown("n"); for (let f = 0; f < 20; f++) { again.frame(); } again.keyUp("n"); for (let f = 0; f < 60; f++) { again.frame(); }
   ok("notes: play again", over && !again.text().includes("GAME OVER") && again.text().includes("LIVES 3") && again.state === "running", again.text());
 }
+// Section 8: the same simple player. Score, power-ups and lives are counted here too and must match the game. No trail, no GO SUB left open, and short turns
+{
+  const les = require("../content/basic-course/section-8.json").lessons, notes = require("../content/basic-course/notes-8.json").concepts, last = (k) => les[k].steps.filter((s) => s.type === "code").pop().solution.join("\n");
+  const play = (src, k, seeds, strong) => {
+    const n = { trail: 0, open: 0, slow: 0, wrong: 0, ended: 0, errors: 0, resets: 0, boom: 0, double: 0, shieldOn: 0, shieldHit: 0, dodged: 0 };
+    for (let seed = 1; seed <= seeds; seed++) {
+      const m = new Machine({ seed }); m.load(src); let at = -1, pause = 0, score = 0, saved = 0, lives = 3, lasers = 1, shield = 0;
+      const spy = (line, f) => { const c = m.code.find((q) => q.line === line), was = c && c.run; if (c) { c.run = (x) => { f(x); was(x); }; } };
+      spy(300, (x) => { if (at >= 0 && x.frames - at > 3 + pause) { n.slow++; } if (x.stack.length) { n.open++; } at = x.frames; pause = 0; });
+      spy(1000, (x) => { pause += 3; if (x.vars.k === 3) { score = Math.max(0, score - 50); saved = 0; n.resets++; } else { score += 10 * x.vars.k; } });
+      spy(1100, (x) => {
+        pause += 4;
+        if (x.vars.k === 3) { score += 50; saved++; if (k > 2 && saved === 3) { pause += 6; saved = 0; if (k > 3 && lasers === 2) { shield = strong || 1; n.shieldOn++; } else { lasers = 2; n.double++; } } }
+        else if (shield) { shield--; n.shieldHit++; } else { lives--; lasers = 1; pause += 11; }
+      });
+      spy(1400, () => { n.boom++; });
+      m.start();
+      for (let f = 0; f < 9000 && m.state === "running"; f++) {
+        const v = m.vars, a = m.arrays;
+        if (a.t && v.x !== undefined && f % 3 === 0) {
+          let low = -1; a.t.data.forEach((t, i) => { if (t && t < 5 && a.y.data[i] < 20 && (low < 0 || a.y.data[i] > a.y.data[low])) { low = i; } });
+          ["o", "p", " "].forEach((q) => m.keyUp(q));
+          if (low >= 0) { const d = a.c.data[low] - v.x; if (d) { m.keyDown(d < 0 ? "o" : "p"); } if (Math.abs(d) < 2 && (a.t.data[low] < 3 || seed % 5 === 0)) { m.keyDown(" "); } }
+        }
+        m.frame(); if (f < 100 || m.lastLine !== 700 || m.state !== "running") { continue; }
+        const here = {}, big = (r, c) => { r = Math.floor(r) * 32 + c; [r, r + 1, r + 32, r + 33].forEach((q) => { here[q] = 1; }); };
+        a.t.data.forEach((t, i) => { if (t) { big(a.y.data[i], a.c.data[i]); } }); big(20, v.x);
+        if (v.l) { const w = v.w || 1; for (let q = v.lx - w + 1; q <= v.lx + w; q++) { if (q >= 0 && q < 32) { here[v.l * 32 + q] = 1; } } }
+        for (let q = 64; q < 704 && f < 1200; q++) { if (!here[q] && m.pix.subarray(q * 8, q * 8 + 8).some((b) => b)) { n.trail++; } }
+        const rows = m.text().split("\n"), top = rows[0].trim().replace(/ +/g, " "), words = (lasers === 2 ? "DOUBLE LASER" : "") + (shield ? "SHIELD" : "");
+        if (k > 0 && top !== "SCORE " + score + " SAVED " + saved + " LIVES " + lives) { n.wrong++; }
+        if (k > 2 && rows[1].trim().replace(/ {2,}/, "") !== words) { n.wrong++; }
+        if (k > 3 && !strong && (m.attr[20 * 32 + v.x] & 7) !== (shield ? 5 : 7)) { n.wrong++; }
+      }
+      if (m.error) { n.errors++; console.log(m.error); }
+      n.ended += m.state === "done" && m.text().includes("GAME OVER") && lives === 0;
+    }
+    return n;
+  };
+  for (const k of [0, 1, 2, 3, 4]) {
+    const n = play(last(k), k, 12), name = "Section 8 lesson " + (k + 1);
+    ok(name + ": no error, no trail, no open GO SUB, right speed, right numbers", !(n.errors + n.trail + n.open + n.slow + n.wrong), n);
+    ok(name + ": everything happened", n.ended > 6 && n.resets > 2 && (k < 2 || n.boom > 100) && (k < 3 || n.double > 5) && (k < 4 || (n.shieldOn > 5 && n.shieldHit > 5)), n);
+  }
+  const strong = play(notes[4].practice[2].solution.join("\n"), 4, 5, 2); ok("notes: a stronger shield", !(strong.errors + strong.trail + strong.open + strong.wrong) && strong.shieldHit > 1, strong);
+  const text = (rows, n) => run(rows.join("\n"), n || 900), bug = (k) => les[k].steps.find((s) => /^Spot the bug/.test(s.title));
+  ok("lesson 1 bug: a third line, then an error", text(bug(0).starter).text.split("-----").length === 7 && /nowhere to go back/.test(text(bug(0).starter).error));
+  const trail = (rows) => text(rows).m.pix.some((b) => b); ok("lesson 4 bug: a trail only in the starter", trail(bug(3).starter) && !trail(bug(3).solution));
+  for (const c of notes) { for (const t of c.practice) { ok("notes: " + t.title + " has no error", !text(t.solution).error, text(t.solution).error); } }
+}
 module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
 const game = path.join(__dirname, "test_basic_game.js");
 if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }

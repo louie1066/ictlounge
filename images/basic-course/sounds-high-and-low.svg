@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three sound effects drawn as steps. An explosion goes down from note 0 to note -12. A catch is one high note, 12. A power-up goes up from note 12 to note 16.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">High notes and low notes</text>
+  <rect x="24" y="72" width="180" height="290" rx="8" fill="#f1f5f9"/>
+  <rect x="38" y="180" width="74" height="46" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><text x="75" y="213" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="116" y="290" width="74" height="46" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><text x="153" y="323" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-12</text>
+  <text x="114" y="396" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Explosion</text>
+  <text x="114" y="426" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">down</text>
+  <rect x="230" y="72" width="180" height="290" rx="8" fill="#f1f5f9"/>
+  <rect x="281" y="110" width="74" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="318" y="143" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">12</text>
+  <text x="320" y="396" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Catch</text>
+  <text x="320" y="426" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">one high note</text>
+  <rect x="436" y="72" width="180" height="290" rx="8" fill="#f1f5f9"/>
+  <rect x="450" y="150" width="74" height="46" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/><text x="487" y="183" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">12</text>
+  <rect x="528" y="90" width="74" height="46" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/><text x="565" y="123" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">16</text>
+  <text x="526" y="396" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Power-up</text>
+  <text x="526" y="426" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">up</text>
+  <text x="320" y="466" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Keep each note short: 0.05 seconds or less.</text>
+</svg>

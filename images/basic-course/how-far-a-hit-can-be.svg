@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of distances from 0 to 3. With one laser, distances 0 and 1 are a hit. With two lasers, distances 0, 1 and 2 are a hit. The rule is h&lt;=w.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How far away can a hit be?</text>
+  <text x="120" y="110" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">distance h</text>
+  <text x="270" y="112" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="370" y="112" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="470" y="112" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <text x="570" y="112" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <text x="120" y="180" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">one laser</text>
+  <text x="120" y="212" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">w is 1</text>
+  <rect x="224" y="136" width="92" height="98" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="270" y="194" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hit</text>
+  <rect x="324" y="136" width="92" height="98" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="370" y="194" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hit</text>
+  <rect x="424" y="136" width="92" height="98" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><text x="470" y="194" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Miss</text>
+  <rect x="524" y="136" width="92" height="98" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><text x="570" y="194" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Miss</text>
+  <text x="120" y="294" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">two lasers</text>
+  <text x="120" y="326" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">w is 2</text>
+  <rect x="224" y="250" width="92" height="98" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="270" y="308" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hit</text>
+  <rect x="324" y="250" width="92" height="98" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="370" y="308" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hit</text>
+  <rect x="424" y="250" width="92" height="98" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="470" y="308" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hit</text>
+  <rect x="524" y="250" width="92" height="98" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/><text x="570" y="308" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Miss</text>
+  <rect x="110" y="374" width="420" height="63" rx="8" fill="#0b1220"/>
+  <text x="122" y="413.0" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">IF</tspan><tspan fill="#f8fafc"> h&lt;=w </tspan><tspan fill="#f0abfc">THEN</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">GO TO</tspan><tspan fill="#f8fafc"> 1000</tspan></text>
+  <text x="320" y="460" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">h&lt;=w means: h is less than w, or the same.</text>
+</svg>
