@@ -66,6 +66,21 @@
 .bb-signin-note, .bb-saved, [data-mine-note] { font-weight: 700; }
 .bb-panel p.is-bad { color: var(--warn-title); }
 
+/* Questions from notes (js/quiz-notes.js) */
+.bb-panel textarea.pdf-text { width: 100%; }
+.bb-row .bb-page { flex: 0 1 6.5rem; }
+.bb-row [data-notes-pages] { flex-wrap: nowrap; }
+.bb-size { font-size: 0.9rem; }
+[data-notes-note] { font-weight: 700; }
+.bb-bar { height: 8px; border-radius: 999px; overflow: hidden; background: var(--border); }
+.bb-bar::before { content: ""; display: block; width: 35%; height: 100%; border-radius: inherit; background: #6a35e8; animation: bb-bar 1.6s ease-in-out infinite alternate; }
+@keyframes bb-bar { to { transform: translateX(186%); } }
+@media (prefers-reduced-motion: reduce) { .bb-bar::before { width: 100%; animation: none; } }
+.bb-verify { display: grid; gap: 10px; padding: 12px; border: 2px dashed #6a35e8; border-radius: 10px; }
+.bb-verify p, .lesson .bb-verify blockquote { margin: 0; }
+.lesson .bb-verify blockquote { padding: 0 0 0 12px; border: 0; border-left: 4px solid #6a35e8; background: none; overflow-wrap: anywhere; }
+.bb-card { scroll-margin-top: 90px; }
+
 /* ---------- Shared by the big screen and the players' page ---------- */
 .bq-a0 { --ans: #c81e6a; --ans-dark: #860f43; }
 .bq-a1 { --ans: #6a35e8; --ans-dark: #3b1696; }

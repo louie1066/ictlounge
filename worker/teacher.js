@@ -9,7 +9,10 @@
 //   GET quizzes                        the list
 //   GET, PUT, DELETE quizzes/<id>      open, save, delete
 //   POST quizzes/<id>/restore          undo a delete
+//   POST notes                         writes questions from notes with AI (worker/quiz-ai.js)
 //   GET, PUT quizzes/<id>/<hash>       one picture. Pictures travel one at a time, so every request stays small and quick.
+
+import { questionsFromNotes } from "./quiz-ai.js";
 
 const COOKIE = "__Secure-teacher", MIN_PASSWORD = 14;
 const HOUR = 3600e3, DAY = 24 * HOUR, SHORT = 12 * HOUR, LONG = 30 * DAY;
@@ -84,7 +87,7 @@ async function save(request, db, id) {
   if (!body || !Array.isArray(body.questions) || !body.questions.length || body.questions.length > MAX_QUESTIONS || !Number.isInteger(body.base)) return json({ error: "quiz" }, 400);
   const questions = body.questions.map((q) => ({
     q: text(q && q.q, 240), options: [0, 1, 2, 3].map((k) => text(q && q.options && q.options[k], 120)), correct: [0, 1, 2, 3].includes(q && q.correct) ? q.correct : 0,
-    secs: Math.min(120, Math.max(5, Math.round(Number(q && q.secs)) || 20)), explain: text(q && q.explain, 300), alt: text(q && q.alt, 160), img: HASH.test(q && q.img) ? q.img : "",
+    secs: Math.min(120, Math.max(5, Math.round(Number(q && q.secs)) || 20)), explain: text(q && q.explain, 300), alt: text(q && q.alt, 160), check: text(q && q.check, 300), img: HASH.test(q && q.img) ? q.img : "",
   }));
 
   const old = await db.prepare("SELECT updated, deleted FROM quizzes WHERE id = ?1").bind(id).first();
@@ -134,6 +137,7 @@ export async function handleTeacher(request, env) {
   if (path === "out") return method === "POST" ? json({ ok: true }, 200, cookie("", 0)) : json({ error: "method" }, 405);
   if (!(await signedIn(request, env))) return json({ error: "sign in" }, 401);
 
+  if (path === "notes") return method === "POST" ? json(...(await questionsFromNotes(env, await read(request, 120000)))) : json({ error: "method" }, 405);
   if (path === "quizzes") return method === "GET" ? list(env.DB) : json({ error: "method" }, 405);
   const m = /^quizzes\/([0-9a-f-]{36})(?:\/(restore|[0-9a-f]{64}))?$/.exec(path);
   if (!m) return json({ error: "not found" }, 404);
