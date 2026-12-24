@@ -3380,20 +3380,20 @@
     {
      "level": "Medium",
      "title": "A test that checks itself",
-     "task": "<p><code>want</code> holds the right answer. Add line <strong>40</strong>, which shows <strong>OK</strong> if <code>lives</code> is equal to <code>want</code>, and line <strong>50</strong>, which shows <strong>Bug!</strong> if it is not.</p>",
+     "task": "<p><code>ok</code> holds the right answer. Add line <strong>40</strong>, which shows <strong>OK</strong> if <code>lives</code> is equal to <code>ok</code>, and line <strong>50</strong>, which shows <strong>Bug!</strong> if it is not.</p>",
      "starter": [
       "10 LET lives=3",
       "20 LET lives=lives-1",
-      "30 LET want=2"
+      "30 LET ok=2"
      ],
      "solution": [
       "10 LET lives=3",
       "20 LET lives=lives-1",
-      "30 LET want=2",
-      "40 IF lives=want THEN PRINT \"OK\"",
-      "50 IF lives<>want THEN PRINT \"Bug!\""
+      "30 LET ok=2",
+      "40 IF lives=ok THEN PRINT \"OK\"",
+      "50 IF lives<>ok THEN PRINT \"Bug!\""
      ],
-     "explain": "<ul class=\"pc-points\"><li>Use = in one line and &lt;&gt; in the other.</li><li>It shows OK. Change want to 3, and it shows Bug!</li></ul>"
+     "explain": "<ul class=\"pc-points\"><li>Use = in one line and &lt;&gt; in the other.</li><li>It shows OK. Change ok to 3, and it shows Bug!</li></ul>"
     },
     {
      "level": "Challenge",

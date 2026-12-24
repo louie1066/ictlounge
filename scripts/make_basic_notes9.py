@@ -16,7 +16,7 @@ TWO_HP = L("10 LET hp=6", "20 LET hp=hp-1", '30 PRINT "HP ";hp', "40 IF hp>0 THE
 TOP = L("10 LET best=0", "20 FOR i=1 TO 5", "30 READ s", "40 IF s>best THEN LET best=s", "50 NEXT i", '60 PRINT "Best ";best', "70 DATA 90,40,160,150,20")
 VISITS = L("10 DIM b(1)", '20 LOAD "visits" DATA b()', "30 LET b(1)=b(1)+1", '40 PRINT "Hello! Visit ";b(1)')
 SUMS = L("10 FOR k=1 TO 3", "20 LET score=10*k", '30 PRINT "Kind ";k;": ";score', "40 NEXT k")
-CHECK = L("10 LET lives=3", "20 LET lives=lives-1", "30 LET want=2")
+CHECK = L("10 LET lives=3", "20 LET lives=lives-1", "30 LET ok=2")
 AVERAGE = L("10 LET total=0", "20 FOR i=1 TO 4", "30 READ s", "40 LET total=s", "50 NEXT i", '60 PRINT "Average ";total/4', "70 DATA 10,20,30,40")
 
 concepts = [
@@ -82,7 +82,7 @@ concepts = [
   "mistakes": [{"wrong": "10 LET x=15\n20 IF x>29 THEN LET x=29\n30 PRINT x", "why": "This shows 15, so the bug stays hidden. Column 30 should be allowed. Test with 30, not only with a number in the middle.", "right": "10 LET x=30\n20 IF x>30 THEN LET x=30\n30 PRINT x"},
                {"wrong": '10 LET lives=1\n20 LET lives=lives-1\n30 IF lives<0 THEN PRINT "GAME OVER"\n40 PRINT lives', "why": "This runs, but there is no GAME OVER at 0 lives. Test the last life, because that is an edge.", "right": '10 LET lives=1\n20 LET lives=lives-1\n30 IF lives=0 THEN PRINT "GAME OVER"\n40 PRINT lives'}],
   "practice": [task("Easy", "The wrong points", "Kind 3 is an astronaut and should give <strong>50</strong> points, but the test shows 30. Add line <strong>25</strong>.", SUMS, merge(SUMS, L("25 IF k=3 THEN LET score=50")), "The test should now show 10, 20 and 50."),
-               task("Medium", "A test that checks itself", "<code>want</code> holds the right answer. Add line <strong>40</strong>, which shows <strong>OK</strong> if <code>lives</code> is equal to <code>want</code>, and line <strong>50</strong>, which shows <strong>Bug!</strong> if it is not.", CHECK, CHECK + L('40 IF lives=want THEN PRINT "OK"', '50 IF lives<>want THEN PRINT "Bug!"'), "Use = in one line and &lt;&gt; in the other.", "It shows OK. Change want to 3, and it shows Bug!"),
+               task("Medium", "A test that checks itself", "<code>ok</code> holds the right answer. Add line <strong>40</strong>, which shows <strong>OK</strong> if <code>lives</code> is equal to <code>ok</code>, and line <strong>50</strong>, which shows <strong>Bug!</strong> if it is not.", CHECK, CHECK + L('40 IF lives=ok THEN PRINT "OK"', '50 IF lives<>ok THEN PRINT "Bug!"'), "Use = in one line and &lt;&gt; in the other.", "It shows OK. Change ok to 3, and it shows Bug!"),
                task("Challenge", "The wrong average", "The average of 10, 20, 30 and 40 is <strong>25</strong>, but the program shows 10. Find the bug and change <strong>one</strong> line.", AVERAGE, change(AVERAGE, ("40 LET total=s", "40 LET total=total+s")), "Add a PRINT line to see total in each turn.", "Line 40 forgets the old total.")],
   "remember": REM9[5]},
  {"id": "own-game-notes", "lesson": "make-it-your-own", "title": "Your own game",
