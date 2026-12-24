@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>In Layout View, the box AnimalName is dragged from the bottom of the form to the top. Now the order is AnimalName, Species, Age</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Drag a box to a new place</text>
+  <text x="150" y="84" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="490" y="84" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <rect x="16" y="98" width="270" height="228" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M16 140V106a8 8 0 0 1 8-8h254a8 8 0 0 1 8 8v34z" fill="#a4373a"/>
+  <text x="30" y="127" font-size="22" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Animals</text>
+  <text x="30" y="182.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="128" y="150" width="116" height="48" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="137" y="182.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <text x="30" y="238.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="128" y="206" width="116" height="48" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="137" y="238.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <text x="30" y="294.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="128" y="262" width="116" height="48" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="137" y="294.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <path d="M256 280C308 280 308 172 262 160" fill="none" stroke="#a4373a" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M250 158l16 -7l-3 17z" fill="#a4373a"/>
+  <path d="M306 230H342" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="354" y="98" width="270" height="228" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M354 140V106a8 8 0 0 1 8-8h254a8 8 0 0 1 8 8v34z" fill="#a4373a"/>
+  <text x="368" y="127" font-size="22" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Animals</text>
+  <text x="368" y="182.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="466" y="150" width="116" height="48" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="475" y="182.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <text x="368" y="238.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <rect x="466" y="206" width="116" height="48" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="475" y="238.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <text x="368" y="294.0" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Age</text>
+  <rect x="466" y="262" width="116" height="48" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="475" y="294.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="16" y="352" width="608" height="108" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="390" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Put the most important field at the top.</text>
+  <text x="320" y="426" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The order of the fields in the table does not change.</text>
+</svg>

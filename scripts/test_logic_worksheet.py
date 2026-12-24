@@ -36,9 +36,10 @@ with sync_playwright() as p:
         for i,(e,v) in zip("abcdef",q["outputs"]):
             for _ in range(v+1): tap(g.locator(f"#q2{i} .lb-cell"))
         for i,x in zip("abc",q["tables"]):
-            e,work=(x["expr"],x["work"]) if isinstance(x,dict) else (x,[])
-            ins=sorted(set(re.findall(r"\b[A-Z]\b",e)))
-            vs=[truth(y,dict(zip(ins,r))) for r in itertools.product((0,1),repeat=len(ins)) for y in work+[e]]
+            e,work=(x["expr"],x.get("work",[])) if isinstance(x,dict) else (x,[])
+            e=e if isinstance(e,list) else [e]   # two outputs: columns C and S
+            ins=sorted(set(re.findall(r"\b[A-Z]\b"," ".join(e))))
+            vs=[truth(y,dict(zip(ins,r))) for r in itertools.product((0,1),repeat=len(ins)) for y in work+e]
             for k,v in enumerate(vs):
                 for _ in range(v+1): tap(g.locator(f"#q3{i} .lb-cell").nth(k))
         for i,x in zip("abcd",q["words"]): g.locator(f"#q4{i} select").select_option(x[2][0])

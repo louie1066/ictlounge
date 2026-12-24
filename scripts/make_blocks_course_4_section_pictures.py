@@ -96,4 +96,45 @@ p.path(f"M{tx - 26} {ey}Q{tx - 6} {ey - 22} {tx + 12} {ey}Q{tx - 6} {ey + 22} {t
 p.path(f"M{tx + 10} {ey}L{tx + 27} {ey - 13}V{ey + 13}Z", "#c2410c", "#fb923c"); p.circle(tx - 15, ey - 3, 2.5, ("#1f2937", "#1f2937"), 1)
 c.add(3, "section-3-score.svg", p)
 
+
+def fish(p, x, y):
+    p.path(f"M{x - 26} {y}Q{x - 6} {y - 22} {x + 12} {y}Q{x - 6} {y + 22} {x - 26} {y}Z", "#c2410c", "#f97316")
+    p.path(f"M{x + 10} {y}L{x + 27} {y - 13}V{y + 13}Z", "#c2410c", "#fb923c"); p.circle(x - 15, y - 3, 2.5, ("#1f2937", "#1f2937"), 1)
+
+
+# 4 Surprise!
+p = Pic("A star button with its card: roll the dice, and if the dice is more than 3, go right. The dice shows 5. On the snow, Tobbo looks at one fish and four question marks: nobody knows where the next fish will come")
+p.rect(14, 14, 346, 150, PURPLE, 14)
+p.text(28, 50, "When I tap the star", 26, True, anchor="start")
+p.rect(28, 78, 84, 68, ("#ddd6fe", "#6d28d9"), 10); p.text(70, 121, "Roll", 26, True)
+p.rect(122, 66, 226, 88, ("#cffafe", "#0e7490"), 12)
+p.text(134, 101, "If dice is", 22, True, anchor="start"); p.text(134, 134, "more than 3", 22, True, anchor="start")
+p.rect(268, 82, 70, 56, BLUE, 10); p.text(303, 118, "Right", 22, True)
+p.rect(376, 44, 90, 90, ("#ffffff", "#6d28d9"), 18, 5)
+for x, y in ((398, 66), (444, 66), (421, 89), (398, 112), (444, 112)):
+    p.circle(x, y, 8, ("#4c1d95", "#4c1d95"), 1)
+board(p, X, Y, 6, 2, S)
+penguin(p, *at(1, 1)); fish(p, *at(3, 1))
+for k, r in ((0, 0), (2, 0), (4, 0), (5, 1)):
+    x, y = at(k, r); p.text(x, y + 15, "?", 44, True, fill="#6d28d9")
+c.add(4, "section-4-surprise.svg", p)
+
+# 5 And, Or, Not
+p = Pic("An if block with two questions and the word and between them: is the score more than 2, and is the dice more than 3? The score is 4, so the first answer is yes. The dice shows 2, so the second answer is no. Tobbo waits, two squares from a fish")
+p.rect(14, 14, 452, 172, ("#cffafe", "#0e7490"), 16)
+for y, q, ans, col in ((26, "score more than 2 ?", "Yes", "#15803d"), (124, "dice more than 3 ?", "No", "#475569")):
+    p.rect(90, y, 268, 50, ("#ffffff", "#0e7490"), 10, 3); p.text(106, y + 34, q, 25, True, anchor="start")
+    p.rect(372, y + 3, 80, 44, (col, col), 14); p.text(412, y + 34, ans, 25, True, fill="#ffffff")
+p.text(52, 60, "If", 32, True)
+p.rect(90, 82, 84, 36, ("#0e7490", "#155e75"), 18); p.text(132, 109, "and", 26, True, fill="#ffffff")
+board(p, X, 200, 3, 1, 90)
+penguin(p, X + 45, 245); fish(p, X + 225, 245)
+p.poly([(330, 208), (337, 224), (354, 226), (341, 237), (345, 254), (330, 245), (315, 254), (319, 237), (306, 226), (323, 224)], ("#fbbf24", "#b45309"), 3)
+p.text(366, 243, "4", 34, True, anchor="start")
+p.rect(396, 202, 62, 62, ("#ffffff", "#6d28d9"), 13, 5)
+for x, y in ((412, 218), (442, 248)):
+    p.circle(x, y, 7, ("#4c1d95", "#4c1d95"), 1)
+p.text(240, 325, "Only one yes, so Tobbo waits", 26, True)
+c.add(5, "section-5-and-or-not.svg", p)
+
 c.patch()

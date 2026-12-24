@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), A = require("../js/access-course.js");
 let n = 0, bad = 0;
 function ok(good, label, extra) { n++; if (!good) { bad++; console.log("FAIL", label, extra === undefined ? "" : JSON.stringify(extra)); } }
-const rows = (st) => st.tabs.map((t) => [t.name, t.key, t.fields.map((f) => [f.n, f.t, f.s, f.f, f.d, !!f.q, f.dv, f.vr, f.vt, f.li, !!f.lo]), t.rows.map((r) => r.v)]).concat(st.qs.map((q) => ["query", q.name, q.tb, q.cols]));
+const rows = (st) => st.tabs.map((t) => [t.name, t.key, t.fields.map((f) => [f.n, f.t, f.s, f.f, f.d, !!f.q, f.dv, f.vr, f.vt, f.li, !!f.lo]), t.rows.map((r) => r.v)]).concat(st.qs.map((q) => ["query", q.name, q.tb, q.cols]), st.fs.map((f) => ["form", f.name, f.of, f.title, f.lay, f.box]));
 process.argv.slice(2).forEach((file) => {
   const data = JSON.parse(fs.readFileSync(file, "utf8")), here = path.basename(file);
   (data.lessons || []).forEach((les) => {
@@ -26,7 +26,7 @@ process.argv.slice(2).forEach((file) => {
       ok(!left.length, id + ": the solution should pass", left);
       const code = A.writeEdits(end, s.base), again = A.readEdits(code, s.base);
       ok(again && A.writeEdits(again, s.base) === code && !res(again).some((r) => !r.ok), id + ": saved work comes back");
-      ok(A.writeEdits(start, s.base) === "" && A.readEdits(code, { ...s.base, tables: [{ ...(s.base.tables[0] || { name: "X", fields: [["A", "text"]] }), rows: [["other"]] }] }) === null, id + ": nothing to save, and old work of a changed task");
+      ok(A.writeEdits(start, s.base) === "" && A.readEdits(code, { ...s.base, tables: [{ ...(s.base.tables[0] || { name: "X", fields: [["A", "text"]] }), rows: [["other"]] }, ...s.base.tables.slice(1)] }) === null, id + ": nothing to save, and old work of a changed task");
       s.solution.forEach((_, k) => ok(res(A.parseSolution(s.solution.slice(0, k).join("\n"), s.base)).some((r) => !r.ok), id + ": passes before step " + (k + 1)));
     });
   });

@@ -4376,8 +4376,10 @@ BC_CODE_BLOCKS |= set(BC_POWER) | {"until-zero", "if-zero"}
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
-BC_NUMBER_BLOCKS = {"score": {"score-up", "if-score", "win"}, "lives": {"lose-life", "if-lives", "game-over"}}     # Tobbo's Game Workshop Section 3
-BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS) | {"back-to-start", "score-up", "lose-life", "win", "game-over"}     # only in games (js/blocks-game.js)
+BC_NUMBER_BLOCKS = {"score": {"score-up", "if-score", "win"}, "lives": {"lose-life", "if-lives", "game-over"}, "dice": {"roll", "if-dice"}}     # Tobbo's Game Workshop Sections 3 and 4
+BC_TWO = {"if-and": "two", "if-or": "two", "if-not": "not"}      # Section 5: two questions in one if block, or one question turned round; the puzzle's "ask" says what they are about
+BC_RANDOM = {"new-gift", "roll"}      # Section 4: blocks that use random numbers
+BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS) | {"back-to-start", "score-up", "lose-life", "win", "game-over"} | BC_RANDOM     # only in games (js/blocks-game.js)
 BC_THINGS = {"snowman", "ice", "star", "bell"}       # snowman and ice block the way; a star is a bonus; a bell is for events
 BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
                "compass", "loops", "magic", "signpost", "abacus", "sleigh",     # Tobbo's Coding Quest
@@ -4581,9 +4583,15 @@ def bc_program(raw, where, depth=1, routine=False):
             if nest and depth > nest:
                 raise SystemExit(f"{where}: blocks go only {nest} deep inside each other")
             out.append({**block, **{k: bc_program(block[k], where, depth + 1, routine) for k in ("do", "else") if k in block}})
+        elif isinstance(block, dict) and block.get("if") == "number" and "ask" in block:     # two questions, or one turned round (Tobbo's Game Workshop Section 5)
+            ask, n = block["ask"], block["n"]
+            if set(block) != {"if", "see", "ask", "n", "do"} or "if-" + block["see"] not in BC_TWO or len(ask) != len(n) or len(set(ask)) != (1 if block["see"] == "not" else 2) or len(ask) > 2 \
+                    or any(s not in BC_NUMBER_BLOCKS or k not in range(10 if s == "score" else 6) for s, k in zip(ask, n)) or nest and depth > nest:
+                raise SystemExit(f"{where}: an and / or question needs \"ask\" (two of score, lives and dice; one for not), \"n\" (a number for each) and \"do\", and goes only {nest} deep")
+            out.append({**block, "do": bc_program(block["do"], where, depth + 1, routine)})
         elif isinstance(block, dict) and block.get("if") == "number":     # a question about the score or the lives (js/blocks-game.js)
             if set(block) != {"if", "see", "n", "do"} or block["see"] not in BC_NUMBER_BLOCKS or block["n"] not in range(10 if block["see"] == "score" else 6) or nest and depth > nest:
-                raise SystemExit(f"{where}: a number question needs \"see\" (score or lives), \"n\" (0 to 9, lives 0 to 5) and \"do\", and goes only {nest} deep")
+                raise SystemExit(f"{where}: a number question needs \"see\" (score, lives or dice), \"n\" (0 to 9, lives and dice 0 to 5) and \"do\", and goes only {nest} deep")
             out.append({**block, "do": bc_program(block["do"], where, depth + 1, routine)})
         elif isinstance(block, dict) and "if" in block:     # an if block sits inside others like a repeat (same nest limit)
             if set(block) != {"if", "see", "do"} or block["if"] not in BC_MOVES or block["see"] not in BC_IF_SEE:
@@ -4664,9 +4672,12 @@ BC_KEYS = {"key-up", "key-down", "key-left", "key-right", "key-star"}
 BC_GAME_CARDS = BC_KEYS | {"beat", "meet", "get"}     # the seal's card (one block on each beat), "when Tobbo meets the seal" and "when I get a {gift}"
 
 
-def bc_game_begin(puzzle):
-    """(Tobbo's square, what is still on the snow, the seal's square or None, how many beats have gone, score, lives, "won" / "lost" / "")."""
-    return tuple(puzzle["pip"]), frozenset(tuple(p) for p in puzzle.get("presents", [])), tuple(puzzle["seal"]) if puzzle.get("seal") else None, 0, puzzle.get("score"), puzzle.get("lives"), ""
+def bc_game_begin(puzzle, play=None):
+    """(Tobbo's square, what is still on the snow, the seal's square or None, how many beats have gone, score, lives, "won" / "lost" / "",
+    the dice, and the random numbers of the dice and of the new presents, or None). play: the number of the test play (its start number is in "seeds")."""
+    seed = puzzle["seeds"][play or 0] if puzzle.get("seeds") else puzzle.get("seed")
+    luck = (None, None) if seed is None else (seed, (seed * 31 + 7) % 65536)
+    return tuple(puzzle["pip"]), frozenset(tuple(p) for p in puzzle.get("presents", [])), tuple(puzzle["seal"]) if puzzle.get("seal") else None, 0, puzzle.get("score"), puzzle.get("lives"), "", puzzle.get("dice"), *luck
 
 
 def bc_game_move(puzzle, at, op, first):
@@ -4683,11 +4694,23 @@ def bc_game_move(puzzle, at, op, first):
     return "", (x, y)
 
 
+def bc_game_free(puzzle, at, left=frozenset(), seal=None):
+    """The squares with nothing on them, row by row: a new present can come on any of these. Same as free() in js/blocks-game.js."""
+    full = {at, seal} | left | {tuple(t["at"]) for t in puzzle.get("things", [])} | ({tuple(puzzle["tree"])} if puzzle.get("tree") else set())
+    return [(x, y) for y in range(puzzle["rows"]) for x in range(puzzle["cols"]) if (x, y) not in full]
+
+
 def bc_game_card(puzzle, now, program, meets=False, get=None):
     """Runs a card. Returns (reason, now, met); meets: stop on the seal's square; get: the card that runs when Tobbo gets a present.
     Same as runCard() in js/blocks-game.js."""
-    at, left, seal, beats, score, lives, over = now
+    at, left, seal, beats, score, lives, over, dice, dice_seed, gift_seed = now
     met, why = False, "" if bc_flatten(program) else "empty"
+
+    def asks(b):
+        if "ask" in b:
+            answers = [asks({"see": s, "n": n}) for s, n in zip(b["ask"], b["n"])]
+            return not answers[0] if b["see"] == "not" else all(answers) if b["see"] == "and" else any(answers)
+        return lives == b["n"] if b["see"] == "lives" else {"score": score, "dice": dice}[b["see"]] > b["n"]
 
     def run(blocks):
         """False: the card stops here."""
@@ -4695,7 +4718,7 @@ def bc_game_card(puzzle, now, program, meets=False, get=None):
             if not isinstance(b, dict):
                 go = one(b)
             elif "if" in b:
-                go = not (score > b["n"] if b["see"] == "score" else lives == b["n"]) or run(b["do"])
+                go = not asks(b) or run(b["do"])
             else:
                 go = all(run(b["do"]) for _ in range(b["repeat"]))
             if not go:
@@ -4703,7 +4726,7 @@ def bc_game_card(puzzle, now, program, meets=False, get=None):
         return True
 
     def one(op):
-        nonlocal at, left, score, lives, over, met, why
+        nonlocal at, left, score, lives, over, met, why, dice, dice_seed, gift_seed
         why, new = bc_game_move(puzzle, at, op, puzzle["pip"])
         if why:
             return False
@@ -4711,6 +4734,14 @@ def bc_game_card(puzzle, now, program, meets=False, get=None):
             score += 1
         elif op == "lose-life":
             lives = max(0, lives - 1)
+        elif op == "roll":
+            dice_seed = (dice_seed * 75 + 74) % 65537
+            dice = dice_seed % 6 + 1
+        elif op == "new-gift":
+            free = bc_game_free(puzzle, at, left, seal)
+            if free:
+                gift_seed = (gift_seed * 75 + 74) % 65537
+                left = left | {free[gift_seed % len(free)]}
         elif op in ("win", "game-over"):
             over = "won" if op == "win" else "lost"
             return False
@@ -4723,7 +4754,7 @@ def bc_game_card(puzzle, now, program, meets=False, get=None):
         met = meets and at == seal
         return not met
     run(program)
-    return why, (at, left, seal, beats, score, lives, over), met
+    return why, (at, left, seal, beats, score, lives, over, dice, dice_seed, gift_seed), met
 
 
 def bc_game_step(puzzle, now, src, cards):
@@ -4753,9 +4784,11 @@ def bc_game_differs(a, b):
     """What is not as it should be, or "". Same as differs() in js/blocks-game.js."""
     if a[6] != b[6]:
         return "over"
-    if not a[6] and (a[0], len(a[1]), a[2]) != (b[0], len(b[1]), b[2]):
+    if not a[6] and ((a[0], a[2]) != (b[0], b[2]) or a[9] is None and len(a[1]) != len(b[1])):
         return "wrong"
-    return "score" if a[4] != b[4] else "lives" if a[5] != b[5] else ""
+    if not a[6] and a[9] is not None and a[1] != b[1]:      # a game with random numbers: the same presents on the snow
+        return "gift"
+    return "score" if a[4] != b[4] else "lives" if a[5] != b[5] else "dice" if a[7] != b[7] else ""
 
 
 def bc_game_test(puzzle, scripts):
@@ -4765,8 +4798,8 @@ def bc_game_test(puzzle, scripts):
     if any(not bc_flatten(scripts[src]) for src in own):
         return False, "empty"
     right = {**puzzle["solution"], **{src: scripts[src] for src in own}}
-    for play in puzzle["plays"]:
-        a = b = bc_game_begin(puzzle)
+    for i, play in enumerate(puzzle["plays"]):
+        a = b = bc_game_begin(puzzle, i)
         for src in play:
             why, mid, met, then, a = bc_game_step(puzzle, a, src, scripts)
             why2, mid2, met2, then2, b = bc_game_step(puzzle, b, src, right)
@@ -4791,11 +4824,16 @@ def bc_one_less(program):
 
 
 def bc_other_numbers(program):
-    """Every program with the number of one question changed by one."""
+    """Every program with the number of one question changed by one, or with "or" in the place of "and" (and the other way round)."""
     out = []
     for i, b in enumerate(program):
         if isinstance(b, dict):
-            changed = [{**b, "do": inner} for inner in bc_other_numbers(b["do"])] + ([{**b, "n": n} for n in (b["n"] - 1, b["n"] + 1) if n >= 0] if "n" in b else [])
+            changed = [{**b, "do": inner} for inner in bc_other_numbers(b["do"])]
+            if "ask" in b:
+                changed += [{**b, "n": b["n"][:k] + [n + d] + b["n"][k + 1:]} for k, n in enumerate(b["n"]) for d in (-1, 1) if n + d >= 0]
+                changed += [{**b, "see": {"and": "or", "or": "and"}[b["see"]]}] if b["see"] != "not" else []
+            else:
+                changed += [{**b, "n": n} for n in (b["n"] - 1, b["n"] + 1) if n >= 0] if "n" in b else []
             out += [program[:i] + [c] + program[i + 1:] for c in changed]
     return out
 
@@ -4813,11 +4851,31 @@ def bc_check_game(puzzle, where):
         if not puzzle.get(key):
             raise SystemExit(f"{where}: a game needs \"{key}\"")
     numbers = set().union(*(blocks for k, blocks in BC_NUMBER_BLOCKS.items() if k in puzzle))
+    two = {b for b in puzzle["blocks"] if b in BC_TWO}      # Section 5
+    ask = puzzle.get("ask", {})
+    if set(ask) != {BC_TWO[b] for b in two} or any(s not in puzzle or s not in BC_NUMBER_BLOCKS for a in ask.values() for s in a) \
+            or any("ask" in b and b["ask"] != ask.get(BC_TWO["if-" + b["see"]]) for k in ("solution", "start") for p in (puzzle.get(k) or {}).values() for b in bc_dicts(p)):
+        raise SystemExit(f"{where}: and / or / not blocks need \"ask\" in the puzzle ({{\"two\": [\"score\", \"dice\"], \"not\": [\"dice\"]}}), and every such block asks about the same things")
+    numbers = numbers | two
     ready = puzzle.get("ready", [])
     if not set(ready) <= set(events) - set(own) or any(puzzle["solution"].get(src) != (puzzle.get("start") or {}).get(src) for src in ready):
         raise SystemExit(f"{where}: a \"ready\" card has the same blocks in \"start\" and \"solution\"")
     if numbers and "beat" in set(events) - set(ready):
         raise SystemExit(f"{where}: in a game with a score or lives the seal's card is \"ready\" (the seal has no number blocks)")
+    random = BC_RANDOM & set(puzzle["blocks"])
+    if puzzle.get("dice", 0) or bool(random) != ("seeds" in puzzle) or random and not (len(puzzle["seeds"]) == len(puzzle.get("plays") or []) and all(s in range(65536) for s in puzzle["seeds"])):
+        raise SystemExit(f"{where}: a dice starts at 0, and a game with random numbers (only) has \"seeds\": a start number (0 to 65535) for each test play")
+    if "new-gift" in random:           # a new present can come anywhere, so Tobbo can walk to every free square, and the win block ends the game
+        ways = [BC_MOVES[k[4:]] for k in events if k[4:] in BC_MOVES]
+        squares, reach, todo = {tuple(puzzle["pip"]), *bc_game_free(puzzle, tuple(puzzle["pip"]))}, set(), [tuple(puzzle["pip"])]
+        while todo:
+            x, y = todo.pop()
+            if (x, y) in squares - reach:
+                reach.add((x, y))
+                todo += [(x + a, y + b) for a, b in ways]
+        if "win" not in puzzle["blocks"] or "get" not in events or reach != squares or any((-a, -b) not in ways for a, b in ways):
+            raise SystemExit(f"{where}: the new present block needs a get card, the win block, and buttons that reach every square and back")
+        numbers = numbers | {"new-gift"}
     if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat"} | numbers | ({"jump", "dance", "sing"} if own else set()) | ({"back-to-start"} if "meet" in events else set()):
         raise SystemExit(f"{where}: a game uses arrow blocks and repeat (and jump, dance and sing when it has an \"own\" card)")
     if not puzzle.get("presents"):
@@ -4835,8 +4893,8 @@ def bc_check_game(puzzle, where):
         raise SystemExit(f"{where}: \"plays\" is 1 to 3 lists of taps that use every button (not the \"own\" ones), and the beat if there is one")
     puzzle = {**puzzle, "solution": solution}
     won = meeting = False
-    for taps in plays:
-        now = bc_game_begin(puzzle)
+    for n, taps in enumerate(plays):
+        now = bc_game_begin(puzzle, n)
         for src in taps:
             if now[6]:
                 raise SystemExit(f"{where}: a test play goes on after the game is over")
@@ -4878,7 +4936,11 @@ def bc_check_game_lesson(lesson, where):
             raise SystemExit(f"{where} lesson step {n}: \"point\" is a card or a block in it, like key-up or key-up.0, or the score or the lives")
         if any(bc_used(p) & blocks for p in cards.values() for k, blocks in BC_NUMBER_BLOCKS.items() if k not in lesson):
             raise SystemExit(f"{where} lesson step {n}: blocks about the score or the lives need \"score\" or \"lives\" in the lesson")
-        now = bc_game_begin(lesson)
+        if any(s not in lesson for p in cards.values() for b in bc_dicts(p) for s in b.get("ask", [])):
+            raise SystemExit(f"{where} lesson step {n}: a question is about something the lesson does not have")
+        if (lesson.get("seed") is None) == any(bc_used(p) & BC_RANDOM for q in [lesson, *lesson["steps"]] for p in q.get("program", {}).values()):
+            raise SystemExit(f"{where} lesson: random blocks (only) need a \"seed\" in the lesson")
+        now = bc_game_begin({**lesson, **{k: step[k] for k in ("seed",) if k in step}})
         for src in taps:
             why, _, _, then, now = bc_game_step(lesson, now, src, cards)
             if why or then:
@@ -6730,7 +6792,8 @@ LOGIC_CHECK_TYPES = {"joined", "output", "gates", "given"}
 LOGIC_EXPR = re.compile(r"[A-Z()\s]+")
 # Access Basic tasks: what each check looks at is listed above runCheck() in js/access-course.js
 BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "sorted", "filtered", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key",
-                    "query_fields", "query_records", "query_sorted", "query_saved", "query_view"}
+                    "query_fields", "query_records", "query_sorted", "query_saved", "query_view",
+                    "form_fields", "form_saved", "form_title", "form_labels", "form_layout", "form_size", "form_view"}
 BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 PC_CHECK_TYPES_BY_LANG = {"database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
@@ -6772,6 +6835,9 @@ def acc_base_problem(base):
         names_of = [f[0] for t in tables if t["name"] == x["of"] for f in t["fields"]]
         if x in base.get("queries", []) and (bool(base.get("query")) != ("grid" in x) or any(c[0] not in names_of or set(c[1] if len(c) > 1 else {}) - {"sort", "show", "criteria", "or"} for c in x.get("grid", []))):
             return f'the query {x["name"]} needs "grid" (with "query": true) or "fields", and only fields of {x["of"]}'
+        boxes = [b if isinstance(b, list) else [b] for b in x.get("boxes", [])]   # a form that can be changed ("form": true)
+        if x in base.get("forms", []) and (set(x) - ({"name", "of", "title", "layout", "boxes", "view", "unsaved"} if base.get("form") else {"name", "of", "title", "fields", "where"}) or x.get("layout", "columnar") not in ("columnar", "tabular") or any(b[0] not in names_of or set(b[1] if len(b) > 1 else {}) - {"label", "width"} for b in boxes)):
+            return f'the form {x["name"]} has a setting that js/access-course.js does not know, or a field that {x["of"]} does not have'
     if any(set(x) != {"name", "text"} for x in base.get("import", [])):
         return 'each file in "import" needs a "name" and its "text"'
     if any(n not in names for n in ([base["open"]] if isinstance(base.get("open"), str) else base.get("open", [])) if n):
@@ -6902,6 +6968,13 @@ def load_pycourse(slug):
                             if not (step["base"].get("query") and {"query_fields": check.get("is"), "query_records": "where" in check, "query_sorted": check.get("by"), "query_saved": check.get("name"), "query_view": check.get("is") in ("result", "design")}[check["type"]]):
                                 sys.exit(f"{where}: a {check['type']} check needs a base with \"query\", and its own settings (see js/access-course.js)")
                             used = [n for w in ([check["where"]] if isinstance(check.get("where"), dict) else check.get("where", [])) for n in w] + [x[0] for x in check.get("by", [])] + (check["is"] if check["type"] == "query_fields" else [])
+                            if any(n not in [f[0] for t in step["base"]["tables"] for f in t["fields"]] for n in used):
+                                sys.exit(f"{where}: a check names a field that is not there: {used}")
+                            continue
+                        if check["type"].startswith("form_"):
+                            if not (step["base"].get("form") and {"form_fields": check.get("is"), "form_saved": check.get("name"), "form_title": check.get("is"), "form_labels": check.get("is"), "form_layout": check.get("is") in ("columnar", "tabular"), "form_size": check.get("fields"), "form_view": check.get("is") in ("form", "layout")}[check["type"]]):
+                                sys.exit(f"{where}: a {check['type']} check needs a base with \"form\", and its own settings (see js/access-course.js)")
+                            used = list(check["is"]) if check["type"] in ("form_fields", "form_labels") else check.get("fields", [])
                             if any(n not in [f[0] for t in step["base"]["tables"] for f in t["fields"]] for n in used):
                                 sys.exit(f"{where}: a check names a field that is not there: {used}")
                             continue
@@ -7086,8 +7159,13 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a table step needs \"table\", \"ask\" and \"explain\"")
                     if step["type"] == "write" and not (step.get("write") and step.get("ask") and step.get("explain")):
                         sys.exit(f"{where}: a write step needs \"write\", \"ask\" and \"explain\"")
-                    if any(not LOGIC_EXPR.fullmatch(str(x)) for x in spec + [logic[k] for k in ("start", "answer") if k in logic]):
+                    listed = [t for x in spec + logic.get("work", []) + [logic[k] for k in ("start", "answer") if k in logic] for t in (x if isinstance(x, list) else [x])]   # two outputs: a list of expressions
+                    if any(not LOGIC_EXPR.fullmatch(str(x)) for x in listed if x != ""):   # "" in "start" is a lamp with no wire
                         sys.exit(f"{where}: an expression has only capital letters, brackets and spaces, such as (A AND B) OR C")
+                    for part in [logic] + [step[k] for k in ("circuit", "table") if isinstance(step.get(k), dict)]:
+                        for k in ("expr", "answer", "start"):
+                            if isinstance(part.get(k), list) and len(part[k]) != len(part.get("outputs", [])):
+                                sys.exit(f"{where}: a list of expressions needs \"outputs\" with one letter for each")
                 if course["lang"] == "sql":   # SQL Basic: a task needs its solution (Submit compares with it) and a known database
                     if step["type"] == "code" and not (step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: an SQL task needs \"checks\" and \"solution\" (the right query: Submit compares the two results)")
@@ -7796,6 +7874,16 @@ def pc_base_static(base):
         lines += [("or", [x.get("or", "") for f, x in grid])] if any(x.get("or") for f, x in grid) else []
         rows = "".join(f'<tr><th scope="row">{h}:</th>' + "".join(f"<td>{esc(v)}</td>" for v in vals) + "</tr>" for h, vals in lines)
         out += f'<p class="acc-staticname">{esc(q["name"])} in Design View</p><div class="acc-staticbox"><table class="acc-static" aria-label="Design grid of the query {esc(q["name"])}"><tbody>{rows}</tbody></table></div>\n'
+    for f in base.get("forms", []) if base.get("form") else []:   # a form: its title, and its labels with the first record (columnar) or the first five (tabular)
+        t = next(t for t in base["tables"] if t["name"] == f["of"])
+        names = [x[0] for x in t["fields"]]
+        boxes = [(names.index(b[0]), (b[1] if len(b) > 1 else {}).get("label", b[0])) for b in (x if isinstance(x, list) else [x] for x in f.get("boxes", names))]
+        val = lambda r, i: esc(acc_value(t["fields"][i][1], r[i], (t["fields"][i][2] if len(t["fields"][i]) > 2 else {}).get("format", "")))
+        out += f'<p class="acc-staticname">{esc(f["name"])} (form)</p><div class="acc-form"><p class="acc-viewtitle">{esc(f.get("title", f["name"]))}</p>'
+        if f.get("layout") == "tabular":
+            out += '<div class="acc-staticbox"><table class="acc-static"><thead><tr>' + "".join(f'<th scope="col">{esc(l)}</th>' for i, l in boxes) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{val(r, i)}</td>" for i, l in boxes) + "</tr>" for r in t.get("rows", [])[:5]) + "</tbody></table></div></div>\n"
+        else:
+            out += "<dl>" + "".join(f'<div><dt>{esc(l)}</dt><dd>{val(t["rows"][0], i) if t.get("rows") else ""}</dd></div>' for i, l in boxes) + f'</dl><p class="acc-viewnote">Record 1 of {len(t.get("rows", []))}</p></div>\n'
     return out
 
 

@@ -3,7 +3,7 @@
 Add one picture with each new section."""
 from section_pics_lib import *
 from make_logic_diagrams import circuit, gate, lamp, OUT as BASIC
-from make_logic2_diagrams import safe_key, stripes, thief
+from make_logic2_diagrams import cookie, monster, numbered, safe_key, stripes, thief
 
 c = Course("logic-course-2")
 
@@ -49,5 +49,23 @@ p.text(292, 240, "A", 21, True)
 p.text(376, 240, "B", 21, True)
 p.raw(safe_key(292, 262, 90, .85) + safe_key(376, 262, 0, .85))
 c.add(3, "section-3-threes.svg", p)
+
+# 4 Bigger Circuits: the half adder, with the cookie shop of the project below
+p = Pic("A circuit with two gates and two lamps: AND goes to lamp C and XOR goes to lamp S. Below, two monsters bring cookies to a red till, and Glitch the gremlin sits on it")
+p.rect(14, 12, 452, 176, PURPLE, 12)
+half = ["A AND B", "A XOR B"]
+for s in numbered(half, 60, -4, 1.04, [(e, 1) for e in half], numbers=False, size=30, outs=("C", "S"))[0]:
+    p.raw(s)
+p.text(372, 86, "1 + 1", 34, True)
+p.text(372, 136, "= 10", 34, True)
+p.rect(14, 202, 452, 126, AMBER, 12)
+for x, col in ((66, "#38bdf8"), (156, "#f472b6")):
+    p.raw(monster(x, 318, col, 1.45) + cookie(x + 30, 304, 1.3))
+p.raw(f'<rect x="222" y="244" width="150" height="74" rx="10" fill="#dc2626" stroke="{INK}" stroke-width="4"/>')
+for x, v in ((242, "1"), (304, "0")):
+    p.raw(f'<rect x="{x}" y="254" width="48" height="54" rx="6" fill="{"#fde047" if v == "1" else "#0f172a"}" stroke="{INK}" stroke-width="3"/>')
+    p.text(x + 24, 294, v, 36, True, fill=INK if v == "1" else "#ffffff")
+p.raw(f'<g transform="translate(376 226) scale(.98)">{art[art.index("</title>") + 8:art.rindex("</svg>")]}</g>')
+c.add(4, "section-4-bigger-circuits.svg", p)
 
 c.patch()

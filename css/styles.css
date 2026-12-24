@@ -9627,6 +9627,25 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .acc-form, .acc-report { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 auto; padding: 14px 18px; border: 1px solid var(--wd-line); border-radius: 6px; } .acc-report { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); overflow-x: auto; }
 .lesson .acc-viewtitle, .acc-viewtitle { margin: 0 0 10px; font-size: 1.2rem; font-weight: 700; color: var(--title); } .lesson .acc-viewnote, .acc-viewnote { margin: 10px 0 0; font-size: 0.9rem; color: var(--text); }
 .acc-form dl { margin: 0; } .acc-form dl div { display: grid; grid-template-columns: 7.5rem minmax(7rem, 11rem); align-items: center; gap: 8px; margin: 0 0 6px; } .acc-form dt { font-weight: 700; } .acc-form dd { min-height: 1.6em; margin: 0; padding: 3px 8px; border: 1px solid var(--wd-line); border-radius: 3px; }
+/* Access Basic, Section 7: a form in Form View (one record, or a table of records) and in Layout View */
+.lesson .acc-ftitle, .acc-ftitle { position: sticky; left: 0; margin: 0; padding: 10px 14px; font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; color: var(--title); background: var(--current-row); border-bottom: 1px solid var(--wd-line); }
+.lesson .lesson-card table.acc-one, table.acc-one { display: block; width: 100%; min-width: 0; margin: 0; border: 0; } .acc-one tbody { display: block; } .lesson .lesson-card .acc-one tr, .acc-one tr { position: relative; display: block; padding: 10px 12px 10px 3.2rem; background: none; }
+.lesson .lesson-card .acc-one td, .acc-one td { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; width: auto; margin: 0 0 8px; padding: 0; text-align: left; color: var(--text); background: none; border: 0; }
+.lesson .lesson-card .acc-one td.acc-mark, .acc-one td.acc-mark { position: absolute; inset: 0 auto 0 0; display: block; width: 2.4rem; margin: 0; background: var(--table-head); border-right: 1px solid var(--wd-line); } .acc-one .acc-pick { align-items: flex-start; padding-top: 8px; }
+.acc-flabel { flex: 0 0 8rem; font-weight: 700; overflow-wrap: anywhere; } .acc-one .acc-cell { flex: 0 1 auto; max-width: 100%; height: 38px; background: var(--surface); border: 1px solid var(--wd-line); border-radius: 3px; text-overflow: clip; } .acc-one .is-locked .acc-cell { background: var(--table-head); }
+.acc-one td.is-found .acc-cell { color: #1f1f1f; background: #ffe98a; box-shadow: 0 0 0 3px var(--wd-blue); } .acc-one .has-list .acc-drop { position: static; height: 38px; margin-left: -44px; } .acc-one .acc-tick { flex: 0 0 auto; }
+.acc-search { flex: 0 1 8rem; min-width: 5.500rem; height: 38px; box-sizing: border-box; padding: 0 8px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; } .acc-search::placeholder { color: var(--text); opacity: 0.8; } .acc-search:focus-visible { outline: 3px solid var(--focus); outline-offset: -1px; }
+.acc-ltitle, .acc-llabel { box-sizing: border-box; font: inherit; font-weight: 700; color: var(--text); background: none; border: 1px dashed var(--wd-line); border-radius: 3px; } .acc-ltitle { display: block; width: calc(100% - 24px); margin: 10px 12px 4px; padding: 4px 8px; min-height: 42px; font-size: 1.25rem; color: var(--title); }
+.acc-llabel { flex: 0 0 8rem; width: 8rem; min-height: 38px; padding: 2px 6px; } :is(.acc-ltitle, .acc-llabel, .acc-lval):focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
+.acc-litems { position: relative; padding: 6px 12px 10px; } .acc-litem { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 3px 4px; border-radius: 4px; } .acc-litem.is-sel { background: var(--acc-cur); }
+.acc-lbox { position: relative; display: block; max-width: 100%; box-sizing: border-box; } .acc-lval { display: block; width: 100%; min-height: 38px; box-sizing: border-box; padding: 0 9px; overflow: hidden; font: inherit; text-align: left; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 3px; cursor: move; }
+.acc-lline { display: block; overflow: hidden; line-height: 34px; white-space: nowrap; } .is-sel .acc-lval { border-color: var(--wd-blue); box-shadow: inset 0 0 0 1px var(--wd-blue); } .acc-lsize { position: absolute; top: 0; right: -9px; width: 18px; height: 100%; cursor: ew-resize; touch-action: none; }
+.acc-lsize::after { content: ""; position: absolute; top: 9px; right: 6px; bottom: 9px; width: 5px; background: var(--wd-blue); border-radius: 3px; } .acc-litem.is-drag { opacity: 0.6; } .acc-litem.is-before { box-shadow: 0 -4px 0 var(--wd-blue); } .acc-litem.is-after { box-shadow: 0 4px 0 var(--wd-blue); }
+.is-tab .acc-litems { display: flex; gap: 6px; } .is-tab .acc-litem { flex: 0 0 auto; display: block; box-sizing: content-box; } .is-tab .acc-llabel { width: 100%; margin-bottom: 3px; } .is-tab .acc-litem.is-before { box-shadow: -4px 0 0 var(--wd-blue); } .is-tab .acc-litem.is-after { box-shadow: 4px 0 0 var(--wd-blue); } .is-tab .acc-ltitle { position: sticky; left: 12px; }
+.acc-fpanel { padding: 8px 12px 10px; border-top: 3px double var(--wd-line); background: var(--surface); } .acc-fpanel[hidden] { display: none; } .acc-fpanel .acc-findbtns { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; } .acc-fb:disabled { opacity: 0.55; }
+.acc-pickers { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; margin: 10px 0; } .acc-picker { min-height: 9rem; border: 1px solid var(--wd-line); border-radius: 5px; overflow: hidden; } .lesson .lesson-card .acc-picker :is(ul, li), .acc-picker :is(ul, li) { margin: 0; padding: 0; list-style: none; }
+.lesson .acc-picker li::before, .lesson .acc-picker li::marker { content: none; } .acc-picker .acc-qfield { min-height: 40px; padding: 2px 8px; overflow-wrap: anywhere; } .acc-pickbtns { display: flex; flex-direction: column; justify-content: center; gap: 6px; } .acc-card .acc-pb { min-width: 44px; margin: 0; padding: 4px 6px; } .lesson .acc-wnote, .acc-wnote { margin: 6px 0 12px; }
+.is-small .acc-litem, .is-small.acc-app .acc-one td { align-items: flex-start; } .is-small .acc-one td:not(.acc-yesno) .acc-flabel, .is-small .acc-lay:not(.is-tab) .acc-llabel { flex: 1 0 100%; width: 100%; } .is-small .acc-search { flex: 1 1 100%; height: 42px; }
 .acc-example { margin: 14px 0; }
 .xl-inexcel.acc-inacc { border-color: var(--wd-blue); background: color-mix(in srgb, var(--wd-blue) 8%, var(--surface)); } .xl-inexcel.acc-inacc .xl-inexcel-icon { color: var(--wd-blue); }
 /* Small screens: the Navigation Pane is a bar above the table that opens and closes */
@@ -10024,6 +10043,8 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-proof { margin-top: 10px; }
 .lb-proof .lesson-table { width: auto; min-width: 0; margin: 8px 0 0; }
 .lb-proof :is(th, td) { width: 3.2rem; padding: 6px 8px; text-align: center; }
+@media (max-width: 479.98px) { .lb-proof .lb-table:has(th:nth-child(8)) :is(th, td) { width: auto; min-width: 1.8rem; padding: 6px 2px; } }   /* a full adder: three inputs, P, Q, R, C and S */
+@media (max-width: 359.98px) { .lb-proof .lb-table:has(th:nth-child(6)) :is(th, td) { width: auto; min-width: 1.8rem; padding: 6px 2px; } }
 /* Full screen: a shorter board, and Undo, zoom and Submit share a row, so the buttons stay on screen. The picture stays in view */
 .lb--full { display: flex; flex-flow: row wrap; align-content: flex-start; align-items: flex-start; gap: 8px 16px; }
 .lb--full > * { flex: 1 1 100%; min-width: 0; margin-top: 0; margin-bottom: 0; }
@@ -10142,6 +10163,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .lb-pick--long label { font-weight: 400; }
 .lb-select, .lb-expr { min-height: 44px; padding: 6px 10px; font: 700 1rem Consolas, monospace; color: var(--text); background: var(--surface); border: 2px solid var(--text-muted); border-radius: 6px; }
 .lb-expr { width: min(16rem, calc(100% - 3rem)); }
+.lb-q-list--seven .lb-expr { width: min(21rem, calc(100% - 3rem)); }   /* a circuit with four gates: about 30 characters */
 .lb-write { margin-top: 14px; }
 .lb-write .lb-sum { margin: 0 0 12px; font-weight: 700; }   /* the "write an expression" step */
 .lb-write .lb-expr { width: min(26rem, calc(100% - 3rem)); }
@@ -10705,3 +10727,39 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 @media (prefers-reduced-motion: reduce) { .bc-hud-part.is-pop { animation: none; } }
 .bc-block--lose-life .bc-block-word, .bc-block--game-over .bc-block-word { line-height: 1; white-space: normal; text-align: center; }
 .bc-block--lose-life:not(.bc-block--mini) .bc-block-ico, .bc-block--game-over:not(.bc-block--mini) .bc-block-ico { height: 42%; }
+/* Section 4, Surprise!: the dice above the snow, the Roll, If dice and New {gift} blocks, and a new {gift} that comes on the snow. */
+.bc-hud-dice { overflow: visible; }
+@media (max-width: 420px) { .bc-hud--three { gap: 4px; } .bc-hud--three .bc-hud-part { padding: 1px 5px; gap: 3px; font-size: .95rem; } }     /* score, lives and dice on one row */
+.bc-hud-face { fill: #fff; stroke: #6d28d9; stroke-width: 5; }
+.bc-block--roll { background: #6d28d9; box-shadow: 0 5px 0 #4c1d95; }
+.bc-block--roll:active { box-shadow: 0 2px 0 #4c1d95; }
+.bc-block--new-gift { background: #c2410c; box-shadow: 0 5px 0 #7c2d12; }
+.bc-block--new-gift:active { box-shadow: 0 2px 0 #7c2d12; }
+.bc-block--if-dice { background: var(--bc-if); box-shadow: 0 5px 0 var(--bc-if-edge); border-radius: 8px 24px 8px 24px; }
+.bc-block--if-dice:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
+.bc-block--new-gift .bc-block-word { line-height: 1; white-space: normal; text-align: center; }
+.bc-block--new-gift:not(.bc-block--mini) .bc-block-ico { height: 42%; }
+.bc-new-gift { animation: bc-new-gift .4s ease-out; }
+@keyframes bc-new-gift { from { transform: scale(0); } 70% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .bc-new-gift { animation: none; } }
+/* Section 5, And, Or, Not: one if block with two questions. The block and the word (and / or, a button) are on the left, the two questions on the right. */
+.bc-block--if-and, .bc-block--if-or, .bc-block--if-not { background: var(--bc-if); box-shadow: 0 5px 0 var(--bc-if-edge); border-radius: 8px 24px 8px 24px; }
+.bc-block--if-and:active, .bc-block--if-or:active, .bc-block--if-not:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
+.bc-ask-two { display: contents; }
+.bc-if > .bc-loop-head:has(> .bc-ask-two) { display: grid; grid-template-columns: auto auto; justify-items: center; align-items: center; gap: 8px 6px; }
+.bc-ask-word { min-width: 50px; min-height: 44px; padding: 2px 8px; border: 2px solid var(--bc-if); border-radius: 22px; background: var(--bc-if); color: #fff; font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+.bc-ask-word:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.bc-app--lesson .bc-ask-word { cursor: default; }
+.bc-ask-two .bc-ask-num { position: relative; }
+.bc-ask-two .bc-loop-count { min-width: 104px; }
+.bc-ask-num[data-answer] .bc-loop-count { border-color: #64748b; box-shadow: 0 0 0 2px #64748b; }
+.bc-ask-num[data-answer="Yes"] .bc-loop-count { border-color: #15803d; box-shadow: 0 0 0 2px #15803d; }
+.bc-ask-num[data-answer]::after { content: attr(data-answer); position: absolute; bottom: -7px; left: -5px; z-index: 2; padding: 0 7px; border-radius: 10px; background: #475569; color: #fff; font-size: .8rem; font-weight: 800; }
+.bc-ask-num[data-answer="Yes"]::after { background: #15803d; }
+@media (max-width: 420px), (min-width: 900px) and (max-width: 1199px) {     /* score / more than / 2 on three lines, so a question and its two buttons fit on one row */
+  .bc-app:not(.bc-app--lesson) .bc-ask-two .bc-loop-count { min-width: 56px; line-height: 1.15; }
+  .bc-app:not(.bc-app--lesson) .bc-ask-two .bc-loop-word > span { display: block; text-align: center; }
+  .bc-app--lesson .bc-ask-two .bc-loop-count { min-width: 92px; }
+  .bc-if > .bc-loop-head:has(> .bc-ask-two) { gap: 6px 2px; }
+}
+@media (max-width: 360px) { .bc-app:not(.bc-app--lesson) .bc-if > .bc-loop-head:has(> .bc-ask-two) { grid-template-columns: auto; } .bc-ask-two .bc-ask-num { flex-wrap: wrap; justify-content: center; } }     /* the smallest phones: one under the other */

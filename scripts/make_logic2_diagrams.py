@@ -558,16 +558,15 @@ def section_3b():
     write("two-key-safe", "two-key-safe", parts)
 
 
-def numbered(expr, x, y, s, gates, stage=9, numbers=True, size=28):
+def numbered(expr, x, y, s, gates, stage=9, numbers=True, size=28, outs=("X",), room=0):
     """A circuit of any size from the build board, drawn in stages (Section 4). gates: [(expression of the gate, stage)], in the order P, Q, R, X.
-    A gate that is written twice in the expression is drawn once. X is drawn with the last stage. numbers: 1, 2, 3 in the gates, not their names.
+    A gate that is written twice in the expression is drawn once. X is drawn with the gate that feeds it. outs: ("C", "S") when expr is a list. room: a wider circuit, so that dots are not close together. numbers: 1, 2, 3 in the gates, not their names.
     x, y: the letters' left edge and the height of row 0. Returns (parts, right edge, {expression: (x, y)}, dots)."""
-    order = sorted(set(re.findall(r"\b[A-Z]\b", expr)))
-    m = json.loads(subprocess.run(["node", str(Path(__file__).with_name("logic_layout.js")), json.dumps([expr, order, 0])], capture_output=True, text=True, check=True).stdout)
+    order = sorted(set(re.findall(r"\b[A-Z]\b", expr if isinstance(expr, str) else " ".join(expr))))
+    m = json.loads(subprocess.run(["node", str(Path(__file__).with_name("logic_layout.js")), json.dumps([expr, order, room, list(outs)])], capture_output=True, text=True, check=True).stdout)
     X, Y = lambda v: x + (v - 46) * s, lambda v: y + (v - 38) * s
     level = {e: k for e, k in gates}
-    last = max(level.values())
-    when = {p["id"]: 0 if p["type"] == "in" else last if p["type"] == "out" else level[p["says"]] for p in m["parts"]}
+    when = {p["id"]: 0 if p["type"] == "in" else level[p["says"]] for p in m["parts"]}
     seen = [w for w in m["wires"] if when[w["to"]] <= stage]
     step = lambda k: f"M{X(float(k[2])):.1f} {Y(float(k[3])):.1f}" if k[1] == "M" else f"H{X(float(k[2])):.1f}" if k[1] == "H" else f"V{Y(float(k[2])):.1f}"
     parts = [f'<path d="{re.sub(r"([MHV])([0-9.]+)(?: ([0-9.]+))?", step, w["d"])}" stroke="{INK}" stroke-width="3.5" fill="none" stroke-linejoin="round"/>' for w in seen]
@@ -580,14 +579,22 @@ def numbered(expr, x, y, s, gates, stage=9, numbers=True, size=28):
             parts.append(text(round(X(39)), round(py + size * .36), p["id"], size=size, bold=True))
         elif p["type"] == "out":
             right = px + size * 1.1
-            parts += [text(round(px + size * .6), round(py + size * .36), "X", size=size, bold=True)] if stage >= last else []
+            parts += [text(round(px + size * .6), round(py + size * .36), p["id"], size=size, bold=True)] if stage >= when[p["id"]] else []
         elif when[p["id"]] <= stage:
             where[p["says"]] = (px, py)
             k = [e for e, _ in gates].index(p["says"])
             parts += gate(p["type"], px, py, 1.2 * s, name=not numbers, sw=3.5, lead=6)[0]
             if numbers:
-                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if k == len(gates) - 1 else PURPLE, 15)
+                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if any(w["from"] == p["id"] and w["to"] in outs for w in m["wires"]) else PURPLE, 15)
     return parts, right, where, dots
+
+
+def middle(expr, outs=("X",)):
+    """The height of the middle of numbered(expr, 0, 0, 1): multiply it by the scale."""
+    order = sorted(set(re.findall(r"\b[A-Z]\b", expr if isinstance(expr, str) else " ".join(expr))))
+    m = json.loads(subprocess.run(["node", str(Path(__file__).with_name("logic_layout.js")), json.dumps([expr, order, 0, list(outs)])], capture_output=True, text=True, check=True).stdout)
+    ends = [p["y"] + k * (12 if p["type"] in ("in", "out") else 26) for p in m["parts"] for k in (-1, 1)]
+    return (min(ends) + max(ends)) / 2 - 38
 
 
 TINTS = (PURPLE, AMBER, GREEN)   # columns P, Q and R. X is blue
@@ -761,7 +768,166 @@ def section_4a():
     write("bigger-shared-gate", "s4-shared", parts + [text(320, 456, "Both purple parts are the same gate.", size=24, bold=True, fill=PURPLE[1])])
 
 
-PARTS = {"3a": section_3a, "3b": section_3b, "4a": section_4a}   # "python3 scripts/make_logic2_diagrams.py 4a" draws only Section 4, lessons 1 to 4
+def cookie(x, y, s=1.0):
+    chips = "".join(f'<circle cx="{a}" cy="{b}" r="2.4" fill="#451a03"/>' for a, b in ((-4, -4), (4, -3), (-2, 4), (5, 5)))
+    return f'<g transform="translate({x} {y}) scale({s})"><circle r="11" fill="#d97706" stroke="{INK}" stroke-width="2"/>{chips}</g>'
+
+
+def monster(x, y, colour, s=1.0):
+    """The furry monster of the live pictures (js/logic-scenes.js), standing on y."""
+    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M-12 -48l-7 -13M12 -48l7 -13" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><circle cx="-20" cy="-62" r="4" fill="#facc15" stroke="{INK}" stroke-width="2"/><circle cx="20" cy="-62" r="4" fill="#facc15" stroke="{INK}" stroke-width="2"/>'
+            f'<path d="M-24 0Q-30 -26 -22 -40L-16 -46L-9 -45L-3 -52L4 -46L12 -49L17 -42L23 -38Q30 -24 24 0L15 -5L8 0L0 -5L-8 0L-15 -5Z" fill="{colour}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>'
+            f'<circle cx="-8" cy="-32" r="7" fill="#ffffff" stroke="{INK}" stroke-width="2"/><circle cx="8" cy="-32" r="7" fill="#ffffff" stroke="{INK}" stroke-width="2"/><circle cx="-7" cy="-31" r="2.4" fill="{INK}"/><circle cx="7" cy="-31" r="2.4" fill="{INK}"/><path d="M-9 -20q9 10 18 0z" fill="#7f1d1d" stroke="{INK}" stroke-width="2"/></g>')
+
+
+def cells(x, y, rows, cw, rh, size, fills):
+    """A small table. rows: lists of text. fills: a colour for each column; the first row is the headings."""
+    out = []
+    for r, row in enumerate(rows):
+        for c, v in enumerate(row):
+            out += [f'<rect x="{x + c * cw}" y="{y + r * rh}" width="{cw}" height="{rh}" fill="{fills[c]}" stroke="{LINE}" stroke-width="2"/>', text(round(x + (c + .5) * cw), round(y + (r + .5) * rh + size * .36), v, size=size, bold=not r or c >= len(row) - 2)]
+    return out
+
+
+def section_4b():
+    """Section 4, lessons 5 and 6: the half adder and the full adder (24 Dec 2026). C is amber and S is blue in all of them."""
+    CS, half, w = ("C", "S"), ["A AND B", "A XOR B"], "#ffffff"
+    code = lambda x, y, t, size=30: text(x, y, t, size=size, bold=True, mono=True, anchor="start")
+    one = [("A AND B", 1), ("A XOR B", 2)]
+
+    # 5. Four sums
+    parts = [head("Add two bits in binary")]
+    for k, (a, b) in enumerate(((0, 0), (0, 1), (1, 0), (1, 1))):
+        x, y, c, s_ = 16 + 156 * k, 62, a & b, a ^ b
+        parts += [box(x, y, 140, 288, PURPLE if k == 3 else GREY), f'<rect x="{x + 14}" y="{y + 12}" width="54" height="232" rx="6" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="2"/><rect x="{x + 72}" y="{y + 12}" width="54" height="232" rx="6" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="2"/>',
+                  text(x + 41, y + 44, "C", size=26, bold=True, fill=AMBER[1]), text(x + 99, y + 44, "S", size=26, bold=True, fill=BLUE[1]), mono(x + 99, y + 100, a, 40), mono(x + 99, y + 152, b, 40), mono(x + 41, y + 152, "+", 34),
+                  f'<path d="M{x + 16} {y + 176}H{x + 124}" stroke="{INK}" stroke-width="4"/>', mono(x + 41, y + 228, c, 44), mono(x + 99, y + 228, s_, 44), text(x + 70, y + 273, f"is {a + b}", size=24, bold=True)]
+    write("adder-four-sums", "s4-columns", parts + [box(16, 364, 300, 104, AMBER), text(166, 404, "C is the carry", size=26, bold=True), text(166, 442, "It moves to the left", size=23), box(328, 364, 296, 104, BLUE), text(476, 404, "S is the sum", size=26, bold=True), text(476, 442, "It stays in this column", size=23)])
+
+    # 5. Match each column with a gate
+    rows = [["A", "B", "C", "S"], [0, 0, 0, 0], [0, 1, 0, 1], [1, 0, 0, 1], [1, 1, 1, 0]]
+    parts = [head("Which gate makes each column?"), *cells(24, 74, rows, 62, 62, 30, [w, w, AMBER[0], BLUE[0]])]
+    for y, kind, col, name, why in ((74, "AND", AMBER, "C = A AND B", "1 only when both are 1"), (236, "XOR", BLUE, "S = A XOR B", "1 when they are different")):
+        g, ox, ys = gate(kind, 320, y + 50, 1.5, name=False, sw=3.2)
+        parts += [box(292, y, 332, 148, col), *g, text(ox + 40, y + 60, kind, size=30, bold=True, fill=col[1], anchor="start"), text(458, y + 110, name, size=25, bold=True, mono=True), text(458, y + 137, why, size=21)]
+    write("adder-match-the-gates", "s4-match", parts + [box(16, 400, 608, 66, PURPLE), text(320, 442, "Row 1, 1 reads 10. That is 2 in binary.", size=26, bold=True)])
+
+    # 5. The parts of both expressions
+    parts = [head("Two outputs, two expressions")]
+    for y, out, kind, col, says in ((62, "C", "AND", AMBER, "C is the carry"), (264, "S", "XOR", BLUE, "S is the sum")):
+        size, cw = 50, 30
+        t = f"{out} = A {kind} B"
+        x0 = 320 - len(t) * cw / 2
+        parts += [box(16, y, 608, 190, col), f'<rect x="{x0 - 6}" y="{y + 46}" width="{cw + 12}" height="62" rx="8" fill="#ffffff" stroke="{col[1]}" stroke-width="3"/><rect x="{x0 + 6 * cw - 6}" y="{y + 46}" width="{3 * cw + 12}" height="62" rx="8" fill="#ffffff" stroke="{col[1]}" stroke-width="3"/>',
+                  text(f"{x0:.0f}", y + 95, t, size=size, bold=True, mono=True, anchor="start").replace(" xml:space", f' textLength="{len(t) * cw}" xml:space'),
+                  text(round(x0 + cw / 2), y + 34, "Lamp", size=22, bold=True, fill=col[1]), text(round(x0 + 7.5 * cw), y + 34, "Gate", size=22, bold=True, fill=col[1]),
+                  f'<path d="M{x0 + 4.5 * cw} {y + 112}v14H{x0 + 10.5 * cw}v-14" fill="none" stroke="{INK}" stroke-width="3"/>', text(round(x0 + 7.5 * cw), y + 150, "The same two inputs", size=22), text(320, y + 179, says, size=23, bold=True)]
+    write("adder-half-parts", "s4-parts-5", parts)
+
+    # 5. The table in two steps
+    parts = [head("One column for each lamp")]
+    for k, (label, how, col) in enumerate((("Column C", "A AND B", AMBER), ("Column S", "A XOR B", BLUE))):
+        x = 24 + 312 * k
+        shown = [r[:3 + k] + [""] * (1 - k) if n else r for n, r in enumerate(rows)]
+        parts += [box(x - 8, 60, 296, 88, col), *number(x + 22, 104, k + 1, col, 18), text(x + 52, 96, label, size=25, bold=True, anchor="start", fill=col[1]), text(x + 52, 130, how, size=25, bold=True, anchor="start"),
+                  *cells(x, 162, shown, 70, 48, 28, [w, w, AMBER[0], BLUE[0] if k else w])]
+    write("adder-half-table", "s4-table-5", parts + [box(16, 414, 608, 54, PURPLE), text(320, 449, "Read C, then S: 00, 01, 01, 10", size=26, bold=True)])
+
+    # 5. Circuit to expression, and expression to circuit
+    draw = lambda *a, **k: numbered(half, *a, outs=CS, **k)
+    s = 1.6
+    right, mid = draw(0, 0, s, one)[1], middle(half, CS)
+    parts = [head("From circuit to expression"), box(16, 56, 608, 268, WHITE), *draw((640 - right) / 2, 190 - mid * s, s, one, size=34)[0]]
+    for k, (t, col, why) in enumerate((("C = A AND B", AMBER, "goes to lamp C"), ("S = A XOR B", BLUE, "goes to lamp S"))):
+        y = 334 + k * 68
+        parts += [box(16, y, 608, 62, col), *number(48, y + 31, k + 1, BLUE, 18), text(78, y + 40, why, size=24, bold=True, anchor="start"), mono(604, y + 41, t, 32, anchor="end")]
+    write("adder-half-to-expression", "s4-expr-5", parts)
+    parts, s = [], 1.36
+    for k, (title, more, col) in enumerate((("1. Lamp C", ["Join A and B to AND.", "Join AND to C."], AMBER), ("2. Lamp S", ["A and B split.", "Join them to XOR too.", "Join XOR to S."], BLUE))):
+        y = 6 + k * 236
+        parts += [box(8, y, 624, 230, col), text(24, y + 46, title, size=27, bold=True, anchor="start"), *[text(24, y + 88 + j * 32, t, size=22, anchor="start") for j, t in enumerate(more)], *draw(292, y + 115 - mid * s, s, one, stage=k + 1, size=32)[0]]
+    write("adder-half-to-circuit", "s4-circuit-5", parts)
+
+    # 6. The shop
+    lamp_ = lambda x, y, n: f'<rect x="{x}" y="{y}" width="62" height="72" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="4"/>' + text(x + 31, y + 52, "?", size=46, bold=True, fill="#fde047") + text(x + 31, y - 12, n, size=28, bold=True, fill="#ffffff")
+    parts = [head("The monster cookie shop"), f'<rect x="16" y="62" width="608" height="334" rx="10" fill="#ede9fe"/><path d="M16 336H624V386a10 10 0 0 1 -10 10H26a10 10 0 0 1 -10 -10Z" fill="#7c2d12"/>']
+    for x, n, col in ((78, "A", "#38bdf8"), (186, "B", "#f472b6"), (294, "E", "#a3e635")):
+        parts += [monster(x, 338, col, 1.85), cookie(x + 34, 322, 1.6), f'<circle cx="{x}" cy="368" r="20" fill="#ffffff" stroke="{INK}" stroke-width="3"/>', text(x, 377, n, size=26, bold=True)]
+    parts += [f'<rect x="372" y="288" width="238" height="50" rx="8" fill="#64748b" stroke="{INK}" stroke-width="4"/><rect x="394" y="158" width="194" height="134" rx="14" fill="#dc2626" stroke="{INK}" stroke-width="4"/>', lamp_(416, 206, "C"), lamp_(504, 206, "S"),
+              f'<g transform="translate(436 52) scale(1.24)">{glitch_art()}</g>', box(16, 406, 608, 62, AMBER), text(320, 446, "0 or 1 cookie each. How many in all?", size=27, bold=True)]
+    write("adder-cookie-shop", "s4-shop", parts)
+
+    # 6. Three bits
+    parts = [head("Count the 1s, then write it in binary")]
+    for k, (a, c, s_) in enumerate((("0 + 0 + 0", 0, 0), ("1 + 0 + 0", 0, 1), ("1 + 1 + 0", 1, 0), ("1 + 1 + 1", 1, 1))):
+        y = 104 + k * 76
+        parts += [box(16, y, 608, 68, PURPLE if k == 3 else GREY), *[cookie(48 + j * 36, y + 34, 1.35) for j in range(k)], mono(272, y + 46, a, 32), text(384, y + 45, "=", size=32, bold=True),
+                  f'<rect x="410" y="{y + 8}" width="52" height="52" rx="6" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="3"/><rect x="468" y="{y + 8}" width="52" height="52" rx="6" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="3"/>', mono(436, y + 46, c, 34), mono(494, y + 46, s_, 34), text(570, y + 45, f"is {k}", size=28, bold=True)]
+    write("adder-three-bits", "s4-three-bits", parts + [text(436, 92, "C", size=28, bold=True, fill=AMBER[1]), text(494, 92, "S", size=28, bold=True, fill=BLUE[1]), text(272, 92, "A + B + E", size=26, bold=True), text(320, 442, "The order does not matter: 0 + 1 + 1 is 10 too.", size=24, bold=True)])
+
+    # 6. The full adder: the parts, with a line under each pair of brackets
+    P, Q, R = PURPLE, GREEN, ("#ffe4e6", "#be123c")
+    size, cw = 34, 34 * .6
+    parts = [head("What each pair of brackets does"), box(16, 56, 608, 100, BLUE), box(16, 164, 608, 190, AMBER)]
+    for x0, y, t, marks in ((90, 96, "S = (A XOR B) XOR E", [("(A XOR B)", "P", P, 14)]), (90, 202, "C = (A AND B)", []), (90, 300, "OR (E AND (A XOR B))", [("(A XOR B)", "P", P, 14)])):
+        parts.append(text(x0, y, t, size=size, bold=True, mono=True, anchor="start").replace(" xml:space", f' textLength="{len(t) * cw:.0f}" xml:space'))
+        for m, label, col, dy in marks:
+            a, b = x0 + t.index(m) * cw + 3, x0 + (t.index(m) + len(m)) * cw - 3
+            parts += [f'<path d="M{a:.0f} {y + dy}v8H{b:.0f}v-8" fill="none" stroke="{col[1]}" stroke-width="4"/>', text(round((a + b) / 2), y + dy + 34, label, size=26, bold=True, fill=col[1])]
+    a, b = 90 + 4 * cw + 3, 90 + 13 * cw - 3
+    parts += [f'<path d="M{a:.0f} 214v8H{b:.0f}v-8" fill="none" stroke="{Q[1]}" stroke-width="4"/>', text(round(b) + 24, 226, "Q", size=26, bold=True, fill=Q[1])]
+    a, b = 90 + 3 * cw + 3, 90 + 20 * cw - 3   # all of (E AND (A XOR B)): the line is above it
+    parts += [f'<path d="M{a:.0f} 270v-8H{b:.0f}v8" fill="none" stroke="{R[1]}" stroke-width="4"/>', text(round(b) + 24, 274, "R", size=26, bold=True, fill=R[1])]
+    for x, y, t, col, wide in ((16, 364, "P = A XOR B", P, 200), (220, 364, "Q = A AND B", Q, 200), (424, 364, "R = E AND P", R, 200), (16, 420, "C = Q OR R", AMBER, 302), (322, 420, "S = P XOR E", BLUE, 302)):
+        parts += [box(x, y, wide, 48, col), text(x + wide / 2, y + 33, t, size=24, bold=True)]
+    write("adder-full-parts", "s4-parts-6", parts)
+
+    # 6. The table
+    C, S = "(A AND B) OR (E AND (A XOR B))", "(A XOR B) XOR E"
+    full, work = [C, S], ["A XOR B", "A AND B", "E AND (A XOR B)"]
+    cols = (P, Q, R, AMBER, BLUE)
+    done, parts = tt(full, 12, 104, cw=47, rh=40, size=24, work=work, outs=CS), [head("Fill in one column at a time")]
+    for k in range(0, len(done), 2):
+        c, col = k // 2 % 8, None
+        parts += [re.sub(r'fill="[^"]+"', f'fill="{cols[c - 3][0]}"', done[k], count=1) if c >= 3 else done[k], done[k + 1]]
+    for k, (n, how) in enumerate((("P", "A XOR B"), ("Q", "A AND B"), ("R", "E AND P"), ("C", "Q OR R"), ("S", "P XOR E"))):
+        parts += [*number(12 + (3.5 + k) * 47, 80, k + 1, cols[k], 16), box(400, 104 + k * 72, 226, 66, cols[k]), *number(426, 137 + k * 72, k + 1, cols[k], 16), text(450, 131 + k * 72, f"Column {n}", size=21, bold=True, anchor="start", fill=cols[k][1]), text(450, 159 + k * 72, how, size=23, bold=True, anchor="start")]
+    write("adder-full-table", "s4-table-6", parts)
+
+    # 6. Circuit to expression, and expression to circuit
+    order = [("A XOR B", 1), ("A AND B", 3), ("E AND (A XOR B)", 3), (C, 3), (S, 2)]
+    draw = lambda *a, **k: numbered(full, *a, outs=CS, room=600, **k)
+    s, mid = .88, middle(full, CS)
+    parts = [head("From circuit to expression"), box(16, 54, 608, 230, WHITE), *draw((640 - draw(0, 0, s, order)[1]) / 2, 169 - mid * s, s, order)[0]]
+    for k, (t, col) in enumerate((("(A XOR B)", PURPLE), ("(A AND B)", PURPLE), ("(E AND (A XOR B))", PURPLE), (f"C = {C}", AMBER), (f"S = {S}", BLUE))):
+        y = 291 + k * 37
+        parts += [box(16, y, 608, 34, col), *number(40, y + 17, k + 1, BLUE if k > 2 else PURPLE, 14), text(64, y + 25, f"Gate {k + 1}", size=21, bold=True, anchor="start"), mono(612, y + 25, t, 22, anchor="end")]
+    write("adder-full-to-expression", "s4-expr-6", parts)
+    parts, y = [], 5   # each step shows only its own part of the circuit, so the gates stay big
+    for k, (title, more, col, tall, e, outs, stage) in enumerate((("1. Shared gate", ["XOR takes A and B."], PURPLE, 96, S, ("S",), 1), ("2. Lamp S", ["XOR takes gate 1", "and E. Join it to S."], BLUE, 150, S, ("S",), 2), ("3. Lamp C", ["Two AND gates.", "Then OR. Join", "it to C."], AMBER, 216, full, CS, 3))):
+        s = (.86, .82, .84)[k]
+        at = y + tall / 2 - middle(e if k else "A XOR B", outs if k else ("X",)) * s
+        drawn = numbered(e if k else "A XOR B", 268 if k < 2 else 198, at + 3 * (k == 2), s, order, stage=stage, size=26, outs=outs if k else ("X",), room=(0, 0, 560)[k])[0]
+        parts += [box(8, y, 624, tall, col), text(24, y + 38, title, size=24, bold=True, anchor="start"), *[text(24, y + 72 + j * 28, t, size=21, anchor="start") for j, t in enumerate(more)], *(drawn if k else [p.replace(BLUE[1], PURPLE[1]) for p in drawn if ">X<" not in p])]
+        y += tall + 5
+    write("adder-full-to-circuit", "s4-circuit-6", parts)
+
+    # 6. One full adder for each column: 3 + 3 = 6
+    parts = [head("One full adder for each column")]
+    for k, (a, b, e, c, s_, name) in enumerate(((0, 0, 1, 0, 1, "Left"), (1, 1, 1, 1, 1, "Middle"), (1, 1, 0, 1, 0, "Right"))):
+        x = 68 + k * 192
+        parts += [mono(x + 38, 92, a, 36), mono(x + 98, 92, b, 36), arrow(f"M{x + 38} 104V146", color=INK, width=4), arrow(f"M{x + 98} 104V146", color=INK, width=4),
+                  box(x, 152, 136, 118, PURPLE), text(x + 38, 180, "A", size=22, bold=True, fill=PURPLE[1]), text(x + 98, 180, "B", size=22, bold=True, fill=PURPLE[1]), text(x + 68, 218, "Full adder", size=23, bold=True), text(x + 68, 258, "S", size=22, bold=True, fill=BLUE[1]), text(x + 14, 246, "C", size=22, bold=True, fill=AMBER[1]), text(x + 122, 246, "E", size=22, bold=True, fill=INK),
+                  arrow(f"M{x + 68} 272V318", color=BLUE[1], width=4), f'<rect x="{x + 38}" y="324" width="60" height="58" rx="8" fill="{BLUE[0]}" stroke="{BLUE[1]}" stroke-width="3"/>', mono(x + 68, 367, s_, 40)]
+        if k:   # the carry goes to E of the next column on the left
+            parts += [arrow(f"M{x} 236H{x - 50}", color=AMBER[1], width=5), text(x - 26, 220, c, size=27, bold=True, fill=AMBER[1])]
+        else:
+            parts += [text(30, 245, c, size=27, bold=True, fill=AMBER[1]), f'<path d="M{x} 236H42" stroke="{AMBER[1]}" stroke-width="5"/>']
+    parts += [text(606, 245, 0, size=27, bold=True), f'<path d="M596 236H588" stroke="{INK}" stroke-width="4"/>', box(16, 400, 608, 68, GREEN), mono(320, 444, "011 + 011 = 110", 32), ]
+    write("adder-row-of-adders", "s4-ripple", parts)
+
+
+PARTS = {"3a": section_3a, "3b": section_3b, "4a": section_4a, "4b": section_4b}   # "python3 scripts/make_logic2_diagrams.py 4a" draws only Section 4, lessons 1 to 4
 
 if __name__ == "__main__":
     wanted = [k for k in PARTS if k in sys.argv]

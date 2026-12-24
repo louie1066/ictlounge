@@ -1,0 +1,123 @@
+{
+ "puzzles": [
+  {"id": "surprise-1", "kind": "game", "cols": 5, "rows": 3, "pip": [0, 2], "score": 0, "presents": [[2, 2]],
+   "events": ["get", "key-up", "key-left", "key-right", "key-down"], "ready": ["key-up", "key-left", "key-right", "key-down"], "into": "get", "blocks": ["new-gift", "score-up", "if-score", "win"], "solution": {"get": ["score-up", {"if": "number", "see": "score", "n": 2, "do": ["win"]}, "new-gift"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"get": ["score-up", {"if": "number", "see": "score", "n": 2, "do": ["win"]}], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "The player needs more than 2 points to win. But there is only one {gift} on the snow! Add the block that brings a new one.",
+   "tip": "The card runs each time Tobbo gets a {gift}. Which block puts a new one on the snow?",
+   "play": "Get 3 points. Where will the next {gift} come?",
+   "win": "A new game every time! Nobody knows where the {gift} will come.",
+   "lesson": {"title": "A new {gift}", "cols": 4, "rows": 2, "pip": [0, 1], "presents": [[1, 1]],
+   "events": ["get", "key-right"], "seed": 6, "program": {"get": ["new-gift"], "key-right": ["right"]}, "steps": [
+     {"say": "A new block! It puts a new {gift} on the snow.", "point": "get.0"},
+     {"say": "Watch the snow. Where will it come?", "run": true, "tap": "key-right", "end": "Tobbo got one, and a new one came on another square."},
+     {"say": "We start again. Where will the new {gift} come this time?", "seed": 3, "tap": "key-right", "ask": ["The same square", "Nobody knows", "Under Tobbo"], "right": 1, "no": "The game picks any free square. Can you know which one?", "yes": "Yes! Nobody knows. Watch!", "end": "A different square! We call this random: nobody knows what comes next."},
+     {"say": "Your turn. Tap the right button!", "try": true, "tap": "key-right", "end": "Tap again! Each {gift} that Tobbo gets brings a new one."}]},
+   "plays": [["key-right", "key-right", "key-up", "key-down", "key-left"]], "seeds": [61766]},
+  {"id": "surprise-2", "kind": "game", "cols": 4, "rows": 3, "pip": [1, 1], "score": 0, "presents": [[3, 1]],
+   "events": ["get", "key-up", "key-left", "key-right", "key-down"], "ready": ["key-up", "key-left", "key-right", "key-down"], "into": "get", "blocks": ["new-gift", "score-up", "if-score", "win"], "solution": {"get": ["score-up", "new-gift", {"if": "number", "see": "score", "n": 3, "do": ["win"]}], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"get": ["score-up", "new-gift", "new-gift", {"if": "number", "see": "score", "n": 3, "do": ["win"]}], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "Oh no, the snow is filling up! For each {gift} that Tobbo gets, too many new ones come. There should be only 1 on the snow. Fix it!",
+   "tip": "Read the card from first to last. Which block is there two times? Take one of them away.",
+   "play": "Get 4 points to win!",
+   "win": "One goes, one comes. Now the game is fair!",
+   "plays": [["key-right", "key-right", "key-up", "key-left", "key-down"]], "seeds": [15761]},
+  {"id": "surprise-3", "kind": "game", "cols": 5, "rows": 3, "pip": [2, 2], "score": 0, "presents": [[2, 0]], "things": [{"type": "snowman", "at": [1, 1]}, {"type": "snowman", "at": [3, 1]}],
+   "events": ["get", "key-up", "key-left", "key-right", "key-down"], "ready": ["key-up", "key-left", "key-right", "key-down"], "into": "get", "blocks": ["score-up", "new-gift", "if-score", "win"], "solution": {"get": ["score-up", "new-gift", {"if": "number", "see": "score", "n": 4, "do": ["win"]}], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "Build the whole card! Each {gift} adds 1 to the score and brings a new one. More than 4 points wins.",
+   "tip": "You need four blocks: Score +1, the new {gift}, the question about the score, and You win inside its box.",
+   "play": "Get 5 points to win!",
+   "win": "You made a game with no end of surprises!",
+   "plays": [["key-up", "key-up", "key-left", "key-right", "key-down", "key-down"]], "seeds": [47339]},
+  {"id": "surprise-4", "kind": "game", "cols": 5, "rows": 2, "pip": [0, 1], "dice": 0, "presents": [[3, 1]],
+   "events": ["key-star"], "into": "key-star", "blocks": ["roll", "if-dice", "right"], "solution": {"key-star": ["roll", {"if": "number", "see": "dice", "n": 3, "do": ["right"]}]},
+   "start": {"key-star": ["roll", {"if": "number", "see": "dice", "n": 3, "do": []}]},
+   "say": "A lucky walk! The star button rolls the dice. When the dice is more than 3, Tobbo should go right. The box is still empty.",
+   "tip": "The question is there. Put the block that moves Tobbo to the right inside its box.",
+   "play": "Tap the star. Are you lucky?",
+   "win": "The dice helped Tobbo all the way to the {gift}!",
+   "lesson": {"title": "Roll the dice", "cols": 4, "rows": 1, "pip": [0, 0], "dice": 0,
+   "events": ["key-star"], "seed": 0, "program": {"key-star": ["roll", {"if": "number", "see": "dice", "n": 3, "do": ["right"]}]}, "steps": [
+     {"say": "A new block: Roll. It rolls the dice and gives a number from 1 to 6.", "point": "key-star.0", "program": {"key-star": ["roll"]}},
+     {"say": "Watch the dice above the snow!", "run": true, "tap": ["key-star", "key-star"], "program": {"key-star": ["roll"]}, "end": "First 5, then 2. The number is random: nobody knows the next one.", "seed": 1806},
+     {"say": "Is the dice more than 3? Which numbers give a yes?", "point": "key-star.1", "tap": "key-star", "ask": ["1, 2, 3", "3, 4, 5", "4, 5, 6"], "right": 2, "no": "3 is not more than 3. It is the same.", "yes": "Yes! 4, 5 and 6 are more than 3.", "end": "5 is more than 3, so Tobbo went right.", "seed": 1748},
+     {"say": "Let's roll one more time.", "run": true, "tap": "key-star", "end": "2 is not more than 3. The answer is no, so Tobbo waits.", "seed": 1747},
+     {"say": "Your turn. Tap the star!", "try": true, "tap": "key-star", "end": "Tap again! Sometimes the answer is yes, and sometimes it is no."}]},
+   "plays": [["key-star", "key-star", "key-star", "key-star"]], "seeds": [28120]},
+  {"id": "surprise-5", "kind": "game", "cols": 5, "rows": 3, "pip": [0, 2], "dice": 0, "presents": [[2, 1], [4, 0]],
+   "events": ["key-star", "key-up"], "ready": ["key-up"], "into": "key-star", "blocks": ["roll", "if-dice", "right"], "solution": {"key-star": ["roll", {"if": "number", "see": "dice", "n": 2, "do": ["right"]}], "key-up": ["up"]},
+   "start": {"key-star": ["roll", {"if": "number", "see": "dice", "n": 5, "do": ["right"]}], "key-up": ["up"]},
+   "say": "This game is too slow! Tobbo goes right only when the dice says 6. Make it easier: Tobbo should go on 3, 4, 5 and 6.",
+   "tip": "The question asks for more than a number. 3 should be a yes, and 2 should be a no. So more than which number?",
+   "play": "Get every {gift}. Now the dice says yes more often!",
+   "win": "One number makes a game easy or hard. You choose!",
+   "plays": [["key-star", "key-up", "key-star", "key-star", "key-up", "key-star", "key-star"]], "seeds": [19317]},
+  {"id": "surprise-6", "kind": "game", "cols": 5, "rows": 3, "pip": [2, 1], "score": 0, "dice": 0, "presents": [[1, 1], [2, 0], [3, 0], [3, 2], [4, 1], [0, 2]],
+   "events": ["get", "key-up", "key-left", "key-right", "key-down"], "ready": ["key-up", "key-left", "key-right", "key-down"], "into": "get", "blocks": ["roll", "if-dice", "score-up", "if-score", "win"], "solution": {"get": ["roll", {"if": "number", "see": "dice", "n": 3, "do": ["score-up"]}, "score-up", {"if": "number", "see": "score", "n": 4, "do": ["win"]}], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"get": [{"if": "number", "see": "dice", "n": 3, "do": ["score-up"]}, "score-up", "roll", {"if": "number", "see": "score", "n": 4, "do": ["win"]}], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "Lucky points! When the dice is more than 3, a {gift} should give 2 points, not 1. But the game looks at the dice before it rolls. Fix it!",
+   "tip": "The blocks run from first to last. Drag Roll to the front, so the question looks at the new number.",
+   "play": "Get more than 4 points. Good luck!",
+   "win": "First roll, then look. The order of the blocks matters!",
+   "plays": [["key-up", "key-right", "key-right", "key-down", "key-down", "key-left"]], "seeds": [40095]},
+  {"id": "surprise-7", "kind": "game", "cols": 5, "rows": 3, "pip": [0, 1], "seal": [2, 0], "dice": 0, "presents": [[4, 1], [4, 2]],
+   "events": ["meet", "beat", "key-right", "key-down"], "ready": ["beat", "key-right", "key-down"], "into": "meet", "blocks": ["roll", "if-dice", "back-to-start"], "solution": {"meet": ["roll", {"if": "number", "see": "dice", "n": 3, "do": ["back-to-start"]}], "beat": ["down", "down", "up", "up"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"meet": ["back-to-start"], "beat": ["down", "down", "up", "up"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "The seal always sends Tobbo back. Give Tobbo a lucky escape! When they meet, roll the dice. Go back to start only if it is more than 3.",
+   "tip": "Take the old block away first. Then use Roll, then the question with the number 3, and put Back to start inside its box.",
+   "play": "Get every {gift}. Can you escape from the seal?",
+   "win": "What a lucky escape! Now each meeting is a surprise.",
+   "plays": [["key-right", "key-right", "beat"], ["key-right", "key-right", "beat", "key-right", "key-right", "key-down"]], "seeds": [61367, 58066]},
+  {"id": "surprise-8", "kind": "game", "cols": 6, "rows": 3, "pip": [0, 1], "seal": [3, 0], "score": 0, "lives": 2, "dice": 0, "presents": [[2, 1]],
+   "events": ["get", "meet", "beat", "key-up", "key-left", "key-right", "key-down"], "ready": ["beat", "key-up", "key-left", "key-right", "key-down"], "into": "get", "blocks": ["score-up", "new-gift", "if-score", "win", "roll", "if-dice", "lose-life", "back-to-start", "if-lives", "game-over"], "solution": {"get": ["score-up", "new-gift", {"if": "number", "see": "score", "n": 4, "do": ["win"]}], "meet": ["roll", {"if": "number", "see": "dice", "n": 3, "do": ["lose-life", "back-to-start"]}, {"if": "number", "see": "lives", "n": 0, "do": ["game-over"]}], "beat": ["down", "down", "up", "up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "start": {"meet": ["roll"], "beat": ["down", "down", "up", "up"], "key-up": ["up"], "key-left": ["left"], "key-right": ["right"], "key-down": ["down"]},
+   "say": "Build it all! A {gift} gives 1 point and brings a new one. More than 4 points wins. If the seal rolls more than 3, lose a life and go back. At 0 lives: Game over.",
+   "tip": "Do one card at a time. In the card for the meeting, put two blocks inside the dice question. The question about the lives comes last.",
+   "play": "Get 5 points before you lose 2 lives!",
+   "win": "Random squares, a dice, a score and lives. You made a real arcade game!",
+   "plays": [["key-right", "key-right", "key-up", "key-right", "key-right", "key-right", "key-right", "beat"], ["key-right", "key-right", "key-right", "key-up", "key-right", "key-left", "key-right", "key-down"]], "seeds": [33158, 37080]}
+ ],
+ "grownups": {
+  "learn": "Until now, a game was the same every time. In this section your child uses random numbers, so nobody knows what comes next. One block puts something new to collect on a random square. Another block rolls a dice and gives a number from 1 to 6. Then an if block looks at the dice: \"Is it more than 3?\" Your child sees that changing this one number makes a game easier or harder. That is a first look at chance, a topic that comes back in maths.",
+  "words": [
+   [
+    "Random",
+    "nobody can know what comes next, like the number on a dice."
+   ],
+   [
+    "Chance",
+    "how likely something is. More than 3 on a dice is 4, 5 or 6: 3 of the 6 numbers, so about half of the time."
+   ],
+   [
+    "Variable",
+    "a number that the program remembers. The dice keeps its number until it is rolled again. Puzzle 6 is about this."
+   ],
+   [
+    "Range",
+    "the numbers that a random number can be. For a dice, the range is 1 to 6."
+   ]
+  ],
+  "help": [
+   "If your child cannot say when \"more than 3\" is true, write down 1 to 6 and cross out every number that gives the answer no.",
+   "The dice must be rolled before the question is asked. If not, the game looks at the old number.",
+   "The tests use the same dice numbers every time, so Tobbo can check the code. When your child plays, the numbers are really random.",
+   "A row of bad luck is normal. A dice does not remember its last number, so a 6 is not \"due\" after many small numbers.",
+   "To put a block inside an If box, tap the box first, then tap the block. To add a block after the box, tap the picture at the front of the card.",
+   "After the last puzzle, open it again and change the number in the dice question. With which number is the game the most fun?"
+  ],
+  "activity": {
+   "title": "Lucky Steps",
+   "need": "A dice, a pen, paper, and a floor with room for 10 steps.",
+   "steps": [
+    "Choose a start and a finish that are 10 steps apart.",
+    "Write down the rule: \"Roll the dice. If it is more than 3, take 1 step.\"",
+    "Before you start, everyone guesses how many rolls it will take. Write the guesses down.",
+    "Roll and walk to the finish. Make a mark on the paper for each roll, then count the marks.",
+    "Change the rule to \"more than 1\" and play again. Then try \"more than 5\". Guess first each time.",
+    "Talk about it: which rule was the fastest? Which one was the slowest? Why?"
+   ],
+   "why": "The rule is an if block, and the dice is the random number. Your child feels how one number changes the chance: \"more than 1\" is nearly always yes, and \"more than 5\" is nearly always no."
+  }
+ }
+}

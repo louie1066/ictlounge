@@ -23,15 +23,15 @@ def points(*explain):
 
 def board(level, title, text, answer, *explain, **more):
     """A circuit to build on the notes page. The solution is the circuit as an exam drawing, with its truth table."""
-    b = build("", "", answer, "", **{k: v for k, v in more.items() if k in ("gates", "start", "most", "order")})
+    b = build("", "", answer, "", **{k: v for k, v in more.items() if k in ("gates", "start", "most", "order", "outputs", "steps")}, **({"work": more["work"]} if more.get("outputs") and more.get("work") else {}))
     start = {"logic": b["logic"], "checks": b["checks"]}
     if more.get("circuit"):
         start["circuit"] = more["circuit"]
-    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": plain(answer, table=True, **({"work": more["work"]} if more.get("work") else {})), "explain": points(*explain)}
+    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": plain(answer, table=True, **{k: more[k] for k in ("outputs", "work") if more.get(k)}), "explain": points(*explain)}
 
 
 def fill_in(level, title, text, expr, *explain, **more):
-    work = {"work": more["work"]} if more.get("work") else {}
+    work = {k: more[k] for k in ("outputs", "work") if more.get(k)}
     start = {"table": {"expr": expr, **work}}
     if more.get("circuit"):
         start["circuit"] = more["circuit"]
@@ -40,10 +40,10 @@ def fill_in(level, title, text, expr, *explain, **more):
 
 def write_in(level, title, text, expr, *explain, **more):
     """An expression to write (Section 3 on). The solution is the circuit with its truth table."""
-    start = {"write": {"expr": expr}}
+    start, out = {"write": {"expr": expr, **({"output": more["output"]} if more.get("output") else {})}}, more.get("output", "X")   # output: "C" for lamp C
     if more.get("circuit"):
         start["circuit"] = more["circuit"]
-    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": plain(expr, table=True, **({"work": more["work"]} if more.get("work") else {})), "explain": points(f"X = {expr}", *explain)}
+    return {"level": level, "title": title, "task": f"<p>{text}</p>", "starter": start, "solution": plain(expr, table=True, **({"outputs": [out]} if out != "X" else {}), **({"work": more["work"]} if more.get("work") else {})), "explain": points(f"{out} = {expr}", *explain)}
 
 
 def table_html(heads, *rows):
