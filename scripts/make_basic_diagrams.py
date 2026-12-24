@@ -11,6 +11,7 @@ from make_basic_section1 import ALT   # noqa: E402
 import make_basic_section2   # noqa: E402,F401  (adds its alt text to ALT)
 import make_basic_section3   # noqa: E402,F401
 import make_basic_section4 as s4   # noqa: E402
+import make_basic_section5   # noqa: E402,F401
 import make_basic_section6   # noqa: E402,F401
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "basic-course"
@@ -646,7 +647,7 @@ def prog4(x, y, w, rows, size=21, pad=14):
     return code_panel(x, y, w, round(pad * 2 + size * 1.45 * len(rows)), lines, size=size, pad=pad)
 
 
-WORD_RE6 = re.compile(r'"[^"]*"|\b(?:GO TO|PRINT AT|PRINT|LET|FOR|TO|NEXT|IF|THEN|INK|PAUSE|INT|RND|DIM|CHR)\b\$?|^\d+|[^"A-Z]+|.')
+WORD_RE6 = re.compile(r'"[^"]*"|\b(?:GO TO|PRINT AT|PRINT|LET|FOR|TO|NEXT|IF|THEN|INK|PAUSE|INT|RND|DIM|CHR|INPUT|INKEY|AND|OR)\b\$?|^\d+|[^"A-Z]+|.')
 
 
 def prog6(x, y, w, rows, size=21, pad=14):
@@ -667,6 +668,99 @@ def boxes(x, y, w, h, values, name, col, marked=(), size=34):
         c = col if k + 1 in marked else ("#ffffff", col[1])
         out += [box(x + k * w, y, w, h, c, rx=4), text(x + (k + .5) * w, y + h / 2 + size * .35, v, size=size, bold=True, mono=True)] + ([text(x + (k + .5) * w, y + h + 30, f"{name}({k + 1})", size=23, bold=True, mono=True, fill=col[1])] if name else [])
     return out
+
+
+def small_ship(x, y, cell=6):
+    """The small ship of Section 5 (picture u), one character square."""
+    return grid(x, y, cell, s4.SMALL, 1, on="#ffffff", off="#000000", line=None)
+
+
+def strip(x, y, cols, w=62, h=62, marked=(), col=GREEN):
+    """One row of the screen: black character squares with the column numbers above them. marked: the columns with a coloured edge."""
+    out = [f'<rect x="{x}" y="{y}" width="{w * len(cols)}" height="{h}" fill="#000000"/>']
+    out += [f'<rect x="{x + k * w}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#64748b" stroke-width="1.5"/>' + text(x + (k + .5) * w, y - 9, str(c), size=20, bold=True, fill=col[1] if c in marked else LINE) for k, c in enumerate(cols)]
+    return out + [f'<rect x="{x + k * w}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{col[1]}" stroke-width="5"/>' for k, c in enumerate(cols) if c in marked]
+
+
+def key_cap(x, y, w, h, label, size=34):
+    return [box(x, y, w, h, ("#e2e8f0", INK), rx=10, sw=4), text(x + w / 2, y + h / 2 + size * .33, label, size=size, bold=True, mono=True)]
+
+
+def section_5():
+    # 1. INPUT waits, INKEY$ does not
+    parts = [head("INPUT waits. INKEY$ does not."), '<path d="M320 66V290" stroke="#cbd5e1" stroke-width="3"/>']
+    for x, row, steps, col in ((20, "INPUT k$", ("Waits for Enter", "The game stands still"), RED), (340, "LET k$=INKEY$", ("Looks once, goes on", "The game keeps moving"), GREEN)):
+        parts += [*prog6(x, 72, 280, [row], size=26, pad=16), arrow(f"M{x + 140} 146V170", width=5), box(x, 178, 280, 46, col, rx=8), text(x + 140, 209, steps[0], size=23, bold=True), text(x + 140, 264, steps[1], size=23, bold=True, fill=col[1])]
+    for y, what, gives in ((316, "p is held down", '"p"'), (394, "no key is pressed", '""  (empty text)')):
+        parts += [box(20, y, 600, 62, GREY, rx=8), text(40, y + 40, what, size=23, bold=True, anchor="start"), arrow(f"M262 {y + 31}H306", width=5), text(322, y + 40, "INKEY$ gives", size=23, anchor="start"), text(472, y + 40, gives.split("  ")[0], size=26, bold=True, mono=True, anchor="start", fill=PURPLE[1])]
+        if "empty" in gives:
+            parts.append(text(514, y + 40, "(empty)", size=22, anchor="start"))
+    write("inkey-or-input", parts)
+
+    # 2. Left and right
+    parts = [head("o goes left, p goes right"), *strip(103, 120, range(12, 19), marked=(15,), col=BLUE), *small_ship(103 + 3 * 62 + 7, 127), text(320, 82, "x is 15", size=24, bold=True, fill=BLUE[1])]
+    for x, key, row, note, d, col in ((40, "o", "LET x=x-1", "x is 14", "M312 206H256", PURPLE), (340, "p", "LET x=x+1", "x is 16", "M328 206H384", GREEN)):
+        parts += [arrow(d, width=5), *key_cap(x + 90, 236, 80, 72, key, 40), *prog6(x + 10, 328, 240, [row], size=26, pad=15), text(x + 130, 430, note + (": left" if key == "o" else ": right"), size=26, bold=True, fill=col[1])]
+    write("keys-o-and-p", parts)
+
+    # 3. Rub out one star
+    parts = [head("Save, rub out, draw")]
+    for k, (a, row, at, mark, col) in enumerate((("1. Save the place", "LET old=x", 15, 15, BLUE), ("2. Rub it out", 'PRINT AT 20,old;" "', None, 15, RED), ("3. Draw it at x", 'PRINT AT 20,x;"*"', 16, 16, GREEN))):
+        y = 92 + k * 126
+        parts += [text(20, y + 8, a, size=24, bold=True, anchor="start", fill=col[1]), *prog6(20, y + 22, 292, [row], size=22, pad=11), *strip(342, y, range(14, 18), 68, 62, (mark,), col)]
+        if at:
+            parts.append(text(342 + (at - 14 + .5) * 68, y + 53, "*", size=54, bold=True, mono=True, fill="#ffffff"))
+    write("rub-out-one-star", parts + [text(320, 456, "old is 15. After you press p, x is 16.", size=24, bold=True)])
+
+    # 4. Both or either: x is 5 and x is -1, so that the quiz (20 and 31) is still a question
+    parts = [head("AND needs both. OR needs one.")]
+    for y, word, tests, col in ((70, "AND", ("x>0", "x<30"), PURPLE), (260, "OR", ("x<0", "x>30"), BLUE)):
+        parts += [box(20, y, 600, 46, col, rx=6)] + [text(cx, y + 32, s, size=25, bold=True, mono=True) for cx, s in ((90, "x"), (230, tests[0]), (390, tests[1]), (540, word))]
+        for k, x in enumerate((5, -1)):
+            a, b = (x > 0, x < 30) if word == "AND" else (x < 0, x > 30)
+            yes = (a and b) if word == "AND" else (a or b)
+            r = y + 46 + k * 56
+            parts += [box(20, r, 600, 56, ("#ffffff", "#94a3b8"), rx=4, sw=2), text(90, r + 38, str(x), size=28, bold=True, mono=True)]
+            parts += [text(cx, r + 37, "true" if v else "false", size=25, bold=True, fill=(GREEN if v else RED)[1]) for cx, v in ((230, a), (390, b))]
+            parts += [box(480, r + 7, 120, 42, GREEN if yes else RED, rx=8), text(540, r + 37, "true" if yes else "false", size=25, bold=True)]
+    write("both-or-either", parts + [text(320, 454, "The last column is the answer of the whole test.", size=22, bold=True)])
+
+    # 5. Back to old
+    parts = [head("Stop at the edge")]
+    for k, (a, b, at, col) in enumerate((("1. The ship is at 30", "old is 30", 30, BLUE), ("2. p makes x 31", "x>30 is true", 31, RED), ("3. LET x=old", "x is 30 again", 30, GREEN))):
+        y = 96 + k * 116
+        parts += [text(20, y + 22, a, size=25, bold=True, anchor="start", fill=col[1]), text(20, y + 54, b, size=24, anchor="start"), *strip(302, y, range(28, 32), 75, 62, (at,), col)]
+        parts += small_ship(302 + (at - 28) * 75 + 13, y + 7) if at == 30 else [text(302 + 3.5 * 75, y + 42, "stop", size=26, bold=True, fill="#fca5a5")]
+    write("back-to-old", parts + [text(320, 430, "The big ship of the game is two columns wide,", size=23, bold=True), text(320, 460, "so 30 is the last column for it.", size=23, bold=True)])
+
+    # 6. The laser goes up: 11 rows of 2 rows each, so row 18 is the tenth
+    parts = [head("Two rows higher in each turn"), '<rect x="96" y="66" width="190" height="396" rx="4" fill="#000000"/>', *small_ship(171, 418, 5)]
+    for k, l in enumerate(range(2, 20, 2)):
+        y = 86 + k * 37
+        parts += [f'<path d="M191 {y}v26" stroke="{"#22d3ee" if l == 18 else "#0e7490"}" stroke-width="6"{"" if l == 18 else " stroke-dasharray=" + chr(34) + "5 5" + chr(34)}/>', text(84, y + 21, str(l), size=21, bold=True, mono=True, anchor="end", fill=BLUE[1])]
+    parts += [text(300, 88 + 8 * 37 + 18, "starts here", size=20, bold=True, anchor="start", fill=GREEN[1]), text(300, 88 + 18, "last row", size=20, bold=True, anchor="start", fill=RED[1])]
+    for k, (a, col) in enumerate((("Draw it at row l", BLUE), ("Wait", AMBER), ("Rub it out", RED), ("Take 2 from l", PURPLE))):
+        y = 126 + k * 62
+        parts += [box(420, y, 200, 44, col, rx=8), text(520, y + 30, a, size=22, bold=True)] + ([arrow(f"M520 {y - 17}V{y - 3}", width=2.5)] if k else [])
+    write("laser-goes-up", parts + [arrow("M420 334H396V148H414", width=5), text(464, 440, "l is the row of the laser", size=22, bold=True, fill=BLUE[1])])
+
+    # 7. The life of one laser
+    parts = [head("One laser at a time")]
+    for x, y, a, b, col in ((30, 76, "l is 0", "No laser", GREY), (390, 76, "l is 18", "The laser starts", GREEN), (390, 280, "l goes down by 2", "The laser goes up", BLUE)):
+        parts += [box(x, y, 220, 92, col, rx=12), text(x + 110, y + 40, a, size=25, bold=True), text(x + 110, y + 72, b, size=23)]
+    parts += [*key_cap(262, 72, 110, 42, "space", 25), arrow("M254 134H382", width=6), arrow("M500 172V272", width=6), text(488, 230, "next turn", size=22, bold=True, anchor="end"),
+              arrow("M386 326H140V176", width=6), text(262, 314, "l gets to 0", size=22, bold=True)]
+    write("one-laser-loop", parts + [box(30, 392, 580, 70, AMBER, rx=10), text(320, 420, "While the laser flies, l is not 0,", size=23, bold=True), text(320, 449, "so space does nothing.", size=23, bold=True)])
+
+    # 8. The plan for the project
+    parts = [head("Plan: Move and fire")]
+    for k, (a, b, col) in enumerate((("1. Keys: move the ship", "lines 20 to 45", BLUE), ("2. Rub out the old ship", "line 50", RED), ("3. Space: fire", "lines 55 to 57", PURPLE), ("4. Move the laser", "lines 58 and 59", AMBER), ("5. Draw ship and laser", "lines 60 and 61", GREEN))):
+        y = 62 + k * 74
+        parts += [box(44, y, 270, 58, col, rx=10), text(179, y + 26, a, size=21, bold=True), text(179, y + 49, b, size=18)] + ([arrow(f"M179 {y - 15}V{y - 3}", width=2.3)] if k else [])
+    parts += [arrow("M44 387H18V91H38", width=5), text(179, 444, "Line 65 waits. Line 70 goes", size=18, bold=True), text(179, 466, "back to line 20.", size=18, bold=True), '<rect x="340" y="62" width="280" height="354" rx="12" fill="#1e293b"/><rect x="350" y="72" width="260" height="334" fill="#000000"/>',
+              *small_ship(456, 344), '<path d="M480 196v30" stroke="#ffffff" stroke-width="6"/>', arrow("M480 184V132", color="#94a3b8", width=4), arrow("M446 370H392", color="#94a3b8", width=4), arrow("M514 370H568", color="#94a3b8", width=4),
+              *[text(x, 350, s, size=26, bold=True, mono=True, fill="#ffffff") for x, s in ((416, "o"), (544, "p"))], text(480, 446, "Your screen", size=24, bold=True, fill=GREEN[1])]
+    write("move-and-fire-plan", parts)
 
 
 def section_6():
@@ -795,4 +889,5 @@ if __name__ == "__main__":
     section_2()
     section_3()
     section_4()
+    section_5()
     section_6()

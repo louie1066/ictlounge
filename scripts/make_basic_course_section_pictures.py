@@ -86,6 +86,25 @@ for rows, x, y, col in ((METEOR, 316, 64, "#ff0000"), (ALIEN, 392, 64, "#00ff00"
 p.text(378, 274, "4 pictures", 22, True, fill="#15803d")
 c.add(4, "section-4-draw-your-ship.svg", p)
 
+# 5 Move and Fire: the three keys, and the ship with its laser
+from make_basic_section4 import SMALL
+p = Pic("The keys o, p and space, with arrows for left, right and up, and a black TV screen where a white ship moves left and right and fires a laser")
+for x, k, d in ((24, "o", "M88 60H30"), (130, "p", "M136 60H194")):
+    p.line(d)
+    p.rect(x, 82, 80, 74, ("#e2e8f0", "#1e293b"), 10, 4)
+    p.text(x + 40, 132, k, 40, True, mono=True)
+p.rect(24, 212, 186, 58, ("#e2e8f0", "#1e293b"), 10, 4)
+p.text(117, 249, "space", 26, True, mono=True)
+p.text(117, 304, "Fire!", 24, True, fill="#b91c1c")
+p.line("M222 170H250")
+p.rect(262, 24, 204, 292, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(272, 34, 184, 272, ("#000000", "#000000"), 4, 1)
+p.parts.append('<path fill="#ffffff" d="' + "".join(f"M{340 + c * 6} {242 + r * 6}h6v6h-6z" for r in range(8) for c in range(8) if SMALL[r] >> (7 - c) & 1) + '"/>')
+p.path("M364 120V160", "#22d3ee", sw=6)
+for d in ("M364 106V56M354 68L364 56L374 68", "M328 268H288M300 258L288 268L300 278", "M400 268H440M428 258L440 268L428 278"):
+    p.path(d, "#94a3b8")
+c.add(5, "section-5-move-and-fire.svg", p)
+
 # 6 Things That Fall: an array as a row of boxes, and the falling things above the ship
 p = Pic("The line DIM y(6) with an arrow to six boxes in a row that hold 3, 9, 1, 6, 2 and 8, and a black TV screen with two red meteors, a green alien and two yellow astronauts falling towards a white ship")
 p.rect(18, 40, 190, 50, ("#0b1220", "#334155"), 8, 2)

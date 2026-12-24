@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The ship at the right edge in three steps. 1, the ship is at column 30, and old is 30. 2, the key p makes x 31, which is too far. 3, x&gt;30 is true, so x goes back to old, which is 30.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Stop at the edge</text>
+  <text x="20" y="118" font-size="25" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">1. The ship is at 30</text>
+  <text x="20" y="150" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">old is 30</text>
+  <rect x="302" y="96" width="300" height="62" fill="#000000"/>
+  <rect x="302" y="96" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="339.5" y="87" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">28</text>
+  <rect x="377" y="96" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="414.5" y="87" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">29</text>
+  <rect x="452" y="96" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="489.5" y="87" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">30</text>
+  <rect x="527" y="96" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="564.5" y="87" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">31</text>
+  <rect x="452" y="96" width="75" height="62" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <rect x="465" y="103" width="48" height="48" fill="#000000"/>
+  <path d="M483 103h6v6h-6zM483 109h6v6h-6zM477 115h6v6h-6zM483 115h6v6h-6zM489 115h6v6h-6zM477 121h6v6h-6zM489 121h6v6h-6zM471 127h6v6h-6zM477 127h6v6h-6zM483 127h6v6h-6zM489 127h6v6h-6zM495 127h6v6h-6zM465 133h6v6h-6zM471 133h6v6h-6zM477 133h6v6h-6zM483 133h6v6h-6zM489 133h6v6h-6zM495 133h6v6h-6zM501 133h6v6h-6zM465 139h6v6h-6zM471 139h6v6h-6zM483 139h6v6h-6zM495 139h6v6h-6zM501 139h6v6h-6z" fill="#ffffff"/>
+  <text x="20" y="234" font-size="25" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">2. p makes x 31</text>
+  <text x="20" y="266" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">x&gt;30 is true</text>
+  <rect x="302" y="212" width="300" height="62" fill="#000000"/>
+  <rect x="302" y="212" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="339.5" y="203" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">28</text>
+  <rect x="377" y="212" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="414.5" y="203" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">29</text>
+  <rect x="452" y="212" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="489.5" y="203" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">30</text>
+  <rect x="527" y="212" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="564.5" y="203" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">31</text>
+  <rect x="527" y="212" width="75" height="62" fill="none" stroke="#b91c1c" stroke-width="5"/>
+  <text x="564.5" y="254" font-size="26" text-anchor="middle" fill="#fca5a5" font-weight="700" xml:space="preserve">stop</text>
+  <text x="20" y="350" font-size="25" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">3. LET x=old</text>
+  <text x="20" y="382" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">x is 30 again</text>
+  <rect x="302" y="328" width="300" height="62" fill="#000000"/>
+  <rect x="302" y="328" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="339.5" y="319" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">28</text>
+  <rect x="377" y="328" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="414.5" y="319" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">29</text>
+  <rect x="452" y="328" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="489.5" y="319" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">30</text>
+  <rect x="527" y="328" width="75" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="564.5" y="319" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">31</text>
+  <rect x="452" y="328" width="75" height="62" fill="none" stroke="#15803d" stroke-width="5"/>
+  <rect x="465" y="335" width="48" height="48" fill="#000000"/>
+  <path d="M483 335h6v6h-6zM483 341h6v6h-6zM477 347h6v6h-6zM483 347h6v6h-6zM489 347h6v6h-6zM477 353h6v6h-6zM489 353h6v6h-6zM471 359h6v6h-6zM477 359h6v6h-6zM483 359h6v6h-6zM489 359h6v6h-6zM495 359h6v6h-6zM465 365h6v6h-6zM471 365h6v6h-6zM477 365h6v6h-6zM483 365h6v6h-6zM489 365h6v6h-6zM495 365h6v6h-6zM501 365h6v6h-6zM465 371h6v6h-6zM471 371h6v6h-6zM483 371h6v6h-6zM495 371h6v6h-6zM501 371h6v6h-6z" fill="#ffffff"/>
+  <text x="320" y="430" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The big ship of the game is two columns wide,</text>
+  <text x="320" y="460" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">so 30 is the last column for it.</text>
+</svg>
