@@ -15,6 +15,9 @@
    Section 4: "new-gift" puts a new {gift} on a random free square. "dice": 0 gives the game a dice: "roll" gives it a number from
    1 to 6, and "see": "dice" asks if it is more than n. "seeds" has one start number for each test play (a lesson has "seed", and a step can have its own), so
    the tests are always the same; while the child plays, the start number is random.
+   Section 5: one if block with two questions, {"if": "number", "see": "and" (or "or"), "ask": ["score", "dice"], "n": [2, 3], "do": [...]},
+   or with one question turned round, "see": "not", "ask": ["dice"], "n": [3]. "ask" in the puzzle says what the child's new blocks ask
+   about: {"two": ["score", "dice"], "not": ["dice"]}. A tap on the word changes and into or.
    tap(), beat(), test() and goal() are the rule book: generate.py has the same rules (bc_game_tap, bc_game_beat, bc_game_test).
    Styles: "Tobbo's Game Workshop" block at the end of css/styles.css. */
 (function () {
@@ -54,7 +57,11 @@
   // "bump"), and Tobbo stays on the last square. meets: stop on the seal's square. get: the "When I get a {gift}" card, which runs
   // as soon as Tobbo gets one (its steps have src "get"). You win and Game over end the card and the game (now.over).
   var OVER = { win: "won", "game-over": "lost" };
-  function asks(b, now) { return b.see === "lives" ? now.lives === b.n : now[b.see] > b.n; }
+  function answers(b, now) { return b.ask.map(function (s, i) { return asks({ see: s, n: b.n[i] }, now); }); }      // Section 5: yes or no for each question
+  function asks(b, now) {
+    if (b.ask) return b.see === "not" ? !answers(b, now)[0] : answers(b, now)[b.see === "and" ? "every" : "some"](Boolean);
+    return b.see === "lives" ? now.lives === b.n : now[b.see] > b.n;
+  }
   // The squares with nothing on them, row by row: a new {gift} can come on any of these.
   function free(p, now) {
     var full = now.left.concat((p.things || []).map(function (t) { return t.at; }), p.tree ? [p.tree] : [], [[now.x, now.y], [now.sx, now.sy]]).map(String), out = [];
@@ -72,7 +79,7 @@
         }
         if (b.op === "if") {
           var yes = asks(b, now);
-          r.steps.push({ op: "if", path: at, src: src, see: b.see, n: b.n, yes: yes });
+          r.steps.push({ op: "if", path: at, src: src, see: b.see, n: b.n, yes: yes, ask: b.ask, parts: b.ask && answers(b, now) });
           return !yes || run(b.body, at + ".", src);
         }
         return one({ op: b.op, path: at }, src);
@@ -212,12 +219,21 @@
     // Section 3: the score, the lives and the end of the game.
     var STAR = 'M30 5 L37 22 L55 23 L41 35 L46 53 L30 43 L14 53 L19 35 L5 23 L23 22Z', HEART = 'M30 53 Q5 35 5 20 Q5 7 17 7 Q26 7 30 16 Q34 7 43 7 Q55 7 55 20 Q55 35 30 53Z';
     var ASK = '<path d="M7 19 Q7 6 18 6 Q29 6 29 16 Q29 23 20 27 L20 34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="20" cy="45" r="4.5"/>';
+    // Section 5: two questions side by side (and, or), or one question with a line through it (not).
+    function WORD(w) {
+      return w === "not" ? '<g transform="translate(10 4)">' + ASK + '</g><path d="M10 52 L50 8" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>'
+        : '<g transform="translate(-2 6) scale(.8)">' + ASK + '</g><g transform="translate(33 6) scale(.8)">' + ASK + '</g>' +
+          (w === "and" ? '<path d="M29 18 V40 M18 29 H40" transform="translate(12 14) scale(.62)" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>' : '<path d="M30 14 V46" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>');
+    }
     [["score-up", "Score +1", "The score goes up by 1.", '<path d="M4 30 H24 M14 20 V40" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path transform="translate(24 12) scale(.6)" d="' + STAR + '"/>'],
      ["lose-life", "Lose a life", "The lives go down by 1.", '<path d="M4 30 H21" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path transform="translate(24 13) scale(.6)" d="' + HEART + '"/>'],
      ["win", "You win", "The game ends, and the player wins.", '<path d="M18 6 H42 V26 Q42 38 30 38 Q18 38 18 26Z"/><path d="M18 11 H8 Q8 25 20 27 M42 11 H52 Q52 25 40 27" stroke="currentColor" stroke-width="4.5" fill="none"/><rect x="26" y="36" width="8" height="10"/><rect x="16" y="45" width="28" height="8" rx="2"/>'],
      ["game-over", "Game over", "The game ends, and the player loses.", '<path d="M13 8 V54" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M16 9 Q29 3 36 10 Q44 15 53 10 V34 Q44 39 36 34 Q29 27 16 33Z"/>'],
      ["roll", "Roll", "Tobbo rolls the dice. It gives a number from 1 to 6. Nobody knows which one.", dice(5, 'fill="currentColor"', "var(--bc-dice, #6d28d9)")],
      ["if-dice", "If dice", "Tobbo looks at the dice. Is it more than the number? If yes, the blocks inside run.", ASK + '<g transform="translate(29 18) scale(.5)">' + dice(5, 'fill="currentColor"', "var(--bc-if, #0e7490)") + '</g>'],
+     ["if-and", "If and", "Two questions in one block. Both answers must be yes. Then the blocks inside run. Tap the word to change it to or.", WORD("and")],
+     ["if-or", "If or", "Two questions in one block. One yes is enough. Then the blocks inside run. Tap the word to change it to and.", WORD("or")],
+     ["if-not", "If not", "Not turns the answer round. If the answer to the question is no, the blocks inside run.", WORD("not")],
      ["new-gift", "", "A new {gift} comes on the snow, on a random square. Random means that nobody knows where.", ""],
      ["if-score", "If score", "Tobbo looks at the score. Is it more than the number? If yes, the blocks inside run.", ASK + '<path transform="translate(29 18) scale(.5)" d="' + STAR + '"/>'],
      ["if-lives", "If lives", "Tobbo looks at the lives. Is it the same as the number? If yes, the blocks inside run.", ASK + '<path transform="translate(30 19) scale(.48)" d="' + HEART + '"/>']
@@ -308,9 +324,41 @@
       old(part ? "" : where);
       if (part) part.classList.add("bc-point");
     });
-    // The question of an if block about a number: "more than 4" or "is 0", with buttons to change the number.
+    // The question of an if block about a number: "more than 4" or "is 0", with buttons to change the number. Section 5: a block with two
+    // questions has a row for each one, and the word between them ("and" or "or") is a button. The rows sit beside the block (CSS grid).
     P.askNumber = function (b, path) {
-      var g = this, most = b.see === "score" ? 9 : 5, box = el("div", "bc-ask-num"), steps = el("span", "bc-loop-steps");
+      if (!b.ask) return this.askRow(b, path);
+      var g = this, box = el("div", "bc-ask-two");
+      b.ask.forEach(function (see, i) {
+        if (i) {
+          var word = el("button", "bc-ask-word", b.see);
+          word.type = "button";
+          word.setAttribute("aria-label", "The word is " + b.see + ". Tap to change it to " + OTHER[b.see] + ".");
+          word.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (g.running || g.lesson) return;
+            b.see = OTHER[b.see];
+            g.asked(b, path, ".bc-ask-word");
+          });
+          box.appendChild(word);
+        }
+        box.appendChild(g.askRow(b, path, i));
+      });
+      return box;
+    };
+    var OTHER = { and: "or", or: "and" };
+    // A question was changed: the game starts again, and Tobbo says the new question. again: the button that keeps the focus.
+    P.asked = function (b, path, again) {
+      var g = this;
+      SOUND.tap();
+      g.placePip(g.puzzle().pip, true); g.keep(); g.drawStrip();
+      g.tell("If " + question(b) + ".");
+      again = g.strip.querySelector('[data-path="' + path + '"] ' + again);
+      if (again) again.focus({ preventScroll: true });
+    };
+    // One question. i: which one, in a block with two.
+    P.askRow = function (b, path, i) {
+      var g = this, two = i !== undefined, q = two ? { see: b.ask[i], n: b.n[i] } : b, most = q.see === "score" ? 9 : 5, box = el("div", "bc-ask-num"), steps = el("span", "bc-loop-steps");
       function button(cls, html, label, n) {
         var btn = el("button", cls, html);
         btn.type = "button";
@@ -319,34 +367,37 @@
         btn.addEventListener("click", function (e) {
           e.stopPropagation();
           if (g.running || g.lesson) return;
-          SOUND.tap();
-          b.n = n;
-          g.placePip(g.puzzle().pip, true); g.keep(); g.drawStrip();
-          g.tell("If " + question(b) + ".");
-          var again = g.strip.querySelector('[data-path="' + path + '"] [aria-label="' + label + '"]');
-          if (again) again.focus({ preventScroll: true });
+          if (two) b.n[i] = n; else b.n = n;
+          g.asked(b, path, '[aria-label="' + label + '"]');
         });
         return btn;
       }
-      box.appendChild(button("bc-loop-count", '<span class="bc-loop-word">' + (b.see === "lives" ? "is" : "more than") + '</span><span class="bc-loop-num">' + b.n + '</span>', "If " + question(b) + ". Tap to change the number.", b.n >= most ? 0 : b.n + 1));
-      steps.appendChild(button("bc-loop-step", "&minus;", "Smaller number", b.n - 1));
-      steps.appendChild(button("bc-loop-step", "+", "Bigger number", b.n + 1));
+      var name = two ? " for the " + q.see : "";
+      box.appendChild(button("bc-loop-count", '<span class="bc-loop-word">' + (two ? "<span>" + q.see + " </span>" : "") + (q.see === "lives" ? "is" : "more than") + '</span><span class="bc-loop-num">' + q.n + '</span>', "If " + question(q) + ". Tap to change the number.", q.n >= most ? 0 : q.n + 1));
+      steps.appendChild(button("bc-loop-step", "&minus;", "Smaller number" + name, q.n - 1));
+      steps.appendChild(button("bc-loop-step", "+", "Bigger number" + name, q.n + 1));
       box.appendChild(steps);
       return box;
     };
-    function question(b) { return b.see === "lives" ? "the number of lives is " + b.n : "the " + b.see + " is more than " + b.n; }
+    function question(b) {
+      if (b.ask) return b.ask.map(function (s, i) { return question({ see: s, n: b.n[i] }).replace(" is ", b.see === "not" ? " is not " : " is "); }).join(" " + b.see + " ");
+      return b.see === "lives" ? "the number of lives is " + b.n : "the " + b.see + " is more than " + b.n;
+    }
     // The answer of an if block, on its box while it is lit.
     wrap("light", function (old, step) {
       this.strip.querySelectorAll("[data-answer]").forEach(function (n) { n.removeAttribute("data-answer"); });
       old(step);
       var box = step && step.yes !== undefined && this.strip.querySelector('.bc-loop[data-path="' + step.path + '"]');
       if (box) box.setAttribute("data-answer", step.yes ? "Yes" : "No");
+      if (box && step.parts) step.parts.forEach(function (yes, i) { box.querySelectorAll(":scope > .bc-loop-head .bc-ask-num")[i].setAttribute("data-answer", yes ? "Yes" : "No"); });
     });
     // The blocks of Sections 3 and 4 on screen. Returns what Tobbo says about the step in a lesson, or "" for a block of the other sections.
     P.showNumber = function (step) {
       var g = this;
       if (step.op === "if") {
         (step.yes ? SOUND.yes : SOUND.no)();
+        if (step.ask) return step.ask.map(function (s, i) { return s.replace(/^./, function (c) { return c.toUpperCase(); }) + (s === "lives" ? " " : " more than ") + step.n[i] + "? " + (step.parts[i] ? "Yes. " : "No. "); }).join("") +
+          { and: "And needs two times yes: ", or: "Or needs only one yes: ", not: "Not turns it round: " }[step.see] + (step.yes ? "yes!" : "no.");
         return (step.see === "lives" ? "Is the number of lives " : "Is the " + step.see + " more than ") + step.n + "? " + (step.yes ? "Yes!" : "No.");
       }
       if (step.score !== undefined) { SOUND.yes(); g.showHud(Object.assign({}, g.shownNow, step), "score"); }
@@ -583,7 +634,7 @@
       steps.forEach(function (step) {
         chain = chain.then(function () {
           if (id !== g.runId) return;
-          g.light({ path: (step.src || src) + "." + step.path, yes: step.yes });
+          g.light({ path: (step.src || src) + "." + step.path, yes: step.yes, parts: step.parts });
           var told = null, number = g.showNumber(step);
           if (number) {                                      // the score, the lives, a question or the end
             if (!g.lesson) return g.pause(Math.max(ms, 380));
@@ -633,7 +684,7 @@
         if (goal(p, g.now)) { g.next = ""; g.reached(p); return; }
         if (g.now.over) { g.ended(); return; }
         if (r.reason) SOUND.oops();
-        else if (r.got && winBlock(p) && !g.now.left.length) g.tell("Every {gift} is gone, but the game goes on! Look at your code again.");
+        else if (r.got && winBlock(p) && !g.now.left.length && p.events.indexOf("key-star") < 0) g.tell("Every {gift} is gone, but the game goes on! Look at your code again.");
         g.fireNext();
       });
     });
@@ -747,7 +798,7 @@
         g.root.classList.remove("is-running");
         g.placePip(p.pip, true);
         g.pick(result.src);                                  // new blocks go into the card that went wrong
-        if (p.seeds) { g.target = emptyBox(g.program); g.drawStrip(); }
+        if (p.seeds || p.ask) { g.target = emptyBox(g.program); g.drawStrip(); }
       });
     };
 
@@ -764,12 +815,16 @@
     function blockOf(b) { return b.op === "if" ? "if-" + b.see : b.op; }      // the block among the blocks to choose from
     function nextStep(have, want) {
       var k = 0;
-      while (k < have.length && k < want.length && K.sameKind(have[k], want[k])) {
+      function word(b) { return b.see === "and" || b.see === "or"; }
+      while (k < have.length && k < want.length && (K.sameKind(have[k], want[k]) || word(have[k]) && word(want[k]))) {
         if (want[k].body) {
           var inside = nextStep(have[k].body, want[k].body);
           var isIf = want[k].op === "if";
           if (inside.msg) return { msg: "Look inside the " + K.BLOCK_NAME[blockOf(want[k])] + " block. " + inside.msg, op: inside.op };
-          if (have[k].n !== want[k].n) return { msg: isIf ? "The question is not right yet. Change its number to " + want[k].n + "." : "Change the Repeat number to " + want[k].n + "." };
+          if (want[k].ask && have[k].see !== want[k].see) return { msg: "One word in the question is not right. Tap the word " + have[k].see + " to change it to " + want[k].see + "." };
+          var off = (want[k].ask || []).filter(function (s, i) { return have[k].n[i] !== want[k].n[i]; })[0];
+          if (off) return { msg: "Look at the question about the " + off + ". Change its number to " + want[k].n[want[k].ask.indexOf(off)] + "." };
+          if (!want[k].ask && have[k].n !== want[k].n) return { msg: isIf ? "The question is not right yet. Change its number to " + want[k].n + "." : "Change the Repeat number to " + want[k].n + "." };
         }
         k++;
       }
@@ -793,7 +848,7 @@
       } else if (g.hintLevel < 1) {
         g.hintLevel = 1;
         var step = result.play < 0 ? { msg: "Put any blocks you like in it." } : nextStep(g.scripts[result.src], core.fromJSON(p.solution[result.src]));
-        g.current = result.src; g.program = g.scripts[result.src]; g.target = p.seeds ? emptyBox(g.program) : null; g.drawStrip();
+        g.current = result.src; g.program = g.scripts[result.src]; g.target = p.seeds || p.ask ? emptyBox(g.program) : null; g.drawStrip();
         var msg = "Look at the card for " + NAME[result.src] + ". " + (step.msg || "");
         line("bc-hint-text", msg);
         g.tell(msg);
