@@ -26,7 +26,7 @@
      symbols  the symbol buttons, such as ["terminator", "process", "decision"]
      words    true: the learner taps the words of the answer in place of typing (everyday flowcharts). extra: more words, which are wrong
      scene    a live picture
-     cases    what Submit tests. Everyday: [{ "name": "When it is raining", "ask": { "Is it raining?": ["yes"] } }], and the learner's flowchart must do the
+     cases    what Submit tests (a program with no input needs only one: { "in": [], "out": [15] }). Everyday: [{ "name": "When it is raining", "ask": { "Is it raining?": ["yes"] } }], and the learner's flowchart must do the
               same steps in the same order as the answer. Programs: [{ "in": [139], "out": ["Too short"] }], at least 3 of them
      most     the most symbols it may have }
    Checks, each with "label": complete, symbols, path (everyday), output (programs), decision, loop, most. mark(chart, flow, checks) works in Node too.
@@ -67,7 +67,7 @@
       const used = kind === "process" ? said.replace(/^[^\u2190]*\u2190/, "") : kind === "decision" || kind === "output" ? said : "";
       f.reads = Object.keys(values).filter(function (n) { return new RegExp("(^|[^A-Za-z0-9_\"])" + n.replace(/[[\]]/g, "\\$&") + "(?![A-Za-z0-9_])", "i").test(used.replace(/"[^"]*"/g, "")); });
       const log = r.log.slice(logs).map(function (l) { return l.text; });
-      if (r.state === "error") { f.text = r.error; f.error = true; }
+      if (r.state === "error") { f.text = r.error.replace(/^(\S+ has no value yet)\. [\s\S]*$/, "$1, so the run stops here."); f.error = true; }
       else if (r.state === "input" || r.state === "ask") { f.text = "This flowchart needs another " + (r.state === "input" ? "value." : "answer."); f.error = true; }
       else if (kind === "terminator") { f.text = r.state === "done" ? "The flowchart has finished." : "The flowchart begins here. Follow the arrow."; }
       else if (kind === "input") { f.text = f.set.map(function (n) { return show(values[n]) + " goes into the variable " + n + "."; }).join(" "); }
@@ -177,10 +177,12 @@
     words.setAttribute("role", "status");
     const names = [];
     o.tries.forEach(function (t) { const f = frames(chart, t); Object.keys((f[f.length - 1] || {}).vars || {}).forEach(function (n) { if (names.indexOf(n) < 0) { names.push(n); } }); });
+    chart.shapes.forEach(function (x) { const m = /^\s*(?:INPUT\s+([A-Za-z]\w*)|([A-Za-z]\w*)\s*\u2190)/i.exec(x.text), n = m && (m[1] || m[2]); if (n && !names.some(function (y) { return y.toLowerCase() === n.toLowerCase(); })) { names.push(n); } });      // a run that stops at a bug: its variables stay empty
     const boxes = {};
     if (names.length) {
       el("p", "fa-label", names.length > 1 ? "Variables" : "Variable", side);
-      const row = el("div", "fa-vars", null, side);
+      const row = el("div", names.length > 3 ? "fa-vars fa-vars--4" : "fa-vars", null, side);
+      host.classList.add("fa--data");
       names.forEach(function (n) {
         const b = el("div", "fa-var", null, row);
         el("span", "fa-name", n, b);
@@ -371,8 +373,8 @@
 
   // Programs. Extra words before an input (OUTPUT "Type a number") are welcome, so they are left out before the output is compared
   function outputProblem(chart, c) {
-    const label = "For " + c.in.map(F.showValue).join(", ") + ": ", first = F.test(chart, [Object.assign({}, c, { out: null })]).results[0];
-    if (!first.pass) { return label + first.why.charAt(0).toLowerCase() + first.why.slice(1); }
+    const label = c.in.length ? "For " + c.in.map(F.showValue).join(", ") + ": " : "", first = F.test(chart, [Object.assign({}, c, { out: null })]).results[0];
+    if (!first.pass) { return label + (/^(It|A) /.test(first.why) && label ? first.why.charAt(0).toLowerCase() + first.why.slice(1) : first.why); }
     if (!c.out) { return ""; }
     const r = F.finish(chart, c.in, c.ask), want = c.out.map(plain), got = [];
     r.rows.forEach(function (row, k) {
@@ -383,7 +385,7 @@
     let k = 0;
     const same = got.every(function (g) { if (k < want.length && plain(g.text) === want[k]) { k++; return true; } return g.prompt; }) && k === want.length;
     const shown = got.filter(function (g) { return !g.prompt || want.indexOf(plain(g.text)) >= 0; }).map(function (g) { return g.text; });
-    return same ? "" : label + "it should show " + c.out.map(F.showValue).join(", ") + ". Yours shows " + (shown.join(", ") || "nothing") + ".";
+    return same ? "" : label + (label ? "it" : "It") + " should show " + c.out.map(F.showValue).join(", ") + ". Yours shows " + (shown.join(", ") || "nothing") + ".";
   }
 
   function hasLoop(chart) {
@@ -439,7 +441,7 @@
   }
   function board(place, flow, chart, onChange) {
     if (isEveryday(flow)) { place.classList.add("fc--everyday"); }
-    return root.FlowchartBoard.create(place, { chart: chart, symbols: flow.symbols || ["terminator", "process"], check: false, words: !flow.words ? null : (flow.symbols || ["process"]).some(function (k) { return k !== "terminator"; }) ? wordsOf(flow) : [], onChange: onChange });
+    return root.FlowchartBoard.create(place, { data: !isEveryday(flow), chart: chart, symbols: flow.symbols || ["terminator", "process"], check: false, words: !flow.words ? null : (flow.symbols || ["process"]).some(function (k) { return k !== "terminator"; }) ? wordsOf(flow) : [], onChange: onChange });
   }
   function tidy(place) {      // the board of a task: arrows and Delete go under the board, so the words are right above it
     const main = place.querySelector(".fc-main");
@@ -509,7 +511,7 @@
       if (pass && (flow.cases || []).some(function (c) { return c.in || c.name; })) {
         el("p", "fc-tested", "Submit tested it:", result);
         const list = el("ul", "fc-tests", null, result);
-        flow.cases.forEach(function (c) { el("li", null, "\u2713 " + (c.in ? c.in.map(F.showValue).join(", ") + (c.out ? " shows " + c.out.map(F.showValue).join(", ") : "") : c.name), list); });
+        flow.cases.forEach(function (c) { el("li", null, "\u2713 " + (c.in ? (c.in.map(F.showValue).join(", ") || "It") + (c.out ? " shows " + c.out.map(F.showValue).join(", ") : "") : c.name), list); });
       }
       if (!pass && first && first.id) { b.pick(first.id); }
       if (pass) { if (opts.onPass) { opts.onPass(); } if (kit.revealFinish) { kit.revealFinish(result); } } else if (kit.reveal) { kit.reveal(result, false); }
@@ -579,7 +581,7 @@
     }
 
     let place = part("Name each symbol", "lb-q-list--three");
-    const LOOKS = { terminator: "A shape with round ends", process: "A rectangle", decision: "A diamond" };
+    const LOOKS = { terminator: "A shape with round ends", process: "A rectangle", decision: "A diamond", io: "A parallelogram" };
     q.symbols.forEach(function (type, k) {
       const item = add(place, ABC[k]);
       still(el("div", null, null, item.body), { chart: { words: ["Yes", "No"], shapes: [{ id: 1, type: type, text: "", x: 200, y: 26 }], lines: [] }, name: LOOKS[type] });

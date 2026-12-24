@@ -11,6 +11,7 @@
      symbols     the add buttons to show, from ["terminator", "input", "output", "process", "decision", "subroutine"]
      edit        false: a fixed flowchart that can only be run  run          false: no Run panel
      onChange    called after every change
+     data        lessons only, true: a box for each variable and the screen, in place of the output and the trace table
      words       lessons only: ["Wake up", "Is it raining?"]. Buttons with these words take the place of the text box, so nobody has to type. []: the words cannot be changed
    The board gives back: get() a copy of the chart, set(chart), check() the list of problems, test(cases) marks it (see Flowchart.test), say(text, isError),
    pick(id) selects a symbol and shows it. */
@@ -45,6 +46,7 @@
     const id = "fc" + (++boards);
     function checkHtml() { return o.edit && o.check ? '<div class="fc-checkbox">' + button("data-check", "Check my flowchart") + '<p class="fc-checked" data-checked role="status" aria-live="polite" hidden></p><ul class="fc-problems" data-problems hidden></ul></div>' : ""; }
     host.classList.add("fc");
+    host.classList.toggle("fc--data", !!o.data);
     host.innerHTML =
       (o.examples.length ? '<div class="nt-controls"><div><label for="' + id + '-ex">Start from an example</label><select id="' + id + '-ex" class="pdf-text" data-example><option value="">Choose an example</option></select></div></div>' : "") +
       (o.pseudocode ? '<details class="nt-working fc-code" data-codebox><summary>Draw a flowchart from pseudocode</summary><div class="nt-working-body">' +
@@ -71,6 +73,7 @@
         '<form class="fc-ask" data-ask hidden><label for="' + id + '-ans" data-asklabel></label><div class="lg-row" data-asktyped><input type="text" id="' + id + '-ans" class="pdf-text tt-input" data-answer maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" class="quiz-button">Enter</button></div>' +
         '<div class="lg-row" data-askyes hidden><button type="button" class="quiz-button" data-yes></button><button type="button" class="quiz-button" data-no></button></div></form><div class="fc-scene" data-scene hidden></div>' +
         '<label class="fc-speed">Slow <input type="range" data-speed min="1" max="10" value="5" autocomplete="off" aria-label="Speed"> Fast</label>' + checkHtml() +
+        (o.data ? '<div class="fc-data" data-data role="group" aria-label="Variables and screen"></div>' : "") +
         '<p class="fc-label">Output</p><div class="fc-output" data-output tabindex="0" role="log" aria-label="Output"></div>' +
         '<p class="fc-label">Trace table</p><div class="fc-trace" data-trace tabindex="0" role="region" aria-label="Trace table"></div></div>' : "") + "</div></div>" +
       (o.run ? '<details class="nt-working lg-why" data-why><summary>Click to see what happened at each step, and why</summary><div class="nt-working-body" data-whybody></div></details>' : "") +
@@ -111,7 +114,7 @@
       hideProblems();
       stopRun();
       render();
-      if (o.run) { showScene(); }
+      if (o.run) { showScene(); showData(); }
       if (o.onChange) { o.onChange(); }
     }
     function step(from, to, words) {
@@ -515,10 +518,27 @@
       const out = $("output");
       out.textContent = r ? r.output.join("\n") : "";
       out.scrollTop = out.scrollHeight;
+      showData();
       showTrace();
       showWhy();
       showScene();
       if (follow && r && r.at !== null && find(r.at)) { const s = find(r.at); reveal(s, Infinity, running ? Math.max(40, (frame.clientHeight - F.size(s).h * zoom) / 2 - 1) : 40); }      // lessons: in the middle, with the step before it and the step after it
+    }
+    // Lessons with programs: every variable of the flowchart is a box with a name. It is empty until the run puts a value in it
+    function showData() {
+      const box = $("data"), r = runner, names = [];
+      if (!box) { return; }
+      chart.shapes.forEach(function (s) { const m = /^\s*(?:INPUT\s+([A-Za-z]\w*)|([A-Za-z]\w*)\s*\u2190)/i.exec(s.text), n = m && (m[1] || m[2]); if (n && !names.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) { names.push(n); } });
+      box.textContent = "";
+      const now = r && r.rows.length && r.rows[r.rows.length - 1].shape === r.at ? r.rows[r.rows.length - 1] : null;
+      names.forEach(function (n) {
+        const got = r && r.vars[n.toLowerCase()], one = el("span", "fc-datum" + (got ? now && n in now.set ? " fc-datum--new" : "" : " fc-datum--empty"));
+        one.appendChild(el("b", "", n)); one.appendChild(el("span", "", got ? typeof got.value === "string" ? '"' + got.value + '"' : F.showValue(got.value) : "empty"));
+        box.appendChild(one);
+      });
+      const screen = el("span", "fc-datum fc-datum--screen" + (now && now.out !== null ? " fc-datum--new" : ""));
+      screen.appendChild(el("b", "", "Screen")); screen.appendChild(el("span", "", r ? r.output.slice(-3).join("\n") : ""));
+      box.appendChild(screen);
     }
     function showTrace() {      // a new row only when a value changes or something is shown, as in the Python Editor
       const box = $("trace"), r = runner;
@@ -709,7 +729,7 @@
       on("auto", "click", function () { if (timer) { pause(); return; } beginRun(); if (runner && (runner.state === "input" || runner.state === "ask")) { timer = -1; $("auto").textContent = "Pause"; } else { auto(); } });
       on("end", "click", function () { beginRun(); toEnd(); });
       on("stop", "click", stopRun);
-      on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "") { $("asklabel").textContent = "Type a value for " + runner.wants + " first"; } else { const phone = !MOUSE; if (phone) { $("answer").blur(); } reply(v); window.setTimeout(showBoard, phone ? 350 : 0); } } });      // on a phone, wait for the keyboard to close
+      on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "") { $("asklabel").textContent = "Type a value for " + runner.wants + " first"; } else { const phone = !MOUSE; if (phone) { $("answer").blur(); } reply(v); window.setTimeout(function () { showBoard(true); }, phone ? 350 : 0); } } });      // on a phone, wait for the keyboard to close
       on("yes", "click", function () { reply("yes"); });
       on("no", "click", function () { reply("no"); });
       on("why", "toggle", showWhy);

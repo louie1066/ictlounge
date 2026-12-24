@@ -41,7 +41,7 @@ ALT = {
     "paths-join": "A diamond asks Cheese? The Yes arrow goes to Add cheese. The No arrow goes to Add tomato. The two paths join again and go to Put the top on, which is done every time.",
     "loop-parts": "A loop with labels. Wash: do the step. Clean?: ask if it is done. The No arrow goes back up to Wash, so you do it again. The Yes arrow goes down to Hang it up. It is the way out.",
 }
-NAMES = {"terminator": "Start / Stop", "process": "Process", "decision": "Decision"}
+NAMES = {"terminator": "Start / Stop", "process": "Process", "decision": "Decision", "io": "Input / output"}
 
 
 def img(name, height=480):

@@ -43,9 +43,9 @@ fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => 
   ["watch", "grow", "chart"].forEach((k) => {
     if (!st[k]) { return; }
     const chart = st[k].chart ? F.clean(st[k].chart) : draw(st[k].code);
-    ok(!F.check(chart).some((x) => !x.tip), at + ": the " + k + " flowchart has no mistakes");
+    ok(F.check(chart).some((x) => !x.tip) === !!st[k].broken, at + ": the " + k + " flowchart has " + (st[k].broken ? "a mistake on purpose" : "no mistakes"));
     if (k === "grow") { ok(st.grow.why.length === chart.shapes.length, at + ": one reason for each symbol", chart.shapes.map((s) => s.text)); }
-    if (k === "watch") { if (st.watch.scene) { ok(S.SCENES[st.watch.scene], at + ": scene"); } st.watch.tries.forEach((t) => { const l = C.frames(chart, t); ok(l.length && !l.some((x) => x.error) && /finished/.test(l[l.length - 1].text), at + ": try " + t.label); }); }
+    if (k === "watch") { if (st.watch.scene) { ok(S.SCENES[st.watch.scene], at + ": scene"); } st.watch.tries.forEach((t) => { const l = C.frames(chart, t); ok(l.length && (st.watch.stuck ? l.some((x) => x.error) : !l.some((x) => x.error) && /finished/.test(l[l.length - 1].text)), at + ": try " + t.label, l[l.length - 1].text); }); }
   });
   if (!st.flow) { return; }
   tasks++;
@@ -71,7 +71,7 @@ fs.readdirSync(dir).filter((f) => /^worksheet-\d+\.json$/.test(f)).forEach((f) =
   const q = JSON.parse(fs.readFileSync(path.join(dir, f)));
   q.draw.forEach((d) => { tasks++; const t = d.checks.map((type) => ({ type })); ok(passes(C.mark(draw(d.flow.answer), d.flow, t)), f + ": " + d.text); ok(!passes(C.mark(draw("Sit down"), d.flow, t)), f + ": a wrong flowchart fails"); });
   ok(q.order.steps.slice().sort().join() === q.order.shown.slice().sort().join() && q.order.steps.join() !== q.order.shown.join(), f + ": the same steps in another order");
-  ok(draw(q.gaps.code).shapes.length - 2 === q.gaps.right.length, f + ": one gap for each symbol");
+  ok((q.gaps.chart || draw(q.gaps.code)).shapes.length - 2 === q.gaps.right.length, f + ": one gap for each symbol");
   ok(!F.check(draw(q.follow.code)).some((x) => !x.tip), f + ": the flowchart to follow has no mistakes");
 });
 console.log(n + " checks, " + tasks + " draw tasks, " + bad + " failed");

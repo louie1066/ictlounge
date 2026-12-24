@@ -1,0 +1,2374 @@
+{
+ "lessons": [
+  {
+   "id": "input-and-output",
+   "title": "Input and Output",
+   "summary": "Make a flowchart for a computer. Use the parallelogram to ask for a value and to show an answer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A robot that says hello",
+     "html": "<p>You meet a robot. It asks for your name. You type <strong>Ana</strong>. The robot says: Hello Ana.</p><p>The robot is a computer. It follows steps in order, like you do. An algorithm for a computer is called a <strong>program</strong>.</p><!--term--><p>In this section, your flowcharts are plans for small programs. <strong>Run</strong> does what the computer does.</p>",
+     "terms": [
+      {
+       "word": "Program",
+       "say": "An algorithm that a computer can follow.",
+       "eg": "A game"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Program",
+       "say": "An algorithm that a computer can follow"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Something goes in, something comes out",
+     "html": "<p>The robot needs your name first. The name goes <strong>in</strong>. Then the robot shows its words. They come <strong>out</strong>.</p><!--term--><p>Both go in the same symbol: a <strong>parallelogram</strong>. It looks like a rectangle that leans over.</p>",
+     "terms": [
+      {
+       "word": "Input",
+       "say": "A value that goes into a program.",
+       "eg": "INPUT Name"
+      },
+      {
+       "word": "Output",
+       "say": "What a program shows.",
+       "eg": "OUTPUT \"Hello\""
+      }
+     ],
+     "image": {
+      "src": "flowchart-course/io-symbol.svg",
+      "alt": "Two parallelograms with labels. INPUT Name: a value goes in. OUTPUT Hi: the screen shows it. Arrows join them.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Parallelogram",
+       "say": "Input or output"
+      },
+      {
+       "code": "INPUT Name",
+       "say": "Asks for a value and keeps it under this name"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What to write after OUTPUT",
+     "html": "<p>You can show two things: your own <strong>text</strong>, and a value that the program keeps.</p><ul><li><strong>Text</strong> goes in speech marks. The screen shows it as it is.</li><li><strong>Name</strong> has no speech marks. The screen shows its value.</li><li>A <strong>comma</strong> goes between the two.</li></ul><p>Look at the space after Hello. It keeps the two words apart.</p>",
+     "image": {
+      "src": "flowchart-course/output-parts.svg",
+      "alt": "The parts of OUTPUT \"Hello \", Name. Hello is text in speech marks, so it shows as it is. Name is a variable with no speech marks, so its value shows: Ana. The screen shows Hello Ana.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "OUTPUT \"Hello\"",
+       "say": "Shows the word Hello"
+      },
+      {
+       "code": "OUTPUT Name",
+       "say": "Shows the value of Name"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to read input and output",
+     "html": "<p>Read each symbol and say what the computer does.</p><!--flow--><ol><li><strong>START.</strong></li><li><strong>INPUT Name:</strong> wait for a value. Keep it under the name Name.</li><li><strong>OUTPUT:</strong> show the text Hello. Then show the value of Name.</li><li><strong>STOP.</strong></li></ol><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You type</th><th scope=\"col\">The screen shows</th></tr></thead><tbody><tr><td>Ana</td><td>Hello Ana</td></tr><tr><td>Leo</td><td>Hello Leo</td></tr></tbody></table></div>",
+     "chart": {
+      "name": "Say hello",
+      "code": "INPUT Name\nOUTPUT \"Hello \", Name"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from a story to a program",
+     "html": "<p><strong>Story:</strong> A program asks for the name of your dog. Then it says “Good dog” and the name.</p><p>Press <strong>Next symbol</strong> to draw it.</p>",
+     "grow": {
+      "name": "Praise a pet",
+      "code": "INPUT Pet\nOUTPUT \"Good dog \", Pet",
+      "why": [
+       "Every flowchart begins with START.",
+       "The program must know the name first. A value goes in, so draw a parallelogram. Write INPUT and a name for the value.",
+       "Now show the words. Good dog is text, so it needs speech marks. Pet has no speech marks, because you want its value.",
+       "There is nothing more to show, so the program stops."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Choose a name. Watch the value go into the box called Name. Then watch the screen.</p><!--flow--><p><strong>What to notice:</strong> the flowchart is the same. The input is different, so the output is different.</p>",
+     "watch": {
+      "name": "Say hello",
+      "code": "INPUT Name\nOUTPUT \"Hello \", Name",
+      "pick": "Name",
+      "tries": [
+       {
+        "label": "Ana",
+        "in": [
+         "Ana"
+        ]
+       },
+       {
+        "label": "Leo",
+        "in": [
+         "Leo"
+        ]
+       }
+      ],
+      "scene": "hello"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at the speech marks in this flowchart. You type Ana. What does the screen show?",
+     "options": [
+      "Name",
+      "Ana",
+      "Hello Ana",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Name is in speech marks, so it is only text. The screen shows the word Name, not its value. Now press Play and watch.",
+     "pos": 2,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "Name in speech marks",
+      "code": "INPUT Name\nOUTPUT \"Name\"",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Ana",
+        "in": [
+         "Ana"
+        ]
+       }
+      ],
+      "scene": "hello",
+      "wait": true,
+      "oops": [
+       "Ana"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which symbol do you use for INPUT?",
+     "options": [
+      "A parallelogram",
+      "A rectangle",
+      "A diamond",
+      "A symbol with round ends"
+     ],
+     "answer": 0,
+     "explain": "Input and output both go in a parallelogram.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Leo writes OUTPUT \"Hello\", Name. There is no space after Hello. The name is Mia. What does the screen show?",
+     "options": [
+      "HelloMia",
+      "Hello Mia",
+      "Hello, Mia",
+      "Hello Name"
+     ],
+     "answer": 0,
+     "explain": "The computer adds nothing. For a space, type it inside the speech marks: \"Hello \".",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A value that goes in is an [[input]].",
+      "What a program shows is an [[output]].",
+      "Text goes in [[speech marks]].",
+      "Both use a [[parallelogram]]."
+     ],
+     "extra": [
+      "diamond",
+      "commas"
+     ],
+     "explain": "Input goes in and output comes out. The leaning symbol is for both."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: give the robot a voice",
+     "html": "<p>The robot listens, but it says nothing.</p><ol><li>Tap <strong>INPUT Name</strong>.</li><li>Tap <strong>Output</strong>. A new parallelogram goes under it.</li><li>Tap the right words.</li><li>Tap <strong>Start / Stop</strong> for STOP.</li><li>Tap <strong>Run</strong>. Type a name, then tap <strong>Enter</strong>.</li></ol>",
+     "flow": {
+      "answer": "INPUT Name\nOUTPUT \"Hello \", Name",
+      "symbols": [
+       "terminator",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "Ana"
+        ],
+        "out": [
+         "Hello Ana"
+        ]
+       },
+       {
+        "in": [
+         "Leo"
+        ],
+        "out": [
+         "Hello Leo"
+        ]
+       },
+       {
+        "in": [
+         "Mia"
+        ],
+        "out": [
+         "Hello Mia"
+        ]
+       }
+      ],
+      "start": "INPUT Name\nOUTPUT \"Hello \", Name",
+      "scene": "hello",
+      "extra": [
+       "OUTPUT \"Hello Name\"",
+       "OUTPUT \"Name\""
+      ],
+      "without": [
+       "OUTPUT \"Hello \", Name",
+       "STOP"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "You want the value of Name, so Name must not be in speech marks.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Name",
+      "Input / output: OUTPUT \"Hello \", Name",
+      "STOP"
+     ],
+     "done": "The robot can say hello to anyone."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: your favourite food",
+     "html": "<p>Draw a whole program. The board is empty.</p><p><strong>Story:</strong> The program asks for a food. You type pizza. It shows: I love pizza.</p><ol><li>Add START.</li><li>Tap <strong>Input</strong> and choose its words.</li><li>Tap <strong>Output</strong> and choose its words.</li><li>Add STOP.</li></ol>",
+     "flow": {
+      "answer": "INPUT Food\nOUTPUT \"I love \", Food",
+      "symbols": [
+       "terminator",
+       "input",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "pizza"
+        ],
+        "out": [
+         "I love pizza"
+        ]
+       },
+       {
+        "in": [
+         "soup"
+        ],
+        "out": [
+         "I love soup"
+        ]
+       },
+       {
+        "in": [
+         "rice"
+        ],
+        "out": [
+         "I love rice"
+        ]
+       }
+      ],
+      "scene": "hello",
+      "extra": [
+       "OUTPUT \"I love Food\""
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The program must know the food before it can show it.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Food",
+      "Input / output: OUTPUT \"I love \", Food",
+      "STOP"
+     ],
+     "done": "Your first whole program works for every food."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now make a program that asks and answers.</p>",
+     "remember": [
+      "Input and output go in a parallelogram.",
+      "Put text in speech marks. Do not put a variable name in speech marks."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variables",
+   "title": "Variables: Boxes for Values",
+   "summary": "Keep a value in a named box, use the arrow to put a value in it, and see what happens to the old value.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where does a game keep the score?",
+     "html": "<p>You play a game. You have 10 points. The game must remember this number. So it puts the 10 in a box, and the box has a name: <strong>Score</strong>.</p><p>This box is a <strong>variable</strong>. The number in it is its <strong>value</strong>. A value can be a number or text.</p><!--term--><p>You have used one already! In the last lesson, <strong>Name</strong> was a variable.</p>",
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A named box that keeps a value. The value can change.",
+       "eg": "Score"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course/variable-box.svg",
+      "alt": "A variable drawn as a box. The name on the box is Score. The value in the box is 10. A variable keeps one value.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Variable",
+       "say": "A named box that keeps a value"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Put a value in the box",
+     "html": "<p>To put 10 in the box, write <strong>Score ← 10</strong>. The arrow points to the box. This is called an <strong>assignment</strong>.</p><!--term--><p>It is something to do, so it goes in a rectangle: a process.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You see</th><th scope=\"col\">You say</th></tr></thead><tbody><tr><td>Score ← 10</td><td>Put 10 into Score</td></tr><tr><td>Lives ← 3</td><td>Put 3 into Lives</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Assignment",
+       "say": "Putting a value into a variable.",
+       "eg": "Score ← 10"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course/assignment-parts.svg",
+      "alt": "The parts of Score ← 10. Score tells you which box. 10 tells you which value. The arrow means: put into. Say: put 10 into Score.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Score ← 10",
+       "say": "Put 10 into Score"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A new value replaces the old one",
+     "html": "<p>You win 5 more points, so now you have 15. The program does <strong>Score ← 15</strong>.</p><p>There is room for only one value in the box. The 15 goes in. The 10 is gone, and the program cannot get it back.</p>",
+     "image": {
+      "src": "flowchart-course/new-value.svg",
+      "alt": "Two boxes with the name Score. Before, the value is 10. After Score ← 15, the value is 15. The new value goes in and the old value is gone.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Score ← 15",
+       "say": "The new value goes in. The old one is gone"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Good names for variables",
+     "html": "<p>The name tells you what is in the box. It must be one word, with no spaces.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Is it a good name?</th></tr></thead><tbody><tr><td>Score</td><td>Yes. You know what is in it.</td></tr><tr><td>PlayerName</td><td>Yes. Two words are joined, with no space.</td></tr><tr><td>Player Name</td><td>No. It has a space.</td></tr><tr><td>X</td><td>It works, but it tells you nothing.</td></tr></tbody></table></div>",
+     "cheat": [
+      {
+       "code": "PlayerName",
+       "say": "One word, no spaces"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to read a flowchart with a variable",
+     "html": "<p>After each symbol, ask: what is in the box <strong>now</strong>?</p><!--flow--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Symbol</th><th scope=\"col\">In the box</th><th scope=\"col\">New on the screen</th></tr></thead><tbody><tr><td>Score ← 10</td><td>10</td><td></td></tr><tr><td>OUTPUT Score</td><td>10</td><td>10</td></tr><tr><td>Score ← 15</td><td>15</td><td></td></tr><tr><td>OUTPUT Score</td><td>15</td><td>15</td></tr></tbody></table></div><p>OUTPUT only looks in the box. It takes nothing out.</p>",
+     "chart": {
+      "name": "A game score",
+      "code": "Score ← 10\nOUTPUT Score\nScore ← 15\nOUTPUT Score"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: lose a life",
+     "html": "<p><strong>Story:</strong> A game begins with 3 lives. You touch a ghost, so now you have 2. The game shows your lives.</p><p>Press <strong>Next symbol</strong> to draw it.</p>",
+     "grow": {
+      "name": "Lose a life",
+      "code": "Lives ← 3\nLives ← 2\nOUTPUT Lives",
+      "why": [
+       "Every flowchart begins with START.",
+       "The game begins with 3 lives. Make a box called Lives and put 3 in it. This is a process, so draw a rectangle.",
+       "Now you have 2. Use the same name, because it is the same box. The 2 replaces the 3.",
+       "Show the value. This is an output, so draw a parallelogram. Do not use speech marks.",
+       "The job is done, so the program stops."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Press <strong>Play</strong>. Look at the variable after each symbol.</p><!--flow--><p><strong>What to notice:</strong> the box says “was 10” when 15 goes in. But the first 10 is still on the screen. A new value does not change old output.</p>",
+     "watch": {
+      "name": "A game score",
+      "code": "Score ← 10\nOUTPUT Score\nScore ← 15\nOUTPUT Score",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Run",
+        "in": []
+       }
+      ],
+      "scene": "score"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "This flowchart has two assignments and one output. What does the screen show?",
+     "options": [
+      "15",
+      "10",
+      "10 and 15",
+      "25"
+     ],
+     "answer": 0,
+     "explain": "15 replaces 10 before the output. The program does not add the two numbers. Now press Play and watch.",
+     "pos": 1,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "Two values, one output",
+      "code": "Score ← 10\nScore ← 15\nOUTPUT Score",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Run",
+        "in": []
+       }
+      ],
+      "scene": "score",
+      "wait": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one puts 5 into the variable Lives?",
+     "options": [
+      "Lives ← 5",
+      "5 ← Lives",
+      "OUTPUT 5",
+      "INPUT 5"
+     ],
+     "answer": 0,
+     "explain": "The name of the box comes first. The arrow points to it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name can you use for a variable?",
+     "options": [
+      "HighScore",
+      "High Score",
+      "My best score",
+      "The score"
+     ],
+     "answer": 0,
+     "explain": "A variable name is one word, with no spaces.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A variable is a named [[box]].",
+      "The arrow means put [[into]].",
+      "A variable keeps [[one]] value at a time.",
+      "A new value [[replaces]] the old one."
+     ],
+     "extra": [
+      "ten",
+      "joins"
+     ],
+     "explain": "One box, one name and one value. The newest value stays."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: 5 more points",
+     "html": "<p>The player wins 5 points, but the screen still shows 10. Make it show 15.</p><ol><li>Tap <strong>Score ← 10</strong>.</li><li>Tap <strong>Process</strong>. A new box goes under it.</li><li>Tap the right words.</li><li>Tap <strong>Run</strong>, then <strong>Submit</strong>.</li></ol>",
+     "flow": {
+      "answer": "Score ← 10\nScore ← 15\nOUTPUT Score",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [],
+        "out": [
+         15
+        ]
+       }
+      ],
+      "start": "Score ← 10\nOUTPUT Score",
+      "scene": "score",
+      "extra": [
+       "Score ← 5"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The new value must go in before the output.",
+     "solution": [
+      "START",
+      "Process: Score ← 10",
+      "Process: Score ← 15",
+      "Input / output: OUTPUT Score",
+      "STOP"
+     ],
+     "done": "15 went in, and 10 is gone."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: level up",
+     "html": "<p>Draw the whole program.</p><p><strong>Story:</strong> A game begins at level 1. The player wins, so the level is now 2. Then the game shows the level.</p><ol><li>Add START.</li><li>Add two processes, in the right order.</li><li>Add an output, then STOP.</li></ol>",
+     "flow": {
+      "answer": "Level ← 1\nLevel ← 2\nOUTPUT Level",
+      "symbols": [
+       "terminator",
+       "output",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [],
+        "out": [
+         2
+        ]
+       }
+      ],
+      "scene": "score",
+      "extra": [
+       "OUTPUT \"Level\""
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "You want the value of Level, not the word Level.",
+     "solution": [
+      "START",
+      "Process: Level ← 1",
+      "Process: Level ← 2",
+      "Input / output: OUTPUT Level",
+      "STOP"
+     ],
+     "done": "Level 2! You used one variable two times."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now keep a value and change it.</p>",
+     "remember": [
+      "A variable keeps one value at a time.",
+      "A new value replaces the old one."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "work-it-out",
+   "title": "Work It Out",
+   "summary": "Use input, process and output together. Make programs that do sums for any number.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The doubling machine",
+     "html": "<p>Imagine a machine. You put in 7, and 14 comes out. You put in 25, and 50 comes out. It doubles every number.</p><p>Most programs work like this machine. They have three parts:</p><ol><li><strong>Input:</strong> a value goes in.</li><li><strong>Process:</strong> the program works with it.</li><li><strong>Output:</strong> the answer comes out.</li></ol>",
+     "image": {
+      "src": "flowchart-course/input-process-output.svg",
+      "alt": "A flowchart in three parts. Input: INPUT Number, 7 goes in. Process: Answer ← Number * 2, 7 * 2 = 14. Output: OUTPUT Answer, 14 comes out.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Input, process, output",
+       "say": "The three parts of most programs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Signs for sums",
+     "html": "<p>A keyboard has no × or ÷ key. So a program uses other signs. They are called <strong>operators</strong>.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Operator</th><th scope=\"col\">It means</th><th scope=\"col\">Example</th><th scope=\"col\">Answer</th></tr></thead><tbody><tr><td>+</td><td>add</td><td>8 + 2</td><td>10</td></tr><tr><td>-</td><td>take away</td><td>8 - 2</td><td>6</td></tr><tr><td>*</td><td>multiply</td><td>8 * 2</td><td>16</td></tr><tr><td>/</td><td>divide</td><td>8 / 2</td><td>4</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Operator",
+       "say": "A sign that tells the computer what sum to do.",
+       "eg": "+ - * /"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "*",
+       "say": "Multiply"
+      },
+      {
+       "code": "/",
+       "say": "Divide"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to read a sum",
+     "html": "<p>Look at <strong>Answer ← Number * 2</strong>. Begin on the <strong>right</strong> of the arrow. Work out the sum. Then put the result in the box on the left.</p><p>Say: “Take the value of Number, multiply it by 2, and put the result into Answer.”</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Step</th><th scope=\"col\">You get</th></tr></thead><tbody><tr><td>Look at the sum</td><td>Number * 2</td></tr><tr><td>Number is 7, so change it</td><td>7 * 2</td></tr><tr><td>Work it out</td><td>14</td></tr><tr><td>Put it in the box</td><td>Answer is now 14</td></tr></tbody></table></div>",
+     "chart": {
+      "name": "The doubling machine",
+      "code": "INPUT Number\nAnswer ← Number * 2\nOUTPUT Answer"
+     },
+     "cheat": [
+      {
+       "code": "Answer ← Number * 2",
+       "say": "Work out the sum, then put the result into Answer"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: bus tickets",
+     "html": "<p><strong>Story:</strong> One bus ticket costs 3 dollars. A teacher types how many children there are. The program shows the cost.</p><p>Ask three questions. What goes in? What is the sum? What comes out?</p>",
+     "grow": {
+      "name": "Bus tickets",
+      "code": "INPUT Children\nCost ← Children * 3\nOUTPUT Cost",
+      "why": [
+       "Every flowchart begins with START.",
+       "What goes in? The number of children. It is an input, so draw a parallelogram.",
+       "What is the sum? Each child needs 3 dollars, so multiply by 3. Keep the result in a new variable, Cost.",
+       "What comes out? The cost. Show the value of Cost.",
+       "Test it: 10 children cost 30 dollars. The program is finished."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Choose a number, or type your own number and press <strong>Go</strong>.</p><!--flow--><p><strong>What to notice:</strong> the program puts your number into the sum. It works for every number. Try 0 too!</p>",
+     "watch": {
+      "name": "The doubling machine",
+      "code": "INPUT Number\nAnswer ← Number * 2\nOUTPUT Answer",
+      "pick": "Number",
+      "tries": [
+       {
+        "label": "7",
+        "in": [
+         7
+        ]
+       },
+       {
+        "label": "25",
+        "in": [
+         25
+        ]
+       }
+      ],
+      "scene": "double",
+      "own": "Number"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "This machine has + in place of *. The input is 7. What does the screen show?",
+     "options": [
+      "9",
+      "14",
+      "72",
+      "7"
+     ],
+     "answer": 0,
+     "explain": "7 + 2 is 9. The machine now adds 2, so it does not double. One wrong sign gives a wrong answer. Press Play and watch.",
+     "pos": 3,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "A plus sign in place of a times sign",
+      "code": "INPUT Number\nAnswer ← Number + 2\nOUTPUT Answer",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "7",
+        "in": [
+         7
+        ]
+       }
+      ],
+      "scene": "double",
+      "wait": true,
+      "oops": [
+       "7"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In which order do these three parts go?",
+     "options": [
+      "Input, process, output",
+      "Process, input, output",
+      "Output, process, input",
+      "Input, output, process"
+     ],
+     "answer": 0,
+     "explain": "First the program gets a value. Then it works out the answer. Then it shows the answer.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "6 friends share some sweets. Which process works out the sweets for each friend?",
+     "options": [
+      "Each ← Sweets / 6",
+      "Each ← Sweets * 6",
+      "Each ← 6 / Sweets",
+      "Sweets / 6 ← Each"
+     ],
+     "answer": 0,
+     "explain": "To share, divide. The sweets come first, and the box for the answer is on the left.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This program works out the cost of cinema snacks at 4 dollars each.",
+     "code": [
+      "INPUT [[Snacks]]",
+      "Cost ← Snacks [[*]] [[4]]",
+      "OUTPUT [[Cost]]"
+     ],
+     "extra": [
+      "/",
+      "START"
+     ],
+     "explain": "Multiply the number of snacks by 4. Then show the variable that keeps the result."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mend the machine",
+     "html": "<p>The machine has no sum, so it cannot double.</p><ol><li>Tap <strong>INPUT Number</strong>.</li><li>Tap <strong>Process</strong>. It goes in between.</li><li>Tap the right words.</li><li>Tap <strong>Run</strong> and type 7. You should see 14.</li></ol>",
+     "flow": {
+      "answer": "INPUT Number\nAnswer ← Number * 2\nOUTPUT Answer",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         7
+        ],
+        "out": [
+         14
+        ]
+       },
+       {
+        "in": [
+         0
+        ],
+        "out": [
+         0
+        ]
+       },
+       {
+        "in": [
+         25
+        ],
+        "out": [
+         50
+        ]
+       }
+      ],
+      "start": "INPUT Number\nOUTPUT Answer",
+      "scene": "double",
+      "extra": [
+       "Answer ← Number + 2",
+       "Answer ← Number / 2"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "To double a number, multiply it by 2.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Number",
+      "Process: Answer ← Number * 2",
+      "Input / output: OUTPUT Answer",
+      "STOP"
+     ],
+     "done": "The machine doubles every number."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: share the sweets",
+     "html": "<p>Draw the whole program.</p><p><strong>Story:</strong> Type how many sweets there are. Then type how many friends there are. The program shows how many sweets each friend gets.</p><ol><li>Two values go in, so add two inputs.</li><li>Add the sum.</li><li>Show the answer.</li></ol><p>Test it with 12 sweets and 4 friends. You should see 3.</p>",
+     "flow": {
+      "answer": "INPUT Sweets\nINPUT Friends\nEach ← Sweets / Friends\nOUTPUT Each",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         12,
+         4
+        ],
+        "out": [
+         3
+        ]
+       },
+       {
+        "in": [
+         20,
+         5
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         6,
+         1
+        ],
+        "out": [
+         6
+        ]
+       }
+      ],
+      "extra": [
+       "Each ← Friends / Sweets"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Begin with the sweets. Then divide them by the number of friends.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Sweets",
+      "Input / output: INPUT Friends",
+      "Process: Each ← Sweets / Friends",
+      "Input / output: OUTPUT Each",
+      "STOP"
+     ],
+     "done": "Everyone gets the same number of sweets."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now make a program that does a sum.</p>",
+     "remember": [
+      "Input first, then process, then output.",
+      "Use * to multiply and / to divide."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-does-it-do",
+   "title": "What Does It Do?",
+   "summary": "Read a flowchart that you have never seen before, and say what it is for.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A flowchart with no title",
+     "html": "<p>You find a flowchart on a piece of paper. It has no title. What is it for? You can find out, like a detective.</p><p>What a flowchart is for is called its <strong>purpose</strong>.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Sentence</th><th scope=\"col\">Is it the purpose?</th></tr></thead><tbody><tr><td>It inputs two numbers, multiplies them and outputs a number.</td><td>No. This is a list of the steps.</td></tr><tr><td>It works out the area of a rectangle.</td><td>Yes. This is the whole job.</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Purpose",
+       "say": "What a flowchart is for.",
+       "eg": "It works out the area of a rectangle."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Purpose",
+       "say": "The whole job in one sentence"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three questions for a detective",
+     "html": "<p>Ask these questions about any program:</p><ol><li><strong>What goes in?</strong> Look at the inputs. Good names are clues.</li><li><strong>What is the sum?</strong> Look at the processes.</li><li><strong>What comes out?</strong> Look at the outputs.</li></ol><p>Then say the whole job in one sentence. Begin with “It works out…”, “It shows…” or “It changes…”.</p>",
+     "cheat": [
+      {
+       "code": "In, sum, out",
+       "say": "Three questions that find the purpose"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: read a flowchart",
+     "html": "<p>Here is the flowchart from the paper. Try it with real numbers: 5 and 3.</p><!--flow--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Answer</th><th scope=\"col\">With real numbers</th></tr></thead><tbody><tr><td>What goes in?</td><td>Length and Width</td><td>5 and 3</td></tr><tr><td>What is the sum?</td><td>Length * Width</td><td>5 * 3 = 15</td></tr><tr><td>What comes out?</td><td>Area</td><td>15</td></tr></tbody></table></div><p>A rectangle has a length and a width. Its area is the space inside it. So the purpose is: <strong>It works out the area of a rectangle.</strong></p>",
+     "chart": {
+      "name": "Two inputs and one sum",
+      "code": "INPUT Length\nINPUT Width\nArea ← Length * Width\nOUTPUT Area"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from a purpose to a flowchart",
+     "html": "<p><strong>Purpose:</strong> It works out how far it is around a square. All 4 sides of a square are the same.</p><p>Ask the same three questions. Then draw.</p>",
+     "grow": {
+      "name": "Around a square",
+      "code": "INPUT Side\nAround ← Side * 4\nOUTPUT Around",
+      "why": [
+       "Every flowchart begins with START.",
+       "What goes in? The length of one side. You need only one input, because all the sides are the same.",
+       "What is the sum? There are 4 sides, so multiply by 4.",
+       "What comes out? The way around the square.",
+       "Test it: a side of 5 gives 20. That is right, so stop here."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Choose two numbers. The picture shows a garden, and the squares in it are the area.</p><!--flow--><p><strong>What to notice:</strong> each input goes into its own box. The sum uses both boxes.</p>",
+     "watch": {
+      "name": "Two inputs and one sum",
+      "code": "INPUT Length\nINPUT Width\nArea ← Length * Width\nOUTPUT Area",
+      "pick": "Garden",
+      "tries": [
+       {
+        "label": "5, 3",
+        "in": [
+         5,
+         3
+        ]
+       },
+       {
+        "label": "4, 4",
+        "in": [
+         4,
+         4
+        ]
+       },
+       {
+        "label": "10, 2",
+        "in": [
+         10,
+         2
+        ]
+       }
+      ],
+      "scene": "area"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the purpose of this flowchart?",
+     "options": [
+      "It works out the change that you get in a shop",
+      "It works out the price of two things",
+      "It inputs two numbers and takes one away",
+      "It shows how much you paid"
+     ],
+     "answer": 0,
+     "explain": "You pay, and you get back the money that is left. That is your change. Press Play: the price is 3 and you pay 5.",
+     "pos": 1,
+     "title": "Be a detective",
+     "watch": {
+      "name": "A mystery flowchart",
+      "code": "INPUT Price\nINPUT Paid\nChange ← Paid - Price\nOUTPUT Change",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "3 and 5",
+        "in": [
+         3,
+         5
+        ]
+       }
+      ],
+      "wait": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the purpose of this one?",
+     "options": [
+      "It changes minutes into seconds",
+      "It changes seconds into minutes",
+      "It changes hours into days",
+      "It multiplies a number"
+     ],
+     "answer": 0,
+     "explain": "There are 60 seconds in one minute. Try a real number: 2 minutes give 120 seconds.",
+     "pos": 3,
+     "title": "Another mystery",
+     "watch": {
+      "name": "Another mystery flowchart",
+      "code": "INPUT Minutes\nSeconds ← Minutes * 60\nOUTPUT Seconds",
+      "pick": "Minutes",
+      "tries": [
+       {
+        "label": "2",
+        "in": [
+         2
+        ]
+       },
+       {
+        "label": "5",
+        "in": [
+         5
+        ]
+       }
+      ],
+      "wait": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sentence gives the purpose of a program, not a step?",
+     "options": [
+      "It works out the cost of the tickets",
+      "It inputs the number of children",
+      "It multiplies by 3",
+      "It goes from START to STOP"
+     ],
+     "answer": 0,
+     "explain": "The purpose is the whole job. The other sentences tell you about only a part of it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The inputs are 6 and 2. What does this flowchart show?",
+     "options": [
+      "12",
+      "8",
+      "62",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "Length is 6 and Width is 2. 6 * 2 is 12.",
+     "pos": 0,
+     "title": "Use real numbers",
+     "chart": {
+      "name": "Two inputs and one sum",
+      "code": "INPUT Length\nINPUT Width\nArea ← Length * Width\nOUTPUT Area"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "The purpose is the whole [[job]].",
+      "Look at what goes [[in]] and what comes [[out]].",
+      "Good variable [[names]] are clues.",
+      "Try it with real [[numbers]]."
+     ],
+     "extra": [
+      "arrows",
+      "step"
+     ],
+     "explain": "In, sum, out. Then say the whole job in one sentence."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: does it do its job?",
+     "html": "<p>This flowchart must work out the area of a rectangle. Tap <strong>Run</strong> and type 5, then 3. You should see 15, but you see 8!</p><ol><li>Find the box with the wrong sum. Tap it.</li><li>Tap the right words.</li><li>Run it again.</li></ol>",
+     "flow": {
+      "answer": "INPUT Length\nINPUT Width\nArea ← Length * Width\nOUTPUT Area",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         5,
+         3
+        ],
+        "out": [
+         15
+        ]
+       },
+       {
+        "in": [
+         4,
+         4
+        ],
+        "out": [
+         16
+        ]
+       },
+       {
+        "in": [
+         10,
+         2
+        ],
+        "out": [
+         20
+        ]
+       }
+      ],
+      "start": "INPUT Length\nINPUT Width\nArea ← Length + Width\nOUTPUT Area",
+      "scene": "area",
+      "extra": [
+       "Area ← Length + Width"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "For an area, you multiply the length by the width.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Length",
+      "Input / output: INPUT Width",
+      "Process: Area ← Length * Width",
+      "Input / output: OUTPUT Area",
+      "STOP"
+     ],
+     "done": "Now the flowchart does what it is for."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: draw it from the purpose",
+     "html": "<p><strong>Purpose:</strong> It changes hours into minutes. One hour has 60 minutes.</p><p>Ask the three questions. What goes in? What is the sum? What comes out? Then draw the whole flowchart.</p><p>Test it with 2 hours. You should see 120.</p>",
+     "flow": {
+      "answer": "INPUT Hours\nMinutes ← Hours * 60\nOUTPUT Minutes",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         1
+        ],
+        "out": [
+         60
+        ]
+       },
+       {
+        "in": [
+         2
+        ],
+        "out": [
+         120
+        ]
+       },
+       {
+        "in": [
+         5
+        ],
+        "out": [
+         300
+        ]
+       }
+      ],
+      "extra": [
+       "Minutes ← Hours / 60"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Hours go in. Multiply them by 60. Minutes come out.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Hours",
+      "Process: Minutes ← Hours * 60",
+      "Input / output: OUTPUT Minutes",
+      "STOP"
+     ],
+     "done": "Your flowchart does the whole job."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now say what a flowchart is for.</p>",
+     "remember": [
+      "The purpose is the whole job, not a list of the steps.",
+      "Try real numbers to see what a flowchart does."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-the-mistake",
+   "title": "Find the Mistake",
+   "summary": "Hunt for bugs. Test a flowchart, find what is wrong and put it right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The machine is broken",
+     "html": "<p>The doubling machine worked yesterday. Today you put in 7, and nothing comes out! Somebody has changed the flowchart.</p><p>A mistake in a program is called a <strong>bug</strong>. Everyone who writes programs makes bugs. Good programmers know how to find them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Bug",
+       "say": "A mistake in a program.",
+       "eg": "OUTPUT in a rectangle"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Bug",
+       "say": "A mistake in a program"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three kinds of bug",
+     "html": "<p>Look for these three first:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Bug</th><th scope=\"col\">Example</th><th scope=\"col\">Put it right</th></tr></thead><tbody><tr><td>Wrong order</td><td>The sum comes before the input.</td><td>Move the box.</td></tr><tr><td>Wrong symbol</td><td>OUTPUT is in a rectangle.</td><td>Use a parallelogram.</td></tr><tr><td>Missing arrow</td><td>The run gets stuck.</td><td>Join the two symbols.</td></tr></tbody></table></div>",
+     "image": {
+      "src": "flowchart-course/wrong-symbol.svg",
+      "alt": "Two drawings side by side. Wrong: OUTPUT Answer is in a rectangle. Right: OUTPUT Answer is in a parallelogram.",
+      "width": 640,
+      "height": 360
+     },
+     "cheat": [
+      {
+       "code": "Order, symbols, arrows",
+       "say": "Three places to look for a bug"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Test it",
+     "html": "<p>How do you know that a program is right? You <strong>test</strong> it. Choose an input when you already know the answer. Then run the program and compare.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Input</th><th scope=\"col\">You expect</th><th scope=\"col\">The screen shows</th><th scope=\"col\">Result</th></tr></thead><tbody><tr><td>7</td><td>14</td><td>14</td><td>Right</td></tr><tr><td>25</td><td>50</td><td>50</td><td>Right</td></tr><tr><td>7</td><td>14</td><td>9</td><td>There is a bug!</td></tr></tbody></table></div><p>One test is not enough. Test with two or three different numbers.</p>",
+     "terms": [
+      {
+       "word": "Test",
+       "say": "Running a program to check that the answer is right.",
+       "eg": "Input 7, expect 14"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Test",
+       "say": "Input a number when you know the answer, then compare"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch a bug",
+     "html": "<p>Here the sum comes before the input. Press <strong>Play</strong>.</p><!--flow--><p><strong>What to notice:</strong> the run stops at the sum. The box called Number is still empty, so the computer has nothing to multiply.</p>",
+     "watch": {
+      "name": "The sum comes too early",
+      "code": "Answer ← Number * 2\nINPUT Number\nOUTPUT Answer",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "7",
+        "in": [
+         7
+        ]
+       }
+      ],
+      "scene": "double",
+      "stuck": true
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: put it right",
+     "html": "<p>Build the machine again. At each symbol, ask: does every variable that I use have a value?</p>",
+     "grow": {
+      "name": "The doubling machine",
+      "code": "INPUT Number\nAnswer ← Number * 2\nOUTPUT Answer",
+      "why": [
+       "Every flowchart begins with START.",
+       "The input comes first. Now Number has a value.",
+       "The sum uses Number. It has a value, so the sum works. Now Answer has a value too.",
+       "The output uses Answer. It has a value, so the screen can show it. This is a parallelogram, not a rectangle.",
+       "Test it: 7 gives 14. The bug is gone!"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "There is a bug in this flowchart. You run it. What happens?",
+     "options": [
+      "It stops at the sum, because Children has no value",
+      "It shows the right cost",
+      "It shows 0",
+      "It asks for the number of children two times"
+     ],
+     "answer": 0,
+     "explain": "The sum uses Children, but the input comes later. The box is still empty. Press Play and watch.",
+     "pos": 2,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "Bus tickets with a mistake",
+      "code": "Cost ← Children * 3\nINPUT Children\nOUTPUT Cost",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "4",
+        "in": [
+         4
+        ]
+       }
+      ],
+      "wait": true,
+      "stuck": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "One symbol in this flowchart is wrong. Which one?",
+     "options": [
+      "OUTPUT Cost",
+      "INPUT Children",
+      "The sum",
+      "STOP"
+     ],
+     "answer": 0,
+     "explain": "OUTPUT Cost is in a rectangle. Output goes in a parallelogram.",
+     "pos": 0,
+     "title": "Find the bug",
+     "chart": {
+      "name": "One wrong symbol",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 26
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Children",
+         "x": 150,
+         "y": 118
+        },
+        {
+         "id": 3,
+         "type": "process",
+         "text": "Cost ← Children * 3",
+         "x": 150,
+         "y": 210
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "OUTPUT Cost",
+         "x": 150,
+         "y": 302
+        },
+        {
+         "id": 5,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 150,
+         "y": 394
+        }
+       ],
+       "lines": [
+        {
+         "id": 100,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 101,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 3,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 102,
+         "from": 3,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 103,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 5,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "broken": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "One arrow is missing. What does the program never do?",
+     "options": [
+      "It never shows the cost",
+      "It never asks for the children",
+      "It never does the sum",
+      "It never starts"
+     ],
+     "answer": 0,
+     "explain": "The run gets stuck after the sum. There is no arrow to OUTPUT Cost.",
+     "pos": 1,
+     "title": "Find the bug",
+     "chart": {
+      "name": "One missing arrow",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 26
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Children",
+         "x": 150,
+         "y": 118
+        },
+        {
+         "id": 3,
+         "type": "process",
+         "text": "Cost ← Children * 3",
+         "x": 150,
+         "y": 210
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "OUTPUT Cost",
+         "x": 150,
+         "y": 302
+        },
+        {
+         "id": 5,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 150,
+         "y": 394
+        }
+       ],
+       "lines": [
+        {
+         "id": 100,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 101,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 3,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 102,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 5,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "broken": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "This machine must double a number. Sam tests it with 2 and sees 4. Is the machine right?",
+     "options": [
+      "No. Test it with 7 too, and you see 9",
+      "Yes. 2 gives 4, so it is right",
+      "Yes. It has no missing arrows",
+      "No. The input must come last"
+     ],
+     "answer": 0,
+     "explain": "2 + 2 and 2 * 2 are both 4, so this test does not find the bug. Another number does. Press Play for 2, then for 7.",
+     "pos": 3,
+     "title": "One test is not enough",
+     "watch": {
+      "name": "A plus sign in place of a times sign",
+      "code": "INPUT Number\nAnswer ← Number + 2\nOUTPUT Answer",
+      "pick": "Number",
+      "tries": [
+       {
+        "label": "2",
+        "in": [
+         2
+        ]
+       },
+       {
+        "label": "7",
+        "in": [
+         7
+        ]
+       }
+      ],
+      "scene": "double",
+      "wait": true,
+      "oops": [
+       "7"
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A mistake in a program is a [[bug]].",
+      "Give a variable a [[value]] before you use it.",
+      "Test with an input when you know the [[answer]].",
+      "Check the order, the [[symbols]] and the arrows."
+     ],
+     "extra": [
+      "colour",
+      "robot"
+     ],
+     "explain": "Test first, then look in three places: order, symbols and arrows."
+    },
+    {
+     "type": "code",
+     "title": "Bug 1 of 3: the wrong order",
+     "html": "<p>The sum comes too early. Tap <strong>Run</strong> to see the bug. Then put it right.</p><ol><li>Tap the box with the sum. Find <strong>Delete</strong> under the board and tap it.</li><li>Tap <strong>INPUT Number</strong>.</li><li>Tap <strong>Process</strong>. The new box goes under the input.</li><li>Tap its words.</li></ol>",
+     "flow": {
+      "answer": "INPUT Number\nAnswer ← Number * 2\nOUTPUT Answer",
+      "symbols": [
+       "input",
+       "output",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         7
+        ],
+        "out": [
+         14
+        ]
+       },
+       {
+        "in": [
+         0
+        ],
+        "out": [
+         0
+        ]
+       },
+       {
+        "in": [
+         25
+        ],
+        "out": [
+         50
+        ]
+       }
+      ],
+      "start": "Answer ← Number * 2\nINPUT Number\nOUTPUT Answer",
+      "scene": "double"
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The input must come first, because the sum needs a value for Number.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Number",
+      "Process: Answer ← Number * 2",
+      "Input / output: OUTPUT Answer",
+      "STOP"
+     ],
+     "done": "Number has a value before the sum. Bug 1 is gone."
+    },
+    {
+     "type": "code",
+     "title": "Bug 2 of 3: the wrong symbol",
+     "html": "<p>One symbol has the wrong shape. Which one?</p><ol><li>Tap the wrong symbol. Then tap <strong>Delete</strong>.</li><li>Tap the box with the sum.</li><li>Add the right symbol and tap its words.</li></ol>",
+     "flow": {
+      "answer": "INPUT Number\nAnswer ← Number * 2\nOUTPUT Answer",
+      "symbols": [
+       "input",
+       "output",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         7
+        ],
+        "out": [
+         14
+        ]
+       },
+       {
+        "in": [
+         0
+        ],
+        "out": [
+         0
+        ]
+       },
+       {
+        "in": [
+         25
+        ],
+        "out": [
+         50
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 26
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Number",
+         "x": 150,
+         "y": 118
+        },
+        {
+         "id": 3,
+         "type": "process",
+         "text": "Answer ← Number * 2",
+         "x": 150,
+         "y": 210
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "OUTPUT Answer",
+         "x": 150,
+         "y": 302
+        },
+        {
+         "id": 5,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 150,
+         "y": 394
+        }
+       ],
+       "lines": [
+        {
+         "id": 100,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 101,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 3,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 102,
+         "from": 3,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 103,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 5,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "double"
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "OUTPUT Answer must be in a parallelogram.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Number",
+      "Process: Answer ← Number * 2",
+      "Input / output: OUTPUT Answer",
+      "STOP"
+     ],
+     "done": "Every step is in the right symbol. Bug 2 is gone."
+    },
+    {
+     "type": "code",
+     "title": "Bug 3 of 3: the missing arrow",
+     "html": "<p>Tap <strong>Run</strong> and type 7. The run gets stuck!</p><ol><li>Tap the symbol with no arrow out.</li><li>Find <strong>Join an arrow to</strong> under the board.</li><li>Choose the symbol that comes next.</li></ol>",
+     "flow": {
+      "answer": "INPUT Number\nAnswer ← Number * 2\nOUTPUT Answer",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         7
+        ],
+        "out": [
+         14
+        ]
+       },
+       {
+        "in": [
+         0
+        ],
+        "out": [
+         0
+        ]
+       },
+       {
+        "in": [
+         25
+        ],
+        "out": [
+         50
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 26
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Number",
+         "x": 150,
+         "y": 118
+        },
+        {
+         "id": 3,
+         "type": "process",
+         "text": "Answer ← Number * 2",
+         "x": 150,
+         "y": 210
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "OUTPUT Answer",
+         "x": 150,
+         "y": 302
+        },
+        {
+         "id": 5,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 150,
+         "y": 394
+        }
+       ],
+       "lines": [
+        {
+         "id": 100,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 101,
+         "from": 3,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 102,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 5,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "double"
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Look under INPUT Number. What comes after the input?",
+     "solution": [
+      "START",
+      "Input / output: INPUT Number",
+      "Process: Answer ← Number * 2",
+      "Input / output: OUTPUT Answer",
+      "STOP"
+     ],
+     "done": "All three bugs are gone. The machine works again!"
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now test a flowchart and hunt for bugs.</p>",
+     "remember": [
+      "Give a variable a value before you use it.",
+      "Check the order, the symbols and the arrows."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pizza-party",
+   "title": "Quiz and Project: Pizza Party",
+   "summary": "Check what you know about input, output and variables. Then make a program that shares pizza at a party.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Read a longer program",
+     "html": "<p>A long program has the same three parts. There can be more than one of each.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You see</th><th scope=\"col\">Symbol</th><th scope=\"col\">It means</th></tr></thead><tbody><tr><td>INPUT</td><td>Parallelogram</td><td>A value goes in</td></tr><tr><td>←</td><td>Rectangle</td><td>A value goes into a variable</td></tr><tr><td>OUTPUT</td><td>Parallelogram</td><td>The screen shows something</td></tr></tbody></table></div><!--flow--><p>One pack has 6 stickers. Try 4 packs, and give away 10 stickers. Stickers is 24, so Left is 14.</p>",
+     "chart": {
+      "name": "Football stickers",
+      "code": "INPUT Packs\nINPUT Given\nStickers ← Packs * 6\nLeft ← Stickers - Given\nOUTPUT Left"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which two go in a parallelogram?",
+     "options": [
+      "Input and output",
+      "Input and process",
+      "Start and stop",
+      "Process and output"
+     ],
+     "answer": 0,
+     "explain": "Input and output go in a parallelogram. A process goes in a rectangle.",
+     "pos": 1,
+     "title": "Question 1 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a variable?",
+     "options": [
+      "A named box that keeps a value",
+      "An arrow between two symbols",
+      "A sign for a sum",
+      "A mistake in a program"
+     ],
+     "answer": 0,
+     "explain": "The box has a name, and it keeps one value at a time.",
+     "pos": 3,
+     "title": "Question 2 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "Goals ← 2 is done. Then Goals ← 3 is done. What is in Goals now?",
+     "options": [
+      "3",
+      "2",
+      "5",
+      "2 and 3"
+     ],
+     "answer": 0,
+     "explain": "The new value replaces the old one. The program does not add them.",
+     "pos": 0,
+     "title": "Question 3 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "The value of Age is 12. What does OUTPUT \"Age\" show?",
+     "options": [
+      "Age",
+      "12",
+      "Age 12",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Age is in speech marks, so it is text. OUTPUT Age, with no speech marks, shows 12.",
+     "pos": 2,
+     "title": "Question 4 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "The input is 4. What does this flowchart show?",
+     "options": [
+      "12",
+      "7",
+      "43",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "Children is 4, and 4 * 3 is 12.",
+     "pos": 1,
+     "title": "Question 5 of 8",
+     "chart": {
+      "name": "Bus tickets",
+      "code": "INPUT Children\nCost ← Children * 3\nOUTPUT Cost"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You can use a variable in a sum before it has a value.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "An empty box has nothing to add or multiply. The run stops with a mistake.",
+     "title": "Question 6 of 8"
+    },
+    {
+     "type": "fill",
+     "title": "Question 7 of 8: fill in the blanks",
+     "ask": "Tap the missing parts. One egg box holds 6 eggs. How many eggs are there?",
+     "code": [
+      "INPUT [[Boxes]]",
+      "Eggs [[←]] Boxes [[*]] 6",
+      "[[OUTPUT]] Eggs"
+     ],
+     "extra": [
+      "/",
+      "START"
+     ],
+     "explain": "The number of boxes goes in. Multiply it by 6, keep it in Eggs, then show it."
+    },
+    {
+     "type": "fill",
+     "title": "Question 8 of 8: fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "The [[purpose]] is what a flowchart is for.",
+      "A mistake in a program is a [[bug]].",
+      "Putting a value into a variable is an [[assignment]]."
+     ],
+     "extra": [
+      "output",
+      "arrow"
+     ],
+     "explain": "Purpose, bug and assignment: three words that programmers use every day."
+    },
+    {
+     "type": "learn",
+     "title": "Project: plan the party",
+     "html": "<p>You have a pizza party! Every pizza has <strong>8 slices</strong>, and everyone gets the same number. How many slices does each person get?</p><p>Do it by hand first, with 3 pizzas and 4 people:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">By hand</th><th scope=\"col\">In the flowchart</th></tr></thead><tbody><tr><td>How many slices are there?</td><td>3 * 8 = 24</td><td>Slices ← Pizzas * 8</td></tr><tr><td>How many for each person?</td><td>24 / 4 = 6</td><td>Share ← Slices / People</td></tr></tbody></table></div><p>Now you know the answer for one party: 6. You can test your program with it. You will build it in two parts.</p>",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project 1 of 2: count the slices",
+     "html": "<p>Make a program that shows how many slices there are in total.</p><ul><li>Input the number of pizzas.</li><li>Work out the slices. Each pizza has 8.</li><li>Output the slices.</li></ul><p>Test it with 3 pizzas. You should see 24.</p>",
+     "flow": {
+      "answer": "INPUT Pizzas\nSlices ← Pizzas * 8\nOUTPUT Slices",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         3
+        ],
+        "out": [
+         24
+        ]
+       },
+       {
+        "in": [
+         1
+        ],
+        "out": [
+         8
+        ]
+       },
+       {
+        "in": [
+         5
+        ],
+        "out": [
+         40
+        ]
+       }
+      ],
+      "scene": "pizza",
+      "extra": [
+       "Slices ← Pizzas + 8"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Multiply the number of pizzas by 8.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Pizzas",
+      "Process: Slices ← Pizzas * 8",
+      "Input / output: OUTPUT Slices",
+      "STOP"
+     ],
+     "done": "You know how many slices there are. Now share them.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project 2 of 2: share the pizza",
+     "html": "<p>The first part is on the board. Now finish the program.</p><ul><li>Tap <strong>INPUT Pizzas</strong>. Add another input for the people.</li><li>Tap the slices box. Add the sum for one person’s share.</li><li>Output the share. Then STOP.</li></ul><p>Test it with 3 pizzas and 4 people. You should see 6.</p>",
+     "flow": {
+      "answer": "INPUT Pizzas\nINPUT People\nSlices ← Pizzas * 8\nShare ← Slices / People\nOUTPUT Share",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         3,
+         4
+        ],
+        "out": [
+         6
+        ]
+       },
+       {
+        "in": [
+         5,
+         10
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         2,
+         1
+        ],
+        "out": [
+         16
+        ]
+       },
+       {
+        "in": [
+         1,
+         8
+        ],
+        "out": [
+         1
+        ]
+       }
+      ],
+      "start": "INPUT Pizzas\nSlices ← Pizzas * 8",
+      "scene": "pizza",
+      "extra": [
+       "Share ← People / Slices",
+       "Slices ← Pizzas * 10"
+      ],
+      "without": [
+       "STOP"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "To share, divide. The slices come first: Slices / People.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Pizzas",
+      "Input / output: INPUT People",
+      "Process: Slices ← Pizzas * 8",
+      "Process: Share ← Slices / People",
+      "Input / output: OUTPUT Share",
+      "STOP"
+     ],
+     "done": "Everyone gets the same. Enjoy the party!",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You finished Section 2. Your flowcharts can ask, work out and answer. Next, you will make programs that choose.</p><p><strong>Bonus, if you like:</strong> some shops cut a pizza into 10 slices. Go back to the project and change one box. With 2 pizzas and 5 people, you should see 4. <strong>Submit</strong> will not pass this one, because it tests for 8 slices.</p>",
+     "remember": [
+      "Test your flowchart with a sum that you can already do."
+     ]
+    }
+   ]
+  }
+ ]
+}

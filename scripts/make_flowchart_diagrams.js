@@ -95,4 +95,42 @@ const bend = (d, x, y) => `<path d="${d}V${y - 12}" stroke="${ARROW}" stroke-wid
     lines([[y1 + p / 2, x + pw + 4, "Do the step"], [y2 + h / 2, x + z.w * k / 2 + 4, "Ask: is it done?"]], 404, 26) + text(404, y2 + h + 42, "The way out", { size: 26, bold: true }) + label(396, y2 + h + 33, x + 74, y2 + h + 33) +
     text(84, y1 + p + 46, "Do it", { size: 27, bold: true, fill: "#c2410c" }) + text(84, y1 + p + 76, "again", { size: 27, bold: true, fill: "#c2410c" }), Math.ceil(end + p + 16));
 }
+// ---------- Section 2 ----------
+const cap = (x, y, t, o) => text(x, y, t, { size: 27, bold: true, ...o }), wrongMark = (x, y) => `<circle cx="${x}" cy="${y}" r="26" fill="#b91c1c"/><path d="M${x - 10} ${y - 10}l20 20m0 -20l-20 20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+const rightMark = (x, y) => `<circle cx="${x}" cy="${y}" r="26" fill="#15803d"/><path d="M${x - 12} ${y + 1}l9 10l16 -19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const mono = (x, y, t, size, fill, anchor = "middle") => `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" text-anchor="${anchor}" fill="${fill || INK}" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace">${esc(t)}</text>`;
+const boxOf = (x, y, w, h, name, value) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffffff" stroke="${INK}" stroke-width="4"/><rect x="${x + w / 2 - 70}" y="${y - 26}" width="140" height="48" rx="6" fill="#fde047" stroke="${INK}" stroke-width="3"/>` + text(x + w / 2, y + 8, name, { size: 28, bold: true, at: "middle" }) + mono(x + w / 2, y + h - 30, value, 64);
+// Lesson 1: the parallelogram, and what an output says
+{
+  const k = 2, x = 178, h = high("io", "INPUT Name", k), y1 = 70, y2 = 290;
+  save("io-symbol", arrow(x, 4, y1) + symbol("io", "INPUT Name", x, y1, k) + arrow(x, y1 + h, y2) + symbol("io", 'OUTPUT "Hi"', x, y2, k) + arrow(x, y2 + h, y2 + h + 56) +
+    lines([[y1 + h / 2, 330, "INPUT", "A value goes in"], [y2 + h / 2, 330, "OUTPUT", "The screen shows it"]], 380, 26));
+}
+{
+  const part = (x, w, t, c) => `<rect x="${x}" y="40" width="${w}" height="70" rx="6" fill="${c}"/>` + mono(x + w / 2, 87, t, 38), down = (x, y) => `<path d="M${x} 116V${y}" stroke="#64748b" stroke-width="3" stroke-dasharray="6 5"/>`;
+  save("output-parts", part(20, 150, "OUTPUT", "#dbeafe") + part(186, 202, '"Hello "', "#fde68a") + part(396, 32, ",", "#e2e8f0") + part(444, 120, "Name", "#bbf7d0") +
+    down(270, 160) + down(504, 250) + cap(30, 192, "Text in speech marks.") + cap(30, 226, "It shows as it is.") + cap(610, 284, "A variable. No speech marks.", { at: "end" }) + cap(610, 318, "Its value shows: Ana", { at: "end" }) +
+    `<rect x="110" y="356" width="420" height="94" rx="10" fill="#0f172a"/>` + mono(320, 417, "Hello Ana", 44, "#facc15"));
+}
+// Lesson 2: a variable, an assignment, and a new value
+save("variable-box", boxOf(60, 150, 230, 190, "Score", "10") + label(362, 156, 256, 150) + cap(372, 148, "The name") + cap(372, 182, "on the box") + label(362, 290, 226, 290) + cap(372, 282, "The value") + cap(372, 316, "in the box") + cap(320, 420, "A variable keeps one value.", { at: "middle", size: 30 }));
+{
+  const k = 3, x = 320, h = high("process", "Score \u2190 10", k), y = 130, d = (x1, y1, x2, y2) => label(x1, y1, x2, y2);
+  save("assignment-parts", symbol("process", "Score \u2190 10", x, y, k) + d(140, 104, 232, y + h / 2 - 22) + cap(120, 60, "Which box?", { at: "middle" }) + cap(120, 94, "Score", { at: "middle" }) + d(520, 104, 425, y + h / 2 - 22) + cap(520, 60, "Which value?", { at: "middle" }) + cap(520, 94, "10", { at: "middle" }) +
+    d(320, y + h + 36, 338, y + h / 2 + 20) + cap(320, y + h + 66, "The arrow means: put into", { at: "middle" }) + `<rect x="60" y="396" width="520" height="66" rx="10" fill="#f1f5f9"/>` + cap(320, 439, "Say: put 10 into Score", { at: "middle", size: 32 }));
+}
+save("new-value", boxOf(40, 110, 190, 170, "Score", "10") + boxOf(410, 110, 190, 170, "Score", "15") + `<path d="M250 200H378" stroke="${ARROW}" stroke-width="6"/><path d="M394 200l-22 -14v28z" fill="${ARROW}"/>` + mono(320, 160, "Score \u2190 15", 23) +
+  cap(135, 330, "Before", { at: "middle" }) + cap(505, 330, "After", { at: "middle" }) + cap(320, 400, "The new value goes in.", { at: "middle", size: 30 }) + cap(320, 442, "The old value is gone.", { at: "middle", size: 30, fill: "#b91c1c" }));
+// Lesson 3: input, process, output
+{
+  const k = 2.05, x = 190, a = high("io", "INPUT Number", k), b = high("process", "Answer \u2190 Number * 2", k), y1 = 20, y2 = y1 + a + 76, y3 = y2 + b + 76;
+  save("input-process-output", symbol("io", "INPUT Number", x, y1, k) + arrow(x, y1 + a, y2) + symbol("process", "Answer \u2190 Number * 2", x, y2, k) + arrow(x, y2 + b, y3) + symbol("io", "OUTPUT Answer", x, y3, k) +
+    [[y1 + a / 2, "Input", "7 goes in"], [y2 + b / 2, "Process", "7 * 2 = 14"], [y3 + a / 2, "Output", "14 comes out"]].map(([y, one, two]) => cap(408, y - 5, one, { size: 31 }) + text(408, y + 27, two, { size: 27 })).join(""), Math.ceil(y3 + a + 20));
+}
+// Lesson 5: the wrong symbol
+{
+  const k = 1.7, h = high("process", "OUTPUT Answer", k);
+  save("wrong-symbol", `<path d="M320 20V340" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 8"/>` + wrongMark(160, 44) + rightMark(480, 44) + arrow(160, 90, 160) + symbol("process", "OUTPUT Answer", 160, 160, k) + arrow(160, 160 + h, 230 + h) + arrow(480, 90, 160) + symbol("io", "OUTPUT Answer", 480, 160, k) + arrow(480, 160 + h, 230 + h) +
+    cap(160, 346, "A rectangle: wrong", { at: "middle" }) + cap(480, 346, "A parallelogram", { at: "middle" }), 360);
+}
 console.log("Pictures drawn in images/flowchart-course/");

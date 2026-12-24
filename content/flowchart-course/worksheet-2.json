@@ -1,0 +1,287 @@
+{
+ "symbols": [
+  "io",
+  "process",
+  "terminator"
+ ],
+ "order": {
+  "text": "A program works out the cost of some ice creams. One ice cream costs 2 dollars. Which step is first? Write a number for each step.",
+  "steps": [
+   "START",
+   "INPUT Cones",
+   "Cost ← Cones * 2",
+   "OUTPUT Cost",
+   "STOP"
+  ],
+  "shown": [
+   "Cost ← Cones * 2",
+   "STOP",
+   "INPUT Cones",
+   "START",
+   "OUTPUT Cost"
+  ]
+ },
+ "follow": {
+  "name": "A program with two inputs",
+  "code": "INPUT Days\nINPUT Pages\nTotal ← Days * Pages\nOUTPUT \"Pages: \", Total",
+  "asks": [
+   [
+    "Days is 5 and Pages is 10. What does the screen show?",
+    [
+     "Pages: 50",
+     "Pages: 15",
+     "Pages: Total"
+    ]
+   ],
+   [
+    "Days is 7 and Pages is 1. What is in the variable Total at the end?",
+    [
+     "7",
+     "8",
+     "71"
+    ]
+   ],
+   [
+    "What is the purpose of this flowchart?",
+    [
+     "It works out how many pages you read",
+     "It inputs two numbers",
+     "It works out how many days are in a week"
+    ]
+   ]
+  ]
+ },
+ "words": [
+  [
+   "A named box that keeps a value is a",
+   ".",
+   [
+    "variable",
+    "bug",
+    "program"
+   ]
+  ],
+  [
+   "The sign for divide is",
+   ".",
+   [
+    "/",
+    "*",
+    "-"
+   ]
+  ],
+  [
+   "Text in an output goes in",
+   ".",
+   [
+    "speech marks",
+    "brackets",
+    "a rectangle"
+   ]
+  ],
+  [
+   "A mistake in a program is a",
+   ".",
+   [
+    "bug",
+    "test",
+    "value"
+   ]
+  ]
+ ],
+ "gaps": {
+  "name": "Wheels",
+  "chart": {
+   "words": [
+    "Yes",
+    "No"
+   ],
+   "shapes": [
+    {
+     "id": 1,
+     "type": "terminator",
+     "text": "START",
+     "x": 150,
+     "y": 26
+    },
+    {
+     "id": 2,
+     "type": "io",
+     "text": "(1)",
+     "x": 150,
+     "y": 118
+    },
+    {
+     "id": 3,
+     "type": "process",
+     "text": "(2)",
+     "x": 150,
+     "y": 210
+    },
+    {
+     "id": 4,
+     "type": "io",
+     "text": "(3)",
+     "x": 150,
+     "y": 302
+    },
+    {
+     "id": 5,
+     "type": "terminator",
+     "text": "STOP",
+     "x": 150,
+     "y": 394
+    }
+   ],
+   "lines": [
+    {
+     "id": 100,
+     "from": 1,
+     "fromSide": "bottom",
+     "to": 2,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 101,
+     "from": 2,
+     "fromSide": "bottom",
+     "to": 3,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 102,
+     "from": 3,
+     "fromSide": "bottom",
+     "to": 4,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 103,
+     "from": 4,
+     "fromSide": "bottom",
+     "to": 5,
+     "toSide": "top",
+     "label": ""
+    }
+   ]
+  },
+  "text": "One car has 4 wheels. A program asks how many cars there are. It works out the number of wheels and shows it. Which words go in each symbol?",
+  "right": [
+   "INPUT Cars",
+   "Wheels ← Cars * 4",
+   "OUTPUT Wheels"
+  ],
+  "extra": []
+ },
+ "draw": [
+  {
+   "text": "Type the number of tables. Each table has 6 chairs. Show how many chairs there are.",
+   "flow": {
+    "answer": "INPUT Tables\nChairs ← Tables * 6\nOUTPUT Chairs",
+    "symbols": [
+     "terminator",
+     "input",
+     "output",
+     "process"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "in": [
+       1
+      ],
+      "out": [
+       6
+      ]
+     },
+     {
+      "in": [
+       3
+      ],
+      "out": [
+       18
+      ]
+     },
+     {
+      "in": [
+       10
+      ],
+      "out": [
+       60
+      ]
+     }
+    ],
+    "extra": [
+     "Chairs ← Tables + 6"
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "output"
+   ]
+  },
+  {
+   "text": "Type the number of balloons. Then type the number of children. Show how many balloons each child gets.",
+   "flow": {
+    "answer": "INPUT Balloons\nINPUT Children\nEach ← Balloons / Children\nOUTPUT Each",
+    "symbols": [
+     "terminator",
+     "input",
+     "output",
+     "process"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "in": [
+       12,
+       3
+      ],
+      "out": [
+       4
+      ]
+     },
+     {
+      "in": [
+       20,
+       4
+      ],
+      "out": [
+       5
+      ]
+     },
+     {
+      "in": [
+       7,
+       1
+      ],
+      "out": [
+       7
+      ]
+     }
+    ],
+    "extra": [
+     "Each ← Children / Balloons"
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "output"
+   ]
+  }
+ ],
+ "mistake": {
+  "text": "Omar draws START, then “Total ← Apples + Pears”, then “INPUT Apples”, then “INPUT Pears”, then “OUTPUT Total”, then STOP. What is wrong?",
+  "options": [
+   "The sum comes too early. Apples and Pears have no values yet, so the inputs must come first.",
+   "OUTPUT Total must come before the sum. Then the screen shows the answer sooner.",
+   "There are two inputs. A program can have only one input.",
+   "Nothing is wrong. The order of the symbols does not matter."
+  ]
+ }
+}

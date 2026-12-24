@@ -27,7 +27,7 @@ def ok(good, label, extra=""):
         bad += 1
         print("FAIL", label, extra)
 
-NAMES = {"terminator": "Terminator", "process": "Process", "decision": "Decision"}
+NAMES = {"terminator": "Terminator", "process": "Process", "decision": "Decision", "io": "Input / output"}
 def laid(code):
     js = "const F=require('./js/flowchart-core.js');console.log(JSON.stringify(F.fromPseudocode(process.argv[1])))"
     return json.loads(subprocess.run(["node", "-e", js, code], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
@@ -54,20 +54,36 @@ with sync_playwright() as p:
         """Draws the answer on the board in box (a CSS selector), from whatever is there, with the buttons that a learner uses."""
         press, want, begin = presser(g, w), laid(flow["answer"]), flow.get("start")
         begin = laid(begin) if isinstance(begin, str) else begin or {"shapes": [], "lines": []}
+        prog = any("in" in c for c in flow["cases"])
         text, old = {s["id"]: s["text"] for s in want["shapes"]}, {s["id"]: s["text"] for s in begin["shapes"] if s["text"] not in flow.get("without", [])}
         joined = {(old[l["from"]], old[l["to"]]) for l in begin["lines"] if l["from"] in old and l["to"] in old}
         names = {s["id"]: f"{NAMES[s['type']]}: {s['text']}" for s in want["shapes"]}
-        def part(name): return g.locator(box + f'[data-shape][aria-label="{name}"], {box}[data-shape][aria-label="{name}, selected"]')
+        def part(name):
+            name = name.replace('"', '\\"')
+            return g.locator(box + f'[data-shape][aria-label="{name}"], {box}[data-shape][aria-label="{name}, selected"]')
         have = [re.sub(", selected$", "", x) for x in g.locator(box + "[data-shape]").evaluate_all("l => l.map(e => e.getAttribute('aria-label'))")]
         texts = [names[s["id"]] for s in want["shapes"]]
         def words(t):
             q = g.locator(box + "[data-wordlist] button").get_by_text(t, exact=True)
             press(q)
-        if len(have) == len(texts) and sorted(have) == sorted(texts) and have != texts and not any(s["type"] == "decision" for s in want["shapes"]):   # the right steps in the wrong order
+        if not prog and len(have) == len(texts) and sorted(have) == sorted(texts) and have != texts and not any(s["type"] == "decision" for s in want["shapes"]):   # the right steps in the wrong order
             ids = sorted(g.locator(box + "[data-shape]").evaluate_all("l => l.map(e => Number(e.getAttribute('data-shape')))"))   # the selected symbol is drawn last
             for i, t in zip(ids, texts):
                 if t.startswith("Process"): press(box + f'[data-shape="{i}"]'); words(t.split(": ", 1)[1])
             return
+        if prog and have:      # a program with bugs: change the words when only words are wrong, or else delete the symbols that are wrong or in the wrong place
+            now = sorted(([s["id"], s["type"], s["text"]] for s in begin["shapes"] if s["text"] not in flow.get("without", [])), key=lambda s: next(x["y"] for x in begin["shapes"] if x["id"] == s[0]))
+            good = [(s["type"], s["text"]) for s in want["shapes"]]
+            if len(now) == len(good) and [s[1] for s in now] == [t for t, _ in good]:
+                for (i, t, x), (_, y) in zip(now, good):
+                    if x != y: press(box + f'[data-shape][aria-label^="{NAMES[t]}: "]' + f'[data-shape="{i}"]'); words(y)
+                if [s[2] for s in now] != [y for _, y in good]: return
+            else:
+                best = max(([s for k, s in enumerate(now) if m >> k & 1] for m in range(1 << len(now))), key=lambda keep: (len(keep) if (it := iter(good)) and all((s[1], s[2]) in it for s in keep) else -1))
+                for i, t, x in [s for s in now if s not in best]:
+                    press(box + f'[data-shape="{i}"]'); press(box + "[data-delete]")
+                    before, after = [a for a, c in joined if c == x], [c for a, c in joined if a == x]
+                    joined = {(a, c) for a, c in joined if x not in (a, c)} | {(a, c) for a in before for c in after}
         for s in want["shapes"]:
             if part(names[s["id"]]).count(): continue
             into = [l for l in want["lines"] if l["to"] == s["id"] and part(names[l["from"]]).count()]
@@ -78,7 +94,7 @@ with sync_playwright() as p:
                 if not one.endswith("?") and s["type"] != "terminator":      # it goes in between
                     for two in [y for x, y in joined if x == one]: joined.remove((one, two)); joined.add((s["text"], two))
                 joined.add((one, s["text"]))
-            press(box + f'[data-add="{s["type"]}"]')
+            press(box + f'[data-add="{s["text"].split()[0].lower() if s["type"] == "io" else s["type"]}"]')
             if s["type"] != "terminator": words(s["text"])
             ok(part(names[s["id"]]).count() == 1, where + f": {names[s['id']]} is on the board")
         for l in want["lines"]:      # the arrows that the buttons did not add
@@ -118,9 +134,10 @@ with sync_playwright() as p:
                         for _ in range(30):
                             if not nxt.is_enabled(): break
                             press(nxt)
-                        ok("finished" in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to STOP", g.inner_text(CUR + ".fa-words"))
+                        ok(("no value yet" if st["watch"].get("stuck") else "finished") in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to the end", g.inner_text(CUR + ".fa-words"))
+                        if st["watch"].get("stuck") or not st["watch"].get("scene"): continue
                         end = g.inner_text(CUR + ".lbs-text strong")
-                        wrong = st["type"] == "quiz" and ("wrong" in st["ask"] or "changed places" in st["ask"] or "before the bread" in st["ask"] or "on the Yes path in" in st["ask"])
+                        wrong = st["type"] == "quiz" and ("wrong" in st["ask"] or "changed places" in st["ask"] or "before the bread" in st["ask"] or "on the Yes path in" in st["ask"]) or st["watch"]["tries"][t]["label"] in st["watch"].get("oops", [])
                         ok(end.startswith("Oh no") == wrong, where + ": how the picture ends", end)
                 if st.get("grow"):
                     for _ in st["grow"]["why"][1:]: press(CUR + ".fa-go")
@@ -130,7 +147,14 @@ with sync_playwright() as p:
                     build(g, w, CUR, st["flow"], where)
                     press(CUR + ".pc-submit"); ok(cont.is_enabled(), where + ": the drawn flowchart passes", g.inner_text(CUR + ".pc-result"))
                     if SHOTS: g.locator(CUR + ".fc-main").screenshot(path=str(SHOTS / f"draw-{w}-{les['id']}-{k + 1}.png"))
+                    if "in" in st["flow"]["cases"][0]:
+                        want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] != "terminator" and not s["text"].startswith("OUTPUT")}
+                        ok(set(g.locator(CUR + ".fc-datum:not(.fc-datum--screen) > b").all_inner_texts()) == want, where + ": a box for each variable", want)
                     press(CUR + "[data-end]")      # Run to end, and answer Yes to each question
+                    typed = list(st["flow"]["cases"][0].get("in", []))
+                    while typed:      # a program: type the values of the first test
+                        g.locator(CUR + "[data-answer]").fill(str(typed.pop(0))); press(CUR + "[data-asktyped] button")
+                    if "in" in st["flow"]["cases"][0]: ok(g.locator(CUR + ".fc-datum--screen > span").inner_text() == str(st["flow"]["cases"][0]["out"][-1]), where + ": the board shows the answer", g.inner_text(CUR + ".fc-data"))
                     for _ in range(4):
                         if g.locator(CUR + "[data-yes]").is_visible(): press(CUR + "[data-yes]")
                         if g.locator(CUR + "[data-end]").is_enabled() and not g.locator(CUR + "[data-yes]").is_visible(): press(CUR + "[data-end]")
@@ -162,6 +186,32 @@ with sync_playwright() as p:
         g.click(CUR + "button:has-text('Undo reset')"); ok(many() == was + 1, "Undo reset")
         g.click(CUR + ".pc-submit"); g.click(CUR + "button:has-text('Show the next symbol')"); g.click(CUR + "button:has-text('Show the full solution')"); g.click(CUR + "button:has-text('Put it on my board')")
         g.click(CUR + ".pc-submit"); ok(g.locator(".pc-continue").is_enabled(), "the solution from the help ladder passes")
+
+        # Phones, programs: the variables and the screen fit too, on the board and in the animation
+        for w, h in ((360, 640), (393, 715)):
+            for name in ("work-it-out", "pizza-party"):
+                les = next(x for x in LESSONS if x["id"] == name); k = max(i for i, s in enumerate(les["steps"]) if s["type"] == "code")
+                g = page(w, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}); g.set_viewport_size({"width": w, "height": h})
+                g.goto(B + les["id"] + ".html"); g.wait_for_timeout(300)
+                g.locator(CUR + "button:has-text('Reset board')").wait_for()
+                build(g, w, CUR, les["steps"][k]["flow"], f"{w} {name}")
+                fits = lambda q: g.locator(CUR + q).first.evaluate("e => { const r = e.getBoundingClientRect(); return [r.top >= 60 && r.bottom <= innerHeight, Math.round(r.top), Math.round(r.bottom)]; }")
+                values = [str(v) for v in les["steps"][k]["flow"]["cases"][0]["in"]]
+                for step in range(12):
+                    if g.locator(CUR + "[data-answer]").is_visible(): g.locator(CUR + "[data-answer]").fill(values.pop(0)); g.locator(CUR + "[data-asktyped] button").tap(); g.wait_for_timeout(420)
+                    else: g.locator(CUR + "[data-step]").tap(); g.wait_for_timeout(80)
+                    for q in (".fc-frame", ".fc-data", ".fc-runbuttons", ".fc-now-part .fc-shape") + ((".fc-scene",) if les["steps"][k]["flow"].get("scene") else ()): ok(fits(q)[0], f"{w} x {h} {name}, run step {step + 1}: {q} is on the screen", fits(q))
+                    if SHOTS and step == 5: g.screenshot(path=str(SHOTS / f"run-{w}-{name}.png"))
+                    if "finished" in g.inner_text(CUR + ".fc-now"): break
+        for w, h in ((360, 640), (393, 715)):
+            for les in LESSONS:
+                for k, st in enumerate(les["steps"]):
+                    if st["type"] != "learn" or not (st.get("watch") or {}).get("scene") or "in" not in st["watch"]["tries"][0]: continue
+                    g = page(w, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}, still=False); g.set_viewport_size({"width": w, "height": h})
+                    g.goto(B + les["id"] + ".html"); g.wait_for_timeout(300); g.locator(CUR + ".fa-go").tap(); g.wait_for_timeout(5200)
+                    r = g.locator(CUR + ".fa").evaluate("e => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }")
+                    ok(r[0] >= 60 and r[1] <= h + 4, f"{w} x {h} {les['id']} {k + 1}: the animation fits on one screen", r)
+                    if SHOTS: g.screenshot(path=str(SHOTS / f"play-{w}-{les['id']}-{k + 1}.png"))
 
         # Phones: while it runs, the board, the picture and the buttons are on one screen, and the step at work is in sight. A tap on a symbol brings the drawing tools back
         for w, h in ((360, 640), (393, 715)):
@@ -196,7 +246,7 @@ with sync_playwright() as p:
                         const q = w.getPointAtLength(w.getTotalLength() * 0.2).matrixTransform(w.getScreenCTM()); return [q.x, q.y]; }""", [box, k])
                     g.touchscreen.tap(x, y) if w < 768 else g.mouse.click(x, y)
                 if "Swap" in t["task"]: arrow("yes"); press(box + "[data-swap]")
-                elif "Delete" in t["task"]:
+                elif "Delete" in t["task"] and "biscuit" in json.dumps(t):
                     arrow("no"); press(box + "[data-delete]"); press(box + '[data-shape][aria-label*="Is the plate full?"]')
                     g.locator(box + "[data-join]").select_option(label="Put a biscuit on the plate")
                 elif "two steps" in t["task"]:
@@ -237,8 +287,9 @@ with sync_playwright() as p:
             if not ONLY:
                 g.goto(B + "index.html"); ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w} course page: not too wide")
                 if SHOTS: g.screenshot(path=str(SHOTS / f"course-{theme}-{w}.png"), full_page=True)
-                g.goto(B + "section-1-notes.html"); g.wait_for_timeout(400); ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w} notes: not too wide")
-                if SHOTS: g.screenshot(path=str(SHOTS / f"notes-{theme}-{w}.png"), full_page=True)
+                for s in SECTIONS:
+                    g.goto(B + f"section-{s['number']}-notes.html"); g.wait_for_timeout(400); ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w} notes {s['number']}: not too wide")
+                    if SHOTS: g.screenshot(path=str(SHOTS / f"notes{s['number']}-{theme}-{w}.png"), full_page=True)
             ok(not g.errs, f"{w} {theme}: no script errors", g.errs)
 print(n, "checks,", bad, "failed")
 sys.exit(1 if bad else 0)
