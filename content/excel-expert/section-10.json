@@ -1,0 +1,2238 @@
+{
+ "lessons": [
+  {
+   "id": "how-the-exam-works",
+   "title": "How the Exam Works",
+   "summary": "See what the MO-211 exam looks like, how the time and the score work, and how to read a task.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "An exam inside Excel",
+     "html": "<p>MO-211 is Microsoft's Excel Expert exam. A company called <strong>Certiport</strong> runs it in test centres. You have 50 minutes.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Performance-based exam",
+       "say": "You do real jobs in Excel. You do not only choose answers.",
+       "eg": "Make a chart, fix a formula"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/exam-screen.svg",
+      "alt": "The exam screen. At the top is a workbook. Under it is a panel with the time left, three task tabs and the text of the task",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The exam looks at your file at the end. It does not matter which way you did the task: a button, a shortcut and a menu are all fine.</p><p>You do not need to take the exam. The practice exams are also a good test of this course.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Projects and tasks",
+     "html": "<p>The exam is cut into small parts.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Project",
+       "say": "A small workbook with a short story and some tasks.",
+       "eg": "Second Page Bookshop: the stock list"
+      },
+      {
+       "word": "Task",
+       "say": "One job inside a project.",
+       "eg": "Show only the crime books"
+      }
+     ],
+     "after": "<p>The real exam has 5 to 8 projects. Each project has 1 to 7 tasks. Our practice exams have 5 projects with 4 tasks each.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "How does the exam check a task?",
+     "options": [
+      "It looks at the finished file",
+      "It counts your clicks",
+      "It watches which buttons you press",
+      "It asks you to explain your answer"
+     ],
+     "answer": 0,
+     "explain": "Only the result counts. You can use any way that works in Excel.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Four exam areas",
+     "html": "<p>Microsoft tells you which skills are in the exam, and how much of the exam they are.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Exam area",
+       "say": "A group of skills. Each area is a part of the whole exam.",
+       "eg": "Manage and format data: 30-35%"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/four-exam-areas.svg",
+      "alt": "Four bars. Workbook options 10 to 15 percent, data 30 to 35 percent, formulas and macros 25 to 30 percent, charts and tables 25 to 30 percent",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Our practice exams use almost the same parts. The result page shows your marks for each area.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You have one evening left to study. Which area is the biggest part of the exam?",
+     "options": [
+      "Manage and format data",
+      "Workbook options and settings",
+      "Formulas and macros",
+      "Charts and tables"
+     ],
+     "answer": 0,
+     "explain": "Data is 30-35% of the exam. Think of Flash Fill, number formats, subtotals and colour rules.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Read before you click",
+     "html": "<p>A small mistake can cost a mark: the wrong cell, or one wrong letter in a title. The task tells you all you need.</p>",
+     "image": {
+      "src": "excel-expert/read-the-task.svg",
+      "alt": "A task text with three marked parts: the cells D2 to D4, the title Games lost, and the word only",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Text that you must type is in quotation marks in the real exam. Here it is in <strong>bold</strong>. Do not type the quotation marks.</p>",
+     "remember": [
+      "Read the whole task first. Look for the cell, the name and the exact text.",
+      "Type names and titles exactly as the task shows them."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: read the task",
+     "html": "<p>This is a sheet of Fern Hill Chess Club.</p><p>In <strong>D1</strong>, add the heading <strong>Games lost</strong>. In <strong>D2:D4</strong>, work out how many games each player lost. Use formulas.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Player",
+       "B1": "Games",
+       "C1": "Won",
+       "A2": "Ada",
+       "B2": "10",
+       "C2": "7",
+       "A3": "Bo",
+       "B3": "8",
+       "C3": "2",
+       "A4": "Cy",
+       "B4": "5",
+       "C4": "4"
+      },
+      "cols": 4,
+      "rows": 6,
+      "widths": {
+       "A": 84,
+       "B": 74,
+       "C": 64,
+       "D": 108
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "D1",
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true
+     },
+     "hint": "Games lost = games - games won. For Ada, that is B2-C2.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "D1",
+       "label": "D1 has the right heading",
+       "fail": "D1 should say Games lost. It has {got}. Copy the words exactly.",
+       "is": "Games lost"
+      },
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 works out the games that Ada lost",
+       "fail": "D2 should show 3. It shows {got}.",
+       "formula": true,
+       "is": 3
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 works out the games that Bo lost",
+       "fail": "D3 should show 6. It shows {got}.",
+       "formula": true,
+       "is": 6
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 works out the games that Cy lost",
+       "fail": "D4 should show 1. It shows {got}.",
+       "formula": true,
+       "is": 1
+      }
+     ],
+     "solution": [
+      "D1: Games lost",
+      "D2: =B2-C2",
+      "D3: =B3-C3",
+      "D4: =B4-C4"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which tool do I need?",
+     "html": "<p>A task in the exam usually does not name the tool. It does not say \"Use a slicer\". It says: \"Let people filter the pivot table with buttons\".</p><p>So ask yourself: <strong>What must the sheet look like at the end?</strong> Then choose the tool.</p>",
+     "after": "<p>Do not make the sheet prettier than the task asks. If you sort a list or delete a row, a later task may not work.</p>",
+     "remember": [
+      "The task says what you need, not which tool to use. Choose the tool yourself.",
+      "Do only what the task asks. Extra changes can break another task."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Choose the tool for each task.",
+     "code": [
+      "Let people filter with buttons:",
+      "  [[Slicer]]",
+      "Add the sheets of three shops:",
+      "  [[Consolidate]]",
+      "Copy a pattern from one example:",
+      "  [[Flash Fill]]",
+      "Compare two sets of inputs:",
+      "  [[Scenario Manager]]"
+     ],
+     "extra": [
+      "Goal Seek",
+      "Watch Window"
+     ],
+     "explain": "Goal Seek finds one input for a result that you want. The Watch Window shows cells that are far away."
+    },
+    {
+     "type": "learn",
+     "title": "Skip, mark and come back",
+     "html": "<p>50 minutes go fast. Do not lose ten of them on one hard task.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Mark for review",
+       "say": "A flag on a task that you want to look at again.",
+       "eg": "Skip it now, come back later"
+      },
+      {
+       "word": "Restart project",
+       "say": "Puts the project back to the start. All your work in that project is lost.",
+       "eg": "Use it only when you are stuck"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/mark-and-come-back.svg",
+      "alt": "Four tasks in a row. Task 2 has a flag. An arrow goes on to tasks 3 and 4, and then back to task 2",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>After the last project you see a summary of all the tasks. You can open any task again until you press <strong>Finish Exam</strong>.</p>",
+     "remember": [
+      "If a task takes more than two minutes, leave it and come back."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You are at task 6, and you do not know what to do. 30 minutes are left. What is best?",
+     "options": [
+      "Mark it for review and go to the next task",
+      "Try different buttons until something works",
+      "Restart the project",
+      "Finish the exam"
+     ],
+     "answer": 0,
+     "explain": "The other tasks may be easy. Restart project would also delete your good answers in this project.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Your score",
+     "html": "<p>You see your score at the end of the exam.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Scaled score",
+       "say": "A score from 1 to 1,000. It is not the same as a percentage.",
+       "eg": "700 is not always 70%"
+      }
+     ],
+     "after": "<p>Test centres say that you need 700 to pass. Microsoft says that the pass score depends on the exam, so read the newest rules.</p>",
+     "remember": [
+      "Check the exam provider's page before you book. Rules and prices can change."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A friend got a score of 700. What do you know?",
+     "options": [
+      "The score is 700 on a scale of 1 to 1,000",
+      "Exactly 70% of the answers were right",
+      "700 tasks were right",
+      "30 tasks were wrong"
+     ],
+     "answer": 0,
+     "explain": "A scaled score is not a percentage. The exam does not tell you how many tasks were right.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "How our practice exams work",
+     "html": "<!--term--><ul><li>There are 20 tasks. Each one gives 1 mark. Our goal is 14 of 20.</li><li>Press <strong>Submit</strong> when a task is ready. The page does not say if it is right.</li><li>Open <strong>All tasks</strong> to jump to any task.</li><li>The timer stops when you close the page. You can also turn it off.</li><li>At the end, press <strong>Finish the exam</strong>. Then you see your marks and what to study.</li></ul>",
+     "terms": [
+      {
+       "word": "Practice exam",
+       "say": "A test for learning. It shows what to study next.",
+       "eg": "14 of 20 here is a good sign"
+      }
+     ],
+     "after": "<p>Our practice exams are not real exam questions, and 14 of 20 is our own goal. It does not promise that you pass the real exam. Each task here has its own small sheet, so one mistake does not spoil the next task.</p>"
+    }
+   ]
+  },
+  {
+   "id": "practice-exam-a",
+   "title": "Practice Exam A: Second Page Bookshop",
+   "summary": "Do 20 tasks for a bookshop with two shops, with a timer if you like. Then see your marks for each exam area.",
+   "exam": {
+    "minutes": 50,
+    "goal": 14,
+    "areas": [
+     {
+      "id": "workbook",
+      "name": "Workbook options and settings"
+     },
+     {
+      "id": "data",
+      "name": "Manage and format data"
+     },
+     {
+      "id": "formulas",
+      "name": "Formulas and macros"
+     },
+     {
+      "id": "charts",
+      "name": "Charts and tables"
+     }
+    ],
+    "projects": [
+     "Stock list",
+     "Two shops, one team",
+     "Orders",
+     "Money",
+     "Sales report"
+    ]
+   },
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "exam_part": "start",
+     "html": "<p>This exam has 5 projects with 4 tasks each. You need about 50 minutes and a quiet place.</p><ul><li>Press <strong>Submit</strong> after each task. You see your marks at the end.</li><li>Press <strong>Mark for review</strong> if you want to look at a task again.</li><li>Do not know a task? Press <strong>Continue</strong> and come back later.</li></ul><p>The shop, the people and the numbers are made up.</p>",
+     "remember": [
+      "Use the first practice exam to find your weak areas, not to get a high mark."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 1, task 1: Shelf numbers",
+     "html": "<p><strong>Second Page Bookshop</strong> has two shops. In this project you prepare its stock list.</p><p>Number the shelves from 210 to 280 in steps of 10. The first number is in <strong>A2</strong>. The others go under it.</p>",
+     "exam": {
+      "project": 1,
+      "task": 1,
+      "area": "data",
+      "study": "fill-series",
+      "study_title": "Fill Series"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Shelf",
+       "A2": "210"
+      },
+      "cols": 2,
+      "rows": 10,
+      "widths": {
+       "A": 90,
+       "B": 90
+      },
+      "bold": [
+       "A1"
+      ],
+      "adv": [
+       "series",
+       "flash",
+       "codes"
+      ],
+      "target": [
+       "A2"
+      ]
+     },
+     "solution": [
+      "Fill series A2: Columns, Linear, step 10, stop 280"
+     ],
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:A9",
+       "label": "A2:A9 goes from 210 to 280 in steps of 10",
+       "fail": "{got}.",
+       "is": [
+        [
+         210
+        ],
+        [
+         220
+        ],
+        [
+         230
+        ],
+        [
+         240
+        ],
+        [
+         250
+        ],
+        [
+         260
+        ],
+        [
+         270
+        ],
+        [
+         280
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 1, task 2: Names for the labels",
+     "html": "<p>Write every author like <strong>R. Lindgren</strong>, from one example. The short names go in <strong>B2:B6</strong>.</p>",
+     "exam": {
+      "project": 1,
+      "task": 2,
+      "area": "data",
+      "study": "flash-fill",
+      "study_title": "Flash Fill"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Author",
+       "B1": "Label",
+       "A2": "Rosa Lindgren",
+       "A3": "Tomas Vega",
+       "A4": "Mina Okafor",
+       "A5": "Pavel Novotny",
+       "A6": "Greta Holt"
+      },
+      "cols": 2,
+      "rows": 8,
+      "widths": {
+       "A": 124,
+       "B": 116
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "series",
+       "flash",
+       "codes"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "solution": [
+      "B2: R. Lindgren",
+      "Flash fill B2"
+     ],
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B6",
+       "label": "B2:B6 has every author with one letter, a full stop, a space and the last name",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "R. Lindgren"
+        ],
+        [
+         "T. Vega"
+        ],
+        [
+         "M. Okafor"
+        ],
+        [
+         "P. Novotny"
+        ],
+        [
+         "G. Holt"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 1, task 3: Boxes and copies",
+     "html": "<p>Show box 4 as <strong>Box 004</strong>, and 0 copies as <strong>Sold out</strong>. Keep the numbers.</p><p>Do this for all the boxes in <strong>A2:A5</strong> and all the copies in <strong>B2:B5</strong>.</p>",
+     "exam": {
+      "project": 1,
+      "task": 3,
+      "area": "data",
+      "study": "custom-number-formats",
+      "study_title": "Custom Number Formats"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Box",
+       "B1": "Copies",
+       "A2": "4",
+       "B2": "18",
+       "A3": "11",
+       "B3": "0",
+       "A4": "27",
+       "B4": "6",
+       "A5": "103",
+       "B5": "0"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 104,
+       "B": 104,
+       "C": 50
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "series",
+       "flash",
+       "codes"
+      ]
+     },
+     "solution": [
+      "Format A2:A5: Custom \"Box \"000",
+      "Format B2:B5: Custom 0;-0;\"Sold out\""
+     ],
+     "checks": [
+      {
+       "type": "shown",
+       "cell": "A2:A5",
+       "label": "The boxes look like Box 004",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Box 004"
+        ],
+        [
+         "Box 011"
+        ],
+        [
+         "Box 027"
+        ],
+        [
+         "Box 103"
+        ]
+       ]
+      },
+      {
+       "type": "shown",
+       "cell": "B2:B5",
+       "label": "0 copies looks like Sold out, and the other numbers have not changed",
+       "fail": "{got}.",
+       "is": [
+        [
+         "18"
+        ],
+        [
+         "Sold out"
+        ],
+        [
+         "6"
+        ],
+        [
+         "Sold out"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A2:B5",
+       "label": "The cells still hold numbers",
+       "fail": "{got}.",
+       "is": [
+        [
+         4,
+         18
+        ],
+        [
+         11,
+         0
+        ],
+        [
+         27,
+         6
+        ],
+        [
+         103,
+         0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 1, task 4: The wrong colour",
+     "html": "<p>Books under 5 copies must be red, not yellow. Do not make a new rule. Books with 5 to 9 copies stay yellow.</p>",
+     "exam": {
+      "project": 1,
+      "task": 4,
+      "area": "data",
+      "study": "manage-colour-rules",
+      "study_title": "Manage Colour Rules"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Book",
+       "B1": "Copies",
+       "A2": "The Salt Road",
+       "B2": "3",
+       "A3": "Moth Winter",
+       "B3": "14",
+       "A4": "Nine Bridges",
+       "B4": "8",
+       "A5": "Paper Moons",
+       "B5": "1",
+       "A6": "Low Tide",
+       "B6": "22",
+       "A7": "The Clock Garden",
+       "B7": "6"
+      },
+      "cols": 3,
+      "rows": 9,
+      "widths": {
+       "A": 142,
+       "B": 74,
+       "C": 50
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "manage"
+      ],
+      "cond": true,
+      "sort": false,
+      "cf": [
+       {
+        "range": "B2:B7",
+        "op": "lt",
+        "v": 10,
+        "style": "yellow"
+       },
+       {
+        "range": "B2:B7",
+        "op": "lt",
+        "v": 5,
+        "style": "red"
+       }
+      ]
+     },
+     "solution": [
+      "Rule 1: move down"
+     ],
+     "checks": [
+      {
+       "type": "rules",
+       "cell": "A1",
+       "label": "There are still two rules, and the rule for under 5 is first",
+       "fail": "{got}.",
+       "is": [
+        {
+         "range": "B2:B7",
+         "op": "lt",
+         "v": 5,
+         "style": "red"
+        },
+        {
+         "range": "B2:B7",
+         "op": "lt",
+         "v": 10,
+         "style": "yellow"
+        }
+       ]
+      },
+      {
+       "type": "coloured",
+       "cell": "B2:B7",
+       "label": "3 and 1 are red, and 8 and 6 are yellow",
+       "fail": "{got}.",
+       "is": [
+        "red",
+        "",
+        "yellow",
+        "red",
+        "",
+        "yellow"
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2, task 1: The cost of the books",
+     "html": "<p>The two shops, <strong>Bridge St</strong> and <strong>Market Sq</strong>, work with the same files.</p><p>Bring the March total from <strong>Suppliers.xlsx</strong> into <strong>B3</strong>. It must update by itself. Work out the profit in <strong>B4</strong>.</p>",
+     "exam": {
+      "project": 2,
+      "task": 1,
+      "area": "workbook",
+      "study": "links-to-other-workbooks",
+      "study_title": "Links to Other Workbooks"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "March",
+       "B1": "Amount",
+       "A2": "Sales",
+       "B2": "4180",
+       "A3": "Book costs",
+       "A4": "Profit"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 104,
+       "B": 92,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "links"
+      ],
+      "links": {
+       "open": true
+      },
+      "target": [
+       "B3",
+       "B4"
+      ],
+      "other": {
+       "name": "[Suppliers.xlsx]March",
+       "tab": "Bookshop.xlsx",
+       "cols": 2,
+       "rows": 5,
+       "cells": {
+        "A1": "Supplier",
+        "B1": "Amount",
+        "A2": "Northgate Books",
+        "B2": "1260",
+        "A3": "Fern Press",
+        "B3": "745",
+        "A4": "Harbour Maps",
+        "B4": "390",
+        "A5": "Total",
+        "B5": "2395"
+       },
+       "bold": [
+        "A1",
+        "B1",
+        "A5",
+        "B5"
+       ],
+       "widths": {
+        "A": 134,
+        "B": 84
+       }
+      }
+     },
+     "solution": [
+      "B3: =[Suppliers.xlsx]March!$B$5",
+      "B4: =B2-B3"
+     ],
+     "checks": [
+      {
+       "type": "uses_link",
+       "cell": "B3",
+       "label": "B3 has a link to the total in Suppliers.xlsx",
+       "fail": "{got}.",
+       "ref": "[Suppliers.xlsx]March!B5"
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 works out the profit, 1785",
+       "fail": "B4 should show 1785. It shows {got}.",
+       "formula": true,
+       "is": 1785
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2, task 2: Plans for two shops",
+     "html": "<p>Each shop can change only its own column, with its own password. The rest of the sheet is locked.</p><ul><li>Range <strong>Bridge</strong>: B2:B4, password <strong>bridge1</strong></li><li>Range <strong>Market</strong>: C2:C4, password <strong>market1</strong></li><li>Sheet password: <strong>owner1</strong></li></ul>",
+     "exam": {
+      "project": 2,
+      "task": 2,
+      "area": "workbook",
+      "study": "ranges-that-others-can-edit",
+      "study_title": "Ranges That Others Can Edit"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Event",
+       "B1": "Bridge St",
+       "C1": "Market Sq",
+       "A2": "Story time",
+       "B2": "12",
+       "C2": "9",
+       "A3": "Book club",
+       "B3": "8",
+       "C3": "11",
+       "A4": "Author talk",
+       "B4": "30",
+       "C4": "25"
+      },
+      "cols": 4,
+      "rows": 6,
+      "widths": {
+       "A": 94,
+       "B": 80,
+       "C": 84,
+       "D": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "adv": [
+       "ranges"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "A2",
+       "B2",
+       "C2",
+       "A3",
+       "B3",
+       "C3",
+       "A4",
+       "B4",
+       "C4"
+      ],
+      "words": [
+       "bridge1",
+       "market1",
+       "owner1"
+      ]
+     },
+     "solution": [
+      "Edit range B2:B4 as Bridge (bridge1)",
+      "Edit range C2:C4 as Market (market1)",
+      "Protect sheet (owner1)"
+     ],
+     "checks": [
+      {
+       "type": "edit_ranges",
+       "cell": "A1",
+       "label": "Bridge can edit B2:B4, and Market can edit C2:C4",
+       "fail": "{got}.",
+       "is": [
+        {
+         "title": "Bridge",
+         "box": "B2:B4",
+         "pw": "bridge1"
+        },
+        {
+         "title": "Market",
+         "box": "C2:C4",
+         "pw": "market1"
+        }
+       ]
+      },
+      {
+       "type": "sheet_password",
+       "cell": "A1",
+       "label": "The sheet is protected with owner1",
+       "fail": "{got}.",
+       "is": "owner1"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2, task 3: Three new numbers",
+     "html": "<p>Excel must work out answers only when you ask. Type three new numbers, then ask.</p><p>The new numbers sold are: Cards <strong>26</strong>, Bags <strong>18</strong>, Pens <strong>40</strong>. At the end, column D must be up to date.</p>",
+     "exam": {
+      "project": 2,
+      "task": 3,
+      "area": "workbook",
+      "study": "calculation-options",
+      "study_title": "Calculation Options"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Price",
+       "D1": "Income",
+       "A2": "Cards",
+       "B2": "20",
+       "C2": "3",
+       "D2": "=B2*C2",
+       "A3": "Bags",
+       "B3": "14",
+       "C3": "6",
+       "D3": "=B3*C3",
+       "A4": "Pens",
+       "B4": "35",
+       "C4": "2",
+       "D4": "=B4*C4"
+      },
+      "cols": 4,
+      "rows": 6,
+      "widths": {
+       "A": 72,
+       "B": 60,
+       "C": 60,
+       "D": 76
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "calc"
+      ],
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ]
+     },
+     "solution": [
+      "Calculation manual",
+      "B2: 26",
+      "B3: 18",
+      "B4: 40",
+      "Calculate now"
+     ],
+     "checks": [
+      {
+       "type": "calc_mode",
+       "cell": "A1",
+       "label": "Excel works out answers only when you ask",
+       "fail": "{got}.",
+       "is": "manual"
+      },
+      {
+       "type": "values",
+       "cell": "B2:B4",
+       "label": "The new numbers are in B2:B4",
+       "fail": "{got}.",
+       "is": [
+        [
+         26
+        ],
+        [
+         18
+        ],
+        [
+         40
+        ]
+       ]
+      },
+      {
+       "type": "calculated",
+       "cell": "D2:D4",
+       "label": "Column D shows the new answers",
+       "fail": "{got}.",
+       "is": [
+        [
+         78
+        ],
+        [
+         108
+        ],
+        [
+         80
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2, task 4: One list for both shops",
+     "html": "<p>Add the lists of both shops. The kinds are not in the same order. The lists are on the sheets <strong>Bridge</strong> and <strong>Market</strong>.</p><p>Put the new list, with its headings, in <strong>A1</strong>.</p>",
+     "exam": {
+      "project": 2,
+      "task": 4,
+      "area": "formulas",
+      "study": "consolidate",
+      "study_title": "Consolidate"
+     },
+     "sheet": {
+      "cells": {},
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 94,
+       "B": 80,
+       "C": 60
+      },
+      "bold": [],
+      "adv": [
+       "consol"
+      ],
+      "sources": [
+       {
+        "name": "Bridge",
+        "cells": {
+         "A1": "Kind",
+         "B1": "Copies",
+         "A2": "Crime",
+         "B2": "42",
+         "A3": "Travel",
+         "B3": "18",
+         "A4": "Children",
+         "B4": "55"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 90,
+         "B": 74,
+         "C": 60
+        }
+       },
+       {
+        "name": "Market",
+        "cells": {
+         "A1": "Kind",
+         "B1": "Copies",
+         "A2": "Travel",
+         "B2": "24",
+         "A3": "Cooking",
+         "B3": "31",
+         "A4": "Crime",
+         "B4": "29"
+        },
+        "bold": [
+         "A1",
+         "B1"
+        ],
+        "widths": {
+         "A": 90,
+         "B": 74,
+         "C": 60
+        }
+       }
+      ]
+     },
+     "solution": [
+      "Consolidate to A1: Sum of Bridge!A1:B4, Market!A1:B4; top row, left column"
+     ],
+     "checks": [
+      {
+       "type": "consolidated",
+       "cell": "A1",
+       "label": "Every kind has the copies of both shops",
+       "fail": "{got}.",
+       "cols": [
+        "Copies"
+       ],
+       "rows": {
+        "Crime": [
+         71
+        ],
+        "Travel": [
+         42
+        ],
+        "Children": [
+         55
+        ],
+        "Cooking": [
+         31
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 3, task 1: Orders that came twice",
+     "html": "<p>People order books on the website. Some orders were saved two times.</p><p>Keep each order number once. Keep the first row of every order.</p>",
+     "exam": {
+      "project": 3,
+      "task": 1,
+      "area": "data",
+      "study": "../excel-advanced/remove-duplicates",
+      "study_title": "Remove Duplicates"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Customer",
+       "C1": "Copies",
+       "A2": "3101",
+       "B2": "Ivy Marsh",
+       "C2": "2",
+       "A3": "3102",
+       "B3": "Omar Said",
+       "C3": "1",
+       "A4": "3101",
+       "B4": "Ivy Marsh",
+       "C4": "2",
+       "A5": "3103",
+       "B5": "Ivy Marsh",
+       "C5": "4",
+       "A6": "3104",
+       "B6": "Lena Fox",
+       "C6": "1",
+       "A7": "3103",
+       "B7": "I. Marsh",
+       "C7": "4"
+      },
+      "cols": 4,
+      "rows": 9,
+      "widths": {
+       "A": 66,
+       "B": 96,
+       "C": 66,
+       "D": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "adv": [
+       "dups"
+      ]
+     },
+     "solution": [
+      "Remove duplicates A1:C7 by A"
+     ],
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A2:C7",
+       "label": "Four orders are left, and each one is the first in the list",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         3101,
+         "Ivy Marsh",
+         2
+        ],
+        [
+         3102,
+         "Omar Said",
+         1
+        ],
+        [
+         3103,
+         "Ivy Marsh",
+         4
+        ],
+        [
+         3104,
+         "Lena Fox",
+         1
+        ],
+        [
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 3, task 2: No strange numbers",
+     "html": "<p>Copies can only be a whole number from 1 to 20. Excel must stop every other number in <strong>B2:B5</strong>.</p>",
+     "exam": {
+      "project": 3,
+      "task": 2,
+      "area": "data",
+      "study": "../excel-igcse/validation-rules-and-test-plans",
+      "study_title": "Validation Rules and Test Plans"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Copies",
+       "A2": "3105",
+       "A3": "3106",
+       "A4": "3107",
+       "A5": "3108"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 84,
+       "B": 84,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "valid": true,
+      "dv": [],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "solution": [
+      "Validate B2:B5: whole number between 1 and 20"
+     ],
+     "checks": [
+      {
+       "type": "validation",
+       "cell": "B2:B5",
+       "label": "B2:B5 takes only whole numbers from 1 to 20",
+       "fail": "Check the rule on B2:B5: {got}.",
+       "is": {
+        "type": "whole",
+        "op": "between",
+        "a": 1,
+        "b": 20
+       }
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 3, task 3: Books to order again",
+     "html": "<p>In <strong>E2</strong>, write one formula that lists crime books with fewer than 5 copies. Show only the names of the books.</p>",
+     "exam": {
+      "project": 3,
+      "task": 3,
+      "area": "formulas",
+      "study": "filter-with-two-conditions",
+      "study_title": "FILTER with Two Conditions"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Book",
+       "B1": "Kind",
+       "C1": "Copies",
+       "A2": "The Salt Road",
+       "B2": "Crime",
+       "C2": "3",
+       "A3": "Moth Winter",
+       "B3": "Travel",
+       "C3": "2",
+       "A4": "Nine Bridges",
+       "B4": "Crime",
+       "C4": "8",
+       "A5": "Paper Moons",
+       "B5": "Crime",
+       "C5": "1",
+       "A6": "Low Tide",
+       "B6": "Travel",
+       "C6": "22",
+       "A7": "Hollow Lane",
+       "B7": "Crime",
+       "C7": "4"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 112,
+       "B": 62,
+       "C": 62,
+       "D": 24,
+       "E": 118
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "adv": [
+       "arrays"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": [
+      "E2: =FILTER(A2:A7,(B2:B7=\"Crime\")*(C2:C7<5),\"None\")"
+     ],
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 has one formula that picks the books",
+       "fail": "E2 should use FILTER. It shows {got}.",
+       "name": "FILTER"
+      },
+      {
+       "type": "values",
+       "cell": "E2:E4",
+       "label": "The list has The Salt Road, Paper Moons and Hollow Lane",
+       "fail": "{got}.",
+       "is": [
+        [
+         "The Salt Road"
+        ],
+        [
+         "Paper Moons"
+        ],
+        [
+         "Hollow Lane"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 3, task 4: When does it arrive?",
+     "html": "<p>In <strong>D2:D4</strong>, work out the day each order arrives, without weekends and two holidays. The number of working days is in column C. Show the answers as dates.</p>",
+     "exam": {
+      "project": 3,
+      "task": 4,
+      "area": "formulas",
+      "study": "workday-and-networkdays",
+      "study_title": "WORKDAY and NETWORKDAYS"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Order",
+       "B1": "Sent",
+       "C1": "Days",
+       "D1": "Arrives",
+       "F1": "Holidays",
+       "A2": "3101",
+       "B2": "29/3/2027",
+       "C2": "4",
+       "F2": "2/4/2027",
+       "A3": "3102",
+       "B3": "31/3/2027",
+       "C3": "2",
+       "F3": "5/4/2027",
+       "A4": "3103",
+       "B4": "1/4/2027",
+       "C4": "5"
+      },
+      "cols": 6,
+      "rows": 6,
+      "widths": {
+       "A": 58,
+       "B": 92,
+       "C": 50,
+       "D": 98,
+       "E": 18,
+       "F": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1"
+      ],
+      "adv": [
+       "dates",
+       "arrays"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ]
+     },
+     "solution": [
+      "D2: =WORKDAY(B2,C2,$F$2:$F$3)",
+      "D3: =WORKDAY(B3,C3,$F$2:$F$3)",
+      "D4: =WORKDAY(B4,C4,$F$2:$F$3)",
+      "Format D2:D4: Short date"
+     ],
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 counts working days with a formula",
+       "fail": "D2 should use WORKDAY. It shows {got}.",
+       "name": "WORKDAY"
+      },
+      {
+       "type": "shown",
+       "cell": "D2:D4",
+       "label": "The dates are 6, 6 and 12 April 2027",
+       "fail": "{got}.",
+       "is": [
+        [
+         "06/04/2027"
+        ],
+        [
+         "06/04/2027"
+        ],
+        [
+         "12/04/2027"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 4, task 1: A loan for new shelves",
+     "html": "<p>The shop wants new shelves. Can it pay for them?</p><p>Loan 9,600 at 8% for 3 years: monthly payment in <strong>B4</strong> and total interest in <strong>B5</strong>. Show both as positive numbers.</p>",
+     "exam": {
+      "project": 4,
+      "task": 1,
+      "area": "formulas",
+      "study": "pmt-loan-payments",
+      "study_title": "PMT: Loan Payments"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Loan",
+       "B1": "9600",
+       "A2": "Yearly rate",
+       "B2": "8%",
+       "A3": "Years",
+       "B3": "3",
+       "A4": "Monthly payment",
+       "A5": "Total interest"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 142,
+       "B": 92,
+       "C": 40
+      },
+      "bold": [],
+      "adv": [
+       "f4",
+       "arrays"
+      ],
+      "target": [
+       "B4",
+       "B5"
+      ]
+     },
+     "solution": [
+      "B4: =PMT(B2/12,B3*12,-B1)",
+      "B5: =B4*B3*12-B1"
+     ],
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 works out the monthly payment, 300.83",
+       "fail": "B4 should show 300.83. It shows {got}.",
+       "formula": true,
+       "tol": 0.006,
+       "is": 300.83
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 works out the total interest, 1229.85",
+       "fail": "B5 should show 1229.85. It shows {got}.",
+       "formula": true,
+       "tol": 0.006,
+       "is": 1229.85
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 4, task 2: Too good to be true",
+     "html": "<p>One profit an hour is wrong. Find it and correct it. Profit an hour is sales minus costs, divided by the hours.</p>",
+     "exam": {
+      "project": 4,
+      "task": 2,
+      "area": "formulas",
+      "study": "evaluate-formula",
+      "study_title": "Evaluate Formula"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Shop",
+       "B1": "Sales",
+       "C1": "Costs",
+       "D1": "Hours",
+       "E1": "An hour",
+       "A2": "Bridge St",
+       "B2": "5200",
+       "C2": "3400",
+       "D2": "150",
+       "E2": "=(B2-C2)/D2",
+       "A3": "Market Sq",
+       "B3": "4600",
+       "C3": "3250",
+       "D3": "135",
+       "E3": "=B3-C3/D3",
+       "A4": "Station",
+       "B4": "3900",
+       "C4": "2940",
+       "D4": "120",
+       "E4": "=(B4-C4)/D4"
+      },
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 88,
+       "B": 62,
+       "C": 62,
+       "D": 62,
+       "E": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "E1"
+      ],
+      "adv": [
+       "trace",
+       "steps",
+       "errors"
+      ],
+      "open": [
+       "E2",
+       "E3",
+       "E4"
+      ],
+      "fmt": {
+       "E2": {
+        "nf": "number",
+        "dp": 2
+       },
+       "E3": {
+        "nf": "number",
+        "dp": 2
+       },
+       "E4": {
+        "nf": "number",
+        "dp": 2
+       }
+      }
+     },
+     "solution": [
+      "E3: =(B3-C3)/D3"
+     ],
+     "checks": [
+      {
+       "type": "value",
+       "cell": "E3",
+       "label": "E3 works out the right profit an hour, 10",
+       "fail": "E3 should show 10. It shows {got}.",
+       "formula": true,
+       "is": 10
+      },
+      {
+       "type": "value",
+       "cell": "E2",
+       "label": "E2 has not changed",
+       "fail": "E2 should show 12. It shows {got}.",
+       "formula": true,
+       "is": 12
+      },
+      {
+       "type": "value",
+       "cell": "E4",
+       "label": "E4 has not changed",
+       "fail": "E4 should show 8. It shows {got}.",
+       "formula": true,
+       "is": 8
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 4, task 3: A macro with old words",
+     "html": "<p>Change the macro <strong>PriceHeadings</strong>: <strong>A1:D1</strong> is bold, and D1 says <strong>New price</strong>.</p>",
+     "exam": {
+      "project": 4,
+      "task": 3,
+      "area": "formulas",
+      "study": "edit-the-code",
+      "study_title": "Edit the Code"
+     },
+     "vba": {
+      "start": [
+       "Sub PriceHeadings()",
+       "    Range(\"A1:C1\").Select",
+       "    Selection.Font.Bold = True",
+       "    Range(\"D1\").Value = \"Old price\"",
+       "End Sub"
+      ]
+     },
+     "solution": [
+      "Sub PriceHeadings()",
+      "    Range(\"A1:D1\").Select",
+      "    Selection.Font.Bold = True",
+      "    Range(\"D1\").Value = \"New price\"",
+      "End Sub"
+     ],
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "PriceHeadings",
+       "label": "The macro PriceHeadings is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "The macro makes A1:D1 bold",
+       "fail": "The code should make A1:D1 bold. Look at the line with A1:C1.",
+       "any": [
+        "Range\\(\"A1:D1\"\\)\\.Select\\n(.*\\n)*?Selection\\.Font\\.Bold = True$",
+        "Range\\(\"A1:D1\"\\)\\.Font\\.Bold = True$"
+       ]
+      },
+      {
+       "type": "vba_has",
+       "label": "D1 says New price",
+       "fail": "The text in D1 should be \"New price\", in double quotes.",
+       "re": "Range\\(\"D1\"\\)\\.(Value|FormulaR1C1) = \"New price\"$"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 4, task 4: What people spend",
+     "html": "<p>Column A shows how much 20 customers spent. Make a chart that shows how many customers spent up to 5, 5 to 10, and so on, and over 25.</p><p>The chart title is <strong>Money spent in one visit</strong>.</p>",
+     "exam": {
+      "project": 4,
+      "task": 4,
+      "area": "charts",
+      "study": "histogram",
+      "study_title": "Histogram"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Spent",
+       "A2": "4",
+       "A3": "7",
+       "A4": "12",
+       "A5": "9",
+       "A6": "15",
+       "A7": "22",
+       "A8": "6",
+       "A9": "11",
+       "A10": "18",
+       "A11": "8",
+       "A12": "13",
+       "A13": "27",
+       "A14": "9",
+       "A15": "16",
+       "A16": "5",
+       "A17": "14",
+       "A18": "10",
+       "A19": "19",
+       "A20": "12",
+       "A21": "34"
+      },
+      "cols": 2,
+      "rows": 22,
+      "widths": {
+       "A": 84,
+       "B": 60
+      },
+      "bold": [
+       "A1"
+      ],
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6",
+       "A7",
+       "A8",
+       "A9",
+       "A10",
+       "A11",
+       "A12",
+       "A13",
+       "A14",
+       "A15",
+       "A16",
+       "A17",
+       "A18",
+       "A19",
+       "A20",
+       "A21"
+      ]
+     },
+     "solution": [
+      "Histogram of A1:A21",
+      "Bins: width 5, underflow 5, overflow 25",
+      "The chart title is Money spent in one visit"
+     ],
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The chart counts all 20 customers",
+       "fail": "{got}.",
+       "kind": "hist",
+       "n": 20
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The columns show 2, 6, 6, 3, 1, 2",
+       "fail": "{got}.",
+       "counts": [
+        2,
+        6,
+        6,
+        3,
+        1,
+        2
+       ]
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The title is Money spent in one visit",
+       "fail": "{got}.",
+       "title": "Money spent in one visit"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 5, task 1: Sales by quarter",
+     "html": "<p>The owner wants a short report about the first half of 2026.</p><p>Make a pivot table from <strong>A1:D13</strong>. It shows the total sales for each quarter, with the quarters in rows. Do not show months.</p>",
+     "exam": {
+      "project": 5,
+      "task": 1,
+      "area": "charts",
+      "study": "group-dates-and-numbers",
+      "study_title": "Group Dates and Numbers"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Shop",
+       "C1": "Kind",
+       "D1": "Sales",
+       "A2": "12/01/2026",
+       "B2": "Bridge St",
+       "C2": "Crime",
+       "D2": "120",
+       "A3": "26/01/2026",
+       "B3": "Market Sq",
+       "C3": "Travel",
+       "D3": "80",
+       "A4": "09/02/2026",
+       "B4": "Bridge St",
+       "C4": "Children",
+       "D4": "150",
+       "A5": "23/02/2026",
+       "B5": "Market Sq",
+       "C5": "Crime",
+       "D5": "90",
+       "A6": "09/03/2026",
+       "B6": "Bridge St",
+       "C6": "Travel",
+       "D6": "60",
+       "A7": "23/03/2026",
+       "B7": "Market Sq",
+       "C7": "Children",
+       "D7": "140",
+       "A8": "06/04/2026",
+       "B8": "Bridge St",
+       "C8": "Crime",
+       "D8": "110",
+       "A9": "20/04/2026",
+       "B9": "Market Sq",
+       "C9": "Travel",
+       "D9": "70",
+       "A10": "11/05/2026",
+       "B10": "Bridge St",
+       "C10": "Children",
+       "D10": "130",
+       "A11": "25/05/2026",
+       "B11": "Market Sq",
+       "C11": "Crime",
+       "D11": "100",
+       "A12": "08/06/2026",
+       "B12": "Bridge St",
+       "C12": "Travel",
+       "D12": "90",
+       "A13": "22/06/2026",
+       "B13": "Market Sq",
+       "C13": "Children",
+       "D13": "160"
+      },
+      "cols": 5,
+      "rows": 15,
+      "widths": {
+       "A": 98,
+       "B": 88,
+       "C": 82,
+       "D": 62,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ]
+     },
+     "solution": [
+      "Pivot table from A1:D13",
+      "Pivot rows: Date",
+      "Pivot values: Sum of Sales",
+      "Group Date by Quarters"
+     ],
+     "checks": [
+      {
+       "type": "pivot_group",
+       "cell": "A1",
+       "label": "The dates are grouped by quarters only",
+       "fail": "{got}.",
+       "field": "Date",
+       "is": [
+        "Quarters"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Quarter 1 has sales of 640",
+       "fail": "{got}.",
+       "at": {
+        "Date": "Qtr1"
+       },
+       "val": "Sum of Sales",
+       "is": 640
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Quarter 2 has sales of 660",
+       "fail": "{got}.",
+       "at": {
+        "Date": "Qtr2"
+       },
+       "val": "Sum of Sales",
+       "is": 660
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 5, task 2: Parts of the whole",
+     "html": "<p>Show each kind as a part of all sales. Call it <strong>Share</strong>.</p><p>The pivot table has the sales two times. Change only the second one, <strong>Sum of Sales2</strong>.</p>",
+     "exam": {
+      "project": 5,
+      "task": 2,
+      "area": "charts",
+      "study": "value-field-settings",
+      "study_title": "Value Field Settings"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Shop",
+       "C1": "Kind",
+       "D1": "Sales",
+       "A2": "12/01/2026",
+       "B2": "Bridge St",
+       "C2": "Crime",
+       "D2": "120",
+       "A3": "26/01/2026",
+       "B3": "Market Sq",
+       "C3": "Travel",
+       "D3": "80",
+       "A4": "09/02/2026",
+       "B4": "Bridge St",
+       "C4": "Children",
+       "D4": "150",
+       "A5": "23/02/2026",
+       "B5": "Market Sq",
+       "C5": "Crime",
+       "D5": "90",
+       "A6": "09/03/2026",
+       "B6": "Bridge St",
+       "C6": "Travel",
+       "D6": "60",
+       "A7": "23/03/2026",
+       "B7": "Market Sq",
+       "C7": "Children",
+       "D7": "140",
+       "A8": "06/04/2026",
+       "B8": "Bridge St",
+       "C8": "Crime",
+       "D8": "110",
+       "A9": "20/04/2026",
+       "B9": "Market Sq",
+       "C9": "Travel",
+       "D9": "70",
+       "A10": "11/05/2026",
+       "B10": "Bridge St",
+       "C10": "Children",
+       "D10": "130",
+       "A11": "25/05/2026",
+       "B11": "Market Sq",
+       "C11": "Crime",
+       "D11": "100",
+       "A12": "08/06/2026",
+       "B12": "Bridge St",
+       "C12": "Travel",
+       "D12": "90",
+       "A13": "22/06/2026",
+       "B13": "Market Sq",
+       "C13": "Children",
+       "D13": "160"
+      },
+      "cols": 5,
+      "rows": 15,
+      "widths": {
+       "A": 98,
+       "B": 88,
+       "C": 82,
+       "D": 62,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D13",
+        "rows": [
+         "Kind"
+        ],
+        "values": [
+         "Sum of Sales",
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "solution": [
+      "Show Sum of Sales2 as % of Grand Total",
+      "Pivot value name Sum of Sales2: Share"
+     ],
+     "checks": [
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "The second value shows the part of all sales",
+       "fail": "{got}.",
+       "val": "Sum of Sales2",
+       "is": "% of Grand Total"
+      },
+      {
+       "type": "pivot_name",
+       "cell": "A1",
+       "label": "Its name is Share",
+       "fail": "{got}.",
+       "val": "Sum of Sales2",
+       "is": "Share"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The first value still shows the sales: 580 for Children",
+       "fail": "{got}.",
+       "at": {
+        "Kind": "Children"
+       },
+       "val": "Sum of Sales",
+       "is": 580
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 5, task 3: One shop at a time",
+     "html": "<p>Add buttons for <strong>Shop</strong> to the pivot table. Show <strong>Market Sq</strong> only.</p>",
+     "exam": {
+      "project": 5,
+      "task": 3,
+      "area": "charts",
+      "study": "slicers",
+      "study_title": "Slicers"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Shop",
+       "C1": "Kind",
+       "D1": "Sales",
+       "A2": "12/01/2026",
+       "B2": "Bridge St",
+       "C2": "Crime",
+       "D2": "120",
+       "A3": "26/01/2026",
+       "B3": "Market Sq",
+       "C3": "Travel",
+       "D3": "80",
+       "A4": "09/02/2026",
+       "B4": "Bridge St",
+       "C4": "Children",
+       "D4": "150",
+       "A5": "23/02/2026",
+       "B5": "Market Sq",
+       "C5": "Crime",
+       "D5": "90",
+       "A6": "09/03/2026",
+       "B6": "Bridge St",
+       "C6": "Travel",
+       "D6": "60",
+       "A7": "23/03/2026",
+       "B7": "Market Sq",
+       "C7": "Children",
+       "D7": "140",
+       "A8": "06/04/2026",
+       "B8": "Bridge St",
+       "C8": "Crime",
+       "D8": "110",
+       "A9": "20/04/2026",
+       "B9": "Market Sq",
+       "C9": "Travel",
+       "D9": "70",
+       "A10": "11/05/2026",
+       "B10": "Bridge St",
+       "C10": "Children",
+       "D10": "130",
+       "A11": "25/05/2026",
+       "B11": "Market Sq",
+       "C11": "Crime",
+       "D11": "100",
+       "A12": "08/06/2026",
+       "B12": "Bridge St",
+       "C12": "Travel",
+       "D12": "90",
+       "A13": "22/06/2026",
+       "B13": "Market Sq",
+       "C13": "Children",
+       "D13": "160"
+      },
+      "cols": 5,
+      "rows": 15,
+      "widths": {
+       "A": 98,
+       "B": 88,
+       "C": 82,
+       "D": 62,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D13",
+        "rows": [
+         "Kind"
+        ],
+        "values": [
+         "Sum of Sales"
+        ]
+       }
+      }
+     },
+     "solution": [
+      "Slicer Shop",
+      "Slicer Shop shows Market Sq"
+     ],
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "There are buttons for Shop, and only Market Sq is on",
+       "fail": "{got}.",
+       "field": "Shop",
+       "is": [
+        "Market Sq"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The grand total is 640",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Sales",
+       "is": 640
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 5, task 4: From March to April",
+     "html": "<p>Make a chart that shows how 1,800 became 2,135, with a total at both ends. Use <strong>A1:B6</strong>.</p><p>The chart title is <strong>From March to April</strong>.</p>",
+     "exam": {
+      "project": 5,
+      "task": 4,
+      "area": "charts",
+      "study": "waterfall-chart",
+      "study_title": "Waterfall"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Amount",
+       "A2": "Money in March",
+       "B2": "1800",
+       "A3": "Sales",
+       "B3": "4180",
+       "A4": "Books",
+       "B4": "-2395",
+       "A5": "Wages",
+       "B5": "-1450",
+       "A6": "Money in April",
+       "B6": "2135"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 128,
+       "B": 80,
+       "C": 40
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5",
+       "A6",
+       "B6"
+      ]
+     },
+     "solution": [
+      "Waterfall chart of A1:B6",
+      "Set as total: Money in March, Money in April",
+      "The chart title is From March to April"
+     ],
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The chart shows the 5 steps from March to April",
+       "fail": "{got}.",
+       "kind": "fall",
+       "n": 5
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The first and the last column are totals",
+       "fail": "{got}.",
+       "totals": [
+        "Money in March",
+        "Money in April"
+       ]
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The title is From March to April",
+       "fail": "{got}.",
+       "title": "From March to April"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Your exam",
+     "exam_part": "result",
+     "html": "",
+     "remember": [
+      "After the exam, do every wrong task again without looking at the answer."
+     ]
+    }
+   ]
+  }
+ ]
+}

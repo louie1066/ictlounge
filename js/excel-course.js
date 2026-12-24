@@ -5179,11 +5179,16 @@
     var beforeReset = null;
     var checkItems = box ? box.querySelectorAll("[data-pc-check]") : [];
 
+    function markNow() {
+      return sh.doc() ? ADV().mark(task.checks || [], sh.doc()) : runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), dv: sh.dv(), pg: sh.pg(), widths: sh.widths(), file: sh.file(), names: sh.names(), other: normSheet(task.sheet).other });
+    }
+    if (box) { box.xlMark = function () { sh.finish(); return markNow(); }; }   // a practice exam marks every task at the end (js/excel-exam.js)
     submit.addEventListener("click", function () {
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
       if (!sh.finish()) { return; }
-      var marks = sh.doc() ? ADV().mark(task.checks || [], sh.doc()) : runChecks(task.checks || [], sh.cells(), sh.fmts(), { start: { cells: normSheet(task.sheet).cells, fmts: startFmts(task.sheet) }, filter: sh.filter(), chart: sh.chart(), cf: sh.cf(), dv: sh.dv(), pg: sh.pg(), widths: sh.widths(), file: sh.file(), names: sh.names(), other: normSheet(task.sheet).other });
+      if (box && box.examSaved && box.examSaved(result)) { sh.say("Submitted."); return; }   // the exam is on: no marks yet
+      var marks = markNow();
       var passed = marks.every(function (m) { return m.ok; });
       checkItems.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");

@@ -8,8 +8,7 @@ from pathlib import Path
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
 A = "../excel-advanced/"
 
-SOON = [("Practice Exams and Certificate", "Do two full practice exams, take the final quiz and get your certificate."),
-        ("Bonus: Power Query", "Clean and combine lists with steps that Excel remembers. You need Excel for this section."),
+SOON = [("Bonus: Power Query", "Clean and combine lists with steps that Excel remembers. You need Excel for this section."),
         ("Bonus: Power Pivot and Python", "Build a data model, write your first measures and try a little Python. You need Excel for this section.")]
 COURSE = {
     "title": "Excel Expert: Spreadsheets for Professionals",
@@ -96,7 +95,11 @@ COURSE = {
          "practice": {"name": "Project: Red Kite Couriers", "file": "excel-expert/Deliveries.xlsx", "answer": "excel-expert/section-9-model-answer.xlsx", "data": "excel-expert/Wednesday.xlsx", "data_name": "Second workbook", "code": "excel-expert/section-9-project-code.txt",
                       "more": [{"name": "Lessons 2 to 7: Copper Kettle Tea Shop", "file": "excel-expert/CopperKettle.xlsx", "answer": "excel-expert/section-9-lesson-code.txt", "data": "excel-expert/RiverShop.xlsx", "data_name": "Second workbook",
                                 "text": "You make the macros yourself, so the files have none. The model answer is the code as text."}]}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 10)],
+        {"number": 10, "title": "Practice Exams and Certificate", "summary": "See how the MO-211 exam works, and do a full practice exam of 20 tasks with a timer. The result page shows what to study next. A second practice exam, the final quiz and your certificate are coming next.",
+         "picture": {"src": "excel-expert/section-10-practice-exams.svg", "width": 480, "height": 340,
+                     "alt": "A clock with 50 minutes, a list of tasks with ticks and one flag, and a bar for each exam area"},
+         "file": "section-10.json"},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 11)],
 }
 
 

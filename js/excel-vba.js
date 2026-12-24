@@ -129,6 +129,7 @@
     reset.addEventListener("click", function () { before = area.value; put(first); undo.hidden = false; status.textContent = task.vba.paste ? "The box is empty." : "The code is back to how it started."; });
     undo.addEventListener("click", function () { put(before); undo.hidden = true; status.textContent = "Your code is back."; });
     submit.addEventListener("click", function () {
+      if (box.examSaved && box.examSaved(result)) { status.textContent = "Submitted."; return; }   // a practice exam is on (js/excel-exam.js): no marks yet
       var typing = (kit.closeKeyboard ? kit.closeKeyboard() : false), marks = mark(task.checks || [], area.value), passed = marks.every(function (m) { return m.ok; });
       items.forEach(function (li, k) {
         var old = li.querySelector(".pc-check-msg"), m = marks[k];
@@ -146,6 +147,7 @@
       var go = function () { if (passed && kit.revealFinish) { kit.revealFinish(root); } else if (kit.reveal) { kit.reveal(result, false); } };
       if (typing && kit.waitForSettle) { kit.waitForSettle(go); } else { go(); }
     });
+    box.xlMark = function () { return mark(task.checks || [], area.value); };
     box.xlSheet = { get: function () { return area.value; }, set: put, what: "code box", mine: "code" };   // the help steps in js/py-course.js copy a solution in with these
     area.value = opts.code || first;
     paint();
