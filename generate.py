@@ -652,16 +652,12 @@ HEADER_TIPS = {
     "Historical Timelines": "Computing and gaming history, shown in date order",
     "Video Game Articles": "Top 10 best-selling games and other game articles",
     "PDF Tools": "Merge, split, edit, compress, convert and protect PDF files",
-    "Number conversion": "Number bases, two's complement, text to binary and file sizes",
-    "Coding tools": "Code editors for the web, Python and Markdown, and a flowchart creator",
-    "Data tools": "Make random practice data for spreadsheets, databases and code",
+    "Number and data tools": "Convert numbers, text and file sizes, and make practice data",
+    "Coding and logic tools": "Code editors, flowcharts, truth tables and logic circuits",
     "Media tools": "Convert images, video and e-books, and make QR codes",
-    "Colour tools": "Convert colours and find accessible colour combinations",
-    "Teacher tools": "Name picker, group maker and past paper question builder",
-    "Career tools": "Make a modern CV with a choice of layouts",
-    "Design tools": "Build 3D shapes and export them for 3D printing",
+    "Teacher tools": "Name picker, group maker, past papers and a live quiz",
+    "Design tools": "Pick colours, make a CV and build 3D shapes",
     "Codes and ciphers": "Caesar cipher, Morse code and Base64",
-    "Logic tools": "Truth table generator and logic gate simulator",
 }
 HEADER_TIP_LINK = re.compile(r'<(a|button) (class="(?:nav-chip nav-group-btn|nav-split-tab)[^"]*"[^>]*)>(.*?)</\1>', re.S)
 
@@ -6358,7 +6354,7 @@ def tools_index_content():
     """The Tools landing page, built like the course landing pages (course_content): one white card with the breadcrumb, title
     and introduction, then a section for each category with the tool tiles (home page tile style, .course-card--tiles), and
     the menus on the right (tools_home_side). The PDF groups sit under one "PDF Tools" section with a
-    small heading for each group. Each section has an id (#pdf-tools, #number-conversion ...) that the header Tools menu and
+    small heading for each group. Each section has an id (#pdf-tools, #number-and-data-tools ...) that the header Tools menu and
     the phone menu link to."""
     crumb = '<a href="../index.html">Home</a> / <span aria-current="page">Tools</span>'
     pdf_groups = [(g, t) for g, t in tool_groups() if all(tool.get("pdf", True) for tool in t)]
