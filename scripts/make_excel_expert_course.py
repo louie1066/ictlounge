@@ -8,8 +8,7 @@ from pathlib import Path
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
 A = "../excel-advanced/"
 
-SOON = [("Expert Charts", "Draw histograms, box and whisker, waterfall, funnel and sunburst charts, and choose the right one."),
-        ("Macros and VBA", "Record a macro, read and change its code, and stay safe with files that hold macros."),
+SOON = [("Macros and VBA", "Record a macro, read and change its code, and stay safe with files that hold macros."),
         ("Practice Exams and Certificate", "Do two full practice exams, take the final quiz and get your certificate."),
         ("Bonus: Power Query", "Clean and combine lists with steps that Excel remembers. You need Excel for this section."),
         ("Bonus: Power Pivot and Python", "Build a data model, write your first measures and try a little Python. You need Excel for this section.")]
@@ -19,7 +18,7 @@ COURSE = {
     "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
     "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
     "level": "Professional",
-    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles and dashboards",
+    "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles, dashboards, histograms, box and whisker charts and waterfall charts",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
     "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -86,7 +85,11 @@ COURSE = {
                      "alt": "A long list of dates goes into a small pivot table with three months. Each month shows its sales and its share of the total"},
          "file": "section-7.json", "notes": "notes-7.json",
          "practice": {"file": "excel-expert/section-7-practice.xlsx", "answer": "excel-expert/section-7-model-answer.xlsx"}},
-    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 8)],
+        {"number": 8, "title": "Expert Charts", "summary": "Draw histograms with your own bins, compare groups with box and whisker charts, and show how a total goes up and down with a waterfall chart. Funnel and sunburst charts and a project are coming next.",
+         "picture": {"src": "excel-expert/section-8-expert-charts.svg", "width": 480, "height": 340,
+                     "alt": "Three small charts side by side: a histogram, a box and whisker chart with one dot, and a waterfall chart"},
+         "file": "section-8.json"},
+    ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 9)],
 }
 
 

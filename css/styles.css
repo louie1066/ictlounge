@@ -8792,6 +8792,14 @@ button.pv-chip { cursor: pointer; }
 .cx .cx-num { width: 7rem; max-width: 100%; }
 .cx-pic [data-slice].is-picked { stroke: #1f1f1f; stroke-width: 3; }
 .xl-cell.is-picked { background-color: var(--xl-sel-bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--xl-green) 45%, transparent); }
+/* Expert charts (js/excel-expert-charts.js) */
+.ec-line { stroke: #404040; stroke-width: 1.6; }
+.ec-med { stroke-width: 2.4; }
+.ec-meanline { stroke-width: 2; }
+.ec-conn { stroke: #7f7f7f; stroke-width: 1.4; }
+.ec-small { font-size: 11.5px; }
+.cx-pic .ec-part { cursor: pointer; }
+.cx-pic .ec-part.is-picked { stroke: #1f1f1f; stroke-width: 3; }
 @media (max-width: 767.98px) { .cx { padding: 8px; } .cx-bar .xl-rb { min-height: 40px; } }
 /* Goal Seek (Excel Advanced, Section 9): js/excel-goalseek.js. The Set cell is green and the By changing cell is orange while the box is open */
 .xl-gsbox p { margin: 0 0 4px; }

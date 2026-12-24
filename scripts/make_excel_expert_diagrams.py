@@ -1500,6 +1500,176 @@ def section_7b():
     write("dashboard-parts.svg", svg(alt, parts + banner("Every part answers one question")))
 
 
+# ---------- Section 8: charts drawn from their numbers ----------
+C_UP, C_DOWN, C_TOT = "#4472c4", "#ed7d31", "#a5a5a5"
+
+
+def frame(x, y, w, h):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#ffffff" stroke="{EDGE}" stroke-width="2"/>'
+
+
+def hist(x, y, w, h, counts, names=None, size=21, nums=True):
+    """A histogram: the columns touch."""
+    out, base, high, band = [frame(x, y, w, h)], y + h - (36 if names else 14), h - (76 if names else 44), (w - 20) / len(counts)
+    for k, v in enumerate(counts):
+        bh = v / max(counts) * high
+        if v:
+            out.append(f'<rect x="{x + 10 + band * k:.1f}" y="{base - bh:.1f}" width="{band:.1f}" height="{bh:.1f}" fill="{C_UP}" stroke="#ffffff" stroke-width="1.5"/>')
+        if nums:
+            out.append(text(x + 10 + band * (k + 0.5), base - bh - 7, str(v), size=size, bold=True))
+        if names:
+            out.append(text(x + 10 + band * (k + 0.5), base + 26, names[k], size=size))
+    return out + [f'<path d="M{x + 10} {base}H{x + w - 10}" stroke="{INK}" stroke-width="2.5"/>']
+
+
+def boxplot(cx, w, at, q, col=C_UP, mean=True):
+    """One box. at turns a number into a height; q is (lowest, quartile 1, median, quartile 3, highest, mean, outliers)."""
+    lo, q1, m, q3, hi, av, outs = q
+    out = [f'<path d="M{cx} {at(hi):.0f}V{at(q3):.0f}M{cx} {at(q1):.0f}V{at(lo):.0f}M{cx - w / 4} {at(hi):.0f}h{w / 2}M{cx - w / 4} {at(lo):.0f}h{w / 2}" stroke="{INK}" stroke-width="3"/>',
+           f'<rect x="{cx - w / 2}" y="{at(q3):.0f}" width="{w}" height="{at(q1) - at(q3):.0f}" fill="{col}" stroke="{INK}" stroke-width="2.5"/>', f'<path d="M{cx - w / 2} {at(m):.0f}h{w}" stroke="#ffffff" stroke-width="4"/>']
+    if mean:
+        out.append(f'<path d="M{cx - 8} {at(av) - 8:.0f}l16 16m0 -16l-16 16" stroke="#ffffff" stroke-width="4"/>')
+    return out + [f'<circle cx="{cx}" cy="{at(v):.0f}" r="8" fill="{col}" stroke="{INK}" stroke-width="2"/>' for v in outs]
+
+
+def fall(x, y, w, h, steps, size=21, nums=True, top=None, names=True):
+    """A waterfall chart. steps: (name, amount) or (name, amount, "t") for a total."""
+    run, pos = 0, []
+    for n, v, *t in steps:
+        a = 0 if t else run
+        run = v if t else run + v
+        pos.append((n, v, a, run, bool(t)))
+    top = top or max(max(a, b) for _, _, a, b, _ in pos)
+    out, base, band = [frame(x, y, w, h)], y + h - (36 if names else 14), (w - 20) / len(pos)
+
+    def at(v):
+        return base - v / top * (h - (80 if names else 50))
+    for k, (n, v, a, b, t) in enumerate(pos):
+        cx, hi, lo = x + 10 + band * (k + 0.5), at(max(a, b)), at(min(a, b))
+        out.append(f'<rect x="{cx - band * 0.34:.1f}" y="{hi:.1f}" width="{band * 0.68:.1f}" height="{max(2, lo - hi):.1f}" fill="{C_TOT if t else C_DOWN if v < 0 else C_UP}"/>')
+        if k + 1 < len(pos):
+            nx = pos[k + 1]
+            out.append(f'<path d="M{cx + band * 0.34:.1f} {at(b):.1f}L{cx + band * 0.66:.1f} {at(nx[3] if nx[4] else nx[2]):.1f}" stroke="{INK}" stroke-width="2.5"/>')
+        if nums:
+            out.append(text(cx, hi - 7, f"{v:,}" if v > 0 else f"\u2212{-v:,}", size=size, bold=True))
+        if n:
+            out.append(text(cx, base + 26, n, size=size))
+    return out + [f'<path d="M{x + 10} {base}H{x + w - 10}" stroke="{INK}" stroke-width="2.5"/>']
+
+
+WEEK = [("Start", 800, "t"), ("Toys", 450), ("Towels", 320), ("Rent", -500), ("Staff", -380), ("End", 690, "t")]
+SPEND = [12, 7, 18, 4, 14, 23, 9, 16, 31, 13, 20, 11, 6, 19, 27, 14, 46, 8, 17, 12]   # as in make_excel_expert_section8.py
+
+
+def section_8():
+    # Course page picture
+    alt = "Three small charts side by side: a histogram, a box and whisker chart with one dot, and a waterfall chart"
+    parts = [text(240, 42, "Charts that tell more", size=27, bold=True), *hist(14, 66, 142, 214, [2, 5, 8, 4, 1], nums=False), frame(169, 66, 142, 214),
+             *boxplot(207, 48, lambda v: 262 - v * 1.5, (10, 25, 38, 52, 70, 40, [])), *boxplot(273, 48, lambda v: 262 - v * 1.5, (30, 50, 64, 80, 94, 68, [118]), C_DOWN),
+             *fall(324, 66, 142, 214, [("", 40, "t"), ("", 50), ("", 25), ("", -45), ("", 70, "t")], nums=False, names=False)]
+    for x, t in ((85, "Histogram"), (240, "Box, whisker"), (395, "Waterfall")):
+        parts.append(text(x, 314, t, size=21, bold=True))
+    write("section-8-expert-charts.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. Counting
+    alt = "Twenty numbers drop into three boxes for small, medium and large amounts. The box with the most numbers becomes the tallest column"
+    parts = [text(320, 40, "Put the numbers in bins and count", size=26, bold=True)]
+    for k, (a, b, col, n) in enumerate(((0, 10, BLUE, "0 to 10"), (10, 20, AMBER, "10 to 20"), (20, 50, GREEN, "above 20"))):
+        g, x = [v for v in SPEND if a < v <= b], 20 + k * 206
+        parts.append(box(x, 62, 188, 130, col, rx=10, sw=2))
+        for i, v in enumerate(g):
+            parts.append(text(x + 27 + (i % 4) * 45, 96 + (i // 4) * 37, str(v), size=23))
+        parts += [f'<rect x="{x + 34}" y="{364 - len(g) * 11}" width="120" height="{len(g) * 11}" fill="{C_UP}"/>', text(x + 94, 356 - len(g) * 11, str(len(g)), size=27, bold=True), text(x + 94, 391, n, size=22)]
+    write("histogram-counts-numbers.svg", svg(alt, parts + [f'<path d="M20 364H620" stroke="{INK}" stroke-width="3"/>'] + banner("20 numbers, 3 columns")))
+
+    # L1, 2. Bin width
+    alt = "Three histograms of the same numbers. With a bin width of 50 there is one wide column. With 10 you see a clear shape. With 2 there are many thin columns with gaps"
+
+    def cut(w):
+        out, a = [], min(SPEND)
+        while a < max(SPEND):
+            out.append(sum((v >= a if not out else v > a) and v <= a + w for v in SPEND))
+            a += w
+        return out
+    parts = [text(320, 40, "The same numbers, three bin widths", size=26, bold=True)]
+    for x, w, t, col in ((20, 50, "Too wide", RED), (226, 10, "Clear", GREEN), (432, 2, "Too narrow", RED)):
+        parts += [*hist(x, 62, 188, 250, cut(w), nums=False), box(x, 324, 188, 66, col, rx=8, sw=2), text(x + 94, 351, f"Width {w}", size=23, bold=True), text(x + 94, 379, t, size=22)]
+    write("histogram-bin-width.svg", svg(alt, parts + banner("Try a few widths. Keep the clearest one")))
+
+    # L1, 3. Overflow and underflow
+    alt = "A histogram with five columns: 10 or less has 5, 10 to 20 has 11, 20 to 30 has 2, 30 to 40 has 1 and more than 40 has 1. The first is the underflow bin and the last is the overflow bin"
+    parts = [text(320, 40, "Two special bins at the ends", size=26, bold=True), *hist(20, 60, 600, 330, [5, 11, 2, 1, 1], ["\u2264 10", "10\u201320", "20\u201330", "30\u201340", "> 40"], size=24),
+             box(270, 76, 340, 50, AMBER, rx=8, sw=2), text(440, 110, "Overflow: above 40", size=24, bold=True), arrow("M554 130V290", width=5),
+             box(270, 144, 240, 78, BLUE, rx=8, sw=2), text(390, 176, "Underflow:", size=24, bold=True), text(390, 208, "10 or less", size=24, bold=True)]
+    write("histogram-overflow-underflow.svg", svg(alt, parts + banner("The first column is the underflow bin")))
+
+    # L1, 4. On the edge
+    alt = "The number 20 stands on the line between two bins. An arrow shows that it goes in the lower bin, 10 to 20"
+    parts = [text(320, 40, "Where does 20 go?", size=26, bold=True), box(40, 220, 270, 160, GREEN, rx=4, sw=3), box(330, 220, 270, 160, GREY_BOX, rx=4, sw=3), text(175, 290, "(10, 20]", size=42, bold=True), text(465, 290, "(20, 30]", size=42, bold=True), text(175, 346, "20 is in here \u2713", size=26, bold=True), text(465, 346, "starts above 20", size=26),
+             f'<circle cx="320" cy="116" r="46" fill="#fde68a" stroke="{AMBER[1]}" stroke-width="4"/>', text(320, 130, "20", size=40, bold=True), arrow("M282 146L216 210", width=7)]
+    write("histogram-edge.svg", svg(alt, parts + banner("( means not this number. ] means this number too", size=23)))
+
+    # L2, 1. From an ordered list to a box
+    alt = "Seven numbers in order: 3, 5, 6, 8, 9, 12 and 13. The box goes from 5 to 12, the line in the box is at 8 and the whiskers reach 3 and 13"
+
+    def px(v):
+        return 50 + (v - 3) * 54
+    parts = [text(320, 40, "Put the numbers in order", size=26, bold=True)]
+    for k, v in enumerate((3, 5, 6, 8, 9, 12, 13)):
+        col = AMBER if v == 8 else BLUE if v in (5, 12) else WHITE_BOX
+        parts += [box(28 + k * 86, 62, 68, 60, col, rx=8, sw=3 if v in (5, 8, 12) else 2), text(62 + k * 86, 104, str(v), size=32, bold=v in (5, 8, 12))]
+    parts += [f'<path d="M{px(3)} 236H{px(5)}M{px(12)} 236H{px(13)}M{px(3)} 206V266M{px(13)} 206V266" stroke="{INK}" stroke-width="4"/>', f'<rect x="{px(5)}" y="176" width="{px(12) - px(5)}" height="120" fill="{C_UP}" stroke="{INK}" stroke-width="3"/>', f'<path d="M{px(8)} 176V296" stroke="#ffffff" stroke-width="6"/>']
+    for v in (3, 5, 8, 12, 13):
+        parts.append(text(px(v), 334, str(v), size=28, bold=True))
+    parts += [text(px(8), 376, "median", size=25, bold=True), text(px(5), 376, "quartile", size=25), text(px(12), 376, "quartile", size=25)]
+    write("box-from-ordered-list.svg", svg(alt, parts + banner("Excel draws the box upright, not flat")))
+
+    # L2, 2. The parts
+    alt = "The parts of a box and whisker chart: the top whisker, the box, the median line, the x for the mean, the bottom whisker and a dot for an outlier"
+
+    def at(v):
+        return 376 - v * 2.9
+    parts = [text(320, 40, "The parts of the chart", size=26, bold=True), *boxplot(200, 130, at, (6, 26, 38, 72, 88, 54, [106]))]
+    for y, t, col, to, v in ((58, "Outlier", RED, 216, 106), (114, "Whisker", GREY_BOX, 240, 88), (170, "Box: the middle half", BLUE, 272, 66), (226, "x: the mean", AMBER, 218, 54), (282, "Line: the median", GREEN, 270, 38), (338, "Whisker", GREY_BOX, 240, 6)):
+        parts += [box(350, y, 270, 46, col, rx=8, sw=2), text(485, y + 31, t, size=24, bold=True), arrow(f"M346 {y + 23}L{to} {at(v):.0f}", width=4)]
+    write("box-parts.svg", svg(alt, parts + banner("Click the box on the page to read its numbers")))
+
+    # L2, 3. Mean and median
+    alt = "The same list twice. With 73 in the list the mean is 22 and the median is 14. With 17 in place of 73, the mean is 14 and the median is still 14"
+    parts = [text(320, 40, "One big number moves the mean", size=26, bold=True)]
+
+    def at2(v):
+        return 380 - v * 3.7
+    for x, q, a, b in ((20, (11, 12, 14, 16, 16, 22, [73]), "22", "with 73"), (330, (11, 12, 14, 16, 17, 14, []), "14", "with 17")):
+        my = at2(q[5])
+        parts += [frame(x, 60, 290, 330), text(x + 190, 96, b, size=26, bold=True), *boxplot(x + 66, 84, at2, q, mean=False), f'<path d="M{x + 56} {my - 10:.0f}l20 20m0 -20l-20 20" stroke="#fde68a" stroke-width="9"/><path d="M{x + 56} {my - 10:.0f}l20 20m0 -20l-20 20" stroke="{INK}" stroke-width="4"/>',
+                  box(x + 128, 206, 150, 56, AMBER, rx=8, sw=2), text(x + 203, 243, f"mean {a}", size=25, bold=True), box(x + 128, 300, 150, 56, GREEN, rx=8, sw=2), text(x + 203, 337, "median 14", size=25, bold=True)]
+    write("box-mean-and-median.svg", svg(alt, parts + banner("The median stays at 14")))
+
+    # L3, 1. Steps
+    alt = "A waterfall chart. It starts at 800, goes up by 450 and 320, goes down by 500 and 380 and ends at 690"
+    write("waterfall-steps.svg", svg(alt, [text(320, 40, "From 800 to 690, step by step", size=26, bold=True), *fall(20, 60, 600, 330, WEEK, size=24)] + banner("Blue goes up. Orange goes down")))
+
+    # L3, 2. Set as total
+    alt = "Before: the End column floats from 690 to 1,380. After Set as Total: the End column starts at 0 and stops at 690"
+    parts = [text(165, 44, "\u2717 Not a total", size=26, bold=True), text(475, 44, "\u2713 Set as total", size=26, bold=True)]
+    short = [("", v, *t) for _, v, *t in WEEK[:-1]]
+    parts += fall(20, 62, 290, 322, [s[:2] for s in short] + [("End", 690)], size=24, nums=False, top=1700) + fall(330, 62, 290, 322, short + [("End", 690, "t")], size=24, nums=False, top=1700)
+    parts += [text(264, 142, "1,380", size=25, bold=True), text(587, 240, "690", size=25, bold=True)]
+    write("waterfall-set-as-total.svg", svg(alt, parts + banner("A total starts at 0")))
+
+    # L3, 3. Connector lines
+    alt = "On the left, the line to the End column is flat, so the total is right. On the right, the line goes up, so the total does not match the steps"
+    parts = [text(165, 44, "Flat line \u2713", size=26, bold=True), text(475, 44, "Sloping line \u2717", size=26, bold=True)]
+    for x, e in ((20, 690), (330, 1000)):
+        parts += [*fall(x, 62, 290, 322, [("", 1070, "t"), ("Staff", -380), ("End", e, "t")], size=24, top=1250, nums=False), text(x + 235, 348 - e / 1250 * 242 - 10, f"{e:,}", size=25, bold=True)]
+    write("waterfall-connector-lines.svg", svg(alt, parts + banner("The steps end at 690, so 1,000 is wrong")))
+
+    # L3, 4. Subtotal
+    alt = "A waterfall chart with three whole columns: Sales 900, Net sales 800 and Profit 200. Refunds, Stock and Staff float between them"
+    write("waterfall-subtotal.svg", svg(alt, [text(320, 40, "Three totals, two parts of the story", size=26, bold=True), *fall(20, 60, 600, 330, [("Sales", 900, "t"), ("Refunds", -100), ("Net sales", 800, "t"), ("Stock", -350), ("Staff", -250), ("Profit", 200, "t")], size=22)] + banner("Set every grey column as a total")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -1512,3 +1682,4 @@ if __name__ == "__main__":
     section_6b()
     section_7()
     section_7b()
+    section_8()
