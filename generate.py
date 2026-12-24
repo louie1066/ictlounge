@@ -6667,13 +6667,17 @@ def acc_base_problem(base):
             return f'the table {t["name"]} needs "fields" like ["Age", "number"] with a type from {", ".join(sorted(BASE_TYPES))}'
         for f in t["fields"]:
             x = f[2] if len(f) > 2 else {}
-            if set(x) - {"size", "format", "desc"} or x.get("format", "") not in BASE_FORMATS.get(f[1], [""]) or "size" in x and not (f[1] == "text" and x["size"] in range(1, 256) or f[1] == "number" and x["size"] in ("Long Integer", "Double")):
+            if set(x) - {"size", "format", "desc", "required", "default", "rule", "message", "list", "only"} or x.get("format", "") not in BASE_FORMATS.get(f[1], [""]) or "size" in x and not (f[1] == "text" and x["size"] in range(1, 256) or f[1] == "number" and x["size"] in ("Long Integer", "Double")):
                 return f'the field {f[0]} of {t["name"]} has a size or a format that its data type does not have'
+            if x.get("list") and f[1] != "text" or x.get("only") and not x.get("list") or f[1] == "auto" and set(x) & {"required", "default", "rule", "list"}:
+                return f'the field {f[0]} of {t["name"]} has a list, a rule or a default value that does not fit its data type'
         if any(len(r) != len(fields) for r in t.get("rows", [])):
             return f'every row of {t["name"]} needs {len(fields)} values'
     for x in [x for kind in ("queries", "forms", "reports") for x in base.get(kind, [])]:
         if x.get("of") not in [t["name"] for t in tables]:
             return f'{x["name"]} needs "of": the name of a table'
+    if any(set(x) != {"name", "text"} for x in base.get("import", [])):
+        return 'each file in "import" needs a "name" and its "text"'
     if any(n not in names for n in ([base["open"]] if isinstance(base.get("open"), str) else base.get("open", [])) if n):
         return f'"open" names an object that is not there: {base["open"]}'
     return ""
@@ -7649,6 +7653,8 @@ def pc_base_static(base):
             for f in t["fields"]:
                 x = f[2] if len(f) > 2 else {}
                 notes = ["Primary key"] * (f[0] == key) + [f"Field Size: {x.get('size')}"] * ("size" in x) + [f"Format: {x.get('format')}"] * bool(x.get("format"))
+                notes += [f"{k}: {x[p]}" for p, k in (("default", "Default Value"), ("rule", "Validation Rule"), ("message", "Validation Text")) if x.get(p)] + ["Required: Yes"] * bool(x.get("required"))
+                notes += [f'List: {"; ".join(x["list"])}', f'Limit to List: {"Yes" if x.get("only") else "No"}'] if x.get("list") else []
                 rows += f'<tr><td>{esc(f[0])}</td><td>{BASE_TYPES[f[1]]}</td><td>{esc(", ".join(notes))}</td><td>{esc(x.get("desc", ""))}</td></tr>'
             out += (f'<p class="acc-staticname">{esc(t["name"])} in Design View</p><div class="acc-staticbox"><table class="acc-static" aria-label="Design of the table {esc(t["name"])}"><thead><tr>'
                     + "".join(f'<th scope="col">{h}</th>' for h in ("Field Name", "Data Type", "Settings", "Description")) + f"</tr></thead><tbody>{rows}</tbody></table></div>\n")

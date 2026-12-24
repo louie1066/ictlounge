@@ -7,8 +7,10 @@ from pathlib import Path
 from make_access_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "access-course"
-BUILT = {1: "section-1-meet-access", 2: "section-2-build-a-table"}   # section number -> its picture
-PRACTICE_TEXT = {2: "First mend the table Friends, then build the table Games."}   # when the practice file is not the project
+BUILT = {1: "section-1-meet-access", 2: "section-2-build-a-table", 3: "section-3-keep-data-correct"}   # section number -> its picture
+PRACTICE_TEXT = {2: "First mend the table Friends, then build the table Games.",
+                 3: "Add rules, a list and messages to the table Members, then import the text file."}   # when the practice file is not the project
+PRACTICE_DATA = {3: "new-members.csv"}   # a file to import, in files/access-course
 SECTIONS = [
     ("Meet Access", "Find out what a database is, find your way around the Access window, move around a table, and add, change, delete and save records."),
     ("Build a Table", "Plan the fields, choose data types, and make a table of your own with a primary key."),
@@ -55,6 +57,8 @@ for n, (title, summary) in enumerate(SECTIONS, 1):
                     "practice": {"file": f"access-course/section-{n}-practice.accdb", "answer": f"access-course/section-{n}-model-answer.accdb"}})
     if n in PRACTICE_TEXT:
         sec["practice"]["text"] = PRACTICE_TEXT[n]
+    if n in PRACTICE_DATA:
+        sec["practice"]["data"] = f"access-course/{PRACTICE_DATA[n]}"
     course["sections"].append(sec)
 (PC / "course.json").write_text(json.dumps(course, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 print("wrote course.json,", len(BUILT), "of", len(SECTIONS), "sections built")

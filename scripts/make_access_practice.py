@@ -11,6 +11,7 @@ from pathlib import Path
 
 from make_access_section1 import PROJECT, PROJECT_ROWS, animals
 from make_access_section2 import FRIENDS, FRIENDS_DONE, GAMES
+from make_access_section3 import MEMBERS, MEMBERS_CSV, MEMBERS_DONE
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "access-course"
 LIB = Path.home() / ".cache" / "jackcess-5.3.0"
@@ -43,7 +44,7 @@ def make(name, *tables):
         lines += [f"TABLE\t{t['name']}"]
         for n, kind, *more in t["fields"]:
             x = more[0] if more else {}
-            lines.append("\t".join(["FIELD", n, kind, str(x.get("size", "")), x.get("format", ""), x.get("desc", "")]))
+            lines.append("\t".join(["FIELD", n, kind, str(x.get("size", "")), x.get("format", ""), x.get("desc", ""), "1" if x.get("required") else "", x.get("default", ""), x.get("rule", ""), x.get("message", ""), ";".join(x.get("list", [])), "1" if x.get("only") else ""]))
         key = t.get("key") or next((f[0] for f in t["fields"] if f[1] == "auto"), None)
         lines += [f"KEY\t{key}"] if key else []
         lines += ["ROW\t" + "\t".join(cell(v) for v in r) for r in t["rows"]]
@@ -73,7 +74,14 @@ def section_2():   # Friends has two design mistakes: no primary key, and phone 
     make("section-2-model-answer", FRIENDS_DONE, GAMES)
 
 
-SECTIONS = {1: section_1, 2: section_2}
+def section_3():   # Members with no rules and one wrong age, a text file to import, and the table with its rules and the new records
+    make("section-3-practice", MEMBERS)
+    make("section-3-model-answer", MEMBERS_DONE)
+    (OUT / MEMBERS_CSV["name"]).write_bytes(MEMBERS_CSV["text"].replace("\n", "\r\n").encode("ascii"))
+    print("made", MEMBERS_CSV["name"])
+
+
+SECTIONS = {1: section_1, 2: section_2, 3: section_3}
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     CLASSES = tool()

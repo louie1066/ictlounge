@@ -62,7 +62,21 @@
   {
    "number": 3,
    "title": "Keep Data Correct",
-   "summary": "Stop mistakes before they get in, with required fields, rules, helpful messages and drop-down lists."
+   "summary": "Stop mistakes before they get in, with required fields, rules, helpful messages and drop-down lists.",
+   "picture": {
+    "src": "access-course/section-3-keep-data-correct.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A table of club members. The Club field has an open list with Art, Chess and Coding. The age 61 is stopped, with the message: Type an age from 11 to 16"
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "access-course/section-3-practice.accdb",
+    "answer": "access-course/section-3-model-answer.accdb",
+    "text": "Add rules, a list and messages to the table Members, then import the text file.",
+    "data": "access-course/new-members.csv"
+   }
   },
   {
    "number": 4,
