@@ -5741,7 +5741,7 @@ html.js .share { display: block; }
   .tools-side .news-box:not(.news-box--sticky) { position: static; }
 }
 
-/* 2026-12-14: the Tools landing page categories can be reached by a link (#pdf-tools, #number-conversion and so on) from the
+/* 2026-12-14: the Tools landing page categories can be reached by a link (#pdf-tools, #number-and-data-tools and so on) from the
    header Tools menu and the right-hand menu, so they stop below the fixed header. .tools-anchor marks the PDF Tools block,
    which has no box of its own on desktop and tablet. */
 .tools-cat[id], .tools-anchor { scroll-margin-top: calc(var(--brand-h, 64px) + var(--nav-h, 48px) + 12px); }
