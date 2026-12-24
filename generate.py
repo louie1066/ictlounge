@@ -9388,6 +9388,8 @@ def main():
             nav_active=course["nav"], content=pycourse_index_content(course), path=f"{slug}/",
             extra_head=pycourse_json_ld(course) + pc_scripts(course, start=True)))
         paths.append(f"{slug}/")
+        if course.get("game"):   # the finished game as a file: the last lesson links to it
+            shutil.copy(ROOT / "content" / slug / course["game"]["file"], OUT_DIR / slug / course["game"]["file"])
         page_count += 1
         for section, lesson in pc_lessons(course):
             PC_SQL_DB[0] = (lesson.get("db") or section.get("db", "")) if course["lang"] == "sql" else ""   # a lesson can pick its own file (Section 9 mixes the big and small sets)
