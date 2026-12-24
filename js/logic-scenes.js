@@ -568,6 +568,54 @@
       '<g transform="translate(-4 38)">' + either("X", thief("#a855f7", line("M38 66q9 -6 18 0", INK, 2.5)), thief("#a855f7", oval(47, 66, 6, 6, INK)) + word(50, 8, "A BEAR?!", 15)) + "</g>"
   };
 
+  // The magic broom. The cat and the witch sit on it or wait beside it; the witch has an umbrella
+  function blackCat(x, y) { return '<g transform="translate(' + x + " " + y + ')">' + line("M-13 8q-14 -4 -9 -20", INK, 6) + line("M-13 8q-14 -4 -9 -20", "#64748b", 3) + oval(0, 6, 14, 10, "#64748b") + dot(10, -8, 9, "#64748b") + line("M3 -14l0 -9l7 4M17 -14l1 -9l-7 4", INK, 2, "#64748b") + dot(7, -9, 2.4, "#bef264", NONE) + dot(14, -9, 2.4, "#bef264", NONE) + "</g>"; }
+  function witch(x, y) {
+    return '<g transform="translate(' + x + " " + y + ')">' + line("M-11 18L-7 -6H7L11 18Z", INK, 2, "#7c3aed") + line("M-10 -16q-4 10 -2 14M10 -16q4 10 2 14", "#ea580c", 4) + dot(0, -15, 10, "#bbf7d0") + eyes(0, -15, 4) + line("M-4 -10q4 4 8 0", INK, 1.8) + line("M-18 -22H18L8 -25L3 -46L-8 -25Z", INK, 2, "#1e293b") + line("M-8 -25H8", "#facc15", 3) + "</g>";
+  }
+  function umbrella(x, y) { return line("M" + x + " " + y + "v-44", INK, 3) + line("M" + (x - 34) + " " + (y - 42) + "q34 -40 68 0q-8 -7 -17 0q-8 -7 -17 0q-8 -7 -17 0q-9 -7 -17 0z", INK, 2, "#f43f5e"); }
+  SCENES.broom = {
+    say: { C: ["The cat waits.", "The cat is on the broom."], R: ["It is not raining.", "It is raining."], W: ["The witch waits.", "The witch is on the broom."], X: ["The broom stays on the ground.", "Whoosh! The broom flies."] },
+    art: either("R", sky("#1e1b4b", "#3f6212") + dot(288, 26, 14, "#fef9c3", NONE) + dot(281, 22, 12, "#1e1b4b", NONE) + star(36, 24, 6) + star(236, 16, 5) + star(92, 14, 4), sky("#475569", "#3f6212") + oval(60, 10, 46, 14, "#94a3b8", NONE) + oval(200, 8, 60, 14, "#94a3b8", NONE) + oval(288, 12, 40, 13, "#94a3b8", NONE)) +
+      go("0,-20px", when("W R", umbrella(196, 92)) + line("M92 106L244 100", INK, 8) + line("M92 106L244 100", "#d97706", 4.5) + line("M96 98L58 92L50 108L60 120L98 113Z", INK, 2.5, "#fbbf24") + line("M92 102L60 98M92 106H56M92 110L62 114", "#a16207", 2) + line("M98 97V114", "#dc2626", 4) + when("C", blackCat(134, 88)) + when("W", witch(188, 86)) + when("X", line("M44 92H14M42 106H4M46 118H18", "#e0f2fe", 4))) +
+      when("!C", blackCat(26, 108)) + when("!W", witch(288, 104)) + when("R", line("M20 30l-5 13M52 50l-5 13M84 28l-5 13M112 56l-5 13M140 24l-5 13M262 34l-5 13M284 56l-5 13M306 30l-5 13M246 66l-5 13M30 72l-5 13", "#bae6fd", 3)) + tag(98, 128, "C") + tag(160, 128, "R") + tag(222, 128, "W")
+  };
+
+  // The kraken in the bay. The drum is on the left cliff, the flute on the right one, and a ship can sail over
+  function arm(d, w) { return line(d, INK, w + 4) + line(d, "#db2777", w); }
+  SCENES.kraken = {
+    say: { D: ["The drum is quiet.", "The drum plays."], F: ["The flute is quiet.", "The flute plays."], S: ["There is no ship.", "A ship comes."], X: ["Splash! The kraken wakes up and dances.", "Zzz. The kraken stays asleep."] },
+    art: rect(0, 0, 320, 140, "#e0f2fe", NONE) + when("S", line("M160 50V12", INK, 3) + line("M163 14q22 10 0 26zM157 18q-20 8 0 22z", INK, 2, "#ffffff") + line("M128 46H194L184 64H138Z", INK, 2.5, "#92400e")) +
+      line("M0 62" + "q10 -7 20 0t20 0".repeat(8) + "V140H0Z", "#0369a1", 2, "#0284c7") + line("M0 140V44H62Q76 60 66 90L78 140ZM320 140V44H258Q244 60 254 90L242 140Z", INK, 2.5, "#78716c") +
+      rect(20, 16, 34, 26, "#f97316", 'rx="3" stroke="' + INK + '" stroke-width="2.5"') + oval(37, 16, 17, 5, "#fef3c7") + line("M22 24l8 14l7 -14l8 14l7 -14", "#fef3c7", 2) + when("D", moves("wobble", line("M22 2l10 11M54 2l-10 11", INK, 3.5)) + word(72, 24, "BOOM", 12, "#b91c1c")) +
+      line("M272 36L306 22", INK, 9) + line("M272 36L306 22", "#a3e635", 5.5) + dot(284, 31, 1.6, INK, NONE) + dot(291, 28, 1.6, INK, NONE) + dot(298, 25, 1.6, INK, NONE) + when("F", moves("wobble", word(254, 28, "\u266a", 20, "#7c3aed") + word(270, 16, "\u266b", 20, "#7c3aed"))) +
+      either("X", moves("wobble", arm("M128 118Q92 104 100 76q3 -10 12 -6", 9) + arm("M192 118Q228 104 220 76q-3 -10 -12 -6", 9) + arm("M140 128Q112 132 98 118", 8) + arm("M180 128Q208 132 222 118", 8) + line("M130 130Q122 72 160 70T190 130Z", INK, 3, "#ec4899") + dot(149, 96, 8, "#ffffff") + dot(171, 96, 8, "#ffffff") + dot(150, 97, 3, INK, NONE) + dot(170, 97, 3, INK, NONE) + line("M150 112q10 9 20 0z", INK, 2, "#7f1d1d")),
+        arm("M134 130Q104 134 96 124", 8) + arm("M186 130Q216 134 224 124", 8) + line("M128 134Q122 88 160 86T192 134Z", INK, 3, "#ec4899") + line("M142 110q6 5 12 0M166 110q6 5 12 0M154 122q6 3 12 0", INK, 2.5) + word(196, 100, "z", 14, "#ffffff") + word(208, 90, "z", 18, "#ffffff") + word(222, 80, "z", 22, "#ffffff")) +
+      tag(37, 64, "D") + tag(283, 64, "F") + tag(208, 22, "S")
+  };
+
+  // The robot dog. C is a call from the left, P a hand that pats him
+  SCENES.robotdog = {
+    say: { C: ["Nobody calls him.", "You call him."], P: ["Nobody pats him.", "You pat him."], X: ["The robot dog stands still.", "Wag wag! The robot dog is happy."] },
+    art: sky("#dcfce7", "#4d7c0f") + when("C", line("M12 10H82q8 0 8 8v18q0 8 -8 8H40l-14 14v-14H12q-8 0 -8 -8V18q0 -8 8 -8z", INK, 2.5, "#ffffff") + word(47, 32, "Here, boy!", 14)) +
+      either("X", line("M212 82L228 98", INK, 8) + line("M212 82L228 98", "#64748b", 4.5), moves("wobble", line("M212 78L240 48", INK, 8) + line("M212 78L240 48", "#22d3ee", 4.5) + dot(242, 46, 5, "#22d3ee")) + line("M250 34q10 8 8 20M226 30q-10 6 -12 16", "#0e7490", 3)) +
+      rect(140, 88, 13, 32, "#64748b") + rect(196, 88, 13, 32, "#64748b") + rect(134, 64, 82, 34, "#cbd5e1", 'rx="9" stroke="' + INK + '" stroke-width="3"') + rect(164, 72, 30, 18, "#f8fafc", 'rx="3" stroke="' + INK + '" stroke-width="2"') + word(179, 85, "NAND", 9) + dot(204, 81, 4, "#f97316") +
+      rect(98, 34, 54, 40, "#e2e8f0", 'rx="9" stroke="' + INK + '" stroke-width="3"') + rect(84, 52, 26, 18, "#cbd5e1", 'rx="5" stroke="' + INK + '" stroke-width="2.5"') + oval(86, 55, 5, 4, INK, NONE) + line("M140 36l18 -6l2 26l-14 -2z", INK, 2.5, "#64748b") + either("X", line("M116 50h8M130 50h8", INK, 3), dot(119, 49, 4.5, "#22d3ee") + dot(134, 49, 4.5, "#22d3ee")) + when("X", line("M92 70q2 12 8 10t4 -10z", INK, 2, "#f43f5e")) + rect(138, 74, 14, 8, "#dc2626") +
+      when("P", moves("wobble", line("M176 4L150 18", INK, 15) + line("M176 4L150 18", "#fcd9b6", 10) + oval(136, 27, 17, 7, "#fcd9b6"))) + when("X", '<path d="M276 78q-14 -16 -20 -4t20 26q26 -14 20 -26t-20 4z" fill="#f43f5e" stroke="#9f1239" stroke-width="2"/>') + tag(20, 72, "C") + tag(196, 20, "P")
+  };
+
+  // The panda see-saw. It tips only when one panda sits on it
+  function panda(x, y) {
+    return '<g transform="translate(' + x + " " + y + ')">' + dot(-10, -38, 6, INK, NONE) + dot(10, -38, 6, INK, NONE) + oval(0, -10, 16, 13, "#ffffff") + line("M-12 -12l-5 10M12 -12l5 10M-8 -1l-6 3M8 -1l6 3", INK, 8) + dot(0, -28, 14, "#ffffff") + oval(-6, -29, 4, 5, INK, NONE) + oval(6, -29, 4, 5, INK, NONE) + dot(-5, -30, 1.4, "#ffffff", NONE) + dot(7, -30, 1.4, "#ffffff", NONE) + oval(0, -23, 2.5, 2, INK, NONE) + line("M-4 -19q4 3 8 0", INK, 1.8) + "</g>";
+  }
+  function plank(turn, riders) { return '<g transform="rotate(' + turn + ' 160 88)">' + rect(62, 84, 196, 9, "#f97316", 'rx="4" stroke="' + INK + '" stroke-width="2.5"') + riders + "</g>"; }
+  SCENES.seesaw = {
+    say: { L: ["The left panda waits.", "The left panda sits on it."], R: ["The right panda waits.", "The right panda sits on it."], X: ["The see-saw stays level.", "Wheee! The see-saw tips."] },
+    art: sky("#cffafe", "#65a30d") + line("M8 116V30M8 60l14 -10M8 84l-6 -9M312 116V24M312 50l-13 -10M312 80l6 -10", "#15803d", 5) + dot(276, 22, 12, "#facc15", 'stroke="#ca8a04" stroke-width="2"') + line("M160 90L142 118H178Z", INK, 2.5, "#0ea5e9") +
+      when("!L !R", plank(0, "")) + when("L R", plank(0, panda(88, 82) + panda(232, 82)) + word(160, 40, "LEVEL", 16, "#0f766e")) + when("L !R", moves("wobble", plank(-13, panda(88, 82))) + word(160, 34, "WHEEE!", 18, "#b91c1c")) + when("!L R", moves("wobble", plank(13, panda(232, 82))) + word(160, 34, "WHEEE!", 18, "#b91c1c")) +
+      when("!L", panda(38, 118)) + when("!R", panda(282, 118)) + tag(88, 128, "L") + tag(232, 128, "R")
+  };
+
   // Makes the picture. set(values, x) shows a row; x is null when the output is not known yet. win() adds the stars
   function make(name) {
     var s = SCENES[name], box = document.createElement("div"), text = document.createElement("p");
