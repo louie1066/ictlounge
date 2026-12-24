@@ -1,11 +1,13 @@
-"""Builds content/excel-expert/section-6.json (Excel Expert, Section 6 Money and Forecasts, lessons 1 to 4). Run: python3 scripts/make_excel_expert_section6.py
+"""Builds content/excel-expert/section-6.json (Excel Expert, Section 6 Money and Forecasts). Run: python3 scripts/make_excel_expert_section6.py
 Diagrams: scripts/make_excel_expert_diagrams.py. Test the tasks with: node scripts/test_excel_tasks.js excel-expert. Engine: PMT, NPER and ROUNDUP in js/excel-functions.js.
-Lessons 5 to 7 (Scenario Manager, Data Tables, quiz and project), the notes page and the practice files come in PR 6b. Their cards and sentences are in T2 and REM (16 to 23).
+Scenario Manager and Data Tables: js/excel-whatif.js.
 
-All data is original (Muddy Paws, a made-up mobile dog grooming van). The key word cards (T, T2) and Remember sentences (REM) are as Mark approved them on
+All data is original (Muddy Paws, a made-up mobile dog grooming van, and Red Door Recording Studio). The key word cards (T) and Remember sentences (REM) are as Mark approved them on
 24 Dec 2026 (claude/excel-expert-section6-proposal.md): do not reword them. Every number is worked out below from the maths of a loan, not copied from the engine.
 Checked on 24 Dec 2026. Microsoft support: PMT (parts, no taxes or fees, the same units, total = payment * number) and NPER (parts). Other sites (datacamp.com,
-Microsoft community): money that you pay is negative, and #NUM! when the payment does not cover the interest."""
+Microsoft community): money that you pay is negative, and #NUM! when the payment does not cover the interest.
+Lessons 5 and 6: Microsoft support, scenarios (Show changes the values in the sheet, 32 cells, the report does not recalculate, Merge) and Data Tables (two inputs at most);
+exceldemy.com and dummies.com: "Can't change part of a data table". Excel for the web has no What-If Analysis (Microsoft community)."""
 import json
 import sys
 from math import ceil, log
@@ -36,8 +38,6 @@ T = {
     "Interest part": ("The part of a payment that pays for borrowing.", "=B2*$H$2/12", None),
     "Loan repaid": ("The part of a payment that makes the loan smaller.", "=$H$3-C2", None),
     "End balance": ("What you still owe after the payment. It starts the next row.", "=B2-D2", None),
-}
-T2 = {   # for PR 6b
     "Scenario Manager": ("Saves sets of input values and puts them in the sheet for you.", "Data > What-If Analysis > Scenario Manager", None),
     "Changing cells": ("The input cells that a scenario fills in.", "B11:B12", None),
     "Show": ("Puts the chosen scenario's values in the sheet.", "Quiet month > Show", None),
@@ -71,7 +71,6 @@ REM = [None,
        "A Data Table can change one or two inputs. For more, use Scenario Manager.",
        "You cannot change one answer inside a Data Table. Delete all the answers together.",
        "Compare the monthly payment and the total interest. A longer loan costs less each month, but more in the end."]
-LAST = 15   # the last Remember sentence of lessons 1 to 4
 
 
 def term(word):
@@ -532,12 +531,334 @@ def lessons():
     return out
 
 
+# ---------- Lessons 5 to 7: Scenario Manager, Data Tables and the project ----------
+BEYOND = "<p><span class=\"xl-beyond\">Beyond the exam</span> {}</p>"
+WEB = "Excel for the web does not have What-If Analysis. You need Excel for Windows or Mac."
+SCEN_BOX = {"path": "Data > What-If Analysis > Scenario Manager", "note": WEB}
+MERGE_BOX = {"mouse": "<strong>Merge</strong> copies scenarios from another sheet or workbook. This works best when all the sheets have the same layout."}
+SUM_BOX = {"mouse": "Excel puts the summary on a new sheet called <strong>Scenario Summary</strong>. On this page, it opens under the sheet.", "note": "The column <strong>Current Values</strong> shows the numbers that were in the sheet when you made the summary."}
+NAMES_BOX = {"path": "Formulas > Define Name", "note": "The Name Box is faster: click the cell, type the name in the box on the left of the formula bar and press Enter."}
+DT_BOX = {"path": "Data > What-If Analysis > Data Table", "note": WEB}
+CORNER_BOX = {"mouse": "You do not want to see the number in the corner? Give that cell the custom number format <strong>;;;</strong>. The formula still works, but the number is hidden."}
+SLOW_BOX = {"mouse": "A big Data Table can make a workbook slow, because Excel works out every answer again. <strong>Calculation Options</strong> has a setting that leaves Data Tables out until you press F9."}
+SC, DT = ["f4", "scen"], ["f4", "dtable"]
+LABELS = {3: "Van", 4: "Deposit", 5: "Loan", 6: "Yearly rate", 7: "Years", 8: "Monthly payment", 9: "Total interest", 11: "Dogs a month", 12: "Price of a wash", 13: "Running costs", 14: "Money left"}
+STUDIO = LABELS | {3: "Equipment", 11: "Sessions a month", 12: "Price"}
+PAY_F, INT_F, LEFT_F = "=PMT(B6/12,B7*12,-B5)", "=B8*B7*12-B5", "=B11*B12-B13-B8"
+WPLAN = {"A": 142, "B": 92, "C": 18, "D": 62, "E": 86, "F": 86, "G": 86}
+
+
+def plan(title, labels, numbers, adv, extra=None, *money, cols=2, **kw):
+    """The plan sheet. numbers: B3, B4, B6, B7, B11, B12 and B13. Its formulas are in B5, B8, B9 and B14."""
+    c = {"A1": title} | {f"A{r}": t for r, t in labels.items()} | dict(zip(("B3", "B4", "B6", "B7", "B11", "B12", "B13"), numbers))
+    c |= {"B5": "=B3-B4", "B8": PAY_F, "B9": INT_F, "B14": LEFT_F} | (extra or {})
+    kw.setdefault("bold", ["A1"])
+    return grid({k: v for k, v in c.items() if v}, cols, 15, {k: v for k, v in WPLAN.items() if ord(k) - 64 <= cols}, "B8:B9", "B14", *money, **({"adv": adv, "fill": False} | kw))
+
+
+def left(numbers, sessions=None, price=None, rate=None, years=None):
+    a, b, r, y, s, p, c = [float(str(x).rstrip("%")) for x in numbers]
+    return (sessions or s) * (price or p) - c - pay(a - b, (rate or r) / 100, (years or y) * 12)
+
+
+def scen(name, by, *v):
+    return {"n": name, "by": by, "v": [str(x) for x in v]}
+
+
+def line(x):
+    return f"Scenario {x['n']}: {x['by']} = {', '.join(x['v'])}"
+
+
+def saved(x):
+    return fix(chk("scenario", x["by"], f"{x['n']} is saved with the right numbers", "{got}.", name=x["n"], is_=[float(v) for v in x["v"]]))
+
+
+def on_show(x):
+    return chk("scenario_shown", x["by"], f"The sheet shows {x['n']}", "{got}.", name=x["n"])
+
+
+def report(cell, label="The summary is ready, and its numbers are up to date"):
+    return chk("scenario_summary", cell, label, "{got}.")
+
+
+def tried(cell, row, col):
+    return chk("data_table", cell, f"There is a Data Table in {cell} with the right input cells", "{got}.", row=row, col=col)
+
+
+def dtable(box, row="", col=""):
+    a, b = box.split(":")
+    return {f"{chr(c)}{r}": f"=TABLE({row},{col})" for c in range(ord(a[0]), ord(b[0]) + 1) for r in range(int(a[1:]), int(b[1:]) + 1)}
+
+
+MUDDY = ["20000", "2000", "6%", "5", "60", "30", "900"]
+QUIET, NORMAL, BUSY = scen("Quiet month", "B11:B12", 40, 28), scen("Normal month", "B11:B12", 60, 30), scen("Busy month", "B11:B12", 80, 32)
+assert [m2(left(MUDDY, float(x["v"][0]), float(x["v"][1]))) for x in (QUIET, NORMAL, BUSY)] == ["-127.99", "552.01", "1,312.01"]
+
+
+def what_if_lessons():
+    out = []
+    M = "One month"
+
+    # ---------- Lesson 5: Scenario Manager ----------
+    small, big = scen("Small van", "B3,B7", 14000, 4), scen("Big van", "B3,B7", 20000, 5)
+    vans = [pay(12000, .06, 48), pay(18000, .06, 60)]
+    assert 900 - vans[0] > 900 - vans[1]
+    stall = [("Treats sold", "50"), ("Price", "4"), ("Costs", "80"), ("Money left", "=B1*B2-B3")]
+    days = [scen("Normal day", "B1:B2", 50, 4), scen("Rainy day", "B1:B2", 20, 3), scen("Sunny day", "B1:B2", 90, 5)]
+    slip = scen("Busy month", "B11:B12", 8, 32)
+    out.append({
+        "id": "scenario-manager", "title": "Scenario Manager",
+        "summary": "Save sets of input values, such as a quiet month and a busy month, and compare them in one report.",
+        "steps": [
+            {"type": "learn", "title": "Save your numbers first",
+             "html": "<p>The owner of Muddy Paws has a plan for one month. She washes 60 dogs at 30 each, and <strong>552.01</strong> is left. But what happens in a quiet month? She wants to try other numbers and keep the old ones.</p><!--term--><!--term-->"
+                     "<ol><li>Select <strong>B11 and B12</strong>. Click <strong>Scenario Manager</strong>, and then <strong>Add</strong>.</li><li>Type the name <strong>Normal month</strong>. The changing cells are <strong>B11:B12</strong>. Click OK.</li><li>Keep the values 60 and 30, and click OK. Then click Close.</li></ol>",
+             "terms": [term("Scenario Manager"), term("Changing cells")],
+             "image": img("scenario-three-months", "Three cards: Quiet month with 40 dogs at 28, Normal month with 60 dogs at 30, and Busy month with 80 dogs at 32. All three fill the same two cells, B11 and B12"),
+             "sheet": plan(M, LABELS, MUDDY, SC, open=["B11", "B12"], target=["B11", "B12"]),
+             "excel": SCEN_BOX,
+             "after": "<p>The Scenario Manager has one scenario now. The sheet did not change.</p>",
+             "cheat": [{"code": "Data > What-If Analysis > Scenario Manager", "say": "Saves sets of input values and shows them again"}],
+             "remember": rem(16)},
+            {"type": "learn", "title": "Add a quiet month",
+             "html": "<p>In a quiet month, only 40 dogs come, and the owner lowers the price to 28. You do not type these numbers in the sheet. You type them in the scenario.</p><!--term-->"
+                     "<ol><li>Open the <strong>Scenario Manager</strong> and click <strong>Add</strong>.</li><li>Type the name <strong>Quiet month</strong> and click OK. Type <strong>40</strong> and <strong>28</strong>, and click OK.</li><li><strong>Quiet month</strong> is selected in the list. Click <strong>Show</strong> and look at <strong>B14</strong>.</li><li>Select <strong>Normal month</strong> and click <strong>Show</strong> to go back.</li></ol>",
+             "terms": [term("Show")],
+             "image": img("scenario-show", "The Scenario Manager has a list: Normal month and Quiet month. Show puts 40 and 28 in the cells B11 and B12, and B14 changes to -127.99"),
+             "sheet": plan(M, LABELS, MUDDY, SC, open=["B11", "B12"], target=["B14"], state={"wi": {"scen": [NORMAL]}}),
+             "excel": MERGE_BOX,
+             "after": "<p>In a quiet month, B14 shows <strong>-127.99</strong>. The income does not cover the costs. In a normal month, it shows <strong>552.01</strong> again.</p>",
+             "remember": rem(17)},
+            {"type": "quiz", "ask": "You click Show for a scenario. What happens?",
+             "options": ["Its values replace the numbers in the changing cells", "A new sheet opens", "The formulas change", "The old numbers move one column to the right"], "answer": 0, "explain": "Show types the saved values in the changing cells. That is why you save your starting numbers first."},
+            {"type": "learn", "title": "Compare them all",
+             "html": "<p>Now there are three scenarios. You want to see them next to each other.</p><!--term-->"
+                     "<ol><li>Open the <strong>Scenario Manager</strong> and click <strong>Summary</strong>.</li><li>Type <strong>B14</strong> in <strong>Result cells</strong> and click OK. Look under the sheet.</li><li>The costs go up. Change <strong>B13</strong> to <strong>1000</strong>. Does the summary change?</li><li>Make a new summary.</li></ol>",
+             "terms": [term("Scenario summary")],
+             "image": img("scenario-summary-report", "A scenario summary. The changing cells B11 and B12 and the result B14 are in rows, and each scenario has its own column: -127.99, 552.01 and 1,312.01"),
+             "sheet": plan(M, LABELS, MUDDY, SC, open=["B11", "B12", "B13"], target=["B13", "B14"], state={"wi": {"scen": [QUIET, NORMAL, BUSY]}}),
+             "excel": SUM_BOX,
+             "after": "<p>The first summary shows <strong>-127.99</strong>, <strong>552.01</strong> and <strong>1,312.01</strong>. After the change, B14 shows 452.01, but the first summary still shows the old numbers. The new one is right.</p>",
+             "cheat": [{"code": "Scenario Manager > Summary > Result cells: B14", "say": "Compares all the scenarios on a new sheet"}],
+             "remember": rem(18)},
+            {"type": "learn", "title": "Names are easier to read",
+             "html": "<p>A summary with <strong>$B$11</strong> and <strong>$B$14</strong> is hard to read. Give the cells names, and then make the summary.</p>"
+                     "<ol><li>Click <strong>B11</strong>. Type <strong>Dogs</strong> in the Name Box and press <kbd>Enter</kbd>.</li><li>Name <strong>B12</strong> <strong>Wash_price</strong>, and name <strong>B14</strong> <strong>Money_left</strong>.</li><li>Open the <strong>Scenario Manager</strong>, click <strong>Summary</strong> and use <strong>B14</strong> as the result cell.</li></ol>",
+             "image": img("scenario-names", "Two summaries. The first shows $B$11 and $B$14. The second shows the names Dogs and Money_left, so it is easy to read"),
+             "sheet": plan(M, LABELS, MUDDY, SC, names=True, open=["B11", "B12"], target=["B11", "B12", "B14"], state={"wi": {"scen": [QUIET, NORMAL, BUSY]}}),
+             "excel": NAMES_BOX,
+             "after": "<p>The summary shows <strong>Dogs</strong>, <strong>Wash_price</strong> and <strong>Money_left</strong>. Now other people understand it too.</p>",
+             "remember": rem(19)},
+            {"type": "quiz", "title": "Predict the result", "ask": "You make a summary. Then you change the running costs in the sheet. What does the summary show?",
+             "options": ["The old numbers", "The new numbers", "#REF!", "Nothing, it is deleted"], "answer": 0, "explain": "The summary holds typed numbers, not formulas. Make a new summary after every change."},
+            {"type": "fill", "ask": "Put the steps for a new scenario in order.",
+             "code": ["1. Click [[Add]] in the Scenario Manager.", "2. Type a name and the [[changing cells]].", "3. Type the [[values]] and click OK.", "4. Click [[Show]] to see them in the sheet."], "extra": ["Merge", "result cells"],
+             "explain": "First you make the scenario, and then you show it. Result cells are only for the summary."},
+            {"type": "code", "title": "Your turn: a stall at the market",
+             "html": "<p>Muddy Paws sells dog treats at a market. Save <strong>three</strong> scenarios. The changing cells are always <strong>B1:B2</strong>.</p><ul><li><strong>Normal day</strong>: 50 treats at 4 (the numbers in the sheet)</li><li><strong>Rainy day</strong>: 20 treats at 3</li><li><strong>Sunny day</strong>: 90 treats at 5</li></ul><p>Then show the <strong>Rainy day</strong>.</p>",
+             "sheet": list_sheet(stall, ["B1", "B2"], adv=SC, open=["B1", "B2"]),
+             "hint": "Open the Scenario Manager and click Add three times. At the end, select Rainy day in the list and click Show.",
+             "checks": [*map(saved, days), on_show(days[1]), val("B4", -20, True)],
+             "solution": [*map(line, days), "Show scenario Rainy day"]},
+            {"type": "code", "title": "Your turn: two vans",
+             "html": "<p>The owner can buy a small van or a big van. The scenarios change the price in <strong>B3</strong> and the years in <strong>B7</strong>.</p><ol><li>Make a scenario summary with <strong>two</strong> result cells: <strong>B8</strong> and <strong>B14</strong>.</li><li>Which van leaves more money each month? Show that scenario in the sheet.</li></ol>",
+             "sheet": plan(M, LABELS, MUDDY, SC, open=["B3", "B7"], target=["B8", "B14"], state={"wi": {"scen": [big, small]}}),
+             "hint": "Type B8,B14 in the Result cells box. Then compare the last row of the summary.",
+             "checks": [report("B8,B14", "The summary shows B8 and B14"), on_show(small)],
+             "solution": ["Scenario summary of B8,B14", "Show scenario Small van"]},
+            {"type": "code", "title": "Find the mistake: a bad busy month",
+             "html": "<p>The summary says that a <strong>busy</strong> month loses a lot of money. That cannot be right.</p><ol><li>One number in the scenario <strong>Busy month</strong> has a zero missing. Click <strong>Edit</strong> and fix it.</li><li>Make a new summary of <strong>B14</strong>.</li></ol>",
+             "sheet": plan(M, LABELS, MUDDY, SC, open=["B11", "B12"], target=["B14"], state={"wi": {"scen": [QUIET, NORMAL, slip], "sum": ["B14"]}}),
+             "hint": "A busy month has more dogs than a normal month. Can it have only 8?",
+             "checks": [saved(BUSY), report("B14")],
+             "solution": [line(BUSY), "Scenario summary of B14"]},
+        ]})
+
+    # ---------- Lesson 6: Data Tables ----------
+    rates, years = [5, 6, 7], [3, 4, 5]
+    two = [[pay(18000, r / 100, y * 12) for y in years] for r in rates]
+    assert [m2(two[1][k]) for k in range(3)] == ["547.59", "422.73", "347.99"] and m2(pay(15000, .06, 48)) == "352.28", two[1]
+    axes = {"D2": "=B8", "E2": "3", "F2": "4", "G2": "5", "D3": "5%", "D4": "6%", "D5": "7%"}
+    inner = [f"{c}{r}" for r in (3, 4, 5) for c in "EFG"]
+    MB = {"cols": 7}
+    prices, dogs = [28, 30, 32, 34], [40, 60, 80]
+    out.append({
+        "id": "data-tables", "title": "Data Tables",
+        "summary": "Try many values in one formula at the same time, with one input or with two inputs.",
+        "steps": [
+            {"type": "learn", "title": "Four rates, four answers",
+             "html": BEYOND.format("This topic is not in the exam list, but it saves a lot of time.") + "<p>The bank has not decided the rate for the van yet. You could type each rate in B6 and write down the payment. A Data Table does this for you.</p><!--term--><!--term-->"
+                     "<ol><li>The rates are in <strong>D3 to D6</strong>. In <strong>E2</strong>, type <strong>=B8</strong>. This is the formula to test.</li><li>Select <strong>D2 to E6</strong> and click <strong>Data Table</strong>.</li><li>Leave the row input cell empty. In <strong>Column input cell</strong>, type <strong>B6</strong> and click OK.</li></ol>",
+             "terms": [term("Data Table"), term("Column input cell")],
+             "image": img("data-table-one-input", "Four rates in a column. Excel puts each one in B6, reads the payment and writes it beside the rate: 339.68, 347.99, 356.42 and 364.98"),
+             "sheet": plan(M, LABELS, MUDDY, DT, {"D3": "5%", "D4": "6%", "D5": "7%", "D6": "8%"}, "E2:E6", target=["E2", *at("E", 3, 6)], **MB),
+             "excel": DT_BOX,
+             "after": "<p>The payments go from <strong>339.68</strong> to <strong>364.98</strong>. E4 shows 347.99, the same as B8. The rate in B6 did not change.</p>",
+             "cheat": [{"code": "Data > What-If Analysis > Data Table", "say": "Tries every value of a list in one formula"}],
+             "remember": rem(20)},
+            {"type": "learn", "title": "Two inputs at the same time",
+             "html": "<p>Now the owner wants to try three rates <strong>and</strong> three loan lengths. That is nine answers.</p><!--term--><!--term-->"
+                     "<ol><li>In the corner, <strong>D2</strong>, type <strong>=B8</strong>.</li><li>Select <strong>D2 to G5</strong> and click <strong>Data Table</strong>.</li><li>The years are along the top, so the row input cell is <strong>B7</strong>. The rates are down the side, so the column input cell is <strong>B6</strong>. Click OK.</li></ol>",
+             "terms": [term("Row input cell"), term("Corner cell")],
+             "image": img("data-table-two-inputs", "A table with years along the top and rates down the side. The corner holds =B8. The years go to B7, the row input cell, and the rates go to B6, the column input cell"),
+             "sheet": plan(M, LABELS, MUDDY, DT, {k: v for k, v in axes.items() if k != "D2"}, "D2", "E3:G5", target=["D2", *inner], **MB),
+             "excel": CORNER_BOX,
+             "after": "<p>For 6% and 5 years, the answer is <strong>347.99</strong>, the same as in B8. The smallest payment is <strong>339.68</strong>, for 5% and 5 years.</p>",
+             "remember": rem(21)},
+            {"type": "quiz", "ask": "In a Data Table, the prices are down the left side and the numbers of dogs are along the top. The price is in B12, and the dogs are in B11. What do you type?",
+             "options": ["Row input cell B11, column input cell B12", "Row input cell B12, column input cell B11", "Only column input cell B11", "Only row input cell B12"], "answer": 0, "explain": "The dogs are in the top row, so they go to the row input cell. The prices are in the left column, so they go to the column input cell."},
+            {"type": "learn", "title": "The answers belong together",
+             "html": "<p>A Data Table is not a list of typed numbers. It always follows the sheet.</p>"
+                     "<ol><li>The owner finds a cheaper van. Change <strong>B3</strong> to <strong>17000</strong> and look at the nine answers.</li><li>Click <strong>F4</strong> and try to type a number. Read the message.</li><li>Select <strong>E3 to G5</strong> and press <kbd>Delete</kbd>, or click <strong>Clear Contents</strong>. Now all the answers go.</li></ol>",
+             "image": img("data-table-all-together", "You cannot change one answer in a Data Table. When you select all nine answers and press Delete, they all go"),
+             "sheet": plan(M, LABELS, MUDDY, DT, axes | dtable("E3:G5", "B7", "B6"), "D2", "E3:G5", open=["B3", *inner], target=["B3", "F4"], **MB),
+             "excel": SLOW_BOX,
+             "after": "<p>With the cheaper van, F4 went from 422.73 to <strong>352.28</strong>. The formula bar showed <strong>{=TABLE(B7,B6)}</strong>. Excel writes this formula, and you cannot type it.</p>",
+             "remember": rem(22)},
+            {"type": "quiz", "title": "Predict the result", "ask": "B8 holds the payment for the rate in B6. A Data Table tries 5%, 6% and 7%, with B6 as the column input cell. B6 holds 6%. What is in B6 after that?",
+             "options": ["6%", "7%", "5%", "Nothing"], "answer": 0, "explain": "Excel tries the values in the background. The input cell always keeps its own number."},
+            {"type": "fill", "ask": "A Data Table is in D2 to G5. The rates are in D3 to D5, and the years are in E2 to G2. The rate is in B6 and the years are in B7.",
+             "code": ["Corner cell: [[D2]]", "Row input cell: [[B7]]", "Column input cell: [[B6]]", "The answers: [[E3:G5]]"], "extra": ["D2:G5", "B8"],
+             "explain": "The top row goes to the row input cell. The left column goes to the column input cell."},
+            {"type": "code", "title": "Your turn: the price of a wash",
+             "html": "<p>How much money is left at four different prices? The prices are in <strong>D3 to D6</strong>.</p><ol><li>In <strong>E2</strong>, type a formula that shows the money left.</li><li>Make a Data Table with <strong>one</strong> input. The price of a wash is in <strong>B12</strong>.</li></ol>",
+             "sheet": plan(M, LABELS, MUDDY, DT, {f"D{r}": str(p) for r, p in enumerate(prices, 3)}, "E2:E6", target=["E2", *at("E", 3, 6)], **MB),
+             "hint": "E2 holds =B14. Select D2 to E6 before you click Data Table. The prices are in a column.",
+             "checks": [tried("E3:E6", "", "B12"), looks("E3:E6", [[m2(left(MUDDY, price=p))] for p in prices], "The four answers are right")],
+             "solution": ["E2: =B14", "Data Table D2:E6: column input B12"]},
+            {"type": "code", "title": "Your turn: dogs and prices",
+             "html": "<p>Now change two inputs. The numbers of dogs are down the side, and the prices are along the top. The table must show the <strong>money left</strong>.</p><p>Type the formula in the corner, <strong>D2</strong>. Then make the Data Table in <strong>D2 to G5</strong>.</p>",
+             "sheet": plan(M, LABELS, MUDDY, DT, {f"D{r}": str(d) for r, d in enumerate(dogs, 3)} | {"E2": "28", "F2": "30", "G2": "32"}, "D2", "E3:G5", target=["D2", *inner], **MB),
+             "hint": "The prices are in the top row, so B12 is the row input cell. The dogs are in the left column, so B11 is the column input cell.",
+             "checks": [tried("E3:G5", "B12", "B11"), looks("E3:G5", [[m2(left(MUDDY, d, p)) for p in (28, 30, 32)] for d in dogs], "The nine answers are right")],
+             "solution": ["D2: =B14", "Data Table D2:G5: row input B12, column input B11"]},
+            {"type": "code", "title": "Find the mistake: payments of 20,000 a month",
+             "html": "<p>This Data Table must show the monthly payment, but the answers are far too big. The formula in the corner is right.</p><p>Click an answer and read the formula bar. Which two cells are mixed up? Make the Data Table again.</p>",
+             "sheet": plan(M, LABELS, MUDDY, DT, axes | dtable("E3:G5", "B6", "B7"), "D2", "E3:G5", open=inner, target=inner, **MB),
+             "hint": "The years are along the top, so they must go to B7. Select D2 to G5 and click Data Table again. You do not need to delete the old answers.",
+             "checks": [tried("E3:G5", "B7", "B6"), looks("E3:G5", [[m2(v) for v in r] for r in two], "The nine payments are right")],
+             "solution": ["Data Table D2:G5: row input B7, column input B6"]},
+        ]})
+    return out
+
+
+# ---------- Red Door Recording Studio (made up) ----------
+RED = ["26000", "6000", "7.5%", "4", "45", "40", "1150"]
+LENDERS = [["River Bank", "7.5%", "500"], ["Town Credit", "6.9%", "460"], ["Harbour Loans", "9%", "560"], ["Quick Cash", "36%", "510"]]
+OFFERS = table(["Lender", "Rate", "A month", "Months", "OK?"], LENDERS) | {"G1": "Limits", "G2": "Loan", "H2": "20000", "G3": "Most a month", "H3": "520", "G4": "Most months", "H4": "48",
+                                                                          "A7": "The deposit", "A8": "Goal", "B8": "6000", "A9": "Yearly rate", "B9": "3%", "A10": "Save a month", "B10": "400", "A11": "Months"}
+RQ, RN, RB = scen("Quiet month", "B11:B12", 36, 38), scen("Normal month", "B11:B12", 45, 40), scen("Busy month", "B11:B12", 54, 42)
+SAVE_F = "=ROUNDUP(NPER(B9/12,-B10,0,B8),0)"
+RAXES = {"D2": "=B8", "E2": "3", "F2": "4", "G2": "5", "D3": "6.5%", "D4": "7.5%", "D5": "8.5%"}
+RTWO = [[pay(20000, r / 100, y * 12) for y in (3, 4, 5)] for r in (6.5, 7.5, 8.5)]
+RPAY, RROWS = pay(20000, .075, 48), rows_of(20000, .075, 48)
+# The numbers in the approved proposal
+assert ceil(save(6000, .03, 400)) == 15 and ups(LENDERS, 20000) == [47, 51, 42, "Never"] and fits(LENDERS, 20000, 520, 48) == ["Yes", "No", "No", "No"]
+assert (m2(RPAY), m2(RPAY * 48 - 20000), m2(RROWS[5][3]), m2(RROWS[-1][3])) == ("483.58", "3,211.75", "17,814.63", "0.00")
+assert [m2(left(RED, *map(float, x["v"]))) for x in (RQ, RN, RB)] == ["-265.58", "166.42", "634.42"]
+assert [[m2(v) for v in r] for r in RTWO] == [["612.98", "474.30", "391.32"], ["622.12", "483.58", "400.76"], ["631.35", "492.97", "410.33"]]
+assert (m2(pay(20000, .09, 48)), m2(pay(20000, .09, 48) * 48 - 20000), m2(left(RED, rate=9))) == ("497.70", "3,889.64", "152.30")
+
+
+def studio_row(r):
+    return {f"E{r}": "=B5" if r == 2 else f"=H{r - 1}", f"F{r}": f"=E{r}*$B$6/12", f"G{r}": f"=$B$8-F{r}", f"H{r}": f"=E{r}-G{r}"}
+
+
+def project():
+    T0 = "River Bank loan"
+    WO = {"A": 118, "B": 58, "C": 74, "D": 70, "E": 50, "F": 18, "G": 118, "H": 68}
+
+    def offers(extra, target, **kw):
+        return grid(OFFERS | extra, 8, 12, WO, target=target, **({"bold": [*[f"{c}1" for c in "ABCDEG"], "A7"]} | kw))
+
+    def studio(adv, extra=None, *money, **kw):
+        return plan(T0, STUDIO, RED, adv, extra, *money, **kw)
+    loan_heads = {f"{c}1": h for c, h in zip("DEFGH", LH)} | {f"D{r}": str(r - 1) for r in range(2, 8)} | {"E2": "=B5"}
+    inner = [f"{c}{r}" for r in (3, 4, 5) for c in "EFG"]
+    months_f = filled("D", NEVER_F, 2, 5)
+    loan = studio(["f4"], loan_heads, "E2:H7", cols=8, fill=True, bold=["A1", *[f"{c}1" for c in "DEFGH"]], target=[f"{c}{r}" for r in range(2, 8) for c in "EFGH" if (c, r) != ("E", 2)])
+    loan["widths"] = {"A": 142, "B": 92, "C": 18, "D": 66, "E": 88, "F": 78, "G": 106, "H": 88}
+    return {
+        "id": "red-door-recording-studio", "title": "Quiz and Project: Red Door Recording Studio",
+        "summary": "Check the whole section with a quiz, then help two friends to decide if they can open a recording studio.",
+        "steps": [
+            {"type": "learn", "title": "Section 6 in a nutshell",
+             "html": "<ul><li><strong>PMT</strong> tells you how much you pay each month. <strong>NPER</strong> tells you how long it takes.</li><li><strong>IF</strong> with <strong>AND</strong> checks a plan against your limits.</li><li>A <strong>loan table</strong> shows the interest and what you still owe after each payment.</li>"
+                     "<li><strong>Scenario Manager</strong> saves sets of input values and compares them.</li><li>A <strong>Data Table</strong> tries many values in one formula.</li></ul>",
+             "remember": rem(23)},
+            {"type": "quiz", "ask": "B1 holds a loan, B2 the yearly rate and B3 the years. Which formula gives a positive monthly payment?",
+             "options": ["=PMT(B2/12,B3*12,-B1)", "=PMT(B2,B3*12,-B1)", "=PMT(B2/12,B3*12,B1)", "=NPER(B2/12,B3*12,-B1)"], "answer": 0, "explain": "The rate and the number of payments must both be monthly, and the minus before the loan makes the answer positive."},
+            {"type": "quiz", "ask": "NPER shows #NUM! for a loan. What does this usually mean?",
+             "options": ["The payment does not cover the interest", "The loan is finished", "A cell is empty", "The rate is 0%"], "answer": 0, "explain": "The loan grows every month, so it is never paid off."},
+            {"type": "quiz", "title": "Predict the result", "ask": "You owe 2,000 at 12% a year, and you pay 120 a month. What is the end balance after the first month?",
+             "options": ["1,900", "1,880", "2,020", "1,980"], "answer": 0, "explain": "The interest is 2,000 × 12% ÷ 12 = 20. So 120 - 20 = 100 repays the loan, and 1,900 is left."},
+            {"type": "quiz", "ask": "You want to compare a cheap plan, a normal plan and an expensive plan. Each plan changes five cells. Which tool is best?",
+             "options": ["Scenario Manager", "A Data Table", "NPER", "Goal Seek"], "answer": 0, "explain": "A Data Table can change only one or two inputs. A scenario can change up to 32 cells."},
+            {"type": "quiz", "ask": "You want to see the payment for 6 rates and 5 loan lengths, all at once. Which tool is best?",
+             "options": ["A Data Table", "Scenario Manager", "ROUNDUP", "A loan table"], "answer": 0, "explain": "There are two inputs and 30 answers. A Data Table shows them all in one grid."},
+            {"type": "quiz", "ask": "Which of these does NOT change by itself when you type a new rate?",
+             "options": ["A scenario summary", "A loan table", "The PMT formula", "The total interest"], "answer": 0, "explain": "A summary holds typed numbers. You must make a new one."},
+            {"type": "code", "title": "Project, part 1: the deposit",
+             "html": "<p><strong>Red Door Recording Studio.</strong> Two friends want to open a small recording studio. Can they afford it? The equipment costs <strong>26,000</strong>. They save a deposit of 6,000 and borrow 20,000.</p><p>First, they save <strong>400</strong> a month at <strong>3%</strong> a year. In <strong>B11</strong>, work out how many months they need for the deposit. Show a <strong>whole number</strong>.</p>",
+             "sheet": offers({}, ["B11"]),
+             "hint": "They start with nothing, so the present value is 0. The goal in B8 is the future value: ROUNDUP(NPER(B9/12,-B10,0,B8),0).",
+             "checks": [fn("B11", "NPER"), fn("B11", "ROUNDUP"), val("B11", 15, True)],
+             "solution": ["B11: " + SAVE_F]},
+            {"type": "code", "title": "Project, part 2: four offers",
+             "html": "<p>Four lenders offer a loan of 20,000. How long does each one take?</p><p>In <strong>D2</strong>, show the months as a whole number. Show <strong>Never</strong> if the payment does not cover the first month's interest. Fill it down to D5.</p>",
+             "sheet": offers({"B11": SAVE_F}, at("D", 2, 5)),
+             "hint": "The first month's interest is $H$2*B2/12. Compare the payment in C2 with it.",
+             "checks": [fn("D2", "NPER"), shows("D2:D5", [47, 51, 42, "Never"], "The months are right, and Quick Cash shows Never")],
+             "solution": down("D", NEVER_F, 2, 5)},
+            {"type": "code", "title": "Project, part 3: which offer fits?",
+             "html": "<p>The friends can pay <strong>520</strong> a month or less, for <strong>48</strong> months or less.</p><p>In <strong>E2</strong>, show <strong>Yes</strong> if the offer fits both limits, or <strong>No</strong>. Fill it down to E5.</p>",
+             "sheet": offers({"B11": SAVE_F} | months_f, at("E", 2, 5)),
+             "hint": "Use IF with AND. The limits are in H3 and H4, and they need $ signs.",
+             "checks": [fn("E2", "AND"), shows("E2:E5", ["Yes", "No", "No", "No"], "Only River Bank fits both limits")],
+             "solution": down("E", OK_F, 2, 5)},
+            {"type": "code", "title": "Project, part 4: the loan",
+             "html": "<p>The friends choose <strong>River Bank</strong>. They want to pay the loan back in exactly <strong>4 years</strong>.</p><ol><li>In <strong>B8</strong>, work out the monthly payment as a positive number.</li><li>In <strong>B9</strong>, work out the total interest.</li></ol>",
+             "sheet": studio(["f4"], {"B8": "", "B9": ""}, target=["B8", "B9"]),
+             "hint": "The loan is in B5, the yearly rate in B6 and the years in B7.",
+             "checks": [fn("B8", "PMT"), one("B8", RPAY, "B8 shows the right monthly payment"), one("B9", RPAY * 48 - 20000, "B9 shows the right interest")],
+             "solution": ["B8: " + PAY_F, "B9: " + INT_F]},
+            {"type": "code", "title": "Project, part 5: the first six months",
+             "html": "<p>What do the friends still owe after half a year? Build the loan table in <strong>E2 to H7</strong>. E2 is already there.</p><p>The rate is in <strong>B6</strong> and the payment is in <strong>B8</strong>.</p>",
+             "sheet": loan,
+             "hint": "Row 2: =E2*$B$6/12, then =$B$8-F2, then =E2-G2. In E3, type =H2. Then fill down.",
+             "checks": [chk("absolute_ref", "F2", "F2 locks the rate as $B$6", "Lock the rate as $B$6. F2 has {got}.", ref="B6"), looks("E2:H7", [[m2(x) for x in r] for r in RROWS[:6]], "Every row is right. After month 6, they owe 17,814.63")],
+             "solution": [f"{k}: {v}" for r in range(2, 8) for k, v in studio_row(r).items() if k != "E2"]},
+            {"type": "code", "title": "Project, part 6: three kinds of months",
+             "html": "<p>Not every month is the same. Save <strong>three</strong> scenarios with the changing cells <strong>B11:B12</strong>.</p><ul><li><strong>Normal month</strong>: 45 sessions at 40 (the numbers in the sheet)</li><li><strong>Quiet month</strong>: 36 sessions at 38</li><li><strong>Busy month</strong>: 54 sessions at 42</li></ul><p>Then make a scenario summary of <strong>B14</strong>.</p>",
+             "sheet": studio(SC, open=["B11", "B12"], target=["B11", "B12", "B14"]),
+             "hint": "Save the normal month first. After the three scenarios, click Summary and type B14 in the Result cells box.",
+             "checks": [*map(saved, (RN, RQ, RB)), report("B14")],
+             "solution": [*map(line, (RN, RQ, RB)), "Scenario summary of B14"]},
+            {"type": "code", "title": "Project, part 7: rates and years",
+             "html": "<p>The bank can still change the rate, and the friends can still change the years. Show the monthly payment for three rates and three loan lengths.</p><p>Type the formula in the corner, <strong>D2</strong>. Then make a Data Table in <strong>D2 to G5</strong>.</p>",
+             "sheet": studio(DT, {k: v for k, v in RAXES.items() if k != "D2"}, "D2", "E3:G5", cols=7, target=["D2", *inner]),
+             "hint": "The corner holds =B8. The years are along the top (B7), and the rates are down the side (B6).",
+             "checks": [tried("E3:G5", "B7", "B6"), looks("E3:G5", [[m2(v) for v in r] for r in RTWO], "The nine payments are right")],
+             "solution": ["D2: =B8", "Data Table D2:G5: row input B7, column input B6"]},
+            {"type": "code", "title": "Project, part 8: bad news from the bank",
+             "html": "<p>The rate goes up to <strong>9%</strong>.</p><ol><li>Change <strong>B6</strong> to 9%. Look at B8, B9 and B14.</li><li>Look at the scenario summary under the sheet. It still shows <strong>166.42</strong> for a normal month, so it is out of date. Make a new summary of <strong>B14</strong>.</li></ol><p>Can the friends still pay the loan in a normal month? And in a quiet month?</p>",
+             "sheet": studio(["f4", "scen", "dtable"], RAXES | dtable("E3:G5", "B7", "B6"), "D2", "E3:G5", cols=7, open=["B6", "B11", "B12"], target=["B6", "B14"], state={"wi": {"scen": [RQ, RN, RB], "sum": ["B14"]}}),
+             "hint": "Type 9% in B6. Then open the Scenario Manager, click Summary and use B14.",
+             "checks": [val("B6", 0.09, label="B6 shows 9%", fail="B6 should show 9%. It shows {got}."), one("B9", pay(20000, .09, 48) * 48 - 20000, "The total interest is 3,889.64"), one("B14", left(RED, rate=9), "In a normal month, 152.30 is left"), report("B14", "The new summary uses the new rate")],
+             "solution": ["B6: 9%", "Scenario summary of B14"]},
+            {"type": "learn", "title": "Try it in Excel", "practice": True,
+             "html": "<ol><li>Download the practice file below and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>The steps are on the <strong>Task</strong> sheet. Do the whole project again in Excel. For the scenarios and the Data Table, you need Excel for <strong>Windows or Mac</strong>, because Excel for the web does not have them.</li>"
+                     "<li>Save your file and compare it with the model answer.</li></ol>"},
+        ]}
+
+
+
 def main():
-    data = {"lessons": lessons()}
+    data = {"lessons": lessons() + what_if_lessons() + [project()]}
     balance(data["lessons"])
     used = [(t["word"], t["say"]) for les in data["lessons"] for st in les["steps"] for t in st.get("terms", [])]
     said = [r for les in data["lessons"] for st in les["steps"] for r in st.get("remember", [])]
-    assert sorted(used) == sorted((k, v[0]) for k, v in T.items()) and sorted(said) == sorted(REM[1:LAST + 1]), "every approved card and Remember sentence of lessons 1 to 4 is used once"
+    assert sorted(used) == sorted((k, v[0]) for k, v in T.items()) and sorted(said) == sorted(REM[1:]), "every approved card and Remember sentence is used once"
     for les in data["lessons"]:
         for st in les["steps"]:
             assert st.get("html", "").count("<!--term-->") == len(st.get("terms", [])), (les["id"], st.get("title"))

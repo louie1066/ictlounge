@@ -1,11 +1,12 @@
-"""Excel Expert Section 6 (lessons 1 to 4): solves every task and does every try-it step with real clicks in Chrome (phone, tablet and desktop).
-Run: python3 generate.py, serve build/ on port 8765 (cd build && python3 -m http.server 8765), then python3 scripts/test_excel_expert_section6_browser.py [folder for screenshots]"""
+"""Excel Expert Section 6: solves every task and does every try-it step with real clicks in Chrome (phone, tablet and desktop).
+Run: python3 generate.py, serve build/ on port 8765 (cd build && python3 -m http.server 8765), then python3 scripts/test_excel_expert_section6_browser.py [folder for screenshots, or "" for none] [first lesson to test, such as 5]"""
 import json, os, re, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 R = str(Path(__file__).resolve().parent.parent) + "/"; B = "http://localhost:8765/excel-expert/"
 L = json.load(open(R + "content/excel-expert/section-6.json"))["lessons"]
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else ""
+FROM = int(sys.argv[2]) - 1 if len(sys.argv) > 2 else 0
 bad = n = 0
 def ok(name, c, extra=""):
     global bad, n
@@ -33,6 +34,13 @@ TRY = {
     (3, 1): [([("B3", "=E2"), ("fill", "C2:E3"), ("fill", "B3:E7")], {"B3": "1,003.72", "E3": "805.96", "C7": "1.53", "E7": "0.00"})],
     (3, 2): [([], {"C2": "9.00", "C7": "1.53"}), ([("H2", "24%")], {"C2": "24.00"})],
     (3, 4): [([("C8", "=SUM(C2:C7)"), ("H5", "=H3*H4-H1")], {"E7": "0.00", "C8": "31.70", "H5": "31.70"})],
+    (4, 0): [([("do", "Scenario Normal month: B11:B12 = 60, 30")], {"B14": "552.01"})],
+    (4, 1): [([("do", "Scenario Quiet month: B11:B12 = 40, 28"), ("do", "Show scenario Quiet month")], {"B11": "40", "B14": "-127.99"}), ([("do", "Show scenario Normal month")], {"B14": "552.01"}), ([("undo", "")], {"B14": "-127.99"})],
+    (4, 3): [([("do", "Scenario summary of B14")], {"sum": "$B$14 552.01 -127.99 552.01 1,312.01"}), ([("B13", "1000")], {"B14": "452.01", "sum": "$B$14 552.01 -127.99 552.01 1,312.01"}), ([("do", "Scenario summary of B14")], {"sum": "$B$14 452.01 -227.99 452.01 1,212.01"})],
+    (4, 4): [([("name", "B11 Dogs"), ("name", "B12 Wash_price"), ("name", "B14 Money_left"), ("do", "Scenario summary of B14")], {"sum": "Money_left 552.01 -127.99 552.01 1,312.01"})],
+    (5, 0): [([("E2", "=B8"), ("do", "Data Table D2:E6: column input B6")], {"E3": "339.68", "E4": "347.99", "E5": "356.42", "E6": "364.98", "B6": "6%"})],
+    (5, 1): [([("D2", "=B8"), ("do", "Data Table D2:G5: row input B7, column input B6")], {"D2": "347.99", "G4": "347.99", "G3": "339.68", "E5": "555.79"})],
+    (5, 3): [([("B3", "17000")], {"F4": "352.28"}), ([("stuck", "F4")], {"F4": "352.28"}), ([("do", "Clear contents E3:G5")], {"E3": "", "G5": ""})],
 }
 with sync_playwright() as p:
     ch = "/usr/bin/google-chrome"
@@ -46,6 +54,7 @@ with sync_playwright() as p:
         pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         wide = lambda: pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
         for li, l in enumerate(L):
+            if li < FROM: continue
             pg.goto(B + l["id"] + ".html"); pg.wait_for_timeout(300)
             st = lambda: pg.locator(".pc-step.is-current")
             def cell(k): return st().locator(f"td.xl-cell[data-key='{k}']").first
@@ -58,20 +67,56 @@ with sync_playwright() as p:
             def fill(box):
                 nb = st().locator(".xl-namebox").first; nb.fill(box); nb.press("Enter"); pg.wait_for_timeout(60)
                 st().get_by_role("button", name="Fill down ↓", exact=True).first.click(); pg.wait_for_timeout(80)
+            def press(name, where=None):
+                (where or st()).get_by_role("button", name=name, exact=True).first.click(); pg.wait_for_timeout(60)
+            def select(box):
+                nb = st().locator(".xl-namebox").first; nb.fill(box); nb.press("Enter"); pg.wait_for_timeout(60)
+            def panel(): return st().locator(".xl-panel:visible").first
+            def do(line):
+                """A solution line, done with the buttons and boxes on the page."""
+                box = lambda lab: panel().get_by_label(lab, exact=True)
+                if (m := re.match(r"Scenario summary of (.+)$", line)):
+                    press("Scenario Manager…"); press("Summary…", panel()); box("Result cells").fill(m[1]); press("OK", panel())
+                elif (m := re.match(r"Scenario ([^:]+): (\S+) = (.+)$", line)):
+                    press("Scenario Manager…"); old = panel().get_by_label(m[1], exact=True)
+                    if old.count(): old.check(); press("Edit…", panel())
+                    else: press("Add…", panel()); box("Scenario name").fill(m[1]); box("Changing cells").fill(m[2])
+                    press("OK", panel())
+                    for k, v in enumerate(m[3].split(", ")): panel().locator("input").nth(k).fill(v)
+                    ok("scenario panel width", wide() <= 1, wide()); press("OK", panel()); press("Close", panel())
+                elif (m := re.match(r"Show scenario (.+)$", line)):
+                    press("Scenario Manager…"); panel().get_by_label(m[1], exact=True).check(); press("Show", panel()); press("Close", panel())
+                elif (m := re.match(r"Data Table (\S+): (?:row input (\w+))?(?:, )?(?:column input (\w+))?$", line)):
+                    select(m[1]); press("Data Table…")
+                    for lab, k in (("Row input cell", m[2]), ("Column input cell", m[3])):
+                        if k: box(lab).focus(); c = cell(k); c.scroll_into_view_if_needed(); (c.tap() if ph else c.click()); pg.wait_for_timeout(50); ok("a click fills in the box", box(lab).input_value() == k, box(lab).input_value())
+                    press("OK", panel())
+                elif (m := re.match(r"Clear contents (.+)$", line)):
+                    select(m[1])
+                    if ph: press("Clear Contents")
+                    else: st().locator(".xl-scroll").first.focus(); pg.keyboard.press("Delete"); pg.wait_for_timeout(60)
+                else: raise SystemExit("not read: " + line)
+            def stuck(k):
+                c = cell(k); c.scroll_into_view_if_needed(); (c.tap() if ph else c.click()); f = st().locator(".xl-formulabar").first
+                ok("curly brackets", f.input_value() == "{=TABLE(B7,B6)}", f.input_value())
+                if not ph: pg.keyboard.type("5"); pg.wait_for_timeout(60); ok("message", "part of a data table" in st().inner_text(), "")
+            def name_it(t):
+                k, nm = t.split(" "); select(k); nb = st().locator(".xl-namebox").first; nb.fill(nm); nb.press("Enter"); pg.wait_for_timeout(60)
+            ACTS = {"fill": fill, "do": do, "stuck": stuck, "name": name_it, "undo": lambda t: do("Show scenario Quiet month") if ph else (st().locator(".xl-scroll").first.focus(), pg.keyboard.press("Control+z"), pg.wait_for_timeout(60))}
             for i, s in enumerate(l["steps"]):
                 pg.evaluate("i=>{document.querySelectorAll('.pc-step').forEach((s,k)=>s.classList.toggle('is-current',k===i));}", i); pg.wait_for_timeout(100)
                 name = f"{w} {theme} {l['id']} {i + 1}"
                 ok(name + " width", wide() <= 1, wide())
                 if s["type"] == "code":
                     for line in s["solution"]:
-                        m = re.match(r"([A-Z]+\d+): ?(.*)$", line); typ(m[1], m[2])
+                        m = re.match(r"([A-Z]+\d+): ?(.*)$", line); typ(m[1], m[2]) if m else do(line)
                     st().get_by_role("button", name="Submit").first.click(); pg.wait_for_timeout(120)
                     ok(name + " task", st().locator(".pc-result.is-pass").count() == 1, st().locator(".pc-result").first.inner_text()[:300] if st().locator(".pc-result").count() else "")
                 elif "sheet" in s:
                     ok(name + " is tested", (li, i) in TRY)
                     for typed, want in TRY.get((li, i), []):
-                        for k, t in typed: fill(t) if k == "fill" else typ(k, t)
-                        got = {k: cell(k).inner_text().strip() for k in want}
+                        for k, t in typed: ACTS[k](t) if k in ACTS else typ(k, t)
+                        got = {k: " ".join(st().locator(".xl-sum").first.locator("tr").last.inner_text().split()) if k == "sum" else cell(k).inner_text().strip() for k in want}
                         ok(name, got == want, got)
                 cut = pg.evaluate("()=>[...document.querySelectorAll('.pc-step.is-current td.xl-cell')].filter(c=>{if(!c.innerText.trim())return false;const r=document.createRange();r.selectNodeContents(c);const b=c.getBoundingClientRect(),t=r.getBoundingClientRect();const e=[...c.querySelectorAll('*')].some(x=>x.scrollWidth>x.clientWidth+1&&x.clientWidth>0);return e||c.scrollWidth>c.clientWidth||t.width>b.width-4}).map(c=>c.dataset.key+' '+c.innerText)")
                 ok(name + " cut text", not cut, cut)
