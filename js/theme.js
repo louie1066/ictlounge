@@ -16,6 +16,11 @@
   // Lets the CSS switch to the phone menu only when JavaScript is available to open it.
   root.classList.add("js");
 
+  // Every page opens at the top, also after a refresh: the browser must not restore an old scroll position.
+  // Set here in <head>, before the page can be scrolled. A script that runs later must not call scrollTo(0, 0):
+  // on a slow connection the visitor is already reading, and it pulls the page back up.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
   document.addEventListener("DOMContentLoaded", function () {
     var btn = document.getElementById("themeToggle");
     if (!btn) return;
