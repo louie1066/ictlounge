@@ -13,6 +13,7 @@ import make_basic_section3   # noqa: E402,F401
 import make_basic_section4 as s4   # noqa: E402
 import make_basic_section5   # noqa: E402,F401
 import make_basic_section6   # noqa: E402,F401
+import make_basic_section7   # noqa: E402,F401
 
 OUT = Path(__file__).resolve().parent.parent / "images" / "basic-course"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -647,7 +648,7 @@ def prog4(x, y, w, rows, size=21, pad=14):
     return code_panel(x, y, w, round(pad * 2 + size * 1.45 * len(rows)), lines, size=size, pad=pad)
 
 
-WORD_RE6 = re.compile(r'"[^"]*"|\b(?:GO TO|PRINT AT|PRINT|LET|FOR|TO|NEXT|IF|THEN|INK|PAUSE|INT|RND|DIM|CHR|INPUT|INKEY|AND|OR)\b\$?|^\d+|[^"A-Z]+|.')
+WORD_RE6 = re.compile(r'"[^"]*"|\b(?:GO TO|PRINT AT|PRINT|LET|FOR|TO|NEXT|IF|THEN|INK|PAUSE|INT|ABS|BORDER|STOP|RND|DIM|CHR|INPUT|INKEY|AND|OR)\b\$?|^\d+|[^"A-Z]+|.')
 
 
 def prog6(x, y, w, rows, size=21, pad=14):
@@ -884,6 +885,139 @@ def section_6():
     write("falling-sky-plan", parts)
 
 
+def beam(x, y, h=28, gap=10):
+    """The laser: two light blue lines, h high. x, y: the top of the first line."""
+    return f'<path d="M{x} {y}v{h}M{x + gap} {y}v{h}" stroke="#00cdcd" stroke-width="4"/>'
+
+
+def section_7():
+    # 1. The same distance in both directions
+    parts = [head("The distance is always 3")]
+    for k in range(3, 11):
+        x = 40 + (k - 3) * 71
+        on = k in (5, 8)
+        parts += [box(x, 86, 62, 62, BLUE if on else WHITE_BOX, rx=8), text(x + 31, 128, str(k), size=30, bold=True, fill=BLUE[1] if on else INK)]
+    parts += [f'<path d="M{213 + k * 71} 168q35 34 71 0" fill="none" stroke="{GREEN[1]}" stroke-width="5"/>' for k in range(3)] + [text(320, 222, "3 steps from 5 to 8, and 3 steps back", size=23, bold=True, fill=GREEN[1])]
+    for y, a, b, col in ((250, "8-5", "3", GREEN), (306, "5-8", "-3", RED)):
+        parts += [*prog6(40, y, 200, [a], size=25, pad=8), text(262, y + 34, "gives", size=22, anchor="start"), text(372, y + 36, b, size=32, bold=True, mono=True, fill=col[1], anchor="end")]
+    write("same-distance-both-ways", parts + [*prog6(40, 366, 200, ["ABS (8-5)"], size=25, pad=8), *prog6(40, 424, 200, ["ABS (5-8)"], size=25, pad=8), text(262, 432, "both give", size=22, anchor="start"), text(396, 434, "3", size=34, bold=True, mono=True, fill=GREEN[1])])
+
+    # 2. Touch or miss: three places for the ship
+    parts = [head("Less than 2 means touch")]
+    for k, (d, word, col) in enumerate(((0, "Touch", GREEN), (1, "Touch", GREEN), (2, "Miss", RED))):
+        x = 24 + k * 206
+        parts += [f'<rect x="{x}" y="100" width="180" height="180" fill="#000000"/>']
+        parts += [text(x + 22 + c * 45, 90, str(10 + c), size=22, bold=True, fill=LINE) for c in range(4)] + [f'<path d="M{x + c * 45} 100v180" stroke="#64748b" stroke-width="1.5"/>' for c in range(1, 4)]
+        parts += thing(1, x, 102, 5.6) + thing(4, x + d * 45, 190, 5.6)
+        parts += [text(x + 90, 316, f"ship at {10 + d}", size=23), text(x + 90, 350, f"h is {d}", size=26, bold=True, mono=True), box(x + 20, 366, 140, 46, col, rx=8), text(x + 90, 398, word, size=25, bold=True)]
+    write("touch-or-miss", parts + [text(320, 454, "The meteor is at column 10. h is the distance.", size=23, bold=True)])
+
+    # 3. Two distances
+    parts = [head("Two distances: v and h"), '<rect x="30" y="66" width="360" height="330" fill="#000000"/>', *thing(1, 270, 96, 5), beam(98, 286, 44, 22),
+             f'<path d="M210 136V310M200 136h20M200 310h20" stroke="#fbbf24" stroke-width="4" fill="none"/>', text(188, 232, "v", size=40, bold=True, mono=True, fill="#fbbf24"),
+             f'<path d="M108 356H310M108 346v20M310 346v20" stroke="#4ade80" stroke-width="4" fill="none"/>', text(209, 386, "h", size=34, bold=True, mono=True, fill="#4ade80"),
+             text(310, 204, "row n", size=21, bold=True, fill="#ffffff"), text(310, 230, "column c(i)", size=21, bold=True, fill="#ffffff"), text(100, 248, "row l", size=21, bold=True, fill="#ffffff"), text(100, 272, "column lx", size=21, bold=True, fill="#ffffff")]
+    for y, a, b, col in ((74, "v = rows", "up and down", AMBER), (184, "h = columns", "side to side", GREEN)):
+        parts += [box(408, y, 214, 92, col, rx=10), text(515, y + 40, a, size=25, bold=True), text(515, y + 72, b, size=22)]
+    write("two-distances", parts + [text(515, 318, "It is a hit when", size=22), text(515, 350, "both are less", size=25, bold=True), text(515, 382, "than 2.", size=25, bold=True), *prog6(76, 414, 488, ["IF v<2 AND h<2 THEN GO TO 1000"], size=25, pad=10)])
+
+    # 4. The laser jumps over a row
+    parts = [head("The laser jumps over row 9")]
+    for k, (title, at) in enumerate((("This turn: row 10", 2), ("Next turn: row 8", 0))):
+        x = 76 + k * 296
+        parts += [text(x + 104, 84, title, size=23, bold=True), f'<rect x="{x}" y="100" width="208" height="260" fill="#000000"/>', *thing(1, x + 24, 152, 6.5), beam(x + 156, 106 + at * 52, 40, 18)]
+        parts += [text(x - 12, 134 + r * 52, str(8 + r), size=24, bold=True, anchor="end", fill=BLUE[1] if r == at else LINE) for r in range(5)] + [f'<path d="M{x} {100 + r * 52}h208" stroke="#64748b" stroke-width="1.5"/>' for r in range(6)]
+        parts += [text(x + 104, 392, f"ABS ({10 - 2 * k}-9) is 1", size=25, bold=True, mono=True, fill=GREEN[1])]
+    write("laser-jumps-over-a-row", parts + [text(320, 432, "l=n is never true, so it would miss.", size=23), text(320, 464, "v<2 is true both times, so it finds the hit.", size=23, bold=True)])
+
+    # 5. After a hit
+    parts = [head("Three jobs after a hit")]
+    for k, (a, b, col) in enumerate((("1. A hit!", "They touch.", RED), ("2. Rub out", "both of them.", AMBER), ("3. t(i) is 0:", "an empty place.", GREEN))):
+        x = 24 + k * 206
+        parts += [f'<rect x="{x}" y="70" width="180" height="230" fill="#000000"/>', text(x + 90, 334, a, size=23, bold=True, fill=col[1]), text(x + 90, 364, b, size=22)]
+        if k == 0:
+            parts += [*thing(1, x + 45, 100, 5.6), beam(x + 80, 196, 42, 20)]
+        elif k == 1:
+            parts += [f'<rect x="{x + 45 + q % 2 * 45}" y="{100 + q // 2 * 45}" width="45" height="45" fill="none" stroke="{c}" stroke-width="3" stroke-dasharray="7 5"/>' for q, c in enumerate(["#fca5a5"] * 4 + ["#67e8f9"] * 2)]
+    write("after-a-hit", parts + [*prog6(40, 388, 250, ["LET l=0"], size=25, pad=12), *prog6(350, 388, 250, ["LET t(i)=0"], size=25, pad=12), text(165, 470, "No laser: fire again", size=20), text(475, 470, "A new thing can start", size=20)])
+
+    # 6. The path of a hit
+    parts = [head("Jump away and come back"), box(30, 70, 250, 340, GREY, rx=12), text(155, 104, "The loop", size=24, bold=True), box(50, 120, 210, 70, BLUE, rx=8), text(155, 150, "FOR i=1 TO 6", size=22, bold=True, mono=True), text(155, 178, "move thing i", size=21),
+             box(50, 216, 210, 78, AMBER, rx=8), text(155, 248, "line 614", size=22, bold=True, mono=True), text(155, 278, "Is it a hit?", size=22), box(50, 326, 210, 66, BLUE, rx=8), text(155, 354, "line 620", size=22, bold=True, mono=True), text(155, 381, "NEXT i", size=22, bold=True, mono=True), arrow("M155 190V212", width=5), arrow("M155 294V322", width=5), text(174, 316, "no", size=20, bold=True, anchor="start", fill=RED[1]),
+             box(380, 96, 236, 96, RED, rx=10), text(498, 132, "from line 1000", size=23, bold=True), text(498, 166, "stop the laser", size=22), box(380, 238, 236, 96, GREEN, rx=10), text(498, 274, "from line 1200", size=23, bold=True), text(498, 308, "empty the place", size=22),
+             arrow("M260 255H326V144H374", width=5), text(338, 206, "yes", size=22, bold=True, anchor="start", fill=GREEN[1]), arrow("M498 192V232", width=5), arrow("M498 334V360H266", width=5), text(384, 392, "GO TO 620", size=22, bold=True, mono=True)]
+    write("path-of-a-hit", parts + [text(320, 450, "Then the loop looks at the next thing.", size=24, bold=True)])
+
+    # 7. Shoot or catch
+    parts = [head("What should you do?"), *[text(x, 86, s, size=22, bold=True) for x, s in ((94, "k"), (322, "The laser hits it"), (526, "The ship gets it"))]]
+    for k, (name, shot, catch) in enumerate((("meteor", ("hits + 1", GREEN), ("a crash", RED)), ("alien", ("hits + 1", GREEN), ("a crash", RED)), ("astronaut", ("saved is 0", RED), ("saved + 1", GREEN)))):
+        y = 102 + k * 112
+        parts += [f'<rect x="20" y="{y}" width="190" height="100" rx="8" fill="#000000"/>', *thing(k + 1, 72, y + 8, 3.6), text(44, y + 46, str(k + 1), size=32, bold=True, mono=True, fill="#ffffff"), text(115, y + 90, name, size=21, bold=True, fill=("#ff6b6b", "#4ade80", "#fde047")[k])]
+        for x, (word, col) in ((226, shot), (430, catch)):
+            parts += [box(x, y, 192, 100, col, rx=8), text(x + 96, y + 48, word, size=26, bold=True), text(x + 96, y + 80, "good" if col is GREEN else "bad", size=22, fill=col[1], bold=True)]
+    write("shoot-or-catch", parts + [text(320, 466, "Shoot meteors and aliens. Catch astronauts.", size=23, bold=True)])
+
+    # 8. The space after the number
+    parts = [head("From 10 to 0")]
+    for y, title, cells, col in ((72, "Before", "SAVED 10", GREY), (186, "No space: the old 0 stays", "SAVED 00", RED), (300, "With a space: right!", "SAVED 0 ", GREEN)):
+        parts.append(text(40, y + 14, title, size=23, bold=True, anchor="start", fill=col[1]))
+        for k, ch in enumerate(cells):
+            new = y > 100 and (k == 6 or (y == 300 and k == 7))
+            parts += [box(40 + k * 70, y + 26, 70, 62, (AMBER if new else GREY if ch == " " else ("#ffffff", "#94a3b8")), rx=2, sw=2), text(75 + k * 70, y + 70, ch, size=36, bold=True, mono=True)]
+    write("counter-needs-a-space", parts + [text(320, 414, "The orange squares are the ones you print.", size=22), *prog6(120, 428, 400, ['PRINT AT 0,17;saved;" "'], size=24, pad=6)])
+
+    # 9. Only near the bottom
+    parts = [head("Can it touch the ship?")]
+    for k, (n, word, col) in enumerate(((18, "Too high", RED), (19, "It can touch", GREEN))):
+        x = 72 + k * 300
+        parts += [f'<rect x="{x}" y="66" width="220" height="280" fill="#000000"/>', *thing(1, x + 54, 66 + (n - 17) * 56, 7), *thing(4, x + 110, 66 + 3 * 56, 7)]
+        parts += [text(x - 10, 102 + r * 56, str(17 + r), size=24, bold=True, anchor="end", fill=GREEN[1] if 17 + r in (n, n + 1) else LINE) for r in range(5)] + [f'<path d="M{x} {66 + r * 56}h220" stroke="#64748b" stroke-width="1.5"/>' for r in range(6)]
+        parts += [text(x + 110, 380, f"n is {n}", size=26, bold=True, mono=True), box(x + 10, 394, 200, 42, col, rx=8), text(x + 110, 423, word, size=23, bold=True)]
+    write("only-near-the-bottom", parts + [text(320, 466, "The meteor fills rows n and n+1. The ship is on rows 20 and 21.", size=20)])
+
+    # 10. A crash or a catch
+    parts = [head("Line 1110 chooses the path"), box(200, 64, 240, 62, AMBER, rx=10), text(320, 103, "Is k less than 3?", size=25, bold=True), arrow("M240 126V170H160V190", width=5), arrow("M400 126V170H480V190", width=5), text(170, 160, "no", size=23, bold=True, fill=RED[1]), text(472, 160, "yes", size=23, bold=True, fill=GREEN[1]),
+             box(30, 196, 260, 138, GREEN, rx=10), *thing(3, 44, 210, 3), text(188, 230, "A catch", size=25, bold=True), text(188, 258, "line 1120", size=20), text(160, 292, "saved=saved+1", size=22, bold=True, mono=True), text(160, 322, "GO TO 1200", size=22, bold=True, mono=True),
+             box(350, 196, 260, 138, RED, rx=10), *thing(1, 364, 210, 3), text(508, 230, "A crash", size=25, bold=True), text(508, 258, "lines 1140 to 1170", size=20), text(480, 292, "lives=lives-1", size=22, bold=True, mono=True), text(480, 322, "red border", size=22, bold=True),
+             arrow("M160 334V372H250V388", width=5), arrow("M480 334V372H390V388", width=5), box(170, 394, 300, 62, BLUE, rx=10), text(320, 433, "Line 1200: empty the place", size=22, bold=True)]
+    write("crash-or-catch", parts)
+
+    # 11. Lose a life
+    parts = [head("A short red flash")]
+    for k, (col, lives, a, b) in enumerate((("#000000", 3, "Before", "BORDER 0"), ("#cd0000", 3, "Crash!", "BORDER 2"), ("#000000", 2, "After", "BORDER 0"))):
+        x = 16 + k * 208
+        parts += [*tv(x, 74, 192, 176, col, "#000000", 22), text(x + 96, 128, f"LIVES {lives}", size=24, bold=True, mono=True, fill="#ffffff"), *thing(4, x + 72, 164, 3), text(x + 96, 288, a, size=25, bold=True, fill=RED[1] if k == 1 else INK), text(x + 96, 318, b, size=22, bold=True, mono=True)]
+        if k == 1:
+            parts += thing(1, x + 60, 142, 3)
+    write("lose-a-life", parts + [*prog6(190, 338, 260, ["BORDER 2", "PAUSE 10", "BORDER 0"], size=22, pad=8), text(320, 472, "PAUSE 10 is a fifth of a second.", size=22)])
+
+    # 12. Lives or game over
+    parts = [head("Any lives left?")]
+    for y, s, col in ((66, "A crash: take 1 life", RED), (152, "Show the counters", BLUE), (238, "Is lives more than 0?", AMBER)):
+        parts += [box(150, y, 340, 58, col, rx=10), text(320, y + 37, s, size=24, bold=True)]
+    parts += [arrow("M320 124V148", width=5), arrow("M320 210V234", width=5), arrow("M220 296V330H160V352", width=5), arrow("M420 296V330H480V352", width=5), text(150, 326, "yes", size=23, bold=True, fill=GREEN[1]), text(490, 326, "no", size=23, bold=True, fill=RED[1]),
+              box(30, 358, 260, 92, GREEN, rx=10), text(160, 394, "The game goes on", size=23, bold=True), text(160, 428, "GO TO 620", size=23, bold=True, mono=True), '<rect x="350" y="358" width="260" height="92" rx="10" fill="#000000"/>', text(480, 396, "GAME OVER", size=30, bold=True, mono=True, fill="#ffffff"), text(480, 432, "STOP", size=23, bold=True, mono=True, fill="#fca5a5")]
+    write("lives-or-game-over", parts)
+
+    # 13. GAME OVER in the middle
+    parts = [head("Where does the text start?"), '<rect x="32" y="104" width="576" height="60" fill="#000000"/>'] + [f'<rect x="{32 + c * 18}" y="104" width="18" height="60" fill="none" stroke="#64748b" stroke-width="1"/>' for c in range(32)]
+    parts += [text(32 + (11 + k + .5) * 18, 145, ch, size=27, bold=True, mono=True, fill="#ffffff") for k, ch in enumerate("GAME OVER")]
+    parts += [text(41, 94, "0", size=20, bold=True, fill=LINE), text(239, 94, "11", size=24, bold=True, fill=BLUE[1]), text(599, 94, "31", size=20, bold=True, fill=LINE)]
+    parts += [f'<path d="M{a} 178v12H{b}v-12" fill="none" stroke="{c[1]}" stroke-width="4"/>' + text((a + b) / 2, 222, s, size=22, bold=True, fill=c[1]) for a, b, s, c in ((34, 228, "11 empty", GREEN), (232, 390, "9 characters", BLUE), (394, 606, "12 empty", GREEN))]
+    for y, a, b in ((262, "32-9", "23 columns are free"), (322, "23/2", "11.5 is half of them"), (382, "INT 11.5", "11 is the column")):
+        parts += [*prog6(60, y, 190, [a], size=25, pad=8), text(276, y + 35, b, size=25, bold=True, anchor="start")]
+    write("game-over-in-the-middle", parts + [text(320, 462, "The space between GAME and OVER counts too.", size=22)])
+
+    # 14. The plan for the project
+    parts = [head("Plan: Hit or catch")]
+    for k, (a, b, col) in enumerate((("1. Set the counters", "lines 230 to 290", BLUE), ("2. Look for a touch", "lines 611 to 617", AMBER), ("3. A hit", "from line 1000", PURPLE), ("4. Catch or crash", "from line 1100", RED), ("5. Empty the place", "from line 1200", GREEN))):
+        y = 62 + k * 80
+        parts += [box(24, y, 272, 64, col, rx=10), text(160, y + 28, a, size=22, bold=True), text(160, y + 53, b, size=19)] + ([arrow(f"M160 {y - 16}V{y - 3}", width=4)] if k < 2 and k else [])
+    parts += ['<rect x="316" y="62" width="306" height="350" rx="12" fill="#1e293b"/><rect x="326" y="72" width="286" height="330" fill="#000000"/>', *[text(x, 98, s, size=20, bold=True, mono=True, fill="#ffffff") for x, s in ((368, "HITS 7"), (466, "SAVED 2"), (566, "LIVES 3"))],
+              *thing(1, 350, 130, 3.5), *thing(2, 530, 160, 3.5), *thing(3, 440, 220, 3.5), *thing(4, 530, 342, 3.5), beam(553, 280)]
+    write("hit-or-catch-plan", parts + [text(469, 444, "Your screen", size=24, bold=True, fill=GREEN[1])])
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -891,3 +1025,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()
