@@ -75,4 +75,25 @@ p.line(f"M{sx + 40} {sy - 9}H{ex + 18}", stroke=BLUE[1]); p.line(f"M{ex + 18} {s
 penguin(p, *at(0, 1))
 c.add(2, "section-2-seal.svg", p)
 
+# 3 Keep the Score
+p = Pic("The card When I get a fish: the score goes up by 1, and if the score is more than 2, the player wins. Above the snow, the score is 2 and the player has 3 lives. Tobbo is one square from a fish")
+p.rect(14, 14, 452, 150, PURPLE, 14)
+p.text(28, 50, "When I get a fish", 28, True, anchor="start")
+p.rect(28, 78, 130, 68, GREEN, 10); p.text(93, 121, "Score +1", 26, True)
+p.rect(170, 66, 284, 88, ("#cffafe", "#0e7490"), 12)
+p.text(182, 101, "If score is", 22, True, anchor="start"); p.text(182, 134, "more than 2", 22, True, anchor="start")
+p.rect(330, 82, 112, 56, AMBER, 10); p.text(386, 118, "You win", 24, True)
+p.rect(14, 180, 188, 62, WHITE, 12); p.text(108, 221, "Score 2", 30, True)
+p.rect(214, 180, 252, 62, WHITE, 12); p.text(230, 221, "Lives", 30, True, anchor="start")
+for x in (344, 388, 432):
+    p.path(f"M{x} 228Q{x - 20} 213 {x - 20} 202Q{x - 20} 192 {x - 10} 192Q{x - 3} 192 {x} 199Q{x + 3} 192 {x + 10} 192Q{x + 20} 192 {x + 20} 202Q{x + 20} 213 {x} 228Z", "#b91c1c", "#ef4444")
+board(p, X, 254, 6, 1, S)
+ex, ey = X + 1.5 * S, 254 + S / 2
+penguin(p, ex, ey)
+tx = X + 3.5 * S
+p.line(f"M{ex + 32} {ey}H{tx - 40}", stroke=BLUE[1])
+p.path(f"M{tx - 26} {ey}Q{tx - 6} {ey - 22} {tx + 12} {ey}Q{tx - 6} {ey + 22} {tx - 26} {ey}Z", "#c2410c", "#f97316")
+p.path(f"M{tx + 10} {ey}L{tx + 27} {ey - 13}V{ey + 13}Z", "#c2410c", "#fb923c"); p.circle(tx - 15, ey - 3, 2.5, ("#1f2937", "#1f2937"), 1)
+c.add(3, "section-3-score.svg", p)
+
 c.patch()

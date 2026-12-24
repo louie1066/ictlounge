@@ -4364,7 +4364,8 @@ BC_CODE_BLOCKS |= set(BC_POWER) | {"until-zero", "if-zero"}
 # Section 5 event puzzles: action blocks and the picture that does each one ("sky" = the whole board). Same as ACTION in the JS.
 BC_ACTIONS = {"jump": "pip", "dance": "pip", "sing": "pip", "ring": "bell", "lights": "tree", "snow": "sky"}
 BC_EVENTS = {"pip", "bell", "tree", "snowman"}        # things a child can tap to run their code
-BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS) | {"back-to-start"}     # back-to-start: only in games (js/blocks-game.js)
+BC_NUMBER_BLOCKS = {"score": {"score-up", "if-score", "win"}, "lives": {"lose-life", "if-lives", "game-over"}}     # Tobbo's Game Workshop Section 3
+BC_BLOCKS = BC_CODE_BLOCKS | set(BC_ACTIONS) | {"back-to-start", "score-up", "lose-life", "win", "game-over"}     # only in games (js/blocks-game.js)
 BC_THINGS = {"snowman", "ice", "star", "bell"}       # snowman and ice block the way; a star is a bonus; a bell is for events
 BC_STICKERS = {"hat", "snowflake", "magnifier", "tree", "bell", "medal",
                "compass", "loops", "magic", "signpost", "abacus", "sleigh",     # Tobbo's Coding Quest
@@ -4568,6 +4569,10 @@ def bc_program(raw, where, depth=1, routine=False):
             if nest and depth > nest:
                 raise SystemExit(f"{where}: blocks go only {nest} deep inside each other")
             out.append({**block, **{k: bc_program(block[k], where, depth + 1, routine) for k in ("do", "else") if k in block}})
+        elif isinstance(block, dict) and block.get("if") == "number":     # a question about the score or the lives (js/blocks-game.js)
+            if set(block) != {"if", "see", "n", "do"} or block["see"] not in BC_NUMBER_BLOCKS or block["n"] not in range(10 if block["see"] == "score" else 6) or nest and depth > nest:
+                raise SystemExit(f"{where}: a number question needs \"see\" (score or lives), \"n\" (0 to 9, lives 0 to 5) and \"do\", and goes only {nest} deep")
+            out.append({**block, "do": bc_program(block["do"], where, depth + 1, routine)})
         elif isinstance(block, dict) and "if" in block:     # an if block sits inside others like a repeat (same nest limit)
             if set(block) != {"if", "see", "do"} or block["if"] not in BC_MOVES or block["see"] not in BC_IF_SEE:
                 raise SystemExit(f"{where}: an if block needs \"if\" (up, down, left or right), \"see\" ({sorted(BC_IF_SEE)}) and \"do\"")
@@ -4644,12 +4649,12 @@ def bc_check_event_puzzle(puzzle, where):
 
 # ---------- Tobbo's Game Workshop: "kind": "game" (rules and format: the comment at the top of js/blocks-game.js) ----------
 BC_KEYS = {"key-up", "key-down", "key-left", "key-right", "key-star"}
-BC_GAME_CARDS = BC_KEYS | {"beat", "meet"}     # the seal's card (one block on each beat) and "when Tobbo meets the seal"
+BC_GAME_CARDS = BC_KEYS | {"beat", "meet", "get"}     # the seal's card (one block on each beat), "when Tobbo meets the seal" and "when I get a {gift}"
 
 
 def bc_game_begin(puzzle):
-    """(Tobbo's square, what is still on the snow, the seal's square or None, how many beats have gone)."""
-    return tuple(puzzle["pip"]), frozenset(tuple(p) for p in puzzle.get("presents", [])), tuple(puzzle["seal"]) if puzzle.get("seal") else None, 0
+    """(Tobbo's square, what is still on the snow, the seal's square or None, how many beats have gone, score, lives, "won" / "lost" / "")."""
+    return tuple(puzzle["pip"]), frozenset(tuple(p) for p in puzzle.get("presents", [])), tuple(puzzle["seal"]) if puzzle.get("seal") else None, 0, puzzle.get("score"), puzzle.get("lives"), ""
 
 
 def bc_game_move(puzzle, at, op, first):
@@ -4666,41 +4671,79 @@ def bc_game_move(puzzle, at, op, first):
     return "", (x, y)
 
 
-def bc_game_card(puzzle, now, program, meets=False):
-    """Runs a card. Returns (reason, now, met); meets: stop on the seal's square. Same as runCard() in js/blocks-game.js."""
-    at, left, seal, beats = now
-    ops = bc_flatten(program)
-    if not ops:
-        return "empty", now, False
-    for op in ops:
+def bc_game_card(puzzle, now, program, meets=False, get=None):
+    """Runs a card. Returns (reason, now, met); meets: stop on the seal's square; get: the card that runs when Tobbo gets a present.
+    Same as runCard() in js/blocks-game.js."""
+    at, left, seal, beats, score, lives, over = now
+    met, why = False, "" if bc_flatten(program) else "empty"
+
+    def run(blocks):
+        """False: the card stops here."""
+        for b in blocks:
+            if not isinstance(b, dict):
+                go = one(b)
+            elif "if" in b:
+                go = not (score > b["n"] if b["see"] == "score" else lives == b["n"]) or run(b["do"])
+            else:
+                go = all(run(b["do"]) for _ in range(b["repeat"]))
+            if not go:
+                return False
+        return True
+
+    def one(op):
+        nonlocal at, left, score, lives, over, met, why
         why, new = bc_game_move(puzzle, at, op, puzzle["pip"])
         if why:
-            return why, (at, left, seal, beats), False
-        if new != at:
-            at, left = new, left - {new}
-            if meets and at == seal:
-                return "", (at, left, seal, beats), True
-    return "", (at, left, seal, beats), False
+            return False
+        if op == "score-up":
+            score += 1
+        elif op == "lose-life":
+            lives = max(0, lives - 1)
+        elif op in ("win", "game-over"):
+            over = "won" if op == "win" else "lost"
+            return False
+        if new == at:
+            return True
+        at, got = new, new in left
+        left = left - {new}
+        if got and get and not run(get):
+            return False
+        met = meets and at == seal
+        return not met
+    run(program)
+    return why, (at, left, seal, beats, score, lives, over), met
 
 
 def bc_game_step(puzzle, now, src, cards):
     """One tap ("key-up" ...) or one "beat". Returns (reason, now, met, reason of the meeting card, now after it).
     Same as tap() and beat() in js/blocks-game.js."""
-    program, meet = cards.get(src) or [], cards.get("meet")
+    program, meet, get = cards.get(src) or [], cards.get("meet"), cards.get("get")
     if src != "beat":
-        why, now, met = bc_game_card(puzzle, now, program, meet is not None)
+        why, now, met = bc_game_card(puzzle, now, program, meet is not None, get)
     elif not bc_flatten(program):
         why, met = "empty", False
     else:
-        (at, left, seal, beats), ops = now, bc_flatten(program)
+        (at, left, seal, beats, *numbers), ops = now, bc_flatten(program)
         why, new = bc_game_move(puzzle, seal, ops[beats % len(ops)], puzzle["seal"])
-        now, met = (at, left, new, beats + 1), meet is not None and new != seal and new == at
-    then, after = bc_game_card(puzzle, now, meet)[:2] if met else ("", now)
+        now, met = (at, left, new, beats + 1, *numbers), meet is not None and new != seal and new == at
+    then, after = bc_game_card(puzzle, now, meet, False, get)[:2] if met else ("", now)
     return why, now, met, then, after
 
 
 def bc_game_goal(puzzle, now):
-    return not now[1] and (not puzzle.get("tree") or now[0] == tuple(puzzle["tree"]))
+    """A game with the win block is won by that block, the others by getting everything."""
+    if "win" in puzzle["blocks"]:
+        return now[6] == "won"
+    return not now[6] and not now[1] and (not puzzle.get("tree") or now[0] == tuple(puzzle["tree"]))
+
+
+def bc_game_differs(a, b):
+    """What is not as it should be, or "". Same as differs() in js/blocks-game.js."""
+    if a[6] != b[6]:
+        return "over"
+    if not a[6] and (a[0], len(a[1]), a[2]) != (b[0], len(b[1]), b[2]):
+        return "wrong"
+    return "score" if a[4] != b[4] else "lives" if a[5] != b[5] else ""
 
 
 def bc_game_test(puzzle, scripts):
@@ -4710,7 +4753,6 @@ def bc_game_test(puzzle, scripts):
     if any(not bc_flatten(scripts[src]) for src in own):
         return False, "empty"
     right = {**puzzle["solution"], **{src: scripts[src] for src in own}}
-    place = lambda now: (now[0], len(now[1]), now[2])
     for play in puzzle["plays"]:
         a = b = bc_game_begin(puzzle)
         for src in play:
@@ -4718,12 +4760,12 @@ def bc_game_test(puzzle, scripts):
             why2, mid2, met2, then2, b = bc_game_step(puzzle, b, src, right)
             if why and not why2:
                 return False, why
-            if place(mid) != place(mid2) or met != met2:
-                return False, "wrong"
+            if bc_game_differs(mid, mid2) or met != met2:
+                return False, bc_game_differs(mid, mid2) or "wrong"
             if then and not then2:
                 return False, then
-            if place(a) != place(b):
-                return False, "wrong"
+            if met and bc_game_differs(a, b):
+                return False, bc_game_differs(a, b)
     return True, ""
 
 
@@ -4733,6 +4775,16 @@ def bc_one_less(program):
     for i, b in enumerate(program):
         if isinstance(b, dict):
             out += [program[:i] + [{**b, "do": inner}] + program[i + 1:] for inner in bc_one_less(b["do"])]
+    return out
+
+
+def bc_other_numbers(program):
+    """Every program with the number of one question changed by one."""
+    out = []
+    for i, b in enumerate(program):
+        if isinstance(b, dict):
+            changed = [{**b, "do": inner} for inner in bc_other_numbers(b["do"])] + ([{**b, "n": n} for n in (b["n"] - 1, b["n"] + 1) if n >= 0] if "n" in b else [])
+            out += [program[:i] + [c] + program[i + 1:] for c in changed]
     return out
 
 
@@ -4748,7 +4800,13 @@ def bc_check_game(puzzle, where):
     for key in ("tip", "win", "play"):
         if not puzzle.get(key):
             raise SystemExit(f"{where}: a game needs \"{key}\"")
-    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat"} | ({"jump", "dance", "sing"} if own else set()) | ({"back-to-start"} if "meet" in events else set()):
+    numbers = set().union(*(blocks for k, blocks in BC_NUMBER_BLOCKS.items() if k in puzzle))
+    ready = puzzle.get("ready", [])
+    if not set(ready) <= set(events) - set(own) or any(puzzle["solution"].get(src) != (puzzle.get("start") or {}).get(src) for src in ready):
+        raise SystemExit(f"{where}: a \"ready\" card has the same blocks in \"start\" and \"solution\"")
+    if numbers and "beat" in set(events) - set(ready):
+        raise SystemExit(f"{where}: in a game with a score or lives the seal's card is \"ready\" (the seal has no number blocks)")
+    if not set(puzzle["blocks"]) <= set(BC_MOVES) | {"repeat"} | numbers | ({"jump", "dance", "sing"} if own else set()) | ({"back-to-start"} if "meet" in events else set()):
         raise SystemExit(f"{where}: a game uses arrow blocks and repeat (and jump, dance and sing when it has an \"own\" card)")
     if not puzzle.get("presents"):
         raise SystemExit(f"{where}: a game needs at least one present to get")
@@ -4758,16 +4816,18 @@ def bc_check_game(puzzle, where):
         raise SystemExit(f"{where}: \"solution\" needs one list of blocks for each button")
     if any(bc_count(p) > BC_RULES["max_blocks"] for p in [*solution.values(), *start.values()]):
         raise SystemExit(f"{where}: more than {BC_RULES['max_blocks']} blocks in one card")
-    if not set().union(*(bc_used(p) for p in [*solution.values(), *start.values()])) <= set(puzzle["blocks"]):
+    if not set().union(*(bc_used(cards[src]) for cards in (solution, start) for src in set(events) - set(ready))) <= set(puzzle["blocks"]):
         raise SystemExit(f"{where}: the solution or the starter uses a block the child does not have")
     plays = puzzle.get("plays") or []
-    if not 1 <= len(plays) <= 3 or {s for taps in plays for s in taps} - {"beat"} != set(events) - set(own) - {"beat", "meet"} or "beat" in events and not any("beat" in taps for taps in plays):
+    if not 1 <= len(plays) <= 3 or {s for taps in plays for s in taps} - {"beat"} != set(events) - set(own) - {"beat", "meet", "get"} or "beat" in events and not any("beat" in taps for taps in plays):
         raise SystemExit(f"{where}: \"plays\" is 1 to 3 lists of taps that use every button (not the \"own\" ones), and the beat if there is one")
     puzzle = {**puzzle, "solution": solution}
     won = meeting = False
     for taps in plays:
         now = bc_game_begin(puzzle)
         for src in taps:
+            if now[6]:
+                raise SystemExit(f"{where}: a test play goes on after the game is over")
             why, _, met, then, now = bc_game_step(puzzle, now, src, solution)
             meeting = meeting or met
             if why or then:
@@ -4781,9 +4841,9 @@ def bc_check_game(puzzle, where):
         raise SystemExit(f"{where}: the solution does not work")
     if bc_game_test(puzzle, start)[0]:
         raise SystemExit(f"{where}: the starter blocks already solve the puzzle")
-    for src in set(events) - set(own):
-        if any(bc_game_test(puzzle, {**solution, src: less})[0] for less in bc_one_less(solution[src])):
-            raise SystemExit(f"{where}: the test plays also work with a block missing from {src}")
+    for src in set(events) - set(own) - set(ready):
+        if any(bc_game_test(puzzle, {**solution, src: less})[0] for less in bc_one_less(solution[src]) + bc_other_numbers(solution[src])):
+            raise SystemExit(f"{where}: the test plays also work with a block missing from {src}, or another number")
 
 
 def bc_check_game_lesson(lesson, where):
@@ -4802,8 +4862,10 @@ def bc_check_game_lesson(lesson, where):
         taps = [step["tap"]] if isinstance(step.get("tap"), str) else step.get("tap", [])
         if set(cards) != set(lesson["events"]) or len(acts) > 1 or bool(acts) != bool(taps) or acts and not step.get("end") or "try" in step and not isinstance(step["tap"], str):
             raise SystemExit(f"{where} lesson step {n}: every button has a card, and run, try or ask (only one) needs \"tap\" and \"end\"")
-        if step.get("point") and step["point"].split(".")[0] not in lesson["events"]:
-            raise SystemExit(f"{where} lesson step {n}: \"point\" is a card or a block in it, like key-up or key-up.0")
+        if step.get("point") and step["point"].split(".")[0] not in lesson["events"] + [k for k in BC_NUMBER_BLOCKS if k in lesson]:
+            raise SystemExit(f"{where} lesson step {n}: \"point\" is a card or a block in it, like key-up or key-up.0, or the score or the lives")
+        if any(bc_used(p) & blocks for p in cards.values() for k, blocks in BC_NUMBER_BLOCKS.items() if k not in lesson):
+            raise SystemExit(f"{where} lesson step {n}: blocks about the score or the lives need \"score\" or \"lives\" in the lesson")
         now = bc_game_begin(lesson)
         for src in taps:
             why, _, _, then, now = bc_game_step(lesson, now, src, cards)
@@ -4870,7 +4932,7 @@ def bc_check_puzzle(puzzle, where, need_present=True):
             raise SystemExit(f"{where}: a map's \"facing\" is up, right, down or left")
         if "until-tree" in puzzle["blocks"] and not all(b.get("tree") for b in puzzle["boards"]):
             raise SystemExit(f"{where}: the until tree block needs a tree on every map")
-    elif any(b.startswith(("if-", "until-")) for b in puzzle.get("blocks", [])) and "example" not in puzzle:     # (a build puzzle: the child makes the map)
+    elif any(b.startswith(("if-", "until-")) for b in puzzle.get("blocks", [])) and "example" not in puzzle and kind != "game":     # (a build puzzle: the child makes the map)
         raise SystemExit(f"{where}: an if or repeat until puzzle needs \"boards\" (one program for 2 or 3 maps)")
     maps = bc_boards(puzzle)
     for n, board in enumerate(maps, 1):

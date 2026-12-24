@@ -10535,3 +10535,70 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 @media (prefers-reduced-motion: reduce) { .bc-seal, .bc-seal svg, .bc-app--game .bc-pip svg { transition-duration: .15s; } }
 .bc-block--back-to-start .bc-block-word { line-height: 1; white-space: normal; text-align: center; }     /* a long name: two lines, with a smaller picture */
 .bc-block--back-to-start:not(.bc-block--mini) .bc-block-ico { height: 42%; }
+/* Section 3, Keep the Score: .bc-hud is the score and the lives above the snow, .bc-ask-num the number in an If score or If lives block,
+   .bc-end the words at the end of a game, .bc-ready-cards the small cards that are already done. */
+.bc-hud { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.bc-hud[hidden] { display: none; }
+.bc-hud-part { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 2px 12px; border: 3px solid var(--border); border-radius: 12px; background: var(--bg); }
+.bc-hud-part strong { min-width: 1ch; font-size: 1.5rem; line-height: 1; }
+.bc-hud-part svg { width: 22px; height: 22px; }
+.bc-hud-star { fill: #fbbf24; stroke: #b45309; stroke-width: 3; }
+.bc-hud-heart { fill: #ef4444; stroke: #b91c1c; stroke-width: 3; }
+.bc-hud-heart.is-gone { fill: none; stroke: var(--text-muted); stroke-dasharray: 7 5; }
+.bc-hud-part.is-pop { animation: bc-hud-pop .35s ease; }
+.bc-hud-part.is-wrong { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239, 68, 68, .35); }
+@keyframes bc-hud-pop { 40% { transform: scale(1.15); } }
+.bc-end { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(15, 23, 42, .78); color: #fff; font-size: clamp(1.5rem, 7vw, 2.8rem); font-weight: 800; pointer-events: none; }
+.bc-end.is-won { background: rgba(21, 101, 52, .82); }
+.bc-block--score-up { background: #15803d; box-shadow: 0 5px 0 #14532d; }
+.bc-block--score-up:active { box-shadow: 0 2px 0 #14532d; }
+.bc-block--win { background: #a16207; box-shadow: 0 5px 0 #713f12; }
+.bc-block--win:active { box-shadow: 0 2px 0 #713f12; }
+.bc-block--lose-life { background: #be185d; box-shadow: 0 5px 0 #831843; }
+.bc-block--lose-life:active { box-shadow: 0 2px 0 #831843; }
+.bc-block--game-over { background: #334155; box-shadow: 0 5px 0 #0f172a; }
+.bc-block--game-over:active { box-shadow: 0 2px 0 #0f172a; }
+.bc-block--if-score, .bc-block--if-lives { background: var(--bc-if); box-shadow: 0 5px 0 var(--bc-if-edge); border-radius: 8px 24px 8px 24px; }
+.bc-block--if-score:active, .bc-block--if-lives:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
+.bc-app--game .bc-if { position: relative; flex-wrap: wrap; }
+.bc-app--game .bc-if > .bc-loop-head { flex-direction: row; }
+.bc-ask-num { display: flex; align-items: center; gap: 4px; }
+.bc-ask-num .bc-loop-count { min-width: 72px; min-height: 44px; justify-content: center; }
+.bc-ask-num .bc-loop-count, .bc-ask-num .bc-loop-step { border-color: var(--bc-if); }
+.bc-ask-num .bc-loop-word { font-size: .85rem; font-weight: 700; white-space: nowrap; }
+.bc-if[data-answer]::after { content: attr(data-answer); position: absolute; top: -12px; right: 8px; z-index: 2; padding: 2px 12px; border-radius: 12px; background: #475569; color: #fff; font-weight: 800; }
+.bc-if[data-answer="Yes"]::after { background: #15803d; }
+.bc-ready-cards { display: flex; flex-wrap: wrap; gap: 6px; }
+.bc-ready-title { flex: 1 0 100%; margin: 4px 0 0; color: var(--text-muted); font-size: .95rem; font-weight: 700; }
+.bc-app--game .bc-ready-cards .bc-event { flex: 0 1 auto; gap: 4px; padding: 3px; border-width: 2px; border-radius: 12px; }
+.bc-app--game .bc-ready-cards .bc-event-head { width: 46px; padding: 2px; }
+.bc-app--game .bc-ready-cards .bc-event-when { font-size: .7rem; }
+.bc-app--game .bc-ready-cards .bc-event-pic { width: 28px; height: 28px; }
+.bc-app--game .bc-ready-cards .bc-event-body { min-height: 0; padding: 2px 4px 6px; gap: 8px 4px; border: 0; }
+.bc-app--game .bc-ready-cards .bc-block:not(.bc-block--mini) { width: 44px; height: 46px; padding: 4px 1px 3px; border-radius: 10px; }
+.bc-app--game .bc-ready-cards .bc-block-word { font-size: .7rem; }
+.bc-app--game .bc-ready-cards .bc-block--score-up:not(.bc-block--mini) { width: 54px; }
+.bc-app--game .bc-ready-cards .bc-loop-steps { display: none; }
+@media (max-width: 420px) {
+  .bc-hud-part { min-height: 34px; padding: 1px 9px; gap: 4px; font-size: 1rem; }
+  .bc-hud-part strong { font-size: 1.3rem; }
+  .bc-hud-part svg { width: 18px; height: 18px; }
+  .bc-app--game .bc-event-body .bc-block--score-up:not(.bc-block--mini) { width: 56px; }
+  .bc-app--numbers .bc-teach .bc-teach-answer { min-width: 48px; padding: 6px 10px; font-size: 1rem; }     /* three answers on one row */
+}
+@media (max-width: 420px), (min-width: 900px) and (max-width: 1199px) {     /* a narrow code box */
+  .bc-app--game .bc-if { gap: 3px; padding: 3px; }     /* the block, its number and both buttons on one row */
+  .bc-app--game .bc-if > .bc-loop-head, .bc-ask-num, .bc-ask-num .bc-loop-steps { gap: 2px; }
+  .bc-ask-num .bc-loop-count { min-width: 58px; padding: 2px 1px; }
+  .bc-ask-num .bc-loop-word { font-size: .74rem; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .bc-app--numbers .bc-if > .bc-loop-head > .bc-block:not(.bc-block--mini) { width: 76px; }
+  .bc-app--lesson.bc-app--numbers .bc-event .bc-block:not(.bc-block--mini) { width: 68px; height: 66px; }     /* the box beside its question, so all of the lesson is on screen */
+  .bc-app--lesson.bc-app--numbers .bc-if > .bc-loop-body { min-width: 0; }
+  .bc-app--lesson.bc-app--numbers .bc-event-head { width: 66px; }
+  .bc-app--lesson.bc-app--numbers .bc-block-word { font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bc-hud-part.is-pop { animation: none; } }
+.bc-block--lose-life .bc-block-word, .bc-block--game-over .bc-block-word { line-height: 1; white-space: normal; text-align: center; }
+.bc-block--lose-life:not(.bc-block--mini) .bc-block-ico, .bc-block--game-over:not(.bc-block--mini) .bc-block-ico { height: 42%; }
