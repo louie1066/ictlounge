@@ -7,8 +7,8 @@ from pathlib import Path
 from make_access_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "access-course"
-BUILT = {1: "section-1-meet-access"}   # section number -> its picture
-PRACTICE_TEXT = {}   # when the practice file is not the project
+BUILT = {1: "section-1-meet-access", 2: "section-2-build-a-table"}   # section number -> its picture
+PRACTICE_TEXT = {2: "First mend the table Friends, then build the table Games."}   # when the practice file is not the project
 SECTIONS = [
     ("Meet Access", "Find out what a database is, find your way around the Access window, move around a table, and add, change, delete and save records."),
     ("Build a Table", "Plan the fields, choose data types, and make a table of your own with a primary key."),

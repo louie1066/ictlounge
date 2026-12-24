@@ -50,7 +50,36 @@ async def main():
                         if await pg.is_checked(c) != (v == "Yes"): await press(c)
                     else:
                         await press(c); await pg.keyboard.press("Control+a"); await pg.keyboard.type(v)
+            async def row_of(name): return 1 + await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-design [data-d='n']\")].findIndex(x=>x.value===n)", [CUR.strip(), name])
+            async def design(row, pairs):   # one row of Design View, and the properties under it
+                at = lambda col: CUR + f".acc-design tbody tr:nth-child({row}) [data-d='{col}']"
+                for x in re.split(r", (?=(?:Field Name|Data Type|Field Size|Format|Description) = )", pairs):
+                    k, v = x.split(" = ", 1)
+                    if k in ("Field Name", "Description"): await press(at("n" if k == "Field Name" else "d")); await pg.keyboard.press("Control+a"); await pg.keyboard.type(v)
+                    elif k == "Data Type": await pg.select_option(at("t"), label=v); await pg.focus(at("t"))
+                    else:
+                        if await pg.locator(at("n")).evaluate("e=>!e.closest('tr').classList.contains('is-cur')"): await press(at("n"))
+                        p1 = CUR + f".acc-props [data-p='{'s' if k == 'Field Size' else 'f'}']"
+                        if await pg.locator(p1).evaluate("e=>e.tagName") == "SELECT": await pg.select_option(p1, label=v)
+                        else: await pg.fill(p1, v); await pg.keyboard.press("Tab")
             for l in st["solution"]:
+                if l == "[Create a table in Design View]": await press(CUR + ".acc-rb-create"); continue
+                if l == "[Go to Datasheet View]" or re.match(r"\[Open .+ in Design View\]", l): await press(CUR + ".acc-rb-design"); continue
+                m = re.match(r"New field: (.+)", l)
+                if m: await design(await pg.locator(CUR + ".acc-design tbody tr").count(), m[1]); continue
+                m = re.match(r"Field (.+?): (.+)", l)
+                if m: await design(await row_of(m[1]), m[2]); continue
+                m = re.match(r"Delete field (.+)", l)
+                if m: await press(CUR + f".acc-design tbody tr:nth-child({await row_of(m[1])}) [data-d='n']"); await press(CUR + ".acc-rb-remove"); await press(CUR + ".acc-yes"); continue
+                m = re.match(r"\[Primary Key: (.+)\]", l)
+                if m: await press(CUR + f".acc-design tbody tr:nth-child({await row_of(m[1])}) [data-d='n']"); await press(CUR + ".acc-rb-key"); continue
+                m = re.match(r"\[Save (?!the database)(.+?)(?: as (.+))?\]", l)
+                if m and await pg.locator(CUR + ".acc-design").count():
+                    if phone: await pg.tap(CUR + ".acc-rb-save")
+                    else: await pg.keyboard.press("Control+s")
+                    if m[2]: await pg.fill(CUR + ".acc-card input", m[2]); await press(CUR + ".acc-ok")
+                    if await pg.locator(CUR + ".acc-card:visible").count(): await press(CUR + ".acc-no")   # no primary key for now
+                    continue
                 m = re.match(r"\[Open (.+)\]", l)
                 if m:
                     if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
@@ -94,7 +123,7 @@ async def main():
                     await pg2.click(CUR + "[data-help=copy]"); ok(await submit(pg2), tid + ": the copied solution passes"); ok(not pg2.errs, tid + ": ladder errors", pg2.errs)
                     await pg.context.close(); await pg2.context.close()
         # Reset, Undo reset, a wrong value with Submit, full screen with Esc
-        les = next(x for x in LESSONS); i = next(k for k, s in enumerate(les["steps"]) if s["type"] == "code")
+        les = json.loads((C / "section-1.json").read_text(encoding="utf-8"))["lessons"][0]; i = next(k for k, s in enumerate(les["steps"]) if s["type"] == "code")
         pg = await page(1280, "light", les["id"], i); one = CUR + ".acc-grid tbody tr:nth-child(1) [data-f='1']"; was = await pg.input_value(one)
         await pg.click(one); await pg.keyboard.press("End"); await pg.keyboard.type("zz"); await pg.keyboard.press("ArrowDown")
         await pg.click(CUR + ".pc-reset-row button >> nth=1"); ok(await pg.input_value(one) == was, "Reset database"); await pg.click(CUR + ".pc-reset-row button >> nth=0"); ok(await pg.input_value(one) == was + "zz", "Undo reset")
@@ -109,9 +138,9 @@ async def main():
                     pg = await page(w, theme, les, 0); steps = await pg.locator(".pc-step").count()
                     for k in range(max(1, steps)):
                         if steps: await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", k); await pg.wait_for_timeout(50)
-                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.acc-recbar').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
+                        over = await pg.evaluate("()=>{const e=document.documentElement;let m=e.scrollWidth-e.clientWidth;document.querySelectorAll('.pc-step.is-current .pc-code,.pc-step.is-current .wd-ribbon,.pc-step.is-current .acc-app,.pc-step.is-current .acc-recbar,.pc-step.is-current .acc-sidelist,.pc-step.is-current .acc-props,.acc-recbar').forEach(x=>{if(x.offsetWidth)m=Math.max(m,x.scrollWidth-x.clientWidth-1)});return m}")
                         ok(over <= 1, f"too wide: {les} step {k + 1} at {w} {theme}", over)
-                        cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid .acc-cell,.acc-grid thead th')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
+                        cut = await pg.evaluate("()=>[...document.querySelectorAll('.acc-grid input.acc-cell:not([data-d=d]),.acc-grid thead th')].filter(c=>c.offsetWidth&&c.scrollWidth>c.clientWidth+1).map(c=>c.value||c.textContent)")
                         ok(not cut, f"cut-off words: {les} step {k + 1} at {w}", cut)
                         if SHOTS and ((w, theme) in ((390, "light"), (1280, "dark"), (768, "light"))) and steps: await pg.screenshot(path=SHOTS / f"{les}-{k + 1}-{w}-{theme}.png", full_page=True)
                     if SHOTS and not steps and w in (390, 1280): await pg.screenshot(path=SHOTS / f"{les}-{w}-{theme}.png", full_page=True)

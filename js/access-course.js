@@ -9,9 +9,9 @@
    Parts of this file:
    1. Values: the data types, reading what was typed, showing a value
    2. The database as data: starting state, saved work
-   3. Checks for Submit: records, record, unchanged, complete, current, open, saved, object_saved, enabled
+   3. Checks for Submit: records, record, unchanged, complete, current, open, saved, object_saved, enabled, field, fields, primary_key
    4. Solutions as text
-   5. The window: ribbon, Navigation Pane, tabs, datasheet, record buttons, status bar, boxes that ask something
+   5. The window: ribbon, Navigation Pane, tabs, datasheet, Design View, record buttons, status bar, boxes that ask something
    6. Task editor (Submit, Full screen, Reset, Undo reset) and examples on the page ([data-acc-base])
 
    Content format (content/access-course/section-N.json), for a code step or an example:
@@ -29,11 +29,17 @@
      "tools": []              leaves out New and Delete. "tools": ["new"] or ["delete"] keeps one of them. Left out: both
      "save": {"folders": ["Documents", "Rescue"], "folder": "Documents"}   gives the button Save Database As
      "bar": true              the yellow message bar with Enable Content
+     "design": true           the button that changes between Datasheet View and Design View
+     "create": true           the button Table Design, which starts a new table in Design View ("tables" can then be an empty list)
+   A field can have a third part with its design: ["ItemName", "text", {"size": 30, "format": "", "desc": "The name on the bag"}]. "size" is a number of
+   characters for text, and "Long Integer" (the default) or "Double" for a number. "format": see FORMATS. "view": "design" in a table opens it in Design View.
      "queries": [{"name": "Dogs", "of": "Animals", "fields": ["AnimalName", "Age"], "where": {"Species": "Dog"}}]
      "forms": [{"name": "Animal form", "of": "Animals"}]
      "reports": [{"name": "Animal list", "of": "Animals", "title": "All our animals", "fields": ["AnimalName", "Species"]}]   these three can be opened and read, not changed
    A task's "solution" is a list of steps, done in order:
      "[Open Animals]", "[Close Animals]", "[Go to record 3]", "Record 3: Age = 5, Adopted = Yes", "New record: AnimalName = Poppy, Age = 2", "Delete record 4",
+     Design View: "[Create a table in Design View]", "[Open Animals in Design View]", "[Go to Datasheet View]", "New field: Field Name = Fee, Data Type = Currency",
+     "Field Fee: Field Name = Price, Field Size = 30, Format = Medium Date, Description = What it costs", "Delete field Fee", "[Primary Key: ItemID]", "[Save Animals]".
      "[Save Table1 as Visits]", "[Save the database as willow-lane in Rescue]", "[Enable Content]". A name in brackets can follow a record number: "Record 3 (Biscuit): Age = 5".
      Steps with records work on the table that is open. */
 (function () {
@@ -47,17 +53,25 @@
   function tidy(s) { return String(s == null ? "" : s).replace(/[\u00a0\s]+/g, " ").trim(); }
   function same(a, b) { return tidy(a).toLowerCase() === tidy(b).toLowerCase(); }
 
+  var TYPES = { text: "Short Text", long: "Long Text", number: "Number", date: "Date/Time", money: "Currency", auto: "AutoNumber", yesno: "Yes/No" };   // in the order of the list in Access
+  var FORMATS = { number: ["Fixed", "Standard"], money: ["Currency", "Fixed", "Standard"], date: ["Long Date", "Medium Date"] }, SIZES = ["Long Integer", "Double"];
+  var WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function commas(n) { return Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function whole(n) { var r = Math.round(n); return Math.abs(n % 1) === 0.5 && r % 2 ? r - 1 : r; }   // Long Integer: Access rounds a half to the even number
+
   // What was typed -> {v: the value (null for an empty field)} or {bad: what to tell the learner}
-  function readValue(type, raw, field) {
+  function readValue(type, raw, field, size) {
     var s = tidy(raw), m, n;
     if (type === "yesno") { return { v: raw === true || /^(yes|true|on)$/i.test(s) }; }
     if (s === "") { return { v: null }; }
     if (type === "number" || type === "money" || type === "auto") {
       m = s.replace(type === "money" ? /^[$\u00a3\u20ac]\s*/ : /^$/, "").replace(/,(?=\d{3}\b)/g, "");
       if (!/^-?(\d+\.?\d*|\.\d+)$/.test(m)) { return { bad: field + " holds numbers. \u201c" + s + "\u201d is not a number, so type it in digits, or press Esc." }; }
-      return { v: Number(m) };
+      return { v: size === "Long Integer" ? whole(Number(m)) : Number(m) };
     }
     if (type === "date") {
+      s = s.replace(/^[a-z]+day,?\s+/i, "");   // the name of the day in a Long Date
       m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
       if (m) { m = [0, m[3], MONTHS[m[2] - 1] || "", m[1]]; } else { m = /^(\d{1,2})[\s\-\/.]+([a-z]{3})[a-z]*[\s\-\/.,]+(\d{4}|\d{2})$/i.exec(s); }
       n = m ? MONTHS.map(function (x) { return x.toLowerCase(); }).indexOf(m[2].toLowerCase()) : -1;
@@ -67,25 +81,96 @@
       }
       return { bad: field + " holds dates. Type a date like 5-Mar-2026, or press Esc." };
     }
-    return s.length > 255 && type === "text" ? { bad: "A Short Text field holds up to 255 characters." } : { v: s };
+    return type === "text" && s.length > (size || 255) ? { bad: field + " holds up to " + (size || 255) + " characters." } : { v: s };
   }
-  function showValue(type, v) {
+  function showValue(type, v, format) {
     if (type === "yesno") { return v ? "Yes" : "No"; }
     if (v === null || v === undefined) { return ""; }
-    if (type === "money") { return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    if (format === "Fixed") { return v.toFixed(2); }
+    if (format === "Standard") { return (v < 0 ? "-" : "") + commas(v); }
+    if (type === "date" && format === "Long Date") { return WEEK[new Date(v + "T00:00:00Z").getUTCDay()] + ", " + +v.slice(8) + " " + LONG[+v.slice(5, 7) - 1] + " " + v.slice(0, 4); }
+    if (type === "date" && format === "Medium Date") { return v.slice(8) + "-" + MONTHS[+v.slice(5, 7) - 1] + "-" + v.slice(2, 4); }
+    if (type === "money") { return (v < 0 ? "-$" : "$") + commas(v); }
     if (type === "date") { return +v.slice(8) + "-" + MONTHS[+v.slice(5, 7) - 1] + "-" + v.slice(0, 4); }
     return String(v);
   }
 
+  function shown(f, v) { return showValue(f.t, v, f.f); }
+  function read(f, raw) { return readValue(f.t, raw, f.n, f.s); }
+
   /* ---------- 2. The database as data ---------- */
 
-  // A table: {name, fields: [{n, t}], key, rows: [{k: a number that never changes, from: its place at the start (-1: new), v: [values]}], next, unsaved, lock}
+  // A table: {name, fields: [{n: name, t: type, s: size, f: format, d: description, from: its place at the start (-1: new)}], key, rows: [{k: a number that never changes, from: its place at the start (-1: new), v: [values]}], next, unsaved, lock,
+  // view: "design" in Design View, draft: the design while it is changed (a list of fields; id: its place in fields, pk: the primary key), added: made by the learner}
   function readTable(x) {
-    var fields = x.fields.map(function (f) { return { n: f[0], t: f[1] || "text" }; }), k = 0;
+    var fields = x.fields.map(function (f, i) { return makeField(f[0], f[1] || "text", f[2], i); }), k = 0;
     var auto = fields.map(function (f) { return f.t; }).indexOf("auto");
     var rows = (x.rows || []).map(function (r, i) { return { k: ++k, from: i, v: fields.map(function (f, j) { return r[j] === undefined ? (f.t === "yesno" ? false : null) : r[j]; }) }; });
-    return { name: x.name, first: x.name, fields: fields, key: x.key || (auto >= 0 ? fields[auto].n : ""), rows: rows, count: k, lock: x.lock || false, unsaved: !!x.unsaved,
+    var t = { name: x.name, first: x.name, fields: fields, key: x.key !== undefined ? x.key : (auto >= 0 ? fields[auto].n : ""), rows: rows, count: k, lock: x.lock || false, unsaved: !!x.unsaved,
       next: x.next || rows.reduce(function (m, r) { return auto >= 0 ? Math.max(m, r.v[auto] + 1) : m; }, 1) };
+    if (x.view === "design") { toDesign(t); }
+    return t;
+  }
+  function makeField(n, type, x, from) { x = x || {}; return { n: n, t: type, s: x.size || (type === "text" ? 255 : type === "number" ? "Long Integer" : ""), f: x.format || (type === "money" ? "Currency" : ""), d: x.desc || "", from: from }; }
+
+  // Design View. The learner changes a copy (draft), and saving puts it in the table
+  function draftOf(t) { return t.fields.map(function (f, i) { return { id: i, n: f.n, t: f.t, s: f.s, f: f.f, d: f.d, from: f.from, pk: same(f.n, t.key) }; }); }
+  function toDesign(t) { t.view = "design"; t.draft = t.draft || draftOf(t); }
+  function dirty(t) { return !!t.draft && (JSON.stringify(t.draft) !== JSON.stringify(draftOf(t)) || !!t.added && t.unsaved && t.draft.length > 0); }
+  function toSheet(t) { t.view = ""; t.draft = null; }
+  function newTable(st) {   // Create > Table Design
+    var n = 1, t;
+    while (tableOf(st, "Table" + n)) { n++; }
+    t = { name: "Table" + n, first: "", fields: [], key: "", rows: [], count: 0, lock: false, unsaved: true, next: 1, added: true };
+    toDesign(t);
+    st.tabs.push(t);
+    openIn(st, t.name);
+    return t;
+  }
+  function retype(f, type) { var x = makeField(f.n, type, { desc: f.d }, f.from); f.t = type; f.s = x.s; f.f = x.f; }
+  function convert(v, a, b) {   // a value when its field a becomes field b -> [the new value, true when a part is lost]
+    var r, w;
+    if (v === null || b.t === "auto") { return [b.t === "yesno" ? false : v, false]; }
+    if (b.t === "text" || b.t === "long") { r = a.t === b.t ? v : showValue(a.t, v); w = b.t === "text" ? r.slice(0, b.s) : r; return [w, w !== r]; }
+    if (a.t === "yesno" && b.t !== "yesno") { return b.t === "date" ? [null, true] : [v ? -1 : 0, false]; }
+    if (b.t === "yesno") { return a.t === "yesno" ? [v, false] : typeof v === "number" ? [v !== 0, false] : /^(yes|true|on|no|false|off)$/i.test(v) ? [/^(yes|true|on)$/i.test(v), false] : [false, true]; }
+    if (b.t === "date") { r = a.t === "date" ? { v: v } : typeof v === "number" ? { bad: 1 } : readValue("date", v, ""); }
+    else { r = a.t === "date" ? { bad: 1 } : readValue(b.t, String(v), "", b.s); }
+    return r.bad ? [null, true] : [r.v, typeof v === "number" && r.v !== v];
+  }
+  function losses(t) {   // the values that saving this design cuts or removes
+    var out = [];
+    t.rows.forEach(function (r) { t.draft.forEach(function (f) { if (f.id >= 0 && convert(r.v[f.id], t.fields[f.id], f)[1]) { out.push(showValue(t.fields[f.id].t, r.v[f.id])); } }); });
+    return out;
+  }
+  function fieldNameProblem(list, i) {
+    var n = list[i].n;
+    if (!n) { return "This field has no name. Type a Field Name."; }
+    if (n.length > 64 || /[.!`\[\]]/.test(n)) { return "A field name can have up to 64 characters, and none of these: . ! ` [ ]"; }
+    return list.some(function (f, k) { return k !== i && same(f.n, n); }) ? "There is already a field called " + n + ". Each field needs its own name." : "";
+  }
+  function designProblem(t) {   // {i: the field, bad: what to tell the learner}, or null when the design can be saved
+    var i, p, seen = {}, d = t.draft;
+    if (!d.length) { return { i: 0, bad: "A table needs at least one field. Type a Field Name first." }; }
+    for (i = 0; i < d.length; i++) { p = fieldNameProblem(d, i); if (p) { return { i: i, bad: p }; } }
+    for (i = 0; i < d.length && !d[i].pk; i++) { /* the primary key */ }
+    if (i === d.length || d[i].t === "auto") { return null; }
+    p = t.rows.some(function (r) {
+      var v = d[i].id < 0 ? null : convert(r.v[d[i].id], t.fields[d[i].id], d[i])[0], k = String(v).toLowerCase();
+      if (v === null || seen["k" + k]) { p = v; return true; }
+      seen["k" + k] = 1;
+      return false;
+    });
+    return p ? { i: i, bad: d[i].n + " cannot be the primary key: two records have the same value, or a record has none. Choose a different field." } : null;
+  }
+  function applyDesign(t, name, st) {   // the draft becomes the design of the table, and the records follow
+    var d = t.draft, old = t.fields, auto = d.map(function (f) { return f.t; }).indexOf("auto"), fresh = auto >= 0 && (d[auto].id < 0 || old[d[auto].id].t !== "auto");
+    t.rows.forEach(function (r, i) { r.v = d.map(function (f, j) { return j === auto && fresh ? i + 1 : f.id < 0 ? (f.t === "yesno" ? false : null) : convert(r.v[f.id], old[f.id], f)[0]; }); });
+    t.fields = d.map(function (f) { return { n: f.n, t: f.t, s: f.s, f: f.f, d: f.d, from: f.from }; });
+    t.key = (d.filter(function (f) { return f.pk; })[0] || { n: "" }).n;
+    if (fresh) { t.next = t.rows.length + 1; }
+    if (name) { renameIn(st, t, name); }
+    t.draft = draftOf(t);
   }
   function startState(base) {
     var tabs = ((base && base.tables) || []).map(readTable), open = !base || base.open === undefined ? [tabs[0] && tabs[0].name] : [].concat(base.open || []);
@@ -111,16 +196,21 @@
 
   function stamp(base) { var s = JSON.stringify([(base && base.tables) || [], (base && base.file) || ""]), h = 7; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) >>> 0; } return h.toString(36); }
   function pack(st, base) {
-    return JSON.stringify({ b: stamp(base), t: st.tabs.map(function (t) { return { n: t.name, u: t.unsaved ? 1 : 0, x: t.next, r: t.rows.map(function (r) { return [r.from].concat(r.v); }) }; }), o: st.open, a: st.act, c: st.cur, e: st.on ? 1 : 0, f: st.file });
+    return JSON.stringify({ b: stamp(base), t: st.tabs.map(function (t) { 
+      var x = { n: t.name, u: t.unsaved ? 1 : 0, x: t.next, r: t.rows.map(function (r) { return [r.from].concat(r.v); }) };
+      if (base && (base.design || base.create)) { x.d = [t.fields, t.key, t.view || "", t.draft || 0, t.added ? 1 : 0]; }
+      return x; }), o: st.open, a: st.act, c: st.cur, e: st.on ? 1 : 0, f: st.file });
   }
   function writeEdits(st, base) { var s = pack(st, base); return s === pack(startState(base), base) ? "" : s; }
   function readEdits(code, base) {   // saved work -> a state, or null when there is none (or when the task has changed since)
     var e, st = startState(base);
     try { e = code ? JSON.parse(code) : null; } catch (x) { return null; }
-    if (!e || e.b !== stamp(base) || !Array.isArray(e.t) || e.t.length !== st.tabs.length) { return null; }
+    if (!e || e.b !== stamp(base) || !Array.isArray(e.t) || e.t.length < st.tabs.length) { return null; }
+    e.t.slice(st.tabs.length).forEach(function () { newTable(st); });
     st.tabs.forEach(function (t, i) {
       var x = e.t[i];
       t.name = x.n; t.unsaved = !!x.u; t.next = x.x; t.count = 0;
+      if (x.d) { t.fields = x.d[0]; t.key = x.d[1]; t.view = x.d[2]; t.draft = x.d[3] || null; t.added = !!x.d[4]; }
       t.rows = x.r.map(function (r) { return { k: ++t.count, from: r[0], v: r.slice(1) }; });
     });
     st.open = e.o || []; st.act = e.a || ""; st.cur = e.c || {}; st.on = !!e.e; st.file = e.f || st.file;
@@ -150,10 +240,14 @@
      open: the object "name" is the one you see
      saved: the database file has the name "name" (or one of a list) and is in "folder"
      object_saved: the new table was saved with the name "name"
-     enabled: Enable Content was clicked ("not": true for not clicked) */
+     enabled: Enable Content was clicked ("not": true for not clicked)
+     The design of a table, as it was saved:
+     field: the field "name" (or one of a list) has "is": {"type", "size" (or [smallest, biggest]), "format", "desc": true for any description}.
+       "from": the name it had at the start, so its data is still there. "gone": true when there must be no such field
+     fields: how many fields ("is"). primary_key: the primary key is the field "name" */
   function runCheck(c, st, base) {
     var t = c.table ? tableOf(st, c.table) : st.tabs[0], start = startState(base), got = "", ok = false, rows;
-    if (/^(records|record|unchanged|complete|current)$/.test(c.type) && !t) { return [false, "not there"]; }
+    if (/^(records|record|unchanged|complete|current|field|fields|primary_key)$/.test(c.type) && !t) { return [false, "not there"]; }
     if (c.type === "records") {
       rows = t.rows.filter(function (r) { return fits(t, r.v, c.find); });
       got = rows.length;
@@ -163,14 +257,17 @@
       ok = rows.some(function (r) { return fits(t, r.v, c.is); });
       if (!ok && rows.length) {
         var bad = Object.keys(c.is).filter(function (n) { var one = {}; one[n] = c.is[n]; return !fits(t, rows[0].v, one); })[0], f = fieldAt(t, bad);
-        got = f < 0 ? "not there" : showValue(t.fields[f].t, rows[0].v[f]) || "empty";
+        got = f < 0 ? "not there" : shown(t.fields[f], rows[0].v[f]) || "empty";
       } else if (!ok) { got = "not in the table"; }
     } else if (c.type === "unchanged") {
       var was = start.tabs[st.tabs.indexOf(t)];
       rows = was.rows.filter(function (r) {
         if ((c.except || []).some(function (x) { return fits(was, r.v, x); })) { return false; }
         var now = t.rows.filter(function (x) { return x.from === r.from; })[0];
-        return !now || JSON.stringify(now.v) !== JSON.stringify(r.v);
+        return !now || t.fields.some(function (f, j) {   // a deleted field, or one that is new, does not count here
+          var w = f.from < 0 ? null : r.v[f.from];
+          return f.from >= 0 && (f.t === was.fields[f.from].t ? now.v[j] !== w : showValue(f.t, now.v[j]) !== showValue(was.fields[f.from].t, w));
+        });
       });
       ok = !rows.length;
       if (!ok) { got = nameOf(was, rows[0]); }
@@ -191,10 +288,23 @@
       ok = folderOk && [].concat(c.name).some(function (n) { return same(n, st.file.name); });
       got = st.file.name + ".accdb in " + (st.file.folder || "Documents");
     } else if (c.type === "object_saved") {
-      ok = st.tabs.some(function (x, i) { return start.tabs[i].unsaved && !x.unsaved && [].concat(c.name).some(function (n) { return same(n, x.name); }); });
-      var u = st.tabs.filter(function (x, i) { return start.tabs[i].unsaved; })[0];
+      ok = st.tabs.some(function (x, i) { return (x.added || start.tabs[i].unsaved) && !x.unsaved && [].concat(c.name).some(function (n) { return same(n, x.name); }); });
+      var u = st.tabs.filter(function (x, i) { return x.added || start.tabs[i].unsaved; })[0];
       got = !u ? "not there" : u.unsaved ? "not saved yet" : "called " + u.name;
+    } else if (c.type === "field") {
+      var names = [].concat(c.name), fd = t.fields.filter(function (f) { return names.some(function (n) { return same(n, f.n); }); })[0], is = c.is || {};
+      if (c.gone) { ok = !fd; got = "still there"; }
+      else if (!fd) { got = "not there"; }
+      else if (c.from && (fd.from < 0 || !same(start.tabs[st.tabs.indexOf(t)].fields[fd.from].n, c.from))) { got = "a new field without the old data"; }
+      else {
+        got = [is.type && is.type !== fd.t ? TYPES[fd.t] : "", is.size && !(Array.isArray(is.size) ? fd.s >= is.size[0] && fd.s <= is.size[1] : fd.s === is.size) ? "Field Size " + (fd.s || "empty") : "",
+          is.format !== undefined && is.format !== fd.f ? "Format " + (fd.f || "empty") : "", is.desc && !fd.d ? "no description" : ""].filter(Boolean).join(", ");
+        ok = !got;
+      }
+    } else if (c.type === "fields") { got = t.fields.length; ok = got === c.is;
+    } else if (c.type === "primary_key") { ok = !!t.key && same(t.key, c.name); got = t.key || "not set";
     } else if (c.type === "enabled") { ok = st.on !== !!c.not; got = st.on ? "on" : "off"; }
+    if (!ok && t && dirty(t) && /^(field|fields|primary_key)$/.test(c.type)) { got += " (the new design is not saved yet)"; }
     return [ok, got];
   }
   function runChecks(checks, st, base) {
@@ -212,9 +322,24 @@
     var st = startState(base);
     String(text).split("\n").forEach(function (line) {
       var l = line.trim(), m, t = tableOf(st, st.act);
-      function put(row, list) { list.split(/,\s+(?=[A-Za-z]\w*\s*=)/).forEach(function (x) { var i = x.indexOf("="), f = fieldAt(t, x.slice(0, i)); if (f < 0) { throw new Error("no field: " + x); } row.v[f] = readValue(t.fields[f].t, x.slice(i + 1), "").v; }); }
+      function put(row, list) { list.split(/,\s+(?=[A-Za-z]\w*\s*=)/).forEach(function (x) { var i = x.indexOf("="), f = fieldAt(t, x.slice(0, i)); if (f < 0) { throw new Error("no field: " + x); } row.v[f] = read(t.fields[f], x.slice(i + 1)).v; }); }
+      function design(f, list) {
+        list.split(/,\s+(?=(?:Field Name|Data Type|Field Size|Format|Description) = )/).forEach(function (x) {
+          var i = x.indexOf(" = "), k = x.slice(0, i), v = x.slice(i + 3);
+          if (k === "Field Name") { f.n = v; } else if (k === "Data Type") { retype(f, Object.keys(TYPES).filter(function (y) { return TYPES[y] === v; })[0]); } else if (k === "Field Size") { f.s = +v || v; } else if (k === "Format") { f.f = v; } else if (k === "Description") { f.d = v; } else { throw new Error("not a part of a field: " + x); }
+        });
+      }
+      function inDraft(n) { var i = t.draft.map(function (f) { return same(f.n, n); }).indexOf(true); if (i < 0) { throw new Error("no field in the design: " + n); } return i; }
       if (!l) { return; }
-      if ((m = /^\[Open (.+)\]$/.exec(l))) { openIn(st, m[1]); }
+      if (l === "[Create a table in Design View]") { newTable(st); }
+      else if ((m = /^\[Open (.+) in Design View\]$/.exec(l))) { openIn(st, m[1]); toDesign(tableOf(st, m[1])); }
+      else if (l === "[Go to Datasheet View]" && t) { toSheet(t); }
+      else if ((m = /^New field: (.+)$/.exec(l)) && t && t.draft) { var nf = makeField("", "text", null, -1); t.draft.push({ id: -1, n: "", t: "text", s: nf.s, f: nf.f, d: "", from: -1, pk: false }); design(t.draft[t.draft.length - 1], m[1]); }
+      else if ((m = /^Field (.+?): (.+)$/.exec(l)) && t && t.draft) { design(t.draft[inDraft(m[1])], m[2]); }
+      else if ((m = /^Delete field (.+)$/.exec(l)) && t && t.draft) { t.draft.splice(inDraft(m[1]), 1); }
+      else if ((m = /^\[Primary Key: (.+)\]$/.exec(l)) && t && t.draft) { var pk = inDraft(m[1]); t.draft.forEach(function (f, i) { f.pk = i === pk; }); }
+      else if ((m = /^\[Save (.+?)(?: as (.+))?\]$/.exec(l)) && !/^the database/.test(m[1]) && t && t.draft && same(t.name, m[1])) { var pr = designProblem(t); if (pr) { throw new Error(pr.bad); } applyDesign(t, m[2], st); }
+      else if ((m = /^\[Open (.+)\]$/.exec(l))) { openIn(st, m[1]); }
       else if ((m = /^\[Close (.+)\]$/.exec(l))) { closeIn(st, m[1]); }
       else if ((m = /^\[Go to record (\d+)(?: \(.+\))?\]$/.exec(l)) && t) { st.cur[t.name] = m[1] - 1; }
       else if ((m = /^Record (\d+)(?: \(.+?\))?: (.+)$/.exec(l)) && t && t.rows[m[1] - 1]) { put(t.rows[m[1] - 1], m[2]); st.cur[t.name] = m[1] - 1; }
@@ -252,7 +377,9 @@
     undo: "M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6", add: "M3 5h18v14H3zM3 10h18M12 12.5v4M10 14.5h4", del: "M3 5h18v14H3zM3 10h18M9.5 12.5l5 4M14.5 12.5l-5 4",
     save: "M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6", saveas: "M12 3c4 0 7 1 7 2.6S16 8.2 12 8.2 5 7.2 5 5.6 8 3 12 3zM5 5.6v12C5 19.6 8 21 12 21s7-1.4 7-3.400v-12M5 11.600c0 1.6 3 2.6 7 2.600s7-1 7-2.6",
     table: "M3 5h18v14H3zM3 10h18M3 14.500h18M9.5 5v14", query: "M3 5h12v6M3 9h12M8 5v11h2M3 5v11h5M16 12a3.5 3.5 0 1 0 .1 0M18.6 18l2.4 3",
-    form: "M4 4h16v16H4zM7 8.500h3M12 7h5v3h-5zM7 14.500h3M12 13h5v3h-5z", report: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.500h7M9 18h4", pencil: "M5 19l1-4L16.5 4.500l3 3L9 18z"
+    form: "M4 4h16v16H4zM7 8.500h3M12 7h5v3h-5zM7 14.500h3M12 13h5v3h-5z", report: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.500h7M9 18h4", key: "M7 8a4 4 0 1 0 .1 0M11 12h10M17 12v4M21 12v4", sheet: "M3 5h18v14H3zM3 10h18M9.500 5v14", design: "M4 20l2-5L16 5l3 3L9 18zM13 8l3 3M4 4h6M4 4v6",
+    insert: "M3 4h18v5H3zM3 19h18M12 12v5M9.500 14.500h5", remove: "M3 4h18v5H3zM3 19h18M9 12l6 5M15 12l-6 5", create: "M3 5h12v14H3zM3 10h12M9 5v14M19 9v6M16 12h6",
+    pencil: "M5 19l1-4L16.5 4.500l3 3L9 18z"
   };
   var KINDS = [["tables", "Tables", "table"], ["queries", "Queries", "query"], ["forms", "Forms", "form"], ["reports", "Reports", "report"]];
 
@@ -280,9 +407,16 @@
       ribbon.appendChild(b);
       btn[name] = b;
     }
+    if (base.design || base.create) { ribbonButton("design", "Design View", "Change the design of this table", function () { setView(!des()); }); }
+    if (base.create) { ribbonButton("create", "Table Design", "Create a new table in Design View", createTable); }
     ribbonButton("undo", "Undo", "Undo the last change (Esc)", function () { undo(true); });
     if (has("new")) { ribbonButton("add", "New", "Go to the new record row (Ctrl + +)", toNew); }
     if (has("delete")) { ribbonButton("del", "Delete", "Delete the current record (Ctrl + -)", askDelete); }
+    if (base.design || base.create) {
+      ribbonButton("key", "Primary Key", "Make this field the primary key", setKey);
+      ribbonButton("insert", "Insert Rows", "Add an empty row above this field", insertField);
+      ribbonButton("remove", "Delete Rows", "Delete this field", deleteField);
+    }
     ribbonButton("save", "Save", "Save (Ctrl + S)", doSave);
     if (base.save) { ribbonButton("saveas", "Save Database As", "Save the whole database with a new name", saveFile); }
     var msgBar = elx("div", "acc-msgbar"), work = elx("div", "acc-work"), side = elx("div", "acc-side"), main = elx("div", "acc-main");
@@ -291,13 +425,16 @@
     sideHead.title = "Show or hide the Navigation Pane (F11)";
     side.appendChild(sideHead);
     side.appendChild(sideList);
-    var tabs = elx("div", "acc-tabs"), sheet = elx("div", "acc-sheet"), scroll = elx("div", "acc-scroll"), recBar = elx("div", "acc-recbar"), dialog = elx("div", "acc-dialog");
+    var tabs = elx("div", "acc-tabs"), sheet = elx("div", "acc-sheet"), scroll = elx("div", "acc-scroll"), props = elx("div", "acc-props"), recBar = elx("div", "acc-recbar"), dialog = elx("div", "acc-dialog");
     tabs.setAttribute("role", "group");
     tabs.setAttribute("aria-label", "Open objects");
     recBar.setAttribute("role", "group");
     recBar.setAttribute("aria-label", "Record buttons");
     dialog.hidden = true;
     sheet.appendChild(scroll);
+    props.setAttribute("role", "group");
+    props.setAttribute("aria-label", "Field Properties");
+    sheet.appendChild(props);
     [tabs, sheet, recBar].forEach(function (x) { main.appendChild(x); });
     [side, main, dialog].forEach(function (x) { work.appendChild(x); });
     var bar = elx("div", "wd-statusbar"), viewEl = elx("span"), stateEl = elx("span", "acc-state");
@@ -332,7 +469,8 @@
     recBox.addEventListener("blur", function () { if (tab()) { marks(); } });
 
     // --- Where we are
-    function tab() { return tableOf(st, st.act); }
+    function tab() { var t = tableOf(st, st.act); return t && t.view !== "design" ? t : null; }   // the table that is open in Datasheet View
+    function des() { var t = tableOf(st, st.act); return t && t.view === "design" ? t : null; }     // the table that is open in Design View
     function at() { return curOf(st, tab()); }
     function rowOf(t, k) { return t.rows.filter(function (r) { return r.k === k; })[0] || null; }
     function trOf(k) { return scroll.querySelector('tr[data-k="' + k + '"]'); }
@@ -365,20 +503,20 @@
         edit = { t: t, row: row, was: null };
         tr.setAttribute("data-k", row.k);
         tr.classList.remove("is-new");
-        t.fields.forEach(function (f, i) { var x = cellIn(tr, i); if (f.t === "auto") { x.value = showValue("auto", row.v[i]); } name(x, t, i, t.rows.length); });
+        t.fields.forEach(function (f, i) { var x = cellIn(tr, i); if (f.t === "auto") { x.value = shown(f, row.v[i]); } name(x, t, i, t.rows.length); });
         tr.parentNode.appendChild(drawRow(t, null, t.rows.length));
       }
       marks();
     }
     function raw(c) { return c.type === "checkbox" ? c.checked : c.value; }
-    function changedCell(c) { var t = tab(), row = rowOf(t, +c.closest("tr").getAttribute("data-k")), f = +c.getAttribute("data-f"); return c.type === "text" && c.value !== (row ? showValue(t.fields[f].t, row.v[f]) : t.fields[f].t === "auto" ? "(New)" : ""); }
+    function changedCell(c) { var t = tab(), row = rowOf(t, +c.closest("tr").getAttribute("data-k")), f = +c.getAttribute("data-f"); return c.type === "text" && c.value !== (row ? shown(t.fields[f], row.v[f]) : t.fields[f].t === "auto" ? "(New)" : ""); }
     function leave(c) {   // the cursor goes to another field: is the value one that this field can hold?
       var t = tab(), row = rowOf(t, +c.closest("tr").getAttribute("data-k")), f = +c.getAttribute("data-f");
       if (!row || !edit || edit.row !== row || c.readOnly) { return true; }
-      var r = readValue(t.fields[f].t, raw(c), t.fields[f].n);
+      var r = read(t.fields[f], raw(c));
       if (r.bad) { hold = c; c.setAttribute("aria-invalid", "true"); say(r.bad, true); return false; }
       row.v[f] = r.v;
-      if (c.type === "text") { c.value = showValue(t.fields[f].t, r.v); }
+      if (c.type === "text") { c.value = shown(t.fields[f], r.v); }
       free();
       return true;
     }
@@ -393,6 +531,7 @@
       if (edit.was && JSON.stringify(edit.was) === JSON.stringify(row.v)) { edit = null; marks(); return true; }
       last = { t: t, k: row.k, was: edit.was };
       edit = null;
+      fit(t);
       marks();
       tell();
       if (!quiet) { say("Record " + (t.rows.indexOf(row) + 1) + " is saved."); }
@@ -404,7 +543,7 @@
       c = hold || (edit && scroll.contains(c) && c.hasAttribute("data-f") && changedCell(c) ? c : openCell());
       if (c && edit) {
         i = +c.getAttribute("data-f");
-        c.value = showValue(edit.t.fields[i].t, edit.row.v[i]);
+        c.value = shown(edit.t.fields[i], edit.row.v[i]);
         free();
         if (edit.was && JSON.stringify(edit.was) === JSON.stringify(edit.row.v)) { edit = null; }
         marks();
@@ -420,6 +559,7 @@
         focusCell(cellAt(at(), i), true);
         return true;
       }
+      if (all && des()) { return undoDesign(); }
       if (all && last && last.t === tab() && rowOf(last.t, last.k)) {
         t = last.t; row = rowOf(t, last.k); i = t.rows.indexOf(row);
         if (last.was) { row.v = last.was; refill(t, row); } else { t.rows.splice(i, 1); dropRow(row.k); }
@@ -433,7 +573,7 @@
       if (all) { say("There is nothing to undo."); }
       return false;
     }
-    function refill(t, row) { var tr = trOf(row.k); t.fields.forEach(function (f, i) { var c = cellIn(tr, i); if (c.type === "checkbox") { c.checked = !!row.v[i]; } else { c.value = showValue(f.t, row.v[i]); } }); }
+    function refill(t, row) { var tr = trOf(row.k); t.fields.forEach(function (f, i) { var c = cellIn(tr, i); if (c.type === "checkbox") { c.checked = !!row.v[i]; } else { c.value = shown(f, row.v[i]); } }); }
     function dropRow(k) { var tr = trOf(k); if (tr) { tr.parentNode.removeChild(tr); } var t = tab(); Array.prototype.forEach.call(scroll.querySelectorAll("tbody tr"), function (x, i) { t.fields.forEach(function (f, j) { name(cellIn(x, j), t, j, i + 1); }); }); }
 
     // --- Moving
@@ -470,7 +610,7 @@
     }
 
     // --- Drawing the datasheet
-    function widths(t) { return t.fields.map(function (f, i) { return f.t === "yesno" ? Math.max(6, f.n.length + 2) : Math.min(30, Math.max(f.n.length + 2, f.t === "auto" ? 7 : 6, t.rows.reduce(function (m, r) { return Math.max(m, showValue(f.t, r.v[i]).length + 2); }, 0))); }); }
+    function widths(t) { return t.fields.map(function (f, i) { return f.t === "yesno" ? Math.max(6, f.n.length + 2) : Math.min(30, Math.max(f.n.length + 2, f.t === "auto" ? 7 : 6, t.rows.reduce(function (m, r) { return Math.max(m, shown(f, r.v[i]).length + 2); }, 0))); }); }
     function name(c, t, f, n) { c.setAttribute("aria-label", t.fields[f].n + ", " + (n > t.rows.length ? "new record" : "record " + n)); }
     function drawRow(t, row, i) {   // row null: the new record row
       var tr = elx("tr", row ? "" : "is-new"), mark = elx("td", "acc-mark");
@@ -487,7 +627,8 @@
         name(c, t, j, i + 1);
         if (f.t === "yesno") { c.checked = !!(row && row.v[j]); if (locked(t, j)) { c.setAttribute("aria-readonly", "true"); } }
         else {
-          c.value = row ? showValue(f.t, row.v[j]) : f.t === "auto" ? "(New)" : "";
+          if (f.t === "text" && f.s < 255) { c.maxLength = f.s; }
+          c.value = row ? shown(f, row.v[j]) : f.t === "auto" ? "(New)" : "";
           c.readOnly = locked(t, j);
           c.autocomplete = "off";
           c.spellcheck = false;
@@ -501,6 +642,12 @@
         tr.appendChild(td);
       });
       return tr;
+    }
+    function fit(t) {   // makes the columns wider when a longer value was typed
+      var w = widths(t), cols = scroll.querySelectorAll("col");
+      if (t !== tab() || cols.length !== w.length + 1) { return; }
+      w = w.map(function (x, j) { x = Math.max(x, parseFloat(cols[j + 1].style.width) || 0); cols[j + 1].style.width = x + "ch"; return x; });
+      scroll.firstChild.style.width = "calc(" + w.reduce(function (a, b) { return a + b; }, 0) + "ch + 2.4rem)";
     }
     function drawTable(t) {
       var table = elx("table", "acc-grid"), head = elx("tr"), body = elx("tbody"), thead = elx("thead"), w = widths(t), cols = elx("colgroup");
@@ -518,9 +665,17 @@
     }
     function marks() {   // the current record, the pencil and the star, the record buttons and the status bar
       var t = tab(), i, n, rows;
-      btn.undo.disabled = !t;
+      btn.undo.disabled = !t && !des();
+      if (btn.design) {   // the ribbon changes with the view, as in Access
+        btn.design.disabled = !tableOf(st, st.act);
+        btn.design.querySelector("span").textContent = des() ? "Datasheet View" : "Design View";
+        btn.design.title = des() ? "Go back to the records" : "Change the design of this table";
+        ["key", "insert", "remove"].forEach(function (x) { btn[x].hidden = !des(); });
+        ["add", "del"].forEach(function (x) { if (btn[x]) { btn[x].hidden = !!des(); } });
+      }
       if (btn.add) { btn.add.disabled = !t || !canAdd(t); }
       if (btn.del) { btn.del.disabled = !t || t.lock === true || at() >= t.rows.length; }
+      if (des()) { designMarks(); }
       if (!t) { return; }
       i = at();
       n = t.rows.length;
@@ -577,13 +732,23 @@
       draw();
       tell();
       say(n + " is open.");
-      if (tab() && !app.classList.contains("is-small")) { focusCell(cellAt(at(), 0), true); } else { toTab(); }
+      if (tab() && !app.classList.contains("is-small")) { if (tab().fields.length) { focusCell(cellAt(at(), 0), true); } } else { toTab(); }
     }
     function toTab() { var b = tabs.querySelector(".is-on .acc-tabname"); if (b) { b.focus({ preventScroll: true }); } }   // the tabs are drawn again, so the focus needs a new home
     function closeObject(n) {
       if (!commit(true)) { back(); return; }
       var t = tableOf(st, n);
-      if (t && t.unsaved) { nameTable(t, true); return; }
+      if (t && dirty(t)) {
+        ask("Save changes?", [elx("p", "acc-ask", "Do you want to save changes to the design of the table " + n + "?")], [
+          button("quiz-button acc-yes", "Yes", function () { shut(); saveDesign(t, function () { closeObject(t.name); }); }),
+          button("quiz-button pdf-secondary acc-no", "No", function () { shut(); forget(t); closeObject(n); }),
+          button("quiz-button pdf-secondary acc-cancel", "Cancel", function () { shut(); say(n + " is still open."); toDesignCell(0, "n"); })], function (e) { if (e.key === "Escape") { e.preventDefault(); dialog.querySelector(".acc-cancel").click(); } });
+        dialog.querySelector(".acc-yes").focus({ preventScroll: true });
+        return;
+      }
+      if (t && t.added && t.unsaved) { forget(t); closeIn(st, n); st.tabs.splice(st.tabs.indexOf(t), 1); }
+      else if (t && t.unsaved) { nameTable(t, true); return; }
+      else if (t) { toSheet(t); }
       closeIn(st, n);
       draw();
       tell();
@@ -613,17 +778,274 @@
       drawTabs();
       scroll.textContent = "";
       recBar.hidden = !t;
-      scroll.classList.toggle("is-view", !t);
-      viewEl.textContent = t || other && other[0] === "query" ? "Datasheet View" : other ? (other[0] === "form" ? "Form View" : "Report View") : "Ready";
+      props.hidden = !des();
+      scroll.classList.toggle("is-view", !t && !des());
+      viewEl.textContent = des() ? "Design View" : t || other && other[0] === "query" ? "Datasheet View" : other ? (other[0] === "form" ? "Form View" : "Report View") : "Ready";
       stateEl.textContent = other ? "You can look at this " + other[0] + ", not change it" : "";
       stateEl.classList.remove("is-off");
-      if (t) { drawTable(t); } else if (other) { scroll.innerHTML = viewHtml(st, other[0], other[1]); }
+      if (des()) { drawDesign(); } else if (t) { drawTable(t); } else if (other) { scroll.innerHTML = viewHtml(st, other[0], other[1]); }
       else { scroll.appendChild(elx("p", "acc-none", app.classList.contains("is-small") ? "Nothing is open. Tap an object in the Navigation Pane to open it." : "Nothing is open. Double-click an object in the Navigation Pane to open it.")); }
       marks();
       if (t && at() > 5) { var c = cellAt(at(), 0); if (c) { scroll.scrollTop = Math.max(0, c.closest("tr").offsetTop - 80); } }
     }
     function setPane(on) { app.classList.toggle("is-shut", !on); sideHead.setAttribute("aria-expanded", on ? "true" : "false"); sideHead.setAttribute("aria-label", "Navigation Pane"); }
     function togglePane() { setPane(app.classList.contains("is-shut")); }
+
+    // --- Design View: a row for each field, and the properties of the current field under it. Changes go in the draft until the table is saved
+    var row = 0, steps = [], shot = "", COARSE = false, small = null;   // row: the current field. steps: the draft before each change, for Undo. shot: the draft when a text box got the cursor
+    function snap(before) { steps.push(before || JSON.stringify(des().draft)); if (steps.length > 60) { steps.shift(); } }
+    function drow() { return des().draft[row] || null; }
+    function dcell(i, col) { var tr = scroll.querySelectorAll("tbody tr")[i]; return tr ? tr.querySelector('[data-d="' + col + '"]') : null; }
+    function toDesignCell(i, col) { var c = dcell(i, col); if (c && !(COARSE && app.classList.contains("is-small"))) { c.focus({ preventScroll: true }); show(c); } }
+    function choice(list, value, label) {
+      var e = elx("select");
+      list.forEach(function (x) { var op = elx("option", null, x[1]); op.value = x[0]; e.appendChild(op); });
+      e.value = value;
+      e.setAttribute("aria-label", label);
+      return e;
+    }
+    function typeList() { return Object.keys(TYPES).map(function (k) { return [k, TYPES[k]]; }); }
+    function designRow(f, i) {   // f null: the empty row at the end
+      var tr = elx("tr", f ? "" : "is-new"), mark = elx("td", "acc-mark"), pick = button("acc-pick", null, function () { row = i; designMarks(); drawProps(); pick.focus({ preventScroll: true }); }), who = f && f.n || "row " + (i + 1);
+      pick.tabIndex = -1;
+      mark.appendChild(pick);
+      tr.appendChild(mark);
+      [["n", "Field Name", 64], ["t", "Data Type"], ["d", "Description", 255]].forEach(function (x) {
+        var td = elx("td", "acc-d-" + x[0] + (x[0] === "n" ? " is-pin" : "")), c;
+        if (x[0] === "t") { c = choice(f ? typeList() : [["", ""]].concat(typeList()), f ? f.t : "", ""); }
+        else { c = elx("input"); c.type = "text"; c.maxLength = x[2]; c.autocomplete = "off"; c.spellcheck = false; c.setAttribute("autocorrect", "off"); c.setAttribute("autocapitalize", x[0] === "d" ? "sentences" : "off"); c.enterKeyHint = "next"; c.value = f ? f[x[0]] : ""; }
+        c.className = "acc-cell";
+        c.setAttribute("data-d", x[0]);
+        c.setAttribute("aria-label", x[1] + ", " + who);
+        td.appendChild(c);
+        tr.appendChild(td);
+      });
+      return tr;
+    }
+    function drawDesign(focus) {   // focus: [row, column] that gets the cursor
+      var t = des(), table = elx("table", "acc-grid acc-design"), head = elx("tr"), thead = elx("thead"), body = elx("tbody"), cols = elx("colgroup");
+      scroll.textContent = "";
+      table.setAttribute("aria-label", "Design of the table " + t.name);
+      ["mark", "n", "t", "d"].forEach(function (x) { cols.appendChild(elx("col", "acc-col-" + x)); });
+      head.appendChild(elx("th", "acc-corner"));
+      head.firstChild.innerHTML = '<span class="visually-hidden">Primary key mark</span>';
+      ["Field Name", "Data Type", "Description"].forEach(function (x, i) { var th = elx("th", i ? "" : "is-pin", x); th.scope = "col"; head.appendChild(th); });
+      thead.appendChild(head);
+      t.draft.forEach(function (f, i) { body.appendChild(designRow(f, i)); });
+      body.appendChild(designRow(null, t.draft.length));
+      [cols, thead, body].forEach(function (x) { table.appendChild(x); });
+      scroll.appendChild(table);
+      row = Math.max(0, Math.min(focus ? focus[0] : row, t.draft.length));
+      designMarks();
+      drawProps();
+      if (focus) { toDesignCell(row, focus[1]); }
+    }
+    function designMarks() {   // the current row, the key, and what the ribbon and the status bar say
+      var t = des(), f = drow(), off = dirty(t);
+      Array.prototype.forEach.call(scroll.querySelectorAll("tbody tr"), function (tr, i) {
+        var x = t.draft[i], b = tr.querySelector(".acc-pick"), m = x && x.pk ? "k" : "";
+        tr.classList.toggle("is-cur", i === row);
+        if (b.getAttribute("data-m") !== m) { b.setAttribute("data-m", m); b.innerHTML = m ? icon(ICON.key) : ""; }
+        b.setAttribute("aria-label", x ? "Select the field " + (x.n || i + 1) + (m ? ", primary key" : "") : "Empty row");
+      });
+      btn.key.disabled = btn.remove.disabled = btn.insert.disabled = !f;
+      btn.key.setAttribute("aria-pressed", f && f.pk ? "true" : "false");
+      stateEl.textContent = off || t.unsaved ? "Design not saved yet" : "Design saved";
+      stateEl.classList.toggle("is-off", off || t.unsaved);
+    }
+    function drawProps() {   // Field Size and Format of the current field
+      var f = drow(), c;
+      props.textContent = "";
+      props.appendChild(elx("p", "acc-propshead", "Field Properties" + (f && f.n ? ": " + f.n : "")));
+      function line(label, c, prop) { var l = elx("label", "acc-prop"); l.appendChild(elx("span", null, label)); c.setAttribute("data-p", prop); l.appendChild(c); props.appendChild(l); }
+      if (!f) { props.appendChild(elx("p", "acc-propnote", "Type a field name first.")); return; }
+      if (f.t === "text") { c = elx("input"); c.type = "text"; c.inputMode = "numeric"; c.maxLength = 3; c.autocomplete = "off"; c.value = f.s; line("Field Size", c, "s"); }
+      else if (f.t === "number") { c = choice(SIZES.map(function (x) { return [x, x]; }), f.s, "Field Size"); line("Field Size", c, "s"); }
+      if (FORMATS[f.t]) { c = choice([["", "(empty)"]].concat(FORMATS[f.t].map(function (x) { return [x, x]; })), f.f, "Format"); line("Format", c, "f"); }
+      if (!FORMATS[f.t] && f.t !== "text") { props.appendChild(elx("p", "acc-propnote", "This page has no properties to change for " + TYPES[f.t] + ".")); }
+    }
+    function changed() { designMarks(); tell(); }
+    function undoDesign() {
+      if (!steps.length) { say("There is nothing to undo."); return false; }
+      des().draft = JSON.parse(steps.pop());
+      drawDesign([row, "n"]);
+      tell();
+      say("The last change to the design is undone.");
+      return true;
+    }
+    function setKey() {   // the button makes one field the primary key, or takes the key away
+      var f = drow(), on = f && !f.pk;
+      if (!f) { return; }
+      snap();
+      des().draft.forEach(function (x) { x.pk = false; });
+      f.pk = on;
+      changed();
+      toDesignCell(row, "n");
+      say(on ? f.n + " is the primary key now." : f.n + " is not the primary key any more.");
+    }
+    function insertField() {
+      snap();
+      var x = makeField("", "text", null, -1);
+      des().draft.splice(row, 0, { id: -1, n: "", t: "text", s: x.s, f: x.f, d: "", from: -1, pk: false });
+      drawDesign([row, "n"]);
+      tell();
+      say("There is an empty row. Type a Field Name.");
+    }
+    function deleteField() {
+      var t = des(), f = drow(), i = row;
+      if (!f) { return; }
+      function no() { shut(); toDesignCell(i, "n"); say("Nothing was deleted."); }
+      function yes() { shut(); snap(); t.draft.splice(i, 1); drawDesign([i, "n"]); tell(); say("The field " + (f.n || "without a name") + " is gone from the design. Save the table to make it final."); }
+      if (f.id < 0 || !t.rows.length) { yes(); return; }
+      ask("Delete this field?", [elx("p", "acc-ask", "Do you want to delete the field " + f.n + " and all the data in it?" + (f.pk ? " It is the primary key of this table." : ""))], [button("quiz-button acc-yes", "Yes", yes), button("quiz-button pdf-secondary acc-no", "No", no)],
+        function (e) { if (e.key === "Escape") { e.preventDefault(); no(); } });
+      dialog.querySelector(".acc-yes").focus({ preventScroll: true });
+    }
+    function createTable() {
+      if (!commit(true)) { back(); return; }
+      steps = [];
+      row = 0;
+      newTable(st);
+      if (small) { setPane(false); }
+      draw();
+      tell();
+      toDesignCell(0, "n");
+      say("A new table is open in Design View. Type the first Field Name.");
+    }
+    function forget(t) { toSheet(t); steps = []; if (t.unsaved && t.added) { t.draft = []; } }
+    function setView(design) {
+      var t = tableOf(st, st.act);
+      if (!t || t.lock === true) { say("You cannot change the design of this table here.", true); return; }
+      if (design) {
+        if (!commit(true)) { back(); return; }
+        if (t.unsaved) { nameTable(t); return; }
+        row = 0;
+        steps = [];
+        toDesign(t);
+      } else if (dirty(t) || t.unsaved) {
+        ask("Save the table first", [elx("p", "acc-ask", "You must save the table before you can see its records. Do you want to save it now?")], [
+          button("quiz-button acc-yes", "Yes", function () { shut(); saveDesign(t, function () { setView(false); }); }),
+          button("quiz-button pdf-secondary acc-no", "No", function () { shut(); toDesignCell(row, "n"); say("You are still in Design View."); })], function (e) { if (e.key === "Escape") { e.preventDefault(); dialog.querySelector(".acc-no").click(); } });
+        dialog.querySelector(".acc-yes").focus({ preventScroll: true });
+        return;
+      } else { toSheet(t); }
+      last = null;
+      draw();
+      tell();
+      if (design) { toDesignCell(0, "n"); say("This is Design View. Each row is one field."); }
+      else { if (!(COARSE && small)) { toCell(0); } say("This is Datasheet View. Each row is one record."); }
+    }
+    function saveDesign(t, then) {   // first the name, then the primary key, then a warning when data will be lost, as in Access
+      var bad = designProblem(t), name = "";
+      if (bad) { drawDesign([bad.i, "n"]); var c = dcell(bad.i, "n"); if (c) { c.setAttribute("aria-invalid", "true"); } say(bad.bad, true); return; }
+      function stop() { shut(); toDesignCell(row, "n"); say("The table is not saved."); }
+      function esc(e) { if (e.key === "Escape") { e.preventDefault(); stop(); } }
+      function keyStep() {
+        if (t.draft.some(function (f) { return f.pk; })) { lossStep(); return; }
+        ask("There is no primary key", [elx("p", "acc-ask", "A table should have a primary key, so that each record can be found. Do you want Access to make one now?")], [
+          button("quiz-button acc-yes", "Yes", function () {
+            shut();
+            snap();
+            var a = t.draft.filter(function (f) { return f.t === "auto"; })[0], n = "ID";
+            if (!a) { while (t.draft.some(function (f) { return same(f.n, n); })) { n += "1"; } a = { id: -1, n: n, t: "auto", s: "", f: "", d: "", from: -1, pk: false }; t.draft.unshift(a); }
+            a.pk = true;
+            lossStep();
+          }),
+          button("quiz-button pdf-secondary acc-no", "No", function () { shut(); lossStep(); }), button("quiz-button pdf-secondary acc-cancel", "Cancel", stop)], esc);
+        dialog.querySelector(".acc-yes").focus({ preventScroll: true });
+      }
+      function lossStep() {
+        var gone = losses(t);
+        if (!gone.length) { finish(); return; }
+        ask("Some data may be lost", [elx("p", "acc-ask", "The new design is too small, or of the wrong type, for " + gone.length + (gone.length === 1 ? " value: " : " values, such as ") + "\u201c" + gone[0] + "\u201d. If you go on, Access cuts or removes " + (gone.length === 1 ? "it." : "them."))],
+          [button("quiz-button acc-yes", "Go on", function () { shut(); finish(); }), button("quiz-button pdf-secondary acc-no", "Cancel", stop)], esc);
+        dialog.querySelector(".acc-no").focus({ preventScroll: true });
+      }
+      function finish() {
+        applyDesign(t, name, st);
+        steps = [];
+        last = null;
+        draw();
+        tell();
+        toDesignCell(row, "n");
+        say("The design of " + t.name + " is saved.");
+        if (then) { then(); }
+      }
+      if (t.unsaved) { nameTable(t, false, function (n) { name = n; keyStep(); }); } else { keyStep(); }
+    }
+    function addRow(c) {   // typing in the empty row makes a field: Short Text, until another type is chosen
+      var t = des(), tr = c.closest("tr"), x = makeField("", "text", null, -1), sel = tr.querySelector("select");
+      t.draft.push({ id: -1, n: "", t: "text", s: x.s, f: x.f, d: "", from: -1, pk: false });
+      sel.remove(0);
+      if (!sel.value || c !== sel) { sel.value = "text"; }
+      tr.classList.remove("is-new");
+      tr.parentNode.appendChild(designRow(null, t.draft.length));
+    }
+    function goRow(c) { var i = Array.prototype.indexOf.call(c.closest("tbody").children, c.closest("tr")); if (i !== row) { row = i; designMarks(); drawProps(); } }   // the row of this box is the current one
+    scroll.addEventListener("focusin", function (e) {
+      var c = e.target;
+      if (!des() || !c.closest("tbody")) { return; }
+      shot = JSON.stringify(des().draft);
+      goRow(c);
+    });
+    scroll.addEventListener("input", function (e) {
+      var c = e.target, col = c.getAttribute && c.getAttribute("data-d"), f;
+      if (!des() || !col || col === "t") { return; }
+      goRow(c);
+      if (shot) { snap(shot); shot = ""; }
+      if (!drow()) { if (!tidy(c.value)) { return; } addRow(c); drawProps(); }
+      f = drow();
+      f[col] = tidy(c.value);
+      c.removeAttribute("aria-invalid");
+      if (col === "n") { props.querySelector(".acc-propshead").textContent = "Field Properties: " + f.n; }
+      changed();
+    });
+    scroll.addEventListener("change", function (e) {
+      var c = e.target, col = c.getAttribute && c.getAttribute("data-d"), t = des(), f, type, bad;
+      if (!t || !col) { return; }
+      if (col !== "t") {
+        shot = JSON.stringify(t.draft);
+        if (col === "n" && drow()) { var i = Array.prototype.indexOf.call(c.closest("tbody").children, c.closest("tr")); bad = t.draft[i] ? fieldNameProblem(t.draft, i) : ""; c.value = t.draft[i] ? t.draft[i].n : ""; if (bad) { c.setAttribute("aria-invalid", "true"); say(bad, true); } else { say(""); } }
+        return;
+      }
+      type = c.value;
+      if (!type) { return; }
+      goRow(c);
+      f = drow();
+      if (type === "auto") {   // the two rules for AutoNumber
+        bad = t.draft.some(function (x) { return x !== f && x.t === "auto"; }) ? "A table can have only one AutoNumber field." : f && f.id >= 0 && t.fields[f.id].t !== "auto" && t.rows.length ? "This field has data in it, so it cannot change to AutoNumber. Add a new field for the AutoNumber." : "";
+        if (bad) { c.value = f ? f.t : ""; say(bad, true); return; }
+      }
+      snap();
+      if (!f) { addRow(c); f = drow(); }
+      retype(f, type);
+      drawProps();
+      changed();
+      say((f.n || "This field") + " is " + TYPES[type] + " now." + (f.n ? "" : " Type its name too."));
+    });
+    scroll.addEventListener("keydown", function (e) {
+      var c = e.target, k = e.key, col = c.getAttribute && c.getAttribute("data-d"), all, i;
+      if (!des() || e.isComposing) { return; }
+      if (c.classList.contains("acc-pick")) { if (k === "Delete" || k === "Backspace") { e.preventDefault(); deleteField(); } return; }
+      if (!col || e.ctrlKey || e.metaKey || e.altKey) { return; }
+      if (k === "Enter") { e.preventDefault(); all = scroll.querySelectorAll("[data-d]"); i = Array.prototype.indexOf.call(all, c) + (e.shiftKey ? -1 : 1); if (all[i]) { all[i].focus({ preventScroll: true }); show(all[i]); } }
+      else if ((k === "ArrowDown" || k === "ArrowUp") && col !== "t") { e.preventDefault(); toDesignCell(row + (k === "ArrowDown" ? 1 : -1), col); }
+      else if (k === "Escape" && !shot && steps.length) { e.preventDefault(); e.stopPropagation(); undoDesign(); }
+    });
+    props.addEventListener("change", function (e) {
+      var c = e.target, p = c.getAttribute("data-p"), f = des() && drow(), v = c.value, n;
+      if (!f || !p) { return; }
+      if (p === "s" && f.t === "text") {
+        n = /^\d+$/.test(tidy(v)) ? +tidy(v) : 0;
+        if (n < 1 || n > 255) { c.value = f.s; say("Type a number from 1 to 255.", true); return; }
+        v = n;
+      }
+      snap();
+      f[p] = v;
+      changed();
+      say((p === "s" ? "Field Size" : "Format") + " of " + f.n + " is " + (v || "empty") + " now. Save the table to use it.");
+    });
+    props.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); e.target.dispatchEvent(new Event("change", { bubbles: true })); } });
 
     // --- Boxes that ask something. They lie over the table
     function ask(title, parts, buttons, onKey) {
@@ -687,11 +1109,12 @@
     }
     function doSave() {   // Ctrl + S: the record, and the design of a new table
       var t = tab();
+      if (des()) { if (dirty(des()) || des().unsaved) { saveDesign(des()); } else { say("The design of " + des().name + " is saved already."); } return; }
       if (!commit(true)) { back(); return; }
       if (t && t.unsaved) { nameTable(t); return; }
       say(t ? "Everything in " + t.name + " is saved." : "There is nothing to save.");
     }
-    function nameTable(t, closing) {
+    function nameTable(t, closing, then) {   // then: what to do with the name, when the design still has to be saved
       var f = field(), x = textField("Table name", t.name), msg = elx("p", "wd-savebox-msg");
       msg.setAttribute("role", "alert");
       function no() { shut(); toCell(f); say("The table is not saved."); }
@@ -699,6 +1122,7 @@
         var n = tidy(x[1].value), bad = badName(n) || (st.tabs.some(function (y) { return y !== t && same(y.name, n); }) || otherOf(n) ? "There is already an object with this name." : "");
         if (bad) { msg.textContent = bad; x[1].focus(); return; }
         shut();
+        if (then) { then(n); return; }
         renameIn(st, t, n);
         if (closing) { closeIn(st, n); }
         draw();
@@ -760,6 +1184,7 @@
       }
       var i = Array.prototype.indexOf.call(c.closest("tbody").children, c.closest("tr"));
       if (i !== at() || !(t.name in st.cur)) { st.cur[t.name] = i; tell(); }
+      viewEl.textContent = t.fields[+c.getAttribute("data-f")].d || "Datasheet View";   // the description of the field, as in Access
       marks();
     });
     scroll.addEventListener("pointerdown", function () { moved = false; });
@@ -812,6 +1237,7 @@
     });
     app.addEventListener("keydown", function (e) {   // the keys that work anywhere in the window
       var k = e.key, ctrl = e.ctrlKey || e.metaKey;
+      if (k === "F6" && des()) { e.preventDefault(); var pp = props.querySelector("[data-p]"); if (scroll.contains(DOC.activeElement) && pp) { pp.focus(); } else if (props.contains(DOC.activeElement)) { toDesignCell(row, "n"); } else { sideHead.focus(); } return; }
       if (k === "F6") { e.preventDefault(); if (scroll.contains(DOC.activeElement)) { if (commit(true)) { (rec.next.disabled ? rec.prev : rec.next).focus(); } else { back(); } } else if (recBar.contains(DOC.activeElement)) { sideHead.focus(); } else { toCell(0); } return; }
       if (k === "F11") { e.preventDefault(); togglePane(); return; }
       if (!ctrl || e.altKey) { return; }
@@ -820,7 +1246,7 @@
       else if ((k === "+" || k === "=") && tab() && canAdd(tab())) { e.preventDefault(); toNew(); }
       else if (k === "-" && tab() && has("delete")) { e.preventDefault(); askDelete(); }
     });
-    var COARSE = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches), small = null;
+    COARSE = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
     function resize() {
       var s = app.clientWidth < 600;
       if (!app.clientWidth || s === small) { return; }
@@ -833,6 +1259,8 @@
       var e = readEdits(code, base);
       st = e || startState(base);
       last = null;
+      steps = [];
+      row = 0;
       picked = "";
       shut();
       draw();
@@ -847,7 +1275,7 @@
       root: root, tools: tools, say: say, back: back, state: function () { return st; },
       finish: function () { return commit(true); },
       edits: function () { return writeEdits(st, base); }, setEdits: setAll,
-      apply: function (solution) { st = parseSolution(solution, base); last = null; shut(); draw(); if (small) { setPane(!st.act); } },
+      apply: function (solution) { st = parseSolution(solution, base); last = null; steps = []; row = 0; shut(); draw(); if (small) { setPane(!st.act); } },
       focus: function () { toCell(0); }
     };
   }
@@ -856,7 +1284,7 @@
   function viewHtml(st, kind, x) {
     var t = tableOf(st, x.of), names = x.fields || t.fields.map(function (f) { return f.n; }), at = names.map(function (n) { return fieldAt(t, n); });
     var rows = t.rows.filter(function (r) { return fits(t, r.v, x.where); });
-    function val(r, f) { return escHtml(showValue(t.fields[f].t, r.v[f])); }
+    function val(r, f) { return escHtml(shown(t.fields[f], r.v[f])); }
     if (kind === "form") {
       return '<div class="acc-form"><p class="acc-viewtitle">' + escHtml(x.title || x.name) + "</p><dl>" + at.map(function (f) { return "<div><dt>" + escHtml(t.fields[f].n) + "</dt><dd>" + (rows[0] ? val(rows[0], f) : "") + "</dd></div>"; }).join("") + '</dl><p class="acc-viewnote">Record 1 of ' + rows.length + "</p></div>";
     }

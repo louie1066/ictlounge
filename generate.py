@@ -6574,8 +6574,9 @@ PC_WRAP = [False]   # set while a Markdown Basic page is written: long lines wra
 LOGIC_CHECK_TYPES = {"joined", "output", "gates", "given"}
 LOGIC_EXPR = re.compile(r"[A-Z()\s]+")
 # Access Basic tasks: what each check looks at is listed above runCheck() in js/access-course.js
-BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "open", "saved", "object_saved", "enabled"}
-BASE_TYPES = {"text", "long", "number", "money", "date", "yesno", "auto"}
+BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key"}
+BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
+BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 PC_CHECK_TYPES_BY_LANG = {"database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "md": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides", "database": "database", "logic": "circuit"}
 PC_LANG_LABEL = {"html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "sql": "SQL"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
@@ -6592,8 +6593,8 @@ def pc_doc_ok(doc):
 def acc_base_problem(base):
     """What is wrong with the database of an Access Basic step, or "" (see the content format at the top of js/access-course.js)."""
     tables = base.get("tables") if isinstance(base, dict) else None
-    if not tables or not isinstance(tables, list):
-        return '"base" needs "tables": a list of tables'
+    if not isinstance(tables, list) or not tables and not base.get("create"):
+        return '"base" needs "tables": a list of tables (empty only with "create")'
     names = [x["name"] for x in tables] + [x["name"] for kind in ("queries", "forms", "reports") for x in base.get(kind, [])]
     if len({n.lower() for n in names}) != len(names):
         return "two objects have the same name"
@@ -6601,6 +6602,10 @@ def acc_base_problem(base):
         fields = [f[0] for f in t.get("fields", [])]
         if not fields or any(f[1] not in BASE_TYPES for f in t["fields"]):
             return f'the table {t["name"]} needs "fields" like ["Age", "number"] with a type from {", ".join(sorted(BASE_TYPES))}'
+        for f in t["fields"]:
+            x = f[2] if len(f) > 2 else {}
+            if set(x) - {"size", "format", "desc"} or x.get("format", "") not in BASE_FORMATS.get(f[1], [""]) or "size" in x and not (f[1] == "text" and x["size"] in range(1, 256) or f[1] == "number" and x["size"] in ("Long Integer", "Double")):
+                return f'the field {f[0]} of {t["name"]} has a size or a format that its data type does not have'
         if any(len(r) != len(fields) for r in t.get("rows", [])):
             return f'every row of {t["name"]} needs {len(fields)} values'
     for x in [x for kind in ("queries", "forms", "reports") for x in base.get(kind, [])]:
@@ -6728,6 +6733,10 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a current check needs \"n\" or \"find\", and open, saved and object_saved need \"name\"")
                         if check["type"] == "saved" and not (step.get("base") or {}).get("save"):
                             sys.exit(f"{where}: a saved check needs a base with \"save\"")
+                        if check["type"] in ("field", "primary_key") and not check.get("name") or check["type"] == "fields" and "is" not in check:
+                            sys.exit(f"{where}: a field check and a primary_key check need \"name\", and a fields check needs \"is\"")
+                        if check["type"] == "field" or step["base"].get("design") or step["base"].get("create"):   # the learner can make new fields
+                            continue
                         for name in [n for k in ("find", "is") if isinstance(check.get(k), dict) for n in check[k]]:
                             if not any(name == f[0] for t in step["base"]["tables"] for f in t["fields"]):
                                 sys.exit(f"{where}: a check names a field that is not there: {name}")
@@ -7547,12 +7556,19 @@ def pc_base(base):
             '<noscript><p class="tool-noscript">The practice database needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript></div>\n')
 
 
-def acc_value(kind, v):
+def acc_value(kind, v, fmt=""):
     """A value as Access shows it: the same as showValue() in js/access-course.js."""
     if kind == "yesno":
         return "Yes" if v else "No"
     if v is None:
         return ""
+    if fmt == "Fixed":
+        return f"{v:.2f}"
+    if fmt == "Standard":
+        return f"{v:,.2f}"
+    if kind == "date" and fmt:
+        day = date.fromisoformat(v)
+        return f"{day:%A}, {day.day} {day:%B %Y}" if fmt == "Long Date" else f"{day:%d-%b-%y}"
     if kind == "money":
         return f'{"-" if v < 0 else ""}${abs(v):,.2f}'
     if kind == "date":
@@ -7565,8 +7581,17 @@ def pc_base_static(base):
     """The tables of an Access Basic step as plain HTML. Used for questions, solutions, and examples when scripts are off."""
     out = ""
     for t in base["tables"]:
+        if t.get("view") == "design":   # a table in Design View: a row for each field, and the settings that were changed
+            key, rows = t.get("key", next((f[0] for f in t["fields"] if f[1] == "auto"), None)), ""
+            for f in t["fields"]:
+                x = f[2] if len(f) > 2 else {}
+                notes = ["Primary key"] * (f[0] == key) + [f"Field Size: {x.get('size')}"] * ("size" in x) + [f"Format: {x.get('format')}"] * bool(x.get("format"))
+                rows += f'<tr><td>{esc(f[0])}</td><td>{BASE_TYPES[f[1]]}</td><td>{esc(", ".join(notes))}</td><td>{esc(x.get("desc", ""))}</td></tr>'
+            out += (f'<p class="acc-staticname">{esc(t["name"])} in Design View</p><div class="acc-staticbox"><table class="acc-static" aria-label="Design of the table {esc(t["name"])}"><thead><tr>'
+                    + "".join(f'<th scope="col">{h}</th>' for h in ("Field Name", "Data Type", "Settings", "Description")) + f"</tr></thead><tbody>{rows}</tbody></table></div>\n")
+            continue
         head = "".join(f'<th scope="col">{esc(f[0])}</th>' for f in t["fields"])
-        rows = "".join("<tr>" + "".join(f'<td class="acc-{f[1]}">{esc(acc_value(f[1], v))}</td>' for f, v in zip(t["fields"], r)) + "</tr>" for r in t.get("rows", []))
+        rows = "".join("<tr>" + "".join(f'<td class="acc-{f[1]}">{esc(acc_value(f[1], v, (f[2] if len(f) > 2 else {}).get("format", "")))}</td>' for f, v in zip(t["fields"], r)) + "</tr>" for r in t.get("rows", []))
         out += f'<p class="acc-staticname">{esc(t["name"])}</p><div class="acc-staticbox"><table class="acc-static" aria-label="{esc(t["name"])} table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>\n'
     return out
 
