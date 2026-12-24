@@ -221,7 +221,7 @@
     if (x.k === "name") { return variable(r, x); }
     if (x.k === "word" && FUNCS.indexOf(x.v) >= 0) { return func(r, x.v); }
     if (x.k === "end") { fail("The line ends too soon. Something is missing at the end."); }
-    if (x.k === "word") { fail(x.v + " is a BASIC word, so it cannot be used here."); }
+    if (x.k === "word") { fail(x.v + " is a BASIC word, so it cannot be used here. To show the word itself, put it in quote marks."); }
     fail("Something is missing before " + show(x) + ".");
   }
 
@@ -286,7 +286,7 @@
     }
     return N(function (m) {
       var v = m.vars[name];
-      if (v === undefined) { fail("There is no variable called " + name + " yet. Give it a value first: LET " + name + "=0"); }
+      if (v === undefined) { fail("There is no variable called " + x.raw + " yet. To show the word, use quote marks: \"" + x.raw + "\". To use a variable, give it a value first: LET " + x.raw + "=0"); }
       return v;
     });
   }
@@ -385,7 +385,10 @@
       } else {
         list.push((function (e) { return e.t === "s" ? function (m) { m.write(e.f(m)); } : function (m) { m.write(numText(e.f(m))); }; })(expression(r)));
       }
-      if (!r.atEnd() && !r.is(";") && !r.is(",") && !r.is("'")) { fail("Put ; between two things in PRINT" + r.found() + "."); }
+      if (!r.atEnd() && !r.is(";") && !r.is(",") && !r.is("'")) {
+        if (r.peek().k === "name") { fail("Text needs quote marks round it, such as PRINT \"Hello there\". To show two things, put ; between them."); }
+        fail("Put ; between two things in PRINT" + r.found() + ".");
+      }
     }
     if (line) { list.push(function (m) { m.newLine(); }); }
     return list;

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two ways to edit the program 10 PRINT "Hi", 20 PRINT "Oops". Typing 20 PRINT "Bye" changes line 20. Typing 20 on its own deletes line 20.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use the number to edit a line</text>
+  <text x="320" y="80" font-size="21" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Your program</text>
+  <rect x="190" y="92" width="260" height="95" rx="8" fill="#0b1220"/>
+  <text x="204" y="129.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Hi"</tspan></text>
+  <text x="204" y="162.35" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Oops"</tspan></text>
+  <text x="160" y="222" font-size="23" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Change line 20</text>
+  <text x="28" y="262" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Type:</text>
+  <rect x="86" y="236" width="212" height="40" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="98" y="263" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20 PRINT "Bye"</text>
+  <path d="M160 286V318" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="20" y="330" width="280" height="96" rx="8" fill="#0b1220"/>
+  <text x="34" y="367.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Hi"</tspan></text>
+  <text x="34" y="400.35" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Bye"</tspan></text>
+  <text x="160" y="458" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Line 20 is new</text>
+  <text x="480" y="222" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Delete line 20</text>
+  <text x="348" y="262" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Type:</text>
+  <rect x="406" y="236" width="212" height="40" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="418" y="263" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">20</text>
+  <path d="M480 286V318" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="340" y="330" width="280" height="96" rx="8" fill="#0b1220"/>
+  <text x="354" y="367.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Hi"</tspan></text>
+  <text x="480" y="458" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Line 20 is gone</text>
+</svg>

@@ -2,13 +2,14 @@
    Styles are in css/basic-course.css.
 
    BasicScreen.mount(box, options) builds, inside the element box: the picture, a Play button, on-screen buttons for phones, an answer
-   box for INPUT, and Stop / Sound / Full screen. It returns {run(text), stop(), machine}.
+   box for INPUT, and Stop / Sound / Full screen. It returns {run(text), type(line), settle(text, answers), stop(), machine}.
    options: program  the BASIC program as text
             name     used for the saved best score ("computelounge-basic-<name>-...")
             label    what the picture shows, for screen readers
             pad      true: show left, right and fire buttons on touch screens (keys o, p and space)
             poster   run this many frames first, in silence, so the picture behind the Play button is the title screen
             onStop   called when a program ends: (why, error)
+            embed    true: the screen of a lesson editor (js/basic-course.js), which has its own Run and Full screen buttons
 
    Parts of this file: 1. sound  2. building the page parts  3. picture and clock  4. keys and touch  5. buttons and full screen */
 (function () {
@@ -90,6 +91,7 @@
       root.appendChild(pad);
     }
     root.appendChild(status);
+    if (opt.embed) { root.classList.add("bs--embed"); fullBtn.hidden = true; }
     box.appendChild(root);
 
     /* ---------- 3. Picture and clock ---------- */
@@ -124,8 +126,9 @@
       var was = state; state = machine.state;
       var busy = state === "running" || state === "asking";
       root.classList.toggle("is-busy", busy);
-      start.hidden = busy || (!opt.pad && !quiet);                 // once a lesson program has run, nothing covers its picture
+      start.hidden = busy || !!opt.embed || (!opt.pad && !quiet);                 // once a lesson program has run, nothing covers its picture
       ask.hidden = state !== "asking"; relabel(stopBtn, busy ? "stop" : "play", busy ? "Stop" : opt.pad ? "Play" : "Run");
+      if (opt.embed) { stopBtn.hidden = !busy; }
       status.classList.toggle("is-error", state === "error");
       if (state === "asking") { field.value = ""; hint.textContent = ""; field.setAttribute("aria-label", machine.ask.prompt || "Your answer"); field.inputMode = machine.ask.number ? "decimal" : "text"; field.focus(); }
       if (busy) { status.textContent = ""; if (was === "asking" && state === "running") { canvas.focus({ preventScroll: true }); } return; }
@@ -147,6 +150,25 @@
       machine.start(); changed(); go();
       canvas.focus({ preventScroll: true });
       return [];
+    }
+    // Types one line, as at the keyboard: a numbered line goes into the program, a command runs now. Returns a message for a mistake
+    function type(line) {
+      stop(); machine.error = null;
+      var bad = machine.enter(line);
+      if (!bad && machine.state === "running") { wakeSound(); quiet = false; changed(); go(); }
+      return bad;
+    }
+    // Shows how a program ends at once, in silence (after Submit). answers: what to type at each INPUT
+    function settle(text, answers) {
+      stop(); quiet = true; answers = (answers || []).slice();
+      if (!machine.load(text).length) {
+        machine.start();
+        for (var i = 0; i < 1500 && (machine.state === "running" || (machine.state === "asking" && answers.length)); i++) {
+          if (machine.state === "asking") { machine.answer(String(answers.shift())); } else { machine.frame(); }
+        }
+        machine.stop();
+      }
+      state = machine.state; ask.hidden = true; status.textContent = ""; paint();
     }
     function stop() { machine.stop(); hush(); if (machine.state !== state) { changed(); } }
 
@@ -244,7 +266,7 @@
       machine.state = "ready";
     }
     showSound(); changed(); paint();
-    return { run: run, stop: stop, machine: machine, paint: paint };
+    return { run: run, type: type, settle: settle, stop: stop, machine: machine, paint: paint };
   }
 
   window.BasicScreen = { mount: mount };

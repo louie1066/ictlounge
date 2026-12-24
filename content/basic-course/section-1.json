@@ -1,0 +1,1050 @@
+{
+ "lessons": [
+  {
+   "id": "where-basic-came-from",
+   "title": "Where BASIC Came From",
+   "summary": "Meet BASIC, see why people typed it at home in the 1980s, and run a program from 1964.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A language for beginners",
+     "html": "<p>A computer needs instructions. You write them as a <strong>program</strong>.</p><!--term--><p>In the early 1960s, computers were as big as a room, and few people knew how to program them. Two teachers at Dartmouth College in the USA, John Kemeny and Thomas Kurtz, wanted all their students to try, not only those who studied science or maths. So they made <strong>BASIC</strong>.</p><!--term--><p>The first BASIC program ran on 1 May 1964, at about 4 o'clock in the morning.</p>",
+     "terms": [
+      {
+       "word": "Program",
+       "say": "A list of instructions that a computer follows."
+      },
+      {
+       "word": "BASIC",
+       "say": "A programming language made for beginners. The letters stand for Beginner's All-purpose Symbolic Instruction Code."
+      }
+     ],
+     "image": {
+      "src": "basic-course/basic-timeline.svg",
+      "alt": "Timeline. 1964: the first BASIC program runs at Dartmouth College in the USA. 1980: the ZX80 home computer. 1981: the ZX81. 1982: the ZX Spectrum, with colour and sound.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Computers come home",
+     "html": "<p>By 1980, computers were small and cheap enough for a bedroom.</p><!--term--><p>Sinclair, a company in the UK, sold the ZX80 in 1980 and the ZX81 in 1981. Its <strong>ZX Spectrum</strong> arrived in April 1982, with colour and sound. Prices started at £125, and more than five million were sold.</p><p>When you switched it on, it was ready for BASIC. A company called Nine Tiles wrote this BASIC for Sinclair. John Grant wrote the ZX80 version, and Steve Vickers wrote the Spectrum version.</p>",
+     "terms": [
+      {
+       "word": "Home computer",
+       "say": "A computer made for people to use at home. Many 1980s ones plugged into a TV.",
+       "eg": "ZX Spectrum"
+      }
+     ],
+     "image": {
+      "src": "basic-course/home-computer-1982.svg",
+      "alt": "A home computer set from the 1980s in three parts. The computer is inside the keyboard. One cable goes to a TV, which is the screen. Another cable goes to a cassette recorder, which saves programs on tape.",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Want the whole story? Read <a href=\"../blog/computing-history/the-bbc-micro-and-the-zx-spectrum.html\">The BBC Micro and the ZX Spectrum</a> on our blog.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Games you typed yourself",
+     "html": "<p>Not every game came in a box. Magazines and books printed whole programs on their pages. You typed in every line, then played the game.</p><p>One typing mistake could stop it working. Finding that mistake taught many people how code works.</p><p>In this course you do the same, but with help. The yellow <strong>Fix this</strong> box tells you what is wrong, and on which line.</p>",
+     "image": {
+      "src": "basic-course/type-in-game.svg",
+      "alt": "Three steps. 1, a magazine prints a program with numbered lines. 2, you type it into your computer. 3, you play the game on your TV.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why was BASIC made?",
+     "options": [
+      "To help beginners write programs",
+      "To make computers smaller",
+      "To play music on a TV",
+      "To send messages between computers"
+     ],
+     "answer": 0,
+     "pos": 2,
+     "explain": "The B in BASIC stands for Beginner's. It was made so that all students could learn to program."
+    },
+    {
+     "type": "quiz",
+     "ask": "BASIC was made for the ZX Spectrum in 1982.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The first BASIC program ran in 1964, 18 years before the ZX Spectrum. The Spectrum used its own version."
+    },
+    {
+     "type": "learn",
+     "title": "Run a program from 1964",
+     "html": "<p>The first BASIC program was a tiny sum. Line 10 was <code>10 PRINT 2+2</code>, and line 20 was <code>20 END</code>.</p><p>You can run line 10 right now. Our BASIC does not need <code>END</code>, because a program stops after its last line.</p>",
+     "code": [
+      "10 PRINT 2+2"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>▶ Run</strong>. The answer is on the screen.</li><li>Change one of the numbers and run it again.</li></ul>",
+     "remember": [
+      "BASIC was made in 1964 to help beginners write programs.",
+      "In the 1980s, many people learned to code by typing BASIC at home."
+     ],
+     "cheat": [
+      {
+       "code": "10 PRINT 2+2",
+       "say": "Shows the answer to a sum."
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the first BASIC program, so that it shows the answer to 2+2.",
+     "code": [
+      "10 [[PRINT]] 2+2"
+     ],
+     "extra": [
+      "SHOW",
+      "BASIC"
+     ],
+     "explain": "PRINT shows something on the screen. SHOW is not a BASIC command."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new sum",
+     "html": "<p>Change the program so that it works out <strong>25+17</strong>. Press <strong>▶ Run</strong> to see the answer, then <strong>Submit</strong>.</p>",
+     "starter": [
+      "10 PRINT 2+2"
+     ],
+     "hint": "Change only the two numbers. Keep 10 PRINT and the plus sign.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "PRINT\\s*25\\s*\\+\\s*17",
+       "min": 1,
+       "label": "Asks for 25+17",
+       "fail": "Line 10 should end with 25+17."
+      },
+      {
+       "type": "output_has",
+       "text": "42",
+       "label": "Shows the answer",
+       "fail": "The answer is not on the screen yet. Do not use quote marks."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 PRINT 25+17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "your-first-program",
+   "title": "Your First Program",
+   "summary": "Show text and numbers with PRINT, start a program with RUN, and learn what quote marks do.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Show a message",
+     "html": "<p>Most programs need to tell you something. In BASIC, <code>PRINT</code> does that job.</p><!--term--><p>Text goes inside quote marks. The quote marks do not show on the screen.</p>",
+     "terms": [
+      {
+       "word": "PRINT",
+       "say": "Shows text or numbers on the screen.",
+       "eg": "PRINT \"Hello\"",
+       "mark": "PRINT"
+      }
+     ],
+     "image": {
+      "src": "basic-course/print-parts.svg",
+      "alt": "The three parts of the line 10 PRINT \"Hello\". 10 is the line number. PRINT is the command. \"Hello\" is the text, inside quote marks. The screen shows Hello, without the quote marks.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 PRINT \"Hello\""
+     ],
+     "after": "<ul><li>Try it, then change Hello to your own word.</li><li>Keep both quote marks.</li></ul>",
+     "cheat": [
+      {
+       "code": "10 PRINT \"Hello\"",
+       "say": "Shows the text inside the quote marks."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Start the program",
+     "html": "<p>Your program does nothing until you start it.</p><!--term--><p>In 1982 you typed <code>RUN</code> and pressed Enter. Here, the <strong>▶ Run</strong> button does the same thing.</p><p>BASIC follows the first line, then the next one. Each <code>PRINT</code> starts on a new row.</p>",
+     "terms": [
+      {
+       "word": "RUN",
+       "say": "Starts your program from the first line.",
+       "eg": "RUN",
+       "mark": "RUN"
+      }
+     ],
+     "image": {
+      "src": "basic-course/run-the-program.svg",
+      "alt": "A program with two lines, 10 PRINT \"Ready\" and 20 PRINT \"Go!\". After Run is pressed, the screen shows Ready, then Go! on the next row.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 PRINT \"Ready\"",
+      "20 PRINT \"Go!\""
+     ],
+     "cheat": [
+      {
+       "code": "RUN",
+       "say": "Starts the program. The Run button does this for you."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Text or a sum?",
+     "html": "<p>Quote marks make a big difference.</p><ul><li><strong>With quote marks</strong>, BASIC shows exactly what you typed.</li><li><strong>Without quote marks</strong>, BASIC works out the answer first.</li></ul>",
+     "image": {
+      "src": "basic-course/quotes-or-sum.svg",
+      "alt": "Two lines side by side. PRINT \"2+2\" has quote marks, so the screen shows 2+2. PRINT 2+2 has no quote marks, so the screen shows the answer, 4.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 PRINT \"2+2\"",
+      "20 PRINT 2+2"
+     ],
+     "remember": [
+      "<code>PRINT</code> shows a message. Text goes inside quote marks.",
+      "Without quote marks, BASIC works out the answer: <code>PRINT 2+2</code> shows 4.",
+      "<code>RUN</code> starts the program."
+     ],
+     "cheat": [
+      {
+       "code": "PRINT \"2+2\"",
+       "say": "Shows 2+2, just as you typed it."
+      },
+      {
+       "code": "PRINT 2+2",
+       "say": "Shows the answer, 4."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "3+4, then 7",
+      "7, then 7",
+      "3+4, then 3+4",
+      "7, then 3+4"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "Line 10 has quote marks, so it shows 3+4. Line 20 has none, so it shows the answer, 7.",
+     "predict": true,
+     "code": [
+      "10 PRINT \"3+4\"",
+      "20 PRINT 3+4"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line shows the word Meteor?",
+     "options": [
+      "10 PRINT \"Meteor\"",
+      "10 PRINT Meteor",
+      "10 \"Meteor\"",
+      "10 PRNT \"Meteor\""
+     ],
+     "answer": 0,
+     "pos": 3,
+     "explain": "The line needs PRINT, spelled correctly, and quote marks round the text."
+    },
+    {
+     "type": "fill",
+     "ask": "Finish the program so that it shows Start, then Stop.",
+     "code": [
+      "10 [[PRINT]] \"Start\"",
+      "20 PRINT [[\"Stop\"]]"
+     ],
+     "extra": [
+      "Stop",
+      "RUN"
+     ],
+     "explain": "PRINT shows the text, and the text needs quote marks. RUN starts a program, so it does not go here."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a word goes wrong",
+     "html": "<p>This program should show <strong>Ready</strong>, then <strong>Launch</strong>. Run it, read the yellow box, then fix line 20.</p>",
+     "starter": [
+      "10 PRINT \"Ready\"",
+      "20 PRINT Launch"
+     ],
+     "hint": "Look at line 10. What does its text have that line 20 does not?",
+     "checks": [
+      {
+       "type": "order",
+       "text": [
+        "Ready",
+        "Launch"
+       ],
+       "label": "Shows Ready, then Launch",
+       "fail": "The screen should show Ready, then Launch. Put quote marks round Launch."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 PRINT \"Ready\"",
+      "20 PRINT \"Launch\""
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: welcome the pilot",
+     "html": "<p>Write a program with two lines:</p><ol><li>Line 10 shows the text <strong>Welcome, pilot!</strong></li><li>Line 20 works out <strong>50+70</strong> and shows the answer.</li></ol>",
+     "starter": [
+      "10 "
+     ],
+     "hint": "Both lines need PRINT. The text needs quote marks. The sum does not.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 10,
+       "pattern": "^PRINT\\s*\\\"",
+       "label": "Line 10 prints text",
+       "fail": "Line 10 needs PRINT, then text in quote marks."
+      },
+      {
+       "type": "output_has",
+       "text": "Welcome, pilot!",
+       "label": "Shows the welcome",
+       "fail": "The screen should show Welcome, pilot!"
+      },
+      {
+       "type": "line",
+       "n": 20,
+       "pattern": "PRINT\\s*50\\s*\\+\\s*70",
+       "label": "Line 20 works out 50+70",
+       "fail": "Line 20 should be PRINT 50+70, with no quote marks."
+      },
+      {
+       "type": "output_has",
+       "text": "120",
+       "label": "Shows the answer to the sum",
+       "fail": "The answer is not on the screen yet."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 PRINT \"Welcome, pilot!\"",
+      "20 PRINT 50+70"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line-numbers",
+   "title": "Line Numbers",
+   "summary": "Put lines in order with line numbers, then add, change, delete and list lines the way people did in 1982.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "BASIC follows the numbers",
+     "html": "<p>Every line in a program starts with a number.</p><!--term--><p>You can type the lines in any order. BASIC sorts them for you before the program starts.</p>",
+     "terms": [
+      {
+       "word": "Line number",
+       "say": "The number at the start of a line. BASIC follows the lines from the smallest number to the biggest.",
+       "eg": "10 PRINT \"Hi\"",
+       "mark": "10"
+      }
+     ],
+     "image": {
+      "src": "basic-course/line-order.svg",
+      "alt": "On the left, lines typed in the order 30, 10, 20. On the right, BASIC puts them in number order, 10, 20, 30, so the screen shows Three, Two, One.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "30 PRINT \"One\"",
+      "10 PRINT \"Three\"",
+      "20 PRINT \"Two\""
+     ],
+     "after": "<ul><li>Line 30 is typed first, but it runs last.</li><li>The screen shows Three, Two, One.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Count in tens",
+     "html": "<p>Why use 10, 20, 30 and not 1, 2, 3? Because you often forget a line.</p><p>There is no number between 1 and 2. But between 10 and 20 there are nine free numbers, so a new line fits in easily.</p>",
+     "image": {
+      "src": "basic-course/count-in-tens.svg",
+      "alt": "Lines 10 and 20 have a gap between them. A new line, 15, fits in the gap, so the program runs 10, 15, 20.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 PRINT \"Get ready\"",
+      "20 PRINT \"Go!\"",
+      "15 PRINT \"Get set\""
+     ],
+     "after": "<ul><li>Line 15 runs between lines 10 and 20.</li><li>Line numbers can go from 1 to 9999.</li></ul>",
+     "cheat": [
+      {
+       "code": "15 PRINT \"Get set\"",
+       "say": "Runs between line 10 and line 20."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Change, delete and list",
+     "html": "<p>1980s home computers had no code box like ours. You typed one line at a time, and the computer kept it.</p><ul><li><strong>Change</strong> a line: type its number again with new code.</li><li><strong>Delete</strong> a line: type only its number.</li><li><strong>See</strong> your program: type <code>LIST</code>.</li></ul><!--term--><p>In the next task you will work this way too.</p>",
+     "terms": [
+      {
+       "word": "LIST",
+       "say": "Shows the lines of your program on the screen.",
+       "eg": "LIST",
+       "mark": "LIST"
+      }
+     ],
+     "image": {
+      "src": "basic-course/change-or-delete.svg",
+      "alt": "Two ways to edit the program 10 PRINT \"Hi\", 20 PRINT \"Oops\". Typing 20 PRINT \"Bye\" changes line 20. Typing 20 on its own deletes line 20.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "BASIC follows line numbers from smallest to biggest, not the order you typed them.",
+      "Count in tens, so you can add lines in between.",
+      "Type a line number again to change that line. Type the number alone to delete it."
+     ],
+     "cheat": [
+      {
+       "code": "LIST",
+       "say": "Shows the lines of your program."
+      },
+      {
+       "code": "20 PRINT \"Bye\"",
+       "say": "Typed again, line 20 changes."
+      },
+      {
+       "code": "20",
+       "say": "The number alone deletes line 20."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "typein": true,
+     "title": "Type it like it's 1982",
+     "html": "<p>This rocket countdown has problems. Fix it by typing in the box <strong>under the screen</strong>. Press Enter after each line.</p><ol><li>Line 25 is missing. Type <code>25 PRINT \"1\"</code></li><li>Line 30 says Lift of! Type line 30 again so that it says <strong>Lift off!</strong></li><li>Line 40 should not be there. Delete it.</li><li>Type <code>LIST</code> to see your program on the screen.</li></ol>",
+     "starter": [
+      "10 PRINT \"3\"",
+      "20 PRINT \"2\"",
+      "30 PRINT \"Lift of!\"",
+      "40 PRINT \"Oops\""
+     ],
+     "hint": "To change line 30, type the whole line again, with its number. To delete line 40, type 40 and nothing else.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 25,
+       "pattern": "PRINT\\s*\\\"?\\s*1\\s*\\\"?\\s*$",
+       "label": "Line 25 shows 1",
+       "fail": "Type 25 PRINT \"1\" and press Enter."
+      },
+      {
+       "type": "line",
+       "n": 30,
+       "pattern": "Lift off",
+       "label": "Line 30 says Lift off!",
+       "fail": "Type the whole of line 30 again, with Lift off! in quote marks."
+      },
+      {
+       "type": "no_line",
+       "n": 40,
+       "label": "Line 40 is deleted",
+       "fail": "Type 40 on its own and press Enter."
+      },
+      {
+       "type": "order",
+       "text": [
+        "3",
+        "2",
+        "1",
+        "Lift off"
+       ],
+       "label": "Counts 3, 2, 1, Lift off!",
+       "fail": "The screen should show 3, 2, 1, then Lift off!"
+      },
+      {
+       "type": "typed",
+       "pattern": "^LIST\\b",
+       "label": "You typed LIST",
+       "fail": "Type LIST in the box under the screen and press Enter."
+      }
+     ],
+     "solution": [
+      "10 PRINT \"3\"",
+      "20 PRINT \"2\"",
+      "25 PRINT \"1\"",
+      "30 PRINT \"Lift off!\""
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "Cat, then Dog, then Fish",
+      "Fish, then Cat, then Dog",
+      "Dog, then Fish, then Cat",
+      "Only Fish"
+     ],
+     "answer": 0,
+     "pos": 0,
+     "explain": "BASIC follows the numbers: 10 is Cat, 20 is Dog and 30 is Fish.",
+     "predict": true,
+     "code": [
+      "30 PRINT \"Fish\"",
+      "10 PRINT \"Cat\"",
+      "20 PRINT \"Dog\""
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your program has lines 10 and 20. Which number puts a new line between them?",
+     "options": [
+      "15",
+      "5",
+      "25",
+      "30"
+     ],
+     "answer": 0,
+     "pos": 2,
+     "explain": "15 is bigger than 10 and smaller than 20, so that line runs between them."
+    },
+    {
+     "type": "quiz",
+     "ask": "Typing 20 on its own deletes line 20.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. A number with nothing after it deletes that line."
+    },
+    {
+     "type": "fill",
+     "ask": "Put the traffic lights in the order Red, Amber, Green.",
+     "code": [
+      "[[20]] PRINT \"Amber\"",
+      "10 PRINT \"Red\"",
+      "[[30]] PRINT \"Green\""
+     ],
+     "extra": [
+      "5"
+     ],
+     "explain": "Red is line 10. Amber needs the next number, 20, and Green needs the biggest, 30."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fix the morning",
+     "html": "<p>This program tells you to eat before you wake up! Change <strong>only the line numbers</strong>, so that it shows:</p><ol><li>Wake up</li><li>Eat</li><li>Go to school</li></ol>",
+     "starter": [
+      "10 PRINT \"Eat\"",
+      "20 PRINT \"Wake up\"",
+      "30 PRINT \"Go to school\""
+     ],
+     "hint": "Wake up needs the smallest number. Which numbers are smaller than 10?",
+     "checks": [
+      {
+       "type": "order",
+       "text": [
+        "Wake up",
+        "Eat",
+        "Go to school"
+       ],
+       "label": "Shows the morning in the right order",
+       "fail": "The order is not right yet. The line with the smallest number runs first."
+      },
+      {
+       "type": "output_lines",
+       "min": 3,
+       "label": "Still shows all three messages",
+       "fail": "One of the messages is missing. Keep all three lines."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 PRINT \"Eat\"",
+      "5 PRINT \"Wake up\"",
+      "30 PRINT \"Go to school\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes-and-a-clean-screen",
+   "title": "Notes and a Clean Screen",
+   "summary": "Write notes in your program with REM, and start with an empty screen with CLS.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Notes for people",
+     "html": "<p>A long program can be hard to read. A note helps you remember what each part does.</p><!--term--><p>The note does not show when the program runs. It is only for people who read the code.</p>",
+     "terms": [
+      {
+       "word": "REM",
+       "say": "A note for people. BASIC skips it. REM is short for remark.",
+       "eg": "10 REM My first game",
+       "mark": "REM"
+      }
+     ],
+     "image": {
+      "src": "basic-course/rem-note.svg",
+      "alt": "The program 10 REM My first game, 20 PRINT \"Ready?\". BASIC skips line 10, so the screen shows only Ready?",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 REM My first game",
+      "20 PRINT \"Ready?\""
+     ],
+     "cheat": [
+      {
+       "code": "10 REM My first game",
+       "say": "A note. BASIC skips this line."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Clear the screen",
+     "html": "<p>Sometimes old text is in the way.</p><!--term--><p>After <code>CLS</code>, the next <code>PRINT</code> starts at the top left of the screen.</p>",
+     "terms": [
+      {
+       "word": "CLS",
+       "say": "Clears the screen. Your program is not deleted.",
+       "eg": "10 CLS",
+       "mark": "CLS"
+      }
+     ],
+     "image": {
+      "src": "basic-course/cls-screen.svg",
+      "alt": "Three screens in a row. First the screen is full of old text. Then CLS clears it, so it is empty. Then PRINT shows new text at the top. The program is still in the computer.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 PRINT \"Old text\"",
+      "20 CLS",
+      "30 PRINT \"New text\""
+     ],
+     "after": "<ul><li>Try it. You see only New text, because line 20 cleared the rest.</li><li>It happens too fast to see the old text.</li></ul>",
+     "cheat": [
+      {
+       "code": "20 CLS",
+       "say": "Clears the screen."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How Star Rescue starts",
+     "html": "<p>These are the first three lines of Star Rescue, the game you will build in this course. They are all notes.</p>",
+     "code": [
+      "1 REM *** STAR RESCUE ***",
+      "2 REM Shoot meteors and aliens.",
+      "3 REM Catch the astronauts!"
+     ],
+     "after": "<ul><li>Run it. The screen stays empty, because BASIC skips every <code>REM</code>.</li><li>A good program starts with its name in a <code>REM</code>, then clears the screen.</li></ul>",
+     "remember": [
+      "<code>REM</code> is a note. BASIC skips everything after it on that line.",
+      "<code>CLS</code> clears the screen but keeps your program."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is on the screen at the end?",
+     "options": [
+      "Only B",
+      "A, then B",
+      "Only A",
+      "Nothing"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "Line 20 clears A from the screen. Then line 30 shows B.",
+     "predict": true,
+     "code": [
+      "10 PRINT \"A\"",
+      "20 CLS",
+      "30 PRINT \"B\""
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the line 10 REM Hello show on the screen?",
+     "options": [
+      "Nothing",
+      "Hello",
+      "REM Hello",
+      "An error message"
+     ],
+     "answer": 0,
+     "pos": 3,
+     "explain": "REM is a note for people. BASIC skips it, so nothing shows."
+    },
+    {
+     "type": "quiz",
+     "ask": "CLS deletes your program.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. CLS clears only the screen. Your program is still there, and you can run it again."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program: a note, then a clean screen, then a message.",
+     "code": [
+      "10 [[REM]] Quiz game",
+      "20 [[CLS]]",
+      "30 [[PRINT]] \"Question 1\""
+     ],
+     "extra": [
+      "LIST"
+     ],
+     "explain": "REM starts the note, CLS clears the screen and PRINT shows the message."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the missing score",
+     "html": "<p>This program should start with a clean screen and then show <strong>Score: 100</strong>. But the screen is empty! Run it, then fix it.</p>",
+     "starter": [
+      "10 PRINT \"Score: 100\"",
+      "20 CLS"
+     ],
+     "hint": "Which line runs last? The screen should be cleared before the score is shown, not after.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "Score: 100",
+       "label": "Shows Score: 100",
+       "fail": "The score is not on the screen. CLS must run before PRINT."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bCLS\\b",
+       "min": 1,
+       "label": "Still clears the screen",
+       "fail": "Keep CLS in the program, but make it run first."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 CLS",
+      "20 PRINT \"Score: 100\""
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a tidy start",
+     "html": "<p>Write the start of a game about space:</p><ol><li>Line 10 is a note with the name of the game.</li><li>Line 20 clears the screen.</li><li>Lines 30 and 40 show two messages.</li></ol>",
+     "starter": [
+      "10 "
+     ],
+     "hint": "Line 10 starts with REM. Line 20 is only CLS. Lines 30 and 40 each need PRINT and quote marks.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 10,
+       "pattern": "^REM\\s+\\S",
+       "label": "Line 10 is a note",
+       "fail": "Start line 10 with REM, then the name of your game."
+      },
+      {
+       "type": "line",
+       "n": 20,
+       "pattern": "^CLS\\s*$",
+       "label": "Line 20 clears the screen",
+       "fail": "Line 20 should be CLS."
+      },
+      {
+       "type": "line",
+       "n": 30,
+       "pattern": "^PRINT\\s*\\\"",
+       "label": "Line 30 shows a message",
+       "fail": "Line 30 needs PRINT and text in quote marks."
+      },
+      {
+       "type": "line",
+       "n": 40,
+       "pattern": "^PRINT\\s*\\\"",
+       "label": "Line 40 shows a message",
+       "fail": "Line 40 needs PRINT and text in quote marks."
+      },
+      {
+       "type": "output_lines",
+       "min": 2,
+       "label": "Shows two messages on the screen",
+       "fail": "The screen should have two messages."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 REM Moon Race",
+      "20 CLS",
+      "30 PRINT \"Moon Race\"",
+      "40 PRINT \"Are you ready?\""
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Check what you know about BASIC, then make a title card with your own name on the screen.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What does the command PRINT do?",
+     "options": [
+      "Shows something on the screen",
+      "Prints on paper",
+      "Starts the program",
+      "Clears the screen"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "PRINT shows text or numbers on the screen."
+    },
+    {
+     "type": "quiz",
+     "ask": "In which year did the first BASIC program run?",
+     "options": [
+      "1964",
+      "1982",
+      "1980",
+      "2001"
+     ],
+     "answer": 0,
+     "pos": 3,
+     "explain": "The first BASIC program ran at Dartmouth College on 1 May 1964."
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "10+5, then 15",
+      "15, then 15",
+      "15, then 10+5",
+      "10+5, then 10+5"
+     ],
+     "answer": 0,
+     "pos": 0,
+     "explain": "Text in quote marks is shown as you typed it. Without quote marks, BASIC works out the answer.",
+     "predict": true,
+     "code": [
+      "10 PRINT \"10+5\"",
+      "20 PRINT 10+5"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line runs first?",
+     "options": [
+      "5 PRINT \"Red\"",
+      "10 PRINT \"Blue\"",
+      "15 PRINT \"Green\"",
+      "50 PRINT \"Pink\""
+     ],
+     "answer": 0,
+     "pos": 2,
+     "explain": "5 is the smallest line number, so that line runs first."
+    },
+    {
+     "type": "quiz",
+     "ask": "You must type the lines of a program in number order.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. You can type them in any order. BASIC sorts them by number."
+    },
+    {
+     "type": "quiz",
+     "ask": "You type 30 and press Enter. What happens to line 30?",
+     "options": [
+      "It is deleted",
+      "It runs",
+      "It is copied",
+      "It moves to the end"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "A line number on its own deletes that line."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command shows the lines of your program?",
+     "options": [
+      "LIST",
+      "RUN",
+      "CLS",
+      "REM"
+     ],
+     "answer": 0,
+     "pos": 3,
+     "explain": "LIST shows your program. RUN starts it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do people put REM lines in a program?",
+     "options": [
+      "To leave notes for people",
+      "To make it run faster",
+      "To show text in colour",
+      "To delete old lines"
+     ],
+     "answer": 0,
+     "pos": 2,
+     "explain": "REM lines are notes. BASIC skips them."
+    },
+    {
+     "type": "fill",
+     "ask": "Put the three lines in order, so that the screen is cleared before the message.",
+     "code": [
+      "[[10]] REM Greeting",
+      "[[20]] CLS",
+      "[[30]] PRINT \"Hi there\""
+     ],
+     "explain": "The lines run from the smallest number to the biggest: 10, 20, 30."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program. It shows the word Score, then the answer to 40+60.",
+     "code": [
+      "10 PRINT [[\"Score\"]]",
+      "20 PRINT [[40+60]]"
+     ],
+     "extra": [
+      "Score",
+      "\"40+60\""
+     ],
+     "explain": "The word needs quote marks. The sum has none, so BASIC shows 100."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: My title card",
+     "html": "<p>1980s games opened with a title on the screen. Make one for a game of your own.</p><ol><li>Line 10 is a <strong>note</strong> with the name of your game.</li><li>Line 20 <strong>clears the screen</strong>.</li><li>Show <strong>two rows of stars</strong>, one at the top and one at the bottom, such as <code>PRINT \"********\"</code></li><li>Between them, show the <strong>name of your game</strong>.</li><li>Then show who made it, starting with <strong>by</strong>, such as <code>PRINT \"by Mia\"</code>. Use a first name or a made-up name.</li><li>Let BASIC work out the year: <code>PRINT 1980+2</code></li></ol>",
+     "image": {
+      "src": "basic-course/title-card-plan.svg",
+      "alt": "The plan for My title card. Line 10 is a REM note, line 20 is CLS, line 30 prints a row of stars, lines 40 to 60 print the name of the game, who made it and the year, and line 70 prints another row of stars.",
+      "width": 640,
+      "height": 480
+     },
+     "starter": [
+      "10 REM My title card"
+     ],
+     "hint": "You need seven lines: REM, CLS, stars, the name of the game, by and your name, 1980+2, then stars again. Number them 10 to 70.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 10,
+       "pattern": "^REM\\s+\\S",
+       "label": "Job 1: Line 10 is a note",
+       "fail": "Start line 10 with REM, then the name of your game."
+      },
+      {
+       "type": "line",
+       "n": 20,
+       "pattern": "^CLS\\s*$",
+       "label": "Job 2: Line 20 clears the screen",
+       "fail": "Line 20 should be CLS."
+      },
+      {
+       "type": "code_has",
+       "pattern": "PRINT\\s*\\\"[^\\\"]*\\*{5}",
+       "min": 2,
+       "label": "Job 3: Has two rows of stars",
+       "fail": "Use PRINT with at least five stars in quote marks, on two different lines."
+      },
+      {
+       "type": "output_lines",
+       "min": 5,
+       "label": "Job 4: Shows at least five rows, with the name of the game",
+       "fail": "The screen should have stars, a name, by, the year and stars again."
+      },
+      {
+       "type": "code_has",
+       "pattern": "PRINT\\s*\\\"\\s*by\\s+\\w",
+       "min": 1,
+       "label": "Job 5: Says who made it",
+       "fail": "Add a line such as PRINT \"by Mia\"."
+      },
+      {
+       "type": "code_has",
+       "pattern": "PRINT\\s*1980\\s*\\+\\s*2",
+       "min": 1,
+       "label": "Job 6: Works out the year",
+       "fail": "Add PRINT 1980+2, with no quote marks."
+      },
+      {
+       "type": "output_has",
+       "text": "1982",
+       "label": "Job 6: Shows 1982",
+       "fail": "The year is not on the screen yet."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 REM Moon Race",
+      "20 CLS",
+      "30 PRINT \"****************\"",
+      "40 PRINT \"   MOON RACE\"",
+      "50 PRINT \"   by Mia\"",
+      "60 PRINT 1980+2",
+      "70 PRINT \"****************\""
+     ]
+    }
+   ]
+  }
+ ]
+}
