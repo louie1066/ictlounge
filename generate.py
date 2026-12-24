@@ -8137,6 +8137,8 @@ def pc_step_html(lesson, number, step):
                  f'{hint}<div data-pc-editor></div>'
                  f'<noscript><p class="tool-noscript">The {"practice spreadsheet" if lesson.get("lang") == "sheet" else "practice page" if lesson.get("lang") == "word" else "slide editor" if lesson.get("lang") == "slides" else "practice database" if lesson.get("lang") == "database" else "circuit board" if lesson.get("lang") == "logic" else "code editor"} needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>'
                  '</div>\n')
+    if kind != "learn" and step.get("remember"):   # a quiz: the box can give the answer away, so css .pc-remember-later shows it only after the right answer
+        body += f'<div class="pc-remember-later">{pc_remember(step["remember"])}</div>\n'
     project = " pc-step--project" if step.get("project") else ""
     optional = " data-pc-optional" if step.get("optional") else ""   # an extra task: Continue works without it
     return (f'<section class="pc-step pc-step--{kind}{project}" data-pc-step="{kind}"{optional} aria-labelledby="pc-step-{sid}">\n'
