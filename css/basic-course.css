@@ -12,7 +12,8 @@
   display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 28px;
   border: 2px solid #ffffff; border-radius: 999px; background: #1b5e20; color: #ffffff; font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer;
 }
-.bs--poster .bs-start { top: 86.5%; min-height: 50px; min-width: 40%; justify-content: center; }                                                          /* below the big title */
+.bs-view { container-type: inline-size; }                                                    /* lets the poster button size itself in cqw */
+.bs--poster .bs-start { top: 84.6%; transform: translate(-50%, 0); height: 8.8cqw; min-height: 24px; min-width: 40%; padding: 0 2cqw; font-size: clamp(1rem, 4cqw, 1.6rem); justify-content: center; }   /* rows 21 to 23 of the 32 x 24 screen (8 px rows, 8 px border), below BEST SCORE on row 19 */
 .bs-start:hover { background: #2e7d32; }
 .bs svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .bs svg .line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
