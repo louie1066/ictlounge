@@ -24,7 +24,11 @@
    "summary": "Draw jobs that you know, such as brushing your teeth. Learn the symbols and arrows, then make flowcharts that decide and repeat.",
    "file": "section-1.json",
    "notes": "notes-1.json",
-   "worksheet": {"online": "worksheet-1.json", "file": "flowchart-course/section-1-worksheet.pdf", "answer": "flowchart-course/section-1-answers.pdf"}
+   "worksheet": {
+    "online": "worksheet-1.json",
+    "file": "flowchart-course/section-1-worksheet.pdf",
+    "answer": "flowchart-course/section-1-answers.pdf"
+   }
   },
   {
    "number": 2,
@@ -34,12 +38,25 @@
    "summary": "Use input, output and variables to make a flowchart that works out an answer.",
    "file": "section-2.json",
    "notes": "notes-2.json",
-   "worksheet": {"online": "worksheet-2.json", "file": "flowchart-course/section-2-worksheet.pdf", "answer": "flowchart-course/section-2-answers.pdf"}
+   "worksheet": {
+    "online": "worksheet-2.json",
+    "file": "flowchart-course/section-2-worksheet.pdf",
+    "answer": "flowchart-course/section-2-answers.pdf"
+   }
   },
   {
    "number": 3,
+     "picture": {"src": "flowchart-course/section-3-programs-that-decide.svg", "width": 480, "height": 340,
+                 "alt": "A program asks: Height < 120? The Yes arrow goes down to Too short, and the No arrow goes right to Ride alone. Below it, the gate of a big wheel opens for a rider"},
    "title": "Programs That Decide",
-   "summary": "Compare numbers, and choose the right path for every value."
+   "summary": "Compare numbers, and choose the right path for every value.",
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "worksheet": {
+    "online": "worksheet-3.json",
+    "file": "flowchart-course/section-3-worksheet.pdf",
+    "answer": "flowchart-course/section-3-answers.pdf"
+   }
   },
   {
    "number": 4,

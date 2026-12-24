@@ -251,6 +251,9 @@
           const s = pickedShape();
           if (!s || s.type === "terminator") { say(s ? "START and STOP keep their own words. Add or tap another symbol first." : "Add a symbol or tap one first. Then tap its words.", true); return; }
           typing = null;
+          const z = F.size({ type: s.type, text: w });      // longer words need more room: move this symbol, and all to the right of it, away from its neighbour on the left
+          const by = Math.max.apply(null, [0].concat(chart.shapes.map(function (t) { const q = F.size(t); return t.x < s.x && s.y < t.y + q.h && s.y + z.h > t.y ? (z.w + q.w) / 2 + 14 - (s.x - t.x) : 0; })));
+          if (by > 0) { const from = s.x; chart.shapes.forEach(function (t) { if (t.x >= from) { t.x += 10 * Math.ceil(by / 10); } }); }
           textBox.value = w;
           typed();
           typing = null;

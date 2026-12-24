@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from playwright.sync_api import sync_playwright   # noqa: E402
 from make_flowchart_section1 import FC, ALL, chart, choose, draw, until   # noqa: E402
 from make_flowchart_section2 import IO, io_chart, program   # noqa: E402
+from make_flowchart_section3 import laid_out, out   # noqa: E402
 from make_logic_worksheets import CSS, line   # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,8 +24,19 @@ def story(text, code, cases, *checks):
     return {"text": text, "flow": d["flow"], "checks": [c["type"] for c in d["checks"]]}
 
 
-def sums(text, code, cases, *extra):      # a program to draw
-    d = program("", "", code, "", cases, symbols=IO, extra=extra)
+def decides(text, code, cases, *extra):      # a program with a decision to draw
+    return sums(text, code, cases, *extra, symbols=("terminator", "input", "output", "decision"), checks=["decision"])
+
+
+def numbered(name, code):      # a finished program with (1), (2) and so on in place of the words
+    c = laid_out("\n".join(code))
+    for k, s in enumerate([s for s in c["shapes"] if s["type"] != "terminator"], 1):
+        s["text"] = f"({k})"
+    return {"name": name, "chart": c}
+
+
+def sums(text, code, cases, *extra, symbols=IO, checks=()):      # a program to draw
+    d = program("", "", code, "", cases, symbols=symbols, extra=extra, checks=checks)
     return {"text": text, "flow": d["flow"], "checks": [c["type"] for c in d["checks"]]}
 
 
@@ -67,7 +79,28 @@ SHEETS = {1: {
     "draw": [sums("Type the number of tables. Each table has 6 chairs. Show how many chairs there are.", ["INPUT Tables", "Chairs ← Tables * 6", "OUTPUT Chairs"], [([1], [6]), ([3], [18]), ([10], [60])], "Chairs ← Tables + 6"),
              sums("Type the number of balloons. Then type the number of children. Show how many balloons each child gets.", ["INPUT Balloons", "INPUT Children", "Each ← Balloons / Children", "OUTPUT Each"], [([12, 3], [4]), ([20, 4], [5]), ([7, 1], [7])], "Each ← Children / Balloons")],
     "mistake": {"text": "Omar draws START, then \u201cTotal ← Apples + Pears\u201d, then \u201cINPUT Apples\u201d, then \u201cINPUT Pears\u201d, then \u201cOUTPUT Total\u201d, then STOP. What is wrong?",
-                "options": ["The sum comes too early. Apples and Pears have no values yet, so the inputs must come first.", "OUTPUT Total must come before the sum. Then the screen shows the answer sooner.", "There are two inputs. A program can have only one input.", "Nothing is wrong. The order of the symbols does not matter."]}}}
+                "options": ["The sum comes too early. Apples and Pears have no values yet, so the inputs must come first.", "OUTPUT Total must come before the sum. Then the screen shows the answer sooner.", "There are two inputs. A program can have only one input.", "Nothing is wrong. The order of the symbols does not matter."]}},
+ 3: {
+    "symbols": ["decision", "io", "terminator"],
+    "order": {"text": "A program checks if a parcel is too heavy for the post. Every parcel in this story is too heavy. Which step is first? Write a number for each step.",
+              "steps": ["START", "INPUT Weight", "Weight > 30?", 'OUTPUT "Too heavy"', "STOP"],
+              "shown": ['OUTPUT "Too heavy"', "Weight > 30?", "START", "STOP", "INPUT Weight"]},
+    "follow": {**chart("Weather clothes", "INPUT Rain", *choose("Rain > 20?", out("Stay in"), choose("Rain > 0?", out("Umbrella"), out("Sunglasses")))),
+               "asks": [["Rain is 0. What does the screen show?", ["Sunglasses", "Umbrella", "Stay in"]],
+                        ["Rain is 20. What does the screen show?", ["Umbrella", "Stay in", "Sunglasses"]],
+                        ["Rain is 21. How many questions does the program ask?", ["1", "2", "0"]]]},
+    "words": [["A question that is true or false is a", ".", ["condition", "range", "process"]],
+              ["The sign for \u201cmore than or equal to\u201d is", ".", [">=", "<=", "<>"]],
+              ["When both conditions must be true, join them with", ".", ["AND", "OR", "STOP"]],
+              ["To test Age >= 16, use 16 and", ".", ["15", "0", "100"]]],
+    "gaps": {**numbered("Water the garden", ["INPUT Rain", *choose("Rain < 5?", out("Water"), out("Wait"))]), "text": "You type how much rain there was. Under 5, the program shows: Water. If not, it shows: Wait. Which words go in each symbol?",
+             "right": ["INPUT Rain", "Rain < 5?", *out("Water"), *out("Wait")], "extra": []},
+    "draw": [decides("Type how many friends come. A boat holds 6 people. If there are more than 6, show: Take two boats. If not, show: Take one boat.", ["INPUT Friends", *choose("Friends > 6?", out("Take two boats"), out("Take one boat"))],
+                     [([7], ["Take two boats"]), ([6], ["Take one boat"]), ([2], ["Take one boat"])], "Friends >= 6?"),
+             decides("Type an age. The youth ticket is for ages 13 to 17. Show: Youth ticket. For all other ages, show: Other ticket.", ["INPUT Age", *choose("Age >= 13 AND Age <= 17?", out("Youth ticket"), out("Other ticket"))],
+                     [([13], ["Youth ticket"]), ([12], ["Other ticket"]), ([17], ["Youth ticket"]), ([18], ["Other ticket"])], "Age >= 13 OR Age <= 17?")],
+    "mistake": {"text": "The rule is: you must be 18 or older to drive. Nora writes the condition Age > 18. She tests it with 10 and 30, and both answers are right. What is wrong?",
+                "options": ["A person who is 18 gets No. The sign must be >=, and she must test 17 and 18.", "The sign must be <. Then older people can drive.", "She must use two diamonds, because she has two tests.", "Nothing is wrong. Both of her tests are right."]}}}
 
 
 def picture(spec, width=None):
@@ -89,9 +122,10 @@ def sheet_html(q, done):
     words = "".join(f'<li>{a} {line(o[0], done, "8rem")}{" " if b[0].isalpha() else ""}{b}</li>' for a, b, o in q["words"])
     gaps = "".join(f'<div class="row"><b>({k})</b> {line(w, done, "14rem")}</div>' for k, w in enumerate(q["gaps"]["right"], 1))
     draws = "".join(f'<div class="cell"><p><b>{"ab"[k]}</b> {d["text"]}</p><div class="board">{picture({"code": d["flow"]["answer"]}, "auto") if done else "<small>Draw the flowchart here.</small>"}</div></div>' for k, d in enumerate(q["draw"]))
+    wide = q["follow"]["code"].count("ENDIF") > 1      # two decisions side by side
     return f'''<h2>1. Name each symbol</h2><div class="three">{symbols}</div>
 <h2>2. Put the steps in order</h2><p>{q["order"]["text"]}</p><div class="pair">{order}</div>
-<h2>3. Follow the flowchart. Circle the right answer</h2><div class="side"><div>{picture(q["follow"], "262px")}</div><div>{asks}</div></div>
+<h2>3. Follow the flowchart. Circle the right answer</h2><div class="side"{' style="grid-template-columns:350px 1fr"' if wide else ""}><div>{picture(q["follow"], "345px" if wide else "262px")}</div><div>{asks}</div></div>
 <h2 class="new">4. Finish the sentences</h2><p>Words to use: {", ".join(sorted(w[2][0] for w in q["words"]))}</p><ol type="a">{words}</ol>
 <h2>5. Finish the flowchart</h2><p>{q["gaps"]["text"]}</p><div class="side"><div>{picture(q["gaps"], "230px")}</div><div><p>Words to use: {", ".join(sorted(q["gaps"]["right"]))}</p>{gaps}</div></div>
 <h2 class="new">6. Read the story. Draw the flowchart</h2><div class="two">{draws}</div>
@@ -114,7 +148,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         g = b.new_page()
-        for number, title in ((1, "Everyday Flowcharts"), (2, "Your First Programs")):
+        for number, title in ((1, "Everyday Flowcharts"), (2, "Your First Programs"), (3, "Programs That Decide")):
             (FC / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             for done, end in ((False, "worksheet"), (True, "answers")):
                 g.set_content(page(number, title, sheet_html(SHEETS[number], done), done))

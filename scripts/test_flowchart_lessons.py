@@ -148,7 +148,7 @@ with sync_playwright() as p:
                     press(CUR + ".pc-submit"); ok(cont.is_enabled(), where + ": the drawn flowchart passes", g.inner_text(CUR + ".pc-result"))
                     if SHOTS: g.locator(CUR + ".fc-main").screenshot(path=str(SHOTS / f"draw-{w}-{les['id']}-{k + 1}.png"))
                     if "in" in st["flow"]["cases"][0]:
-                        want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] != "terminator" and not s["text"].startswith("OUTPUT")}
+                        want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] not in ("terminator", "decision") and not s["text"].startswith("OUTPUT")}
                         ok(set(g.locator(CUR + ".fc-datum:not(.fc-datum--screen) > b").all_inner_texts()) == want, where + ": a box for each variable", want)
                     press(CUR + "[data-end]")      # Run to end, and answer Yes to each question
                     typed = list(st["flow"]["cases"][0].get("in", []))
@@ -189,7 +189,7 @@ with sync_playwright() as p:
 
         # Phones, programs: the variables and the screen fit too, on the board and in the animation
         for w, h in ((360, 640), (393, 715)):
-            for name in ("work-it-out", "pizza-party"):
+            for name in ("work-it-out", "pizza-party", "theme-park-gate"):
                 les = next(x for x in LESSONS if x["id"] == name); k = max(i for i, s in enumerate(les["steps"]) if s["type"] == "code")
                 g = page(w, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}); g.set_viewport_size({"width": w, "height": h})
                 g.goto(B + les["id"] + ".html"); g.wait_for_timeout(300)

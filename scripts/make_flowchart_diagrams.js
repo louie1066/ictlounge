@@ -133,4 +133,40 @@ save("new-value", boxOf(40, 110, 190, 170, "Score", "10") + boxOf(410, 110, 190,
   save("wrong-symbol", `<path d="M320 20V340" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 8"/>` + wrongMark(160, 44) + rightMark(480, 44) + arrow(160, 90, 160) + symbol("process", "OUTPUT Answer", 160, 160, k) + arrow(160, 160 + h, 230 + h) + arrow(480, 90, 160) + symbol("io", "OUTPUT Answer", 480, 160, k) + arrow(480, 160 + h, 230 + h) +
     cap(160, 346, "A rectangle: wrong", { at: "middle" }) + cap(480, 346, "A parallelogram", { at: "middle" }), 360);
 }
+// ---------- Section 3 ----------
+const GREEN = "#15803d", RED = "#b91c1c", mid = { at: "middle" };
+// Lesson 1: the parts of a condition
+{
+  const part = (x, w, t, c) => `<rect x="${x}" y="126" width="${w}" height="76" rx="6" fill="${c}"/>` + mono(x + w / 2, 178, t, 44), up = (x) => `<path d="M${x} 84V120" stroke="#64748b" stroke-width="3" stroke-dasharray="6 5"/>`;
+  const row = (y, sum, word, go, c) => `<rect x="30" y="${y}" width="580" height="84" rx="10" fill="#f8fafc" stroke="${c}" stroke-width="3"/>` + mono(140, y + 55, sum, 36) + cap(256, y + 53, word, { size: 32, fill: c }) + cap(384, y + 53, "Follow " + go, { size: 32 });
+  save("condition-parts", cap(150, 44, "The variable", mid) + cap(150, 74, "to look at", mid) + cap(360, 44, "The sign:", mid) + cap(360, 74, "more than", mid) + cap(530, 44, "Compare", mid) + cap(530, 74, "with this", mid) + up(150) + up(360) + up(530) +
+    part(50, 200, "People", "#bbf7d0") + part(320, 80, ">", "#e9d5ff") + part(480, 100, "10", "#fde68a") + row(252, "11 > 10", "True", "Yes", GREEN) + row(364, "10 > 10", "False", "No", RED));
+}
+// Lesson 2: one path each time
+{
+  const k = 1.9, x = 160, top = 58, q = 1.55, z = F.size({ type: "decision", text: "Score >= 50?" }), h = z.h * k, right = x + z.w * k / 2, x2 = 480, y2 = top + h + 70, o = high("io", 'OUTPUT "Pass"', q);
+  save("one-path", arrow(x, 4, top) + symbol("decision", "Score >= 50?", x, top, k) + arrow(x, top + h, y2) + bend(`M${right} ${top + h / 2}H${x2}`, x2, y2) + text(x + 14, top + h + 42, "Yes", { size: 32, bold: true }) + text(right + 16, top + h / 2 - 14, "No", { size: 32, bold: true }) +
+    symbol("io", 'OUTPUT "Pass"', x, y2, q) + symbol("io", 'OUTPUT "Try again"', x2, y2, q) + cap(x, y2 + o + 44, "50 or more", mid) + cap(x2, y2 + o + 44, "Under 50", mid) + cap(320, y2 + o + 104, "Only one path each time", { at: "middle", size: 31, fill: "#c2410c" }), Math.ceil(y2 + o + 126));
+}
+// Lesson 3: the edge
+{
+  const cell = (k, n, yes) => `<rect x="${30 + k * 118}" y="112" width="108" height="96" rx="8" fill="${yes ? "#dcfce7" : "#fee2e2"}" stroke="${yes ? GREEN : RED}" stroke-width="${k === 1 || k === 2 ? 7 : 3}"/>` + mono(84 + k * 118, 158, n, 38) + cap(84 + k * 118, 194, yes ? "Yes" : "No", { at: "middle", fill: yes ? GREEN : RED });
+  save("edge-values", mono(320, 62, "Height >= 140", 42) + [138, 139, 140, 141, 142].map((n, k) => cell(k, n, n >= 140)).join("") + `<path d="M261 226V262" stroke="#c2410c" stroke-width="6"/><path d="M261 212l-13 22h26z" fill="#c2410c"/>` +
+    cap(320, 298, "The answer changes here.", { at: "middle", size: 32, fill: "#c2410c" }) + cap(320, 346, "139 and 140 are edge values.", { at: "middle", size: 32 }), 400);
+}
+// Lesson 4: three ranges
+{
+  const bar = (x, w, c, line, age, pay) => `<rect x="${x}" y="70" width="${w}" height="110" fill="${c}" stroke="${line}" stroke-width="4"/>` + cap(x + w / 2, 118, age, { at: "middle", size: 32 }) + cap(x + w / 2, 160, pay, { at: "middle", size: 29 }), edge = (x, a, b) => `<path d="M${x} 184V226" stroke="#c2410c" stroke-width="5"/><path d="M${x} 180l-11 18h22z" fill="#c2410c"/>` + cap(x, 260, a + " and " + b, { at: "middle", size: 30, fill: "#c2410c" });
+  save("ticket-ranges", cap(320, 44, "Age and ticket price", { at: "middle", size: 30 }) + bar(20, 170, "#dcfce7", GREEN, "0 to 4", "pays 0") + bar(190, 230, "#dbeafe", "#1d4ed8", "5 to 15", "pays 6") + bar(420, 200, "#fef9c3", "#a16207", "16 and over", "pays 10") + edge(190, 4, 5) + edge(420, 15, 16) + cap(320, 322, "The edge values of the ranges", { at: "middle", size: 30 }), 360);
+}
+// Lesson 5: AND and OR, condition by condition
+{
+  const grid = (name, ages, first, second, word) => {
+    const X = [310, 396, 482, 568], cellAt = (x, y, on, big) => `<rect x="${x - 38}" y="${y}" width="76" height="60" rx="8" fill="${on ? "#dcfce7" : "#fee2e2"}" stroke="${on ? GREEN : RED}" stroke-width="${big ? 6 : 2.5}"/>` + (on ? `<path d="M${x - 14} ${y + 31}l10 11l19 -23" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="M${x - 12} ${y + 18}l24 24m0 -24l-24 24" stroke="${RED}" stroke-width="7" stroke-linecap="round"/>`);
+    const line = (y, t, f, big) => (big ? cap(24, y + 42, t, { size: 38 }) : mono(24, y + 41, t, 32, null, "start")) + ages.map((a, k) => cellAt(X[k], y, f(a), big)).join("");
+    save(name, cap(24, 56, "Age", { size: 34 }) + ages.map((a, k) => mono(X[k], 58, a, 40)).join("") + line(88, first[0], first[1]) + line(166, second[0], second[1]) + `<path d="M20 248H620" stroke="${INK}" stroke-width="3"/>` + line(270, word, (a) => word === "AND" ? first[1](a) && second[1](a) : first[1](a) || second[1](a), true) + cap(320, 388, word === "AND" ? "AND: both must be true" : "OR: one true is enough", { at: "middle", size: 32, fill: "#c2410c" }), 420);
+  };
+  grid("and-range", [7, 8, 12, 13], ["Age >= 8", (a) => a >= 8], ["Age <= 12", (a) => a <= 12], "AND");
+  grid("or-range", [4, 5, 64, 65], ["Age < 5", (a) => a < 5], ["Age >= 65", (a) => a >= 65], "OR");
+}
 console.log("Pictures drawn in images/flowchart-course/");

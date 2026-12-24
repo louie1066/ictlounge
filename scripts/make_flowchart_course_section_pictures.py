@@ -52,4 +52,24 @@ p.raw(f'<svg x="240" y="112" width="234" height="102" viewBox="0 0 320 140" font
 p.rect(240, 112, 234, 102, ("none", INK), 2)
 c.add(2, "section-2-your-first-programs.svg", p)
 
+# 3 Programs That Decide: the height question, and the gate of the project (from js/flowchart-scenes.js)
+p = Pic("A program asks: Height < 120? The Yes arrow goes down to Too short, and the No arrow goes right to Ride alone. Below it, the gate of a big wheel opens for a rider")
+js3 = """const S=require('./js/flowchart-scenes.js').SCENES.gate,v={Height:150,Age:12};
+const g=S.see({v:n=>v[n],last:'Ride alone',outs:['Ride alone'],ins:[],did:[],answers:{},now:'STOP'});
+console.log(S.art.replace(/<g data-slot="(\\w+)"><\\/g>/g,(m,k)=>'<g>'+(g.slots[k]||'')+'</g>').replace(/ class="[^"]*"/g,''))"""
+art = subprocess.run(["node", "-e", js3], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+p.line("M128 2V16")
+p.diamond(128, 66, 118, 48, LILAC)
+p.text(128, 72, "Height < 120?", 18, True)
+p.line("M128 114V142")
+p.text(138, 134, "Yes", 18, True, anchor="start")
+p.line("M246 66H360V142")
+p.text(256, 56, "No", 18, True, anchor="start")
+for x, words in ((128, "Too short"), (360, "Ride alone")):
+    p.raw(f'<path d="M{x - 80} 144H{x + 104}L{x + 80} 190H{x - 104}Z" fill="{SKY[0]}" stroke="{SKY[1]}" stroke-width="2.5" stroke-linejoin="round"/>')
+    p.text(x, 173, words, 19, True)
+p.raw(f'<svg x="92" y="204" width="296" height="130" viewBox="0 0 320 140" font-family="Arial, Helvetica, sans-serif">{art}</svg>')
+p.rect(92, 204, 296, 130, ("none", INK), 2)
+c.add(3, "section-3-programs-that-decide.svg", p)
+
 c.patch()

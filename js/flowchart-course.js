@@ -385,7 +385,7 @@
     let k = 0;
     const same = got.every(function (g) { if (k < want.length && plain(g.text) === want[k]) { k++; return true; } return g.prompt; }) && k === want.length;
     const shown = got.filter(function (g) { return !g.prompt || want.indexOf(plain(g.text)) >= 0; }).map(function (g) { return g.text; });
-    return same ? "" : label + (label ? "it" : "It") + " should show " + c.out.map(F.showValue).join(", ") + ". Yours shows " + (shown.join(", ") || "nothing") + ".";
+    return same ? "" : label + (label ? "it" : "It") + " should show " + (c.out.map(F.showValue).join(", ") || "nothing") + ". Yours shows " + (shown.join(", ") || "nothing") + ".";
   }
 
   function hasLoop(chart) {

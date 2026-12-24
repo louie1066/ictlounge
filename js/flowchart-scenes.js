@@ -262,6 +262,50 @@
           end: right ? (n === undefined ? short(out, 8) + " slices in total." : "Slices each: " + short(out, 8) + ". Yum!") : wrong ? "Oh no! " + (big ? "The answer should be " + short(want, 6) + "." : "Check the numbers.") : asked !== undefined ? "The sum is done." : all !== undefined ? "Slices in total: " + short(all, 6) + "." : p === undefined ? "How many will you order?" : n === undefined ? "Not cut yet." : "Everyone is hungry." };
       }
     },
+    lift: {      // Section 3, Lesson 1: a lift for 10 people
+      art: sky("#f1f5f9", "#94a3b8") + rect(70, 4, 180, 116, "#64748b") + rect(80, 26, 160, 92, "#fef9c3") + slot("people") + slot("doors") + rect(120, 6, 80, 17, "#0f172a", 'rx="3"') + slot("sign") + rect(258, 40, 54, 44, "#ffffff", 'rx="4" ' + EDGE) + word(285, 58, "Holds", 12) + word(285, 76, "10", 17),
+      see: function (m) {
+        const n = m.v("People"), out = m.last, end = /^stop/i.test(m.now), big = typeof n === "number", full = big && n > 10, bad = big && end && full !== !!out, gone = end && !out && !bad;
+        let s = "";
+        for (let k = 0; big && k < Math.min(12, Math.floor(n)); k++) { if (gone && (k % 6 < 2 || k % 6 > 3)) { continue; } s += person(104 + (k % 6) * 22.5, k < 6 ? 88 : 118, 44, ["#3b82f6", "#22c55e", "#a855f7", "#ef4444", "#14b8a6"][k % 5], end && !full ? true : end ? false : undefined); }
+        return { on: gone, flags: {}, slots: { people: s, doors: gone ? rect(80, 26, 58, 92, "#cbd5e1") + rect(182, 26, 58, 92, "#cbd5e1") : "", sign: out ? word(160, 19, short(out, 12), 12, "#f87171") : gone ? word(160, 19, "GOING UP", 12, "#4ade80") : word(160, 19, "LIFT", 12, "#f8fafc") },
+          say: n === undefined ? "The lift is empty." : "People in the lift: " + short(n, 6) + ".", end: bad ? (full ? "Oh no! That is too many, and there is no message." : "Oh no! There is room, but a message shows.") : out ? "The lift does not move." : gone ? "The doors close and it goes up." : n === undefined ? "Who gets in?" : "Is that too many?" };
+      }
+    },
+    train: {      // Section 3, Lesson 4: a train ticket for every age
+      art: sky("#dbeafe", "#94a3b8") + line("M0 118H132", "#334155", 4) + dot(108, 12, 6, "#ffffff", "") + dot(94, 6, 8, "#ffffff", "") + rect(102, 22, 14, 26, "#334155") + rect(62, 46, 64, 48, "#ef4444", 'rx="10" ' + EDGE) + rect(6, 24, 58, 70, "#dc2626", 'rx="4" ' + EDGE) + rect(1, 18, 68, 9, "#334155") + rect(18, 38, 34, 26, "#bae6fd") + dot(120, 62, 5, "#fde047") + line("M126 94l10 20h-14z", INK, 2, "#475569") + dot(24, 104, 13, "#475569") + dot(66, 106, 11, "#475569") + dot(100, 106, 11, "#475569") + line("M24 104H100", "#facc15", 4) + rect(206, 16, 104, 104, "#475569", 'rx="6" ' + EDGE) + word(258, 36, "TICKETS", 14, "#f8fafc") + rect(218, 44, 80, 40, "#0f172a", 'rx="4"') + slot("price") + slot("child"),
+      see: function (m) {
+        const a = m.v("Age"), out = m.last, p = m.v("Price"), big = typeof a === "number", want = !big ? undefined : a < 5 ? 0 : a < 16 ? 6 : 10, right = out !== null && Number(out) === want, wrong = out !== null && !right;
+        return { on: right, flags: {}, slots: { price: p === undefined ? word(258, 71, "?", 26, "#94a3b8") : word(258, 72, short(p, 5), 28, wrong ? "#f87171" : "#facc15"), child: big ? person(172, 120, a < 5 ? 44 : a < 16 ? 66 : 88, "#3b82f6", right ? true : wrong ? false : undefined) + (right ? rect(226, 92, 64, 22, "#fef9c3", 'rx="3" ' + EDGE) + word(258, 108, "TICKET", 13) : "") : "" },
+          say: a === undefined ? "The machine waits." : "Age: " + short(a, 5) + ".", end: right ? (want === 0 ? "This ticket is free!" : "The ticket costs " + want + ".") : wrong ? "Oh no! This ticket should cost " + want + "." : p !== undefined ? "The price is ready." : a === undefined ? "Who needs a ticket?" : "Which price is it?" };
+      }
+    },
+    club: {      // Section 3, Lesson 5, AND: a club for ages 8 to 12
+      art: sky("#ede9fe", "#a78bfa") + rect(178, 14, 130, 106, "#fbbf24", 'rx="4" ' + EDGE) + word(243, 34, "CLUB 8 to 12", 15) + rect(218, 44, 50, 76, "#7c2d12") + slot("door") + slot("child"),
+      see: function (m) {
+        const a = m.v("Age"), out = m.last, big = typeof a === "number", want = big && a >= 8 && a <= 12, yes = !!out && /join/i.test(out), right = !!out && big && yes === want, wrong = !!out && !right;
+        return { on: right && yes, flags: {}, slots: { door: yes ? rect(222, 48, 42, 72, "#fef9c3", "") + line("M218 44l-22 10v72l22 -6z", INK, 2, "#92400e") : dot(258, 84, 3.5, "#facc15", ""), child: big ? person(yes ? 243 : 110, 120, Math.max(40, Math.min(92, 28 + a * 3.4)), "#3b82f6", yes ? true : out ? false : undefined) + (yes ? "" : rect(80, 8, 60, 24, "#ffffff", 'rx="12" ' + EDGE) + word(110, 25, "Age " + short(a, 4), 13)) : "" },
+          say: a === undefined ? "The club door is shut." : "Age: " + short(a, 5) + ".", end: wrong ? (want ? "Oh no! This child is the right age, but the door stays shut." : "Oh no! The club is only for ages 8 to 12.") : yes ? "Come in and join the club!" : out ? "The door stays shut. The club is for ages 8 to 12." : a === undefined ? "Who is at the door?" : "The flowchart checks both ends." };
+      }
+    },
+    museum: {      // Section 3, Lesson 5, OR: free for under 5, and for 65 and over
+      art: sky("#e0f2fe", "#cbd5e1") + line("M172 44L240 8L308 44Z", INK, 2, "#e2e8f0") + rect(180, 44, 120, 74, "#f8fafc") + [190, 214, 254, 278].map(function (x) { return rect(x, 50, 12, 68, "#cbd5e1"); }).join("") + rect(230, 66, 20, 52, "#7c2d12") + word(240, 36, "MUSEUM", 13) + slot("child") + slot("sign"),
+      see: function (m) {
+        const a = m.v("Age"), out = m.last, big = typeof a === "number", want = big && (a < 5 || a >= 65), free = !!out && /free/i.test(out), right = !!out && big && free === want, wrong = !!out && !right;
+        return { on: right, flags: {}, slots: { child: big ? person(130, 120, a < 5 ? 44 : a < 16 ? 66 : 86, a >= 65 ? "#64748b" : "#3b82f6", wrong ? false : out ? true : undefined) + (a >= 65 ? line("M146 82q8 -6 8 4V120", "#92400e", 4) : "") : "", sign: out ? rect(16, 30, 88, 40, free ? "#22c55e" : "#facc15", 'rx="6" ' + EDGE) + word(60, 57, short(out, 7), 19) : "" },
+          say: a === undefined ? "The museum is open." : "Age: " + short(a, 5) + ".", end: wrong ? (want ? "Oh no! This visitor should go in free." : "Oh no! This visitor should pay.") : free ? "This visitor goes in free." : out ? "This visitor buys a ticket." : a === undefined ? "Who wants to go in?" : "One true condition is enough." };
+      }
+    },
+    gate: {      // Section 3, Lesson 6: the project. 120 cm to ride, 12 years old to ride alone
+      art: sky("#e0f2fe", "#86efac") + wheel(262, 62, 44) + rect(12, 20, 14, 98, "#fef9c3") + line("M26 57H66", "#dc2626", 3) + word(47, 51, "120 cm", 12, "#b91c1c") + slot("bar") + slot("child"),
+      see: function (m) {
+        const h = m.v("Height"), a = m.v("Age"), out = m.last, big = typeof h === "number", short1 = big && h < 120, ready = big && (short1 || a !== undefined || !!out);
+        const said = !out ? "" : /short/i.test(out) ? "short" : /adult/i.test(out) ? "adult" : /ride/i.test(out) ? "ride" : "?", want = !ready ? "" : short1 ? "short" : a === undefined ? "ride" : a < 12 ? "adult" : "ride", right = !!said && said === want, wrong = !!said && !right, go = said === "adult" || said === "ride", x = go ? 158 : 84;
+        return { on: right && go, flags: {}, slots: { bar: rect(116, 60, 10, 58, "#475569") + (go ? line("M121 70V14", "#16a34a", 7) : line("M121 70H184", "#dc2626", 7)) + dot(121, 54, 8, go ? "#22c55e" : "#ef4444"),
+          child: big ? person(x, 120, num(h, 40, 200) * 0.525, "#3b82f6", right && go ? true : said ? false : undefined) + (said === "adult" ? person(x + 34, 120, 96, "#a855f7", right) : "") + (a !== undefined ? rect(44, 2, 62, 22, "#ffffff", 'rx="11" ' + EDGE) + word(75, 18, "Age " + short(a, 4), 13) : "") : "" },
+          say: !big ? "The gate is shut." : "Height: " + short(h, 6) + " cm." + (a === undefined ? "" : " Age: " + short(a, 4) + "."), end: wrong ? "Oh no! " + (want === "short" ? "This rider is too short. It is not safe." : want === "adult" ? "This rider needs an adult." : said === "short" ? "This rider is tall enough." : "This rider can ride alone.") : said === "short" ? "The gate stays shut. This rider is too short." : said === "adult" ? "The gate opens for two." : go ? "The gate opens. Enjoy the ride!" : !big ? "Who is next?" : "The flowchart will decide." };
+      }
+    },
     ride: {
       art: sky("#e0f2fe", "#86efac") + wheel(250, 62, 44) +
         rect(12, 14, 14, 104, "#fef9c3") + line("M26 48H72", "#dc2626", 3) + word(51, 43, "140 cm", 12, "#b91c1c") + line("M12 83h7M12 31h7M12 66h5M12 100h5", INK, 2) +
@@ -382,6 +426,17 @@
   };
 
   // ---------- What the run has done so far ----------
+
+  // Lessons (Section 3): the same pictures as "ride" and "pass", but they also say when the flowchart is wrong: 140 cm is tall enough, and 50 is a pass
+  function strict(base, name, limit, no, yes) {
+    return { art: base.art, see: function (m) {
+      const g = base.see(m), v = m.v(name), out = m.last, said = !!out && !NO.test(out);
+      if (out && typeof v === "number" && said !== v >= limit) { g.end = "Oh no! " + (said ? yes : no); }
+      return g;
+    } };
+  }
+  SCENES.bigwheel = strict(SCENES.ride, "Height", 140, "This rider is tall enough, but the gate stays shut.", "This rider is too short.");
+  SCENES.testscore = strict(SCENES.pass, "Score", 50, "This score is a pass.", "This score is not a pass yet.");
 
   function look(chart, vars, list, outs, now, waiting) {
     const m = { ins: [], did: [], answers: {}, outs: outs, last: outs.length ? outs[outs.length - 1] : null, now: now ? now.text : "", went: null, waiting: waiting, v: function (n) { return vars[n.toLowerCase()]; } };
