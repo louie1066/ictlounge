@@ -61,6 +61,12 @@ def ring(cx, cy, r):
     return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="none" stroke="#86efac" stroke-width="3"/>'
 
 
+def cell_box(cx, cy, size=20):
+    """A highlight box round one letter of fcode. Its sides sit in the gaps between letters, so it does not cut through the letter or its neighbour."""
+    w, h = size * CW + 3, size * 1.4
+    return f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.1f}" height="{h:.1f}" rx="3" fill="none" stroke="#86efac" stroke-width="2"/>'
+
+
 def section_1():
     # 1. The same HTML, plain and styled
     b1, t1 = browser(20, 70, 290, 290, tab="Pet Club")
@@ -185,13 +191,13 @@ def section_2():
     write("css-tag-selector.svg", svg("The rule p { color: blue; } in styles.css, and the page it makes: a black heading Pets and three paragraphs, Dogs bark, Cats purr and Fish swim, all in blue. A tag selector picks every element of that kind. The h1 is a different tag, so it is not changed", parts))
 
     # 2. Grouping with a comma
-    gp, g_at = fcode(330, 98, 290, 100, [[("h1", SEL), (",", "#86efac"), (" h2", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=20)
+    gp, g_at = fcode(330, 98, 290, 112, [[("h1", SEL), (",", "#86efac"), (" h2", SEL), (" {", PUN)], [("  color", PROP), (": ", PUN), ("navy", VAL), (";", PUN)], [("}", PUN)]], size=20)
     parts = [text(320, 40, "Group selectors with a comma", size=26, bold=True),
              text(165, 84, "Two rules", size=22, bold=True, fill=RED[1]),
-             *code_panel(20, 98, 290, 100, [css_line("h1", "color", "navy"), css_line("h2", "color", "navy")], size=20),
+             *code_panel(20, 98, 290, 112, [css_line("h1", "color", "navy"), css_line("h2", "color", "navy")], size=20),
              text(475, 84, "One rule", size=22, bold=True, fill=GREEN[1]),
-             *gp, ring(g_at(0, 2)[0], g_at(0, 2)[1] + 5, 9),
-             text(320, 238, "Both give the same result", size=22, bold=True),
+             *gp, cell_box(*g_at(0, 2)),
+             text(320, 242, "Both give the same result", size=22, bold=True),
              box(120, 256, 400, 110, WHITE, rx=10),
              text(320, 304, "Big heading", size=34, bold=True, fill="#1e3a8a"),
              text(320, 346, "Smaller heading", size=24, bold=True, fill="#1e3a8a"),
@@ -206,7 +212,7 @@ def section_2():
                                             [("<p>", C_TAG), ("Bread</p>", C_TAG)],
                                             [("<p ", C_TAG), ("class", PROP), ("=", C_TEXT), ('"note"', VAL), (">Eggs</p>", C_TAG)]], size=18),
              text(500, 82, "styles.css", size=21, bold=True, fill=GREEN[1], mono=True),
-             *cp, ring(*c_at(0, 0), 9),
+             *cp, cell_box(*c_at(0, 0)),
              text(320, 254, "The page", size=22, bold=True),
              box(20, 268, 180, 70, WHITE, rx=10), text(110, 314, "Milk", size=28, bold=True, fill="#dc2626"),
              box(230, 268, 180, 70, WHITE, rx=10), text(320, 314, "Bread", size=28, bold=True, fill=page_ink),
@@ -222,7 +228,7 @@ def section_2():
              *code_panel(20, 96, 340, 110, [[("<h1 ", C_TAG), ("id", PROP), ("=", C_TEXT), ('"top"', VAL), (">Pets</h1>", C_TAG)],
                                            [("<p>", C_TAG), ("Dogs bark.", C_TEXT), ("</p>", C_TAG)]], size=18),
              text(500, 82, "styles.css", size=21, bold=True, fill=GREEN[1], mono=True),
-             *ip, ring(*i_at(0, 0), 9),
+             *ip, cell_box(*i_at(0, 0)),
              text(320, 236, "The page", size=22, bold=True),
              box(120, 252, 400, 108, WHITE, rx=10),
              text(140, 302, "Pets", size=36, anchor="start", bold=True, fill="#dc2626"),

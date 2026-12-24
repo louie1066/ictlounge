@@ -447,7 +447,7 @@ def section_4():
              text(475, 122, "1  top", size=20, bold=True, fill=PURPLE[1]), text(585, 192, "2", size=20, bold=True, fill=PURPLE[1]),
              text(585, 214, "right", size=18, bold=True, fill=PURPLE[1]), text(475, 270, "3  bottom", size=20, bold=True, fill=PURPLE[1]),
              text(364, 192, "4", size=20, bold=True, fill=PURPLE[1]), text(364, 214, "left", size=18, bold=True, fill=PURPLE[1]),
-             *code_panel(330, 312, 290, 56, [[("padding", CP), (": ", C_TEXT), ("10px 20px 30px 40px", CV), (";", C_TEXT)]], size=17, pad=10),
+             *code_panel(330, 312, 290, 56, [[("padding", CP), (": ", C_TEXT), ("10px 20px 30px 40px", CV), (";", C_TEXT)]], size=15, pad=13),
              text(475, 396, "Clockwise from the top", size=19, bold=True, fill=PURPLE[1]),
              box(20, 416, 600, 52, BLUE, rx=10), text(320, 449, "padding: 20px;  gives all four sides 20px.", size=21, bold=True, mono=True)]
     write("html2-padding.svg", svg("Padding is the space inside the border, between the content and the border. A box with no padding has its words touching the border. A box with padding 20 pixels has space around the words, and the background colour fills the padding. Four values go clockwise from the top: top, right, bottom, left, as in padding 10px 20px 30px 40px", parts))
@@ -1205,15 +1205,15 @@ def section_11():
     write("html2-final-checklist.svg", svg("A test checklist with six ticked boxes: every link goes to the right page, every path is relative, the page fits Phone, Tablet and Desktop, the spelling is right, every picture has alt text, and the headings are in order. A note at the bottom says to fix one mistake and then test again", parts))
 
     # 6. Going online
-    b, btop = browser(416, 150, 214, 170, tab="Space Club", url="www.spaceclub.example")
+    b, btop = browser(402, 150, 230, 170, tab="Space Club", url="www.spaceclub.example")
     parts = [text(320, 34, "Putting a website online", size=26, bold=True),
              box(20, 150, 130, 150, AMBER, rx=12), text(85, 182, "my-website", size=19, bold=True, mono=True),
              text(85, 214, "index.html", size=18, mono=True), text(85, 240, "events.html", size=18, mono=True), text(85, 266, "styles.css", size=18, mono=True),
              arrow("M154 225H212"), text(183, 205, "upload", size=18, bold=True, fill=AMBER[1]),
              box(216, 130, 130, 190, BLUE, rx=12), text(281, 172, "web host", size=24, bold=True, fill=BLUE[1]),
              text(281, 206, "keeps your", size=18), text(281, 228, "files safe and", size=18), text(281, 250, "ready to send", size=18),
-             arrow("M412 225H350"), text(381, 205, "visit", size=18, bold=True, fill=GREEN[1]),
-             *b, text(523, btop + 40, "Space Club", size=22, bold=True), text(523, btop + 72, "Welcome!", size=18),
+             arrow("M398 225H350"), text(374, 205, "visit", size=18, bold=True, fill=GREEN[1]),
+             *b, text(517, btop + 40, "Space Club", size=22, bold=True), text(517, btop + 72, "Welcome!", size=18),
              text(630, 112, "domain name", size=20, bold=True, fill=GREEN[1], anchor="end"), arrow("M600 122V196", color=GREEN[1], width=3),
              text(320, 400, "1. Upload your files to a web host.", size=21),
              text(320, 432, "2. Visitors type your domain name.", size=21)]
