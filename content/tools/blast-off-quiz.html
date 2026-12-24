@@ -4,6 +4,13 @@
 
 <button type="button" class="quiz-button" data-resume hidden>Go back to the game you were running</button>
 
+<section class="bb-panel" data-mine aria-labelledby="bb-mine" tabindex="-1" hidden>
+<div class="bb-mine-top"><h3 id="bb-mine">My quizzes</h3><button type="button" class="pdf-small" data-signout>Sign out</button></div>
+<p data-mine-note role="status" aria-live="polite"></p>
+<button type="button" class="quiz-button pdf-secondary bb-start" data-mine-undo hidden>Bring back the deleted quiz</button>
+<ul class="bb-mine-list" data-mine-list></ul>
+</section>
+
 <div class="np-field"><label for="bb-title">Quiz name</label>
 <input type="text" id="bb-title" class="pdf-text" data-title maxlength="80" placeholder="For example, Storage devices" autocomplete="off"></div>
 
@@ -36,6 +43,13 @@
 <button type="button" class="quiz-button pdf-secondary" data-save>Save the quiz to my computer</button>
 <button type="button" class="quiz-button pdf-secondary" data-clear>Start a new quiz</button>
 </div>
+<div class="bb-panel" data-mine-save hidden>
+<div class="nt-buttons">
+<button type="button" class="quiz-button" data-mine-put>Save to My quizzes</button>
+<button type="button" class="quiz-button pdf-secondary" data-mine-copy>Save as a copy</button>
+</div>
+<p class="bb-saved" data-mine-state role="status" aria-live="polite"></p>
+</div>
 
 <div class="bb-panel">
 <h3>Game settings</h3>
@@ -48,6 +62,17 @@
 </div>
 <button type="button" class="bb-launch" data-launch>Launch the game</button>
 </div>
+
+<button type="button" class="bb-signin-link" data-signin-open aria-expanded="false">Teacher sign in</button>
+<form class="bb-panel" data-signin hidden>
+<h3>Teacher sign in</h3>
+<p>This is only for the teacher who runs ComputeLounge. Everyone else can keep a quiz with <strong>Save the quiz to my computer</strong>.</p>
+<div class="np-field"><label for="bb-pass">Password</label>
+<input type="password" id="bb-pass" class="pdf-text" data-pass autocomplete="current-password" maxlength="200" required></div>
+<label class="bb-check"><input type="checkbox" data-stay> Keep me signed in for 30 days (only on your own computer)</label>
+<p class="bb-signin-note" data-signin-note role="status" aria-live="polite"></p>
+<div class="nt-buttons"><button type="submit" class="quiz-button">Sign in</button><button type="button" class="quiz-button pdf-secondary" data-signin-close>Cancel</button></div>
+</form>
 
 </div>
 
