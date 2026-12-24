@@ -528,6 +528,65 @@ def section_9():
         save(d, name)
 
 
+def meadow(d):
+    """Gives a new deck our own theme Meadow, variant 2, in the same way as harbour(): colours, fonts, background and a green edge, here at the top of the master, because the footer is at the bottom."""
+    colours = {"dk1": "1B2E1B", "lt1": "E6F4E1", "dk2": "1C5A2C", "lt2": "FFFFFF", "accent1": "1F6B35", "accent2": "439E50", "accent3": "B7791F", "accent4": "0B4A7A", "accent5": "9A3412", "accent6": "6B4EA0", "hlink": "0B4A7A", "folHlink": "6B4EA0"}
+    m = d.slide_master
+    for part in m.part.rels.values():
+        if part.reltype.endswith("/theme"):
+            x = etree.fromstring(part.target_part.blob)
+            x.set("name", "Meadow")
+            for tag, c in colours.items():
+                box = x.find(f".//{qn('a:clrScheme')}/{qn('a:' + tag)}")
+                for old in list(box):
+                    box.remove(old)
+                etree.SubElement(box, qn("a:srgbClr"), val=c)
+            for tag, font in (("majorFont", "Verdana"), ("minorFont", "Calibri")):
+                x.find(f".//{qn('a:' + tag)}/{qn('a:latin')}").set("typeface", font)
+            part.target_part._blob = etree.tostring(x, xml_declaration=True, encoding="UTF-8", standalone=True)
+    m._element.find(qn("p:txStyles")).find(qn("p:titleStyle")).find(qn("a:lvl1pPr")).find(qn("a:defRPr")).find(qn("a:solidFill")).find(qn("a:schemeClr")).set("val", "tx2")
+    m.shapes._spTree.insert(2, etree.fromstring(f'<p:sp {NSP}><p:nvSpPr><p:cNvPr id="99" name="Edge"/><p:cNvSpPr/><p:nvPr userDrawn="1"/></p:nvSpPr>'
+                                                f'<p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{W}" cy="{round(H * 0.04)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val="accent2"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr>'
+                                                '<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-GB"/></a:p></p:txBody></p:sp>'))
+
+
+def section_10():
+    """A dog walking group, before and after (the step Now try it in PowerPoint of scripts/make_powerpoint_section10.py lists the jobs), and the dog as a picture file. The group and its numbers are made up."""
+    rows = [("", "Dogs"), ("Monday", 6), ("Wednesday", 9), ("Saturday", 14)]
+    for name, title, done in (("section-10-practice.pptx", "Join our dog walking group (practice)", False), ("section-10-model-answer.pptx", "Join our dog walking group (model answer)", True)):
+        d = new_deck(title)
+        if done:
+            meadow(d)
+        s1 = add(d, TITLE, "Join Our Dog Walking Group", ["Hill Street"])
+        s2 = add(d, TWO, "Who are we?", ["Neighbours who like dogs", "Every dog is welcome"])
+        if done:
+            picture(s2, "dog", 18.1, 5.6, 12.4, None, 40, alt="A brown dog with a blue collar stands on a path", box=2)
+        s3 = add(d, ONLY, "What do we do?", [])
+        words, parts = ["Meet", "Walk", "Play", "Go home"][:4 if done else 3], []
+        for k, w in enumerate(words):   # as in section_6(): the finished row is straight, with equal gaps
+            parts.append(drawn(s3, "round", 1.8 + k * 8.26 if done else (1.8, 10.6, 18.4)[k], 8 if done else (7, 9, 7.6)[k], 5.8, 3.8, w, fill="14532D", size=24))
+            if k < len(words) - 1:
+                parts.append(drawn(s3, "right", 7.93 + k * 8.26 if done else (8.2, 16.5)[k], 9.15 if done else (9.6, 8.2)[k], 1.8, 1.5, fill="FFC000", line=""))
+        if done:
+            s3.shapes.add_group_shape(parts)
+        s4 = add(d, CONTENT, "How many dogs come?", [])
+        if done:
+            fill_box(s4, 1, chart7(s4, "column", rows, "Dogs on each walk", alt="Column chart: most dogs come on Saturday", legend=False))
+        else:
+            fill_box(s4, 1, grid7(s4, [("Day", "Dogs"), *[(a, str(b)) for a, b in rows[1:]]], 24, right=(1,)))
+        s5 = add(d, CONTENT, "When do we walk?", ["Monday and Wednesday at five", "Saturday at ten"])
+        s6 = add(d, CONTENT, "Come on Saturday!", ["Meet us at the " + ("bridge" if done else "brigde"), "Bring your dog and a lead"])
+        if done:
+            for s, cues in ((s2, ["Ask: who has a dog?", "Tell them: you can come without a dog too"]), (s3, ["Story: the day of the big puddle"]), (s4, ["Source: our own count, last week", "Most dogs come on Saturday"]), (s5, ["Say the days slowly"]), (s6, ["Hold up a lead", "Thank them. Ask for questions."])):
+                s.notes_slide.notes_text_frame.text = "\n".join(cues)
+                foot9(s, "Dog Walking Group")
+            for s in (s1, s2, s3, s4, s5, s6):
+                transition(s, "fade", 0.7)
+        save(d, name)
+    (OUT / "dog-picture.png").write_bytes(drawing("dog").read())
+    print("wrote dog-picture.png")
+
+
 def save(d, name):
     d.save(OUT / name)
     print("wrote", name)
