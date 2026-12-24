@@ -10630,3 +10630,18 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 @media (prefers-reduced-motion: reduce) { .bc-hud-part.is-pop { animation: none; } }
 .bc-block--lose-life .bc-block-word, .bc-block--game-over .bc-block-word { line-height: 1; white-space: normal; text-align: center; }
 .bc-block--lose-life:not(.bc-block--mini) .bc-block-ico, .bc-block--game-over:not(.bc-block--mini) .bc-block-ico { height: 42%; }
+/* Section 4, Surprise!: the dice above the snow, the Roll, If dice and New {gift} blocks, and a new {gift} that comes on the snow. */
+.bc-hud-dice { overflow: visible; }
+@media (max-width: 420px) { .bc-hud--three { gap: 4px; } .bc-hud--three .bc-hud-part { padding: 1px 5px; gap: 3px; font-size: .95rem; } }     /* score, lives and dice on one row */
+.bc-hud-face { fill: #fff; stroke: #6d28d9; stroke-width: 5; }
+.bc-block--roll { background: #6d28d9; box-shadow: 0 5px 0 #4c1d95; }
+.bc-block--roll:active { box-shadow: 0 2px 0 #4c1d95; }
+.bc-block--new-gift { background: #c2410c; box-shadow: 0 5px 0 #7c2d12; }
+.bc-block--new-gift:active { box-shadow: 0 2px 0 #7c2d12; }
+.bc-block--if-dice { background: var(--bc-if); box-shadow: 0 5px 0 var(--bc-if-edge); border-radius: 8px 24px 8px 24px; }
+.bc-block--if-dice:active { box-shadow: 0 2px 0 var(--bc-if-edge); }
+.bc-block--new-gift .bc-block-word { line-height: 1; white-space: normal; text-align: center; }
+.bc-block--new-gift:not(.bc-block--mini) .bc-block-ico { height: 42%; }
+.bc-new-gift { animation: bc-new-gift .4s ease-out; }
+@keyframes bc-new-gift { from { transform: scale(0); } 70% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .bc-new-gift { animation: none; } }

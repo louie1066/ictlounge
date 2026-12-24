@@ -96,4 +96,27 @@ p.path(f"M{tx - 26} {ey}Q{tx - 6} {ey - 22} {tx + 12} {ey}Q{tx - 6} {ey + 22} {t
 p.path(f"M{tx + 10} {ey}L{tx + 27} {ey - 13}V{ey + 13}Z", "#c2410c", "#fb923c"); p.circle(tx - 15, ey - 3, 2.5, ("#1f2937", "#1f2937"), 1)
 c.add(3, "section-3-score.svg", p)
 
+
+def fish(p, x, y):
+    p.path(f"M{x - 26} {y}Q{x - 6} {y - 22} {x + 12} {y}Q{x - 6} {y + 22} {x - 26} {y}Z", "#c2410c", "#f97316")
+    p.path(f"M{x + 10} {y}L{x + 27} {y - 13}V{y + 13}Z", "#c2410c", "#fb923c"); p.circle(x - 15, y - 3, 2.5, ("#1f2937", "#1f2937"), 1)
+
+
+# 4 Surprise!
+p = Pic("A star button with its card: roll the dice, and if the dice is more than 3, go right. The dice shows 5. On the snow, Tobbo looks at one fish and four question marks: nobody knows where the next fish will come")
+p.rect(14, 14, 346, 150, PURPLE, 14)
+p.text(28, 50, "When I tap the star", 26, True, anchor="start")
+p.rect(28, 78, 84, 68, ("#ddd6fe", "#6d28d9"), 10); p.text(70, 121, "Roll", 26, True)
+p.rect(122, 66, 226, 88, ("#cffafe", "#0e7490"), 12)
+p.text(134, 101, "If dice is", 22, True, anchor="start"); p.text(134, 134, "more than 3", 22, True, anchor="start")
+p.rect(268, 82, 70, 56, BLUE, 10); p.text(303, 118, "Right", 22, True)
+p.rect(376, 44, 90, 90, ("#ffffff", "#6d28d9"), 18, 5)
+for x, y in ((398, 66), (444, 66), (421, 89), (398, 112), (444, 112)):
+    p.circle(x, y, 8, ("#4c1d95", "#4c1d95"), 1)
+board(p, X, Y, 6, 2, S)
+penguin(p, *at(1, 1)); fish(p, *at(3, 1))
+for k, r in ((0, 0), (2, 0), (4, 0), (5, 1)):
+    x, y = at(k, r); p.text(x, y + 15, "?", 44, True, fill="#6d28d9")
+c.add(4, "section-4-surprise.svg", p)
+
 c.patch()
