@@ -8676,6 +8676,17 @@ a.bc-section-card:hover { border-color: var(--bc-arrow); }
   .xl .xl-watch-table td.is-none { display: none; }
   .xl .xl-watch-table td:not([data-l=""])::before { content: attr(data-l) ": "; font-weight: 400; font-family: Verdana, Geneva, Helvetica, Arial, sans-serif; font-size: 0.85rem; color: var(--text-muted); }
 }
+/* Scenario Manager and its summary (Excel Expert, Section 6): js/excel-whatif.js */
+.xl-scbox .xl-panel-field .xl-dv-in { width: 10rem; max-width: 100%; }
+.xl-scbox .xl-sc-info { margin: 6px 0 8px; }
+.xl-sum-scroll { overflow-x: auto; }
+.xl-sum-scroll:focus-visible { outline: 3px solid var(--xl-green); outline-offset: 1px; }
+.lesson .xl-sum-table, .xl-sum-table { width: auto; margin: 0; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+.xl .xl-sum-table th, .xl .xl-sum-table td { padding: 5px 8px; border: 1px solid var(--xl-grid); color: var(--text); background: var(--surface); }
+.xl .xl-sum-table td, .xl .xl-sum-table thead th { text-align: right; }
+.xl .xl-sum-table tbody th { text-align: left; font-weight: 400; }
+.xl .xl-sum-table thead th, .xl .xl-sum-table .xl-sum-part th { font-weight: 700; background: var(--table-head); }
+.xl .xl-sum-table .is-out td { font-weight: 700; }
 .xl .xl-src-name { margin: 0 0 6px; font-weight: 700; color: var(--title); }
 .xl-src-grid { max-height: 16rem; }
 .xl-src-grid.is-pick .xl-cell { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }

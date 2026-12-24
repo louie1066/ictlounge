@@ -310,6 +310,132 @@ def section_5():
         print("wrote", path)
 
 
+def section_6():
+    """The project of Section 6. The model answer has a real Data Table and real scenarios. XlsxWriter cannot write these two, so what_if() puts them into the XML."""
+    import xlsxwriter
+    from make_excel_expert_section6 import INT_F, LEFT_F, LENDERS, LH, NEVER_F, OK_F, PAY_F, RAXES, RB, RED, RN, RPAY, RQ, RROWS, RTWO, SAVE_F, STUDIO, left
+    steps = ["Project: Red Door Recording Studio",
+             "Two friends want to open a small recording studio. Can they afford it? The equipment costs 26,000. They save a deposit of 6,000 and borrow 20,000. All the data is made up.",
+             "For steps 6 and 7 you need Excel for Windows or Mac. Excel for the web does not have What-If Analysis.",
+             "1. Offers sheet: they save 400 a month at 3% a year. In B11, find the months for the deposit with NPER. Round up. B11 shows 15.",
+             "2. In D2, find the months for each lender with NPER. Round up. Show Never if the payment does not cover the first month's interest. Fill it down to D5. You see 47, 51, 42 and Never.",
+             "3. In E2, show Yes if an offer fits both limits, or No. Fill it down to E5. Only River Bank shows Yes.",
+             "4. Plan sheet: they choose River Bank and pay the loan back in 4 years. In B8, find the monthly payment with PMT as a positive number (483.58). In B9, find the total interest (3,211.75).",
+             "5. Loan table sheet: fill in the first 6 months. After month 6, they still owe 17,814.63. Then fill the table down to month 48. The last end balance is 0.00.",
+             "6. Plan sheet: name B11, B12 and B14 (Sessions, Price, Money_left). Save three scenarios for B11:B12: Normal month 45 and 40, Quiet month 36 and 38, Busy month 54 and 42. Make a scenario summary of B14. You see 166.42, -265.58 and 634.42.",
+             "7. Plan sheet: in D2, type =B8. Then make a Data Table in D2:G5. The years are along the top (B7), and the rates are down the side (B6). For 7.5% and 4 years, it shows 483.58.",
+             "8. The rate goes up to 9%. Change B6. B8 shows 497.70, B9 shows 3,889.64 and B14 shows 152.30. The old summary still shows 166.42, so make a new one.",
+             "9. Save your work: Ctrl + S (Mac: Command + S)."]
+    raw = {"B3": 26000, "B4": 6000, "B6": .075, "B7": 4, "B11": 45, "B12": 40, "B13": 1150}
+    assert [float(x.rstrip("%")) / (100 if "%" in x else 1) for x in RED] == list(raw.values())
+    three = [(x, [int(v) for v in x["v"]]) for x in (RN, RQ, RB)]
+    for answer in (False, True):
+        path = OUT / f"section-6-{'model-answer' if answer else 'practice'}.xlsx"
+        wb = xlsxwriter.Workbook(str(path))
+        bold, note, wrap = wb.add_format({"bold": True}), wb.add_format({"italic": True, "font_color": "#1F4E79"}), wb.add_format({"bold": True, "align": "right"})
+        money, pct, pct1, grey = wb.add_format({"num_format": "#,##0.00"}), wb.add_format({"num_format": "0%"}), wb.add_format({"num_format": "0.0%"}), wb.add_format({"bold": True, "bg_color": "#D9D9D9"})
+        info, of, pl, lo = (wb.add_worksheet(n) for n in ("Task", "Offers", "Plan", "Loan table"))
+        info.set_column("A:A", 170)
+        lines = ["Model answer: compare it with your own work. The rate is still 7.5%, so you can do step 8 here too.", "The scenarios are in Data > What-If Analysis > Scenario Manager on the Plan sheet. The Scenario Summary sheet shows the report."] if answer else steps
+        for r, line in enumerate(lines):
+            info.write_string(r, 0, line, note if answer or r in (1, 2) else bold if r == 0 else None)
+        # Offers
+        for c, w in zip("ABCDEFGH", (15, 8, 10, 9, 7, 3, 14, 9)):
+            of.set_column(f"{c}:{c}", w)
+        for c, h in enumerate(["Lender", "Rate", "A month", "Months", "OK?"]):
+            of.write_string(0, c, h, bold)
+        for r, (name, rate, a) in enumerate(LENDERS, 2):
+            of.write_string(f"A{r}", name)
+            of.write_number(f"B{r}", round(float(rate[:-1]) / 100, 4), pct1)
+            of.write_number(f"C{r}", int(a))
+            if answer:
+                of.write_formula(f"D{r}", NEVER_F.replace("{r}", str(r)), None, [47, 51, 42, "Never"][r - 2])
+                of.write_formula(f"E{r}", OK_F.replace("{r}", str(r)), None, "Yes" if r == 2 else "No")
+        for r, (t, v) in enumerate((("Limits", None), ("Loan", 20000), ("Most a month", 520), ("Most months", 48)), 1):
+            of.write_string(f"G{r}", t, None if v else bold)
+            if v:
+                of.write_number(f"H{r}", v)
+        of.write_string("A7", "The deposit", bold)
+        for r, t, v, f in ((8, "Goal", 6000, None), (9, "Yearly rate", .03, pct), (10, "Save a month", 400, None)):
+            of.write_string(f"A{r}", t)
+            of.write_number(f"B{r}", v, f)
+        of.write_string("A11", "Months")
+        # Plan
+        for c, w in zip("ABCDEFG", (18, 12, 3, 10, 10, 10, 10)):
+            pl.set_column(f"{c}:{c}", w)
+        pl.write_string("A1", "River Bank loan", bold)
+        for r, t in STUDIO.items():
+            pl.write_string(f"A{r}", t)
+        for k, v in raw.items():
+            pl.write_number(k, v, pct1 if k == "B6" else None)
+        pl.write_formula("B5", "=B3-B4", None, 20000)
+        pl.write_formula("B14", LEFT_F, money, left(RED) if answer else 650)
+        for k, v in RAXES.items():
+            if k == "D2":
+                if answer:
+                    pl.write_formula(k, v, money, RPAY)
+            else:
+                pl.write_number(k, round(float(v.rstrip("%")) / 100, 4) if "%" in v else int(v), pct1 if "%" in v else None)
+        # Loan table
+        for c, w in zip("ABCDE", (8, 12, 10, 13, 12)):
+            lo.set_column(f"{c}:{c}", w)
+        for c, h in enumerate(LH):
+            lo.write_string(0, c, h, bold)
+        lo.freeze_panes(1, 0)
+        for r, row in enumerate(RROWS if answer else RROWS[:6], 2):
+            lo.write_number(f"A{r}", r - 1)
+            if answer or r == 2:
+                fs = ("=Plan!B5" if r == 2 else f"=E{r - 1}", f"=B{r}*Plan!$B$6/12", f"=Plan!$B$8-C{r}", f"=B{r}-D{r}")
+                for c, f, v in list(zip("BCDE", fs, row))[:4 if answer else 1]:
+                    lo.write_formula(f"{c}{r}", f, money, round(v, 9) + 0)
+        if answer:
+            of.write_formula("B11", SAVE_F, None, 15)
+            pl.write_formula("B8", PAY_F, money, RPAY)
+            pl.write_formula("B9", INT_F, money, RPAY * 48 - 20000)
+            for r, row in enumerate(RTWO, 3):
+                for c, v in zip("EFG", row):
+                    pl.write_number(f"{c}{r}", v, money)
+            for n, k in (("Sessions", "B11"), ("Price", "B12"), ("Money_left", "B14")):
+                wb.define_name(n, f"=Plan!${k[0]}${k[1:]}")
+            su = wb.add_worksheet("Scenario Summary")
+            su.set_column("A:A", 17)
+            su.set_column("B:E", 15)
+            su.write_string("A1", "Scenario Summary", bold)
+            for c, h in enumerate(["", "Current Values", *[x["n"] for x, _ in three]]):
+                su.write(2, c, h, wrap)
+            su.write_string("A4", "Changing Cells:", grey)
+            su.write_string("A7", "Result Cells:", grey)
+            report = [("Sessions", [45, *[v[0] for _, v in three]], None), ("Price", [40, *[v[1] for _, v in three]], None), ("", [], None), ("Money_left", [left(RED), *[left(RED, *v) for _, v in three]], money)]
+            for r, (n, vals, f) in enumerate(report, 5):
+                if n:
+                    su.write_string(f"A{r}", n)
+                    for c, v in zip("BCDE", vals):
+                        su.write_number(f"{c}{r}", v, f)
+            su.write_string("A10", "Current Values: the numbers in the sheet when this summary was made. The summary does not update.", note)
+        wb.close()
+        if answer:
+            what_if(path, "Plan", "E3:G5", "B7", "B6", [(x["n"], {"B11": v[0], "B12": v[1]}) for x, v in three])
+        print("wrote", path)
+
+
+def what_if(path, sheet, answers, row, col, scens):
+    """Turns typed answers into a real Data Table and adds scenarios. In the file, the first answer holds <f t="dataTable" .../>, and every answer keeps its value."""
+    import re
+    import zipfile
+    from openpyxl import load_workbook
+    part, first = f"xl/worksheets/sheet{load_workbook(path).sheetnames.index(sheet) + 1}.xml", answers.split(":")[0]
+    with zipfile.ZipFile(path) as z:
+        files = [(i, z.read(i.filename)) for i in z.infolist()]
+    xml = '<scenarios current="0" show="0" sqref="B14">' + "".join(f'<scenario name="{n}" locked="1" count="{len(c)}" user="Compute Lounge">' + "".join(f'<inputCells r="{k}" val="{v}"/>' for k, v in c.items()) + "</scenario>" for n, c in scens) + "</scenarios>"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for i, data in files:
+            if i.filename == part:
+                text, n = re.subn(rf'(<c r="{first}"[^>]*>)(<v>)', rf'\1<f t="dataTable" ref="{answers}" dt2D="1" dtr="1" r1="{row}" r2="{col}"/>\2', data.decode("utf-8"))
+                assert n == 1 and text.count("</sheetData>") == 1, "the first answer is there"
+                data = text.replace("</sheetData>", "</sheetData>" + xml).encode("utf-8")
+            z.writestr(i, data)
+
+
 def add_ranges(path, sheet, ranges):
     """Allow Edit Ranges and Always Open Read-Only: openpyxl cannot write them, so they go into the XML, right after <sheetProtection> and before <workbookPr>."""
     import re
@@ -333,5 +459,5 @@ def add_ranges(path, sheet, ranges):
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "5"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6"]:
         globals()[f"section_{n}"]()
