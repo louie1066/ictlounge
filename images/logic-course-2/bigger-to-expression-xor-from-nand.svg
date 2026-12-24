@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A circuit with 4 gates, numbered 1 to 4. Below, one step for each gate. Gate 1 is (A NAND B). Gate 2 is (A NAND (A NAND B)). Gate 3 is (B NAND (A NAND B)). The last gate joins the parts, so X = (A NAND (A NAND B)) NAND (B NAND (A NAND B)).</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From circuit to expression</text>
+  <rect x="16" y="54" width="608" height="212" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M124.3 108.0H134.4V137.1H154.5" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M124.3 108.0H134.4V108.0H237.4H247.5V137.1H277.7" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M124.3 188.6H144.4V159.5H154.5" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M124.3 188.6H144.4V188.6H237.4H257.6V217.8H277.7" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M237.4 148.3H267.6V159.5H277.7" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M237.4 148.3H267.6V240.2H277.7" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M360.6 148.3H370.7V177.4H390.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M360.6 229.0H380.8V199.8H390.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M473.7 188.6H498.4" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="134.4" cy="108.0" r="7" fill="#1e293b"/>
+  <circle cx="144.4" cy="188.6" r="7" fill="#1e293b"/>
+  <circle cx="267.6" cy="159.5" r="7" fill="#1e293b"/>
+  <text x="103" y="118" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="103" y="199" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="515" y="199" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M154.5 134.9H159.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M154.5 161.8H159.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M232.5 148.3H237.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(146.5 114.7) scale(1.344)" fill="#ffffff" stroke="#1e293b" stroke-width="2.60" stroke-linejoin="round"/>
+  <circle cx="227.1" cy="148.32" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="188" cy="148" r="15" fill="#6d28d9"/>
+  <text x="188" y="156" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <path d="M277.7 134.9H283.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M277.7 161.8H283.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M355.7 148.3H361.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(269.7 114.7) scale(1.344)" fill="#ffffff" stroke="#1e293b" stroke-width="2.60" stroke-linejoin="round"/>
+  <circle cx="350.3" cy="148.32" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="311" cy="148" r="15" fill="#6d28d9"/>
+  <text x="311" y="156" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <path d="M277.7 215.5H283.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M277.7 242.4H283.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M355.7 229.0H361.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(269.7 195.4) scale(1.344)" fill="#ffffff" stroke="#1e293b" stroke-width="2.60" stroke-linejoin="round"/>
+  <circle cx="350.3" cy="228.96000000000004" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="311" cy="229" r="15" fill="#6d28d9"/>
+  <text x="311" y="236" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <path d="M390.8 175.2H396.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M390.8 202.1H396.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M468.8 188.6H474.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(382.8 155.0) scale(1.344)" fill="#ffffff" stroke="#1e293b" stroke-width="2.60" stroke-linejoin="round"/>
+  <circle cx="463.4" cy="188.64" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <circle cx="424" cy="189" r="15" fill="#1d4ed8"/>
+  <text x="424" y="196" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <rect x="16" y="274" width="608" height="44" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="44" cy="296" r="15" fill="#6d28d9"/>
+  <text x="44" y="304" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="612" y="304.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A NAND B)</text>
+  <text x="70" y="304.0" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Gate 1</text>
+  <rect x="16" y="324" width="608" height="44" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="44" cy="346" r="15" fill="#6d28d9"/>
+  <text x="44" y="354" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="612" y="354.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A NAND (A NAND B))</text>
+  <text x="70" y="354.0" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Gate 2</text>
+  <rect x="16" y="374" width="608" height="44" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="44" cy="396" r="15" fill="#6d28d9"/>
+  <text x="44" y="404" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="612" y="404.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(B NAND (A NAND B))</text>
+  <text x="70" y="404.0" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Gate 3</text>
+  <rect x="16" y="424" width="608" height="44" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="44" cy="446" r="15" fill="#1d4ed8"/>
+  <text x="44" y="454" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <text x="612" y="454.0" font-size="19" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = (A NAND (A NAND B)) NAND (B NAND (A NAND B))</text>
+</svg>

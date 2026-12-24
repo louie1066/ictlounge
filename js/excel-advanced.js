@@ -22,6 +22,7 @@
                     "subt"     Data > Outline > Subtotal, with Remove All (it needs "outline" too, and empty rows under the table for the new rows)
                     "pivot"    Insert > PivotTable and PivotChart (js/excel-pivot.js, which also explains "state": {"pivot": {...}}, its solution lines and checks)
                     "charts"   Insert > Charts with separate ranges, combo charts, axis scales and pie sectors (js/excel-charts.js, which also explains "state": {"chart": {...}}, its solution lines and checks)
+                    "expcharts" Insert > Charts with Histogram, Box and Whisker and Waterfall (js/excel-expert-charts.js, Excel Expert only)
                     "goalseek" Data > Forecast > What-If Analysis > Goal Seek (js/excel-goalseek.js, which also explains its solution line and check)
                     "tables"   Insert > Table and Table Design (js/excel-tables.js, Excel Expert, which also explains "tables": {...}, its solution lines and checks)
                     "series", "flash", "codes", "manage"   Fill Series, Flash Fill, format codes and the Rules Manager (js/excel-entry.js, Excel Expert, which also explains them)
@@ -69,6 +70,7 @@
   var AY = typeof window !== "undefined" ? window.ExcelArrays : globalThis.ExcelArrays;   // dynamic arrays (Excel Expert only, so it can be missing)
   var AU = typeof window !== "undefined" ? window.ExcelAudit : globalThis.ExcelAudit;   // find and fix errors (Excel Expert only, so it can be missing)
   var WI = typeof window !== "undefined" ? window.ExcelWhatIf : globalThis.ExcelWhatIf;   // scenarios and Data Tables (Excel Expert only, so it can be missing)
+  var EC = typeof window !== "undefined" ? window.ExcelExpertCharts : globalThis.ExcelExpertCharts;   // histogram, box and whisker and waterfall charts (Excel Expert only, so it can be missing)
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
 
   /* ---------- 1. State ----------
@@ -103,6 +105,7 @@
     };
     doc.sheets[0].pv = PV.start(sheet.state && sheet.state.pivot, lister(doc, doc.sheets[0]));
     doc.sheets[0].cx = CX.start(sheet.state && sheet.state.chart);
+    if (EC) { doc.sheets[0].ec = EC.start(sheet.state && sheet.state.expchart, lister(doc, doc.sheets[0])); }
     if (TM) { TM.start(doc, sheet); }
     if (AU) { AU.start(doc, sheet); }
     if (WI) { WI.start(doc, sheet); }
@@ -414,6 +417,7 @@
     if (s.prot) { return PROTECTED; }
     if (op.pv) { return PV.apply(s, op.pv, lister(doc, s)); }
     if (op.cx) { return CX.apply(s, op.cx, lister(doc, s)); }
+    if (op.ec) { return EC.apply(s, op.ec, lister(doc, s)); }
     if (op.gs) { return GS.apply(s, op.gs, doc.names, otherOf(doc, doc.active)); }
     if (op.tb) { return TB.apply(s, op.tb, doc.names, { cols: s.start.cols, rows: s.start.rows }, op.at); }
     if (op.en) { return EN.apply(s, op.en, doc, { cols: s.start.cols, rows: s.start.rows }); }
@@ -445,7 +449,9 @@
   function parseLine(line) {
     var m, t = String(line).trim(), R = "([A-Za-z]{1,3}\\d+(?::[A-Za-z]{1,3}\\d+)?)";
     var box = function (r) { var b = X.boxOf(r.toUpperCase()); return b ? X.boxText(b) : ""; };
-    var pl = PV.parseLine(t);
+    var pl = EC ? EC.parseLine(t) : undefined;
+    if (pl !== undefined) { return pl; }
+    pl = PV.parseLine(t);
     if (pl !== undefined) { return pl; }
     pl = CX.parseLine(t);
     if (pl !== undefined) { return pl; }
@@ -553,7 +559,7 @@
 
   /* ---------- 3. Checks ---------- */
 
-  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"].concat(PV.checks, CX.checks, GS.checks, TB ? TB.checks : [], EN ? EN.checks : [], TM ? TM.checks : [], AY ? AY.checks : [], FX ? FX.checks : [], AU ? AU.checks : [], WI ? WI.checks : []);
+  var CHECKS = ["uses_ref", "uses_sheet", "values", "shown", "frozen", "note", "no_note", "unlocked", "sheet_protected", "workbook_protected", "sheet_name", "input_message", "no_formulas", "groups", "rows_shown"].concat(PV.checks, CX.checks, GS.checks, TB ? TB.checks : [], EN ? EN.checks : [], TM ? TM.checks : [], AY ? AY.checks : [], FX ? FX.checks : [], AU ? AU.checks : [], WI ? WI.checks : [], EC ? EC.checks : []);
   // Marks a task: runs the checks on the first sheet ("on": 2 runs one on the second)
   function mark(checks, doc) {
     var ex = doc.sheets.map(function (s, i) {
@@ -570,6 +576,7 @@
     if (!doc) { return { ok: false, got: "" }; }
     if (PV.checks.indexOf(c.type) !== -1) { return PV.check(c, s, lister(doc, s)); }
     if (CX.checks.indexOf(c.type) !== -1) { return CX.check(c, s, lister(doc, s)); }
+    if (EC && EC.checks.indexOf(c.type) !== -1) { return EC.check(c, s, lister(doc, s)); }
     if (GS.checks.indexOf(c.type) !== -1) { return GS.check(c, s, doc.names, otherOf(doc, ex.at)); }
     if (TB && TB.checks.indexOf(c.type) !== -1) { return TB.check(c, s, doc.names); }
     if (EN && EN.checks.indexOf(c.type) !== -1) { return EN.check(c, s, doc, otherOf(doc, ex.at)); }
@@ -706,7 +713,7 @@
   function attach(c) {
     var on = {}, first = start(c.sheet), ps = first.sheets.map(function (s) { return s.start; }), doc = start(c.sheet), ctl = {}, elx = c.elx, callout = null, tip = null, sizes = { h: 0, w: 0 };
     c.cfg.adv.forEach(function (k) { on[k] = true; });
-    var two = ps.length > 1, ot = two ? c.cfg.other : null, pv = null, cx = null, gs = null, tb = null, en = null, tm = null, au = null, wi = null;
+    var two = ps.length > 1, ot = two ? c.cfg.other : null, pv = null, cx = null, gs = null, tb = null, en = null, tm = null, au = null, wi = null, ec = null;
     c.cfg.cols = ps[0].cols; c.cfg.rows = ps[0].rows;
     if (ot) { ot.cols = ps[0].cols; ot.rows = ps[0].rows; }
     c.cfg.open = ps[0].open;
@@ -734,10 +741,10 @@
       c.select(at.col, at.row, true);
       if (!quiet) { c.say("You are now on the " + doc.tabs[i] + " sheet."); }
     }
-    function meta(d) { return { tm: TM ? TM.meta(d) : undefined, au: AU ? AU.meta(d) : undefined, wi: WI ? WI.meta(d) : undefined, tabs: d.tabs, wprot: d.wprot, s: d.sheets.map(function (s) { return { fz: s.fz, un: Object.keys(s.un).sort(), prot: s.prot, notes: s.notes, lev: s.lev, hid: s.hid, shut: s.shut, pv: s.pv || null, cx: s.cx || null, gs: s.gs || null }; }) }; }
+    function meta(d) { return { tm: TM ? TM.meta(d) : undefined, au: AU ? AU.meta(d) : undefined, wi: WI ? WI.meta(d) : undefined, tabs: d.tabs, wprot: d.wprot, s: d.sheets.map(function (s) { return { fz: s.fz, un: Object.keys(s.un).sort(), prot: s.prot, notes: s.notes, lev: s.lev, hid: s.hid, shut: s.shut, pv: s.pv || null, cx: s.cx || null, ec: s.ec || null, gs: s.gs || null }; }) }; }
     function setMeta(m) {
       doc.tabs = m.tabs.slice(); doc.wprot = !!m.wprot;
-      m.s.forEach(function (x, i) { var s = doc.sheets[i]; if (!s) { return; } s.fz = x.fz; s.un = {}; x.un.forEach(function (k) { s.un[k] = true; }); s.prot = x.prot; s.notes = copy(x.notes); s.lev = copy(x.lev || {}); s.hid = copy(x.hid || {}); s.shut = copy(x.shut || {}); s.pv = copy(x.pv || null); s.cx = copy(x.cx || null); s.gs = copy(x.gs || null); });
+      m.s.forEach(function (x, i) { var s = doc.sheets[i]; if (!s) { return; } s.fz = x.fz; s.un = {}; x.un.forEach(function (k) { s.un[k] = true; }); s.prot = x.prot; s.notes = copy(x.notes); s.lev = copy(x.lev || {}); s.hid = copy(x.hid || {}); s.shut = copy(x.shut || {}); s.pv = copy(x.pv || null); s.cx = copy(x.cx || null); s.ec = copy(x.ec || null); s.gs = copy(x.gs || null); });
       if (TM) { TM.setMeta(doc, m.tm); }
       if (AU) { AU.setMeta(doc, m.au); }
       if (WI) { WI.setMeta(doc, m.wi); }
@@ -940,6 +947,7 @@
       if (tb) { tb.ribbon(group, btn, pick); }
       if (on.pivot) { pv.ribbon(group, btn); }
       if (on.charts) { cx.ribbon(group, btn); }
+      if (on.expcharts) { ec.ribbon(group, btn); }
       if (on.hide) {
         g = group("Home > Format");
         btn(g, "xl-rb-adv", "Hide Rows", "Hide & Unhide > Hide Rows: hide the selected rows", function () { hideRows(true); });
@@ -1354,6 +1362,10 @@
       cx = CX.attach(c, { sheet: function () { return doc.sheets[0]; }, run: function (op, said, what) { return run({ cx: op }, said, what); }, region: region,
         read: function (box) { pull(); return lister(doc, doc.sheets[0])(box); } });
     }
+    if (EC && (on.expcharts || doc.sheets[0].ec)) {
+      ec = EC.attach(c, { sheet: function () { return doc.sheets[0]; }, run: function (op, said, what) { return run({ ec: op }, said, what); }, region: region,
+        read: function (box) { pull(); return lister(doc, doc.sheets[0])(box); } });
+    }
     if (on.goalseek) { gs = GS.attach(c, { sheet: function () { pull(); return cur(); }, names: function () { return doc.names; }, other: function () { return otherOf(doc, doc.active); }, run: function (op, said, what) { return run({ gs: op }, said, what); } }); }
     if (on.tables && TB) { tb = TB.attach(c, { sheet: function () { pull(); return cur(); }, names: function () { return c.get().names; }, run: function (op, said, what) { return run({ tb: op, at: key() }, said, what); } }); }
     if (EN && (on.series || on.flash || on.codes || on.manage)) { en = EN.attach(c, { on: on, sheet: function () { pull(); return cur(); }, names: function () { return c.get().names; }, run: function (op, said, what) { return run({ en: op }, said, what); } }); }
@@ -1386,6 +1398,7 @@
       load: function (e) {
         doc = start(c.sheet);
         if (cx) { cx.reset(); }
+        if (ec) { ec.reset(); }
         if (e._adv && e._adv.s && e._adv.s.length === doc.sheets.length) { setMeta(e._adv); }
         if (two && e._s2) {
           var s = doc.sheets[1];
@@ -1419,7 +1432,7 @@
       doc: function () { pull(); return doc; },
       ribbon: ribbon, refresh: refresh, inputFields: inputFields, freeze: freeze,
       frozen: function (k) { var r = X.parseRef(cur().fz || "A1"), p = X.parseRef(k); return { h: sizes.h, w: sizes.w, row: p.row < r.row, col: p.col < r.col }; },
-      place: function () { callout = elx("div", "xl-callout"); callout.hidden = true; callout.setAttribute("role", "note"); c.root.appendChild(callout); if (on.import && doc.txt && !c.cfg.lockAll) { fileBox(); } if (pv) { pv.place(); } if (cx) { cx.place(); } if (tm) { tm.place(); } if (au) { au.place(); } if (wi) { wi.place(); } },
+      place: function () { callout = elx("div", "xl-callout"); callout.hidden = true; callout.setAttribute("role", "note"); c.root.appendChild(callout); if (on.import && doc.txt && !c.cfg.lockAll) { fileBox(); } if (pv) { pv.place(); } if (cx) { cx.place(); } if (ec) { ec.place(); } if (tm) { tm.place(); } if (au) { au.place(); } if (wi) { wi.place(); } },
       onSel: function () { paintCallout(); paintTip(); if (gs) { gs.onSel(); } if (au) { au.onSel(); } if (wi) { wi.onSel(); } },
       paint: function () {
         var s = cur();
@@ -1433,6 +1446,7 @@
         outline();
         if (pv) { pv.paint(); }
         if (cx) { cx.paint(); }
+        if (ec) { ec.paint(); }
         if (gs) { gs.paint(); }
         if (tb) { tb.paint(); }
         if (tm) { tm.paint(); }
@@ -1457,6 +1471,7 @@
         if (on.subt) { h += " Subtotal: " + t + " a cell in the list, then the button."; }
         if (on.pivot) { h += pv.help(); }
         if (on.charts) { h += cx.help(); }
+        if (on.expcharts) { h += ec.help(); }
         if (gs) { h += gs.help(); }
         if (tb) { h += tb.help(); }
         if (en) { h += en.help(); }
@@ -1471,7 +1486,7 @@
     };
   }
 
-  var api = { use: function (lib) { X = lib; PV.use(lib); CX.use(lib); GS.use(lib); if (TB) { TB.use(lib); } if (EN) { EN.use(lib); } if (TM) { TM.use(lib); } if (WI) { WI.use(lib); } }, parseLine: parseLine, applyOp: applyOp, start: start, solve: solve, mark: mark, check: check, checks: CHECKS, cycle: cycle, attach: attach, otherOf: otherOf };
+  var api = { use: function (lib) { X = lib; PV.use(lib); CX.use(lib); GS.use(lib); if (TB) { TB.use(lib); } if (EN) { EN.use(lib); } if (TM) { TM.use(lib); } if (WI) { WI.use(lib); } if (EC) { EC.use(lib, CX); } }, parseLine: parseLine, applyOp: applyOp, start: start, solve: solve, mark: mark, check: check, checks: CHECKS, cycle: cycle, attach: attach, otherOf: otherOf };
   if (typeof window !== "undefined") { window.ExcelAdvanced = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three circuits made only of NAND gates. NOT uses one gate, with both inputs joined to A. AND uses two gates: the first takes A and B, and its output goes to both inputs of the second. OR uses three gates: one for A, one for B, and one that joins them.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three gates from a box of NAND gates</text>
+  <rect x="16" y="58" width="608" height="106" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="74" y="121.0" font-size="30" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">NOT</text>
+  <path d="M152.7 111.0H164.4V100.4H176.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M152.7 111.0H164.4V121.6H176.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M254.5 111.0H277.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="164.4" cy="111.0" r="7" fill="#1e293b"/>
+  <text x="133" y="121" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="295" y="121" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M176.0 98.3H181.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M176.0 123.7H181.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M249.8 111.0H254.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(168.4 79.2) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
+  <circle cx="244.7" cy="111.0" r="5.1" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="207.83999999999997" y="115.3248" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <text x="612" y="119.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">1 NAND gate</text>
+  <rect x="16" y="172" width="608" height="132" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="74" y="248.0" font-size="30" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">AND</text>
+  <path d="M152.7 199.8H162.3V227.4H181.3" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M152.7 276.2H171.8V248.6H181.3" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M259.8 238.0H271.4V227.4H283.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M259.8 238.0H271.4V248.6H283.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M361.5 238.0H384.9" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="271.4" cy="238.0" r="7" fill="#1e293b"/>
+  <text x="133" y="210" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="133" y="286" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="402" y="248" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M181.3 225.3H186.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M181.3 250.7H186.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M255.1 238.0H260.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(173.7 206.2) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
+  <circle cx="250.0" cy="238.0" r="5.1" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="213.14" y="242.3248" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <path d="M283.1 225.3H288.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M283.1 250.7H288.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M356.9 238.0H362.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(275.5 206.2) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
+  <circle cx="351.8" cy="238.0" r="5.1" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="314.90000000000003" y="242.3248" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <text x="612" y="246.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">2 NAND gates</text>
+  <rect x="16" y="312" width="608" height="150" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="74" y="397.0" font-size="30" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">OR</text>
+  <path d="M152.7 348.8H162.3V338.2H181.3" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M152.7 348.8H162.3V359.4H181.3" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M152.7 425.2H171.8V414.6H181.3" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M152.7 425.2H171.8V435.8H181.3" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M259.8 348.8H269.3V376.4H288.4" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M259.8 425.2H278.9V397.6H288.4" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M366.8 387.0H390.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <circle cx="162.3" cy="348.8" r="7" fill="#1e293b"/>
+  <circle cx="171.8" cy="425.2" r="7" fill="#1e293b"/>
+  <text x="133" y="359" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="133" y="435" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="407" y="397" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <path d="M181.3 336.1H186.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M181.3 361.6H186.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M255.1 348.8H260.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(173.7 317.0) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
+  <circle cx="250.0" cy="348.84000000000003" r="5.1" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="213.14" y="353.1648" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <path d="M181.3 412.4H186.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M181.3 437.9H186.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M255.1 425.2H260.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(173.7 393.4) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
+  <circle cx="250.0" cy="425.16" r="5.1" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="213.14" y="429.4848" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <path d="M288.4 374.3H293.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M288.4 399.7H293.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M362.2 387.0H367.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(280.8 355.2) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
+  <circle cx="357.1" cy="387.0" r="5.1" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+  <text x="320.2" y="391.3248" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <text x="612" y="395.0" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">3 NAND gates</text>
+</svg>

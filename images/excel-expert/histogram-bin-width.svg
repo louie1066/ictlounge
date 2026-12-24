@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three histograms of the same numbers. With a bin width of 50 there is one wide column. With 10 you see a clear shape. With 2 there are many thin columns with gaps</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same numbers, three bin widths</text>
+  <rect x="20" y="62" width="188" height="250" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <rect x="30.0" y="92.0" width="168.0" height="206.0" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M30 298H198" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="20" y="324" width="188" height="66" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="114" y="351" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Width 50</text>
+  <text x="114" y="379" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Too wide</text>
+  <rect x="226" y="62" width="188" height="250" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <rect x="236.0" y="92.0" width="33.6" height="206.0" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="269.6" y="185.6" width="33.6" height="112.4" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="303.2" y="260.5" width="33.6" height="37.5" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="370.4" y="279.3" width="33.6" height="18.7" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M236 298H404" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="226" y="324" width="188" height="66" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="351" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Width 10</text>
+  <text x="320" y="379" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Clear</text>
+  <rect x="432" y="62" width="188" height="250" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/>
+  <rect x="442.0" y="160.7" width="8.0" height="137.3" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="450.0" y="160.7" width="8.0" height="137.3" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="458.0" y="229.3" width="8.0" height="68.7" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="466.0" y="92.0" width="8.0" height="206.0" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="474.0" y="92.0" width="8.0" height="206.0" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="482.0" y="229.3" width="8.0" height="68.7" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="490.0" y="160.7" width="8.0" height="137.3" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="498.0" y="160.7" width="8.0" height="137.3" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="514.0" y="229.3" width="8.0" height="68.7" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="530.0" y="229.3" width="8.0" height="68.7" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="546.0" y="229.3" width="8.0" height="68.7" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="602.0" y="229.3" width="8.0" height="68.7" fill="#4472c4" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M442 298H610" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="432" y="324" width="188" height="66" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="526" y="351" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Width 2</text>
+  <text x="526" y="379" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Too narrow</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Try a few widths. Keep the clearest one</text>
+</svg>

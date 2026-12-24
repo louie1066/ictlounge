@@ -68,7 +68,7 @@ with sync_playwright() as p:
                 return
             ids = lambda: set(g.locator(CUR + ".lb-part--gate").evaluate_all("l => l.map(x => x.dataset.part)"))
             made = {}
-            for t in gates_in(tree(ans)):   # from the inputs to the output, as in the help ladder
+            for t in dict.fromkeys(gates_in(tree(ans))):   # from the inputs to the output, as in the help ladder. A gate that is written twice is built once
                 was = ids()
                 press(CUR + f'.lb-add[aria-label="Add {"an" if t[0][0] in "AOX" else "a"} {t[0]} gate"]')
                 made[t] = (ids() - was).pop()
@@ -140,7 +140,7 @@ with sync_playwright() as p:
                     ok("stuck" not in g.inner_text(CUR + ".pc-ladder").lower(), where + ": the help ladder opens")
                     fix(st, where)
                     press(CUR + ".pc-submit"); ok(cont.is_enabled(), where + ": the built circuit passes", g.inner_text(CUR + ".pc-result"))
-                    ok(g.locator(CUR + ".lb-proof th.lb-work").count() == min(3, len(gates_in(tree(st["logic"]["answer"]))[:-1])), where + ": the result shows the working columns")
+                    ok(g.locator(CUR + ".lb-proof th.lb-work").count() == min(3, len(set(gates_in(tree(st["logic"]["answer"])))) - 1), where + ": the result shows the working columns")
                     if st["logic"].get("scene"): ok(g.locator(CUR + ".lbs.is-won.is-on").count() == 1 and len(g.inner_text(CUR + ".lbs-text strong")) > 5, where + ": the live picture comes to life")
                     if "data-lb-glitch" in st["html"]: ok(g.locator(CUR + ".lb-glitch.is-caught").count() == 1, where + ": Glitch is caught")
                 ok(g.evaluate("document.documentElement.scrollWidth") <= w, where + ": the page is not too wide")
