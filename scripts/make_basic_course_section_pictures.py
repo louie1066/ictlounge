@@ -24,4 +24,19 @@ for r in range(4):
 p.line("M369 210V190", arrow=False)
 c.add(1, "section-1-meet-basic.svg", p)
 
+# 2 Talk to the Computer: the game from the project, and the secret number in a box
+p = Pic("A TV screen that shows I chose 1 to 10, Too low, Too high, Yes! and the question Guess 3? with the answer 7, beside a box labelled n that holds 7 and a dice")
+p.rect(14, 40, 262, 236, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(26, 52, 238, 212, ("#ffffff", "#ffffff"), 4, 1)
+for k, (s, col) in enumerate((("I chose 1 to 10.", "#1e293b"), ("Too low", "#b91c1c"), ("Too high", "#b91c1c"), ("Yes!", "#15803d"), ("Guess 3? 7", "#6d28d9"))):
+    p.text(38, 88 + k * 38, s, 22, True, mono=True, anchor="start", fill=col)
+p.rect(322, 62, 130, 104, BLUE, 10, 4)
+p.rect(362, 42, 50, 38, ("#ffffff", "#1d4ed8"), 8, 3)
+p.text(387, 69, "n", 24, True, mono=True, fill="#1d4ed8")
+p.text(387, 140, "7", 50, True, mono=True)
+p.rect(338, 206, 98, 98, ("#ffffff", "#475569"), 16, 4)
+for x, y in ((362, 230), (412, 230), (387, 255), (362, 280), (412, 280)):
+    p.circle(x, y, 8, ("#b45309", "#b45309"), 1)
+c.add(2, "section-2-talk-to-the-computer.svg", p)
+
 c.patch()

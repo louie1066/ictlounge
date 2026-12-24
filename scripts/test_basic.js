@@ -70,6 +70,13 @@ err('10 IF 1=1 PRINT 2', "needs THEN"); err('10 IF 1=1 THEN 50', "THEN GO TO 50"
   const d = {}, store = { get: (k) => d[k] || null, set: (k, v) => { d[k] = v; } }, prog = '10 DIM b(1): LOAD "best" DATA b()\n20 PRINT b(1)\n30 LET b(1)=b(1)+5: SAVE "best" DATA b()';
   ok("nothing saved yet", run(prog, 9, { store }).text === "0"); ok("saved for next time", run(prog, 9, { store }).text === "5");
 }
+// Submit: "again" checks, seeds and typed answers (js/basic-course.js)
+{
+  const { mark } = require("../js/basic-course.js"), dice = '10 INPUT "Add? ";a\n20 PRINT "Sum ";INT (RND*6)+1+a';
+  const again = (inputs, seed, text) => mark([{ type: "again", inputs, seed, checks: [{ type: "output_has", text }] }], dice, ["0"]).marks[0].ok;
+  ok("again: seeds 1, 524 and 786 give 1, 4 and 6", again(["0"], 1, "Sum 1") && again(["0"], 524, "Sum 4") && again(["0"], 786, "Sum 6"));
+  ok("again types its own answers", again(["10"], 786, "Sum 16") && !again(["10"], 786, "Sum 6")); ok("again without an answer fails", !again([], 1, "Sum 1"));
+}
 module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
 const game = path.join(__dirname, "test_basic_game.js");
 if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }
