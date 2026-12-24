@@ -1078,6 +1078,130 @@ def section_9():
     write("pptx-or-pdf", "Two files. river-walk.pptx is for you: it is easy to change, it keeps your notes and it moves in the show, but it does not look the same everywhere. river-walk.pdf is for other people: it looks the same everywhere and opens without PowerPoint, but it is not easy to change and nothing moves in it. Keep both files", p)
 
 
+def section_10():
+    MOVE = "#1d4ed8"
+
+    def tick(x, y, good, r=17):
+        return [f'<circle cx="{x}" cy="{y}" r="{r}" fill="{GREEN[1] if good else RED[1]}"/>', f'<path d="M{x - 8} {y}l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>' if good else f'<path d="M{x - 7} {y - 7}l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>']
+
+    def flower(x, y, s=1.0):   # (x, y) is the middle of the flower
+        return [f'<path d="M{x} {y}V{y + 62 * s}" stroke="#15803d" stroke-width="{7 * s}"/>', *[f'<circle cx="{x + dx * s}" cy="{y + dy * s}" r="{12 * s}" fill="#db2777"/>' for dx, dy in ((0, -17), (16, -5), (10, 14), (-10, 14), (-16, -5))], f'<circle cx="{x}" cy="{y}" r="{10 * s}" fill="#f59e0b"/>']
+
+    def columns(x, y, hs, w=18, gap=8, col=MOVE):   # y: the bottom of the columns
+        return [f'<rect x="{x + k * (w + gap)}" y="{y - h}" width="{w}" height="{h}" fill="{col}"/>' for k, h in enumerate(hs)]
+
+    # Course page picture
+    write("section-10-final-project", "A slide called Join Our Community Garden with a flower and a small chart, and a certificate with a star", [
+        slide(24, 34, 320, PP, 4), text(184, 76, "Join Our", size=26, bold=True), text(184, 108, "Community Garden", size=26, bold=True), *flower(92, 150, 0.8), *columns(190, 200, (72, 40, 28, 16), 22, 8, "#15803d"),
+        box(210, 184, 246, 140, AMBER, rx=8, sw=4), text(333, 218, "Certificate", size=25, bold=True), text(333, 250, "PowerPoint Basic", size=20), f'<path d="M333 262l7 15 17 2-12 12 3 17-15-8-15 8 3-17-12-12 17-2z" fill="{AMBER[1]}"/>'], h=340, w=480)
+
+    # 1. One message
+    p = [text(320, 38, "Every slide helps one message", size=26, bold=True), box(150, 186, 340, 104, ("#fde8e1", PP), rx=14, sw=4), text(320, 222, "Message", size=21, bold=True, fill=PP), text(320, 260, "Clean the park with us", size=26, bold=True)]
+    for x, y, a, b, d in ((16, 62, "Why?", "The path is full of litter", "M150 146L190 180"), (334, 62, "What?", "We fill bags together", "M490 146L450 180"), (16, 330, "When?", "Sunday at ten", "M150 330L190 296"), (334, 330, "My new shoes", "This does not help", "")):
+        good = bool(d)
+        p += [box(x, y, 290, 84, BLUE if good else RED, rx=10), *tick(x + 30, y + 30, good), text(x + 58, y + 38, a, size=23, anchor="start", bold=True), text(x + 145, y + 70, b, size=20)]
+        p += [arrow(d, width=5)] if good else []
+    p += [text(320, 454, "Does a slide not help the message? Take it out.", size=22, bold=True)]
+    write("one-message-for-the-whole-talk", "The message of a talk is in the middle: Clean the park with us. Three slides help it: why, the path is full of litter; what, we fill bags together; when, Sunday at ten. A fourth slide, My new shoes, does not help. If a slide does not help the message, take it out", p)
+
+    # 2. Storyboard
+    p = [text(320, 38, "A storyboard on paper", size=26, bold=True), f'<rect x="14" y="56" width="612" height="342" rx="6" fill="#fffbeb" stroke="{AMBER[1]}" stroke-width="3"/>']
+    for k, t in enumerate(("Clean Up the Park", "Why?", "What we do", "How many bags?", "What to bring", "Come on Sunday!")):
+        x, y = 30 + (k % 3) * 198, 74 + (k // 3) * 162
+        p += [f'<rect x="{x}" y="{y}" width="184" height="118" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>', text(x + 92, y + 142, t, size=20, bold=True), text(x + 12, y + 24, str(k + 1), size=19, bold=True, fill=PP)]
+        if k == 0:
+            p += bars(x + 32, y + 48, (120, 80), 24, 9)
+        if k == 1:
+            p += [f'<circle cx="{x + 132}" cy="{y + 50}" r="24" fill="#86efac" stroke="{LINE}" stroke-width="2"/>', f'<path d="M{x + 132} {y + 74}V{y + 102}" stroke="#92400e" stroke-width="8"/>', *bars(x + 24, y + 44, (64, 50, 60), 20, 7)]
+        if k == 2:
+            p += [q for j in range(3) for q in (box(x + 14 + j * 58, y + 46, 38, 30, BLUE, rx=5, sw=2), *([f'<path d="M{x + 55 + j * 58} {y + 61}h12" stroke="{LINE}" stroke-width="4"/>'] if j < 2 else []))]
+        if k == 3:
+            p += columns(x + 46, y + 102, (36, 66, 28), 24, 12)
+        if k == 4:
+            p += bars(x + 24, y + 44, (110, 90, 124), 20, 7)
+        if k == 5:
+            p += [text(x + 98, y + 78, "10:00", size=30, bold=True, fill=PP)]
+    p += [text(320, 432, "One box is one slide. Draw quickly.", size=22, bold=True), text(320, 462, "Moving a box on paper is easy.", size=20)]
+    write("a-storyboard-on-paper", "A sheet of paper with six boxes, one for each slide: 1 Clean Up the Park, 2 Why? with a tree, 3 What we do with three boxes in a row, 4 How many bags? with a small chart, 5 What to bring with a list, 6 Come on Sunday! with the time 10:00", p)
+
+    # 3. Titles first
+    p = [text(320, 38, "Build your talk in three rounds", size=26, bold=True)]
+    for k, (t, a, b, col) in enumerate((("Titles", "Is the order", "right?", BLUE), ("Layout and points", "A few words", "for each idea", AMBER), ("Theme", "One look for", "every slide", GREEN))):
+        x = 14 + k * 210
+        p += [box(x, 60, 192, 396, col, rx=12), f'<circle cx="{x + 96}" cy="92" r="21" fill="{PP}"/>', text(x + 96, 100, str(k + 1), size=24, bold=True, fill="#ffffff"), text(x + 96, 142, t, size=20 if k == 1 else 24, bold=True)]
+        for j in range(3):
+            y = 158 + j * 76
+            p += [f'<rect x="{x + 38}" y="{y}" width="116" height="65" rx="3" fill="{"#e6f4e1" if k == 2 else "#ffffff"}" stroke="{LINE}" stroke-width="2"/>', f'<rect x="{x + 48}" y="{y + 10}" width="{(66, 50, 74)[j]}" height="9" rx="3" fill="{"#1c5a2c" if k == 2 else INK}"/>']
+            p += bars(x + 48, y + 30, ((60, 44), (52, 70), (64, 50))[j], 14, 6) if k else []
+            p += [f'<rect x="{x + 39}" y="{y + 58}" width="114" height="6" fill="#15803d"/>'] if k == 2 else []
+        p += [text(x + 96, 412, a, size=20), text(x + 96, 440, b, size=20)]
+    write("titles-first-then-details", "Three rounds to build a talk. 1 Titles: three slides with only a title, is the order right? 2 Layout and points: a few words for each idea. 3 Theme: one look for every slide", p)
+
+    # 4. Which layout
+    p = [text(320, 38, "Which layout do you need?", size=26, bold=True)]
+    for k, (name, use, eg) in enumerate((("Title Slide", "The start of the talk", ""), ("Title and Content", "Points, a table or a chart", ""), ("Two Content", "Words beside a picture", ""), ("Title Only", "Your own diagram", ""))):
+        x, y = 16 + (k % 2) * 312, 58 + (k // 2) * 206
+        p += [box(x, y, 296, 192, (AMBER, BLUE, GREEN, ("#f3e8ff", "#7b3fa0"))[k], rx=12), slide(x + 58, y + 12, 180, LINE, 3), text(x + 148, y + 146, name, size=22, bold=True), text(x + 148, y + 176, use, size=20)]
+        a, b = x + 58, y + 12
+        if k == 0:
+            p += [dashed(a + 24, b + 18, 132, 36), dashed(a + 40, b + 64, 100, 22)]
+        else:
+            p += [dashed(a + 12, b + 8, 156, 20)]
+        if k == 1:
+            p += [dashed(a + 12, b + 36, 156, 56), *bars(a + 22, b + 46, (90, 70, 100), 15)]
+        if k == 2:
+            p += [dashed(a + 12, b + 36, 74, 56), dashed(a + 94, b + 36, 74, 56), *bars(a + 20, b + 46, (54, 40, 50), 15), *flower(a + 131, b + 58, 0.5)]
+        if k == 3:
+            p += [q for j in range(3) for q in (box(a + 14 + j * 56, b + 48, 38, 28, BLUE, rx=5, sw=2), *([f'<path d="M{a + 54 + j * 56} {b + 62}h12" stroke="{LINE}" stroke-width="4"/>'] if j < 2 else []))]
+    write("which-layout-do-you-need", "Four layouts and their jobs. Title Slide: the start of the talk. Title and Content: points, a table or a chart. Two Content: words beside a picture. Title Only: your own diagram", p)
+
+    # 5. Picture, diagram or chart
+    p = [text(320, 38, "Picture, diagram or chart?", size=26, bold=True)]
+    for k, (q, t, a, col) in enumerate((("What does it look like?", "Picture", "The old tree by the lake", GREEN), ("What happens first?", "Diagram", "Meet, collect, sort", BLUE), ("Which is the most?", "Chart", "Bags from three places", AMBER))):
+        y = 58 + k * 138
+        p += [box(16, y, 608, 126, col, rx=12), text(40, y + 40, q, size=22, anchor="start"), text(40, y + 74, t, size=26, anchor="start", bold=True), text(40, y + 106, a, size=20, anchor="start"), f'<rect x="372" y="{y + 12}" width="236" height="102" rx="6" fill="#ffffff" stroke="{LINE}" stroke-width="3"/>']
+        if k == 0:
+            p += [f'<path d="M490 {y + 60}V{y + 104}" stroke="#92400e" stroke-width="14"/>', *[f'<circle cx="{cx}" cy="{y + cy}" r="24" fill="#22c55e"/>' for cx, cy in ((490, 40), (466, 54), (514, 54))], f'<path d="M376 {y + 106}h228" stroke="#38bdf8" stroke-width="10"/>']
+        if k == 1:
+            p += [v for j, s in enumerate(("1", "2", "3")) for v in (box(388 + j * 78, y + 40, 48, 46, BLUE, rx=8), text(412 + j * 78, y + 71, s, size=24, bold=True), *([arrow(f"M{440 + j * 78} {y + 63}h20", width=4)] if j < 2 else []))]
+        if k == 2:
+            p += columns(420, y + 104, (44, 80, 34), 36, 16)
+    write("picture-diagram-or-chart", "Three questions. What does it look like? Use a picture, such as the old tree by the lake. What happens first? Use a diagram, such as meet, collect, sort. Which is the most? Use a chart, such as bags from three places", p)
+
+    # 6. Process diagram
+    p = [text(320, 38, "A process diagram shows steps in order", size=25, bold=True)]
+    for y, good in ((58, False), (264, True)):
+        p += [box(16, y, 608, 196, GREEN if good else RED, rx=12), *tick(46, y + 32, good), text(76, y + 40, "One straight row with equal gaps" if good else "A crooked row with different gaps", size=22, anchor="start", bold=True)]
+        for j, (s, x, dy) in enumerate((("Meet", 40, 0 if good else -12), ("Collect", 246, 0 if good else 24), ("Sort", 452 if good else 470, 0 if good else -4))):
+            p += [box(x, y + 82 + dy, 146, 70, BLUE, rx=10), text(x + 73, y + 125 + dy, s, size=24, bold=True)]
+        p += [arrow(f"M194 {y + 117}h38" if good else f"M192 {y + 104}l40 14", color="#b45309", width=7), arrow(f"M400 {y + 117}h38" if good else f"M404 {y + 134}l50 -14", color="#b45309", width=7)]
+        p += [text(320 if good else 132, y + 182, "Easy to follow" if good else "Where do I look next?", size=20)]
+    write("a-process-diagram", "Two diagrams with the same steps: Meet, Collect, Sort. The first is a crooked row with different gaps, so people ask where to look next. The second is one straight row with equal gaps, and it is easy to follow", p)
+
+    # 7. Source
+    p = [text(320, 38, "Where does the number come from?", size=26, bold=True), slide(80, 58, 480, LINE, 4), text(108, 102, "How many bags did we fill?", size=26, anchor="start", bold=True)]
+    p += columns(150, 258, (66, 112, 53), 70, 60) + [v for k, (a, b, h) in enumerate((("5", "Path", 66), ("9", "Lake", 112), ("4", "Playground", 53))) for v in (text(185 + k * 130, 250 - h, a, size=22, bold=True), text(185 + k * 130, 280, b, size=20))]
+    p += [text(108, 313, "Source: our own count, last spring", size=19, anchor="start"), f'<rect x="98" y="293" width="306" height="28" fill="none" stroke="{PP}" stroke-width="3"/>', arrow("M260 366V330", color=PP, width=5)]
+    p += [box(16, 368, 608, 94, ("#fde8e1", PP), rx=12), text(320, 404, "Say who counted, and when.", size=23, bold=True), text(320, 438, "Then people can trust your chart.", size=21)]
+    write("a-number-with-its-source", "A slide with a chart: path 5 bags, lake 9 bags, playground 4 bags. Under the chart are the words Source: our own count, last spring. Say who counted, and when. Then people can trust your chart", p)
+
+    # 8. Last checklist
+    p = [text(320, 38, "The last checklist", size=26, bold=True)]
+    for x, t, col, items in ((16, "The slides", BLUE, ("Spelling is right", "Titles are different", "Pictures have alt text", "One theme", "Slide numbers")), (326, "The talk", GREEN, ("Short cues in the notes", "I practised out loud", "I got feedback", "It fits the time", "PDF saved last"))):
+        p += [box(x, 58, 298, 330, col, rx=12), text(x + 149, 98, t, size=25, bold=True)]
+        p += [v for k, s in enumerate(items) for v in (*tick(x + 32, 136 + k * 52, True, 15), text(x + 58, 143 + k * 52, s, size=20, anchor="start"))]
+    p += [box(16, 404, 608, 60, AMBER, rx=12), text(320, 442, "Finish the slides first. Then practise.", size=22, bold=True)]
+    write("the-last-checklist", "Two lists with ticks. The slides: spelling is right, titles are different, pictures have alt text, one theme, slide numbers. The talk: short cues in the notes, I practised out loud, I got feedback, it fits the time, PDF saved last. Finish the slides first, then practise", p)
+
+    # 9. Backup copy
+    p = [text(320, 38, "One file and its backup copy", size=26, bold=True), box(16, 60, 290, 250, BLUE, rx=12), box(334, 60, 290, 250, GREEN, rx=12), text(161, 98, "Your laptop", size=23, bold=True), text(479, 98, "A USB stick or OneDrive", size=21, bold=True)]
+    p += [f'<rect x="76" y="118" width="170" height="108" rx="8" fill="#ffffff" stroke="{LINE}" stroke-width="5"/>', f'<path d="M52 240h218l-14-14H66z" fill="{LINE}"/>', f'<rect x="394" y="136" width="120" height="70" rx="8" fill="#ffffff" stroke="{LINE}" stroke-width="5"/>', f'<rect x="514" y="152" width="34" height="38" fill="#cbd5e1" stroke="{LINE}" stroke-width="4"/>']
+    p += [f'<path d="M{x} {y}h30l14 14v40h-44z" fill="#fde8e1" stroke="{PP}" stroke-width="3"/>' for x, y in ((139, 144), (432, 144))] + [text(x, y, "P", size=26, bold=True, fill=PP) for x, y in ((161, 186), (454, 186))]
+    p += [text(161, 286, "clean-up.pptx", size=22, bold=True), text(479, 286, "clean-up.pptx", size=22, bold=True), arrow("M262 176H380", color=PP, width=6)]
+    p += [box(16, 328, 608, 132, AMBER, rx=12), text(320, 368, "Does the laptop break on the big day?", size=22, bold=True), text(320, 402, "Your talk is still safe in the other place.", size=21), text(320, 436, "Did you change the slides? Make a new copy.", size=21)]
+    write("one-file-and-a-backup-copy", "The file clean-up.pptx is on your laptop, and a second copy is on a USB stick or in OneDrive. If the laptop breaks on the big day, your talk is still safe in the other place. If you change the slides, make a new copy", p)
+
+
 section_1()
 section_2()
 section_3()
@@ -1087,5 +1211,6 @@ section_6()
 section_7()
 section_8()
 section_9()
+section_10()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)
