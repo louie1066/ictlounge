@@ -122,4 +122,23 @@ for rows, x, y, col in ((METEOR, 286, 46, "#ff0000"), (ALIEN, 390, 72, "#00ff00"
     pixels(rows, x, y, 3, col)
 c.add(6, "section-6-things-that-fall.svg", p)
 
+# 7 Hit or Catch: a hit, a catch and a crash on the screen, and the three counters
+p = Pic("A black TV screen where a laser hits a red meteor and a yellow astronaut lands on a white ship. Beside it, three boxes: HITS 7 with a meteor, SAVED 2 with an astronaut and LIVES 3 with a ship")
+p.rect(18, 24, 224, 292, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(28, 34, 204, 272, ("#000000", "#000000"), 4, 1)
+pixels(METEOR, 46, 70, 3.6, "#ff0000")
+p.path("M66 134V166M78 134V166", "#22d3ee", sw=5)
+for d in ("M36 62L44 72M110 62L102 72", "M36 136L46 126M112 136L102 126"):
+    p.path(d, "#fde047", sw=4)
+pixels(ASTRONAUT, 150, 190, 3.6, "#ffff00")
+pixels(SHIP, 150, 246, 3.6, "#ffffff")
+for k, (word, n, rows, col, edge) in enumerate((("HITS", "7", METEOR, "#ff0000", RED), ("SAVED", "2", ASTRONAUT, "#ffff00", GREEN), ("LIVES", "3", SHIP, "#ffffff", BLUE))):
+    y = 28 + k * 98
+    p.rect(264, y, 202, 86, edge, 10, 3)
+    p.rect(276, y + 14, 58, 58, ("#000000", "#000000"), 6, 1)
+    pixels(rows, 281, y + 19, 3, col)
+    p.text(388, y + 35, word, 20, True)
+    p.text(388, y + 70, n, 32, True, mono=True)
+c.add(7, "section-7-hit-or-catch.svg", p)
+
 c.patch()
