@@ -8852,7 +8852,10 @@ def main():
     # Cloudflare serves files by their exact name (html_handling "none" in wrangler.jsonc), so each folder address needs a
     # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
     folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
-    write(OUT_DIR / "_redirects", "/ /index.html 200\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders))
+    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders))
+
+    # Browsers and search engines ask for /favicon.ico whatever the page's <link> tags say.
+    shutil.copy(ROOT / "images" / "brand" / "favicon.ico", OUT_DIR / "favicon.ico")
 
     fill_site_stats(OUT_DIR)   # counts the finished pages, so it runs last (after alt text is finalised)
 
