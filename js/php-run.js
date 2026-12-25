@@ -125,7 +125,7 @@
   }
   var FUNCS = ("strlen strtoupper strtolower ucfirst ucwords str_replace trim substr strpos str_contains str_repeat number_format round floor ceil intdiv " +
     "random_int rand max min abs sqrt count sort rsort ksort asort arsort in_array array_sum array_push array_pop array_keys array_values array_reverse " +
-    "implode explode is_numeric is_string is_int htmlspecialchars date time var_dump print_r nl2br file_put_contents file_get_contents file_exists filter_var " +
+    "implode explode is_numeric is_string is_int htmlspecialchars date time var_dump print_r nl2br file_put_contents file_get_contents file_exists file filter_var " +
     "array_key_exists array_map array_filter array_merge array_unique range strrev sprintf printf define").split(" ");
   function ends(k) { return !!k && (/^(var|num|str|id)$/.test(k.t) || /^(true|false|null)$/i.test(k.v) || k.v === ")" || k.v === "]" || k.v === "++" || k.v === "--"); }
 
@@ -704,7 +704,7 @@
     if ((m = /Implicit conversion from float(?:-string)? "?([\d.-]+)"? to int/.exec(text))) { return out("This line needs whole numbers, but " + chip(m[1]) + " has a decimal part. Use whole numbers, or " + chip("round()") + " the number first."); }
     if (/A non-numeric value|A well formed/.test(text)) { return out("This line does maths with a value that is not only a number, such as " + chip("\"5 apples\"") + ". Use a plain number."); }
     if ((m = /Undefined array key ("?)([^"]*)\1/.exec(text))) {
-      return out("There is no item " + chip(m[1] + m[2] + m[1]) + " in this array." + (m[1] ? " Check the spelling of the key." : " The first item is number 0, so the last one is one less than the count."));
+      return out("There is no item " + chip(m[1] + m[2] + m[1]) + " in this array." + (m[1] ? " Check the spelling of the key." : " The first item is number 0, so the last one is one less than the count. If the keys are names, write the name in quote marks."));
     }
     if (/Array to string conversion/.test(text)) { return out("This line tries to print a whole array. Print one item, or use a " + chip("foreach") + " loop."); }
     if ((m = /(\S+)\(\) expects (?:exactly|at least|at most) (\d+) arguments?, (\d+) given/.exec(text))) {
@@ -1077,6 +1077,7 @@
        with: { set: { "$age": 12 }, get, post, checks: [...] }: run again with other values, then every inner check must pass
        submit: { fill: { game: "Maze" }, open: "index.php?x=1" (optional), checks: [...] }: opens the page, fills in the learner's own form by
          the names of its boxes, sends it with its own method and action, then every inner check must pass on the answer page
+         first: [{ who: "Ana" }] (optional): sends the form with these values before that. Files that the page saves stay between the sends
      Every check that looks at one file takes "file" (default: the main file) */
   G.PhpRun.mark = function (checks, job, r, runChecks, callback) {
     var main = job.main || "index.php", out = [], n = 0;
@@ -1131,22 +1132,27 @@
         again(next, function (d) { G.PhpRun.mark(c.checks, next, d, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); }); });
         return;
       case "submit":
-        var at = address(c.open || main);
-        again({ files: job.files, main: at.file, query: at.query }, function (d) {
-          var names = Object.keys(c.fill || {}), form = Array.prototype.filter.call(pageOf(d.html).querySelectorAll("form"), function (f) {
-            return names.every(function (n) { return f.elements.namedItem(n); });
-          })[0];
-          if (!form) { done(false); return; }
-          var fields = [];
-          Array.prototype.forEach.call(form.elements, function (x) {
-            if (!x.name || x.disabled || /^(submit|button|reset|image|file)$/.test(x.type) || /^(checkbox|radio)$/.test(x.type) && !x.checked) { return; }
-            fields.push([x.name, names.indexOf(x.name) === -1 ? x.value : c.fill[x.name]]);
+        var at = address(c.open || main), fills = (c.first || []).concat([c.fill || {}]);
+        (function send(n) {   // the first page starts with no saved files, and every page after it keeps them
+          again({ files: job.files, main: at.file, query: at.query, keep: n > 0 }, function (d) {
+            var fill = fills[n], names = Object.keys(fill), form = Array.prototype.filter.call(pageOf(d.html).querySelectorAll("form"), function (f) {
+              return names.every(function (n) { return f.elements.namedItem(n); });
+            })[0];
+            if (!form) { done(false); return; }
+            var fields = [];
+            Array.prototype.forEach.call(form.elements, function (x) {
+              if (!x.name || x.disabled || /^(submit|button|reset|image|file)$/.test(x.type) || /^(checkbox|radio)$/.test(x.type) && !x.checked) { return; }
+              fields.push([x.name, names.indexOf(x.name) === -1 ? x.value : fill[x.name]]);
+            });
+            var to = sending(at, form.getAttribute("method") || "get", form.getAttribute("action") || "", fields);
+            if (!to || to.outside || !has(job.files, to.file)) { done(false); return; }
+            var answer = { files: job.files, main: to.file, query: to.query, body: to.body, method: to.method, keep: true };
+            again(answer, function (d2) {
+              if (n + 1 < fills.length) { send(n + 1); return; }
+              G.PhpRun.mark(c.checks, answer, d2, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); });
+            });
           });
-          var to = sending(at, form.getAttribute("method") || "get", form.getAttribute("action") || "", fields);
-          if (!to || to.outside || !has(job.files, to.file)) { done(false); return; }
-          var answer = { files: job.files, main: to.file, query: to.query, body: to.body, method: to.method };
-          again(answer, function (d2) { G.PhpRun.mark(c.checks, answer, d2, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); }); });
-        });
+        }(0));
         return;
       default: runChecks([c], r.html, function (marks) { done(marks[0].ok); });
       }

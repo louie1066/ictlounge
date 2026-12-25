@@ -967,6 +967,92 @@ def section_8():
     write("php-contact-plan.svg", "Get the values, check them, then show the form again or the email preview", parts)
 
 
+
+def section_9():
+    dark = lambda x, y, w, h, pieces, s: [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0b1220"/>',   # noqa: E731
+                                          line(x + w / 2 - sum(len(t) for t, _ in pieces) * 0.602 * s / 2, y + h / 2 + s * 0.34, pieces, s)]
+    note = lambda y, words, s=21: text(320, y, words, size=s, bold=True)   # noqa: E731
+    head = lambda words: text(320, 42, words, size=26, bold=True)   # noqa: E731
+    left = lambda x, y, words, s=22, **k: text(x, y, words, size=s, anchor="start", **k)   # noqa: E731
+
+    # 1. The plan
+    parts = [head("The plan of the order page")]
+    for k, (col, word, rows) in enumerate(((BLUE, "Get", ("name, game", "and how many")), (AMBER, "Check", ("Is there a name? Is the game in the shop?", "Is the number right? Are there enough?")), (GREEN, "Show", ("the errors and the form,", "or the receipt")))):
+        y = 64 + k * 126
+        parts += [box(16, y, 608, 98, col, rx=12), left(34, y + 59, word, 28, bold=True, fill=col[1]), *[left(150, y + 42 + n * 32, r, 22) for n, r in enumerate(rows)]]
+        parts += [arrow(f"M320 {y + 100}V{y + 118}")] if k < 2 else []
+    parts.append(note(452, "Build one part, test it, then build the next."))
+    write("php-order-plan.svg", "The order page gets values, checks them, and shows errors or a receipt", parts)
+
+    # 2. Three page states
+    parts = [head("One page, three states")]
+    for k, (col, word, rows) in enumerate(((BLUE, "First visit", ("the games", "an empty form")), (RED, "Errors", ("the messages", "the form, filled in")), (GREEN, "All right", ("the receipt", "no form")))):
+        x = 16 + k * 208
+        parts += [box(x, 64, 192, 330, col, rx=12), text(x + 96, 100, word, size=25, bold=True, fill=col[1]), box(x + 14, 116, 164, 170, WHITE, rx=8)]
+        if k < 2:
+            parts += [*([left(x + 26, 144, "How many?", 19, bold=True, fill=RED[1])] if k else [f'<path d="M{x + 26} 132H{x + 166}M{x + 26} 146H{x + 126}" stroke="{LINE}" stroke-width="4"/>']),
+                      box(x + 26, 160, 140, 32, ("#ffffff", "#94a3b8"), rx=4), box(x + 26, 200, 140, 32, ("#ffffff", RED[1] if k else "#94a3b8"), rx=4), *([left(x + 34, 183, "Ana", 19), left(x + 34, 223, "0", 19)] if k else []), box(x + 26, 242, 90, 34, AMBER, rx=6), text(x + 71, 266, "Order", size=19, bold=True)]
+        else:
+            parts += [text(x + 96, 152, "Receipt", size=23, bold=True), f'<path d="M{x + 32} 176H{x + 160}M{x + 32} 198H{x + 130}" stroke="{LINE}" stroke-width="4"/>', text(x + 96, 252, "$44.50", size=30, bold=True)]
+        parts += [text(x + 96, 326 + n * 32, r, size=20) for n, r in enumerate(rows)]
+    parts.append(note(446, "index.php decides which one to show."))
+    write("php-page-states.svg", "The order page on the first visit, with errors, and with a receipt", parts)
+
+    # 3. The test plan
+    parts = [head("A test plan"), *[left(x, 86, w, 21, bold=True) for x, w in ((34, "Name"), (130, "Game"), (240, "Number"), (356, "The page should show"))]]
+    for k, (a, b, c, d, col) in enumerate((("Ana", "maze", "2", "Total: $44.50", GREEN), ("", "maze", "2", "Type a name.", RED), ("Ana", "", "2", "Pick a game.", RED), ("Ana", "maze", "0", "How many?", RED), ("Ana", "race", "9", "Only 3 left.", RED))):
+        y = 100 + k * 64
+        parts += [box(16, y, 608, 54, col, rx=10), *[left(x, y + 35, w or "empty", 22, italic=not w) for x, w in ((34, a), (130, b), (240, c))], left(356, y + 35, d, 22, bold=True)]
+    parts.append(note(456, "Right values, and many wrong ones"))
+    write("php-order-tests.svg", "Five tests for the order page: the values, and what the page should show", parts)
+
+    # 4. One data file, many pages
+    parts = [head("One data file, many pages"), box(16, 64, 608, 176, PURPLE, rx=12), text(320, 96, "games.php", size=23, bold=True, mono=True)]
+    for k, (i, n, p) in enumerate((("maze", "Lava Maze", "20"), ("race", "Robo Race", "24.50"), ("jump", "Frost Jump", "15"))):
+        x = 32 + k * 196
+        parts += [box(x, 110, 184, 116, WHITE, rx=8), *dark(x + 14, 122, 156, 36, [(f'"{i}"', STR)], 21), text(x + 92, 188, n, size=21, bold=True), text(x + 92, 214, p, size=20)]
+    parts += [arrow("M170 244V288"), arrow("M470 244V288"), left(186, 272, "require", 20, mono=True), left(486, 272, "require", 20, mono=True)]
+    for x, col, w, d in ((40, BLUE, "Shop page", "shows all the games"), (340, GREEN, "Order page", "looks up one game")):
+        parts += [box(x, 296, 260, 96, col, rx=12), text(x + 130, 336, w, size=24, bold=True), text(x + 130, 370, d, size=21)]
+    parts.append(note(440, "Change a price once, and both pages have it."))
+    write("php-data-file.svg", "The data file games.php is loaded by the shop page and the order page", parts)
+
+    # 5. select: words and value
+    write("php-select-value.svg", "The visitor picks Robo Race, and PHP gets the value race", [
+        head("Words for people, value for PHP"),
+        box(16, 64, 296, 190, BLUE, rx=12), text(164, 98, "The visitor sees", size=22, bold=True, fill=BLUE[1]), box(40, 112, 248, 124, WHITE, rx=6), left(56, 146, "Lava Maze", 23), f'<rect x="43" y="160" width="242" height="38" fill="{BLUE[0]}"/>', left(56, 187, "Robo Race", 23, bold=True), left(56, 224, "Star Golf", 23),
+        box(328, 64, 296, 190, GREEN, rx=12), text(476, 98, "PHP gets", size=22, bold=True, fill=GREEN[1]), *dark(348, 116, 256, 52, [("$_POST", V), ("[", PUN), ('"game"', STR), ("]", PUN)], 24), text(476, 218, "race", size=34, bold=True, mono=True),
+        '<rect x="60" y="312" width="520" height="66" rx="10" fill="#0b1220"/>',
+        line(82, 354, [("<option ", C_TAG), ('value="race"', STR), (">", C_TAG), ("Robo Race", C_TEXT)], 25),
+        arrow(f"M{at(82, 25, 25)} 308V284H164V262", color=BLUE[1], width=3), arrow(f"M{at(82, 25, 13)} 308V298H560V262", color=GREEN[1], width=3),
+        text(320, 412, "The words are for the visitor.", size=22, bold=True), text(320, 444, "The value goes to PHP.", size=22, bold=True)])
+
+    # 6. Tampering
+    write("php-tampering.svg", "A visitor sends a game that is not in the list, and PHP finds it", [
+        head("A list is not a lock"),
+        box(16, 64, 290, 130, BLUE, rx=12), text(161, 96, "Your list", size=22, bold=True, fill=BLUE[1]), text(161, 136, "maze", size=25, mono=True), text(161, 172, "race", size=25, mono=True),
+        box(334, 64, 290, 130, RED, rx=12), text(479, 96, "The visitor sends", size=22, bold=True, fill=RED[1]), *dark(364, 114, 230, 56, [("game=", C_TEXT), ("gold", STR)], 27),
+        arrow("M479 198V224"), box(16, 232, 608, 96, AMBER, rx=12), text(320, 264, "PHP looks up the ID", size=22, bold=True, fill=AMBER[1]), *dark(110, 274, 420, 44, [("$games", V), ("[", PUN), ("$id", V), ("] ?? []", PUN)], 24),
+        arrow("M320 332V356"), box(130, 364, 380, 56, RED, rx=10), text(320, 400, "Pick a game.", size=26, bold=True),
+        note(456, "There is no gold in $games, so this is an error.")])
+
+    # 7. The receipt
+    parts = [head("From the order to the total")]
+    for k, (col, what, sum_, res) in enumerate(((BLUE, "Sum", "$20.00 x 2", "$40.00"), (AMBER, "Postage", "less than $50", "$4.50"), (GREEN, "Total", "$40.00 + $4.50", "$44.50"))):
+        y = 64 + k * 112
+        parts += [box(16, y, 608, 86, col, rx=12), left(34, y + 53, what, 26, bold=True, fill=col[1]), text(300, y + 53, sum_, size=25), arrow(f"M410 {y + 44}H458"), text(540, y + 54, res, size=30, bold=True)]
+        parts += [arrow(f"M320 {y + 88}V{y + 104}")] if k < 2 else []
+    parts += [text(320, 418, "The price comes from games.php.", size=22, bold=True), text(320, 450, "Only the number comes from the visitor.", size=22, bold=True)]
+    write("php-order-total.svg", "Price times number, then postage, then the total", parts)
+
+    # 8. The guest book
+    write("php-guest-book.svg", "A message goes from the form to a file, and from the file to the page", [
+        head("A page that remembers"),
+        box(16, 64, 608, 82, BLUE, rx=12), left(34, 113, "1  The visitor sends", 22, bold=True, fill=BLUE[1]), text(470, 100, "Ana", size=22), text(470, 130, "Nice pool", size=22), arrow("M320 148V166"),
+        box(16, 174, 608, 146, AMBER, rx=12), left(34, 206, "2  PHP adds a line to book.txt", 22, bold=True, fill=AMBER[1]), box(110, 220, 420, 86, WHITE, rx=6), left(130, 252, "Kai: Good soup", 22, mono=True), left(130, 288, "Ana: Nice pool", 22, mono=True, bold=True), arrow("M320 322V340"),
+        box(16, 348, 608, 106, GREEN, rx=12), left(34, 380, "3  The page shows every line", 22, bold=True, fill=GREEN[1]), left(130, 410, "•  Kai: Good soup", 21), left(130, 440, "•  Ana: Nice pool", 21)])
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -976,3 +1062,4 @@ if __name__ == "__main__":
     section_6()
     section_7()
     section_8()
+    section_9()

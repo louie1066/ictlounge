@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Price times number, then postage, then the total</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From the order to the total</text>
+  <rect x="16" y="64" width="608" height="86" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="117" font-size="26" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Sum</text>
+  <text x="300" y="117" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">$20.00 x 2</text>
+  <path d="M410 108H458" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="540" y="118" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$40.00</text>
+  <path d="M320 152V168" fill="none" stroke="#475569" stroke-width="3.8" marker-end="url(#a-s362)"/>
+  <rect x="16" y="176" width="608" height="86" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="229" font-size="26" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Postage</text>
+  <text x="300" y="229" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">less than $50</text>
+  <path d="M410 220H458" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="540" y="230" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$4.50</text>
+  <path d="M320 264V280" fill="none" stroke="#475569" stroke-width="3.8" marker-end="url(#a-s362)"/>
+  <rect x="16" y="288" width="608" height="86" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="341" font-size="26" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Total</text>
+  <text x="300" y="341" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">$40.00 + $4.50</text>
+  <path d="M410 332H458" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="540" y="342" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$44.50</text>
+  <text x="320" y="418" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The price comes from games.php.</text>
+  <text x="320" y="450" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Only the number comes from the visitor.</text>
+</svg>

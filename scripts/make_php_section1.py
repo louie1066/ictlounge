@@ -464,7 +464,7 @@ set_letters(lessons, "BDACBDACDBACBDCADBC")
 def long_lines(name, blocks, limit=MAX):
     for block in blocks:
         for line in block or []:
-            if len(line.replace("[[", "").replace("]]", "")) > limit + (line.lstrip(" [").startswith("for (")):   # Mark allows 30 for a line such as for ($i = 1; $i <= 10; $i++) {
+            if len(line.replace("[[", "").replace("]]", "")) > limit + (line.lstrip(" [").startswith(("for (", "foreach ("))):   # Mark allows 30 for a line such as for ($i = 1; $i <= 10; $i++) { and foreach ($games as $k => $g) {
                 print("LONG", name, repr(line))
 
 

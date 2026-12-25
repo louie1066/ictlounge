@@ -1,0 +1,884 @@
+{
+ "title": "Section 9 notes: Final project",
+ "summary": "Step-by-step notes for Section 9: planning a page, data files with IDs, lists in a form, safe orders and receipts, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-the-order-page",
+   "lesson": "plan-the-order-page",
+   "title": "Plan a page",
+   "intro": "<p>Plan before you code. Decide what the page gets, what it checks and what it shows. A form page has more than one <strong>page state</strong>. A <strong>test plan</strong> tells you if each one works.</p>",
+   "terms": [
+    {
+     "term": "Page state",
+     "say": "One of the ways a page can look.",
+     "eg": "form, errors, receipt"
+    },
+    {
+     "term": "Test plan",
+     "say": "A list of values to try, and what the page should show.",
+     "eg": "qty 0: How many?",
+     "mark": "How many?"
+    }
+   ],
+   "steps": [
+    "List the values that the visitor sends.",
+    "Write a check for each value, with its error message.",
+    "Decide what the page shows on the first visit, with errors, and when all is right.",
+    "Write a test plan with right and wrong values.",
+    "Build one part at a time, and test it before you go on."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-order-plan.svg",
+     "alt": "The plan of the order page in three boxes. Get: name, game and how many. Check: is there a name, is the game in the shop, is the number right, and are there enough in stock. Show: the errors and the form, or the receipt."
+    },
+    {
+     "src": "php-course/php-page-states.svg",
+     "alt": "Three states of one page. First visit: the games and an empty form. With errors: the messages, and the form with the text still in it. All right: the receipt and no form."
+    },
+    {
+     "src": "php-course/php-order-tests.svg",
+     "alt": "A test plan with five rows. Ana, maze, 2 should show a receipt for $44.50. An empty name should show: Type a name. No game should show: Pick a game. The number 0 should show: How many? Race, 9 should show: Only 3 left."
+    }
+   ],
+   "example": {
+    "title": "a page with three states",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then send an empty box, and after that a name.</p>",
+    "code": [
+     "<?php",
+     "$name = $_POST[\"name\"] ?? \"\";",
+     "$sent = $_POST !== [];",
+     "if (!$sent) {",
+     "  echo \"Who are you?\";",
+     "} elseif ($name === \"\") {",
+     "  echo \"Type a name.\";",
+     "} else {",
+     "  echo \"Welcome!\";",
+     "}",
+     "?>",
+     "<form method=\"post\">",
+     "<p><input name=\"name\"></p>",
+     "<button>Send</button>",
+     "</form>"
+    ],
+    "explain": [
+     "<code>$sent</code> is false on the first visit, because <code>$_POST</code> is empty.",
+     "Each part of the <code>if</code> is one state of the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$sent = $_POST === [];",
+     "why": "This is true when nothing was sent.",
+     "right": "$sent = $_POST !== [];"
+    },
+    {
+     "wrong": "$ok = !$errors;",
+     "why": "On the first visit nothing was sent, so ask for both.",
+     "right": "$ok = $sent && !$errors;"
+    },
+    {
+     "wrong": "Test: 1, 2, 3",
+     "why": "All these values are right. They do not test your checks.",
+     "right": "Test: 3, 4, 0, empty, two"
+    }
+   ],
+   "remember": [
+    "Plan first: what does the page get, what does it check, and what does it show?",
+    "The order page has three states: the first visit, a form with errors, and a receipt.",
+    "Write the test plan before the code. Include wrong values."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The right state",
+     "task": "<p>The page always shows <code>Thank you</code>. Show it only after the form was sent. Before that, show <code>Vote now</code>.</p>",
+     "starter": [
+      "<?php",
+      "echo \"Thank you\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><input name=\"v\"></p>",
+      "<button>Vote</button>",
+      "</form>"
+     ],
+     "solution": [
+      "<?php",
+      "$sent = $_POST !== [];",
+      "if ($sent) {",
+      "  echo \"Thank you\";",
+      "} else {",
+      "  echo \"Vote now\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><input name=\"v\"></p>",
+      "<button>Vote</button>",
+      "</form>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>After Vote, <code>$_POST</code> is not an empty array.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A test plan that runs",
+     "task": "<p>The function <code>fine</code> accepts 1 to 10 copies. Test it with a loop: 0, 1, 10, 11 and an empty text. Show <code>yes</code> or <code>no</code> for each value.</p>",
+     "starter": [
+      "<?php",
+      "function fine($q) {",
+      "  return ctype_digit($q)",
+      "    && $q >= 1 && $q <= 10;",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "function fine($q) {",
+      "  return ctype_digit($q)",
+      "    && $q >= 1 && $q <= 10;",
+      "}",
+      "$tests = [\"0\", \"1\", \"10\",",
+      "  \"11\", \"\"];",
+      "foreach ($tests as $t) {",
+      "  $a = \"no\";",
+      "  if (fine($t)) {",
+      "    $a = \"yes\";",
+      "  }",
+      "  echo \"<p>[$t]: $a</p>\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You should see no, yes, yes, no, no.</li><li>Values from a form are text, so the tests are text too.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Book a table",
+     "task": "<p>A cafe has 6 seats at each table. Make a form with the box <code>n</code>. First visit: <code>How many people?</code> A wrong value or more than 6: <code>Type 1 to 6.</code> All right: <code>Table for 4</code>, and no form.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "$sent = $_POST !== [];",
+      "$n = $_POST[\"n\"] ?? \"\";",
+      "$fine = ctype_digit($n)",
+      "  && $n >= 1 && $n <= 6;",
+      "if ($fine) {",
+      "  echo \"Table for $n\";",
+      "} elseif ($sent) {",
+      "  echo \"Type 1 to 6.\";",
+      "} else {",
+      "  echo \"How many people?\";",
+      "}",
+      "?>",
+      "<?php if (!$fine) { ?>",
+      "<form method=\"post\">",
+      "<p><input name=\"n\"></p>",
+      "<button>Book</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>After the check, <code>$n</code> has only digits, so it is safe to show.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "show-the-games",
+   "lesson": "show-the-games",
+   "title": "A data file with IDs",
+   "intro": "<p>A <strong>data file</strong> holds the values that many pages need. Each record has an <strong>ID</strong> as its key. With the ID you find one record. With a loop you go through all of them.</p>",
+   "terms": [
+    {
+     "term": "Data file",
+     "say": "A file that holds only values for other pages.",
+     "eg": "require \"games.php\";",
+     "mark": "\"games.php\""
+    },
+    {
+     "term": "ID",
+     "say": "A short name for one record. It is never used twice.",
+     "eg": "\"maze\" => [ ... ]",
+     "mark": "\"maze\""
+    }
+   ],
+   "steps": [
+    "Put the array in its own file, such as <code>games.php</code>. Start the file with <code>&lt;?php</code>.",
+    "Give each record a short ID that is never used twice.",
+    "Load the file with <code>require</code>.",
+    "Read one fact: <code>$games[\"maze\"][\"price\"]</code>",
+    "Go through all records: <code>foreach ($games as $k =&gt; $g)</code>"
+   ],
+   "images": [
+    {
+     "src": "php-course/php-data-file.svg",
+     "alt": "The data file games.php holds three games with the IDs maze, race and jump. Arrows go from it to two pages: the shop page and the order page. Both get the same names and prices."
+    }
+   ],
+   "example": {
+    "title": "how many copies are there?",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change a stock number in <code>games.php</code>.</p>",
+    "code": [
+     "<?php",
+     "require \"games.php\";",
+     "$all = 0;",
+     "foreach ($games as $k => $g) {",
+     "  $all += $g[\"stock\"];",
+     "  echo \"<p>$k: \";",
+     "  echo $g[\"stock\"] . \"</p>\";",
+     "}",
+     "echo \"<p>All: $all</p>\";"
+    ],
+    "files": {
+     "games.php": [
+      "<?php",
+      "$games = [",
+      "  \"maze\" => [",
+      "    \"name\" => \"Lava Maze\",",
+      "    \"price\" => 20,",
+      "    \"stock\" => 5],",
+      "  \"race\" => [",
+      "    \"name\" => \"Robo Race\",",
+      "    \"price\" => 24.50,",
+      "    \"stock\" => 3],",
+      "  \"jump\" => [",
+      "    \"name\" => \"Frost Jump\",",
+      "    \"price\" => 15,",
+      "    \"stock\" => 0],",
+      "];"
+     ]
+    },
+    "explain": [
+     "<code>$k</code> is the ID, and <code>$g</code> is the record.",
+     "The page has no game names in it. They all come from the data file."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$games[0][\"name\"]",
+     "why": "The keys are IDs, not numbers.",
+     "right": "$games[\"maze\"][\"name\"]"
+    },
+    {
+     "wrong": "$games[\"name\"][\"maze\"]",
+     "why": "First the ID, then the fact.",
+     "right": "$games[\"maze\"][\"name\"]"
+    },
+    {
+     "wrong": "\"maze\" => [...],\n\"maze\" => [...]",
+     "why": "The second record takes the place of the first. Each ID must be different.",
+     "right": "\"maze\" => [...],\n\"maze2\" => [...]"
+    }
+   ],
+   "remember": [
+    "Keep the games in one file. Change a price there, and every page has the new price.",
+    "<code>$games[\"maze\"][\"price\"]</code> reads the ID first, then the fact.",
+    "Show \"Sold out\" when the stock is 0."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The price of one game",
+     "task": "<p>Show the price of Robo Race with <code>money()</code>.</p>",
+     "starter": [
+      "<?php",
+      "require \"games.php\";",
+      "require \"tools.php\";"
+     ],
+     "solution": [
+      "<?php",
+      "require \"games.php\";",
+      "require \"tools.php\";",
+      "echo money(",
+      "  $games[\"race\"][\"price\"]",
+      ");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Its ID is <code>race</code>.</li></ul>",
+     "files": {
+      "games.php": [
+       "<?php",
+       "$games = [",
+       "  \"maze\" => [",
+       "    \"name\" => \"Lava Maze\",",
+       "    \"price\" => 20,",
+       "    \"stock\" => 5],",
+       "  \"race\" => [",
+       "    \"name\" => \"Robo Race\",",
+       "    \"price\" => 24.50,",
+       "    \"stock\" => 3],",
+       "  \"jump\" => [",
+       "    \"name\" => \"Frost Jump\",",
+       "    \"price\" => 15,",
+       "    \"stock\" => 0],",
+       "];"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money(float $p) {",
+       "  $t = number_format($p, 2);",
+       "  return \"$\" . $t;",
+       "}",
+       "function postage(float $t) {",
+       "  if ($t >= 50) {",
+       "    return 0;",
+       "  }",
+       "  return 4.50;",
+       "}"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Almost gone",
+     "task": "<p>Show the names of all games with fewer than 5 copies, but not the ones that are sold out.</p>",
+     "starter": [
+      "<?php",
+      "require \"games.php\";"
+     ],
+     "solution": [
+      "<?php",
+      "require \"games.php\";",
+      "foreach ($games as $k => $g) {",
+      "  $s = $g[\"stock\"];",
+      "  if ($s > 0 && $s < 5) {",
+      "    echo $g[\"name\"];",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only Robo Race has 1 to 4 copies.</li></ul>",
+     "files": {
+      "games.php": [
+       "<?php",
+       "$games = [",
+       "  \"maze\" => [",
+       "    \"name\" => \"Lava Maze\",",
+       "    \"price\" => 20,",
+       "    \"stock\" => 5],",
+       "  \"race\" => [",
+       "    \"name\" => \"Robo Race\",",
+       "    \"price\" => 24.50,",
+       "    \"stock\" => 3],",
+       "  \"jump\" => [",
+       "    \"name\" => \"Frost Jump\",",
+       "    \"price\" => 15,",
+       "    \"stock\" => 0],",
+       "];"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "One page for every game",
+     "task": "<p>Make a link for each game, such as <code>?id=maze</code>. If an ID is in the address and in <code>$games</code>, show the name and the stock of this game under the links.</p>",
+     "starter": [
+      "<?php",
+      "require \"games.php\";"
+     ],
+     "solution": [
+      "<?php",
+      "require \"games.php\";",
+      "foreach ($games as $k => $g) {",
+      "  $n = $g[\"name\"];",
+      "  echo \"<p>\";",
+      "  echo \"<a href='?id=$k'>\";",
+      "  echo \"$n</a></p>\";",
+      "}",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$g = $games[$id] ?? [];",
+      "if ($g) {",
+      "  echo \"<h2>\";",
+      "  echo $g[\"name\"] . \"</h2>\";",
+      "  echo \"In stock: \";",
+      "  echo $g[\"stock\"];",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One file now shows a page for each game.</li></ul>",
+     "files": {
+      "games.php": [
+       "<?php",
+       "$games = [",
+       "  \"maze\" => [",
+       "    \"name\" => \"Lava Maze\",",
+       "    \"price\" => 20,",
+       "    \"stock\" => 5],",
+       "  \"race\" => [",
+       "    \"name\" => \"Robo Race\",",
+       "    \"price\" => 24.50,",
+       "    \"stock\" => 3],",
+       "  \"jump\" => [",
+       "    \"name\" => \"Frost Jump\",",
+       "    \"price\" => 15,",
+       "    \"stock\" => 0],",
+       "];"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-order-form",
+   "lesson": "the-order-form",
+   "title": "Lists in a form",
+   "intro": "<p>With <strong>select</strong>, a visitor picks one <strong>option</strong> and cannot make a spelling mistake. PHP writes the options with a loop. The word <strong>selected</strong> keeps the choice.</p>",
+   "terms": [
+    {
+     "term": "&lt;select&gt;",
+     "say": "A list where the visitor picks one answer.",
+     "eg": "<select name=\"game\">",
+     "mark": "<select"
+    },
+    {
+     "term": "&lt;option&gt;",
+     "say": "One answer in the list.",
+     "eg": "<option>Lava Maze</option>",
+     "mark": [
+      "<option>",
+      "</option>"
+     ]
+    },
+    {
+     "term": "selected",
+     "say": "Marks the option that is picked at the start.",
+     "eg": "<option selected>",
+     "mark": "selected"
+    }
+   ],
+   "steps": [
+    "Write a <code>&lt;select&gt;</code> with a <code>name</code>.",
+    "Start with an option <code>Choose</code> that has an empty value.",
+    "Use a loop to write one option for each record, with the ID as its value.",
+    "Compare each ID with the ID that was sent.",
+    "If they are the same, put <code>selected</code> in the option."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-select-value.svg",
+     "alt": "A list with the words Lava Maze, Robo Race and Star Golf. The visitor picks Robo Race. The code is: option value race, Robo Race. The page shows the words Robo Race, and PHP gets race."
+    }
+   ],
+   "example": {
+    "title": "a list of sizes",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Pick a size and press Send. The page shows what PHP gets.</p>",
+    "code": [
+     "<?php",
+     "$sizes = [",
+     "  \"s\" => \"Small\",",
+     "  \"m\" => \"Medium\",",
+     "  \"l\" => \"Large\",",
+     "];",
+     "echo $_POST[\"size\"] ?? \"\";",
+     "?>",
+     "<form method=\"post\">",
+     "<p><select name=\"size\">",
+     "<?php",
+     "foreach ($sizes as $k => $w) {",
+     "  echo \"<option value='$k'>\";",
+     "  echo \"$w</option>\";",
+     "}",
+     "?>",
+     "</select></p>",
+     "<button>Send</button>",
+     "</form>"
+    ],
+    "explain": [
+     "The visitor reads <code>Medium</code>, but PHP gets <code>m</code>.",
+     "The list does not keep the choice yet. That is the first practice task."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<option name=\"game\">",
+     "why": "The name goes on the select tag.",
+     "right": "<select name=\"game\">"
+    },
+    {
+     "wrong": "<select value=\"race\">",
+     "why": "HTML does not use a value on select.",
+     "right": "<option selected\n value=\"race\">"
+    },
+    {
+     "wrong": "echo \"<option value=\"$k\">\";",
+     "why": "The quote mark before $k ends the text. Use single quotes inside.",
+     "right": "echo \"<option value='$k'>\";"
+    }
+   ],
+   "remember": [
+    "PHP gets the <code>value</code> of the option, not the words on the page.",
+    "Build the options with a loop, so a new game is in the list at once.",
+    "A <code>&lt;select&gt;</code> has no <code>value</code> of its own. To keep the choice, put <code>selected</code> in the right <code>&lt;option&gt;</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Keep the size",
+     "task": "<p>After Send, the list goes back to Small. Keep the size that was picked.</p>",
+     "starter": [
+      "<?php",
+      "$sizes = [",
+      "  \"s\" => \"Small\",",
+      "  \"m\" => \"Medium\",",
+      "  \"l\" => \"Large\",",
+      "];",
+      "$id = $_POST[\"size\"] ?? \"\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><select name=\"size\">",
+      "<?php",
+      "foreach ($sizes as $k => $w) {",
+      "  echo \"<option value='$k'>\";",
+      "  echo \"$w</option>\";",
+      "}",
+      "?>",
+      "</select></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "solution": [
+      "<?php",
+      "$sizes = [",
+      "  \"s\" => \"Small\",",
+      "  \"m\" => \"Medium\",",
+      "  \"l\" => \"Large\",",
+      "];",
+      "$id = $_POST[\"size\"] ?? \"\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><select name=\"size\">",
+      "<?php",
+      "foreach ($sizes as $k => $w) {",
+      "  $s = \"\";",
+      "  if ($k === $id) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s\";",
+      "  echo \" value='$k'>\";",
+      "  echo \"$w</option>\";",
+      "}",
+      "?>",
+      "</select></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Compare the key with the value that was sent.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "How old are you?",
+     "task": "<p>Make a list with the ages 9 to 15. Use a <code>for</code> loop. After Send, show <code>You are 14</code>.</p>",
+     "starter": [
+      "<form method=\"post\">",
+      "<p><select name=\"age\">",
+      "</select></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "solution": [
+      "<form method=\"post\">",
+      "<p><select name=\"age\">",
+      "<?php",
+      "for ($i = 9; $i <= 15; $i++) {",
+      "  echo \"<option>$i</option>\";",
+      "}",
+      "?>",
+      "</select></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "$age = $_POST[\"age\"] ?? \"\";",
+      "if (ctype_digit($age)) {",
+      "  echo \"You are $age\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>With no <code>value</code>, an option sends its own words. For numbers that is fine.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Filter the shop",
+     "task": "<p>Make a GET form with a list called <code>max</code>: <code>$15</code>, <code>$20</code> and <code>$25</code>, with the values 15, 20 and 25. Show the names of the games that cost this much or less.</p>",
+     "starter": [
+      "<?php",
+      "require \"games.php\";",
+      "?>"
+     ],
+     "solution": [
+      "<?php",
+      "require \"games.php\";",
+      "?>",
+      "<form>",
+      "<p><select name=\"max\">",
+      "<?php",
+      "foreach ([15, 20, 25] as $p) {",
+      "  echo \"<option value='$p'>\";",
+      "  echo \"\\$$p</option>\";",
+      "}",
+      "?>",
+      "</select></p>",
+      "<button>Show</button>",
+      "</form>",
+      "<?php",
+      "$max = $_GET[\"max\"] ?? 0;",
+      "foreach ($games as $k => $g) {",
+      "  if ($g[\"price\"] <= $max) {",
+      "    echo \"<p>\";",
+      "    echo $g[\"name\"] . \"</p>\";",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A filter only looks something up, so GET is right.</li></ul>",
+     "files": {
+      "games.php": [
+       "<?php",
+       "$games = [",
+       "  \"maze\" => [",
+       "    \"name\" => \"Lava Maze\",",
+       "    \"price\" => 20,",
+       "    \"stock\" => 5],",
+       "  \"race\" => [",
+       "    \"name\" => \"Robo Race\",",
+       "    \"price\" => 24.50,",
+       "    \"stock\" => 3],",
+       "  \"jump\" => [",
+       "    \"name\" => \"Frost Jump\",",
+       "    \"price\" => 15,",
+       "    \"stock\" => 0],",
+       "];"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "check-the-order",
+   "lesson": "check-the-order",
+   "title": "Safe orders and receipts",
+   "intro": "<p>A visitor can change every value that the page sends. This is <strong>tampering</strong>. So look up each ID, take the price from your own data, and do the sums only when there are no errors.</p>",
+   "terms": [
+    {
+     "term": "Tampering",
+     "say": "Changing the values that a page sends.",
+     "eg": "game=gold",
+     "mark": "gold"
+    }
+   ],
+   "steps": [
+    "Look up the game: <code>$game = $games[$id] ?? [];</code>",
+    "If <code>$game</code> is empty, add an error.",
+    "Check that the number has only digits, is 1 or more, and is not more than the stock.",
+    "Work out <code>$ok</code>: sent, and no errors.",
+    "If <code>$ok</code> is true, take the price from <code>$game</code> and work out the total.",
+    "Show the receipt in place of the form."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-tampering.svg",
+     "alt": "The list on the page has only maze and race. A visitor changes the address and sends game=gold. PHP looks for gold in $games, does not find it, and shows: Pick a game."
+    },
+    {
+     "src": "php-course/php-order-total.svg",
+     "alt": "How to work out the receipt. The price $20.00 comes from games.php. The number 2 comes from the form. 20 times 2 is $40.00. The postage is $4.50, because $40.00 is less than $50.00. The total is $44.50."
+    }
+   ],
+   "example": {
+    "title": "an order in the address",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the values in the address bar, and press Go.</p>",
+    "code": [
+     "<?php",
+     "require \"games.php\";",
+     "require \"tools.php\";",
+     "$id = $_GET[\"id\"] ?? \"\";",
+     "$qty = $_GET[\"qty\"] ?? \"\";",
+     "$g = $games[$id] ?? [];",
+     "$max = $g[\"stock\"] ?? 0;",
+     "if (!ctype_digit($qty)",
+     "  || $qty < 1",
+     "  || $qty > $max) {",
+     "  echo \"Not possible\";",
+     "} else {",
+     "  $p = $g[\"price\"];",
+     "  echo money($p * $qty);",
+     "}"
+    ],
+    "files": {
+     "games.php": [
+      "<?php",
+      "$games = [",
+      "  \"maze\" => [",
+      "    \"name\" => \"Lava Maze\",",
+      "    \"price\" => 20,",
+      "    \"stock\" => 5],",
+      "  \"race\" => [",
+      "    \"name\" => \"Robo Race\",",
+      "    \"price\" => 24.50,",
+      "    \"stock\" => 3],",
+      "  \"jump\" => [",
+      "    \"name\" => \"Frost Jump\",",
+      "    \"price\" => 15,",
+      "    \"stock\" => 0],",
+      "];"
+     ],
+     "tools.php": [
+      "<?php",
+      "function e($text) {",
+      "  return",
+      "    htmlspecialchars($text);",
+      "}",
+      "function money(float $p) {",
+      "  $t = number_format($p, 2);",
+      "  return \"$\" . $t;",
+      "}",
+      "function postage(float $t) {",
+      "  if ($t >= 50) {",
+      "    return 0;",
+      "  }",
+      "  return 4.50;",
+      "}"
+     ]
+    },
+    "address": "index.php?id=race&qty=3",
+    "explain": [
+     "A made-up ID gives an empty array, so <code>$max</code> is 0 and the order is not possible.",
+     "The price never comes from the address."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$game = $games[$id];",
+     "why": "A made-up ID gives a warning.",
+     "right": "$game = $games[$id] ?? [];"
+    },
+    {
+     "wrong": "$p = $_POST[\"price\"];",
+     "why": "The visitor can send any price.",
+     "right": "$p = $game[\"price\"];"
+    },
+    {
+     "wrong": "if ($qty >= $max)",
+     "why": "This stops an order for the last copies.",
+     "right": "if ($qty > $max)"
+    }
+   ],
+   "remember": [
+    "A list does not protect your page. A visitor can send a game that is not in it.",
+    "Look up the ID in <code>$games</code>. If it is not there, show an error.",
+    "Never take the price from the form. Take it from your own data file.",
+    "Work out the total only when there are no errors."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No such game",
+     "task": "<p>The page gives a warning for an ID that is not in the shop. Show <code>No such game</code> in its place.</p>",
+     "starter": [
+      "<?php",
+      "require \"games.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$g = $games[$id];",
+      "echo $g[\"name\"];"
+     ],
+     "solution": [
+      "<?php",
+      "require \"games.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$g = $games[$id] ?? [];",
+      "echo $g[\"name\"]",
+      "  ?? \"No such game\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The first <code>??</code> gives an empty array. The second one gives the message.</li></ul>",
+     "files": {
+      "games.php": [
+       "<?php",
+       "$games = [",
+       "  \"maze\" => [",
+       "    \"name\" => \"Lava Maze\",",
+       "    \"price\" => 20,",
+       "    \"stock\" => 5],",
+       "  \"race\" => [",
+       "    \"name\" => \"Robo Race\",",
+       "    \"price\" => 24.50,",
+       "    \"stock\" => 3],",
+       "  \"jump\" => [",
+       "    \"name\" => \"Frost Jump\",",
+       "    \"price\" => 15,",
+       "    \"stock\" => 0],",
+       "];"
+      ]
+     },
+     "address": "index.php?id=gold"
+    },
+    {
+     "level": "Medium",
+     "title": "Three for less",
+     "task": "<p>Orders of 3 or more copies get 10% off. Show the total for Lava Maze. The number is in the address.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "$qty = $_GET[\"qty\"] ?? \"\";",
+      "$sum = 0;",
+      "if (ctype_digit($qty)) {",
+      "  $sum = 20 * $qty;",
+      "}",
+      "echo money($sum);"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$qty = $_GET[\"qty\"] ?? \"\";",
+      "$sum = 0;",
+      "if (ctype_digit($qty)) {",
+      "  $sum = 20 * $qty;",
+      "  if ($qty >= 3) {",
+      "    $sum = $sum * 0.9;",
+      "  }",
+      "}",
+      "echo money($sum);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>3 copies cost $60.00, and 10% off gives $54.00.</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money(float $p) {",
+       "  $t = number_format($p, 2);",
+       "  return \"$\" . $t;",
+       "}",
+       "function postage(float $t) {",
+       "  if ($t >= 50) {",
+       "    return 0;",
+       "  }",
+       "  return 4.50;",
+       "}"
+      ]
+     },
+     "address": "index.php?qty=3"
+    },
+    {
+     "level": "Challenge",
+     "title": "A visit counter",
+     "task": "<p>Each visit adds one line to <code>log.txt</code>. The page shows how many visits there were, and a link to visit it again. The extra challenge in the last lesson explains the file functions.</p>",
+     "starter": [
+      "<?php",
+      "$file = \"log.txt\";"
+     ],
+     "solution": [
+      "<?php",
+      "$file = \"log.txt\";",
+      "file_put_contents(",
+      "  $file, \"Ana was here\\n\",",
+      "  FILE_APPEND",
+      ");",
+      "$rows = file($file);",
+      "echo count($rows);",
+      "echo \" visits\";",
+      "?>",
+      "<p><a href=\"index.php\">",
+      "Visit again</a></p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Click the link a few times. Run starts with no saved files, so the number is 1 again.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
