@@ -757,7 +757,7 @@ def topic_url(root, key, topic):
 
 
 def desktop_topic_url(root, key, topic):
-    """Link for one topic in the desktop header panel: the unit overview page when the unit has one,
+    """Link for one topic in the header panel and the phone menu: the unit overview page when the unit has one,
     otherwise the same link as topic_url."""
     target = OVERVIEW_TARGETS.get((key, slug(topic)))
     return root + target if target else topic_url(root, key, topic)
@@ -1007,7 +1007,7 @@ def drawer_group(root, key, nav_active):
     name = CATEGORIES[key][0]
     inner = [drawer_link(f"{root}{key}/index.html", f"All {name}", nav_active == key, " drawer-sub")]
     for heading, topics in MENU.get(key, []):
-        links = "".join(drawer_link(topic_url(root, key, topic), topic, False, " drawer-sub")
+        links = "".join(drawer_link(desktop_topic_url(root, key, topic), topic, False, " drawer-sub")
                         for topic in topics)
         inner.append(drawer_sublist(heading, links))
     return drawer_sublist(name, "".join(inner))
