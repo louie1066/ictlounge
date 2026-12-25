@@ -167,11 +167,21 @@
   }
 
   // A colour square followed by its hex code. hex is six hexadecimal digits.
-  function swatch(hex) {
+  // With onPick, the square opens the colour picker and passes back the six digits chosen.
+  function swatch(hex, onPick) {
     var box = el("span", "nt-swatch");
-    var square = el("span", "nt-square");
-    square.style.backgroundColor = "#" + hex;
-    square.setAttribute("aria-hidden", "true");
+    var square;
+    if (onPick) {
+      square = el("input", "nt-square nt-pick");
+      square.type = "color";
+      square.value = "#" + hex.toLowerCase();
+      square.setAttribute("aria-label", "Pick a different colour");
+      square.addEventListener("change", function () { onPick(square.value.slice(1)); });
+    } else {
+      square = el("span", "nt-square");
+      square.style.backgroundColor = "#" + hex;
+      square.setAttribute("aria-hidden", "true");
+    }
     box.appendChild(square);
     box.appendChild(el("span", "nt-code", "#" + hex));
     return box;
@@ -373,10 +383,11 @@
       var value = parsed.value;
       drawSwitches(value);
       results.innerHTML = "";
-      var list = [["Binary", 2], ["Denary", 10], ["Hexadecimal", 16], ["Octal", 8]];
+      var list = [["Binary", 2], ["Full binary", 2, true], ["Denary", 10], ["Hexadecimal", 16], ["Octal", 8]];
       if (extraBase && !NAMES[extraBase]) { list.push(["Base " + extraBase, extraBase]); }
       list.forEach(function (item) {
         var text = value.toString(item[1]).toUpperCase();
+        if (item[2]) { text = pad(text, Math.ceil(text.length / 8) * 8); }   // full bytes, with leading 0s
         var shown = el("span", item[1] === 2 ? "bits-nowrap nt-code" : "nt-code", item[1] === 2 ? group4(text) : text);
         var tr = el("tr");
         var th = el("th", "", item[0]);
@@ -408,7 +419,12 @@
         var colourHead = el("th", "", "Hex colour");
         colourHead.setAttribute("scope", "row");
         var colourCell = el("td");
-        colourCell.appendChild(swatch(hex));
+        colourCell.appendChild(swatch(hex, function (picked) {
+          var picking = from.value === "custom" ? baseFrom(custom) : parseInt(from.value, 10);
+          input.value = BigInt("0x" + picked).toString(picking).toUpperCase();
+          update();
+          results.querySelector(".nt-pick").focus();
+        }));
         var colourCopy = el("td", "nt-copy-cell");
         colourCopy.appendChild(copyButton(function () { return "#" + hex; }));
         colourRow.appendChild(colourHead);
