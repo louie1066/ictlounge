@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A pivot table with products in the rows and the slicer set to May. An arrow goes to the cell Lavender. It uses only the orders with Lavender and May</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="12" y="24" width="180" height="162" rx="5" fill="#ffffff" stroke="#5b87ad" stroke-width="3"/>
+  <text x="24" y="58" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Month</text>
+  <rect x="116" y="33" width="32" height="32" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/><path d="M121 43l4 4 6-7M121 55l4 4 6-7M134 44h9M134 56h9" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="152" y="33" width="32" height="32" rx="4" fill="#ffffff" stroke="#9db8cb" stroke-width="2"/><path d="M158 40h17l-7 8v9l-3-2v-7z" fill="none" stroke="#1e293b" stroke-width="2"/><path d="M169 51l9 9M178 51l-9 9" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="20" y="74" width="164" height="46" rx="4" fill="#ffffff" stroke="#bfbfbf" stroke-width="2"/>
+  <text x="32" y="105.0" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">June</text>
+  <rect x="20" y="126" width="164" height="46" rx="4" fill="#bdd7ee" stroke="#5b87ad" stroke-width="2"/>
+  <text x="32" y="157.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">May</text>
+  <rect x="214" y="24" width="180" height="42" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="223" y="52.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Row Labels</text>
+  <rect x="394" y="24" width="140" height="42" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="525" y="52.7" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Total Sales</text>
+  <rect x="214" y="66" width="180" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="223" y="94.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Citrus Box</text>
+  <rect x="394" y="66" width="140" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="525" y="94.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">10</text>
+  <rect x="214" y="108" width="180" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="223" y="136.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Lavender</text>
+  <rect x="394" y="108" width="140" height="42" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="525" y="136.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">32</text>
+  <rect x="214" y="150" width="180" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="223" y="178.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Mint</text>
+  <rect x="394" y="150" width="140" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="525" y="178.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">20</text>
+  <rect x="214" y="192" width="180" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="223" y="220.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Oatmeal</text>
+  <rect x="394" y="192" width="140" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="525" y="220.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">9</text>
+  <rect x="214" y="234" width="180" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="223" y="262.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Rose Box</text>
+  <rect x="394" y="234" width="140" height="42" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="525" y="262.7" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">24</text>
+  <rect x="214" y="276" width="180" height="42" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="223" y="304.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Grand Total</text>
+  <rect x="394" y="276" width="140" height="42" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="525" y="304.7" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">95</text>
+  <rect x="20" y="340" width="240" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="140.0" y="371.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Product: Lavender</text>
+  <text x="285" y="371" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+</text>
+  <rect x="310" y="340" width="160" height="46" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="390.0" y="371.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Month: May</text>
+  <text x="494" y="371" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="520" y="340" width="100" height="46" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="570.0" y="372.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">32</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The row and the slicer work together</text>
+</svg>

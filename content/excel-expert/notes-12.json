@@ -1,0 +1,1130 @@
+{
+ "title": "Section 12 Notes: Power Pivot and Python",
+ "summary": "Notes for Excel Expert Section 12: build a Data Model, link tables, write measures, change filters with CALCULATE and try Python in Excel.",
+ "concepts": [
+  {
+   "id": "the-data-model",
+   "lesson": "the-data-model",
+   "title": "The Data Model",
+   "intro": "<p>The Data Model keeps your tables together, but it does not mix them. Each fact stays in one place.</p>",
+   "terms": [
+    {
+     "term": "Data Model",
+     "say": "A place inside the workbook where Excel keeps tables that work together.",
+     "eg": "Orders, Products and Shops"
+    },
+    {
+     "term": "Power Pivot",
+     "say": "The Excel tool for working with the Data Model.",
+     "eg": "Power Pivot > Manage"
+    },
+    {
+     "term": "Fact table",
+     "say": "The long list of things that happened.",
+     "eg": "Orders"
+    },
+    {
+     "term": "Lookup table",
+     "say": "A short list that describes each item once.",
+     "eg": "Products"
+    },
+    {
+     "term": "Add to Data Model",
+     "say": "Puts a table from your sheet into the Data Model.",
+     "eg": "Power Pivot > Add to Data Model"
+    }
+   ],
+   "steps": [
+    "Make an Excel table from each list, and give it a clear name.",
+    "Click a cell in the table. Click Power Pivot > Add to Data Model.",
+    "Do the same with the other tables.",
+    "Click Insert > PivotTable > From Data Model."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/three-tables-one-pivot.svg",
+     "alt": "The tables Orders, Products and Shops go into a box called Data Model. One pivot table comes out of it",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/fact-table-or-lookup-table.svg",
+     "alt": "Orders is a long fact table with a new row for each sale. Products is a short lookup table with one row for each soap",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Power Pivot > Add to Data Model",
+    "mouse": "Click one cell in the table first.",
+    "note": "No <strong>Power Pivot</strong> tab? Click <strong>File &gt; Options &gt; Add-ins</strong>. Beside <strong>Manage</strong>, choose <strong>COM Add-ins</strong> and click <strong>Go</strong>. Tick <strong>Microsoft Power Pivot for Excel</strong> and click <strong>OK</strong>."
+   },
+   "example": {
+    "title": "Pebble Lane Dog Walks",
+    "intro": "<p>Pebble Lane walks dogs for busy people. This is its fact table, <strong>Walks</strong>. The names and prices of the walkers are in a second table, <strong>Walkers</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Dog",
+      "B1": "WalkerID",
+      "C1": "Hours",
+      "A2": "Rex",
+      "B2": "W1",
+      "C2": "2",
+      "A3": "Luna",
+      "B3": "W2",
+      "C3": "1",
+      "A4": "Rex",
+      "B4": "W2",
+      "C4": "3",
+      "A5": "Milo",
+      "B5": "W1",
+      "C5": "1",
+      "A6": "Luna",
+      "B6": "W3",
+      "C6": "2"
+     },
+     "cols": 3,
+     "rows": 6,
+     "widths": {
+      "A": 64,
+      "B": 90,
+      "C": 66
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "Every walk is one row, so the list gets longer every day.",
+     "The table has only the ID of the walker, not the name.",
+     "If Tess changes her price, you correct one cell in Walkers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You copy the price into every row of Walks.",
+     "why": "If a price changes, you must correct many rows.",
+     "right": "Keep the price in the lookup table"
+    },
+    {
+     "wrong": "The tables are called Table1 and Table2.",
+     "why": "You do not know which one you need.",
+     "right": "Walks and Walkers"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fact or lookup?",
+     "task": "<p>Type <strong>Fact</strong> or <strong>Lookup</strong> in column B.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Table",
+       "B1": "Kind",
+       "A2": "All the goals of a season",
+       "A3": "The teams and their towns",
+       "A4": "The rooms of a hotel",
+       "A5": "Every night that a room was booked"
+      },
+      "cols": 2,
+      "rows": 5,
+      "widths": {
+       "A": 190,
+       "B": 90
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       },
+       "A5": {
+        "wr": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Table",
+       "B1": "Kind",
+       "A2": "All the goals of a season",
+       "B2": "Fact",
+       "A3": "The teams and their towns",
+       "B3": "Lookup",
+       "A4": "The rooms of a hotel",
+       "B4": "Lookup",
+       "A5": "Every night that a room was booked",
+       "B5": "Fact"
+      },
+      "cols": 2,
+      "rows": 5,
+      "widths": {
+       "A": 190,
+       "B": 90
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       },
+       "A5": {
+        "wr": true
+       }
+      }
+     },
+     "explain": "<p>A fact table grows each time something happens. A lookup table describes each item once.</p>"
+    }
+   ],
+   "remember": [
+    "The Data Model lets one pivot table use many tables.",
+    "Give every table a clear name before you add it to the Data Model.",
+    "Keep each fact in one place. A price belongs in the product list, not in every order."
+   ]
+  },
+  {
+   "id": "relationships",
+   "lesson": "relationships",
+   "title": "Relationships",
+   "intro": "<p>A relationship tells Excel which column of one table belongs to which column of another.</p>",
+   "terms": [
+    {
+     "term": "Relationship",
+     "say": "A link between two tables through a matching column.",
+     "eg": "Orders and Products"
+    },
+    {
+     "term": "Primary column",
+     "say": "The column with a different value in every row.",
+     "eg": "ProductID in Products"
+    },
+    {
+     "term": "Foreign column",
+     "say": "The matching column in the long list. The same value can be there many times.",
+     "eg": "ProductID in Orders"
+    },
+    {
+     "term": "One-to-many",
+     "say": "One row in the lookup table matches many rows in the fact table.",
+     "eg": "One soap, many orders"
+    },
+    {
+     "term": "Diagram View",
+     "say": "Shows each table as a box, with lines between them.",
+     "eg": "Power Pivot > Manage > Diagram View"
+    }
+   ],
+   "steps": [
+    "Click Data > Relationships > New.",
+    "Table: the fact table. Column (Foreign): the matching column.",
+    "Related Table: the lookup table. Related Column (Primary): the matching column.",
+    "Look at the pivot table. Are the numbers different in each row?",
+    "Is there a (blank) row? Find the missing value and add it to the lookup table."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/a-line-between-two-tables.svg",
+     "alt": "The table Orders and the table Products. A line goes from ProductID in Orders to ProductID in Products",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/one-soap-many-orders.svg",
+     "alt": "One row, P1 Lavender, in Products. Three lines go from it to three orders of P1",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/diagram-view-three-tables.svg",
+     "alt": "Diagram View with Orders in the middle. One line goes to Products and one line goes to Shops",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/why-is-there-a-blank-row.svg",
+     "alt": "Orders has the ID P5. The table Products stops at P4. In the pivot table, the packs of P5 are beside (blank)",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Relationships > New",
+    "mouse": "To correct a relationship, click it in the list and choose <strong>Edit</strong>."
+   },
+   "example": {
+    "title": "A walker with no name",
+    "intro": "<p>Walkers has only W1 Tess and W2 Hugo. This is the pivot table of the hours.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Walker",
+      "B1": "Hours",
+      "A2": "Hugo",
+      "B2": "4",
+      "A3": "Tess",
+      "B3": "3",
+      "A4": "(blank)",
+      "B4": "2",
+      "A5": "Grand Total",
+      "B5": "9"
+     },
+     "cols": 2,
+     "rows": 5,
+     "widths": {
+      "A": 110,
+      "B": 70
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ]
+    },
+    "explain": [
+     "Hugo and Tess have their own hours, so the relationship works.",
+     "The walk with W3 has no name. Its 2 hours are beside (blank).",
+     "Add W3, Ivy, 11 to Walkers and refresh."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Every walker shows 9 hours.",
+     "why": "Excel does not know which walk belongs to which walker.",
+     "right": "Make the relationship"
+    },
+    {
+     "wrong": "W1 is in Walkers twice.",
+     "why": "The primary column must have different values.",
+     "right": "Take out the second W1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Can it be the primary column?",
+     "task": "<p>Type <strong>Yes</strong> or <strong>No</strong> in column B.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Column",
+       "B1": "Yes or No",
+       "A2": "ID of a member, in Members",
+       "A3": "ID of a member, in Visits",
+       "A4": "First name, in Members"
+      },
+      "cols": 2,
+      "rows": 4,
+      "widths": {
+       "A": 190,
+       "B": 90
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Column",
+       "B1": "Yes or No",
+       "A2": "ID of a member, in Members",
+       "B2": "Yes",
+       "A3": "ID of a member, in Visits",
+       "B3": "No",
+       "A4": "First name, in Members",
+       "B4": "No"
+      },
+      "cols": 2,
+      "rows": 4,
+      "widths": {
+       "A": 190,
+       "B": 90
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       }
+      }
+     },
+     "explain": "<p>A member comes many times, so the ID is in Visits many times. Two members can have the same first name.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Follow the line",
+     "task": "<p>The walks are on top and the walkers start in row 6. Type the name of the walker beside each walk, in column C.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Dog",
+       "B1": "WalkerID",
+       "C1": "Walker",
+       "A2": "Rex",
+       "B2": "W1",
+       "A3": "Luna",
+       "B3": "W2",
+       "A4": "Rex",
+       "B4": "W2",
+       "A6": "WalkerID",
+       "B6": "Walker",
+       "A7": "W1",
+       "B7": "Tess",
+       "A8": "W2",
+       "B8": "Hugo"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 90,
+       "B": 90,
+       "C": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A6",
+       "B6"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Dog",
+       "B1": "WalkerID",
+       "C1": "Walker",
+       "A2": "Rex",
+       "B2": "W1",
+       "C2": "Tess",
+       "A3": "Luna",
+       "B3": "W2",
+       "C3": "Hugo",
+       "A4": "Rex",
+       "B4": "W2",
+       "C4": "Hugo",
+       "A6": "WalkerID",
+       "B6": "Walker",
+       "A7": "W1",
+       "B7": "Tess",
+       "A8": "W2",
+       "B8": "Hugo"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 90,
+       "B": 90,
+       "C": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A6",
+       "B6"
+      ]
+     },
+     "explain": "<p>One row in Walkers can match many walks. This is a one-to-many relationship.</p>"
+    }
+   ],
+   "remember": [
+    "The matching column in the lookup table must have a different value in every row.",
+    "The two matching columns must have the same data type.",
+    "If every row of the pivot table shows the same total, a relationship is missing.",
+    "A (blank) row means that a value in the long list is not in the lookup table."
+   ]
+  },
+  {
+   "id": "your-first-measures",
+   "lesson": "your-first-measures",
+   "title": "Your First Measures",
+   "intro": "<p>A measure is a formula with a name. You write it once, and it works in every row of the pivot table.</p>",
+   "terms": [
+    {
+     "term": "Measure",
+     "say": "A named formula that a pivot table works out for each of its cells.",
+     "eg": "Total Sales"
+    },
+    {
+     "term": "DAX",
+     "say": "The formula language of the Data Model.",
+     "eg": "SUM(Orders[Packs])"
+    },
+    {
+     "term": "RELATED",
+     "say": "Brings a value from the linked lookup table.",
+     "eg": "RELATED(Products[Price])"
+    },
+    {
+     "term": "DISTINCTCOUNT",
+     "say": "Counts each different value once.",
+     "eg": "DISTINCTCOUNT(Orders[Customer])"
+    },
+    {
+     "term": "DIVIDE",
+     "say": "Divides two numbers and shows an empty cell if you divide by zero.",
+     "eg": "DIVIDE([Total Sales], [Customers])"
+    },
+    {
+     "term": "Manage Measures",
+     "say": "The box where you change or delete your measures.",
+     "eg": "Power Pivot > Measures"
+    }
+   ],
+   "steps": [
+    "Do you need one answer in each row? Add a calculated column in Power Pivot > Manage.",
+    "Do you need totals? Click Power Pivot > Measures > New Measure.",
+    "Choose the table and type a clear name.",
+    "Type the formula and click Check Formula.",
+    "Put the measure in Values."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/related-brings-the-price.svg",
+     "alt": "RELATED follows the line from an order of P3 to Products and brings back the price 12. Then 2 packs times 12 is 24",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/one-measure-many-cells.svg",
+     "alt": "The measure Total Sales in a pivot table. The row Lavender shows 40, the row Rose Box shows 60, and the Grand Total shows 200",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/count-each-customer-once.svg",
+     "alt": "Five orders from Ada, Ben, Ada, Cleo and Dev. COUNT says 5 orders. DISTINCTCOUNT says 4 customers",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Power Pivot > Measures > New Measure",
+    "mouse": "Click <strong>Check Formula</strong> before you click <strong>OK</strong>. Excel tells you if something is wrong."
+   },
+   "example": {
+    "title": "What did the walks earn?",
+    "intro": "<p>The column <strong>Paid</strong> brings the price from Walkers. The measures use it.</p><pre class=\"pc-code pc-code--wrap\"><code>=[Hours]*RELATED(Walkers[Price])\n=SUM(Walks[Paid])\n=DISTINCTCOUNT(Walks[Dog])</code></pre>",
+    "sheet": {
+     "cells": {
+      "A1": "Walker",
+      "B1": "Total",
+      "C1": "Dogs",
+      "A2": "Hugo",
+      "B2": "40",
+      "C2": "2",
+      "A3": "Ivy",
+      "B3": "22",
+      "C3": "1",
+      "A4": "Tess",
+      "B4": "36",
+      "C4": "2",
+      "A5": "Grand Total",
+      "B5": "98",
+      "C5": "3"
+     },
+     "cols": 3,
+     "rows": 5,
+     "widths": {
+      "A": 110,
+      "B": 70,
+      "C": 70
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "The dogs of the three walkers add up to 5.",
+     "The Grand Total says 3, because Rex and Luna each went with two walkers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=SUM(Walkers[Price])",
+     "why": "It adds each price once and forgets the hours.",
+     "right": "Work out Paid in every row first"
+    },
+    {
+     "wrong": "You look for Insert Calculated Field.",
+     "why": "You cannot use it with a Data Model.",
+     "right": "Make a measure"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the dogs",
+     "task": "<p>How many <strong>different</strong> dogs are in the list? Type the number in <strong>B7</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Walk",
+       "B1": "Dog",
+       "A2": "1",
+       "B2": "Rex",
+       "A3": "2",
+       "B3": "Luna",
+       "A4": "3",
+       "B4": "Rex",
+       "A5": "4",
+       "B5": "Milo",
+       "A6": "5",
+       "B6": "Luna",
+       "A7": "Dogs"
+      },
+      "cols": 2,
+      "rows": 7,
+      "widths": {
+       "A": 80,
+       "B": 90
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A7"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Walk",
+       "B1": "Dog",
+       "A2": "1",
+       "B2": "Rex",
+       "A3": "2",
+       "B3": "Luna",
+       "A4": "3",
+       "B4": "Rex",
+       "A5": "4",
+       "B5": "Milo",
+       "A6": "5",
+       "B6": "Luna",
+       "A7": "Dogs",
+       "B7": "3"
+      },
+      "cols": 2,
+      "rows": 6,
+      "widths": {
+       "A": 80,
+       "B": 90
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A7"
+      ]
+     },
+     "explain": "<p>Rex, Luna and Milo. DISTINCTCOUNT counts each name once.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A total for each dog",
+     "task": "<p>Column C has the result of <strong>Paid</strong> for each walk. Type the total of each dog under <strong>row 8</strong>, as a measure does it.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Dog",
+       "B1": "Hours",
+       "C1": "Paid",
+       "A2": "Rex",
+       "B2": "2",
+       "C2": "24",
+       "A3": "Luna",
+       "B3": "1",
+       "C3": "10",
+       "A4": "Rex",
+       "B4": "3",
+       "C4": "30",
+       "A5": "Milo",
+       "B5": "1",
+       "C5": "12",
+       "A6": "Luna",
+       "B6": "2",
+       "C6": "22",
+       "A8": "Dog",
+       "B8": "Total",
+       "A9": "Luna",
+       "A10": "Milo",
+       "A11": "Rex"
+      },
+      "cols": 3,
+      "rows": 11,
+      "widths": {
+       "A": 80,
+       "B": 70,
+       "C": 70
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8",
+       "B8"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Dog",
+       "B1": "Hours",
+       "C1": "Paid",
+       "A2": "Rex",
+       "B2": "2",
+       "C2": "24",
+       "A3": "Luna",
+       "B3": "1",
+       "C3": "10",
+       "A4": "Rex",
+       "B4": "3",
+       "C4": "30",
+       "A5": "Milo",
+       "B5": "1",
+       "C5": "12",
+       "A6": "Luna",
+       "B6": "2",
+       "C6": "22",
+       "A8": "Dog",
+       "B8": "Total",
+       "A9": "Luna",
+       "B9": "32",
+       "A10": "Milo",
+       "B10": "12",
+       "A11": "Rex",
+       "B11": "54"
+      },
+      "cols": 3,
+      "rows": 11,
+      "widths": {
+       "A": 80,
+       "B": 70,
+       "C": 70
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A8",
+       "B8"
+      ]
+     },
+     "explain": "<p>The three totals add up to 98, because every walk has only one dog.</p>"
+    }
+   ],
+   "remember": [
+    "A measure changes with the rows, columns and filters of the pivot table.",
+    "Use a calculated column for one answer in each row. Use a measure for totals.",
+    "In DAX, write the table name first and the column in square brackets.",
+    "The grand total of a measure is not always the sum of the rows above it.",
+    "In a pivot table from the Data Model, make a measure, not a calculated field."
+   ]
+  },
+  {
+   "id": "calculate",
+   "lesson": "calculate",
+   "title": "CALCULATE",
+   "intro": "<p>CALCULATE takes a measure that you have and works it out with other filters.</p>",
+   "terms": [
+    {
+     "term": "Filter context",
+     "say": "The filters that work on one cell of a pivot table.",
+     "eg": "Row: Lavender, Slicer: May"
+    },
+    {
+     "term": "CALCULATE",
+     "say": "Works out a measure again with different filters.",
+     "eg": "CALCULATE([Total Sales], ...)"
+    },
+    {
+     "term": "Filter argument",
+     "say": "The part of CALCULATE that says which rows to use.",
+     "eg": "Products[Kind]=\"Gift\""
+    },
+    {
+     "term": "ALL",
+     "say": "Ignores the filters on a table or a column.",
+     "eg": "ALL(Products)"
+    }
+   ],
+   "steps": [
+    "Make and check the simple measure first.",
+    "Write CALCULATE, then the measure, then the filter.",
+    "Put text in double quotation marks.",
+    "For a share, divide by the measure with ALL."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/the-filters-of-one-cell.svg",
+     "alt": "A pivot table with products in the rows and the slicer set to May. An arrow goes to the cell Lavender. It uses only the orders with Lavender and May",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/the-parts-of-calculate.svg",
+     "alt": "CALCULATE in two parts. The first part, Total Sales, says what to work out. The second part, Kind is Gift, says which rows to use",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/calculate-replaces-the-filter.svg",
+     "alt": "A pivot table with Everyday and Gift in the rows. Total Sales shows 120 and 80. Gift Sales shows 80 in both rows",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/a-share-of-the-total.svg",
+     "alt": "Mint sold 50. All the products sold 200. 50 divided by 200 is 25 percent",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Power Pivot > Measures > New Measure",
+    "mouse": "Click <strong>Check Formula</strong> before you click <strong>OK</strong>. Excel tells you if something is wrong."
+   },
+   "example": {
+    "title": "Only Rex",
+    "intro": "<p>This measure shows the total of Rex, whatever is in the rows:</p><pre class=\"pc-code pc-code--wrap\"><code>=CALCULATE([Total],Walks[Dog]=\"Rex\")</code></pre>",
+    "sheet": {
+     "cells": {
+      "A1": "Dog",
+      "B1": "Total",
+      "C1": "Only Rex",
+      "A2": "Luna",
+      "B2": "32",
+      "C2": "54",
+      "A3": "Milo",
+      "B3": "12",
+      "C3": "54",
+      "A4": "Rex",
+      "B4": "54",
+      "C4": "54",
+      "A5": "Grand Total",
+      "B5": "98",
+      "C5": "54"
+     },
+     "cols": 3,
+     "rows": 5,
+     "widths": {
+      "A": 110,
+      "B": 70,
+      "C": 90
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "The rows filter the column Dog.",
+     "CALCULATE replaces this filter with Rex.",
+     "So every row shows the same number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Walks[Dog]=Rex",
+     "why": "Excel looks for something with the name Rex.",
+     "right": "Walks[Dog]=\"Rex\""
+    },
+    {
+     "wrong": "DIVIDE([Total],[Total])",
+     "why": "Every row shows 100%.",
+     "right": "Use CALCULATE and ALL for the second number"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Work out the shares",
+     "task": "<p>The total is 100. Type the share of each place in column C. Write only the number, without %.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Place",
+       "B1": "Total",
+       "C1": "Share",
+       "A2": "Hill",
+       "B2": "30",
+       "A3": "Park",
+       "B3": "50",
+       "A4": "Lake",
+       "B4": "20",
+       "A5": "All",
+       "B5": "100"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 80,
+       "B": 70,
+       "C": 70
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Place",
+       "B1": "Total",
+       "C1": "Share",
+       "A2": "Hill",
+       "B2": "30",
+       "C2": "30",
+       "A3": "Park",
+       "B3": "50",
+       "C3": "50",
+       "A4": "Lake",
+       "B4": "20",
+       "C4": "20",
+       "A5": "All",
+       "B5": "100",
+       "C5": "100"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 80,
+       "B": 70,
+       "C": 70
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "explain": "<p>Each place is divided by the total of all places. ALL gives you this total in every row.</p>"
+    }
+   ],
+   "remember": [
+    "CALCULATE changes the filters first. Then it works out the measure.",
+    "A filter in CALCULATE replaces the pivot table's filter on the same column.",
+    "To find a share of the total, divide by the same measure with ALL.",
+    "Text in a DAX filter needs double quotation marks."
+   ]
+  },
+  {
+   "id": "a-taste-of-python-in-excel",
+   "lesson": "a-taste-of-python-in-excel",
+   "title": "A Taste of Python in Excel",
+   "intro": "<p>Python reads your table, does the work in the cloud and sends the result back to the cell.</p>",
+   "terms": [
+    {
+     "term": "Python in Excel",
+     "say": "Lets you write Python code in a cell.",
+     "eg": "Formulas > Insert Python"
+    },
+    {
+     "term": "xl()",
+     "say": "Reads cells or a table from Excel into Python.",
+     "eg": "xl(\"Orders[#All]\", headers=True)"
+    },
+    {
+     "term": "DataFrame",
+     "say": "A table inside Python, with rows and columns.",
+     "eg": "df"
+    },
+    {
+     "term": "groupby",
+     "say": "Puts rows with the same value together, so that you can add them up.",
+     "eg": "df.groupby(\"Shop\")"
+    },
+    {
+     "term": "Python object",
+     "say": "A result that stays in Python. The cell shows a small card.",
+     "eg": "DataFrame"
+    },
+    {
+     "term": "Excel value",
+     "say": "A result that goes into normal cells.",
+     "eg": "42"
+    },
+    {
+     "term": "Run",
+     "say": "Starts the code in the cell.",
+     "eg": "Ctrl+Enter"
+    }
+   ],
+   "steps": [
+    "Click an empty cell. Click Formulas > Insert Python.",
+    "Read the table with xl(). Give it the name df.",
+    "Press Ctrl+Enter to run the code.",
+    "Write the next code in a cell below.",
+    "Choose Excel Value to see the numbers in cells."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/python-runs-in-the-cloud.svg",
+     "alt": "A cell with Python code. The code and the table go to a cloud, and the result comes back to the sheet",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/python-object-or-excel-value.svg",
+     "alt": "On the left, one cell with a card and the word DataFrame. On the right, the same result as an Excel value: shops and packs in normal cells",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Insert Python",
+    "win": "Ctrl + Enter (runs the code)",
+    "mouse": "Or type <strong>=PY(</strong> in an empty cell."
+   },
+   "example": {
+    "title": "Hours of each dog",
+    "intro": "<p>The first line is in one cell. The other lines are in a cell below it.</p><pre class=\"pc-code pc-code--wrap\"><code>df = xl(\"Walks[#All]\", headers=True)</code></pre><pre class=\"pc-code pc-code--wrap\"><code>dogs = df.groupby(\"Dog\")\nh = dogs[\"Hours\"].sum()\nh.reset_index()</code></pre>",
+    "sheet": {
+     "cells": {
+      "A1": "Dog",
+      "B1": "Hours",
+      "A2": "Luna",
+      "B2": "3",
+      "A3": "Milo",
+      "B3": "1",
+      "A4": "Rex",
+      "B4": "5"
+     },
+     "cols": 2,
+     "rows": 4,
+     "widths": {
+      "A": 90,
+      "B": 70
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ]
+    },
+    "explain": [
+     "groupby puts the walks of each dog together.",
+     "sum adds their hours.",
+     "reset_index keeps the names beside the numbers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "df[\"hours\"]",
+     "why": "The heading is Hours, with a capital H.",
+     "right": "df[\"Hours\"]"
+    },
+    {
+     "wrong": "There is text under the Python cell.",
+     "why": "The result has no room, and you see #SPILL!.",
+     "right": "Clear the cells below"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Capital letters matter",
+     "task": "<p>Python uses <strong>groupby</strong> on this list and makes three groups. Type the sum of each group under <strong>row 6</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Place",
+       "B1": "Hours",
+       "A2": "Park",
+       "B2": "5",
+       "A3": "Lake",
+       "B3": "3",
+       "A4": "park",
+       "B4": "4",
+       "A6": "Place",
+       "B6": "Sum",
+       "A7": "Lake",
+       "A8": "Park",
+       "A9": "park"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 100,
+       "B": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A6",
+       "B6"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Place",
+       "B1": "Hours",
+       "A2": "Park",
+       "B2": "5",
+       "A3": "Lake",
+       "B3": "3",
+       "A4": "park",
+       "B4": "4",
+       "A6": "Place",
+       "B6": "Sum",
+       "A7": "Lake",
+       "B7": "3",
+       "A8": "Park",
+       "B8": "5",
+       "A9": "park",
+       "B9": "4"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 100,
+       "B": 80
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A6",
+       "B6"
+      ]
+     },
+     "explain": "<p>To Python, Park and park are two places. Clean the names first, for example with Power Query.</p>"
+    }
+   ],
+   "remember": [
+    "Press Enter for a new line of code. Press Ctrl+Enter to run it.",
+    "Python in Excel needs the internet, because the code runs in Microsoft's cloud.",
+    "At work, ask before you use private data with an online tool.",
+    "Capital letters matter in Python. \"Shop\" and \"shop\" are different.",
+    "Choose Excel Value if you want to use the result in a chart or a formula."
+   ]
+  }
+ ]
+}
