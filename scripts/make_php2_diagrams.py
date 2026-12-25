@@ -151,5 +151,102 @@ def section_1():
     write("php2-three-errors.svg", "Three database errors, and what to check for each one", parts)
 
 
+def section_2():
+    # 1. fetchAll takes every row
+    parts = [head("fetchAll() takes all the rows"), text(130, 88, "The result", size=22, bold=True), *table(24, 102, [212], [["title"], ["Space Racer"], ["Drum Planet"], ["Frost Dash"]], lh=56, size=22),
+             text(466, 88, "The array $games", size=22, bold=True), arrow("M246 242H318"), text(282, 226, "all", size=21, bold=True)]
+    for k, name in enumerate(("Space Racer", "Drum Planet", "Frost Dash")):
+        y = 158 + k * 56
+        parts += [box(328, y, 54, 48, PURPLE, rx=8), text(355, y + 32, str(k), size=22, bold=True, mono=True), box(390, y, 230, 48, WHITE, rx=8), text(505, y + 32, name, size=22)]
+    parts += [*dark(110, 352, 420, 52, [("$games", V), ("[", PUN), ("2", PH), ("][", PUN), ('"title"', STR), ("]", PUN)], 24), note(446, "Row number 2, column title: Frost Dash")]
+    write("php2-fetch-all.svg", "fetchAll puts all the rows of the result in the array $games", parts)
+
+    # 2. One row in each round
+    parts = [head("In each round, $game is the next row"), text(94, 90, "Round", size=21, bold=True), text(294, 90, "$game", size=21, bold=True, mono=True), text(520, 90, "HTML sent", size=21, bold=True)]
+    for k, (name, col) in enumerate((("Space Racer", BLUE), ("Drum Planet", GREEN), ("Frost Dash", AMBER))):
+        y = 106 + k * 92
+        parts += [box(16, y, 608, 76, col, rx=12), text(94, y + 48, str(k + 1), size=28, bold=True), box(190, y + 12, 208, 52, WHITE, rx=8), text(294, y + 46, name, size=22, bold=True), arrow(f"M406 {y + 38}H434"),
+                  text(530, y + 45, "<li>" + name.split()[0] + " ...", size=20, mono=True)]
+    parts += [*dark(110, 392, 420, 50, [("foreach ", PH), ("(", PUN), ("$games", V), (" as ", PH), ("$game", V), (")", PUN)], 22), note(470, "3 rows, so the block runs 3 times.")]
+    write("php2-loop-rows.svg", "A foreach loop takes the rows one by one", parts)
+
+    # 3. Before, in and after the loop
+    parts = [head("What goes where?")]
+    for k, (col, name, words, codes) in enumerate(((BLUE, "Before the loop", "one time", ("<table>", "<tr><th>Game</th></tr>")), (GREEN, "In the loop", "once for each game", ("<tr><td>$t</td></tr>",)), (BLUE, "After the loop", "one time", ("</table>",)))):
+        y = 64 + k * 116
+        parts += [box(16, y, 608, 102, col, rx=12), text(34, y + 46, name, size=22, bold=True, anchor="start", fill=col[1]), text(34, y + 76, words, size=20, anchor="start"),
+                  f'<rect x="246" y="{y + 12}" width="362" height="78" rx="8" fill="#0b1220"/>',
+                  *[line(262, y + (58 if len(codes) == 1 else 44 + n * 32), [(c, STR)], 23) for n, c in enumerate(codes)]]
+    parts.append(note(452, "The heading row is not in the loop."))
+    write("php2-table-parts.svg", "The heading row goes before the loop, the data rows in it and the end tag after it", parts)
+
+    # 4. ORDER BY
+    write("php2-order-by.svg", "ORDER BY sorts the rows in the database before PHP gets them", [
+        head("The database sorts, PHP shows"),
+        text(120, 92, "In the table", size=22, bold=True), *table(20, 106, [200], [["title"], ["Space Racer"], ["Drum Planet"], ["Frost Dash"]], lh=54, size=22),
+        text(520, 92, "What PHP gets", size=22, bold=True), *table(420, 106, [200], [["title"], ["Drum Planet"], ["Frost Dash"], ["Space Racer"]], lh=54, size=22, col=PURPLE),
+        arrow("M230 236H410"), *dark(236, 164, 168, 48, [("ORDER BY", PH)], 22), text(320, 270, "title, A to Z", size=20, bold=True),
+        box(60, 356, 520, 96, AMBER, rx=10), text(320, 394, "Another order?", size=22, bold=True), text(320, 428, "Change the SQL, not the loop.", size=22)])
+
+    # 5. With and without e()
+    parts = [head("The same title, two pages"), box(60, 62, 520, 56, GREY, rx=10), text(320, 98, "Cats & <b>Dogs</b>", size=24, bold=True, mono=True)]
+    for x, col, name, words in ((16, RED, "Without e()", "The browser uses the tags."), (330, GREEN, "With e()", "The browser shows the tags.")):
+        parts += [arrow(f"M{x + 147} 120V158"), box(x, 166, 294, 220, col, rx=12), text(x + 147, 204, name, size=23, bold=True, fill=col[1]), box(x + 14, 222, 266, 92, WHITE, rx=8), text(x + 147, 352, words, size=20)]
+    parts += ['<text x="163" y="276" font-size="26" text-anchor="middle" fill="#1e293b" font-family="Arial, sans-serif">Cats &amp; <tspan font-weight="900">Dogs</tspan></text>', text(477, 276, "Cats & <b>Dogs</b>", size=25),
+              note(430, "e() makes text safe to show.")]
+    write("php2-escape.svg", "Without e() the browser uses the tags in a title. With e() it shows them as text", parts)
+
+    # 6. e() at the last moment
+    parts = [head("Use e() at the last moment")]
+    for k, (col, name, words) in enumerate(((GREY, "1  Somebody types it", "Tom & Jo"), (GREEN, "2  The database keeps it", "Tom & Jo"), (PURPLE, "3  PHP shows it with e()", "Tom &amp; Jo"))):
+        y = 66 + k * 122
+        parts += [box(16, y, 608, 92, col, rx=12), text(34, y + 54, name, size=22, bold=True, anchor="start", fill=col[1]), box(356, y + 16, 250, 60, WHITE, rx=8), text(481, y + 54, words, size=24, mono=True)]
+        if k < 2:
+            parts.append(arrow(f"M320 {y + 94}V{y + 119}", width=3))
+    parts += [note(442, "Save the text just as it is."), text(320, 470, "&amp; is the code for the sign &.", size=20)]
+    write("php2-where-e.svg", "The database keeps the text as it is. PHP uses e() when it shows the text", parts)
+
+    # 7. List page and detail page
+    a, top = browser(16, 72, 270, 270, tab="Games", url="index.php")
+    b, top2 = browser(354, 72, 270, 270, tab="Game", url="game.php?id=3")
+    parts = [head("One file shows every game"), *a, *b]
+    for k, (name, n) in enumerate((("Drum Planet", 2), ("Frost Dash", 3), ("Garden Club", 4))):
+        y = top + 16 + k * 50
+        if n == 3:
+            parts.append(box(26, y, 250, 42, AMBER, rx=8))
+        parts += [text(40, y + 29, name, size=21, bold=True, anchor="start", fill=BLUE[1]), text(264, y + 29, f"id={n}", size=19, mono=True, anchor="end")]
+    parts += [arrow(f"M290 {top + 87}H350"), text(489, top2 + 44, "Frost Dash", size=26, bold=True), text(489, top2 + 88, "Price: $12.99", size=21), text(489, top2 + 122, "In stock: 38", size=21),
+              box(40, 368, 560, 88, PURPLE, rx=10), text(320, 402, "game.php reads the ID from the address.", size=21, bold=True), text(320, 434, "Another ID gives another game.", size=21)]
+    write("php2-detail-page.svg", "A link with an ID opens the page of one game", parts)
+
+    # 8. What (int) makes
+    parts = [head("(int) always gives a whole number"), text(170, 86, "In the address", size=21, bold=True), text(496, 86, "In $id", size=21, bold=True)]
+    for k, (a_, b_, col) in enumerate((("?id=3", "3", GREEN), ("?id=14", "14", GREEN), ("?id=abc", "0", AMBER), ("?id=3abc", "3", AMBER), ("nothing", "0", AMBER))):
+        y = 100 + k * 62
+        parts += [box(40, y, 260, 50, WHITE, rx=8), text(170, y + 33, a_, size=22, mono=a_ != "nothing"), arrow(f"M308 {y + 25}H424"), box(434, y, 124, 50, col, rx=8), text(496, y + 34, b_, size=24, bold=True, mono=True)]
+        parts.append(text(364, y + 16, "(int)", size=18, bold=True, mono=True, fill=PURPLE[1]))
+    parts.append(note(448, "No game has the number 0."))
+    write("php2-int.svg", "What (int) makes from different values in the address", parts)
+
+    # 9. No rows
+    parts = [head("The query worked, but found nothing"), *dark(110, 62, 420, 52, [("WHERE ", PH), ("game_id = ", PUN), ("99", STR)], 24)]
+    for x, col, name, gives, check in ((16, BLUE, "fetch()", "false", "=== false"), (330, GREEN, "fetchAll()", "[ ]", "=== []")):
+        parts += [arrow(f"M{x + 147} 118V150"), box(x, 158, 294, 210, col, rx=12), text(x + 147, 194, name, size=24, bold=True, mono=True, fill=col[1]), text(x + 147, 224, "gives", size=20), box(x + 67, 236, 160, 46, WHITE, rx=8), text(x + 147, 267, gives, size=24, bold=True, mono=True),
+                  *dark(x + 37, 300, 220, 50, [(check, "#fde68a")], 24)]
+    parts += [box(60, 388, 520, 74, AMBER, rx=10), text(320, 418, "Check first. Then show a message:", size=21, bold=True), text(320, 448, "Game not found.", size=21)]
+    write("php2-empty-result.svg", "With no rows, fetch gives false and fetchAll gives an empty array", parts)
+
+    # 10. The plan of the project
+    parts = [head("Game catalogue: the plan")]
+    for x, name, title, rows in ((16, "index.php", "List page", ("40 games", "a table", "each title is a link")), (374, "game.php", "Detail page", ("one game,", "or the message", "Game not found."))):
+        parts += [box(x, 66, 250, 230, BLUE if x < 100 else GREEN, rx=12), text(x + 125, 102, name, size=24, bold=True, mono=True), text(x + 125, 132, title, size=20), box(x + 14, 150, 222, 130, WHITE, rx=8),
+                  *[text(x + 125, 188 + k * 36, w, size=21) for k, w in enumerate(rows)]]
+    parts += [arrow("M270 180H368"), text(318, 164, "?id=14", size=19, bold=True, mono=True), arrow("M370 244H272"), text(320, 228, "All games", size=18, bold=True),
+              text(320, 334, "Ready files for both pages", size=21, bold=True), box(40, 350, 270, 92, PURPLE, rx=10), text(175, 388, "db.php", size=23, bold=True, mono=True), text(175, 420, "opens the shop", size=20),
+              box(330, 350, 270, 92, PURPLE, rx=10), text(465, 388, "tools.php", size=23, bold=True, mono=True), text(465, 420, "e() and money()", size=20)]
+    write("php2-catalogue-plan.svg", "index.php links to game.php with an ID, and game.php links back", parts)
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()
