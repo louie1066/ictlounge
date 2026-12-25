@@ -6826,6 +6826,8 @@ SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note
                     "scenario", "scenario_shown", "scenario_gone", "scenario_summary", "data_table"}   # Excel Expert, Section 6: see js/excel-whatif.js
 SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace", "hide", "outline", "subt", "pivot", "slicer", "drill", "charts", "expcharts", "goalseek", "tables", "series", "flash", "codes", "manage", "links", "calc", "ranges", "consol", "arrays", "functions", "clock", "trace", "steps", "errors", "watch", "loops", "scen", "dtable"}   # Excel Advanced: see js/excel-advanced.js, js/excel-pivot.js and js/excel-charts.js
 SHEET_CHECK_TYPES |= SHEET_ADV_CHECKS
+VBA_CHECK_TYPES = {"vba_whole", "vba_has", "vba_lacks"}   # Excel Expert, Section 9: a task with "vba" (a code box) in place of "sheet", see js/excel-vba.js
+SHEET_CHECK_TYPES |= VBA_CHECK_TYPES
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border", "symbol"}
@@ -7257,6 +7259,9 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a chart check's title, x and y are true or text; legend and labels are true or false")
                         if not (step.get("sheet") or {}).get("charts"):
                             sys.exit(f"{where}: a chart check needs a sheet with \"charts\": true")
+                    elif check["type"] in VBA_CHECK_TYPES:
+                        if not step.get("vba") or not (check.get("name") if check["type"] == "vba_whole" else check.get("re") or check.get("any")):
+                            sys.exit(f"{where}: a VBA check needs a task with \"vba\", and \"name\" (vba_whole) or \"re\" / \"any\"")
                     elif course["lang"] == "sheet" and check["type"] in ("page", "layout", "readable", "printed"):
                         if not (step.get("sheet") or {}).get("page") or (check["type"] in ("page", "layout") and not check.get("is")) or (check["type"] == "printed" and check.get("mode") not in ("values", "formulas", "selection")):
                             sys.exit(f"{where}: a {check['type']} check needs a sheet with \"page\": true, \"is\" (page, layout) or \"mode\" (printed)")
@@ -7454,7 +7459,7 @@ def load_pycourse(slug):
                         if key in step and not (isinstance(step[key], dict) and isinstance(step[key].get("cells", {}), dict)
                                                 and all(re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", k) and isinstance(v, str) for k, v in step[key].get("cells", {}).items())):
                             sys.exit(f"{where}: \"sheet\" needs \"cells\" like {{\"A1\": \"Item\"}} (capital cell names, text values)")
-                    if step["type"] == "code" and not (step.get("sheet") and step.get("checks") and step.get("solution")):
+                    if step["type"] == "code" and not ((step.get("sheet") or step.get("vba")) and step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a sheet task needs \"sheet\", \"checks\" and \"solution\" (lines like \"B6: =SUM(B2:B5)\")")
                     if step.get("excel") and not (isinstance(step["excel"], dict) and (step["excel"].get("path") or step["excel"].get("win") or step["excel"].get("mouse") or (step["excel"].get("exam") and step["excel"].get("note")))):
                         sys.exit(f"{where}: an \"excel\" box needs a ribbon \"path\", a Windows shortcut \"win\" or a \"mouse\" line (an \"exam\" tip box needs a \"note\")")
@@ -7593,6 +7598,26 @@ def pc_pseudo(lines, label="Cambridge pseudocode"):
     code = "\n".join(pc_pseudo_line(l) for l in lines)
     return (f'<div class="pc-pseudo"><p class="pc-pair-label pc-pair-label--pseudo">{esc(label)}</p>'
             f'<pre class="pc-code pc-pseudocode" tabindex="0"><code>{code}</code></pre></div>\n')
+
+
+# VBA (Excel Expert, Section 9): "vbacode" on a step shows a macro. Its colours are added here, as for pseudocode, so nothing on the page has to know VBA.
+# The words are the same as WORDS in js/excel-vba.js. A name after a dot, such as .Select, is not a keyword.
+PC_VBA_WORDS = ("Sub|End|Function|Dim|As|Long|String|Integer|Double|Boolean|If|Then|Else|ElseIf|For|To|Step|Next|Each|In|With|Do|While|Until|Loop|Select|Case|Set|"
+                "And|Or|Not|True|False|Option|Explicit|Exit|Public|Private|Const|Nothing")
+PC_VBA_TOKEN = re.compile(r"""(?P<com>'.*)|(?P<str>"[^"]*")|(?P<num>\b\d+(?:\.\d+)?\b)|(?P<dot>\.\w+)|(?P<kw>\b(?:""" + PC_VBA_WORDS + r""")\b)""")
+
+
+def pc_vba(lines, copy=False):
+    """A box of VBA code. copy: js/excel-vba.js adds a Copy code button."""
+    def line(t):
+        out, pos = [], 0
+        for m in PC_VBA_TOKEN.finditer(t):
+            out.append(esc(t[pos:m.start()]))
+            out.append(esc(m.group()) if m.lastgroup == "dot" else f'<span class="{PC_PSEUDO_CLASS[m.lastgroup]}">{esc(m.group())}</span>')
+            pos = m.end()
+        return "".join(out) + esc(t[pos:])
+    return (f'<div class="ce pc-pseudo vba-example"{" data-vba-copy" if copy else ""}><p class="pc-pair-label vba-tag">VBA code</p>'
+            f'<pre class="pc-code pc-pseudocode pc-vba" tabindex="0"><code>{chr(10).join(line(t) for t in lines)}</code></pre></div>\n') if lines else ""
 
 
 def pc_pair(code_lines, pseudo_lines, tryit=False, later=False, lang="Python", vfiles=None, numbered=False):
@@ -8407,6 +8432,7 @@ def pc_practice_set(pr, intro):
     text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel"}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
     more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Picture" if d.endswith(".png") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
+    more += f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["code"])}" download>VBA code (.txt)</a>' if pr.get("code") else ""   # Excel Expert, Section 9: the macros as text, because Windows blocks macros in downloaded files
     pack = pr.get("pack") if intro else None   # a free lesson pack with more practice (Excel Advanced, Section 6): {"file", "title", "text"}
     if pack and not (ROOT / "files" / pack["file"]).exists():
         sys.exit(f'practice pack: files/{pack["file"]} does not exist')
@@ -8475,6 +8501,7 @@ def pc_step_html(lesson, number, step):
         in_after = "<!--term-->" in step.get("after", "") and "<!--term-->" not in step.get("html", "")
         body += pc_with_terms(step.get("html", ""), [] if in_after else step.get("terms", []))
         body += pc_figure(step)
+        body += pc_vba(step.get("vbacode"), step.get("copy"))   # Excel Expert: a macro to read
         body += pc_sheet(step["sheet"]) if step.get("sheet") else ""   # Excel Basic: a spreadsheet to try
         body += pc_doc(step["doc"]) if step.get("doc") else ""   # Word Basic: a page to type on
         body += ppt_file_html(step.get("file"))   # PowerPoint for IGCSE ICT: a text file to look at
@@ -8495,6 +8522,7 @@ def pc_step_html(lesson, number, step):
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)
+        body += pc_vba(step.get("vbacode"))
         body += pc_sheet_table(step["sheet"], "Spreadsheet for this question") if step.get("sheet") else ""   # Excel Basic: the sheet the question is about
         body += pc_doc_static(step["doc"], "Page for this question") if step.get("doc") else ""   # Word Basic
         body += ppt_file_html(step.get("file"))
@@ -8533,7 +8561,7 @@ def pc_step_html(lesson, number, step):
                  f'<p class="pc-tiles-label">Words to use:</p><ul class="pc-tiles">{tile_html}</ul></div>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "trace":
-        body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step)
+        body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step) + pc_vba(step.get("vbacode"))
         body += f'<div class="fa-tracestep">{pc_flowart(step)}<div>' if step.get("chart") else ""   # Flowcharts: the flowchart to trace, beside its table
         body += pc_pair(step.get("code"), step.get("pseudo"), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"), numbered=bool(step.get("lines")))
         body += pc_trace_table(sid, step)
@@ -8595,6 +8623,8 @@ def pc_step_html(lesson, number, step):
             task["vfiles"] = pc_vfiles_text(step["vfiles"])
         if step.get("sheet"):   # Excel Basic: the starting cells; the learner's changes are saved as JSON (js/excel-course.js)
             task["sheet"], task["starter"] = step["sheet"], ""
+        if step.get("vba"):   # Excel Expert, Section 9: a box for VBA code (js/excel-vba.js)
+            task["vba"], task["starter"] = step["vba"], ""
         if step.get("doc"):   # Word Basic: the starting page; the learner's work is saved as JSON (js/word-course.js)
             task["doc"], task["starter"] = step["doc"], ""
         if step.get("deck"):   # PowerPoint Basic: the starting slides; the learner's work is saved as JSON (js/powerpoint-course.js)
@@ -8623,11 +8653,11 @@ def pc_step_html(lesson, number, step):
                     t["vfiles"] = pc_vfiles_text(t["vfiles"]) if t["vfiles"] and isinstance(next(iter(t["vfiles"].values())), list) else t["vfiles"]
         hint = (f'<details class="pc-hint"><summary>Click to show a hint</summary><p>{esc(step["hint"])}</p></details>\n'
                 if step.get("hint") else "")
-        body += (f'{step.get("html", "")}{pc_circuit(step.get("circuit"))}{pc_flowart(step)}{pc_figure(step)}{pc_in_excel(step.get("excel"))}{pc_in_word(step.get("word"))}{pc_in_powerpoint(step.get("powerpoint"))}{pc_in_access(step.get("access"))}{ppt_file_html(step.get("file"))}'
+        body += (f'{step.get("html", "")}{pc_vba(step.get("vbacode"), step.get("copy"))}{pc_circuit(step.get("circuit"))}{pc_flowart(step)}{pc_figure(step)}{pc_in_excel(step.get("excel"))}{pc_in_word(step.get("word"))}{pc_in_powerpoint(step.get("powerpoint"))}{pc_in_access(step.get("access"))}{ppt_file_html(step.get("file"))}'
                  + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="pc-task" data-pc-task="{sid}" data-task="{esc(json.dumps(task))}">'
                  f'{test_box}'
-                 + (f'<p class="pc-checks-title">Submit checks that your {PC_TASK_NOUN.get(lesson.get("lang"), "program")}:</p>'
+                 + (f'<p class="pc-checks-title">Submit checks that your {"code" if step.get("vba") else PC_TASK_NOUN.get(lesson.get("lang"), "program")}:</p>'
                     f'<ul class="pc-checks">{checks}</ul>' if step_checks else "")
                  + (pc_tests_table(tests) if tests else "") +
                  f'{loose}'
@@ -8913,7 +8943,7 @@ def pc_notes_concept(section, concept, number):
         out.append(pc_flowart(concept))   # Flowcharts: "chart", "grow" or "watch" under the pictures
     ex = concept.get("example")
     if ex and section["course"]["lang"] == "sheet":   # Excel Basic: the worked example is a spreadsheet to try
-        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_sheet(ex["sheet"])}{pc_in_excel(ex.get("excel"))}')
+        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_vba(ex["vba"]) if "vba" in ex else pc_sheet(ex["sheet"])}{pc_in_excel(ex.get("excel"))}')
         out.append('<ul class="pc-points">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ul>")
         ex = None
     if ex and section["course"]["lang"] == "word":   # Word Basic: the worked example is a page to type on
@@ -8959,10 +8989,10 @@ def pc_notes_concept(section, concept, number):
         tasks = "".join(
             f'<div class="pc-practice pc-practice--{PC_LEVELS[t["level"]]}">'
             f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}'
-            f'<p class="pc-tiles-label">Try it here:</p>{pc_sheet(t["starter"])}'
+            f'{pc_vba(t["starter"]["vba"]) if "vba" in t["starter"] else """<p class="pc-tiles-label">Try it here:</p>""" + pc_sheet(t["starter"])}'
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-            f'{pc_sheet_solution(t["solution"])}{t.get("explain", "")}</details></div>' for t in concept["practice"])
-        out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Each task has its own small spreadsheet. '
+            f'{pc_vba(t["solution"]["vba"]) if "vba" in t["solution"] else pc_sheet_solution(t["solution"])}{t.get("explain", "")}</details></div>' for t in concept["practice"])
+        out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">' + ("" if any("vba" in t["starter"] for t in concept["practice"]) else "Each task has its own small spreadsheet. ") +
                    'Try it yourself before you look at the solution.</p>' + tasks)
     elif concept.get("practice") and section["course"]["lang"] == "word":   # Word Basic: each task starts on a page; the solution is a finished page
         tasks = "".join(
@@ -9076,6 +9106,8 @@ def pycourse_notes_content(section):
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] in ("js", "sql", "basic") else
             'Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "md", "logo", "js", "php", "sql", "basic") else
+           'Some examples are small spreadsheets that you can type in, and some are VBA code to read. The solution of each practice task is hidden until you click to show it.'
+           if section["course"]["lang"] == "sheet" and any("vba" in (c.get("example") or {}) for c in section["notes_data"]["concepts"]) else
            'Each example is a small spreadsheet you can type in. Each practice task starts in a spreadsheet here on the page, '
            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "sheet" else
            'Each example is a small page you can type on. Each practice task starts on a page here in your browser, '
@@ -9143,7 +9175,7 @@ def pc_scripts(course, start=False):
               ('<script src="../js/sql-run.js" defer></script>\n  ' if course["slug"] == "php-course-2" else "") + '<script src="../js/php-run.js" defer></script>\n  ' if course["lang"] == "php" else   # PHP Basic: PHP in a worker
               '<link rel="stylesheet" href="../css/basic-course.css">\n  <script src="../js/basic-run.js" defer></script>\n  <script src="../js/basic-screen.js" defer></script>\n  ' if course["lang"] == "basic" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
-              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
+              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  <script src="../js/excel-vba.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
               '<script src="../js/logic-expression.js" defer></script>\n  <script src="../js/logic-scenes.js" defer></script>\n  ' if course["lang"] == "logic" else
               "".join(f'<script src="../js/flowchart-{name}.js" defer></script>\n  ' for name in ("core", "scenes", "board")) if course["lang"] == "flow" else
               '<script src="../js/word-course.js" defer></script>\n  ' + ('<script src="../js/powerpoint-igcse.js" defer></script>\n  ' if course["slug"] == "powerpoint-igcse" else "") if course["lang"] == "slides" else "")   # SQL Basic: SQLite in a worker

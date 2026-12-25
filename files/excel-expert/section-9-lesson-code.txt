@@ -1,0 +1,69 @@
+' Copper Kettle Tea Shop: the macros of lessons 2 to 7
+' Paste this into a module: Alt + F11, then Insert > Module.
+' ComputeLounge, Excel Expert, Section 9 (computelounge.com)
+
+' Lesson 2: recorded with Use Relative References off
+Sub TidyHeadings()
+'
+' TidyHeadings Macro
+'
+' Keyboard Shortcut: Ctrl+Shift+Q
+'
+    Range("A1:D1").Select
+    Selection.Font.Bold = True
+    With Selection.Interior
+        .Pattern = xlSolid
+        .PatternColorIndex = xlAutomatic
+        .Color = 65535
+        .TintAndShade = 0
+        .PatternTintAndShade = 0
+    End With
+    Columns("A:D").Select
+    Columns("A:D").EntireColumn.AutoFit
+    Range("A1").Select
+End Sub
+
+
+' Lesson 3: always goes to A9
+Sub NoteFixed()
+'
+' NoteFixed Macro
+'
+    Range("A9").Select
+    ActiveCell.FormulaR1C1 = "Counted by"
+    Range("A10").Select
+End Sub
+
+
+' Lesson 3: recorded with Use Relative References on
+Sub NoteHere()
+'
+' NoteHere Macro
+'
+    ActiveCell.FormulaR1C1 = "Counted by"
+    ActiveCell.Offset(1, 0).Range("A1").Select
+    ActiveCell.FormulaR1C1 = "Sam"
+    ActiveCell.Offset(1, 0).Range("A1").Select
+End Sub
+
+
+' Lessons 6 and 7: the limit 12 gives 6 in CopperKettle and 5 in RiverShop
+Sub MarkLowStock()
+    Dim i As Long
+    Dim lastRow As Long
+    Dim lowCount As Long
+
+    lastRow = Cells(Rows.Count, 1).End(xlUp).Row
+    lowCount = 0
+
+    For i = 2 To lastRow
+        If Cells(i, 2).Value < 12 Then
+            Cells(i, 3).Value = "Order"
+            lowCount = lowCount + 1
+        Else
+            Cells(i, 3).Value = "OK"
+        End If
+    Next i
+
+    MsgBox lowCount & " to order"
+End Sub
