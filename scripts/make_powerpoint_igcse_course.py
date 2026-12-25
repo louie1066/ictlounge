@@ -9,7 +9,8 @@ from make_powerpoint_igcse_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "powerpoint-igcse"
 B = "../powerpoint-course/"
-BUILT = {1: "section-1-slides-from-a-text-file"}   # section number -> its picture
+BUILT = {1: "section-1-slides-from-a-text-file", 2: "section-2-the-master-slide"}   # section number -> its picture
+HALF = {2}   # sections with lessons but no notes page and practice files yet
 DATA = {1: ["toy-swap.rtf", "night-sky-club.txt"]}   # files to import, beside the practice file
 PRACTICE_TEXT = {1: "It has the first and last slide of a talk about a toy swap. The .rtf file has the slides that go between them. The .txt file is the one from the exam task in this section."}
 SECTIONS = [
@@ -30,7 +31,7 @@ course = {
              "with instant checks, and each section ends with an exam-style task, an exam tip and practice files to try in Microsoft PowerPoint.",
     "description": "A free PowerPoint course for IGCSE ICT students and anyone who knows the basics. Import slides from a text file, check them and fix them, with exam-style tasks and practice files.",
     "level": "IGCSE ICT",
-    "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels",
+    "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and PowerPoint are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
     "before": "Best after <a href=\"../powerpoint-course/index.html\">PowerPoint Basic</a>. The lessons use Microsoft 365 PowerPoint for Windows, with notes where a Mac is different. You can do every lesson on this page, even without PowerPoint. "
@@ -70,9 +71,9 @@ for n, (title, summary) in enumerate(SECTIONS, 1):
     sec = {"number": n, "title": title, "summary": summary}
     if n in BUILT:
         sec.update({"picture": {"src": f"powerpoint-igcse/{BUILT[n]}.svg", "width": 480, "height": 340, "alt": ALT[BUILT[n]]},
-                    "file": f"section-{n}.json", "notes": f"notes-{n}.json",
+                    "file": f"section-{n}.json", **({} if n in HALF else {"notes": f"notes-{n}.json",
                     "practice": {"file": f"powerpoint-igcse/section-{n}-practice.pptx", "answer": f"powerpoint-igcse/section-{n}-model-answer.pptx",
-                                 "data": [f"powerpoint-igcse/{x}" for x in DATA[n]], "text": PRACTICE_TEXT[n]}})
+                                 "data": [f"powerpoint-igcse/{x}" for x in DATA[n]], "text": PRACTICE_TEXT[n]}})})
     course["sections"].append(sec)
 PC.mkdir(parents=True, exist_ok=True)
 (PC / "course.json").write_text(json.dumps(course, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -6828,7 +6828,7 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
 # From Section 6: shape (one of the objects "of" on slide "slide" is as asked, with any of PPT_SHAPE_KEYS, see badShape), shapes (how many objects "of", and the same keys for all of them), row (the
 # objects "of" are in a line, "how", with equal "gaps": "across" or "down", and the words in "order") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access", "presenter", "rehearse", "print", "pdf", "source"}
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access", "presenter", "rehearse", "print", "pdf", "source", "master", "follows"}
 PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
             "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat", "tap": "Tap"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
 PPT_PIC_KEYS = {"gone", "whole", "inside", "clear", "min_w", "max_w", "box", "side", "level", "crop", "deco", "alt", "described"}
@@ -6855,6 +6855,10 @@ PPT_CHART_KEYS = {"gone", "kind", "cells", "max_cats", "title", "labels", "alt",
 PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
 PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
 PPT_SKIN = re.compile(r"(?:th:(harbour|meadow|sunset))? ?(?:v:([2-4]))? ?(?:bg:(white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black))? ?(?:fo:(aptos|georgia|verdana|impact|arial))?")   # Section 4: a theme and a background, as changeSkin() in js/powerpoint-course.js writes them
+# PowerPoint for IGCSE ICT Section 2: "master" in a deck, the look of the slide master as one short text (see the top of js/powerpoint-igcse.js). The checks: master ("want": such a text) and follows ("slides", or all)
+PPT_MASTER = re.compile(r"(?:(?:(?:title|content|section|two|only)\.)?[t123]=(?:(?:f\.(?:aptos|arial|calibri|comic|georgia|impact|times|verdana)|s\.(?:10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|[biu]\.1|"
+                        r"c\.(?:white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey)|al\.(?:left|center|right)|k\.(?:dot|square|dash|arrow|tick|none))(?:,(?!$|;)|(?=;|$)))+(?:;(?!$)|$))*"
+                        r"(?:bg=(?:white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black))?")
 PPT_LAYOUTS = {"title": ("title", "subtitle"), "content": ("title", "body"), "section": ("title", "body"), "two": ("title", "body", "body2"), "only": ("title",)}   # the boxes of each layout, as LAYOUTS in js/powerpoint-course.js
 # Markdown Basic tasks (js/md-run.js mark): code_has and code_lacks look at the Markdown as typed; has, count and attr look at the page it makes
 # (CSS selectors, as in the HTML courses); valid: "Check your Markdown" finds no mistakes (tips do not count).
@@ -6946,6 +6950,8 @@ def ppt_deck_problem(deck):
     slides = deck.get("slides") if isinstance(deck, dict) else None
     if not (isinstance(slides, list) and slides):
         return '"deck" needs "slides": a list of slides'
+    if not PPT_MASTER.fullmatch(deck.get("master", "")):
+        return f'the "master" is not as js/powerpoint-igcse.js writes it: {deck["master"]}'
     for n, s in enumerate(slides, 1):
         if s.get("layout") not in PPT_LAYOUTS:
             return f'slide {n} needs a "layout" from {", ".join(PPT_LAYOUTS)}'
@@ -7065,6 +7071,9 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a {check['type']} check has a key that js/powerpoint-course.js does not know, or no \"slide\"")
                     if course["lang"] == "slides" and check["type"] in PPT_END_KEYS and (set(check) - {"type", "label", "fail", "slide"} - PPT_END_KEYS[check["type"]] or check["type"] in ("notes", "reading") and not check.get("slide")):
                         sys.exit(f"{where}: a {check['type']} check has a key that js/powerpoint-course.js does not know, or no \"slide\"")
+                    if check["type"] in ("master", "follows") and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "want" if check["type"] == "master" else "slides"} or check["type"] == "master" and not (check.get("want") and PPT_MASTER.fullmatch(check["want"]))
+                                                                                                or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
+                        sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message and a \"want\" as a master text, and only js/powerpoint-igcse.js knows it")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
                         sys.exit(f"{where}: a chart check needs \"slide\" and some of {', '.join(sorted(PPT_CHART_KEYS))}")
                     if course["lang"] == "word":
@@ -7400,7 +7409,7 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: \"vfiles\" maps .txt file names in small letters to lists of lines")
                 for tr in concept.get("trace", []):
                     rows, cols = tr.get("rows"), tr.get("columns")
-                    if not (tr.get("ask") and tr.get("code") and tr.get("explain") and cols and rows
+                    if not (tr.get("ask") and (tr.get("code") or tr.get("chart")) and tr.get("explain") and cols and rows
                             and all(isinstance(r, list) and len(r) == len(cols) for r in rows)):
                         sys.exit(f"{where}: a notes trace needs ask, code, explain, columns and rows (one value or null per column)")
                 if concept.get("remember") and not (isinstance(concept["remember"], list) and 1 <= len(concept["remember"]) <= 5):
@@ -7876,10 +7885,10 @@ def ppt_parts(line):
     return out
 
 
-def ppt_skin_class(skin):
+def ppt_skin_class(skin, master=""):
     """The classes for the theme and background of a slide, as skinClass() in js/powerpoint-course.js."""
     if not skin:
-        return ""
+        return " is-themed ppt-th-plain-1" if master else ""
     th, v, bg, fo = PPT_SKIN.fullmatch(skin).groups()
     return f' is-themed ppt-th-{th or "plain"}-{v or 1}' + (f" ppt-bg-{bg}" if bg else "") + (f" ppt-fo-{fo}" if fo else "")
 
@@ -8091,8 +8100,9 @@ def pc_deck_static(deck, caption=""):
     """The slides of a PowerPoint Basic step as pictures made of HTML, with a number under each. Used for questions, solutions, and examples when scripts are off."""
     label = f' role="group" aria-label="{esc(caption)}"' if caption else ""
     one = len(deck["slides"]) == 1
+    master = f' data-ppt-ma="{esc(deck["master"])}"' if deck.get("master") else ""   # showMasters() in js/powerpoint-igcse.js gives the slide the look of its master
     return (f'<div class="ppt-static{" is-one" if one else ""}"{label}>' + "".join(
-        f'<div class="ppt-static-item"><div class="ppt-slide{ppt_skin_class(s.get("skin", ""))}">{ppt_slide_html(s, n)}</div>' + ("" if one else f'<p class="ppt-static-n">Slide {n}</p>') + "</div>"
+        f'<div class="ppt-static-item"><div class="ppt-slide{ppt_skin_class(s.get("skin", ""), deck.get("master"))}"{master}>{ppt_slide_html(s, n)}</div>' + ("" if one else f'<p class="ppt-static-n">Slide {n}</p>') + "</div>"
         for n, s in enumerate(deck["slides"], 1)) + "</div>\n")
 
 
@@ -8445,9 +8455,10 @@ def pc_step_html(lesson, number, step):
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "trace":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step)
+        body += f'<div class="fa-tracestep">{pc_flowart(step)}<div>' if step.get("chart") else ""   # Flowcharts: the flowchart to trace, beside its table
         body += pc_pair(step.get("code"), step.get("pseudo"), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"), numbered=bool(step.get("lines")))
         body += pc_trace_table(sid, step)
-        body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
+        body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n' + ("</div></div>\n" if step.get("chart") else "")
     elif kind == "table":   # Logic Gates: a truth table to tap in
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_circuit(step.get("circuit")) + pc_logic_table(step["table"])
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
@@ -8838,7 +8849,7 @@ def pc_notes_concept(section, concept, number):
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         ex = None
     if ex and section["course"]["lang"] == "flow":   # Flowcharts: the worked example is a flowchart ("chart", "grow" or "watch") with its reasons
-        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_flowart(ex)}')
+        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex["intro"].replace("<!--flow-->", pc_flowart(ex)) if "<!--flow-->" in ex.get("intro", "") else ex.get("intro", "") + pc_flowart(ex)}')
         out.append('<ol class="pc-notes-steps">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ol>")
         ex = None
     if ex:
@@ -8850,8 +8861,8 @@ def pc_notes_concept(section, concept, number):
         out.append('<h3 class="section-divider">Trace it yourself</h3>')
         for tr in concept["trace"]:
             out.append(f'<div class="pc-notes-trace" data-pc-notes-trace><p class="pc-ask">{esc(tr["ask"])}</p>\n'
-                       + pc_pair(tr["code"], tr.get("pseudo"), vfiles=tr.get("vfiles")) + pc_trace_table(cid, tr)
-                       + f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(tr["explain"])}</p></div></div>')
+                       + (f'<div class="fa-tracestep">{pc_flowart(tr)}<div>' if tr.get("chart") else "") + pc_pair(tr.get("code"), tr.get("pseudo"), vfiles=tr.get("vfiles")) + pc_trace_table(cid, tr)
+                       + f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(tr["explain"])}</p></div>' + ("</div></div>" if tr.get("chart") else "") + "</div>")
     if concept.get("mistakes"):
         rows = "".join(
             '<li class="pc-mistake">'

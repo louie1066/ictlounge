@@ -50,18 +50,9 @@
   <path d="M490 166H632" stroke="#cbd5e1" stroke-width="1.5"/>
   <path d="M490 210H632" stroke="#cbd5e1" stroke-width="1.5"/>
   <rect x="90" y="296" width="460" height="104" rx="10" fill="#0b1220"/>
-  <text x="112" y="328" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INNER JOIN </text>
-  <text x="244.0" y="328" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games </text>
-  <text x="316.0" y="328" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AS </text>
-  <text x="352.0" y="328" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">g </text>
-  <text x="376.0" y="328" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ON </text>
-  <text x="412.0" y="328" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">...</text>
-  <text x="112" y="358" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">GROUP BY </text>
-  <text x="220.0" y="358" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">g.genre</text>
-  <text x="112" y="388" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ORDER BY </text>
-  <text x="220.0" y="388" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">sold </text>
-  <text x="280.0" y="388" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DESC</text>
-  <text x="328.0" y="388" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <text x="112.0 124.0 136.0 148.0 160.0 172.0 184.0 196.0 208.0 220.0 232.0 244.0 256.0 268.0 280.0 292.0 304.0 316.0 328.0 340.0 352.0 364.0 376.0 388.0 400.0 412.0 424.0 436.0" y="328" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">INNER JOIN </tspan><tspan fill="#e2e8f0">games </tspan><tspan fill="#93c5fd">AS </tspan><tspan fill="#e2e8f0">g </tspan><tspan fill="#93c5fd">ON </tspan><tspan fill="#e2e8f0">...</tspan></text>
+  <text x="112.0 124.0 136.0 148.0 160.0 172.0 184.0 196.0 208.0 220.0 232.0 244.0 256.0 268.0 280.0 292.0" y="358" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">GROUP BY </tspan><tspan fill="#e2e8f0">g.genre</tspan></text>
+  <text x="112.0 124.0 136.0 148.0 160.0 172.0 184.0 196.0 208.0 220.0 232.0 244.0 256.0 268.0 280.0 292.0 304.0 316.0 328.0" y="388" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">ORDER BY </tspan><tspan fill="#e2e8f0">sold </tspan><tspan fill="#93c5fd">DESC</tspan><tspan fill="#e2e8f0">;</tspan></text>
   <rect x="16" y="416" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GROUP BY works on the joined rows.</text>
 </svg>

@@ -72,4 +72,27 @@ p.raw(f'<svg x="92" y="204" width="296" height="130" viewBox="0 0 320 140" font-
 p.rect(92, 204, 296, 130, ("none", INK), 2)
 c.add(3, "section-3-programs-that-decide.svg", p)
 
+# 4 Programs That Repeat: the countdown loop, and the rocket (from js/flowchart-scenes.js)
+p = Pic("A countdown program with a loop: OUTPUT Count, Count \u2190 Count - 1, then Count = 0? The No arrow goes back up to the output, and the Yes arrow goes on. Beside it, a rocket lifts off")
+js4 = """const S=require('./js/flowchart-scenes.js').SCENES.rocket;
+const g=S.see({v:()=>0,last:'Lift off!',outs:['5','4','3','2','1','Lift off!'],ins:[],did:[],answers:{},now:'STOP'});
+console.log(S.art.replace(/<g data-when="([^"]*)">/g,(m,r)=>r.split(' ').every(f=>f[0]=='!'?!g.flags[f.slice(1)]:g.flags[f])?'<g>':'<g display="none">').replace(/<g data-slot="(\\w+)"><\\/g>/g,(m,k)=>'<g>'+(g.slots[k]||'')+'</g>').replace(/ class="lbs-go" style="[^"]*"/g,' transform="translate(0 -18)"').replace(/ class="[^"]*"/g,''))"""
+art = subprocess.run(["node", "-e", js4], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+p.line("M138 4V26")
+p.raw(f'<path d="M64 28H232L212 80H44Z" fill="{SKY[0]}" stroke="{SKY[1]}" stroke-width="2.5" stroke-linejoin="round"/>')
+p.text(138, 60, "OUTPUT Count", 18, True)
+p.line("M138 80V108")
+p.rect(38, 110, 200, 52, YELLOW, 2)
+p.text(138, 142, "Count \u2190 Count - 1", 18, True)
+p.line("M138 162V190")
+p.diamond(138, 238, 88, 46, LILAC)
+p.text(138, 244, "Count = 0?", 18, True)
+p.line("M138 284V326")
+p.text(150, 312, "Yes", 18, True, anchor="start")
+p.line("M50 238H14V54H50", stroke="#ea580c")
+p.text(24, 264, "No", 18, True, anchor="start")
+p.raw(f'<svg x="256" y="104" width="216" height="140" viewBox="136 6 184 119" font-family="Arial, Helvetica, sans-serif">{art}</svg>')
+p.rect(256, 104, 216, 140, ("none", INK), 2)
+c.add(4, "section-4-programs-that-repeat.svg", p)
+
 c.patch()

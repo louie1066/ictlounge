@@ -127,6 +127,13 @@ with sync_playwright() as p:
                         g.locator(CUR + "[data-pc-tile]:not(:disabled)").get_by_text(word, exact=True).first.click()
                     press(CUR + "[data-pc-action]")
                     ok(cont.is_enabled(), where + ": the right words pass", g.inner_text(CUR + "[data-pc-feedback]"))
+                if st["type"] == "trace":
+                    cells = g.locator(CUR + "[data-pc-cell]")
+                    press(CUR + "[data-pc-action]"); ok(not cont.is_enabled(), where + ": an empty trace table does not pass")
+                    for j, v in enumerate(json.loads(g.locator(CUR + "[data-pc-trace]").get_attribute("data-answers"))): cells.nth(j).fill(v)
+                    press(CUR + "[data-pc-action]"); ok(cont.is_enabled(), where + ": the right trace table passes")
+                if (st.get("watch") or {}).get("trace"):      # the table fills in while it runs
+                    ok(g.locator(CUR + ".fa-trace td").count() > 0 and not "".join(g.locator(CUR + ".fa-trace td").all_inner_texts()).strip(), where + ": the trace table starts empty")
                 if st.get("watch"):
                     for t in range(len(st["watch"]["tries"])):
                         if len(st["watch"]["tries"]) > 1: press(g.locator(CUR + ".fa-try").nth(t)); press(CUR + ".fa-go")   # choosing plays it: pause, then step
@@ -134,7 +141,7 @@ with sync_playwright() as p:
                         for _ in range(30):
                             if not nxt.is_enabled(): break
                             press(nxt)
-                        ok(("no value yet" if st["watch"].get("stuck") else "finished") in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to the end", g.inner_text(CUR + ".fa-words"))
+                        ok(("for ever" if st["watch"].get("forever") else "no value yet" if st["watch"].get("stuck") else "finished") in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to the end", g.inner_text(CUR + ".fa-words"))
                         if st["watch"].get("stuck") or not st["watch"].get("scene"): continue
                         end = g.inner_text(CUR + ".lbs-text strong")
                         wrong = st["type"] == "quiz" and ("wrong" in st["ask"] or "changed places" in st["ask"] or "before the bread" in st["ask"] or "on the Yes path in" in st["ask"]) or st["watch"]["tries"][t]["label"] in st["watch"].get("oops", [])
@@ -150,11 +157,12 @@ with sync_playwright() as p:
                     if "in" in st["flow"]["cases"][0]:
                         want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] not in ("terminator", "decision") and not s["text"].startswith("OUTPUT")}
                         ok(set(g.locator(CUR + ".fc-datum:not(.fc-datum--screen) > b").all_inner_texts()) == want, where + ": a box for each variable", want)
+                    g.wait_for_timeout(200)      # phones: the page scrolls to Continue 120 ms after a pass, and a tap at that moment misses
                     press(CUR + "[data-end]")      # Run to end, and answer Yes to each question
                     typed = list(st["flow"]["cases"][0].get("in", []))
                     while typed:      # a program: type the values of the first test
                         g.locator(CUR + "[data-answer]").fill(str(typed.pop(0))); press(CUR + "[data-asktyped] button")
-                    if "in" in st["flow"]["cases"][0]: ok(g.locator(CUR + ".fc-datum--screen > span").inner_text() == str(st["flow"]["cases"][0]["out"][-1]), where + ": the board shows the answer", g.inner_text(CUR + ".fc-data"))
+                    if "in" in st["flow"]["cases"][0]: ok(g.locator(CUR + ".fc-datum--screen > span").inner_text() .split("\n")[-1] == str(st["flow"]["cases"][0]["out"][-1]), where + ": the board shows the answer", g.inner_text(CUR + ".fc-data"))
                     for _ in range(4):
                         if g.locator(CUR + "[data-yes]").is_visible(): press(CUR + "[data-yes]")
                         if g.locator(CUR + "[data-end]").is_enabled() and not g.locator(CUR + "[data-yes]").is_visible(): press(CUR + "[data-end]")
@@ -163,6 +171,13 @@ with sync_playwright() as p:
                 ok(g.evaluate("document.documentElement.scrollWidth") <= w, where + ": the page is not too wide")
                 press(".pc-continue"); g.wait_for_timeout(30)
             ok(g.locator("[data-pc-done]").is_visible(), f"{w} {les['id']}: finished")
+            if les.get("certificate"):
+                name = "[data-lc-cert] [data-lc-cert-name]"
+                g.locator("[data-lc-cert-input]").fill("Ana Lee"); ok(g.inner_text(name) == "Ana Lee", f"{w}: the certificate shows the name")
+                g.evaluate("window.print = () => { window.printed = document.body.classList.contains('lc-print-cert') && document.querySelector('.lc-print-copy').innerText; }")
+                press("[data-lc-cert-print]"); g.wait_for_timeout(60)
+                ok("Ana Lee" in (g.evaluate("window.printed") or "") and g.locator(".lc-print-copy").count() == 0, f"{w}: only the certificate is printed, and the page is tidy again")
+                g.locator("[data-lc-cert-input]").fill(""); ok(g.inner_text(name) == "Your name", f"{w}: an empty name")
             ok(not g.errs, f"{w} {les['id']}: no script errors", g.errs)
         g.goto(B + "index.html")
         ok("finished" in g.inner_text("[data-pc-section-progress]"), "the course page counts the finished lessons", g.inner_text("[data-pc-section-progress]"))
@@ -189,7 +204,7 @@ with sync_playwright() as p:
 
         # Phones, programs: the variables and the screen fit too, on the board and in the animation
         for w, h in ((360, 640), (393, 715)):
-            for name in ("work-it-out", "pizza-party", "theme-park-gate"):
+            for name in ("work-it-out", "pizza-party", "theme-park-gate", "money-box"):
                 les = next(x for x in LESSONS if x["id"] == name); k = max(i for i, s in enumerate(les["steps"]) if s["type"] == "code")
                 g = page(w, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}); g.set_viewport_size({"width": w, "height": h})
                 g.goto(B + les["id"] + ".html"); g.wait_for_timeout(300)
@@ -254,6 +269,10 @@ with sync_playwright() as p:
                     press(box + '[data-shape][aria-label*=" and "]'); word("Open the book"); press(box + '[data-add="process"]'); word("Look at one page")
                 else: build(g, w, box, t["starter"]["flow"], L + t["title"])
                 press(box + ".pc-submit"); ok(g.locator(box + ".pc-result.is-pass").count() == 1, L + t["title"] + ": passes", g.inner_text(box + ".pc-result"))
+            for i, t in enumerate(t for c in notes["concepts"] for t in c.get("trace", [])):
+                T = g.locator("[data-pc-notes-trace]").nth(i)
+                for j, v in enumerate(json.loads(T.locator("[data-pc-trace]").get_attribute("data-answers"))): T.locator("[data-pc-cell]").nth(j).fill(v)
+                press(T.locator("[data-pc-action]")); ok("is-right" in T.locator("[data-pc-feedback]").get_attribute("class"), L + t["ask"])
             # the worksheet
             total = len(q["symbols"]) + 1 + len(q["follow"]["asks"]) + len(q["words"]) + 1 + len(q["draw"]) + 1
             check, result = "#worksheet button:has-text('Check my answers')", "#worksheet > .lb-sheet > .pc-result"

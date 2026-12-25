@@ -4,7 +4,7 @@
  "intro": "Ready to go further with PowerPoint? This course builds on PowerPoint Basic and gets you ready for the presentation task in the IGCSE ICT exam. You work on slides right on the page, with instant checks, and each section ends with an exam-style task, an exam tip and practice files to try in Microsoft PowerPoint.",
  "description": "A free PowerPoint course for IGCSE ICT students and anyone who knows the basics. Import slides from a text file, check them and fix them, with exam-style tasks and practice files.",
  "level": "IGCSE ICT",
- "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels",
+ "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master",
  "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
  "trademark": "Microsoft and PowerPoint are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
  "before": "Best after <a href=\"../powerpoint-course/index.html\">PowerPoint Basic</a>. The lessons use Microsoft 365 PowerPoint for Windows, with notes where a Mac is different. You can do every lesson on this page, even without PowerPoint. The course goes with <a href=\"../igcse-ict/presentations.html\">Unit 19 Presentations</a>. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -159,7 +159,14 @@
   {
    "number": 2,
    "title": "The Master Slide",
-   "summary": "Change headings, bullets, background, logo and footers once, for every slide."
+   "summary": "Change headings, bullets, background, logo and footers once, for every slide.",
+   "picture": {
+    "src": "powerpoint-igcse/section-2-the-master-slide.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "One master slide with arrows to three slides. All three slides have the same background, heading and bullets as the master"
+   },
+   "file": "section-2.json"
   },
   {
    "number": 3,
