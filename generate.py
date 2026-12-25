@@ -3439,6 +3439,9 @@ def lesson_activity_script(lesson):
     # The character code explorer (data-charcodes, Character Sets lesson) loads js/charcodes.js.
     if "data-charcodes" in text:
         scripts += f'<script src="../js/charcodes.js?v={asset_version()}" defer></script>'
+    # The sound sliders (data-soundwave, Representing Sound lesson) load js/soundwave.js.
+    if "data-soundwave" in text:
+        scripts += f'<script src="../js/soundwave.js?v={asset_version()}" defer></script>'
     # Lessons flagged "calculator" in lessons.json get the floating calculator (see calculator_card).
     if lesson.get("calculator"):
         scripts += '<script src="../js/calculator.js" defer></script>'

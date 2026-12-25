@@ -11448,3 +11448,24 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 @media (prefers-reduced-motion: reduce) { .pdf-anim .rd-die, .pdf-anim .rd-dot, .pdf-anim .rd-line { animation: none; } .pdf-anim .rd-line { opacity: 1; } }
 @media (min-width: 1200px) { .rd-sets { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 639.98px) { .rd-sets { gap: 6px; } .rd-set { padding: 7px 10px; } }
+
+/* Sound sliders (js/soundwave.js, Representing Sound lesson). */
+.soundwave { margin: 28px 0; }
+.soundwave-row { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin-bottom: 14px; }
+.soundwave-label { font-weight: 700; }
+.soundwave-value { text-align: right; }
+.soundwave-input { grid-column: 1 / -1; width: 100%; min-height: 32px; margin: 0; accent-color: var(--accent-cyan); cursor: pointer; }
+.soundwave-input:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.soundwave-picture { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.soundwave-picture path { fill: none; }
+.soundwave-levels { stroke: var(--border); stroke-width: 1; }
+.soundwave-real { stroke: var(--text-muted); stroke-width: 3; stroke-dasharray: 8 6; }
+.soundwave-steps { stroke: var(--link); stroke-width: 4; stroke-linejoin: round; }
+.soundwave-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 6px 0 10px; }
+.soundwave-key span::before { content: ""; display: inline-block; width: 28px; margin-right: 8px; vertical-align: middle; border-top: 3px solid var(--link); }
+.soundwave-key .soundwave-key-real::before { border-top: 3px dashed var(--text-muted); }
+.soundwave-note { font-weight: 700; margin: 0 0 6px; }
+.soundwave-size { height: 14px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.soundwave-bar { height: 100%; background: var(--link); }
+@media (max-width: 479.98px) { .soundwave-row { grid-template-columns: 1fr; } .soundwave-value { text-align: left; } }
+@media print { .soundwave-row, .soundwave .bits-reset { display: none; } }
