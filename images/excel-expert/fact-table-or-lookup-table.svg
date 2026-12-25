@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Orders is a long fact table with a new row for each sale. Products is a short lookup table with one row for each soap</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="20" width="300" height="48" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="170.0" y="52.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fact table: Orders</text>
+  <rect x="20" y="82" width="80" height="38" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="108.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Order</text>
+  <rect x="100" y="82" width="130" height="38" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="109" y="108.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">ProductID</text>
+  <rect x="230" y="82" width="90" height="38" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="239" y="108.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Packs</text>
+  <rect x="20" y="120" width="80" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="91" y="146.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">1001</text>
+  <rect x="100" y="120" width="130" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="109" y="146.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P1</text>
+  <rect x="230" y="120" width="90" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="311" y="146.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="20" y="158" width="80" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="91" y="184.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">1002</text>
+  <rect x="100" y="158" width="130" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="109" y="184.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P3</text>
+  <rect x="230" y="158" width="90" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="311" y="184.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="20" y="196" width="80" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="91" y="222.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">1003</text>
+  <rect x="100" y="196" width="130" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="109" y="222.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P2</text>
+  <rect x="230" y="196" width="90" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="311" y="222.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="20" y="234" width="80" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="91" y="260.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">1004</text>
+  <rect x="100" y="234" width="130" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="109" y="260.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P1</text>
+  <rect x="230" y="234" width="90" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="311" y="260.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="20" y="272" width="80" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="91" y="298.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">1005</text>
+  <rect x="100" y="272" width="130" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="109" y="298.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P4</text>
+  <rect x="230" y="272" width="90" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="311" y="298.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="20" y="310" width="80" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="336.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <rect x="100" y="310" width="130" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="109" y="336.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <rect x="230" y="310" width="90" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="239" y="336.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">...</text>
+  <rect x="350" y="20" width="270" height="48" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="485.0" y="51.7" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lookup table: Products</text>
+  <rect x="350" y="82" width="50" height="38" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="359" y="108.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">ID</text>
+  <rect x="400" y="82" width="135" height="38" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="409" y="108.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Product</text>
+  <rect x="535" y="82" width="85" height="38" fill="#1f5f8b" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="544" y="108.35" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Price</text>
+  <rect x="350" y="120" width="50" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="359" y="146.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P1</text>
+  <rect x="400" y="120" width="135" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="409" y="146.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Lavender</text>
+  <rect x="535" y="120" width="85" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="146.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="350" y="158" width="50" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="359" y="184.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P2</text>
+  <rect x="400" y="158" width="135" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="409" y="184.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Oatmeal</text>
+  <rect x="535" y="158" width="85" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="184.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="350" y="196" width="50" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="359" y="222.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P3</text>
+  <rect x="400" y="196" width="135" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="409" y="222.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Rose Box</text>
+  <rect x="535" y="196" width="85" height="38" fill="#d5e6f2" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="222.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="350" y="234" width="50" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="359" y="260.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">P4</text>
+  <rect x="400" y="234" width="135" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="409" y="260.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Citrus Box</text>
+  <rect x="535" y="234" width="85" height="38" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="611" y="260.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">10</text>
+  <text x="485" y="304" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">one row for each soap</text>
+  <text x="170" y="382" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">a new row for each sale</text>
+  <rect x="20" y="410" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="448" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What happened, and what it is</text>
+</svg>
