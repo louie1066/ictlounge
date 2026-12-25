@@ -150,6 +150,37 @@ with sync_playwright() as p:
         press(box + "[data-pc-action]"); ok(done(), where + ": the finished diagram passes", say())
         ok(g.locator(box + ".ft-gap.ft-right").count() == len(gaps), where + ": every box has its tick")
 
+    def stage_rows(o):
+        js = "const C=require('./js/flowchart-course.js'),o=JSON.parse(process.argv[1]),r=C.stageRows(o);console.log(JSON.stringify(o.method==='binary'?r[0]:r.slice(1).map(x=>[].concat(...x))))"
+        return json.loads(subprocess.run(["node", "-e", js, json.dumps(o)], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+
+    def write_stages(g, w, box, o, where, done):
+        """The stages of a search or a sort: empty, then the first number wrong, then right (taps, or typing at 1280)."""
+        press, want, say = presser(g, w), stage_rows(o), lambda: g.inner_text(box + "[data-pc-feedback]")
+        lines = g.locator(box + ".fs-line:has(.fs-box)")
+        def put(r, i, v):
+            b = lines.nth(r).locator(".fs-box").nth(i)
+            if w >= 1000: b.fill(str(v)); return
+            press(b); press(g.locator(box + ".fs-tiles .pc-tile").get_by_text(str(v), exact=True))
+        press(box + "[data-pc-action]"); ok(not done() and lines.nth(0).evaluate("e => e.classList.contains('is-wrong')"), where + ": empty does not pass", say())
+        put(0, 0, next(v for v in o["list"] if v != want[0][0]))
+        press(box + "[data-pc-action]"); ok(not done(), where + ": a wrong stage does not pass", say())
+        for r, row in enumerate(want):
+            for i, v in enumerate(row): put(r, i, v)
+        press(box + "[data-pc-action]"); ok(done() and g.locator(box + ".fs-line.is-right").count() == len(want), where + ": the right stages pass", say())
+
+    def watch_stages(g, w, box, o, where):
+        """The number cards: every button runs to the end, and every stage is written down."""
+        press = presser(g, w)
+        for t in range(len(o.get("tries", [1]))):
+            if len(o.get("tries", [])) > 1: press(g.locator(box + ".fa-try").nth(t)); press(box + ".fa-go")      # choosing plays it: pause, then step
+            nxt = g.locator(box + ".fa-step").nth(1)
+            for _ in range(80):
+                if not nxt.is_enabled(): break
+                press(nxt)
+            want = [v for row in stage_rows({**o, **(o["tries"][t] if o.get("tries") else {})})[-1:] for v in row]
+            ok(not nxt.is_enabled() and re.findall(r"-?\d+", g.locator(box + ".fs-paper p").last.inner_text()) == [str(v) for v in want], where + f": try {t} ends with the right stage", g.inner_text(box + ".fs-paper"))
+
     def build(g, w, box, flow, where):
         """Draws the answer on the board in box (a CSS selector), from whatever is there, with the buttons that a learner uses."""
         words_ = [s["text"] for s in laid(flow["answer"])["shapes"]]
@@ -245,6 +276,8 @@ with sync_playwright() as p:
                     for j, v in enumerate(json.loads(g.locator(CUR + "[data-pc-trace]").get_attribute("data-answers"))): cells.nth(j).fill(v)
                     press(CUR + "[data-pc-action]"); ok(cont.is_enabled(), where + ": the right trace table passes")
                 if st["type"] in ("tree", "sort"): parts(g, w, CUR, st, where, cont.is_enabled)
+                if st["type"] == "stages": write_stages(g, w, CUR, st["stages"], where, cont.is_enabled)
+                elif st.get("stages"): watch_stages(g, w, CUR, st["stages"], where)
                 if (st.get("tree") or {}).get("why"):
                     for _ in st["tree"]["why"][1:]: press(CUR + ".fa-go")
                     ok(g.locator(CUR + ".fa-go").is_disabled() and g.locator(CUR + ".ft-leaves").first.evaluate("e => getComputedStyle(e).visibility") == "visible", where + ": every level is drawn")

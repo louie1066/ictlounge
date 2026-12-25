@@ -1,0 +1,281 @@
+{
+ "lessons": [
+  {
+   "id": "binary-search",
+   "title": "Binary Search: Halve the List",
+   "summary": "Find a value in a sorted list with only a few checks. Look in the middle, throw away half, and do it again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A dark room with 7 lockers",
+     "html": "<p>You are at the swimming pool. Your key has the number <strong>41</strong>. There are 7 lockers, and their numbers go up from left to right.</p><p>But the light is broken! Your small torch shows only <strong>one door</strong> at a time.</p><p>You can start at the first door and check each one. That is a linear search, and it needs 5 checks.</p><p>There is a faster way. Begin in the <strong>middle</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Binary search",
+       "say": "Check the middle of a sorted list. Throw away the half that cannot hold the value. Do it again.",
+       "eg": "7 lockers: 3 checks at most"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/halve-the-lockers.svg",
+      "alt": "Seven lockers in order: 12, 19, 25, 34, 41, 56 and 63. You look for 41. Check 1 is the middle, 34. 41 is larger, so 12, 19, 25 and 34 are crossed out. Check 2 is 56. 41 is smaller, so 56 and 63 are crossed out. Check 3 is 41: found.",
+      "width": 640,
+      "height": 500
+     },
+     "cheat": [
+      {
+       "code": "Binary search",
+       "say": "Check the middle, throw away half, do it again"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why can you throw away half?",
+     "html": "<p>The door in the middle says 34. You want 41.</p><ul><li>41 is <strong>larger</strong> than 34.</li><li>The numbers go up, so 41 must come <strong>after</strong> 34.</li><li>So it cannot be 34, or any door before it.</li></ul><p>You looked at one door, but you can throw away <strong>four</strong>: 12, 19, 25 and 34.</p><p>Now only 41, 56 and 63 are left. Do the same again: check the middle one.</p>",
+     "cheat": [
+      {
+       "code": "Value > middle",
+       "say": "Ascending list: look after the middle"
+      },
+      {
+       "code": "Value < middle",
+       "say": "Ascending list: look before the middle"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: find 12",
+     "html": "<p>Now your key has the number <strong>12</strong>. Read the table one row at a time.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Items left</th><th scope=\"col\">Middle</th><th scope=\"col\">What next?</th></tr></thead><tbody><tr><td>12, 19, 25, 34, 41, 56, 63</td><td><strong>34</strong></td><td>12 is smaller. Look before 34.</td></tr><tr><td>12, 19, 25</td><td><strong>19</strong></td><td>12 is smaller. Look before 19.</td></tr><tr><td>12</td><td><strong>12</strong></td><td>Found! Stop.</td></tr></tbody></table></div><p>Say it in words: “Check 34, and go left. Check 19, and go left. Check 12, and stop.”</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>Choose a number to find. The checked door has an orange edge. Doors that you throw away turn grey.</p><!--flow--><p><strong>What to notice:</strong> 34 needs only one check, because it is in the middle. No door needs more than three.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Lockers",
+      "list": [
+       12,
+       19,
+       25,
+       34,
+       41,
+       56,
+       63
+      ],
+      "look": "lockers",
+      "pick": "Find",
+      "own": true,
+      "tries": [
+       {
+        "label": "41",
+        "find": 41
+       },
+       {
+        "label": "12",
+        "find": 12
+       },
+       {
+        "label": "34",
+        "find": 34
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 3, 8, 15, 22, 40, 51, 60. You want to find 51. Which value do you check first?",
+     "options": [
+      "22",
+      "3",
+      "51",
+      "40"
+     ],
+     "answer": 0,
+     "explain": "A binary search always begins in the middle. There are three items before 22 and three items after it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 3, 8, 15, 22, 40, 51, 60. You want 51, and you checked 22. Which items are left?",
+     "options": [
+      "40, 51, 60",
+      "3, 8, 15",
+      "22, 40, 51, 60",
+      "51, 60"
+     ],
+     "answer": 0,
+     "explain": "51 is larger than 22, so throw away 22 and everything before it. 22 is finished too, because you checked it.",
+     "pos": 0
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: find locker 63",
+     "ask": "Your key has the number 63. Which doors do you check? Write them in order.",
+     "stages": {
+      "method": "binary",
+      "name": "Lockers",
+      "list": [
+       12,
+       19,
+       25,
+       34,
+       41,
+       56,
+       63
+      ],
+      "task": true,
+      "find": 63
+     },
+     "explain": "63 is larger than 34, so look after 34. The middle is 56. 63 is larger again, and only 63 is left.",
+     "html": "<p>Tap the middle number first. You may not need every box.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The list must be sorted",
+     "html": "<p>When can you throw away half? Only when the numbers are in order.</p><!--term--><p>Do you remember the two kinds of order? <strong>Ascending</strong> goes from the smallest to the largest. <strong>Descending</strong> goes from the largest to the smallest.</p>",
+     "terms": [
+      {
+       "word": "Sorted list",
+       "say": "A list in order, ascending or descending.",
+       "eg": "12, 19, 25, 34"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/sorted-or-not.svg",
+      "alt": "Three lists. 12, 19, 25, 34 goes up: it is sorted in ascending order. 34, 25, 19, 12 goes down: it is sorted in descending order. 25, 12, 34, 19 goes up and down: it is not sorted.",
+      "width": 640,
+      "height": 420
+     },
+     "cheat": [
+      {
+       "code": "Sorted list",
+       "say": "In order: ascending or descending"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody mixed up the lockers: 34, 12, 63, 25, 56, 19, 41. You use a binary search to find 19. What happens?",
+     "options": [
+      "It misses 19 and says “Not here”",
+      "It finds 19 in place 6",
+      "It sorts the lockers first",
+      "It checks all 7 lockers"
+     ],
+     "answer": 0,
+     "explain": "The middle is 25. 19 is smaller, so the search throws away the right side. But 19 is there!",
+     "pos": 3,
+     "title": "Predict, then watch"
+    },
+    {
+     "type": "learn",
+     "title": "Watch it go wrong",
+     "html": "<p>These lockers are not in order. Press Play.</p><!--flow--><p>The search made no mistake in its steps. The <strong>list</strong> was wrong for this method.</p><p>What can you do with a list that is not sorted?</p><ul><li>Use a <strong>linear search</strong>. It works in any order.</li><li>Or <strong>sort</strong> the list first. Then use a binary search.</li></ul>",
+     "stages": {
+      "method": "binary",
+      "name": "Mixed lockers",
+      "list": [
+       34,
+       12,
+       63,
+       25,
+       56,
+       19,
+       41
+      ],
+      "look": "lockers",
+      "find": 19
+     }
+    },
+    {
+     "type": "sort",
+     "ask": "Can you use a binary search here?",
+     "sort": {
+      "groups": [
+       "Yes",
+       "No"
+      ],
+      "items": [
+       [
+        "2, 5, 9, 14",
+        "Yes"
+       ],
+       [
+        "7, 3, 12, 5",
+        "No"
+       ],
+       [
+        "Words in a dictionary",
+        "Yes"
+       ],
+       [
+        "90, 70, 40, 10",
+        "Yes"
+       ],
+       [
+        "Books in a messy pile",
+        "No"
+       ],
+       [
+        "Ben, Zoe, Ana, Leo",
+        "No"
+       ]
+      ]
+     },
+     "explain": "A dictionary goes from A to Z, so it is sorted. 90, 70, 40, 10 is sorted too: it is in descending order.",
+     "title": "Sorted or not?"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "The list is in ascending order. Tap the missing words.",
+     "code": [
+      "1. Check the [[middle]] item.",
+      "2. Is it the value? Then [[stop]].",
+      "3. Is the value larger? Look [[after]] the item.",
+      "4. Is the value smaller? Look [[before]] the item.",
+      "5. Do the same with the items that are [[left]]."
+     ],
+     "extra": [
+      "first",
+      "last"
+     ],
+     "explain": "These five lines are the whole method. Each check throws away about half of the items."
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: find the runner",
+     "ask": "Runners stand in order of their shirt numbers. Find runner 23. Which numbers do you check?",
+     "stages": {
+      "method": "binary",
+      "name": "Runners",
+      "list": [
+       8,
+       14,
+       23,
+       37,
+       45,
+       58,
+       72
+      ],
+      "task": true,
+      "find": 23
+     },
+     "explain": "The middle is 37. 23 is smaller, so look before 37. The middle is now 14. 23 is larger, so only 23 is left."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now find a value in a sorted list with very few checks.</p>",
+     "remember": [
+      "A binary search only works on a sorted list.",
+      "Check the middle first, then throw away half."
+     ]
+    }
+   ]
+  }
+ ]
+}

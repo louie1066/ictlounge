@@ -266,4 +266,17 @@ save("jobs-and-marks", marked([["The bus begins with 0 people", COLOURS.process]
   const rows = [["State", "One clear answer", COLOURS.io], ["Describe", "The main points", COLOURS.process], ["Explain", "How, or why", COLOURS.decision], ["Identify", "Find it and name it", COLOURS.subroutine], ["Suggest", "A good idea that fits", COLOURS.terminator]];
   save("command-words", rows.map(([a, b, c], k) => { const y = 14 + k * 92; return rect(14, y, 612, 82, c, { rx: 10 }) + text(34, y + 52, a, { size: 34, fill: c[1] }) + text(250, y + 52, b, { size: 30, plain: true }); }).join(""), 480);
 }
+// ---------- Section 6 (alt text in make_flowchart2_section6.py) ----------
+{
+  const L = [12, 19, 25, 34, 41, 56, 63], GREY = "#64748b", W = 84, X = 26;
+  const row = (y, title, now, low, high, found) => text(X, y, title, { size: 28 }) + L.map((v, i) => {
+    const x = X + i * W, gone = i < low || i > high, c = i === now ? (found ? COLOURS.terminator : ["#fef9c3", ORANGE]) : gone ? ["#e2e8f0", "#94a3b8"] : ["#ffffff", INK];
+    return rect(x, y + 18, W, 78, c, { rx: 4, sw: i === now ? 6 : 3 }) + mid(x + W / 2, y + 69, v, { size: 33, fill: gone ? GREY : INK, plain: gone }) + (gone ? wire(`M${x + 14} ${y + 82}L${x + W - 14} ${y + 32}`, GREY, 3) : "");
+  }).join("");
+  save("halve-the-lockers", row(44, "Check 1: 41 is larger than 34", 3, 0, 6) + row(204, "Check 2: 41 is smaller than 56", 5, 4, 6) + row(364, "Check 3: this is 41. Found!", 4, 4, 4, true), 500);
+}
+{
+  const row = (y, l, title, good) => (good ? tick : cross)(36, y + 8) + text(64, y + 18, title, { size: 29, fill: good ? GREEN : RED }) + l.map((v, i) => rect(64 + i * 128, y + 34, 128, 62, good ? COLOURS.terminator : ["#fef2f2", RED], { rx: 4 }) + mid(128 + i * 128, y + 76, v, { size: 33 })).join("");
+  save("sorted-or-not", row(20, [12, 19, 25, 34], "Sorted: ascending", true) + row(156, [34, 25, 19, 12], "Sorted: descending", true) + row(292, [25, 12, 34, 19], "Not sorted", false), 420);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");
