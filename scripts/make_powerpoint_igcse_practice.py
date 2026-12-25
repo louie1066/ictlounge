@@ -142,6 +142,56 @@ def section_2():
         basic.save(d, name)
 
 
+NSP = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+
+
+def straight(s, name, x, y, w, colour, pt, head=False, flip=False):
+    """A real line or arrow, as Insert > Shapes > Lines makes it. head: an arrowhead at its end. flip: it goes from right to left."""
+    n = max(q.shape_id for q in s.shapes) + 1
+    s.shapes._spTree.append(etree.fromstring(
+        f'<p:cxnSp {NSP}><p:nvCxnSpPr><p:cNvPr id="{n}" name="{name} {n}"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr><p:spPr><a:xfrm{' flipH="1"' if flip else ""}><a:off x="{Cm(x)}" y="{Cm(y)}"/><a:ext cx="{Cm(w)}" cy="0"/></a:xfrm>'
+        f'<a:prstGeom prst="{"straightConnector1" if head else "line"}"><a:avLst/></a:prstGeom><a:ln w="{round(pt * 12700)}"><a:solidFill><a:srgbClr val="{colour}"/></a:solidFill>{'<a:tailEnd type="triangle"/>' if head else ""}</a:ln></p:spPr></p:cxnSp>'))
+
+
+def section_3():
+    """The exam task Shell Bay Rock Pool Day: the five slides, and the same slides with every object in its place."""
+    from make_powerpoint_igcse_section3 import SHELL, SHELL_DONE, TIDE
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+    from pptx.util import Pt
+    for name, title, done in (("section-3-practice.pptx", "Shell Bay Rock Pool Day (practice)", False), ("section-3-model-answer.pptx", "Shell Bay Rock Pool Day (model answer)", True)):
+        d = new_deck(title)
+        for n, g in enumerate(SHELL_DONE if done else SHELL, 1):
+            s = add(d, TITLE if n == 1 else basic.ONLY if n == 3 else CONTENT, g["title"], [g["subtitle"]] if n == 1 else g.get("body", []))
+            if n == 2 and done:
+                f = basic.fill_box(s, 1, basic.grid7(s, TIDE, 18, w=20, h=1.03))
+                f.left, f.top = Cm(7), Cm(6)
+                for r in f.table.rows:
+                    for c in list(r.cells)[1:]:
+                        c.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
+            if n == 3:
+                basic.picture(s, "octopus", *((3, 6, 11.25, 9) if done else (12, 5.5, 17, 6)), alt="An orange octopus with eight arms" if done else "")
+            if n == 3 and done:
+                o = s.shapes.add_shape(MSO_SHAPE.RECTANGULAR_CALLOUT, Cm(18), Cm(5.5), Cm(12), Cm(3.5))
+                o.adjustments[0], o.adjustments[1] = (10 - 18) / 12 - 0.5, (8 - 5.5) / 3.5 - 0.5   # the tip: 10 cm from the left and 8 cm from the top, on the head
+                o.fill.solid()
+                o.fill.fore_color.rgb = RGBColor(0xFF, 0xF6, 0xCC)
+                o.line.color.rgb, o.line.width = RGBColor(0x0A, 0x30, 0x41), Pt(1.5)
+                o._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")
+                o.text_frame.text, o.text_frame.vertical_anchor = "I have eight arms and no bones", MSO_ANCHOR.MIDDLE
+                o.text_frame.paragraphs[0].alignment = PP_ALIGN.CENTER
+                r = o.text_frame.paragraphs[0].runs[0]
+                r._r.get_or_add_rPr().set("lang", "en-GB")
+                r.font.size, r.font.color.rgb = Pt(18), RGBColor(0, 0, 0)
+                basic.drawn(s, "text", 19.6, 12.24, 3, 1.03, "Arm", ink="")
+                straight(s, "Straight Arrow Connector", 13.5, 12.75, 6, "7F1D1D", 3, True, True)
+            if n == 4 and done:
+                straight(s, "Straight Connector", 2.33, 4.85, 29.21, "0070C0", 3)
+            if n == 5:
+                basic.picture(s, "sun", *((25, 11, 5) if done else (31, 11, 5)), alt="A yellow sun" if done else "")
+        basic.save(d, name)
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()

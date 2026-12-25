@@ -299,8 +299,81 @@ async def main():
                         elif w.startswith("Text"): await press(tab + ".ppt-pb-look"); await choose6(w[5:].replace(" pt", ""))
                     return True
                 return False
+            # PowerPoint for IGCSE ICT, Section 3: sizes and places are typed in the Format pane; lines, arrows, callouts, shading and alt text
+            LINES3 = {"Line": "line", "Arrow": "arrow", "Rectangular Callout": "crect", "Rounded Callout": "cround", "Oval Callout": "coval"}
+            async def cm3(k, v):
+                if not await pg.is_visible(CUR + ".ppt-fpane"): await press(tab + ".ppt-pb-exact")
+                await pg.fill(CUR + f".ppt-fpane [data-cm={k}]", v); await pg.keyboard.press("Enter")
+            async def pick3(nm):
+                if await pg.locator(CUR + f".ppt-frame[aria-label^='{nm}, ']").count(): return
+                el = pg.locator(CUR + f".ppt-slide.is-live .ppt-pic:is([aria-label^='{nm}:'], [aria-label^='{nm},'], [aria-label='{nm}. Press Enter to select it.'])")
+                await el.evaluate("e => e.scrollIntoView({block: 'center', behavior: 'instant'})"); r = await el.bounding_box()
+                await (pg.touchscreen.tap if phone else pg.mouse.click)(r["x"] + r["width"] / 2, r["y"] + r["height"] / 2)
+                try: await pg.wait_for_selector(CUR + f".ppt-frame[aria-label^='{nm}, ']", state="attached", timeout=3000)
+                except Exception: await pg.screenshot(path="/tmp/pick3.png"); print("not selected:", st["title"], nm, r, await pg.evaluate("([x,y])=>document.elementsFromPoint(x,y).slice(0,4).map(e=>e.outerHTML.slice(0,90))", [r["x"] + r["width"] / 2, r["y"] + r["height"] / 2])); raise
+            SIDE = {"wide": "w", "high": "h", "from the left": "x", "from the top": "y"}
+            async def more_line(l):   # True when it was a line about these things
+                if l.startswith("[Symbol "): return True   # typed with the words. scripts/test_powerpoint_igcse_shapes.py uses the Symbol box
+                if "exact" not in tools: return False
+                m = re.match(r"\[Insert (.+?) on slide (\d+)(?:: (.+))?\]$", l)
+                if m and m[1] in LINES3:
+                    await go(int(m[2]) - 1); await press(CUR + ".ppt-rb-shape"); await press(CUR + f".ppt-gallery [data-pick={LINES3[m[1]]}]")
+                    if m[3]:
+                        if phone: await press(CUR + ".ppt-panel .ppt-type")
+                        await pg.keyboard.type(m[3])
+                        if not phone: await pg.keyboard.press("Escape")
+                    return True
+                m = re.match(r"\[Shape (.+), slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[2]) - 1); await pick3(m[1])
+                    for w in m[3].split(", "):
+                        v, t = re.match(r"([\d.]+) cm (.+)$", w), re.match(r"Tip ([\d.]+) cm from the left and ([\d.]+) cm", w)
+                        if t:
+                            r = await shape_of(".ppt-h-tip"); await pg.evaluate("c => document.querySelector(c + ' .ppt-slide.is-live').scrollIntoView({block: 'center', behavior: 'instant'})", CUR.strip())
+                            await drag(".ppt-h-tip", float(t[1]) - r[0] - r[2] / 2, float(t[2]) - r[1] - r[3] / 2)
+                        elif v: await cm3(SIDE[v[2]], v[1])
+                        elif w.startswith("Flip"): await press(tab + ".ppt-pb-flip"); await choose6(w)
+                        elif w.startswith("Fill"): await press(tab + ".ppt-pb-fill"); await choose6(w[5:])
+                        elif w.startswith("Outline"): await press(tab + ".ppt-pb-outline"); await choose6(w[8:])
+                        elif w.startswith("Weight"): await press(tab + ".ppt-pb-outline"); await choose6(w[7:])
+                        elif w.startswith("Text"): await press(tab + ".ppt-pb-look"); await choose6(w[5:].replace(" pt", ""))
+                        else: raise SystemExit("no hands for: " + w)
+                    return True
+                m = re.match(r"\[Picture (.+), slide (\d+): (.+)\]$", l)
+                if m:
+                    await pick_pic(int(m[2]) - 1, m[1])
+                    for w in m[3].split(", "):
+                        v = re.match(r"([\d.]+) cm (.+)$", w)
+                        if w == "Reset": await press(tab + ".ppt-pb-reset"); continue
+                        if v[2] == "wide":
+                            await cm3("x", await pg.input_value(CUR + ".ppt-fpane [data-cm=x]")) if await pg.is_visible(CUR + ".ppt-fpane") else await press(tab + ".ppt-pb-exact")
+                            await pg.check(CUR + ".ppt-lock")
+                        await cm3(SIDE[v[2]], v[1])
+                    return True
+                m = re.match(r"\[Alt text (.+ \d+), slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[2]) - 1); await pick3(m[1]); await press(tab + ".ppt-pb-alt")
+                    if m[3] == "decorative": await pg.check(CUR + ".ppt-textbox .wd-tick input")
+                    else: await pg.fill(CUR + ".ppt-textbox .wd-altfield textarea", m[3])
+                    await press(CUR + ".ppt-alt-ok"); return True
+                m = re.match(r"\[Change (Table \d+), slide (\d+): (.+)\]$", l)
+                if not m: return False
+                await go(int(m[2]) - 1); await cell(1, 1)
+                if not phone: await pg.keyboard.press("Escape")
+                for w in m[3].split(", "):
+                    v, t = re.match(r"([\d.]+) cm (.+)$", w), re.match(r"(?:Shading (row|column|table) ?(\d?) (.+)|Align (Top|Middle|Bottom) (row|column|table) ?(\d?))$", w)
+                    if v: await cm3(SIDE[v[2]], v[1])
+                    elif t:
+                        one, k = t[1] or t[5], int(t[2] or t[6] or 1)
+                        await cell(*((k, 1) if one == "row" else (1, k))); await press(tt + ".ppt-pb-tpick"); await pick7("Select " + one.capitalize())
+                        if t[1]: await press(tt + ".ppt-pb-tshade"); await pick7(t[3])
+                        else: await press(tt + f".ppt-pb-tv >> nth={['Top', 'Middle', 'Bottom'].index(t[4])}")
+                    elif w == "Header Row on":
+                        if await pg.get_attribute(tt + ".ppt-pb-thead", "aria-pressed") != "true": await press(tt + ".ppt-pb-thead")
+                    else: await table_line(f"[Change {m[1]}, slide {m[2]}: {w}]")
+                return True
             for l in extra:
-                if await chart_line(l) or await table_line(l) or await shape_line(l): continue
+                if await more_line(l) or await chart_line(l) or await table_line(l) or await shape_line(l): continue
                 m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
                 if m:
                     i, name = int(m[3]) - 1, m[2]
