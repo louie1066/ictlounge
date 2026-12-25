@@ -1,5 +1,5 @@
 """Flowcharts Basic in Chrome: does every lesson from start to end (taps at 390, mouse at 768, keyboard at 1280), answers each question wrong and then right, checks that every
-draw task fails at first and passes when the flowchart is drawn with the buttons, then does the notes page and the online worksheet, tests saved work and the help
+draw task fails at first and passes when the flowchart is drawn with the buttons, then does the notes page, tests saved work and the help
 ladder, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_flowchart_lessons.py [folder for pictures] [--only=decisions] [--sections=3] [--notes] [--advanced]
 --advanced does the same for Flowcharts Advanced, with its structure diagrams, parts to sort and subroutines, and the quiz on its start page."""
 import functools, http.server, json, re, subprocess, sys, threading
@@ -20,7 +20,7 @@ SHOTS = next((Path(a) for a in sys.argv[1:] if not a.startswith("--")), None)
 if SHOTS: SHOTS.mkdir(parents=True, exist_ok=True)
 DIR = ROOT / "content" / SLUG
 course = json.loads((DIR / "course.json").read_text(encoding="utf-8"))
-PARTS = next((a[11:].split(",") for a in sys.argv if a.startswith("--sections=")), None)      # --sections=3: only these sections, with their notes and worksheets
+PARTS = next((a[11:].split(",") for a in sys.argv if a.startswith("--sections=")), None)      # --sections=3: only these sections, with their notes
 SECTIONS = [s for s in course["sections"] if s.get("file") and (not PARTS or str(s["number"]) in PARTS)]
 LESSONS = [les for s in SECTIONS for les in json.loads((DIR / s["file"]).read_text(encoding="utf-8"))["lessons"] if (not ONLY or les["id"] in ONLY) and "--notes" not in sys.argv]      # --notes: only the notes pages and worksheets
 bad = n = 0
@@ -391,9 +391,9 @@ with sync_playwright() as p:
             ok(not g.locator(CUR + ".fc-edit").is_visible(), f"{w}: the arrow box makes room")
             g.locator(CUR + "[data-shape]").last.tap(); ok(g.locator(CUR + ".fc-edit").is_visible() and g.locator(CUR + ".fc-picked").count() == 1, f"{w}: a tap on a symbol brings the tools back")
 
-    # 3. The notes page and its worksheet
+    # 3. The notes page
     for s in [] if ONLY else SECTIONS:
-        notes, q = (json.loads((DIR / f"{x}-{s['number']}.json").read_text(encoding="utf-8")) if s.get(x) else None for x in ("notes", "worksheet"))      # Section 6 of Flowcharts Advanced has no worksheet
+        notes = json.loads((DIR / f"notes-{s['number']}.json").read_text(encoding="utf-8"))
         tasks = [t for c in notes["concepts"] for t in c["practice"]]
         for w in (390, 768, 1280):
             g = page(w); press = presser(g, w); L = f"notes {s['number']} at {w}: "
@@ -429,29 +429,6 @@ with sync_playwright() as p:
                 T = g.locator("[data-pc-notes-trace]").nth(i)
                 for j, v in enumerate(json.loads(T.locator("[data-pc-trace]").get_attribute("data-answers"))): T.locator("[data-pc-cell]").nth(j).fill(v)
                 press(T.locator("[data-pc-action]")); ok("is-right" in T.locator("[data-pc-feedback]").get_attribute("class"), L + t["ask"])
-            if not q: ok(not g.errs, L + "no script errors", g.errs); continue
-            # the worksheet
-            total = len(q["symbols"]) + 1 + len(q["follow"]["asks"]) + len(q["words"]) + 1 + len(q["draw"]) + 1 + bool(q.get("tree"))
-            check, result = "#worksheet button:has-text('Check my answers')", "#worksheet > .lb-sheet > .pc-result"
-            press(check); ok(f"0 out of {total}" in g.inner_text(result), L + "empty worksheet", g.inner_text(result))
-            tick = lambda box, t: g.locator(box + " label").filter(has=g.get_by_text(t, exact=True)).first.click()
-            for k, x in enumerate(q["symbols"]): tick(f"#q1{'abc'[k]}", NAMES[x])
-            for k, x in enumerate(q["order"]["shown"]): g.locator("#q2 select").nth(k).select_option(str(q["order"]["steps"].index(x) + 1))
-            for k, x in enumerate(q["follow"]["asks"]): tick(f"#q3{'abc'[k]}", x[1][0])
-            for k, x in enumerate(q["words"]): g.locator(f"#q4{'abcd'[k]} select").select_option(x[2][0])
-            for k, x in enumerate(q["gaps"]["right"]): g.locator("#q5 select").nth(k).select_option(x)
-            six = 6      # the number of the drawing questions
-            if q.get("tree"):
-                six = 7
-                for k, x in enumerate(q["tree"]["right"]): g.locator("#q6 select").nth(k).select_option(x)
-            for k, x in enumerate(q["draw"]): build(g, w, f"#q{six}{'ab'[k]} ", x["flow"], L + f"question {six}{'ab'[k]}")
-            tick(f"#q{six + 1}", q["mistake"]["options"][0])
-            press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "all right", g.inner_text(result) + str(g.locator("#worksheet .lb-q.is-wrong").evaluate_all("l=>l.map(x=>x.id+x.innerText.slice(-80))")))
-            if SHOTS: g.locator("#worksheet").screenshot(path=str(SHOTS / f"worksheet-{w}.png"))
-            g.reload(); g.wait_for_timeout(500); press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "the answers are saved", g.inner_text(result))
-            press("#worksheet button:has-text('Start again')"); press(check); ok(f"0 out of {total}" in g.inner_text(result), L + "start again")
-            press("#worksheet button:has-text('Show the answers')"); press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "the shown answers are right")
-            for a in g.locator(".xl-files a[href$='.pdf']").evaluate_all("l => l.map(a => a.getAttribute('href'))"): ok((ROOT / "build" / a.replace("../", "")).exists(), L + a)
             ok(not g.errs, L + "no script errors", g.errs)
 
     # 3b. The start page of Flowcharts Advanced: "Check what you know"

@@ -1,6 +1,6 @@
 """Builds content/logic-course-2/section-1.json (Logic Gates Advanced, Section 1 Six Gates, One at a Time). Run: python3 scripts/make_logic2_section1.py
 Helpers come from make_logic_section1.py (Logic Gates Basic). Diagrams: scripts/make_logic2_diagrams.py. Notes: scripts/make_logic2_notes1.py.
-Worksheet: scripts/make_logic_worksheets.py. Tests: node scripts/test_logic_engine.js, scripts/test_logic_browser.py and test_logic_worksheet.py.
+Tests: node scripts/test_logic_engine.js, scripts/test_logic_browser.py.
 
 Later sections: from make_logic2_section1 import SIX, T2, REM2, ALT2, img, write_expr, build, remember, rows_table, save2 and the other helpers.
 Key words, Remember boxes, live pictures and the project were approved by Mark (claude/logic-gates-advanced-section1-proposal.md).

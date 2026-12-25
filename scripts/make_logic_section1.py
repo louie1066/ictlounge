@@ -1,5 +1,5 @@
 """Builds content/logic-course/section-1.json (Logic Gates Basic, Section 1 One Gate at a Time). Run: python3 scripts/make_logic_section1.py
-Diagrams: scripts/make_logic_diagrams.py (section_1). Notes: scripts/make_logic_notes1.py. Worksheet: scripts/make_logic_worksheets.py.
+Diagrams: scripts/make_logic_diagrams.py (section_1). Notes: scripts/make_logic_notes1.py.
 Tests: node scripts/test_logic_engine.js (every starter fails, every solution passes) and python3 scripts/test_logic_browser.py.
 
 Later sections: from make_logic_section1 import T, img, live, predict, plain, only_table, quiz, true_false, fill, table, build, learn, tt, save.
@@ -518,8 +518,7 @@ COURSE = {
   "<strong>Save:</strong> your progress and your circuits are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
   "<strong>Links to your exam:</strong> the symbols, words and tables match <a href=\"../igcse-cs/boolean-logic.html\">Unit 10 Boolean Logic</a> of Cambridge IGCSE Computer Science. You can also build freely in the <a href=\"../tools/logic-gate-simulator.html\">Logic Gate Simulator</a>."],
  "sections": [
-  {"number": 1, "title": "One Gate at a Time", "summary": "Learn what 1 and 0 mean, then meet the NOT, AND and OR gates one by one.", "file": "section-1.json", "notes": "notes-1.json",
-   "worksheet": {"online": "worksheet-1.json", "file": "logic-course/section-1-worksheet.pdf", "answer": "logic-course/section-1-answers.pdf"}},
+  {"number": 1, "title": "One Gate at a Time", "summary": "Learn what 1 and 0 mean, then meet the NOT, AND and OR gates one by one.", "file": "section-1.json", "notes": "notes-1.json"},
   {"number": 2, "title": "Pairs", "summary": "Join two gates together, use three inputs and learn why brackets matter."},
   {"number": 3, "title": "Threes", "summary": "Build circuits with three gates, and turn stories and expressions into circuits."},
   {"number": 4, "title": "Bigger Circuits", "summary": "Use four and five gates, and build the door of an escape room."}],
