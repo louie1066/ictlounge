@@ -2657,7 +2657,7 @@ def home_content(lessons=(), news=()):
 
     coding, science, skills = home_course_list(labels)
     if science:
-        science = ('<section class="lx-sec" aria-labelledby="home-science"><div class="lx-in"><div class="lx-head"><h2 id="home-science">Think like a computer</h2>'
+        science = ('<section class="lx-sec" aria-labelledby="home-science"><div class="lx-in"><div class="lx-head"><h2 id="home-science">Think Like a Computer</h2>'
                    '<p>Logic gates and flowcharts: the thinking behind Computer Science, with diagrams you can try out.</p></div>'
                    f'{science}</div></section>')
     if skills:
