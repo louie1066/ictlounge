@@ -517,6 +517,7 @@
     if (curly) { return { line: curly.line, html: "The quotes on this line are curly (\u201c \u201d). PHP needs straight quotes: " + chip("\"") + " or " + chip("'") + "." }; }
     for (i = 1; i < sig.length; i++) {   // 'It's': the text ends at the apostrophe and a letter follows at once
       if (sig[i].t === "id" && sig[i - 1].t === "str" && sig[i].s === sig[i - 1].e && sig[i - 1].v[0] === "'" && sig[i].line === line) {
+        if (SQL_START.test(sig[i - 1].v.slice(1))) { return { line: line, html: "SQL needs the single quotes, so put the whole query in double quotes: " + chip("\"SELECT ... = 'Maze'\"") + "." }; }
         return { line: line, html: "The apostrophe in the text ends the text too early. Put the text in double quotes: " + chip("\"It's\"") + "." };
       }
     }
@@ -548,6 +549,7 @@
     }
     var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], decision = null;
     if (tok && tok.v === ";" && before && before.v === "?" && ends(prev)) { return { line: line, html: "For a second value, write two question marks: " + chip("?? " + short(prev.v)) + "." }; }
+    decision = k > 0 && objectHelp(sig, k, line);
     for (i = 1; tok && i < sig.length && !decision; i++) {   // a for line can hold the same sign many times: look at each one
       if (sig[i].v === tok.v && sig[i].line === line) { decision = functionHelp(sig, i, line) || arrayHelp(sig, i, line) || loopHelp(sig, i, line) || isWord(sig[opener(sig, i) - 1], /^for$/i) && decisionHelp(sig, i, line); }
     }
@@ -608,6 +610,120 @@
   }
   function short(t) { t = t.replace(/\s+/g, " "); return t.length > 24 ? t.slice(0, 22) + "\u2026" : t; }
 
+  /* ---------- Databases (PHP and SQL) ---------- */
+
+  var DB_WORDS = { PDO: ["query", "prepare", "exec", "lastInsertId", "beginTransaction", "commit", "rollBack"], PDOStatement: ["fetch", "fetchAll", "fetchColumn", "execute", "rowCount", "bindValue"] };
+  var SQL_START = /^\s*(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|REPLACE|WITH)\b/i;
+  function owner(name) { return DB_WORDS.PDO.indexOf(name) !== -1 ? "PDO" : DB_WORDS.PDOStatement.indexOf(name) !== -1 ? "PDOStatement" : ""; }
+  // The SQL that the line ran: the text in ->query(...), or the last text given to the variable there. Returns its token, or null
+  function sqlOf(sig, line) {
+    var best = null;
+    for (var i = 0; i < sig.length; i++) {
+      if (sig[i].v !== "(" || !sig[i - 1] || !/^(query|prepare|exec)$/i.test(sig[i - 1].v) || sig[i - 1].line > line) { continue; }
+      var arg = sig[i + 1], tok = arg && arg.t === "str" ? arg : null;
+      for (var j = i; arg && arg.t === "var" && !tok && j >= 0; j--) { if (sig[j].v === arg.v && sig[j + 1].v === "=" && sig[j + 2].t === "str") { tok = sig[j + 2]; } }
+      best = tok || best;
+    }
+    return best;
+  }
+  // db as js/sql-run.js wants it: only the tables of the file that the code opened
+  function schemaOf(db, name) {
+    var tables = [];
+    (db || []).forEach(function (f) { if (!name || f.file === name) { tables = tables.concat(f.tables.map(function (t) { return { name: t.name, columns: t.columns.map(function (c) { return { name: c }; }) }; })); } });
+    return { tables: tables, views: [] };
+  }
+  function dsnOf(sig) {   // the text that new PDO gets: { tok, name: "shop.db" }, or null
+    for (var i = sig.length - 1; i >= 0; i--) {
+      if (sig[i].t === "str" && /^.\s*sqlite:/i.test(sig[i].v)) { return { tok: sig[i], name: sig[i].v.slice(1, -1).replace(/^\s*sqlite:/i, "") }; }
+    }
+    return null;
+  }
+  function emptyFile(sig, db) {   // the code opened a file with no tables, and there is a file that has some
+    var dsn = dsnOf(sig), full = (db || []).filter(function (f) { return f.tables.length; })[0];
+    if (!dsn || !full || dsn.name === full.file || !(db || []).some(function (f) { return f.file === dsn.name && !f.tables.length; })) { return null; }
+    return { line: dsn.tok.line, html: "There was no database file called " + chip(dsn.name) + ", so a new, empty one was made. Did you mean " + chip("sqlite:" + full.file) + "?" };
+  }
+  // Errors from PDO and SQLite while the page runs. Returns { line, file, html } or null
+  function dbErrors(text, err, sig, db) {
+    var m, line = err.line, here = sig.filter(function (k) { return k.line === line; }), at, name, own, sql, list;
+    function say(html, l) { return { line: l || line, file: err.file, html: html }; }
+    function before(word, sign) { for (var i = 2; i < here.length; i++) { if (here[i].v === word && here[i - 1].v === sign) { return here[i - 2]; } } return null; }   // $db in $db->query
+    if ((m = /undefined function (\w+)\(\)/i.exec(text)) && (own = owner(m[1]))) {
+      at = before(m[1], ".");
+      if (at && at.t === "var") { return say("PHP uses an arrow " + chip("->") + " here, not a dot. Write " + chip(at.v + "->" + m[1] + "()") + "."); }
+      return say(chip(m[1] + "()") + " belongs to an object. Write the object and an arrow first: " + chip((own === "PDO" ? "$db->" : "$result->") + m[1] + "()") + ".");
+    }
+    if (/undefined function PDO\(\)/i.test(text)) { return say("The word " + chip("new") + " is missing. Write " + chip("new PDO(...)") + "."); }
+    if ((m = /Class "(\w+)" not found/.exec(text)) && nearest(m[1], ["PDO"])) { return say("PHP does not know " + chip(m[1]) + ". Did you mean " + chip("PDO") + "? The last letter is O, not zero."); }
+    if (/Undefined constant/.test(text) && here.some(function (k, i) { return /^sqlite$/i.test(k.v) && k.t === "id" && (here[i + 1] || {}).v === ":"; })) { return say("The address of the database is text, so it needs quote marks: " + chip("\"sqlite:shop.db\"") + "."); }
+    if (/could not find driver|must be a valid data source name/.test(text)) { return say("PHP cannot read the address of the database. It starts with " + chip("sqlite:") + " and then the file name, such as " + chip("\"sqlite:shop.db\"") + "."); }
+    if (/unable to open database file/.test(text)) { return say("PHP cannot open this database file. Check the name after " + chip("sqlite:") + "."); }
+    if (/PDO::__construct\(\) expects/.test(text)) { return say("Say which database to open, such as " + chip("new PDO(\"sqlite:shop.db\")") + "."); }
+    if (/file is not a database/.test(text)) { return say("This file is not a database. Check the name after " + chip("sqlite:") + "."); }
+    if ((m = /Call to undefined method (PDO|PDOStatement)::(\w+)\(\)/.exec(text))) {
+      own = owner(m[2]);
+      if (own) { return say(own === "PDO" ? chip(m[2] + "()") + " belongs to the database, not to the result. Write " + chip("$db->" + m[2] + "()") + "." : chip(m[2] + "()") + " belongs to the result of a query, not to the database. Keep the result first, such as " + chip("$result = $db->query($sql);")); }
+      name = nearest(m[2], DB_WORDS[m[1]]) || nearest(m[2], DB_WORDS.PDO.concat(DB_WORDS.PDOStatement));
+      return say((m[1] === "PDO" ? "A database" : "A result") + " has no method " + chip(m[2] + "()") + "." + (name ? " Did you mean " + chip(name + "()") + "?" : " Check the spelling."));
+    }
+    if ((m = /Undefined property: (PDO|PDOStatement)::\$(\w+)/.exec(text))) {
+      if (owner(m[2])) { return say("A method needs round brackets. Write " + chip(m[2] + "()") + "."); }
+      return m[1] === "PDOStatement" ? say("This is the result of the query, not a row. First take a row with " + chip("fetch()") + ". Then write the column name in square brackets.") : null;
+    }
+    if (/Object of class PDOStatement could not|Cannot use object of type PDOStatement as array/.test(text)) { return say("This is the result of the query, not a row. First take a row: " + chip("$row = $result->fetch();")); }
+    if (/Object of class PDO could not|Cannot use object of type PDO as array/.test(text)) { return say("This variable is the open database. You cannot print it. Send it a query first."); }
+    if ((m = /member function (\w+)\(\) on (\w+)/.exec(text)) && (own = owner(m[1]))) {
+      at = before(m[1], "->");
+      if (!at || at.t !== "var") { return null; }
+      list = sig.filter(function (k, i) { return k.t === "var" && (sig[i + 1] || {}).v === "="; }).map(function (k) { return k.v; });
+      name = m[2] === "null" && list.indexOf(at.v) === -1 && nearest(at.v, list);
+      if (name) { return say("The variable " + chip(at.v) + " has no value yet. Did you mean " + chip(name) + "?"); }
+      return say(own === "PDO" ? chip(at.v) + " is not an open database. First write " + chip(at.v + " = new PDO(...);") : chip(at.v) + " is " + kind(m[2]) + ", not the result of a query. Keep the result first, such as " + chip("$result = $db->query($sql);"));
+    }
+    if (/array offset on false/.test(text) && sig.some(function (k) { return k.v === "fetch"; })) { return say("There is no row here. The query found nothing, or " + chip("fetch()") + " has already given you the last row."); }
+    if ((m = /Undefined array key "(\w+)"/.exec(text)) && sig.some(function (k) { return /^fetch(All)?$/.test(k.v); }) && !here.some(function (k) { return /^\$_/.test(k.v); })) {
+      at = here.filter(function (k, i) { return k.t === "str" && k.v.slice(1, -1) === m[1] && (here[i - 1] || {}).v === "["; })[0];
+      list = [];
+      schemaOf(db).tables.forEach(function (t) { t.columns.forEach(function (c) { list.push(c.name); }); });
+      sql = sqlOf(sig, line);
+      if (sql && list.indexOf(m[1]) !== -1) { return say("The query did not ask for the column " + chip(m[1]) + ". Add it after " + chip("SELECT") + "."); }
+      name = nearest(m[1], list);
+      if (name) { return say("The row has no column " + chip(m[1]) + ". Did you mean " + chip(name) + "?"); }
+    }
+    if (/Invalid parameter number|column index out of range/.test(text)) { return say("The values do not match the names in the SQL. Each name, such as " + chip(":id") + ", needs one value with the same name."); }
+    if (/PDOStatement::execute\(\).*must be of type/.test(text)) { return say("Give " + chip("execute()") + " an array, even for one value: " + chip("execute([\"id\" => $id])") + "."); }
+    if (/PDO::(query|exec|prepare)\(\).*(must not be empty|expects at least 1)/.test(text)) { return say("There is no SQL here. Write a query as text in the brackets."); }
+    if ((m = /^PDOException: SQLSTATE\[\w+\]: (?:General error|Integrity constraint violation|[\w ]+): \d+ ([\s\S]*)$/.exec(text))) {
+      name = emptyFile(sig, db);
+      if (name && /no such table/.test(m[1])) { name.file = err.file; return name; }
+      sql = sqlOf(sig, line);
+      if (sql && G.SqlRun && G.SqlRun.explain) {   // the same sentences as in the SQL courses
+        own = dsnOf(sig);
+        at = G.SqlRun.explain({ message: m[1] }, sql.v.slice(1, sql.closed ? -1 : undefined), schemaOf(db, own && (db || []).some(function (f) { return f.file === own.name; }) ? own.name : ""));
+        return say(at.html.replace(/the Tables panel/g, "the Database tab").replace(/,? or press Reset database[^.]*\./i, ".").replace(/ Press Reset database[^.]*\./i, ""), sql.line + Math.max(at.line || 1, 1) - 1);
+      }
+      return say("The database says: " + esc(m[1]) + ".");
+    }
+    return null;
+  }
+  // Mistakes with -> and with SQL in the code, which stop PHP from reading it. k: the token PHP did not expect
+  function objectHelp(sig, k, line) {
+    var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], open;
+    function say(html, l) { return { line: l || line, html: html }; }
+    if (!tok || !prev) { return null; }
+    if (tok.v === "=>" && prev.t === "var" && sig[k + 1] && owner(sig[k + 1].v)) { return say("Write the arrow with a minus sign: " + chip(prev.v + "->" + sig[k + 1].v + "()") + "."); }
+    if (tok.v === ">" && prev.v === "-" && before && before.t === "var") { return say("Write the arrow " + chip("->") + " with no space in it."); }
+    for (open = k; open >= 0; open = opener(sig, open)) {   // ->query(SELECT ...)
+      if (sig[open].v === "(" && sig[open + 1] && sig[open + 1].t === "id" && SQL_START.test(sig[open + 1].v + " ") && sig[open - 1] && /^(query|prepare|exec)$/i.test(sig[open - 1].v)) {
+        return say("SQL is text in PHP, so put quote marks around the whole query.", sig[open + 1].line);
+      }
+    }
+    if (prev.v === "=" && tok.t === "id" || before && before.v === "=" && prev.t === "id" && SQL_START.test(prev.v + " ")) {   // $sql = SELECT * FROM games;
+      if (SQL_START.test((before && before.v === "=" ? prev.v : tok.v) + " ")) { return say("SQL is text in PHP, so put quote marks around the whole query."); }
+    }
+    return null;
+  }
+
   // Errors about arrays while the page runs. sig: the tokens. Returns one sentence as HTML, or null
   function arrayErrors(text, sig, line) {
     var m, here = [], items = {};
@@ -658,7 +774,7 @@
   function namedKeys(sig, name) { var i = firstList(sig, name); return i !== -1 && sig[i + 1].v === "=>"; }
 
   // err: one item from readLog. code: the text of the file it is in. files: every file of the page. Returns { line, file, html }
-  function explain(err, code, files) {
+  function explain(err, code, files, db) {
     var msg = err.message, m, line = err.line, out = function (html, l, file) { return { line: l || line, file: file || err.file, html: html }; };
     code = code || "";
     if (/^(Parse|Syntax) error$/.test(err.level) || /^syntax error|^Unclosed|^Unmatched/.test(msg)) {
@@ -674,6 +790,8 @@
     var text = msg.replace(/^Uncaught /, "");
     var site = files || {}, ours;
     if (!files) { site[err.file] = code; }
+    ours = dbErrors(text, err, codeOf(site[err.file]), db);
+    if (ours) { return ours; }
     ours = formErrors(text, err, site);
     if (ours) { return out(ours); }
     var array = arrayErrors(text, scan(code).filter(function (k) { return k.t !== "com" && k.t !== "html"; }), line);
@@ -722,11 +840,11 @@
     if (/UnhandledMatchError/.test(text)) { return out("No line of the " + chip("match") + " fits this value. Add a " + chip("default") + " line."); }
     return out("PHP says: " + esc(text.replace(/^(?:[A-Z]\w*)?(?:Error|Exception): /, "")) + ".");
   }
-  // The help to show for a run: one sentence for each line with an error, three at most. files: the job's files
-  function help(errors, files) {
+  // The help to show for a run: one sentence for each line with an error, three at most. files: the job's files. db: the databases after the run
+  function help(errors, files, db) {
     var list = [], seen = {};
     errors.slice().reverse().forEach(function (e) {   // include gives two warnings, and the second one is clearer
-      var h = explain(e, (files || {})[e.file] || "", files), key = h.file + ":" + h.line;
+      var h = explain(e, (files || {})[e.file] || "", files, db), key = h.file + ":" + h.line;
       if (!seen[key]) { seen[key] = true; list.unshift(h); }
     });
     return list.slice(0, 3);
@@ -798,7 +916,7 @@
 
   // ended: true when the run was stopped at its limit. files: every file of the page (optional), for functions in other files
   // visit: what was sent to the page (the pretend browser)
-  function tips(code, html, ended, files, visit) {
+  function tips(code, html, ended, files, visit, db) {
     var list = [], toks = scan(code), hasPhp = toks.some(function (k) { return k.t === "tag"; }), m;
     if ((m = /<\?(?!php\b|=|xml)/i.exec(code))) { list.push({ line: lineAt(code, m.index), html: "Start PHP code with " + chip("<?php") + ". " + chip("<?") + " on its own is not enough." }); }
     else if (!hasPhp && (m = /^[ \t]*(echo\b|print\b|\$\w+\s*=)/m.exec(code))) { list.push({ line: lineAt(code, m.index + m[0].length), html: "This is sent as plain text, because PHP never started. Put " + chip("<?php") + " before your code." }); }
@@ -840,6 +958,7 @@
       }
     });
     list = list.concat(functionTips(code, files), files ? formTips(code, files, html, visit) : []);
+    if ((m = db && emptyFile(codeOf(code), db))) { list.unshift(m); }
     if (!list.length && html !== undefined && hasPhp && !html.trim()) { list.push({ line: 0, html: "Your code ran, but it sent nothing. Use " + chip("echo") + " to send something to the page." }); }
     return list;
   }
@@ -923,6 +1042,40 @@
     if (/^\s*post\s*$/i.test(method)) { to.method = "POST"; to.body = data; } else { to.query = data; }
     return to;
   }
+  // The Database tab: a button for each table, then its rows. db: from run. The table that is open stays open after the next run
+  G.PhpRun.showDb = function (box, db) {
+    function add(to, tag, cls, text) { var x = document.createElement(tag); if (cls) { x.className = cls; } if (text != null) { x.textContent = text; } to.appendChild(x); return x; }
+    var all = [], many = (db || []).length > 1;
+    (db || []).forEach(function (f) { f.tables.forEach(function (t) { all.push({ key: f.file + "/" + t.name, label: (many ? f.file + ": " : "") + t.name, t: t }); }); });
+    box.textContent = "";
+    (db || []).filter(function (f) { return f.error || !f.tables.length; }).forEach(function (f) { add(box, "p", "hc-sqlnote", f.file + (f.error ? " cannot be read. It is not a database, or it is damaged." : " is an empty database. It has no tables.")); });
+    if (!all.length) { if (!box.firstChild) { add(box, "p", "hc-sqlnote", "There is no database to show."); } return; }
+    var bar = add(box, "div", "hc-dbbar"), foot = null, wrap = null;
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Tables");
+    all.forEach(function (a) {
+      a.b = add(bar, "button", "hc-dbbtn", a.label);
+      a.b.type = "button";
+      a.b.addEventListener("click", function () { box.phpTable = a.key; draw(a); });
+    });
+    function draw(a) {
+      var t = a.t, n = Number(t.count);
+      all.forEach(function (x) { x.b.setAttribute("aria-pressed", String(x === a)); });
+      if (wrap) { wrap.remove(); foot.remove(); }
+      foot = add(box, "p", "hc-sqlnote", (n === 1 ? "1 row" : n.toLocaleString("en-GB") + " rows") + (n > t.rows.length ? ". This shows the first " + t.rows.length + "." : ""));
+      wrap = add(box, "div", "hc-sqltable-wrap hc-dbrows");
+      wrap.tabIndex = 0;
+      wrap.setAttribute("role", "region");
+      wrap.setAttribute("aria-label", "Rows of " + t.name);
+      var table = add(wrap, "table", "hc-sqltable"), tr = add(add(table, "thead"), "tr"), body = add(table, "tbody");
+      t.columns.forEach(function (c) { add(tr, "th", "", c).scope = "col"; });
+      t.rows.forEach(function (r) {
+        tr = add(body, "tr");
+        r.forEach(function (v) { add(tr, "td", v === null ? "is-null" : typeof v === "number" ? "is-num" : "", v === null ? "NULL" : v); });
+      });
+    }
+    draw(all.filter(function (a) { return a.key === box.phpTable; })[0] || all[0]);
+  };
   G.PhpRun.web = { host: HOST, address: address, sending: sending };
 
   /* ---------- 5. The engine ---------- */
@@ -930,6 +1083,7 @@
   var SRC = document.currentScript && document.currentScript.src || "js/php-run.js";
   var query = (/\?.*$/.exec(SRC) || [""])[0], base = SRC.replace(/[^/]*$/, "");
   var LIMIT = 5000;
+  var dbFiles = null, dbData = null;   // PHP and SQL: { "shop.db": address of the file }, and its bytes once they are here
   var worker = null, module = null, state = { state: "none", loaded: 0, total: 0, message: "" }, watchers = [], waiting = null, timer = null, nextId = 1;
   var FAILS = {
     network: "PHP could not be downloaded. Check your internet connection, then press Run again.",
@@ -961,6 +1115,16 @@
   }
   function broken(message) { end(); set("failed", { message: message }); finish({ html: "", errors: [], ended: "engine", message: message, ms: 0 }); }
 
+  function getData() {   // the database files, one time for each page
+    if (!dbFiles || dbData) { return Promise.resolve(); }
+    var names = Object.keys(dbFiles);
+    return Promise.all(names.map(function (n) {
+      return fetch(dbFiles[n]).then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.arrayBuffer(); });
+    })).then(function (all) {
+      dbData = {};
+      all.forEach(function (b, k) { dbData[names[k]] = new Uint8Array(b); });
+    });
+  }
   function load() {
     if (worker) { return; }
     set("loading");
@@ -973,32 +1137,39 @@
       if (d.type === "progress") { set("loading", { loaded: d.loaded, total: d.total }); }
       else if (d.type === "starting") { set("starting"); }
       else if (d.type === "module") { module = d.module; }
-      else if (d.type === "ready") { set("ready", { ms: d.ms }); send(); }
+      else if (d.type === "ready") {
+        if (!dbFiles || dbData) { set("ready", { ms: d.ms }); send(); return; }
+        getData().then(function () { if (mine === worker) { set("ready", { ms: d.ms }); send(); } }, function () { if (mine === worker) { broken(FAILS.network); } });
+      }
       else if (d.type === "failed") { broken(FAILS[d.message] || "PHP could not start on this device (" + d.message + ")."); }
       else if (!waiting || d.id !== waiting.id) { return; }
       else if (d.type === "flood") { kill("flood", d.html); }
       else if (d.type === "done") {
         if (d.broken) { kill(/Out of memory/.test(d.log) ? "memory" : "crash", d.html); return; }
-        finish({ html: tidy(d.html), errors: readLog(d.log), ended: "", ms: d.ms });
+        finish({ html: tidy(d.html), errors: readLog(d.log), ended: "", ms: d.ms, db: d.db || null });
       }
     };
-    worker.postMessage({ op: "load", module: module });
+    worker.postMessage({ op: "load", module: module, db: !!dbFiles });
   }
   function send() {   // the time limit starts when PHP is ready, not while it downloads
     if (!waiting || waiting.sent) { return; }
     waiting.sent = true;
+    if (dbData) { waiting.msg.data = dbData; }
     worker.postMessage(waiting.msg);
     timer = setTimeout(function () { kill("time"); }, LIMIT);
   }
 
   function fromObject(o) { return encode(Object.keys(o || {}).map(function (k) { return [k, o[k]]; })); }
   G.PhpRun.load = load;
+  // PHP and SQL: call this before load(). Every run then starts with a fresh copy of these files: { "shop.db": "/files/sql-course/shop-small.db" }
+  G.PhpRun.database = function (list) { dbFiles = list; dbData = null; };
   G.PhpRun.state = function () { return state; };
   G.PhpRun.watch = function (fn) { watchers.push(fn); fn(state); return function () { watchers = watchers.filter(function (x) { return x !== fn; }); }; };
   G.PhpRun.busy = function () { return !!waiting; };
   // job: { files: { "index.php": code }, main, query, body, method, keep }. query and body are the raw text of a form ("game=Maze&qty=2");
   // get and post: the same as objects ({ game: "Maze" })
-  // cb({ html, errors, ended: "" | "time" | "stopped" | "flood" | "memory" | "crash" | "engine", message, ms })
+  // cb({ html, errors, ended: "" | "time" | "stopped" | "flood" | "memory" | "crash" | "engine", message, ms, db })
+  // db: what is in the database files after the run (READ in js/php-worker.js), or null
   G.PhpRun.run = function (job, cb) {
     if (waiting) { return false; }
     var id = nextId++;
@@ -1078,6 +1249,8 @@
        submit: { fill: { game: "Maze" }, open: "index.php?x=1" (optional), checks: [...] }: opens the page, fills in the learner's own form by
          the names of its boxes, sends it with its own method and action, then every inner check must pass on the answer page
          first: [{ who: "Ana" }] (optional): sends the form with these values before that. Files that the page saves stay between the sends
+       table: { table: "games", count (optional), row: { title: "Lava Maze", price: 9.99 } (optional), lacks: true (optional: no row like that),
+         db (optional: the file name) }: the database after the run. In "submit" and "with" it is the database after that visit
      Every check that looks at one file takes "file" (default: the main file) */
   G.PhpRun.mark = function (checks, job, r, runChecks, callback) {
     var main = job.main || "index.php", out = [], n = 0;
@@ -1094,6 +1267,17 @@
       if (r.ended && /^(var|call|with|submit)$/.test(c.type)) { done(false); return; }   // the page never ends: do not wait for it again
       var code = String(job.files[c.file || main] || ""), toks = scan(code), typed, k;
       switch (c.type) {
+      case "table":
+        var found = null;
+        (r.db || []).forEach(function (f) { if (!c.db || f.file === c.db) { f.tables.forEach(function (t) { if (t.name.toLowerCase() === c.table.toLowerCase()) { found = found || t; } }); } });
+        k = found && c.row ? found.rows.some(function (row) {
+          return Object.keys(c.row).every(function (col) {
+            var v = row[found.columns.indexOf(col)], want = c.row[col];
+            return found.columns.indexOf(col) !== -1 && (want === null || v === null ? v === want : typeof want === "number" ? v !== "" && Math.abs(Number(v) - want) < 1e-6 : loose(v) === loose(want));
+          });
+        }) : true;
+        done(!!found && (c.count == null || Number(found.count) === c.count) && (c.lacks ? !k : k));
+        return;
       case "runs": done(!r.errors.length && !r.ended); return;
       case "shows":
         var page = wordsOf(r.html), at = 0;
