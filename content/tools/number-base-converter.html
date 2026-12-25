@@ -1,16 +1,23 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="nt" data-numtool="base" hidden>
-<div class="nt-controls">
-<div><label for="nb-from">Select the number system</label>
-<select id="nb-from" class="pdf-text" data-from><option value="10" selected>Denary (base 10)</option><option value="2">Binary (base 2)</option><option value="16">Hexadecimal (base 16)</option><option value="8">Octal (base 8)</option><option value="custom">Another base</option></select></div>
-<div data-custom-wrap hidden><label for="nb-custom">Base (2 to 36)</label>
-<input type="number" id="nb-custom" class="pdf-text" data-custom min="2" max="36" step="1" value="5" inputmode="numeric"></div>
-<div><label for="nb-input">Number</label>
-<input type="text" id="nb-input" class="pdf-text" data-input autocomplete="off" spellcheck="false"></div>
-<div><label for="nb-extra">Also show in base (optional)</label>
-<select id="nb-extra" class="pdf-text" data-extra><option value="" selected>None</option><option value="3">Base 3</option><option value="4">Base 4</option><option value="5">Base 5</option><option value="6">Base 6</option><option value="7">Base 7</option><option value="9">Base 9</option><option value="11">Base 11</option><option value="12">Base 12</option><option value="13">Base 13</option><option value="14">Base 14</option><option value="15">Base 15</option><option value="17">Base 17</option><option value="18">Base 18</option><option value="19">Base 19</option><option value="20">Base 20</option><option value="21">Base 21</option><option value="22">Base 22</option><option value="23">Base 23</option><option value="24">Base 24</option><option value="25">Base 25</option><option value="26">Base 26</option><option value="27">Base 27</option><option value="28">Base 28</option><option value="29">Base 29</option><option value="30">Base 30</option><option value="31">Base 31</option><option value="32">Base 32</option><option value="33">Base 33</option><option value="34">Base 34</option><option value="35">Base 35</option><option value="36">Base 36</option></select></div>
+<div class="nt-conv">
+<div class="nt-chips" data-examples><span>Try:</span></div>
+<div class="nt-pair">
+<div><label for="nb-from">From</label>
+<select id="nb-from" class="pdf-text" data-from><option value="10" selected>Denary (10)</option><option value="2">Binary (2)</option><option value="16">Hex (16)</option><option value="8">Octal (8)</option><option value="custom">Another base</option></select></div>
+<div class="nt-swaprow"><button type="button" class="nt-chip" data-swap>&#8645; Swap From and To</button></div>
+<div><label for="nb-to">To</label>
+<select id="nb-to" class="pdf-text" data-to><option value="2" selected>Binary (2)</option><option value="10">Denary (10)</option><option value="16">Hex (16)</option><option value="8">Octal (8)</option><option value="ascii">ASCII text</option><optgroup label="Other bases"><option value="3">Base 3</option><option value="4">Base 4</option><option value="5">Base 5</option><option value="6">Base 6</option><option value="7">Base 7</option><option value="9">Base 9</option><option value="11">Base 11</option><option value="12">Base 12</option><option value="13">Base 13</option><option value="14">Base 14</option><option value="15">Base 15</option><option value="17">Base 17</option><option value="18">Base 18</option><option value="19">Base 19</option><option value="20">Base 20</option><option value="21">Base 21</option><option value="22">Base 22</option><option value="23">Base 23</option><option value="24">Base 24</option><option value="25">Base 25</option><option value="26">Base 26</option><option value="27">Base 27</option><option value="28">Base 28</option><option value="29">Base 29</option><option value="30">Base 30</option><option value="31">Base 31</option><option value="32">Base 32</option><option value="33">Base 33</option><option value="34">Base 34</option><option value="35">Base 35</option><option value="36">Base 36</option></optgroup></select></div>
 </div>
-<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>Reset</button></div>
+<div data-custom-wrap hidden><label for="nb-custom">From base (2 to 36)</label>
+<input type="number" id="nb-custom" class="pdf-text" data-custom min="2" max="36" step="1" value="5" inputmode="numeric"></div>
+<div><label for="nb-input">Enter number</label>
+<input type="text" id="nb-input" class="pdf-text nt-big" data-input autocomplete="off" spellcheck="false"></div>
+<div class="nt-bits" data-bits><p>Or flip the bits (0 to 255):</p><div class="nt-bitrow" data-bitrow></div></div>
+<div class="nt-resultbox"><div class="nt-boxhead"><label for="nb-output">Result</label><span data-output-copy></span></div>
+<textarea id="nb-output" class="pdf-text nt-textarea nt-big nt-one" data-output rows="2" readonly></textarea></div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>&times; Reset</button></div>
+</div>
 <p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
 <div data-results-wrap hidden><div class="table-wrap"><table class="lesson-table nt-table nt-results"><thead><tr><th>Number system</th><th>Result</th><th><span class="visually-hidden">Copy</span></th></tr></thead><tbody data-results></tbody></table></div></div>
 <p class="nt-note" data-note></p>
@@ -21,14 +28,24 @@
 <div data-steps></div>
 </div>
 </details>
+<details class="nt-working" data-practice><summary>Test yourself</summary>
+<div class="nt-working-body">
+<p class="nt-total" data-question></p>
+<div class="nt-quiz"><input type="text" class="pdf-text" data-answer aria-label="Your answer" autocomplete="off" spellcheck="false">
+<button type="button" class="quiz-button" data-check>Check</button><button type="button" class="quiz-button pdf-secondary" data-next>New question</button></div>
+<p class="nt-total" data-feedback role="status"></p>
+<p class="nt-hint" data-score>Score: 0 out of 0</p>
+</div>
+</details>
 </div>
 
 <h2>How to convert between binary, denary and hexadecimal</h2>
 <ol>
-<li>Type your number in the <strong>Number</strong> box.</li>
-<li>Choose the number system it is written in. Binary is base 2, denary is the everyday base 10, octal is base 8 and hexadecimal is base 16.</li>
-<li>The table shows the same number in binary, denary, hexadecimal and octal. Press <strong>Copy</strong> to copy one of the answers.</li>
+<li>Choose the number system your number is written in under <strong>From</strong>, and the one you want under <strong>To</strong>. Binary is base 2, denary is the everyday base 10, octal is base 8 and hexadecimal is base 16.</li>
+<li>Type your number in the <strong>Enter number</strong> box. The result appears straight away. <strong>Swap From and To</strong> turns the conversion round. For numbers up to 255 you can also flip the bit switches.</li>
+<li>The table shows the same number in binary, denary, hexadecimal and octal, and as ASCII text (each group of 8 bits is one character). Numbers up to 16,777,215 (FFFFFF) are also shown as a <strong>hex colour</strong>. Press <strong>Copy</strong> to copy one of the answers.</li>
 <li>Open <strong>Show the working</strong> to see how the answer is found, step by step. You can change which number system the working shows.</li>
+<li>Open <strong>Test yourself</strong> to practise converting and keep score.</li>
 </ol>
 
 <h2>Worked example</h2>
