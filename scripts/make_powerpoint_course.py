@@ -7,11 +7,17 @@ from pathlib import Path
 from make_powerpoint_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "powerpoint-course"
-BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides", 3: "section-3-text-on-slides", 4: "section-4-themes-and-backgrounds", 5: "section-5-pictures"}   # section number -> its picture
+BUILT = {1: "section-1-meet-powerpoint", 2: "section-2-working-with-slides", 3: "section-3-text-on-slides", 4: "section-4-themes-and-backgrounds", 5: "section-5-pictures", 6: "section-6-shapes-and-text-boxes", 7: "section-7-tables-and-charts", 8: "section-8-transitions-and-animations", 9: "section-9-ready-to-present", 10: "section-10-final-project"}   # section number -> its picture
+HALF = set()   # sections with lessons but no notes page and practice files yet
 PRACTICE_TEXT = {2: "It has another mixed-up talk, about starting a book club, so you can do the same jobs in the real program.",
                  3: "It is another talk with too much text, about baking bread, so you can do the same jobs in the real program.",
                  4: "It is another talk with a mix of looks, about looking after a bike, so you can do the same jobs in the real program.",
-                 5: "It is another talk with picture problems, about a walk around a lake, so you can do the same jobs in the real program."}   # when the practice file is not the project
+                 5: "It is another talk with picture problems, about a walk around a lake, so you can do the same jobs in the real program.",
+                 6: "It is another talk with a diagram to finish, about a class library, so you can do the same jobs in the real program.",
+                 7: "It is another talk with a plan, a price list and two charts to repair, about a recycling week, so you can do the same jobs in the real program.",
+                 8: "It is another quiz show with too much movement, about a quiz night in a library, so you can do the same jobs in the real program.",
+                 9: "It is another talk that is nearly finished, about an open day at a lighthouse, so you can do the same jobs in the real program.",
+                 10: "It has the plain slides of another talk, about a dog walking group, so you can do the same jobs in the real program."}   # when the practice file is not the project
 SECTIONS = [
     ("Meet PowerPoint", "Find out what slides are for, find your way around the PowerPoint window, type on slides, add new ones, run the slide show and save."),
     ("Working with Slides", "Choose slide layouts, copy, delete and move slides, and plan a talk with one idea on each slide."),
@@ -56,6 +62,8 @@ for n, (title, summary) in enumerate(SECTIONS, 1):
         sec.update({"picture": {"src": f"powerpoint-course/{BUILT[n]}.svg", "width": 480, "height": 340, "alt": ALT[BUILT[n]]},
                     "file": f"section-{n}.json", "notes": f"notes-{n}.json",
                     "practice": {"file": f"powerpoint-course/section-{n}-practice.pptx", "answer": f"powerpoint-course/section-{n}-model-answer.pptx"}})
+    if n in HALF:
+        del sec["notes"], sec["practice"]
     if n in PRACTICE_TEXT:
         sec["practice"]["text"] = PRACTICE_TEXT[n]
     course["sections"].append(sec)

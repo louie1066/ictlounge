@@ -1,0 +1,1779 @@
+{
+ "lessons": [
+  {
+   "id": "sums-and-brackets",
+   "title": "Sums and Brackets",
+   "summary": "Add, subtract, multiply and divide in PHP, and use brackets to choose what comes first.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "PHP does the sums",
+     "html": "<p>A shop needs sums: a total, a discount, half the price. You write the sum, and PHP works it out.</p><p>Each sum needs an <strong>operator</strong>. You know <code>+</code> and <code>-</code> from maths.</p><!--term--><p>To <strong>multiply</strong>, use a star: <code>*</code>.</p><!--term--><p>To <strong>divide</strong>, use a forward slash: <code>/</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Operator",
+       "say": "A sign that tells PHP which sum to do.",
+       "eg": "+ - * /"
+      },
+      {
+       "word": "Multiply",
+       "say": "Use a star, not the letter x.",
+       "eg": "$price * 3",
+       "mark": "*"
+      },
+      {
+       "word": "Divide",
+       "say": "Use a forward slash.",
+       "eg": "$price / 2",
+       "mark": "/"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-operators.svg",
+      "alt": "The four signs for sums in PHP. Plus adds: 10 + 5 is 15. A minus sign takes away: 10 - 5 is 5. A star multiplies: 10 * 5 is 50. A forward slash divides: 10 / 5 is 2.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$price = 10;",
+      "echo $price + 5 . \" \";",
+      "echo $price * 3 . \" \";",
+      "echo $price / 4;"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows three answers.</li><li>PHP does the sum first. Then the dot joins a space to the answer.</li><li>Change <code>$price</code> to 20 and run it again. All three answers change.</li></ul>",
+     "cheat": [
+      {
+       "code": "$price * 3",
+       "say": "Multiplies $price by 3."
+      },
+      {
+       "code": "$price / 2",
+       "say": "Divides $price by 2."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "One game costs $price. Which one gives the cost of 4 games?",
+     "options": [
+      "$price * 4",
+      "$price x 4",
+      "$price / 4",
+      "$price . 4"
+     ],
+     "answer": 0,
+     "explain": "The star multiplies. PHP does not know the letter x as a sign, and the dot joins text.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Which part comes first?",
+     "html": "<p>PHP does not always go from left to right. It multiplies and divides first. Then it adds and subtracts.</p><p>Do you want another part first? Put that part in <strong>brackets</strong>.</p><!--term--><p>One sum has no answer: you cannot divide by zero. PHP stops with a fatal error.</p>",
+     "terms": [
+      {
+       "word": "Brackets",
+       "say": "PHP works out this part first.",
+       "eg": "(10 + 5) * 2",
+       "mark": "(10 + 5)"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-order-of-sums.svg",
+      "alt": "The same numbers in two sums. Without brackets, in 10 + 5 * 2, PHP first works out 5 * 2, which is 10. Then 10 + 10 gives 20. With brackets, in (10 + 5) * 2, PHP first works out 10 + 5, which is 15. Then 15 * 2 gives 30.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "echo 10 + 5 * 2;",
+      "echo \" \";",
+      "echo (10 + 5) * 2;"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>20 30</code>.</li><li>Line 2: PHP works out <code>5 * 2</code> first, and then adds 10.</li><li>Line 4: PHP works out <code>10 + 5</code> first, and then multiplies by 2.</li></ul>",
+     "cheat": [
+      {
+       "code": "(10 + 5) * 2",
+       "say": "Brackets: PHP works out this part first."
+      }
+     ],
+     "remember": [
+      "PHP multiplies and divides before it adds and subtracts.",
+      "Put brackets around the part you want first.",
+      "Do not put quote marks around a sum: <code>\"5 + 3\"</code> is only text.",
+      "You cannot divide by zero."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "10",
+      "90",
+      "50",
+      "20 - 2 * 5"
+     ],
+     "answer": 0,
+     "explain": "PHP multiplies first: 2 * 5 is 10. Then 20 - 10 is 10.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "echo 20 - 2 * 5;"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "5 + 3",
+      "8",
+      "53",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The sum is in quote marks, so PHP sees only text. It does not work it out.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "echo \"5 + 3\";"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A game costs $price and a case costs $box. You buy both, two times. Which sum is right?",
+     "options": [
+      "($price + $box) * 2",
+      "$price + $box * 2",
+      "$price * 2 + $box",
+      "($price * $box) + 2"
+     ],
+     "answer": 0,
+     "explain": "Add the two prices first, in brackets. Then multiply by 2. Without brackets, PHP multiplies only $box.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Add 4 to $a first. Then multiply by 2. The page must show 20.",
+     "code": [
+      "<?php",
+      "$a = 6;",
+      "$sum = [[(]]$a + 4[[)]] [[*]] 2;",
+      "echo $sum;"
+     ],
+     "extra": [
+      "x",
+      "/"
+     ],
+     "explain": "The brackets make PHP add first: 6 + 4 is 10. Then 10 * 2 is 20."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong sign",
+     "html": "<p>This page should show the cost of 3 games. Press <strong>Run</strong> and read the yellow box. Change one sign.</p>",
+     "starter": [
+      "<?php",
+      "$price = 15;",
+      "$total = $price x 3;",
+      "echo $total;"
+     ],
+     "hint": "Which sign multiplies in PHP? It is not the letter x.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "var",
+       "name": "$total",
+       "is": 45,
+       "label": "$total holds 45",
+       "fail": "At the end of the page, <code>$total</code> must hold <code>45</code>."
+      },
+      {
+       "type": "shows",
+       "text": "45",
+       "label": "The page shows: 45",
+       "fail": "The page must show <code>45</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$price": 20
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "60",
+         "label": "The page shows: 60",
+         "fail": "The page must show <code>60</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for another price too",
+       "fail": "Use <code>$price</code> in the sum. Do not type the answer."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$price = 15;",
+      "$total = $price * 3;",
+      "echo $total;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: half price",
+     "html": "<p>Today, everything is half price. A customer buys two games.</p><ul><li>Make <code>$total</code>. Add <code>$lava</code> and <code>$star</code>, then divide by 2.</li><li>Do it in <strong>one sum</strong>. Which part must come first?</li><li>Send <code>$total</code>. The page must show <code>17</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "$lava = 20;",
+      "$star = 14;"
+     ],
+     "hint": "Put $lava + $star in brackets. Then write / 2 after the brackets.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$total",
+       "is": 17,
+       "label": "$total holds half of both prices",
+       "fail": "At the end, <code>$total</code> must hold 17. Did you put <code>$lava + $star</code> in brackets?"
+      },
+      {
+       "type": "shows",
+       "text": "17",
+       "label": "The page shows: 17",
+       "fail": "The page must show <code>17</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$lava": 30,
+        "$star": 21
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "25.5",
+         "label": "The page shows: 25.5",
+         "fail": "The page must show <code>25.5</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for other prices too",
+       "fail": "Use <code>$lava</code> and <code>$star</code> in the sum. Do not type the prices or the answer."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$lava = 20;",
+      "$star = 14;",
+      "$total = ($lava + $star) / 2;",
+      "echo $total;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whole-boxes-and-leftovers",
+   "title": "Whole Boxes and Leftovers",
+   "summary": "Divide into whole numbers with intdiv, and find what is left over with %.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How many full boxes?",
+     "html": "<p>The shop has 17 games. One box holds 5 games. How many boxes are full?</p><p><code>17 / 5</code> gives <code>3.4</code>. But you cannot fill 3.4 boxes!</p><p>The function <strong>intdiv</strong> divides and gives only the whole number. Its name is short for integer division. An integer is a whole number.</p><!--term-->",
+     "terms": [
+      {
+       "word": "intdiv",
+       "say": "Divides and gives only the whole number.",
+       "eg": "intdiv(17, 5) gives 3",
+       "mark": "intdiv"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-divide-three-ways.svg",
+      "alt": "Three ways to divide 17 by 5. 17 / 5 gives the exact answer, 3.4. intdiv(17, 5) gives the full boxes, 3. 17 % 5 gives what is left over, 2.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$games = 17;",
+      "echo $games / 5 . \" \";",
+      "echo intdiv($games, 5);"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>3.4 3</code>.</li><li><code>intdiv</code> needs two numbers: what you divide, then what you divide by.</li><li>Change 17 to 19 and run it again. <code>19 / 5</code> is 3.8, but there are still only 3 full boxes.</li></ul>",
+     "cheat": [
+      {
+       "code": "intdiv($games, 5)",
+       "say": "Divides $games by 5 and gives only the whole number."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does intdiv(20, 6) give?",
+     "options": [
+      "3",
+      "3.33",
+      "4",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "6 goes into 20 three times: 3 * 6 is 18. intdiv drops the rest. It does not round up.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "How many are left?",
+     "html": "<p>Three boxes of 5 hold 15 games. So 2 of the 17 games are left over.</p><p>The sign <code>%</code> finds this number. It is called <strong>modulo</strong>. It has nothing to do with percent.</p><!--term--><p>The number left over is the <strong>remainder</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Modulo",
+       "say": "Gives what is left over after dividing.",
+       "eg": "17 % 5 gives 2",
+       "mark": "%"
+      },
+      {
+       "word": "Remainder",
+       "say": "The amount left over.",
+       "eg": "17 games in boxes of 5 leaves 2",
+       "mark": "leaves 2"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-boxes-left.svg",
+      "alt": "17 games are packed in boxes of 5. Three boxes are full, with 5 games in each. 2 games are left over. intdiv(17, 5) is 3 and 17 % 5 is 2.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$games = 17;",
+      "$boxes = intdiv($games, 5);",
+      "$left = $games % 5;",
+      "echo \"$boxes boxes, \";",
+      "echo \"$left left\";"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Change 17 to 23 and run it again. How many boxes are full, and how many games are left?</li></ul>",
+     "cheat": [
+      {
+       "code": "$games % 5",
+       "say": "Gives what is left over after dividing $games by 5."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "2",
+      "3",
+      "3.5",
+      "0.14"
+     ],
+     "answer": 0,
+     "explain": "4 goes into 14 three times: 3 * 4 is 12. From 12 to 14 there are 2 left.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "echo 14 % 4;"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "When nothing is left",
+     "html": "<p>Sometimes all the games fit. Then <code>%</code> gives 0. For example, <code>20 % 5</code> is 0.</p><p>This helps you find even numbers. An even number divides by 2 with nothing left, so <code>$n % 2</code> is 0. For an odd number, it is 1.</p><p>What if there are not enough games for one box? With 3 games and boxes of 5, there are 0 full boxes, and all 3 games are left.</p>",
+     "code": [
+      "<?php",
+      "echo 20 % 5 . \" \";",
+      "echo 8 % 2 . \" \";",
+      "echo 7 % 2 . \" \";",
+      "echo 3 % 5;"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>0 0 1 3</code>.</li><li>Line 3: 8 is even. Line 4: 7 is odd.</li><li>Line 5: 5 does not go into 3, so all 3 are left.</li></ul>",
+     "cheat": [
+      {
+       "code": "$n % 2",
+       "say": "Gives 0 for an even number and 1 for an odd number."
+      }
+     ],
+     "remember": [
+      "<code>/</code> gives the exact answer: <code>17 / 5</code> is 3.4.",
+      "<code>intdiv</code> gives the full boxes. <code>%</code> gives what is left.",
+      "If <code>$n % 2</code> is 0, the number is even.",
+      "Use whole numbers with <code>intdiv</code> and <code>%</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "For which number does $n % 2 give 0?",
+     "options": [
+      "36",
+      "15",
+      "21",
+      "7"
+     ],
+     "answer": 0,
+     "explain": "36 is even, so it divides by 2 with nothing left. The other three are odd, so they leave 1.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If 24 games go into boxes of 6, then 24 % 6 is 0.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "4 boxes of 6 hold all 24 games. Nothing is left over."
+    },
+    {
+     "type": "fill",
+     "ask": "A game lasts 90 minutes. Find the full hours and the minutes left.",
+     "code": [
+      "<?php",
+      "$mins = 90;",
+      "$h = [[intdiv]]($mins, 60);",
+      "$m = $mins [[%]] 60;",
+      "echo \"$h h $m min\";"
+     ],
+     "extra": [
+      "round",
+      "/"
+     ],
+     "explain": "intdiv gives 1 full hour. % gives the 30 minutes that are left."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: part of a box",
+     "html": "<p>The shop packs 20 games in boxes of 6. The page should show the number of <strong>full</strong> boxes: <code>3</code>. Press <strong>Run</strong> to see what it shows. Then fix line 3.</p>",
+     "starter": [
+      "<?php",
+      "$games = 20;",
+      "$boxes = $games / 6;",
+      "echo $boxes;"
+     ],
+     "hint": "Which function divides and gives only the whole number? Put $games and 6 in its brackets, with a comma between them.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$boxes",
+       "is": 3,
+       "label": "$boxes holds 3",
+       "fail": "At the end of the page, <code>$boxes</code> must hold <code>3</code>."
+      },
+      {
+       "type": "uses",
+       "word": "intdiv",
+       "min": 1,
+       "label": "Uses intdiv",
+       "fail": "Use <code>intdiv($games, 6)</code> to get only the whole number."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$games": 35
+       },
+       "checks": [
+        {
+         "type": "var",
+         "name": "$boxes",
+         "is": 5,
+         "label": "$boxes holds 5",
+         "fail": "At the end of the page, <code>$boxes</code> must hold <code>5</code>."
+        }
+       ],
+       "label": "It works for another number of games",
+       "fail": "Use <code>$games</code> in the brackets. Do not type the answer."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = 20;",
+      "$boxes = intdiv($games, 6);",
+      "echo $boxes;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: pack the cards",
+     "html": "<p>The shop has 50 cards. One pack holds 8 cards.</p><ul><li><code>$packs</code> holds the number of full packs.</li><li><code>$left</code> holds the number of cards left over.</li><li>Send both, so the page shows <code>6 packs, 2 left</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "$cards = 50;"
+     ],
+     "hint": "Use intdiv($cards, 8) for the packs and $cards % 8 for the cards that are left.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$packs",
+       "is": 6,
+       "label": "$packs holds 6",
+       "fail": "At the end of the page, <code>$packs</code> must hold <code>6</code>."
+      },
+      {
+       "type": "var",
+       "name": "$left",
+       "is": 2,
+       "label": "$left holds 2",
+       "fail": "At the end of the page, <code>$left</code> must hold <code>2</code>."
+      },
+      {
+       "type": "shows",
+       "text": "6 packs, 2 left",
+       "label": "The page shows: 6 packs, 2 left",
+       "fail": "The page must show <code>6 packs, 2 left</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$cards": 77
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "9 packs, 5 left",
+         "label": "The page shows: 9 packs, 5 left",
+         "fail": "The page must show <code>9 packs, 5 left</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for another number of cards",
+       "fail": "Use <code>$cards</code> in both sums, and send <code>$packs</code> and <code>$left</code>. Do not type the answers."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$cards = 50;",
+      "$packs = intdiv($cards, 8);",
+      "$left = $cards % 8;",
+      "echo \"$packs packs, \";",
+      "echo \"$left left\";"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adding-to-a-total",
+   "title": "Adding to a Total",
+   "summary": "Keep a running total with +=, and count up and down with ++ and --.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A total that grows",
+     "html": "<p>A customer puts one game after another in the basket. After each game, the total goes up. This is a <strong>running total</strong>.</p><!--term--><p>The sign <code>+=</code> adds a number to the value that is already in the variable.</p><!--term--><p>Start the total at 0, so there is a value to add to.</p>",
+     "terms": [
+      {
+       "word": "Running total",
+       "say": "A total that changes as you add to it.",
+       "eg": "$total += 5;",
+       "mark": "$total"
+      },
+      {
+       "word": "+=",
+       "say": "Adds to the value already in the variable.",
+       "eg": "$total += $price;",
+       "mark": "+="
+      }
+     ],
+     "image": {
+      "src": "php-course/php-running-total.svg",
+      "alt": "A running total in three steps. $total = 0 starts at 0. $total += 20 adds 20, so $total holds 20. $total += 15 adds 15, so $total holds 35.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$total = 0;",
+      "$total += 20;",
+      "$total += 15;",
+      "echo $total;"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>35</code>.</li><li><code>$total += 20;</code> is a short way to write <code>$total = $total + 20;</code></li><li>Add one more line, <code>$total += 5;</code>, above the <code>echo</code> line. Run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "$total += 5;",
+       "say": "Adds 5 to the value in $total."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "20",
+      "15",
+      "5",
+      "1055"
+     ],
+     "answer": 0,
+     "explain": "The total starts at 10. It grows to 15, and then to 20.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$total = 10;",
+      "$total += 5;",
+      "$total += 5;",
+      "echo $total;"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Take away, and count",
+     "html": "<p><code>-=</code> takes a number away from the value in the variable. Use it for stock or a discount.</p><!--term--><p>Adding 1 is so common that it has its own sign: <code>++</code>. Use it to count things.</p><!--term--><p><code>--</code> takes away 1.</p><!--term-->",
+     "terms": [
+      {
+       "word": "-=",
+       "say": "Takes away from the value in the variable.",
+       "eg": "$stock -= 2;",
+       "mark": "-="
+      },
+      {
+       "word": "++",
+       "say": "Adds 1.",
+       "eg": "$visits++;",
+       "mark": "++"
+      },
+      {
+       "word": "--",
+       "say": "Takes away 1.",
+       "eg": "$stock--;",
+       "mark": "--"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-short-sums.svg",
+      "alt": "Four short ways to change a variable that holds 5. $n += 2 gives 7. $n -= 2 gives 3. $n++ adds 1 and gives 6. $n-- takes away 1 and gives 4.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$stock = 10;",
+      "$stock -= 4;",
+      "$stock++;",
+      "$stock--;",
+      "$stock--;",
+      "echo $stock;"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>5</code>.</li><li>Follow the value line by line: 10, 6, 7, 6, 5.</li><li>Be careful with <code>=+</code>. It gives no error, but it puts a new value in. The old total is lost.</li></ul>",
+     "cheat": [
+      {
+       "code": "$stock -= 2;",
+       "say": "Takes 2 away from the value in $stock."
+      },
+      {
+       "code": "$visits++;",
+       "say": "Adds 1 to $visits."
+      },
+      {
+       "code": "$stock--;",
+       "say": "Takes 1 away from $stock."
+      }
+     ],
+     "remember": [
+      "Start a total at 0 before you add to it.",
+      "<code>$total += 5;</code> does the same job as <code>$total = $total + 5;</code>",
+      "Write <code>+=</code>, not <code>=+</code>. <code>=+</code> replaces the old value."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The shop sells one game. Which line takes 1 away from $stock?",
+     "options": [
+      "$stock--;",
+      "$stock - 1;",
+      "$stock++;",
+      "--1 $stock;"
+     ],
+     "answer": 0,
+     "explain": "$stock--; changes the variable. $stock - 1; works out an answer, but nobody keeps it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "3",
+      "11",
+      "8",
+      "5"
+     ],
+     "answer": 0,
+     "explain": "Look at the sign: it is =+, not +=. It puts the number 3 into $total, and the 8 is gone.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$total = 8;",
+      "$total =+ 3;",
+      "echo $total;"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? $count++; does the same job as $count = $count + 1;",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Both add 1 to the value in $count and keep the new value."
+    },
+    {
+     "type": "fill",
+     "ask": "Add a game to the basket: add its price to the total and count it.",
+     "code": [
+      "<?php",
+      "$total = 20;",
+      "$count = 1;",
+      "$total [[+=]] 12;",
+      "$count[[++]];",
+      "echo \"$count, $total\";"
+     ],
+     "extra": [
+      "=+",
+      "--"
+     ],
+     "explain": "+= adds 12 to the total, so it is 32. ++ adds 1 to the count, so it is 2."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the first game is free",
+     "html": "<p>The basket has two games, 24 and 10. The page should show <code>34</code>, but the first game is lost. There is no error message. Press <strong>Run</strong>, read the tip and fix one sign.</p>",
+     "starter": [
+      "<?php",
+      "$total = 0;",
+      "$total += 24;",
+      "$total =+ 10;",
+      "echo $total;"
+     ],
+     "hint": "Compare line 3 and line 4. The plus sign comes first.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$total",
+       "is": 34,
+       "label": "$total holds 34",
+       "fail": "At the end of the page, <code>$total</code> must hold <code>34</code>."
+      },
+      {
+       "type": "shows",
+       "text": "34",
+       "label": "The page shows: 34",
+       "fail": "The page must show <code>34</code>. Check the spelling."
+      },
+      {
+       "type": "uses",
+       "word": "+=",
+       "min": 2,
+       "label": "Uses += two times",
+       "fail": "Use <code>+=</code> on line 3 and on line 4."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$total = 0;",
+      "$total += 24;",
+      "$total += 10;",
+      "echo $total;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a full basket",
+     "html": "<p>Fill the basket with two games. The variables <code>$total</code> and <code>$count</code> start at 0.</p><ol><li>Add <code>$lava</code> to <code>$total</code>, and add 1 to <code>$count</code>.</li><li>Add <code>$frost</code> to <code>$total</code>, and add 1 to <code>$count</code>.</li><li>Take a discount of 5 away from <code>$total</code>.</li><li>Send both, so the page shows <code>2 games: 30</code>.</li></ol>",
+     "starter": [
+      "<?php",
+      "$lava = 20;",
+      "$frost = 15;",
+      "$total = 0;",
+      "$count = 0;"
+     ],
+     "hint": "Use += for the prices, ++ for the count and -= for the discount. Then send \"$count games: $total\".",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "+=",
+       "min": 1,
+       "label": "Uses +=",
+       "fail": "Add each price with <code>+=</code>."
+      },
+      {
+       "type": "uses",
+       "any": [
+        "++",
+        "+="
+       ],
+       "min": 4,
+       "label": "Adds to $total and $count for each game",
+       "fail": "For each game, write one line that adds the price and one line, <code>$count++;</code>, that counts it."
+      },
+      {
+       "type": "uses",
+       "word": "-=",
+       "min": 1,
+       "label": "Uses -=",
+       "fail": "Take the discount away with <code>$total -= 5;</code>"
+      },
+      {
+       "type": "var",
+       "name": "$count",
+       "is": 2,
+       "label": "$count holds 2",
+       "fail": "At the end of the page, <code>$count</code> must hold <code>2</code>."
+      },
+      {
+       "type": "var",
+       "name": "$total",
+       "is": 30,
+       "label": "$total holds 30",
+       "fail": "At the end of the page, <code>$total</code> must hold <code>30</code>."
+      },
+      {
+       "type": "shows",
+       "text": "2 games: 30",
+       "label": "The page shows: 2 games: 30",
+       "fail": "The page must show <code>2 games: 30</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$lava": 40,
+        "$frost": 32
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "2 games: 67",
+         "label": "The page shows: 2 games: 67",
+         "fail": "The page must show <code>2 games: 67</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for other prices too",
+       "fail": "Add <code>$lava</code> and <code>$frost</code> to the total. Do not type the prices."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$lava = 20;",
+      "$frost = 15;",
+      "$total = 0;",
+      "$count = 0;",
+      "$total += $lava;",
+      "$count++;",
+      "$total += $frost;",
+      "$count++;",
+      "$total -= 5;",
+      "echo \"$count games: $total\";"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "showing-prices",
+   "title": "Showing Prices",
+   "summary": "Show prices with two decimal places, commas and a currency sign.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A price needs two digits",
+     "html": "<p>Put the number 24.90 into a variable and send it. The page shows <code>24.9</code>. For PHP, the zero at the end means nothing. For a price, it looks wrong.</p><p>The function <strong>number_format</strong> writes a number neatly for people to read.</p><!--term--><p>It needs two arguments: the number, and how many <strong>decimal places</strong> you want.</p><!--term-->",
+     "terms": [
+      {
+       "word": "number_format",
+       "say": "Writes a number neatly for people to read.",
+       "eg": "number_format(24.9, 2) gives 24.90",
+       "mark": "number_format"
+      },
+      {
+       "word": "Decimal places",
+       "say": "How many digits come after the point.",
+       "eg": "24.90 has 2",
+       "mark": "90"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-number-format.svg",
+      "alt": "The parts of number_format(1250, 2). 1250 is the number, and 2 is the number of decimal places. The result is 1,250.00, with a comma after the 1 and two digits after the point.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$cost = 24.90;",
+      "echo $cost . \" \";",
+      "echo number_format($cost, 2);"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>24.9 24.90</code>.</li><li>Change the 2 to a 0 and run it again. Now there are no decimal places, and PHP rounds to 25.</li></ul>",
+     "cheat": [
+      {
+       "code": "number_format($price, 2)",
+       "say": "Writes the price with two decimal places, such as 24.90."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "5.00",
+      "5",
+      "5.2",
+      "52"
+     ],
+     "answer": 0,
+     "explain": "The 2 means two decimal places, so PHP adds a point and two zeros.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "echo number_format(5, 2);"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Big prices and the currency sign",
+     "html": "<p><code>number_format</code> also puts a comma in big numbers: 1250 becomes <code>1,250.00</code>.</p><p>Now the result is text for people, not a number for sums. So do all your sums first, and format the price last.</p><p>Join the currency sign with a dot. You can use <code>\"&euro;\"</code> or <code>\"&pound;\"</code> in the same way.</p>",
+     "image": {
+      "src": "php-course/php-format-last.svg",
+      "alt": "Three steps in order. First, do the sums: 24.9 times 3 is 74.7. Next, format the result: number_format gives 74.70. Last, show it on the page with a dollar sign: $74.70.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$price = 1250;",
+      "echo \"$\" .",
+      "  number_format($price, 2);"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>$1,250.00</code>.</li><li>Lines 3 and 4 are one statement. PHP reads on until the semicolon.</li><li>A dollar sign alone in quote marks is only text. It is not a variable.</li></ul>",
+     "cheat": [
+      {
+       "code": "\"$\" . number_format($price, 2)",
+       "say": "Puts a dollar sign in front of the price."
+      }
+     ],
+     "remember": [
+      "The 2 in <code>number_format($price, 2)</code> means two decimal places.",
+      "It adds commas to big numbers: 1250 becomes 1,250.00.",
+      "Do your sums first. Use <code>number_format</code> last, when you show the price.",
+      "Put the currency sign outside: <code>\"$\" . number_format($price, 2)</code>"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "$p holds 7.5. Which one gives $7.50?",
+     "options": [
+      "\"$\" . number_format($p, 2)",
+      "number_format(\"$\" . $p, 2)",
+      "\"$number_format($p, 2)\"",
+      "\"$\" + number_format($p, 2)"
+     ],
+     "answer": 0,
+     "explain": "Format the number first, then join the sign with a dot. number_format needs a number, and a function does not run inside quote marks.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "$t = number_format(1250, 2); Why is $t + 5 a mistake?",
+     "options": [
+      "$t holds text with a comma, not a plain number",
+      "$t is too big",
+      "number_format gives back 0",
+      "You cannot use + with a variable"
+     ],
+     "answer": 0,
+     "explain": "PHP reads only the 1 before the comma and gives a warning. Do the sum first, then format the answer.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? number_format($price, 2); changes the value in $price.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It gives back a new value, as strtoupper and trim do. $price stays the same."
+    },
+    {
+     "type": "fill",
+     "ask": "Format the price with two decimal places, then add a dollar sign.",
+     "code": [
+      "<?php",
+      "$price = 39.5;",
+      "$show = [[number_format]](",
+      "  $price, [[2]]",
+      ");",
+      "echo [[\"$\"]] . $show;"
+     ],
+     "extra": [
+      "round",
+      "39.50"
+     ],
+     "explain": "number_format gives 39.50. The dollar sign is text, so it goes in quote marks."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: formatted too early",
+     "html": "<p>A console costs 1250 and the postage is 5. The page should show <code>1,255.00</code>. Press <strong>Run</strong> and look at the answer. Then put lines 3 and 4 in the right order.</p>",
+     "starter": [
+      "<?php",
+      "$p = 1250;",
+      "$p = number_format($p, 2);",
+      "$p += 5;",
+      "echo $p;"
+     ],
+     "hint": "Do the sum first. Format the price just before you send it.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "shows",
+       "text": "1,255.00",
+       "label": "The page shows: 1,255.00",
+       "fail": "The page must show <code>1,255.00</code>. Check the spelling."
+      },
+      {
+       "type": "uses",
+       "word": "number_format",
+       "min": 1,
+       "label": "Uses number_format",
+       "fail": "Keep <code>number_format</code>, but use it after the sum."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$p": 2000
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "2,005.00",
+         "label": "The page shows: 2,005.00",
+         "fail": "The page must show <code>2,005.00</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for another price too",
+       "fail": "Add 5 to <code>$p</code>, then format <code>$p</code>. Do not type the answer."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$p = 1250;",
+      "$p += 5;",
+      "$p = number_format($p, 2);",
+      "echo $p;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a neat total",
+     "html": "<p>The page shows a total, but the gap is empty.</p><ol><li>Put the cost of all the games into <code>$total</code>: price times quantity.</li><li>Format it with two decimal places and keep the result in <code>$show</code>.</li><li>Fill the gap with a short echo, after the dollar sign. The page must show <code>Total: $25.50</code>.</li></ol>",
+     "starter": [
+      "<?php",
+      "$price = 8.5;",
+      "$qty = 3;",
+      "",
+      "?>",
+      "<p>Total: $</p>"
+     ],
+     "hint": "Use $total = $price * $qty; and $show = number_format($total, 2); Then put <?= $show ?> after the dollar sign.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$total",
+       "is": 25.5,
+       "label": "$total holds 25.5",
+       "fail": "At the end of the page, <code>$total</code> must hold <code>25.5</code>."
+      },
+      {
+       "type": "uses",
+       "word": "number_format",
+       "min": 1,
+       "label": "Uses number_format",
+       "fail": "Use <code>number_format($total, 2)</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Total: $25.50",
+       "label": "The paragraph shows: Total: $25.50",
+       "fail": "Put <code><?= $show ?></code> after <code>Total: $</code>"
+      },
+      {
+       "type": "with",
+       "set": {
+        "$price": 9.99,
+        "$qty": 200
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Total: $1,998.00",
+         "label": "The page shows: Total: $1,998.00",
+         "fail": "The page must show <code>Total: $1,998.00</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for other numbers too",
+       "fail": "Use <code>$price</code> and <code>$qty</code> in the sum, and send <code>$show</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$price = 8.5;",
+      "$qty = 3;",
+      "$total = $price * $qty;",
+      "$show = number_format(",
+      "  $total, 2",
+      ");",
+      "?>",
+      "<p>Total: $<?= $show ?></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rounding-and-random-numbers",
+   "title": "Rounding and Random Numbers",
+   "summary": "Round a number, and let PHP pick a random one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The nearest number",
+     "html": "<p>Players give a game 4.4 stars. You want to show whole stars. The function <strong>round</strong> gives the nearest whole number.</p><!--term--><p>You can also <strong>round to decimal places</strong>. Add a second number: <code>round(3.14159, 2)</code> gives <code>3.14</code>.</p><!--term--><p>What about 4.5? It is exactly in the middle. PHP rounds it up to 5.</p>",
+     "terms": [
+      {
+       "word": "round",
+       "say": "Gives the nearest whole number.",
+       "eg": "round(4.4) gives 4",
+       "mark": "round"
+      },
+      {
+       "word": "round to places",
+       "say": "A second number sets the decimal places.",
+       "eg": "round(3.14159, 2) gives 3.14",
+       "mark": ", 2"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-round-line.svg",
+      "alt": "A number line from 4 to 5. 4.4 is nearer to 4, so it rounds to 4. 4.5 is in the middle, and halves round up, so it rounds to 5. 4.8 is nearer to 5, so it rounds to 5.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "echo round(4.4) . \" \";",
+      "echo round(4.5) . \" \";",
+      "echo round(3.14159, 2);"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>4 5 3.14</code>.</li><li>Change 4.4 to 4.8 and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "round($stars)",
+       "say": "Gives the nearest whole number."
+      },
+      {
+       "code": "round($stars, 1)",
+       "say": "Rounds to one decimal place."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "10",
+      "9",
+      "9.7",
+      "7.2 + 2.5"
+     ],
+     "answer": 0,
+     "explain": "round(7.2) gives 7 and round(2.5) gives 3. Then 7 + 3 is 10.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "echo round(7.2) + round(2.5);"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "$price holds 12.5. Which one shows 12.50?",
+     "options": [
+      "number_format($price, 2)",
+      "round($price, 2)",
+      "round($price)",
+      "$price * 2"
+     ],
+     "answer": 0,
+     "explain": "round works with numbers, so it gives 12.5 with no zero at the end. number_format writes a price for people.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Pick a number",
+     "html": "<p>A game needs surprises: a dice, a lucky number, a mystery prize. The function <strong>random_int</strong> picks a whole number for you.</p><!--term--><p>Give it a <strong>range</strong>: the smallest number, then the largest one. It can pick both of these too.</p><!--term--><p>PHP picks again each time the page is built. Two visitors can get two different numbers.</p>",
+     "terms": [
+      {
+       "word": "random_int",
+       "say": "Picks a random whole number.",
+       "eg": "random_int(1, 6)",
+       "mark": "random_int"
+      },
+      {
+       "word": "Range",
+       "say": "The smallest and largest numbers it can pick.",
+       "eg": "1 to 6"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-random-range.svg",
+      "alt": "random_int(1, 6) can pick 1, 2, 3, 4, 5 or 6. The smallest number is written first and the largest number second. Both end numbers can be picked. In this run, it picked 4.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$dice = random_int(1, 6);",
+      "echo \"You rolled $dice\";"
+     ],
+     "after": "<ul><li>Try it and press Run five times. Which numbers do you get?</li><li>Sometimes you get the same number twice. That is normal for a dice too.</li><li>Change 6 to 20 and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "random_int(1, 6)",
+       "say": "Picks a random whole number from 1 to 6."
+      }
+     ],
+     "remember": [
+      "Halves round up: <code>round(4.5)</code> gives 5.",
+      "<code>round</code> does not add a zero at the end. Use <code>number_format</code> for prices.",
+      "<code>random_int</code> can pick both end numbers.",
+      "Put the smallest number first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which numbers can random_int(1, 3) pick?",
+     "options": [
+      "1, 2 or 3",
+      "Only 2",
+      "1 or 2",
+      "Any number from 0 to 3"
+     ],
+     "answer": 0,
+     "explain": "It can pick both end numbers and every whole number between them.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? random_int(1, 6) never gives the same number two times in a row.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Each time, all six numbers have the same chance. So the same number can come again."
+    },
+    {
+     "type": "fill",
+     "ask": "Pick a lucky number from 1 to 50.",
+     "code": [
+      "<?php",
+      "$n = [[random_int]]([[1]], [[50]]);",
+      "echo $n;"
+     ],
+     "extra": [
+      "round",
+      "0"
+     ],
+     "explain": "The smallest number comes first, then the largest number."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong order",
+     "html": "<p>This page should pick a prize from 1 to 10. Press <strong>Run</strong> and read the yellow box. Then fix line 2.</p>",
+     "starter": [
+      "<?php",
+      "$prize = random_int(10, 1);",
+      "echo \"Prize $prize\";"
+     ],
+     "hint": "The smallest number goes first in the brackets.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "code_has",
+       "pattern": "random_int\\s*\\(\\s*1\\s*,\\s*10\\s*\\)",
+       "flags": "",
+       "label": "Picks from 1 to 10",
+       "fail": "Write <code>random_int(1, 10)</code>: the smallest number first."
+      },
+      {
+       "type": "shows",
+       "text": "Prize",
+       "label": "The page shows: Prize",
+       "fail": "The page must show <code>Prize</code>. Check the spelling."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$prize = random_int(1, 10);",
+      "echo \"Prize $prize\";"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: stars and luck",
+     "html": "<p>Finish this page for a game:</p><ol><li>Round <code>$stars</code> to <strong>one</strong> decimal place and keep the result in <code>$show</code>.</li><li>Send a paragraph that says <code>4.3 stars</code>, with <code>$show</code>.</li><li>Put a random number from 1 to 50 into <code>$lucky</code>.</li><li>Send a paragraph such as <code>Lucky number: 27</code>, with <code>$lucky</code>.</li></ol>",
+     "starter": [
+      "<?php",
+      "$stars = 4.26;"
+     ],
+     "hint": "Use $show = round($stars, 1); and $lucky = random_int(1, 50); Then put each variable in a paragraph, in double quotes.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$show",
+       "is": 4.3,
+       "label": "$show holds 4.3, made with round",
+       "fail": "Write <code>$show = round($stars, 1);</code>"
+      },
+      {
+       "type": "uses",
+       "word": "round",
+       "min": 1,
+       "label": "Uses round",
+       "fail": "Use <code>round</code> with two arguments: <code>$stars</code> and 1."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "4.3 stars",
+       "label": "PHP sends the paragraph: 4.3 stars",
+       "fail": "Send a paragraph with <code>$show</code> and the word <code>stars</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\$lucky\\s*=\\s*random_int\\s*\\(\\s*1\\s*,\\s*50\\s*\\)",
+       "flags": "",
+       "label": "$lucky gets a random number from 1 to 50",
+       "fail": "Write <code>$lucky = random_int(1, 50);</code>"
+      },
+      {
+       "type": "with",
+       "set": {
+        "$stars": 3.88,
+        "$lucky": 33
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "3.9 stars",
+         "label": "The page shows: 3.9 stars",
+         "fail": "The page must show <code>3.9 stars</code>. Check the spelling."
+        },
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Lucky number: 33",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "The page shows $show and $lucky",
+       "fail": "Use <code>$show</code> and <code>$lucky</code> in the paragraphs. Do not type the numbers."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$stars = 4.26;",
+      "$show = round($stars, 1);",
+      "echo \"<p>$show stars</p>\";",
+      "$lucky = random_int(1, 50);",
+      "echo \"<p>Lucky number: \";",
+      "echo \"$lucky</p>\";"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Check what you know about sums, totals, prices, rounding and random numbers. Then build a shop receipt.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 3 review",
+     "html": "<p>Time to check what you have learned in Section 3.</p><ol><li>Answer eight quiz questions.</li><li>Fill in the gaps in two pieces of code.</li><li>Build the section project: Shop receipt.</li></ol><p>Look at the picture. Why does <code>number_format</code> come after the sum?</p>",
+     "image": {
+      "src": "php-course/php-format-last.svg",
+      "alt": "Three steps in order. First, do the sums: 24.9 times 3 is 74.7. Next, format the result: number_format gives 74.70. Last, show it on the page with a dollar sign: $74.70.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Work out the numbers at the top. Show them in the HTML below.",
+      "Format the price last."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "14",
+      "20",
+      "24",
+      "9"
+     ],
+     "answer": 0,
+     "explain": "PHP multiplies first: 3 * 4 is 12. Then 2 + 12 is 14.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "echo 2 + 3 * 4;"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "30 games go into boxes of 8. Which one gives the number of full boxes?",
+     "options": [
+      "intdiv(30, 8)",
+      "30 % 8",
+      "30 / 8",
+      "round(30 / 8)"
+     ],
+     "answer": 0,
+     "explain": "intdiv gives 3, the full boxes. 30 % 8 gives the 6 that are left, 30 / 8 gives 3.75, and round gives 4, but the fourth box is not full.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "7",
+      "8",
+      "9",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "5 + 3 is 8. Then -- takes away 1, so $n holds 7.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = 5;",
+      "$n += 3;",
+      "$n--;",
+      "echo $n;"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line adds $price to $total and keeps the new total?",
+     "options": [
+      "$total += $price;",
+      "$total =+ $price;",
+      "$total + $price;",
+      "$total++ $price;"
+     ],
+     "answer": 0,
+     "explain": "+= adds and keeps the result. =+ loses the old total, and $total + $price; does not keep the answer.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does number_format(1999.5, 2) give?",
+     "options": [
+      "1,999.50",
+      "1999.50",
+      "1,999.5",
+      "2,000"
+     ],
+     "answer": 0,
+     "explain": "It adds a comma and shows exactly two decimal places.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? 17 % 5 gives 3.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "5 goes into 17 three times, but % gives what is left over: 17 - 15 is 2."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one picks a number from 1 to 100, with 1 and 100 too?",
+     "options": [
+      "random_int(1, 100)",
+      "random_int(0, 101)",
+      "random_int(100, 1)",
+      "random_int(100)"
+     ],
+     "answer": 0,
+     "explain": "Give the smallest number, then the largest one. Both of them can be picked.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "$n % 2 gives 1. What do you know about $n?",
+     "options": [
+      "It is an odd number",
+      "It is an even number",
+      "It is 1",
+      "It is smaller than 2"
+     ],
+     "answer": 0,
+     "explain": "An odd number leaves 1 when you divide it by 2. An even number leaves 0.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Take a discount of 4 away, then show the price with two decimal places.",
+     "code": [
+      "<?php",
+      "$p = 20;",
+      "$p [[-=]] 4;",
+      "echo [[number_format]](",
+      "  $p, [[2]]",
+      ");"
+     ],
+     "extra": [
+      "=-",
+      "round",
+      "0"
+     ],
+     "explain": "-= takes 4 away, so $p holds 16. number_format writes it as 16.00."
+    },
+    {
+     "type": "fill",
+     "ask": "A box holds 12 eggs. Find the full boxes and the eggs left.",
+     "code": [
+      "<?php",
+      "$eggs = 40;",
+      "$b = [[intdiv]]($eggs, 12);",
+      "$left = $eggs [[%]] 12;",
+      "echo \"$b boxes, $left left\";"
+     ],
+     "extra": [
+      "/",
+      "round"
+     ],
+     "explain": "intdiv gives 3 full boxes. % gives the 4 eggs that are left."
+    },
+    {
+     "type": "code",
+     "title": "Project: Shop receipt",
+     "html": "<p>Build a receipt for one order. The price, the quantity and the postage are ready. Work out the numbers at the top. Then put each one in its gap in the HTML, with a short echo.</p><ol><li><code>$total</code>: the price times the quantity.</li><li>Add the postage to <code>$total</code> with <code>+=</code>.</li><li><code>$points</code>: 1 point for each dollar. Round <code>$total</code> to a whole number.</li><li>One box holds 2 games. <code>$boxes</code> holds the number of full boxes, and <code>$left</code> the games left over.</li><li><code>$no</code>: a random receipt number from 100 to 999.</li><li>Show the total with two decimal places, after the dollar sign.</li></ol><p>The page must show a total of <code>$79.20</code>, 79 points, 1 box and 1 game left. Press Run after each job.</p><p><strong>Extra challenge:</strong> when all the checks pass, change the quantity to 50 and look at the receipt.</p>",
+     "starter": [
+      "<?php",
+      "$price = 24.9;",
+      "$qty = 3;",
+      "$post = 4.5;",
+      "",
+      "?>",
+      "<h2>Receipt </h2>",
+      "<p>Total: $</p>",
+      "<p>Points: </p>",
+      "<p>Boxes: </p>",
+      "<p>Left: </p>"
+     ],
+     "hint": "Do the jobs in order, above the closing tag. Use intdiv($qty, 2) for the boxes and $qty % 2 for the games left. Keep the formatted total in a new variable, such as $show.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$total",
+       "is": 79.2,
+       "label": "$total holds the price times the quantity, plus the postage",
+       "fail": "<code>$total</code> must hold 79.2: price times quantity, then <code>+= $post</code>. Keep the formatted price in another variable, such as <code>$show</code>."
+      },
+      {
+       "type": "uses",
+       "word": "+=",
+       "min": 1,
+       "label": "Adds the postage with +=",
+       "fail": "Write <code>$total += $post;</code>"
+      },
+      {
+       "type": "var",
+       "name": "$points",
+       "is": 79,
+       "label": "$points holds the total, rounded",
+       "fail": "Write <code>$points = round($total);</code> after you add the postage."
+      },
+      {
+       "type": "uses",
+       "word": "round",
+       "min": 1,
+       "label": "Uses round",
+       "fail": "Use <code>round</code> for the points."
+      },
+      {
+       "type": "var",
+       "name": "$boxes",
+       "is": 1,
+       "label": "$boxes holds the full boxes",
+       "fail": "Write <code>$boxes = intdiv($qty, 2);</code>"
+      },
+      {
+       "type": "var",
+       "name": "$left",
+       "is": 1,
+       "label": "$left holds the games left over",
+       "fail": "Write <code>$left = $qty % 2;</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\$no\\s*=\\s*random_int\\s*\\(\\s*100\\s*,\\s*999\\s*\\)",
+       "flags": "",
+       "label": "$no gets a random number from 100 to 999",
+       "fail": "Write <code>$no = random_int(100, 999);</code>"
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Total: $79.20",
+       "label": "The receipt shows: Total: $79.20",
+       "fail": "Use <code>number_format</code> with two decimal places, and put the result after <code>Total: $</code>"
+      },
+      {
+       "type": "with",
+       "set": {
+        "$no": 555
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "h2",
+         "text": "Receipt 555",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "The heading shows the receipt number",
+       "fail": "Put <code><?= $no ?></code> in the <code>h2</code>, after <code>Receipt</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Points: 79",
+       "label": "The receipt shows: Points: 79",
+       "fail": "Put <code><?= $points ?></code> after <code>Points: </code>"
+      },
+      {
+       "type": "with",
+       "set": {
+        "$qty": 50
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Total: $1,249.50",
+         "label": "The page shows: Total: $1,249.50",
+         "fail": "The page must show <code>Total: $1,249.50</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Points: 1250",
+         "label": "The page shows: Points: 1250",
+         "fail": "The page must show <code>Points: 1250</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Boxes: 25",
+         "label": "The page shows: Boxes: 25",
+         "fail": "The page must show <code>Boxes: 25</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Left: 0",
+         "label": "The page shows: Left: 0",
+         "fail": "The page must show <code>Left: 0</code>. Check the spelling."
+        }
+       ],
+       "label": "The receipt works for another order too",
+       "fail": "Use the variables in every sum and in every gap. Do not type the answers."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$price = 24.9;",
+      "$qty = 3;",
+      "$post = 4.5;",
+      "$total = $price * $qty;",
+      "$total += $post;",
+      "$points = round($total);",
+      "$boxes = intdiv($qty, 2);",
+      "$left = $qty % 2;",
+      "$no = random_int(100, 999);",
+      "$show = number_format(",
+      "  $total, 2",
+      ");",
+      "?>",
+      "<h2>Receipt <?= $no ?></h2>",
+      "<p>Total: $<?= $show ?></p>",
+      "<p>Points: <?= $points ?></p>",
+      "<p>Boxes: <?= $boxes ?></p>",
+      "<p>Left: <?= $left ?></p>"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The entities for four signs</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each sign gets a code</text>
+  <text x="140" y="88" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The sign</text>
+  <text x="470" y="88" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The entity</text>
+  <rect x="16" y="102" width="608" height="72" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="80" y="150" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;</text>
+  <text x="118" y="147" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">less than</text>
+  <path d="M284 138H346" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="368" y="112" width="204" height="52" rx="8" fill="#0b1220"/>
+  <text x="433.9 451.9 470.0 488.1" y="148.2" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">&amp;lt;</tspan></text>
+  <rect x="16" y="184" width="608" height="72" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="80" y="232" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&gt;</text>
+  <text x="118" y="229" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">greater than</text>
+  <path d="M284 220H346" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="368" y="194" width="204" height="52" rx="8" fill="#0b1220"/>
+  <text x="433.9 451.9 470.0 488.1" y="230.2" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">&amp;gt;</tspan></text>
+  <rect x="16" y="266" width="608" height="72" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="80" y="314" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&amp;</text>
+  <text x="118" y="311" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">ampersand</text>
+  <path d="M284 302H346" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="368" y="276" width="204" height="52" rx="8" fill="#0b1220"/>
+  <text x="424.9 442.9 461.0 479.0 497.1" y="312.2" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">&amp;amp;</tspan></text>
+  <rect x="16" y="348" width="608" height="72" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="80" y="396" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"</text>
+  <text x="118" y="393" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">quote mark</text>
+  <path d="M284 384H346" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="368" y="358" width="204" height="52" rx="8" fill="#0b1220"/>
+  <text x="415.8 433.9 451.9 470.0 488.1 506.1" y="394.2" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">&amp;quot;</tspan></text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The browser shows the sign, and starts no tag.</text>
+</svg>

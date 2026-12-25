@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>Three steps: a pivot table, then Copy and Paste Values into ordinary cells, then a waterfall chart of those cells</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s360" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.60" markerHeight="3.60" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Copy the results, then draw</text>
   <rect x="14" y="58" width="184" height="48" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
@@ -69,8 +69,8 @@
   <path d="M577.0 160.0L587.8 160.0" stroke="#1e293b" stroke-width="2.5"/>
   <rect x="587.8" y="160.0" width="22.8" height="202.0" fill="#a5a5a5"/>
   <path d="M448 362H616" stroke="#1e293b" stroke-width="2.5"/>
-  <path d="M200 250H222" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
-  <path d="M412 250H434" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <path d="M200 250H222" fill="none" stroke="#475569" stroke-width="5.9" marker-end="url(#a-s360)"/>
+  <path d="M412 250H434" fill="none" stroke="#475569" stroke-width="5.9" marker-end="url(#a-s360)"/>
   <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
   <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The charts need ordinary cells</text>
 </svg>

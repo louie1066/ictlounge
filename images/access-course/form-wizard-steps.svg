@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The Form Wizard asks three questions. 1: which fields? For example AnimalName, Species and Age. 2: which layout? Columnar or Tabular. 3: what title? For example Vet form. Then you click Finish, and the form is saved</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.75" markerHeight="3.75" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three questions in the Form Wizard</text>
   <rect x="16" y="60" width="300" height="78" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="46" y="108" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
   <text x="72" y="108" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Which fields?</text>
   <text x="336" y="107" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">AnimalName, Species, Age</text>
-  <path d="M46 140V154" fill="none" stroke="#a4373a" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M46 140V154" fill="none" stroke="#a4373a" stroke-width="3" marker-end="url(#a-s375)"/>
   <rect x="16" y="156" width="300" height="78" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="46" y="204" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
   <text x="72" y="204" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Which layout?</text>
   <text x="336" y="203" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Columnar or Tabular</text>
-  <path d="M46 236V250" fill="none" stroke="#a4373a" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M46 236V250" fill="none" stroke="#a4373a" stroke-width="3" marker-end="url(#a-s375)"/>
   <rect x="16" y="252" width="300" height="78" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="46" y="300" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
   <text x="72" y="300" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">What title?</text>

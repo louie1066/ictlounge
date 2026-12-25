@@ -70,6 +70,183 @@ err('10 IF 1=1 PRINT 2', "needs THEN"); err('10 IF 1=1 THEN 50', "THEN GO TO 50"
   const d = {}, store = { get: (k) => d[k] || null, set: (k, v) => { d[k] = v; } }, prog = '10 DIM b(1): LOAD "best" DATA b()\n20 PRINT b(1)\n30 LET b(1)=b(1)+5: SAVE "best" DATA b()';
   ok("nothing saved yet", run(prog, 9, { store }).text === "0"); ok("saved for next time", run(prog, 9, { store }).text === "5");
 }
+// Submit: "again" checks, seeds and typed answers (js/basic-course.js)
+{
+  const { mark } = require("../js/basic-course.js"), dice = '10 INPUT "Add? ";a\n20 PRINT "Sum ";INT (RND*6)+1+a';
+  const again = (inputs, seed, text) => mark([{ type: "again", inputs, seed, checks: [{ type: "output_has", text }] }], dice, ["0"]).marks[0].ok;
+  ok("again: seeds 1, 524 and 786 give 1, 4 and 6", again(["0"], 1, "Sum 1") && again(["0"], 524, "Sum 4") && again(["0"], 786, "Sum 6"));
+  ok("again types its own answers", again(["10"], 786, "Sum 16") && !again(["10"], 786, "Sum 6")); ok("again without an answer fails", !again([], 1, "Sum 1"));
+}
+// Submit: place, colour, notes, time and endless (Section 3)
+{
+  const { mark } = require("../js/basic-course.js"), is = (src, c) => mark([c], src).marks[0].ok;
+  const hi = '10 PRINT AT 2,24;"Hi"', cls = '10 BORDER 1: PAPER 0: INK 5: CLS: PRINT "Deep"';
+  ok("at", is(hi, { type: "at", row: 2, col: 24, text: "hi" }) && !is(hi, { type: "at", row: 2, col: 25, text: "i" }) && !is(hi, { type: "at", row: 24, col: 2, text: "Hi" }) && !is(hi, { type: "at", row: 2, col: 23, text: "Hi" }));
+  ok("colour", is(cls, { type: "colour", part: "border", n: 1 }) && is(cls, { type: "colour", part: "paper", n: 0 }) && is(cls, { type: "colour", part: "ink", n: 5, text: "deep" }) && !is(cls, { type: "colour", part: "ink", n: 5, text: "Not there" }));
+  ok("paper without CLS is not the whole screen", !is('10 PAPER 1: PRINT "x"', { type: "colour", part: "paper", n: 1 }) && is('10 PAPER 1: PRINT "x"', { type: "colour", part: "paper", n: 1, text: "x" }));
+  const tune = "10 BEEP .1,-60: BEEP .1,0: BEEP .1,12.4: BEEP .1,69";
+  ok("notes", is(tune, { type: "notes", min: 4, list: [-60, 0, 12, 69] }) && !is(tune, { type: "notes", min: 5 }) && !is(tune, { type: "notes", list: [0] }) && !is("10 PRINT 1", { type: "notes" }));
+  ok("lasts", is("10 PAUSE 50", { type: "lasts", min: 50 }) && !is("10 PAUSE 5", { type: "lasts", min: 50 }));
+  ok("endless", is("10 GO TO 10", { type: "endless", yes: true }) && !is("10 GO TO 10", { type: "endless", yes: false }) && is("10 PRINT 1", { type: "endless", yes: false }) && !is("", { type: "endless", yes: false }));
+}
+// Submit: pictures in memory and on the screen (Section 4)
+{
+  const { mark } = require("../js/basic-course.js"), get = (src, c) => mark([Object.assign({ fail: "No." }, c)], src).marks[0], is = (src, c) => get(src, c).ok;
+  const box = [255, 129, 129, 129, 129, 129, 129, 255], full = Array(8).fill(255);
+  const load = '10 FOR n=0 TO 15: READ b: POKE USR "t"+n,b: NEXT n\n20 DATA ' + box.concat(full) + "\n", show = load + "30 INK 2: PRINT AT 5,30;CHR$ 163;CHR$ 164";
+  ok("picture", is(load, { type: "picture", letter: "t", rows: box }) && is(load, { type: "picture", letter: "t", rows: box.concat(full) }) && !is(load, { type: "picture", letter: "s", rows: box }));
+  ok("picture names the wrong row", get(load, { type: "picture", letter: "t", rows: box.concat([255, 255, 0, 255, 255, 255, 255, 255]) }).message === "No. Look at row 2 of picture u. Row 0 is the top row.");
+  ok("drawn", is(show, { type: "drawn", rows: box.concat(full) }) && is(show, { type: "drawn", rows: box.concat(full), row: 5, col: 30, ink: 2 }) && !is(show, { type: "drawn", rows: box, row: 5, col: 31 }) && !is(show, { type: "drawn", rows: box, ink: 4 }) && !is(load, { type: "drawn", rows: box }));
+  ok("drawn does not run over the end of a row", !is(load + '30 PRINT AT 5,31;CHR$ 163;CHR$ 164', { type: "drawn", rows: box.concat(full) }));
+  const g = fs.readFileSync(path.join(__dirname, "../content/basic-course/star-rescue.bas"), "utf8"), crew = require("../content/basic-course/section-4.json").lessons[7].steps.filter((s) => s.project)[0];
+  const nums = (rows) => rows.join("\n").match(/DATA [\d,]+$/gm).join(",").replace(/DATA /g, "").split(",");
+  ok("the project has the numbers of the game", nums(crew.solution.filter((r) => +r.split(" ")[0] < 500)).join() === g.split("\n").filter((r) => /^96[0-7]\d DATA/.test(r)).map((r) => /DATA ([\d,]+)/.exec(r)[1]).join());
+}
+// Quizzes: when one option is exactly what the program shows, it must be the option marked right
+const COURSE = path.join(__dirname, "..", "content", "basic-course");
+for (const f of fs.readdirSync(COURSE).filter(f => /^section-\d+\.json$/.test(f))) {
+  for (const l of JSON.parse(fs.readFileSync(path.join(COURSE, f), "utf8")).lessons) {
+    for (const s of l.steps.filter(s => s.type === "quiz" && s.predict && s.code)) {
+      const shown = run(s.code.join("\n")).text.trim().split(/\s*\n\s*/).join(", ") || "nothing";
+      const same = s.options.findIndex(o => o.toLowerCase() === shown.toLowerCase());
+      if (same >= 0) { ok(f + " " + l.id + ": " + s.ask, same === s.answer, shown); }
+    }
+  }
+}
+// Section 5, Spot the bug: with the key held down, the starter shows the mistake and the solution puts it right
+{
+  const bugs = require("../content/basic-course/section-5.json").lessons.map((l) => l.steps.find((s) => /^Spot the bug/.test(s.title))).filter((s) => s);
+  const held = (rows, key, frames) => { const m = new Machine({ seed: 1 }); m.load(rows.join("\n")); m.start(); m.keyDown(key); for (let i = 0; i < frames; i++) { m.frame(); } return { v: m.vars, shown: m.text().replace(/\s+/g, "") }; };
+  const both = (k, key, frames = 30) => [bugs[k].starter, bugs[k].solution].map((r) => held(r, key, frames)), a = both(0, "p"), b = both(1, "p"), c = both(2, "p"), d = both(3, " ", 18);   // 6 turns: the laser has not yet reached the top
+  ok("bug 1: the star stays, then moves", a[0].v.x <= 6 && a[1].v.x > 12, a); ok("bug 2: a trail, then one star", b[0].shown.length > 5 && b[1].shown === "*", b);
+  ok("bug 3: two answers, then one", c[0].shown === "12" && c[1].shown === "2", c); ok("bug 4: the laser is stuck, then flies", d[0].v.l === 16 && d[1].v.l < 10 && d[1].shown === "|", d);
+}
+// Section 6: plays the falling programs with the keys held down. No picture may leave a trail, and every turn takes 3 frames
+{
+  const les = require("../content/basic-course/section-6.json").lessons, last = (k) => les[k].steps.filter((s) => s.type === "code").pop().solution.join("\n");
+  for (const [k, loop] of [[2, 130], [3, 180], [4, 400], [5, 300]]) {
+    let trail = 0, slow = 0, most = 0, left = 99, right = -1, high = 0; const kinds = {};
+    for (let seed = 1; seed <= 6; seed++) {
+      const m = new Machine({ seed }); m.load(last(k)); const top = m.code.find((c) => c.line === loop), was = top.run; let at = -1;
+      top.run = (x) => { if (at >= 0 && x.frames - at > 3) { slow++; } at = x.frames; was(x); };
+      m.start();
+      for (let f = 0; f < 3000; f++) {
+        if (f % 700 === 0) { m.keyDown("o"); } if (f % 700 === 250) { m.keyUp("o"); m.keyDown("p"); } if (f % 700 === 550) { m.keyUp("p"); }
+        if (f % 60 === 0) { m.keyDown(" "); } if (f % 60 === 20) { m.keyUp(" "); }
+        m.frame(); if (f < 100 || !m.wait) { continue; }
+        const v = m.vars, a = m.arrays, here = {}, big = (r, c) => { r = Math.floor(r) * 32 + c; [r, r + 1, r + 32, r + 33].forEach((q) => { here[q] = 1; }); };
+        if (!a.y) { big(v.y, v.c); } else { a.y.data.forEach((y, i) => { if (!a.t || a.t.data[i]) { big(y, a.c.data[i]); } }); }
+        if (a.t) { most = Math.max(most, a.t.data.filter((t) => t).length); a.t.data.forEach((t) => { kinds[t] = 1; }); }
+        if (k === 5) { big(20, v.x); left = Math.min(left, v.x); right = Math.max(right, v.x); if (v.l) { high += v.l === 2; here[v.l * 32 + v.lx] = here[v.l * 32 + v.lx + 1] = 1; } }
+        for (let q = 0; q < 704; q++) { if (!here[q] && m.pix.subarray(q * 8, q * 8 + 8).some((b) => b)) { trail++; } }
+      }
+      ok("Section 6 lesson " + (k + 1) + " runs", m.state === "running", m.error);
+    }
+    ok("Section 6 lesson " + (k + 1) + " leaves no trail and keeps its speed", !trail && !slow, { trail, slow });
+    if (k > 3) { ok("all three kinds, six at once", most === 6 && kinds[1] && kinds[2] && kinds[3], { most, kinds }); }
+    if (k === 5) { ok("the ship reaches both edges and the laser the top", left === 0 && right === 30 && high > 0, { left, right, high }); }
+  }
+}
+// Section 7: a simple player moves, fires, catches and crashes. The counters must be right, no touch may be missed, no trail left, and a turn takes 3 frames, and 10 more for each crash
+{
+  const les = require("../content/basic-course/section-7.json").lessons, last = (k) => les[k].steps.filter((s) => s.type === "code").pop().solution.join("\n");
+  const near = (a, b) => Math.abs(a - b) < 2;
+  for (const k of [1, 2, 3, 4, 5]) {
+    let trail = 0, slow = 0, missed = 0, wrong = 0, ended = 0; const all = { hits: 0, saved: 0, resets: 0, crashes: 0 };
+    for (let seed = 1; seed <= 12; seed++) {
+      const m = new Machine({ seed }); m.load(last(k)); let at = -1, crash = 0, hits = 0, saved = 0, lives = 3;
+      const spy = (line, f) => { const c = m.code.find((q) => q.line === line), was = c && c.run; if (c) { c.run = (x) => { f(x); was(x); }; } };
+      spy(300, (x) => { if (at >= 0 && x.frames - at > 3 + 10 * crash) { slow++; } at = x.frames; crash = 0; });
+      spy(1000, (x) => { if (x.vars.k === 3) { saved = 0; all.resets++; } else { hits++; all.hits++; } });
+      spy(1100, (x) => { if (x.vars.k === 3) { saved++; all.saved++; } else if (k > 2) { lives--; all.crashes++; crash++; } });
+      m.start();
+      for (let f = 0; f < (k > 3 ? 20000 : 4000) && m.state === "running"; f++) {
+        const v = m.vars, a = m.arrays;
+        if (a.t && v.x !== undefined && f % 3 === 0) {   // goes to the lowest thing. In some games it shoots and touches everything
+          let low = -1; a.t.data.forEach((t, i) => { if (t && a.y.data[i] < 20 && (low < 0 || a.y.data[i] > a.y.data[low])) { low = i; } });
+          ["o", "p", " "].forEach((q) => m.keyUp(q));
+          if (low >= 0) { const d = a.c.data[low] - v.x; if (d) { m.keyDown(d < 0 ? "o" : "p"); } if (Math.abs(d) < 2 && (a.t.data[low] < 3 || seed % 3 === 0) && seed % 4) { m.keyDown(" "); } }
+        }
+        m.frame(); if (f < 100 || !m.wait || m.border === 2 || m.state !== "running") { continue; }
+        const here = {}, big = (r, c) => { r = Math.floor(r) * 32 + c; [r, r + 1, r + 32, r + 33].forEach((q) => { here[q] = 1; }); };
+        a.t.data.forEach((t, i) => {
+          if (!t) { return; }
+          const n = Math.floor(a.y.data[i]), c = a.c.data[i]; big(n, c);
+          if (n > 2 && v.l && near(v.l, n) && near(v.lx, c)) { missed++; }
+          if (n >= 19 && near(v.x, c) && (k > 2 || (k === 2 && t === 3))) { missed++; }
+        });
+        big(20, v.x); if (v.l) { here[v.l * 32 + v.lx] = here[v.l * 32 + v.lx + 1] = 1; }
+        for (let q = k > 1 ? 32 : 0; q < 704 && f < 3000; q++) { if (!here[q] && m.pix.subarray(q * 8, q * 8 + 8).some((b) => b)) { trail++; } }
+        if (f % 10) { continue; }
+        const top = m.text().split("\n")[0].trim().replace(/ +/g, " "), want = "HITS " + hits + " SAVED " + saved + (k > 3 ? " LIVES " + lives : "");
+        if (k > 1 && top !== want) { wrong++; }
+      }
+      ended += m.state === "done" && m.text().includes("GAME OVER") && m.text().includes("LIVES 0") && lives === 0 && m.border === 0;
+      ok("Section 7 lesson " + (k + 1) + " has no error", !m.error, m.error);
+    }
+    ok("Section 7 lesson " + (k + 1) + ": no trail, right speed, no missed touch, right counters", !trail && !slow && !missed && !wrong, { trail, slow, missed, wrong });
+    ok("Section 7 lesson " + (k + 1) + ": everything happened", all.hits > 20 && (k < 2 || (all.saved > 5 && all.resets > 2)) && (k < 3 || all.crashes > 5), all);
+    ok("Section 7 lesson " + (k + 1) + ": the game ends only from lesson 5 on", k > 3 ? ended === 12 : ended === 0, ended);
+  }
+  // The bug in lesson 2: with OR, one laser empties the sky
+  const bug = les[1].steps.find((s) => /^Spot the bug/.test(s.title)), shots = (rows) => { const m = new Machine({ seed: 2 }); m.load(rows.join("\n")); m.start(); let n = 0; const c = m.code.find((q) => q.line === 1000), was = c.run; c.run = (x) => { n++; was(x); }; for (let f = 0; f < 900; f++) { if (f % 90 === 0) { m.keyDown(" "); } if (f % 90 === 9) { m.keyUp(" "); } m.frame(); } return n; };
+  ok("lesson 2 bug: far more hits with OR", shots(bug.starter) > shots(bug.solution) + 4, [shots(bug.starter), shots(bug.solution)]);
+  // Notes: Play again. RUN starts the counters again
+  const again = new Machine({ seed: 3 }); again.load(require("../content/basic-course/notes-7.json").concepts[4].practice[2].solution.join("\n")); again.start();
+  for (let f = 0; f < 9000 && !again.text().includes("Press n"); f++) { again.frame(); }
+  const over = again.text().includes("GAME OVER"); again.keyDown("n"); for (let f = 0; f < 20; f++) { again.frame(); } again.keyUp("n"); for (let f = 0; f < 60; f++) { again.frame(); }
+  ok("notes: play again", over && !again.text().includes("GAME OVER") && again.text().includes("LIVES 3") && again.state === "running", again.text());
+}
+// Section 8: the same simple player. Score, power-ups and lives are counted here too and must match the game. No trail, no GO SUB left open, and short turns
+{
+  const les = require("../content/basic-course/section-8.json").lessons, notes = require("../content/basic-course/notes-8.json").concepts, last = (k) => les[k].steps.filter((s) => s.type === "code").pop().solution.join("\n");
+  const play = (src, k, seeds, strong) => {
+    const n = { trail: 0, open: 0, slow: 0, wrong: 0, ended: 0, errors: 0, resets: 0, boom: 0, double: 0, shieldOn: 0, shieldHit: 0, dodged: 0 };
+    for (let seed = 1; seed <= seeds; seed++) {
+      const m = new Machine({ seed }); m.load(src); let at = -1, pause = 0, score = 0, saved = 0, lives = 3, lasers = 1, shield = 0;
+      const spy = (line, f) => { const c = m.code.find((q) => q.line === line), was = c && c.run; if (c) { c.run = (x) => { f(x); was(x); }; } };
+      spy(300, (x) => { if (at >= 0 && x.frames - at > 3 + pause) { n.slow++; } if (x.stack.length) { n.open++; } at = x.frames; pause = 0; });
+      spy(1000, (x) => { pause += 3; if (x.vars.k === 3) { score = Math.max(0, score - 50); saved = 0; n.resets++; } else { score += 10 * x.vars.k; } });
+      spy(1100, (x) => {
+        pause += 4;
+        if (x.vars.k === 3) { score += 50; saved++; if (k > 2 && saved === 3) { pause += 6; saved = 0; if (k > 3 && lasers === 2) { shield = strong || 1; n.shieldOn++; } else { lasers = 2; n.double++; } } }
+        else if (shield) { shield--; n.shieldHit++; } else { lives--; lasers = 1; pause += 11; }
+      });
+      spy(1400, () => { n.boom++; });
+      m.start();
+      for (let f = 0; f < 9000 && m.state === "running"; f++) {
+        const v = m.vars, a = m.arrays;
+        if (a.t && v.x !== undefined && f % 3 === 0) {
+          let low = -1; a.t.data.forEach((t, i) => { if (t && t < 5 && a.y.data[i] < 20 && (low < 0 || a.y.data[i] > a.y.data[low])) { low = i; } });
+          ["o", "p", " "].forEach((q) => m.keyUp(q));
+          if (low >= 0) { const d = a.c.data[low] - v.x; if (d) { m.keyDown(d < 0 ? "o" : "p"); } if (Math.abs(d) < 2 && (a.t.data[low] < 3 || seed % 5 === 0)) { m.keyDown(" "); } }
+        }
+        m.frame(); if (f < 100 || m.lastLine !== 700 || m.state !== "running") { continue; }
+        const here = {}, big = (r, c) => { r = Math.floor(r) * 32 + c; [r, r + 1, r + 32, r + 33].forEach((q) => { here[q] = 1; }); };
+        a.t.data.forEach((t, i) => { if (t) { big(a.y.data[i], a.c.data[i]); } }); big(20, v.x);
+        if (v.l) { const w = v.w || 1; for (let q = v.lx - w + 1; q <= v.lx + w; q++) { if (q >= 0 && q < 32) { here[v.l * 32 + q] = 1; } } }
+        for (let q = 64; q < 704 && f < 1200; q++) { if (!here[q] && m.pix.subarray(q * 8, q * 8 + 8).some((b) => b)) { n.trail++; } }
+        const rows = m.text().split("\n"), top = rows[0].trim().replace(/ +/g, " "), words = (lasers === 2 ? "DOUBLE LASER" : "") + (shield ? "SHIELD" : "");
+        if (k > 0 && top !== "SCORE " + score + " SAVED " + saved + " LIVES " + lives) { n.wrong++; }
+        if (k > 2 && rows[1].trim().replace(/ {2,}/, "") !== words) { n.wrong++; }
+        if (k > 3 && !strong && (m.attr[20 * 32 + v.x] & 7) !== (shield ? 5 : 7)) { n.wrong++; }
+      }
+      if (m.error) { n.errors++; console.log(m.error); }
+      n.ended += m.state === "done" && m.text().includes("GAME OVER") && lives === 0;
+    }
+    return n;
+  };
+  for (const k of [0, 1, 2, 3, 4]) {
+    const n = play(last(k), k, 12), name = "Section 8 lesson " + (k + 1);
+    ok(name + ": no error, no trail, no open GO SUB, right speed, right numbers", !(n.errors + n.trail + n.open + n.slow + n.wrong), n);
+    ok(name + ": everything happened", n.ended > 6 && n.resets > 2 && (k < 2 || n.boom > 100) && (k < 3 || n.double > 5) && (k < 4 || (n.shieldOn > 5 && n.shieldHit > 5)), n);
+  }
+  const strong = play(notes[4].practice[2].solution.join("\n"), 4, 5, 2); ok("notes: a stronger shield", !(strong.errors + strong.trail + strong.open + strong.wrong) && strong.shieldHit > 1, strong);
+  const text = (rows, n) => run(rows.join("\n"), n || 900), bug = (k) => les[k].steps.find((s) => /^Spot the bug/.test(s.title));
+  ok("lesson 1 bug: a third line, then an error", text(bug(0).starter).text.split("-----").length === 7 && /nowhere to go back/.test(text(bug(0).starter).error));
+  const trail = (rows) => text(rows).m.pix.some((b) => b); ok("lesson 4 bug: a trail only in the starter", trail(bug(3).starter) && !trail(bug(3).solution));
+  for (const c of notes) { for (const t of c.practice) { ok("notes: " + t.title + " has no error", !text(t.solution).error, text(t.solution).error); } }
+}
 module.exports = { run, ok, Machine, SPEED, done() { console.log(good + " passed, " + bad + " failed"); process.exitCode = bad ? 1 : 0; } };
 const game = path.join(__dirname, "test_basic_game.js");
 if (require.main === module) { if (fs.existsSync(game)) { require(game); } module.exports.done(); }

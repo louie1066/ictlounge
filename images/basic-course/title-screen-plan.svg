@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The plan for the title screen. 1, set the colours. 2, draw 40 stars in random places. 3, slide in the name with rising notes. 4, change the colour of GET READY again and again.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: the title screen</text>
+  <rect x="44" y="70" width="256" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="172" y="102" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Set the colours</text>
+  <text x="172" y="130" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 20 to 50</text>
+  <rect x="44" y="160" width="256" height="74" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="172" y="192" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Draw 40 stars</text>
+  <text x="172" y="220" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 60 to 100</text>
+  <rect x="44" y="250" width="256" height="74" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="172" y="282" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Slide in the name</text>
+  <text x="172" y="310" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 110 to 150</text>
+  <rect x="44" y="340" width="256" height="74" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="172" y="372" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4. Change GET READY</text>
+  <text x="172" y="400" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 160 to 200</text>
+  <path d="M44 396H18V362H34" fill="none" stroke="#b45309" stroke-width="3.8" marker-end="url(#a-s362)"/>
+  <text x="172" y="450" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Line 210 repeats part 4.</text>
+  <rect x="322" y="100" width="304" height="244" rx="10" fill="#1e293b"/>
+  <rect x="330" y="108" width="288" height="228" fill="#0000cd"/>
+  <rect x="346" y="124" width="256" height="196" fill="#000000"/>
+  <circle cx="374" cy="171" r="2.6" fill="#cdcdcd"/>
+  <circle cx="414" cy="145" r="2.6" fill="#cdcdcd"/>
+  <circle cx="510" cy="162" r="2.6" fill="#cdcdcd"/>
+  <circle cx="390" cy="231" r="2.6" fill="#cdcdcd"/>
+  <circle cx="542" cy="274" r="2.6" fill="#cdcdcd"/>
+  <circle cx="366" cy="291" r="2.6" fill="#cdcdcd"/>
+  <circle cx="470" cy="300" r="2.6" fill="#cdcdcd"/>
+  <circle cx="526" cy="223" r="2.6" fill="#cdcdcd"/>
+  <circle cx="574" cy="145" r="2.6" fill="#cdcdcd"/>
+  <circle cx="502" cy="283" r="2.6" fill="#cdcdcd"/>
+  <text x="474" y="206" font-size="30" text-anchor="middle" fill="#cdcd00" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">STAR RESCUE</text>
+  <text x="474" y="264" font-size="24" text-anchor="middle" fill="#00cdcd" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">GET READY</text>
+  <text x="474" y="386" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Your screen</text>
+</svg>

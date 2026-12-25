@@ -200,8 +200,21 @@
   },
   {
    "number": 5,
+     "picture": {"src": "logic-course-2/section-5-exam-practice.svg", "width": 480, "height": 340,
+                 "alt": "An exam paper with a circuit of two gates, a truth table and a tick. Beside it, a certificate with a gold star, and Glitch the gremlin holds a paper with the mark 3 of 4"},
    "title": "Exam Practice",
-   "summary": "Avoid the mistakes that lose marks, answer exam-style questions and get your certificate."
+   "summary": "Avoid the mistakes that lose marks. Answer two sets of exam-style questions, with mark schemes. Then take the final quiz and get your certificate.",
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "worksheet": {
+    "online": "worksheet-5.json",
+    "file": "logic-course-2/section-5-worksheet.pdf",
+    "answer": "logic-course-2/section-5-answers.pdf"
+   }
   }
- ]
+ ],
+ "next_course": {
+  "href": "../python-course-2/logic-gates-as-functions.html",
+  "label": "Next: Logic Gates as Functions in Python"
+ }
 }

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">Run-length encoding a line of text</title>
+<desc id="d">Fourteen letters in a row: seven G, four M and three T. They take 14 bytes. Run-length encoding stores them as six values: 7 G, 4 M, 3 T. They take 6 bytes.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="400" height="300" fill="#ffffff"/>
+<text x="200" y="32" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">Original: 14 bytes</text>
+<rect x="18" y="50" width="26" height="44" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/><text x="31.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">G</text>
+<rect x="44" y="50" width="26" height="44" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/><text x="57.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">G</text>
+<rect x="70" y="50" width="26" height="44" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/><text x="83.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">G</text>
+<rect x="96" y="50" width="26" height="44" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/><text x="109.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">G</text>
+<rect x="122" y="50" width="26" height="44" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/><text x="135.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">G</text>
+<rect x="148" y="50" width="26" height="44" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/><text x="161.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">G</text>
+<rect x="174" y="50" width="26" height="44" fill="#dbeafe" stroke="#1f2937" stroke-width="1.5"/><text x="187.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">G</text>
+<path d="M22 102 V112 H196 V102" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<text x="109.0" y="136" text-anchor="middle" font-size="17" fill="#1d4ed8" font-weight="bold">run of 7</text>
+<rect x="200" y="50" width="26" height="44" fill="#dcfce7" stroke="#1f2937" stroke-width="1.5"/><text x="213.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">M</text>
+<rect x="226" y="50" width="26" height="44" fill="#dcfce7" stroke="#1f2937" stroke-width="1.5"/><text x="239.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">M</text>
+<rect x="252" y="50" width="26" height="44" fill="#dcfce7" stroke="#1f2937" stroke-width="1.5"/><text x="265.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">M</text>
+<rect x="278" y="50" width="26" height="44" fill="#dcfce7" stroke="#1f2937" stroke-width="1.5"/><text x="291.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">M</text>
+<path d="M204 102 V112 H300 V102" fill="none" stroke="#15803d" stroke-width="3"/>
+<text x="252.0" y="136" text-anchor="middle" font-size="17" fill="#15803d" font-weight="bold">run of 4</text>
+<rect x="304" y="50" width="26" height="44" fill="#f3e8ff" stroke="#1f2937" stroke-width="1.5"/><text x="317.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">T</text>
+<rect x="330" y="50" width="26" height="44" fill="#f3e8ff" stroke="#1f2937" stroke-width="1.5"/><text x="343.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">T</text>
+<rect x="356" y="50" width="26" height="44" fill="#f3e8ff" stroke="#1f2937" stroke-width="1.5"/><text x="369.0" y="79" text-anchor="middle" font-size="19" fill="#1f2937" font-weight="bold">T</text>
+<path d="M308 102 V112 H378 V102" fill="none" stroke="#7e22ce" stroke-width="3"/>
+<text x="343.0" y="136" text-anchor="middle" font-size="17" fill="#7e22ce" font-weight="bold">run of 3</text>
+<text x="200" y="184" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">RLE: 6 bytes</text>
+<rect x="34" y="202" width="48" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="58" y="235" text-anchor="middle" font-size="24" fill="#1f2937" font-weight="bold">7</text>
+<rect x="82" y="202" width="48" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="106" y="235" text-anchor="middle" font-size="24" fill="#1f2937" font-weight="bold">G</text>
+<rect x="152" y="202" width="48" height="50" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="176" y="235" text-anchor="middle" font-size="24" fill="#1f2937" font-weight="bold">4</text>
+<rect x="200" y="202" width="48" height="50" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+<text x="224" y="235" text-anchor="middle" font-size="24" fill="#1f2937" font-weight="bold">M</text>
+<rect x="270" y="202" width="48" height="50" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+<text x="294" y="235" text-anchor="middle" font-size="24" fill="#1f2937" font-weight="bold">3</text>
+<rect x="318" y="202" width="48" height="50" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+<text x="342" y="235" text-anchor="middle" font-size="24" fill="#1f2937" font-weight="bold">T</text>
+<text x="200" y="282" text-anchor="middle" font-size="17" fill="#1f2937">Each run becomes a number and a letter</text>
+</svg>

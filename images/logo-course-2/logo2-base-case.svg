@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>A flow chart for a recursive procedure. A question asks: is it the base case? If yes, stop. If no, do a small piece of work, then call the procedure again with a smaller input, and go back to the question.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The two parts of recursion</text>
   <rect x="40" y="56" width="200" height="44" rx="22.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
@@ -19,7 +19,7 @@
   <path d="M140 312V338" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
   <rect x="40" y="340" width="200" height="46" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="140.0" y="369.84" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNTDOWN :n - 1</text>
-  <path d="M40 363H18V178H30" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M40 363H18V178H30" fill="none" stroke="#475569" stroke-width="2.9" marker-end="url(#a-s362)"/>
   <rect x="24" y="404" width="214" height="46" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="131" y="434" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Base case: stop</text>
   <rect x="262" y="404" width="214" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>

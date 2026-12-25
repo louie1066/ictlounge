@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>PHP asks the question before each repeat, runs the block, does the step and asks again</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Round and round</text>
+  <rect x="40" y="62" width="280" height="54" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="180" y="97" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Start: $i = 1</text>
+  <path d="M180 118V140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <polygon points="180,146 330,206 180,266 30,206" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="180" y="214" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$i &lt;= 5 ?</text>
+  <path d="M180 268V312" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="134" y="298" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="40" y="320" width="280" height="54" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="180" y="355" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Run the block</text>
+  <path d="M180 376V400" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="40" y="408" width="280" height="54" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="180" y="443" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Step: $i++</text>
+  <path d="M322 435H386V240L300 224" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="400" y="340" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Ask again</text>
+  <path d="M332 200H424" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="376" y="186" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <rect x="432" y="150" width="188" height="100" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="526" y="193" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The page</text>
+  <text x="526" y="223" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">carries on</text>
+</svg>

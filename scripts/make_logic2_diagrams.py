@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_logic_diagrams as D   # noqa: E402
 from make_logic_diagrams import AMBER, BLUE, GREEN, GREY, INK, LINE, ON, PURPLE, RED, WHITE, arrow, bit, box, circuit, gate, head, lamp, split_circuit, switch, table_stages, text, tt, wire   # noqa: E402,F401
-from make_logic2_section4 import ALT2   # noqa: E402   (the list of Section 1, with the lines of Sections 2 to 4 added)
+from make_logic2_section5 import ALT2   # noqa: E402   (the list of Section 1, with the lines of Sections 2 to 5 added)
 
 OUT2 = Path(__file__).resolve().parent.parent / "images" / "logic-course-2"
 D.ALT.update(ALT2)
@@ -558,11 +558,11 @@ def section_3b():
     write("two-key-safe", "two-key-safe", parts)
 
 
-def numbered(expr, x, y, s, gates, stage=9, numbers=True, size=28, outs=("X",), room=0):
+def numbered(expr, x, y, s, gates, stage=9, numbers=True, size=28, outs=("X",), room=0, ins=None, r=15):
     """A circuit of any size from the build board, drawn in stages (Section 4). gates: [(expression of the gate, stage)], in the order P, Q, R, X.
-    A gate that is written twice in the expression is drawn once. X is drawn with the gate that feeds it. outs: ("C", "S") when expr is a list. room: a wider circuit, so that dots are not close together. numbers: 1, 2, 3 in the gates, not their names.
+    A gate that is written twice in the expression is drawn once. X is drawn with the gate that feeds it. outs: ("C", "S") when expr is a list. room: a wider circuit, so that dots are not close together. ins: the letters from top to bottom, so that wires do not cross (default: A to Z). r: the size of the numbers. numbers: 1, 2, 3 in the gates, not their names.
     x, y: the letters' left edge and the height of row 0. Returns (parts, right edge, {expression: (x, y)}, dots)."""
-    order = sorted(set(re.findall(r"\b[A-Z]\b", expr if isinstance(expr, str) else " ".join(expr))))
+    order = list(ins or sorted(set(re.findall(r"\b[A-Z]\b", expr if isinstance(expr, str) else " ".join(expr)))))
     m = json.loads(subprocess.run(["node", str(Path(__file__).with_name("logic_layout.js")), json.dumps([expr, order, room, list(outs)])], capture_output=True, text=True, check=True).stdout)
     X, Y = lambda v: x + (v - 46) * s, lambda v: y + (v - 38) * s
     level = {e: k for e, k in gates}
@@ -585,7 +585,7 @@ def numbered(expr, x, y, s, gates, stage=9, numbers=True, size=28, outs=("X",), 
             k = [e for e, _ in gates].index(p["says"])
             parts += gate(p["type"], px, py, 1.2 * s, name=not numbers, sw=3.5, lead=6)[0]
             if numbers:
-                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if any(w["from"] == p["id"] and w["to"] in outs for w in m["wires"]) else PURPLE, 15)
+                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if any(w["from"] == p["id"] and w["to"] in outs for w in m["wires"]) else PURPLE, r)
     return parts, right, where, dots
 
 
@@ -600,10 +600,10 @@ def middle(expr, outs=("X",)):
 TINTS = (PURPLE, AMBER, GREEN)   # columns P, Q and R. X is blue
 
 
-def big_pages(n, short, lines, gates, stages, brackets):
-    """The four diagrams of a circuit in Section 4: the parts, the table, to the expression, to the circuit.
+def big_pages(n, short, lines, gates, stages, brackets, sec=4, name="bigger", letters=None):
+    """The four diagrams of a circuit in Section 4 (or sec, with name at the start of the file names): the parts, the table, to the expression, to the circuit.
     lines: the expression on two lines. gates: [(expression, short form, stage)] for P, Q, R and X. stages: [(title, lines of text)].
-    brackets: [(line, text to mark, which one, label, height 1 or 2, number of the gate)]."""
+    brackets: [(line, text to mark, which one, label, height 1 or 2, number of the gate)]. letters: the inputs from top to bottom in the circuits, when A to Z makes wires cross."""
     expr = " ".join(lines)
     names, cols = "PQR"[:len(gates) - 1] + "X", TINTS[:len(gates) - 1] + (BLUE,)
     order = [(e, k) for e, _, k in gates]
@@ -629,7 +629,7 @@ def big_pages(n, short, lines, gates, stages, brackets):
         x, y, w = (16 + 308 * (k % 2), 340 + 64 * (k // 2), 300) if two else (90, 334 + 47 * k, 460)
         h = 56 if two else 42
         parts += [box(x, y, w, h, cols[k]), *number(x + 28, y + h / 2, k + 1, cols[k], 15), text(x + 54, y + h / 2 + 8, f"{names[k]} = {how}", size=24, bold=True, anchor="start")]
-    write(f"bigger-parts-{short}", f"s4-parts-{n}", parts)
+    write(f"{name}-parts-{short}", f"s{sec}-parts-{n}", parts)
 
     # The table. Each column has the number and the colour of its gate
     work = [e for e, _, _ in gates[:-1]]
@@ -650,13 +650,13 @@ def big_pages(n, short, lines, gates, stages, brackets):
         parts += number(14 + (ins + k + .5) * cw, 82, k + 1, cols[k], 16)
         y, h = top + k * 88, 80
         parts += [box(x, y, 626 - x, h, cols[k]), *number(x + 26, y + h / 2, k + 1, cols[k], 16), text(x + 50, y + 34, f"Column {names[k]}", size=21, bold=True, anchor="start", fill=cols[k][1]), text(x + 50, y + 62, how, size=23, bold=True, anchor="start")]
-    write(f"bigger-table-{short}", f"s4-table-{n}", parts)
+    write(f"{name}-table-{short}", f"s{sec}-table-{n}", parts)
 
     # From the circuit to the expression
-    s = 1.12
+    s = 1.0 if sec == 5 and two else 1.12   # its lowest gate is one row lower
     lift = 0 if ins == 3 else 36 * s   # with two inputs, row 0 is empty
-    _, right, _, _ = numbered(expr, 0, 0, s, order)
-    parts = [head("From circuit to expression"), box(16, 54, 608, 212, WHITE), *numbered(expr, (640 - right) / 2, 82 - lift + (0 if ins == 3 else 26), s, order)[0]]
+    _, right, _, _ = numbered(expr, 0, 0, s, order, ins=letters)
+    parts = [head("From circuit to expression"), box(16, 54, 608, 212, WHITE), *numbered(expr, (640 - right) / 2, 82 - lift + (0 if ins == 3 else 26) + 6 * bool(letters), s, order, ins=letters)[0]]
     h = 50 if two else 66
     for k, (e, _, _) in enumerate(gates):
         y = 274 + k * h
@@ -665,19 +665,19 @@ def big_pages(n, short, lines, gates, stages, brackets):
         parts += [box(16, y, 608, h - 6, BLUE if full else PURPLE), *number(44, y + (h - 6) / 2, k + 1, BLUE if full else PURPLE, 15), mono(612, y + (h - 6) / 2 + 8, t, 21 if len(t) < 40 else 19, anchor="end")]
         if not full:
             parts.append(text(70, y + (h - 6) / 2 + 8, f"Gate {k + 1}", size=22, bold=True, anchor="start"))
-    write(f"bigger-to-expression-{short}", f"s4-expr-{n}", parts)
+    write(f"{name}-to-expression-{short}", f"s{sec}-expr-{n}", parts)
 
     # From the expression to the circuit, in stages
     parts = []
     tall = 462 / len(stages)
     for k, (title, more) in enumerate(stages):
         y, col = 8 + k * (tall + 4), BLUE if k == len(stages) - 1 else PURPLE
-        s = .82 if ins == 2 else .78
+        s = .82 if ins == 2 else .7 if sec == 5 and two else .78
         drop = (tall - 144 * s) / 2 if ins == 3 else (tall - 72 * s) / 2 - 36 * s
-        if n == 4:
+        if n == 4 and sec == 4:
             drop -= 14   # its lowest gate is one row lower
-        parts += [box(8, y, 624, tall - 2, col), text(24, y + 40, title, size=23, bold=True, anchor="start"), *[text(24, y + 74 + j * 28, t, size=21, anchor="start") for j, t in enumerate(more)], *numbered(expr, 264, y + drop, s, order, k + 1, size=26)[0]]
-    write(f"bigger-to-circuit-{short}", f"s4-circuit-{n}", parts)
+        parts += [box(8, y, 624, tall - 2, col), text(24, y + 40, title, size=23, bold=True, anchor="start"), *[text(24, y + 74 + j * 28, t, size=21, anchor="start") for j, t in enumerate(more)], *numbered(expr, 264, y + drop, s, order, k + 1, size=26, ins=letters, r=12 if letters else 15)[0]]
+    write(f"{name}-to-circuit-{short}", f"s{sec}-circuit-{n}", parts)
 
 
 def values_of(expr):
@@ -780,12 +780,12 @@ def monster(x, y, colour, s=1.0):
             f'<circle cx="-8" cy="-32" r="7" fill="#ffffff" stroke="{INK}" stroke-width="2"/><circle cx="8" cy="-32" r="7" fill="#ffffff" stroke="{INK}" stroke-width="2"/><circle cx="-7" cy="-31" r="2.4" fill="{INK}"/><circle cx="7" cy="-31" r="2.4" fill="{INK}"/><path d="M-9 -20q9 10 18 0z" fill="#7f1d1d" stroke="{INK}" stroke-width="2"/></g>')
 
 
-def cells(x, y, rows, cw, rh, size, fills):
-    """A small table. rows: lists of text. fills: a colour for each column; the first row is the headings."""
+def cells(x, y, rows, cw, rh, size, fills, bold=2):
+    """A small table. bold: how many of the last columns are bold. rows: lists of text. fills: a colour for each column; the first row is the headings."""
     out = []
     for r, row in enumerate(rows):
         for c, v in enumerate(row):
-            out += [f'<rect x="{x + c * cw}" y="{y + r * rh}" width="{cw}" height="{rh}" fill="{fills[c]}" stroke="{LINE}" stroke-width="2"/>', text(round(x + (c + .5) * cw), round(y + (r + .5) * rh + size * .36), v, size=size, bold=not r or c >= len(row) - 2)]
+            out += [f'<rect x="{x + c * cw}" y="{y + r * rh}" width="{cw}" height="{rh}" fill="{fills[c]}" stroke="{LINE}" stroke-width="2"/>', text(round(x + (c + .5) * cw), round(y + (r + .5) * rh + size * .36), v, size=size, bold=not r or c >= len(row) - bold)]
     return out
 
 
@@ -927,7 +927,111 @@ def section_4b():
     write("adder-row-of-adders", "s4-ripple", parts)
 
 
-PARTS = {"3a": section_3a, "3b": section_3b, "4a": section_4a, "4b": section_4b}   # "python3 scripts/make_logic2_diagrams.py 4a" draws only Section 4, lessons 1 to 4
+def over(x1, x2, y, col=INK):
+    """The line above a part that means NOT."""
+    return f'<path d="M{x1} {y}H{x2}" stroke="{col}" stroke-width="5" stroke-linecap="round"/>'
+
+
+def section_5a():
+    """Section 5, lessons 1 to 3 (24 Dec 2026)."""
+    big_pages(1, "xor-not-and", ("(NOT (A XOR B))", "AND C"), [("A XOR B", "A XOR B", 1), ("NOT (A XOR B)", "NOT P", 2), ("(NOT (A XOR B)) AND C", "Q AND C", 3)],
+              [("1. First gate", ["XOR takes A and B."]), ("2. Middle gate", ["NOT takes gate 1."]), ("3. Last gate", ["AND takes gate 2", "and C. Join it to X."])],
+              [(0, "(A XOR B)", 1, "P", 1, 0), (0, "(NOT (A XOR B))", 1, "Q", 2, 1), (1, "AND", 1, "Last gate", 1, 2)], sec=5, name="exam")
+    big_pages(2, "xor-and-or", ("(A XOR B)", "AND (B OR C)"), [("A XOR B", "A XOR B", 1), ("B OR C", "B OR C", 1), ("(A XOR B) AND (B OR C)", "P AND Q", 2)],
+              [("1. Brackets first", ["XOR takes A and B.", "OR takes B and C."]), ("2. The last gate", ["AND takes gates 1", "and 2. Join it to X."])],
+              [(0, "(A XOR B)", 1, "P", 1, 0), (1, "(B OR C)", 1, "Q", 1, 1), (1, "AND", 1, "Last gate", 1, 2)], sec=5, name="exam")
+    big_pages(3, "nand-not-xor-or", ("(A NAND (NOT B))", "XOR (B OR C)"), [("NOT B", "NOT B", 1), ("A NAND (NOT B)", "A NAND P", 2), ("B OR C", "B OR C", 1), ("(A NAND (NOT B)) XOR (B OR C)", "Q XOR R", 3)],
+              [("1. First gates", ["NOT takes B.", "OR takes B and C."]), ("2. Middle gate", ["NAND takes A", "and gate 1."]), ("3. Last gate", ["XOR takes gates", "2 and 3. Join it to X."])],
+              [(0, "(NOT B)", 1, "P", 1, 0), (0, "(A NAND (NOT B))", 1, "Q", 2, 1), (1, "(B OR C)", 1, "R", 1, 2), (1, "XOR", 1, "Last gate", 1, 3)], sec=5, name="exam")
+
+    # 1. The same logic in words and in signs
+    parts = [head("Three ways to write the same logic")]
+    for x, t in ((122, "Words"), (328, "Signs"), (524, "Other signs")):
+        parts.append(text(x, 88, t, size=25, bold=True))
+    for k, (a, b, c, col) in enumerate((("A AND B", "A . B", "A \u2227 B", BLUE), ("A OR B", "A + B", "A \u2228 B", GREEN), ("NOT A", "A", "\u00acA", AMBER), ("A XOR B", "A \u2295 B", "\u2013", PURPLE))):
+        y = 102 + k * 92
+        parts += [box(16, y, 608, 84, col), mono(122, y + 53, a, 32), text(328, y + 55, b, size=38, bold=True), text(524, y + 55, c, size=38, bold=True)]
+        if k == 2:
+            parts.append(over(313, 343, y + 19))
+    write("exam-notation", "s5-notation", parts)
+
+    # 1. One long line, or two short lines
+    parts = [head("How long is the line?")]
+    for k, (title, words, expr, col) in enumerate((("One long line", "NOT (A AND B)", "NOT (A AND B)", BLUE), ("Two short lines", "(NOT A) AND (NOT B)", "(NOT A) AND (NOT B)", AMBER))):
+        x = 16 + 312 * k
+        mid = x + 148
+        parts += [box(x, 58, 296, 172, col), text(mid, 90, title, size=25, bold=True, fill=col[1]), text(mid - 40, 158, "A", size=46, bold=True), text(mid, 156, ".", size=46, bold=True), text(mid + 40, 158, "B", size=46, bold=True), mono(mid, 210, words, 23)]
+        parts += [over(mid - 58, mid + 58, 114)] if not k else [over(mid - 58, mid - 22, 114), over(mid + 22, mid + 58, 114)]
+        rows = [["A", "B", "X"]] + [[v["A"], v["B"], r] for v, r in values_of(expr)]
+        parts += cells(x + 43, 240, rows, 70, 36, 24, ["#ffffff", "#ffffff", col[0]], bold=1)
+    parts += [f'<rect x="{16 + 312 * k + 41}" y="310" width="214" height="76" rx="6" fill="none" stroke="{RED[1]}" stroke-width="5"/>' for k in (0, 1)]
+    write("exam-long-and-short-lines", "s5-bars", parts + [text(320, 458, "Rows 01 and 10 are different.", size=27, bold=True, fill=RED[1])])
+
+    # 2. How marks work
+    parts = [head("How marks work"), box(16, 58, 608, 116, BLUE), text(34, 94, "Circuit", size=27, bold=True, anchor="start", fill=BLUE[1]), text(34, 130, "1 mark for each correct gate", size=25, bold=True, anchor="start"), text(34, 160, "with the correct inputs", size=23, anchor="start")]
+    g, ox, ys = gate("NAND", 440, 116, 1.8, sw=3.5, name=False)
+    parts += [*g, box(16, 184, 608, 284, GREEN), text(34, 222, "Truth table with 8 rows", size=27, bold=True, anchor="start", fill=GREEN[1])]
+    for k, (a, m) in enumerate((("8 correct outputs", 4), ("6 or 7 correct outputs", 3), ("4 or 5 correct outputs", 2), ("2 or 3 correct outputs", 1))):
+        y = 238 + k * 56
+        parts += [f'<rect x="34" y="{y}" width="572" height="50" rx="8" fill="#ffffff" stroke="{GREEN[1]}" stroke-width="2"/>', text(52, y + 34, a, size=25, bold=True, anchor="start"), text(590, y + 34, f"{m} mark{'s' if m > 1 else ''}", size=25, bold=True, anchor="end")]
+    write("exam-how-marks-work", "s5-marks", parts)
+
+    # 2. Mistakes with symbols
+    tick = lambda x, y: f'<path d="M{x} {y}l10 12l20 -26" fill="none" stroke="{GREEN[1]}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+    cross = lambda x, y: f'<path d="M{x} {y - 12}l24 24M{x + 24} {y - 12}l-24 24" stroke="{RED[1]}" stroke-width="7" stroke-linecap="round"/>'
+    parts = [head("Three mistakes in circuits")]
+    for k, (want, got, why) in enumerate((("NAND", "AND", "No small circle: this is AND"), ("XOR", "OR", "No extra line: this is OR"))):
+        y = 58 + k * 138
+        a, b = gate(want, 40, y + 54, 1.7, sw=3.5, name=False), gate(got, 340, y + 54, 1.7, sw=3.5, name=False)
+        parts += [box(16, y, 294, 130, GREEN), *a[0], text(246, y + 48, want, size=25, bold=True), tick(232, y + 80), box(322, y, 302, 130, RED), *b[0], cross(552, y + 52), text(473, y + 118, why, size=20, bold=True)]
+    y = 334
+    g, ox, ys = gate("AND", 340, y + 56, 1.7, sw=3.5, name=False)
+    two, _, _, _ = numbered("(A AND B) AND C", 44, y + 19, .66, [("A AND B", 1), ("(A AND B) AND C", 2)], size=24)
+    write("exam-symbol-mistakes", "s5-symbols", parts + [box(16, y, 294, 134, GREEN), *two, tick(262, y + 104), box(322, y, 302, 134, RED), *g, f'<path d="M340 {y + 56}H372" stroke="{INK}" stroke-width="3.5"/>', cross(552, y + 54), text(473, y + 120, "Three inputs: use two gates", size=20, bold=True)])
+
+    # 3. The working columns of an exam table
+    expr = "(A NAND (NOT B)) XOR (B OR C)"
+    work = ["NOT B", "A NAND (NOT B)", "B OR C"]
+    parts = [head("What gets the marks?")]
+    names = list("ABCPQRX")
+    rows = [names] + [[v["A"], v["B"], v["C"], *[D.run(D.tree(w), v) for w in work], r] for v, r in values_of(expr)]
+    parts += cells(54, 134, rows, 76, 32, 22, ["#ffffff"] * 3 + ["#f1f5f9"] * 3 + [BLUE[0]], bold=1)
+    parts += [f'<path d="M286 126v-10H506v10" fill="none" stroke="{PURPLE[1]}" stroke-width="4"/>', text(396, 78, "Working", size=25, bold=True, fill=PURPLE[1]), text(396, 104, "It helps you", size=21), text(548, 78, "Answer", size=25, bold=True, fill=BLUE[1]), text(548, 104, "4 marks", size=21, bold=True), arrow("M548 110V130", color=BLUE[1], width=4),
+              text(168, 104, "Inputs", size=25, bold=True), f'<path d="M58 126v-10H278v10" fill="none" stroke="{INK}" stroke-width="4"/>', text(320, 458, "Fill in P, Q and R first. Then X is easy.", size=25, bold=True)]
+    write("exam-working-columns", "s5-working", parts)
+
+
+def section_5b():
+    """Section 5, lesson 4 (24 Dec 2026). The final quiz has no new diagrams."""
+    big_pages(4, "and-not-or-nor", ("(K AND (NOT E))", "OR (E NOR N)"), [("NOT E", "NOT E", 1), ("K AND (NOT E)", "K AND P", 2), ("E NOR N", "E NOR N", 1), ("(K AND (NOT E)) OR (E NOR N)", "Q OR R", 3)],
+              [("1. First gates", ["NOT takes E.", "NOR takes E and N."]), ("2. Middle gate", ["AND takes K", "and gate 1."]), ("3. Last gate", ["OR takes gates", "2 and 3. Join it to X."])],
+              [(0, "(NOT E)", 1, "P", 1, 0), (0, "(K AND (NOT E))", 1, "Q", 2, 1), (1, "(E NOR N)", 1, "R", 1, 2), (1, "OR", 1, "Last gate", 1, 3)], sec=5, name="exam", letters="KEN")
+
+    # 4. Three command words
+    parts = [head("What must you do?")]
+    for k, (word, what, col) in enumerate((("Draw", "a circuit", BLUE), ("Write", "an expression", GREEN), ("Complete", "a truth table", PURPLE))):
+        y = 58 + k * 138
+        parts += [box(16, y, 608, 130, col), text(38, y + 60, word, size=34, bold=True, anchor="start", fill=col[1]), text(38, y + 96, what, size=25, anchor="start"), arrow(f"M244 {y + 65}H298", color=col[1], width=5)]
+    parts += numbered("A NAND B", 346, 58 + 65 - middle("A NAND B") * 1.15, 1.15, [("A NAND B", 1)], numbers=False, size=30)[0]
+    parts.append(mono(462, 58 + 138 + 76, "X = A NAND B", 32))
+    parts += cells(372, 58 + 276 + 11, [["A", "B", "X"], [1, 0, 1], [1, 1, "?"]], 60, 36, 25, ["#ffffff", "#ffffff", col[0]], bold=2)
+    write("exam-command-words", "s5-commands", parts)
+
+    # 4. From the drawbridge story to the expression
+    parts = [head("From a story to an expression"), box(16, 58, 608, 142, GREY), text(34, 90, "1. Letters", size=24, bold=True, anchor="start", fill=PURPLE[1])]
+    for k, (letter, what) in enumerate((("E", "an enemy is near"), ("K", "a knight waits"), ("N", "it is night"))):
+        parts += [mono(40, 122 + k * 31, f"{letter} = 1", 24, anchor="start"), text(134, 122 + k * 31, what, size=23, anchor="start")]
+    stone = f'fill="#a8a29e" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"'
+    parts.append(f'<rect x="400" y="170" width="206" height="18" fill="#0284c7"/><path d="M500 188V98h14v-12h16v12h14v-24h14v-10h16v10h16v-10h16V188z" {stone}/><path d="M512 170v-26q0 -16 16 -16t16 16v26z" fill="#292524"/>'
+                 f'<path d="M500 168H408" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M500 168H408" stroke="#b45309" stroke-width="8" stroke-linecap="round"/><path d="M414 162L506 126" stroke="{INK}" stroke-width="3"/>')
+    parts += [box(16, 210, 608, 152, PURPLE), text(34, 242, "2. Change each part", size=24, bold=True, anchor="start", fill=PURPLE[1]),
+              text(34, 274, "A knight waits", size=23, anchor="start"), text(34, 300, "and no enemy is near", size=23, anchor="start"), arrow("M286 280H326", color=PURPLE[1], width=4), mono(606, 289, "K AND (NOT E)", 27, anchor="end"),
+              text(34, 342, "Neither an enemy nor night", size=23, anchor="start"), arrow("M338 334H378", color=PURPLE[1], width=4), mono(606, 343, "E NOR N", 27, anchor="end"),
+              box(16, 372, 608, 96, BLUE), text(34, 404, "3. Join the parts. The story says \u201cor\u201d.", size=24, bold=True, anchor="start", fill=BLUE[1]), mono(320, 448, "X = (K AND (NOT E)) OR (E NOR N)", 29)]
+    write("exam-story-drawbridge", "s5-story", parts)
+
+
+PARTS = {"3a": section_3a, "3b": section_3b, "4a": section_4a, "4b": section_4b, "5a": section_5a, "5b": section_5b}   # "python3 scripts/make_logic2_diagrams.py 4a" draws only Section 4, lessons 1 to 4
 
 if __name__ == "__main__":
     wanted = [k for k in PARTS if k in sys.argv]

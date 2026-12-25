@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The total starts at 0 before the loop and grows on each repeat</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Add up in a loop</text>
+  <rect x="20" y="62" width="600" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="98" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Before the loop</text>
+  <text x="600" y="98" font-size="24" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$sum = 0</text>
+  <rect x="20" y="132" width="600" height="234" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="164" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">In the loop:  $sum += $i</text>
+  <rect x="36" y="180" width="136" height="172" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="104" y="214" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$i is 1</text>
+  <text x="104" y="256" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0 + 1</text>
+  <path d="M104 268V292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="104" y="334" font-size="32" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">1</text>
+  <rect x="180" y="180" width="136" height="172" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="248" y="214" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$i is 2</text>
+  <text x="248" y="256" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1 + 2</text>
+  <path d="M248 268V292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="248" y="334" font-size="32" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">3</text>
+  <rect x="324" y="180" width="136" height="172" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="392" y="214" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$i is 3</text>
+  <text x="392" y="256" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">3 + 3</text>
+  <path d="M392 268V292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="392" y="334" font-size="32" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">6</text>
+  <rect x="468" y="180" width="136" height="172" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="536" y="214" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$i is 4</text>
+  <text x="536" y="256" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">6 + 4</text>
+  <path d="M536 268V292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="536" y="334" font-size="32" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">10</text>
+  <rect x="20" y="380" width="600" height="56" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="416" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">After the loop</text>
+  <text x="600" y="416" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Total: 10</text>
+  <text x="320" y="466" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Set the total to 0 only once.</text>
+</svg>

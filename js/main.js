@@ -2,15 +2,6 @@
 (function () {
   var THRESHOLD = 80; // px scrolled before the header starts to hide
 
-  // 0. Start every page at the top, unless the link points to a #section.
-  //    "manual" stops the browser restoring an old scroll position on load.
-  if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-  }
-  if (!window.location.hash) {
-    window.scrollTo(0, 0);
-  }
-
   // 1. Header: hide the whole header (brand row and category row) when scrolling down,
   //    show it again when scrolling up. Only a class changes; CSS does the sliding.
   //    It stays visible while the search panel is open or a header control has keyboard focus.

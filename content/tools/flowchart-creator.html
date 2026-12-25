@@ -1,0 +1,53 @@
+<noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
+<div data-flowchart hidden></div>
+
+<h2>The flowchart symbols</h2>
+<p>A <strong>flowchart</strong> is a picture of an <strong>algorithm</strong>, which means a set of steps that solves a problem. Each kind of step has its own shape. These are the symbols used in Cambridge IGCSE Computer Science.</p>
+<div class="table-wrap"><table class="lesson-table fc-key">
+<thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">What it is for</th></tr></thead>
+<tbody>
+<tr><td><span data-flowchart-symbol="terminator" data-text="START"></span></td><td>Terminator</td><td>Shows where the flowchart starts and where it stops.</td></tr>
+<tr><td><span data-flowchart-symbol="io" data-text="INPUT Score"></span></td><td>Input / output</td><td>A value goes in, or something is shown on the screen. Begin the text with <code>INPUT</code> or <code>OUTPUT</code>.</td></tr>
+<tr><td><span data-flowchart-symbol="process" data-text="Total ← 0"></span></td><td>Process</td><td>Something is worked out or done. The arrow <code>←</code> gives a variable a value.</td></tr>
+<tr><td><span data-flowchart-symbol="decision" data-text="Score > 50?"></span></td><td>Decision</td><td>Asks a question with two answers. One arrow leaves for each answer.</td></tr>
+<tr><td><span data-flowchart-symbol="subroutine" data-text="Sort list"></span></td><td>Subroutine</td><td>A job that has its own separate flowchart.</td></tr>
+<tr><td><svg class="fc-key-line" viewBox="0 0 70 20" width="70" height="20" aria-hidden="true" focusable="false"><path class="fc-wire" d="M4 10H58"/><path class="fc-head" d="M66 10L56 5V15Z"/></svg></td><td>Flow line</td><td>An arrow that shows which step comes next.</td></tr>
+</tbody>
+</table></div>
+
+<h2>How to make a flowchart</h2>
+<ol>
+<li>Press <strong>Clear board</strong>, then press <strong>Start / Stop</strong> to add a START symbol. Or pick an example and change it.</li>
+<li>Press a symbol button to add the next step. It goes under the selected symbol and an arrow joins them.</li>
+<li>Type the text for the selected symbol in the text box. To type the arrow sign, press the <strong>←</strong> button or type <code>&lt;-</code>.</li>
+<li>After a decision, the first symbol that you add goes on the Yes arrow. Select the decision again, and the next one goes on the No arrow.</li>
+<li>To draw an arrow yourself, select a symbol, tap one of its dots, then tap the symbol that the arrow goes to. With a mouse, you can also drag from the dot. This is how you make a <strong>loop</strong>, which repeats steps.</li>
+<li>Drag a symbol to move it. Tap a symbol or an arrow and press <strong>Delete</strong> to remove it. <strong>Undo</strong> takes back your last change.</li>
+<li>Press <strong>Check my flowchart</strong> to find mistakes, such as a missing arrow or the wrong symbol.</li>
+</ol>
+
+<h2>How to run a flowchart</h2>
+<ol>
+<li>Press <strong>Run</strong> to watch the flowchart, or <strong>Step</strong> to carry out one symbol at a time. <strong>Run to end</strong> goes straight to the answer. The symbol at work has a thick orange edge.</li>
+<li>Each example has a <strong>live picture</strong> that shows what happens. In the password example, the right password lets you into the computer and three wrong ones lock you out. Run it again with a different value and watch what changes.</li>
+<li>When the flowchart reaches an <code>INPUT</code>, type a value and press <strong>Enter</strong>.</li>
+<li>The <strong>trace table</strong> shows how each variable changes. It gets a new row when a value changes or something is shown.</li>
+<li>Open <strong>Click to see what happened at each step, and why</strong> to see why the flowchart went each way.</li>
+<li>If a question cannot be worked out, such as <code>Is it raining?</code>, the tool asks you for the answer. So everyday flowcharts can run too.</li>
+</ol>
+
+<h2>What you can write in a symbol</h2>
+<div class="table-wrap"><table class="lesson-table fc-write">
+<thead><tr><th scope="col">Type</th><th scope="col">Examples</th></tr></thead>
+<tbody>
+<tr><td>Input and output</td><td><code>INPUT Age</code>, <code>OUTPUT "Hello"</code>, <code>OUTPUT "Total: ", Total</code></td></tr>
+<tr><td>Give a value</td><td><code>Total ← 0</code>, <code>Total ← Total + Price</code>, <code>Name ← "Sam"</code></td></tr>
+<tr><td>Sums</td><td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>^</code> (to the power of), <code>DIV</code> (whole-number division), <code>MOD</code> (remainder)</td></tr>
+<tr><td>Questions</td><td><code>Age &gt;= 18?</code>, <code>Name = "Sam"?</code>, <code>Age &gt; 12 AND Age &lt; 20?</code>. Use <code>&lt;&gt;</code> for not equal to.</td></tr>
+<tr><td>Lists (arrays)</td><td><code>Scores[1] ← 7</code>, <code>OUTPUT Scores[Index]</code></td></tr>
+<tr><td>Ready-made functions</td><td><code>ROUND(x, 2)</code>, <code>RANDOM()</code>, <code>INT(x)</code>, <code>LENGTH(Name)</code>, <code>UCASE(Name)</code>, <code>LCASE(Name)</code>, <code>SUBSTRING(Name, 1, 3)</code></td></tr>
+</tbody>
+</table></div>
+
+<h2>Learn flowcharts</h2>
+<p>Do you want to learn how to draw a flowchart? Try the free course <a href="../flowchart-course/index.html">Flowcharts Basic</a>. It starts with everyday jobs, and you watch each flowchart run.</p>

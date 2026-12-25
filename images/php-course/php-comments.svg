@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>PHP comments are not sent to the browser, but HTML comments are</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which lines does the browser get?</text>
+  <text x="180" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In your file</text>
+  <text x="512" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sent to visitors?</text>
+  <rect x="20" y="98" width="320" height="50" rx="8" fill="#0b1220"/>
+  <text x="32" y="131.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">// opening times</tspan></text>
+  <text x="24" y="170" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">PHP comment</text>
+  <path d="M350 123H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="98" width="206" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="517" y="131" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no, PHP skips it</text>
+  <rect x="20" y="188" width="320" height="50" rx="8" fill="#0b1220"/>
+  <text x="32" y="221.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">/* by Ana */</tspan></text>
+  <text x="24" y="260" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">PHP block comment</text>
+  <path d="M350 213H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="188" width="206" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="517" y="221" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no, PHP skips it</text>
+  <rect x="20" y="278" width="320" height="50" rx="8" fill="#0b1220"/>
+  <text x="32" y="311.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"Open"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="24" y="350" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">statement</text>
+  <path d="M350 303H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="278" width="206" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="517" y="311" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes, sent</text>
+  <rect x="20" y="368" width="320" height="50" rx="8" fill="#0b1220"/>
+  <text x="32" y="401.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#94a3b8">&lt;!-- by Ana --&gt;</tspan></text>
+  <text x="24" y="440" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">HTML comment</text>
+  <path d="M350 393H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="414" y="368" width="206" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="517" y="401" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes, sent</text>
+  <text x="320" y="466" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Never put a secret in an HTML comment.</text>
+</svg>

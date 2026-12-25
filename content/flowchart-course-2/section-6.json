@@ -1,0 +1,2092 @@
+{
+ "lessons": [
+  {
+   "id": "binary-search",
+   "title": "Binary Search: Halve the List",
+   "summary": "Find a value in a sorted list with only a few checks. Look in the middle, throw away half, and do it again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A dark room with 7 lockers",
+     "html": "<p>You are at the swimming pool. Your key has the number <strong>41</strong>. There are 7 lockers, and their numbers go up from left to right.</p><p>But the light is broken! Your small torch shows only <strong>one door</strong> at a time.</p><p>You can start at the first door and check each one. That is a linear search, and it needs 5 checks.</p><p>There is a faster way. Begin in the <strong>middle</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Binary search",
+       "say": "Check the middle of a sorted list. Throw away the half that cannot hold the value. Do it again.",
+       "eg": "7 lockers: 3 checks at most"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/halve-the-lockers.svg",
+      "alt": "Seven lockers in order: 12, 19, 25, 34, 41, 56 and 63. You look for 41. Check 1 is the middle, 34. 41 is larger, so 12, 19, 25 and 34 are crossed out. Check 2 is 56. 41 is smaller, so 56 and 63 are crossed out. Check 3 is 41: found.",
+      "width": 640,
+      "height": 500
+     },
+     "cheat": [
+      {
+       "code": "Binary search",
+       "say": "Check the middle, throw away half, do it again"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why can you throw away half?",
+     "html": "<p>The door in the middle says 34. You want 41.</p><ul><li>41 is <strong>larger</strong> than 34.</li><li>The numbers go up, so 41 must come <strong>after</strong> 34.</li><li>So it cannot be 34, or any door before it.</li></ul><p>You looked at one door, but you can throw away <strong>four</strong>: 12, 19, 25 and 34.</p><p>Now only 41, 56 and 63 are left. Do the same again: check the middle one.</p>",
+     "cheat": [
+      {
+       "code": "Value > middle",
+       "say": "Ascending list: look after the middle"
+      },
+      {
+       "code": "Value < middle",
+       "say": "Ascending list: look before the middle"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: find 12",
+     "html": "<p>Now your key has the number <strong>12</strong>. Read the table one row at a time.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Items left</th><th scope=\"col\">Middle</th><th scope=\"col\">What next?</th></tr></thead><tbody><tr><td>12, 19, 25, 34, 41, 56, 63</td><td><strong>34</strong></td><td>12 is smaller. Look before 34.</td></tr><tr><td>12, 19, 25</td><td><strong>19</strong></td><td>12 is smaller. Look before 19.</td></tr><tr><td>12</td><td><strong>12</strong></td><td>Found! Stop.</td></tr></tbody></table></div><p>Say it in words: “Check 34, and go left. Check 19, and go left. Check 12, and stop.”</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>Choose a number to find. The checked door has an orange edge. Doors that you throw away turn grey.</p><!--flow--><p><strong>What to notice:</strong> 34 needs only one check, because it is in the middle. No door needs more than three.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Lockers",
+      "list": [
+       12,
+       19,
+       25,
+       34,
+       41,
+       56,
+       63
+      ],
+      "look": "lockers",
+      "pick": "Find",
+      "own": true,
+      "tries": [
+       {
+        "label": "41",
+        "find": 41
+       },
+       {
+        "label": "12",
+        "find": 12
+       },
+       {
+        "label": "34",
+        "find": 34
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 3, 8, 15, 22, 40, 51, 60. You want to find 51. Which value do you check first?",
+     "options": [
+      "22",
+      "3",
+      "51",
+      "40"
+     ],
+     "answer": 0,
+     "explain": "A binary search always begins in the middle. There are three items before 22 and three items after it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 3, 8, 15, 22, 40, 51, 60. You want 51, and you checked 22. Which items are left?",
+     "options": [
+      "40, 51, 60",
+      "3, 8, 15",
+      "22, 40, 51, 60",
+      "51, 60"
+     ],
+     "answer": 0,
+     "explain": "51 is larger than 22, so throw away 22 and everything before it. 22 is finished too, because you checked it.",
+     "pos": 0
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: find locker 63",
+     "ask": "Your key has the number 63. Which doors do you check? Write them in order.",
+     "stages": {
+      "method": "binary",
+      "name": "Lockers",
+      "list": [
+       12,
+       19,
+       25,
+       34,
+       41,
+       56,
+       63
+      ],
+      "task": true,
+      "find": 63
+     },
+     "explain": "63 is larger than 34, so look after 34. The middle is 56. 63 is larger again, and only 63 is left.",
+     "html": "<p>Tap the middle number first. You may not need every box.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The list must be sorted",
+     "html": "<p>When can you throw away half? Only when the numbers are in order.</p><!--term--><p>Do you remember the two kinds of order? <strong>Ascending</strong> goes from the smallest to the largest. <strong>Descending</strong> goes from the largest to the smallest.</p>",
+     "terms": [
+      {
+       "word": "Sorted list",
+       "say": "A list in order, ascending or descending.",
+       "eg": "12, 19, 25, 34"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/sorted-or-not.svg",
+      "alt": "Three lists. 12, 19, 25, 34 goes up: it is sorted in ascending order. 34, 25, 19, 12 goes down: it is sorted in descending order. 25, 12, 34, 19 goes up and down: it is not sorted.",
+      "width": 640,
+      "height": 420
+     },
+     "cheat": [
+      {
+       "code": "Sorted list",
+       "say": "In order: ascending or descending"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody mixed up the lockers: 34, 12, 63, 25, 56, 19, 41. You use a binary search to find 19. What happens?",
+     "options": [
+      "It misses 19 and says “Not here”",
+      "It finds 19 in place 6",
+      "It sorts the lockers first",
+      "It checks all 7 lockers"
+     ],
+     "answer": 0,
+     "explain": "The middle is 25. 19 is smaller, so the search throws away the right side. But 19 is there!",
+     "pos": 3,
+     "title": "Predict, then watch"
+    },
+    {
+     "type": "learn",
+     "title": "Watch it go wrong",
+     "html": "<p>These lockers are not in order. Press Play.</p><!--flow--><p>The search made no mistake in its steps. The <strong>list</strong> was wrong for this method.</p><p>What can you do with a list that is not sorted?</p><ul><li>Use a <strong>linear search</strong>. It works in any order.</li><li>Or <strong>sort</strong> the list first. Then use a binary search.</li></ul>",
+     "stages": {
+      "method": "binary",
+      "name": "Mixed lockers",
+      "list": [
+       34,
+       12,
+       63,
+       25,
+       56,
+       19,
+       41
+      ],
+      "look": "lockers",
+      "find": 19
+     }
+    },
+    {
+     "type": "sort",
+     "ask": "Can you use a binary search here?",
+     "sort": {
+      "groups": [
+       "Yes",
+       "No"
+      ],
+      "items": [
+       [
+        "2, 5, 9, 14",
+        "Yes"
+       ],
+       [
+        "7, 3, 12, 5",
+        "No"
+       ],
+       [
+        "Words in a dictionary",
+        "Yes"
+       ],
+       [
+        "90, 70, 40, 10",
+        "Yes"
+       ],
+       [
+        "Books in a messy pile",
+        "No"
+       ],
+       [
+        "Ben, Zoe, Ana, Leo",
+        "No"
+       ]
+      ]
+     },
+     "explain": "A dictionary goes from A to Z, so it is sorted. 90, 70, 40, 10 is sorted too: it is in descending order.",
+     "title": "Sorted or not?"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "The list is in ascending order. Tap the missing words.",
+     "code": [
+      "1. Check the [[middle]] item.",
+      "2. Is it the value? Then [[stop]].",
+      "3. Is the value larger? Look [[after]] the item.",
+      "4. Is the value smaller? Look [[before]] the item.",
+      "5. Do the same with the items that are [[left]]."
+     ],
+     "extra": [
+      "first",
+      "last"
+     ],
+     "explain": "These five lines are the whole method. Each check throws away about half of the items."
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: find the runner",
+     "ask": "Runners stand in order of their shirt numbers. Find runner 23. Which numbers do you check?",
+     "stages": {
+      "method": "binary",
+      "name": "Runners",
+      "list": [
+       8,
+       14,
+       23,
+       37,
+       45,
+       58,
+       72
+      ],
+      "task": true,
+      "find": 23
+     },
+     "explain": "The middle is 37. 23 is smaller, so look before 37. The middle is now 14. 23 is larger, so only 23 is left."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now find a value in a sorted list with very few checks.</p>",
+     "remember": [
+      "A binary search only works on a sorted list.",
+      "Check the middle first, then throw away half."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "describe-a-binary-search",
+   "title": "Describe a Binary Search",
+   "summary": "Explain each check in words, as an exam asks. Search a list that goes down, a list with 8 items, and for a value that is not there.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tell a friend what to do",
+     "html": "<p>A friend is in the dark room with the lockers. You are on the phone. You must <strong>say</strong> each step.</p><p>“Look in the middle and go left” is not clear enough. Which number is in the middle? Why left?</p><p>An exam question can also say: “<strong>Describe</strong> the steps of a binary search.” For each check, say these things:</p>",
+     "image": {
+      "src": "flowchart-course-2/describe-each-check.svg",
+      "alt": "How to describe a search for 38, in four steps. 1 Name the middle: the middle value is 50. 2 Compare: 38 is smaller than 50. 3 Throw away: 50 and everything before it. 4 Do it again, or stop: the new middle is 21.",
+      "width": 640,
+      "height": 560
+     },
+     "cheat": [
+      {
+       "code": "Describe a check",
+       "say": "Middle, compare, throw away, do it again"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When the list goes down",
+     "html": "<p>This list is in <strong>descending</strong> order: 90, 77, 64, 50, 38, 21, 9.</p><p>You want 38. The middle is 50, and 38 is smaller. Where are the smaller numbers? They come <strong>after</strong> 50 here!</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">The list</th><th scope=\"col\">Value is larger: look</th><th scope=\"col\">Value is smaller: look</th></tr></thead><tbody><tr><td>Ascending: 12, 19, 25</td><td>After</td><td>Before</td></tr><tr><td>Descending: 25, 19, 12</td><td>Before</td><td>After</td></tr></tbody></table></div><p>So look at the order of the list first. Then decide which side to throw away.</p>",
+     "cheat": [
+      {
+       "code": "Descending list",
+       "say": "Larger values are before the middle, smaller values are after it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>The numbers go down from left to right. Choose a number to find.</p><!--flow--><p><strong>What to notice:</strong> for 38, the search goes to the right. The smaller numbers are there.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Numbers",
+      "list": [
+       90,
+       77,
+       64,
+       50,
+       38,
+       21,
+       9
+      ],
+      "down": true,
+      "pick": "Find",
+      "tries": [
+       {
+        "label": "38",
+        "find": 38
+       },
+       {
+        "label": "77",
+        "find": 77
+       },
+       {
+        "label": "90",
+        "find": 90
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 80, 66, 52, 45, 30, 17, 6. You want 17, and you checked 45. Which items are left?",
+     "options": [
+      "30, 17, 6",
+      "80, 66, 52",
+      "45, 30, 17, 6",
+      "17, 6"
+     ],
+     "answer": 0,
+     "explain": "The list goes down. 17 is smaller than 45, so it must come after 45. Throw away 45 and everything before it.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: an answer with 4 marks",
+     "html": "<p><strong>Question:</strong> Describe the steps of a binary search that finds 38 in this list. <strong>(4 marks)</strong></p><p>90, 77, 64, 50, 38, 21, 9</p><ol><li>The middle value is 50. <strong>(1 mark)</strong></li><li>38 is smaller, so throw away 50 and everything before it. <strong>(1 mark)</strong></li><li>The new middle is 21. 38 is larger, so throw away 21 and everything after it. <strong>(1 mark)</strong></li><li>Only 38 is left. It is the value, so stop. <strong>(1 mark)</strong></li></ol><p>Every sentence has a <strong>number</strong> from the list. That makes the answer clear.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Your turn: describe it",
+     "ask": "The same list: 90, 77, 64, 50, 38, 21, 9. Describe the search for 77.",
+     "code": [
+      "The middle value is [[50]].",
+      "77 is [[larger]], so throw away 50 and everything [[after]] it.",
+      "The new middle is [[77]].",
+      "It is the value, so [[stop]]."
+     ],
+     "extra": [
+      "smaller",
+      "before",
+      "64"
+     ],
+     "explain": "90, 77 and 64 are left after the first check. 77 is in the middle, so two checks are enough."
+    },
+    {
+     "type": "learn",
+     "title": "What if the value is not there?",
+     "html": "<p>Your key says 30, but there is no locker 30. How does the search know?</p><!--flow--><p><strong>What to notice:</strong> three checks are enough to be sure. The search stops because <strong>no items are left</strong>.</p><p>So there are two reasons to stop. You find the value, or no items are left.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Lockers",
+      "list": [
+       12,
+       19,
+       25,
+       34,
+       41,
+       56,
+       63
+      ],
+      "look": "lockers",
+      "find": 30
+     },
+     "cheat": [
+      {
+       "code": "No items left",
+       "say": "Stop: the value is not in the list"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A binary search looks for 20 in this list: 4, 9, 13, 18, 22, 27, 35. When does it stop?",
+     "options": [
+      "After 27 and 22, when no items are left",
+      "After the first check, because 18 is not 20",
+      "After it checks all 7 items",
+      "It never stops"
+     ],
+     "answer": 0,
+     "explain": "18 is the first middle. 20 is larger, so check 27, and then 22. Now nothing is left, so 20 is not in the list.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Two items in the middle",
+     "html": "<p>This list has <strong>8</strong> items, so there is no single middle one. Two items are in the middle: 18 and 24.</p><p>Take the <strong>left</strong> one. Do this every time in the same search.</p><p>Some books take the right one. That works too, but never mix the two rules.</p>",
+     "image": {
+      "src": "flowchart-course-2/two-in-the-middle.svg",
+      "alt": "Eight boxes: 3, 7, 11, 18, 24, 30, 42 and 55. Two are in the middle: 18 and 24. 18 is on the left, so take 18. Three boxes are before it and four boxes are after it.",
+      "width": 640,
+      "height": 300
+     },
+     "cheat": [
+      {
+       "code": "Two in the middle",
+       "say": "Take the left one, every time"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch 8 items",
+     "html": "<p>Watch the search for 42. Two items are in the middle two times.</p><!--flow--><p><strong>What to notice:</strong> the first middle is 18. Then 24, 30, 42 and 55 are left, so the next middle is 30.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Numbers",
+      "list": [
+       3,
+       7,
+       11,
+       18,
+       24,
+       30,
+       42,
+       55
+      ],
+      "pick": "Find",
+      "own": true,
+      "tries": [
+       {
+        "label": "42",
+        "find": 42
+       },
+       {
+        "label": "7",
+        "find": 7
+       },
+       {
+        "label": "55",
+        "find": 55
+       }
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The same rule with DIV",
+     "html": "<p>A program finds the middle with the places, not with the values:</p><p><strong>Middle ← DIV(Low + High, 2)</strong></p><p>Low is the first place that is left. High is the last one. DIV divides and drops the part after the point. So you always get the left one.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Places left</th><th scope=\"col\">Middle place</th><th scope=\"col\">Value</th></tr></thead><tbody><tr><td>1 to 8</td><td>9 DIV 2 = <strong>4</strong></td><td>18</td></tr><tr><td>5 to 8</td><td>13 DIV 2 = <strong>6</strong></td><td>30</td></tr><tr><td>7 to 8</td><td>15 DIV 2 = <strong>7</strong></td><td>42</td></tr></tbody></table></div><p><strong>Note:</strong> in this course the first place is 1. In Python, and in 0478 exams from 2029, it is 0. The rule checks the same items.</p>",
+     "cheat": [
+      {
+       "code": "Middle ← DIV(Low + High, 2)",
+       "say": "The place of the middle item"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: 8 items",
+     "ask": "Find 50 in this list. There are 8 items, so remember the rule for the middle. Which values do you check?",
+     "stages": {
+      "method": "binary",
+      "name": "Numbers",
+      "list": [
+       5,
+       12,
+       16,
+       21,
+       33,
+       48,
+       50,
+       67
+      ],
+      "task": true,
+      "find": 50
+     },
+     "explain": "21 and 33 are in the middle, so take 21. Then 33, 48, 50 and 67 are left, so take 48. Then 50 and 67 are left, so take 50."
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: going down",
+     "ask": "This list goes down. Look for 75. Which values do you check before you know that it is not there?",
+     "stages": {
+      "method": "binary",
+      "name": "Numbers",
+      "list": [
+       95,
+       82,
+       70,
+       61,
+       44,
+       20,
+       8
+      ],
+      "task": true,
+      "find": 75,
+      "down": true
+     },
+     "explain": "75 is larger than 61, so look before it. 75 is smaller than 82, so look after it. Only 70 is left, and it is not 75."
+    },
+    {
+     "type": "learn",
+     "title": "Bonus: the flowchart",
+     "html": "<p>This part is extra. Exams do not ask you to draw a binary search.</p><p>The first box fills the 7 lockers. The program shows the <strong>place</strong> of the locker.</p><!--flow--><p><strong>What to notice:</strong> Low and High move closer together. If Low is larger than High, no items are left.</p>",
+     "watch": {
+      "name": "Binary search",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 180,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Locker[1] ← 12\nLocker[2] ← 19\nLocker[3] ← 25\nLocker[4] ← 34\nLocker[5] ← 41\nLocker[6] ← 56\nLocker[7] ← 63",
+         "x": 180,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 180,
+         "y": 306
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Found ← FALSE",
+         "x": 180,
+         "y": 398
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Low ← 1",
+         "x": 180,
+         "y": 490
+        },
+        {
+         "id": 10,
+         "type": "process",
+         "text": "High ← 7",
+         "x": 180,
+         "y": 582
+        },
+        {
+         "id": 12,
+         "type": "process",
+         "text": "Middle ← DIV(Low + High, 2)",
+         "x": 180,
+         "y": 674
+        },
+        {
+         "id": 14,
+         "type": "decision",
+         "text": "Locker[Middle] = Find?",
+         "x": 180,
+         "y": 774
+        },
+        {
+         "id": 16,
+         "type": "io",
+         "text": "OUTPUT Middle",
+         "x": 180,
+         "y": 906
+        },
+        {
+         "id": 18,
+         "type": "process",
+         "text": "Found ← TRUE",
+         "x": 180,
+         "y": 998
+        },
+        {
+         "id": 20,
+         "type": "decision",
+         "text": "Locker[Middle] < Find?",
+         "x": 460,
+         "y": 906
+        },
+        {
+         "id": 22,
+         "type": "process",
+         "text": "Low ← Middle + 1",
+         "x": 460,
+         "y": 1038
+        },
+        {
+         "id": 24,
+         "type": "process",
+         "text": "High ← Middle - 1",
+         "x": 710,
+         "y": 1038
+        },
+        {
+         "id": 26,
+         "type": "decision",
+         "text": "Found = TRUE OR Low > High?",
+         "x": 180,
+         "y": 1130
+        },
+        {
+         "id": 31,
+         "type": "decision",
+         "text": "Found = FALSE?",
+         "x": 180,
+         "y": 1262
+        },
+        {
+         "id": 33,
+         "type": "io",
+         "text": "OUTPUT \"Not here\"",
+         "x": 180,
+         "y": 1384
+        },
+        {
+         "id": 35,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 180,
+         "y": 1476
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 14,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 17,
+         "from": 14,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 19,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 18,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 21,
+         "from": 14,
+         "fromSide": "right",
+         "to": 20,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 23,
+         "from": 20,
+         "fromSide": "bottom",
+         "to": 22,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 25,
+         "from": 20,
+         "fromSide": "right",
+         "to": 24,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 27,
+         "from": 18,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 28,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 29,
+         "from": 24,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 30,
+         "from": 26,
+         "fromSide": "left",
+         "to": 12,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 32,
+         "from": 26,
+         "fromSide": "bottom",
+         "to": 31,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 34,
+         "from": 31,
+         "fromSide": "bottom",
+         "to": 33,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 36,
+         "from": 33,
+         "fromSide": "bottom",
+         "to": 35,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 37,
+         "from": 31,
+         "fromSide": "right",
+         "to": 35,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "pick": "Find",
+      "tries": [
+       {
+        "label": "41",
+        "in": [
+         41
+        ]
+       },
+       {
+        "label": "12",
+        "in": [
+         12
+        ]
+       },
+       {
+        "label": "30",
+        "in": [
+         30
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Bonus: fill in the blanks",
+     "ask": "Bonus: tap the missing parts of the flowchart, written as pseudocode.",
+     "code": [
+      "Low ← [[1]]",
+      "High ← 7",
+      "REPEAT",
+      "  Middle ← DIV(Low + High, 2)",
+      "  IF Locker[Middle] = Find",
+      "    THEN",
+      "      OUTPUT Middle",
+      "      Found ← TRUE",
+      "    ELSE",
+      "      IF Locker[Middle] < Find",
+      "        THEN",
+      "          Low ← Middle [[+ 1]]",
+      "        ELSE",
+      "          High ← Middle [[- 1]]",
+      "      ENDIF",
+      "  ENDIF",
+      "UNTIL Found = TRUE OR [[Low]] > High"
+     ],
+     "extra": [
+      "Find",
+      "7"
+     ],
+     "explain": "The middle item is checked, so leave it out: Middle + 1 or Middle - 1. When Low is larger than High, nothing is left."
+    },
+    {
+     "type": "code",
+     "title": "Bonus: the search that never stops",
+     "html": "<p>You look for locker <strong>63</strong>, and this program goes on for ever!</p><ol><li>Run it with 63. Watch Low and Middle.</li><li>They stay at 6. So the program checks locker 6 again and again.</li><li>Find <strong>Low ← Middle</strong>. The middle is already checked, so Low must go one place past it. Correct the box.</li></ol><p>This task is extra. You can continue without it.</p>",
+     "flow": {
+      "answer": "Locker[1] ← 12\nLocker[2] ← 19\nLocker[3] ← 25\nLocker[4] ← 34\nLocker[5] ← 41\nLocker[6] ← 56\nLocker[7] ← 63\nINPUT Find\nFound ← FALSE\nLow ← 1\nHigh ← 7\nREPEAT\nMiddle ← DIV(Low + High, 2)\nIF Locker[Middle] = Find? THEN\nOUTPUT Middle\nFound ← TRUE\nELSE\nIF Locker[Middle] < Find? THEN\nLow ← Middle + 1\nELSE\nHigh ← Middle - 1\nENDIF\nENDIF\nUNTIL Found = TRUE OR Low > High?\nIF Found = FALSE? THEN\nOUTPUT \"Not here\"\nENDIF",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         63
+        ],
+        "out": [
+         7
+        ]
+       },
+       {
+        "in": [
+         25
+        ],
+        "out": [
+         3
+        ]
+       },
+       {
+        "in": [
+         41
+        ],
+        "out": [
+         5
+        ]
+       },
+       {
+        "in": [
+         12
+        ],
+        "out": [
+         1
+        ]
+       },
+       {
+        "in": [
+         30
+        ],
+        "out": [
+         "Not here"
+        ]
+       }
+      ],
+      "start": "Locker[1] ← 12\nLocker[2] ← 19\nLocker[3] ← 25\nLocker[4] ← 34\nLocker[5] ← 41\nLocker[6] ← 56\nLocker[7] ← 63\nINPUT Find\nFound ← FALSE\nLow ← 1\nHigh ← 7\nREPEAT\nMiddle ← DIV(Low + High, 2)\nIF Locker[Middle] = Find? THEN\nOUTPUT Middle\nFound ← TRUE\nELSE\nIF Locker[Middle] < Find? THEN\nLow ← Middle\nELSE\nHigh ← Middle - 1\nENDIF\nENDIF\nUNTIL Found = TRUE OR Low > High?\nIF Found = FALSE? THEN\nOUTPUT \"Not here\"\nENDIF",
+      "extra": [
+       "Low ← Middle - 1",
+       "Low ← High"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Look at High ← Middle - 1. It leaves the middle out. Low must do the same on its side.",
+     "solution": [
+      "START",
+      "Process: Locker[1] ← 12",
+      "Process: Locker[2] ← 19",
+      "Process: Locker[3] ← 25",
+      "Process: Locker[4] ← 34",
+      "Process: Locker[5] ← 41",
+      "Process: Locker[6] ← 56",
+      "Process: Locker[7] ← 63",
+      "Input / output: INPUT Find",
+      "Process: Found ← FALSE",
+      "Process: Low ← 1",
+      "Process: High ← 7",
+      "Process: Middle ← DIV(Low + High, 2)",
+      "Decision: Locker[Middle] = Find? Yes goes to “OUTPUT Middle”. No goes to “Locker[Middle] < Find?”.",
+      "Input / output: OUTPUT Middle",
+      "Process: Found ← TRUE",
+      "Decision: Locker[Middle] < Find? Yes goes to “Low ← Middle + 1”. No goes to “High ← Middle - 1”.",
+      "Process: Low ← Middle + 1",
+      "Process: High ← Middle - 1",
+      "Decision: Found = TRUE OR Low > High? Yes goes to “Found = FALSE?”. No goes to “Middle ← DIV(Low + High, 2)”.",
+      "Decision: Found = FALSE? Yes goes to “OUTPUT \"Not here\"”. No goes to “STOP”.",
+      "Input / output: OUTPUT \"Not here\"",
+      "STOP"
+     ],
+     "done": "Low now goes past the middle, so the search always stops.",
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now describe a binary search with numbers and reasons.</p>",
+     "remember": [
+      "Say which value you compare, and which half you throw away.",
+      "Stop when you find the value, or when no items are left."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insertion-sort",
+   "title": "Insertion Sort",
+   "summary": "Sort a list like cards in your hand: take the next one and put it in its place. Write down every stage.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Cards in your hand",
+     "html": "<p>You play a card game. You hold 3, 6 and 8, in order. Then you get a <strong>2</strong>.</p><p>You do not mix all the cards again. You put the 2 in its place, before the 3. The other cards move a little to the right.</p><p>A computer can sort a whole list like this.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Insertion sort",
+       "say": "Take the next item and put it in the right place among the items before it.",
+       "eg": "3, 6, 8 and 2 becomes 2, 3, 6, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/insert-a-card.svg",
+      "alt": "Sorted cards 3, 6 and 8, and the next card, 2. Step 1: take the 2. Step 2: 8, 6 and 3 each move one place to the right, so the first place is empty. Step 3: put the 2 in the empty place. Now the cards are 2, 3, 6, 8.",
+      "width": 640,
+      "height": 520
+     },
+     "cheat": [
+      {
+       "code": "Insertion sort",
+       "say": "Take the next item, put it in its place"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How it works",
+     "html": "<p>The list has two parts: a <strong>sorted</strong> part on the left, and the rest.</p><ol><li>The first item is alone, so it is already sorted.</li><li>Take the next item.</li><li>Compare it with the items before it, from right to left.</li><li>Move each larger item one place to the right.</li><li>Put your item in the empty place.</li><li>Do this again for every item.</li></ol><p>The sorted part grows by one item each time.</p>",
+     "cheat": [
+      {
+       "code": "Sorted part",
+       "say": "On the left. It grows by one item each time"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: sort 5 cards",
+     "html": "<p>Sort 6, 3, 8, 2, 5 into ascending order. The sorted part is <strong>bold</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What happens</th><th scope=\"col\">The list</th></tr></thead><tbody><tr><td>Start</td><td><strong>6</strong>, 3, 8, 2, 5</td></tr><tr><td>3 goes before 6</td><td><strong>3, 6</strong>, 8, 2, 5</td></tr><tr><td>8 stays after 6</td><td><strong>3, 6, 8</strong>, 2, 5</td></tr><tr><td>2 goes first</td><td><strong>2, 3, 6, 8</strong>, 5</td></tr><tr><td>5 goes between 3 and 6</td><td><strong>2, 3, 5, 6, 8</strong></td></tr></tbody></table></div><p>8 is already in place. The list does not change, but still write the stage.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>The card with the orange edge is the one in your hand.</p><!--flow--><p><strong>What to notice:</strong> 8 needs only one comparison. But 2 must go past 8, 6 and 3.</p>",
+     "stages": {
+      "method": "insertion",
+      "name": "Cards",
+      "list": [
+       6,
+       3,
+       8,
+       2,
+       5
+      ],
+      "pick": "Order",
+      "tries": [
+       {
+        "label": "Ascending"
+       },
+       {
+        "label": "Descending",
+        "down": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You sort 9, 4, 7, 1 with an insertion sort. Which item do you take first?",
+     "options": [
+      "4, because 9 is already sorted",
+      "9, because it is the first item",
+      "1, because it is the smallest",
+      "7, because it is in the middle"
+     ],
+     "answer": 0,
+     "explain": "One item alone is always sorted. So begin with the second item.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is now 4, 9, 7, 1. The sorted part is 4, 9. Where does 7 go?",
+     "options": [
+      "Between 4 and 9",
+      "Before 4",
+      "After 9",
+      "At the end of the list"
+     ],
+     "answer": 0,
+     "explain": "7 is smaller than 9, so 9 moves to the right. 7 is not smaller than 4, so stop there.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Write every stage",
+     "html": "<p>An exam from 2029 can ask you to <strong>show the stages</strong> of an insertion sort. Write the <strong>whole list</strong> after each item is put in place.</p><p>5 items need <strong>4</strong> stages, because the first item needs no work.</p><p>Two stages can look the same. Write both. They show that you checked the item.</p>",
+     "image": {
+      "src": "flowchart-course-2/insertion-stages.svg",
+      "alt": "The list 6, 3, 8, 2, 5 and its four stages. The sorted part is green and grows by one item each time. Stage 1: 3, 6, 8, 2, 5. Stage 2: 3, 6, 8, 2, 5. Stage 3: 2, 3, 6, 8, 5. Stage 4: 2, 3, 5, 6, 8.",
+      "width": 640,
+      "height": 470
+     },
+     "cheat": [
+      {
+       "code": "5 items",
+       "say": "4 stages: one for each item after the first"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: ascending",
+     "ask": "Sort 7, 2, 9, 4 into ascending order. Write the whole list after each item is put in place.",
+     "stages": {
+      "method": "insertion",
+      "name": "Cards",
+      "list": [
+       7,
+       2,
+       9,
+       4
+      ],
+      "task": true
+     },
+     "explain": "2 goes before 7. 9 stays in its place, so stage 2 is the same as stage 1. Then 4 goes between 2 and 7."
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 5, 8, 3, 6. The sorted part is 5, 8, and you take 3. What is the list after 3 is put in place?",
+     "options": [
+      "3, 5, 8, 6",
+      "3, 8, 5, 6",
+      "5, 3, 8, 6",
+      "3, 5, 6, 8"
+     ],
+     "answer": 0,
+     "explain": "8 moves to the right, and then 5 moves to the right. 3 goes first. 3 and 5 do not just change places, and 6 must wait.",
+     "pos": 3,
+     "title": "Find the right stage"
+    },
+    {
+     "type": "learn",
+     "title": "Now the other way: descending",
+     "html": "<p>For descending order, the largest item goes first. So <strong>smaller</strong> items move to the right.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What happens</th><th scope=\"col\">The list</th></tr></thead><tbody><tr><td>Start</td><td><strong>2</strong>, 6, 4</td></tr><tr><td>6 goes before 2</td><td><strong>6, 2</strong>, 4</td></tr><tr><td>4 goes between 6 and 2</td><td><strong>6, 4, 2</strong></td></tr></tbody></table></div><p>Read the question two times. Is it ascending or descending?</p>",
+     "cheat": [
+      {
+       "code": "Ascending",
+       "say": "Insertion sort: larger items move to the right"
+      },
+      {
+       "code": "Descending",
+       "say": "Insertion sort: smaller items move to the right"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: descending",
+     "ask": "Sort 4, 9, 1, 7 into descending order. Write the whole list after each item is put in place.",
+     "stages": {
+      "method": "insertion",
+      "name": "Cards",
+      "list": [
+       4,
+       9,
+       1,
+       7
+      ],
+      "task": true,
+      "down": true
+     },
+     "explain": "9 goes before 4. 1 is the smallest so far, so it stays. Then 7 goes between 9 and 4."
+    },
+    {
+     "type": "sort",
+     "ask": "You know two sorts now. Which one does each sentence describe?",
+     "sort": {
+      "groups": [
+       "Insertion sort",
+       "Bubble sort"
+      ],
+      "items": [
+       [
+        "Compare neighbours and swap them",
+        "Bubble sort"
+       ],
+       [
+        "Put the next item in its place",
+        "Insertion sort"
+       ],
+       [
+        "The first item is already sorted",
+        "Insertion sort"
+       ],
+       [
+        "Stop after a pass with no swaps",
+        "Bubble sort"
+       ],
+       [
+        "It is like cards in your hand",
+        "Insertion sort"
+       ],
+       [
+        "The largest value is last after pass 1",
+        "Bubble sort"
+       ]
+      ]
+     },
+     "explain": "A bubble sort swaps neighbours in passes. An insertion sort takes one item and finds its place.",
+     "title": "Bubble or insertion?"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing words. This sorts into ascending order.",
+     "code": [
+      "1. The [[first]] item is already sorted.",
+      "2. Take the [[next]] item.",
+      "3. Move each [[larger]] item one place to the right.",
+      "4. Put your item in the [[empty]] place.",
+      "5. Do this until no items are [[left]]."
+     ],
+     "extra": [
+      "last",
+      "smaller"
+     ],
+     "explain": "The sorted part begins with one item. It grows until it is the whole list."
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: five parcels",
+     "ask": "Five parcels weigh 12, 5, 9, 20 and 3 kg. Sort them into ascending order with an insertion sort. Write each stage.",
+     "stages": {
+      "method": "insertion",
+      "name": "Parcels",
+      "list": [
+       12,
+       5,
+       9,
+       20,
+       3
+      ],
+      "task": true
+     },
+     "explain": "5 goes before 12. 9 goes between 5 and 12. 20 stays in its place. 3 goes past all the others to the first place."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now show every stage of an insertion sort.</p>",
+     "remember": [
+      "The first item is already “sorted”. Begin with the second item.",
+      "Write the whole list after each item is put in place."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "merge-sort",
+   "title": "Merge Sort",
+   "summary": "Split a list until every item is alone. Then merge the items in pairs, and write down every stage.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two queues become one",
+     "html": "<p>It is lunchtime. Two queues wait for pizza, and every person has a ticket number. The numbers in each queue are in order.</p><p>Then one of the two cooks goes home. Now the two queues must become <strong>one</strong> queue, and it must be in order too.</p><p>Do you have to look at everybody? No! Look only at the <strong>first</strong> person in each queue. The smaller number goes next.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Merge",
+       "say": "Join two sorted lists into one sorted list.",
+       "eg": "2, 5 and 1, 8 becomes 1, 2, 5, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/merge-two-queues.svg",
+      "alt": "Merge queue A, 2 and 5, with queue B, 1 and 8, in four steps. 1 Compare 2 and 1: take 1. 2 Compare 2 and 8: take 2. 3 Compare 5 and 8: take 5. 4 Only 8 is left: take 8. The new queue is 1, 2, 5, 8.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Merge",
+       "say": "Two sorted lists become one sorted list"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: merge 2, 5 and 1, 8",
+     "html": "<p>Read the table one row at a time.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Queue A</th><th scope=\"col\">Queue B</th><th scope=\"col\">Compare</th><th scope=\"col\">New queue</th></tr></thead><tbody><tr><td>2, 5</td><td>1, 8</td><td>1 is smaller than 2</td><td><strong>1</strong></td></tr><tr><td>2, 5</td><td>8</td><td>2 is smaller than 8</td><td>1, <strong>2</strong></td></tr><tr><td>5</td><td>8</td><td>5 is smaller than 8</td><td>1, 2, <strong>5</strong></td></tr><tr><td>empty</td><td>8</td><td>Only 8 is left</td><td>1, 2, 5, <strong>8</strong></td></tr></tbody></table></div><p>Why is the first item enough? Each queue is sorted, so its smallest number is always at the front.</p>",
+     "cheat": [
+      {
+       "code": "To merge",
+       "say": "Compare the first item of each list. Take the smaller one"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You merge 4, 9 and 3, 7 into ascending order. Which two values do you compare first?",
+     "options": [
+      "4 and 3",
+      "4 and 9",
+      "9 and 7",
+      "3 and 7"
+     ],
+     "answer": 0,
+     "explain": "Compare the first item of each list. 4 is first in one list, and 3 is first in the other.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You merge 4, 9 and 3, 7, and you took 3. Which two values do you compare next?",
+     "options": [
+      "4 and 7",
+      "9 and 7",
+      "4 and 9",
+      "3 and 4"
+     ],
+     "answer": 0,
+     "explain": "3 is gone, so 7 is now the first item of its list. 4 is still the first item of the other list.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "How do you sort a whole list?",
+     "html": "<p>You can only merge lists that are <strong>sorted</strong>. But 5, 2, 8, 1 is not sorted. What can you do?</p><p>Here is the trick: a list with <strong>one</strong> item is always sorted. So split the list until every item is alone. Then merge.</p><!--term--><p>First merge single items in pairs. Then merge the new lists in pairs. Stop when there is one list.</p>",
+     "terms": [
+      {
+       "word": "Merge sort",
+       "say": "Split the list into single items. Then merge them in pairs until there is one list.",
+       "eg": "5, 2, 8, 1 becomes 1, 2, 5, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/split-then-merge.svg",
+      "alt": "A merge sort of 5, 2, 8, 1. Split: 5, 2 and 8, 1. Split again: 5, 2, 8 and 1 are alone. Merge in pairs: 2, 5 and 1, 8. Merge again: 1, 2, 5, 8.",
+      "width": 640,
+      "height": 500
+     },
+     "cheat": [
+      {
+       "code": "Merge sort",
+       "say": "Split until every item is alone, then merge in pairs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>The lists that you merge are on top. The new list grows under them.</p><!--flow--><p><strong>What to notice:</strong> the splitting does not sort anything. All the sorting happens when you merge.</p>",
+     "stages": {
+      "method": "merge",
+      "name": "Tickets",
+      "list": [
+       5,
+       2,
+       8,
+       1
+      ],
+      "pick": "Order",
+      "tries": [
+       {
+        "label": "Ascending"
+       },
+       {
+        "label": "Descending",
+        "down": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does a merge sort split the list until every item is alone?",
+     "options": [
+      "Because a list with one item is always sorted",
+      "Because the computer can only store one item",
+      "Because small numbers must go first",
+      "Because the items change places when you split"
+     ],
+     "answer": 0,
+     "explain": "You can only merge sorted lists. A single item is the smallest sorted list.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Write every stage",
+     "html": "<p>An exam from 2029 can ask you to <strong>show the stages</strong> of a merge sort. Write one line after each round of merging. Put a line | between the lists.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">The lists</th></tr></thead><tbody><tr><td>Start</td><td>5 | 2 | 8 | 1</td></tr><tr><td>Stage 1</td><td>2 5 | 1 8</td></tr><tr><td>Stage 2</td><td>1 2 5 8</td></tr></tbody></table></div><p>4 lists become 2 lists, and then 1 list. When you have one list, you are finished.</p>",
+     "cheat": [
+      {
+       "code": "2 5 | 1 8",
+       "say": "Write each stage with a line between the lists"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: 4 numbers",
+     "ask": "Sort 9, 4, 6, 3 into ascending order with a merge sort. Write each stage.",
+     "stages": {
+      "method": "merge",
+      "name": "Tickets",
+      "list": [
+       9,
+       4,
+       6,
+       3
+      ],
+      "task": true
+     },
+     "explain": "9 and 4 become 4, 9. 6 and 3 become 3, 6. Then compare 4 and 3, 4 and 6, 9 and 6. Only 9 is left, so it goes last."
+    },
+    {
+     "type": "quiz",
+     "ask": "Ben merges 2, 5 and 1, 8. He writes 2, 5, 1, 8. What is his mistake?",
+     "options": [
+      "He joined the lists, but he did not compare the items",
+      "He must split the lists again first",
+      "He must begin with 8, the largest item",
+      "There is no mistake"
+     ],
+     "answer": 0,
+     "explain": "To merge is more than to join. Compare the first items each time. The right answer is 1, 2, 5, 8.",
+     "pos": 0,
+     "title": "Find the mistake"
+    },
+    {
+     "type": "learn",
+     "title": "Now with 8 numbers",
+     "html": "<p>Sort 38, 12, 50, 7, 21, 44, 3, 16. 8 numbers need only one more stage than 4 numbers:</p><ol><li>12 38 | 7 50 | 21 44 | 3 16</li><li>7 12 38 50 | 3 16 21 44</li><li>3 7 12 16 21 38 44 50</li></ol><p>Press Play. Each step now shows one whole merge.</p><!--flow--><p><strong>What to notice:</strong> 8 lists become 4, then 2, then 1. So 8 numbers need 3 stages.</p>",
+     "stages": {
+      "method": "merge",
+      "name": "Numbers",
+      "list": [
+       38,
+       12,
+       50,
+       7,
+       21,
+       44,
+       3,
+       16
+      ],
+      "quick": true
+     },
+     "cheat": [
+      {
+       "code": "8 items",
+       "say": "3 stages: 4 lists, 2 lists, 1 list"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A list with no partner",
+     "html": "<p>Now sort <strong>5</strong> numbers: 6, 3, 9, 1, 4. You cannot put 5 lists in pairs. One list has no partner.</p><p>That is fine. It waits, and you write it again in the next stage.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">The lists</th></tr></thead><tbody><tr><td>Start</td><td>6 | 3 | 9 | 1 | 4</td></tr><tr><td>Stage 1</td><td>3 6 | 1 9 | <strong>4</strong></td></tr><tr><td>Stage 2</td><td>1 3 6 9 | <strong>4</strong></td></tr><tr><td>Stage 3</td><td>1 3 4 6 9</td></tr></tbody></table></div><!--flow--><p><strong>Note:</strong> some books split the list in a different way. Then their stages look different, but the sorted list is the same.</p>",
+     "stages": {
+      "method": "merge",
+      "name": "Numbers",
+      "list": [
+       6,
+       3,
+       9,
+       1,
+       4
+      ],
+      "quick": true
+     },
+     "cheat": [
+      {
+       "code": "3 6 | 1 9 | 4",
+       "say": "No partner? The list waits for the next stage"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The single items are 6, 1, 9, 5, 2, 8, 7, 4. What is stage 1 in ascending order?",
+     "options": [
+      "1 6 | 5 9 | 2 8 | 4 7",
+      "1 5 6 9 | 2 4 7 8",
+      "6 1 | 9 5 | 2 8 | 7 4",
+      "1 2 | 4 5 | 6 7 | 8 9"
+     ],
+     "answer": 0,
+     "explain": "Stage 1 merges neighbours in pairs: 6 and 1, 9 and 5, 2 and 8, 7 and 4. Each pair must be in order.",
+     "pos": 2,
+     "title": "Find the right stage"
+    },
+    {
+     "type": "learn",
+     "title": "Now the other way: descending",
+     "html": "<p>For descending order, take the <strong>larger</strong> of the two first items.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">The lists</th></tr></thead><tbody><tr><td>Start</td><td>5 | 2 | 8 | 1</td></tr><tr><td>Stage 1</td><td>5 2 | 8 1</td></tr><tr><td>Stage 2</td><td>8 5 2 1</td></tr></tbody></table></div><p>Every list goes down, in every stage. Do not sort up first and then turn the list round.</p>",
+     "cheat": [
+      {
+       "code": "Descending",
+       "say": "Merge sort: take the larger first item"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: descending",
+     "ask": "Sort these 8 numbers into descending order. Write each stage.",
+     "stages": {
+      "method": "merge",
+      "name": "Numbers",
+      "list": [
+       38,
+       12,
+       50,
+       7,
+       21,
+       44,
+       3,
+       16
+      ],
+      "task": true,
+      "down": true
+     },
+     "explain": "Stage 1 makes 4 pairs, and each pair goes down. Stage 2 makes 2 lists of 4. In stage 3, compare the first items, 50 and 44, and take the larger one."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing words. This sorts into ascending order.",
+     "code": [
+      "1. [[Split]] the list until every item is alone.",
+      "2. [[Merge]] the lists in pairs.",
+      "3. Compare the [[first]] item of each list.",
+      "4. Take the [[smaller]] one.",
+      "5. Do this until there is [[one]] list."
+     ],
+     "extra": [
+      "last",
+      "larger"
+     ],
+     "explain": "Split first, then merge. For descending order, only line 4 changes: take the larger one."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now show every stage of a merge sort.</p>",
+     "remember": [
+      "Split until every item is alone. Then merge.",
+      "When you merge, compare only the first item of each list."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "which-method-is-best",
+   "title": "Which Method Is Best?",
+   "summary": "Compare two searches and two sorts. Count the checks, think about memory, and choose the right method.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One song in a million",
+     "html": "<p>A music app has 1,000,000 songs. Each song has a number, and the numbers are in order. You want one song.</p><p>A linear search checks the songs one after another. It may need <strong>1,000,000</strong> checks. A binary search needs <strong>20</strong> at most!</p><p>Both methods find the song. But one needs much less work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Efficiency",
+       "say": "How much time and memory a method needs.",
+       "eg": "10 checks are better than 1000"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Efficiency",
+       "say": "How much time and memory a method needs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why are 20 checks enough?",
+     "html": "<p>Each check throws away about half of the items. The picture begins with 1000 items. How fast do they go?</p><p>The table shows the <strong>most</strong> checks that you can need:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Items</th><th scope=\"col\">Linear search</th><th scope=\"col\">Binary search</th></tr></thead><tbody><tr><td>7</td><td>7</td><td>3</td></tr><tr><td>1000</td><td>1000</td><td>10</td></tr><tr><td>1,000,000</td><td>1,000,000</td><td>20</td></tr></tbody></table></div><p>The list is 1000 times as long, but a binary search needs only 10 more checks.</p>",
+     "image": {
+      "src": "flowchart-course-2/halve-a-thousand.svg",
+      "alt": "Ten bars that get shorter. They show how many items are left at each check of a binary search: 1000, 500, 250, 125, 62, 31, 15, 7, 3 and 1. So 10 checks are enough.",
+      "width": 640,
+      "height": 520
+     },
+     "cheat": [
+      {
+       "code": "1000 items",
+       "say": "Linear: 1000 checks at most. Binary: 10 at most"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "1000 sorted items need 10 checks at most in a binary search. How many checks do 2000 items need?",
+     "options": [
+      "11",
+      "20",
+      "2000",
+      "12"
+     ],
+     "answer": 0,
+     "explain": "The first check throws away half. Then 1000 items are left, and they need 10 checks.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A linear search can be lucky",
+     "html": "<p>Is a binary search always quicker? Look at the lockers again.</p><!--flow--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Find</th><th scope=\"col\">Linear search</th><th scope=\"col\">Binary search</th></tr></thead><tbody><tr><td>12</td><td>1</td><td>3</td></tr><tr><td>34</td><td>4</td><td>1</td></tr><tr><td>63</td><td>7</td><td>3</td></tr></tbody></table></div><p><strong>What to notice:</strong> 12 is the first item, so a linear search finds it at once.</p><p>So we compare the <strong>most</strong> checks, not the lucky ones. For long lists, a binary search is much better.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Lockers",
+      "list": [
+       12,
+       19,
+       25,
+       34,
+       41,
+       56,
+       63
+      ],
+      "look": "lockers",
+      "pick": "Find",
+      "tries": [
+       {
+        "label": "12",
+        "find": 12
+       },
+       {
+        "label": "34",
+        "find": 34
+       },
+       {
+        "label": "63",
+        "find": 63
+       }
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Is the list sorted?",
+     "html": "<p>A binary search has one big rule: the list must be <strong>sorted</strong>. So ask this question first.</p><ul><li>You search a mixed list <strong>one time</strong>: use a linear search. Sorting takes longer than looking.</li><li>You search it <strong>many times</strong>: sort it once. Then every search is quick.</li></ul>",
+     "image": {
+      "src": "flowchart-course-2/choose-a-search.svg",
+      "alt": "A decision: is the list sorted? The Yes arrow goes to binary search. The No arrow goes to linear search, or sort the list first.",
+      "width": 640,
+      "height": 350
+     },
+     "cheat": [
+      {
+       "code": "Not sorted",
+       "say": "Linear search, or sort the list first"
+      }
+     ]
+    },
+    {
+     "type": "sort",
+     "ask": "Which search is better?",
+     "sort": {
+      "groups": [
+       "Linear search",
+       "Binary search"
+      ],
+      "items": [
+       [
+        "5000 names from A to Z",
+        "Binary search"
+       ],
+       [
+        "A bag of mixed cards, one search",
+        "Linear search"
+       ],
+       [
+        "A million ticket numbers in order",
+        "Binary search"
+       ],
+       [
+        "Books in a messy pile, one search",
+        "Linear search"
+       ],
+       [
+        "9000 prices in descending order",
+        "Binary search"
+       ]
+      ]
+     },
+     "explain": "Sorted lists are good for a binary search. A mixed list needs a linear search, or you must sort it first.",
+     "title": "Your turn: choose the search"
+    },
+    {
+     "type": "learn",
+     "title": "Compare two sorts",
+     "html": "<p>Now look at sorting. How many comparisons do 1000 items need?</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Order at the start</th><th scope=\"col\">Bubble sort</th><th scope=\"col\">Merge sort</th></tr></thead><tbody><tr><td>Backwards</td><td>999,000</td><td>about 5,000</td></tr><tr><td>Already sorted</td><td>999</td><td>about 5,000</td></tr></tbody></table></div><p>The bubble sort is the one from Section 3. It stops after a pass with no swaps.</p><ul><li>For a long, mixed list, a <strong>merge sort</strong> is much faster.</li><li>For a list that is already sorted, a <strong>bubble sort</strong> wins. It needs only one pass.</li></ul>",
+     "cheat": [
+      {
+       "code": "Bubble sort",
+       "say": "Slow for long lists, quick if the list is already sorted"
+      },
+      {
+       "code": "Merge sort",
+       "say": "Fast for long lists in any order"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Think about memory too",
+     "html": "<p>A bubble sort swaps items in the <strong>same</strong> list. It needs only one more variable, Temp.</p><p>A merge sort writes a <strong>new</strong> list when it merges. So it needs memory for a second list.</p><p>Is that a problem? Not for 1000 numbers. But it can be a problem for a very long list on a small device.</p>",
+     "image": {
+      "src": "flowchart-course-2/memory-for-a-sort.svg",
+      "alt": "Bubble sort uses the same list, 5, 2, 8, 1, and one more box called Temp. Merge sort uses the list and a second list of the same size.",
+      "width": 640,
+      "height": 430
+     },
+     "cheat": [
+      {
+       "code": "Memory",
+       "say": "Merge sort needs a second list. Bubble sort does not"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A small watch must sort 20 numbers. It has almost no free memory. Which sort fits best?",
+     "options": [
+      "Bubble sort: it needs almost no extra memory",
+      "Merge sort: it needs a second list",
+      "Binary search: it halves the list",
+      "Linear search: it checks every item"
+     ],
+     "answer": 0,
+     "explain": "The list is short, so time is not a problem. A bubble sort works in the same list. The searches do not sort.",
+     "pos": 2
+    },
+    {
+     "type": "sort",
+     "ask": "Bubble sort or merge sort?",
+     "sort": {
+      "groups": [
+       "Bubble sort",
+       "Merge sort"
+      ],
+      "items": [
+       [
+        "Fast for a long, mixed list",
+        "Merge sort"
+       ],
+       [
+        "Needs memory for a second list",
+        "Merge sort"
+       ],
+       [
+        "Swaps items in the same list",
+        "Bubble sort"
+       ],
+       [
+        "One pass if the list is sorted",
+        "Bubble sort"
+       ],
+       [
+        "Splits the list first",
+        "Merge sort"
+       ]
+      ]
+     },
+     "explain": "A merge sort saves time. A bubble sort saves memory.",
+     "title": "Which sort is it?"
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: a comparing question",
+     "html": "<p>This is our own question, in the style of an exam.</p><p><strong>Question:</strong> Compare a linear search with a binary search. <strong>(4 marks)</strong></p><ol><li>A linear search works on any list. <strong>(1 mark)</strong></li><li>A binary search only works on a sorted list. <strong>(1 mark)</strong></li><li>A linear search checks the items one after another. <strong>(1 mark)</strong></li><li>A binary search throws away half each time, so it needs fewer checks for long lists. <strong>(1 mark)</strong></li></ol><p>To <strong>compare</strong>, write about <strong>both</strong> methods. “A binary search is faster” is not enough. Say why.</p>",
+     "cheat": [
+      {
+       "code": "Compare",
+       "say": "Write about both methods, and say why"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing words.",
+     "code": [
+      "A binary search needs a [[sorted]] list.",
+      "Each check throws away [[half]] of the items.",
+      "A linear search works on [[any]] list.",
+      "A merge sort is fast for [[long]] lists.",
+      "But it needs more [[memory]]."
+     ],
+     "extra": [
+      "no",
+      "swaps"
+     ],
+     "explain": "Ask two questions: how much time, and how much memory? Then choose the method."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now choose a method, and give your reasons.</p>",
+     "remember": [
+      "Is the list sorted? Use a binary search. Is it not sorted? Use a linear search, or sort it first.",
+      "Merge sort is fast for long lists, but it needs more memory."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parcel-depot",
+   "title": "Quiz and Project: Parcel Depot",
+   "summary": "Answer 10 questions. Then sort 8 parcels with a merge sort, find one with a binary search, and choose the best method for three stories.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 review",
+     "html": "<p>You know one fast search and two new sorts now:</p><ul><li><strong>Binary search:</strong> check the middle, throw away half.</li><li><strong>Insertion sort:</strong> take the next item, put it in its place.</li><li><strong>Merge sort:</strong> split into single items, then merge in pairs.</li></ul><p>First, answer 10 questions. Then do the project. If you get stuck, go back to the lesson and come again.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What must be true before you use a binary search?",
+     "options": [
+      "The list is sorted",
+      "The list is short",
+      "The list has only numbers",
+      "The list has no gaps"
+     ],
+     "answer": 0,
+     "explain": "You can only throw away half if the items are in order.",
+     "pos": 2,
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 5, 9, 14, 20, 26, 31, 47. Which value does a binary search check first?",
+     "options": [
+      "20",
+      "5",
+      "47",
+      "26"
+     ],
+     "answer": 0,
+     "explain": "There are 7 items. Three are before 20, and three are after it.",
+     "pos": 1,
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "The same list: 5, 9, 14, 20, 26, 31, 47. You want 9. What is left after the first check?",
+     "options": [
+      "5, 9, 14",
+      "26, 31, 47",
+      "9, 14, 20",
+      "5, 9"
+     ],
+     "answer": 0,
+     "explain": "9 is smaller than 20. Throw away 20 and everything after it.",
+     "pos": 0,
+     "title": "Question 3 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A list has 1000 sorted items. What is the most checks that a binary search needs?",
+     "options": [
+      "10",
+      "1000",
+      "500",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "Each check throws away about half. After 10 checks, nothing is left.",
+     "pos": 3,
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "An insertion sort puts 7, 4, 9, 1, 6 in ascending order. What is the list after 4 is put in place?",
+     "options": [
+      "4, 7, 9, 1, 6",
+      "1, 4, 6, 7, 9",
+      "4, 9, 7, 1, 6",
+      "7, 4, 1, 9, 6"
+     ],
+     "answer": 0,
+     "explain": "4 goes before 7. The other items stay where they are.",
+     "pos": 1,
+     "title": "Question 5 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "You merge 3, 8 and 5, 6 into ascending order. Which two values do you compare first?",
+     "options": [
+      "3 and 5",
+      "8 and 6",
+      "3 and 8",
+      "5 and 6"
+     ],
+     "answer": 0,
+     "explain": "Compare the first item of each list.",
+     "pos": 2,
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which method splits the list into single items?",
+     "options": [
+      "Merge sort",
+      "Bubble sort",
+      "Insertion sort",
+      "Linear search"
+     ],
+     "answer": 0,
+     "explain": "A merge sort splits first. Then it merges the items in pairs.",
+     "pos": 0,
+     "title": "Question 7 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A long list is already sorted. You run both sorts on it. Which one is quicker?",
+     "options": [
+      "Bubble sort: one pass with no swaps",
+      "Merge sort: it has less to split",
+      "They are always the same",
+      "Neither: a sorted list cannot be sorted"
+     ],
+     "answer": 0,
+     "explain": "A bubble sort stops after the first pass. A merge sort still splits and merges everything.",
+     "pos": 3,
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "title": "Question 9 of 10: fill in the blanks",
+     "ask": "This finds the place of the middle item. Tap the missing parts.",
+     "code": [
+      "Middle ← (Low + High) [[DIV]] [[2]]"
+     ],
+     "extra": [
+      "MOD",
+      "1"
+     ],
+     "explain": "DIV divides and drops the part after the point. So it gives a whole number."
+    },
+    {
+     "type": "fill",
+     "title": "Question 10 of 10: fill in the blanks",
+     "ask": "This describes a merge sort. Tap the missing words.",
+     "code": [
+      "Begin with single items.",
+      "Merge them in [[pairs]] until there is [[one]] list."
+     ],
+     "extra": [
+      "passes",
+      "no"
+     ],
+     "explain": "4 lists become 2 lists, and 2 lists become 1 list."
+    },
+    {
+     "type": "learn",
+     "title": "Project: parcel depot",
+     "html": "<p>You work at a parcel depot. Eight parcels arrive, and they are not in order:</p><p><strong>62, 17, 45, 8, 71, 33, 29, 54</strong></p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">The job</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><td>1</td><td>Sort the parcels</td><td>Merge sort</td></tr><tr><td>2</td><td>Find a parcel</td><td>Binary search</td></tr><tr><td>3</td><td>Help a customer</td><td>Binary search</td></tr><tr><td>4</td><td>Choose for three stories</td><td>You decide</td></tr></tbody></table></div><p>You are the computer today. Show every stage.</p>",
+     "project": true
+    },
+    {
+     "type": "stages",
+     "project": true,
+     "title": "Part 1: sort the parcels",
+     "ask": "Sort the 8 parcels into ascending order with a merge sort. Write each stage.",
+     "stages": {
+      "method": "merge",
+      "name": "Parcels",
+      "list": [
+       62,
+       17,
+       45,
+       8,
+       71,
+       33,
+       29,
+       54
+      ],
+      "task": true
+     },
+     "explain": "8 lists become 4, then 2, then 1. The parcels are on the shelf in order now, so you can use a fast search."
+    },
+    {
+     "type": "stages",
+     "project": true,
+     "title": "Part 2: find a parcel",
+     "ask": "The parcels are on the shelf in order. Find parcel 45 with a binary search. Which parcels do you check?",
+     "stages": {
+      "method": "binary",
+      "name": "Shelf",
+      "list": [
+       8,
+       17,
+       29,
+       33,
+       45,
+       54,
+       62,
+       71
+      ],
+      "task": true,
+      "find": 45
+     },
+     "explain": "There are 8 parcels, so take the left one of the two in the middle: 33. Three checks are enough. A linear search needs 5."
+    },
+    {
+     "type": "stages",
+     "project": true,
+     "title": "Part 3: a customer asks",
+     "ask": "A customer asks for parcel 40. Which parcels do you check before you know that it is not here?",
+     "stages": {
+      "method": "binary",
+      "name": "Shelf",
+      "list": [
+       8,
+       17,
+       29,
+       33,
+       45,
+       54,
+       62,
+       71
+      ],
+      "task": true,
+      "find": 40
+     },
+     "explain": "33, 54 and 45 are not 40, and now no parcels are left. So you can say: “Not here.”"
+    },
+    {
+     "type": "quiz",
+     "ask": "Story 1: A new depot opens. 500,000 parcels arrive in mixed order. The computer has a lot of memory. Which method sorts them best?",
+     "options": [
+      "Merge sort",
+      "Bubble sort",
+      "Binary search",
+      "Linear search"
+     ],
+     "answer": 0,
+     "explain": "The list is long and mixed, so a merge sort is much faster. There is enough memory for a second list.",
+     "pos": 1,
+     "title": "Part 4: story 1",
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Story 2: 20 parcels lie on the floor in mixed order. You need parcel 88, one time only. Which method is best?",
+     "options": [
+      "Linear search",
+      "Binary search",
+      "Merge sort, then a linear search",
+      "Bubble sort, then a binary search"
+     ],
+     "answer": 0,
+     "explain": "The parcels are not sorted, and you search only once. Sorting takes more time than looking.",
+     "pos": 3,
+     "title": "Part 4: story 2",
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Story 3: The parcels are on the shelf in order. A machine checks that the order is still right. Which sort is quickest?",
+     "options": [
+      "Bubble sort",
+      "Merge sort",
+      "They need the same time",
+      "Neither of them works"
+     ],
+     "answer": 0,
+     "explain": "The list is already sorted. A bubble sort needs one pass with no swaps, and then it stops.",
+     "pos": 2,
+     "title": "Part 4: story 3",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Every parcel is in its place! You can now search and sort like a computer, and choose the best method.</p><p>What next? Write algorithms in code. <a href=\"../python-course-2/index.html\">Python Intermediate</a> teaches a linear search and a bubble sort in Python.</p>",
+     "remember": [
+      "Read the question: ascending or descending?",
+      "Show every stage."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>A garden sprinkler next to dry soil, with a sun and no rain. B is 0, because the button is not pressed. D is 1, because the soil is dry. W is 0, because it is not raining. So X is 1 and the sprinkler is on.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.75" markerHeight="3.75" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Dry soil and no rain, so it is on</text>
   <rect x="20" y="222" width="600" height="38" rx="4" fill="#b45309"/><path d="M60 230l14 12M130 238l18 -8M206 232l12 12M430 236l18 -6M506 230l10 14M570 240l18 -8" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
@@ -22,7 +22,7 @@
   <text x="524" y="310" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Raining?</text>
   <text x="500" y="350" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">W =</text>
   <circle cx="552" cy="342" r="18" fill="#475569"/><text x="552" y="348.84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">0</text>
-  <path d="M320 372V392" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M320 372V392" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
   <rect x="130" y="400" width="380" height="64" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="150" y="441" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The sprinkler is on</text>
   <text x="436" y="441" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X =</text>

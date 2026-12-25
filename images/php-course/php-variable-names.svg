@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Variable names that PHP accepts, and names that it does not</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which names work?</text>
+  <rect x="20" y="62" width="600" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="95" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$game</text>
+  <text x="270" y="95" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Yes</text>
+  <rect x="20" y="120" width="600" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="153" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$game_2</text>
+  <text x="270" y="153" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Yes</text>
+  <rect x="20" y="178" width="600" height="50" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="211" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$total_price</text>
+  <text x="270" y="211" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Yes</text>
+  <rect x="20" y="236" width="600" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="40" y="269" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$2game</text>
+  <text x="270" y="269" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">No: starts with a number</text>
+  <rect x="20" y="294" width="600" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="40" y="327" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$game-name</text>
+  <text x="270" y="327" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">No: has a hyphen</text>
+  <rect x="20" y="352" width="600" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="40" y="385" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$game name</text>
+  <text x="270" y="385" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">No: has a space</text>
+  <rect x="20" y="410" width="600" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="40" y="443" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game</text>
+  <text x="270" y="443" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">No: has no dollar sign</text>
+</svg>

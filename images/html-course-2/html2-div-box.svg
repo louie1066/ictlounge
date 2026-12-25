@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>A div is a box that groups tags. The code has a div with class card holding an h2 heading Cats and a paragraph They purr. The page shows one light yellow box around both, made by the rule .card with background-color lightyellow. One class on the div styles the whole group, and a div starts on a new line</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A div is a box around tags</text>
   <rect x="20" y="70" width="290" height="150" rx="8" fill="#0b1220"/>
@@ -8,7 +8,7 @@
   <text x="32" y="128.55" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;h2&gt;</tspan><tspan fill="#f8fafc">Cats</tspan><tspan fill="#7dd3fc">&lt;/h2&gt;</tspan></text>
   <text x="32" y="156.1" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">  &lt;p&gt;</tspan><tspan fill="#f8fafc">They purr.</tspan><tspan fill="#7dd3fc">&lt;/p&gt;</tspan></text>
   <text x="32" y="183.65" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/div&gt;</tspan></text>
-  <path d="M314 140H326" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M314 140H326" fill="none" stroke="#475569" stroke-width="2.9" marker-end="url(#a-s362)"/>
   <rect x="330" y="60" width="290" height="246" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
   <path d="M344 102V76a6 6 0 0 1 6-6h210a6 6 0 0 1 6 6V102" fill="#ffffff" stroke="#475569" stroke-width="2"/>
   <text x="356" y="94" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Pets</text>

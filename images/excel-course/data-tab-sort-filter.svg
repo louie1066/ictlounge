@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The Sort and Filter group on Excel's Data tab, with the buttons Sort A to Z, Sort Z to A, Sort, Filter and Clear labelled. Below, a table whose bold header row Name and Club stays at the top while the rows under it are sorted</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s365" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.65" markerHeight="3.65" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Data tab: Sort &amp; Filter</text>
   <rect x="30" y="54" width="580" height="116" rx="8" fill="#f3f4f6" stroke="#475569" stroke-width="2"/>
@@ -21,7 +21,7 @@
   <rect x="320" y="316" width="150" height="40" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/><text x="328" y="343.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Chess</text>
   <rect x="30" y="196" width="128" height="40" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
   <text x="94" y="222" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Stays put</text>
-  <path d="M158 216H168" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M158 216H168" fill="none" stroke="#15803d" stroke-width="2.4" marker-end="url(#a-s365)"/>
   <rect x="30" y="248" width="128" height="112" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
   <text x="94" y="290" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sorted</text>
   <text x="94" y="316" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">rows</text>

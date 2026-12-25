@@ -1,0 +1,1002 @@
+{
+ "title": "Section 1 Notes: Slides from a Text File",
+ "summary": "Detailed notes for PowerPoint for IGCSE ICT Section 1: the presentation task, layouts, text files and outlines, Slides from Outline, checking an import, and bullet levels, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "the-presentation-task",
+   "lesson": "the-presentation-task",
+   "title": "The presentation task",
+   "intro": "<p>The presentation task is part of Paper 2. You get source files and a list of numbered steps. The steps belong to four parts:</p><ul><li><strong>Import:</strong> turn a text file into slides.</li><li><strong>Master slide:</strong> give every slide the same look.</li><li><strong>Objects:</strong> add charts, pictures, notes and links.</li><li><strong>Output:</strong> save, print and show your evidence.</li></ul>",
+   "terms": [
+    {
+     "term": "Source file",
+     "say": "A file you are given to use in a task."
+    }
+   ],
+   "steps": [
+    "Read the whole task.",
+    "Find the source files and check that you have them all.",
+    "Do step 1, then save the file with the name in the task.",
+    "Do the other steps in order. Press <kbd>Ctrl</kbd> + <kbd>S</kbd> after each one.",
+    "At the end, compare every slide with the task."
+   ],
+   "powerpoint": {
+    "exam": true,
+    "title": "Exam tip: work in order",
+    "note": "Later steps often need the earlier ones. Tick each step on the question paper when it is done, and press <kbd>Ctrl</kbd> + <kbd>S</kbd>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/presentation-task.svg",
+     "alt": "The presentation task in four parts, from top to bottom. 1, Import: turn a text file into slides. 2, Master slide: give every slide the same look. 3, Objects: add charts, pictures, notes and links. 4, Output: save, print and show your evidence",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Why the order matters",
+    "intro": "<p>The task says: delete slide 2, then add the bullet <strong>Ask Mr Lund</strong> on slide 3. Do it in that order. Then start again and do it the other way round.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Drama Club",
+       "subtitle": "New term"
+      },
+      {
+       "layout": "content",
+       "title": "Old timetable",
+       "body": [
+        "Not needed"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "What we do",
+       "body": [
+        "Act and sing"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "How to join",
+       "body": [
+        "Come on Monday"
+       ]
+      }
+     ],
+     "tools": [
+      "delete"
+     ]
+    },
+    "explain": [
+     "In the right order, the bullet goes on How to join.",
+     "The other way round, it goes on What we do, and that is wrong.",
+     "When a slide goes, every slide after it gets a new number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing welcome to drama club for Welcome to Drama Club",
+     "why": "The words are right but the capital letters are not, so it is not an exact copy.",
+     "right": "Copy each capital letter, space and full stop"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "An exact title",
+     "task": "<p>Change the title to exactly <strong>Fun Run 2026</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Fun run",
+        "subtitle": "Saturday at 9"
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Fun Run 2026",
+        "subtitle": "Saturday at 9"
+       }
+      ]
+     },
+     "explain": "<p>There are two capital letters and a year. Check all of them.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two steps in order",
+     "task": "<ol><li>Delete slide 1.</li><li>On slide 1, add the subtitle <strong>Room 9</strong>.</li></ol>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Notes for me",
+        "body": [
+         "Do not show"
+        ]
+       },
+       {
+        "layout": "title",
+        "title": "Chess Finals",
+        "subtitle": ""
+       }
+      ],
+      "tools": [
+       "delete"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess Finals",
+        "subtitle": "Room 9"
+       }
+      ]
+     },
+     "explain": "<p>After step 1, Chess Finals is slide 1.</p>"
+    }
+   ],
+   "remember": [
+    "Read the whole task first.",
+    "Do the steps in order, and save after each one."
+   ]
+  },
+  {
+   "id": "recap-layouts-bullets-and-saving",
+   "lesson": "recap-layouts-bullets-and-saving",
+   "title": "Recap: layouts, bullets and saving",
+   "intro": "<p>These are the PowerPoint Basic skills that you use in almost every step of a task.</p><ul><li><strong>Layout:</strong> which boxes a slide has.</li><li><strong>Enter:</strong> starts a new bullet.</li><li><strong>Ctrl + Z:</strong> takes back your last change.</li><li><strong>Ctrl + S:</strong> saves your work.</li></ul>",
+   "steps": [
+    "Click the thumbnail of the slide.",
+    "Click <strong>Home</strong>, then <strong>Layout</strong>, and choose the layout in the task.",
+    "Type in the boxes.",
+    "Save with the exact file name."
+   ],
+   "powerpoint": {
+    "path": "Home > Layout",
+    "note": "Click the thumbnail of the slide first, so that you change the right one. The first time you save, PowerPoint asks for a name and a place. After that, <kbd>Ctrl</kbd> + <kbd>S</kbd> saves the same file again. For a file in OneDrive, the menu says <strong>Save a Copy</strong> in place of Save As.",
+    "win": "Ctrl + S (to save)"
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/four-layouts.svg",
+     "alt": "Four slide layouts. Title Slide has a title and a subtitle in the middle. Title and Content has a title and one box for bullets. Two Content has a title, a left box and a right box. Title Only has just a title",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One slide, four layouts",
+    "intro": "<p>Give this slide each layout in the picture. Watch the boxes. Then press <kbd>Ctrl</kbd> + <kbd>Z</kbd> until it looks as it did at the start.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our river",
+       "body": [
+        "It starts in the hills",
+        "It ends at the sea"
+       ]
+      }
+     ],
+     "tools": [
+      "layout"
+     ]
+    },
+    "explain": [
+     "The title is always the title.",
+     "In Two Content, the bullets are on the left and the right box is empty.",
+     "In Title Only, the bullets stay because they have words in them."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A text box drawn on the slide in place of a title",
+     "why": "It looks like a title, but PowerPoint does not know that it is one.",
+     "right": "Choose a layout that has a title"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The right first slide",
+     "task": "<p>Give slide 1 the layout <strong>Title Slide</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Plant a Tree",
+        "body": [
+         "By the Green Team"
+        ]
+       }
+      ],
+      "tools": [
+       "layout"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Plant a Tree",
+        "subtitle": "By the Green Team"
+       }
+      ]
+     },
+     "explain": "<p>The bullet becomes the subtitle.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two lists",
+     "task": "<p>Give the slide the layout <strong>Two Content</strong>. In the right box, type two bullets: <strong>Swim</strong> and <strong>Sail</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Land or water?",
+        "body": [
+         "Run",
+         "Cycle"
+        ]
+       }
+      ],
+      "tools": [
+       "layout"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Land or water?",
+        "body": [
+         "Run",
+         "Cycle"
+        ],
+        "body2": [
+         "Swim",
+         "Sail"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The first two bullets stay on the left.</p>"
+    }
+   ],
+   "remember": [
+    "The layout decides which boxes a slide has.",
+    "Check it before you type."
+   ]
+  },
+  {
+   "id": "how-a-text-file-becomes-slides",
+   "lesson": "how-a-text-file-becomes-slides",
+   "title": "How a text file becomes slides",
+   "intro": "<p>PowerPoint reads a file line by line and decides what each line is.</p><ul><li>In a <strong>.txt</strong> file, it counts the tabs. No tab is a title, one tab is a bullet, two tabs is a sub-bullet.</li><li>In an <strong>.rtf</strong> or Word file, it looks at the styles. Heading 1 is a title and Heading 2 is a bullet.</li></ul>",
+   "terms": [
+    {
+     "term": "Text file",
+     "say": "A file that holds only words, with no colours or pictures. Its name often ends in .txt."
+    },
+    {
+     "term": ".rtf",
+     "say": "A text file that can also keep simple styles, such as headings and bold."
+    },
+    {
+     "term": "Outline",
+     "say": "The titles and points of a presentation, written as a list."
+    },
+    {
+     "term": "Indent",
+     "say": "A space at the start of a line. In a .txt outline, an indented line goes under the title above it."
+    }
+   ],
+   "steps": [
+    "Open the source file and look at it, but do not change it.",
+    "In a .txt file, count the lines with no tab. That is the number of slides.",
+    "In an .rtf file, count the lines with the style Heading 1.",
+    "Close the file before you import it."
+   ],
+   "images": [
+    {
+     "src": "powerpoint-igcse/text-file-to-slides.svg",
+     "alt": "A text file called tides.txt beside the two slides it makes. Lines with no tab, The sea and The Moon, become slide titles. Lines that start with one tab become bullets. The line with two tabs becomes a sub-bullet",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-igcse/rtf-heading-styles.svg",
+     "alt": "In an .rtf file, a line with the style Heading 1 becomes a slide title, and a line with the style Heading 2 becomes a bullet. In a second file with no heading styles, each of the three lines becomes a slide of its own",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "file": {
+    "name": "tides.txt",
+    "text": "The sea\n\tIt goes up\n\tIt goes down\n\t\tTwice a day\nThe Moon\n\tIt pulls the water"
+   },
+   "example": {
+    "title": "The slides from tides.txt",
+    "intro": "<p>Compare these slides with the file above. Which line became a sub-bullet?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "The sea",
+       "body": [
+        "It goes up",
+        "It goes down",
+        {
+         "t": "Twice a day",
+         "f": "lv:1"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "The Moon",
+       "body": [
+        "It pulls the water"
+       ]
+      }
+     ],
+     "tools": []
+    },
+    "explain": [
+     "The sea and The Moon have no tab, so they are titles.",
+     "Twice a day has two tabs, so it is a sub-bullet.",
+     "The colours and the font come from the presentation. A .txt file has none."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Every line of the file has become a slide",
+     "why": "The .rtf or Word file has no heading styles, or the tabs in the .txt file are missing.",
+     "right": "Check that you chose the right file"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Be the computer",
+     "task": "<p>Make the slides that this file would make: <strong>Snow</strong> (no tab), then <strong>It is cold</strong> (one tab).</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "",
+        "body": []
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Snow",
+        "body": [
+         "It is cold"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>One line has no tab, so there is one slide.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two titles",
+     "task": "<p>These four lines are from a file: <strong>Cats</strong> (no tab), <strong>They purr</strong> (one tab), <strong>Dogs</strong> (no tab), <strong>They bark</strong> (one tab). Make the slides.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "",
+        "body": []
+       }
+      ],
+      "tools": [
+       "new"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Cats",
+        "body": [
+         "They purr"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Dogs",
+        "body": [
+         "They bark"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Two lines have no tab, so there are two slides.</p>"
+    }
+   ],
+   "remember": [
+    "In a .txt file, a line with no indent becomes a slide title.",
+    "Indented lines go under it."
+   ]
+  },
+  {
+   "id": "slides-from-outline",
+   "lesson": "slides-from-outline",
+   "title": "Import with Slides from Outline",
+   "intro": "<p>Slides from Outline turns a whole file into slides. The new slides come after the slide that is open. The slides that were there already stay.</p>",
+   "terms": [
+    {
+     "term": "Import",
+     "say": "To bring the contents of one file into another program."
+    },
+    {
+     "term": "Slides from Outline",
+     "say": "The PowerPoint tool that turns an outline file into slides."
+    }
+   ],
+   "steps": [
+    "Click the slide that should come before the new ones.",
+    "Click <strong>Home</strong>, then the small arrow on <strong>New Slide</strong>.",
+    "Click <strong>Slides from Outline</strong>, under the layouts.",
+    "Click the file, then <strong>Insert</strong>."
+   ],
+   "powerpoint": {
+    "path": "Home > New Slide (the small arrow) > Slides from Outline",
+    "note": "Find your file in the Insert Outline box, then click <strong>Insert</strong>. If the file does not open, close it in the other program first. On a Mac, the command may be called <strong>Outline</strong>, and a Word file must be saved as .rtf first. PowerPoint for the web does not have this tool."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/slides-from-outline-menu.svg",
+     "alt": "The Home tab in PowerPoint with the New Slide list open. The arrow under New Slide is number 1. Slides from Outline, near the end of the list, is number 2. The Insert Outline box with the file tides.txt and an Insert button is number 3",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A .txt file and an .rtf file",
+    "intro": "<p>Import <strong>zoo-visit.txt</strong>. Then click the last slide and import <strong>choir.rtf</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "",
+       "subtitle": ""
+      }
+     ],
+     "tools": [
+      "new",
+      "layout"
+     ],
+     "files": [
+      {
+       "name": "zoo-visit.txt",
+       "text": "Zoo Visit\n\tFriday 12 June\nBefore we go\n\tHand in your form\n\tPack a lunch"
+      },
+      {
+       "name": "choir.rtf",
+       "paras": [
+        [
+         "Heading 1",
+         "School Choir"
+        ],
+        [
+         "Heading 2",
+         "Everyone can join"
+        ],
+        [
+         "Heading 1",
+         "When we sing"
+        ],
+        [
+         "Heading 2",
+         "Tuesdays at lunch"
+        ],
+        [
+         "Heading 2",
+         "Room 5"
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "Each file made two slides.",
+     "The second file went after the slide that was open.",
+     "The empty first slide is still there."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copying the text and pasting it all on one slide",
+     "why": "Then the titles are not titles, and you have to make every slide by hand.",
+     "right": "Home > New Slide > Slides from Outline"
+    },
+    {
+     "wrong": "The new slides are at the wrong place",
+     "why": "Another slide was open when you clicked Insert.",
+     "right": "Press Ctrl + Z, click the right slide and import again"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "After the first slide",
+     "task": "<p>Import <strong>hens.txt</strong> after slide 1.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Farm Week",
+        "subtitle": "By Class 8"
+       }
+      ],
+      "tools": [
+       "new",
+       "layout"
+      ],
+      "files": [
+       {
+        "name": "hens.txt",
+        "text": "Our Hens\n\tSix of them\nEvery day\n\tFresh water\n\tClean straw"
+       },
+       {
+        "name": "zoo-visit.txt",
+        "text": "Zoo Visit\n\tFriday 12 June\nBefore we go\n\tHand in your form\n\tPack a lunch"
+       }
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Farm Week",
+        "subtitle": "By Class 8"
+       },
+       {
+        "layout": "content",
+        "title": "Our Hens",
+        "body": [
+         "Six of them"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Every day",
+        "body": [
+         "Fresh water",
+         "Clean straw"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The file makes two slides, so there are three now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "In the middle",
+     "task": "<p>Import <strong>map-reading.txt</strong> between the two slides.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Outdoor Skills",
+        "subtitle": "Day 1"
+       },
+       {
+        "layout": "content",
+        "title": "Tomorrow",
+        "body": [
+         "Tie a knot"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "layout"
+      ],
+      "files": [
+       {
+        "name": "zoo-visit.txt",
+        "text": "Zoo Visit\n\tFriday 12 June\nBefore we go\n\tHand in your form\n\tPack a lunch"
+       },
+       {
+        "name": "map-reading.txt",
+        "text": "Map Reading\n\tFor beginners\nSymbols\n\tBlue is for water\n\tGreen is for trees"
+       }
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Outdoor Skills",
+        "subtitle": "Day 1"
+       },
+       {
+        "layout": "content",
+        "title": "Map Reading",
+        "body": [
+         "For beginners"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Symbols",
+        "body": [
+         "Blue is for water",
+         "Green is for trees"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tomorrow",
+        "body": [
+         "Tie a knot"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Slide 2 is open at the start, so click slide 1 first.</p>"
+    }
+   ],
+   "remember": [
+    "Choose Home > New Slide > Slides from Outline, then pick your file."
+   ]
+  },
+  {
+   "id": "check-the-import",
+   "lesson": "check-the-import",
+   "title": "Check the import",
+   "intro": "<p>Three checks find almost every problem with an import: count the slides, delete the blank ones, and compare the words with the file.</p>",
+   "terms": [
+    {
+     "term": "Evidence",
+     "say": "Proof that you did a step, such as a printout or a screenshot."
+    }
+   ],
+   "steps": [
+    "Count the titles in the source file.",
+    "Count the slides. If there is one too many, look for a blank slide.",
+    "Right-click the blank slide and click <strong>Delete Slide</strong>.",
+    "Read each slide next to the file. Do not change any words.",
+    "If the task asks for evidence, take a screenshot now."
+   ],
+   "powerpoint": {
+    "mouse": "right-click the thumbnail, then click <strong>Delete Slide</strong>.",
+    "note": "If you delete the wrong slide, press <kbd>Ctrl</kbd> + <kbd>Z</kbd>."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: save your proof",
+    "note": "If a task asks for evidence of a step, take a screenshot before you go on. On Windows, press <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> and drag over the part you need. Then paste it into your Evidence Document. Make sure that the words in it are easy to read."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/check-the-import.svg",
+     "alt": "Three slides after an import. Slide 1 is empty and has a red cross. Slides 2 and 3 have the words of the file. Under them are three jobs. 1, count: is there a slide for every title in the file? 2, delete the slides that are blank. 3, compare: every word is still the same as in the file",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One too many",
+    "intro": "<p>Import <strong>tea-room.txt</strong>. The file has three titles. How many slides are there? Delete the one that is blank.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "",
+       "subtitle": ""
+      }
+     ],
+     "tools": [
+      "new",
+      "layout",
+      "delete"
+     ],
+     "files": [
+      {
+       "name": "tea-room.txt",
+       "text": "Tea Room\n\tRun by Year 10\nOn the menu\n\tMint tea\n\tLemon cake\nOpening times\n\tMondays from 3 to 4"
+      }
+     ]
+    },
+    "explain": [
+     "There were four slides after the import.",
+     "Slide 1 was blank, because it was there before.",
+     "Now there is one slide for each title."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Correcting the words of the source file",
+     "why": "The task is to use the text as it was given. A change can cost a mark.",
+     "right": "Leave the words alone, unless the task tells you to change them"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the blank slide",
+     "task": "<p>Delete the slide that is blank.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our Hens",
+        "body": [
+         "Six of them"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": []
+       },
+       {
+        "layout": "content",
+        "title": "Every day",
+        "body": [
+         "Fresh water"
+        ]
+       }
+      ],
+      "tools": [
+       "delete"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our Hens",
+        "body": [
+         "Six of them"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Every day",
+        "body": [
+         "Fresh water"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It was slide 2.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Import and check",
+     "task": "<p>Import <strong>zoo-visit.txt</strong>. Then delete the blank slide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "",
+        "subtitle": ""
+       }
+      ],
+      "tools": [
+       "new",
+       "layout",
+       "delete"
+      ],
+      "files": [
+       {
+        "name": "tea-room.txt",
+        "text": "Tea Room\n\tRun by Year 10\nOn the menu\n\tMint tea\n\tLemon cake\nOpening times\n\tMondays from 3 to 4"
+       },
+       {
+        "name": "zoo-visit.txt",
+        "text": "Zoo Visit\n\tFriday 12 June\nBefore we go\n\tHand in your form\n\tPack a lunch"
+       }
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Zoo Visit",
+        "body": [
+         "Friday 12 June"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Before we go",
+        "body": [
+         "Hand in your form",
+         "Pack a lunch"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The file has two titles, so two slides are left.</p>"
+    }
+   ],
+   "remember": [
+    "Count the slides. Delete blank ones.",
+    "Do not change the words you were given."
+   ]
+  },
+  {
+   "id": "fix-layouts-and-bullet-levels",
+   "lesson": "fix-layouts-and-bullet-levels",
+   "title": "Fix layouts and bullet levels",
+   "intro": "<p>After an import, the words are right, but the slides may still need work. The first slide often needs the layout Title Slide. Some bullets may have to move in or out.</p><p>Headings from an .rtf or Word file can bring their own colour and font. <strong>Reset</strong> takes these away.</p>",
+   "terms": [
+    {
+     "term": "Demote",
+     "say": "To move a bullet down one level, so it becomes a sub-bullet."
+    },
+    {
+     "term": "Promote",
+     "say": "To move a bullet up one level."
+    }
+   ],
+   "steps": [
+    "Give each slide the layout in the task.",
+    "Click at the start of the bullet, before the first letter.",
+    "Press <kbd>Tab</kbd> to demote it, or <kbd>Shift</kbd> + <kbd>Tab</kbd> to promote it.",
+    "If a slide has a different colour or font, click <strong>Home</strong>, then <strong>Reset</strong>."
+   ],
+   "powerpoint": {
+    "path": "Home > Increase List Level (or Decrease List Level)",
+    "win": "Tab (or Shift + Tab)",
+    "note": "Click at the <strong>start</strong> of the line, before the first letter. In the middle of a line, Tab only adds a gap. For Reset, click <strong>Home</strong> &gt; <strong>Reset</strong>."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: leave the words alone",
+    "note": "Do not improve or correct the text of a source file, unless the task tells you to."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/demote-and-promote.svg",
+     "alt": "The same slide twice. On the left, Red is best is a bullet at level 1. On the right it is a sub-bullet at level 2: it has moved in and is smaller. Tab demotes a bullet by one level, and Shift plus Tab promotes it by one level",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "In and out",
+    "intro": "<p>Make <strong>Oats</strong> and <strong>Hay</strong> sub-bullets of <strong>Feed the horses</strong>. Then promote Hay again.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Morning jobs",
+       "body": [
+        "Feed the horses",
+        "Oats",
+        "Hay",
+        "Sweep the yard"
+       ]
+      }
+     ],
+     "tools": [
+      "list"
+     ]
+    },
+    "explain": [
+     "Tab moved each line in one level.",
+     "Shift + Tab moved Hay out again.",
+     "The words did not change. Only their level did."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing spaces in front of a bullet to move it in",
+     "why": "It only looks like a sub-bullet. PowerPoint still has it at level 1.",
+     "right": "Press Tab at the start of the line"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One level in",
+     "task": "<p>Make <strong>Bring a pen</strong> a sub-bullet.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The test",
+        "body": [
+         "It is in Room 3",
+         "Bring a pen"
+        ]
+       }
+      ],
+      "tools": [
+       "list"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The test",
+        "body": [
+         "It is in Room 3",
+         {
+          "t": "Bring a pen",
+          "f": "lv:1"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click before the B, then press Tab.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Layout and levels",
+     "task": "<ol><li>Give slide 1 the layout <strong>Title Slide</strong>.</li><li>On slide 2, promote <strong>Ropes</strong>.</li></ol>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Climbing Club",
+        "body": [
+         "For all ages"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What we have",
+        "body": [
+         "Helmets",
+         {
+          "t": "Ropes",
+          "f": "lv:1"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "layout",
+       "list"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Climbing Club",
+        "subtitle": "For all ages"
+       },
+       {
+        "layout": "content",
+        "title": "What we have",
+        "body": [
+         "Helmets",
+         "Ropes"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Ropes was one level too low. Shift + Tab moves it out.</p>"
+    }
+   ],
+   "remember": [
+    "Press Tab at the start of a bullet to demote it, and Shift + Tab to promote it."
+   ]
+  }
+ ]
+}

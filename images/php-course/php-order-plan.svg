@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The order page gets values, checks them, and shows errors or a receipt</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s406" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.06" markerHeight="4.06" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The plan of the order page</text>
+  <rect x="16" y="64" width="608" height="98" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="123" font-size="28" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Get</text>
+  <text x="150" y="106" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">name, game</text>
+  <text x="150" y="138" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">and how many</text>
+  <path d="M320 164V182" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
+  <rect x="16" y="190" width="608" height="98" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="249" font-size="28" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Check</text>
+  <text x="150" y="232" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Is there a name? Is the game in the shop?</text>
+  <text x="150" y="264" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Is the number right? Are there enough?</text>
+  <path d="M320 290V308" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
+  <rect x="16" y="316" width="608" height="98" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="375" font-size="28" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Show</text>
+  <text x="150" y="358" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">the errors and the form,</text>
+  <text x="150" y="390" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">or the receipt</text>
+  <text x="320" y="452" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Build one part, test it, then build the next.</text>
+</svg>

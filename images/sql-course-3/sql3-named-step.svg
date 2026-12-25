@@ -6,32 +6,18 @@
   <rect x="16" y="58" width="608" height="150" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="34" y="88" font-size="20" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Named step</text>
   <rect x="34" y="100" width="380" height="94" rx="10" fill="#0b1220"/>
-  <text x="50" y="127" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WITH </text>
-  <text x="107.0" y="127" font-size="19" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dear </text>
-  <text x="164.0" y="127" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AS </text>
-  <text x="198.2" y="127" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(</text>
-  <text x="50" y="155" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  SELECT </text>
-  <text x="152.60000000000002" y="155" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">title, genre</text>
-  <text x="50" y="183" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  ... </text>
-  <text x="118.4" y="183" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
-  <text x="186.8" y="183" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price &gt; </text>
-  <text x="278.0" y="183" font-size="19" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">40</text>
-  <text x="300.8" y="183" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
+  <text x="50.0 61.4 72.8 84.2 95.6 107.0 118.4 129.8 141.2 152.6 164.0 175.4 186.8 198.2" y="127" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">WITH </tspan><tspan fill="#86efac">dear </tspan><tspan fill="#93c5fd">AS </tspan><tspan fill="#e2e8f0">(</tspan></text>
+  <text x="50.0 61.4 72.8 84.2 95.6 107.0 118.4 129.8 141.2 152.6 164.0 175.4 186.8 198.2 209.6 221.0 232.4 243.8 255.2 266.6 278.0" y="155" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">  SELECT </tspan><tspan fill="#e2e8f0">title, genre</tspan></text>
+  <text x="50.0 61.4 72.8 84.2 95.6 107.0 118.4 129.8 141.2 152.6 164.0 175.4 186.8 198.2 209.6 221.0 232.4 243.8 255.2 266.6 278.0 289.4 300.8" y="183" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">  ... </tspan><tspan fill="#93c5fd">WHERE </tspan><tspan fill="#e2e8f0">price &gt; </tspan><tspan fill="#fca5a5">40</tspan><tspan fill="#e2e8f0">)</tspan></text>
   <rect x="446" y="112" width="160" height="70" rx="10" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
   <text x="526" y="142" font-size="23" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dear</text>
   <text x="526" y="170" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">8 rows</text>
   <rect x="16" y="226" width="608" height="166" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="34" y="256" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Main query</text>
   <rect x="34" y="268" width="380" height="108" rx="10" fill="#0b1220"/>
-  <text x="50" y="300" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
-  <text x="134.0" y="300" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre, </text>
-  <text x="218.0" y="300" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT</text>
-  <text x="278.0" y="300" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(*)</text>
-  <text x="50" y="331" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
-  <text x="110.0" y="331" font-size="20" text-anchor="start" fill="#86efac" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">dear</text>
-  <text x="50" y="362" font-size="20" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">GROUP BY </text>
-  <text x="158.0" y="362" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">genre</text>
-  <text x="218.0" y="362" font-size="20" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <text x="50.0 62.0 74.0 86.0 98.0 110.0 122.0 134.0 146.0 158.0 170.0 182.0 194.0 206.0 218.0 230.0 242.0 254.0 266.0 278.0 290.0 302.0" y="300" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">SELECT </tspan><tspan fill="#e2e8f0">genre, </tspan><tspan fill="#93c5fd">COUNT</tspan><tspan fill="#e2e8f0">(*)</tspan></text>
+  <text x="50.0 62.0 74.0 86.0 98.0 110.0 122.0 134.0 146.0" y="331" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">FROM </tspan><tspan fill="#86efac">dear</tspan></text>
+  <text x="50.0 62.0 74.0 86.0 98.0 110.0 122.0 134.0 146.0 158.0 170.0 182.0 194.0 206.0 218.0" y="362" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">GROUP BY </tspan><tspan fill="#e2e8f0">genre</tspan><tspan fill="#e2e8f0">;</tspan></text>
   <path d="M526 186V288" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
   <text x="520" y="318" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">reads the step</text>
   <text x="520" y="344" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">like a table</text>

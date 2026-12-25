@@ -44,15 +44,15 @@ WORK2 = ["A XOR B", "(A XOR B) OR C", "NOT A"]
 WORK4 = ["A NAND B", "A NAND (A NAND B)", "B NAND (A NAND B)"]
 
 
-def four_alts(n, expr, gates):
-    """The alt text of the four diagrams of a circuit in this section. gates: [(name of the column, expression, short form)], X last. The columns are worked out here."""
+def four_alts(n, expr, gates, sec=4, steps=None):
+    """The alt text of the four diagrams of a circuit in Section 4 or 5 (sec). steps: how many steps the drawing has. gates: [(name of the column, expression, short form)], X last. The columns are worked out here."""
     col = lambda e: ", ".join(str(first.basic.run(first.basic.tree(e), v)) for v, _ in values(expr))
     each = " ".join(f"Gate {k} is {c} = {short}." for k, (c, _, short) in enumerate(gates, 1))
     ALT2.update({
-        f"s4-parts-{n}": f"The expression X = {expr} on two lines, with a line under each pair of brackets. {each} The last gate gives X.",
-        f"s4-table-{n}": f"The truth table for X = {expr}, one colour for each column. " + " ".join(f"Column {c}, {short}: {col(e)}." for c, e, short in gates),
-        f"s4-expr-{n}": f"A circuit with {len(gates)} gates, numbered 1 to {len(gates)}. Below, one step for each gate. " + " ".join(f"Gate {k} is ({e})." for k, (_, e, _) in enumerate(gates[:-1], 1)) + f" The last gate joins the parts, so X = {expr}.",
-        f"s4-circuit-{n}": f"The circuit for X = {expr}, drawn in {2 if len(gates) == 3 else 3} steps. The first gates come first, then the gates that use them, and the last gate joins to X.",
+        f"s{sec}-parts-{n}": f"The expression X = {expr} on two lines, with a line under each pair of brackets. {each} The last gate gives X.",
+        f"s{sec}-table-{n}": f"The truth table for X = {expr}, one colour for each column. " + " ".join(f"Column {c}, {short}: {col(e)}." for c, e, short in gates),
+        f"s{sec}-expr-{n}": f"A circuit with {len(gates)} gates, numbered 1 to {len(gates)}. Below, one step for each gate. " + " ".join(f"Gate {k} is ({e})." for k, (_, e, _) in enumerate(gates[:-1], 1)) + f" The last gate joins the parts, so X = {expr}.",
+        f"s{sec}-circuit-{n}": f"The circuit for X = {expr}, drawn in {steps or (2 if len(gates) == 3 else 3)} steps. The first gates come first, then the gates that use them, and the last gate joins to X.",
     })
 
 

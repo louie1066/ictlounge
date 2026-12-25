@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same run in two views: Page shows how it looks, and HTML sent shows the HTML</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two ways to look at one run</text>
+  <rect x="140" y="62" width="360" height="88" rx="8" fill="#0b1220"/>
+  <text x="154" y="97.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">&lt;?php</tspan></text>
+  <text x="154" y="127.45" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;h1&gt;Hello&lt;/h1&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <path d="M240 154L180 200" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M400 154L460 200" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="208" width="290" height="200" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="20" y="208" width="290" height="46" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="239" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Page</text>
+  <text x="165" y="346" font-size="48" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hello</text>
+  <rect x="330" y="208" width="290" height="200" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="330" y="208" width="290" height="46" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="239" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">HTML sent</text>
+  <rect x="344" y="304" width="262" height="60" rx="8" fill="#0b1220"/>
+  <text x="358" y="340.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;h1&gt;</tspan><tspan fill="#f8fafc">Hello</tspan><tspan fill="#7dd3fc">&lt;/h1&gt;</tspan></text>
+  <text x="165" y="446" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">how it looks</text>
+  <text x="475" y="446" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">what the browser gets</text>
+</svg>

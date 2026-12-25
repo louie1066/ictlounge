@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>A sheet split into three labelled areas: inputs that the user types, calculations that hold the formulas, and results that show the answer. An arrow goes from each area to the next</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Give each job its own area</text>
   <rect x="24" y="60" width="330" height="92" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
@@ -8,13 +8,13 @@
   <text x="189" y="130" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Guests 12, slices 3</text>
   <text x="376" y="100" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The user types here.</text>
   <text x="376" y="128" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Unlocked</text>
-  <path d="M189 154V170" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M189 154V170" fill="none" stroke="#475569" stroke-width="3.8" marker-end="url(#a-s362)"/>
   <rect x="24" y="172" width="330" height="92" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="189" y="208" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Calculations</text>
   <text x="189" y="242" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B4*B5</text>
   <text x="376" y="212" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The formulas do the work.</text>
   <text x="376" y="240" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Locked</text>
-  <path d="M189 266V282" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M189 266V282" fill="none" stroke="#475569" stroke-width="3.8" marker-end="url(#a-s362)"/>
   <rect x="24" y="284" width="330" height="92" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="189" y="320" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Results</text>
   <text x="189" y="354" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Pizzas to buy: 5</text>

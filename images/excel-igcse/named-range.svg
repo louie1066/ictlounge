@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>A column of five numbers from B2 to B6 with a bracket around them labelled Sold. The formula =SUM(Sold) is the same as =SUM(B2:B6) and gives 31</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A range with one name</text>
   <rect x="40" y="62" width="260" height="270" fill="#ffffff" stroke="#475569" stroke-width="2"/>
@@ -37,7 +37,7 @@
   <text x="88" y="319.0" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Fri</text>
   <text x="292" y="319.0" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">5</text>
   <rect x="187" y="129" width="116" height="206" rx="6" fill="none" stroke="#107c41" stroke-width="5"/>
-  <path d="M326 212H310" fill="none" stroke="#107c41" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M326 212H310" fill="none" stroke="#107c41" stroke-width="3.8" marker-end="url(#a-s362)"/>
   <rect x="330" y="100" width="286" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="473" y="136" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Sold = B2:B6</text>
   <text x="473" y="172" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=SUM(Sold)</text>

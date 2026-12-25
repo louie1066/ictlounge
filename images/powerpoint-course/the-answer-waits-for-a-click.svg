@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same slide twice. First it shows only the question What has keys but opens no doors?, so people have time to think. After one click the answer appears: A piano</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The answer waits for your click</text>
+  <rect x="16" y="100" width="280" height="158" rx="3" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+  <text x="32" y="140" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">What has keys but</text>
+  <text x="32" y="168" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">opens no doors?</text>
+  <rect x="76" y="196" width="160" height="42" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="344" y="100" width="280" height="158" rx="3" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+  <text x="360" y="140" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">What has keys but</text>
+  <text x="360" y="168" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">opens no doors?</text>
+  <rect x="404" y="196" width="160" height="42" rx="4" fill="#fde8e1" stroke="#b7472a" stroke-width="3"/>
+  <text x="484" y="224" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A piano</text>
+  <text x="156" y="82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">First</text>
+  <text x="484" y="82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After one click</text>
+  <path d="M300 180H338" fill="none" stroke="#1d4ed8" stroke-width="6" marker-end="url(#a)"/>
+  <path d="M308 200l0 34 9-8 6 15 8-3-6-15 12 0z" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+  <rect x="16" y="282" width="280" height="172" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="156" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You ask the question.</text>
+  <text x="156" y="352" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">People have time</text>
+  <text x="156" y="380" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">to think.</text>
+  <rect x="344" y="282" width="280" height="172" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="484" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You click.</text>
+  <text x="484" y="352" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The answer appears</text>
+  <text x="484" y="380" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">when you want it.</text>
+</svg>

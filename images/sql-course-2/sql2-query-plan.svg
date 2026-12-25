@@ -4,14 +4,7 @@
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two plans for one search</text>
   <rect x="16" y="58" width="608" height="48" rx="10" fill="#0b1220"/>
-  <text x="40" y="89.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
-  <text x="119.8" y="89.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">* </text>
-  <text x="142.6" y="89.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
-  <text x="199.6" y="89.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">visits </text>
-  <text x="279.4" y="89.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
-  <text x="347.79999999999995" y="89.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">customer_id = </text>
-  <text x="507.4" y="89.0" font-size="19" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">777</text>
-  <text x="541.6" y="89.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <text x="40.0 51.4 62.8 74.2 85.6 97.0 108.4 119.8 131.2 142.6 154.0 165.4 176.8 188.2 199.6 211.0 222.4 233.8 245.2 256.6 268.0 279.4 290.8 302.2 313.6 325.0 336.4 347.8 359.2 370.6 382.0 393.4 404.8 416.2 427.6 439.0 450.4 461.8 473.2 484.6 496.0 507.4 518.8 530.2 541.6" y="89.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">SELECT </tspan><tspan fill="#e2e8f0">* </tspan><tspan fill="#93c5fd">FROM </tspan><tspan fill="#e2e8f0">visits </tspan><tspan fill="#93c5fd">WHERE </tspan><tspan fill="#e2e8f0">customer_id = </tspan><tspan fill="#fca5a5">777</tspan><tspan fill="#e2e8f0">;</tspan></text>
   <rect x="16" y="122" width="294" height="272" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
   <text x="163" y="154" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No index</text>
   <text x="194" y="206" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SCAN visits</text>

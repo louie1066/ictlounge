@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A static page is the same every day. A dynamic page is built again each time</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Static or dynamic?</text>
+  <rect x="20" y="62" width="600" height="186" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="110" y="142" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Static</text>
+  <text x="110" y="172" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">about.html</text>
+  <text x="302" y="104" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Monday</text>
+  <rect x="204" y="114" width="196" height="88" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M204 134H400" stroke="#475569" stroke-width="2"/>
+  <text x="302" y="176" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">We sell games</text>
+  <text x="510" y="104" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Friday</text>
+  <rect x="412" y="114" width="196" height="88" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M412 134H608" stroke="#475569" stroke-width="2"/>
+  <text x="510" y="176" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">We sell games</text>
+  <text x="406" y="234" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the same every time</text>
+  <rect x="20" y="266" width="600" height="186" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="110" y="346" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Dynamic</text>
+  <text x="110" y="376" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">index.php</text>
+  <text x="302" y="308" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Monday</text>
+  <rect x="204" y="318" width="196" height="88" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M204 338H400" stroke="#475569" stroke-width="2"/>
+  <text x="302" y="380" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Today is Monday</text>
+  <text x="510" y="308" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Friday</text>
+  <rect x="412" y="318" width="196" height="88" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M412 338H608" stroke="#475569" stroke-width="2"/>
+  <text x="510" y="380" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Today is Friday</text>
+  <text x="406" y="438" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">PHP builds it each time</text>
+</svg>

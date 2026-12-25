@@ -1,0 +1,2433 @@
+{
+ "lessons": [
+  {
+   "id": "add-a-transition",
+   "title": "What a Transition Is",
+   "summary": "See how one slide can change softly to the next, and add a transition to a slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From one slide to the next",
+     "html": "<p>Until now, a new slide was suddenly there. It can also come in with a short movement.</p><!--term--><p>Try it: click <strong>From Beginning</strong> and look closely when you go to slide 2 and to slide 3. One of them comes in softly.</p>",
+     "terms": [
+      {
+       "word": "Transition",
+       "say": "The movement you see when one slide changes to the next."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Trip to the Coast",
+        "subtitle": "By Class 7"
+       },
+       {
+        "layout": "content",
+        "title": "What we saw",
+        "body": [
+         "Fishing boats",
+         "A lighthouse",
+         "Two seals"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 1
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What we ate",
+        "body": [
+         "Fish pie",
+         "Lemon ice cream"
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>Slide 2 has a transition. Slide 3 does not have one, so it is there at once. Look at the small slides: the star beside slide 2 tells you that something moves there.</p>",
+     "cheat": [
+      {
+       "code": "Transition",
+       "say": "Movement between two slides"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What moves in a transition?",
+     "options": [
+      "The whole slide",
+      "Only the title",
+      "Only a picture",
+      "The mouse pointer"
+     ],
+     "answer": 0,
+     "explain": "A transition is the change from one slide to the next, so the whole slide comes in.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Add a transition",
+     "html": "<p>You choose a transition for the slide that is open.</p><!--term--><!--term--><!--term--><p>Try it: slide 2 is open. Click <strong>Transition</strong> and choose <strong>Fade</strong>. Then click <strong>Preview</strong> to see it again. Try <strong>Push</strong> and <strong>Wipe</strong> too.</p>",
+     "terms": [
+      {
+       "word": "Transitions tab",
+       "say": "The tab with the tools for changing from slide to slide."
+      },
+      {
+       "word": "Fade",
+       "say": "A calm effect. The new slide or object comes in softly."
+      },
+      {
+       "word": "Preview",
+       "say": "Plays the movement once, so that you can check it."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Trip to the Coast",
+        "subtitle": "By Class 7"
+       },
+       {
+        "layout": "content",
+        "title": "What we saw",
+        "body": [
+         "Fishing boats",
+         "A lighthouse",
+         "Two seals"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What we ate",
+        "body": [
+         "Fish pie",
+         "Lemon ice cream"
+        ]
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "trans",
+       "show"
+      ]
+     },
+     "after": "<p>Each slide can have only one transition. When you choose a new one, it takes the place of the old one.</p>",
+     "powerpoint": {
+      "path": "Transitions > Fade",
+      "note": "Click the slide first. PowerPoint plays the transition as soon as you choose it. To see it again, click <strong>Preview</strong>. A small star beside the thumbnail shows that something on the slide moves."
+     },
+     "cheat": [
+      {
+       "code": "Transitions > Fade",
+       "say": "The slide comes in softly"
+      },
+      {
+       "code": "Transitions > Preview",
+       "say": "Plays it once"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which slide do I click?",
+     "html": "<p>A transition belongs to the slide that <strong>comes in</strong>, not to the one that goes away.</p><p>So for a movement between slide 1 and slide 2, click <strong>slide 2</strong>.</p>",
+     "image": {
+      "src": "powerpoint-course/which-slide-has-the-transition.svg",
+      "alt": "Three slides: Boats, Fish and Birds. The transition Fade is on slide 2, Fish. You see it when Fish comes in after Boats. When Birds comes in there is no transition, because Birds does not have one",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Do you want to take a transition away? Click the slide that comes in and choose <strong>None</strong>.</p>",
+     "powerpoint": {
+      "path": "Transitions > None",
+      "note": "<strong>None</strong> is at the start of the row of transitions. It works only on the slide that is open."
+     },
+     "cheat": [
+      {
+       "code": "Transitions > None",
+       "say": "Takes the transition away"
+      }
+     ],
+     "remember": [
+      "To add a transition, click the slide, open the Transitions tab and choose one.",
+      "The transition plays when that slide comes in.",
+      "To take it away, choose None."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You click the slide Snow and choose Push. When do you see the Push?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Rain"
+       },
+       {
+        "layout": "only",
+        "title": "Snow"
+       },
+       {
+        "layout": "only",
+        "title": "Sun"
+       }
+      ]
+     },
+     "options": [
+      "When Snow comes in",
+      "When Sun comes in",
+      "When Rain comes in",
+      "When the show ends"
+     ],
+     "answer": 0,
+     "explain": "The transition is on Snow, so it plays when Snow comes in after Rain.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Click the [[slide]].",
+      "2. Open the [[Transitions]] tab.",
+      "3. Choose [[Fade]]."
+     ],
+     "extra": [
+      "Insert",
+      "picture"
+     ],
+     "explain": "The transition plays when that slide comes in."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: on the wrong slide",
+     "html": "<p>This is a guessing game. <strong>The answer</strong> on slide 3 should come in with <strong>Wipe</strong>. But somebody put the Wipe on slide 2.</p><ul><li>Take the transition away from slide 2.</li><li>Give slide 3 the transition <strong>Wipe</strong>.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Which animal is it?",
+        "body": [
+         "It is awake at night",
+         "It can turn its head very far"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Think about it",
+        "body": [
+         "It has wings",
+         "It has big eyes"
+        ],
+        "mov": {
+         "tr": "wipe",
+         "du": 1
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The answer",
+        "body": [
+         "It is an owl"
+        ]
+       }
+      ],
+      "tools": [
+       "trans",
+       "show"
+      ]
+     },
+     "hint": "Click the small slide 2. Click Transition and choose None. Then click the small slide 3, click Transition and choose Wipe.",
+     "checks": [
+      {
+       "type": "transition",
+       "label": "Slide 2 has no transition",
+       "fail": "{got}. Click slide 2 and choose None.",
+       "slide": 2,
+       "none": true
+      },
+      {
+       "type": "transition",
+       "label": "Slide 3 has the transition Wipe",
+       "fail": "{got}. Click slide 3 and choose Wipe.",
+       "slide": 3,
+       "is": [
+        "wipe"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Which animal is it?",
+      "- It is awake at night",
+      "- It can turn its head very far",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Think about it",
+      "- It has wings",
+      "- It has big eyes",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The answer",
+      "- It is an owl",
+      "[Transition of slide 2: None]",
+      "[Transition of slide 3: Wipe, 1 second]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a calm start",
+     "html": "<p>The slides of this short tour are ready. Now add some movement, but keep it calm.</p><ol><li>Give slide 2 the transition <strong>Fade</strong>.</li><li>Slide 3 has the transition Checkerboard. Look at it with <strong>Preview</strong>. It is too busy, so choose <strong>None</strong>.</li><li>Run the slide show from slide 1 to the last slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Town",
+        "subtitle": "A short tour"
+       },
+       {
+        "layout": "content",
+        "title": "The market",
+        "body": [
+         "Fresh bread",
+         "Open on Saturday"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The old bridge",
+        "body": [
+         "Made of stone",
+         "Only for walking"
+        ],
+        "mov": {
+         "tr": "checker",
+         "du": 2.5
+        }
+       }
+      ],
+      "tools": [
+       "trans",
+       "show"
+      ]
+     },
+     "hint": "Click the small slide 2, click Transition, then Fade. Click the small slide 3, click Transition, then None. Last, click From Beginning and go on to the end.",
+     "checks": [
+      {
+       "type": "transition",
+       "label": "Slide 2 has the transition Fade",
+       "fail": "{got}. Click slide 2 and choose Fade.",
+       "slide": 2,
+       "is": [
+        "fade"
+       ]
+      },
+      {
+       "type": "transition",
+       "label": "Slide 3 has no transition",
+       "fail": "{got}. Click slide 3 and choose None.",
+       "slide": 3,
+       "none": true
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Our Town",
+      "Subtitle: A short tour",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The market",
+      "- Fresh bread",
+      "- Open on Saturday",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The old bridge",
+      "- Made of stone",
+      "- Only for walking",
+      "[Transition of slide 2: Fade, 0.7 seconds]",
+      "[Transition of slide 3: None]",
+      "[Run the slide show from slide 1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "speed-and-apply-to-all",
+   "title": "Speed, and Apply To All",
+   "summary": "Change how fast a transition is and where it comes from, then give every slide the same one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where does it come from?",
+     "html": "<p>With <strong>Push</strong>, the new slide pushes the old one away. With <strong>Wipe</strong>, it covers the old one bit by bit. Both can start from different sides.</p><!--term--><p>Try it: slide 2 has a Push. Click <strong>Effect Options</strong> and choose <strong>From Right</strong>. Then try the other sides.</p>",
+     "terms": [
+      {
+       "word": "Effect Options",
+       "say": "Choices for a movement, such as the side it comes from."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Grow Your Own Herbs",
+        "subtitle": "By Omar"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "A pot",
+         "Some soil",
+         "Seeds"
+        ],
+        "mov": {
+         "tr": "push",
+         "du": 1,
+         "to": "bottom"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What to do",
+        "body": [
+         "Put the pot in the sun",
+         "Water it a little"
+        ]
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "trans",
+       "topt"
+      ]
+     },
+     "after": "<p>From Right feels like turning a page. Fade has no sides, so it has no options here.</p>",
+     "powerpoint": {
+      "path": "Transitions > Effect Options",
+      "note": "Not every transition has options. The button is at the end of the row of transitions."
+     },
+     "cheat": [
+      {
+       "code": "Effect Options",
+       "say": "The side it comes from"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Slide 2 has the transition Push, From Left. What happens to slide 1?",
+     "options": [
+      "It is pushed out to the right",
+      "It is pushed out to the left",
+      "It stays behind slide 2",
+      "It gets smaller"
+     ],
+     "answer": 0,
+     "explain": "Slide 2 comes in from the left and pushes slide 1 out on the other side.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "How long does it take?",
+     "html": "<p>While a slide is moving, your audience waits.</p><!--term--><p>Try it: the transition of slide 2 takes <strong>5</strong> seconds. Click <strong>Preview</strong> and count. Then type <strong>1</strong> in the <strong>Duration</strong> box, press <kbd>Enter</kbd>, and look again.</p>",
+     "terms": [
+      {
+       "word": "Duration",
+       "say": "How many seconds a movement takes."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/short-and-long-duration.svg",
+      "alt": "Two time lines in seconds. A transition of 1 second is short, and people keep listening to you. A transition of 5 seconds is long: everyone waits, and you stop talking",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Grow Your Own Herbs",
+        "subtitle": "By Omar"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "A pot",
+         "Some soil",
+         "Seeds"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 5
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What to do",
+        "body": [
+         "Put the pot in the sun",
+         "Water it a little"
+        ]
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "trans",
+       "tdur"
+      ]
+     },
+     "after": "<p>Five seconds feels very long. In a talk with ten slides, people would wait for almost a minute.</p>",
+     "powerpoint": {
+      "path": "Transitions > Duration",
+      "note": "Type the number of seconds. <strong>01.00</strong> is one second. A shorter time makes a faster transition."
+     },
+     "cheat": [
+      {
+       "code": "Duration",
+       "say": "Seconds. About 1 or less is good"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The same for every slide",
+     "html": "<p>A new movement on every slide makes people think about the movement, not about your words.</p><!--term--><p>Try it: slide 1 is open, and it has the transition Fade. Click <strong>Apply To All</strong>. Then run the slide show.</p>",
+     "terms": [
+      {
+       "word": "Apply To All",
+       "say": "Gives every slide the same transition."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/apply-to-all-slides.svg",
+      "alt": "Before: four slides with Fade, Push, no transition and Wipe. Slide 1, with Fade, is open. After a click on Apply To All, all four slides have Fade, with the same speed",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Grow Your Own Herbs",
+        "subtitle": "By Omar",
+        "mov": {
+         "tr": "fade",
+         "du": 0.7
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "A pot",
+         "Some soil",
+         "Seeds"
+        ],
+        "mov": {
+         "tr": "push",
+         "du": 1,
+         "to": "left"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What to do",
+        "body": [
+         "Put the pot in the sun",
+         "Water it a little"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What you get",
+        "body": [
+         "Fresh mint",
+         "Fresh basil"
+        ],
+        "mov": {
+         "tr": "wipe",
+         "du": 2
+        }
+       }
+      ],
+      "tools": [
+       "transitions",
+       "show"
+      ]
+     },
+     "after": "<p>Now every slide has a star, and all of them come in with the same Fade. The Duration went to every slide too.</p>",
+     "powerpoint": {
+      "path": "Transitions > Apply To All",
+      "note": "Choose the transition and its <strong>Duration</strong> first. Then click <strong>Apply To All</strong>. If you change something later, click it again."
+     },
+     "cheat": [
+      {
+       "code": "Apply To All",
+       "say": "The same transition on every slide"
+      }
+     ],
+     "remember": [
+      "Keep transitions short: about one second or less.",
+      "Use the same transition for the whole talk. Click Apply To All."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your talk has 12 slides. You want Fade on all of them. What is the fastest way?",
+     "options": [
+      "Choose Fade on one slide, then Apply To All",
+      "Choose Fade on each slide, one by one",
+      "Make a new presentation",
+      "Copy the slide with Fade 12 times"
+     ],
+     "answer": 0,
+     "explain": "Apply To All copies the transition of the open slide to every other slide with one click.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Seconds: the [[Duration]] box.",
+      "From Left: [[Effect Options]].",
+      "Every slide: [[Apply To All]]."
+     ],
+     "extra": [
+      "Slide Sorter",
+      "Themes"
+     ],
+     "explain": "Set the side and the seconds first. Then click Apply To All."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a surprise on every slide",
+     "html": "<p>Each slide of this talk comes in with a different movement. People start to wait for the next surprise.</p><ul><li>Give <strong>every slide</strong> the same calm transition: Fade, Push or Wipe.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Learn to Skate",
+        "subtitle": "By Ines",
+        "mov": {
+         "tr": "wipe",
+         "du": 1
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Stay safe",
+        "body": [
+         "Wear a helmet",
+         "Wear knee pads"
+        ],
+        "mov": {
+         "tr": "checker",
+         "du": 2.5
+        }
+       },
+       {
+        "layout": "content",
+        "title": "First steps",
+        "body": [
+         "Bend your knees",
+         "Look ahead"
+        ],
+        "mov": {
+         "tr": "push",
+         "du": 1,
+         "to": "top"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Have fun",
+        "body": [
+         "Go with a friend",
+         "Take a break"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 0.7
+        }
+       }
+      ],
+      "tools": [
+       "transitions",
+       "show"
+      ]
+     },
+     "hint": "Click any slide and choose Fade. Then click Apply To All.",
+     "checks": [
+      {
+       "type": "transition",
+       "label": "Every slide has a transition, and it is the same one",
+       "fail": "{got}. Choose one transition, then click Apply To All.",
+       "same": true
+      },
+      {
+       "type": "transition",
+       "label": "It is Fade, Push or Wipe",
+       "fail": "{got}. Choose Fade, Push or Wipe, then click Apply To All.",
+       "is": [
+        "fade",
+        "push",
+        "wipe"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Learn to Skate",
+      "Subtitle: By Ines",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Stay safe",
+      "- Wear a helmet",
+      "- Wear knee pads",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: First steps",
+      "- Bend your knees",
+      "- Look ahead",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Have fun",
+      "- Go with a friend",
+      "- Take a break",
+      "[Transition of all slides: Fade, 0.7 seconds]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: faster, please",
+     "html": "<p>The band wants a lively talk, but every transition takes 4 seconds.</p><ol><li>Give all the slides the transition <strong>Push</strong>.</li><li>Make it come <strong>From Right</strong>.</li><li>Make it take <strong>1 second</strong> or less on every slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our School Band",
+        "subtitle": "Come and join us",
+        "mov": {
+         "tr": "fade",
+         "du": 4
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When we play",
+        "body": [
+         "Tuesday after school"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 4
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What you can play",
+        "body": [
+         "Drums",
+         "Guitar",
+         "Trumpet"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 4
+        }
+       }
+      ],
+      "tools": [
+       "transitions",
+       "show"
+      ]
+     },
+     "hint": "Choose Push. Open Effect Options and choose From Right. Look at the Duration box and type 1 if the number is bigger. Click Apply To All last.",
+     "checks": [
+      {
+       "type": "transition",
+       "label": "Every slide has the transition Push",
+       "fail": "{got}. Choose Push, then click Apply To All.",
+       "is": [
+        "push"
+       ]
+      },
+      {
+       "type": "transition",
+       "label": "Every Push comes from the right",
+       "fail": "{got}. Use Effect Options, then click Apply To All.",
+       "to": "right"
+      },
+      {
+       "type": "transition",
+       "label": "Every transition takes 1 second or less",
+       "fail": "{got}. Type 1 in the Duration box, then click Apply To All.",
+       "max": 1
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Our School Band",
+      "Subtitle: Come and join us",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: When we play",
+      "- Tuesday after school",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: What you can play",
+      "- Drums",
+      "- Guitar",
+      "- Trumpet",
+      "[Transition of all slides: Push, 1 second, From Right]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-something-appear-on-a-click",
+   "title": "Make Something Appear on a Click",
+   "summary": "Hide an answer until you click, and choose how it comes in.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One thing moves, the slide stays",
+     "html": "<p>A transition brings in a whole slide. You can also bring in one thing on a slide that is there already.</p><!--term--><p>Try it: click <strong>From Beginning</strong> and read the question. Do you know the answer? Click once more.</p>",
+     "terms": [
+      {
+       "word": "Animation",
+       "say": "Movement for one thing on a slide, such as a picture or a text box."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/transition-or-animation.svg",
+      "alt": "A transition moves the whole slide: slide 2 comes in and slide 1 goes away. An animation moves one thing on a slide: the words An octopus come in under the question Who has eight arms?",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What has keys but opens no doors?",
+        "pics": [
+         {
+          "shape": "text",
+          "x": 11,
+          "y": 9,
+          "w": 12,
+          "text": "Answer: a piano",
+          "ts": 32,
+          "b": true,
+          "an": {
+           "k": "fade",
+           "n": 1
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>The question was there at once. The answer came after your click.</p>",
+     "cheat": [
+      {
+       "code": "Animation",
+       "say": "Movement for one thing on a slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is an animation?",
+     "options": [
+      "A picture comes in on a click",
+      "Slide 4 pushes slide 3 away",
+      "Every slide has the same theme",
+      "The slide show starts with F5"
+     ],
+     "answer": 0,
+     "explain": "Only the picture moves, and the slide stays. When a whole slide comes in, it is a transition.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Make the answer wait",
+     "html": "<p>First you click the thing that should wait. Then you choose an effect for it.</p><!--term--><!--term--><!--term--><p>Try it:</p><ol><li>Click the text box with the answer.</li><li>Click <strong>Animation</strong> and choose <strong>Appear</strong>.</li><li>Run the slide show. The answer waits for your click.</li></ol>",
+     "terms": [
+      {
+       "word": "Animations tab",
+       "say": "The tab with the tools for moving things on a slide."
+      },
+      {
+       "word": "Appear",
+       "say": "Shows something at once, with no movement."
+      },
+      {
+       "word": "On Click",
+       "say": "The animation waits until you click."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/the-answer-waits-for-a-click.svg",
+      "alt": "The same slide twice. First it shows only the question What has keys but opens no doors?, so people have time to think. After one click the answer appears: A piano",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What gets wetter while it dries?",
+        "pics": [
+         {
+          "shape": "text",
+          "x": 11,
+          "y": 9,
+          "w": 12,
+          "text": "Answer: a towel",
+          "ts": 32,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "anim",
+       "show"
+      ]
+     },
+     "after": "<p>While you work, you still see the answer. The small number <strong>1</strong> tells you that it comes with the first click. Your audience does not see the number.</p>",
+     "powerpoint": {
+      "path": "Animations > Appear",
+      "note": "Click the object first. PowerPoint has many effects in different colours: <strong>green</strong> effects bring something in, <strong>yellow</strong> ones make it stand out and <strong>red</strong> ones take it away. For a talk you mostly need the green ones."
+     },
+     "cheat": [
+      {
+       "code": "Animations > Appear",
+       "say": "It is there at once, on a click"
+      },
+      {
+       "code": "Start: On Click",
+       "say": "It waits for you"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Fade and Fly In",
+     "html": "<p><strong>Fade</strong> brings an object in softly. With <strong>Fly In</strong>, it moves in from outside the slide.</p><p>Try it: click the frog and choose <strong>Fly In</strong>. Open <strong>Effect Options</strong> and choose another side. Then change it to <strong>Fade</strong>. Which one do you like better in a talk?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Who am I?",
+        "body": [
+         "I live near water",
+         "I can jump a long way"
+        ],
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 20,
+          "y": 6,
+          "w": 10,
+          "h": 7.5,
+          "alt": "A green frog"
+         },
+         {
+          "shape": "text",
+          "x": 3,
+          "y": 13.5,
+          "w": 14,
+          "text": "I am a frog!",
+          "ts": 32,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "anim",
+       "aopt",
+       "show"
+      ]
+     },
+     "after": "<p>Fly In crosses the whole slide, so people look at the movement. Fade is a calm choice.</p>",
+     "powerpoint": {
+      "path": "Animations > Effect Options",
+      "note": "Should two objects come in together? <strong>Group them first</strong>, then animate the group. When you group objects that have animations, PowerPoint takes the animations away. Our practice slides do that too."
+     },
+     "cheat": [
+      {
+       "code": "Animations > Fade",
+       "say": "It comes in softly"
+      },
+      {
+       "code": "Animations > None",
+       "say": "Takes the animation away"
+      }
+     ],
+     "remember": [
+      "To add an animation, click the object, open the Animations tab and choose an effect.",
+      "Use On Click, so that you decide when it appears."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Only the answer has an animation, and it starts On Click. This slide comes on the screen. What do people see first?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What has keys but opens no doors?",
+        "pics": [
+         {
+          "shape": "text",
+          "x": 11,
+          "y": 9,
+          "w": 12,
+          "text": "Answer: a piano",
+          "ts": 32,
+          "b": true
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Only the question",
+      "Only the answer",
+      "The question and the answer",
+      "An empty slide"
+     ],
+     "answer": 0,
+     "explain": "The title has no animation, so it is there from the start. The answer waits for a click.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Click the [[object]].",
+      "2. Open the [[Animations]] tab.",
+      "3. Choose [[Appear]]."
+     ],
+     "extra": [
+      "Transitions",
+      "Notes"
+     ],
+     "explain": "The usual start is On Click, so it waits for you."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the answer is too early",
+     "html": "<p>This riddle is no fun, because the answer is there before anybody can think.</p><ul><li>Make the <strong>answer</strong> wait for a click. Use Appear or Fade.</li><li>The <strong>title</strong> must stay there from the start, without an animation.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What has a neck but no head?",
+        "pics": [
+         {
+          "shape": "text",
+          "x": 11,
+          "y": 9,
+          "w": 12,
+          "text": "Answer: a bottle",
+          "ts": 32,
+          "b": true
+         }
+        ],
+        "mov": {
+         "box": {
+          "title": {
+           "k": "bounce",
+           "n": 1
+          }
+         }
+        }
+       }
+      ],
+      "tools": [
+       "anim",
+       "show"
+      ]
+     },
+     "hint": "Click the title, click Animation and choose None. Then click the text box with the answer, click Animation and choose Appear.",
+     "checks": [
+      {
+       "type": "animation",
+       "label": "The title has no animation",
+       "fail": "The title {got}. Click it and choose None.",
+       "slide": 1,
+       "of": "title",
+       "none": true
+      },
+      {
+       "type": "animation",
+       "label": "The answer waits for a click, with Appear or Fade",
+       "fail": "The answer {got}. Click it and choose Appear or Fade.",
+       "slide": 1,
+       "of": {
+        "kind": "text"
+       },
+       "is": [
+        "appear",
+        "fade"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: What has a neck but no head?",
+      "[Animate title, slide 1: None]",
+      "[Animate Text Box 1, slide 1: Appear]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who am I?",
+     "html": "<p>Read the clues. The class should guess the animal first, and then see it.</p><ol><li>Make the <strong>picture</strong> of the owl come in with <strong>Fade</strong>.</li><li>Make the text box <strong>I am an owl!</strong> come in with <strong>Appear</strong>.</li><li>Run the slide show from slide 1 to the end.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Who am I?",
+        "body": [
+         "I am awake at night",
+         "I fly very quietly"
+        ],
+        "pics": [
+         {
+          "pic": "owl",
+          "x": 20,
+          "y": 6,
+          "w": 11,
+          "h": 7.33,
+          "alt": "A brown owl on a branch"
+         },
+         {
+          "shape": "text",
+          "x": 3,
+          "y": 13.5,
+          "w": 14,
+          "text": "I am an owl!",
+          "ts": 32,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "anim",
+       "show"
+      ]
+     },
+     "hint": "Click the owl, click Animation and choose Fade. Click the text box, click Animation and choose Appear. Then click From Beginning. You need two clicks to see everything.",
+     "checks": [
+      {
+       "type": "animation",
+       "label": "The owl comes in with Fade",
+       "fail": "The owl {got}. Click it and choose Fade.",
+       "slide": 1,
+       "of": {
+        "pic": "owl"
+       },
+       "is": [
+        "fade"
+       ]
+      },
+      {
+       "type": "animation",
+       "label": "The text box comes in with Appear",
+       "fail": "The text box {got}. Click it and choose Appear.",
+       "slide": 1,
+       "of": {
+        "kind": "text"
+       },
+       "is": [
+        "appear"
+       ]
+      },
+      {
+       "type": "animation",
+       "label": "The clues are there from the start",
+       "fail": "The box with the clues {got}. Click it and choose None.",
+       "slide": 1,
+       "of": "body",
+       "none": true
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Who am I?",
+      "- I am awake at night",
+      "- I fly very quietly",
+      "[Animate Owl, slide 1: Fade]",
+      "[Animate Text Box 1, slide 1: Appear]",
+      "[Run the slide show from slide 1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-point-at-a-time",
+   "title": "One Point at a Time, in the Right Order",
+   "summary": "Bring in a list one point at a time, read the animation numbers, and change the order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Point by point",
+     "html": "<p>When a whole list is on the slide, people read ahead. They do not listen to you any more. You can bring in one point, talk about it, and then bring in the next one.</p><!--term--><p>Try it: the list has the animation Appear, but it all comes at once. Click the list, open <strong>Effect Options</strong> and choose <strong>By Paragraph</strong>. Then run the slide show.</p>",
+     "terms": [
+      {
+       "word": "By Paragraph",
+       "say": "Makes the points in a box appear one at a time."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/one-point-for-each-click.svg",
+      "alt": "The slide What to pack four times. At first there is only the title. Click 1 brings Tent, click 2 brings Torch, and click 3 brings Warm socks",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "What to pack",
+        "body": [
+         "Tent",
+         "Torch",
+         "Warm socks"
+        ],
+        "mov": {
+         "box": {
+          "body": {
+           "k": "appear",
+           "n": 1
+          }
+         }
+        }
+       }
+      ],
+      "tools": [
+       "anim",
+       "aopt",
+       "show"
+      ]
+     },
+     "after": "<p>Before, one click brought all three points. Now each point waits for its own click.</p>",
+     "powerpoint": {
+      "path": "Animations > Effect Options > By Paragraph",
+      "note": "Another choice is <strong>All at Once</strong>. Then the whole list comes with one click."
+     },
+     "cheat": [
+      {
+       "code": "By Paragraph",
+       "say": "One point for each click"
+      },
+      {
+       "code": "All at Once",
+       "say": "The whole list with one click"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This list has the animation Appear, By Paragraph. How many clicks do you need to see all of it?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our week",
+        "body": [
+         "Monday: swimming",
+         "Tuesday: music",
+         "Thursday: football",
+         "Friday: film club"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "4",
+      "1",
+      "2",
+      "5"
+     ],
+     "answer": 0,
+     "explain": "There are four points, and each one waits for its own click. The title is there already.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Read the numbers",
+     "html": "<p>The numbers on the slide tell you what comes with each click.</p><!--term--><p>Try it: look at the numbers. How many clicks do you need? Run the slide show and count.</p>",
+     "terms": [
+      {
+       "word": "Animation number",
+       "say": "A small number beside something on the slide. It shows when its turn comes."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Two ways to help",
+        "body": [
+         "Bring something",
+         {
+          "t": "Old towels",
+          "f": "lv:1"
+         },
+         {
+          "t": "Pet food",
+          "f": "lv:1"
+         },
+         "Give some time",
+         {
+          "t": "Walk a dog",
+          "f": "lv:1"
+         }
+        ],
+        "mov": {
+         "box": {
+          "body": {
+           "k": "fade",
+           "n": 1,
+           "by": true
+          }
+         }
+        }
+       }
+      ],
+      "tools": [
+       "anim",
+       "aopt",
+       "show"
+      ]
+     },
+     "after": "<p>Two clicks. A sub-bullet comes together with its main point, so it has no number of its own.</p>",
+     "cheat": [
+      {
+       "code": "Number 1",
+       "say": "Comes with the first click"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Change the order",
+     "html": "<p>PowerPoint gives the numbers in the order in which <strong>you</strong> add the animations. That is not always the right order.</p><!--term--><!--term--><p>Try it: here step 3 comes first. Open the <strong>Animation Pane</strong>. Use the arrows to move <strong>3. Rinse</strong> to the end of the list. Then check the numbers.</p>",
+     "terms": [
+      {
+       "word": "Animation Pane",
+       "say": "A list of all the animations on the slide, in order."
+      },
+      {
+       "word": "Move Earlier and Move Later",
+       "say": "Buttons that change the order of the animations."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/animation-numbers-show-the-order.svg",
+      "alt": "Two slides with the steps Wet, Soap and Rinse. In the first one the numbers are 2, 3 and 1, so Rinse, the last step, comes first. In the second one the numbers are 1, 2 and 3, so the steps come in the right order",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to wash your hands",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 2.33,
+          "y": 8,
+          "w": 8.8,
+          "h": 4,
+          "text": "1. Wet",
+          "ts": 28,
+          "b": true,
+          "an": {
+           "k": "appear",
+           "n": 2
+          }
+         },
+         {
+          "shape": "rect",
+          "x": 12.53,
+          "y": 8,
+          "w": 8.8,
+          "h": 4,
+          "text": "2. Soap",
+          "ts": 28,
+          "b": true,
+          "an": {
+           "k": "appear",
+           "n": 3
+          }
+         },
+         {
+          "shape": "rect",
+          "x": 22.729999999999997,
+          "y": 8,
+          "w": 8.8,
+          "h": 4,
+          "text": "3. Rinse",
+          "ts": 28,
+          "b": true,
+          "an": {
+           "k": "appear",
+           "n": 1
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "animations",
+       "show"
+      ]
+     },
+     "after": "<p>The boxes did not move on the slide. Only their turns changed: 1, 2, 3.</p>",
+     "powerpoint": {
+      "path": "Animations > Animation Pane",
+      "note": "The pane opens on the right. Click an animation in the list, then use <strong>Move Earlier</strong> or <strong>Move Later</strong>. The numbers beside the objects show while the Animations tab is open. Your audience never sees them."
+     },
+     "cheat": [
+      {
+       "code": "Animation Pane",
+       "say": "The list of animations"
+      },
+      {
+       "code": "Move Earlier",
+       "say": "It comes before the one in front of it"
+      },
+      {
+       "code": "Move Later",
+       "say": "It comes after the next one"
+      }
+     ],
+     "remember": [
+      "To show points one at a time, choose Effect Options, then By Paragraph.",
+      "Follow the numbers to check the order. Use Move Earlier or Move Later to change it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A picture has the number 3. When does it appear?",
+     "options": [
+      "With the third click on that slide",
+      "On slide 3",
+      "After 3 seconds",
+      "Three times"
+     ],
+     "answer": 0,
+     "explain": "The numbers count the clicks on one slide. Clicks 1 and 2 bring something else first.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "One at a time: [[By Paragraph]].",
+      "All the animations: the [[pane]].",
+      "Its turn: the [[number]]."
+     ],
+     "extra": [
+      "footer",
+      "Apply To All"
+     ],
+     "explain": "Run the slide show at the end, to be sure that everything comes when you want it."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the end comes first",
+     "html": "<p>In the slide show, <strong>3. Eat it</strong> comes first, and then <strong>1. Cut the bread</strong>. Look at the numbers.</p><ul><li>Change the order, so that the steps come as 1, 2, 3.</li><li>Every step must still wait for a click.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Make a sandwich",
+        "pics": [
+         {
+          "shape": "rect",
+          "x": 2.33,
+          "y": 8,
+          "w": 8.8,
+          "h": 4,
+          "text": "1. Cut the bread",
+          "ts": 28,
+          "b": true,
+          "an": {
+           "k": "appear",
+           "n": 2
+          }
+         },
+         {
+          "shape": "rect",
+          "x": 12.53,
+          "y": 8,
+          "w": 8.8,
+          "h": 4,
+          "text": "2. Add cheese",
+          "ts": 28,
+          "b": true,
+          "an": {
+           "k": "appear",
+           "n": 3
+          }
+         },
+         {
+          "shape": "rect",
+          "x": 22.729999999999997,
+          "y": 8,
+          "w": 8.8,
+          "h": 4,
+          "text": "3. Eat it",
+          "ts": 28,
+          "b": true,
+          "an": {
+           "k": "appear",
+           "n": 1
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "animations",
+       "show"
+      ]
+     },
+     "hint": "Open the Animation Pane. Find 3. Eat it in the list, and click its down arrow (Move Later) two times.",
+     "checks": [
+      {
+       "type": "reveal",
+       "label": "The steps come in the order 1, 2, 3",
+       "fail": "{got}. Use Move Earlier or Move Later until the numbers on the boxes are 1, 2 and 3.",
+       "slide": 1,
+       "order": [
+        {
+         "words": "1. Cut the bread"
+        },
+        {
+         "words": "2. Add cheese"
+        },
+        {
+         "words": "3. Eat it"
+        }
+       ],
+       "all": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Make a sandwich",
+      "[Move Later Rectangle 3, slide 1]",
+      "[Move Later Rectangle 3, slide 1]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: step by step",
+     "html": "<p>Show how to paint a birdhouse, one step at a time.</p><ol><li>Make the three points come <strong>one at a time</strong>, with Appear or Fade.</li><li>Make the picture of the <strong>tree</strong> come in <strong>last</strong>, with Appear or Fade.</li><li>Run the slide show from slide 1 to the end.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Paint a birdhouse",
+        "body": [
+         "Clean the wood",
+         "Paint it",
+         "Let it dry"
+        ],
+        "pics": [
+         {
+          "pic": "tree",
+          "x": 22,
+          "y": 6,
+          "w": 8,
+          "h": 9.33,
+          "alt": "A green tree"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "animations",
+       "show"
+      ]
+     },
+     "hint": "Click the list, click Animation and choose Fade. Look at the numbers: 1, 2 and 3 should be beside the three points. Then click the tree and choose Fade. It gets number 4.",
+     "checks": [
+      {
+       "type": "animation",
+       "label": "The three points come one at a time, with Appear or Fade",
+       "fail": "The list {got}. Click it, choose Appear or Fade, then use Effect Options and By Paragraph.",
+       "slide": 1,
+       "of": "body",
+       "is": [
+        "appear",
+        "fade"
+       ],
+       "by": true
+      },
+      {
+       "type": "animation",
+       "label": "The tree has Appear or Fade",
+       "fail": "The tree {got}. Click it and choose Appear or Fade.",
+       "slide": 1,
+       "of": {
+        "pic": "tree"
+       },
+       "is": [
+        "appear",
+        "fade"
+       ]
+      },
+      {
+       "type": "reveal",
+       "label": "The tree comes after the points",
+       "fail": "{got}. Click the tree and use Move Later.",
+       "slide": 1,
+       "order": [
+        "body",
+        {
+         "pic": "tree"
+        }
+       ],
+       "all": true
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Paint a birdhouse",
+      "- Clean the wood",
+      "- Paint it",
+      "- Let it dry",
+      "[Animate text, slide 1: Fade, By Paragraph]",
+      "[Animate Tree, slide 1: Fade]",
+      "[Run the slide show from slide 1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-movement-helps",
+   "title": "When Movement Helps, and When It Gets in the Way",
+   "summary": "Decide what needs movement and what does not, and calm down a busy slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where do people look?",
+     "html": "<p>People always look at the thing that moves. That is useful when it is the thing you are talking about. When everything moves, nobody listens.</p><!--term--><p>Try it: run the slide show. Then ask yourself: what was this slide about?</p>",
+     "terms": [
+      {
+       "word": "Distraction",
+       "say": "Something that takes people’s attention away from your message."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/busy-slide-and-calm-slide.svg",
+      "alt": "Two slides about a bake sale. In the first, the title, the points and the picture all move, so people watch the show and stop listening. In the second, only the point Tea appears, so people look at what the speaker is talking about",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our bake sale",
+        "body": [
+         "Cakes",
+         "Bread",
+         "Tea"
+        ],
+        "pics": [
+         {
+          "pic": "sun",
+          "x": 22,
+          "y": 6.5,
+          "w": 8,
+          "h": 8.0,
+          "alt": "A yellow sun",
+          "an": {
+           "k": "bounce",
+           "n": 3
+          }
+         }
+        ],
+        "mov": {
+         "box": {
+          "title": {
+           "k": "bounce",
+           "n": 1
+          },
+          "body": {
+           "k": "fly",
+           "n": 2,
+           "to": "left",
+           "by": true
+          }
+         }
+        }
+       }
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>You had to click five times, and every click brought a new movement. The slide says only three things: cakes, bread and tea.</p>",
+     "cheat": [
+      {
+       "code": "Distraction",
+       "say": "It takes attention away"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is a good reason for an animation?",
+     "options": [
+      "People should see one step at a time",
+      "The slide looks empty",
+      "You found a new effect",
+      "The other slides have one too"
+     ],
+     "answer": 0,
+     "explain": "Then the movement helps people follow you. The other reasons do not help your audience.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Does it need movement?",
+     "html": "<p>Before you add an animation, ask one question: should people see this <strong>later</strong> than the rest of the slide?</p><ul><li><strong>No:</strong> leave it alone. It is there from the start.</li><li><strong>Yes:</strong> use one calm effect, and use the same one in the whole talk.</li></ul>",
+     "image": {
+      "src": "powerpoint-course/does-it-need-movement.svg",
+      "alt": "A choice: should people see this later than the rest of the slide? If no, use no animation: titles, pictures and words can be there from the start. If yes, use Appear or Fade, for answers, steps and one point at a time. It looks fun is not a good reason",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Animations > None",
+      "note": "Click the object first. <strong>None</strong> takes its animation away, and it is on the slide from the start."
+     },
+     "cheat": [
+      {
+       "code": "Appear or Fade",
+       "say": "For answers, steps and points"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Think of everyone who watches",
+     "html": "<p>Fast or large movement can make some people feel dizzy or sick, or give them a headache. On a big screen it feels even stronger.</p><!--term--><p>So Appear and Fade are safe choices. If you get a presentation with a lot of animations from somebody else, you can turn them all off for the show.</p>",
+     "terms": [
+      {
+       "word": "Show without animation",
+       "say": "A setting that runs the slide show with the animations turned off."
+      }
+     ],
+     "after": "<p>Many computers and phones have a setting for less movement. If you use it, the slides in this course do not move, and words tell you what would move.</p>",
+     "powerpoint": {
+      "path": "Slide Show > Set Up Slide Show > Show without animation",
+      "note": "Your animations stay in the file. Take the tick away, and they play again."
+     },
+     "cheat": [
+      {
+       "code": "Show without animation",
+       "say": "Turns the animations off for the show"
+      }
+     ],
+     "remember": [
+      "Use movement only when it helps people follow your talk.",
+      "Choose one calm effect, such as Appear or Fade.",
+      "Fast or large movement can make some people feel ill."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "An animation with a lot of movement can make some people feel ill.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Large or fast movement on a screen makes some people dizzy. A calm effect is kinder to everyone."
+    },
+    {
+     "type": "quiz",
+     "title": "What does it need?",
+     "ask": "A slide has a title and one big photo. You talk about the photo from the start. Which animation do you give it?",
+     "options": [
+      "None",
+      "Fly In",
+      "Bounce",
+      "Fade on the title and the photo"
+     ],
+     "answer": 0,
+     "explain": "People should see the photo at once, so there is no reason to make it wait.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "People look at what [[moves]].",
+      "See it later? Use [[Appear]].",
+      "See it now? Use [[None]]."
+     ],
+     "extra": [
+      "Bounce",
+      "sleeps"
+     ],
+     "explain": "Movement is a tool for you. It is not a decoration."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: everything bounces",
+     "html": "<p>The title, the points and the kite all bounce. Make this slide calm.</p><ul><li>Take the animation away from the <strong>title</strong> and from the <strong>kite</strong>.</li><li>Let the points come one at a time, with <strong>Appear</strong> or <strong>Fade</strong>.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Fly a kite",
+        "body": [
+         "Find an open field",
+         "Stand with your back to the wind",
+         "Let the string out slowly"
+        ],
+        "pics": [
+         {
+          "pic": "kite",
+          "x": 24,
+          "y": 5.5,
+          "w": 7,
+          "h": 9.33,
+          "alt": "A colourful kite",
+          "an": {
+           "k": "bounce",
+           "n": 3
+          }
+         }
+        ],
+        "mov": {
+         "box": {
+          "title": {
+           "k": "bounce",
+           "n": 1
+          },
+          "body": {
+           "k": "bounce",
+           "n": 2,
+           "by": true
+          }
+         }
+        }
+       }
+      ],
+      "tools": [
+       "animations",
+       "show"
+      ]
+     },
+     "hint": "Click the title, click Animation and choose None. Do the same with the kite. Then click the points and choose Appear.",
+     "checks": [
+      {
+       "type": "animation",
+       "label": "The title has no animation",
+       "fail": "The title {got}. Click it and choose None.",
+       "slide": 1,
+       "of": "title",
+       "none": true
+      },
+      {
+       "type": "animation",
+       "label": "The kite has no animation",
+       "fail": "The kite {got}. Click it and choose None.",
+       "slide": 1,
+       "of": {
+        "pic": "kite"
+       },
+       "none": true
+      },
+      {
+       "type": "animation",
+       "label": "The points come one at a time, with Appear or Fade",
+       "fail": "The list {got}. Click it and choose Appear or Fade. By Paragraph is under Effect Options.",
+       "slide": 1,
+       "of": "body",
+       "is": [
+        "appear",
+        "fade"
+       ],
+       "by": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Fly a kite",
+      "- Find an open field",
+      "- Stand with your back to the wind",
+      "- Let the string out slowly",
+      "[Animate title, slide 1: None]",
+      "[Animate Kite, slide 1: None]",
+      "[Animate text, slide 1: Appear]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: calm down a whole talk",
+     "html": "<p>Noah used every effect that he could find. Decide what needs movement.</p><ol><li>Give every slide the same transition: <strong>Fade</strong>, 1 second or less.</li><li>Slide 2: people should see the <strong>flower</strong> from the start.</li><li>Slide 3: the <strong>answer</strong> must wait for a click, with Appear or Fade. The title must not wait.</li><li>Run the slide show from slide 1 to the last slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Why Bees Matter",
+        "subtitle": "By Noah",
+        "mov": {
+         "tr": "checker",
+         "du": 3
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What bees do",
+        "body": [
+         "They visit flowers",
+         "They carry pollen"
+        ],
+        "pics": [
+         {
+          "pic": "flower",
+          "x": 23,
+          "y": 6,
+          "w": 8,
+          "h": 9.6,
+          "alt": "A red flower",
+          "an": {
+           "k": "fly",
+           "n": 1,
+           "to": "right"
+          }
+         }
+        ],
+        "mov": {
+         "tr": "push",
+         "du": 2,
+         "to": "top"
+        }
+       },
+       {
+        "layout": "only",
+        "title": "What can you plant for them?",
+        "pics": [
+         {
+          "shape": "text",
+          "x": 9,
+          "y": 9,
+          "w": 16,
+          "text": "Answer: lavender",
+          "ts": 32,
+          "b": true,
+          "an": {
+           "k": "bounce",
+           "n": 1
+          }
+         }
+        ],
+        "mov": {
+         "tr": "wipe",
+         "du": 4,
+         "box": {
+          "title": {
+           "k": "fly",
+           "n": 2,
+           "to": "top"
+          }
+         }
+        }
+       }
+      ],
+      "tools": [
+       "transitions",
+       "animations",
+       "show"
+      ]
+     },
+     "hint": "Choose Fade, look at the Duration, and click Apply To All. Slide 2: click the flower and choose None. Slide 3: click the title and choose None. Then click the answer and choose Appear.",
+     "checks": [
+      {
+       "type": "transition",
+       "label": "Every slide has the transition Fade",
+       "fail": "{got}. Choose Fade, then click Apply To All.",
+       "is": [
+        "fade"
+       ]
+      },
+      {
+       "type": "transition",
+       "label": "Every transition takes 1 second or less",
+       "fail": "{got}. Change the Duration, then click Apply To All.",
+       "max": 1
+      },
+      {
+       "type": "animation",
+       "label": "Slide 2: the flower has no animation",
+       "fail": "The flower {got}. Click it and choose None.",
+       "slide": 2,
+       "of": {
+        "pic": "flower"
+       },
+       "none": true
+      },
+      {
+       "type": "animation",
+       "label": "Slide 3: the title has no animation",
+       "fail": "The title of slide 3 {got}. Click it and choose None.",
+       "slide": 3,
+       "of": "title",
+       "none": true
+      },
+      {
+       "type": "animation",
+       "label": "Slide 3: the answer waits for a click, with Appear or Fade",
+       "fail": "The answer {got}. Click it and choose Appear or Fade.",
+       "slide": 3,
+       "of": {
+        "kind": "text"
+       },
+       "is": [
+        "appear",
+        "fade"
+       ]
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Why Bees Matter",
+      "Subtitle: By Noah",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What bees do",
+      "- They visit flowers",
+      "- They carry pollen",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: What can you plant for them?",
+      "[Transition of all slides: Fade, 0.7 seconds]",
+      "[Animate Flower, slide 2: None]",
+      "[Animate title, slide 3: None]",
+      "[Animate Text Box 1, slide 3: Appear]",
+      "[Run the slide show from slide 1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know, then repair a mini quiz show so that every answer waits for your click, here and in PowerPoint.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first five lessons of this section. Now you can:</p><ul><li>add a transition to a slide, and take it away</li><li>change its side and its speed, and give it to every slide</li><li>make a picture or a text box wait for your click</li><li>show a list one point at a time</li><li>read the numbers and change the order</li><li>decide when movement helps</li></ul><p>This lesson has a short quiz and a project. You can open the cheat sheet at any time.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want slide 5 to come in with Fade. Which slide do you click first?",
+     "options": [
+      "Slide 5",
+      "Slide 4",
+      "Slide 6",
+      "Slide 1"
+     ],
+     "answer": 0,
+     "explain": "The transition belongs to the slide that comes in.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "An animation can move one picture while the rest of the slide stays still.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. A transition is for the whole slide. An animation is for one thing on it."
+    },
+    {
+     "type": "quiz",
+     "ask": "A transition takes 6 seconds. Which box do you use to make it faster?",
+     "options": [
+      "Duration",
+      "Effect Options",
+      "Font Size",
+      "Animation Pane"
+     ],
+     "answer": 0,
+     "explain": "Type a smaller number of seconds in the Duration box, such as 1.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which choice brings in the points of a list one by one?",
+     "options": [
+      "By Paragraph",
+      "All at Once",
+      "Apply To All",
+      "Send to Back"
+     ],
+     "answer": 0,
+     "explain": "You find it on the Animations tab, under Effect Options.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The answer has number 1 and the question has number 2. What is wrong?",
+     "options": [
+      "The answer comes before the question",
+      "The answer comes too late",
+      "The numbers must be the same",
+      "Nothing is wrong"
+     ],
+     "answer": 0,
+     "explain": "Number 1 comes first. Use Move Later on the answer, or let the question be there from the start.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A different transition on every slide helps people to follow your talk.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. People start to watch the movements. Use one calm transition for the whole talk."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these needs an animation?",
+     "options": [
+      "The answer to a riddle",
+      "The title of the slide",
+      "A photo that you talk about first",
+      "The background"
+     ],
+     "answer": 0,
+     "explain": "People should think first and see the answer later. The other things can be there from the start.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The whole slide: a [[transition]].",
+      "One thing on it: an [[animation]].",
+      "It waits for you: [[On Click]]."
+     ],
+     "extra": [
+      "theme",
+      "By letter"
+     ],
+     "explain": "With these three ideas you can plan the movement of a whole talk."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Reveal the answer",
+     "html": "<p>This is a mini quiz show for your class. The words are ready, but the movement is a mess. Run it once and see what goes wrong. Then repair it.</p><ol><li><strong>All slides:</strong> give them the same calm transition (Fade, Push or Wipe), 1 second or less.</li><li><strong>Slide 2:</strong> the answer is there too early. Make it wait for a click.</li><li><strong>Slide 3:</strong> the answer comes before the three choices. Put it after them.</li><li><strong>Slide 4:</strong> make the points come <strong>one at a time</strong>.</li><li>Use only <strong>Appear</strong> and <strong>Fade</strong> for the answers and the points. The titles must be there from the start.</li><li>Run the slide show from slide 1 to the last slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Two-Minute Quiz",
+        "subtitle": "Are you ready?",
+        "mov": {
+         "tr": "wipe",
+         "du": 1
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Which ocean is the largest?",
+        "body": [
+         "Atlantic Ocean",
+         "Indian Ocean",
+         "Pacific Ocean"
+        ],
+        "pics": [
+         {
+          "shape": "text",
+          "x": 3,
+          "y": 13.5,
+          "w": 24,
+          "text": "Answer: the Pacific Ocean",
+          "ts": 32,
+          "b": true
+         }
+        ],
+        "mov": {
+         "tr": "checker",
+         "du": 2.5
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Which planet is closest to the Sun?",
+        "body": [
+         "Venus",
+         "Mercury",
+         "Mars"
+        ],
+        "pics": [
+         {
+          "shape": "text",
+          "x": 3,
+          "y": 13.5,
+          "w": 24,
+          "text": "Answer: Mercury",
+          "ts": 32,
+          "b": true,
+          "an": {
+           "k": "fade",
+           "n": 1
+          }
+         }
+        ],
+        "mov": {
+         "tr": "push",
+         "du": 5,
+         "to": "left",
+         "box": {
+          "body": {
+           "k": "fade",
+           "n": 2
+          }
+         }
+        }
+       },
+       {
+        "layout": "content",
+        "title": "How to run a quiz",
+        "body": [
+         "Read the question aloud",
+         "Give people time to think",
+         "Click to show the answer"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 0.7,
+         "box": {
+          "body": {
+           "k": "fade",
+           "n": 1
+          }
+         }
+        }
+       }
+      ],
+      "tools": [
+       "transitions",
+       "animations",
+       "show"
+      ]
+     },
+     "hint": "Choose Fade on any slide, check the Duration, and click Apply To All. Slide 2: click the text box with the answer and choose Appear. Slide 3: click the answer and use Move Later. Slide 4: click the list, open Effect Options and choose By Paragraph. Do the slide show last.",
+     "checks": [
+      {
+       "type": "transition",
+       "label": "Every slide has the same calm transition: Fade, Push or Wipe",
+       "fail": "{got}. Choose one transition, then click Apply To All.",
+       "same": true,
+       "is": [
+        "fade",
+        "push",
+        "wipe"
+       ]
+      },
+      {
+       "type": "transition",
+       "label": "Every transition takes 1 second or less",
+       "fail": "{got}. Change the Duration, then click Apply To All.",
+       "max": 1
+      },
+      {
+       "type": "animation",
+       "label": "Slide 2: the answer waits for a click, with Appear or Fade",
+       "fail": "The answer on slide 2 {got}. Click it and choose Appear or Fade.",
+       "slide": 2,
+       "of": {
+        "kind": "text"
+       },
+       "is": [
+        "appear",
+        "fade"
+       ]
+      },
+      {
+       "type": "reveal",
+       "label": "Slide 2: the answer comes after the choices",
+       "fail": "{got} on slide 2. The answer must come last.",
+       "slide": 2,
+       "order": [
+        "body",
+        {
+         "kind": "text"
+        }
+       ]
+      },
+      {
+       "type": "animation",
+       "label": "Slide 3: the answer waits for a click, with Appear or Fade",
+       "fail": "The answer on slide 3 {got}. Click it and choose Appear or Fade.",
+       "slide": 3,
+       "of": {
+        "kind": "text"
+       },
+       "is": [
+        "appear",
+        "fade"
+       ]
+      },
+      {
+       "type": "reveal",
+       "label": "Slide 3: the answer comes after the choices",
+       "fail": "{got} on slide 3. Click the answer and use Move Later.",
+       "slide": 3,
+       "order": [
+        "body",
+        {
+         "kind": "text"
+        }
+       ]
+      },
+      {
+       "type": "animation",
+       "label": "Slide 4: the points come one at a time, with Appear or Fade",
+       "fail": "The list on slide 4 {got}. Click it, then use Animation and Effect Options.",
+       "slide": 4,
+       "of": "body",
+       "is": [
+        "appear",
+        "fade"
+       ],
+       "by": true
+      },
+      {
+       "type": "animation",
+       "label": "Slide 2: the title is there from the start",
+       "fail": "The title of slide 2 {got}. Click it and choose None.",
+       "slide": 2,
+       "of": "title",
+       "none": true
+      },
+      {
+       "type": "animation",
+       "label": "Slide 3: the title is there from the start",
+       "fail": "The title of slide 3 {got}. Click it and choose None.",
+       "slide": 3,
+       "of": "title",
+       "none": true
+      },
+      {
+       "type": "animation",
+       "label": "Slide 4: the title is there from the start",
+       "fail": "The title of slide 4 {got}. Click it and choose None.",
+       "slide": 4,
+       "of": "title",
+       "none": true
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Two-Minute Quiz",
+      "Subtitle: Are you ready?",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Which ocean is the largest?",
+      "- Atlantic Ocean",
+      "- Indian Ocean",
+      "- Pacific Ocean",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Which planet is closest to the Sun?",
+      "- Venus",
+      "- Mercury",
+      "- Mars",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: How to run a quiz",
+      "- Read the question aloud",
+      "- Give people time to think",
+      "- Click to show the answer",
+      "[Transition of all slides: Fade, 0.7 seconds]",
+      "[Animate Text Box 1, slide 2: Fade]",
+      "[Move Later Text Box 1, slide 3]",
+      "[Animate text, slide 4: Fade, By Paragraph]",
+      "[Run the slide show from slide 1]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "html": "<p>Do the same kind of job in the real program. The practice file is a quiz night in a library.</p><ol><li>Download the practice file and open it in PowerPoint. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Press <kbd>F5</kbd> and watch the show once. What gets in the way?</li><li><strong>All slides:</strong> choose one calm transition, set the <strong>Duration</strong> to 1 second or less, and click <strong>Apply To All</strong>.</li><li><strong>Slide 2:</strong> make the answer appear on a click.</li><li><strong>Slide 3:</strong> open the <strong>Animation Pane</strong>. Move the answer to the end of the list.</li><li><strong>Slide 4:</strong> take the animation away from the title. Make the rules come in one at a time.</li><li>Press <kbd>F5</kbd> again and check every click. Then save the file with a clear name.</li></ol>",
+     "after": "<p>Compare your slides with the model answer. Your transition can be a different one. What matters is that it is calm and short, and that every answer waits for your click.</p>"
+    }
+   ]
+  }
+ ]
+}

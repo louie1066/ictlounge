@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">Sending a file before and after compression</title>
+<desc id="d">Two files are sent over a connection that carries 1 MiB each second. The original file is 4 MiB and takes 4 seconds. The compressed file is 1 MiB and takes 1 second.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="400" height="300" fill="#ffffff"/>
+<text x="200" y="28" text-anchor="middle" font-size="17" fill="#1f2937">The connection carries 1 MiB each second</text>
+<text x="200" y="68" text-anchor="middle" font-size="19" fill="#1d4ed8" font-weight="bold">Original file: 4 MiB</text>
+<rect x="20" y="80" width="360" height="48" rx="6" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+<rect x="29" y="87" width="81" height="34" rx="4" fill="#1d4ed8"/><text x="69.5" y="110" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="bold">1 MiB</text>
+<rect x="116" y="87" width="81" height="34" rx="4" fill="#1d4ed8"/><text x="156.5" y="110" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="bold">1 MiB</text>
+<rect x="203" y="87" width="81" height="34" rx="4" fill="#1d4ed8"/><text x="243.5" y="110" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="bold">1 MiB</text>
+<rect x="290" y="87" width="81" height="34" rx="4" fill="#1d4ed8"/><text x="330.5" y="110" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="bold">1 MiB</text>
+<text x="200" y="152" text-anchor="middle" font-size="18" fill="#1f2937" font-weight="bold">4 seconds to send</text>
+<text x="200" y="192" text-anchor="middle" font-size="19" fill="#15803d" font-weight="bold">Compressed file: 1 MiB</text>
+<rect x="20" y="204" width="360" height="48" rx="6" fill="#f3f4f6" stroke="#1f2937" stroke-width="2"/>
+<rect x="29" y="211" width="81" height="34" rx="4" fill="#15803d"/><text x="69.5" y="234" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="bold">1 MiB</text>
+<text x="200" y="276" text-anchor="middle" font-size="18" fill="#1f2937" font-weight="bold">1 second to send</text>
+</svg>

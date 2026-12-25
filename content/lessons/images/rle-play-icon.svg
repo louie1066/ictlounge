@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">Run-length encoding an image</title>
+<desc id="d">A black play icon on a white grid of 8 by 8 pixels. The runs are listed beside it: 9 white, 2 black, 6 white, 4 black, 4 white, 6 black, 2 white, 6 black, 2 white, 4 black, 4 white, 2 black, 13 white. The original is 64 bytes and the RLE version is 26 bytes.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="400" height="300" fill="#ffffff"/>
+<text x="114" y="30" text-anchor="middle" font-size="20" fill="#1d4ed8" font-weight="bold">8 × 8 pixels</text>
+<text x="310" y="30" text-anchor="middle" font-size="20" fill="#15803d" font-weight="bold">Runs</text>
+<rect x="14" y="46" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="39" y="46" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="64" y="46" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="89" y="46" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="114" y="46" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="139" y="46" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="164" y="46" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="189" y="46" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="14" y="71" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="39" y="71" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="64" y="71" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="89" y="71" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="114" y="71" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="139" y="71" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="164" y="71" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="189" y="71" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="14" y="96" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="39" y="96" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="64" y="96" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="89" y="96" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="114" y="96" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="139" y="96" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="164" y="96" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="189" y="96" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="14" y="121" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="39" y="121" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="64" y="121" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="89" y="121" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="114" y="121" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="139" y="121" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="164" y="121" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="189" y="121" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="14" y="146" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="39" y="146" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="64" y="146" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="89" y="146" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="114" y="146" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="139" y="146" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="164" y="146" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="189" y="146" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="14" y="171" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="39" y="171" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="64" y="171" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="89" y="171" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="114" y="171" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="139" y="171" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="164" y="171" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="189" y="171" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="14" y="196" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="39" y="196" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="64" y="196" width="25" height="25" fill="#111827" stroke="#6b7280" stroke-width="1"/>
+<rect x="89" y="196" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="114" y="196" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="139" y="196" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="164" y="196" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="189" y="196" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="14" y="221" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="39" y="221" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="64" y="221" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="89" y="221" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="114" y="221" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="139" y="221" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="164" y="221" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<rect x="189" y="221" width="25" height="25" fill="#ffffff" stroke="#6b7280" stroke-width="1"/>
+<text x="278" y="64" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">9W</text>
+<text x="342" y="64" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">2B</text>
+<text x="278" y="93" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">6W</text>
+<text x="342" y="93" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">4B</text>
+<text x="278" y="122" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">4W</text>
+<text x="342" y="122" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">6B</text>
+<text x="278" y="151" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">2W</text>
+<text x="342" y="151" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">6B</text>
+<text x="278" y="180" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">2W</text>
+<text x="342" y="180" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">4B</text>
+<text x="278" y="209" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">4W</text>
+<text x="342" y="209" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">2B</text>
+<text x="278" y="238" text-anchor="middle" font-size="20" fill="#1f2937" font-weight="bold">13W</text>
+<text x="114" y="280" text-anchor="middle" font-size="20" fill="#1d4ed8" font-weight="bold">64 bytes</text>
+<text x="310" y="280" text-anchor="middle" font-size="20" fill="#15803d" font-weight="bold">26 bytes</text>
+</svg>

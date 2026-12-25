@@ -1,0 +1,147 @@
+"""Makes the PowerPoint for IGCSE ICT practice files, files to import and model answers in files/powerpoint-igcse/. Run: python3 scripts/make_powerpoint_igcse_practice.py 1
+Give the section number, so files of older sections are not written again. Needs python-pptx. The blank presentation and its layouts come from scripts/make_powerpoint_practice.py."""
+import sys
+from pathlib import Path
+
+import make_powerpoint_practice as basic
+from lxml import etree
+from make_powerpoint_practice import CONTENT, TITLE, add, new_deck
+from pptx.dml.color import RGBColor
+from pptx.oxml.ns import qn
+from pptx.util import Cm, Emu
+
+OUT = Path(__file__).resolve().parent.parent / "files" / "powerpoint-igcse"
+OUT.mkdir(parents=True, exist_ok=True)
+basic.OUT = OUT   # save() writes there
+
+
+def rtf(name, paras):
+    """A real .rtf file: [(style: 1, 2 or 3 for Heading 1 to 3, or 0 for Normal, words)]. The heading styles have the look that Word gives them (dark blue, Aptos Display)."""
+    esc = lambda t: "".join(c if ord(c) < 128 and c not in "\\{}" else "\\" + c if c in "\\{}" else f"\\u{ord(c)}?" for c in t)   # noqa: E731
+    looks = {0: r"\pard\plain\s0\sa160\f0\fs24", 1: r"\pard\plain\s1\keepn\sb360\sa80\outlinelevel0\f1\fs40\cf1", 2: r"\pard\plain\s2\keepn\sb160\sa80\outlinelevel1\f1\fs32\cf1", 3: r"\pard\plain\s3\keepn\sb160\sa80\outlinelevel2\f0\fs28\cf1"}
+    sheet = "".join("{" + looks[k].replace(r"\pard\plain", "") + (r"\sbasedon0\snext0 " if k else r"\snext0 ") + n + ";}" for k, n in enumerate(("Normal", "heading 1", "heading 2", "heading 3")))
+    out = (r"{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0\fswiss Aptos;}{\f1\fswiss Aptos Display;}}{\colortbl;\red15\green71\blue97;}{\stylesheet" + sheet + "}\n"
+           + "\n".join(f"{looks[k]} {esc(t)}\\par" for k, t in paras) + "\n}\n")
+    (OUT / name).write_text(out, encoding="ascii", newline="\r\n")
+
+
+def txt(f):   # f: a file from a section script. Windows line ends, as in Notepad, and no empty line at the end
+    (OUT / f["name"]).write_text(f["text"], encoding="ascii", newline="\r\n")
+
+
+def sub(s, *rows):   # these lines (from 0) are sub-bullets
+    for r in rows:
+        s.placeholders[1].text_frame.paragraphs[r].level = 1
+
+
+TOYS = [("What is a toy swap?", ["You bring toys you do not play with", "You choose others to take home", "Nobody pays"]),
+        ("What to bring", ["Up to five toys", "Wash them first", "A bag for your new toys"]),
+        ("On the day", ["Doors open at 10", "Put your toys on the long table", "Swapping starts at 11"]),
+        ("Two simple rules", ["Take only as many toys as you brought", "Toys must not be broken"])]
+END = ("How to find us", ["The old boat house, River Street", "Bus 14 stops outside", "Look for the red door"])
+
+
+def section_1():
+    """A toy swap: the first and last slide are there, toy-swap.rtf has the four in the middle. Also the source file of the exam task in the lesson."""
+    from make_powerpoint_igcse_section1 import CLUB
+    txt(CLUB)
+    rtf("toy-swap.rtf", [x for t, points in TOYS for x in [(1, t)] + [(2, p) for p in points]])
+    for name, title, done in (("section-1-practice.pptx", "Toy swap (practice)", False), ("section-1-model-answer.pptx", "Toy swap (model answer)", True)):
+        d = new_deck(title)
+        add(d, TITLE, "Riverside Toy Swap", ["Old toys, new friends"])
+        for t, points in TOYS if done else []:
+            s = add(d, CONTENT, t, points)
+            if t == "What to bring":
+                sub(s, 1)
+        s = add(d, CONTENT, *END)
+        if done:
+            sub(s, 1)
+        basic.save(d, name)
+
+
+def logo_png(name):
+    """images/word-pics/lighthouse.svg as a picture file, because some versions of PowerPoint do not show .svg. Drawn by Chrome (needs playwright)."""
+    from playwright.sync_api import sync_playwright
+    svg = (OUT.parent.parent / "images" / "word-pics" / "lighthouse.svg").read_text(encoding="utf-8")
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = b.new_page(viewport={"width": 300, "height": 400}, device_scale_factor=2)
+        pg.set_content(f'<body style="margin:0">{svg}</body>')
+        pg.screenshot(path=str(OUT / name))
+        b.close()
+
+
+FOOTERS = {"dt": (838200, 2743200), "ftr": (4038600, 4114800), "sldNum": (8610600, 2743200)}   # left and width of the three boxes in PowerPoint's usual widescreen file (EMU)
+
+
+def footer_places(d, number_top=None):
+    for s in d.slide_master.placeholders:
+        kind = s._element.find(".//" + qn("p:ph")).get("type")
+        if kind in FOOTERS:
+            s.left, s.width = (Emu(v) for v in FOOTERS[kind])
+            s.top = Cm(number_top) if kind == "sldNum" and number_top is not None else Emu(6356350)
+            s.height = Emu(365125)
+            r = s._element.find(".//" + qn("a:lstStyle")).find(qn("a:lvl1pPr")).find(qn("a:defRPr"))   # 12 pt, in the font and the colour of the text, so that it is easy to read
+            for c in list(r):
+                r.remove(c)
+            etree.SubElement(etree.SubElement(r, qn("a:solidFill")), qn("a:schemeClr"), val="tx1")
+            etree.SubElement(r, qn("a:latin"), typeface="+mn-lt")
+
+
+def master_look(d):
+    """Every look of the exam task, on the slide master: the text styles, the background, the line and the logo."""
+    m = d.slide_master
+    styles = m._element.find(qn("p:txStyles"))
+
+    def look(level, font, size, colour=None, **kw):
+        r = level.find(qn("a:defRPr"))
+        r.attrib.update({"sz": str(size * 100), **kw})
+        for tag in ("latin", "cs"):
+            r.find(qn("a:" + tag)).set("typeface", font)
+        if colour:
+            fill = r.find(qn("a:solidFill"))
+            for c in list(fill):
+                fill.remove(c)
+            etree.SubElement(fill, qn("a:srgbClr"), val=colour)
+    look(styles.find(qn("p:titleStyle")).find(qn("a:lvl1pPr")), "Times New Roman", 40, "002060", b="1")
+    body = styles.find(qn("p:bodyStyle"))
+    for n, size, mark, kw in ((1, 28, "\u25aa", {}), (2, 24, "\u2013", {"i": "1"})):
+        lvl = body.find(qn(f"a:lvl{n}pPr"))
+        look(lvl, "Arial", size, **kw)
+        lvl.find(qn("a:buChar")).set("char", mark)
+    back = m.background.fill
+    back.solid()
+    back.fore_color.rgb = RGBColor(0xFF, 0xF6, 0xCC)
+    tree, ns = m.shapes._spTree, 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+    _, rid = m.part.get_or_add_image_part(str(OUT / "lighthouse-logo.png"))
+    spot = lambda x, y, w, h: f'<a:xfrm><a:off x="{Cm(x)}" y="{Cm(y)}"/><a:ext cx="{Cm(w)}" cy="{Cm(h) if h else 0}"/></a:xfrm>'   # noqa: E731
+    first = max(s.shape_id for s in m.shapes) + 1
+    tree.append(etree.fromstring(f'<p:pic {ns}><p:nvPicPr><p:cNvPr id="{first}" name="Logo" descr="Lighthouse logo"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr userDrawn="1"/></p:nvPicPr><p:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
+                                 f'<p:spPr>{spot(0.5, 16.9, 1.5, 2)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>'))
+    tree.append(etree.fromstring(f'<p:cxnSp {ns}><p:nvCxnSpPr><p:cNvPr id="{first + 1}" name="Line"/><p:cNvCxnSpPr/><p:nvPr userDrawn="1"/></p:nvCxnSpPr><p:spPr>{spot(2.33, 17.4, 29.21, 0)}<a:prstGeom prst="line"><a:avLst/></a:prstGeom>'
+                                 '<a:ln w="38100"><a:solidFill><a:srgbClr val="002060"/></a:solidFill></a:ln></p:spPr></p:cxnSp>'))
+
+
+def section_2():
+    """The exam task Gull Point Lighthouse Open Day: the six slides, and the same slides with everything on the slide master. No slide of the model answer has a look of its own."""
+    from make_powerpoint_igcse_section2 import GULL, SAM, bare
+    logo_png("lighthouse-logo.png")
+    for name, title, done in (("section-2-practice.pptx", "Gull Point Lighthouse (practice)", False), ("section-2-model-answer.pptx", "Gull Point Lighthouse (model answer)", True)):
+        d = new_deck(title)
+        footer_places(d, 0 if done else None)
+        if done:
+            master_look(d)
+        for n, g in enumerate(GULL, 1):
+            points = [g["subtitle"]] if n == 1 else g["body"]
+            s = add(d, TITLE if n == 1 else CONTENT, g["title"], [bare(p) for p in points])
+            sub(s, *[k for k, p in enumerate(points) if isinstance(p, dict)])
+            if n == 4 and not done:   # the direct formatting that the learner takes away
+                s.shapes.title.text_frame.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0, 0)
+            if done:
+                basic.foot9(s, SAM)
+        basic.save(d, name)
+
+
+if __name__ == "__main__":
+    for n in sys.argv[1:]:
+        globals()[f"section_{n}"]()

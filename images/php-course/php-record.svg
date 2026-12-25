@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A game card and a record with the keys name, price and stock</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One game, one record</text>
+  <rect x="20" y="74" width="220" height="310" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="38" y="92" width="184" height="110" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M58 180V122H92V154H126V112H162V166H202" fill="none" stroke="#475569" stroke-width="6"/>
+  <text x="130" y="248" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lava Maze</text>
+  <text x="130" y="296" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$20</text>
+  <text x="130" y="346" font-size="26" text-anchor="middle" fill="#1e293b" xml:space="preserve">3 left</text>
+  <path d="M248 229H290" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="384" y="96" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">key</text>
+  <text x="544" y="96" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">value</text>
+  <rect x="300" y="112" width="130" height="72" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="365" y="157" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <rect x="438" y="112" width="184" height="72" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="530" y="158" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lava Maze</text>
+  <rect x="300" y="204" width="130" height="72" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="365" y="249" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">price</text>
+  <rect x="438" y="204" width="184" height="72" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="530" y="250" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">20</text>
+  <rect x="300" y="296" width="130" height="72" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="365" y="341" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">stock</text>
+  <rect x="438" y="296" width="184" height="72" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="530" y="342" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="320" y="440" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Named keys say what each value means.</text>
+</svg>

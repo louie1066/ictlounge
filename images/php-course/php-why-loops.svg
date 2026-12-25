@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Five echo lines, or one loop that repeats one echo line five times</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Write it once, repeat it 5 times</text>
+  <rect x="16" y="62" width="608" height="170" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="16" y="250" width="608" height="136" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="92" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Without a loop: 5 lines</text>
+  <text x="36" y="280" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">With a loop: 3 lines</text>
+  <rect x="32" y="102" width="576" height="120" rx="8" fill="#0b1220"/>
+  <rect x="32" y="290" width="576" height="88" rx="8" fill="#0b1220"/>
+  <text x="46.0 56.8 67.7 78.5 89.3 100.2 111.0 121.9 132.7 143.5 154.4 165.2 176.0 186.9 197.7 208.5 219.4 230.2 241.0 251.9 262.7 273.6" y="122" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;p&gt;Level 1&lt;/p&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="46.0 56.8 67.7 78.5 89.3 100.2 111.0 121.9 132.7 143.5 154.4 165.2 176.0 186.9 197.7 208.5 219.4 230.2 241.0 251.9 262.7 273.6" y="145" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;p&gt;Level 2&lt;/p&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="46.0 56.8 67.7 78.5 89.3 100.2 111.0 121.9 132.7 143.5 154.4 165.2 176.0 186.9 197.7 208.5 219.4 230.2 241.0 251.9 262.7 273.6" y="168" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;p&gt;Level 3&lt;/p&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="46.0 56.8 67.7 78.5 89.3 100.2 111.0 121.9 132.7 143.5 154.4 165.2 176.0 186.9 197.7 208.5 219.4 230.2 241.0 251.9 262.7 273.6" y="191" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;p&gt;Level 4&lt;/p&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="46.0 56.8 67.7 78.5 89.3 100.2 111.0 121.9 132.7 143.5 154.4 165.2 176.0 186.9 197.7 208.5 219.4 230.2 241.0 251.9 262.7 273.6" y="214" font-size="18" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;p&gt;Level 5&lt;/p&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="46.0 58.0 70.1 82.1 94.2 106.2 118.2 130.3 142.3 154.4 166.4 178.4 190.5 202.5 214.6 226.6 238.6 250.7 262.7 274.8 286.8 298.8 310.9 322.9 335.0 347.0 359.0 371.1 383.1" y="314" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">for </tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#fcd34d">$i = 1</tspan><tspan fill="#e2e8f0">; </tspan><tspan fill="#fcd34d">$i &lt;= 5</tspan><tspan fill="#e2e8f0">; </tspan><tspan fill="#fcd34d">$i++</tspan><tspan fill="#e2e8f0">) {</tspan></text>
+  <text x="46.0 58.0 70.1 82.1 94.2 106.2 118.2 130.3 142.3 154.4 166.4 178.4 190.5 202.5 214.6 226.6 238.6 250.7 262.7 274.8 286.8 298.8 310.9 322.9 335.0" y="340" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">  echo </tspan><tspan fill="#86efac">"&lt;p&gt;Level $i&lt;/p&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="46.0" y="366" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">}</tspan></text>
+  <text x="320" y="420" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both send Level 1 to Level 5.</text>
+  <text x="320" y="452" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">For 100 levels, change only the 5.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Each repeat sends an opening tr tag, the cells and a closing tr tag</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One repeat makes one row</text>
+  <rect x="16" y="98" width="306" height="190" rx="12" fill="#0b1220"/>
+  <text x="169" y="86" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In the loop</text>
+  <text x="30.0 42.0 54.1 66.1 78.2 90.2 102.2 114.3 126.3 138.4 150.4 162.4" y="136" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;tr&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="30.0 42.0 54.1 66.1 78.2 90.2 102.2 114.3 126.3 138.4 150.4 162.4 174.5 186.5 198.6 210.6 222.6 234.7 246.7" y="178" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;td&gt;$i&lt;/td&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="30.0 42.0 54.1 66.1 78.2 90.2 102.2 114.3 126.3 138.4 150.4 162.4 174.5 186.5 198.6 210.6 222.6 234.7 246.7 258.8 270.8 282.8" y="220" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;td&gt;$cost&lt;/td&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="30.0 42.0 54.1 66.1 78.2 90.2 102.2 114.3 126.3 138.4 150.4 162.4 174.5" y="262" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;/tr&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="500" y="86" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">On the page</text>
+  <path d="M328 193H378" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="388" y="98" width="116" height="48" fill="#dbeafe" stroke="#475569" stroke-width="2.5"/>
+  <text x="446" y="130" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Games</text>
+  <rect x="504" y="98" width="116" height="48" fill="#dbeafe" stroke="#475569" stroke-width="2.5"/>
+  <text x="562" y="130" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Cost</text>
+  <rect x="388" y="146" width="116" height="48" fill="#dcfce7" stroke="#475569" stroke-width="2.5"/>
+  <text x="446" y="178" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="504" y="146" width="116" height="48" fill="#dcfce7" stroke="#475569" stroke-width="2.5"/>
+  <text x="562" y="178" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">20</text>
+  <rect x="388" y="194" width="116" height="48" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="446" y="226" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="504" y="194" width="116" height="48" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="562" y="226" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">40</text>
+  <rect x="388" y="242" width="116" height="48" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="446" y="274" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="504" y="242" width="116" height="48" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+  <text x="562" y="274" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">60</text>
+  <rect x="16" y="308" width="608" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="90" y="338" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;tr&gt;</text>
+  <text x="170" y="338" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">one row</text>
+  <rect x="16" y="360" width="608" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="90" y="390" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;td&gt;</text>
+  <text x="170" y="390" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">one cell in a row</text>
+  <rect x="16" y="412" width="608" height="44" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="90" y="442" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;th&gt;</text>
+  <text x="170" y="442" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">a heading cell</text>
+</svg>

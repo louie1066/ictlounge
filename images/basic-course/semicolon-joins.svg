@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The line PRINT "Lives: ";lives in three parts: the text Lives and a colon, then a semicolon, then the variable lives. The screen shows Lives: 3 on one row.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use ; to show two things side by side</text>
+  <rect x="60" y="86" width="520" height="84" rx="10" fill="#0b1220"/>
+  <text x="110" y="140" font-size="36" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f0abfc" xml:space="preserve" textLength="108">PRINT</text>
+  <text x="240" y="140" font-size="36" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#86efac" xml:space="preserve" textLength="194">&quot;Lives: &quot;</text>
+  <text x="434" y="140" font-size="36" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc" xml:space="preserve" textLength="22">;</text>
+  <text x="456" y="140" font-size="36" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc" xml:space="preserve" textLength="108">lives</text>
+  <path d="M337 176V206" stroke="#15803d" stroke-width="4"/>
+  <text x="337" y="232" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">the text</text>
+  <text x="337" y="260" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">in quote marks</text>
+  <path d="M510 176V206" stroke="#1d4ed8" stroke-width="4"/>
+  <text x="510" y="232" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">the variable</text>
+  <text x="510" y="260" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">no quote marks</text>
+  <path d="M160 184V290" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="60" y="302" width="260" height="112" rx="12" fill="#1e293b"/>
+  <rect x="70" y="312" width="240" height="92" rx="4" fill="#ffffff"/>
+  <text x="82" y="358.0" font-size="36" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Lives: 3</text>
+  <text x="480" y="350" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Both show</text>
+  <text x="480" y="382" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">on the same row.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three bars for PAUSE. PAUSE 25 waits half a second, PAUSE 50 waits one second and PAUSE 100 waits two seconds.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How long does PAUSE wait?</text>
+  <text x="24" y="126" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PAUSE 25</text>
+  <rect x="200" y="84" width="100" height="64" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="316" y="125" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">half a second</text>
+  <text x="24" y="224" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PAUSE 50</text>
+  <rect x="200" y="182" width="200" height="64" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="300.0" y="223" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1 second</text>
+  <text x="24" y="322" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PAUSE 100</text>
+  <rect x="200" y="280" width="400" height="64" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="400.0" y="321" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 seconds</text>
+  <path d="M200 366V382" stroke="#1e293b" stroke-width="4"/>
+  <path d="M400 366V382" stroke="#1e293b" stroke-width="4"/>
+  <path d="M600 366V382" stroke="#1e293b" stroke-width="4"/>
+  <path d="M200 374H600" stroke="#1e293b" stroke-width="4"/>
+  <text x="200" y="408" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="400" y="408" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="600" y="408" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="100" y="408" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">seconds</text>
+  <text x="320" y="452" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">50 is one second, so 100 is two.</text>
+</svg>

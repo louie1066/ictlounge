@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The three parts of a picture. In ![Sun setting over the sea](sunset.jpg), the ! means show a picture, the words in square brackets are the alt text and the name in round brackets is the file name. The page shows a picture of the sun setting over the sea, with a small boat.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s425" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.25" markerHeight="4.25" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A picture has three parts</text>
   <rect x="20" y="62" width="600" height="84" rx="8" fill="#0b1220"/>
@@ -54,7 +54,7 @@
   <path d="M47 147V168" stroke="#6d28d9" stroke-width="4"/>
   <path d="M296 147V168" stroke="#15803d" stroke-width="4"/>
   <path d="M521 147V168" stroke="#b45309" stroke-width="4"/>
-  <path d="M320 270V292" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M320 270V292" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s425)"/>
   <g transform="translate(228 300) scale(0.767)"><rect width="240" height="160" fill="#f97316"/><rect width="240" height="58" fill="#be185d"/><rect y="50" width="240" height="24" fill="#ea580c"/><circle cx="110" cy="100" r="34" fill="#fde047"/><rect y="100" width="240" height="60" fill="#1e3a8a"/><path d="M88 112H132M94 124H126M100 136H120" stroke="#fde047" stroke-width="4"/><path d="M190 72V104L170 104Z" fill="#ffffff"/><path d="M168 108H208L200 120H176Z" fill="#0f172a"/></g><rect x="228" y="300" width="184" height="123" fill="none" stroke="#94a3b8" stroke-width="2"/>
   <text x="320" y="460" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">No ! at the start? You get a link instead.</text>
 </svg>

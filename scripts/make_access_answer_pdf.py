@@ -1,4 +1,4 @@
-"""Makes the model answer PDFs of Access Basic for sections with queries or forms (files/access-course/section-N-model-answer.pdf, A4): the design grid of each query and the
+"""Makes the model answer PDFs of Access Basic for sections with queries, forms or reports (files/access-course/section-N-model-answer.pdf, A4): the design grid of each query and the
 result that you should get. The results come from the same code as the practice window (runQuery in js/access-course.js), so they cannot be different.
 Needs Node, Playwright and Chrome. Run: python3 scripts/make_access_answer_pdf.py [section numbers]"""
 import html
@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 from make_access_section5 import BIKES, BIKES_DONE, QUERIES
 from make_access_section6 import VOL_QUERIES, VOLUNTEERS
 from make_access_section7 import BOOKING_FORM, BOOKINGS_DONE
+from make_access_section8 import SALE_REPORT, SALES
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "files" / "access-course"
@@ -91,9 +92,20 @@ def drawn_date(v):
     return f"{int(v[8:])}-{('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec')[int(v[5:7]) - 1]}-{v[:4]}"
 
 
-SECTIONS = {5: section_5, 6: section_6, 7: section_7}
+def section_8():   # the page comes from repHtml in js/access-course.js, the same code as Print Preview on the website
+    js = ("const A=require('./js/access-course.js'),b=JSON.parse(process.argv[1]),s=A.startState(b);process.stdout.write(A.repHtml(s,s.rs[0],'preview'))")
+    page = subprocess.run(["node", "-e", js, json.dumps({"report": True, "tables": [SALES], "reports": [SALE_REPORT]})], check=True, capture_output=True, text=True, cwd=ROOT).stdout
+    return "Section 8: Reports", "Plant sale report. Your colours, the lines, and the sizes of your columns can be different. Access may show the totals with no word above them, and the dates in the style of your computer.", [
+        f"<section class=paper>{page}</section>",
+        "<section><h2>Check your report</h2><ul><li>There are 4 groups, in this order: Flower, Fruit, Herb and Vegetable. In each group, the plants go from A to Z.</li><li>The heading of SaleDate is Date, and the heading of Amount is Money.</li><li>The counts are 3, 2, 4 and 3. The grand total is 12 sales.</li>"
+        "<li>The sums are $37.50, $29.00, $26.00 and $26.50. The grand total is $119.00.</li><li>You can read every word and every number, and all the columns are on one page.</li></ul></section>"]
+
+
+SECTIONS = {5: section_5, 6: section_6, 7: section_7, 8: section_8}
 TIGHT = {6: "th, td { padding: .7mm 3mm; } table { margin-bottom: 2.5mm; } section { margin-bottom: 5mm; }",
-         7: "th, td { padding: .8mm 3mm; min-width: 0; white-space: nowrap; } .form { width: 130mm; margin: 0 0 4mm; border: 1.5px solid #475569; border-radius: 2mm; } .ft { margin: 0 0 2mm; padding: 2mm 4mm; font-size: 14pt; font-weight: 700; color: #fff; background: #8f2f33; } .fr { display: flex; align-items: center; margin: 0; padding: .8mm 4mm; } .fr b { width: 38mm; } .fr span { border: 1px solid #64748b; padding: 1mm 2mm; } .fb { margin: 2mm 0 0; padding: 1.5mm 4mm; background: #e2e8f0; }"}   # four queries on three pages
+         7: "th, td { padding: .8mm 3mm; min-width: 0; white-space: nowrap; } .form { width: 130mm; margin: 0 0 4mm; border: 1.5px solid #475569; border-radius: 2mm; } .ft { margin: 0 0 2mm; padding: 2mm 4mm; font-size: 14pt; font-weight: 700; color: #fff; background: #8f2f33; } .fr { display: flex; align-items: center; margin: 0; padding: .8mm 4mm; } .fr b { width: 38mm; } .fr span { border: 1px solid #64748b; padding: 1mm 2mm; } .fb { margin: 2mm 0 0; padding: 1.5mm 4mm; background: #e2e8f0; }",
+         8: "section { margin: 0 0 4mm; } .foot { margin-top: 3mm; } ul { font-size: 10.5pt; line-height: 1.35; } li { margin: 0; } ul { margin: 0; padding-left: 6mm; } .acc-page { box-sizing: border-box; width: 178mm; padding: 4mm 8mm 3mm; border: 1.5px solid #475569; font-size: 10pt; line-height: 1.3; } .acc-rtitle { margin: 0 0 3mm; font-size: 16pt; font-weight: 700; color: #8f2f33; } .acc-rt { table-layout: fixed; margin: 0; } .acc-rt :is(th, td) { min-width: 0; padding: .4mm 1ch; border: 0; background: none; text-align: left; white-space: nowrap; } "
+            ".acc-rt th { border-bottom: 2px solid #8f2f33; } .acc-rt .is-num { text-align: right; } .acc-r-group td { padding-top: 1.2mm; font-weight: 700; color: #8f2f33; } .acc-r-sub td { border-top: 1px solid #94a3b8; } .acc-r-end td { border-top: 3px double #1f2937; } .acc-rword { display: block; font-size: 8.5pt; } .acc-rsum { display: block; font-weight: 700; } .acc-pageno { margin: 2mm 0 0; text-align: right; }"}   # four queries on three pages
 if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
