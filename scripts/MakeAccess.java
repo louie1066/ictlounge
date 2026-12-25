@@ -5,9 +5,10 @@ import java.util.*;
 
 /* Makes a real Access database (.accdb) from a plain text file, with Jackcess (Apache 2.0, github.com/spannm/jackcess). Run by scripts/make_access_practice.py.
    Arguments: the text file, the .accdb to make. Each line of the text file has parts with a tab between them:
-     TABLE name | FIELD name type (auto, text, long, number, money, date, yesno) size format description required (1) default rule message list (a;b;c) limit to list (1) | KEY field | ROW value value ... (\N is an empty field). */
+     TABLE name | FIELD name type (auto, text, long, number, money, date, yesno) size format description required (1) default rule message list (a;b;c) limit to list (1) | KEY field | ROW value value ... (\N is an empty field)
+     | LINK table field table field: a relationship with referential integrity, from the primary key to the foreign key. Its line comes after all the tables. */
 public class MakeAccess {
-    static String name; static List<String[]> fields = new ArrayList<>(); static List<Object[]> rows = new ArrayList<>(); static String key;
+    static String name; static List<String[]> fields = new ArrayList<>(); static List<Object[]> rows = new ArrayList<>(); static String key; static List<String[]> links = new ArrayList<>();
 
     public static void main(String[] a) throws Exception {
         File out = new File(a[1]);
@@ -18,6 +19,7 @@ public class MakeAccess {
                 if (p[0].equals("TABLE")) { finish(db); name = p[1]; fields.clear(); rows.clear(); key = null; }
                 else if (p[0].equals("FIELD")) { fields.add(Arrays.copyOfRange(p, 1, 12)); }
                 else if (p[0].equals("KEY")) { key = p[1]; }
+                else if (p[0].equals("LINK")) { links.add(p); }
                 else if (p[0].equals("ROW")) {
                     Object[] r = new Object[fields.size()];
                     for (int i = 0; i < r.length; i++) { r[i] = read(fields.get(i)[1], p[i + 1]); }
@@ -25,6 +27,7 @@ public class MakeAccess {
                 }
             }
             finish(db);
+            for (String[] p : links) { new RelationshipBuilder(p[1], p[3]).withReferentialIntegrity().addColumns(p[2], p[4]).toRelationship(db); }
         }
     }
 

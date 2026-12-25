@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The table Animals has the records 1, 2, 3 and 4. A visit has the AnimalID 12, and no animal has that number. The visit is an orphan record: nobody knows which animal it is about</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A visit for nobody</text>
+  <text x="148" y="82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Animals</text>
+  <rect x="16" y="96" width="104" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="125.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <rect x="120" y="96" width="160" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="129" y="125.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalName</text>
+  <rect x="16" y="140" width="104" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="111" y="169.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="120" y="140" width="160" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="129" y="169.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <rect x="16" y="184" width="104" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="111" y="213.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="120" y="184" width="160" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="129" y="213.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <rect x="16" y="228" width="104" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="111" y="257.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="120" y="228" width="160" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="129" y="257.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Pepper</text>
+  <rect x="16" y="272" width="104" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="111" y="301.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="120" y="272" width="160" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="129" y="301.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo</text>
+  <text x="500" y="82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Visits</text>
+  <rect x="376" y="96" width="108" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="385" y="125.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <rect x="484" y="96" width="140" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="493" y="125.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Reason</text>
+  <rect x="376" y="140" width="108" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="475" y="169.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="484" y="140" width="140" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="493" y="169.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Check-up</text>
+  <rect x="376" y="184" width="108" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="475" y="213.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="484" y="184" width="140" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="493" y="213.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Sore paw</text>
+  <rect x="376" y="228" width="108" height="44" rx="0" fill="#fee2e2" stroke="#64748b" stroke-width="2"/>
+  <text x="475" y="257.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="484" y="228" width="140" height="44" rx="0" fill="#fee2e2" stroke="#64748b" stroke-width="2"/>
+  <text x="493" y="257.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Check-up</text>
+  <path d="M372 250H330" fill="none" stroke="#b91c1c" stroke-width="4" stroke-dasharray="10 8"/>
+  <text x="304" y="262" font-size="36" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">?</text>
+  <text x="500" y="306" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Animal 12 is not there.</text>
+  <rect x="16" y="344" width="608" height="116" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="320" y="386" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Orphan record</text>
+  <text x="320" y="424" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Its foreign key has no match in the other table.</text>
+</svg>

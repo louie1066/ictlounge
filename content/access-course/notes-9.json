@@ -1,0 +1,3968 @@
+{
+ "title": "Section 9 Notes: Two Tables",
+ "summary": "Detailed notes for Access Basic Section 9: repeated data, primary and foreign keys, one to many, relationships, referential integrity and queries on two tables, with diagrams, databases to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "why-one-big-table-causes-problems",
+   "lesson": "why-one-big-table-causes-problems",
+   "title": "Why one big table causes problems",
+   "intro": "<p>In one big table, you often type the same fact again and again. That is <strong>repeated data</strong>. It takes time, and it takes space.</p><p>Worse: if you change the fact in one record and forget the others, the data does not agree any more. Nobody knows which record is right.</p><p>These notes use a sports club with teams and players.</p>",
+   "terms": [
+    {
+     "term": "Repeated data",
+     "say": "The same fact typed in more than one record."
+    },
+    {
+     "term": "Inconsistent data",
+     "say": "Facts that do not agree, such as Misty with the age 2 in one record and 3 in another."
+    }
+   ],
+   "steps": [
+    "Look for facts that are there more than once, such as the coach of a team.",
+    "Ask: what is this fact about? The coach is a fact about the team, not about the player.",
+    "Put the facts about teams in one table and the facts about players in another."
+   ],
+   "access": {
+    "mouse": "double-click each table in the Navigation Pane. Each one opens in its own tab.",
+    "note": "Click a tab to go from one table to the other."
+   },
+   "images": [
+    {
+     "src": "access-course/repeated-data-in-one-table.svg",
+     "alt": "One big table with vet visits. Misty, Cat, 2 is there three times, and Rolo, Dog, 7 is there twice. The same facts are typed again for each visit",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/facts-that-do-not-agree.svg",
+     "alt": "In one big table, somebody changed the age of Misty to 3 in one record, but two other records still say 2. How old is Misty? In two tables, her age is there only once",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A team gets a new coach",
+    "intro": "<p>Ms Grant leaves. <strong>Ms Young</strong> is the new coach of the <strong>Red Foxes</strong>. Change this in <strong>PlayerList</strong>, and then in <strong>Teams</strong>. Which one is less work?</p>",
+    "base": {
+     "file": "sports-club",
+     "tables": [
+      {
+       "name": "PlayerList",
+       "fields": [
+        [
+         "PlayerID",
+         "auto"
+        ],
+        [
+         "PlayerName",
+         "text"
+        ],
+        [
+         "TeamName",
+         "text"
+        ],
+        [
+         "Coach",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Ali",
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         2,
+         "Bea",
+         "Blue Owls",
+         "Mr Diaz"
+        ],
+        [
+         3,
+         "Carl",
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         4,
+         "Dana",
+         "Green Frogs",
+         "Ms Patel"
+        ],
+        [
+         5,
+         "Emil",
+         "Blue Owls",
+         "Mr Diaz"
+        ],
+        [
+         6,
+         "Fay",
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         7,
+         "Gus",
+         "Green Frogs",
+         "Ms Patel"
+        ]
+       ]
+      },
+      {
+       "name": "Teams",
+       "fields": [
+        [
+         "TeamID",
+         "auto"
+        ],
+        [
+         "TeamName",
+         "text"
+        ],
+        [
+         "Coach",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         2,
+         "Blue Owls",
+         "Mr Diaz"
+        ],
+        [
+         3,
+         "Green Frogs",
+         "Ms Patel"
+        ],
+        [
+         4,
+         "White Bears",
+         "Mr Stone"
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "In PlayerList, you change 3 records: Ali, Carl and Fay.",
+     "In Teams, you change 1 record.",
+     "In a club with 20 players in each team, you would change 20 records or 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One table for teams and players",
+     "why": "The coach is typed again for each player.",
+     "right": "A table for teams and a table for players"
+    },
+    {
+     "wrong": "Changing only the first record",
+     "why": "The other records still have the old fact.",
+     "right": "Keep the fact in one place, so there is only one record to change"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two coaches for one team",
+     "task": "<p>In this big table, one player of the <strong>Blue Owls</strong> has a different coach from the other. The right coach is <strong>Mr Diaz</strong>. Mend the record.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "PlayerList",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Bea",
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Carl",
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          4,
+          "Dana",
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          5,
+          "Emil",
+          "Blue Owls",
+          "Mr Dias"
+         ],
+         [
+          6,
+          "Fay",
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          7,
+          "Gus",
+          "Green Frogs",
+          "Ms Patel"
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Emil had Mr Dias, with an s. Both players of the Blue Owls have Mr Diaz now.</p>",
+     "do": [
+      "Record 5 (Emil): Coach = Mr Diaz"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "PlayerList",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Bea",
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Carl",
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          4,
+          "Dana",
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          5,
+          "Emil",
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          6,
+          "Fay",
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          7,
+          "Gus",
+          "Green Frogs",
+          "Ms Patel"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The right table",
+     "task": "<p>The club has two tables. The new coach of the <strong>Green Frogs</strong> is <strong>Mr Lane</strong>. <strong>Gus</strong> has a new shirt with the number <strong>12</strong>. Change each fact in the right table.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The coach is a fact about a team. The shirt number is a fact about a player. You change one record in each table.</p>",
+     "do": [
+      "Record 3 (Green Frogs): Coach = Mr Lane",
+      "[Open Players]",
+      "Record 7 (Gus): ShirtNumber = 12"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Mr Lane"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          12
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Type each fact once.",
+    "Keep facts about animals in one table and facts about visits in another."
+   ]
+  },
+  {
+   "id": "primary-key-and-foreign-key",
+   "lesson": "primary-key-and-foreign-key",
+   "title": "Primary key and foreign key",
+   "intro": "<p>The <strong>primary key</strong> is different in every record of its own table. In Teams it is TeamID.</p><p>A <strong>foreign key</strong> holds that same number in another table. In Players, the field TeamID says which team each player is in.</p>",
+   "terms": [
+    {
+     "term": "Foreign key",
+     "say": "A field that holds the primary key of a record in another table."
+    },
+    {
+     "term": "Long Integer",
+     "say": "The Field Size a foreign key needs when it links to an AutoNumber."
+    }
+   ],
+   "steps": [
+    "Find the primary key of the first table. It is often an AutoNumber.",
+    "Add a field to the second table for this number.",
+    "Choose the data type <strong>Number</strong>, with the Field Size <strong>Long Integer</strong>.",
+    "Save the design, and type the right number in each record."
+   ],
+   "access": {
+    "path": "Home > View > Design View",
+    "mouse": "click the foreign key field. Its <strong>Field Size</strong> is under the list of fields.",
+    "note": "A new Number field is a Long Integer already. Save the design with <kbd>Ctrl</kbd> + <kbd>S</kbd>."
+   },
+   "images": [
+    {
+     "src": "access-course/a-foreign-key-points-to-a-record.svg",
+     "alt": "In the table Visits, the visit about a sore paw has the AnimalID 4. In the table Animals, the record with the AnimalID 4 is Rolo. So the visit was for Rolo",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/the-two-keys-must-match.svg",
+     "alt": "An AutoNumber links to a Number field with the size Long Integer, also when the field names are different. An AutoNumber does not link to a Short Text field",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Which team is Dana in?",
+    "intro": "<p>Find <strong>Dana</strong> in Players. Look at her TeamID. Then open Teams and find that number.</p>",
+    "base": {
+     "file": "sports-club",
+     "tables": [
+      {
+       "name": "Players",
+       "fields": [
+        [
+         "PlayerID",
+         "auto"
+        ],
+        [
+         "PlayerName",
+         "text"
+        ],
+        [
+         "TeamID",
+         "number"
+        ],
+        [
+         "ShirtNumber",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Ali",
+         1,
+         7
+        ],
+        [
+         2,
+         "Bea",
+         2,
+         4
+        ],
+        [
+         3,
+         "Carl",
+         1,
+         10
+        ],
+        [
+         4,
+         "Dana",
+         3,
+         1
+        ],
+        [
+         5,
+         "Emil",
+         2,
+         9
+        ],
+        [
+         6,
+         "Fay",
+         1,
+         3
+        ],
+        [
+         7,
+         "Gus",
+         3,
+         8
+        ]
+       ]
+      },
+      {
+       "name": "Teams",
+       "fields": [
+        [
+         "TeamID",
+         "auto"
+        ],
+        [
+         "TeamName",
+         "text"
+        ],
+        [
+         "Coach",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         2,
+         "Blue Owls",
+         "Mr Diaz"
+        ],
+        [
+         3,
+         "Green Frogs",
+         "Ms Patel"
+        ],
+        [
+         4,
+         "White Bears",
+         "Mr Stone"
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "Dana has the TeamID 3.",
+     "In Teams, number 3 is the Green Frogs.",
+     "Her PlayerID is 4. That is her own number, not the number of her team."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A foreign key with the type AutoNumber",
+     "why": "Access makes the numbers 1, 2, 3, and you cannot choose the team.",
+     "right": "Number, Long Integer"
+    },
+    {
+     "wrong": "Mixing up PlayerID and TeamID",
+     "why": "Each table has its own primary key.",
+     "right": "The foreign key has the number from the other table"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fay moves to a different team",
+     "task": "<p><strong>Fay</strong> moves to the <strong>Blue Owls</strong>. Change her foreign key.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       },
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The Blue Owls are number 2 in Teams. Fay is record 6 in Players.</p>",
+     "do": [
+      "Record 6 (Fay): TeamID = 2"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          2,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       },
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Where is the foreign key?",
+     "task": "<p>This table Players has no foreign key. In Design View, add the field <strong>TeamID</strong>, a <strong>Number</strong>. Save the table. Then type the numbers: <strong>Ali</strong> plays for the Red Foxes and <strong>Bea</strong> for the Blue Owls.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali"
+         ],
+         [
+          2,
+          "Bea"
+         ]
+        ]
+       },
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       }
+      ],
+      "design": true
+     },
+     "explain": "<p>Ali gets 1 and Bea gets 2. A new Number field has the size Long Integer already.</p>",
+     "do": [
+      "[Open Players in Design View]",
+      "New field: Field Name = TeamID, Data Type = Number",
+      "[Save Players]",
+      "[Go to Datasheet View]",
+      "Record 1 (Ali): TeamID = 1",
+      "Record 2 (Bea): TeamID = 2"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1
+         ],
+         [
+          2,
+          "Bea",
+          2
+         ]
+        ]
+       },
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "The two key fields can have different names, but they must hold the same kind of data.",
+    "Link an AutoNumber to a Number field."
+   ]
+  },
+  {
+   "id": "one-to-many",
+   "lesson": "one-to-many",
+   "title": "One to many",
+   "intro": "<p>One team has many players, but each player is in only one team. This is a <strong>one to many</strong> relationship.</p><p>Teams is the “one” side, and Players is the “many” side. The foreign key goes on the many side.</p>",
+   "terms": [
+    {
+     "term": "Relationship",
+     "say": "A link between two tables, made with a primary key and a foreign key."
+    },
+    {
+     "term": "One to many",
+     "say": "One record in the first table can match many records in the second table."
+    }
+   ],
+   "steps": [
+    "Say it in words, both ways: one team has many players. One player has one team.",
+    "The word “many” shows you the many side.",
+    "Put the foreign key in that table."
+   ],
+   "access": {
+    "path": "Home > Ascending",
+    "mouse": "click a value in AnimalID first. Then all the visits of one animal are together.",
+    "note": "A sort only changes the order. The records stay the same."
+   },
+   "images": [
+    {
+     "src": "access-course/one-animal-many-visits.svg",
+     "alt": "Rolo has one record in the table Animals, with AnimalID 4. Three records in the table Visits have the AnimalID 4: a sore paw on 10 February, a check-up on 31 March and a vaccination on 5 May 2026",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/where-the-foreign-key-goes.svg",
+     "alt": "Not good: the table Animals has the fields Visit1, Visit2 and Visit3. A fourth visit does not fit, and most boxes are empty. Good: the table Visits has a field AnimalID, and each visit is a new record",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Count the players",
+    "intro": "<p>Sort <strong>Players</strong> by <strong>TeamID</strong>, Ascending. How many players does each team have?</p>",
+    "base": {
+     "file": "sports-club",
+     "tables": [
+      {
+       "name": "Players",
+       "fields": [
+        [
+         "PlayerID",
+         "auto"
+        ],
+        [
+         "PlayerName",
+         "text"
+        ],
+        [
+         "TeamID",
+         "number"
+        ],
+        [
+         "ShirtNumber",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Ali",
+         1,
+         7
+        ],
+        [
+         2,
+         "Bea",
+         2,
+         4
+        ],
+        [
+         3,
+         "Carl",
+         1,
+         10
+        ],
+        [
+         4,
+         "Dana",
+         3,
+         1
+        ],
+        [
+         5,
+         "Emil",
+         2,
+         9
+        ],
+        [
+         6,
+         "Fay",
+         1,
+         3
+        ],
+        [
+         7,
+         "Gus",
+         3,
+         8
+        ]
+       ]
+      },
+      {
+       "name": "Teams",
+       "fields": [
+        [
+         "TeamID",
+         "auto"
+        ],
+        [
+         "TeamName",
+         "text"
+        ],
+        [
+         "Coach",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         2,
+         "Blue Owls",
+         "Mr Diaz"
+        ],
+        [
+         3,
+         "Green Frogs",
+         "Ms Patel"
+        ],
+        [
+         4,
+         "White Bears",
+         "Mr Stone"
+        ]
+       ]
+      }
+     ],
+     "sort": true
+    },
+    "explain": [
+     "Team 1 has 3 players, and teams 2 and 3 have 2 players each.",
+     "Team 4, the White Bears, has no players yet. That is fine.",
+     "In Teams, each number is there only once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Fields such as Player1, Player2 and Player3 in Teams",
+     "why": "A big team does not fit, and a small team has empty boxes.",
+     "right": "A record for each player in the table Players"
+    },
+    {
+     "wrong": "The foreign key PlayerID in Teams",
+     "why": "Then a team can have only one player.",
+     "right": "The foreign key TeamID in Players"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two new players",
+     "task": "<p>The <strong>White Bears</strong> get their first two players: <strong>Hana</strong>, shirt <strong>5</strong>, and <strong>Ian</strong>, shirt <strong>11</strong>. Add them to Players.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       },
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Both players have the TeamID 4. The same foreign key can be there many times.</p>",
+     "do": [
+      "New record: PlayerName = Hana, TeamID = 4, ShirtNumber = 5",
+      "New record: PlayerName = Ian, TeamID = 4, ShirtNumber = 11"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ],
+         [
+          8,
+          "Hana",
+          4,
+          5
+         ],
+         [
+          9,
+          "Ian",
+          4,
+          11
+         ]
+        ]
+       },
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "A new team",
+     "task": "<p>Add the team <strong>Gold Lions</strong> with the coach <strong>Ms Reed</strong>. Then add its first player, <strong>Jo</strong>, with shirt <strong>2</strong>.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Access gives the new team the number 5, so Jo has the TeamID 5.</p>",
+     "do": [
+      "New record: TeamName = Gold Lions, Coach = Ms Reed",
+      "[Open Players]",
+      "New record: PlayerName = Jo, TeamID = 5, ShirtNumber = 2"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ],
+         [
+          5,
+          "Gold Lions",
+          "Ms Reed"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ],
+         [
+          8,
+          "Jo",
+          5,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "The foreign key goes in the table on the “many” side.",
+    "The same value can be there many times."
+   ]
+  },
+  {
+   "id": "make-a-relationship",
+   "lesson": "make-a-relationship",
+   "title": "Make a relationship",
+   "intro": "<p>In the <strong>Relationships window</strong>, you tell Access which two fields belong together. A line then goes from key to key.</p><p>The records in the tables do not change. Access saves the relationship when you click Create.</p>",
+   "terms": [
+    {
+     "term": "Relationships window",
+     "say": "The place where you link tables. It shows each table as a box, with lines between them."
+    },
+    {
+     "term": "Edit Relationships",
+     "say": "The box that opens when you drag one key onto the other. It shows which two fields will be linked."
+    }
+   ],
+   "steps": [
+    "Close the two tables.",
+    "Choose <strong>Database Tools</strong> &gt; <strong>Relationships</strong>.",
+    "Add both tables.",
+    "Drag the primary key onto the foreign key.",
+    "Check the two fields in the box, and click <strong>Create</strong>."
+   ],
+   "access": {
+    "path": "Database Tools > Relationships",
+    "mouse": "drag the primary key of one table onto the foreign key of the other table.",
+    "note": "Close both tables first: Access cannot change a table that is open. Is a table missing? Click <strong>Add Tables</strong> on the <strong>Relationships Design</strong> tab. Is a line missing? Click <strong>All Relationships</strong>."
+   },
+   "images": [
+    {
+     "src": "access-course/the-relationships-window.svg",
+     "alt": "The Relationships window shows the tables Animals and Visits as two boxes with their fields. The primary key of each table has a key sign. There is no line between them yet",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/drag-one-key-onto-the-other.svg",
+     "alt": "Step 1: drag AnimalID from the table Animals onto AnimalID in the table Visits. Step 2: check the two fields in the box Edit Relationships. Step 3: click Create. A line links the two tables",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Link the teams and the players",
+    "intro": "<p>Drag <strong>TeamID</strong> from Teams onto <strong>TeamID</strong> in Players, and click <strong>Create</strong>. On a phone, tap one field and then the other.</p>",
+    "base": {
+     "file": "sports-club",
+     "tables": [
+      {
+       "name": "Teams",
+       "fields": [
+        [
+         "TeamID",
+         "auto"
+        ],
+        [
+         "TeamName",
+         "text"
+        ],
+        [
+         "Coach",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         2,
+         "Blue Owls",
+         "Mr Diaz"
+        ],
+        [
+         3,
+         "Green Frogs",
+         "Ms Patel"
+        ],
+        [
+         4,
+         "White Bears",
+         "Mr Stone"
+        ]
+       ]
+      },
+      {
+       "name": "Players",
+       "fields": [
+        [
+         "PlayerID",
+         "auto"
+        ],
+        [
+         "PlayerName",
+         "text"
+        ],
+        [
+         "TeamID",
+         "number"
+        ],
+        [
+         "ShirtNumber",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Ali",
+         1,
+         7
+        ],
+        [
+         2,
+         "Bea",
+         2,
+         4
+        ],
+        [
+         3,
+         "Carl",
+         1,
+         10
+        ],
+        [
+         4,
+         "Dana",
+         3,
+         1
+        ],
+        [
+         5,
+         "Emil",
+         2,
+         9
+        ],
+        [
+         6,
+         "Fay",
+         1,
+         3
+        ],
+        [
+         7,
+         "Gus",
+         3,
+         8
+        ]
+       ]
+      }
+     ],
+     "relate": [
+      "Teams",
+      "Players"
+     ],
+     "open": "Relationships"
+    },
+    "explain": [
+     "The box shows TeamID two times: once for each table.",
+     "The type is One-To-Many, because TeamID is the primary key of only one of the two tables.",
+     "To change or delete the relationship, click the button Edit Relationships."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Dropping the key on PlayerID",
+     "why": "Then player 1 belongs to team 1, player 2 to team 2, and so on.",
+     "right": "Drop it on the foreign key, TeamID"
+    },
+    {
+     "wrong": "Trying to make the link while a table is open",
+     "why": "Access cannot change a table that is in use.",
+     "right": "Close both tables first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make the link",
+     "task": "<p>Link <strong>Teams</strong> to <strong>Players</strong>.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "open": "Relationships"
+     },
+     "explain": "<p>Drag TeamID onto TeamID, and click Create.</p>",
+     "do": [
+      "[Link Teams.TeamID to Players.TeamID]"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID"
+       ]
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "The wrong field",
+     "task": "<p>This relationship links TeamID to <strong>ShirtNumber</strong>. Mend it, so that it links <strong>TeamID</strong> to <strong>TeamID</strong>.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "open": "Relationships",
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "ShirtNumber"
+       ]
+      ]
+     },
+     "explain": "<p>Click Edit Relationships and choose TeamID in the list for Players. You can also delete the line and make a new one.</p>",
+     "do": [
+      "[Delete the link Teams to Players]",
+      "[Link Teams.TeamID to Players.TeamID]"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID"
+       ]
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "Click Database Tools &gt; Relationships.",
+    "Drag the primary key onto the foreign key, then click Create."
+   ]
+  },
+  {
+   "id": "referential-integrity",
+   "lesson": "referential-integrity",
+   "title": "Referential integrity",
+   "intro": "<p><strong>Referential integrity</strong> is a rule: every foreign key must have a match in the other table. You switch it on with the box <strong>Enforce Referential Integrity</strong>.</p><p>Then Access stops a player for a team that is not there. It also stops you when you delete a team that still has players.</p>",
+   "terms": [
+    {
+     "term": "Referential integrity",
+     "say": "A rule that keeps two tables in step. Every foreign key you type must have a match in the other table."
+    },
+    {
+     "term": "Orphan record",
+     "say": "A record with a foreign key that has no match, such as a visit for an animal that is not there."
+    },
+    {
+     "term": "1 and ∞",
+     "say": "The marks on a relationship line when referential integrity is on. 1 is the “one” side and ∞ is the “many” side."
+    }
+   ],
+   "steps": [
+    "Check that every foreign key has a match.",
+    "Open the Relationships window.",
+    "Click the line, and then <strong>Edit Relationships</strong>.",
+    "Tick <strong>Enforce Referential Integrity</strong> and click <strong>OK</strong>.",
+    "Look for 1 and ∞ on the line."
+   ],
+   "access": {
+    "path": "Relationships Design > Edit Relationships",
+    "mouse": "click the line first, or double-click it. Then tick <strong>Enforce Referential Integrity</strong> and click OK.",
+    "note": "There are two more boxes under it, and their names start with <strong>Cascade</strong>. Leave them empty. To delete a relationship, click its line and press <kbd>Delete</kbd>."
+   },
+   "images": [
+    {
+     "src": "access-course/the-signs-on-the-line.svg",
+     "alt": "Without referential integrity, the line between Animals and Visits is thin and has no signs. With referential integrity, it is thick, with a 1 at the side of Animals and the sign for many at the side of Visits",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/what-referential-integrity-stops.svg",
+     "alt": "Access stops a visit for animal 12, because there is no animal 12. It stops you when you delete Rolo, because he still has 3 visits. A visit for animal 4 is fine, because that is Rolo. Deleting Hazel is fine, because she has no visits",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/an-orphan-record.svg",
+     "alt": "The table Animals has the records 1, 2, 3 and 4. A visit has the AnimalID 12, and no animal has that number. The visit is an orphan record: nobody knows which animal it is about",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "What can you delete?",
+    "intro": "<p>The rule is on. Try to delete the <strong>Red Foxes</strong> in Teams. Then try to delete the <strong>White Bears</strong>.</p>",
+    "base": {
+     "file": "sports-club",
+     "tables": [
+      {
+       "name": "Teams",
+       "fields": [
+        [
+         "TeamID",
+         "auto"
+        ],
+        [
+         "TeamName",
+         "text"
+        ],
+        [
+         "Coach",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         2,
+         "Blue Owls",
+         "Mr Diaz"
+        ],
+        [
+         3,
+         "Green Frogs",
+         "Ms Patel"
+        ],
+        [
+         4,
+         "White Bears",
+         "Mr Stone"
+        ]
+       ]
+      },
+      {
+       "name": "Players",
+       "fields": [
+        [
+         "PlayerID",
+         "auto"
+        ],
+        [
+         "PlayerName",
+         "text"
+        ],
+        [
+         "TeamID",
+         "number"
+        ],
+        [
+         "ShirtNumber",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Ali",
+         1,
+         7
+        ],
+        [
+         2,
+         "Bea",
+         2,
+         4
+        ],
+        [
+         3,
+         "Carl",
+         1,
+         10
+        ],
+        [
+         4,
+         "Dana",
+         3,
+         1
+        ],
+        [
+         5,
+         "Emil",
+         2,
+         9
+        ],
+        [
+         6,
+         "Fay",
+         1,
+         3
+        ],
+        [
+         7,
+         "Gus",
+         3,
+         8
+        ]
+       ]
+      }
+     ],
+     "relate": [
+      "Teams",
+      "Players"
+     ],
+     "relations": [
+      [
+       "Teams",
+       "TeamID",
+       "Players",
+       "TeamID",
+       true
+      ]
+     ],
+     "open": "Teams"
+    },
+    "explain": [
+     "Access does not delete the Red Foxes, because they still have 3 players.",
+     "It deletes the White Bears, because they have no players.",
+     "Without the rule, the players of the Red Foxes would be orphan records."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Adding the player before the team",
+     "why": "The foreign key has no match yet.",
+     "right": "First the team, then its players"
+    },
+    {
+     "wrong": "Switching the rule on while there are orphan records",
+     "why": "Access says no.",
+     "right": "Mend the wrong numbers first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Switch it on",
+     "task": "<p>The tables are linked, but the rule is off. Switch on <strong>Enforce Referential Integrity</strong>.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID"
+       ]
+      ],
+      "open": "Relationships"
+     },
+     "explain": "<p>Now the line has the marks 1 and ∞.</p>",
+     "do": [
+      "[Edit the link Teams to Players: Enforce Referential Integrity]"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID",
+        true
+       ]
+      ],
+      "open": ""
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "A player with no team",
+     "task": "<p>One player has a TeamID that is not in Teams. It is <strong>Emil</strong>, and he plays for the <strong>Blue Owls</strong>. Mend the number. Then switch on <strong>Enforce Referential Integrity</strong>.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          6,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID"
+       ]
+      ],
+      "open": "Players"
+     },
+     "explain": "<p>Emil had the TeamID 6. The Blue Owls are number 2. After that, Access lets you switch the rule on.</p>",
+     "do": [
+      "Record 5 (Emil): TeamID = 2",
+      "[Open Relationships]",
+      "[Edit the link Teams to Players: Enforce Referential Integrity]"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID",
+        true
+       ]
+      ],
+      "open": ""
+     }
+    }
+   ],
+   "remember": [
+    "Add the animal first, then its visits.",
+    "Access will not delete an animal that still has visits."
+   ]
+  },
+  {
+   "id": "a-query-on-two-tables",
+   "lesson": "a-query-on-two-tables",
+   "title": "A query on two tables",
+   "intro": "<p>A query can take fields from both tables. The <strong>join line</strong> comes from the relationship, and it puts the right records together.</p><p>The result has only records that match. A team with no players is not there.</p>",
+   "terms": [
+    {
+     "term": "Join line",
+     "say": "The line between two tables in a query. It shows which fields must match."
+    },
+    {
+     "term": "Table row",
+     "say": "The row of the design grid that shows which table each field comes from."
+    },
+    {
+     "term": "Matching records",
+     "say": "Records from two tables that have the same key value."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Create</strong> &gt; <strong>Query Design</strong> and add both tables.",
+    "Check that there is a line between them.",
+    "Double-click the fields that you need, from both tables.",
+    "Add criteria and a sort order, as in every query.",
+    "Click <strong>Run</strong>, and save the query."
+   ],
+   "access": {
+    "path": "Create > Query Design",
+    "mouse": "add both tables. The join line comes by itself. Then double-click the fields that you need.",
+    "note": "In Access, the names in the Field list start with the name of the table, such as Animals.AnimalName."
+   },
+   "images": [
+    {
+     "src": "access-course/a-query-on-two-tables.svg",
+     "alt": "The query has the tables Animals and Visits, with a join line from AnimalID to AnimalID. The grid has AnimalName from Animals, and VisitDate and Reason from Visits. The row Table shows where each field comes from",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "access-course/only-records-that-match.svg",
+     "alt": "Animals has Misty 2, Rolo 4 and Hazel 7. Visits has two visits for animal 2 and one for animal 4. The result has Misty twice and Rolo once. Hazel has no visits, so she is not in the result",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Players with their teams",
+    "intro": "<p>This query shows each player with the name of the team. Click <strong>Run</strong>. Which team is missing?</p>",
+    "base": {
+     "file": "sports-club",
+     "tables": [
+      {
+       "name": "Teams",
+       "fields": [
+        [
+         "TeamID",
+         "auto"
+        ],
+        [
+         "TeamName",
+         "text"
+        ],
+        [
+         "Coach",
+         "text"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Red Foxes",
+         "Ms Grant"
+        ],
+        [
+         2,
+         "Blue Owls",
+         "Mr Diaz"
+        ],
+        [
+         3,
+         "Green Frogs",
+         "Ms Patel"
+        ],
+        [
+         4,
+         "White Bears",
+         "Mr Stone"
+        ]
+       ]
+      },
+      {
+       "name": "Players",
+       "fields": [
+        [
+         "PlayerID",
+         "auto"
+        ],
+        [
+         "PlayerName",
+         "text"
+        ],
+        [
+         "TeamID",
+         "number"
+        ],
+        [
+         "ShirtNumber",
+         "number"
+        ]
+       ],
+       "rows": [
+        [
+         1,
+         "Ali",
+         1,
+         7
+        ],
+        [
+         2,
+         "Bea",
+         2,
+         4
+        ],
+        [
+         3,
+         "Carl",
+         1,
+         10
+        ],
+        [
+         4,
+         "Dana",
+         3,
+         1
+        ],
+        [
+         5,
+         "Emil",
+         2,
+         9
+        ],
+        [
+         6,
+         "Fay",
+         1,
+         3
+        ],
+        [
+         7,
+         "Gus",
+         3,
+         8
+        ]
+       ]
+      }
+     ],
+     "relate": [
+      "Teams",
+      "Players"
+     ],
+     "relations": [
+      [
+       "Teams",
+       "TeamID",
+       "Players",
+       "TeamID",
+       true
+      ]
+     ],
+     "open": "Team list",
+     "query": true,
+     "queries": [
+      {
+       "name": "Team list",
+       "of": [
+        "Teams",
+        "Players"
+       ],
+       "grid": [
+        [
+         "TeamName",
+         {
+          "sort": "Ascending"
+         }
+        ],
+        [
+         "PlayerName",
+         {
+          "table": "Players"
+         }
+        ]
+       ],
+       "view": "design"
+      }
+     ]
+    },
+    "explain": [
+     "There are 7 records, one for each player.",
+     "Red Foxes is there 3 times, because the team has 3 players.",
+     "The White Bears are missing, because they have no players."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Two tables with no line between them",
+     "why": "Access puts every team beside every player: 4 × 7 = 28 records.",
+     "right": "Make a relationship first"
+    },
+    {
+     "wrong": "Showing the foreign key to people",
+     "why": "Nobody knows what team 2 is.",
+     "right": "Show the name from the other table"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Who is your coach?",
+     "task": "<p>Make a query on both tables that shows <strong>PlayerName</strong> and <strong>Coach</strong>. Save it as <strong>Coach list</strong>.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true
+     },
+     "explain": "<p>PlayerName comes from Players and Coach comes from Teams. The order of the fields does not matter.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table Teams]",
+      "[Add table Players]",
+      "[Add field PlayerName]",
+      "[Add field Coach]",
+      "[Save Query1 as Coach list]"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "queries": [
+       {
+        "name": "Coach list",
+        "of": [
+         "Teams",
+         "Players"
+        ],
+        "grid": [
+         [
+          "PlayerName",
+          {
+           "table": "Players"
+          }
+         ],
+         [
+          "Coach"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "Only the Red Foxes",
+     "task": "<p>Make a query that shows <strong>PlayerName</strong> and <strong>ShirtNumber</strong>, only for the team <strong>Red Foxes</strong>. Do not show the team. Sort by <strong>ShirtNumber</strong>, Ascending. Save it as <strong>Red Foxes</strong>.</p>",
+     "starter": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true
+     },
+     "explain": "<p>The result is Fay 3, Ali 7 and Carl 10. TeamName is in the grid, but it has no tick in Show.</p>",
+     "do": [
+      "[Create a query in Design View]",
+      "[Add table Teams]",
+      "[Add table Players]",
+      "[Add field PlayerName]",
+      "[Add field ShirtNumber]",
+      "[Add field TeamName]",
+      "Column ShirtNumber: Sort = Ascending",
+      "Column TeamName: Criteria = Red Foxes, Show = No",
+      "[Save Query1 as Red Foxes]"
+     ],
+     "solution": {
+      "file": "sports-club",
+      "tables": [
+       {
+        "name": "Teams",
+        "fields": [
+         [
+          "TeamID",
+          "auto"
+         ],
+         [
+          "TeamName",
+          "text"
+         ],
+         [
+          "Coach",
+          "text"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Red Foxes",
+          "Ms Grant"
+         ],
+         [
+          2,
+          "Blue Owls",
+          "Mr Diaz"
+         ],
+         [
+          3,
+          "Green Frogs",
+          "Ms Patel"
+         ],
+         [
+          4,
+          "White Bears",
+          "Mr Stone"
+         ]
+        ]
+       },
+       {
+        "name": "Players",
+        "fields": [
+         [
+          "PlayerID",
+          "auto"
+         ],
+         [
+          "PlayerName",
+          "text"
+         ],
+         [
+          "TeamID",
+          "number"
+         ],
+         [
+          "ShirtNumber",
+          "number"
+         ]
+        ],
+        "rows": [
+         [
+          1,
+          "Ali",
+          1,
+          7
+         ],
+         [
+          2,
+          "Bea",
+          2,
+          4
+         ],
+         [
+          3,
+          "Carl",
+          1,
+          10
+         ],
+         [
+          4,
+          "Dana",
+          3,
+          1
+         ],
+         [
+          5,
+          "Emil",
+          2,
+          9
+         ],
+         [
+          6,
+          "Fay",
+          1,
+          3
+         ],
+         [
+          7,
+          "Gus",
+          3,
+          8
+         ]
+        ]
+       }
+      ],
+      "relate": [
+       "Teams",
+       "Players"
+      ],
+      "relations": [
+       [
+        "Teams",
+        "TeamID",
+        "Players",
+        "TeamID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "queries": [
+       {
+        "name": "Red Foxes",
+        "of": [
+         "Teams",
+         "Players"
+        ],
+        "grid": [
+         [
+          "PlayerName",
+          {
+           "table": "Players"
+          }
+         ],
+         [
+          "ShirtNumber",
+          {
+           "table": "Players",
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "TeamName",
+          {
+           "criteria": "\"Red Foxes\"",
+           "show": false
+          }
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "A query on two tables shows only the records that match.",
+    "An animal with no visits is not in the result."
+   ]
+  }
+ ]
+}

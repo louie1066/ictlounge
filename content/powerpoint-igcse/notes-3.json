@@ -1,0 +1,1361 @@
+{
+ "title": "Section 3 Notes: Objects on a Slide",
+ "summary": "Detailed notes for PowerPoint for IGCSE ICT Section 3: exact size and position, lines and arrows, callout boxes, symbols, tables from given data, and checking every object, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "exact-size-and-position",
+   "lesson": "exact-size-and-position",
+   "title": "Exact size and position",
+   "intro": "<p>You type four numbers in the Format pane: height, width, horizontal position and vertical position.</p><ul><li><strong>Horizontal position:</strong> from the left side of the slide.</li><li><strong>Vertical position:</strong> from the top of the slide.</li></ul><p>With <strong>Lock aspect ratio</strong> on, you type one side and the other side follows.</p>",
+   "terms": [
+    {
+     "term": "Format pane",
+     "say": "The tools at the side of the window where you type an exact size and position."
+    },
+    {
+     "term": "Lock aspect ratio",
+     "say": "A setting that keeps the proportions of an object. Type a new height, and the width changes too."
+    },
+    {
+     "term": "Distorted",
+     "say": "Stretched or squashed, so that it looks wrong."
+    }
+   ],
+   "steps": [
+    "Click the object.",
+    "Open the Format pane: the small arrow in the corner of the <strong>Size</strong> group.",
+    "For a picture, check that <strong>Lock aspect ratio</strong> is on.",
+    "Type the height or the width and press <kbd>Enter</kbd>.",
+    "Open <strong>Position</strong> and type both positions.",
+    "Look at the numbers again."
+   ],
+   "powerpoint": {
+    "path": "Picture Format (or Shape Format) > Size: the small arrow in the corner",
+    "note": "This opens the Format pane. <strong>Size</strong> has Height, Width and <strong>Lock aspect ratio</strong>. <strong>Position</strong> is under it. If a list there says <strong>From</strong>, keep <strong>Top Left Corner</strong>. On the slides here, the button <strong>Size &amp; Position</strong> opens the pane."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: check both numbers",
+    "note": "If the task gives a height <strong>and</strong> a width, type both and look at them again. With Lock aspect ratio on, the second number can change the first one."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/format-pane.svg",
+     "alt": "A slide with a penguin, and the Format pane beside it. The pane has a box for the height, a box for the width, a ticked Lock aspect ratio box, a box for the horizontal position and a box for the vertical position",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "powerpoint-igcse/lock-aspect-ratio.svg",
+     "alt": "The same penguin twice, 8 cm high and 6 cm wide. Both get a new height of 4 cm. With Lock aspect ratio on, the width becomes 3 cm and the penguin looks right. With the lock off, the width stays 6 cm and the penguin is distorted",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Half as high",
+    "intro": "<p>The frog is 9 cm high and 12 cm wide. Click it, open <strong>Size &amp; Position</strong> and type the height <strong>4.5</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "The pond",
+       "pics": [
+        {
+         "pic": "frog",
+         "x": 4,
+         "y": 6,
+         "w": 12,
+         "h": 9,
+         "alt": "A green frog on a leaf"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "exact"
+     ]
+    },
+    "explain": [
+     "The width is now 6 cm: half of 12.",
+     "The frog looks the same, only smaller.",
+     "Its top left corner did not move."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Taking the lock away to type a height and a width that do not fit together",
+     "why": "The picture gets distorted.",
+     "right": "Keep the lock on. Take it away only when the task gives you both numbers and they do not fit"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "To the left",
+     "task": "<p>Put the frog <strong>3 cm</strong> from the left. Do not change anything else.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The pond",
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 15,
+          "y": 6,
+          "w": 12,
+          "h": 9,
+          "alt": "A green frog on a leaf"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The pond",
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 3,
+          "y": 6,
+          "w": 12,
+          "h": 9,
+          "alt": "A green frog on a leaf"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>From the left is the horizontal position.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Save the frog",
+     "task": "<p>This frog is distorted. Make it <strong>9 cm</strong> high with its right proportions, <strong>10 cm</strong> from the left and <strong>6 cm</strong> from the top.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The pond",
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 5,
+          "y": 5,
+          "w": 20,
+          "h": 6,
+          "alt": "A green frog on a leaf",
+          "lk": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The pond",
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 10,
+          "y": 6,
+          "w": 12,
+          "h": 9,
+          "alt": "A green frog on a leaf"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>First Reset Picture &amp; Size, then turn the lock on and type the height. The width becomes 12 cm.</p>"
+    }
+   ],
+   "remember": [
+    "Type the exact size and position.",
+    "Keep Lock aspect ratio on for pictures, so that they are not distorted."
+   ]
+  },
+  {
+   "id": "lines-and-arrows",
+   "lesson": "lines-and-arrows",
+   "title": "Lines and arrows",
+   "intro": "<p>A line can divide a slide or go under a heading. An arrow goes from a word to the thing that it is about.</p><ul><li>A straight horizontal line is <strong>0 cm</strong> high.</li><li>A straight vertical line is <strong>0 cm</strong> wide.</li><li>The thickness is the <strong>weight</strong>, in points.</li></ul>",
+   "terms": [
+    {
+     "term": "Arrowhead",
+     "say": "The pointed end of an arrow. It shows which way to look."
+    },
+    {
+     "term": "Horizontal line",
+     "say": "A straight line that goes from left to right."
+    },
+    {
+     "term": "Vertical line",
+     "say": "A straight line that goes up and down."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Insert</strong>, then <strong>Shapes</strong>, then a line or an arrow.",
+    "Hold <kbd>Shift</kbd> and drag on the slide.",
+    "Choose the colour in <strong>Shape Outline</strong>.",
+    "Choose <strong>Weight</strong> there too.",
+    "Check which end has the arrowhead.",
+    "Type the exact size and position, if the task gives them."
+   ],
+   "powerpoint": {
+    "path": "Insert > Shapes > Lines",
+    "note": "Choose <strong>Line</strong> or <strong>Arrow</strong>, then drag on the slide. Hold <kbd>Shift</kbd> to keep it straight. On the slides here, a new line comes in the middle, and you drag its ends or type its size."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: slide or master slide?",
+    "note": "Exam papers often ask for the line on the <strong>master slide</strong>. Then it must be on every slide. Read the task carefully before you draw."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/lines-and-arrows.svg",
+     "alt": "A blue horizontal line, a green vertical line and a red arrow. The arrow starts at the label Tent and its arrowhead is at the tent. The start of the arrow is next to the words, and the end, with the arrowhead, is next to the thing that it points at",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Which way?",
+    "intro": "<p>Click the arrow. Then click <strong>Flip</strong> and choose <strong>Flip Horizontal</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "On the water",
+       "pics": [
+        {
+         "shape": "text",
+         "id": 1,
+         "x": 3,
+         "y": 10,
+         "w": 5,
+         "text": "Our boat",
+         "ts": 24
+        },
+        {
+         "shape": "arrow",
+         "id": 2,
+         "x": 9,
+         "y": 10.7,
+         "w": 6,
+         "h": 0,
+         "text": "",
+         "fill": "",
+         "line": "darkred",
+         "wt": 4.5,
+         "fx": true
+        },
+        {
+         "pic": "sailboat",
+         "x": 16,
+         "y": 6.5,
+         "w": 13.5,
+         "h": 9,
+         "alt": "A sailing boat on the sea"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "exact",
+      "outline",
+      "arrows"
+     ]
+    },
+    "explain": [
+     "Before, the arrowhead was next to the words.",
+     "Now it is at the boat.",
+     "The size and the place of the arrow did not change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Drawing the line without <kbd>Shift</kbd> and not looking at its height",
+     "why": "The line can go up or down a little. On a big screen everybody sees it.",
+     "right": "Hold <kbd>Shift</kbd>, or type the height 0"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A thicker line",
+     "task": "<p>Make the line under the heading <strong>dark red</strong> and <strong>4.5 pt</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the water",
+        "pics": [
+         {
+          "shape": "line",
+          "id": 1,
+          "x": 2.33,
+          "y": 4.85,
+          "w": 29.21,
+          "h": 0,
+          "text": "",
+          "fill": "",
+          "line": "blue",
+          "wt": 1
+         },
+         {
+          "pic": "sailboat",
+          "x": 10,
+          "y": 6.5,
+          "w": 13.5,
+          "h": 9,
+          "alt": "A sailing boat on the sea"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "exact",
+       "outline",
+       "arrows"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the water",
+        "pics": [
+         {
+          "shape": "line",
+          "id": 1,
+          "x": 2.33,
+          "y": 4.85,
+          "w": 29.21,
+          "h": 0,
+          "text": "",
+          "fill": "",
+          "line": "darkred",
+          "wt": 4.5
+         },
+         {
+          "pic": "sailboat",
+          "x": 10,
+          "y": 6.5,
+          "w": 13.5,
+          "h": 9,
+          "alt": "A sailing boat on the sea"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Both are in Shape Outline.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A new arrow",
+     "task": "<p>Draw an arrow from the words to the boat: <strong>blue</strong>, <strong>3 pt</strong>, <strong>7 cm</strong> wide, <strong>9 cm</strong> from the left, <strong>10.7 cm</strong> from the top.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the water",
+        "pics": [
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 3,
+          "y": 10,
+          "w": 5,
+          "text": "Our boat",
+          "ts": 24
+         },
+         {
+          "pic": "sailboat",
+          "x": 16,
+          "y": 6.5,
+          "w": 13.5,
+          "h": 9,
+          "alt": "A sailing boat on the sea"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "exact",
+       "shape",
+       "outline",
+       "arrows"
+      ],
+      "shapes": [
+       "line",
+       "arrow"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the water",
+        "pics": [
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 3,
+          "y": 10,
+          "w": 5,
+          "text": "Our boat",
+          "ts": 24
+         },
+         {
+          "pic": "sailboat",
+          "x": 16,
+          "y": 6.5,
+          "w": 13.5,
+          "h": 9,
+          "alt": "A sailing boat on the sea"
+         },
+         {
+          "shape": "arrow",
+          "id": 2,
+          "x": 9,
+          "y": 10.7,
+          "w": 7,
+          "h": 0,
+          "text": "",
+          "fill": "",
+          "line": "blue",
+          "wt": 3
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The height is 0, so the arrow is straight. Its arrowhead is on the boat.</p>"
+    }
+   ],
+   "remember": [
+    "Hold Shift while you draw to keep a line straight.",
+    "The arrowhead goes next to the thing you are pointing at."
+   ]
+  },
+  {
+   "id": "callout-boxes",
+   "lesson": "callout-boxes",
+   "title": "Callout boxes",
+   "intro": "<p>A callout is a box of words with a tip. The tip shows what the words are about. When you move the box, the tip moves with it. When you drag the yellow handle, only the tip moves.</p>",
+   "terms": [
+    {
+     "term": "Callout",
+     "say": "A box of words with a tip that points at something. The exam calls it a call-out box."
+    },
+    {
+     "term": "Yellow handle",
+     "say": "A small yellow dot on some shapes. On a callout, drag it to move the tip."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Insert</strong>, then <strong>Shapes</strong>, and look under <strong>Callouts</strong>.",
+    "Drag on the slide and type the words.",
+    "Choose the fill, and a text colour that is easy to read on it.",
+    "Put the box in its place.",
+    "Drag the <strong>yellow handle</strong> to the right thing.",
+    "Check that the box covers nothing."
+   ],
+   "powerpoint": {
+    "path": "Insert > Shapes > Callouts",
+    "note": "Rest the mouse on a shape to see its name. PowerPoint calls the rectangular one <strong>Speech Bubble: Rectangle</strong>. Then drag on the slide and type the words."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: call-out box",
+    "note": "The exam can say <strong>call-out box</strong>. A plain rectangle with a line is not the same thing."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/callout-box-then-tip.svg",
+     "alt": "Two pictures of the same slide with a giraffe and a callout that says I eat leaves. First, the box is moved to its place, and the tip moves with it and points at nothing. Then the yellow handle is dragged, so that only the tip moves, and it points at the head of the giraffe",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Point at the frog",
+    "intro": "<p>The tip points at nothing. Click the callout and drag the yellow handle to the frog.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "The pond",
+       "pics": [
+        {
+         "pic": "frog",
+         "x": 18,
+         "y": 6,
+         "w": 12,
+         "h": 9,
+         "alt": "A green frog on a leaf"
+        },
+        {
+         "shape": "cround",
+         "id": 1,
+         "x": 3,
+         "y": 6,
+         "w": 10,
+         "h": 3,
+         "text": "I live in the pond",
+         "fill": "paleyellow",
+         "line": "deep",
+         "ts": 20,
+         "tc": "black"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "exact",
+      "fill",
+      "look"
+     ]
+    },
+    "explain": [
+     "The box did not move.",
+     "Now everybody knows who is talking.",
+     "If you move the box later, move the tip again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "White words on a pale fill",
+     "why": "A new shape has white words. On pale yellow you can hardly see them.",
+     "right": "Choose black or another dark colour for the words"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Easy to read",
+     "task": "<p>Make the words in the callout <strong>black</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The pond",
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 18,
+          "y": 6,
+          "w": 12,
+          "h": 9,
+          "alt": "A green frog on a leaf"
+         },
+         {
+          "shape": "cround",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 10,
+          "h": 3,
+          "text": "I live in the pond",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 20,
+          "tx": 1.7,
+          "ty": 1
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "exact",
+       "fill",
+       "look"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The pond",
+        "pics": [
+         {
+          "pic": "frog",
+          "x": 18,
+          "y": 6,
+          "w": 12,
+          "h": 9,
+          "alt": "A green frog on a leaf"
+         },
+         {
+          "shape": "cround",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 10,
+          "h": 3,
+          "text": "I live in the pond",
+          "fill": "paleyellow",
+          "line": "deep",
+          "tx": 1.7,
+          "ty": 1,
+          "ts": 20,
+          "tc": "black"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Here the button is Text. In PowerPoint, it is Font Color on the Home tab.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The boat is talking",
+     "task": "<p>Add a <strong>rectangular callout</strong> with the words <strong>Come on board!</strong> Size: <strong>3 cm</strong> high and <strong>9 cm</strong> wide. Place: <strong>3 cm</strong> from the left, <strong>6 cm</strong> from the top. Its tip points at the boat.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the water",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 16,
+          "y": 6.5,
+          "w": 13.5,
+          "h": 9,
+          "alt": "A sailing boat on the sea"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "exact",
+       "shape",
+       "fill",
+       "look"
+      ],
+      "shapes": [
+       "crect",
+       "cround",
+       "coval"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the water",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 16,
+          "y": 6.5,
+          "w": 13.5,
+          "h": 9,
+          "alt": "A sailing boat on the sea"
+         },
+         {
+          "shape": "crect",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 9,
+          "h": 3,
+          "text": "Come on board!",
+          "fill": "teal",
+          "line": "deep",
+          "tx": 2.05,
+          "ty": 1.5
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>White words on dark teal are easy to read, so you can leave the colours as they are.</p>"
+    }
+   ],
+   "remember": [
+    "Put the callout box in its place first.",
+    "Then drag the yellow handle, so that the tip points at the right thing."
+   ]
+  },
+  {
+   "id": "symbols",
+   "lesson": "symbols",
+   "title": "Symbols",
+   "intro": "<p>Signs such as °, € and © are in the Symbol box. The symbol goes in at the cursor.</p><p>These codes are useful: <strong>00B0</strong> is °, <strong>20AC</strong> is €, <strong>00A9</strong> is ©, <strong>00A3</strong> is £, <strong>00BD</strong> is ½.</p>",
+   "terms": [
+    {
+     "term": "Symbol",
+     "say": "A sign that is not a normal letter or number, such as © or °."
+    },
+    {
+     "term": "Subset",
+     "say": "A group of symbols in the Symbol box, such as Currency Symbols."
+    },
+    {
+     "term": "Character code",
+     "say": "The code of a symbol. For example, ° is 00B0."
+    }
+   ],
+   "steps": [
+    "Click in the words, exactly where the symbol goes.",
+    "Choose <strong>Insert</strong>, then <strong>Symbol</strong>.",
+    "Choose a subset and click the symbol, or type its code.",
+    "Click <strong>Insert</strong>, then <strong>Close</strong>.",
+    "Check the spaces before and after it."
+   ],
+   "powerpoint": {
+    "path": "Insert > Symbol",
+    "note": "Click in the words first. Set <strong>Font</strong> to <strong>(normal text)</strong>, choose a <strong>Subset</strong>, click the symbol, then <strong>Insert</strong> and <strong>Close</strong>."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: copy every sign",
+    "note": "Look at the question paper again after you type. A letter o in place of ° is a typing mistake."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/symbol-box.svg",
+     "alt": "The Symbol box in PowerPoint. At the top are the font and the subset Latin-1 Supplement. The degree sign is chosen, and its character code is 00B0. Under the box, 20 with a small letter o and C is wrong, and 20 with the degree sign and C is right",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Half a litre",
+    "intro": "<p>Click just before the word <strong>litre</strong>. Insert <strong>½</strong> and type a space after it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Hot chocolate",
+       "body": [
+        "You need litre of milk",
+        "Heat it to 70 °C"
+       ]
+      }
+     ],
+     "tools": [
+      "symbol"
+     ]
+    },
+    "explain": [
+     "The line says: You need ½ litre of milk.",
+     "½ is one symbol, not a 1, a / and a 2.",
+     "It is in the subset Latin-1 Supplement."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing (c) or a small o",
+     "why": "It only looks like the sign. PowerPoint sometimes changes (c) for you, but not always.",
+     "right": "Insert the real symbol and look at the line again"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How cold?",
+     "task": "<p>Make line 1 say: <strong>The freezer is at -18 °C</strong></p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "In the kitchen",
+        "body": [
+         "The freezer is at -18 C",
+         "Close the door"
+        ]
+       }
+      ],
+      "tools": [
+       "symbol"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "In the kitchen",
+        "body": [
+         "The freezer is at -18 °C",
+         "Close the door"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click just before the C, then insert the symbol.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three signs",
+     "task": "<p>Make the lines say: <strong>Pizza €9</strong>, <strong>½ pizza €5</strong> and <strong>© Corner Pizza</strong></p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our menu",
+        "body": [
+         "Pizza 9",
+         " pizza 5",
+         " Corner Pizza"
+        ]
+       }
+      ],
+      "tools": [
+       "symbol"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our menu",
+        "body": [
+         "Pizza €9",
+         "½ pizza €5",
+         "© Corner Pizza"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>There is no space between € and the number.</p>"
+    }
+   ],
+   "remember": [
+    "Choose Insert, then Symbol.",
+    "Do not use a letter that only looks like the symbol."
+   ]
+  },
+  {
+   "id": "tables-from-given-data",
+   "lesson": "tables-from-given-data",
+   "title": "Tables from given data",
+   "intro": "<p>Count the rows and columns on the question paper first. The headings are a row too. Then insert the table, type the words and check every cell.</p><p>Select cells before you change them: <strong>Table Layout</strong> &gt; <strong>Select</strong>. Shading is in <strong>Table Design</strong>, and alignment is in <strong>Table Layout</strong>.</p>",
+   "terms": [
+    {
+     "term": "Cell shading",
+     "say": "The colour behind the words in a cell."
+    },
+    {
+     "term": "Vertical alignment",
+     "say": "Where the words sit in a cell: top, middle or bottom."
+    },
+    {
+     "term": "Merge cells",
+     "say": "To join two or more cells to make one bigger cell."
+    }
+   ],
+   "steps": [
+    "Count the columns and the rows, with the headings.",
+    "Choose <strong>Insert</strong>, then <strong>Table</strong>.",
+    "Type the words. Press <kbd>Tab</kbd> for the next cell.",
+    "Select the cells and set shading and alignment.",
+    "Set the width and the position of the table.",
+    "Check each cell against the data."
+   ],
+   "powerpoint": {
+    "title": "Practice task in PowerPoint: merge cells",
+    "path": "Table Layout > Merge Cells",
+    "note": "1. Insert a table with <strong>3 columns</strong> and <strong>3 rows</strong>. 2. Drag over the three cells of the <strong>top row</strong>. 3. Click <strong>Table Layout</strong> &gt; <strong>Merge Cells</strong>. 4. Type <strong>Opening times</strong> in the new wide cell and center it. 5. Click <strong>Split Cells</strong> to see how you can go back. Merge cells only when a task asks for it, because they are harder to follow with a screen reader."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: 100% accurate",
+    "note": "Put your finger on the paper and check one cell at a time. One wrong price or one wrong letter can lose the mark."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/from-data-to-table.svg",
+     "alt": "Four steps. 1, count: the data has 2 columns and 3 rows. 2, insert an empty table of that size. 3, fill in: type each word in its cell. 4, check cell by cell against the data",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One column",
+    "intro": "<p>Click in the column <strong>Room</strong>. Choose <strong>Select</strong> &gt; <strong>Select Column</strong>, then <strong>Shading</strong> &gt; <strong>Pale Blue</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "After school",
+       "pics": [
+        {
+         "table": [
+          [
+           "Club",
+           "Room"
+          ],
+          [
+           "Chess",
+           "12"
+          ],
+          [
+           "Drama",
+           "Hall"
+          ]
+         ],
+         "id": 1,
+         "x": 6,
+         "y": 6,
+         "w": 20,
+         "rh": 2,
+         "ts": 20
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "cells",
+      "exact",
+      "talign",
+      "tshade",
+      "tvalign"
+     ]
+    },
+    "explain": [
+     "The whole column changed, with its heading.",
+     "Here the words turned dark, so that you can read them.",
+     "In PowerPoint you may have to change the font colour yourself."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Forgetting the headings when you count",
+     "why": "The table is one row too short.",
+     "right": "Count the headings as the first row"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "In the middle",
+     "task": "<p>Put all the words in the <strong>middle</strong> of their cells (vertical alignment).</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "After school",
+        "pics": [
+         {
+          "table": [
+           [
+            "Club",
+            "Room"
+           ],
+           [
+            "Chess",
+            "12"
+           ],
+           [
+            "Drama",
+            "Hall"
+           ]
+          ],
+          "id": 1,
+          "x": 6,
+          "y": 6,
+          "w": 20,
+          "rh": 2,
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells",
+       "exact",
+       "talign",
+       "tshade",
+       "tvalign"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "After school",
+        "pics": [
+         {
+          "table": [
+           [
+            "Club",
+            "Room"
+           ],
+           [
+            "Chess",
+            "12"
+           ],
+           [
+            "Drama",
+            "Hall"
+           ]
+          ],
+          "id": 1,
+          "x": 6,
+          "y": 6,
+          "w": 20,
+          "rh": 2,
+          "ts": 20,
+          "va": [
+           [
+            "m",
+            "m"
+           ],
+           [
+            "m",
+            "m"
+           ],
+           [
+            "m",
+            "m"
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose Select Table first, then Align Middle.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "One more club",
+     "task": "<p>Add a row at the end: <strong>Judo</strong>, <strong>Gym</strong>. Shade only this row in <strong>pale yellow</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "After school",
+        "pics": [
+         {
+          "table": [
+           [
+            "Club",
+            "Room"
+           ],
+           [
+            "Chess",
+            "12"
+           ],
+           [
+            "Drama",
+            "Hall"
+           ]
+          ],
+          "id": 1,
+          "x": 6,
+          "y": 6,
+          "w": 20,
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells",
+       "rows",
+       "exact",
+       "tshade"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "After school",
+        "pics": [
+         {
+          "table": [
+           [
+            "Club",
+            "Room"
+           ],
+           [
+            "Chess",
+            "12"
+           ],
+           [
+            "Drama",
+            "Hall"
+           ],
+           [
+            "Judo",
+            "Gym"
+           ]
+          ],
+          "id": 1,
+          "x": 6,
+          "y": 6,
+          "w": 20,
+          "ts": 20,
+          "sh": [
+           [
+            "",
+            ""
+           ],
+           [
+            "",
+            ""
+           ],
+           [
+            "",
+            ""
+           ],
+           [
+            "paleyellow",
+            "paleyellow"
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Press Tab in the last cell to make a new row.</p>"
+    }
+   ],
+   "remember": [
+    "Count the rows and columns before you insert a table.",
+    "Then check every cell against the data you were given."
+   ]
+  },
+  {
+   "id": "check-every-object",
+   "lesson": "check-every-object",
+   "title": "Check every object",
+   "intro": "<p>Before you save, ask three questions about every slide:</p><ul><li><strong>Overlap:</strong> does an object cover words or another object?</li><li><strong>Edges:</strong> is a part of an object off the slide?</li><li><strong>Alt text:</strong> does every object that gives information have it?</li></ul>",
+   "terms": [
+    {
+     "term": "Off the slide",
+     "say": "Past the edge of the slide. This part does not show in the slide show or on paper."
+    },
+    {
+     "term": "Alt Text pane",
+     "say": "The box where you type alt text. Right-click an object and choose View Alt Text."
+    }
+   ],
+   "steps": [
+    "Start at slide 1.",
+    "Look for objects that cover something. Move them.",
+    "Look at the four edges. Move or resize what hangs over.",
+    "Right-click each picture, arrow, callout and table, and choose <strong>View Alt Text</strong>.",
+    "Mark lines that are only there to look nice as <strong>decorative</strong>.",
+    "Go to the next slide."
+   ],
+   "powerpoint": {
+    "path": "Right-click the object > View Alt Text",
+    "note": "Type one or two sentences. For a line that is only there to look nice, tick <strong>Mark as decorative</strong>."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: overlap",
+    "note": "Mark schemes often say that a line, a picture or a chart must not cover anything. Look at every slide before you save."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/three-checks.svg",
+     "alt": "Three checks for every slide. 1, overlap: does an object cover any words? The picture shows a yellow box on top of a bullet. 2, edges: is any part off the slide? The picture shows an apple that hangs over the edge. 3, alt text: can a screen reader say what it shows? The picture shows a dog with the words A brown dog on the grass",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Find two problems",
+    "intro": "<p>Look at this slide. One object is off the slide, and one covers a bullet. Drag both to a good place.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our garden",
+       "body": [
+        "We grow apples",
+        "Come and pick some"
+       ],
+       "pics": [
+        {
+         "pic": "apple",
+         "x": 30.5,
+         "y": 9,
+         "w": 6,
+         "h": 6,
+         "alt": "A red apple"
+        },
+        {
+         "shape": "round",
+         "id": 1,
+         "x": 6,
+         "y": 6.4,
+         "w": 8,
+         "h": 3,
+         "text": "Free on Friday",
+         "fill": "paleyellow",
+         "line": "deep",
+         "ts": 20,
+         "tc": "black"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "exact",
+      "place",
+      "alt"
+     ]
+    },
+    "explain": [
+     "The apple hangs off the right side.",
+     "The yellow shape covers the second bullet.",
+     "There is a lot of free space under the bullets."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Checking only the slide that you changed last",
+     "why": "An object on another slide can still cover something.",
+     "right": "Look at every slide, from the first to the last"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say what it shows",
+     "task": "<p>Give the apple the alt text <strong>A red apple</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our garden",
+        "pics": [
+         {
+          "pic": "apple",
+          "x": 13,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "alt": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "exact",
+       "alt"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our garden",
+        "pics": [
+         {
+          "pic": "apple",
+          "x": 13,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "alt": "A red apple"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>One short sentence or a few words are enough.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only for show",
+     "task": "<p>The green line is too long: a part is off the slide. Make it <strong>29.21 cm</strong> wide. Then mark it as <strong>decorative</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our garden",
+        "pics": [
+         {
+          "shape": "line",
+          "id": 1,
+          "x": 2.33,
+          "y": 4.85,
+          "w": 40,
+          "h": 0,
+          "text": "",
+          "fill": "",
+          "line": "darkgreen",
+          "wt": 3
+         },
+         {
+          "pic": "apple",
+          "x": 13,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "alt": "A red apple"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "exact",
+       "alt",
+       "outline"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our garden",
+        "pics": [
+         {
+          "shape": "line",
+          "id": 1,
+          "x": 2.33,
+          "y": 4.85,
+          "w": 29.21,
+          "h": 0,
+          "text": "",
+          "fill": "",
+          "line": "darkgreen",
+          "wt": 3,
+          "deco": true
+         },
+         {
+          "pic": "apple",
+          "x": 13,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "alt": "A red apple"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The line gives no information, so a screen reader can skip it.</p>"
+    }
+   ],
+   "remember": [
+    "Look at every slide.",
+    "Nothing covers words, nothing is off the slide, and every object that gives information has alt text."
+   ]
+  }
+ ]
+}

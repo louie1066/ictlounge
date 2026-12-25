@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The Relationships window shows the tables Animals and Visits as two boxes with their fields. The primary key of each table has a key sign. There is no line between them yet</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The Relationships window</text>
+  <rect x="16" y="58" width="608" height="300" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <path d="M16 96V68a10 10 0 0 1 10-10h588a10 10 0 0 1 10 10v28z" fill="#a4373a"/>
+  <text x="34" y="84" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Relationships</text>
+  <rect x="48" y="116" width="200" height="218" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M48 154V122a6 6 0 0 1 6 -6h188a6 6 0 0 1 6 6v32z" fill="#a4373a"/>
+  <text x="148.0" y="143" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Animals</text>
+  <g transform="translate(57 165.0) scale(0.9)" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="round"><circle cx="6" cy="7" r="5"/><path d="M11 7H25M20 7v5M25 7v5"/></g>
+  <text x="86" y="179.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">AnimalID</text>
+  <text x="86" y="215.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">AnimalName</text>
+  <text x="86" y="251.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Species</text>
+  <text x="86" y="287.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Age</text>
+  <text x="86" y="323.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Fee</text>
+  <rect x="392" y="116" width="200" height="218" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M392 154V122a6 6 0 0 1 6 -6h188a6 6 0 0 1 6 6v32z" fill="#a4373a"/>
+  <text x="492.0" y="143" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Visits</text>
+  <g transform="translate(401 165.0) scale(0.9)" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="round"><circle cx="6" cy="7" r="5"/><path d="M11 7H25M20 7v5M25 7v5"/></g>
+  <text x="430" y="179.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">VisitID</text>
+  <text x="430" y="215.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">AnimalID</text>
+  <text x="430" y="251.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">VisitDate</text>
+  <text x="430" y="287.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Reason</text>
+  <text x="430" y="323.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Cost</text>
+  <text x="320" y="210" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no line</text>
+  <text x="320" y="236" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">yet</text>
+  <rect x="16" y="378" width="608" height="84" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="412" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each table is a box with its fields.</text>
+  <text x="320" y="444" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The key sign shows the primary key.</text>
+</svg>
