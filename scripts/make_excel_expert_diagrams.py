@@ -1997,6 +1997,61 @@ def section_9():
     write("copy-a-module.svg", svg(alt, parts + banner("Now each workbook has its own copy")))
 
 
+def flag(x, y, s=1.0):
+    return [f'<path d="M{x} {y}v{-46 * s:.0f}" stroke="{INK}" stroke-width="4"/><path d="M{x} {y - 46 * s:.0f}h{34 * s:.0f}l{-9 * s:.0f} {12 * s:.0f}l{9 * s:.0f} {12 * s:.0f}h{-34 * s:.0f}z" fill="#dc2626" stroke="{INK}" stroke-width="2"/>']
+
+
+def section_10():
+    # Course page picture
+    alt = "A clock with 50 minutes, a list of tasks with ticks and one flag, and a bar for each exam area"
+    parts = [f'<circle cx="98" cy="108" r="78" fill="#ffffff" stroke="{INK}" stroke-width="6"/><path d="M98 108V52M98 108L58 85" stroke="{INK}" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="98" cy="108" r="7" fill="{INK}"/>', text(98, 226, "50 minutes", size=26, bold=True)]
+    for k, t in enumerate(("Task 1", "Task 2", "Task 3")):
+        parts += pill(206, 26 + k * 62, 250, t, AMBER if k == 1 else GREEN, h=52, size=25)
+        parts += flag(420, 100 + 34) if k == 1 else [text(428, 62 + k * 62, "\u2713", size=32, bold=True)]
+    for k, (w, col) in enumerate(((60, BLUE), (130, GREEN), (110, AMBER), (110, RED))):
+        parts.append(f'<rect x="{26 + (0, 72, 214, 336)[k]}" y="258" width="{w}" height="50" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>')
+    write("section-10-practice-exams.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. The exam screen
+    alt = "The exam screen. At the top is a workbook. Under it is a panel with the time left, three task tabs and the text of the task"
+    parts = [f'<rect x="20" y="20" width="600" height="440" rx="8" fill="#ffffff" stroke="{INK}" stroke-width="3"/>', *pill(20, 20, 600, "The workbook (Excel)", GREEN, h=48, size=24),
+             *tbl(110, 90, [150, 110, 110], [["Book", "Kind", "Copies"], ["The Salt Road", "Crime", "3"], ["Moth Winter", "Travel", "2"]], h=42, size=21, arrows=False),
+             f'<rect x="21" y="248" width="598" height="211" fill="#f3f4f6"/><path d="M20 248H620" stroke="{INK}" stroke-width="3"/>', text(40, 286, "Exam panel", size=24, bold=True, anchor="start"), *pill(450, 260, 150, "42:10 left", AMBER, h=42, size=22)]
+    for k in range(3):
+        parts += pill(40 + k * 122, 314, 112, f"Task {k + 1}", BLUE if k == 0 else WHITE_BOX, h=44, size=22)
+    parts += [f'<rect x="40" y="370" width="560" height="70" fill="#ffffff" stroke="{INK}" stroke-width="2"/>', text(58, 414, "Show only the crime books.", size=25, anchor="start")]
+    write("exam-screen.svg", svg(alt, parts))
+
+    # L1, 2. Four areas
+    alt = "Four bars. Workbook options 10 to 15 percent, data 30 to 35 percent, formulas and macros 25 to 30 percent, charts and tables 25 to 30 percent"
+    parts = [text(320, 40, "How much of the exam?", size=26, bold=True)]
+    for k, (t, a, b, col) in enumerate((("Workbook options", 10, 15, BLUE), ("Manage and format data", 30, 35, GREEN), ("Formulas and macros", 25, 30, AMBER), ("Charts and tables", 25, 30, RED))):
+        y = 64 + k * 84
+        parts += [text(24, y + 22, t, size=23, bold=True, anchor="start"), f'<rect x="24" y="{y + 32}" width="{b * 12}" height="34" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>', text(24 + b * 12 + 14, y + 58, f"{a}-{b}%", size=25, bold=True, anchor="start")]
+    write("four-exam-areas.svg", svg(alt, parts + banner("Data is the biggest part")))
+
+    # L1, 3. Read the task
+    alt = "A task text with three marked parts: the cells D2 to D4, the title Games lost, and the word only"
+    parts = [text(320, 40, "Look for three things", size=26, bold=True)]
+    for k, (a, hot, b, why, col) in enumerate((("In", "D2:D4", ", work out ...", "The place", BLUE), ("The title is", "Games lost", ".", "The exact words", AMBER), ("Change", "only", "column B.", "The limit", RED))):
+        y = 64 + k * 112
+        parts += [box(20, y, 600, 98, WHITE_BOX, rx=10, sw=2)]
+        w1, w2 = {"In": 36, "The title is": 134, "Change": 100}[a], {"D2:D4": 96, "Games lost": 156, "only": 78}[hot]
+        parts += [text(40, y + 60, a, size=25, anchor="start"), box(40 + w1, y + 26, w2, 48, col, rx=6, sw=2), text(40 + w1 + w2 / 2, y + 60, hot, size=25, bold=True), text(48 + w1 + w2, y + 60, b, size=25, anchor="start"), text(602, y + 60, why, size=22, bold=True, anchor="end")]
+    write("read-the-task.svg", svg(alt, parts + banner("Read all of it before you click")))
+
+    # L1, 4. Mark and come back
+    alt = "Four tasks in a row. Task 2 has a flag. An arrow goes on to tasks 3 and 4, and then back to task 2"
+    parts = [text(320, 40, "One hard task is not the end", size=26, bold=True)]
+    for k in range(4):
+        hard = k == 1
+        parts += [box(24 + k * 152, 150, 132, 100, AMBER if hard else GREEN, rx=10, sw=3), text(90 + k * 152, 192, f"Task {k + 1}", size=25, bold=True), text(90 + k * 152, 230, "skip" if hard else "\u2713", size=25, bold=True)]
+        if k < 3:
+            parts.append(arrow(f"M{156 + k * 152} 200H{174 + k * 152}", width=4))
+    parts += [*flag(228, 146), text(278, 122, "Review", size=22, bold=True, anchor="start"), arrow("M546 254V330H242V260", width=6), text(394, 368, "then come back", size=25, bold=True)]
+    write("mark-and-come-back.svg", svg(alt, parts + banner("Easy marks first")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -2012,3 +2067,4 @@ if __name__ == "__main__":
     section_8()
     section_8b()
     section_9()
+    section_10()

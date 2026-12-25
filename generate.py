@@ -7521,6 +7521,10 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: an Access task needs \"base\", \"checks\" and \"solution\" (a list of steps)")
                     if step.get("access") and not any(step["access"].get(k) for k in ("path", "win", "mouse")):
                         sys.exit(f"{where}: an \"access\" box needs a ribbon \"path\", a Windows shortcut \"win\" or a \"mouse\" line")
+                if step.get("exam") and not (lesson.get("exam") and step["type"] == "code" and step["exam"]["area"] in [a["id"] for a in lesson["exam"]["areas"]]
+                                             and any(f'"id": "{step["exam"]["study"].split("/")[-1]}"' in f.read_text(encoding="utf-8")
+                                                     for f in (ROOT / "content" / (step["exam"]["study"].split("/")[-2] if "/" in step["exam"]["study"] else slug)).glob("section-*.json"))):
+                    sys.exit(f"{where}: an exam task needs a lesson with \"exam\", a known \"area\" and a \"study\" lesson that exists")
                 if course["lang"] == "sheet":   # Excel Basic: spreadsheet tasks and examples
                     if not set((step.get("sheet") or {}).get("adv", [])) <= SHEET_ADV_OPTIONS:
                         sys.exit(f"{where}: \"adv\" is a list of these: {', '.join(sorted(SHEET_ADV_OPTIONS))}")
@@ -8643,7 +8647,11 @@ def pc_step_html(lesson, number, step):
         body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
         body += pc_in_excel(step.get("excel")) + pc_in_word(step.get("word")) + pc_in_powerpoint(step.get("powerpoint")) + pc_in_access(step.get("access"))
         body += pc_practice_files({"practice": step["practice"]}) if isinstance(step.get("practice"), dict) else ""   # Excel Basic: "Now try it in Excel"
-        body += pc_remember(step.get("remember", []))
+        body += pc_remember(step.get("remember", [])) if step.get("exam_part") != "result" else ""
+        if step.get("exam_part"):   # Excel Expert, Section 10: the start and the result of a practice exam (js/excel-exam.js)
+            body += (f'<div data-exam-{step["exam_part"]}></div>\n<noscript><p class="tool-noscript">The practice exam needs JavaScript. '
+                     'Turn JavaScript on in your browser and reload the page.</p></noscript>')
+            body += pc_remember(step.get("remember", [])) if step["exam_part"] == "result" else ""   # under the marks
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)
@@ -8793,8 +8801,18 @@ def pc_step_html(lesson, number, step):
         body += f'<div class="pc-remember-later">{pc_remember(step["remember"])}</div>\n'
     project = " pc-step--project" if step.get("project") else ""
     optional = " data-pc-optional" if step.get("optional") else ""   # an extra task: Continue works without it
+    if step.get("exam"):   # a task of a practice exam: Continue always works, and js/excel-exam.js reads these
+        ex = step["exam"]
+        optional = (f' data-pc-optional data-exam-project="{ex["project"]}" data-exam-name="{esc(lesson["exam"]["projects"][ex["project"] - 1])}" data-exam-task="{ex["task"]}"'
+                    f' data-exam-area="{ex["area"]}" data-exam-study="{ex["study"]}" data-exam-study-title="{esc(ex["study_title"])}"')
     return (f'<section class="pc-step pc-step--{kind}{project}" data-pc-step="{kind}"{optional} aria-labelledby="pc-step-{sid}">\n'
             f'<h2 class="pc-step-title" id="pc-step-{sid}">{esc(title)}</h2>\n{body}</section>\n')
+
+
+def pc_exam_data(lesson):
+    """A practice exam (Excel Expert, Section 10): the minutes, the goal and the areas for js/excel-exam.js."""
+    exam = lesson.get("exam")
+    return f' data-exam="{esc(json.dumps({k: exam[k] for k in ("minutes", "goal", "areas")}))}"' if exam else ""
 
 
 def pc_side(section, current):
@@ -8909,7 +8927,7 @@ def pycourse_lesson_content(section, lesson):
                  else '<a class="quiz-button pc-next pc-gold" href="index.html">Back to all sections</a>')
     return (
         '<div class="lesson-layout">\n<article class="lesson">\n'
-        f'<section class="lesson-card lesson-head pc-lesson" data-pc-lesson="{lesson["id"]}">\n'
+        f'<section class="lesson-card lesson-head pc-lesson" data-pc-lesson="{lesson["id"]}"{pc_exam_data(lesson)}>\n'
         f'<p class="breadcrumb lesson-crumb">{crumb}</p>\n'
         f'<p class="pc-kicker">Section {section["number"]} &middot; Lesson {number} of {len(section["lessons"])}</p>\n'
         f'<h1>{esc(lesson["title"])}</h1>\n<p class="lead no-clamp">{esc(lesson["summary"])}</p>\n'
@@ -9300,7 +9318,7 @@ def pc_scripts(course, start=False):
               ('<script src="../js/sql-run.js" defer></script>\n  ' if course["slug"] == "php-course-2" else "") + '<script src="../js/php-run.js" defer></script>\n  ' if course["lang"] == "php" else   # PHP Basic: PHP in a worker
               '<link rel="stylesheet" href="../css/basic-course.css">\n  <script src="../js/basic-run.js" defer></script>\n  <script src="../js/basic-screen.js" defer></script>\n  ' if course["lang"] == "basic" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
-              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  <script src="../js/excel-vba.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
+              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  <script src="../js/excel-vba.js" defer></script>\n  <script src="../js/excel-exam.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
               '<script src="../js/logic-expression.js" defer></script>\n  <script src="../js/logic-scenes.js" defer></script>\n  ' if course["lang"] == "logic" else
               "".join(f'<script src="../js/flowchart-{name}.js" defer></script>\n  ' for name in ("core", "scenes", "board")) if course["lang"] == "flow" else
               '<script src="../js/word-course.js" defer></script>\n  ' + ('<script src="../js/powerpoint-igcse.js" defer></script>\n  ' if course["slug"] == "powerpoint-igcse" else "") if course["lang"] == "slides" else "")   # SQL Basic: SQLite in a worker

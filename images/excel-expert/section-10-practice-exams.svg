@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A clock with 50 minutes, a list of tasks with ticks and one flag, and a bar for each exam area</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <circle cx="98" cy="108" r="78" fill="#ffffff" stroke="#1e293b" stroke-width="6"/><path d="M98 108V52M98 108L58 85" stroke="#1e293b" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="98" cy="108" r="7" fill="#1e293b"/>
+  <text x="98" y="226" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">50 minutes</text>
+  <rect x="206" y="26" width="250" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="331.0" y="60.75" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Task 1</text>
+  <text x="428" y="62" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓</text>
+  <rect x="206" y="88" width="250" height="52" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="331.0" y="122.75" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Task 2</text>
+  <path d="M420 134v-46" stroke="#1e293b" stroke-width="4"/><path d="M420 88h34l-9 12l9 12h-34z" fill="#dc2626" stroke="#1e293b" stroke-width="2"/>
+  <rect x="206" y="150" width="250" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="331.0" y="184.75" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Task 3</text>
+  <text x="428" y="186" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">✓</text>
+  <rect x="26" y="258" width="60" height="50" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="98" y="258" width="130" height="50" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="240" y="258" width="110" height="50" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="362" y="258" width="110" height="50" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+</svg>

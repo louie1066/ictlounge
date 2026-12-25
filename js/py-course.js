@@ -1301,6 +1301,7 @@
     var donePanel = lesson.querySelector("[data-pc-done]");
     var passed = steps.map(function (s, i) { return i < (progress.reached[id] || 0) || s.getAttribute("data-pc-step") === "learn" || s.hasAttribute("data-pc-optional"); });   // an optional task never locks Continue
     var current = 0;
+    var exam = null;   // Excel Expert, Section 10: a practice exam (js/excel-exam.js)
 
     lesson.classList.add("pc-js");
     var top = el("div", "pc-progress");
@@ -1354,6 +1355,7 @@
       backBtn.disabled = i === 0;
       nextBtn.textContent = i === steps.length - 1 ? "Finish lesson ✓" : "Continue →";
       cheatUpTo(i);   // the cheat sheet shows this lesson's code up to this screen
+      if (exam) { exam.shown(i); }
       update();
       if (focus) {
         var title = steps[i].querySelector(".pc-step-title");
@@ -1433,6 +1435,11 @@
       step.querySelectorAll("[data-pc-try]").forEach(initTry);
     });
 
+    if (lesson.hasAttribute("data-exam") && window.ExcelExam) {
+      exam = window.ExcelExam.init(lesson, { el: el, steps: steps, stepsBox: stepsBox, show: show, progress: progress, saveProgress: saveProgress, writeProgress: writeProgress });
+      show(exam.first, false);
+      return;
+    }
     var resume = Math.min(progress.reached[id] || 0, steps.length - 1);
     show(progress.done[id] ? 0 : resume, false);
   }
