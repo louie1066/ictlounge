@@ -166,6 +166,17 @@
     next();
   }
 
+  // A colour square followed by its hex code. hex is six hexadecimal digits.
+  function swatch(hex) {
+    var box = el("span", "nt-swatch");
+    var square = el("span", "nt-square");
+    square.style.backgroundColor = "#" + hex;
+    square.setAttribute("aria-hidden", "true");
+    box.appendChild(square);
+    box.appendChild(el("span", "nt-code", "#" + hex));
+    return box;
+  }
+
   /* ---------- Number Base Converter ---------- */
 
   var NAMES = { 2: "binary", 8: "octal", 10: "denary", 16: "hexadecimal" };
@@ -391,6 +402,20 @@
       asciiRow.appendChild(asciiCell);
       asciiRow.appendChild(asciiCopyCell);
       results.appendChild(asciiRow);
+      if (value <= BigInt(0xFFFFFF)) {
+        var hex = pad(value.toString(16).toUpperCase(), 6);
+        var colourRow = el("tr");
+        var colourHead = el("th", "", "Hex colour");
+        colourHead.setAttribute("scope", "row");
+        var colourCell = el("td");
+        colourCell.appendChild(swatch(hex));
+        var colourCopy = el("td", "nt-copy-cell");
+        colourCopy.appendChild(copyButton(function () { return "#" + hex; }));
+        colourRow.appendChild(colourHead);
+        colourRow.appendChild(colourCell);
+        colourRow.appendChild(colourCopy);
+        results.appendChild(colourRow);
+      }
       resultsWrap.hidden = false;
 
       var answer = toBase ? value.toString(toBase).toUpperCase() : ascii.shown;
@@ -766,6 +791,7 @@
         (uni ? "Some characters are not in ASCII, so this text needs Unicode."
           : ext ? "Some characters are only in extended ASCII, so this text needs " + bytes + " byte" + (bytes === 1 ? "" : "s") + " (" + bytes * 8 + " bits)."
             : "Every character is in ASCII. With 8 bits for each character the text needs " + bytes + " byte" + (bytes === 1 ? "" : "s") + " (" + bytes * 8 + " bits)."));
+      if (!ext) { details.appendChild(colourStrip(chars.slice(0, SHOW))); }
       details.appendChild(bitPicture(chars.slice(0, 12)));
       details.appendChild(codesTable(chars.slice(0, SHOW)));
       if (chars.length > SHOW) { note("The table shows the first " + SHOW + " characters. The result box has all of them."); }
@@ -793,6 +819,23 @@
         setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
       });
       return btn;
+    }
+
+    // Three characters are three bytes: one each for red, green and blue. Spare bytes are 00.
+    function colourStrip(chars) {
+      var box = el("div");
+      box.appendChild(el("p", "nt-step-title", "Your text as hex colours (3 characters make 1 colour)"));
+      var list = el("div", "nt-colours");
+      for (var i = 0; i < chars.length; i += 3) {
+        var group = chars.slice(i, i + 3);
+        var hex = group.map(function (ch) { return pad(ch.codePointAt(0).toString(16).toUpperCase(), 2); }).join("");
+        while (hex.length < 6) { hex += "00"; }
+        var item = swatch(hex);
+        item.appendChild(el("span", "nt-colourtext", "“" + group.join("") + "”"));
+        list.appendChild(item);
+      }
+      box.appendChild(list);
+      return box;
     }
 
     // Each character drawn as a row of squares: filled for 1, empty for 0.

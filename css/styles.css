@@ -5036,6 +5036,10 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .nt-px { width: 1.1rem; aspect-ratio: 1; min-width: 0; border: 1px solid var(--border); border-radius: 3px; }
 .nt-px.is-on { background: var(--accent-cyan); border-color: var(--accent-cyan); }
 .nt-px.nt-gap { margin-left: 8px; }
+.nt-swatch { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nt-square { flex: none; width: 1.6rem; height: 1.6rem; border: 1px solid var(--border); border-radius: 4px; }
+.nt-colours { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.nt-colourtext { color: var(--text-muted); white-space: pre; }
 .nt-boxhead { display: flex; align-items: flex-end; justify-content: space-between; min-height: 32px; margin-bottom: 4px; }
 .nt-boxhead label { margin: 0; }
 .nt-conv .nt-big { font-family: Consolas, monospace; font-size: 1.2rem; }
