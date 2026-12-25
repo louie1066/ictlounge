@@ -368,11 +368,11 @@ LESSONS = [
                  ("<strong>4</strong>", link("range-and-length-checks", "Range and Length Checks")), heads=("Question", "Lesson"))),
     remember(5, "Set B is done. You can write and change algorithms for marks.")]},
 
- {"id": "final-quiz", "title": "Final Quiz and Certificate", "summary": "Answer 12 questions from all five sections and get your certificate.",
+ {"id": "final-quiz", "title": "Final Quiz and Certificate", "summary": "Answer 12 questions from Sections 1 to 5 and get your certificate.",
   "certificate": True, "certificate_text": "and answered two sets of exam-style questions on flowcharts, trace tables and pseudocode.", "steps": [
     learn("One last challenge",
           "<p>You began this course with a cake stall. Now you can plan, draw, trace, correct and test algorithms.</p>"
-          "<p>There are 12 questions, from all five sections. You can try each one again until it is right.</p>"
+          "<p>There are 12 questions, from Sections 1 to 5. You can try each one again until it is right.</p>"
           "<p>Your certificate is waiting at the end. Good luck!</p>"),
     quiz("You draw a flowchart for a new program. Which stage of the life cycle is this?", ["Design", "Analysis", "Coding", "Testing"], 1, "In the design stage you plan the program. Flowcharts, structure diagrams and pseudocode belong here.", title="Question 1 of 12"),
     quiz("A symbol has double lines at the sides and the words Clean tank. What happens there?", ["The flowchart called Clean tank runs", "The user types Clean tank", "The words Clean tank are shown", "The program stops"], 3, "It is a subroutine. The program does its steps, and then it comes back.", title="Question 2 of 12"),
