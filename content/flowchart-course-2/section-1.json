@@ -1,0 +1,2536 @@
+{
+ "lessons": [
+  {
+   "id": "program-life-cycle",
+   "title": "The Program Development Life Cycle",
+   "summary": "Follow one program through its four stages: analysis, design, coding and testing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Mia’s cake stall",
+     "html": "<p>Mia sells cakes at a school fair. Each cake costs 3 dollars. She is very busy, and she often gives the wrong change.</p><p>She asks you to make a program. What do you do first? Do not start with the code! If you guess what she needs, you may make the wrong program.</p><p>Programmers work in four stages. Together, the stages are called the <strong>program development life cycle</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Program development life cycle",
+       "say": "The four stages of making a program.",
+       "eg": "Analysis, design, coding, testing"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/life-cycle.svg",
+      "alt": "Four boxes in a row down the page, joined by arrows: 1 Analysis, find out what is needed. 2 Design, plan it. 3 Coding, write it. 4 Testing, check it. An orange arrow goes back up from Testing, with the words: found a mistake, go back and fix it.",
+      "width": 640,
+      "height": 624
+     },
+     "cheat": [
+      {
+       "code": "Life cycle",
+       "say": "Analysis, design, coding, testing"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Stage 1: analysis",
+     "html": "<p>In <strong>analysis</strong>, you ask questions. You find out what the problem is. Then you list what the program must do. This list is called the <strong>requirements</strong>.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You ask</th><th scope=\"col\">Mia says</th></tr></thead><tbody><tr><td>What is the problem?</td><td>She gives the wrong change</td></tr><tr><td>What do you know at the start?</td><td>How many cakes, and the money paid</td></tr><tr><td>What must the program do?</td><td>Work out the change and show it</td></tr><tr><td>Is there a rule?</td><td>Each cake costs 3 dollars</td></tr></tbody></table></div><p>In analysis you also break the problem into smaller parts. You will do this in the next lesson.</p>",
+     "terms": [
+      {
+       "word": "Analysis",
+       "say": "Find out what the problem is and what the program must do.",
+       "eg": "Ask the stall owner what she needs"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Analysis",
+       "say": "Find out what the program must do"
+      },
+      {
+       "code": "Requirements",
+       "say": "The list of things the program must do"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep only what matters",
+     "html": "<p>Mia tells you a lot. One cake is pink. It is a sunny day. The first customer is called Leo. Does the program need this? No!</p><p>Choosing what to keep and what to leave out is called <strong>abstraction</strong>. It is part of analysis. It makes the problem simpler.</p><!--term--><p>Ask about each detail: “Does it change the answer?” If not, leave it out.</p>",
+     "terms": [
+      {
+       "word": "Abstraction",
+       "say": "Keep the details that matter. Leave out the rest.",
+       "eg": "Keep the price, not the colour of the cake"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/abstraction.svg",
+      "alt": "Two lists about a cake stall. Keep, with a tick: the price of a cake, how many cakes, how much money. Leave out, with a cross: the colour of the cake, the name of the customer, the weather.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Abstraction",
+       "say": "Keep what matters. Leave out the rest"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Stage 2: design",
+     "html": "<p>In <strong>design</strong>, you make a plan. You decide how the program will work, but you do not write code yet.</p><!--term--><p>There are three ways to show a design. You will learn all of them in this section:</p><ul><li>a <strong>structure diagram</strong> shows the smaller jobs;</li><li>a <strong>flowchart</strong> shows the steps as a picture;</li><li><strong>pseudocode</strong> shows the steps in words.</li></ul><p>Here is a flowchart for Mia. Start at the top and follow the arrows.</p>",
+     "terms": [
+      {
+       "word": "Design",
+       "say": "Plan how the program will work, before you write code.",
+       "eg": "Draw a flowchart"
+      }
+     ],
+     "chart": {
+      "name": "Mia’s cake stall",
+      "code": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nChange ← Paid - Cost\nOUTPUT Change"
+     },
+     "cheat": [
+      {
+       "code": "Design",
+       "say": "Structure diagram, flowchart or pseudocode"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Stage 3: coding",
+     "html": "<p>Now you write the program in a programming language, such as Python. This stage is called <strong>coding</strong>.</p><p>Do not write everything at once. Write a small part and test it. Is it wrong? Fix it, then test it again. This is called <strong>iterative testing</strong>. Iterative means again and again.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Coding",
+       "say": "Write the program in a programming language.",
+       "eg": "Python"
+      },
+      {
+       "word": "Iterative testing",
+       "say": "Test each part while you write it. Fix it, then test it again.",
+       "eg": "Test the cost before you add the change"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/iterative-testing.svg",
+      "alt": "A loop of three boxes: write a small part, test it, fix it. The arrow from fix it goes back to test it. When the test is right, the way out goes to the next part.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Coding",
+       "say": "Write the program"
+      },
+      {
+       "code": "Iterative testing",
+       "say": "Test each part while you write it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Stage 4: testing",
+     "html": "<p>The program is finished. Now you check <strong>all</strong> of it. You run it with <strong>test data</strong>: values that you choose. This stage is called <strong>testing</strong>.</p><!--term--><p>Work out the right answer by hand <strong>before</strong> you run the program. Then compare.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Cakes</th><th scope=\"col\">Paid</th><th scope=\"col\">By hand</th><th scope=\"col\">Change must be</th></tr></thead><tbody><tr><td>2</td><td>10</td><td>10 - 6</td><td>4</td></tr><tr><td>3</td><td>9</td><td>9 - 9</td><td>0</td></tr><tr><td>1</td><td>5</td><td>5 - 3</td><td>2</td></tr></tbody></table></div><p>If one answer is wrong, go back to an earlier stage. Fix it there. Then test again.</p>",
+     "terms": [
+      {
+       "word": "Testing",
+       "say": "Run the finished program with test data, to check that it works.",
+       "eg": "2 cakes, 10 paid: the change must be 4"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Test data",
+       "say": "Values that you choose to test a program"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Test Mia’s design. Choose some test data and press <strong>Play</strong>.</p><!--flow--><p><strong>What to notice:</strong> the change is the same as the change you worked out by hand. The design passes both tests.</p>",
+     "watch": {
+      "name": "Mia’s cake stall",
+      "code": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nChange ← Paid - Cost\nOUTPUT Change",
+      "pick": "Test",
+      "tries": [
+       {
+        "label": "2 cakes, 10 paid",
+        "in": [
+         2,
+         10
+        ]
+       },
+       {
+        "label": "3 cakes, 9 paid",
+        "in": [
+         3,
+         9
+        ]
+       }
+      ],
+      "scene": "cakestall"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You ask a shop owner what the new program must do. Which stage is this?",
+     "options": [
+      "Analysis",
+      "Design",
+      "Coding",
+      "Testing"
+     ],
+     "answer": 0,
+     "explain": "In analysis you find out what the problem is and what the program must do.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A bus app shows the bus stops. It does not show the houses in the street. What is this called?",
+     "options": [
+      "Abstraction",
+      "Iterative testing",
+      "Coding",
+      "Test data"
+     ],
+     "answer": 0,
+     "explain": "The app keeps the details that matter, and leaves out the rest.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you do iterative testing?",
+     "options": [
+      "During coding, on each small part",
+      "Before analysis",
+      "Only after the program is finished",
+      "While you ask the customer questions"
+     ],
+     "answer": 0,
+     "explain": "Iterative testing happens while you write the code. The testing stage checks the finished program.",
+     "pos": 0
+    },
+    {
+     "type": "sort",
+     "ask": "Which stage is each job in? Choose one stage for each job.",
+     "sort": {
+      "groups": [
+       "Analysis",
+       "Design",
+       "Coding",
+       "Testing"
+      ],
+      "items": [
+       [
+        "Draw a flowchart",
+        "Design"
+       ],
+       [
+        "Find out what the customer needs",
+        "Analysis"
+       ],
+       [
+        "Write the program in Python",
+        "Coding"
+       ],
+       [
+        "Run the finished program with test data",
+        "Testing"
+       ],
+       [
+        "List the requirements",
+        "Analysis"
+       ]
+      ]
+     },
+     "explain": "Analysis asks what is needed. Design plans it. Coding writes it. Testing checks it.",
+     "title": "Which stage?"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "Leaving out details is called [[abstraction]].",
+      "You plan the program in the [[design]] stage.",
+      "A list of what the program must do is the [[requirements]].",
+      "Values that check a program are called test [[data]]."
+     ],
+     "extra": [
+      "coding",
+      "code"
+     ],
+     "explain": "These words are often in exam questions about the life cycle."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: test it and fix it",
+     "html": "<p>Glitch the gremlin changed one box in Mia’s program. Now the change is wrong. Do the work of a tester.</p><ol><li>Work it out by hand: 2 cakes, 10 dollars paid. What is the change?</li><li>Tap <strong>Run</strong>. Type 2, then 10. Is the answer the same?</li><li>Find the wrong box. Tap it, then tap the right words.</li><li>Test it again.</li></ol>",
+     "flow": {
+      "answer": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nChange ← Paid - Cost\nOUTPUT Change",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         2,
+         10
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         3,
+         9
+        ],
+        "out": [
+         0
+        ]
+       },
+       {
+        "in": [
+         1,
+         5
+        ],
+        "out": [
+         2
+        ]
+       }
+      ],
+      "start": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nChange ← Cost - Paid\nOUTPUT Change",
+      "scene": "cakestall",
+      "extra": [
+       "Change ← Cost - Paid",
+       "Cost ← Cakes + 3"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The change is what is left of the money, after you take away the cost.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Cakes",
+      "Input / output: INPUT Paid",
+      "Process: Cost ← Cakes * 3",
+      "Process: Change ← Paid - Cost",
+      "Input / output: OUTPUT Change",
+      "STOP"
+     ],
+     "done": "You found the mistake, fixed it and tested it again."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You now know the four stages of the life cycle.</p>",
+     "remember": [
+      "The four stages are analysis, design, coding and testing.",
+      "If a test finds a mistake, go back, fix it and test again."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decomposition",
+   "title": "Decomposition: Break It Down",
+   "summary": "Split a problem into inputs, processes, outputs and storage, and turn a story into a flowchart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A system inside a system",
+     "html": "<p>Think of an app that sells shoes. It looks like one thing, but it has many parts. One part finds the shoes. One part keeps your basket. One part takes the payment.</p><p>Each part is a <strong>sub-system</strong>. A sub-system can have smaller sub-systems inside it. Every computer system is made like this.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Sub-system",
+       "say": "A smaller system inside a bigger system.",
+       "eg": "The payment part of a shop app"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/sub-systems.svg",
+      "alt": "A big box called Shop app holds three smaller boxes: Find an item, Basket and Payment. The Payment box holds two boxes that are smaller still: Check the card and Send a receipt.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Sub-system",
+       "say": "A smaller system inside a bigger one"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why break it down?",
+     "html": "<p>A big problem is hard. A small problem is easy. So break the big problem into small ones. This is called <strong>decomposition</strong>.</p><!--term--><p>It helps in three ways:</p><ul><li>you can solve one small part at a time;</li><li>different people can work on different parts;</li><li>you can test each part alone.</li></ul><p>When do you stop? Stop when each part does <strong>one small job</strong>.</p>",
+     "terms": [
+      {
+       "word": "Decomposition",
+       "say": "Break a big problem into smaller parts.",
+       "eg": "Take the order, work out the change, show it"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Decomposition",
+       "say": "Break a big problem into smaller parts"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Input, process, output",
+     "html": "<p>How do you find the parts? Look for these three first. Almost every problem has them.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Input",
+       "say": "Data that goes into the system.",
+       "eg": "Number of cakes"
+      },
+      {
+       "word": "Process",
+       "say": "Work that is done on the data.",
+       "eg": "Cost ← Cakes * 3"
+      },
+      {
+       "word": "Output",
+       "say": "Information that comes out of the system.",
+       "eg": "The change"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Input",
+       "say": "Data that goes in"
+      },
+      {
+       "code": "Process",
+       "say": "Work done on the data"
+      },
+      {
+       "code": "Output",
+       "say": "Information that comes out"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The fourth part: storage",
+     "html": "<p>Mia wants to know how much she sold today. But when a program stops, its variables are gone.</p><p>So the program saves each sale in a file. Tomorrow, the data is still there. This is <strong>storage</strong>.</p><!--term--><p>Not every program needs storage. Ask: “Do we need this data again later?”</p>",
+     "terms": [
+      {
+       "word": "Storage",
+       "say": "Data that is kept to use later.",
+       "eg": "A file of today’s sales"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/four-parts.svg",
+      "alt": "Input, process and output in a row, joined by arrows. Input: cakes and money paid. Process: work out the cost and the change. Output: show the change. Below them is storage, a file of sales, joined to the process box.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Storage",
+       "say": "Data that is kept to use later"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Find the parts in a story",
+     "html": "<p>Read the story slowly. Some words help you to find each part.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Look for</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>Input</td><td>types, enters, scans</td><td>The customer types the number of cakes</td></tr><tr><td>Process</td><td>works out, adds, checks</td><td>The program works out the cost</td></tr><tr><td>Output</td><td>shows, prints, plays</td><td>The screen shows the change</td></tr><tr><td>Storage</td><td>saves, keeps, records</td><td>The program saves the sale in a file</td></tr></tbody></table></div><p>Be careful: the <strong>change</strong> is worked out by the program. Nobody types it. So it is not an input.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from the parts to a flowchart",
+     "html": "<p>You have the parts of the cake stall. Now draw them in order: inputs first, then processes, then the output.</p><p>Press <strong>Next symbol</strong>.</p>",
+     "grow": {
+      "name": "Mia’s cake stall",
+      "code": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nChange ← Paid - Cost\nOUTPUT Change",
+      "why": [
+       "Every flowchart begins with START.",
+       "The first input: how many cakes?",
+       "The second input: how much money did the customer pay?",
+       "The first process. Each cake costs 3, so multiply by 3.",
+       "The second process. Take the cost away from the money.",
+       "The output: show the change.",
+       "The job is finished."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Say “input”, “process” or “output” at each symbol.</p><!--flow--><p><strong>What to notice:</strong> inputs and outputs are blue parallelograms. Processes are yellow rectangles.</p>",
+     "watch": {
+      "name": "Mia’s cake stall",
+      "code": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nChange ← Paid - Cost\nOUTPUT Change",
+      "pick": "Try",
+      "tries": [
+       {
+        "label": "2 cakes, 10 paid",
+        "in": [
+         2,
+         10
+        ]
+       },
+       {
+        "label": "3 cakes, 9 paid",
+        "in": [
+         3,
+         9
+        ]
+       }
+      ],
+      "scene": "cakestall"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is decomposition?",
+     "options": [
+      "Breaking a problem into smaller parts",
+      "Leaving out details that do not matter",
+      "Writing the code again",
+      "Saving data in a file"
+     ],
+     "answer": 0,
+     "explain": "Decomposition breaks a problem down. Leaving out details is abstraction.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A quiz app keeps the best score, so you can see it next week. Which part is this?",
+     "options": [
+      "Storage",
+      "Input",
+      "Process",
+      "Output"
+     ],
+     "answer": 0,
+     "explain": "The data is used again later, so it must be stored.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A program asks for your height. Then it works out your shoe size. What is the shoe size at this moment?",
+     "options": [
+      "The result of a process",
+      "An input",
+      "Storage",
+      "Test data"
+     ],
+     "answer": 0,
+     "explain": "Nobody types the shoe size. The program works it out.",
+     "pos": 3
+    },
+    {
+     "type": "sort",
+     "ask": "Sam makes an app for his dog walking job. Put each part in its group.",
+     "sort": {
+      "groups": [
+       "Input",
+       "Process",
+       "Output",
+       "Storage"
+      ],
+      "items": [
+       [
+        "Sam types how many minutes he walked",
+        "Input"
+       ],
+       [
+        "The app works out the price of the walk",
+        "Process"
+       ],
+       [
+        "The screen shows the price",
+        "Output"
+       ],
+       [
+        "The app saves the walk in a file",
+        "Storage"
+       ],
+       [
+        "Sam chooses the name of the dog",
+        "Input"
+       ],
+       [
+        "The app adds up the walks of this week",
+        "Process"
+       ]
+      ]
+     },
+     "explain": "Sam gives the inputs. The app does the processes. The screen shows the output. The file is the storage.",
+     "title": "A dog walking app"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A system is made of [[sub-systems]].",
+      "Stop when each part does one small [[job]].",
+      "Data that a user types is an [[input]].",
+      "A file that you use again later is [[storage]]."
+     ],
+     "extra": [
+      "process",
+      "output"
+     ],
+     "explain": "Inputs, processes, outputs and storage are the four parts to look for."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: swimming lengths",
+     "html": "<p><strong>Story:</strong> One length of the pool is 25 metres. You type how many lengths you swim. The program works out the distance and shows it.</p><ol><li>Find the input, the process and the output.</li><li>Add START. Then add your three parts in order. Then add STOP.</li><li>Tap each symbol and choose its words.</li></ol><p>Test it with 4 lengths. The answer must be 100.</p>",
+     "flow": {
+      "answer": "INPUT Lengths\nDistance ← Lengths * 25\nOUTPUT Distance",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         4
+        ],
+        "out": [
+         100
+        ]
+       },
+       {
+        "in": [
+         10
+        ],
+        "out": [
+         250
+        ]
+       },
+       {
+        "in": [
+         1
+        ],
+        "out": [
+         25
+        ]
+       }
+      ],
+      "extra": [
+       "Distance ← Lengths + 25",
+       "OUTPUT Lengths"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "One input, one process, one output.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Lengths",
+      "Process: Distance ← Lengths * 25",
+      "Input / output: OUTPUT Distance",
+      "STOP"
+     ],
+     "done": "You found the parts, and then you drew them in order."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now break a problem into its parts.</p>",
+     "remember": [
+      "Split every problem into inputs, processes, outputs and storage.",
+      "Keep splitting until each part does one small job."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "structure-diagrams",
+   "title": "Structure Diagrams",
+   "summary": "Draw the parts of a problem as a diagram, level by level, and see how it is different from a flowchart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A picture of the jobs",
+     "html": "<p>You can write the parts of a problem in a list. But a list does not show which small job belongs to which big job.</p><p>A <strong>structure diagram</strong> shows this. It looks like a family tree.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Structure diagram",
+       "say": "A diagram that shows a system split into sub-systems, level by level.",
+       "eg": "The whole job is at the top"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/tree-parts.svg",
+      "alt": "A structure diagram with labels. The top box, Cake stall, is the whole job. Under it are three smaller jobs: Take the order, Work out the change and Finish the sale. Under Take the order are two small tasks: Input the cakes and Input the money.",
+      "width": 640,
+      "height": 552
+     },
+     "cheat": [
+      {
+       "code": "Structure diagram",
+       "say": "Shows the jobs, level by level"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to read it",
+     "html": "<ol><li>Start at the <strong>top</strong> box. It is the whole job.</li><li>Go down one level. These boxes are the smaller jobs.</li><li>Go down again. These jobs are smaller still.</li></ol><p>A line means “is part of”. So “Input the cakes” is part of “Take the order”.</p><p>There are no arrows, because the diagram does not show when each job happens.</p>",
+     "tree": {
+      "name": "Cake stall",
+      "root": {
+       "t": "Cake stall",
+       "kids": [
+        {
+         "t": "Take the order",
+         "kids": [
+          {
+           "t": "Input the cakes"
+          },
+          {
+           "t": "Input the money"
+          }
+         ]
+        },
+        {
+         "t": "Work out the change",
+         "kids": [
+          {
+           "t": "Find the cost"
+          },
+          {
+           "t": "Take it from the money"
+          }
+         ]
+        },
+        {
+         "t": "Finish the sale",
+         "kids": [
+          {
+           "t": "Output the change"
+          },
+          {
+           "t": "Save the sale"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "cheat": [
+      {
+       "code": "A line",
+       "say": "Is part of the box above"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: one level at a time",
+     "html": "<p>Here is how to draw it. Do not try to do everything at once. Finish one level, then begin the next.</p><p>Press <strong>Next level</strong>.</p>",
+     "tree": {
+      "name": "Cake stall",
+      "root": {
+       "t": "Cake stall",
+       "kids": [
+        {
+         "t": "Take the order",
+         "kids": [
+          {
+           "t": "Input the cakes"
+          },
+          {
+           "t": "Input the money"
+          }
+         ]
+        },
+        {
+         "t": "Work out the change",
+         "kids": [
+          {
+           "t": "Find the cost"
+          },
+          {
+           "t": "Take it from the money"
+          }
+         ]
+        },
+        {
+         "t": "Finish the sale",
+         "kids": [
+          {
+           "t": "Output the change"
+          },
+          {
+           "t": "Save the sale"
+          }
+         ]
+        }
+       ]
+      },
+      "why": [
+       "Write the name of the whole job at the top.",
+       "Ask: what are the big jobs? Mia takes the order, works out the change, and finishes the sale. Draw one box for each.",
+       "Ask the same question about each box. “Take the order” needs two inputs. Stop here, because each box now does one small job."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Structure diagram or flowchart?",
+     "html": "<p>Both are designs, but they answer different questions.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\"></th><th scope=\"col\">Structure diagram</th><th scope=\"col\">Flowchart</th></tr></thead><tbody><tr><td>It shows</td><td>Which jobs there are</td><td>The order of the steps</td></tr><tr><td>Joined by</td><td>Lines</td><td>Arrows</td></tr><tr><td>Decisions and loops</td><td>No</td><td>Yes</td></tr><tr><td>Draw it</td><td>First</td><td>Next, for each small job</td></tr></tbody></table></div><p>In exams, a structure diagram has plain boxes. Do not use diamonds or arrows in it.</p>",
+     "cheat": [
+      {
+       "code": "Structure diagram",
+       "say": "Which jobs"
+      },
+      {
+       "code": "Flowchart",
+       "say": "In which order"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "From one box to a flowchart",
+     "html": "<p>Take the box “Work out the change”. What if the customer does not pay enough? The structure diagram cannot show that. The flowchart can.</p><!--flow--><p><strong>What to notice:</strong> 6 dollars is enough for 2 cakes. So the condition is <strong>Paid &gt;= Cost</strong>. The sign &gt;= means more than or equal to.</p>",
+     "watch": {
+      "name": "Did they pay enough?",
+      "code": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nIF Paid >= Cost? THEN\nOUTPUT Paid - Cost\nELSE\nOUTPUT \"Not enough\"\nENDIF",
+      "pick": "Cakes, paid",
+      "tries": [
+       {
+        "label": "2, 10",
+        "in": [
+         2,
+         10
+        ]
+       },
+       {
+        "label": "2, 6",
+        "in": [
+         2,
+         6
+        ]
+       },
+       {
+        "label": "2, 5",
+        "in": [
+         2,
+         5
+        ]
+       }
+      ],
+      "scene": "cakestall"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a line in a structure diagram mean?",
+     "options": [
+      "The lower box is part of the box above",
+      "Do the upper box again",
+      "Do this step next",
+      "The two boxes are the same"
+     ],
+     "answer": 0,
+     "explain": "The lower box is a smaller job. It belongs to the box above it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A structure diagram shows the order of the steps.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It shows which jobs there are. A flowchart shows the order."
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at this structure diagram. One small job is in the wrong place. Which one?",
+     "options": [
+      "Brush the dog",
+      "Fill the bowl",
+      "Open the food",
+      "Fill the bath"
+     ],
+     "answer": 0,
+     "explain": "Brushing is not part of feeding the dog. It belongs under “Wash the dog”.",
+     "pos": 1,
+     "title": "Find the mistake",
+     "tree": {
+      "name": "Look after a dog",
+      "root": {
+       "t": "Look after a dog",
+       "kids": [
+        {
+         "t": "Feed the dog",
+         "kids": [
+          {
+           "t": "Fill the bowl"
+          },
+          {
+           "t": "Open the food"
+          },
+          {
+           "t": "Brush the dog"
+          }
+         ]
+        },
+        {
+         "t": "Wash the dog",
+         "kids": [
+          {
+           "t": "Fill the bath"
+          },
+          {
+           "t": "Use the shampoo"
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "tree",
+     "ask": "Two boxes of the cake stall are empty. Which job goes in each box?",
+     "tree": {
+      "name": "Cake stall",
+      "root": {
+       "t": "Cake stall",
+       "kids": [
+        {
+         "t": "Take the order",
+         "kids": [
+          {
+           "t": "Input the cakes"
+          },
+          {
+           "t": "Input the money"
+          }
+         ]
+        },
+        {
+         "t": "Work out the change",
+         "gap": true,
+         "kids": [
+          {
+           "t": "Find the cost"
+          },
+          {
+           "t": "Take it from the money"
+          }
+         ]
+        },
+        {
+         "t": "Finish the sale",
+         "kids": [
+          {
+           "t": "Output the change"
+          },
+          {
+           "t": "Save the sale",
+           "gap": true
+          }
+         ]
+        }
+       ]
+      },
+      "extra": [
+       "Input the change"
+      ]
+     },
+     "explain": "The box in the middle is a big job. It has two small jobs under it."
+    },
+    {
+     "type": "tree",
+     "ask": "Now finish the structure diagram of a music app.",
+     "tree": {
+      "name": "Music app",
+      "root": {
+       "t": "Music app",
+       "kids": [
+        {
+         "t": "Choose a song",
+         "kids": [
+          {
+           "t": "Search by name"
+          },
+          {
+           "t": "Pick from a list",
+           "gap": true
+          }
+         ]
+        },
+        {
+         "t": "Play the song",
+         "gap": true,
+         "kids": [
+          {
+           "t": "Load the song",
+           "gap": true
+          },
+          {
+           "t": "Turn it up or down"
+          }
+         ]
+        },
+        {
+         "t": "Make a playlist",
+         "kids": [
+          {
+           "t": "Add a song",
+           "gap": true
+          },
+          {
+           "t": "Save the playlist",
+           "gap": true
+          }
+         ]
+        }
+       ]
+      },
+      "extra": [
+       "Buy a phone"
+      ]
+     },
+     "explain": "Each small job is part of the box above it. “Buy a phone” is not a job for the app.",
+     "title": "Your turn: a music app"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "The whole job goes at the [[top]].",
+      "The boxes are joined by [[lines]].",
+      "The order of the steps is in the [[flowchart]].",
+      "Stop when each box does [[one]] small job."
+     ],
+     "extra": [
+      "arrows",
+      "bottom"
+     ],
+     "explain": "Structure diagram: which jobs. Flowchart: in which order."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: draw one box",
+     "html": "<p>Now draw the flowchart for “Work out the change”. The cost is already there. Finish it.</p><ol><li>Tap <strong>Cost ← Cakes * 3</strong>. Add a decision: did the customer pay enough?</li><li>For Yes, show the change. For No, show: Not enough.</li><li>Join both outputs to STOP.</li></ol><p>Test it with 2, 10. Then test it with 2, 6 and with 2, 5.</p>",
+     "flow": {
+      "answer": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nIF Paid >= Cost? THEN\nOUTPUT Paid - Cost\nELSE\nOUTPUT \"Not enough\"\nENDIF",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         2,
+         10
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         2,
+         6
+        ],
+        "out": [
+         0
+        ]
+       },
+       {
+        "in": [
+         2,
+         5
+        ],
+        "out": [
+         "Not enough"
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 120,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Cakes",
+         "x": 120,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "INPUT Paid",
+         "x": 120,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Cost ← Cakes * 3",
+         "x": 120,
+         "y": 298
+        },
+        {
+         "id": 8,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 120,
+         "y": 390
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "cakestall",
+      "extra": [
+       "Paid > Cost?",
+       "OUTPUT Cost - Paid"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "6 dollars is enough for 2 cakes, so the sign needs the equal part.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Cakes",
+      "Input / output: INPUT Paid",
+      "Process: Cost ← Cakes * 3",
+      "Decision: Paid >= Cost? Yes goes to “OUTPUT Paid - Cost”. No goes to “OUTPUT \"Not enough\"”.",
+      "Input / output: OUTPUT Paid - Cost",
+      "Input / output: OUTPUT \"Not enough\"",
+      "STOP"
+     ],
+     "done": "One box of the structure diagram is now a flowchart. That is how a design grows."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now read and finish a structure diagram.</p>",
+     "remember": [
+      "Put the whole job at the top and smaller jobs below it.",
+      "A structure diagram shows which jobs there are. A flowchart shows their order."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "symbols-and-subroutines",
+   "title": "All the Symbols, and Subroutines",
+   "summary": "Use the six exam symbols, write exact conditions, and give a job its own flowchart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Six symbols for the exam",
+     "html": "<p>In the exam, you must use the right symbol for each step. There are only six.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Name</th><th scope=\"col\">Use it for</th></tr></thead><tbody><tr><td>Terminator</td><td>START or STOP</td></tr><tr><td>Input / output</td><td>Data goes in or comes out</td></tr><tr><td>Process</td><td>Something is done</td></tr><tr><td>Decision</td><td>A question with two answers</td></tr><tr><td>Subroutine</td><td>A job with its own flowchart</td></tr><tr><td>Flow line</td><td>Shows which step is next</td></tr></tbody></table></div><p>Five of them you have already used in this course. The new one is the subroutine.</p>",
+     "image": {
+      "src": "flowchart-course-2/six-symbols.svg",
+      "alt": "The six flowchart symbols with their names. Terminator: round ends, START. Input or output: a parallelogram, INPUT Paid. Process: a rectangle, Cost ← 6. Decision: a diamond, Paid >= Cost? Subroutine: a rectangle with a double line on the left and right, Heat oven. Flow line: an arrow.",
+      "width": 640,
+      "height": 700
+     },
+     "cheat": [
+      {
+       "code": "Diamond",
+       "say": "Decision"
+      },
+      {
+       "code": "Parallelogram",
+       "say": "Input / output"
+      },
+      {
+       "code": "Rectangle",
+       "say": "Process"
+      },
+      {
+       "code": "Double sides",
+       "say": "Subroutine"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Draw it so that it is correct",
+     "html": "<p>Check these five things in every flowchart:</p><ul><li>It has START and STOP.</li><li>Every line has an arrow.</li><li>A decision has two lines out.</li><li>Both lines have a label: Yes and No, or True and False.</li><li>Every path gets to STOP.</li></ul>",
+     "cheat": [
+      {
+       "code": "Decision",
+       "say": "Two lines out, both with a label"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Write exact conditions",
+     "html": "<p>The question in a decision is a <strong>condition</strong>. It is true or false.</p><!--term--><p>A computer cannot guess what you mean. So write the condition with a sign, not with words. In the exam, <strong>x &gt; y</strong> is right, and “x is greater than y” is not.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">In words</th><th scope=\"col\">Exact condition</th></tr></thead><tbody><tr><td>The battery is under 20</td><td>Battery &lt; 20</td></tr><tr><td>The customer paid enough</td><td>Paid &gt;= Cost</td></tr><tr><td>You have no lives left</td><td>Lives = 0</td></tr><tr><td>The answer is wrong</td><td>Answer &lt;&gt; 12</td></tr></tbody></table></div><p>The signs are: = equal to, &lt;&gt; not equal to, &lt; less than, &gt; more than, &lt;= less than or equal to, &gt;= more than or equal to.</p>",
+     "terms": [
+      {
+       "word": "Condition",
+       "say": "A test that is true or false.",
+       "eg": "Paid >= Cost"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "x > y",
+       "say": "Exact: use a sign, not words"
+      },
+      {
+       "code": "<>",
+       "say": "Not equal to"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One job, its own flowchart",
+     "html": "<p>You want to bake bread. The oven must be at 200 degrees. “Heat the oven” is a job with many small steps: make it 10 degrees hotter, look at the temperature, do it again.</p><p>These steps would fill your flowchart. So give the job a name and its own flowchart. This is a <strong>subroutine</strong>.</p><!--term--><p>In the main flowchart you draw only one symbol, with the name inside.</p>",
+     "terms": [
+      {
+       "word": "Subroutine",
+       "say": "A named set of steps with its own flowchart. Use its name to run it.",
+       "eg": "Heat oven"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/subroutine-symbol.svg",
+      "alt": "Two separate flowcharts. On the left, the main flowchart has the subroutine symbol, a box with double sides and the name Heat oven. On the right is the flowchart of the subroutine. It begins with the name Heat oven and ends with STOP. A dotted arrow shows the jump to it, and another shows the way back.",
+      "width": 640,
+      "height": 580
+     },
+     "cheat": [
+      {
+       "code": "Subroutine",
+       "say": "Double sides, and the name of the job"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How a subroutine runs",
+     "html": "<ol><li>The program gets to the subroutine symbol.</li><li>It jumps to the flowchart with the same name.</li><li>It does all the steps there.</li><li>At STOP, it goes <strong>back</strong> to the subroutine symbol.</li><li>It follows the arrow to the next step.</li></ol><p>So STOP in a subroutine does not end the whole program. It ends only that job.</p>",
+     "cheat": [
+      {
+       "code": "STOP in a subroutine",
+       "say": "Go back to the main flowchart"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Watch the jump to the second flowchart, and the way back. Try all three temperatures.</p><!--flow--><p><strong>What to notice:</strong> with 180, the subroutine runs. With 200 and 210, the oven is hot enough, so the program does not need it.</p>",
+     "watch": {
+      "name": "Is the oven hot?",
+      "code": "INPUT Temp\nIF Temp < 200? THEN\nCALL Heat oven\nENDIF\nOUTPUT Temp",
+      "pick": "Temp",
+      "tries": [
+       {
+        "label": "180",
+        "in": [
+         180
+        ]
+       },
+       {
+        "label": "200",
+        "in": [
+         200
+        ]
+       },
+       {
+        "label": "210",
+        "in": [
+         210
+        ]
+       }
+      ],
+      "scene": "oven",
+      "sub": {
+       "name": "Heat oven",
+       "code": "REPEAT\nTemp ← Temp + 10\nUNTIL Temp >= 200?"
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: draw the main flowchart",
+     "html": "<p><strong>Story:</strong> You type the temperature of the oven. If it is under 200, the program heats the oven. Then it shows the temperature.</p><p>Press <strong>Next symbol</strong>.</p>",
+     "grow": {
+      "name": "Is the oven hot?",
+      "code": "INPUT Temp\nIF Temp < 200? THEN\nCALL Heat oven\nENDIF\nOUTPUT Temp",
+      "why": [
+       "Every flowchart begins with START.",
+       "You type the temperature, so this is an input.",
+       "“Under 200” is an exact condition: Temp < 200. It goes in a diamond.",
+       "For Yes, the oven needs heat. That is a big job, so use a subroutine. Write only its name.",
+       "Show the temperature. Both paths come here.",
+       "The job is finished."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Why use subroutines?",
+     "html": "<ul><li>The main flowchart is short and easy to read.</li><li>You write the steps once, and use them many times.</li><li>You can test the job alone.</li><li>If the job has a mistake, you fix it in one place.</li></ul><p>Do you remember the structure diagram? Each box can become a subroutine.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which symbol shows a job that has its own flowchart?",
+     "options": [
+      "A rectangle with double sides",
+      "A diamond",
+      "A parallelogram",
+      "A shape with round ends"
+     ],
+     "answer": 0,
+     "explain": "The double line on each side means: this is a subroutine. Look for its own flowchart.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which condition is exact?",
+     "options": [
+      "Age >= 18",
+      "Age is 18 or more",
+      "Old enough",
+      "18 years"
+     ],
+     "answer": 0,
+     "explain": "It has a variable, a sign and a value. The computer can work it out.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A subroutine gets to its STOP. What happens next?",
+     "options": [
+      "The program goes back to the main flowchart",
+      "The whole program ends",
+      "The subroutine starts again",
+      "The program asks for a new input"
+     ],
+     "answer": 0,
+     "explain": "STOP ends only the subroutine. The main flowchart goes on with its next step.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing signs. Make each condition exact.",
+     "code": [
+      "The score is 50 or more: Score [[>=]] 50",
+      "The speed is over 30: Speed [[>]] 30",
+      "The code is not 7: Code [[<>]] 7",
+      "There are no tickets left: Tickets [[=]] 0"
+     ],
+     "extra": [
+      "<",
+      "<="
+     ],
+     "explain": "“50 or more” includes 50, so it needs the equal part. “Over 30” does not include 30."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: use a job twice",
+     "html": "<p>You make a poster for a talent show. First there is a row of stars. Then come the words “Show tonight”. Then the same stars again.</p><p>The subroutine <strong>Stars</strong> is already drawn on the right. Use it two times.</p><ol><li>Tap START. Add a subroutine symbol, and tap the word Stars.</li><li>Tap the output. Add a second subroutine symbol, and tap Stars again.</li><li>Tap <strong>Run</strong>, and watch the program jump there and back.</li></ol>",
+     "flow": {
+      "answer": "CALL Stars\nOUTPUT \"Show tonight\"\nCALL Stars",
+      "symbols": [
+       "subroutine"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [],
+        "out": [
+         "* * * * *",
+         "Show tonight",
+         "* * * * *"
+        ]
+       }
+      ],
+      "start": "OUTPUT \"Show tonight\"",
+      "sub": {
+       "name": "Stars",
+       "code": "OUTPUT \"* * * * *\""
+      }
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The subroutine symbol has double sides. You need one above the output and one below it.",
+     "solution": [
+      "START",
+      "Subroutine: Stars",
+      "Input / output: OUTPUT \"Show tonight\"",
+      "Subroutine: Stars",
+      "STOP"
+     ],
+     "done": "You drew the stars once and used them twice. That is why programmers like subroutines."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make it exact",
+     "html": "<p>This phone program has two conditions in words. The computer cannot work them out, so it asks <strong>you</strong> for the answer. In the exam, they lose marks.</p><ol><li>Tap each diamond.</li><li>Tap the exact condition for it.</li><li>Test it with 10, with 20 and with 100.</li></ol>",
+     "flow": {
+      "answer": "INPUT Battery\nIF Battery < 20? THEN\nOUTPUT \"Charge me\"\nENDIF\nIF Battery = 100? THEN\nOUTPUT \"Full\"\nENDIF",
+      "symbols": [
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         10
+        ],
+        "out": [
+         "Charge me"
+        ]
+       },
+       {
+        "in": [
+         19
+        ],
+        "out": [
+         "Charge me"
+        ]
+       },
+       {
+        "in": [
+         20
+        ],
+        "out": []
+       },
+       {
+        "in": [
+         100
+        ],
+        "out": [
+         "Full"
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 140,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Battery",
+         "x": 140,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "decision",
+         "text": "Battery is less than 20?",
+         "x": 140,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "io",
+         "text": "OUTPUT \"Charge me\"",
+         "x": 140,
+         "y": 328
+        },
+        {
+         "id": 8,
+         "type": "decision",
+         "text": "Battery is full?",
+         "x": 140,
+         "y": 420
+        },
+        {
+         "id": 11,
+         "type": "io",
+         "text": "OUTPUT \"Full\"",
+         "x": 140,
+         "y": 542
+        },
+        {
+         "id": 13,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 140,
+         "y": 634
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 10,
+         "from": 4,
+         "fromSide": "right",
+         "to": 8,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 12,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 11,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 14,
+         "from": 11,
+         "fromSide": "bottom",
+         "to": 13,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 15,
+         "from": 8,
+         "fromSide": "right",
+         "to": 13,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "extra": [
+       "Battery is less than 20?",
+       "Battery <= 20?",
+       "Battery is full?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Under 20 does not include 20. A full battery is 100.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Battery",
+      "Decision: Battery < 20? Yes goes to “OUTPUT \"Charge me\"”. No goes to “Battery = 100?”.",
+      "Input / output: OUTPUT \"Charge me\"",
+      "Decision: Battery = 100? Yes goes to “OUTPUT \"Full\"”. No goes to “STOP”.",
+      "Input / output: OUTPUT \"Full\"",
+      "STOP"
+     ],
+     "done": "Now the computer can work out both conditions."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You now know all six symbols.</p>",
+     "remember": [
+      "Write exact conditions: <strong>x &gt; y</strong>, not “x is greater than y”.",
+      "A subroutine has its own flowchart, with its own start and stop."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flowchart-and-pseudocode",
+   "title": "Flowchart and Pseudocode",
+   "summary": "Write a flowchart as pseudocode, and turn pseudocode back into a flowchart, line by line.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same steps, in words",
+     "html": "<p>A flowchart is easy to read, but it needs a lot of space. You can write the same steps in lines of text. This is called <strong>pseudocode</strong>.</p><!--term--><p>“Pseudo” means “not real”. Pseudocode looks like code, but no computer runs it. It is a plan for people.</p><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p>",
+     "terms": [
+      {
+       "word": "Pseudocode",
+       "say": "The steps of an algorithm, written in words that look like code.",
+       "eg": "OUTPUT Cost"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Pseudocode",
+       "say": "The steps in words that look like code"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One line for each symbol",
+     "html": "<div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Cakes\n<span class=\"ce-kw\">INPUT</span> Paid\nCost ← Cakes * <span class=\"ce-num\">3</span>\nChange ← Paid - Cost\n<span class=\"ce-kw\">OUTPUT</span> Change</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>cakes = int(input())\npaid = int(input())\ncost = cakes * 3\nchange = paid - cost\nprint(change)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><p>Read them together. Each symbol is one line. START and STOP have no line.</p><ul><li>INPUT and OUTPUT are the same in both. Write them in capital letters.</li><li>The arrow ← stores a value in a variable. This is an <strong>assignment</strong>.</li><li>Begin each variable name with a capital letter: Cost, Change.</li></ul><!--term-->",
+     "terms": [
+      {
+       "word": "Assignment",
+       "say": "Store a value in a variable.",
+       "eg": "Cost ← 6"
+      }
+     ],
+     "chart": {
+      "name": "Mia’s cake stall",
+      "code": "INPUT Cakes\nINPUT Paid\nCost ← Cakes * 3\nChange ← Paid - Cost\nOUTPUT Change"
+     },
+     "cheat": [
+      {
+       "code": "Cost ← 6",
+       "say": "Assignment: store 6 in Cost"
+      },
+      {
+       "code": "INPUT Paid",
+       "say": "Capital letters for INPUT and OUTPUT"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A decision becomes IF",
+     "html": "<p>A decision has two paths. In pseudocode, this is called <strong>selection</strong>.</p><!--term--><ul><li>The condition goes after <strong>IF</strong>. Leave out the question mark.</li><li>The Yes path goes under <strong>THEN</strong>.</li><li>The No path goes under <strong>ELSE</strong>.</li><li><strong>ENDIF</strong> is the place where the paths join again.</li></ul><p>Is there nothing on the No path? Then leave out ELSE.</p>",
+     "terms": [
+      {
+       "word": "Selection",
+       "say": "Choose which steps to do.",
+       "eg": "IF ... THEN ... ELSE ... ENDIF"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/if-in-pseudocode.svg",
+      "alt": "A decision beside its pseudocode. The diamond Weight > 20? matches the line IF Weight > 20. The Yes path matches the lines under THEN. The No path matches the lines under ELSE. The place where the paths join matches ENDIF.",
+      "width": 640,
+      "height": 610
+     },
+     "cheat": [
+      {
+       "code": "IF ... THEN",
+       "say": "The Yes path"
+      },
+      {
+       "code": "ELSE",
+       "say": "The No path"
+      },
+      {
+       "code": "ENDIF",
+       "say": "The paths join again"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: flowchart to pseudocode",
+     "html": "<p><strong>Story:</strong> A post office checks a parcel. Over 20 kg is too heavy.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Weight\n<span class=\"ce-kw\">IF</span> Weight &gt; <span class=\"ce-num\">20</span>\n  <span class=\"ce-kw\">THEN</span>\n    <span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Too heavy&quot;</span>\n  <span class=\"ce-kw\">ELSE</span>\n    <span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Accepted&quot;</span>\n<span class=\"ce-kw\">ENDIF</span></code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>weight = int(input())\nif weight &gt; 20:\n    print(\"Too heavy\")\nelse:\n    print(\"Accepted\")</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><ol><li>The input is the first line.</li><li>The diamond becomes <strong>IF Weight &gt; 20</strong>.</li><li>Follow Yes. Write its step under THEN.</li><li>Go back to the diamond. Follow No. Write its step under ELSE.</li><li>The paths join, so write ENDIF.</li></ol><p>The spaces at the start of a line show what belongs together. THEN and ELSE have 2 spaces. Their steps have 4.</p>",
+     "chart": {
+      "name": "Check a parcel",
+      "code": "INPUT Weight\nIF Weight > 20? THEN\nOUTPUT \"Too heavy\"\nELSE\nOUTPUT \"Accepted\"\nENDIF"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A loop becomes REPEAT",
+     "html": "<p>An arrow that goes back makes a loop. In pseudocode, doing steps again is called <strong>iteration</strong>.</p><!--term--><p>When the question is at the <strong>end</strong> of the loop, use REPEAT and UNTIL:</p><ul><li><strong>REPEAT</strong> goes where the arrow comes back in.</li><li>The steps of the loop go under it, with 4 spaces.</li><li><strong>UNTIL</strong> and the condition go at the end.</li></ul><p>Yes is the way out. So the loop stops when the UNTIL condition is <strong>true</strong>.</p>",
+     "terms": [
+      {
+       "word": "Iteration",
+       "say": "Do steps again and again.",
+       "eg": "REPEAT ... UNTIL"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/repeat-in-pseudocode.svg",
+      "alt": "A loop beside its pseudocode. The first box of the loop matches the line REPEAT and the steps under it. The diamond Height >= Depth? matches the line UNTIL Height >= Depth. The No arrow goes back to the top of the loop. The Yes arrow goes on.",
+      "width": 640,
+      "height": 570
+     },
+     "cheat": [
+      {
+       "code": "REPEAT",
+       "say": "The top of the loop"
+      },
+      {
+       "code": "UNTIL Height >= 10",
+       "say": "Stop when this is true"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: pseudocode to flowchart",
+     "html": "<p><strong>Story:</strong> A frog sits in a well. Each jump takes it up 3. How many jumps does it need?</p><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Depth\nHeight ← <span class=\"ce-num\">0</span>\nJumps ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">REPEAT</span>\n    Height ← Height + <span class=\"ce-num\">3</span>\n    Jumps ← Jumps + <span class=\"ce-num\">1</span>\n<span class=\"ce-kw\">UNTIL</span> Height &gt;= Depth\n<span class=\"ce-kw\">OUTPUT</span> Jumps</code></pre></div>\n<p>Go down the lines. Press <strong>Next symbol</strong> for each one.</p><!--flow--><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>depth = int(input())\nheight = 0\njumps = 0\nwhile True:\n    height = height + 3\n    jumps = jumps + 1\n    if height &gt;= depth:\n        break\nprint(jumps)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details>",
+     "grow": {
+      "name": "A frog in a well",
+      "code": "INPUT Depth\nHeight ← 0\nJumps ← 0\nREPEAT\nHeight ← Height + 3\nJumps ← Jumps + 1\nUNTIL Height >= Depth?\nOUTPUT Jumps",
+      "why": [
+       "START has no line in the pseudocode, but the flowchart needs it.",
+       "INPUT Depth. Data goes in, so use a parallelogram.",
+       "Height ← 0. An assignment is a process.",
+       "Jumps ← 0. Another process.",
+       "REPEAT has no symbol. It only marks the top of the loop. This is the first step in the loop.",
+       "The second step in the loop.",
+       "UNTIL becomes a diamond. For No, the arrow goes back to the first step of the loop.",
+       "Yes is the way out. Now show the answer.",
+       "STOP has no line either."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Try two wells: one is 10 deep, and one is 9 deep.</p><!--flow--><p><strong>What to notice:</strong> 9 needs exactly 3 jumps, because 9 &gt;= 9 is true. For 10, the frog must jump one more time.</p>",
+     "watch": {
+      "name": "A frog in a well",
+      "code": "INPUT Depth\nHeight ← 0\nJumps ← 0\nREPEAT\nHeight ← Height + 3\nJumps ← Jumps + 1\nUNTIL Height >= Depth?\nOUTPUT Jumps",
+      "pick": "Depth",
+      "tries": [
+       {
+        "label": "9",
+        "in": [
+         9
+        ]
+       },
+       {
+        "label": "10",
+        "in": [
+         10
+        ]
+       }
+      ],
+      "scene": "frog"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line of pseudocode is the No path of a decision?",
+     "options": [
+      "The lines under ELSE",
+      "The lines under THEN",
+      "The line with ENDIF",
+      "The line with UNTIL"
+     ],
+     "answer": 0,
+     "explain": "THEN is the Yes path. ELSE is the No path.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this pseudocode show when Bill is 50?",
+     "options": [
+      "45",
+      "50",
+      "5",
+      "55"
+     ],
+     "answer": 0,
+     "explain": "50 >= 50 is true, so the program takes 5 away.",
+     "pos": 0,
+     "pseudo": [
+      "INPUT Bill",
+      "IF Bill >= 50",
+      "  THEN",
+      "    Bill ← Bill - 5",
+      "ENDIF",
+      "OUTPUT Bill"
+     ],
+     "title": "Read the pseudocode"
+    },
+    {
+     "type": "quiz",
+     "ask": "A loop ends with UNTIL Lives = 0. When does the loop stop?",
+     "options": [
+      "When Lives is 0",
+      "When Lives is not 0",
+      "After one time round",
+      "When Lives is 1"
+     ],
+     "answer": 0,
+     "explain": "The loop stops when the UNTIL condition is true.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Complete the pseudocode",
+     "ask": "Look at the flowchart. Tap the missing words in its pseudocode.",
+     "code": [
+      "INPUT Bill",
+      "[[IF]] Bill >= 50",
+      "  [[THEN]]",
+      "    Bill [[←]] Bill - 5",
+      "[[ENDIF]]",
+      "[[OUTPUT]] Bill"
+     ],
+     "extra": [
+      "ELSE",
+      "UNTIL"
+     ],
+     "explain": "There is nothing on the No path, so there is no ELSE.",
+     "chart": {
+      "name": "Money off the bill",
+      "code": "INPUT Bill\nIF Bill >= 50? THEN\nBill ← Bill - 5\nENDIF\nOUTPUT Bill"
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the magic beanstalk",
+     "html": "<p>Read the pseudocode. Then draw its flowchart.</p><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Target\nHeight ← <span class=\"ce-num\">5</span>\nDays ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">REPEAT</span>\n    Height ← Height * <span class=\"ce-num\">2</span>\n    Days ← Days + <span class=\"ce-num\">1</span>\n<span class=\"ce-kw\">UNTIL</span> Height &gt;= Target\n<span class=\"ce-kw\">OUTPUT</span> Days</code></pre></div>\n<p>The beanstalk is 5 high. Each day it grows to twice its height. How many days until it gets to the cloud?</p><ol><li>Draw one symbol for each line. Remember START and STOP.</li><li>REPEAT has no symbol. UNTIL is a diamond.</li><li>Tap the diamond. Join its No arrow to the first step of the loop.</li></ol><p>Test it with 40 and with 41.</p>",
+     "flow": {
+      "answer": "INPUT Target\nHeight ← 5\nDays ← 0\nREPEAT\nHeight ← Height * 2\nDays ← Days + 1\nUNTIL Height >= Target?\nOUTPUT Days",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         40
+        ],
+        "out": [
+         3
+        ]
+       },
+       {
+        "in": [
+         41
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         10
+        ],
+        "out": [
+         1
+        ]
+       }
+      ],
+      "scene": "beanstalk",
+      "extra": [
+       "Height ← Height + 2",
+       "Height > Target?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The two lines under REPEAT are in the loop. The three lines above it are not.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Target",
+      "Process: Height ← 5",
+      "Process: Days ← 0",
+      "Process: Height ← Height * 2",
+      "Process: Days ← Days + 1",
+      "Decision: Height >= Target? Yes goes to “OUTPUT Days”. No goes to “Height ← Height * 2”.",
+      "Input / output: OUTPUT Days",
+      "STOP"
+     ],
+     "done": "You can turn pseudocode into a flowchart."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now go from a flowchart to pseudocode and back.</p>",
+     "remember": [
+      "A decision becomes IF. An arrow that goes back becomes a loop.",
+      "REPEAT stops when the UNTIL condition is true."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "school-trip",
+   "title": "Quiz and Project: School Trip",
+   "summary": "Answer 8 questions, then plan a school trip from the first idea to a tested design.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 1 review",
+     "html": "<p>You can now plan a program from the start. Time to show it!</p><ul><li>First, answer 8 questions.</li><li>Then do the project: sort the parts, finish the structure diagram, draw the flowchart and write the pseudocode.</li></ul><p>If you get stuck, go back to the lesson and come again.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which stage comes straight after analysis?",
+     "options": [
+      "Design",
+      "Coding",
+      "Testing",
+      "Abstraction"
+     ],
+     "answer": 0,
+     "explain": "The order is analysis, design, coding, testing. Abstraction is not a stage. It is part of analysis.",
+     "pos": 2,
+     "title": "Question 1 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "A map app shows roads but not trees. What is this?",
+     "options": [
+      "Abstraction",
+      "Iterative testing",
+      "Storage",
+      "Iteration"
+     ],
+     "answer": 0,
+     "explain": "The map keeps what you need to find your way, and leaves out the rest.",
+     "pos": 0,
+     "title": "Question 2 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "A shop app keeps a list of old orders. Which part is this?",
+     "options": [
+      "Storage",
+      "Input",
+      "Process",
+      "Output"
+     ],
+     "answer": 0,
+     "explain": "The list is kept to use later.",
+     "pos": 3,
+     "title": "Question 3 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a structure diagram show?",
+     "options": [
+      "The smaller jobs inside a big job",
+      "The order of the steps",
+      "The value of each variable",
+      "The test data"
+     ],
+     "answer": 0,
+     "explain": "The order of the steps is in the flowchart.",
+     "pos": 1,
+     "title": "Question 4 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which symbol has a double line on its left and right sides?",
+     "options": [
+      "Subroutine",
+      "Process",
+      "Decision",
+      "Input or output"
+     ],
+     "answer": 0,
+     "explain": "A process has single lines. The double lines mean that the job has its own flowchart.",
+     "pos": 2,
+     "title": "Question 5 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this pseudocode show?",
+     "options": [
+      "54",
+      "18",
+      "21",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "Number is 2, 6, 18, 54. 18 > 20 is false, so the loop goes round once more. 54 > 20 is true.",
+     "pos": 0,
+     "title": "Question 6 of 8",
+     "pseudo": [
+      "Number ← 2",
+      "REPEAT",
+      "    Number ← Number * 3",
+      "UNTIL Number > 20",
+      "OUTPUT Number"
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Question 7 of 8: fill in the blanks",
+     "ask": "Tap the two missing stages of the life cycle.",
+     "code": [
+      "1. Analysis",
+      "2. [[Design]]",
+      "3. Coding",
+      "4. [[Testing]]"
+     ],
+     "extra": [
+      "Storage",
+      "Pseudocode"
+     ],
+     "explain": "Analysis, design, coding, testing."
+    },
+    {
+     "type": "fill",
+     "title": "Question 8 of 8: fill in the blanks",
+     "ask": "Tap the missing words.",
+     "code": [
+      "IF Weight > 20",
+      "  [[THEN]]",
+      "    OUTPUT \"Too heavy\"",
+      "  [[ELSE]]",
+      "    OUTPUT \"Accepted\"",
+      "[[ENDIF]]"
+     ],
+     "extra": [
+      "UNTIL",
+      "REPEAT"
+     ],
+     "explain": "THEN is the Yes path, ELSE is the No path, and ENDIF ends the decision."
+    },
+    {
+     "type": "learn",
+     "title": "Project: plan the school trip",
+     "html": "<p>A school goes on a trip by coach. A coach has <strong>50 seats</strong> and costs <strong>400 dollars</strong>. The program must work out how many coaches the school needs, and the cost.</p><p>Work out some answers by hand first. This is your test data:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Students</th><th scope=\"col\">Coaches</th><th scope=\"col\">Cost</th></tr></thead><tbody><tr><td>50</td><td>1</td><td>400</td></tr><tr><td>51</td><td>2</td><td>800</td></tr><tr><td>120</td><td>3</td><td>1200</td></tr></tbody></table></div><p>Look at 51. One student has no seat in the first coach, so the school needs a second one.</p>",
+     "project": true
+    },
+    {
+     "type": "sort",
+     "ask": "Project 1 of 4: analysis. Put each part of the problem in its group.",
+     "sort": {
+      "groups": [
+       "Input",
+       "Process",
+       "Output"
+      ],
+      "items": [
+       [
+        "The number of students",
+        "Input"
+       ],
+       [
+        "Find out how many coaches are enough",
+        "Process"
+       ],
+       [
+        "Multiply the coaches by 400",
+        "Process"
+       ],
+       [
+        "Show the number of coaches",
+        "Output"
+       ],
+       [
+        "Show the cost",
+        "Output"
+       ]
+      ]
+     },
+     "explain": "Only the number of students goes in. The program works out everything else.",
+     "title": "Project 1 of 4: find the parts",
+     "project": true
+    },
+    {
+     "type": "tree",
+     "ask": "Project 2 of 4: design. Finish the structure diagram.",
+     "tree": {
+      "name": "School trip",
+      "root": {
+       "t": "School trip",
+       "kids": [
+        {
+         "t": "Get the data",
+         "kids": [
+          {
+           "t": "Input the students",
+           "gap": true
+          }
+         ]
+        },
+        {
+         "t": "Do the sums",
+         "gap": true,
+         "kids": [
+          {
+           "t": "Count the coaches"
+          },
+          {
+           "t": "Work out the cost",
+           "gap": true
+          }
+         ]
+        },
+        {
+         "t": "Show the results",
+         "kids": [
+          {
+           "t": "Output the coaches"
+          },
+          {
+           "t": "Output the cost",
+           "gap": true
+          }
+         ]
+        }
+       ]
+      },
+      "extra": [
+       "Input the cost"
+      ]
+     },
+     "explain": "The user does not know the cost, so nobody can input it.",
+     "title": "Project 2 of 4: the structure diagram",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project 3 of 4: draw the flowchart",
+     "html": "<p>Now draw the program. Here is a good plan:</p><ol><li>Input the number of students.</li><li>Begin with 0 coaches.</li><li>Add 1 coach.</li><li>Are there enough seats? Each coach has 50. No: go back and add one more.</li><li>Yes: work out the cost.</li><li>Show the coaches first. Then show the cost. Show <strong>only the numbers</strong>.</li></ol><p>There is always at least 1 student. Test it with 50, with 51 and with 120.</p>",
+     "flow": {
+      "answer": "INPUT Students\nCoaches ← 0\nREPEAT\nCoaches ← Coaches + 1\nUNTIL Coaches * 50 >= Students?\nCost ← Coaches * 400\nOUTPUT Coaches\nOUTPUT Cost",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         120
+        ],
+        "out": [
+         3,
+         1200
+        ]
+       },
+       {
+        "in": [
+         50
+        ],
+        "out": [
+         1,
+         400
+        ]
+       },
+       {
+        "in": [
+         51
+        ],
+        "out": [
+         2,
+         800
+        ]
+       },
+       {
+        "in": [
+         100
+        ],
+        "out": [
+         2,
+         800
+        ]
+       },
+       {
+        "in": [
+         1
+        ],
+        "out": [
+         1,
+         400
+        ]
+       }
+      ],
+      "scene": "coaches",
+      "extra": [
+       "Coaches * 50 > Students?",
+       "Cost ← Students * 400"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The seats are Coaches * 50. The No arrow goes back to the box that adds 1.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Students",
+      "Process: Coaches ← 0",
+      "Process: Coaches ← Coaches + 1",
+      "Decision: Coaches * 50 >= Students? Yes goes to “Cost ← Coaches * 400”. No goes to “Coaches ← Coaches + 1”.",
+      "Process: Cost ← Coaches * 400",
+      "Input / output: OUTPUT Coaches",
+      "Input / output: OUTPUT Cost",
+      "STOP"
+     ],
+     "done": "Everyone has a seat, and the school knows the cost.",
+     "project": true
+    },
+    {
+     "type": "fill",
+     "title": "Project 4 of 4: the pseudocode",
+     "ask": "Project 4 of 4: write it as pseudocode. Tap the missing parts.",
+     "code": [
+      "INPUT Students",
+      "Coaches ← [[0]]",
+      "[[REPEAT]]",
+      "    Coaches ← Coaches [[+]] 1",
+      "[[UNTIL]] Coaches * 50 >= Students",
+      "Cost ← Coaches [[*]] 400",
+      "OUTPUT Coaches",
+      "OUTPUT [[Cost]]"
+     ],
+     "extra": [
+      "1",
+      "ENDIF",
+      "Students"
+     ],
+     "explain": "Now you have the same design three times: a structure diagram, a flowchart and pseudocode.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Bonus: DIV and MOD",
+     "html": "<p>This part is extra. You can do the trip <strong>without a loop</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Pseudocode</th><th scope=\"col\">Gives</th><th scope=\"col\">It answers</th></tr></thead><tbody><tr><td>DIV(120, 50)</td><td>2</td><td>How many full coaches?</td></tr><tr><td>MOD(120, 50)</td><td>20</td><td>How many students are left over?</td></tr><tr><td>DIV(100, 50)</td><td>2</td><td>Two full coaches</td></tr><tr><td>MOD(100, 50)</td><td>0</td><td>Nobody is left over</td></tr></tbody></table></div><p><strong>DIV</strong> divides and throws away the part after the point. <strong>MOD</strong> gives what is left over.</p><p>So: use DIV to find the full coaches. If MOD gives more than 0, add one more coach.</p>",
+     "cheat": [
+      {
+       "code": "DIV(120, 50)",
+       "say": "2: how many times 50 fits"
+      },
+      {
+       "code": "MOD(120, 50)",
+       "say": "20: what is left over"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Bonus, if you like: no loop",
+     "html": "<p>Draw the school trip again, but with DIV and MOD and <strong>no loop</strong>. You can skip this task.</p><ol><li>Input the students. Use DIV to find the full coaches.</li><li>Is anybody left over? If Yes, add 1 coach. If No, go straight to the cost.</li><li>Work out the cost. Show the coaches, then the cost.</li></ol>",
+     "flow": {
+      "answer": "INPUT Students\nCoaches ← DIV(Students, 50)\nIF MOD(Students, 50) > 0? THEN\nCoaches ← Coaches + 1\nENDIF\nCost ← Coaches * 400\nOUTPUT Coaches\nOUTPUT Cost",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         120
+        ],
+        "out": [
+         3,
+         1200
+        ]
+       },
+       {
+        "in": [
+         50
+        ],
+        "out": [
+         1,
+         400
+        ]
+       },
+       {
+        "in": [
+         51
+        ],
+        "out": [
+         2,
+         800
+        ]
+       },
+       {
+        "in": [
+         100
+        ],
+        "out": [
+         2,
+         800
+        ]
+       },
+       {
+        "in": [
+         1
+        ],
+        "out": [
+         1,
+         400
+        ]
+       }
+      ],
+      "scene": "coaches",
+      "extra": [
+       "Coaches ← MOD(Students, 50)",
+       "DIV(Students, 50) > 0?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "no_loop",
+       "label": "Has no loop",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The question is about MOD: is it more than 0?",
+     "solution": [
+      "START",
+      "Input / output: INPUT Students",
+      "Process: Coaches ← DIV(Students, 50)",
+      "Decision: MOD(Students, 50) > 0? Yes goes to “Coaches ← Coaches + 1”. No goes to “Cost ← Coaches * 400”.",
+      "Process: Coaches ← Coaches + 1",
+      "Process: Cost ← Coaches * 400",
+      "Input / output: OUTPUT Coaches",
+      "Input / output: OUTPUT Cost",
+      "STOP"
+     ],
+     "done": "Two designs, and the same right answers. Which one do you like better?",
+     "project": true,
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You planned a whole program, from the first idea to a tested design.</p>",
+     "remember": [
+      "Test the numbers at the edge: 50 and 51 students."
+     ]
+    }
+   ]
+  }
+ ]
+}

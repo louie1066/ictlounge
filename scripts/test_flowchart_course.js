@@ -35,19 +35,33 @@ ok(/parallelogram/.test(why(C.mark(c, twice, P))), "INPUT in a process box fails
 r = C.mark(draw("INPUT Number\nOUTPUT 14"), twice, P);
 ok(/^For 0: it should show 0\. Yours shows 14/.test(why(r)), "always 14 fails", why(r));
 
+ok(!passes(C.mark(draw("INPUT Number\nOUTPUT Number * -2"), twice, P)), "-14 is not 14");
 // Trace tables: a new row begins when a value goes back to the left, and a sum that changes nothing stays empty
 const till = draw("Total <- 0\nREPEAT\nINPUT Price\nTotal <- Total + Price\nUNTIL Price = 0\nOUTPUT Total"), rowsOf = (i, cols) => JSON.stringify(C.traceRows(C.frames(till, { in: i }), cols).rows);
 ok(rowsOf([5, 2, 0], ["Price", "Total", "OUTPUT"]) === '[[null,"0",null],["5","5",null],["2","7",null],["0",null,"7"]]', "the trace table of the till", rowsOf([5, 2, 0], ["Price", "Total", "OUTPUT"]));
 ok(rowsOf([5, 5, 0], ["Price", "Total"]) === '[[null,"0"],["5","5"],["5","10"],["0",null]]', "an input is always written, even when it is the same");
 
 // Every draw task: the start fails, the answer passes, the scene exists and the help lists every symbol
-const dir = path.join(__dirname, "..", "content", "flowchart-course");
 let tasks = 0;
+// Structure diagrams and parts to sort: every empty box has its own words, no wrong word is also a right one, and every group is used
+function parts(st, at) {
+  if (st.tree) {
+    const all = (p) => [p].concat(...(p.kids || []).map(all)), boxes = all(st.tree.root), t = boxes.map((b) => b.t);
+    ok(new Set(t).size === t.length, at + ": every box is different", t);
+    ok((st.tree.extra || []).every((x) => !t.includes(x)), at + ": the extra words are wrong");
+    ok(st.tree.root.kids.length <= 3, at + ": three branches fit a phone");
+    if (st.type === "tree") { ok(boxes.some((b) => b.gap), at + ": there is a box to fill in"); }
+    if (st.tree.why) { ok(st.tree.why.length === 3, at + ": one reason for each level"); }
+  }
+  if (st.sort) { ok(st.sort.groups.every((g) => st.sort.items.some((i) => i[1] === g)), at + ": every group is used"); ok(st.sort.items.every((i, k) => !k || i[0] !== st.sort.items[k - 1][0]), at + ": the parts are different"); }
+}
+["flowchart-course", "flowchart-course-2"].forEach((course) => {
+const dir = path.join(__dirname, "..", "content", course);
 fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => JSON.parse(fs.readFileSync(path.join(dir, f))).lessons.forEach((les) => les.steps.forEach((st, i) => {
   const at = les.id + " step " + (i + 1);
   ["watch", "grow", "chart"].forEach((k) => {
     if (!st[k]) { return; }
-    const chart = st[k].chart ? F.clean(st[k].chart) : draw(st[k].code);
+    const chart = C.chartOf(st[k]);
     ok(F.check(chart).some((x) => !x.tip) === !!st[k].broken, at + ": the " + k + " flowchart has " + (st[k].broken ? "a mistake on purpose" : "no mistakes"));
     if (k === "grow") { ok(st.grow.why.length === chart.shapes.length, at + ": one reason for each symbol", chart.shapes.map((s) => s.text)); }
     if (k === "watch") { if (st.watch.scene) { ok(S.SCENES[st.watch.scene], at + ": scene"); } st.watch.tries.forEach((t) => { const l = C.frames(chart, t); ok(l.length && (st.watch.forever ? l.length === 400 && st.watch.forever <= 14 : st.watch.stuck ? l.some((x) => x.error) : !l.some((x) => x.error) && /finished/.test(l[l.length - 1].text)), at + ": try " + t.label, l[l.length - 1].text); }); }
@@ -56,23 +70,25 @@ fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => 
     const chart = draw(st.chart.code), io = (chart.shapes.find((s) => /^INPUT/.test(s.text)) || { text: "" }).text.slice(6), at2 = st.columns.indexOf(io), ins = at2 < 0 ? [] : st.rows.map((x) => x[at2]).filter(Boolean).map(Number);
     ok(JSON.stringify(C.traceRows(C.frames(chart, { in: ins }), st.columns).rows.map((x) => x.map((v) => v || ""))) === JSON.stringify(st.rows.map((x) => x.map((v) => v || ""))), at + ": the trace table");
   }
+  parts(st, at);
   if (!st.flow) { return; }
   tasks++;
-  const flow = st.flow, right = draw(flow.answer), start = flow.start ? (typeof flow.start === "string" ? draw(flow.start) : F.clean(flow.start)) : { words: ["Yes", "No"], shapes: [], lines: [] };
+  const flow = st.flow, right = C.chartOf({ code: flow.answer, sub: flow.sub }), start = flow.start ? (typeof flow.start === "string" ? C.chartOf({ code: flow.start, sub: flow.sub }) : F.clean(flow.start)) : { words: ["Yes", "No"], shapes: [], lines: [] };
   if (flow.without) { const gone = start.shapes.filter((s) => flow.without.includes(s.text)).map((s) => s.id); start.shapes = start.shapes.filter((s) => !gone.includes(s.id)); start.lines = start.lines.filter((l) => !gone.includes(l.from) && !gone.includes(l.to)); }
   ok(passes(C.mark(right, flow, st.checks)), at + ": the answer passes", why(C.mark(right, flow, st.checks)));
   ok(!passes(C.mark(start, flow, st.checks)), at + ": the start fails");
   ok(!flow.scene || S.SCENES[flow.scene], at + ": scene " + flow.scene);
-  ok(st.solution.length === right.shapes.length, at + ": the help has one line for each symbol");
+  ok(st.solution.length === draw(flow.answer).shapes.length, at + ": the help has one line for each symbol");
 })));
 
 // Notes: every practice task starts wrong and has a solution that passes. Worksheets: every answer is possible and right
 fs.readdirSync(dir).filter((f) => /^notes-\d+\.json$/.test(f)).forEach((f) => JSON.parse(fs.readFileSync(path.join(dir, f))).concepts.forEach((k) => k.practice.forEach((t) => {
   const at = f + " " + t.title, { flow, checks } = t.starter;
+  if (!flow) { parts(t.starter, at); return; }
   tasks++;
-  const start = !flow.start ? { words: ["Yes", "No"], shapes: [], lines: [] } : typeof flow.start === "string" ? draw(flow.start) : F.clean(flow.start);
+  const start = !flow.start ? { words: ["Yes", "No"], shapes: [], lines: [] } : typeof flow.start === "string" ? C.chartOf({ code: flow.start, sub: flow.sub }) : F.clean(flow.start);
   if (flow.without) { const gone = start.shapes.filter((s) => flow.without.includes(s.text)).map((s) => s.id); start.shapes = start.shapes.filter((s) => !gone.includes(s.id)); start.lines = start.lines.filter((l) => !gone.includes(l.from) && !gone.includes(l.to)); }
-  ok(passes(C.mark(draw(t.solution.code), flow, checks)), at + ": the solution passes", why(C.mark(draw(t.solution.code), flow, checks)));
+  ok(passes(C.mark(C.chartOf(t.solution), flow, checks)), at + ": the solution passes", why(C.mark(C.chartOf(t.solution), flow, checks)));
   ok(!passes(C.mark(start, flow, checks)), at + ": the start fails");
   ok(!flow.scene || S.SCENES[flow.scene], at + ": scene");
 })));
@@ -82,6 +98,7 @@ fs.readdirSync(dir).filter((f) => /^worksheet-\d+\.json$/.test(f)).forEach((f) =
   ok(q.order.steps.slice().sort().join() === q.order.shown.slice().sort().join() && q.order.steps.join() !== q.order.shown.join(), f + ": the same steps in another order");
   ok((q.gaps.chart || draw(q.gaps.code)).shapes.length - 2 === q.gaps.right.length, f + ": one gap for each symbol");
   ok(!F.check(draw(q.follow.code)).some((x) => !x.tip), f + ": the flowchart to follow has no mistakes");
+});
 });
 console.log(n + " checks, " + tasks + " draw tasks, " + bad + " failed");
 process.exit(bad ? 1 : 0);

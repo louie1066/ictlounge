@@ -1,6 +1,7 @@
 """Flowcharts Basic in Chrome: does every lesson from start to end (taps at 390, mouse at 768, keyboard at 1280), answers each question wrong and then right, checks that every
 draw task fails at first and passes when the flowchart is drawn with the buttons, then does the notes page and the online worksheet, tests saved work and the help
-ladder, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_flowchart_lessons.py [folder for pictures] [--only=decisions]"""
+ladder, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_flowchart_lessons.py [folder for pictures] [--only=decisions] [--advanced]
+--advanced does the same for Flowcharts Advanced, with its structure diagrams, parts to sort and subroutines, and the quiz on its start page."""
 import functools, http.server, json, re, subprocess, sys, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -10,12 +11,15 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "build")))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/flowchart-course/", "computelounge-flowcharts-v1", ".pc-step.is-current "
+ADV = "--advanced" in sys.argv
+if ADV: sys.argv.remove("--advanced")
+SLUG = "flowchart-course-2" if ADV else "flowchart-course"
+B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/{SLUG}/", f"computelounge-flowcharts-v{2 if ADV else 1}", ".pc-step.is-current "
 ONLY = next((a[7:].split(",") for a in sys.argv if a.startswith("--only=")), None)
 sys.argv = [a for a in sys.argv if not a.startswith("--only=")]
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 if SHOTS: SHOTS.mkdir(parents=True, exist_ok=True)
-DIR = ROOT / "content" / "flowchart-course"
+DIR = ROOT / "content" / SLUG
 course = json.loads((DIR / "course.json").read_text(encoding="utf-8"))
 SECTIONS = [s for s in course["sections"] if s.get("file")]
 LESSONS = [les for s in SECTIONS for les in json.loads((DIR / s["file"]).read_text(encoding="utf-8"))["lessons"] if not ONLY or les["id"] in ONLY]
@@ -27,7 +31,7 @@ def ok(good, label, extra=""):
         bad += 1
         print("FAIL", label, extra)
 
-NAMES = {"terminator": "Terminator", "process": "Process", "decision": "Decision", "io": "Input / output"}
+NAMES = {"terminator": "Terminator", "process": "Process", "decision": "Decision", "io": "Input / output", "subroutine": "Subroutine"}
 def laid(code):
     js = "const F=require('./js/flowchart-core.js');console.log(JSON.stringify(F.fromPseudocode(process.argv[1])))"
     return json.loads(subprocess.run(["node", "-e", js, code], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
@@ -50,8 +54,44 @@ with sync_playwright() as p:
             else: q.focus(); g.keyboard.press("Enter")
         return press
 
+    def build_sub(g, w, box, flow, where):
+        """A board with a subroutine on the right: the main flowchart uses it. Two symbols can have the same words, so this goes by place."""
+        press, name = presser(g, w), flow["sub"]["name"]
+        words = lambda q: press(g.locator(box + "[data-wordlist] button").get_by_text(q, exact=True))
+        first = lambda label: g.locator(box + f"[data-shape][aria-label^='{label}']").first
+        if "IF" not in flow["answer"].split():      # use it above and below the output
+            for label in ("Terminator: START", "Input / output: OUTPUT"): press(first(label)); press(box + '[data-add="subroutine"]'); words(name)
+            return
+        press(first("Input / output: INPUT"))
+        press(box + '[data-add="decision"]'); words("Water < 5?")
+        g.locator(box + "[data-join]").select_option(label="OUTPUT Water")
+
+    def parts(g, w, box, st, where, done):
+        """A structure diagram or parts to sort: empty, then wrong, then right."""
+        press = presser(g, w)
+        say = lambda: g.inner_text(box + "[data-pc-feedback]")
+        press(box + "[data-pc-action]"); ok(not done() and "Not yet" in say(), where + ": empty does not pass", say())
+        if st.get("sort"):
+            rows, groups = g.locator(box + ".fa-sortrow"), st["sort"]["groups"]
+            for shift in (1, 0):
+                for k, (_, group) in enumerate(st["sort"]["items"]): rows.nth(k).locator("input").nth((groups.index(group) + shift) % len(groups)).check()
+                press(box + "[data-pc-action]"); ok(done() == (not shift), where + f": sorted, {'wrong' if shift else 'right'}", say())
+            ok(g.locator(box + ".fa-sortrow.is-right").count() == len(st["sort"]["items"]), where + ": every row has its tick")
+            return
+        def boxes(x): return [x] + [y for kid in x.get("kids", []) for y in boxes(kid)]
+        gaps, extra = [x for x in boxes(st["tree"]["root"]) if x.get("gap")], st["tree"].get("extra", [])
+        def fill(k, word): press(g.locator(box + ".ft-gap").nth(k)); press(g.locator(box + ".pc-tile").get_by_text(word, exact=True))
+        def order(): return g.locator(box + ".ft-gap").evaluate_all("l => l.map(e => e.textContent)")
+        wants = [x["t"] for kid in st["tree"]["root"]["kids"] for x in boxes(kid) if x.get("gap")]
+        if extra: fill(0, extra[0]); press(box + "[data-pc-action]"); ok(not done() and extra[0] in say(), where + ": a wrong word does not pass", say())
+        for k, word in enumerate(wants): fill(k, word)
+        ok(order() == wants, where + ": the words are in the boxes", order())
+        press(box + "[data-pc-action]"); ok(done(), where + ": the finished diagram passes", say())
+        ok(g.locator(box + ".ft-gap.ft-right").count() == len(gaps), where + ": every box has its tick")
+
     def build(g, w, box, flow, where):
         """Draws the answer on the board in box (a CSS selector), from whatever is there, with the buttons that a learner uses."""
+        if flow.get("sub"): build_sub(g, w, box, flow, where); return
         press, want, begin = presser(g, w), laid(flow["answer"]), flow.get("start")
         begin = laid(begin) if isinstance(begin, str) else begin or {"shapes": [], "lines": []}
         prog = any("in" in c for c in flow["cases"])
@@ -132,6 +172,10 @@ with sync_playwright() as p:
                     press(CUR + "[data-pc-action]"); ok(not cont.is_enabled(), where + ": an empty trace table does not pass")
                     for j, v in enumerate(json.loads(g.locator(CUR + "[data-pc-trace]").get_attribute("data-answers"))): cells.nth(j).fill(v)
                     press(CUR + "[data-pc-action]"); ok(cont.is_enabled(), where + ": the right trace table passes")
+                if st["type"] in ("tree", "sort"): parts(g, w, CUR, st, where, cont.is_enabled)
+                if (st.get("tree") or {}).get("why"):
+                    for _ in st["tree"]["why"][1:]: press(CUR + ".fa-go")
+                    ok(g.locator(CUR + ".fa-go").is_disabled() and g.locator(CUR + ".ft-leaves").first.evaluate("e => getComputedStyle(e).visibility") == "visible", where + ": every level is drawn")
                 if (st.get("watch") or {}).get("trace"):      # the table fills in while it runs
                     ok(g.locator(CUR + ".fa-trace td").count() > 0 and not "".join(g.locator(CUR + ".fa-trace td").all_inner_texts()).strip(), where + ": the trace table starts empty")
                 if st.get("watch"):
@@ -150,12 +194,12 @@ with sync_playwright() as p:
                     for _ in st["grow"]["why"][1:]: press(CUR + ".fa-go")
                     ok(g.locator(CUR + ".fa-hide").count() == 0, where + ": every symbol is drawn")
                 if st["type"] == "code":
-                    press(CUR + ".pc-submit"); ok(not cont.is_enabled() and g.locator(CUR + ".pc-result.is-fail").count() == 1, where + ": the start fails")
+                    press(CUR + ".pc-submit"); ok((not cont.is_enabled() or st.get("optional")) and g.locator(CUR + ".pc-result.is-fail").count() == 1, where + ": the start fails")
                     build(g, w, CUR, st["flow"], where)
-                    press(CUR + ".pc-submit"); ok(cont.is_enabled(), where + ": the drawn flowchart passes", g.inner_text(CUR + ".pc-result"))
+                    press(CUR + ".pc-submit"); ok(cont.is_enabled() and g.locator(CUR + ".pc-result.is-pass").count() == 1, where + ": the drawn flowchart passes", g.inner_text(CUR + ".pc-result"))
                     if SHOTS: g.locator(CUR + ".fc-main").screenshot(path=str(SHOTS / f"draw-{w}-{les['id']}-{k + 1}.png"))
                     if "in" in st["flow"]["cases"][0]:
-                        want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] not in ("terminator", "decision") and not s["text"].startswith("OUTPUT")}
+                        want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] not in ("terminator", "decision", "subroutine") and not s["text"].startswith("OUTPUT")}
                         ok(set(g.locator(CUR + ".fc-datum:not(.fc-datum--screen) > b").all_inner_texts()) == want, where + ": a box for each variable", want)
                     g.wait_for_timeout(200)      # phones: the page scrolls to Continue 120 ms after a pass, and a tap at that moment misses
                     press(CUR + "[data-end]")      # Run to end, and answer Yes to each question
@@ -183,7 +227,7 @@ with sync_playwright() as p:
         ok("finished" in g.inner_text("[data-pc-section-progress]"), "the course page counts the finished lessons", g.inner_text("[data-pc-section-progress]"))
 
     # 2. The animation with movement on, saved work, Reset and the help ladder
-    if not ONLY:
+    if not ONLY and not ADV:
         les = next(x for x in LESSONS if x["id"] == "do-it-again")
         k = next(i for i, s in enumerate(les["steps"]) if s.get("watch"))
         g = page(390, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}, still=False)
@@ -247,12 +291,16 @@ with sync_playwright() as p:
         for w in (390, 768, 1280):
             g = page(w); press = presser(g, w); L = f"notes {s['number']} at {w}: "
             g.goto(B + f"section-{s['number']}-notes.html"); g.wait_for_timeout(500)
-            ok(g.locator("[data-fa-practice] .fc-board").count() == len(tasks), L + "every practice board is there")
+            ok(g.locator("[data-fa-practice] .fc-board").count() == sum("flow" in t["starter"] for t in tasks), L + "every practice board is there")
             ok(g.evaluate("document.documentElement.scrollWidth") <= w, L + "not too wide")
             for i, t in enumerate(tasks):
                 P = g.locator(".pc-practice").nth(i)
                 P.evaluate("(e, i) => e.id = 'task-' + i", i)
                 box = f"#task-{i} "
+                if "flow" not in t["starter"]:      # a structure diagram or parts to sort
+                    right = g.locator(box + "[data-pc-feedback].is-right")
+                    parts(g, w, box, t["starter"], L + t["title"], lambda: right.count() == 1)
+                    continue
                 press(box + ".pc-submit"); ok(g.locator(box + ".pc-result.is-fail").count() == 1, L + t["title"] + ": the start fails")
                 def arrow(word):      # a tap on the line of the Yes or No arrow
                     k = next(k for k, l in enumerate(t["starter"]["flow"]["start"]["lines"]) if l["label"] == word)
@@ -274,7 +322,7 @@ with sync_playwright() as p:
                 for j, v in enumerate(json.loads(T.locator("[data-pc-trace]").get_attribute("data-answers"))): T.locator("[data-pc-cell]").nth(j).fill(v)
                 press(T.locator("[data-pc-action]")); ok("is-right" in T.locator("[data-pc-feedback]").get_attribute("class"), L + t["ask"])
             # the worksheet
-            total = len(q["symbols"]) + 1 + len(q["follow"]["asks"]) + len(q["words"]) + 1 + len(q["draw"]) + 1
+            total = len(q["symbols"]) + 1 + len(q["follow"]["asks"]) + len(q["words"]) + 1 + len(q["draw"]) + 1 + bool(q.get("tree"))
             check, result = "#worksheet button:has-text('Check my answers')", "#worksheet > .lb-sheet > .pc-result"
             press(check); ok(f"0 out of {total}" in g.inner_text(result), L + "empty worksheet", g.inner_text(result))
             tick = lambda box, t: g.locator(box + " label").filter(has=g.get_by_text(t, exact=True)).first.click()
@@ -283,8 +331,12 @@ with sync_playwright() as p:
             for k, x in enumerate(q["follow"]["asks"]): tick(f"#q3{'abc'[k]}", x[1][0])
             for k, x in enumerate(q["words"]): g.locator(f"#q4{'abcd'[k]} select").select_option(x[2][0])
             for k, x in enumerate(q["gaps"]["right"]): g.locator("#q5 select").nth(k).select_option(x)
-            for k, x in enumerate(q["draw"]): build(g, w, f"#q6{'ab'[k]} ", x["flow"], L + f"question 6{'ab'[k]}")
-            tick("#q7", q["mistake"]["options"][0])
+            six = 6      # the number of the drawing questions
+            if q.get("tree"):
+                six = 7
+                for k, x in enumerate(q["tree"]["right"]): g.locator("#q6 select").nth(k).select_option(x)
+            for k, x in enumerate(q["draw"]): build(g, w, f"#q{six}{'ab'[k]} ", x["flow"], L + f"question {six}{'ab'[k]}")
+            tick(f"#q{six + 1}", q["mistake"]["options"][0])
             press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "all right", g.inner_text(result) + str(g.locator("#worksheet .lb-q.is-wrong").evaluate_all("l=>l.map(x=>x.id+x.innerText.slice(-80))")))
             if SHOTS: g.locator("#worksheet").screenshot(path=str(SHOTS / f"worksheet-{w}.png"))
             g.reload(); g.wait_for_timeout(500); press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "the answers are saved", g.inner_text(result))
@@ -292,6 +344,25 @@ with sync_playwright() as p:
             press("#worksheet button:has-text('Show the answers')"); press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "the shown answers are right")
             for a in g.locator(".xl-files a[href$='.pdf']").evaluate_all("l => l.map(a => a.getAttribute('href'))"): ok((ROOT / "build" / a.replace("../", "")).exists(), L + a)
             ok(not g.errs, L + "no script errors", g.errs)
+
+    # 3b. The start page of Flowcharts Advanced: "Check what you know"
+    for w in (390, 768, 1280) if ADV and not ONLY else ():
+        g = page(w); press = presser(g, w)
+        g.goto(B + "index.html"); g.wait_for_timeout(300)
+        quiz = g.locator("[data-xl-selfcheck]")
+        ok(quiz.count() == 1 and not quiz.evaluate("e => e.open"), f"{w}: the quiz is closed at first")
+        g.locator("[data-xl-selfcheck] summary").click()
+        qs = course["selfcheck"]["questions"]
+        ok(g.locator(".xl-sc-q .fa-chart").count() == sum("chart" in x for x in qs) and g.locator(".xl-sc-q .fa-chart").first.is_visible(), f"{w}: the flowcharts of the quiz are drawn")
+        ok(g.evaluate("document.documentElement.scrollWidth") <= w, f"{w}: the open quiz is not too wide")
+        for miss in (1, 0):
+            for k, x in enumerate(qs): g.locator(".xl-sc-q").nth(k).locator("label").filter(has=g.get_by_text(x["options"][miss if k == 2 else 0], exact=True)).click()
+            press("[data-xl-sc-check]"); g.wait_for_timeout(100)
+            ok(f"{len(qs) - miss} out of {len(qs)}" in g.inner_text(".xl-sc-result") or f"{len(qs) - miss} of {len(qs)}" in g.inner_text(".xl-sc-result"), f"{w}: the score with {miss} mistake", g.inner_text(".xl-sc-result"))
+            if miss: ok(g.locator('.xl-sc-q.is-wrong a[href="../flowchart-course/variables.html"]').count() == 1, f"{w}: a wrong answer links to its lesson"); press("[data-xl-sc-check]"); g.wait_for_timeout(100)
+        if SHOTS: g.locator("[data-xl-selfcheck]").screenshot(path=str(SHOTS / f"quiz-{w}.png"))
+        for x in {x["href"] for x in qs}: ok((ROOT / "build" / x.replace("../", "")).exists(), "the lesson exists: " + x)
+        ok(not g.errs, f"{w}: no script errors on the start page", g.errs)
 
     # 4. Every screen at four widths, light and dark
     for w in (320, 390, 768, 1280):
