@@ -383,10 +383,11 @@
       var value = parsed.value;
       drawSwitches(value);
       results.innerHTML = "";
-      var list = [["Binary", 2], ["Denary", 10], ["Hexadecimal", 16], ["Octal", 8]];
+      var list = [["Binary", 2], ["Full binary", 2, true], ["Denary", 10], ["Hexadecimal", 16], ["Octal", 8]];
       if (extraBase && !NAMES[extraBase]) { list.push(["Base " + extraBase, extraBase]); }
       list.forEach(function (item) {
         var text = value.toString(item[1]).toUpperCase();
+        if (item[2]) { text = pad(text, Math.ceil(text.length / 8) * 8); }   // full bytes, with leading 0s
         var shown = el("span", item[1] === 2 ? "bits-nowrap nt-code" : "nt-code", item[1] === 2 ? group4(text) : text);
         var tr = el("tr");
         var th = el("th", "", item[0]);

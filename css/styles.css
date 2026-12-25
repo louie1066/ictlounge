@@ -5047,6 +5047,8 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .nt-boxhead label { margin: 0; }
 .nt-conv .nt-big { font-family: Consolas, monospace; font-size: 1.2rem; }
 .nt-conv .nt-one { min-height: 0; }
+.nt-conv input.nt-big { min-height: 3.5rem; font-size: 1.6rem; font-weight: 700; border: 3px solid var(--accent-cyan); border-radius: 10px; }
+.nt-conv input.nt-big:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
 /* Phones: tighter result table, so the Copy buttons stay on screen. */
 @media (max-width: 479.98px) {
   .nt-results :is(th, td) { padding: 6px 5px; font-size: 0.875rem; }
@@ -5060,7 +5062,9 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .nt-copy-cell { width: 1%; text-align: right; white-space: nowrap; }
 .nt-note, .nt-hint { color: var(--text-muted); }
 .nt-hint { margin: 8px 0; }
-.nt-working { margin: 16px 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.nt-working { margin: 16px 0; border: 2px solid var(--panel-purple-border); border-left-width: 8px; border-radius: 4px; background: var(--surface); }
+.nt-working > summary { background: var(--panel-purple-bg); }
+.nt-working[open] > summary { margin-bottom: 10px; }
 .nt-working summary { padding: 10px 14px; font-weight: 700; color: var(--title); cursor: pointer; }
 .nt-working summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .nt-working-body { padding: 0 14px 14px; }
@@ -5916,8 +5920,6 @@ html.js .share { display: block; }
   font-size: 0.85rem; font-weight: 700; line-height: 1.3; pointer-events: none; }
 .lg-tip[hidden] { display: none; }
 /* Logic Gates lessons: the "why each gate" drop-down has the purple edge and top row of the "Check what you know" cards. */
-.nt-working.lb-why { border: 2px solid var(--panel-purple-border); border-left-width: 8px; border-radius: 4px; }
-.nt-working.lb-why > summary { background: var(--panel-purple-bg); }
 .lg-why-list { margin: 8px 0 0; }
 .lg-why-list li { margin: 0 0 6px; padding: 6px 10px; border-left: 3px solid transparent; }
 .lg-why-list li p { margin: 2px 0; }
@@ -10780,6 +10782,12 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .activity-summary { padding-right: 42px; --sign-x: 14px; }
 .lead + .clamp-toggle { min-width: 44px; --sign-x: 14px; }
 .xl-selfcheck > summary { padding-right: 48px; }
+/* The other boxed drop-downs (more shades, database tables) use the same purple as .nt-working and .xl-selfcheck. */
+.cc-more, .hc-schema { border: 2px solid var(--panel-purple-border); border-left-width: 8px; border-radius: 4px; }
+.cc-more > summary { margin: -4px -14px; padding: 0 14px 0 40px; background: var(--panel-purple-bg); --sign-x: 14px; }
+.cc-more[open] > summary { margin-bottom: 8px; }
+.hc-schema > summary { margin: -8px -12px; padding: 10px 12px 10px 38px; background: var(--panel-purple-bg); --sign-x: 12px; }
+.hc-schema[open] > summary { margin-bottom: 8px; }
 .xl-selfcheck > summary::before,
 .xl-selfcheck > summary::after { right: 18px; color: var(--link); }
 
