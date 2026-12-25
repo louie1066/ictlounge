@@ -1,0 +1,76 @@
+{
+ "title": "Flowcharts Advanced: IGCSE Computer Science",
+ "page_title": "Flowcharts and Algorithms for IGCSE Computer Science",
+ "intro": "Learn to plan a program before you write it. You break a problem into parts, draw structure diagrams and flowcharts, and write pseudocode. Then you run your flowcharts to test them. This course follows topic 7 of Cambridge IGCSE Computer Science (0478), and it is just as useful for GCSE students and curious adults.",
+ "description": "A free course on flowcharts and algorithms for IGCSE and GCSE Computer Science. Draw structure diagrams and flowcharts, write pseudocode and run your designs.",
+ "level": "GCSE and IGCSE",
+ "teaches": "Algorithm design for GCSE and IGCSE Computer Science: program development life cycle, decomposition, structure diagrams, flowcharts, subroutines and pseudocode",
+ "before": "Best after Flowcharts Basic. You should know the symbols, variables, decisions and loops. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea with a story, a picture and a worked example.",
+  "<strong>Watch:</strong> press Play. A dot follows the arrows, and you see how the data changes.",
+  "<strong>Check:</strong> answer quick quiz questions, sort the parts of a problem and finish structure diagrams.",
+  "<strong>Draw:</strong> tap a symbol to add it. Then tap its words. <strong>Run</strong> shows you what your flowchart does. <strong>Submit</strong> tests it with different data.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the board.",
+  "<strong>Save:</strong> your progress and your flowcharts are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
+  "<strong>Links to your exam:</strong> the lessons follow <a href=\"../igcse-cs/algorithm-design-and-problem-solving.html\">Unit 7 Algorithm Design and Problem-solving</a> of Cambridge IGCSE Computer Science. You can also draw freely in the <a href=\"../tools/flowchart-creator.html\">Flowchart Creator</a>."
+ ],
+ "should_know": {
+  "intro": "This course builds on Flowcharts Basic. You should be able to:",
+  "items": [
+   {"text": "name the symbols, and follow the arrows of a flowchart;", "link": "Flowcharts Basic, Section 1", "href": "../flowchart-course/index.html#section-1"},
+   {"text": "use inputs, outputs and variables;", "link": "Flowcharts Basic, Section 2", "href": "../flowchart-course/index.html#section-2"},
+   {"text": "write a condition such as Age &gt;= 12, and use AND;", "link": "Flowcharts Basic, Section 3", "href": "../flowchart-course/index.html#section-3"},
+   {"text": "count and add up in a loop.", "link": "Flowcharts Basic, Section 4", "href": "../flowchart-course/index.html#section-4"}
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions about flowcharts. Answer them all, then click the button. Each wrong answer links to the Flowcharts Basic lesson that teaches it.",
+  "questions": [
+   {"ask": "Which symbol asks a question?", "options": ["Diamond", "Rectangle", "Parallelogram", "Rounded box"], "skill": "Decisions: Yes or No", "href": "../flowchart-course/decisions.html"},
+   {"ask": "Which symbol do you use for INPUT Age?", "options": ["Parallelogram", "Rectangle", "Diamond", "Rounded box"], "skill": "Input and Output", "href": "../flowchart-course/input-and-output.html"},
+   {"ask": "A program does Score ← 10. Then it does Score ← Score + 5. What is in Score?", "options": ["15", "10", "5", "105"], "skill": "Variables: Boxes for Values", "href": "../flowchart-course/variables.html"},
+   {"ask": "You type 6. What does this flowchart show?", "options": ["36", "12", "6", "66"], "skill": "Work It Out", "href": "../flowchart-course/work-it-out.html", "chart": {"name": "A square", "code": "INPUT Side\nArea ← Side * Side\nOUTPUT Area"}},
+   {"ask": "You type 12. What does this flowchart show?", "options": ["Big slide", "Small slide", "Both messages", "Nothing"], "skill": "Edge Values", "href": "../flowchart-course/edge-values.html", "chart": {"name": "Which slide?", "code": "INPUT Age\nIF Age >= 12 THEN\nOUTPUT \"Big slide\"\nELSE\nOUTPUT \"Small slide\"\nENDIF"}},
+   {"ask": "The condition is Age >= 8 AND Age <= 12. Which age gives Yes?", "options": ["12", "7", "13", "5"], "skill": "AND, OR", "href": "../flowchart-course/and-or.html"},
+   {"ask": "What does this flowchart show?", "options": ["3, 2, 1", "3, 2, 1, 0", "1, 2, 3", "Only 3"], "skill": "Count with a Loop", "href": "../flowchart-course/count-with-a-loop.html", "chart": {"name": "Count down", "code": "Count ← 3\nREPEAT\nOUTPUT Count\nCount ← Count - 1\nUNTIL Count = 0?"}},
+   {"ask": "A loop adds up prices. Where does Total ← 0 go?", "options": ["Before the loop", "Inside the loop", "After the loop", "Nowhere"], "skill": "Keep a Total", "href": "../flowchart-course/keep-a-total.html"}
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+     "picture": {"src": "flowchart-course-2/section-1-plan-the-solution.svg", "width": 480, "height": 340,
+                 "alt": "A structure diagram: School trip at the top, with Get the data, Do the sums and Show the results under it. Below, a small flowchart with a loop, and the same steps as pseudocode with REPEAT and UNTIL"},
+   "title": "Plan the Solution",
+   "summary": "Follow the life cycle of a program. Break a problem into parts, draw a structure diagram and a flowchart, and write it as pseudocode.",
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "worksheet": {
+    "online": "worksheet-1.json",
+    "file": "flowchart-course-2/section-1-worksheet.pdf",
+    "answer": "flowchart-course-2/section-1-answers.pdf"
+   }
+  },
+  {
+   "number": 2,
+   "title": "Read, Trace and Fix",
+   "summary": "Say what an algorithm is for, follow it with a trace table, and find and correct its errors."
+  },
+  {
+   "number": 3,
+   "title": "Standard Methods",
+   "summary": "Find a total, an average, the largest and the smallest value. Then search a list and sort it."
+  },
+  {
+   "number": 4,
+   "title": "Check the Data",
+   "summary": "Stop wrong data with validation and verification, and choose good test data."
+  },
+  {
+   "number": 5,
+   "title": "Exam Skills",
+   "summary": "Write, complete and correct algorithms in exam-style questions. Then get your certificate."
+  }
+ ]
+}

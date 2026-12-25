@@ -867,12 +867,14 @@ PYTHON_CARDS = [
      "M1.5 9h4M1.5 15h4M5.5 5h5a7 7 0 0 1 0 14h-5zM21.5 12a2 2 0 1 0-4 0 2 2 0 0 0 4 0zM21.5 12h1.5"),
     ("flowchart-course", "Flowcharts Basic", "Draw your steps, then run them",
      "M8 2h8v4H8zM12 6v3M12 9l5 4-5 4-5-4zM12 17v2M8 19h8v3H8z"),
+    ("flowchart-course-2", "Flowcharts Advanced", "Algorithms for IGCSE and GCSE",
+     "M8 2h8v5H8zM12 7v5M4 16v-4h16v4M1.5 16h5v5h-5zM9.5 16h5v5h-5zM17.5 16h5v5h-5zM12 12v4"),
 ]
 
 
 def python_courses():
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
-             "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "basic-course": BASICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
+             "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
 
 
@@ -882,7 +884,7 @@ COURSE_SUBGROUPS = [
     ("Starter Coding", [("Block coding", ("blocks-course", "blocks-course-2", "blocks-course-3", "blocks-course-4")), ("Logo", ("logo-course", "logo-course-2"))]),
     ("Web Coding", [("HTML and CSS", ("html-course", "css-course", "html-course-2")), ("Markdown", ("markdown-course",)), ("JavaScript", ("js-course",)), ("Databases", ("sql-course", "sql-course-2", "sql-course-3"))]),
     ("Programming", [("Python", ("python-course", "python-course-2")), ("BASIC", ("basic-course",))]),
-    ("Computer Science", [("Logic Gates", ("logic-course", "logic-course-2")), ("Flowcharts", ("flowchart-course",))]),
+    ("Computer Science", [("Logic Gates", ("logic-course", "logic-course-2")), ("Flowcharts", ("flowchart-course", "flowchart-course-2"))]),
 ]
 COURSE_GROUPS = [(heading, tuple(k for _, keys in subs for k in keys)) for heading, subs in COURSE_SUBGROUPS]
 
@@ -2469,6 +2471,7 @@ HOME_COURSE_LINES = {
     "logic-course": "Join AND, OR and NOT gates, tap the switches and see the lamp light up. Ages 11 and up.",
     "logic-course-2": "Add NAND, NOR and XOR, and name six hidden gates. For GCSE and IGCSE Computer Science.",
     "flowchart-course": "Draw everyday jobs step by step, then watch your flowchart run. Ages 11 and up.",
+    "flowchart-course-2": "Plan, draw and test algorithms, with structure diagrams and pseudocode. For IGCSE and GCSE.",
     "excel-course": "Never used a spreadsheet? Practise on the page, with instant checks.",
     "excel-igcse": "Models, lookups and CSV files, with tasks in the style of the exam.",
     "excel-advanced": "Several sheets, protection and grid formulas, for A-Level IT and adults.",
@@ -2542,7 +2545,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -2843,6 +2846,7 @@ FOOTER_EXPLORE = [
         ("Logic Gates Basic", "logic-course/index.html"),
         ("Logic Gates Advanced", "logic-course-2/index.html"),
         ("Flowcharts Basic", "flowchart-course/index.html"),
+        ("Flowcharts Advanced", "flowchart-course-2/index.html"),
     ]),
     ("Computer Skills", [
         ("Excel Basic", "excel-course/index.html"),
@@ -3094,7 +3098,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "access-course": "Access Basic, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "access-course": "Access Basic, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -6641,11 +6645,14 @@ LOGICCOURSE2 = {}
 # Flowcharts Basic "Draw It, Run It" (/flowchart-course/, 24 Dec 2026): "lang" "flow" (js/flowchart-course.js, with the board of the Flowchart Creator). Any step
 # can show a "watch", "grow" or "chart" (see pc_flowart), and code steps are flowcharts to draw: "flow" gives the answer and what Submit tests.
 FLOWCOURSE = {}
+# Flowcharts Advanced (/flowchart-course-2/, 25 Dec 2026): the same player and board, for topic 7 of Cambridge IGCSE Computer Science 0478. New steps: "tree" (a structure
+# diagram, with boxes to fill in) and "sort" (put each part in its group). A flowchart can have a "sub": a subroutine with its own flowchart beside it.
+FLOWCOURSE2 = {}
 # Code Like It's 1982 (/basic-course/, 24 Dec 2026): 1980s BASIC with "lang" "basic". js/basic-run.js is the language, js/basic-screen.js the screen and
 # js/basic-course.js the editor and the checks (BASIC_CHECK_TYPES below). "typein": true on a code step: the learner types one line at a time, as in 1982.
 # course.json "game" puts the finished game (content/basic-course/star-rescue.bas) on the start page.
 BASICCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, PPTCOURSE, PPTCOURSE2, ACCESSCOURSE, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, BASICCOURSE]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, PPTCOURSE, PPTCOURSE2, ACCESSCOURSE, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -6687,6 +6694,8 @@ PC_COURSE_SETUP = {
                        "app": "computelounge-logic-course-2", "script_course": "logic-course-2", "lang": "logic"},
     "flowchart-course": {"nav": "flowchart-course", "crumb": "Flowcharts Basic", "store": "computelounge-flowcharts-v1",
                          "app": "computelounge-flowchart-course", "script_course": "flowchart-course", "lang": "flow"},
+    "flowchart-course-2": {"nav": "flowchart-course-2", "crumb": "Flowcharts Advanced", "store": "computelounge-flowcharts-v2",
+                           "app": "computelounge-flowchart-course-2", "script_course": "flowchart-course-2", "lang": "flow"},
     "word-course": {"nav": "word-course", "crumb": "Word Basic", "store": "computelounge-wordcourse-v1",
                     "app": "computelounge-word-course", "script_course": "word-course", "lang": "word"},
     "powerpoint-course": {"nav": "powerpoint-course", "crumb": "PowerPoint Basic", "store": "computelounge-powerpointcourse-v1",
@@ -6696,7 +6705,7 @@ PC_COURSE_SETUP = {
     "access-course": {"nav": "access-course", "crumb": "Access Basic", "store": "computelounge-accesscourse-v1",
                       "app": "computelounge-access-course", "script_course": "access-course", "lang": "database"},
 }
-PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace", "table", "write"}   # table and write: Logic Gates only
+PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace", "table", "write", "tree", "sort"}   # table and write: Logic Gates only. tree and sort: Flowcharts Advanced only
 # "trace" (engine item F, Python Course 2 Section 6 on): a trace table to fill in. "columns" names the variables (and OUTPUT),
 # "rows" holds the right value for every cell: "" for a cell that must be left empty, null for a cell shown blank with no box,
 # and the first "given" rows (default 0) are shown filled in as a start. Check marks each box green or red (see initTrace in js/py-course.js).
@@ -6869,7 +6878,7 @@ PC_WRAP = [False]   # set while a Markdown Basic page is written: long lines wra
 LOGIC_CHECK_TYPES = {"joined", "output", "gates", "given"}
 # Flowchart tasks (js/flowchart-course.js, mark): complete (START, STOP and every arrow), symbols (each step in the right symbol), path (everyday: the same steps
 # in the same order as the answer, for every case), output (programs: at least 3 test inputs), decision, loop and most.
-FLOW_CHECK_TYPES = {"complete", "symbols", "path", "output", "decision", "loop", "most"}
+FLOW_CHECK_TYPES = {"complete", "symbols", "path", "output", "decision", "loop", "no_loop", "most"}
 LOGIC_EXPR = re.compile(r"[A-Z()\s]+")
 # Access Basic tasks: what each check looks at is listed above runCheck() in js/access-course.js
 BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "sorted", "filtered", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key",
@@ -7328,6 +7337,11 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a program needs at least 3 test inputs in \"cases\", with the edge values")
                     if any(c["type"] == "most" for c in step.get("checks", [])) and not flow.get("most"):
                         sys.exit(f"{where}: a \"most\" check needs \"most\" in \"flow\"")
+                    for key in ("tree", "sort"):
+                        if step["type"] == key and not (step.get(key) and step.get("ask") and step.get("explain")):
+                            sys.exit(f"{where}: a {key} step needs \"{key}\", \"ask\" and \"explain\"")
+                    if step["type"] == "sort" and any(g not in step["sort"]["groups"] for _, g in step["sort"]["items"]):
+                        sys.exit(f"{where}: every item of a sort step needs one of its groups")
                     for key in ("watch", "grow", "chart"):
                         if key in step and not (step[key].get("name") and (step[key].get("code") or step[key].get("chart")) and (key != "watch" or step[key].get("tries")) and (key != "grow" or step[key].get("why"))):
                             sys.exit(f"{where}: \"{key}\" needs a name, code (or chart)" + {"watch": " and tries", "grow": " and why"}.get(key, ""))
@@ -8115,14 +8129,17 @@ def pc_circuit(spec):
 
 
 def pc_flowart(step):
-    """The flowcharts of a lesson or notes step, drawn by js/flowchart-course.js: "chart" (it does not move), "grow" (drawn one symbol at a time, with reasons) and "watch" (it runs)."""
+    """The flowcharts of a lesson or notes step, drawn by js/flowchart-course.js: "chart" (it does not move), "grow" (drawn one symbol at a time, with reasons),
+    "watch" (it runs), "tree" (a structure diagram: still, one level at a time with "why", or with boxes to fill in) and "sort" (parts to put in groups)."""
     return "".join(f'<div data-fa-{attr}="{esc(json.dumps(step[key], ensure_ascii=False))}"><noscript><p class="tool-noscript">The flowchart needs JavaScript. '
                    'Turn JavaScript on in your browser and reload the page.</p></noscript></div>\n'
-                   for key, attr in (("chart", "still"), ("grow", "grow"), ("watch", "watch")) if isinstance(step.get(key), dict))
+                   for key, attr in (("chart", "still"), ("grow", "grow"), ("watch", "watch"), ("tree", "tree"), ("sort", "sort")) if isinstance(step.get(key), dict))
 
 
 def pc_flow_practice(part):
     """The start of a practice task in the Flowcharts notes: a board to draw on ("flow" and "checks", as in a lesson)."""
+    if part.get("tree") or part.get("sort"):   # Flowcharts Advanced: a structure diagram to finish, or parts to sort
+        return f'<div>{pc_flowart(part)}<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p></div></div>'
     return f'<div data-fa-practice="{esc(json.dumps({"flow": part["flow"], "checks": part["checks"]}, ensure_ascii=False))}"></div>'
 
 
@@ -8351,7 +8368,7 @@ SELFCHECK_POS = [1, 3, 0, 2, 3, 1, 2, 0]   # the place (0 = A) of the right answ
 def pc_before_you_start(course):
     """Excel for IGCSE ICT landing page: "Before you start" with the skills the course assumes (course.json "should_know": {"intro",
     "items": [{"text", "link", "href"}]}) and a short "Check what you know" quiz ("selfcheck": {"intro", "questions": [{"ask", "options"
-    (the right one first), "skill", "href", "circuit" (Logic Gates only)}]}). A wrong answer points to the Excel Basic lesson that teaches the skill (js/self-check.js, loaded on the start page of a course with this quiz)."""
+    (the right one first), "skill", "href", "circuit" (Logic Gates only), "chart" (Flowcharts only)}]}). A wrong answer points to the Excel Basic lesson that teaches the skill (js/self-check.js, loaded on the start page of a course with this quiz)."""
     know, check = course.get("should_know"), course.get("selfcheck")
     if not (know or check):
         return ""
@@ -8368,7 +8385,7 @@ def pc_before_you_start(course):
             lis = "".join(f'<li><label class="quiz-option"><input type="radio" name="sc-{n}" value="{k}"><span class="quiz-letter">{"ABCD"[k]}</span>'
                           f'<span class="quiz-text">{esc(t)}</span></label></li>' for k, t in enumerate(opts))
             qs += (f'<li class="xl-sc-q" data-answer="{pos}" data-skill="{esc(q["skill"])}" data-href="{esc(q["href"])}">'
-                   f'<p class="pc-ask">{esc(q["ask"])}</p>{pc_circuit(q.get("circuit"))}<ul class="quiz-options">{lis}</ul><p class="quiz-feedback xl-sc-fb" hidden></p></li>')
+                   f'<p class="pc-ask">{esc(q["ask"])}</p>{pc_circuit(q.get("circuit"))}{pc_flowart(q)}<ul class="quiz-options">{lis}</ul><p class="quiz-feedback xl-sc-fb" hidden></p></li>')
         # Closed on every page load; the visitor opens it if they want it
         out += (f'<details class="xl-selfcheck" data-xl-selfcheck="{esc(course["slug"])}"><summary><h3>Check what you know</h3></summary><p>{check["intro"]}</p>'
                 f'<ol class="xl-sc-list">{qs}</ol><p class="quiz-buttons"><button type="button" class="quiz-button" data-xl-sc-check>Check my answers</button></p>'
@@ -8386,7 +8403,7 @@ def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
     sid = f'{lesson["id"]}-{number}'
-    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps", "trace": "Trace table", "table": "Fill the truth table", "write": "Write the expression"}
+    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps", "trace": "Trace table", "table": "Fill the truth table", "write": "Write the expression", "tree": "Finish the structure diagram", "sort": "Sort the parts"}
     if kind == "quiz" and step.get("predict"):
         titles["quiz"] = "Predict, then run"
     title = step.get("title") or titles.get(kind, "")
@@ -8447,7 +8464,7 @@ def pc_step_html(lesson, number, step):
         code, answers = pc_fill_code(step["code"])
         tiles = sorted(answers + step.get("extra", []), key=lambda w: hashlib.md5((sid + w).encode()).hexdigest())
         tile_html = "".join(f'<li><button type="button" class="pc-tile" data-pc-tile>{esc(w)}</button></li>' for w in tiles)
-        body += (f'<p class="pc-ask">{esc(step["ask"])}</p>\n{pc_figure(step)}'
+        body += (f'<p class="pc-ask">{esc(step["ask"])}</p>\n{pc_figure(step)}{pc_flowart(step)}'
                  + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="ce pc-fill" data-pc-fill data-answers="{esc(json.dumps(answers))}">'
                  f'<pre class="pc-code pc-fillcode{" pc-code--wrap" if PC_WRAP[0] else ""}"><code>{code}</code></pre>'
@@ -8461,6 +8478,9 @@ def pc_step_html(lesson, number, step):
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n' + ("</div></div>\n" if step.get("chart") else "")
     elif kind == "table":   # Logic Gates: a truth table to tap in
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_circuit(step.get("circuit")) + pc_logic_table(step["table"])
+        body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
+    elif kind in ("tree", "sort"):   # Flowcharts Advanced: a structure diagram to finish, or parts to sort (js/flowchart-course.js)
+        body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_flowart(step)
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
     elif kind == "write":   # Logic Gates: an expression to write
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step) + pc_circuit(step.get("circuit")) + pc_logic_write(step["write"])
@@ -8920,7 +8940,7 @@ def pc_notes_concept(section, concept, number):
             f'<div class="pc-practice pc-practice--{PC_LEVELS[t["level"]]}">'
             f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}{pc_flow_practice(t["starter"])}'
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-            f'{pc_flowart({"chart": t["solution"]})}{t.get("explain", "")}</details></div>' for t in concept["practice"])
+            f'{pc_flowart(t["solution"] if "tree" in t["solution"] else {"chart": t["solution"]}) if "list" not in t["solution"] else t["solution"]["list"]}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Draw each flowchart here on the page. Nothing is saved. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
     elif concept.get("practice") and section["course"]["lang"] in ("html", "md", "logo", "js", "sql", "basic"):
@@ -9114,7 +9134,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -9180,6 +9200,7 @@ def main():
     LOGICCOURSE.update(load_pycourse("logic-course"))
     LOGICCOURSE2.update(load_pycourse("logic-course-2"))
     FLOWCOURSE.update(load_pycourse("flowchart-course"))
+    FLOWCOURSE2.update(load_pycourse("flowchart-course-2"))
     LOGOCOURSE.update(load_pycourse("logo-course"))
     LOGOCOURSE2.update(load_pycourse("logo-course-2"))
     BASICCOURSE.update(load_pycourse("basic-course"))

@@ -476,6 +476,67 @@
     return g;
   } };
 
+  // Flowcharts Advanced, Section 1. Each picture works out the right answer itself, so it can say when the flowchart is wrong
+  const CAKE = 3, HOT = 200, SEATS = 50, HIRE = 400;
+  function isNum(v) { return typeof v === "number"; }
+  function cake(x, y) { return line("M" + (x - 10) + " " + y + "l3 14h14l3 -14z", INK, 2, "#f59e0b") + line("M" + (x - 12) + " " + y + "q0 -13 12 -13t12 13z", INK, 2, "#f9a8d4") + dot(x, y - 14, 3.5, "#dc2626"); }
+  SCENES.cakestall = {      // Lessons 1 to 3: a cake costs 3
+    art: sky("#e0f2fe", "#86efac") + rect(16, 74, 178, 44, "#b45309") + line("M16 88h178", "#78350f", 2) + line("M12 24h186l10 18h-206z", INK, 2, "#ef4444") + [0, 1, 2].map(function (k) { return line("M" + (44 + k * 56) + " 24h26l4 18h-32z", "", 0, "#ffffff"); }).join("") + line("M20 42v32M190 42v32", INK, 3) + slot("cakes") + rect(216, 14, 92, 48, "#ffffff", 'rx="6" ' + EDGE) + slot("sign") + slot("coins"),
+    see: function (m) {
+      const n = m.v("Cakes"), paid = m.v("Paid"), cost = m.v("Cost"), out = m.last, right = isNum(n) && isNum(paid) ? paid - n * CAKE : null;
+      const said = out === null ? null : /not enough/i.test(out) ? "less" : Number(out), good = said === null || (right < 0 ? said === "less" : said === right);
+      let cakes = "", coins = "";
+      for (let k = 0; isNum(n) && k < Math.min(7, n); k++) { cakes += cake(32 + k * 24, 59); }
+      for (let k = 0; isNum(said) && good && k < Math.min(10, said); k++) { coins += dot(228 + (k % 5) * 18, 84 + Math.floor(k / 5) * 20, 8, "#facc15"); }
+      return { on: false, flags: {}, slots: { cakes: cakes, coins: coins, sign: word(262, 33, isNum(paid) ? "Paid " + short(paid, 5) : "Cakes: 3 each", isNum(paid) ? 15 : 12) + (isNum(cost) ? word(262, 53, "Cost " + short(cost, 5), 15, "#b91c1c") : "") },
+        say: n === undefined ? "The cake stall is open." : short(n, 5) + (n === 1 ? " cake" : " cakes") + (isNum(cost) ? " cost " + short(cost, 5) + "." : "."),
+        end: said === null ? (isNum(cost) ? "Is " + short(paid, 5) + " enough?" : isNum(paid) ? "The customer pays " + short(paid, 5) + "." : n === undefined ? "How many cakes?" : "How much money?") : !good ? "Oh no! " + (right < 0 ? "The customer did not pay enough." : "The change should be " + short(right, 5) + ".") : said === "less" ? "The customer needs more money." : right === 0 ? "No change. The customer paid the exact price." : "The customer gets " + short(right, 5) + " back." };
+    }
+  };
+  SCENES.oven = {      // Lesson 4: hot at 200
+    art: sky("#fef3c7", "#a16207") + rect(24, 14, 150, 104, "#475569", 'rx="6" ' + EDGE) + rect(38, 46, 122, 60, "#1e293b", 'rx="4" ' + EDGE) + slot("glow") + rect(44, 22, 70, 18, "#052e16", 'rx="3"') + slot("temp") + dot(136, 31, 6, "#e2e8f0") + dot(156, 31, 6, "#e2e8f0") + rect(222, 14, 16, 90, "#ffffff", 'rx="8" ' + EDGE) + slot("bar") + dot(230, 108, 13, "#dc2626") + line("M242 36h14", INK, 3) + word(278, 41, "200", 15),
+    see: function (m) {
+      const t = m.v("Temp"), out = m.last, k = isNum(t) ? num((t - 100) / 100, 0, 1) : 0, hot = isNum(t) && t >= HOT, h = 12 + k * 56;
+      return { on: false, flags: {}, slots: { temp: word(79, 36, isNum(t) ? short(t, 6) : "--", 14, "#4ade80"), bar: rect(226, 104 - h, 8, h, "#dc2626", ""), glow: isNum(t) ? rect(42, 50, 114, 52, "#f97316", 'opacity="' + (0.15 + 0.75 * k).toFixed(2) + '"') + (hot ? rect(66, 74, 66, 20, "#d97706", 'rx="10" ' + EDGE) + line("M80 74q-4 -8 0 -14M100 74q-4 -8 0 -14M120 74q-4 -8 0 -14", "#fef3c7", 3) : "") : "" },
+        say: isNum(t) ? "The oven is at " + short(t, 6) + "." : "The oven is off.", end: out !== null ? (Number(out) >= HOT ? "It is hot enough. In goes the bread!" : "Oh no! The oven is too cold for bread.") : !isNum(t) ? "How hot is it?" : hot ? "It is hot enough." : "It needs " + HOT + "." };
+    }
+  };
+  SCENES.frog = {      // Lesson 5: up 3 with each jump
+    art: rect(0, 0, 320, 140, "#a16207", "") + rect(0, 0, 320, 26, "#bae6fd", "") + rect(0, 26, 320, 6, "#22c55e", "") + rect(110, 26, 100, 106, "#1e293b", "") + line("M110 26v106h100v-106", "#64748b", 6) + rect(110, 122, 100, 10, "#38bdf8", "") + slot("frog"),
+    see: function (m) {
+      const h = m.v("Height"), d = m.v("Depth"), j = m.v("Jumps"), out = m.last, k = isNum(h) && isNum(d) && d > 0 ? num(h / d, 0, 1) : 0, free = k >= 1, x = free ? 236 : 160, y = 116 - k * 96, right = isNum(d) ? Math.max(1, Math.ceil(d / 3)) : 0;
+      const frog = line("M" + (x - 16) + " " + (y + 6) + "q-10 6 -12 0M" + (x + 16) + " " + (y + 6) + "q10 6 12 0", "#15803d", 5) + '<ellipse cx="' + x + '" cy="' + y + '" rx="17" ry="11" fill="#22c55e" ' + EDGE + "/>" + dot(x - 8, y - 11, 5.5, "#86efac") + dot(x + 8, y - 11, 5.5, "#86efac") + dot(x - 8, y - 11, 2, INK, "") + dot(x + 8, y - 11, 2, INK, "") + line("M" + (x - 7) + " " + (y + 2) + "q7 5 14 0", INK, 2);
+      return { on: false, flags: {}, slots: { frog: frog + word(52, 84, isNum(d) ? "Depth " + short(d, 5) : "How deep?", 16, "#ffffff") + (isNum(j) ? word(266, 84, "Jumps " + short(j, 5), 16, "#ffffff") : "") }, say: isNum(h) ? "The frog has climbed " + short(h, 5) + "." : "A frog is in a well.",
+        end: out !== null ? (Number(out) === right ? "Out! It took " + right + (right === 1 ? " jump." : " jumps.") : "Oh no! The frog needs " + right + (right === 1 ? " jump." : " jumps.")) : free ? "The frog is out of the well!" : isNum(h) ? "Jump again!" : "Every jump goes up 3." };
+    }
+  };
+  SCENES.beanstalk = {      // Lesson 5: 5 high at first, and twice as high each day
+    art: sky("#bae6fd", "#65a30d") + slot("plant"),
+    see: function (m) {
+      const h = m.v("Height"), t = m.v("Target"), d = m.v("Days"), out = m.last, top = isNum(t) && t > 0 ? 84 / t : 1, y = 118 - (isNum(h) ? Math.min(112, h * top) : 0), there = isNum(h) && isNum(t) && h >= t;
+      let right = 0, now = 5, s = "";
+      do { now *= 2; right++; } while (isNum(t) && now < t && right < 60);
+      if (isNum(t)) { s += line("M20 34h280", "#1d4ed8", 2) + '<ellipse cx="248" cy="30" rx="36" ry="12" fill="#ffffff" ' + EDGE + "/>" + word(248, 35, "at " + short(t, 6), 14); }
+      if (isNum(h)) { s += line("M150 118V" + y.toFixed(1), "#15803d", 8); for (let k = 0, q = 108; q > y + 4; q -= 16, k++) { s += line("M150 " + q + (k % 2 ? "q-16 -14 -26 0q12 8 26 0" : "q16 -14 26 0q-12 8 -26 0"), INK, 1.5, "#22c55e"); } }
+      return { on: false, flags: {}, slots: { plant: s + (isNum(d) ? word(60, 76, "Day " + short(d, 5), 20) : "") }, say: isNum(h) ? "The beanstalk is " + short(h, 7) + " high." : "A magic bean is in the ground.", end: out !== null ? (Number(out) === right ? "It reaches the cloud on day " + right + "!" : "Oh no! It needs " + right + (right === 1 ? " day." : " days.")) : there ? "It is at the cloud." : isNum(h) ? "It grows to twice its height each day." : isNum(t) ? "The cloud is at " + short(t, 6) + "." : "How high is the cloud?" };
+    }
+  };
+  SCENES.coaches = {      // The project: 50 seats and 400 for each coach
+    art: sky("#e0f2fe", "#64748b") + line("M0 129h320", "#facc15", 3) + slot("road") + slot("words"),
+    see: function (m) {
+      const n = m.v("Students"), c = m.v("Coaches"), cost = m.v("Cost"), need = isNum(n) ? Math.max(1, Math.ceil(n / SEATS)) : 0, some = isNum(c) ? Math.min(4, Math.max(0, Math.floor(c))) : 0, done = m.outs.length > 1 && m.now && /^stop/i.test(m.now);
+      let s = "";
+      for (let k = 0; k < some; k++) {
+        const x = 8 + k * 78, full = isNum(n) ? num((n - k * SEATS) / SEATS, 0, 1) : 0;
+        s += rect(x, 72, 70, 40, ["#f97316", "#3b82f6", "#22c55e", "#a855f7"][k], 'rx="6" ' + EDGE) + rect(x + 6, 78, 58, 14, "#ffffff", 'rx="2" stroke="' + INK + '" stroke-width="1.5"') + rect(x + 6, 78, 58 * full, 14, "#fde047", "") + word(x + 35, 103, "50 seats", 10, "#ffffff", 'stroke="' + INK + '" stroke-width="2.5" paint-order="stroke"') + dot(x + 16, 113, 7, INK) + dot(x + 54, 113, 7, INK);
+      }
+      const good = m.outs.length > 1 && Number(m.outs[m.outs.length - 2]) === need && Number(m.last) === need * HIRE;
+      return { on: false, flags: {}, slots: { road: s, words: word(90, 30, isNum(n) ? short(n, 6) + (n === 1 ? " student" : " students") : "How many students?", 17) + (isNum(c) ? word(244, 30, short(c, 4) + (c === 1 ? " coach" : " coaches"), 17) : "") + (isNum(cost) ? word(244, 54, "Cost " + short(cost, 7), 17, "#b91c1c") : "") },
+        say: isNum(c) && isNum(n) ? "There are " + short(c * SEATS, 6) + " seats for " + short(n, 6) + (n === 1 ? " student." : " students.") : "The school plans a trip.",
+        end: done ? (good ? "Everyone has a seat. Off you go!" : "Oh no! " + short(n, 6) + (n === 1 ? " student needs " : " students need ") + need + (need === 1 ? " coach" : " coaches") + " for " + need * HIRE + ".") : isNum(c) && isNum(n) ? (c * SEATS >= n ? "That is enough seats." : "Some students have no seat yet.") : isNum(n) ? "How many coaches do they need?" : "Type a number of students." };
+    }
+  };
+
   function look(chart, vars, list, outs, now, waiting) {
     const m = { ins: [], did: [], answers: {}, outs: outs, last: outs.length ? outs[outs.length - 1] : null, now: now ? now.text : "", went: null, waiting: waiting, v: function (n) { return vars[n.toLowerCase()]; } };
     list.forEach(function (x) {

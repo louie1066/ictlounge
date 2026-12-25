@@ -11288,6 +11288,44 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .fa-order p { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 .fa-order .lb-select { max-width: 100%; }
 .fa-keep { white-space: nowrap; }
+/* Flowcharts Advanced: structure diagrams (js/flowchart-course.js, part 5b). The lowest level goes under its parent, so three branches fit a phone */
+.ft { --ft-line: var(--fa-wire); display: grid; justify-items: center; }
+.ft-box { display: grid; place-items: center; width: 100%; min-height: 44px; padding: 6px 8px; border: 2px solid var(--fc-sub-edge); border-radius: 4px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.95rem; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.ft > .ft-box { width: auto; min-width: 9rem; background: var(--fc-sub); font-weight: 700; }
+.ft-col > .ft-box { background: var(--fc-sub); }
+.lesson .lesson-card ul.ft-row, .ft-row { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: 100%; margin: 0; padding: 20px 0 0; list-style: none; }
+.ft-row::before { content: ""; position: absolute; top: 0; left: 50%; height: 20px; border-left: 2px solid var(--ft-line); }
+.ft-row > .ft-col { position: relative; margin: 0; padding: 20px 6px 0; }
+.ft-row > .ft-col::before { content: ""; position: absolute; top: 0; left: 50%; height: 20px; border-left: 2px solid var(--ft-line); }
+.ft-row > .ft-col::after { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 2px solid var(--ft-line); }
+.ft-row > .ft-col:first-child::after { left: 50%; }
+.ft-row > .ft-col:last-child::after { right: 50%; }
+.lesson .lesson-card ul.ft-leaves, .ft-leaves { margin: 0; padding: 0 0 0 14px; list-style: none; }
+.ft-leaves > li { position: relative; margin: 0; padding: 10px 0 0; }
+.ft-leaves > li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -8px; border-left: 2px solid var(--ft-line); }
+.ft-leaves > li:last-child::before { bottom: auto; height: 32px; }
+.ft-leaves > li::after { content: ""; position: absolute; top: 31px; left: -8px; width: 8px; border-top: 2px solid var(--ft-line); }
+.ft[data-level="0"] .ft-row, .ft[data-level="1"] .ft-leaves { visibility: hidden; }
+.ft-box.ft-on { border-color: var(--fc-now); border-width: 4px; }
+.fa .ft-gap { border-style: dashed; background: var(--surface); font-weight: 700; cursor: pointer; }
+.fa .ft-gap.ft-picked { border: 4px solid var(--fc-now); }
+.fa .ft-gap.ft-right { border-style: solid; border-color: var(--fa-edge); background: var(--fa-fill); }
+.fa .ft-gap.ft-wrong { border-style: solid; border-color: var(--panel-red-border); background: var(--panel-red-bg); }
+.fa .ft-gap.ft-right::after { content: "\2713"; }
+.fa .ft-gap.ft-wrong::after { content: "\2717"; }
+.ft-now { min-height: 5rem; margin: 14px 0 0; }
+.ft-now p { margin: 0; }
+.ft-used { opacity: 0.45; }
+.fa-sort { display: grid; gap: 12px; margin-top: 14px; }
+.pc-pair + .pc-hint, .fa--grow + .pc-hint { margin-top: 14px; }     /* "See it in Python" under the pseudocode */
+.fa-sortrow { margin: 0; padding: 8px 12px 12px; border: 1px solid var(--border); border-left: 5px solid var(--border); border-radius: 6px; min-width: 0; }
+.fa-sortrow legend { padding: 0 6px; font-weight: 700; }
+.fa-sortrow .lb-pick label { font-weight: 400; }
+.fa-sortrow.is-right { border-color: var(--panel-green-border); }
+.fa-sortrow.is-wrong { border-color: var(--panel-red-border); }
+.fa-sortrow.is-right legend::after { content: " \2713"; }
+.fa-sortrow.is-wrong legend::after { content: " \2717"; }
+@media (max-width: 420px) { .ft-row > .ft-col { padding-left: 3px; padding-right: 3px; } .ft-box { padding: 6px 4px; font-size: 0.875rem; } .fa-sort .lb-pick { display: grid; grid-template-columns: 1fr 1fr; } }
 @media print { .fa :is(.fa-picks, .fa-bar, .fa-side) { display: none; } .fa .fa-frame { height: auto; max-height: none; border: 0; } .fa .fa-hide { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { .fa-shape { transition: none; } }
 
