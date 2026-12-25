@@ -50,7 +50,13 @@ CATEGORIES = {
 }
 # Courses hidden from visitors while Mark checks them. Their pages still build, so the direct address works (with noindex),
 # but no menu, home page link, search, site map or Blast Off Quiz points to them. Empty the set to show them again.
-HIDDEN_COURSES = {"igcse-cs"}
+HIDDEN_COURSES = {"igcse-cs",
+                  # Non-basic coding courses (25 Dec 2026)
+                  "logo-course-2", "html-course-2", "sql-course-2", "sql-course-3", "php-course-2", "python-course-2",
+                  "logic-course-2", "flowchart-course-2",
+                  # Tobbo parts 3 and 4, and every Excel course except Excel Basic (25 Dec 2026)
+                  "blocks-course-3", "blocks-course-4", "excel-igcse", "excel-advanced", "excel-expert"}
+HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
 # A topic links to its first built lesson, or to its heading on the course page until the lesson exists.
@@ -484,7 +490,7 @@ def hidden_lesson_pages():
 def is_hidden(href):
     """True for the address (from the site root) of a page that belongs to a hidden course."""
     href = href.split("#")[0]
-    return href.split("/")[0] in HIDDEN_COURSES or href in hidden_lesson_pages()
+    return href == HIDDEN_LIST_PAGE or href.split("/")[0] in HIDDEN_COURSES or href in hidden_lesson_pages()
 
 
 def drop_hidden_links(path, text):
@@ -499,6 +505,8 @@ def drop_hidden_links(path, text):
 
     text = re.sub(r'<li><a href="([^"]*)"[^>]*>(?:(?!</li>).)*</li>\s*', lambda m: "" if hidden(m[1]) else m[0], text, flags=re.S)
     text = re.sub(r'(?:<h2>Learn how it works</h2>\s*)?(?:<p>These lessons explain[^<]*</p>\s*)?<ul>\s*</ul>\s*', "", text)
+    # A "Next course" button to a hidden course goes altogether (its class comes before its href).
+    text = re.sub(r'<a class="quiz-button[^"]*" href="([^"]*)"[^>]*>(?:(?!</a>).)*</a>', lambda m: "" if hidden(m[1]) else m[0], text, flags=re.S)
     return re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', lambda m: m[2] if hidden(m[1]) else m[0], text, flags=re.S)
 
 
@@ -911,7 +919,7 @@ PYTHON_CARDS = [
 def python_courses():
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
-    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
+    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key) and key not in HIDDEN_COURSES]
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
@@ -1003,7 +1011,7 @@ def skills_groups():
     built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
-        cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys]
+        cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys if key not in HIDDEN_COURSES]
         out.append((heading, program, cards or [("", f"{program} Basic", "Coming soon", SOON_ICON, False)]))
     return out
 
@@ -2566,7 +2574,7 @@ def home_course_list(lesson_counts):
     built = {card[0]: (card[0], card[1], card[3]) for card in python_courses()}
     science = [(sub, [built[k] for k in keys if k in built]) for sub, keys in dict(COURSE_SUBGROUPS)["Computer Science"]]
     science = [(sub, items) for sub, items in science if items]
-    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE)) if course]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE)) if course and key not in HIDDEN_COURSES]
     by_key = {row[0]: row for row in office}
     skills = [(program, [by_key[k] for k in keys if k in by_key]) for _, keys, program in SKILLS_GROUPS]
     skills = [(program, items) for program, items in skills if items]
@@ -3015,7 +3023,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             categories += f'<li><a href="{timeline_url(tl)}">{tl["title"]}</a><ul>{steps}</ul></li>'
         sections.append(f'<li><a href="blog/index.html">Blog</a><ul>{categories}</ul></li>')
     for course in PYCOURSES:
-        if not course:
+        if not course or course["slug"] in HIDDEN_COURSES:
             continue
         groups = "".join(
             f'<li>Section {sec["number"]}: {esc(sec["title"])}<ul>'
@@ -3023,7 +3031,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             for sec in course["sections"] if sec["lessons"])
         sections.append(f'<li><a href="{course["slug"]}/index.html">{esc(course["crumb"])}</a><ul>{groups}</ul></li>')
     for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4):
-        if not bc:
+        if not bc or bc["slug"] in HIDDEN_COURSES:
             continue
         items = "".join(f'<li><a href="{bc["slug"]}/{s["id"]}.html">Section {s["number"]}: {esc(s["title"])}</a></li>' for s in bc_built(bc))
         sections.append(f'<li><a href="{bc["slug"]}/index.html">{esc(bc["crumb"])}</a>{f"<ul>{items}</ul>" if items else ""}</li>')
@@ -9857,6 +9865,18 @@ def main():
         description="This page could not be found. Use the menu or the links on this page to find a lesson, course or tool on Compute Lounge.",
         nav_active="", content=not_found_content(), path=None,
         extra_head=f'<base href="{SITE_URL}/">\n  <meta name="robots" content="noindex">\n  ',
+    ))
+    # Mark's list of hidden courses, to open each one and check it. Not in menus, search or the sitemap (see is_hidden).
+    hidden_rows = "".join(
+        f'<li><a href="{c["slug"]}/index.html">{esc(c["crumb"])}</a></li>'
+        for c in PYCOURSES + [BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4] if c and c["slug"] in HIDDEN_COURSES)
+    hidden_rows += "".join(f'<li><a href="{k}/index.html">{esc(v[0])}</a></li>' for k, v in CATEGORIES.items() if k in HIDDEN_COURSES)
+    write(OUT_DIR / HIDDEN_LIST_PAGE, render_page(
+        template, root="", title="Hidden courses | Compute Lounge",
+        description="Courses that are hidden from visitors while they are being checked. This page is not listed anywhere on Compute Lounge.",
+        nav_active="", path=None, extra_head='<meta name="robots" content="noindex">\n  ',
+        content=static_card("Hidden courses", '<h1>Hidden courses</h1><p class="lead">Open a course to check it.</p>'
+                            f'<ul class="sitemap">{hidden_rows}</ul>\n', static_side(None)),
     ))
     add_git_lastmod(paths)   # dates for the pages that have none yet, from git history (see add_git_lastmod)
     write(OUT_DIR / "sitemap.xml", sitemap_xml([p for p in paths if not is_hidden(p)], page_images))
