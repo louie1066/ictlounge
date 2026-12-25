@@ -161,7 +161,7 @@ def lessons():
         "summary": "Name each field and choose its data type in Field Options.",
         "steps": [
             learn("Check every column", "<p>Access guesses the data types. It can guess wrong, so check each column.</p><!--term--><p>The exam uses its own words for the types:</p><!--term--><!--term--><!--term-->", ("Field Options", "Integer", "Decimal", "Boolean"),
-                  after="<table><thead><tr><th scope=\"col\">The task says</th><th scope=\"col\">Choose in the wizard</th></tr></thead><tbody><tr><td>Text</td><td>Short Text</td></tr><tr><td>Integer</td><td>Long Integer</td></tr><tr><td>Decimal</td><td>Double</td></tr><tr><td>Currency</td><td>Currency</td></tr><tr><td>Date</td><td>Date With Time</td></tr><tr><td>Boolean</td><td>Yes/No</td></tr></tbody></table>",
+                  after="<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">The task says</th><th scope=\"col\">Choose in the wizard</th></tr></thead><tbody><tr><td>Text</td><td>Short Text</td></tr><tr><td>Integer</td><td>Long Integer</td></tr><tr><td>Decimal</td><td>Double</td></tr><tr><td>Currency</td><td>Currency</td></tr><tr><td>Date</td><td>Date With Time</td></tr><tr><td>Boolean</td><td>Yes/No</td></tr></tbody></table></div>",
                   remember=[REM[3]]),
             quiz("The task says the field Seats is Integer. Which type do you choose?", ["Long Integer", "Double", "Short Text", "Currency"], "Integer means a whole number.", 2),
             quiz("Which of these values needs the Double type?", ["6.75", "12", "Yes", "Violin"], "Double holds numbers with a part after the point.", 0),

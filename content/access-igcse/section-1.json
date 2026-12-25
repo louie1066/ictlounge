@@ -255,7 +255,7 @@
        "say": "Data with only two values, such as Yes and No. In Access, the data type is Yes/No"
       }
      ],
-     "after": "<table><thead><tr><th scope=\"col\">The task says</th><th scope=\"col\">Choose in the wizard</th></tr></thead><tbody><tr><td>Text</td><td>Short Text</td></tr><tr><td>Integer</td><td>Long Integer</td></tr><tr><td>Decimal</td><td>Double</td></tr><tr><td>Currency</td><td>Currency</td></tr><tr><td>Date</td><td>Date With Time</td></tr><tr><td>Boolean</td><td>Yes/No</td></tr></tbody></table>",
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">The task says</th><th scope=\"col\">Choose in the wizard</th></tr></thead><tbody><tr><td>Text</td><td>Short Text</td></tr><tr><td>Integer</td><td>Long Integer</td></tr><tr><td>Decimal</td><td>Double</td></tr><tr><td>Currency</td><td>Currency</td></tr><tr><td>Date</td><td>Date With Time</td></tr><tr><td>Boolean</td><td>Yes/No</td></tr></tbody></table></div>",
      "remember": [
       "Click each column and check its name and data type. Type field names exactly as the task shows them."
      ]
