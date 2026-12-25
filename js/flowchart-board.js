@@ -289,7 +289,11 @@
       }
       joinBox.disabled = !s || F.isStop(s) || chart.shapes.length < 2;
       while (joinBox.options.length > 1) { joinBox.remove(1); }
-      if (!joinBox.disabled) { chart.shapes.forEach(function (t) { if (t !== s && !(t.type === "terminator" && F.isStart(t))) { joinBox.add(new Option(shortText(t), t.id)); } }); }
+      if (!joinBox.disabled) { chart.shapes.forEach(function (t) {
+        if (t === s || (t.type === "terminator" && F.isStart(t))) { return; }
+        const twins = o.words ? chart.shapes.filter(function (x) { return x.text === t.text; }).sort(function (a, b) { return a.y - b.y || a.x - b.x; }) : [];      // lessons: symbols with the same words get a number
+        joinBox.add(new Option(shortText(t) + (twins.length > 1 ? " (number " + (twins.indexOf(t) + 1) + " from the top)" : ""), t.id));
+      }); }
       joinBox.value = "";
     }
 

@@ -155,7 +155,7 @@ def sheet_html(q, done):
     gaps = "".join(f'<div class="row"><b>({k})</b> {line(w, done, "14rem")}</div>' for k, w in enumerate(q["gaps"]["right"], 1))
     draws = "".join(f'<div class="cell"><p><b>{"ab"[k]}</b> {d["text"]}</p><div class="board">{picture({"code": d["flow"]["answer"]}, "auto") if done else "<small>Draw the flowchart here.</small>"}</div></div>' for k, d in enumerate(q["draw"]))
     wide = q["follow"]["code"].count("ENDIF") > 1      # two decisions side by side
-    tall = "UNTIL" in q["follow"]["code"] and "OUTPUT" in q["follow"]["code"]      # a program with a loop is long: smaller, so the sheet stays 3 pages
+    tall = ("UNTIL" in q["follow"]["code"] or "FOR " in q["follow"]["code"]) and "OUTPUT" in q["follow"]["code"]      # a program with a loop is long: smaller, so the sheet stays 3 pages
     return f'''<h2>1. Name each symbol</h2><div class="three">{symbols}</div>
 <h2>2. Put the steps in order</h2><p>{q["order"]["text"]}</p><div class="pair">{order}</div>
 <h2>3. Follow the flowchart. Circle the right answer</h2><div class="side"{' style="grid-template-columns:350px 1fr"' if wide else ""}><div>{picture(q["follow"], "345px" if wide else "136px" if tall else "168px" if q.get("tree") else "262px")}</div><div>{asks}</div></div>

@@ -660,6 +660,88 @@
       end: n ? (!ok || n > 4 ? "Oh no! The mirror begins with the last word." : n === 4 ? "The mirror shows them backwards!" : "Read the word before it.") : all.length < 4 ? "Say word " + (all.length + 1) + "." : "Now look in the mirror." };
   });
 
+  // Lessons 5 to 8: an array of n places, and the pair that the program compares now (Height[Index] and Height[Index + 1])
+  function places(m, name, n) { const list = []; for (let k = 1; k <= n; k++) { list.push(m.v(name + "[" + k + "]")); } return list; }
+  function pairAt(m, name) { const i = m.v("Index"); return !isNum(i) || m.now.indexOf(name + "[Index") < 0 || /^INPUT/i.test(m.now) ? [] : /\[Index \+ 1\]/.test(m.now) ? [i, i + 1] : [i]; }
+  function finished(m) { return /^stop/i.test(m.now); }      // a subroutine comes back to its own symbol, so STOP is always the end of the main flowchart
+  function inOrder(list, down) { return list.every(function (v, k) { return !k || (down ? list[k - 1] >= v : list[k - 1] <= v); }); }
+  // What a linear search must say: the first place, or the words for "not here"
+  function searchWords(m, list, good, none) {
+    const want = m.v("Find"), at = list.findIndex(function (v) { return v !== undefined && String(v).toLowerCase() === String(want).toLowerCase(); }) + 1, n = m.outs.length, i = m.v("Index");
+    if (want === undefined) { return ""; }
+    if (finished(m)) { return n === 1 && (at ? same(m.last, at) : !isFinite(Number(m.last))) ? (at ? good(at, want) : none) : "Oh no! It should show " + (at || "a message") + (n > 1 ? " only." : "."); }
+    return pairAtSearch(m) ? "Is it " + short(want, 8) + "?" : n && isNum(Number(m.last)) && isFinite(Number(m.last)) ? "Found it!" : isNum(i) && i > list.length ? "There are no more to check." : "Look for " + short(want, 8) + ".";
+  }
+  function pairAtSearch(m) { return /\[Index\] = /.test(m.now) ? m.v("Index") : 0; }
+  // One thing for each element. An element is open when the search has looked at it
+  function row(m, list, wide, art) {
+    const now = pairAtSearch(m), i = m.v("Index"), looking = m.v("Find") !== undefined && m.did.some(function (s) { return /\[Index\] = /.test(s.text); });
+    return list.map(function (v, k) {
+      const x = (320 - list.length * wide) / 2 + wide * (k + 0.5), here = now === k + 1, seen = looking && (here || isNum(i) && k + 1 < i), hit = seen && v !== undefined && String(v).toLowerCase() === String(m.v("Find")).toLowerCase();
+      return art(x, v, k, seen, hit) + (here ? line("M" + x + " 8v14M" + (x - 6) + " 16l6 7l6 -7", "#b91c1c", 4) : "");
+    }).join("");
+  }
+  SCENES.chests = scene(sky("#cffafe", "#fde68a") + slot("row"), function (m) {      // Lesson 5: 5 treasure chests. A chest opens when the search checks it
+    const list = places(m, "Chest", 5);
+    return { slots: { row: row(m, list, 62, function (x, v, k, seen, hit) {
+      return (seen ? line("M" + (x - 25) + " 74l4 -24h42l4 24z", INK, 2, "#92400e") + rect(x - 25, 74, 50, 40, hit ? "#fde047" : "#d97706", 'rx="3" ' + EDGE) + word(x, 99, short(v, 6), 14) : line("M" + (x - 25) + " 74q0 -20 25 -20t25 20z", INK, 2, "#b45309") + rect(x - 25, 74, 50, 40, "#d97706", 'rx="3" ' + EDGE) + rect(x - 6, 70, 12, 14, "#facc15", 'rx="2" ' + EDGE)) + word(x, 134, String(k + 1), 14);
+    }) }, say: m.v("Find") === undefined ? "Five chests are closed." : "", end: searchWords(m, list, function (at, w) { return "The " + short(w, 8) + " is in chest " + at + "."; }, "All the chests are open. It is not here.") || "What do you want to find?" };
+  });
+  SCENES.hooks = scene(sky("#fef3c7", "#a16207") + rect(10, 30, 300, 14, "#b45309", 'rx="3" ' + EDGE) + slot("row"), function (m) {      // Lesson 5, task 1: 4 coats on hooks
+    const list = places(m, "Hook", 4), full = list.filter(function (v) { return v !== undefined; }).length, C = { red: "#ef4444", blue: "#3b82f6", green: "#22c55e", pink: "#f472b6", gold: "#facc15" };
+    return { slots: { row: row(m, list, 74, function (x, v, k, seen, hit) {
+      return line("M" + x + " 40v14", INK, 4) + (v === undefined ? "" : line("M" + (x - 8) + " 54h16l18 30l-9 6l-7 -14v26h-20v-26l-7 14l-9 -6z", INK, 2, C[String(v).toLowerCase()] || "#e2e8f0") + (seen ? rect(x - 24, 86, 48, 18, hit ? "#fde047" : "#ffffff", 'rx="4" ' + EDGE) + word(x, 100, short(v, 6), 13) : "")) + word(x, 134, String(k + 1), 14, "#ffffff");
+    }) }, say: full < 4 ? plural(full, "coat is", "coats are") + " on the hooks." : "", end: searchWords(m, list, function (at, w) { return "The " + short(w, 8) + " coat is on hook " + at + "."; }, "You looked at every hook. It is not here.") || (full < 4 ? "Hang up coat " + (full + 1) + "." : "Which coat do you want?") };
+  });
+  SCENES.seats = scene(rect(0, 0, 320, 140, "#312e81", "") + slot("row"), function (m) {      // Lesson 5, task 2: 4 seats at a concert
+    const list = places(m, "Seat", 4), full = list.filter(function (v) { return v !== undefined; }).length;
+    return { slots: { row: row(m, list, 74, function (x, v, k, seen, hit) {
+      return (v === undefined ? "" : dot(x, 48, 13, SKIN) + line("M" + (x - 13) + " 46a13 13 0 0 1 26 0z", INK, 1.5, ["#7c2d12", "#1e293b", "#b45309", "#facc15"][k])) + rect(x - 28, 62, 56, 46, hit ? "#fde047" : seen ? "#fecaca" : "#ef4444", 'rx="8" ' + EDGE) + (v === undefined ? "" : word(x, 91, short(v, 6), 14, hit || seen ? INK : "#ffffff")) + word(x, 130, "Seat " + (k + 1), 13, "#ffffff");
+    }) }, say: full < 4 ? plural(full, "seat has", "seats have") + " a name." : "", end: searchWords(m, list, function (at, w) { return short(w, 8) + " sits in seat " + at + "."; }, "You checked every seat. This person has no seat.") || (full < 4 ? "Who has seat " + (full + 1) + "?" : "Who wants to sit down?") };
+  });
+  SCENES.glasses = scene(sky("#fae8ff", "#a78bfa") + slot("glasses"), function (m, out) {      // Lesson 6, task 1: two drinks change places, with an empty glass
+    const was = typed(m), r = m.v("Red"), b = m.v("Blue"), t = m.v("Temp"), names = [["Red", r, "#ef4444"], ["Temp", t, "#64748b"], ["Blue", b, "#2563eb"]], colour = function (v) { return was[0] !== undefined && String(v) === String(was[0]) ? "#fef9c3" : "#7dd3fc"; };
+    const full = was.length > 1, good = full && String(r) === String(was[1]) && String(b) === String(was[0]), lost = full && String(r) === String(b) && String(was[0]) !== String(was[1]) && String(t) !== String(was[0]) && String(t) !== String(was[1]);
+    return { slots: { glasses: names.map(function (g, k) { const x = 60 + k * 100; return line("M" + (x - 26) + " 26l7 72h38l7 -72z", INK, 2, "#ffffff") + (g[1] === undefined ? "" : line("M" + (x - 23) + " 48l5 48h36l5 -48z", INK, 1, colour(g[1])) + word(x, 78, short(g[1], 6), 14)) + word(x, 134, g[0], 16, g[2] === "#64748b" ? INK : "#ffffff", 'stroke="' + (g[2] === "#64748b" ? "#ffffff" : g[2]) + '" stroke-width="5" paint-order="stroke"'); }).join("") },
+      say: full ? "" : "Two glasses change drinks.", end: !full ? (was.length ? "Fill the blue glass." : "Fill the red glass.") : lost ? "Oh no! One drink is lost." : finished(m) ? (good ? "The drinks changed places!" : "Oh no! The drinks did not change places.") : good ? "Now they are in the right glasses." : t !== undefined ? "The first drink is safe in Temp." : "The drinks must change places." };
+  });
+  // Columns, for the arrays that are sorted. The two that are compared have a red line under them
+  function bars(m, name, n, art) {
+    const list = places(m, name, n), now = pairAt(m, name), top = Math.max.apply(null, list.concat(1).filter(isNum)), w = 206 / n;
+    return list.map(function (v, k) { const x = 8 + w * (k + 0.5); return (isNum(v) ? art(x, 28 + 50 * num(v / top, 0, 1), v, k) : "") + (now.indexOf(k + 1) >= 0 ? line("M" + (x - 16) + " 123h32", "#b91c1c", 6) : ""); }).join("");
+  }
+  function sortWords(m, list, was, down) {      // the end words when the program stops
+    const full = list.every(function (v) { return v !== undefined; }), key = function (a) { return a.slice().sort(function (x, y) { return x - y; }).join(); };
+    return !full ? "" : key(list) !== key(was) ? "Oh no! One value is lost." : inOrder(list, down) ? "ok" : "no";
+  }
+  function side(m) { const t = m.v("Temp"), s = m.v("Swapped"); return (t === undefined ? "" : tag(270, 46, "Temp " + short(t, 3), "#e2e8f0")) + (s === undefined ? "" : word(270, 82, "Swapped", 13) + word(270, 100, s ? "TRUE" : "FALSE", 15, s ? "#b91c1c" : "#15803d")); }
+  function penguin(x, h) {
+    const y = 118, t = y - h, r = Math.min(14, h * 0.24);
+    return line("M" + (x - 8) + " " + y + "h-6M" + (x + 8) + " " + y + "h6", "#f97316", 5) + rect(x - 15, t, 30, h, "#1e293b", 'rx="14"') + rect(x - 9, t + r + 6, 18, h - r - 8, "#ffffff", 'rx="9"') + dot(x - 5, t + r, 3.4, "#ffffff", "") + dot(x + 5, t + r, 3.4, "#ffffff", "") + dot(x - 5, t + r, 1.6, INK, "") + dot(x + 5, t + r, 1.6, INK, "") + line("M" + (x - 4) + " " + (t + r + 4) + "h8l-4 6z", "#c2410c", 1, "#fb923c");
+  }
+  SCENES.penguins = scene(sky("#e0f2fe", "#bae6fd") + slot("line") + slot("side"), function (m) {      // Lessons 6 and 7: 4 penguins, the shortest first
+    const list = places(m, "Height", 4), was = typed(m).slice(0, 4), done = finished(m), w = done ? sortWords(m, list, was) : "", last = list[3] === Math.max.apply(null, list), now = pairAt(m, "Height");
+    return { slots: { line: bars(m, "Height", 4, function (x, h, v) { return penguin(x, h) + word(x, 137, short(v, 4), 15); }), side: side(m) }, say: !was.length ? "Four penguins want a photo." : was.length < 4 ? plural(was.length, "penguin is", "penguins are") + " in the line." : "",
+      end: done ? (w === "ok" ? "The line is in order!" : w === "no" ? (last ? "The tallest is last, but the line is not in order yet." : "Oh no! The tallest is not last.") : w) : was.length < 4 ? (was.length ? "Here comes the next one." : "Shortest first, tallest last.") : /\?/.test(m.now) && now.length > 1 ? (list[now[1] - 1] === undefined ? "There is no penguin " + now[1] + "!" : list[now[0] - 1] > list[now[1] - 1] ? "Wrong order: swap them." : "This pair is fine.") : /^Temp|^Height/.test(m.now) ? "They change places." : "Shortest first, tallest last." };
+  });
+  SCENES.scores = scene(rect(0, 0, 320, 140, "#1e1b4b", "") + rect(14, 6, 190, 128, "#0f172a", 'rx="8" stroke="#a78bfa" stroke-width="3"') + slot("table") + rect(228, 18, 84, 96, "#ffffff", 'rx="6"') + slot("side"), function (m) {      // Lesson 7, task 2: the highest score first
+    const list = places(m, "Score", 4), was = typed(m).slice(0, 4), done = finished(m), w = done ? sortWords(m, list, was, true) : "", now = pairAt(m, "Score");
+    return { slots: { table: list.map(function (v, k) { const y = 32 + k * 29; return (now.indexOf(k + 1) >= 0 ? rect(20, y - 20, 178, 27, "#7c3aed", 'rx="4"') : "") + word(48, y, (k + 1) + ".", 19, "#c4b5fd") + (v === undefined ? "" : word(132, y, short(v, 6), 21, k ? "#ffffff" : "#fde047")); }).join(""), side: side(m) }, say: !was.length ? "The table is empty." : was.length < 4 ? plural(was.length, "score is", "scores are") + " in the table." : "",
+      end: done ? (w === "ok" ? "The best score is at the top!" : w === "no" ? "Oh no! The highest score must be first." : w) : was.length < 4 ? "Type a score." : "The highest score goes to the top." };
+  });
+  // Lesson 8, the project: 5 runners. It works for all three parts: the facts, the medals and the search for a place
+  SCENES.race = scene(sky("#dcfce7", "#ea580c") + line("M0 129h320", "#ffffff", 2) + slot("run") + slot("words"), function (m, out) {
+    const list = places(m, "Time", 5), was = typed(m).slice(0, 5), n = was.length, done = finished(m), find = m.v("Find"), f = m.v("Fastest"), now = pairAt(m, "Time"), low = Math.min.apply(null, was), high = Math.max.apply(null, was), sorted = was.slice().sort(function (a, b) { return a - b; });
+    const facts = f !== undefined, medals = !facts && find === undefined, right = facts ? [low, high, mean(was)] : sorted.slice(0, 3), good = m.outs.length === right.length && right.every(function (v, k) { return same(m.outs[k], v); }), won = done && medals && good, look = pairAtSearch(m), C = ["#ef4444", "#3b82f6", "#a855f7", "#22c55e", "#f59e0b"];
+    const art = list.map(function (v, k) {
+      const x = 34 + k * 63, here = now.indexOf(k + 1) >= 0 || look === k + 1, hit = find !== undefined && look === k + 1 && v === find;
+      return (v === undefined ? "" : person(x, 118, 54, C[Math.max(0, was.indexOf(v)) % 5], done && (won || hit) ? true : undefined) + rect(x - 20, 34, 40, 20, hit ? "#fde047" : won && k < 3 ? ["#fde047", "#e2e8f0", "#fdba74"][k] : "#ffffff", 'rx="4" ' + EDGE) + word(x, 49, short(v, 4), 15)) + (here ? line("M" + (x - 18) + " 124h36", "#b91c1c", 6) : "");
+    }).join("");
+    const words = facts ? "Fastest " + short(f, 5) + (isNum(m.v("Slowest")) ? "   Slowest " + short(m.v("Slowest"), 5) : "") : find !== undefined ? "Your time: " + short(find, 5) : m.v("Swapped") !== undefined ? "Swapped: " + (m.v("Swapped") ? "TRUE" : "FALSE") : "";
+    return { slots: { run: art, words: words ? word(160, 22, words, 17) : "" }, say: !n ? "Five runners finish the race." : n < 5 ? plural(n, "time is", "times are") + " on the screen." : "",
+      end: find !== undefined ? searchWords(m, list, function (at) { return "You are number " + at + "!"; }, "No runner has this time.") : n < 5 ? "The lowest time wins." : done ? (good ? (facts ? "Fastest " + short(low, 5) + ", slowest " + short(high, 5) + ", average " + short(mean(was), 5) + "." : "Gold, silver and bronze!") : "Oh no! It should show " + right.map(function (v) { return short(v, 5); }).join(", ") + ".") : now.length > 1 ? "Compare these two." : facts ? "All the runners are home." : "Sort the times." };
+  });
+
   function look(chart, vars, list, outs, now, waiting) {
     const m = { ins: [], did: [], answers: {}, outs: outs, last: outs.length ? outs[outs.length - 1] : null, now: now ? now.text : "", went: null, waiting: waiting, v: function (n) { return vars[n.toLowerCase()]; } };
     list.forEach(function (x) {

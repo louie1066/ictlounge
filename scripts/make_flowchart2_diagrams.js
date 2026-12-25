@@ -168,4 +168,32 @@ const grid = (x, y, w, heads, rows, mark = () => "#ffffff", h = 46, size = 26) =
     mid(X + W * 2, 40, "Index: the position", { size: 30, fill: "#7e22ce" }) + wire(`M${X + W / 2} 98V72H${X + W * 3.5}V98`, "#7e22ce", 3) + tip(X + W * 1.5, Y + 104, "up", "#a16207") + wire(`M${X + W * 1.5} ${Y + 118}V${Y + 150}`, "#a16207") + mid(X + W * 1.5, Y + 182, "Element: one value", { size: 30, fill: "#a16207" }) +
     text(18, 262, "Name", { size: 28, fill: "#1d4ed8" }) + wire("M58 236V224", "#1d4ed8") + mid(320, 398, "Score[2] is 8", { size: 38, mono: true }) + mid(320, 444, "Say: \u201cScore, number 2, is 8\u201d", { size: 30, plain: true }), 470);
 }
+// Lessons 5 to 8 (alt text in make_flowchart2_section3b.py)
+{
+  const T = ["sock", "map", "ruby", "?", "?"], W = 116, X = (k) => 30 + k * W, box = (k) => rect(X(k), 130, 104, 86, k === 2 ? ["#fde047", "#a16207"] : k > 2 ? ["#e2e8f0", "#64748b"] : ["#fef3c7", "#a16207"], { rx: 8 }) + mid(X(k) + 52, 183, T[k], { size: 30 }) + mid(X(k) + 52, 116, String(k + 1), { size: 29, fill: "#7e22ce", mono: true });
+  save("linear-search-steps", mid(320, 48, "Find the ruby", { size: 34 }) + T.map((_, k) => box(k)).join("") + [0, 1].map((k) => cross(X(k) + 52, 250) + mid(X(k) + 52, 306, "No", { size: 30, fill: RED })).join("") + tick(X(2) + 52, 250) + mid(X(2) + 52, 306, "Yes!", { size: 30, fill: GREEN }) + mid(X(3) + 110, 262, "Still closed", { size: 28, fill: "#475569" }) +
+    mid(320, 366, "Go from left to right.", { size: 30 }) + mid(320, 408, "Stop at chest 3. The answer is 3.", { size: 30, fill: GREEN }), 440);
+}
+{
+  const card = (x, c, a, b, v, end) => rect(x, 14, 298, 412, c, { rx: 12 }) + mid(x + 149, 58, a, { size: 32, fill: c[1] }) + mid(x + 149, 96, b, { size: 27 }) + rect(x + 34, 118, 230, 236, ["#0f172a", INK], { rx: 8 }) + v.map((t, k) => text(x + 52, 156 + k * 43, t, { size: 27, fill: t === "3" ? "#4ade80" : "#fca5a5", mono: true })).join("") + mid(x + 149, 398, end, { size: 29, fill: c[1] });
+  save("not-here-after-the-loop", card(14, ["#fef2f2", RED], "Wrong", "Inside the loop", ["Not here", "Not here", "3", "Not here", "Not here"], "Too soon!") + card(328, ["#f0fdf4", GREEN], "Right", "After the loop", ["3"], "Only the answer"), 440);
+}
+{
+  const X = [250, 390, 530], glass = (x, y, t) => `<path d="M${x - 46} ${y}l10 78h72l10 -78z" fill="#ffffff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` + (t ? `<path d="M${x - 42} ${y + 22}l7 53h70l7 -53z" fill="${t === "milk" ? "#fef9c3" : "#7dd3fc"}"/>` + mid(x, y + 58, t, { size: 25 }) : "");
+  const rows = [["Start", "milk", "", "water"], ["Step 1", "", "milk", "water"], ["Step 2", "water", "milk", ""], ["Step 3", "water", "", "milk"]], move = (a, b, y) => wire(`M${X[a]} ${y - 8}q${(X[b] - X[a]) / 2} -26 ${X[b] - X[a]} -4`, ORANGE, 5) + tip(X[b], y + 8, "down", ORANGE);
+  save("swap-with-temp", ["Red", "Temp", "Blue"].map((t, k) => mid(X[k], 42, t, { size: 32, fill: [RED, "#475569", "#1d4ed8"][k] })).join("") + rows.map((r, k) => { const y = 80 + k * 116; return text(24, y + 50, r[0], { size: 31 }) + [1, 2, 3].map((n) => glass(X[n - 1], y, r[n])).join("") + (k ? move(...[[0, 1], [2, 0], [1, 2]][k - 1], y) : ""); }).join(""), 560);
+}
+{
+  const row = (y, v, a, note, c) => text(20, y + 48, note[0], { size: 28 }) + v.map((t, k) => rect(140 + k * 84, y, 84, 72, a.includes(k) ? c : ["#ffffff", "#64748b"], { rx: 0 }) + mid(182 + k * 84, y + 48, String(t), { size: 34 })).join("") + text(496, y + 48, note[1], { size: 27, fill: c[1] }), S = ["#ffedd5", ORANGE], K = ["#dcfce7", GREEN];
+  save("one-pass-three-pairs", mid(320, 42, "One pass", { size: 34 }) + row(70, [5, 2, 8, 4], [0, 1], ["Pair 1", "5 > 2"], S) + text(496, 170, "Swap", { fill: ORANGE }) + row(192, [2, 5, 8, 4], [1, 2], ["Pair 2", "5 > 8"], K) + text(496, 292, "No swap", { fill: GREEN }) + row(314, [2, 5, 8, 4], [2, 3], ["Pair 3", "8 > 4"], S) + text(496, 414, "Swap", { fill: ORANGE }) + row(436, [2, 5, 4, 8], [3], ["After", "8 is last"], ["#e9d5ff", "#7e22ce"]), 530);
+}
+{
+  const rows = [["Start", [5, 2, 8, 4], ""], ["Pass 1", [2, 5, 4, 8], "2 swaps"], ["Pass 2", [2, 4, 5, 8], "1 swap"], ["Pass 3", [2, 4, 5, 8], "0 swaps"]];
+  save("passes-until-no-swaps", rows.map(([a, v, b], k) => { const y = 20 + k * 100, c = k === 3 ? ["#dcfce7", GREEN] : k ? ["#ffedd5", ORANGE] : ["#ffffff", "#64748b"]; return text(20, y + 50, a, { size: 31 }) + v.map((t, n) => rect(146 + n * 82, y, 82, 74, c, { rx: 0 }) + mid(187 + n * 82, y + 50, String(t), { size: 35 })).join("") + text(490, y + 50, b, { size: 30, fill: k === 3 ? GREEN : ORANGE }); }).join("") +
+    mid(320, 456, "No swaps: every pair is fine.", { size: 31, fill: GREEN }) + mid(320, 496, "The array is in order, so stop.", { size: 31, fill: GREEN }), 520);
+}
+{
+  const rows = [["How much altogether?", "Totalling", COLOURS.io], ["How many times?", "Counting", COLOURS.terminator], ["The fair share?", "Average", COLOURS.process], ["The largest? The smallest?", "Max, min", COLOURS.decision], ["Where is it?", "Linear search", COLOURS.subroutine], ["In what order?", "Bubble sort", ["#ffedd5", ORANGE]]];
+  save("which-method", rows.map(([q, a, c], k) => { const y = 14 + k * 83; return rect(14, y, 612, 74, c, { rx: 10 }) + text(32, y + 47, q, { size: 27, plain: true }) + text(610, y + 47, a, { size: 29, fill: c[1], at: "end" }); }).join(""), 520);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");
