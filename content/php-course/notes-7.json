@@ -1,0 +1,909 @@
+{
+ "title": "Section 7 notes: Functions",
+ "summary": "Step-by-step notes for Section 7: making functions, parameters, return, types and default values, include and require, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "make-a-function",
+   "lesson": "make-a-function",
+   "title": "Make a function",
+   "intro": "<p>A function is a block of code with a name. You make it once with the word <strong>function</strong>. To run it, you <strong>call</strong> it: write its name and round brackets.</p>",
+   "terms": [
+    {
+     "term": "function",
+     "say": "Starts a command of your own.",
+     "eg": "function welcome() { }",
+     "mark": "function"
+    },
+    {
+     "term": "Call",
+     "say": "Run a function. Write its name, then brackets.",
+     "eg": "welcome();",
+     "mark": "welcome()"
+    }
+   ],
+   "steps": [
+    "Write <code>function</code> and a name that says what it does.",
+    "Write round brackets, and open a block with a curly brace.",
+    "Put the code in the block, and close the curly brace.",
+    "Call the function: <code>welcome();</code>",
+    "Call it again in every place where you need it."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-make-and-call.svg",
+     "alt": "A function called welcome is written once. Its block sends the word Welcome. Under it, two lines call welcome with its name and brackets. Each call runs the block, so the page shows Welcome two times."
+    }
+   ],
+   "example": {
+    "title": "a line between two parts",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the stars in one place.</p>",
+    "code": [
+     "<?php",
+     "function stars() {",
+     "  echo \"<p>* * * * *</p>\";",
+     "}",
+     "stars();",
+     "echo \"<h1>Game Night</h1>\";",
+     "stars();"
+    ],
+    "explain": [
+     "Lines 2 to 4 make the function. They show nothing yet.",
+     "Each <code>stars();</code> runs the block once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "function hi {\n  echo \"Hi\";\n}",
+     "why": "The round brackets are missing. A function always needs them.",
+     "right": "function hi() {\n  echo \"Hi\";\n}"
+    },
+    {
+     "wrong": "hi;",
+     "why": "A call needs round brackets.",
+     "right": "hi();"
+    },
+    {
+     "wrong": "function $hi() { }",
+     "why": "The name of a function has no dollar sign.",
+     "right": "function hi() { }"
+    }
+   ],
+   "remember": [
+    "A function does nothing until you call it.",
+    "Write the code once, and call it as many times as you like.",
+    "A function name has no dollar sign and no spaces.",
+    "Do not use the name of a PHP function, such as <code>count</code> or <code>round</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Call it three times",
+     "task": "<p>Show the word <code>Hip!</code> three times. The function is ready.</p>",
+     "starter": [
+      "<?php",
+      "function hip() {",
+      "  echo \"Hip! \";",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "function hip() {",
+      "  echo \"Hip! \";",
+      "}",
+      "hip();",
+      "hip();",
+      "hip();"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Three calls run the block three times.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Make your own",
+     "task": "<p>Make a function <code>bye</code> that sends the paragraph <code>See you!</code> Then call it.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "function bye() {",
+      "  echo \"<p>See you!</p>\";",
+      "}",
+      "bye();"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Did the page stay empty? Then you forgot the call.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A function in a loop",
+     "task": "<p>Make a function <code>row</code> that sends five stars and <code>&lt;br&gt;</code>. Call it in a loop, so that the page shows four rows.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "function row() {",
+      "  echo \"*****<br>\";",
+      "}",
+      "for ($i = 1; $i <= 4; $i++) {",
+      "  row();",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The function is outside the loop. Only the call is inside it.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "parameters",
+   "lesson": "parameters",
+   "title": "Parameters",
+   "intro": "<p>A <strong>parameter</strong> is a variable in the brackets of a function. Each call gives it a value. So one function can do the same job for many different things.</p>",
+   "terms": [
+    {
+     "term": "Parameter",
+     "say": "A variable in the brackets. It gets its value from the call.",
+     "eg": "function hi($name) { }",
+     "mark": "$name"
+    },
+    {
+     "term": "Local variable",
+     "say": "A variable that works only inside its function.",
+     "eg": "$name inside hi",
+     "mark": "$name"
+    }
+   ],
+   "steps": [
+    "Decide what changes from one call to the next.",
+    "Write a parameter for it in the brackets: <code>function hi($name) {</code>",
+    "Use the parameter in the block.",
+    "Put the value in the brackets of the call: <code>hi(\"Ana\");</code>",
+    "For more than one, put commas between them, and keep the same order."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-parameter.svg",
+     "alt": "The call hi, with Ana in the brackets, sends the text Ana to the function. The parameter $name is a box that now holds Ana. The page shows: Hi Ana!"
+    },
+    {
+     "src": "php-course/php-values-in-order.svg",
+     "alt": "The call tag has two values in its brackets: Maze and 20. The first value goes to the first parameter, $n. The second value goes to the second parameter, $p. The page shows Maze: 20."
+    },
+    {
+     "src": "php-course/php-local-variable.svg",
+     "alt": "Two separate boxes. The page has the variable $shop with the value Pixel Games. The function sign has its own space, and $shop is not in it. The value can get in only through the brackets."
+    }
+   ],
+   "example": {
+    "title": "a message for each player",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add a third player.</p>",
+    "code": [
+     "<?php",
+     "function score($who, $pts) {",
+     "  echo \"<p>$who: $pts</p>\";",
+     "}",
+     "score(\"Ana\", 12);",
+     "score(\"Ben\", 9);"
+    ],
+    "explain": [
+     "In the first call, <code>$who</code> is Ana and <code>$pts</code> is 12.",
+     "The names <code>$who</code> and <code>$pts</code> work only inside the function."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "function hi(name) { }",
+     "why": "A parameter is a variable, so it needs a dollar sign.",
+     "right": "function hi($name) { }"
+    },
+    {
+     "wrong": "function add($a $b) { }",
+     "why": "There is no comma between the parameters.",
+     "right": "function add($a, $b) { }"
+    },
+    {
+     "wrong": "$shop = \"Pixel\";\nfunction sign() {\n  echo $shop;\n}",
+     "why": "The function cannot see a variable of the page.",
+     "right": "function sign($shop) {\n  echo $shop;\n}\nsign(\"Pixel\");"
+    }
+   ],
+   "remember": [
+    "Give the values in the same order as the parameters.",
+    "Give a value for every parameter. If one is missing, the page stops.",
+    "A function cannot see the variables of the page. Put the value in the brackets.",
+    "Changing a parameter does not change the variable outside."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say hello to a friend",
+     "task": "<p>Call the function with the name <code>Kai</code>.</p>",
+     "starter": [
+      "<?php",
+      "function hi($name) {",
+      "  echo \"Hello, $name!\";",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "function hi($name) {",
+      "  echo \"Hello, $name!\";",
+      "}",
+      "hi(\"Kai\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The name is text, so it needs quote marks.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Headings of every size",
+     "task": "<p>Make a function <code>head</code> with two parameters: a text and a size from 1 to 6. <code>head(\"Games\", 2)</code> sends <code>&lt;h2&gt;Games&lt;/h2&gt;</code>. Call it for sizes 2 and 4.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "function head($t, $n) {",
+      "  echo \"<h$n>$t</h$n>\";",
+      "}",
+      "head(\"Games\", 2);",
+      "head(\"New games\", 4);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The number goes in the opening tag and in the closing tag.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A bar chart",
+     "task": "<p>Make a function <code>bar</code> that gets a name and a number, and sends the name with that many stars. Use it for every item of <code>$poll</code>. Hint: <code>str_repeat(\"*\", 3)</code> gives three stars.</p>",
+     "starter": [
+      "<?php",
+      "$poll = [",
+      "  \"Maze\" => 5, \"Race\" => 3,",
+      "];"
+     ],
+     "solution": [
+      "<?php",
+      "$poll = [",
+      "  \"Maze\" => 5, \"Race\" => 3,",
+      "];",
+      "function bar($name, $n) {",
+      "  $bar = str_repeat(\"*\", $n);",
+      "  echo \"<p>$name $bar</p>\";",
+      "}",
+      "foreach ($poll as $k => $v) {",
+      "  bar($k, $v);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The loop gives a new key and value to the function each time.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "return-a-value",
+   "lesson": "return-a-value",
+   "title": "Return a value",
+   "intro": "<p>With <strong>return</strong>, a function gives its answer back to the line that called it. You can store this <strong>return value</strong>, show it, or use it in a sum or in an <code>if</code>.</p>",
+   "terms": [
+    {
+     "term": "return",
+     "say": "Sends a value back and ends the function.",
+     "eg": "return $p / 2;",
+     "mark": "return"
+    },
+    {
+     "term": "Return value",
+     "say": "The answer you get from a call.",
+     "eg": "$new = half(20);",
+     "mark": "half(20)"
+    }
+   ],
+   "steps": [
+    "Work out the answer in the function.",
+    "Send it back: <code>return $answer;</code>",
+    "Store the answer: <code>$new = half(20);</code>",
+    "Or show it at once: <code>echo half(20);</code>",
+    "For two different answers, use <code>if</code> with a <code>return</code> in it, and another <code>return</code> below."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-return-value.svg",
+     "alt": "The function half is a machine. The value 20 goes in. The function works out 20 divided by 2. The value 10 comes back and is stored in $new."
+    },
+    {
+     "src": "php-course/php-echo-or-return.svg",
+     "alt": "Two functions. The first one uses echo: it shows 10 on the page, and the code gets nothing back. The second one uses return: it shows nothing, and the code gets 10 back to show, store or use in a sum."
+    }
+   ],
+   "example": {
+    "title": "pass or fail",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then try the marks 50 and 49.</p>",
+    "code": [
+     "<?php",
+     "function result($mark) {",
+     "  if ($mark >= 50) {",
+     "    return \"pass\";",
+     "  }",
+     "  return \"try again\";",
+     "}",
+     "$r = result(72);",
+     "echo \"Your result: $r\";"
+    ],
+    "explain": [
+     "72 is more than 50, so the function ends at the first <code>return</code>.",
+     "The answer goes into <code>$r</code>, and then into the text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "function half($p) {\n  $p / 2;\n}",
+     "why": "The answer is worked out, but it is not sent back.",
+     "right": "function half($p) {\n  return $p / 2;\n}"
+    },
+    {
+     "wrong": "half(20);",
+     "why": "The answer comes back, but nobody uses it.",
+     "right": "echo half(20);"
+    },
+    {
+     "wrong": "echo \"Now half(20)\";",
+     "why": "PHP does not call a function inside quote marks.",
+     "right": "$x = half(20);\necho \"Now $x\";"
+    }
+   ],
+   "remember": [
+    "<code>return</code> does not show anything. Use <code>echo</code>, or store the answer in a variable.",
+    "PHP does not run the lines after <code>return</code>.",
+    "A function without <code>return</code> gives back nothing (null).",
+    "A call does not work inside quote marks. Store the answer first."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show the answer",
+     "task": "<p>Use the function to show half of 90.</p>",
+     "starter": [
+      "<?php",
+      "function half($p) {",
+      "  return $p / 2;",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "function half($p) {",
+      "  return $p / 2;",
+      "}",
+      "echo half(90);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page shows 45.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The area of a room",
+     "task": "<p>Make a function <code>area</code> that returns the length times the width. Show the area of both rooms together: 4 by 5 and 3 by 6.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "function area($a, $b) {",
+      "  return $a * $b;",
+      "}",
+      "$a = area(4, 5);",
+      "$b = area(3, 6);",
+      "echo $a + $b;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>20 + 18 is 38. With <code>echo</code> in the function, you could not add the answers.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Even or odd",
+     "task": "<p>Make a function <code>is_even</code> that returns <code>true</code> or <code>false</code>. Use it to show only the even numbers in the list.</p>",
+     "starter": [
+      "<?php",
+      "$list = [7, 12, 4, 9, 30];"
+     ],
+     "solution": [
+      "<?php",
+      "$list = [7, 12, 4, 9, 30];",
+      "function is_even($n) {",
+      "  return $n % 2 === 0;",
+      "}",
+      "foreach ($list as $n) {",
+      "  if (is_even($n)) {",
+      "    echo \"$n \";",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A comparison is already true or false, so you can return it.</li><li>The page shows 12 4 30.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "types-and-default-values",
+   "lesson": "types-and-default-values",
+   "title": "Types and default values",
+   "intro": "<p>A <strong>type</strong> says what kind of value a parameter needs. If a call gives the wrong kind, PHP tells you at once. A <strong>default value</strong> is used when a call gives no value.</p>",
+   "terms": [
+    {
+     "term": "Type",
+     "say": "Says what kind of value a parameter needs.",
+     "eg": "int $qty",
+     "mark": "int"
+    },
+    {
+     "term": "string",
+     "say": "The type for text.",
+     "eg": "string $name",
+     "mark": "string"
+    },
+    {
+     "term": "int",
+     "say": "The type for whole numbers.",
+     "eg": "int $qty",
+     "mark": "int"
+    },
+    {
+     "term": "float",
+     "say": "The type for numbers with a decimal part, such as prices.",
+     "eg": "float $price",
+     "mark": "float"
+    },
+    {
+     "term": "Default value",
+     "say": "The value PHP uses if you do not give one.",
+     "eg": "$off = 10",
+     "mark": "10"
+    }
+   ],
+   "steps": [
+    "Choose the type: <code>string</code> for text, <code>int</code> for whole numbers, <code>float</code> for prices.",
+    "Write it before the parameter: <code>int $qty</code>.",
+    "Is one value nearly always the same? Make it the default: <code>int $qty = 1</code>.",
+    "Put the parameters with a default value last.",
+    "Call the function with the value, or without it."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-types.svg",
+     "alt": "Three types. string is for text, such as Maze. int is for whole numbers, such as 3. float is for numbers with a decimal part, such as 24.50."
+    },
+    {
+     "src": "php-course/php-default-value.svg",
+     "alt": "The function sale has the parameters $p and $off, and $off has the default value 10. The call sale(20) gives only the price, so $off is 10 and the answer is 18. The call sale(20, 50) gives both, so $off is 50 and the answer is 10."
+    }
+   ],
+   "example": {
+    "title": "pizza slices",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then call the function for 5 pizzas.</p>",
+    "code": [
+     "<?php",
+     "function slices(",
+     "  int $pizzas, int $cut = 8",
+     ") {",
+     "  return $pizzas * $cut;",
+     "}",
+     "echo slices(3) . \"<br>\";",
+     "echo slices(3, 6);"
+    ],
+    "explain": [
+     "The first call gives only the pizzas, so each one has 8 slices.",
+     "The second call cuts each pizza into 6."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "function pay($p float) { }",
+     "why": "The type comes before the parameter.",
+     "right": "function pay(float $p) { }"
+    },
+    {
+     "wrong": "function f($n = 1, $who) { }",
+     "why": "The parameter with a default value must come last.",
+     "right": "function f($who, $n = 1) { }"
+    },
+    {
+     "wrong": "function pay(int $cost) { }",
+     "why": "int loses the cents of a price such as 9.99.",
+     "right": "function pay(float $cost) { }"
+    }
+   ],
+   "remember": [
+    "Write the type before the parameter: <code>int $qty</code>.",
+    "<code>int</code> accepts 3 and <code>\"3\"</code>, but <code>\"three\"</code> stops the page.",
+    "Use <code>float</code> for prices. It accepts whole numbers too.",
+    "Put parameters with a default value last."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Use the default",
+     "task": "<p>Show the price with the normal tip, and then with a tip of 5.</p>",
+     "starter": [
+      "<?php",
+      "function bill($p, $tip = 2) {",
+      "  return $p + $tip;",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "function bill($p, $tip = 2) {",
+      "  return $p + $tip;",
+      "}",
+      "echo bill(30) . \"<br>\";",
+      "echo bill(30, 5);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page shows 32 and 35.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add the types",
+     "task": "<p>Give each parameter the right type. The name is text, the age is a whole number, and the height is in metres, such as 1.62.</p>",
+     "starter": [
+      "<?php",
+      "function info(",
+      "  $n,",
+      "  $age,",
+      "  $height",
+      ") {",
+      "  echo \"$n, $age, $height\";",
+      "}",
+      "info(\"Zoe\", 13, 1.62);"
+     ],
+     "solution": [
+      "<?php",
+      "function info(",
+      "  string $n,",
+      "  int $age,",
+      "  float $height",
+      ") {",
+      "  echo \"$n, $age, $height\";",
+      "}",
+      "info(\"Zoe\", 13, 1.62);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page looks the same. But now PHP finds a call with the wrong kind of value.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Minutes and hours",
+     "task": "<p>Make a function <code>minutes</code>. It gets the hours, and also extra minutes with the default value 0. It returns all the minutes. Show the answers for 2 hours, and for 1 hour and 30 minutes.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "function minutes(",
+      "  int $h, int $m = 0",
+      ") {",
+      "  return $h * 60 + $m;",
+      "}",
+      "echo minutes(2) . \"<br>\";",
+      "echo minutes(1, 30);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The answers are 120 and 90.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "include-a-header",
+   "lesson": "one-header-for-every-page",
+   "title": "Include a header",
+   "intro": "<p>Every page of a site has the same header and footer. Keep them in their own files. <strong>include</strong> puts a file into the page, so you change it in one place only.</p>",
+   "terms": [
+    {
+     "term": "include",
+     "say": "Puts another file into the page.",
+     "eg": "include \"header.php\";",
+     "mark": "include"
+    }
+   ],
+   "steps": [
+    "Make a file for the shared part, such as <code>header.php</code>.",
+    "Put a variable in it where the pages are different: <code>&lt;?= $title ?&gt;</code>",
+    "In the page, give the variable its value first.",
+    "Then load the file: <code>include \"header.php\";</code>",
+    "Do the same with <code>footer.php</code> at the end of the page."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-include.svg",
+     "alt": "One file, header.php, holds the shop name. Three pages, index.php, games.php and about.php, include it. All three pages show the same header, Pixel Games Shop."
+    }
+   ],
+   "example": {
+    "title": "a page with a header",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then click the tab <code>header.php</code> and change the header.</p>",
+    "code": [
+     "<?php",
+     "$title = \"Contact\";",
+     "include \"header.php\";",
+     "?>",
+     "<p>Call us any time.</p>"
+    ],
+    "files": {
+     "header.php": [
+      "<header>",
+      "  <h1><?= $title ?></h1>",
+      "</header>"
+     ]
+    },
+    "explain": [
+     "PHP loads the header after <code>$title</code> has its value.",
+     "The browser gets one page. It does not know that there were two files."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "include header.php;",
+     "why": "The name of the file is text, so it needs quote marks.",
+     "right": "include \"header.php\";"
+    },
+    {
+     "wrong": "include \"header.php\";\n$title = \"Games\";",
+     "why": "The title gets its value too late.",
+     "right": "$title = \"Games\";\ninclude \"header.php\";"
+    },
+    {
+     "wrong": "include \"Header.php\";",
+     "why": "Capital letters matter in file names on most servers.",
+     "right": "include \"header.php\";"
+    }
+   ],
+   "remember": [
+    "Change <code>header.php</code> once, and every page that includes it changes.",
+    "Set <code>$title</code> before the <code>include</code> line, because the header uses it.",
+    "Write the file name exactly, with its ending. Capital letters matter."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Load the header",
+     "task": "<p>Load <code>header.php</code> at the top of the page.</p>",
+     "starter": [
+      "<?php",
+      "",
+      "?>",
+      "<p>Lava Maze</p>"
+     ],
+     "solution": [
+      "<?php",
+      "include \"header.php\";",
+      "?>",
+      "<p>Lava Maze</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The heading is now above the game.</li></ul>",
+     "files": {
+      "header.php": [
+       "<h1>Pixel Games Shop</h1>"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "A title for this page",
+     "task": "<p>The header needs a title. Make it <code>New Games</code>.</p>",
+     "starter": [
+      "<?php",
+      "include \"header.php\";",
+      "?>",
+      "<p>Star Golf</p>"
+     ],
+     "solution": [
+      "<?php",
+      "$title = \"New Games\";",
+      "include \"header.php\";",
+      "?>",
+      "<p>Star Golf</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The line with <code>$title</code> goes above the <code>include</code> line.</li></ul>",
+     "files": {
+      "header.php": [
+       "<header>",
+       "  <h1><?= $title ?></h1>",
+       "</header>"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Show who is here",
+     "task": "<p>Change <code>header.php</code>, so that it says <code>Hi, Ana!</code> under the title. If <code>$user</code> is an empty text, it must say <code>Log in</code>.</p>",
+     "starter": [
+      "<?php",
+      "$title = \"Home\";",
+      "$user = \"Ana\";",
+      "include \"header.php\";"
+     ],
+     "solution": [
+      "<?php",
+      "$title = \"Home\";",
+      "$user = \"Ana\";",
+      "include \"header.php\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An included file can hold PHP code too, such as <code>if</code>.</li><li>Test it: change <code>$user</code> to <code>\"\"</code>.</li></ul>",
+     "files": {
+      "header.php": [
+       "<h1><?= $title ?></h1>"
+      ]
+     },
+     "solution_files": {
+      "header.php": [
+       "<h1><?= $title ?></h1>",
+       "<?php",
+       "if ($user === \"\") {",
+       "  echo \"<p>Log in</p>\";",
+       "} else {",
+       "  echo \"<p>Hi, $user!</p>\";",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-file-of-functions",
+   "lesson": "one-header-for-every-page",
+   "title": "A file of functions",
+   "intro": "<p>Keep your functions in one file, and use them on every page. Load the file with <strong>require</strong>: if it is missing, the page stops. This is safer, because the page cannot work without its functions.</p>",
+   "terms": [
+    {
+     "term": "require",
+     "say": "The same, but the page stops if the file is missing.",
+     "eg": "require \"tools.php\";",
+     "mark": "require"
+    }
+   ],
+   "steps": [
+    "Make a file for your functions, such as <code>tools.php</code>.",
+    "Start it with <code>&lt;?php</code>.",
+    "Write the functions in it. Give each one a single job.",
+    "Load the file at the top of the page: <code>require \"tools.php\";</code>",
+    "Now call the functions in the page.",
+    "Is the file loaded in more than one place? Use <code>require_once</code>."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-include-or-require.svg",
+     "alt": "What happens when a file is missing? With include, PHP shows a warning and the rest of the page is still there. With require, PHP stops, and the rest of the page is not shown. Use include for a header and require for functions."
+    },
+    {
+     "src": "php-course/php-toolkit-files.svg",
+     "alt": "The three files of the project. header.php holds the heading of the page. tools.php holds the functions money, sale and postage. index.php includes the header, requires the tools and shows the prices."
+    }
+   ],
+   "example": {
+    "title": "two pages, one toolkit",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then look at both files.</p>",
+    "code": [
+     "<?php",
+     "require \"tools.php\";",
+     "$p = half(36);",
+     "echo \"Sale price: $p\";"
+    ],
+    "files": {
+     "tools.php": [
+      "<?php",
+      "function half($p) {",
+      "  return $p / 2;",
+      "}"
+     ]
+    },
+    "explain": [
+     "The page loads the functions first, and then it calls <code>half</code>.",
+     "Another page can load the same file."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "echo half(20);\nrequire \"tools.php\";",
+     "why": "PHP does not know the function yet.",
+     "right": "require \"tools.php\";\necho half(20);"
+    },
+    {
+     "wrong": "require \"tools\";",
+     "why": "The ending of the file name is missing.",
+     "right": "require \"tools.php\";"
+    },
+    {
+     "wrong": "require \"tools.php\";\nrequire \"tools.php\";",
+     "why": "The functions are made two times, so the page stops.",
+     "right": "require_once \"tools.php\";"
+    }
+   ],
+   "remember": [
+    "A file with functions needs its own <code>&lt;?php</code> at the top.",
+    "Write the file name exactly, with its ending. Capital letters matter.",
+    "Give each function one job.",
+    "Keep functions in one file, and use them on every page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Load the tools",
+     "task": "<p>The page calls <code>half</code>, but there is an error. Add the missing line.</p>",
+     "starter": [
+      "<?php",
+      "echo half(12);"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "echo half(12);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The line with <code>require</code> must come before the call.</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function half($p) {",
+       "  return $p / 2;",
+       "}"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "One more tool",
+     "task": "<p>Add a function <code>third</code> to <code>tools.php</code>. It returns the price divided by 3. Use it in <code>index.php</code> with 60.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "echo third(60);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page shows 20. The new function goes in the same file, under <code>half</code>.</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function half($p) {",
+       "  return $p / 2;",
+       "}"
+      ]
+     },
+     "solution_files": {
+      "tools.php": [
+       "<?php",
+       "function half($p) {",
+       "  return $p / 2;",
+       "}",
+       "function third($p) {",
+       "  return $p / 3;",
+       "}"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "The best price",
+     "task": "<p>Make a function <code>cheapest</code> in <code>tools.php</code>. It gets an array of prices and returns the smallest one. Use it with <code>$prices</code>. Hint: <code>sort</code> puts the smallest number first.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "$prices = [24, 9, 15];"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$prices = [24, 9, 15];",
+      "echo cheapest($prices);",
+      "echo \"<br>$prices[0]\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The function sorts its own copy. The last line shows that <code>$prices</code> still starts with 24.</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       ""
+      ]
+     },
+     "solution_files": {
+      "tools.php": [
+       "<?php",
+       "function cheapest($list) {",
+       "  sort($list);",
+       "  return $list[0];",
+       "}"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

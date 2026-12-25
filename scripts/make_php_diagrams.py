@@ -733,6 +733,122 @@ def section_6():
     write("php-which-array.svg", "Use a list for many things, named keys for one thing, and a list of records for many things with facts", parts)
 
 
+def section_7():
+    dark = lambda x, y, w, h, pieces, s: [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0b1220"/>',   # noqa: E731
+                                          line(x + w / 2 - sum(len(t) for t, _ in pieces) * 0.602 * s / 2, y + h / 2 + s * 0.34, pieces, s)]
+    note = lambda y, words, s=21: text(320, y, words, size=s, bold=True)   # noqa: E731
+    head = lambda words: text(320, 42, words, size=26, bold=True)   # noqa: E731
+    call = lambda name, *args: [(name, C_TAG), ("(", PUN), *args, (")", PUN)]   # noqa: E731
+
+    # 1. Make it once, call it many times
+    s, x = 24, 44
+    write("php-make-and-call.svg", "A function is written once. Each call runs its block", [
+        head("Write it once, call it many times"),
+        box(16, 62, 608, 170, PURPLE, rx=12), text(34, 94, "The function", size=22, bold=True, anchor="start", fill=PURPLE[1]),
+        f'<rect x="32" y="106" width="430" height="112" rx="8" fill="#0b1220"/>',
+        line(x, 138, [("function ", PH), ("welcome", C_TAG), ("() {", PUN)], s), line(x, 170, [("  echo ", PH), ('"Welcome!"', STR), (";", PUN)], s), line(x, 202, [("}", PUN)], s),
+        text(544, 156, "nothing", size=21), text(544, 182, "happens yet", size=21),
+        *[part for k in range(2) for part in (box(16, 250 + k * 90, 608, 78, GREEN, rx=12), text(34, 296 + k * 90, f"Call {k + 1}", size=22, bold=True, anchor="start"),
+                                             *dark(124, 264 + k * 90, 190, 50, [("welcome", C_TAG), ("();", PUN)], 24), arrow(f"M324 {289 + k * 90}H392"), box(402, 264 + k * 90, 206, 50, WHITE, rx=8), text(505, 298 + k * 90, "Welcome!", size=25, bold=True))],
+        note(460, "Each call runs the block one time.")])
+
+    # 2. A parameter gets its value from the call
+    write("php-parameter.svg", "The value in the call goes into the parameter $name", [
+        head("The call fills the gap"),
+        text(320, 88, "The call", size=22, bold=True), *dark(200, 100, 240, 56, call("hi", ('"Ana"', STR)) + [(";", PUN)], 28),
+        arrow("M320 162V214"), text(338, 196, "Ana", size=22, bold=True, anchor="start"),
+        box(70, 222, 500, 148, PURPLE, rx=12), *dark(90, 238, 300, 52, [("function ", PH), ("hi", C_TAG), ("(", PUN), ("$name", V), (")", PUN)], 25), text(100, 342, "The parameter:", size=22, anchor="start"),
+        *var_box(410, 262, 140, 90, "$name", "Ana", 30),
+        arrow("M320 376V404"), box(180, 410, 280, 56, WHITE, rx=8), text(320, 448, "Hi Ana!", size=28, bold=True)])
+
+    # 3. The order of the values
+    parts = [head("The order decides"), text(40, 106, "Call", size=22, bold=True, anchor="start"), *dark(130, 70, 380, 60, call("tag", ('"Maze"', STR), (", ", PUN), ("20", C_TEXT)), 30),
+             text(40, 296, "Function", size=22, bold=True, anchor="start"), *dark(150, 260, 340, 60, call("tag", ("$n", V), (", ", PUN), ("$p", V)), 30)]
+    fx, tx = 320 - 16 * 0.602 * 15, 320 - 11 * 0.602 * 15   # where the two lines of code start
+    a1, a2, b1, b2 = at(fx, 30, 6.5), at(fx, 30, 12.5), at(tx, 30, 4.5), at(tx, 30, 8.5)
+    parts += [arrow(f"M{a1} 134L{b1} 252", color=AMBER[1]), arrow(f"M{a2} 134L{b2} 252", color=GREEN[1]), box(110, 170, 118, 46, AMBER, rx=8), text(169, 201, "first", size=23, bold=True), box(424, 170, 118, 46, GREEN, rx=8), text(483, 201, "second", size=23, bold=True),
+              box(150, 346, 340, 62, WHITE, rx=8), text(320, 387, "Maze: 20", size=30, bold=True), note(450, "First value to first parameter, second to second")]
+    write("php-values-in-order.svg", "The first value goes to the first parameter, and the second value to the second parameter", parts)
+
+    # 4. Local variables: two separate spaces
+    write("php-local-variable.svg", "The page and the function have their own variables. A value gets in through the brackets", [
+        head("Two separate spaces"),
+        box(16, 66, 296, 250, BLUE, rx=12), text(164, 102, "Your page", size=24, bold=True, fill=BLUE[1]), *var_box(44, 160, 240, 100, "$shop", "Pixel Games", 28),
+        box(328, 66, 296, 250, PURPLE, rx=12), text(476, 102, "The function", size=24, bold=True, fill=PURPLE[1]), box(366, 160, 220, 100, WHITE, rx=10), text(476, 202, "$shop?", size=27, bold=True, mono=True), text(476, 238, "not here", size=23, fill=RED[1], bold=True),
+        text(320, 360, "The way in is through the brackets:", size=22, bold=True),
+        *dark(60, 378, 220, 54, call("sign", ("$shop", V)) + [(";", PUN)], 25), arrow("M290 405H336"), *dark(346, 378, 250, 54, [("function ", PH), ("sign", C_TAG), ("(", PUN), ("$shop", V), (")", PUN)], 18), text(320, 466, "Now the function has its own copy.", size=20)])
+
+    # 5. return gives the answer back
+    write("php-return-value.svg", "20 goes into the function half, and 10 comes back", [
+        head("A value goes in, an answer comes back"),
+        box(20, 146, 120, 90, AMBER, rx=10), text(80, 204, "20", size=40, bold=True), arrow("M146 191H190"),
+        box(200, 84, 240, 214, PURPLE, rx=14), text(320, 122, "half", size=28, bold=True, mono=True), *dark(212, 146, 216, 56, [("return ", PH), ("$p", V), (" / 2;", PUN)], 23), text(320, 244, "20 / 2 is 10", size=24, bold=True), text(320, 278, "$p holds 20", size=21),
+        arrow("M446 191H490"), box(500, 146, 120, 90, GREEN, rx=10), text(560, 204, "10", size=40, bold=True),
+        text(80, 266, "goes in", size=21), text(560, 266, "comes back", size=21),
+        *dark(150, 330, 340, 60, [("$new", V), (" = ", PUN), ("half", C_TAG), ("(", PUN), ("20", C_TEXT), (");", PUN)], 28), note(436, "Now $new holds 10.", 25)])
+
+    # 6. echo or return
+    parts = [head("echo or return?")]
+    for k, (col, word, lines_, out) in enumerate(((AMBER, "echo", ("shows the answer", "on the page"), "The code gets nothing."), (GREEN, "return", ("gives the answer", "back to the code"), "The page shows nothing yet."))):
+        px = 16 + k * 312
+        parts += [box(px, 62, 296, 316, col, rx=12), *dark(px + 24, 82, 248, 56, [(word + " ", PH), ("$p", V), (" / 2;", PUN)], 25), text(px + 148, 182, lines_[0], size=23, bold=True), text(px + 148, 212, lines_[1], size=23, bold=True)]
+        if k == 0:
+            parts += [box(px + 58, 236, 180, 84, WHITE, rx=8), f'<path d="M{px + 58} 256H{px + 238}" stroke="{LINE}" stroke-width="2"/>', text(px + 148, 302, "10", size=36, bold=True)]
+        else:
+            parts += var_box(px + 78, 250, 140, 70, "$new", "10", 32)
+        parts.append(text(px + 148, 356, out, size=20))
+    parts += [note(420, "With return, you can store the answer,", 22), note(450, "show it, or use it in a sum.", 22)]
+    write("php-echo-or-return.svg", "echo shows the answer on the page, and return gives it back to the code", parts)
+
+    # 7. Three types
+    parts = [head("Which type do you need?")]
+    for k, (col, t, what, ex, use) in enumerate(((BLUE, "string", "text", '"Lava Maze"', "a name"), (GREEN, "int", "whole numbers", "3", "how many"), (AMBER, "float", "decimal part", "24.50", "a price"))):
+        y = 62 + k * 126
+        parts += [box(16, y, 608, 112, col, rx=12), *dark(34, y + 28, 150, 56, [(t, PH)], 30), text(202, y + 50, what, size=24, bold=True, anchor="start"), text(202, y + 82, "for " + use, size=21, anchor="start"),
+                  box(396, y + 24, 212, 64, WHITE, rx=8), text(502, y + 65, ex, size=26, bold=True)]
+    parts.append(note(464, "The type comes first: int $qty"))
+    write("php-types.svg", "string is for text, int is for whole numbers and float is for prices", parts)
+
+    # 8. Default values
+    parts = [head("No value? PHP uses the default"), *dark(80, 62, 480, 58, [("function ", PH), ("sale", C_TAG), ("(", PUN), ("$p", V), (", ", PUN), ("$off", V), (" = 10", C_TEXT), (")", PUN)], 26)]
+    for k, (args, off, why, ans, col) in enumerate(((("20",), "10", "the default", "18", GREY), (("20", "50"), "50", "from the call", "10", GREEN))):
+        y = 146 + k * 142
+        code = [("sale", C_TAG), ("(", PUN), (", ".join(args), C_TEXT), (")", PUN)]
+        parts += [box(16, y, 608, 126, col, rx=12), *dark(32, y + 34, 212, 56, code, 25), arrow(f"M252 {y + 62}H290"), *var_box(302, y + 34, 130, 58, "$off", off, 28), text(367, y + 117, why, size=20), arrow(f"M442 {y + 62}H480"),
+                  box(490, y + 30, 116, 64, WHITE, rx=8), text(548, y + 74, ans, size=34, bold=True)]
+    parts.append(note(464, "20 with 10% off is 18. With 50% off it is 10."))
+    write("php-default-value.svg", "sale(20) uses the default value 10 for $off, and sale(20, 50) uses 50", parts)
+
+    # 9. One header, many pages
+    parts = [head("One header, every page"), box(180, 64, 280, 100, AMBER, rx=12), text(320, 98, "header.php", size=23, bold=True, mono=True), text(320, 138, "Pixel Games Shop", size=25, bold=True), arrow("M230 170L128 226"), arrow("M320 170V226"), arrow("M410 170L512 226"), text(340, 206, "include", size=21, bold=True, mono=True, anchor="start")]
+    for k, (name, words) in enumerate((("index.php", "Welcome!"), ("games.php", "Our games"), ("about.php", "About us"))):
+        px = 20 + k * 206
+        parts += [box(px, 234, 188, 178, WHITE, rx=10), box(px + 10, 244, 168, 48, AMBER, rx=6), text(px + 94, 274, "Pixel Games Shop", size=18, bold=True), text(px + 94, 344, words, size=24), text(px + 94, 396, name, size=20, bold=True, mono=True)]
+    parts.append(note(456, "Change one file, and all the pages change."))
+    write("php-include.svg", "Three pages include the same header.php, so all of them show the shop name", parts)
+
+    # 10. A missing file
+    parts = [head("What if the file is missing?")]
+    for k, (col, word, res, use) in enumerate(((AMBER, "include", "The page goes on", "for a header"), (RED, "require", "The page stops", "for functions"))):
+        px = 16 + k * 312
+        parts += [box(px, 62, 296, 350, col, rx=12), *dark(px + 58, 80, 180, 52, [(word, PH)], 28), box(px + 38, 150, 220, 160, WHITE, rx=8), f'<path d="M{px + 38} 172H{px + 258}" stroke="{LINE}" stroke-width="2"/>',
+                  text(px + 148, 208, "Warning" if k == 0 else "Fatal error", size=24, bold=True, fill=RED[1]), text(px + 148, 262, "Our games" if k == 0 else "", size=26, bold=True),
+                  text(px + 148, 346, res, size=24, bold=True), text(px + 148, 386, "Use it " + use, size=21)]
+    parts.append(note(454, "Without its functions, a page cannot work."))
+    write("php-include-or-require.svg", "With include the page goes on after a warning. With require the page stops", parts)
+
+    # 11. The files of the project
+    parts = [head("Three files, one page")]
+    for y, col, name, rows_ in ((66, AMBER, "header.php", ["the heading"]), (204, PURPLE, "tools.php", ["money", "sale", "postage"])):
+        h = 118 if len(rows_) == 1 else 200
+        parts += [box(16, y, 252, h, col, rx=12), text(142, y + 36, name, size=24, bold=True, mono=True)]
+        parts += [part for k, r in enumerate(rows_) for part in (box(38, y + 52 + k * 46, 208, 40, WHITE, rx=6), text(142, y + 80 + k * 46, r, size=22, bold=True, mono=len(rows_) > 1))]
+    parts += [box(400, 66, 224, 338, GREEN, rx=12), text(512, 102, "index.php", size=24, bold=True, mono=True), box(416, 118, 192, 270, WHITE, rx=8), text(512, 154, "Price toolkit", size=22, bold=True),
+              *[text(512, 196 + k * 42, w, size=21) for k, w in enumerate(("Price", "Club price", "Sale price", "Postage", "Total"))],
+              arrow("M274 125H392"), text(332, 112, "include", size=21, bold=True, mono=True), arrow("M274 304H392"), text(332, 290, "require", size=21, bold=True, mono=True), note(450, "The functions are ready for the next page too.")]
+    write("php-toolkit-files.svg", "index.php includes header.php and requires tools.php, which holds money, sale and postage", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -740,3 +856,4 @@ if __name__ == "__main__":
     section_4()
     section_5()
     section_6()
+    section_7()

@@ -65,5 +65,16 @@ p.path("M16 226H464", LINE, sw=10)
 p.text(240, 314, "Many values in one place", 24, True, fill=LINE)
 c.add(6, "section-6-arrays.svg", p)
 
+# 7 Functions
+p = Pic("A function called half is a machine. The number 20 goes in on the left, and the number 10 comes out on the right.")
+p.circle(66, 156, 42, AMBER); p.text(66, 169, "20", 36, True)
+p.line("M114 156H146")
+p.rect(154, 62, 172, 180, PURPLE, 14); p.text(240, 104, "half()", 32, True, True)
+p.rect(174, 126, 132, 86, WHITE, 8); p.text(240, 180, "$p / 2", 28, True, True)
+p.line("M332 156H364")
+p.circle(414, 156, 42, GREEN); p.text(414, 169, "10", 36, True)
+p.text(240, 306, "Your own command", 24, True, fill=LINE)
+c.add(7, "section-7-functions.svg", p)
+
 if __name__ == "__main__":
     c.patch()

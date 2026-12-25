@@ -256,6 +256,181 @@
     return null;
   }
 
+  /* ---------- Functions and include ---------- */
+
+  // The functions a file makes: { name: { at: place of the name in sig, open, end: places of the block's braces, returns, shows } }
+  function functionsIn(sig) {
+    var out = {};
+    sig.forEach(function (k, i) {
+      if (!isWord(k, /^function$/i) || !sig[i + 1] || sig[i + 1].t !== "id") { return; }
+      var open = i + 2, end, deep = 0, f;
+      while (open < sig.length && sig[open].v !== "{") { open++; }
+      for (end = open; end < sig.length; end++) { if (sig[end].v === "{") { deep++; } else if (sig[end].v === "}" && !--deep) { break; } }
+      f = out[sig[i + 1].v] = { name: sig[i + 1].v, at: i + 1, open: open, end: end, returns: false, shows: false };
+      sig.slice(open, end).forEach(function (x, n, block) {
+        if (isWord(x, /^return$/i) && block[n + 1] && block[n + 1].v !== ";") { f.returns = true; }
+        if (/^(echo|print|print_r|var_dump|printf|<\?=|include|include_once|require|require_once)$/i.test(x.v) || x.t === "tag") { f.shows = true; }
+      });
+    });
+    return out;
+  }
+  function codeOf(text) { return scan(text || "").filter(function (k) { return k.t !== "com" && k.t !== "html"; }); }
+  function gives(sig, name, from, to) {   // is the variable given a value between two places?
+    for (var i = from; i < to; i++) { if (sig[i].t === "var" && sig[i].v === name && (sig[i + 1] || {}).v === "=") { return true; } }
+    return false;
+  }
+
+  // Mistakes in making or calling a function. k: the token PHP did not expect. Returns { line, html } or null
+  var LISTS = /^(number_format|str_replace|in_array|intdiv|random_int|round|str_repeat)$/;   // PHP functions that take more than one value
+  function functionHelp(sig, k, line) {
+    var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], open, head, i, deep;
+    function say(html, l) { return { line: l || line, html: html }; }
+    if (!tok || !prev) { return null; }
+    if (/^(def|func|fun|fnc|sub|void|method)$/i.test(prev.v) && tok.t === "id" && (!before || /^[;{}]$/.test(before.v) || before.t === "tag")) { return say("To make a function, write the whole word " + chip("function") + ", not " + chip(prev.v) + "."); }
+    if (isWord(prev, /^function$/i)) {
+      if (tok.t === "var") { return say("A function name has no dollar sign. Write " + chip("function " + tok.v.slice(1) + "()") + "."); }
+      if (tok.t === "num") { return say("A function name cannot start with a number. Start it with a letter."); }
+      if (tok.t === "word") { return say("PHP uses the word " + chip(tok.v) + " for something else. Choose another name for your function."); }
+    }
+    if (isWord(before, /^function$/i) && prev.t === "id") {
+      if (tok.v === "{") { return say("Put round brackets after the name of the function: " + chip("function " + prev.v + "() {") + "."); }
+      if (/^(id|word)$/.test(tok.t)) { return say("A function name cannot have a space in it. Write " + chip(prev.v + "_" + tok.v) + "."); }
+      if (tok.v === "-") { return say("A function name cannot have a hyphen in it. Write " + chip(prev.v + "_" + (sig[k + 1] || {}).v) + "."); }
+    }
+    i = headOf(sig, k - 1);
+    if (prev.v === ")" && i > 0 && isWord(sig[i - 1], /^function$/i)) {   // function hi(); { or no curly brace
+      if (tok.v === ";") { return say("Delete the semicolon after the round brackets. The block of the function comes next."); }
+      if (tok.v !== ":") { return say("The code of a function goes in a block. Put a curly brace " + chip("{") + " after the round brackets.", prev.line); }
+    }
+    if (tok.v === ",") {   // return $a, $b;
+      for (i = k - 1, deep = 0; i >= 0 && !/^[;{}]$/.test(sig[i].v); i--) {
+        if (/^[)\]]$/.test(sig[i].v)) { deep++; } else if (/^[(\[]$/.test(sig[i].v)) { deep--; }
+        if (deep < 0) { break; }
+        if (isWord(sig[i], /^return$/i)) { return say(chip("return") + " gives back one value. To give back more, put them in an array: " + chip("return [$a, $b];")); }
+      }
+    }
+    open = opener(sig, k);
+    head = sig[open - 1];
+    if (!sig[open] || sig[open].v !== "(" || !head || head.t !== "id") { return null; }
+    if (isWord(sig[open - 2], /^function$/i)) {   // the parameters
+      if (tok.v === ")" || tok.v === ",") {
+        if (prev.t === "id") { return say("A parameter is a variable, so it needs a dollar sign: " + chip("$" + prev.v) + "."); }
+        if (prev.t === "word") { return say("After the type " + chip(prev.v) + ", write the parameter, such as " + chip(prev.v + " $name") + "."); }
+      }
+      if (/^(str|num)$/.test(tok.t) && prev.v !== "=") { return say("Write a parameter here, such as " + chip("$name") + ". The value " + chip(short(tok.v)) + " goes in the brackets when you call the function."); }
+      if (prev.t === "var" && tok.t === "var") { return say("Put a comma " + chip(",") + " between the parameters " + chip(prev.v) + " and " + chip(tok.v) + "."); }
+      if (prev.t === "var" && (/^(id|word)$/.test(tok.t) || tok.v === ":")) {
+        i = tok.v === ":" ? (sig[k + 1] || {}).v || "int" : tok.v;
+        return say("Write the type before the parameter: " + chip(i + " " + prev.v) + ".");
+      }
+      return null;
+    }
+    if (tok.v === "," && /^[,(]$/.test(prev.v)) { return say("There is no value before this comma. Write a value for each parameter."); }
+    if ((LISTS.test(head.v) || FUNCS.indexOf(head.v) === -1) && ends(prev) && ends(tok) && /^(var|str|num|id|word)$/.test(tok.t)) {
+      return say("Put a comma " + chip(",") + " between " + chip(short(prev.v)) + " and " + chip(short(tok.v)) + ".", prev.last);
+    }
+    return null;
+  }
+
+  // The type a learner meant: integer or number in place of int or float
+  var TYPES = { integer: "int", number: "float", num: "float", double: "float", decimal: "float", real: "float", text: "string", str: "string", boolean: "bool", list: "array" };
+
+  // Errors about functions and include while the page runs. files: every file of the page. Returns { line, file, html } or null
+  function functionErrors(text, err, files) {
+    var m, line = err.line, sig = codeOf(files[err.file]), mine = functionsIn(sig), other, name, i, f, where;
+    function say(html, l, file) { return { line: l || line, file: file || err.file, html: html }; }
+    function others(test) { return Object.keys(files).filter(function (n) { return n !== err.file && /\.php$/i.test(n) && test(n); })[0]; }
+    function loads(file, of) {   // the include and require lines for this file
+      return codeOf(files[of]).filter(function (k, n, a) { return k.t === "str" && k.v.slice(1, -1) === file && (isWord(a[n - 1], /^(include|require)$/i) || (a[n - 1] || {}).v === "(" && isWord(a[n - 2], /^(include|require)$/i)); });
+    }
+    i = sig.filter(function (k) { return k.line === line && isWord(k, /^(include|require)(_once)?$/i); })[0];
+    if (i && (m = /Undefined constant "(\w+)"/.exec(text))) {
+      m = /^\s*\(?\s*([\w\/-]+(?:\.\w+)?)/.exec(files[err.file].slice(i.e));
+      return say("The name of the file is text, so it needs quote marks: " + chip(i.v + " \"" + (m ? m[1] : "header.php") + "\";"));
+    }
+    if ((m = /Undefined constant "(\w+)"/.exec(text)) && (mine[m[1]] || others(function (n) { return functionsIn(codeOf(files[n]))[m[1]]; }))) {
+      return say("To call the function " + chip(m[1]) + ", write round brackets after its name: " + chip(m[1] + "()") + ".");
+    }
+    if ((m = /^Undefined variable (\$\w+)/.exec(text))) {
+      name = m[1];
+      for (i in mine) {
+        f = mine[i];
+        if (sig[f.at].line <= line && (sig[f.end] || {}).line >= line && !gives(sig, name, f.open, f.end)) {   // inside a function: is it a variable of the page?
+          if (gives(sig, name, 0, f.at) || gives(sig, name, f.end, sig.length) || others(function (n) { return gives(codeOf(files[n]), name, 0, codeOf(files[n]).length); })) {
+            return say("The function " + chip(i + "()") + " cannot see " + chip(name) + ", because it is a variable of the page. Add " + chip(name) + " as a parameter, and put the value in the brackets when you call the function.");
+          }
+          return null;
+        }
+      }
+      for (i in mine) {
+        f = mine[i];
+        if (gives(sig, name, f.open, f.end) && !gives(sig, name, 0, f.at) && !gives(sig, name, f.end, sig.length)) { return say(chip(name) + " works only inside the function " + chip(i + "()") + ". Use " + chip("return") + " to send its value back."); }
+      }
+      other = others(function (n) { return loads(err.file, n).length && gives(codeOf(files[n]), name, 0, codeOf(files[n]).length); });
+      if (other) { return say("In " + chip(other) + ", " + chip(name) + " gets its value too late. Set it before the line that loads " + chip(err.file) + ".", loads(err.file, other)[0].line, other); }
+    }
+    if ((m = /Call to undefined function (\S+?)\(\)/.exec(text))) {
+      other = others(function (n) { return functionsIn(codeOf(files[n]))[m[1]]; });
+      if (other) { return say("The function " + chip(m[1] + "()") + " is in " + chip(other) + ". Load that file first: " + chip("require \"" + other + "\";")); }
+      other = others(function (n) { return new RegExp("function\\s+" + m[1] + "\\s*\\(").test(files[n]); });
+      if (other) { return say("The function " + chip(m[1] + "()") + " is in " + chip(other) + ", but that file does not start with " + chip("<?php") + ". Without it, PHP reads the code as HTML.", 1, other); }
+    }
+    if ((m = /Cannot redeclare (?:function )?(\S+?)\(\)(?: \(previously declared in (\S+?):(\d+)\))?/.exec(text))) {
+      if (!m[2]) { return say("PHP already has a function called " + chip(m[1] + "()") + ". Choose another name for yours."); }
+      if (m[2] === err.file && +m[3] === line) {   // the same file loaded two times
+        where = Object.keys(files).filter(function (n) { return loads(err.file, n).length; })[0];
+        i = where ? loads(err.file, where) : [];
+        return say("The file " + chip(err.file) + " is loaded two times, so its functions are made twice. Load it one time, or use " + chip("require_once") + ".", (i[1] || i[0] || {}).line, where);
+      }
+    }
+    if ((m = /^"(\w+)" will be interpreted as a class name/.exec(text)) || (m = /Argument #\d+ \(\$\w+\) must be of type (\w+), \w+ given/.exec(text)) && has(TYPES, m[1])) {
+      return say("PHP has no type " + chip(m[1]) + ". Write " + chip(TYPES[m[1].toLowerCase()] || "int") + ".");
+    }
+    if ((m = /Implicit conversion from float(?:-string)? "?([\d.-]+)"? to int/.exec(text))) {   // 24.50 for int $price
+      for (i in mine) {
+        f = mine[i];
+        if (sig[f.at].line <= line && sig[f.open] && sig[f.open].line >= line && sig.slice(f.at, f.open).some(function (k) { return isWord(k, /^int$/i); })) {
+          return say("A parameter with the type " + chip("int") + " takes only whole numbers, but it got " + chip(m[1]) + ". For a number with a decimal part, use the type " + chip("float") + ".");
+        }
+      }
+    }
+    if ((m = /Cannot use (\w+) as default value for parameter (\$\w+) of type (\w+)/.exec(text))) { return say("The type of " + chip(m[2]) + " is " + chip(m[3]) + ", but its default value is " + kind(m[1]) + ". Change one of them."); }
+    if ((m = /Optional parameter (\$\w+) declared before required parameter (\$\w+)/.exec(text))) { return say("Put a parameter with a default value last. Write " + chip(m[2]) + " first, and then " + chip(m[1]) + "."); }
+    if ((m = /(\w+)\(\): Return value must be of type (\S+), (\w+) returned/.exec(text))) {
+      return say(m[3] === "none" ? "The function " + chip(m[1] + "()") + " must give back " + kind(m[2]) + ", but it has no " + chip("return") + " here." : "The function " + chip(m[1] + "()") + " must give back " + kind(m[2]) + ", but it gave back " + kind(m[3]) + ".");
+    }
+    return null;
+  }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+  // Tips for functions: never called, an answer that is not used, a call inside quote marks, no return
+  function functionTips(code, files) {
+    var sig = codeOf(code), mine = functionsIn(sig), all = {}, list = [], used = {};
+    Object.keys(files || {}).forEach(function (n) { if (/\.php$/i.test(n)) { var toks = codeOf(files[n]), f = functionsIn(toks); Object.keys(f).forEach(function (k) { all[k.toLowerCase()] = f[k]; }); toks.forEach(function (k, i) { if (files[n] !== code && k.t === "id" && (toks[i + 1] || {}).v === "(") { used[k.v.toLowerCase()] = true; } }); } });
+    Object.keys(mine).forEach(function (k) { all[k.toLowerCase()] = mine[k]; });   // HI() calls hi() too
+    function tip(k, html) { list.push({ line: k.line, html: html }); }
+    sig.forEach(function (k, i) {
+      if (k.t === "str") {
+        Object.keys(all).forEach(function (low) {
+          var name = all[low].name, m = new RegExp("(^|[^\\w$])(" + name + "\\([^)]*\\)?)").exec(k.v.slice(1, -1));
+          if (m) { used[low] = true; tip(k, "Inside quote marks, PHP does not call " + chip(name + "()") + ". Store the answer in a variable first: " + chip("$answer = " + short(m[2]) + ";")); }
+        });
+        return;
+      }
+      var f = k.t === "id" && has(all, k.v.toLowerCase()) && (sig[i + 1] || {}).v === "(" && !isWord(sig[i - 1], /^function$/i) ? all[k.v.toLowerCase()] : null, prev = sig[i - 1] || {}, end = i + 1, deep = 0;
+      if (!f) { return; }
+      if (!(mine[f.name] && i > f.open && i < f.end)) { used[f.name.toLowerCase()] = true; }   // a call in its own block does not count
+      for (; end < sig.length; end++) { if (sig[end].v === "(") { deep++; } else if (sig[end].v === ")" && !--deep) { break; } }
+      var alone = (/^[;{}]$/.test(prev.v) || prev.t === "tag" && prev.v !== "<?=") && (!sig[end + 1] || sig[end + 1].v === ";" || sig[end + 1].t === "tag");
+      if (alone && f.returns && !f.shows) { tip(k, chip(k.v + "()") + " gives back an answer, but this line does not use it. Show it with " + chip("echo") + ", or store it in a variable."); }
+      if (!alone && !f.returns && (!f.shows || prev.v === "=")) { tip(k, chip(k.v + "()") + " gives back nothing, because it has no " + chip("return") + "." + (f.shows ? " It only shows text." : " Add " + chip("return") + " to the function.")); }
+    });
+    Object.keys(mine).forEach(function (name) {
+      if (!used[name.toLowerCase()]) { tip(sig[mine[name].at], "The function " + chip(name + "()") + " is never called, so its code does not run. Write its name and brackets under the function."); }
+    });
+    return list;
+  }
+
   function parseHelp(msg, line, code) {
     var all = scan(code), sig = all.filter(function (k) { return k.t !== "com" && k.t !== "html"; }), m, i;
     var curly = all.filter(function (k) { return k.t === "id" && /[\u2018\u2019\u201c\u201d]/.test(k.v); })[0];
@@ -293,9 +468,9 @@
     }
     var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], decision = null;
     for (i = 1; tok && i < sig.length && !decision; i++) {   // a for line can hold the same sign many times: look at each one
-      if (sig[i].v === tok.v && sig[i].line === line) { decision = arrayHelp(sig, i, line) || loopHelp(sig, i, line) || isWord(sig[opener(sig, i) - 1], /^for$/i) && decisionHelp(sig, i, line); }
+      if (sig[i].v === tok.v && sig[i].line === line) { decision = functionHelp(sig, i, line) || arrayHelp(sig, i, line) || loopHelp(sig, i, line) || isWord(sig[opener(sig, i) - 1], /^for$/i) && decisionHelp(sig, i, line); }
     }
-    decision = decision || k > 0 && decisionHelp(sig, k, line);
+    decision = decision || k > 0 && (functionHelp(sig, k, line) || decisionHelp(sig, k, line));
     if (decision) { return decision; }
     if (tok && tok.v === "<" && sig[k + 1] && sig[k + 1].s === tok.e) {   // <p> typed inside PHP
       return { line: line, html: "This looks like HTML, but PHP is still running. Put " + chip("?>") + " on the line above it, or send it with " + chip("echo") + "." };
@@ -401,9 +576,9 @@
   function firstList(sig, name) { for (var i = 0; i < sig.length - 4; i++) { if (sig[i].v === name && sig[i + 1].v === "=" && sig[i + 2].v === "[") { return i + 3; } } return -1; }
   function namedKeys(sig, name) { var i = firstList(sig, name); return i !== -1 && sig[i + 1].v === "=>"; }
 
-  // err: one item from readLog. code: the text of the file it is in. Returns { line, file, html }
-  function explain(err, code) {
-    var msg = err.message, m, line = err.line, out = function (html, l) { return { line: l || line, file: err.file, html: html }; };
+  // err: one item from readLog. code: the text of the file it is in. files: every file of the page. Returns { line, file, html }
+  function explain(err, code, files) {
+    var msg = err.message, m, line = err.line, out = function (html, l, file) { return { line: l || line, file: file || err.file, html: html }; };
     code = code || "";
     if (/^(Parse|Syntax) error$/.test(err.level) || /^syntax error|^Unclosed|^Unmatched/.test(msg)) {
       var p = parseHelp(msg.replace(/^syntax error, /, ""), line, code);
@@ -418,12 +593,17 @@
     var text = msg.replace(/^Uncaught /, "");
     var array = arrayErrors(text, scan(code).filter(function (k) { return k.t !== "com" && k.t !== "html"; }), line);
     if (array) { return out(array); }
+    var site = files || {}, ours;
+    if (!files) { site[err.file] = code; }
+    ours = functionErrors(text, err, site);
+    if (ours) { return ours; }
     if ((m = /^Undefined variable (\$\S+)/.exec(text))) {
       delete vars[m[1]];
       var near = nearest(m[1], Object.keys(vars));
       return out("The variable " + chip(m[1]) + " has no value yet." + (near ? " Did you mean " + chip(near) + "?" : " Give it a value before you use it, and check the spelling."));
     }
     if ((m = /Call to undefined function (\S+?)\(\)/.exec(text))) {
+      Object.keys(files || {}).forEach(function (n) { made = made.concat(Object.keys(functionsIn(codeOf(files[n])))); });
       var f = nearest(m[1], FUNCS.concat(made));
       return out("PHP does not know the function " + chip(m[1] + "()") + "." + (f ? " Did you mean " + chip(f + "()") + "?" : " Check the spelling."));
     }
@@ -447,11 +627,11 @@
     if ((m = /(\S+)\(\) expects (?:exactly|at least|at most) (\d+) arguments?, (\d+) given/.exec(text))) {
       return out("The function " + chip(m[1] + "()") + " needs " + m[2] + " value" + (m[2] === "1" ? "" : "s") + " in its brackets. You gave it " + m[3] + ".");
     }
-    if ((m = /Too few arguments to function (\S+?)\(\), (\d+) passed.*?(\d+) expected/.exec(text))) {
-      return out("Your function " + chip(m[1] + "()") + " needs " + m[3] + " value" + (m[3] === "1" ? "" : "s") + " in its brackets. You gave it " + m[2] + ".", +(/ on line (\d+) and /.exec(text) || [])[1]);
+    if ((m = /Too few arguments to function (\S+?)\(\), (\d+) passed(?: in (\S+) on line (\d+))? and (exactly|at least) (\d+) expected/.exec(text))) {
+      return out("Your function " + chip(m[1] + "()") + " needs " + (m[5] === "exactly" ? "" : "at least ") + m[6] + " value" + (m[6] === "1" ? "" : "s") + " in its brackets. You gave it " + m[2] + ".", +m[4], m[3]);
     }
-    if ((m = /(\S+)\(\): Argument #(\d+)(?: \((\$\w+)\))? must be of type (\S+), (\S+) given(?:, called in \S+ on line (\d+))?/.exec(text))) {
-      return out("The function " + chip(m[1].replace(/^TypeError: /, "") + "()") + " needs " + kind(m[4]) + " for value " + m[2] + ", but it got " + kind(m[5]) + ".", +m[6]);
+    if ((m = /(\S+)\(\): Argument #(\d+)(?: \((\$\w+)\))? must be of type (\S+), (\S+) given(?:, called in (\S+) on line (\d+))?/.exec(text))) {
+      return out("The function " + chip(m[1].replace(/^TypeError: /, "") + "()") + " needs " + kind(m[4]) + " for value " + m[2] + ", but it got " + kind(m[5]) + ".", +m[7], m[6]);
     }
     if ((m = /Failed open(?:ing)? (?:required )?'([^']+)'/.exec(text))) { return out("PHP cannot find the file " + chip(m[1]) + ". Check its name and its ending."); }
     if (/Failed to open stream/.test(text)) { return out("PHP cannot open the file on this line. Check its name and its ending."); }
@@ -463,7 +643,7 @@
   function help(errors, files) {
     var list = [], seen = {};
     errors.slice().reverse().forEach(function (e) {   // include gives two warnings, and the second one is clearer
-      var h = explain(e, (files || {})[e.file] || ""), key = h.file + ":" + h.line;
+      var h = explain(e, (files || {})[e.file] || "", files), key = h.file + ":" + h.line;
       if (!seen[key]) { seen[key] = true; list.unshift(h); }
     });
     return list.slice(0, 3);
@@ -533,8 +713,8 @@
     return /^(echo|<\?=)$/i.test(prev.v) ? tip(chip("in_array()") + " gives true or false. The page shows true as 1 and false as nothing. Use it with " + chip("if") + ".") : [];
   }
 
-  // ended: true when the run was stopped at its limit
-  function tips(code, html, ended) {
+  // ended: true when the run was stopped at its limit. files: every file of the page (optional), for functions in other files
+  function tips(code, html, ended, files) {
     var list = [], toks = scan(code), hasPhp = toks.some(function (k) { return k.t === "tag"; }), m;
     if ((m = /<\?(?!php\b|=|xml)/i.exec(code))) { list.push({ line: lineAt(code, m.index), html: "Start PHP code with " + chip("<?php") + ". " + chip("<?") + " on its own is not enough." }); }
     else if (!hasPhp && (m = /^[ \t]*(echo\b|print\b|\$\w+\s*=)/m.exec(code))) { list.push({ line: lineAt(code, m.index + m[0].length), html: "This is sent as plain text, because PHP never started. Put " + chip("<?php") + " before your code." }); }
@@ -575,6 +755,7 @@
         }
       }
     });
+    list = list.concat(functionTips(code, files));
     if (!list.length && html !== undefined && hasPhp && !html.trim()) { list.push({ line: 0, html: "Your code ran, but it sent nothing. Use " + chip("echo") + " to send something to the page." }); }
     return list;
   }
@@ -741,15 +922,15 @@
        comment: { kind: "line" or "block" (optional), min, text or pattern (optional) }
        code_has, code_lacks: { pattern, flags (default "i"), min, comments: true to look in comments too }
        var: { name: "$total", is }: the value at the end of the page
-       call: { fn, args: [...], expect }: what the learner's function gives back
+       call: { fn, args: [...], expect }: what the learner's function gives back (with "file", only that file runs, so a mistake in index.php does not matter)
        with: { set: { "$age": 12 }, get, post, checks: [...] }: run again with other values, then every inner check must pass
      Every check that looks at one file takes "file" (default: the main file) */
   G.PhpRun.mark = function (checks, job, r, runChecks, callback) {
     var main = job.main || "index.php", out = [], n = 0;
     function files(extra) { var f = {}; Object.keys(job.files).forEach(function (k) { f[k] = job.files[k]; }); Object.keys(extra).forEach(function (k) { f[k] = extra[k]; }); return f; }
     function again(j, cb) { if (!G.PhpRun.run(j, cb)) { cb({ html: "", errors: [], ended: "busy" }); } }
-    function ask(code, cb) {   // runs the page without showing it, then sends one value back as JSON
-      again({ files: files({ "cl_check.php": "<?php ob_start(); include '" + main + "'; while (ob_get_level()) { ob_end_clean(); } echo 'CL:' . json_encode(" + code + ");" }), main: "cl_check.php" }, function (d) {
+    function ask(code, cb, file) {   // runs the page (or only this file) without showing it, then sends one value back as JSON
+      again({ files: files({ "cl_check.php": "<?php ob_start(); include '" + (file || main) + "'; while (ob_get_level()) { ob_end_clean(); } echo 'CL:' . json_encode(" + code + ");" }), main: "cl_check.php" }, function (d) {
         var m = /^CL:([\s\S]*)$/.exec(d.html), v;
         try { v = m ? JSON.parse(m[1]) : undefined; } catch (e) { v = undefined; }
         cb(v);
@@ -789,7 +970,7 @@
         done(c.type === "code_has" ? k >= (c.min || 1) : !k);
         return;
       case "var": ask("isset(" + c.name + ") ? [" + c.name + "] : []", function (v) { done(!!v && v.length === 1 && same(v[0], c.is)); }); return;
-      case "call": ask("[" + c.fn + "(..." + literal(c.args || []) + ")]", function (v) { done(!!v && same(v[0], c.expect)); }); return;
+      case "call": ask("[" + c.fn + "(..." + literal(c.args || []) + ")]", function (v) { done(!!v && same(v[0], c.expect)); }, c.file); return;
       case "with":
         var f = {};
         f[main] = swap(String(job.files[main] || ""), c.set || {});

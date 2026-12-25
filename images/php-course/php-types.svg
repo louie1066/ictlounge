@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>string is for text, int is for whole numbers and float is for prices</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which type do you need?</text>
+  <rect x="16" y="62" width="608" height="112" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="34" y="90" width="150" height="56" rx="8" fill="#0b1220"/>
+  <text x="54.8 72.9 90.9 109.0 127.1 145.1" y="128.2" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">string</tspan></text>
+  <text x="202" y="112" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">text</text>
+  <text x="202" y="144" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">for a name</text>
+  <rect x="396" y="86" width="212" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="502" y="127" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">"Lava Maze"</text>
+  <rect x="16" y="188" width="608" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="34" y="216" width="150" height="56" rx="8" fill="#0b1220"/>
+  <text x="81.9 100.0 118.0" y="254.2" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">int</tspan></text>
+  <text x="202" y="238" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">whole numbers</text>
+  <text x="202" y="270" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">for how many</text>
+  <rect x="396" y="212" width="212" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="502" y="253" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="16" y="314" width="608" height="112" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="34" y="342" width="150" height="56" rx="8" fill="#0b1220"/>
+  <text x="63.9 81.9 100.0 118.0 136.1" y="380.2" font-size="30" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">float</tspan></text>
+  <text x="202" y="364" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">decimal part</text>
+  <text x="202" y="396" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">for a price</text>
+  <rect x="396" y="338" width="212" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="502" y="379" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">24.50</text>
+  <text x="320" y="464" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The type comes first: int $qty</text>
+</svg>

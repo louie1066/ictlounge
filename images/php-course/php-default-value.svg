@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>sale(20) uses the default value 10 for $off, and sale(20, 50) uses 50</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No value? PHP uses the default</text>
+  <rect x="80" y="62" width="480" height="58" rx="8" fill="#0b1220"/>
+  <text x="100.9 116.5 132.2 147.8 163.5 179.1 194.8 210.4 226.1 241.7 257.4 273.0 288.7 304.3 320.0 335.7 351.3 367.0 382.6 398.3 413.9 429.6 445.2 460.9 476.5 492.2 507.8 523.5" y="99.84" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">function </tspan><tspan fill="#7dd3fc">sale</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#fcd34d">$p</tspan><tspan fill="#e2e8f0">, </tspan><tspan fill="#fcd34d">$off</tspan><tspan fill="#f8fafc"> = 10</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <rect x="16" y="146" width="608" height="126" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="32" y="180" width="212" height="56" rx="8" fill="#0b1220"/>
+  <text x="77.8 92.9 107.9 123.0 138.0 153.1 168.1 183.2" y="216.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">sale</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#f8fafc">20</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <path d="M252 208H290" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="302" y="180" width="130" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="327.0" y="160" width="80" height="38" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="367.0" y="187" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$off</text>
+  <text x="367.0" y="231.0" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <text x="367" y="263" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the default</text>
+  <path d="M442 208H480" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="490" y="176" width="116" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="548" y="220" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">18</text>
+  <rect x="16" y="288" width="608" height="126" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="32" y="322" width="212" height="56" rx="8" fill="#0b1220"/>
+  <text x="47.7 62.8 77.8 92.8 107.9 123.0 138.0 153.1 168.1 183.2 198.2 213.2" y="358.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">sale</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#f8fafc">20, 50</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <path d="M252 350H290" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="302" y="322" width="130" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="327.0" y="302" width="80" height="38" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="367.0" y="329" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$off</text>
+  <text x="367.0" y="373.0" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">50</text>
+  <text x="367" y="405" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">from the call</text>
+  <path d="M442 350H480" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="490" y="318" width="116" height="64" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="548" y="362" font-size="34" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <text x="320" y="464" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">20 with 10% off is 18. With 50% off it is 10.</text>
+</svg>

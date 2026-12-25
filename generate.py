@@ -7302,9 +7302,9 @@ def load_pycourse(slug):
                     sys.exit(f"{where}: \"trace\" (the dotted target drawing) must be a list of Logo code lines")
                 for key in ("files", "solution_files"):   # HTML Course 2: {"styles.css": [lines], "about.html": [lines]}
                     if key in step and not (isinstance(step[key], dict) and step[key] and all(
-                            re.fullmatch(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9_-]+)*\.(html|css|js)", k) and k != "index.html" and isinstance(v, list)
+                            re.fullmatch(r"[a-z0-9][a-z0-9_-]*(/[a-z0-9_-]+)*\.(html|css|js|php)", k) and k not in ("index.html", "index.php") and isinstance(v, list)
                             for k, v in step[key].items())):
-                        sys.exit(f"{where}: \"{key}\" maps file names in small letters (such as styles.css, about.html; not index.html) to lists of lines")
+                        sys.exit(f"{where}: \"{key}\" maps file names in small letters (such as styles.css, about.html, header.php; not index.html or index.php) to lists of lines")
                 if "vfiles" in step and not (isinstance(step["vfiles"], dict) and step["vfiles"] and all(
                         re.fullmatch(r"[a-z0-9][a-z0-9_-]*\.txt", k) and isinstance(v, list) and all(isinstance(x, str) for x in v)
                         for k, v in step["vfiles"].items())):   # Python Course 2: virtual files, {"scores.txt": [lines]}
