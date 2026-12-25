@@ -176,7 +176,8 @@ async def main():
                         for c, x in enumerate(row, 1):
                             if x: await box4(r, c); await pg.keyboard.type(x)
                     for r in range(5, len(rows), -1): await cut4("row", r)
-                    for c in range(4, len(rows[0]), -1): await cut4("column", c)
+                    for c in range(4, len(rows[0]), -1):
+                        if await pg.locator(CUR + f".ppt-dcell >> nth={c - 1}").is_visible(): await cut4("column", c)   # a new pie has only two columns
                     return True
                 m = re.match(r"\[Type in Chart 1, row (\d), column (\d), slide (\d+): (.+)\]$", l)
                 if m: await open4(int(m[3]) - 1); await box4(int(m[1]), int(m[2])); await pg.keyboard.type(m[4]); return True

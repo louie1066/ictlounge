@@ -92,7 +92,7 @@ C.append({
     "terms": terms("Sector", "Sector labels", "Extract a sector", "Point Explosion"),
     "steps": ["Add data labels.", "Right-click a label and choose <strong>Format Data Labels</strong>.", "Tick <strong>Category Name</strong> and <strong>Percentage</strong>. Take the tick away from <strong>Value</strong>.", "Choose <strong>Outside End</strong>.", "Take the legend away.", "Click the pie, click one sector again, and drag it out."],
     "powerpoint": PULL, "excel": TIP_ONE, "images": [img("pie-in-three-steps")],
-    "example": {"title": "One sector, or all of them", "intro": "<p>Click <strong>Point Explosion</strong>. Choose <strong>All sectors</strong> and type <strong>20</strong>. Then click <strong>All to 0%</strong> in the same box.</p>", "deck": deck(only("What people buy", chart("pie", SNACKS, title="Snacks sold on Saturday", leg=False, **NP)), tools=ALL),
+    "example": {"title": "One sector, or all of them", "intro": "<p>Click <strong>Point Explosion</strong>. Choose <strong>All sectors</strong> and type <strong>20</strong>. Then open the box again and click <strong>All to 0%</strong>.</p>", "deck": deck(only("What people buy", chart("pie", SNACKS, title="Snacks sold on Saturday", leg=False, **NP)), tools=ALL),
                 "explain": ["With all the sectors out, nothing stands out.", "The pie gets smaller to make room.", "Pull out one sector to show what matters most."]},
     "mistakes": [{"wrong": "Dragging after only one click", "why": "The whole pie is selected, so all the sectors move.", "right": "Click the pie, then click the one sector"}],
     "practice": [
