@@ -4,7 +4,11 @@ import sys
 from pathlib import Path
 
 import make_powerpoint_practice as basic
+from lxml import etree
 from make_powerpoint_practice import CONTENT, TITLE, add, new_deck
+from pptx.dml.color import RGBColor
+from pptx.oxml.ns import qn
+from pptx.util import Cm, Emu
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "powerpoint-igcse"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -52,6 +56,89 @@ def section_1():
         s = add(d, CONTENT, *END)
         if done:
             sub(s, 1)
+        basic.save(d, name)
+
+
+def logo_png(name):
+    """images/word-pics/lighthouse.svg as a picture file, because some versions of PowerPoint do not show .svg. Drawn by Chrome (needs playwright)."""
+    from playwright.sync_api import sync_playwright
+    svg = (OUT.parent.parent / "images" / "word-pics" / "lighthouse.svg").read_text(encoding="utf-8")
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = b.new_page(viewport={"width": 300, "height": 400}, device_scale_factor=2)
+        pg.set_content(f'<body style="margin:0">{svg}</body>')
+        pg.screenshot(path=str(OUT / name))
+        b.close()
+
+
+FOOTERS = {"dt": (838200, 2743200), "ftr": (4038600, 4114800), "sldNum": (8610600, 2743200)}   # left and width of the three boxes in PowerPoint's usual widescreen file (EMU)
+
+
+def footer_places(d, number_top=None):
+    for s in d.slide_master.placeholders:
+        kind = s._element.find(".//" + qn("p:ph")).get("type")
+        if kind in FOOTERS:
+            s.left, s.width = (Emu(v) for v in FOOTERS[kind])
+            s.top = Cm(number_top) if kind == "sldNum" and number_top is not None else Emu(6356350)
+            s.height = Emu(365125)
+            r = s._element.find(".//" + qn("a:lstStyle")).find(qn("a:lvl1pPr")).find(qn("a:defRPr"))   # 12 pt, in the font and the colour of the text, so that it is easy to read
+            for c in list(r):
+                r.remove(c)
+            etree.SubElement(etree.SubElement(r, qn("a:solidFill")), qn("a:schemeClr"), val="tx1")
+            etree.SubElement(r, qn("a:latin"), typeface="+mn-lt")
+
+
+def master_look(d):
+    """Every look of the exam task, on the slide master: the text styles, the background, the line and the logo."""
+    m = d.slide_master
+    styles = m._element.find(qn("p:txStyles"))
+
+    def look(level, font, size, colour=None, **kw):
+        r = level.find(qn("a:defRPr"))
+        r.attrib.update({"sz": str(size * 100), **kw})
+        for tag in ("latin", "cs"):
+            r.find(qn("a:" + tag)).set("typeface", font)
+        if colour:
+            fill = r.find(qn("a:solidFill"))
+            for c in list(fill):
+                fill.remove(c)
+            etree.SubElement(fill, qn("a:srgbClr"), val=colour)
+    look(styles.find(qn("p:titleStyle")).find(qn("a:lvl1pPr")), "Times New Roman", 40, "002060", b="1")
+    body = styles.find(qn("p:bodyStyle"))
+    for n, size, mark, kw in ((1, 28, "\u25aa", {}), (2, 24, "\u2013", {"i": "1"})):
+        lvl = body.find(qn(f"a:lvl{n}pPr"))
+        look(lvl, "Arial", size, **kw)
+        lvl.find(qn("a:buChar")).set("char", mark)
+    back = m.background.fill
+    back.solid()
+    back.fore_color.rgb = RGBColor(0xFF, 0xF6, 0xCC)
+    tree, ns = m.shapes._spTree, 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+    _, rid = m.part.get_or_add_image_part(str(OUT / "lighthouse-logo.png"))
+    spot = lambda x, y, w, h: f'<a:xfrm><a:off x="{Cm(x)}" y="{Cm(y)}"/><a:ext cx="{Cm(w)}" cy="{Cm(h) if h else 0}"/></a:xfrm>'   # noqa: E731
+    first = max(s.shape_id for s in m.shapes) + 1
+    tree.append(etree.fromstring(f'<p:pic {ns}><p:nvPicPr><p:cNvPr id="{first}" name="Logo" descr="Lighthouse logo"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr userDrawn="1"/></p:nvPicPr><p:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
+                                 f'<p:spPr>{spot(0.5, 16.9, 1.5, 2)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>'))
+    tree.append(etree.fromstring(f'<p:cxnSp {ns}><p:nvCxnSpPr><p:cNvPr id="{first + 1}" name="Line"/><p:cNvCxnSpPr/><p:nvPr userDrawn="1"/></p:nvCxnSpPr><p:spPr>{spot(2.33, 17.4, 29.21, 0)}<a:prstGeom prst="line"><a:avLst/></a:prstGeom>'
+                                 '<a:ln w="38100"><a:solidFill><a:srgbClr val="002060"/></a:solidFill></a:ln></p:spPr></p:cxnSp>'))
+
+
+def section_2():
+    """The exam task Gull Point Lighthouse Open Day: the six slides, and the same slides with everything on the slide master. No slide of the model answer has a look of its own."""
+    from make_powerpoint_igcse_section2 import GULL, SAM, bare
+    logo_png("lighthouse-logo.png")
+    for name, title, done in (("section-2-practice.pptx", "Gull Point Lighthouse (practice)", False), ("section-2-model-answer.pptx", "Gull Point Lighthouse (model answer)", True)):
+        d = new_deck(title)
+        footer_places(d, 0 if done else None)
+        if done:
+            master_look(d)
+        for n, g in enumerate(GULL, 1):
+            points = [g["subtitle"]] if n == 1 else g["body"]
+            s = add(d, TITLE if n == 1 else CONTENT, g["title"], [bare(p) for p in points])
+            sub(s, *[k for k, p in enumerate(points) if isinstance(p, dict)])
+            if n == 4 and not done:   # the direct formatting that the learner takes away
+                s.shapes.title.text_frame.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0, 0)
+            if done:
+                basic.foot9(s, SAM)
         basic.save(d, name)
 
 

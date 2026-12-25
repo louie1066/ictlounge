@@ -121,7 +121,7 @@ def tick(x, y, ok, r=17):   # a green tick or a red cross in a circle
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}"/><path d="{f"M{x - 8} {y}l6 7l10 -13" if ok else f"M{x - 7} {y - 7}l14 14m0 -14l-14 14"}" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
-def section_2():   # PR 2a: lessons 1 to 4 and the picture of the section
+def section_2():   # the picture of the section, and lessons 1 to 4
     def small(x, y, w, h, title, lines, size, line=LINE, sw=3):   # a slide with the look of the master in these pictures
         return [rect(x, y, w, h, PALE, line, sw), words(x + 12, y + size + 10, title, size + 2, DARKBLUE, True, serif=True), *[words(x + 12, y + size * 2.6 + 6 + k * size * 1.5, "\u25aa " + t, size) for k, t in enumerate(lines)]]
 
@@ -173,7 +173,42 @@ def section_2():   # PR 2a: lessons 1 to 4 and the picture of the section
     write("easy-and-hard-backgrounds", "The same slide on four backgrounds. Dark blue words on pale yellow, and white words on dark blue, are easy to read. Blue words on dark blue, and yellow words on white, are hard to read", p)
 
 
+def cap(x, y, d):   # the end of a measuring line: d is "h" or "v"
+    return f'<path d="M{x} {y - 9}v18" stroke="{PP}" stroke-width="4"/>' if d == "h" else f'<path d="M{x - 9} {y}h18" stroke="{PP}" stroke-width="4"/>'
+
+
+def dashed(x, y, w, h, name, size=18, col="#64748b", bold=False):   # a placeholder on the master
+    return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff" stroke="{col}" stroke-width="{4 if bold else 2}" stroke-dasharray="7 5"/>', text(x + w / 2, y + h / 2 + 7, name, size=size, bold=bold)]
+
+
+def section_2b():   # lessons 5 to 7
+    # 5. Position from the left and the top
+    write("position-from-left-and-top", "A slide with a bicycle logo near the bottom. One line goes from the left side of the slide to the logo: this is the horizontal position. Another line goes from the top of the slide down to the logo: this is the vertical position. Both lines end at the top left corner of the logo", [
+        text(320, 36, "Two numbers say where it is", size=27, bold=True), rect(40, 60, 560, 315, sw=4), left(66, 112, "How it works", 30, bold=True),
+        f'<path d="M42 250H336" stroke="{PP}" stroke-width="4"/>', cap(43, 250, "h"), cap(337, 250, "h"), f'<path d="M340 62V246" stroke="{PP}" stroke-width="4"/>', cap(340, 63, "v"),
+        rect(340, 250, 150, 100, "#dbeafe", "#1d4ed8", 3), f'<g fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="382" cy="312" r="22"/><circle cx="448" cy="312" r="22"/><path d="M382 312l18 -34h34l14 34M400 278l16 34h-34M416 312l18 -34M394 272h14M434 278l-4 -10h12"/></g>',
+        f'<circle cx="340" cy="250" r="9" fill="{PP}"/>', text(188, 238, "10 cm from the left", size=21, bold=True, fill=PP), left(354, 150, "6 cm from", 21, bold=True, fill=PP), left(354, 178, "the top", 21, bold=True, fill=PP),
+        box(20, 392, 294, 74, BLUE, rx=10), text(167, 422, "Horizontal position", size=22, bold=True), text(167, 450, "from the left side", size=20), box(326, 392, 294, 74, AMBER, rx=10), text(473, 422, "Vertical position", size=22, bold=True), text(473, 450, "from the top", size=20)])
+
+    # 6. The three footer boxes
+    write("three-footer-boxes", "The slide master has three boxes at the bottom: the date on the left, the footer in the middle and the slide number on the right. On the slide under it, the footer shows Sam Lee ZZ999 9999. The date and the number are not turned on, so they do not show", [
+        text(320, 36, "Three boxes at the bottom", size=27, bold=True), left(40, 72, "On the master", 21, bold=True, fill=PP), rect(40, 82, 560, 164, line=PP, sw=5), left(62, 128, "Master title", 28, bold=True), left(62, 164, "\u2022 First level", 21),
+        *dashed(56, 194, 130, 38, "Date"), *dashed(200, 194, 240, 38, "Footer", 20, PP, True), *dashed(454, 194, 130, 38, "\u2039#\u203a", 21),
+        arrow("M320 254V288", width=5), left(40, 288, "On your slides", 21, bold=True), rect(40, 298, 560, 164, sw=4), left(62, 344, "Where we go", 28, bold=True), left(62, 380, "\u2022 We meet at the old gate", 21),
+        box(200, 412, 240, 38, GREEN, rx=4), text(320, 438, "Sam Lee ZZ999 9999", size=21, bold=True)])
+
+    # 7. Moving the number box
+    p = [text(320, 36, "Move the box once", size=27, bold=True), text(150, 74, "On the master", size=21, bold=True, fill=PP), text(478, 74, "On every slide", size=21, bold=True), rect(20, 88, 260, 280, line=PP, sw=5), left(36, 176, "Master title", 27, bold=True), left(36, 214, "\u2022 First level", 21),
+         *dashed(178, 102, 88, 38, "\u2039#\u203a", 21, PP, True), f'<rect x="178" y="318" width="88" height="38" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 5"/>', text(222, 343, "before", size=18), arrow("M222 312V148", width=5), arrow("M288 228H338", width=5)]
+    for k, (a, b) in enumerate((("What we do", "Pick apples"), ("What to bring", "A strong bag"), ("When to come", "Saturday at 10"))):
+        y = 88 + k * 98
+        p += [rect(352, y, 256, 84, sw=3), left(368, y + 40, a, 23, bold=True), left(368, y + 68, "\u2022 " + b, 18), f'<circle cx="584" cy="{y + 22}" r="16" fill="{GREEN[0]}" stroke="{GREEN[1]}" stroke-width="2"/>', text(584, y + 29, str(k + 2), size=20, bold=True)]
+    p += [box(20, 390, 288, 76, AMBER, rx=10), left(36, 421, "1. Place", 22, bold=True), left(36, 450, "Move the box on the master", 19), box(322, 390, 298, 76, GREEN, rx=10), left(338, 421, "2. Show", 22, bold=True), left(338, 450, "Slide Number, Apply to All", 19)]
+    write("moving-the-number-box", "On the slide master, the slide number box moves from the bottom right to the top right. On slides 2, 3 and 4 the numbers are now at the top right too. Two jobs: first move the box on the master, then show the numbers with Slide Number and Apply to All", p)
+
+
 section_1()
 section_2()
+section_2b()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

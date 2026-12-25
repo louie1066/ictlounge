@@ -10,9 +10,10 @@ from make_powerpoint_igcse_diagrams import ALT
 PC = Path(__file__).resolve().parent.parent / "content" / "powerpoint-igcse"
 B = "../powerpoint-course/"
 BUILT = {1: "section-1-slides-from-a-text-file", 2: "section-2-the-master-slide"}   # section number -> its picture
-HALF = {2}   # sections with lessons but no notes page and practice files yet
-DATA = {1: ["toy-swap.rtf", "night-sky-club.txt"]}   # files to import, beside the practice file
-PRACTICE_TEXT = {1: "It has the first and last slide of a talk about a toy swap. The .rtf file has the slides that go between them. The .txt file is the one from the exam task in this section."}
+HALF = set()   # sections with lessons but no notes page and practice files yet
+DATA = {1: ["toy-swap.rtf", "night-sky-club.txt"], 2: ["lighthouse-logo.png"]}   # files to import or insert, beside the practice file
+PRACTICE_TEXT = {1: "It has the first and last slide of a talk about a toy swap. The .rtf file has the slides that go between them. The .txt file is the one from the exam task in this section.",
+                 2: "It has the six slides of the exam task in this section, before any change. The .png file is the logo."}
 SECTIONS = [
     ("Slides from a Text File", "Turn a .txt or .rtf file into slides, check the import, and fix the layouts and bullet levels."),
     ("The Master Slide", "Change headings, bullets, background, logo and footers once, for every slide."),
