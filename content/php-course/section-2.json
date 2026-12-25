@@ -1,0 +1,1876 @@
+{
+ "lessons": [
+  {
+   "id": "variables",
+   "title": "Variables",
+   "summary": "Give a value a name, use it on the page, and change it in one place.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A name for a value",
+     "html": "<p>A shop page shows the name of a game many times. What if the name changes? You do not want to edit every line.</p><p>Put the name in a <strong>variable</strong>. Think of a box with a label. The label is the variable's name.</p><!--term--><p>In PHP, the name always starts with a <strong>dollar sign</strong>. It has nothing to do with money.</p><!--term--><p>The thing in the box is the <strong>value</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A name that holds a value.",
+       "eg": "$game",
+       "mark": "$game"
+      },
+      {
+       "word": "Dollar sign",
+       "say": "Every variable name starts with it.",
+       "eg": "$price",
+       "mark": "$"
+      },
+      {
+       "word": "Value",
+       "say": "What a variable holds, such as text or a number.",
+       "eg": "\"Lava Maze\"",
+       "mark": "\"Lava Maze\""
+      }
+     ],
+     "image": {
+      "src": "php-course/php-variable-box.svg",
+      "alt": "A variable drawn as a box. The label on the box is $game. Inside the box is the value, Lava Maze. The code under it is $game = \"Lava Maze\"; with three notes: the name, the equals sign that puts the value in, and the value.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = \"Lava Maze\";",
+      "echo $game;"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>Lava Maze</code>, not <code>$game</code>.</li><li>There are no quote marks round <code>$game</code> in the <code>echo</code> line.</li><li>Change <code>Lava Maze</code> to another game and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "$game = \"Lava Maze\";",
+       "say": "Puts the text Lava Maze into $game."
+      },
+      {
+       "code": "echo $game;",
+       "say": "Sends the value of $game to the page."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is a PHP variable?",
+     "options": [
+      "$game",
+      "game",
+      "\"game\"",
+      "game$"
+     ],
+     "answer": 0,
+     "explain": "The name of a PHP variable starts with a dollar sign. In quote marks, \"game\" is only text.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Put a value in",
+     "html": "<p>The sign <code>=</code> puts a value into a variable. This is called to <strong>assign</strong> a value. Read it from right to left: 24.99 goes into <code>$price</code>.</p><!--term--><p>Text needs quote marks. A number does not.</p><p>You can assign a new value later. The new value replaces the old one.</p>",
+     "terms": [
+      {
+       "word": "Assign",
+       "say": "Put a value into a variable, with =.",
+       "eg": "$price = 24.99;",
+       "mark": "="
+      }
+     ],
+     "image": {
+      "src": "php-course/php-variable-change.svg",
+      "alt": "A box with the label $stock at two moments. After line 2, $stock = 5, the box holds 5. After line 3, $stock = 4, the box holds 4, and the 5 is gone. So echo $stock sends 4.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$stock = 5;",
+      "$stock = 4;",
+      "echo $stock;"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>4</code>. The 5 is gone.</li><li>Delete line 3 and run it again. Now the page shows <code>5</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "$price = 24.99;",
+       "say": "Puts a number into $price. A number has no quote marks."
+      }
+     ],
+     "remember": [
+      "<code>=</code> puts the value on the right into the variable on the left.",
+      "Text needs quote marks. Numbers do not.",
+      "A new value replaces the old one.",
+      "Give a variable a value before you use it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Frost Dash",
+      "Tiny Quest",
+      "Tiny QuestFrost Dash",
+      "$game"
+     ],
+     "answer": 0,
+     "explain": "The second value replaces the first one. When echo runs, $game holds Frost Dash.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$game = \"Tiny Quest\";",
+      "$game = \"Frost Dash\";",
+      "echo $game;"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code. The page must show 24.99.",
+     "code": [
+      "<?php",
+      "[[$price]] [[=]] 24.99;",
+      "echo [[$price]];"
+     ],
+     "extra": [
+      "price",
+      "\"price\"",
+      "=="
+     ],
+     "explain": "The name starts with a dollar sign, in the first line and in the echo line. One = puts the value in."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? After $stock = 8; and $stock = 7; the variable $stock holds 7.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "A variable holds one value at a time. The last one replaced the first."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no value yet",
+     "html": "<p>This page should show <code>Rocket Maze</code>. Press <strong>Run</strong> and read the yellow box. The two names are not the same. Fix the <code>echo</code> line.</p>",
+     "starter": [
+      "<?php",
+      "$game = \"Rocket Maze\";",
+      "echo $gane;"
+     ],
+     "hint": "Look at the letters in $gane. Then look at line 2.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$game": "Drum Planet"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Drum Planet",
+         "label": "The page shows the value of $game",
+         "fail": "Line 3 must send <code>$game</code>, spelled as on line 2."
+        }
+       ],
+       "label": "The page shows the value of $game",
+       "fail": "Line 3 must send <code>$game</code>, spelled as on line 2."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"Rocket Maze\";",
+      "echo $game;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two variables",
+     "html": "<p>Make two variables, then send both:</p><ul><li><code>$game</code> holds the text <code>Space Racer</code>.</li><li><code>$stock</code> holds the number <code>12</code>.</li><li>Send <code>$game</code> with one <code>echo</code> line and <code>$stock</code> with the next one.</li></ul>",
+     "starter": [
+      "<?php"
+     ],
+     "hint": "Write $game = \"Space Racer\"; and $stock = 12; first. Then write echo $game; and echo $stock;",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$game",
+       "is": "Space Racer",
+       "label": "$game holds Space Racer",
+       "fail": "At the end of the page, <code>$game</code> must hold <code>\"Space Racer\"</code>."
+      },
+      {
+       "type": "var",
+       "name": "$stock",
+       "is": 12,
+       "label": "$stock holds the number 12",
+       "fail": "Write <code>$stock = 12;</code> with no quote marks round the number."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$game": "Garden Club"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Garden Club",
+         "label": "The page sends $game",
+         "fail": "Use <code>echo $game;</code> to send the variable. Do not type the name of the game again."
+        }
+       ],
+       "label": "The page sends $game",
+       "fail": "Use <code>echo $game;</code> to send the variable. Do not type the name of the game again."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$stock": 77
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "77",
+         "label": "The page sends $stock",
+         "fail": "Use <code>echo $stock;</code> to send the variable."
+        }
+       ],
+       "label": "The page sends $stock",
+       "fail": "Use <code>echo $stock;</code> to send the variable."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"Space Racer\";",
+      "$stock = 12;",
+      "echo $game;",
+      "echo $stock;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "naming-variables",
+   "title": "Naming Variables",
+   "summary": "Learn which names PHP accepts, and choose names that are easy to understand.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Names that work",
+     "html": "<p>You choose the <strong>name of a variable</strong>. PHP has a few rules:</p><!--term--><ul><li>After the <code>$</code>, use letters, numbers and the underscore <code>_</code>.</li><li>Do not start with a number.</li><li>Do not use spaces or hyphens.</li></ul><p>PHP is <strong>case-sensitive</strong> with these names. <code>$price</code> and <code>$Price</code> are two different variables.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Variable name",
+       "say": "Use letters, numbers and _ after the $.",
+       "eg": "$game_2",
+       "mark": "game_2"
+      },
+      {
+       "word": "Case-sensitive",
+       "say": "Capital and small letters count as different.",
+       "eg": "$price, $Price"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-variable-names.svg",
+      "alt": "Variable names that work and names that do not. These work: $game, $game_2 and $total_price. These do not: $2game starts with a number, $game-name has a hyphen, $game name has a space, and game has no dollar sign.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$price = 5;",
+      "$Price = 9;",
+      "echo $price;"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>5</code>. The 9 is in the other variable.</li><li>Change line 4 to <code>echo $PRICE;</code> and run it again. PHP gives a warning, because <code>$PRICE</code> has no value.</li></ul>",
+     "cheat": [
+      {
+       "code": "$game_2 = \"Tiny Quest\";",
+       "say": "A name can have letters, numbers and _ after the $."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name does PHP accept?",
+     "options": [
+      "$player_2",
+      "$2player",
+      "$player-2",
+      "$player 2"
+     ],
+     "answer": 0,
+     "explain": "A name cannot start with a number, and it cannot have a hyphen or a space in it. The underscore is fine.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The code has $Stock = 3; and then echo $stock; What happens?",
+     "options": [
+      "A warning, because $stock has no value",
+      "The page shows 3",
+      "The page shows the word Stock",
+      "A parse error, because of the capital letter"
+     ],
+     "answer": 0,
+     "explain": "$Stock and $stock are two different variables. Only $Stock has a value.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Names that help",
+     "html": "<p>PHP accepts <code>$x</code>. But will you know what it means next week? <code>$price</code> says what it holds.</p><p>Some names need two words. There are two common ways to write them:</p><p>In <strong>snake_case</strong>, all letters are small, with <code>_</code> between the words.</p><!--term--><p>In <strong>camelCase</strong>, each new word starts with a capital letter.</p><!--term--><p>Both are fine. Pick one and use it on the whole page. This course uses snake_case.</p>",
+     "terms": [
+      {
+       "word": "snake_case",
+       "say": "Small letters, with _ between words.",
+       "eg": "$game_title",
+       "mark": "_"
+      },
+      {
+       "word": "camelCase",
+       "say": "Each new word starts with a capital letter.",
+       "eg": "$gameTitle",
+       "mark": "T"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-name-styles.svg",
+      "alt": "Two ways to write a name with two words. In snake_case, $game_title has small letters and a line between the words. In camelCase, $gameTitle has a capital letter where the new word starts. Pick one and use it everywhere.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game_title = \"Bubble Tower\";",
+      "$game_price = 7.99;",
+      "echo $game_title;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Read line 2 and line 3. You know what each variable holds, with no comment.</li></ul>",
+     "cheat": [
+      {
+       "code": "$game_title",
+       "say": "snake_case: small letters, with _ between words."
+      },
+      {
+       "code": "$gameTitle",
+       "say": "camelCase: each new word starts with a capital letter."
+      }
+     ],
+     "remember": [
+      "After the <code>$</code>, start with a letter or <code>_</code>, never a number.",
+      "Do not use spaces or hyphens in a name.",
+      "<code>$price</code> and <code>$Price</code> are two different variables.",
+      "Choose a name that says what it holds."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name is best for the number of games in a box?",
+     "options": [
+      "$games_in_box",
+      "$x",
+      "$the_thing",
+      "$games in box"
+     ],
+     "answer": 0,
+     "explain": "$games_in_box says what it holds. PHP accepts $x and $the_thing, but they tell you nothing. The last one has spaces, so PHP does not accept it.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Write each name in snake_case.",
+     "code": [
+      "<?php",
+      "// the title of the game",
+      "[[$game_title]] = \"Lava Maze\";",
+      "// the price of the box",
+      "[[$box_price]] = 24.99;"
+     ],
+     "extra": [
+      "$gameTitle",
+      "$box-price",
+      "$Box_Price"
+     ],
+     "explain": "In snake_case, all letters are small and an underscore goes between the words."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a name with a hyphen",
+     "html": "<p>PHP reads a hyphen as a minus sign. Press <strong>Run</strong> and read the yellow box. Then change the name to <code>$game_name</code> on <strong>both</strong> lines.</p>",
+     "starter": [
+      "<?php",
+      "$game-name = \"Garden Club\";",
+      "echo $game-name;"
+     ],
+     "hint": "Use an underscore, not a hyphen: $game_name. Change line 2 and line 3.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "var",
+       "name": "$game_name",
+       "is": "Garden Club",
+       "label": "$game_name holds Garden Club",
+       "fail": "At the end of the page, <code>$game_name</code> must hold <code>\"Garden Club\"</code>."
+      },
+      {
+       "type": "shows",
+       "text": "Garden Club",
+       "label": "The page shows: Garden Club",
+       "fail": "The page must show <code>Garden Club</code>. Check the spelling."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game_name = \"Garden Club\";",
+      "echo $game_name;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: better names",
+     "html": "<p>This code works, but the names say nothing. Give the variables better names. The page must stay the same.</p><ul><li>Change <code>$a</code> to <code>$game_title</code>, on every line.</li><li>Change <code>$b</code> to <code>$game_price</code>, on every line.</li></ul>",
+     "starter": [
+      "<?php",
+      "$a = \"Frost Jump \";",
+      "$b = 19.99;",
+      "echo $a;",
+      "echo $b;"
+     ],
+     "hint": "Each name is on two lines: where it gets its value, and where echo sends it.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "$game_title",
+       "min": 2,
+       "label": "Uses $game_title on two lines",
+       "fail": "Change <code>$a</code> to <code>$game_title</code> on line 2 and in the <code>echo</code> line."
+      },
+      {
+       "type": "uses",
+       "word": "$game_price",
+       "min": 2,
+       "label": "Uses $game_price on two lines",
+       "fail": "Change <code>$b</code> to <code>$game_price</code> on line 3 and in the <code>echo</code> line."
+      },
+      {
+       "type": "shows",
+       "text": "Frost Jump 19.99",
+       "label": "The page shows: Frost Jump 19.99",
+       "fail": "The page must show <code>Frost Jump 19.99</code>. Check the spelling."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game_title = \"Frost Jump \";",
+      "$game_price = 19.99;",
+      "echo $game_title;",
+      "echo $game_price;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "joining-text",
+   "title": "Joining Text with the Dot",
+   "summary": "Join words, variables and HTML tags into one piece of text.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One dot, one piece",
+     "html": "<p>You want the page to say <code>Lava Maze costs 24.99</code>. Two parts of it are in variables.</p><p>The <strong>dot</strong> <code>.</code> joins two pieces of text. Use as many dots as you need.</p><!--term--><p>The computing word for this is <strong>concatenate</strong>. It means to join end to end.</p><!--term--><p>A number can be joined too. PHP turns it into text for you.</p>",
+     "terms": [
+      {
+       "word": "Dot",
+       "say": "Joins two pieces of text.",
+       "eg": "\"Lava\" . \" Maze\"",
+       "mark": "."
+      },
+      {
+       "word": "Concatenate",
+       "say": "The computing word for joining text.",
+       "eg": "$game . \" costs \"",
+       "mark": "."
+      }
+     ],
+     "image": {
+      "src": "php-course/php-join-dot.svg",
+      "alt": "Three pieces of text joined with dots: the variable $game, which holds Lava Maze, then the text costs with a space on both sides, then the variable $price, which holds 24.99. The result is Lava Maze costs 24.99.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = \"Lava Maze\";",
+      "$price = 24.99;",
+      "echo $game . \" costs \";",
+      "echo $price . \" today\";"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Each dot has a piece on its left and a piece on its right.</li><li>The words are in quote marks. The variables are not.</li></ul>",
+     "cheat": [
+      {
+       "code": "echo $game . \" is new\";",
+       "say": "Joins the value of $game and the text."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line sends Play Tiny Quest, when $game holds Tiny Quest?",
+     "options": [
+      "echo \"Play \" . $game;",
+      "echo \"Play \" + $game;",
+      "echo \"Play \" $game;",
+      "echo \"Play . $game\";"
+     ],
+     "answer": 0,
+     "explain": "The dot joins text, and it stands outside the quote marks. The + sign is for numbers.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Mind the space",
+     "html": "<p>The dot joins the pieces with nothing between them. If you need a <strong>space</strong>, put it inside the quote marks.</p><!--term--><p>HTML tags are text too, so you can join them. That is how you put a variable in a paragraph.</p>",
+     "terms": [
+      {
+       "word": "Space",
+       "say": "A space inside the quote marks is part of the text.",
+       "eg": "\" costs \"",
+       "mark": "\" costs \""
+      }
+     ],
+     "image": {
+      "src": "php-course/php-join-space.svg",
+      "alt": "Two lines of code. $game . \"costs\" gives Lava Mazecosts, with no space. $game . \" costs\", with a space inside the quote marks, gives Lava Maze costs.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = \"Lava Maze\";",
+      "echo \"<p>\" . $game . \"</p>\";",
+      "echo $game . \"costs\";"
+     ],
+     "after": "<ul><li>Try it, press Run and open <strong>HTML sent</strong>. Line 3 sent a whole paragraph.</li><li>Line 4 sent <code>Lava Mazecosts</code>. Add a space before <code>costs</code>, inside the quote marks.</li></ul>",
+     "cheat": [
+      {
+       "code": "echo \"<p>\" . $game . \"</p>\";",
+       "say": "Sends a paragraph with the value of $game in it."
+      }
+     ],
+     "remember": [
+      "Use a dot to join text. Use <code>+</code> only for numbers.",
+      "The dot does not add a space. Put the space inside the quote marks.",
+      "You can join HTML tags too: <code>\"&lt;p&gt;\" . $game . \"&lt;/p&gt;\"</code>"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "FrostJump!",
+      "Frost Jump!",
+      "Frost Jump !",
+      "$a$b!"
+     ],
+     "answer": 0,
+     "explain": "The dot adds no spaces. There is no space in any of the three pieces.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$a = \"Frost\";",
+      "$b = \"Jump\";",
+      "echo $a . $b . \"!\";"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code. It must send Stock: 12 with one space after the colon.",
+     "code": [
+      "<?php",
+      "$stock = 12;",
+      "echo [[\"Stock: \"]] [[.]] $stock;"
+     ],
+     "extra": [
+      "\"Stock:\"",
+      "+",
+      ","
+     ],
+     "explain": "The space goes inside the quote marks, after the colon. The dot joins the text and the variable."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You can join three pieces of text in one line, if you use two dots.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Put one dot between each two pieces. Three pieces need two dots."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong sign",
+     "html": "<p>This page should show <code>New: Drum Planet</code>. Press <strong>Run</strong> and read the yellow box. Change one sign.</p>",
+     "starter": [
+      "<?php",
+      "$game = \"Drum Planet\";",
+      "echo \"New: \" + $game;"
+     ],
+     "hint": "The + sign is for numbers. Which sign joins text?",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "uses",
+       "word": ".",
+       "min": 1,
+       "label": "Joins the text with a dot",
+       "fail": "Put a dot <code>.</code> between the text and <code>$game</code>."
+      },
+      {
+       "type": "shows",
+       "text": "New: Drum Planet",
+       "label": "The page shows: New: Drum Planet",
+       "fail": "The page must show <code>New: Drum Planet</code>. Check the spelling."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"Drum Planet\";",
+      "echo \"New: \" . $game;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a price line",
+     "html": "<p>The variables are ready. Use dots to send this from the two variables:</p><p><code>Robot Tactics costs 9.99</code></p><p>You can use one <code>echo</code> line or two. Look at the spaces!</p>",
+     "starter": [
+      "<?php",
+      "$game = \"Robot Tactics\";",
+      "$price = 9.99;"
+     ],
+     "hint": "Start with echo $game . \" costs \"; There is a space before and after costs. Then send $price.",
+     "checks": [
+      {
+       "type": "shows",
+       "text": "Robot Tactics costs 9.99",
+       "label": "The page shows: Robot Tactics costs 9.99",
+       "fail": "The page must show <code>Robot Tactics costs 9.99</code>. Is there a space before and after <code>costs</code>?"
+      },
+      {
+       "type": "uses",
+       "word": ".",
+       "min": 1,
+       "label": "Joins text with a dot",
+       "fail": "Use a dot <code>.</code> to join <code>$game</code> and the text."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$game": "Shadow Dash"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Shadow Dash costs 9.99",
+         "label": "The name comes from $game",
+         "fail": "Send <code>$game</code>. Do not type the name of the game again."
+        }
+       ],
+       "label": "The name comes from $game",
+       "fail": "Send <code>$game</code>. Do not type the name of the game again."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$price": 39.99
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Robot Tactics costs 39.99",
+         "label": "The price comes from $price",
+         "fail": "Send <code>$price</code>. Do not type the price again."
+        }
+       ],
+       "label": "The price comes from $price",
+       "fail": "Send <code>$price</code>. Do not type the price again."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"Robot Tactics\";",
+      "$price = 9.99;",
+      "echo $game . \" costs \";",
+      "echo $price;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "double-and-single-quotes",
+   "title": "Double and Single Quotes",
+   "summary": "See why one kind of quote mark shows the value of a variable and the other shows its name.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two kinds of quotes",
+     "html": "<p>PHP has two kinds of quote marks, and they are not the same.</p><p>In <strong>double quotes</strong>, PHP looks for variables. It puts in the value of each one, so you need no dots.</p><!--term--><p>In <strong>single quotes</strong>, PHP does not look. It sends the name of the variable, letter by letter.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Double quotes",
+       "say": "PHP swaps a variable for its value.",
+       "eg": "\"Play $game\"",
+       "mark": "$game"
+      },
+      {
+       "word": "Single quotes",
+       "say": "PHP sends the variable's name, not its value.",
+       "eg": "'Play $game'",
+       "mark": "'Play $game'"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-quotes.svg",
+      "alt": "The variable $game holds Lava Maze. In double quotes, \"Play $game\" sends Play Lava Maze. In single quotes, 'Play $game' sends Play $game.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = \"Lava Maze\";",
+      "echo \"<p>Play $game</p>\";",
+      "echo '<p>Play $game</p>';"
+     ],
+     "after": "<ul><li>Try it and press Run. The first paragraph has the value. The second one has the name.</li><li>The yellow box tells you when a variable is in single quotes.</li></ul>",
+     "cheat": [
+      {
+       "code": "echo \"Play $game\";",
+       "say": "Double quotes: sends the value of $game."
+      },
+      {
+       "code": "echo 'Play $game';",
+       "say": "Single quotes: sends the word $game."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Only $stock left",
+      "Only 3 left",
+      "Only left",
+      "A warning"
+     ],
+     "answer": 0,
+     "explain": "The text is in single quotes, so PHP does not look for variables in it.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$stock = 3;",
+      "echo 'Only $stock left';"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Letters and quote marks in the way",
+     "html": "<p>You want to write <code>games</code>, and <code>$item</code> holds <code>game</code>. In <code>\"$items\"</code>, PHP looks for a variable called <code>$items</code>.</p><p>Put <strong>curly braces</strong> round the variable. They show where its name ends.</p><!--term--><p>Sometimes you need a double quote mark inside double quotes. Put a backslash <code>\\</code> before it. This is called to <strong>escape</strong> it.</p><!--term--><p>HTML also uses quote marks, as in <code>class='new'</code>. Use single ones there, and the text does not end too early.</p>",
+     "terms": [
+      {
+       "word": "Curly braces",
+       "say": "Show where the variable's name ends.",
+       "eg": "\"{$item}s\"",
+       "mark": [
+        "{",
+        "}"
+       ]
+      },
+      {
+       "word": "Escape",
+       "say": "A \\ before a quote mark keeps it as part of the text.",
+       "eg": "\"Say \\\"Hi\\\"\"",
+       "mark": "\\\"Hi\\\""
+      }
+     ],
+     "image": {
+      "src": "php-course/php-curly-braces.svg",
+      "alt": "The variable $item holds game. In \"Two $items\", PHP looks for a variable called $items, which does not exist, and gives a warning. In \"Two {$item}s\", the curly braces show that the name is $item, and the result is Two games.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$item = \"game\";",
+      "echo \"Two {$item}s. \";",
+      "echo \"Say \\\"Hi\\\"!\";"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Delete the two curly braces and run it again. PHP looks for <code>$items</code> and gives a warning.</li></ul>",
+     "cheat": [
+      {
+       "code": "\"{$item}s\"",
+       "say": "Curly braces show where the name of the variable ends."
+      },
+      {
+       "code": "\"Say \\\"Hi\\\"\"",
+       "say": "A backslash keeps the quote mark in the text."
+      }
+     ],
+     "remember": [
+      "Double quotes show the value. Single quotes show the name.",
+      "Start and end text with the same kind of quote mark.",
+      "For HTML inside double quotes, use single quotes: <code>\"&lt;p class='new'&gt;\"</code>"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "$item holds box. Which one sends boxes?",
+     "options": [
+      "\"{$item}es\"",
+      "\"$itemes\"",
+      "'{$item}es'",
+      "\"$item es\""
+     ],
+     "answer": 0,
+     "explain": "The curly braces show where the name ends. Without them, PHP looks for $itemes. Single quotes send the name, and the last one has a space in it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line works?",
+     "options": [
+      "echo \"<p class='new'>Sale</p>\";",
+      "echo \"<p class=\"new\">Sale</p>\";",
+      "echo '<p class='new'>Sale</p>';",
+      "echo \"<p class='new'>Sale</p>';"
+     ],
+     "answer": 0,
+     "explain": "The text must start and end with the same kind of quote mark, and the quote marks inside it must be the other kind.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code. It must send Only 3 left with the value of $stock.",
+     "code": [
+      "<?php",
+      "$stock = 3;",
+      "echo [[\"]]Only $stock left[[\"]];"
+     ],
+     "extra": [
+      "'",
+      "`"
+     ],
+     "explain": "Double quotes at both ends. In single quotes, PHP would send the name $stock."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the name shows",
+     "html": "<p>Visitors see <code>$game</code> on the page, not the name of the game. Press <strong>Run</strong> to look. Then change the quote marks on line 3.</p>",
+     "starter": [
+      "<?php",
+      "$game = \"Frost Dash\";",
+      "echo '<p>Buy $game now</p>';"
+     ],
+     "hint": "Use double quotes at the start and at the end of the text on line 3.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "p",
+       "text": "Buy Frost Dash now",
+       "label": "The paragraph says: Buy Frost Dash now",
+       "fail": "PHP puts in the value only when the text is in double quotes."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$game": "Tiny Quest"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Buy Tiny Quest now",
+         "label": "The name comes from $game",
+         "fail": "Keep <code>$game</code> in the text."
+        }
+       ],
+       "label": "The name comes from $game",
+       "fail": "Keep <code>$game</code> in the text."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"Frost Dash\";",
+      "echo \"<p>Buy $game now</p>\";"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how many boxes?",
+     "html": "<p>Send one paragraph with <strong>double quotes</strong> and no dots. It must say:</p><p><code>4 boxes of Drum Planet</code></p><ul><li>The number comes from <code>$number</code>.</li><li>The word <code>boxes</code> is made from <code>$item</code> and the letters <code>es</code>. Use curly braces.</li><li>The name comes from <code>$game</code>.</li></ul><p>The line can be long. You can use two <code>echo</code> lines.</p>",
+     "starter": [
+      "<?php",
+      "$number = 4;",
+      "$item = \"box\";",
+      "$game = \"Drum Planet\";"
+     ],
+     "hint": "Start with echo \"<p>$number {$item}es \"; Then send \"of $game</p>\".",
+     "checks": [
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "4 boxes of Drum Planet",
+       "label": "PHP sends the paragraph: 4 boxes of Drum Planet",
+       "fail": "The paragraph must say <code>4 boxes of Drum Planet</code>. Check the spaces and the <code><p></code> tags."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\{\\$item\\s*\\}",
+       "flags": "",
+       "label": "Uses curly braces round $item",
+       "fail": "Write <code>{$item}es</code> inside double quotes."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$number": 6,
+        "$game": "Space Racer"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "6 boxes of Space Racer",
+         "label": "The page shows: 6 boxes of Space Racer",
+         "fail": "The page must show <code>6 boxes of Space Racer</code>. Check the spelling."
+        }
+       ],
+       "label": "The number and the name come from the variables",
+       "fail": "Use <code>$number</code> and <code>$game</code> in the text. Do not type their values."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$number = 4;",
+      "$item = \"box\";",
+      "$game = \"Drum Planet\";",
+      "echo \"<p>$number {$item}es \";",
+      "echo \"of $game</p>\";"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-short-echo",
+   "title": "The Short Echo",
+   "summary": "Put a value into your HTML with a few signs, and keep your page easy to read.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A faster way to echo",
+     "html": "<p>Often you need only one value in the middle of your HTML. Then <code>&lt;?php echo $game; ?&gt;</code> is a lot to type.</p><p>The <strong>short echo</strong> does the same job: <code>&lt;?= $game ?&gt;</code>. It starts PHP, sends the value and stops PHP.</p><!--term--><p>It needs no semicolon, because the closing tag ends it.</p>",
+     "terms": [
+      {
+       "word": "Short echo",
+       "say": "Sends one value to the page.",
+       "eg": "<?= $game ?>",
+       "mark": "<?="
+      }
+     ],
+     "image": {
+      "src": "php-course/php-short-echo.svg",
+      "alt": "Two lines that do the same job. The long one is PHP tag, echo $game, semicolon, closing tag. The short one is the short echo tag, $game, closing tag. Both send Lava Maze.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = \"Lava Maze\";",
+      "?>",
+      "<h2><?= $game ?></h2>"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Open <strong>HTML sent</strong>. The value is inside the <code>h2</code> tags.</li></ul>",
+     "cheat": [
+      {
+       "code": "<h2><?= $game ?></h2>",
+       "say": "The short echo: sends the value of $game inside the heading."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one does the same job as <?php echo $price; ?>",
+     "options": [
+      "<?= $price ?>",
+      "<?= echo $price ?>",
+      "<? $price ?>",
+      "<= $price =>"
+     ],
+     "answer": 0,
+     "explain": "The short echo is <?= then the value, then ?>. It already means echo, so you do not write that word.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "PHP at the top, HTML below",
+     "html": "<p>Many pages are built in two parts. At the top, PHP gets the values ready. Below it is the HTML, with a gap for each value.</p><p>HTML with gaps for values is called a <strong>template</strong>. The same template can show a hundred games.</p><!--term--><p>PHP reads the file from top to bottom. So a variable must get its value above the line that uses it.</p>",
+     "terms": [
+      {
+       "word": "Template",
+       "say": "An HTML page with gaps that PHP fills in.",
+       "eg": "<h2><?= $game ?></h2>",
+       "mark": "<?= $game ?>"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-template.svg",
+      "alt": "A page in two parts. At the top, PHP puts Lava Maze into $game and 24.99 into $price. Under it, the HTML has a heading and a paragraph with gaps, and a short echo fills each gap. The browser shows Lava Maze as a heading and 24.99 under it.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = \"Lava Maze\";",
+      "$price = 24.99;",
+      "?>",
+      "<h2><?= $game ?></h2>",
+      "<p>Price: <?= $price ?></p>"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Change only lines 2 and 3 to sell another game. The HTML stays the same.</li><li>Now change line 5 to <code>&lt;h2&gt;$game&lt;/h2&gt;</code>. The page shows <code>$game</code>, because HTML does not know variables.</li></ul>",
+     "cheat": [
+      {
+       "code": "<p>Price: <?= $price ?></p>",
+       "say": "HTML with a gap that PHP fills in."
+      }
+     ],
+     "remember": [
+      "<code>&lt;?= $game ?&gt;</code> does the same job as <code>&lt;?php echo $game; ?&gt;</code>.",
+      "Do not write <code>echo</code> inside a short echo.",
+      "Set your variables at the top of the file, before the HTML that uses them.",
+      "Outside the PHP tags, <code>$game</code> is only text."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict which HTML is sent. Choose your answer, then run the code to check.",
+     "options": [
+      "<p>$game</p>",
+      "<p>Tiny Quest</p>",
+      "<p></p>",
+      "<p>game</p>"
+     ],
+     "answer": 0,
+     "explain": "The paragraph is outside the PHP tags, so it is sent as it is. It needs <?= $game ?>.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$game = \"Tiny Quest\";",
+      "?>",
+      "<p>$game</p>"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps in the template.",
+     "code": [
+      "<?php",
+      "$stock = 28;",
+      "[[?>]]",
+      "<p>Left: [[<?=]] $stock [[?>]]</p>"
+     ],
+     "extra": [
+      "<?",
+      "<?php",
+      "=>"
+     ],
+     "explain": "First stop PHP. Then <?= starts the short echo and ?> ends it."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A short echo needs a semicolon before ?>.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The closing tag ends the statement. A semicolon is allowed there, but you do not need it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one word too many",
+     "html": "<p>Press <strong>Run</strong> and read the yellow box. Then delete one word.</p>",
+     "starter": [
+      "<?php",
+      "$game = \"Bubble Tactics\";",
+      "?>",
+      "<h2><?= echo $game ?></h2>"
+     ],
+     "hint": "The short echo already means echo. Delete the word echo on line 4.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<\\?=\\s*\\$game",
+       "flags": "",
+       "label": "Uses the short echo for $game",
+       "fail": "Keep the short echo: <code><?= $game ?></code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "h2",
+       "text": "Bubble Tactics",
+       "label": "The heading shows Bubble Tactics",
+       "fail": "Put <code><?= $game ?></code> between the <code>h2</code> tags."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"Bubble Tactics\";",
+      "?>",
+      "<h2><?= $game ?></h2>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fill the template",
+     "html": "<p>The variables are ready and so is the HTML. Fill the gaps with a <strong>short echo</strong>:</p><ul><li>the name of the game in the <code>h2</code></li><li>the platform after <code>Play it on: </code></li></ul>",
+     "starter": [
+      "<?php",
+      "$game = \"Garden Rescue\";",
+      "$platform = \"Phone\";",
+      "?>",
+      "<h2></h2>",
+      "<p>Play it on: </p>"
+     ],
+     "hint": "Write <?= $game ?> between the h2 tags, and <?= $platform ?> before </p>.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "<\\?=",
+       "flags": "",
+       "label": "Uses the short echo two times",
+       "fail": "Use <code><?=</code> for both gaps.",
+       "min": 2
+      },
+      {
+       "type": "from_php",
+       "selector": "h2",
+       "text": "Garden Rescue",
+       "label": "The heading shows the name of the game",
+       "fail": "Put <code><?= $game ?></code> between <code><h2></code> and <code></h2></code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Play it on: Phone",
+       "label": "The paragraph says: Play it on: Phone",
+       "fail": "Put <code><?= $platform ?></code> after <code>Play it on: </code>"
+      },
+      {
+       "type": "with",
+       "set": {
+        "$game": "Robot Tactics",
+        "$platform": "Console"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Robot Tactics Play it on: Console",
+         "label": "The page shows: Robot Tactics Play it on: Console",
+         "fail": "The page must show <code>Robot Tactics Play it on: Console</code>. Check the spelling."
+        }
+       ],
+       "label": "Both values come from the variables",
+       "fail": "Send <code>$game</code> and <code>$platform</code>. Do not type their values in the HTML."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"Garden Rescue\";",
+      "$platform = \"Phone\";",
+      "?>",
+      "<h2><?= $game ?></h2>",
+      "<p>Play it on:",
+      "<?= $platform ?></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "text-functions",
+   "title": "Text Functions",
+   "summary": "Count, tidy and change text with four ready-made commands.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ready-made commands",
+     "html": "<p>PHP comes with many ready-made commands. Each one is a <strong>function</strong>. You write its name, then brackets.</p><!--term--><p>The value you put in the brackets is an <strong>argument</strong>. The function works with it and gives you an answer back.</p><!--term--><p><code>strlen</code> is short for string length. It counts the characters. A space counts too.</p><!--term--><p><code>strtoupper</code> changes all the letters to capitals.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Function",
+       "say": "A ready-made command. You write its name, then brackets.",
+       "eg": "strlen(\"Maze\")",
+       "mark": "strlen"
+      },
+      {
+       "word": "Argument",
+       "say": "A value you put in the brackets.",
+       "eg": "\"Maze\"",
+       "mark": "\"Maze\""
+      },
+      {
+       "word": "strlen",
+       "say": "Counts the characters in a text, spaces too.",
+       "eg": "strlen(\"Lava Maze\")",
+       "mark": "strlen"
+      },
+      {
+       "word": "strtoupper",
+       "say": "Changes text to capital letters.",
+       "eg": "strtoupper(\"sale\")",
+       "mark": "strtoupper"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-function-parts.svg",
+      "alt": "The parts of a function call, strlen(\"Maze\"). strlen is the name of the function. \"Maze\", in the brackets, is the argument. The function gives back 4, the number of characters.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = \"Lava Maze\";",
+      "echo strlen($game);",
+      "echo strtoupper($game);",
+      "echo $game;"
+     ],
+     "after": "<ul><li>Try it and press Run. <code>Lava Maze</code> has 9 characters: 8 letters and a space.</li><li>The last line still sends <code>Lava Maze</code>. The function gave back a new value. It did not change <code>$game</code>.</li><li>An accented letter, such as &eacute;, counts as 2. We use plain English letters in the tasks.</li></ul>",
+     "cheat": [
+      {
+       "code": "strlen($game)",
+       "say": "Counts the characters in $game, spaces too."
+      },
+      {
+       "code": "strtoupper($game)",
+       "say": "Gives back the text in capital letters."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does strlen(\"Hi you\") give back?",
+     "options": [
+      "6",
+      "5",
+      "2",
+      "Hi you"
+     ],
+     "answer": 0,
+     "explain": "There are 5 letters and 1 space. strlen counts every character, so the answer is 6.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Tidy and swap",
+     "html": "<p>People often type a space too many. <code>trim</code> removes the spaces from the start and the end. Spaces in the middle stay.</p><!--term--><p><code>str_replace</code> finds text and swaps it. It needs three arguments, with commas between them: what to find, what to put there, and the text to search.</p><!--term--><p>Do you want to keep the new value? Assign it: <code>$t = trim($t);</code></p>",
+     "terms": [
+      {
+       "word": "trim",
+       "say": "Removes spaces from the start and the end.",
+       "eg": "trim(\"  Maze  \")",
+       "mark": "trim"
+      },
+      {
+       "word": "str_replace",
+       "say": "Finds text and swaps it for other text.",
+       "eg": "str_replace(\"Old\", \"New\", $t)",
+       "mark": "str_replace"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-text-functions.svg",
+      "alt": "Four text functions, with what goes in and what comes out. strlen of Lava Maze gives 9. strtoupper of sale gives SALE. trim takes the spaces away from the start and the end of Maze. str_replace changes Old Maze to New Maze.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$t = \"  Old Maze  \";",
+      "$t = trim($t);",
+      "echo strlen($t) . \" \";",
+      "echo str_replace(",
+      "  \"Old\", \"New\", $t",
+      ");"
+     ],
+     "after": "<ul><li>Try it and press Run. The text had 12 characters. After <code>trim</code> it has 8.</li><li>Change <code>\"Old\"</code> on line 6 to <code>\"old\"</code> and run it again. Nothing is swapped, because <code>str_replace</code> is case-sensitive.</li></ul>",
+     "cheat": [
+      {
+       "code": "$t = trim($t);",
+       "say": "Removes spaces from the start and the end, and keeps the new text."
+      },
+      {
+       "code": "str_replace(\"Old\", \"New\", $t)",
+       "say": "Swaps Old for New in $t. The order is: find, swap for, text."
+      }
+     ],
+     "remember": [
+      "These functions give back a new value. The variable does not change.",
+      "To keep the new value, assign it: <code>$t = trim($t);</code>",
+      "<code>str_replace</code> needs three things in order: find, swap for, text to search.",
+      "<code>str_replace</code> is case-sensitive."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Tiny Quest",
+      "TINY QUEST",
+      "TINY QUESTTiny Quest",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Line 3 makes a new value, but nobody keeps it. $game does not change. You need $game = strtoupper($game);",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$game = \"Tiny Quest\";",
+      "strtoupper($game);",
+      "echo $game;"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one changes Red Car to Blue Car?",
+     "options": [
+      "str_replace(\"Red\", \"Blue\", \"Red Car\")",
+      "str_replace(\"Blue\", \"Red\", \"Red Car\")",
+      "str_replace(\"Red Car\", \"Red\", \"Blue\")",
+      "str_replace(\"red\", \"blue\", \"Red Car\")"
+     ],
+     "answer": 0,
+     "explain": "The order is: find Red, swap it for Blue, search in Red Car. The last one looks for red with a small letter, so it finds nothing.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code. It must keep the tidy name, then send it in capitals.",
+     "code": [
+      "<?php",
+      "$name = \"  Ana \";",
+      "$name = [[trim]]($name);",
+      "echo [[strtoupper]]($name);"
+     ],
+     "extra": [
+      "strlen",
+      "str_replace"
+     ],
+     "explain": "trim removes the spaces at both ends. strtoupper gives back capital letters."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the new value is lost",
+     "html": "<p>The page should show <code>10</code>, the length of <code>Frost Jump</code> without the extra spaces. It shows <code>14</code>. Line 3 trims the text, but it does not keep the result. Fix line 3.</p>",
+     "starter": [
+      "<?php",
+      "$game = \"  Frost Jump  \";",
+      "trim($game);",
+      "echo strlen($game);"
+     ],
+     "hint": "Put $game = in front of trim($game).",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$game",
+       "is": "Frost Jump",
+       "label": "$game holds the text without extra spaces",
+       "fail": "Keep the result: <code>$game = trim($game);</code>"
+      },
+      {
+       "type": "shows",
+       "text": "10",
+       "label": "The page shows: 10",
+       "fail": "The page must show <code>10</code>. Check the spelling."
+      },
+      {
+       "type": "uses",
+       "word": "trim",
+       "min": 1,
+       "label": "Uses trim",
+       "fail": "Use <code>trim</code> to remove the spaces. Do not delete them by hand."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"  Frost Jump  \";",
+      "$game = trim($game);",
+      "echo strlen($game);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy a title",
+     "html": "<p>Someone typed this title with extra spaces, and the game has a new name. Use functions to repair it:</p><ol><li>Trim <code>$title</code> and keep the result in <code>$title</code>.</li><li>Swap <code>Maze</code> for <code>Quest</code>, and keep the result in <code>$title</code>.</li><li>Send the title in capital letters.</li></ol><p>The page must show <code>ROCKET QUEST</code>.</p>",
+     "starter": [
+      "<?php",
+      "$title = \"  Rocket Maze \";"
+     ],
+     "hint": "Each step starts with $title = except the last one. For step 2, use str_replace(\"Maze\", \"Quest\", $title). You can write it on more than one line.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "trim",
+       "min": 1,
+       "label": "Uses trim",
+       "fail": "Write <code>$title = trim($title);</code>"
+      },
+      {
+       "type": "uses",
+       "word": "str_replace",
+       "min": 1,
+       "label": "Uses str_replace",
+       "fail": "Use <code>str_replace</code> with three arguments: <code>\"Maze\"</code>, <code>\"Quest\"</code> and <code>$title</code>."
+      },
+      {
+       "type": "uses",
+       "word": "strtoupper",
+       "min": 1,
+       "label": "Uses strtoupper",
+       "fail": "Send <code>strtoupper($title)</code>."
+      },
+      {
+       "type": "shows",
+       "text": "ROCKET QUEST",
+       "label": "The page shows: ROCKET QUEST",
+       "fail": "The page must show <code>ROCKET QUEST</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$title": "   Lava Maze   "
+       },
+       "checks": [
+        {
+         "type": "var",
+         "name": "$title",
+         "is": "Lava Quest",
+         "label": "$title holds Lava Quest",
+         "fail": "At the end of the page, <code>$title</code> must hold <code>\"Lava Quest\"</code>."
+        },
+        {
+         "type": "shows",
+         "text": "LAVA QUEST",
+         "label": "The page shows: LAVA QUEST",
+         "fail": "The page must show <code>LAVA QUEST</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for another title too",
+       "fail": "Keep each result in <code>$title</code>, and do not type the finished title yourself. Send it with <code>strtoupper($title)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$title = \"  Rocket Maze \";",
+      "$title = trim($title);",
+      "$title = str_replace(",
+      "  \"Maze\", \"Quest\", $title",
+      ");",
+      "echo strtoupper($title);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know about variables, joining, quotes and text functions. Then build a game card for the shop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 2 review",
+     "html": "<p>Time to check what you have learned in Section 2.</p><ol><li>Answer eight quiz questions.</li><li>Fill in the gaps in two pieces of code.</li><li>Build the section project: Game card.</li></ol><p>Look at the picture. Which part is PHP, and which part is HTML?</p>",
+     "image": {
+      "src": "php-course/php-template.svg",
+      "alt": "A page in two parts. At the top, PHP puts Lava Maze into $game and 24.99 into $price. Under it, the HTML has a heading and a paragraph with gaps, and a short echo fills each gap. The browser shows Lava Maze as a heading and 24.99 under it.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Variables hold the values. The HTML shows them.",
+      "Join with a dot, or put the variable inside double quotes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line puts the number 5 into a variable?",
+     "options": [
+      "$stock = 5;",
+      "stock = 5;",
+      "5 = $stock;",
+      "echo $stock 5;"
+     ],
+     "answer": 0,
+     "explain": "The variable is on the left, with its dollar sign. The value on the right goes into it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "2",
+      "7",
+      "9",
+      "$a"
+     ],
+     "answer": 0,
+     "explain": "$b got the value that $a had at that moment. When $a changes later, $b keeps its own value.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$a = 2;",
+      "$b = $a;",
+      "$a = 7;",
+      "echo $b;"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name does PHP not accept?",
+     "options": [
+      "$1st_game",
+      "$first_game",
+      "$firstGame",
+      "$game1"
+     ],
+     "answer": 0,
+     "explain": "A name cannot start with a number after the dollar sign. A number later in the name is fine.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "$game holds Lava Maze. Which one sends New: Lava Maze?",
+     "options": [
+      "echo \"New: $game\";",
+      "echo 'New: $game';",
+      "echo \"New: \" + $game;",
+      "echo New: . $game;"
+     ],
+     "answer": 0,
+     "explain": "In double quotes, PHP puts in the value. Single quotes send the name, + does not join text, and text needs quote marks.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict which HTML is sent. Choose your answer, then run the code to check.",
+     "options": [
+      "<p>cards</p>",
+      "<p>{card}s</p>",
+      "<p>$items</p>",
+      "<p>card s</p>"
+     ],
+     "answer": 0,
+     "explain": "The curly braces show where the name ends. PHP does not send them.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$item = \"card\";",
+      "echo \"<p>{$item}s</p>\";"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? trim($name); changes the value of $name.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "trim gives back a new value. To keep it, write $name = trim($name);"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does strlen(trim(\"  Cat  \")) give back?",
+     "options": [
+      "3",
+      "7",
+      "5",
+      "Cat"
+     ],
+     "answer": 0,
+     "explain": "PHP starts with the inside brackets. trim gives back Cat, and strlen counts its 3 letters.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one fills a gap in the HTML with the price?",
+     "options": [
+      "<p><?= $price ?></p>",
+      "<p>$price</p>",
+      "<p><?php $price ?></p>",
+      "<p>\"$price\"</p>"
+     ],
+     "answer": 0,
+     "explain": "The short echo sends the value. In HTML, $price is only text. <?php $price ?> has no echo, so it sends nothing.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Join the pieces. The page must show Tiny Quest: 7.99 with one space after the colon.",
+     "code": [
+      "<?php",
+      "$game = \"Tiny Quest\";",
+      "$price = 7.99;",
+      "echo $game [[.]] [[\": \"]];",
+      "echo [[$price]];"
+     ],
+     "extra": [
+      "+",
+      "\":\"",
+      "\"$game\""
+     ],
+     "explain": "The dot joins the name and the text. The space is inside the quote marks. The next line sends the price."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the page: tidy the name, stop PHP, then fill the gap.",
+     "code": [
+      "<?php",
+      "$name = \" Star Tiles \";",
+      "$name = [[trim]]($name);",
+      "[[?>]]",
+      "<h2>[[<?=]] $name ?></h2>"
+     ],
+     "extra": [
+      "strlen",
+      "<?php",
+      "echo"
+     ],
+     "explain": "trim removes the spaces, ?> stops PHP, and <?= sends the value into the heading."
+    },
+    {
+     "type": "code",
+     "title": "Project: Game card",
+     "html": "<p>Build a card for one game in the shop. The title was typed with extra spaces. Leave line 2 as it is, and do these jobs:</p><ol><li>Make <code>$genre</code> with the text <code>Puzzle</code>, and <code>$price</code> with the number <code>24.99</code>.</li><li>Trim the title and keep the result in <code>$title</code>.</li><li>Show the title in capital letters in the <code>h2</code>, with a short echo.</li><li>Send a paragraph such as <code>Type: Puzzle</code>. Put <code>$genre</code> inside double quotes.</li><li>Send a paragraph with the price. Join the tags and <code>$price</code> with dots.</li><li>The picture has the name <code>Lava-Maze.png</code>. Make it with <code>str_replace</code>: swap each space in <code>$title</code> for a hyphen. Show the name in a paragraph.</li></ol><p>Press Run after each job. <strong>Extra challenge:</strong> when all the checks pass, change the title, the genre and the price to make a card for another game.</p>",
+     "starter": [
+      "<?php",
+      "$title = \"  Lava Maze  \";",
+      "",
+      "?>",
+      "<h2></h2>",
+      "<?php",
+      "",
+      "?>"
+     ],
+     "hint": "Do jobs 1 and 2 in the first PHP part. You can also make $big = strtoupper($title); there. For job 6, use $pic = str_replace(\" \", \"-\", $title); after the title is trimmed.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$genre",
+       "is": "Puzzle",
+       "label": "$genre holds Puzzle",
+       "fail": "At the end of the page, <code>$genre</code> must hold <code>\"Puzzle\"</code>."
+      },
+      {
+       "type": "var",
+       "name": "$price",
+       "is": 24.99,
+       "label": "$price holds the number 24.99",
+       "fail": "Write <code>$price = 24.99;</code> with no quote marks."
+      },
+      {
+       "type": "var",
+       "name": "$title",
+       "is": "Lava Maze",
+       "label": "$title is trimmed",
+       "fail": "Keep the trimmed title: <code>$title = trim($title);</code>"
+      },
+      {
+       "type": "from_php",
+       "selector": "h2",
+       "text": "Lava Maze",
+       "label": "PHP sends the title in the h2",
+       "fail": "Put a short echo between the <code>h2</code> tags."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<h2[^>]*>\\s*<\\?=",
+       "flags": "",
+       "label": "The h2 uses a short echo",
+       "fail": "Start the gap in the <code>h2</code> with <code><?=</code>."
+      },
+      {
+       "type": "uses",
+       "word": "strtoupper",
+       "min": 1,
+       "label": "The title is in capital letters, made with strtoupper",
+       "fail": "Use <code>strtoupper($title)</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Puzzle",
+       "label": "PHP sends a paragraph with the genre",
+       "fail": "Send a paragraph such as <code>\"<p>Type: $genre</p>\"</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\"[^\"]*\\$\\{?genre[^\"]*\"",
+       "flags": "",
+       "label": "$genre is inside double quotes",
+       "fail": "Put <code>$genre</code> inside double quotes, with the words and the tags."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "24.99",
+       "label": "PHP sends a paragraph with the price",
+       "fail": "Send <code>\"<p>\" . $price . \"</p>\"</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\.\\s*\\$price|\\$price\\s*\\.",
+       "flags": "",
+       "label": "The price is joined with a dot",
+       "fail": "Use dots to join the tags and <code>$price</code>."
+      },
+      {
+       "type": "uses",
+       "word": "str_replace",
+       "min": 1,
+       "label": "Uses str_replace",
+       "fail": "Use <code>str_replace</code> to swap the space for a hyphen."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Lava-Maze.png",
+       "label": "PHP sends the picture name Lava-Maze.png",
+       "fail": "Swap the space in <code>$title</code> for a hyphen, and add <code>.png</code> at the end."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$title": " Frost Dash ",
+        "$genre": "Racing",
+        "$price": 12.99
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Frost Dash",
+         "label": "The page shows: Frost Dash",
+         "fail": "The page must show <code>Frost Dash</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Racing",
+         "label": "The page shows: Racing",
+         "fail": "The page must show <code>Racing</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "12.99",
+         "label": "The page shows: 12.99",
+         "fail": "The page must show <code>12.99</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Frost-Dash.png",
+         "label": "The page shows: Frost-Dash.png",
+         "fail": "The page must show <code>Frost-Dash.png</code>. Check the spelling."
+        }
+       ],
+       "label": "The card works for another game too",
+       "fail": "Use the variables everywhere on the card. Do not type the title, the genre, the price or the picture name again."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$title = \"  Lava Maze  \";",
+      "$genre = \"Puzzle\";",
+      "$price = 24.99;",
+      "$title = trim($title);",
+      "$big = strtoupper($title);",
+      "$pic = str_replace(",
+      "  \" \", \"-\", $title",
+      ");",
+      "?>",
+      "<h2><?= $big ?></h2>",
+      "<?php",
+      "echo \"<p>Type: $genre</p>\";",
+      "echo \"<p>\" . $price . \"</p>\";",
+      "echo \"<p>$pic.png</p>\";",
+      "?>"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}

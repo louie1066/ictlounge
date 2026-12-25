@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The short echo does the same job as a PHP tag, echo and a closing tag</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two lines, one job</text>
+  <text x="320" y="90" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">long</text>
+  <rect x="90" y="104" width="460" height="66" rx="8" fill="#0b1220"/>
+  <text x="106" y="147.0" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">&lt;?php echo </tspan><tspan fill="#fcd34d">$game</tspan><tspan fill="#e2e8f0">; </tspan><tspan fill="#f0abfc">?&gt;</tspan></text>
+  <text x="320" y="208" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">short</text>
+  <rect x="190" y="222" width="260" height="66" rx="8" fill="#0b1220"/>
+  <text x="206" y="265.0" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">&lt;?= </tspan><tspan fill="#fcd34d">$game</tspan><tspan fill="#f0abfc"> ?&gt;</tspan></text>
+  <path d="M320 296V330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="170" y="340" width="300" height="64" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="382" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lava Maze</text>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The short echo already means echo.</text>
+</svg>

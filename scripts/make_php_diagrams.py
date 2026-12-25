@@ -166,5 +166,132 @@ def section_1():
     write("php-error-kinds.svg", "A parse error stops every line, a fatal error stops PHP at one line, and after a warning PHP carries on", parts)
 
 
+def var_box(x, y, w, h, name, value, size=26):
+    """A variable as a box: the name on the label, the value inside."""
+    lw = len(name) * 13 + 28
+    return [box(x, y, w, h, AMBER, rx=10), box(x + (w - lw) / 2, y - 20, lw, 38, WHITE, rx=6), text(x + w / 2, y + 7, name, size=20, bold=True, mono=True),
+            text(x + w / 2, y + h / 2 + 22, value, size=size, bold=True)]
+
+
+V = "#fcd34d"   # variables in code
+
+
+def section_2():
+    # 1. A variable is a box with a label
+    s, x = 30, 76
+    code = [("$game", V), (" = ", PUN), ('"Lava Maze"', STR), (";", PUN)]
+    write("php-variable-box.svg", "A variable is like a box: the name is on the label and the value is inside", [
+        text(320, 42, "A variable holds a value", size=26, bold=True),
+        *var_box(190, 92, 260, 120, "$game", "Lava Maze", 32),
+        text(96, 116, "the name", size=20, bold=True), arrow("M146 110H254"), text(544, 178, "the value", size=20, bold=True), arrow("M494 172H430"),
+        '<rect x="50" y="250" width="540" height="70" rx="10" fill="#0b1220"/>', line(x, 295, code, s),
+        box(20, 372, 180, 78, AMBER, rx=10), text(110, 404, "Name", size=21, bold=True), text(110, 432, "starts with $", size=18), arrow(f"M{at(x, s, 2)} 372V312", color=AMBER[1], width=3),
+        box(216, 372, 190, 78, BLUE, rx=10), text(311, 404, "Equals sign", size=21, bold=True), text(311, 432, "puts the value in", size=18), arrow(f"M260 372V346H{at(x, s, 6)}V312", color=BLUE[1], width=3),
+        box(422, 372, 198, 78, GREEN, rx=10), text(521, 404, "Value", size=21, bold=True), text(521, 432, "text in quote marks", size=18), arrow(f"M480 372V346H{at(x, s, 13)}V312", color=GREEN[1], width=3)])
+
+    # 2. A new value replaces the old one
+    write("php-variable-change.svg", "A new value replaces the old one", [
+        text(320, 42, "A new value replaces the old one", size=26, bold=True),
+        *code_panel(40, 78, 230, 60, [[("$stock", V), (" = 5;", PUN)]], size=24), arrow("M280 108H350"), *var_box(370, 88, 220, 90, "$stock", "5", 34),
+        *code_panel(40, 218, 230, 60, [[("$stock", V), (" = 4;", PUN)]], size=24), arrow("M280 248H350"), *var_box(370, 228, 220, 90, "$stock", "4", 34),
+        text(155, 306, "The 5 is gone.", size=20, bold=True, fill=RED[1]),
+        *code_panel(40, 350, 230, 60, [[("echo ", PH), ("$stock", V), (";", PUN)]], size=24), arrow("M280 380H350"),
+        box(370, 346, 220, 68, GREEN, rx=10), text(480, 389, "sends 4", size=24, bold=True),
+        text(320, 456, "A variable holds one value at a time.", size=21, bold=True)])
+
+    # 3. Names that work and names that do not
+    parts = [text(320, 42, "Which names work?", size=26, bold=True)]
+    rows = [("$game", None), ("$game_2", None), ("$total_price", None), ("$2game", "starts with a number"), ("$game-name", "has a hyphen"), ("$game name", "has a space"), ("game", "has no dollar sign")]
+    for k, (name, why) in enumerate(rows):
+        y, col = 62 + k * 58, RED if why else GREEN
+        parts += [box(20, y, 600, 50, col, rx=8), text(40, y + 33, name, size=22, bold=True, mono=True, anchor="start"), text(270, y + 33, "No: " + why if why else "Yes", size=21, bold=True, anchor="start", fill=col[1])]
+    write("php-variable-names.svg", "Variable names that PHP accepts, and names that it does not", parts)
+
+    # 4. Two styles for two words
+    s, parts = 42, [text(320, 42, "Two words in one name", size=26, bold=True)]
+    for y, name, k, style, note, col in ((66, "$game_title", 5, "snake_case", "small letters, _ between the words", BLUE), (246, "$gameTitle", 5, "camelCase", "a capital starts each new word", PURPLE)):
+        x = 320 - len(name) * 0.602 * s / 2
+        parts += [box(20, y, 600, 164, col, rx=12), text(320, y + 34, style, size=22, bold=True, fill=col[1]), f'<rect x="150" y="{y + 48}" width="340" height="68" rx="8" fill="#0b1220"/>',
+                  line(x, y + 96, [(name, V)], s), f'<rect x="{at(x, s, k) - 15}" y="{y + 52}" width="30" height="61" rx="6" fill="none" stroke="#86efac" stroke-width="3"/>', text(320, y + 146, note, size=20)]
+    parts.append(text(320, 450, "Pick one style and use it everywhere.", size=21, bold=True))
+    write("php-name-styles.svg", "snake_case and camelCase: two ways to write a name with two words", parts)
+
+    # 5. The dot joins text
+    write("php-join-dot.svg", "Dots join two variables and a text into one piece", [
+        text(320, 42, "The dot joins text", size=26, bold=True),
+        *code_panel(60, 66, 520, 66, [[("$game", V), (" . ", PUN), ('" costs "', STR), (" . ", PUN), ("$price", V)]], size=27, pad=16),
+        *var_box(20, 196, 180, 84, "$game", "Lava Maze", 24), text(217, 256, ".", size=48, bold=True),
+        box(234, 196, 172, 84, GREEN, rx=10), text(320, 224, "text", size=18), text(320, 260, '" costs "', size=26, bold=True, mono=True), text(423, 256, ".", size=48, bold=True),
+        *var_box(440, 196, 180, 84, "$price", "24.99", 24),
+        arrow("M110 288L200 334"), arrow("M320 288V334"), arrow("M530 288L440 334"),
+        box(90, 344, 460, 68, BLUE, rx=10), text(320, 388, "Lava Maze costs 24.99", size=30, bold=True),
+        text(320, 452, "Three pieces need two dots.", size=21, bold=True)])
+
+    # 6. The dot adds no space
+    parts = [text(320, 42, "The dot adds no space", size=26, bold=True)]
+    for y, words, out, note, col in ((66, '"costs"', "Lava Mazecosts", "No space in the quote marks", RED), (250, '" costs"', "Lava Maze costs", "A space in the quote marks", GREEN)):
+        parts += [box(20, y, 600, 166, col, rx=12), text(320, y + 32, note, size=21, bold=True, fill=col[1]), *code_panel(120, y + 44, 400, 52, [[("echo ", PH), ("$game", V), (" . ", PUN), (words, STR), (";", PUN)]], size=23, pad=11),
+                  text(320, y + 144, out, size=32, bold=True)]
+    parts.append(text(320, 458, "Put the space inside the quote marks.", size=21, bold=True))
+    write("php-join-space.svg", "Without a space in the quote marks, the two words stick together", parts)
+
+    # 7. Double and single quotes
+    parts = [text(320, 42, "Two kinds of quote marks", size=26, bold=True), *var_box(210, 78, 220, 74, "$game", "Lava Maze", 24)]
+    for x, name, q, out, note, col in ((20, "Double quotes", '"', "Play Lava Maze", "shows the value", GREEN), (330, "Single quotes", "'", "Play $game", "shows the name", PURPLE)):
+        code = [(q + "Play ", STR), ("$game", V), (q, STR)] if q == '"' else [("'Play $game'", STR)]
+        parts += [box(x, 174, 290, 232, col, rx=12), text(x + 145, 208, name, size=22, bold=True, fill=col[1]), *code_panel(x + 25, 222, 240, 56, [code], size=24, pad=13),
+                  arrow(f"M{x + 145} 286V314"), text(x + 145, 348, out, size=28, bold=True), text(x + 145, 386, note, size=20)]
+    parts.append(text(320, 450, "PHP looks for variables only in double quotes.", size=21, bold=True))
+    write("php-quotes.svg", "Double quotes show the value of a variable, and single quotes show its name", parts)
+
+    # 8. Curly braces
+    parts = [text(320, 42, "Where does the name end?", size=26, bold=True), *var_box(210, 78, 220, 74, "$item", "game", 24)]
+    for y, code, a, b, col in ((172, [('"Two ', STR), ("$items", V), ('"', STR)], "PHP looks for $items.", "Warning: it has no value", RED), (292, [('"Two ', STR), ("{$item}", V), ('s"', STR)], "The braces show the name.", "Two games", GREEN)):
+        parts += [box(20, y, 600, 104, col, rx=12), *code_panel(36, y + 22, 260, 60, [code], size=24, pad=14), text(312, y + 44, a, size=20, anchor="start"), text(312, y + 78, b, size=22, bold=True, anchor="start", fill=col[1])]
+    parts.append(text(320, 442, "Use { } when a letter follows the name.", size=21, bold=True))
+    write("php-curly-braces.svg", "Curly braces show PHP where the name of the variable ends", parts)
+
+    # 9. The short echo
+    write("php-short-echo.svg", "The short echo does the same job as a PHP tag, echo and a closing tag", [
+        text(320, 42, "Two lines, one job", size=26, bold=True),
+        text(320, 90, "long", size=21, bold=True), *code_panel(90, 104, 460, 66, [[("<?php echo ", PH), ("$game", V), ("; ", PUN), ("?>", PH)]], size=27, pad=16),
+        text(320, 208, "short", size=21, bold=True), *code_panel(190, 222, 260, 66, [[("<?= ", PH), ("$game", V), (" ?>", PH)]], size=27, pad=16),
+        arrow("M320 296V330"), box(170, 340, 300, 64, GREEN, rx=10), text(320, 382, "Lava Maze", size=30, bold=True),
+        text(320, 446, "The short echo already means echo.", size=21, bold=True)])
+
+    # 10. A template
+    b, top = browser(416, 116, 210, 250, tab="Shop", url="/index.php")
+    write("php-template.svg", "Values at the top, HTML with gaps below, and the finished page", [
+        text(320, 42, "A template has gaps for values", size=26, bold=True),
+        box(14, 62, 356, 168, PURPLE, rx=10), text(192, 90, "PHP: get the values ready", size=20, bold=True, fill=PURPLE[1]),
+        *code_panel(24, 100, 336, 120, [[("$game", V), (" = ", PUN), ('"Lava Maze"', STR), (";", PUN)], [("$price", V), (" = 24.99;", PUN)]], size=21, pad=24),
+        arrow("M192 234V262"),
+        box(14, 268, 356, 168, BLUE, rx=10), text(192, 296, "HTML: with gaps", size=20, bold=True, fill=BLUE[1]),
+        *code_panel(24, 306, 336, 120, [[("<h2>", C_TAG), ("<?= ", PH), ("$game", V), (" ?>", PH), ("</h2>", C_TAG)], [("<p>", C_TAG), ("<?= ", PH), ("$price", V), (" ?>", PH), ("</p>", C_TAG)]], size=21, pad=24),
+        arrow("M374 300H408"), *b, text(521, top + 66, "Lava Maze", size=28, bold=True), text(521, top + 112, "24.99", size=24), text(521, 398, "the finished page", size=19, bold=True),
+        text(320, 468, "New values, same HTML.", size=21, bold=True)])
+
+    # 11. The parts of a function call
+    s, x = 40, 158
+    write("php-function-parts.svg", "A function has a name and an argument in brackets, and it gives an answer back", [
+        text(320, 42, "The parts of a function", size=26, bold=True),
+        '<rect x="120" y="156" width="400" height="84" rx="12" fill="#0b1220"/>', line(x, 212, [("strlen", PH), ("(", PUN), ('"Maze"', STR), (")", PUN)], s),
+        box(60, 66, 220, 56, PURPLE, rx=10), text(170, 102, "Name", size=22, bold=True), arrow(f"M{at(x, s, 2)} 122V166", color=PURPLE[1], width=3),
+        box(330, 66, 250, 56, GREEN, rx=10), text(455, 102, "Argument, in brackets", size=21, bold=True), arrow(f"M{at(x, s, 9)} 122V166", color=GREEN[1], width=3),
+        arrow("M320 246V288"), text(340, 274, "gives back", size=20, bold=True, anchor="start"),
+        box(260, 298, 120, 78, AMBER, rx=10), text(320, 352, "4", size=42, bold=True),
+        text(320, 424, "strlen counts the characters.", size=22, bold=True), text(320, 456, "Maze has 4.", size=21)])
+
+    # 12. Four text functions
+    parts = [text(320, 42, "Four text functions", size=26, bold=True), text(120, 82, "Function", size=19, bold=True), text(336, 82, "Goes in", size=19, bold=True), text(538, 82, "Comes out", size=19, bold=True)]
+    for k, (name, a, b, col) in enumerate((("strlen", '"Lava Maze"', "9", BLUE), ("strtoupper", '"sale"', '"SALE"', PURPLE), ("trim", '"  Maze  "', '"Maze"', GREEN), ("str_replace", '"Old Maze"', '"New Maze"', AMBER))):
+        y = 96 + k * 82
+        parts += [box(20, y, 200, 66, col, rx=10), text(120, y + 41, name, size=23, bold=True, mono=True), box(252, y, 168, 66, WHITE, rx=10), text(336, y + 41, a, size=22, mono=True),
+                  arrow(f"M424 {y + 33}H448"), box(454, y, 168, 66, WHITE, rx=10), text(538, y + 41, b, size=22, bold=True, mono=True)]
+    parts.append(text(320, 452, "The variable itself does not change.", size=21, bold=True))
+    write("php-text-functions.svg", "What goes into strlen, strtoupper, trim and str_replace, and what comes out", parts)
+
+
 if __name__ == "__main__":
     section_1()
+    section_2()

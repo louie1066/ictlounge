@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>What goes into strlen, strtoupper, trim and str_replace, and what comes out</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four text functions</text>
+  <text x="120" y="82" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Function</text>
+  <text x="336" y="82" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Goes in</text>
+  <text x="538" y="82" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Comes out</text>
+  <rect x="20" y="96" width="200" height="66" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="120" y="137" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">strlen</text>
+  <rect x="252" y="96" width="168" height="66" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="336" y="137" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Lava Maze"</text>
+  <path d="M424 129H448" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="454" y="96" width="168" height="66" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="538" y="137" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">9</text>
+  <rect x="20" y="178" width="200" height="66" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="120" y="219" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">strtoupper</text>
+  <rect x="252" y="178" width="168" height="66" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="336" y="219" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"sale"</text>
+  <path d="M424 211H448" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="454" y="178" width="168" height="66" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="538" y="219" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"SALE"</text>
+  <rect x="20" y="260" width="200" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="120" y="301" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trim</text>
+  <rect x="252" y="260" width="168" height="66" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="336" y="301" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"  Maze  "</text>
+  <path d="M424 293H448" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="454" y="260" width="168" height="66" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="538" y="301" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Maze"</text>
+  <rect x="20" y="342" width="200" height="66" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="120" y="383" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">str_replace</text>
+  <rect x="252" y="342" width="168" height="66" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="336" y="383" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Old Maze"</text>
+  <path d="M424 375H448" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="454" y="342" width="168" height="66" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="538" y="383" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"New Maze"</text>
+  <text x="320" y="452" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The variable itself does not change.</text>
+</svg>

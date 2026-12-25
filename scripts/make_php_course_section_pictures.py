@@ -15,5 +15,15 @@ p.text(370, 54, "browser", 22, True); top = p.window(274, 70, 190, 170); p.text(
 p.text(240, 296, "PHP builds the page", 24, True, fill=LINE)
 c.add(1, "section-1-meet-php.svg", p)
 
+# 2 Variables and Text
+p = Pic("A box with the label $game holds the words Lava Maze. An arrow goes to a game card with the heading Lava Maze and the price 24.99.")
+p.rect(20, 110, 180, 110, AMBER, 10); p.rect(56, 82, 108, 40, WHITE, 6); p.text(110, 109, "$game", 22, True, True); p.text(110, 178, "Lava Maze", 26, True)
+p.line("M208 165H258")
+p.rect(268, 54, 192, 200, BLUE, 12); p.rect(286, 72, 156, 76, PURPLE, 8)
+p.path("M306 136V96H336V118H366V88H396V124H424", LINE, sw=5)
+p.text(364, 186, "Lava Maze", 24, True); p.text(364, 222, "24.99", 24)
+p.text(240, 306, "One value, used on the page", 24, True, fill=LINE)
+c.add(2, "section-2-variables-and-text.svg", p)
+
 if __name__ == "__main__":
     c.patch()
