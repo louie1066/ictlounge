@@ -55,7 +55,9 @@ HIDDEN_COURSES = {"igcse-cs",
                   "logo-course-2", "html-course-2", "sql-course-2", "sql-course-3", "php-course-2", "python-course-2",
                   "logic-course-2", "flowchart-course-2",
                   # Tobbo parts 3 and 4, and every Excel course except Excel Basic (25 Dec 2026)
-                  "blocks-course-3", "blocks-course-4", "excel-igcse", "excel-advanced", "excel-expert"}
+                  "blocks-course-3", "blocks-course-4", "excel-igcse", "excel-advanced", "excel-expert",
+                  # PowerPoint Intermediate (26 Dec 2026)
+                  "powerpoint-igcse"}
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
@@ -6561,7 +6563,7 @@ def write_blast_off(template_dir):
     groups = [("School courses", [(key, label, lambda key=key: quiz_set_tests(key) + (quiz_set_cs_lessons() if key == "igcse-cs" else []))
                                   for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT")) if key not in HIDDEN_COURSES])]
     groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
-    groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys]))
+    groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys if key not in HIDDEN_COURSES]))
     options = ""
     for heading, parts in groups:
         listed = ""
