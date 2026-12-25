@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>index.php links to game.php with an ID, and game.php links back</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Game catalogue: the plan</text>
+  <rect x="16" y="66" width="250" height="230" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="141" y="102" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">index.php</text>
+  <text x="141" y="132" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">List page</text>
+  <rect x="30" y="150" width="222" height="130" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="141" y="188" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">40 games</text>
+  <text x="141" y="224" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">a table</text>
+  <text x="141" y="260" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">each title is a link</text>
+  <rect x="374" y="66" width="250" height="230" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="499" y="102" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game.php</text>
+  <text x="499" y="132" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Detail page</text>
+  <rect x="388" y="150" width="222" height="130" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="499" y="188" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">one game,</text>
+  <text x="499" y="224" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">or the message</text>
+  <text x="499" y="260" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Game not found.</text>
+  <path d="M270 180H368" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="318" y="164" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">?id=14</text>
+  <path d="M370 244H272" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="228" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">All games</text>
+  <text x="320" y="334" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ready files for both pages</text>
+  <rect x="40" y="350" width="270" height="92" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="175" y="388" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">db.php</text>
+  <text x="175" y="420" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">opens the shop</text>
+  <rect x="330" y="350" width="270" height="92" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="465" y="388" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">tools.php</text>
+  <text x="465" y="420" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">e() and money()</text>
+</svg>

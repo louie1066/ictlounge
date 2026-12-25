@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>ORDER BY sorts the rows in the database before PHP gets them</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The database sorts, PHP shows</text>
+  <text x="120" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In the table</text>
+  <rect x="20" y="106" width="200" height="216" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="20" y="106" width="200" height="54" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="30" y="143.8" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">title</text>
+  <path d="M20 160H220" stroke="#15803d" stroke-width="2"/>
+  <text x="30" y="197.8" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Space Racer</text>
+  <path d="M20 214H220" stroke="#15803d" stroke-width="2"/>
+  <text x="30" y="251.8" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <path d="M20 268H220" stroke="#15803d" stroke-width="2"/>
+  <text x="30" y="305.8" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Frost Dash</text>
+  <text x="520" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What PHP gets</text>
+  <rect x="420" y="106" width="200" height="216" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="420" y="106" width="200" height="54" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="430" y="143.8" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">title</text>
+  <path d="M420 160H620" stroke="#6d28d9" stroke-width="2"/>
+  <text x="430" y="197.8" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Drum Planet</text>
+  <path d="M420 214H620" stroke="#6d28d9" stroke-width="2"/>
+  <text x="430" y="251.8" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Frost Dash</text>
+  <path d="M420 268H620" stroke="#6d28d9" stroke-width="2"/>
+  <text x="430" y="305.8" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Space Racer</text>
+  <path d="M230 236H410" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="236" y="164" width="168" height="48" rx="8" fill="#0b1220"/>
+  <text x="267.0 280.3 293.5 306.8 320.0 333.2 346.5 359.7" y="195.48" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">ORDER BY</tspan></text>
+  <text x="320" y="270" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">title, A to Z</text>
+  <rect x="60" y="356" width="520" height="96" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="394" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Another order?</text>
+  <text x="320" y="428" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Change the SQL, not the loop.</text>
+</svg>
