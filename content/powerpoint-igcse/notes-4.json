@@ -1,0 +1,2104 @@
+{
+ "title": "Section 4 Notes: Charts for the Exam",
+ "summary": "Detailed notes for PowerPoint for IGCSE ICT Section 4: chart types, the right data, titles, the scale of the axis, data labels and the legend, pie charts, and placing a chart beside bullets, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "chart-types",
+   "lesson": "bar-column-stacked-or-pie",
+   "title": "Which kind of chart?",
+   "intro": "<p>The exam and PowerPoint use different names. Learn this list:</p><ul><li><strong>Vertical bar chart:</strong> Column</li><li><strong>Bar chart with sideways bars:</strong> Bar</li><li><strong>Comparative chart:</strong> Clustered</li><li><strong>Parts on top of each other:</strong> Stacked</li><li><strong>Parts of one whole:</strong> Pie</li></ul>",
+   "terms": [
+    {
+     "term": "Vertical bar chart",
+     "say": "The exam's name for a column chart."
+    },
+    {
+     "term": "Bar chart",
+     "say": "Sideways bars, good for long labels."
+    },
+    {
+     "term": "Comparative chart",
+     "say": "A chart that shows two or more series side by side. PowerPoint calls it Clustered."
+    },
+    {
+     "term": "Stacked chart",
+     "say": "A chart that puts the series on top of each other, so that you also see the total."
+    }
+   ],
+   "steps": [
+    "Read the task and find the words for the chart.",
+    "Choose <strong>Insert</strong>, then <strong>Chart</strong>.",
+    "Choose <strong>Column</strong> for a vertical bar chart.",
+    "Choose Clustered, unless the task asks for a stacked chart.",
+    "Wrong type? Use <strong>Chart Design</strong> &gt; <strong>Change Chart Type</strong>."
+   ],
+   "powerpoint": {
+    "path": "Insert > Chart > Column",
+    "note": "The first chart in the list is <strong>Clustered Column</strong>. <strong>Stacked Column</strong> is next to it. Sideways bars have their own name in the list: <strong>Bar</strong>. Do you have the wrong chart already? Use <strong>Chart Design</strong> &gt; <strong>Change Chart Type</strong>."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: vertical bar chart",
+    "note": "The exam writes <strong>vertical bar chart</strong>, because its bars go up. In PowerPoint, that is a <strong>column</strong> chart. A chart with sideways bars is not what the task asks for."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/chart-types-exam.svg",
+     "alt": "Four charts with the same numbers for Saturday and Sunday. Clustered Column has upright bars side by side: the exam calls it a vertical bar chart. Clustered Bar has sideways bars. Stacked Column puts the parts on top of each other, so that they make a total. Pie shows the parts of one whole",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One chart, four types",
+    "intro": "<p>Click the chart, then <strong>Change Chart Type</strong>. Try <strong>Stacked Column</strong>, then <strong>Clustered Bar</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Who listens to us?",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.09,
+         "data": [
+          [
+           "Show",
+           "School days",
+           "Weekend"
+          ],
+          [
+           "Music",
+           "45",
+           "30"
+          ],
+          [
+           "News",
+           "25",
+           "20"
+          ],
+          [
+           "Sport",
+           "35",
+           "50"
+          ]
+         ],
+         "title": "Listeners for each show"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "charts"
+     ]
+    },
+    "explain": [
+     "The numbers stay the same.",
+     "Stacked Column shows the total of each show.",
+     "In a bar chart, the first category is at the bottom."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Clicking Bar because the task says bar chart",
+     "why": "The bars go sideways.",
+     "right": "Vertical bar chart means Column"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Stand up",
+     "task": "<p>The task was: a vertical bar chart. Change the type.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Points this month",
+        "pics": [
+         {
+          "chart": "bar",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Team",
+            "Points"
+           ],
+           [
+            "Lions",
+            "24"
+           ],
+           [
+            "Hawks",
+            "31"
+           ],
+           [
+            "Sharks",
+            "18"
+           ]
+          ],
+          "title": "Points of each team"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Points this month",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Team",
+            "Points"
+           ],
+           [
+            "Lions",
+            "24"
+           ],
+           [
+            "Hawks",
+            "31"
+           ],
+           [
+            "Sharks",
+            "18"
+           ]
+          ],
+          "title": "Points of each team"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose Clustered Column.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "All together",
+     "task": "<p>Show the <strong>total</strong> listeners of each show, with school days and weekend as the parts of each upright column.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who listens to us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Show",
+            "School days",
+            "Weekend"
+           ],
+           [
+            "Music",
+            "45",
+            "30"
+           ],
+           [
+            "News",
+            "25",
+            "20"
+           ],
+           [
+            "Sport",
+            "35",
+            "50"
+           ]
+          ],
+          "title": "Listeners for each show"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who listens to us?",
+        "pics": [
+         {
+          "chart": "stack",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Show",
+            "School days",
+            "Weekend"
+           ],
+           [
+            "Music",
+            "45",
+            "30"
+           ],
+           [
+            "News",
+            "25",
+            "20"
+           ],
+           [
+            "Sport",
+            "35",
+            "50"
+           ]
+          ],
+          "title": "Listeners for each show"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Parts on top of each other: Stacked Column.</p>"
+    }
+   ],
+   "remember": [
+    "If the exam says vertical bar chart, choose Column.",
+    "Choose Bar only for sideways bars."
+   ]
+  },
+  {
+   "id": "the-right-data",
+   "lesson": "choose-the-right-data",
+   "title": "The right data",
+   "intro": "<p>The numbers are in a .csv file. It often has more columns than you need. Take only the columns and rows that the task asks for, with their headings.</p><p>Look at the grid after you paste. Sample data from PowerPoint may still be there.</p>",
+   "terms": [
+    {
+     "term": "Data file",
+     "say": "A file with the numbers for your chart. Its name often ends in .csv."
+    },
+    {
+     "term": "Data range",
+     "say": "The cells a chart is drawn from, headings included."
+    },
+    {
+     "term": "Contiguous data",
+     "say": "Cells that are next to each other, in one block."
+    },
+    {
+     "term": "Non-contiguous data",
+     "say": "Cells that are not next to each other. Hold Ctrl to select them together."
+    }
+   ],
+   "steps": [
+    "Read which columns and rows the task asks for.",
+    "Open the .csv file in Excel.",
+    "Select the first block. Hold <kbd>Ctrl</kbd> and select the next one.",
+    "Copy.",
+    "Click the first cell of the chart’s grid and paste.",
+    "Delete the sample rows and columns that are left."
+   ],
+   "powerpoint": {
+    "mouse": "open the .csv file in Excel, copy the cells, then paste them in the grid of the chart.",
+    "note": "Select the first column with its heading. Hold <kbd>Ctrl</kbd> and select the next one. Copy them. In PowerPoint, click the first cell of the grid and paste. Then delete the sample rows and columns that are left. You can also make the chart in Excel and copy it to the slide."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: the word only",
+    "note": "Look for the word <strong>only</strong> in the task. One column too many, or one row too many, can lose the mark for the chart."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/data-file-to-chart.svg",
+     "alt": "A data file with the columns Month, Cars, Visitors and Lorries. The task asks for the cars and the lorries for each month. So columns A, B and D are selected and column C, Visitors, is left out. Under it is the chart, with only cars and lorries for each month",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Only the buses",
+    "intro": "<p>Click <strong>Chart</strong> and <strong>Clustered Column</strong>. Open the data file, click <strong>A</strong> and <strong>C</strong>, then <strong>Copy</strong> and <strong>Paste in A1</strong>. Delete the last two columns.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "On the ferry",
+       "pics": []
+      }
+     ],
+     "tools": [
+      "charts"
+     ],
+     "sheets": [
+      {
+       "name": "ferry.csv",
+       "rows": [
+        [
+         "Month",
+         "Cars",
+         "Buses",
+         "Visitors",
+         "Lorries"
+        ],
+        [
+         "May",
+         "120",
+         "14",
+         "2400",
+         "30"
+        ],
+        [
+         "June",
+         "180",
+         "22",
+         "3900",
+         "34"
+        ],
+        [
+         "July",
+         "260",
+         "31",
+         "6100",
+         "41"
+        ],
+        [
+         "August",
+         "310",
+         "35",
+         "7200",
+         "38"
+        ]
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "Column A has the names of the months.",
+     "Column C has the buses.",
+     "Series 2 and Series 3 came from the sample."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Selecting only the numbers",
+     "why": "The chart then has no names under its columns, or in its legend.",
+     "right": "Select the headings and the names too"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One series too many",
+     "task": "<p>The task was: cars and buses. Take the visitors away.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the ferry",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Cars",
+            "Buses",
+            "Visitors"
+           ],
+           [
+            "May",
+            "120",
+            "14",
+            "2400"
+           ],
+           [
+            "June",
+            "180",
+            "22",
+            "3900"
+           ],
+           [
+            "July",
+            "260",
+            "31",
+            "6100"
+           ],
+           [
+            "August",
+            "310",
+            "35",
+            "7200"
+           ]
+          ],
+          "title": "Cars and buses"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the ferry",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Cars",
+            "Buses"
+           ],
+           [
+            "May",
+            "120",
+            "14"
+           ],
+           [
+            "June",
+            "180",
+            "22"
+           ],
+           [
+            "July",
+            "260",
+            "31"
+           ],
+           [
+            "August",
+            "310",
+            "35"
+           ]
+          ],
+          "title": "Cars and buses"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click a cell in column D, then Delete Column.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only two months",
+     "task": "<p>Use <strong>ferry.csv</strong>. Make a vertical bar chart of the <strong>lorries</strong> in <strong>July and August</strong> only.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lorries on the ferry",
+        "pics": []
+       }
+      ],
+      "tools": [
+       "charts"
+      ],
+      "sheets": [
+       {
+        "name": "ferry.csv",
+        "rows": [
+         [
+          "Month",
+          "Cars",
+          "Buses",
+          "Visitors",
+          "Lorries"
+         ],
+         [
+          "May",
+          "120",
+          "14",
+          "2400",
+          "30"
+         ],
+         [
+          "June",
+          "180",
+          "22",
+          "3900",
+          "34"
+         ],
+         [
+          "July",
+          "260",
+          "31",
+          "6100",
+          "41"
+         ],
+         [
+          "August",
+          "310",
+          "35",
+          "7200",
+          "38"
+         ]
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lorries on the ferry",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 5.64,
+          "y": 5.07,
+          "w": 22.58,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Lorries"
+           ],
+           [
+            "July",
+            "41"
+           ],
+           [
+            "August",
+            "38"
+           ]
+          ],
+          "title": null
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click the letters A and E, and the numbers 2 and 3 to leave out May and June. Then delete what is left of the sample.</p>"
+    }
+   ],
+   "remember": [
+    "Read which rows and columns the task asks for.",
+    "Use only those, and include their headings."
+   ]
+  },
+  {
+   "id": "titles",
+   "lesson": "chart-title-and-axis-titles",
+   "title": "Chart title and axis titles",
+   "intro": "<p>A column chart can have three titles. Type each one exactly as in the task.</p><ul><li><strong>Chart title:</strong> on top.</li><li><strong>Category axis title:</strong> at the names.</li><li><strong>Value axis title:</strong> at the numbers.</li></ul><p>A pie has no axes, so it has only a chart title.</p>",
+   "terms": [
+    {
+     "term": "Axis",
+     "say": "The line along the side or the bottom, with a scale or labels."
+    },
+    {
+     "term": "Category axis",
+     "say": "The axis with the names, such as days or places."
+    },
+    {
+     "term": "Value axis",
+     "say": "The axis with the numbers."
+    },
+    {
+     "term": "Axis title",
+     "say": "A label that says what an axis means."
+    },
+    {
+     "term": "Chart Elements",
+     "say": "The + button beside a chart, used to add titles, labels and the legend."
+    }
+   ],
+   "steps": [
+    "Click the chart.",
+    "Click the chart title and type.",
+    "Choose <strong>Chart Design</strong> &gt; <strong>Add Chart Element</strong> &gt; <strong>Axis Titles</strong>.",
+    "Choose <strong>Primary Horizontal</strong> or <strong>Primary Vertical</strong> and type.",
+    "Compare every letter with the task."
+   ],
+   "powerpoint": {
+    "path": "Chart Design > Add Chart Element > Axis Titles",
+    "note": "Choose <strong>Primary Horizontal</strong> or <strong>Primary Vertical</strong>. Then click the title on the chart and type. <strong>Axis Titles</strong> is also in the <strong>+</strong> button beside the chart. On the slides here, it has its own button."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: 100% accurate",
+    "note": "Mark schemes often say that a title must be <strong>100% accurate</strong>. Check the spelling, the spaces and every capital letter."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/chart-parts-exam.svg",
+     "alt": "A column chart with its parts. The chart title at the top is Library loans in spring. The value axis at the side has the numbers, and its title is Number of Loans. The category axis at the bottom has the names January, February and March, and its title is Month",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Name the axes",
+    "intro": "<p>Click <strong>Axis Titles</strong>. Type <strong>Month</strong> for the bottom and <strong>Loans</strong> for the side.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "What people borrow",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.09,
+         "data": [
+          [
+           "Month",
+           "Loans"
+          ],
+          [
+           "January",
+           "64"
+          ],
+          [
+           "February",
+           "52"
+          ],
+          [
+           "March",
+           "71"
+          ]
+         ],
+         "leg": false
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "charts",
+      "ctitles"
+     ]
+    },
+    "explain": [
+     "The months are the categories.",
+     "The numbers are the values.",
+     "The chart got a little smaller to make room."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the value axis title at the bottom of a column chart",
+     "why": "The bottom has the names, not the numbers.",
+     "right": "Look at the axis first: names or numbers?"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A better title",
+     "task": "<p>Change the chart title to <strong>Loans in Spring</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What people borrow",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Loans"
+           ],
+           [
+            "January",
+            "64"
+           ],
+           [
+            "February",
+            "52"
+           ],
+           [
+            "March",
+            "71"
+           ]
+          ],
+          "leg": false,
+          "title": "Chart 1"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What people borrow",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Loans"
+           ],
+           [
+            "January",
+            "64"
+           ],
+           [
+            "February",
+            "52"
+           ],
+           [
+            "March",
+            "71"
+           ]
+          ],
+          "leg": false,
+          "title": "Loans in Spring"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Spring has a capital letter in the task.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Sideways",
+     "task": "<p>This is a bar chart. Category axis title: <strong>Team</strong>. Value axis title: <strong>Points</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Points this month",
+        "pics": [
+         {
+          "chart": "bar",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Team",
+            "Points"
+           ],
+           [
+            "Lions",
+            "24"
+           ],
+           [
+            "Hawks",
+            "31"
+           ],
+           [
+            "Sharks",
+            "18"
+           ]
+          ],
+          "leg": false,
+          "title": "Points of each team"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Points this month",
+        "pics": [
+         {
+          "chart": "bar",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Team",
+            "Points"
+           ],
+           [
+            "Lions",
+            "24"
+           ],
+           [
+            "Hawks",
+            "31"
+           ],
+           [
+            "Sharks",
+            "18"
+           ]
+          ],
+          "leg": false,
+          "title": "Points of each team",
+          "ct": "Team",
+          "vt": "Points"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>In a bar chart, the names are at the side and the numbers at the bottom.</p>"
+    }
+   ],
+   "remember": [
+    "Type each title exactly as it is in the task, with the same capital letters.",
+    "Then check which axis it is on."
+   ]
+  },
+  {
+   "id": "axis-scale",
+   "lesson": "axis-scale",
+   "title": "The scale of the axis",
+   "intro": "<p>Three numbers make the scale of the value axis: the minimum, the maximum and the increment. PowerPoint calls the increment the <strong>Major unit</strong>.</p>",
+   "terms": [
+    {
+     "term": "Scale",
+     "say": "The numbers along an axis, from the lowest to the highest."
+    },
+    {
+     "term": "Axis minimum",
+     "say": "The number where the axis starts."
+    },
+    {
+     "term": "Axis maximum",
+     "say": "The number where the axis ends."
+    },
+    {
+     "term": "Increment",
+     "say": "The gap between the numbers on an axis. PowerPoint calls it the Major unit."
+    }
+   ],
+   "steps": [
+    "Right-click the numbers of the value axis.",
+    "Click <strong>Format Axis</strong>.",
+    "Type the <strong>Minimum</strong> and the <strong>Maximum</strong>.",
+    "Type the <strong>Major</strong> unit.",
+    "Check that the biggest column is not cut off."
+   ],
+   "powerpoint": {
+    "mouse": "right-click the numbers of the value axis, then click <strong>Format Axis</strong>.",
+    "note": "Open <strong>Axis Options</strong>. Type the <strong>Minimum</strong> and the <strong>Maximum</strong>, then the <strong>Major</strong> unit. <strong>Reset</strong> beside a number makes it automatic again. On the slides here, <strong>Format Axis</strong> is a button."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: type all three numbers",
+    "note": "PowerPoint chooses a scale by itself, and it can look nearly right. Open the box and type the minimum, the maximum and the increment that the task gives you."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/axis-scale-exam.svg",
+     "alt": "A column chart with the numbers 0, 15, 30, 45 and 60 on its value axis. The axis minimum is 0, where the axis starts. The axis maximum is 60, where the axis ends. The increment is 15, the gap from one number to the next. PowerPoint calls these Minimum, Maximum and Major unit",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "0 to 50",
+    "intro": "<p>Click <strong>Format Axis</strong> and type <strong>0</strong>, <strong>50</strong> and <strong>25</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Three busy days",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.09,
+         "data": [
+          [
+           "Day",
+           "Skates",
+           "Helmets"
+          ],
+          [
+           "Friday",
+           "28",
+           "20"
+          ],
+          [
+           "Saturday",
+           "46",
+           "41"
+          ],
+          [
+           "Sunday",
+           "39",
+           "30"
+          ]
+         ],
+         "title": "What we hired out"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "charts",
+      "cscale"
+     ]
+    },
+    "explain": [
+     "The axis shows 0, 25 and 50.",
+     "The numbers of the data did not change.",
+     "Reset gives you the automatic scale again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the biggest number of the data as the maximum",
+     "why": "The task gives you another number, and the axis must match it.",
+     "right": "Type the maximum from the task"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "More room",
+     "task": "<p>The top of a column is cut off. Change the maximum to <strong>50</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Rink Street Skate Hire",
+        "subtitle": "Our busiest days"
+       },
+       {
+        "layout": "only",
+        "title": "Three busy days",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Skates",
+            "Helmets"
+           ],
+           [
+            "Friday",
+            "28",
+            "20"
+           ],
+           [
+            "Saturday",
+            "46",
+            "41"
+           ],
+           [
+            "Sunday",
+            "39",
+            "30"
+           ]
+          ],
+          "title": "What we hired out",
+          "mn": 0,
+          "mx": 30,
+          "mu": 10
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "cscale"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Rink Street Skate Hire",
+        "subtitle": "Our busiest days"
+       },
+       {
+        "layout": "only",
+        "title": "Three busy days",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Skates",
+            "Helmets"
+           ],
+           [
+            "Friday",
+            "28",
+            "20"
+           ],
+           [
+            "Saturday",
+            "46",
+            "41"
+           ],
+           [
+            "Sunday",
+            "39",
+            "30"
+           ]
+          ],
+          "title": "What we hired out",
+          "mn": 0,
+          "mx": 50,
+          "mu": 10
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The biggest number is 46.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "All three numbers",
+     "task": "<p>Value axis: minimum <strong>0</strong>, maximum <strong>36</strong>, increments of <strong>6</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Points this month",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Team",
+            "Points"
+           ],
+           [
+            "Lions",
+            "24"
+           ],
+           [
+            "Hawks",
+            "31"
+           ],
+           [
+            "Sharks",
+            "18"
+           ]
+          ],
+          "leg": false,
+          "title": "Points of each team"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "cscale"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Points this month",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Team",
+            "Points"
+           ],
+           [
+            "Lions",
+            "24"
+           ],
+           [
+            "Hawks",
+            "31"
+           ],
+           [
+            "Sharks",
+            "18"
+           ]
+          ],
+          "leg": false,
+          "title": "Points of each team",
+          "mx": 36,
+          "mu": 6
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The axis shows 0, 6, 12, 18, 24, 30 and 36.</p>"
+    }
+   ],
+   "remember": [
+    "Type the minimum, the maximum and the Major unit.",
+    "The maximum must not be lower than your biggest number."
+   ]
+  },
+  {
+   "id": "labels-and-legend",
+   "lesson": "data-labels-and-the-legend",
+   "title": "Data labels and the legend",
+   "intro": "<p>Data labels show the numbers. Outside End puts them above the columns. A legend says which colour is which series, so a chart with two series needs one, unless the task says no.</p>",
+   "terms": [
+    {
+     "term": "Legend",
+     "say": "The key that says which colour is which series."
+    },
+    {
+     "term": "Category labels",
+     "say": "The names along the category axis. All of them must show in full."
+    },
+    {
+     "term": "Outside End",
+     "say": "The place for a data label just past the end of a column, or just outside a pie."
+    }
+   ],
+   "steps": [
+    "Click the chart, then the <strong>+</strong> button.",
+    "Tick <strong>Data Labels</strong>.",
+    "Click its arrow and choose the place.",
+    "Tick <strong>Legend</strong>, or take the tick away.",
+    "Check that all the names under the chart show in full."
+   ],
+   "powerpoint": {
+    "mouse": "click the chart, then the <strong>+</strong> button beside it. Point at <strong>Data Labels</strong> and click the small arrow.",
+    "note": "Choose <strong>Outside End</strong> to put the numbers above the columns. <strong>Legend</strong> is in the same list: take the tick away, or click its arrow for <strong>Right</strong>, <strong>Top</strong>, <strong>Left</strong> or <strong>Bottom</strong>. On the slides here, <strong>Data Labels</strong> and <strong>Legend</strong> are buttons."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: do what the task says",
+    "note": "Some tasks ask for a legend, and others say <strong>do not display a legend</strong>, even for a chart with two series. Follow the task, also when you would do it another way."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/labels-and-legend.svg",
+     "alt": "Four column charts. With Inside End, the numbers are in the columns. With Outside End, the numbers are above the columns. A chart with two series, Morning and Afternoon, needs its legend, because it says which colour is which. A chart with one series has a legend that adds nothing",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Up and down",
+    "intro": "<p>Click <strong>Data Labels</strong> and choose <strong>Inside End</strong>. Then choose <strong>Outside End</strong> again.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "What people drink",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.09,
+         "data": [
+          [
+           "Juice",
+           "Glasses"
+          ],
+          [
+           "Orange",
+           "38"
+          ],
+          [
+           "Apple",
+           "24"
+          ],
+          [
+           "Mango",
+           "31"
+          ]
+         ],
+         "title": "Glasses of juice on Monday",
+         "lab": "value",
+         "leg": false
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "charts",
+      "ctitles",
+      "cscale",
+      "clabels",
+      "clegend",
+      "cpull",
+      "exact"
+     ]
+    },
+    "explain": [
+     "Inside End is in the top of the column.",
+     "Outside End is above the column.",
+     "This chart has one series, so it needs no legend."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Adding a legend because it looks better",
+     "why": "The task said: do not display a legend.",
+     "right": "Do what the task says"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say what the colours mean",
+     "task": "<p>Show a legend at the <strong>bottom</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Morning or afternoon?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Juice",
+            "Morning",
+            "Afternoon"
+           ],
+           [
+            "Orange",
+            "38",
+            "20"
+           ],
+           [
+            "Apple",
+            "24",
+            "28"
+           ],
+           [
+            "Mango",
+            "31",
+            "22"
+           ]
+          ],
+          "title": "Glasses of juice",
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale",
+       "clabels",
+       "clegend",
+       "cpull",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Morning or afternoon?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Juice",
+            "Morning",
+            "Afternoon"
+           ],
+           [
+            "Orange",
+            "38",
+            "20"
+           ],
+           [
+            "Apple",
+            "24",
+            "28"
+           ],
+           [
+            "Mango",
+            "31",
+            "22"
+           ]
+          ],
+          "title": "Glasses of juice"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>There are two series, so the legend helps.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Above the columns",
+     "task": "<p>Put the values <strong>above the columns</strong> and take the <strong>legend</strong> away.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What people drink",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Juice",
+            "Glasses"
+           ],
+           [
+            "Orange",
+            "38"
+           ],
+           [
+            "Apple",
+            "24"
+           ],
+           [
+            "Mango",
+            "31"
+           ]
+          ],
+          "title": "Glasses of juice",
+          "lab": "value",
+          "lp": "ctr"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale",
+       "clabels",
+       "clegend",
+       "cpull",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What people drink",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Juice",
+            "Glasses"
+           ],
+           [
+            "Orange",
+            "38"
+           ],
+           [
+            "Apple",
+            "24"
+           ],
+           [
+            "Mango",
+            "31"
+           ]
+          ],
+          "title": "Glasses of juice",
+          "lab": "value",
+          "leg": false
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose Outside End for the labels and None for the legend.</p>"
+    }
+   ],
+   "remember": [
+    "A legend tells people what the colours mean.",
+    "But if the task says no legend, leave it out."
+   ]
+  },
+  {
+   "id": "pie-charts",
+   "lesson": "pie-charts-for-the-exam",
+   "title": "Pie charts",
+   "intro": "<p>A pie shows the parts of one whole, so it has one series. In the exam, its slices are called sectors.</p><p>A common task: names and percentages outside the sectors, no legend, one sector pulled out.</p>",
+   "terms": [
+    {
+     "term": "Sector",
+     "say": "The exam word for a slice of a pie chart."
+    },
+    {
+     "term": "Sector labels",
+     "say": "The words and numbers on or beside the sectors, such as a name and a percentage."
+    },
+    {
+     "term": "Extract a sector",
+     "say": "To pull one sector away from the rest of the pie."
+    },
+    {
+     "term": "Point Explosion",
+     "say": "PowerPoint's name for how far one sector is pulled out, as a percentage."
+    }
+   ],
+   "steps": [
+    "Add data labels.",
+    "Right-click a label and choose <strong>Format Data Labels</strong>.",
+    "Tick <strong>Category Name</strong> and <strong>Percentage</strong>. Take the tick away from <strong>Value</strong>.",
+    "Choose <strong>Outside End</strong>.",
+    "Take the legend away.",
+    "Click the pie, click one sector again, and drag it out."
+   ],
+   "powerpoint": {
+    "mouse": "click the pie, then double-click the sector and drag it away from the middle.",
+    "note": "For an exact number, right-click the sector and choose <strong>Format Data Point</strong>. <strong>Point Explosion</strong> moves one sector. If you see <strong>Pie Explosion</strong>, the whole pie is selected, and all the sectors move."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: only one sector",
+    "note": "The task may give you the name of the sector, or say <strong>the largest sector</strong>. Then find the biggest number yourself. All the others stay together."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/pie-in-three-steps.svg",
+     "alt": "A pie chart in three steps. 1, numbers: tick Percentage in the data labels. The chart still has a legend with the names. 2, names: add Category Name, choose Outside End and take the legend away. Now Popcorn 45%, Nachos 25%, Ice cream 20% and Sweets 10% are beside their sectors. 3, sector: pull out only the one that the task names, here Popcorn",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One sector, or all of them",
+    "intro": "<p>Click <strong>Point Explosion</strong>. Choose <strong>All sectors</strong> and type <strong>20</strong>. Then click <strong>All to 0%</strong> in the same box.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "What people buy",
+       "pics": [
+        {
+         "chart": "pie",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.09,
+         "data": [
+          [
+           "Snack",
+           "Sold"
+          ],
+          [
+           "Popcorn",
+           "180"
+          ],
+          [
+           "Nachos",
+           "100"
+          ],
+          [
+           "Ice cream",
+           "80"
+          ],
+          [
+           "Sweets",
+           "40"
+          ]
+         ],
+         "title": "Snacks sold on Saturday",
+         "leg": false,
+         "lab": "percent",
+         "lc": "np"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "charts",
+      "ctitles",
+      "cscale",
+      "clabels",
+      "clegend",
+      "cpull",
+      "exact"
+     ]
+    },
+    "explain": [
+     "With all the sectors out, nothing stands out.",
+     "The pie gets smaller to make room.",
+     "Pull out one sector to show what matters most."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Dragging after only one click",
+     "why": "The whole pie is selected, so all the sectors move.",
+     "right": "Click the pie, then click the one sector"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The largest one",
+     "task": "<p>Extract only the largest sector by <strong>15%</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Your course",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Lesson",
+            "Hours"
+           ],
+           [
+            "Theory",
+            "30"
+           ],
+           [
+            "Practice",
+            "50"
+           ],
+           [
+            "Tests",
+            "20"
+           ]
+          ],
+          "title": "Hours in the course",
+          "leg": false,
+          "lab": "percent",
+          "lc": "np"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale",
+       "clabels",
+       "clegend",
+       "cpull",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Your course",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Lesson",
+            "Hours"
+           ],
+           [
+            "Theory",
+            "30"
+           ],
+           [
+            "Practice",
+            "50"
+           ],
+           [
+            "Tests",
+            "20"
+           ]
+          ],
+          "title": "Hours in the course",
+          "leg": false,
+          "ex": [
+           0,
+           15,
+           0
+          ],
+          "lab": "percent",
+          "lc": "np"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Practice is the largest sector: 50%.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Names, not a legend",
+     "task": "<p>Show the <strong>name</strong> and the <strong>percentage</strong> of each sector, <strong>outside</strong>. Take the legend away.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Your course",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Lesson",
+            "Hours"
+           ],
+           [
+            "Theory",
+            "30"
+           ],
+           [
+            "Practice",
+            "50"
+           ],
+           [
+            "Tests",
+            "20"
+           ]
+          ],
+          "title": "Hours in the course",
+          "lab": "value",
+          "lp": "in"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale",
+       "clabels",
+       "clegend",
+       "cpull",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Your course",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Lesson",
+            "Hours"
+           ],
+           [
+            "Theory",
+            "30"
+           ],
+           [
+            "Practice",
+            "50"
+           ],
+           [
+            "Tests",
+            "20"
+           ]
+          ],
+          "title": "Hours in the course",
+          "leg": false,
+          "lab": "percent",
+          "lc": "np"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Take the tick away from Value too.</p>"
+    }
+   ],
+   "remember": [
+    "Show only the labels that the task asks for.",
+    "To pull out one sector, click the pie, then click that sector again."
+   ]
+  },
+  {
+   "id": "beside-the-bullets",
+   "lesson": "place-the-chart-beside-the-bullets",
+   "title": "The chart beside the bullets",
+   "intro": "<p>With the layout <strong>Two Content</strong>, the bullets have one box and the chart has the other. The task says which side.</p><p>Then check four things: the correct side, no overlap, no split words, and all labels fully visible.</p>",
+   "terms": [
+    {
+     "term": "Fully visible",
+     "say": "Nothing is cut off or hidden. Mark schemes use these words."
+    },
+    {
+     "term": "Split word",
+     "say": "A word that is cut in two at the end of a line."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Home</strong> &gt; <strong>Layout</strong> &gt; <strong>Two Content</strong>.",
+    "Put the bullets in the box on the correct side.",
+    "Click the chart picture in the empty box.",
+    "Look at the edges of the chart and the words.",
+    "Read every label on the chart.",
+    "Look at the slide in the slide show."
+   ],
+   "powerpoint": {
+    "path": "Home > Layout > Two Content",
+    "note": "Click the chart picture in the empty box, so that the chart goes straight into its place. You can also copy a chart from Excel, click the empty box and paste. Then compare the edges of the chart with the words."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: look before you save",
+    "note": "A chart can be correct and still lose a mark, because a label is cut off or a bullet is covered. Look at the finished slide in the slide show too."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/chart-mark-check.svg",
+     "alt": "A finished slide with a column chart on the left and three bullets on the right. Under it are four checks. The chart is on the side that the task says. No words are covered. No word is cut in two. All labels are fully visible",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Into the empty box",
+    "intro": "<p>The left box is empty. Click <strong>Chart</strong>, then <strong>Clustered Column</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "two",
+       "title": "At the pool",
+       "body2": [
+        "Open every day",
+        "Bring a towel",
+        "Children swim for free"
+       ]
+      }
+     ],
+     "tools": [
+      "charts",
+      "ctitles",
+      "cscale",
+      "clabels",
+      "clegend",
+      "cpull",
+      "exact"
+     ]
+    },
+    "explain": [
+     "The chart goes into the empty box by itself.",
+     "It has the same height as the bullets.",
+     "It covers no words."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making the chart so small that its labels are cut off",
+     "why": "The examiner cannot read them.",
+     "right": "Use the whole box beside the bullets"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "To the left",
+     "task": "<p>The chart covers the bullets. Put it <strong>2.33 cm</strong> from the left and <strong>5.07 cm</strong> from the top.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Friday is bowling night",
+        "body2": [
+         "We open at five",
+         "Shoes are free"
+        ],
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 15,
+          "y": 7,
+          "w": 14.39,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Games"
+           ],
+           [
+            "Friday",
+            "42"
+           ],
+           [
+            "Saturday",
+            "65"
+           ],
+           [
+            "Sunday",
+            "53"
+           ]
+          ],
+          "title": "Games",
+          "leg": false,
+          "box": "body"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale",
+       "clabels",
+       "clegend",
+       "cpull",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Friday is bowling night",
+        "body2": [
+         "We open at five",
+         "Shoes are free"
+        ],
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 14.39,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Games"
+           ],
+           [
+            "Friday",
+            "42"
+           ],
+           [
+            "Saturday",
+            "65"
+           ],
+           [
+            "Sunday",
+            "53"
+           ]
+          ],
+          "title": "Games",
+          "leg": false,
+          "box": "body"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Type both numbers in Size &amp; Position.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Room for a chart",
+     "task": "<p>Give this slide the layout <strong>Two Content</strong>. Then insert a <strong>pie chart</strong>. Leave its sample numbers as they are.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "At the pool",
+        "body": [
+         "Open every day",
+         "Bring a towel",
+         "Children swim for free"
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale",
+       "clabels",
+       "clegend",
+       "cpull",
+       "exact",
+       "layout"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "At the pool",
+        "body": [
+         "Open every day",
+         "Bring a towel",
+         "Children swim for free"
+        ],
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 17.14,
+          "y": 5.07,
+          "w": 14.39,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Sales"
+           ],
+           [
+            "1st Qtr",
+            "8.2"
+           ],
+           [
+            "2nd Qtr",
+            "3.2"
+           ],
+           [
+            "3rd Qtr",
+            "1.4"
+           ],
+           [
+            "4th Qtr",
+            "1.2"
+           ]
+          ],
+          "title": null,
+          "box": "body2"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The bullets go to the left box, and the chart goes to the right one.</p>"
+    }
+   ],
+   "remember": [
+    "Put the chart on the side that the task names.",
+    "It must not cover any words, and every label must be fully visible."
+   ]
+  }
+ ]
+}
