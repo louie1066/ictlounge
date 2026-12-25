@@ -102,6 +102,26 @@ def style_defs(*styles):
     return {"x-" + n.replace(" ", "_"): {"l": l, "f": f} for n, l, f in styles}
 
 
+def table(rows, w, head=True, look="", f="ls:1 sa:0", sh="none", bd="tlbr", merge=(), lines=None):
+    """The cells of a table, as paragraphs. look, f and sh: the same for every cell, or fn(row, column). merge: [(row, column, rows, columns)], from 0. lines: (outside, inside) in points, 0 for no line."""
+    n, m, out, get = len(rows), len(w), [], lambda v, r, c: v(r, c) if callable(v) else v
+    hidden = {(r, c) for a, b, rs, cs in merge for r in range(a, a + rs) for c in range(b, b + cs) if (r, c) != (a, b)}
+    for r in range(n):
+        for c in range(m):
+            if (r, c) in hidden:
+                continue
+            rs, cs = next(((x, y) for a, b, x, y in merge if (a, b) == (r, c)), (1, 1))
+            ff, sides = get(f, r, c), get(bd, r, c)
+            if lines:
+                ws = [lines[0] if e else lines[1] for e in (r == 0, c == 0, r + rs == n, c + cs == m)]
+                sides = "".join(s for s, v in zip("tlbr", ws) if v)
+                if any(v not in (0, 0.5) for v in ws):
+                    ff = fmt(ff, bw=",".join(f"{v or 0.5:g}" for v in ws))
+            place = f"{r},{c},{rs},{cs};{get(sh, r, c)};{sides}" + ("" if out else f";{int(head)};{','.join(f'{x:g}' for x in w)}")
+            out.append({**p(rows[r][c], ff, get(look, r, c)), "c": place})
+    return out
+
+
 # ---------- finished pages
 class Sol:
     def __init__(self, d):
@@ -257,6 +277,15 @@ class Sol:
             del self.d["paras"][self.at(s)]
         return self.say(line)
 
+    def table(self, cells, *lines, n=1):   # puts these cells in the place of table n
+        ps = self.d["paras"]
+        starts = [k for k, q in enumerate(ps) if isinstance(q, dict) and q.get("c") and q["c"].count(";") > 2]
+        a = b = starts[n - 1]
+        while b < len(ps) and isinstance(ps[b], dict) and ps[b].get("c") and (b == a or b not in starts):
+            b += 1
+        ps[a:b] = cells
+        return self.say(*lines)
+
     def finish(self):
         out = {k: self.d[k] for k in ("paras", "page", "styles") if k in self.d}
         if self.saved:
@@ -379,6 +408,22 @@ def style_table(*styles, serif=None):
 
 def SEC(holds, label, fail, **is_):
     return chk("section", label, f"The part with \u201c{holds}\u201d {{got}}. {fail}", with_=holds, is_={k.rstrip("_"): v for k, v in is_.items()})
+
+
+def PARA(label, fail, *on, **is_):   # see MORE.checks.para in js/word-igcse.js
+    return chk("para", label, f"{{got}}. {fail}", on=list(on), is_={k.rstrip("_"): v for k, v in is_.items()})
+
+
+def ORDER(label, fail, *words):
+    return chk("order", label, f"{{got}}. {fail}", is_=list(words))
+
+
+def TAB(label, fail, n=1, **is_):   # the checks of tables in js/word-course.js: rows, cols, cells, merged, head_shaded ...
+    return chk("table", label, f"Your table {{got}}. {fail}", is_=is_, **({"n": n} if n > 1 else {}))
+
+
+def TIS(label, fail, n=1, **is_):   # see MORE.checks.table_is in js/word-igcse.js
+    return chk("table_is", label, f"Your table {{got}}. {fail}", is_={k.rstrip("_"): v for k, v in is_.items()}, **({"n": n} if n > 1 else {}))
 
 
 def ABOVE(holds, kind, fail=""):

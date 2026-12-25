@@ -10,6 +10,8 @@
    5. Checks for Submit
    6. Styles with your own names: "styles" in tools gives the list of styles, New Style and Modify Style
    7. Breaks and columns: "breaks" and "cols" in tools
+   8. Paragraphs, tab stops and lists: "para", "tabs", "bullets", "sort" and "dropcap" in tools
+   9. Tables: "insfile" (with "files"), "totable", "lines", "cells", "splitcells" and "fit" in tools, beside those of js/word-course.js
 
    Content format (content/word-igcse/section-N.json), more than in js/word-course.js:
      "page": {"flow": true, ...}   the pages of this file. Its header and footer are one text with tabs between the left, center and right part, and with fields:
@@ -96,7 +98,7 @@
     }
     grid = grid || "";
     if (paged) { grid = grid.replace(/grid-(area|row):[^;]*;?/, ""); }
-    return grid + (grid && !/;$/.test(grid) ? ";" : "") + css + (p.c ? MORE.cellCss(p) : "");
+    return grid + (grid && !/;$/.test(grid) ? ";" : "") + css + (p.c ? MORE.cellCss(p, i, paras) : "");
   };
   MORE.cellCss = function () { return ""; };   // tables: see TOOLS
 
@@ -1030,6 +1032,417 @@
   MORE.checks.breaks = function (c, paras) {   // how many breaks of this kind there are: "is"
     var n = paras.filter(function (p) { return breakOf(p) === c.brk; }).length;
     return n === c.is ? "" : String(n);
+  };
+
+  /* ---------- 8. Paragraphs, tab stops and lists (Section 4) ---------- */
+
+  /* Every tab is a box (.wd-tabx) that is as wide as its tab stop needs. S: pixels in a cm. The widths come from the letters on the screen, so the text lines up exactly */
+  MORE.fitTabs = function (page, paras, S) {
+    paras.forEach(function (p, i) {
+      if (p.t.indexOf("\t") < 0 || !page.children[i]) { return; }
+      var node = page.children[i], tabs = Array.prototype.slice.call(node.querySelectorAll(".wd-tabx")), o = W.readPara(p.f), g = place(o), from = node.getBoundingClientRect().left - g.left * S;
+      if (p.c || node.classList.contains("is-split")) { from = node.getBoundingClientRect().left; g = { left: 0, first: 0 }; }
+      var stops = (o.tb ? o.tb.split("|").filter(Boolean) : o.ts ? ["l" + o.ts] : []).map(function (s) { return { k: s.charAt(0), at: Number(s.slice(1)) }; });
+      if (g.first < 0) { stops.push({ k: "l", at: g.left }); }
+      stops.sort(function (a, b) { return a.at - b.at; });
+      tabs.forEach(function (t) { t.style.width = "0px"; });
+      tabs.forEach(function (t, n) {
+        var x = (t.getBoundingClientRect().left - from) / S, s = stops.filter(function (q) { return q.at > x + 0.03; })[0], to = s ? s.at : (Math.floor(x / 1.27 + 0.03) + 1) * 1.27, w = 0;
+        if (s && s.k !== "l") {   // how wide the text is up to the next tab, line break or decimal point
+          var r = document.createRange(), walk = document.createTreeWalker(node, 5), end = null, on = false, q;
+          r.setStartAfter(t);
+          while ((q = walk.nextNode()) && !end) {
+            if (!on) { on = q === t; continue; }
+            if (t.contains(q)) { continue; }
+            if (q === tabs[n + 1] || q.nodeName === "BR") { end = [q.parentNode, Array.prototype.indexOf.call(q.parentNode.childNodes, q)]; } else if (s.k === "d" && q.nodeType === 3 && /[.,]\d/.test(q.data)) { end = [q, q.data.search(/[.,]\d/)]; }
+          }
+          if (end) { r.setEnd(end[0], end[1]); } else { r.setEndAfter(node.lastChild); }
+          w = r.getBoundingClientRect().width / S;
+          if (s.k === "c") { w /= 2; }
+        }
+        t.style.width = Math.max(0.08, to - w - x) * S + "px";
+      });
+    });
+  };
+  TOOLS.push(function (env) {   // pages without paper: the tabs are measured each time the page is drawn
+    if (env.cfg.page) { return null; }
+    var seen = null, fit = function () {
+      if (!env.page) { return; }
+      if (!seen && window.ResizeObserver) { seen = new ResizeObserver(function () { fit(); }); seen.observe(env.page); }
+      var w = env.page.clientWidth; if (w && !env.composing) { var c = getComputedStyle(env.page); MORE.fitTabs(env.page, env.paras, (w - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) / 16); }
+    };
+    return fit;
+  });
+
+  function each(env, fn, done) { env.applyPara(function (f, p, up) { var o = W.readPara(f); fn(o, p, up); return K.writePara(o); }, done); }
+  function firstPara(env) { var l = env.touched(); return W.readPara((l[0] || env.herePara()).f); }
+  function listSet(o, kind, look) { o.li = kind; o.bu = kind === "bullet" && look !== "disc" ? look : ""; o.nu = kind === "number" ? look : ""; o.in = 0; o.first = false; o.hg = 0; o.fi = 0; o.il = 0; if (!kind) { o.lv = 0; o.bp = -1; o.tp = -1; } }
+  TOOLS.push(function (env, ui, bars) {
+    var row = ui.group("Paragraph"), T = { list: "Bullets", num: "Numbering" };
+    if (env.has("bullets")) {
+      ui.menu(row, "bul", T.list, "Bullets", function () { return Object.keys(BULLETS).map(function (k) { return { label: BULLETS[k] + " " + k, go: function () { env.ready(); each(env, function (o) { listSet(o, "bullet", k); }, "The list has the bullet " + BULLETS[k] + "."); } }; }).concat([{ label: "None", go: function () { env.ready(); each(env, function (o) { listSet(o, "", ""); }, "The bullets are gone."); } }]); });
+      ui.menu(row, "num2", T.num, "Numbering", function () { return ["123", "123p", "abc", "abcp", "ABC", "iii", "III"].map(function (k) { return { label: NUMBERS[k], go: function () { env.ready(); each(env, function (o) { listSet(o, "number", k); }, "The list counts " + NUMBERS[k] + "."); } }; }).concat([{ label: "None", go: function () { env.ready(); each(env, function (o) { listSet(o, "", ""); }, "The numbers are gone."); } }]); });
+      ui.button(row, "adjust", "Adjust List Indents", "Adjust List Indents", function () {
+        if (env.focused()) { env.readSel(); }
+        var o = firstPara(env), g;
+        if (!o.li) { env.say("Click in a list first.", true); return; }
+        g = place(o);
+        ui.form("Adjust List Indents", [{ k: "bp", label: o.li === "bullet" ? "Bullet position" : "Number position", type: "num", v: r2(g.left - g.hang), unit: "cm", max: 12 }, { k: "tp", label: "Text indent", type: "num", v: r2(g.left), unit: "cm", max: 14 }], function (v) {
+          each(env, function (q) { if (q.li) { q.bp = r2(v.bp); q.tp = r2(v.tp); } }, "The bullet is at " + r2(v.bp) + " cm and the text at " + r2(v.tp) + " cm.");
+        }, { check: function (v) { return v.tp <= v.bp ? "The text must start after the bullet." : ""; }, note: "Both numbers count from the left margin." });
+      });
+    }
+    if (env.has("para")) {
+      ui.button(row, "para", "Paragraph box", "Paragraph", function () {
+        if (env.focused()) { env.readSel(); }
+        var o = firstPara(env), g = place(o), sp = o.li ? "hang" : g.first < 0 ? "hang" : g.first > 0 ? "first" : "none", by = o.li ? g.hang : Math.abs(g.first);
+        ui.form("Paragraph", [{ k: "al", label: "Alignment", type: "pick", v: o.al, opts: [["left", "Left"], ["center", "Centered"], ["right", "Right"], ["justify", "Justified"]], sub: "Indents and Spacing" },
+          { k: "il", label: "Left", type: "num", v: r2(o.li ? g.left - g.hang : g.left + Math.min(0, g.first)), unit: "cm", max: 12, sub: "Indentation" }, { k: "ir", label: "Right", type: "num", v: o.ir, unit: "cm", max: 12 },
+          { k: "sp", label: "Special", type: "pick", v: sp, opts: [["none", "(none)"], ["first", "First line"], ["hang", "Hanging"]], change: function (q) { if (q.sp.value !== "none" && !(Number(q.by.value) > 0)) { q.by.value = "1.27"; } if (q.sp.value === "none") { q.by.value = ""; } } }, { k: "by", label: "By", type: "text", v: by ? r2(by) : "" },
+          { k: "sb", label: "Before", type: "num", v: o.sb, unit: "pt", max: 200, sub: "Spacing" }, { k: "sa", label: "After", type: "num", v: o.sa, unit: "pt", max: 200 }, { k: "ls", label: "Line spacing: Multiple, at", type: "num", v: o.ls, min: 0.5, max: 6 }].concat(!env.has("flow") ? [] : [
+            { k: "wo", label: "Widow/Orphan control", type: "tick", v: !o.nw, sub: "Line and Page Breaks" }, { k: "kn", label: "Keep with next", type: "tick", v: o.kn }, { k: "kl", label: "Keep lines together", type: "tick", v: o.kl }]), function (v) {
+          var n = r2(Number(v.by) || 0);
+          each(env, function (q) {
+            q.al = v.al; q.ir = r2(v.ir); q.sb = v.sb; q.sa = v.sa; q.ls = v.ls;
+            if (q.li) { q.bp = r2(v.il); q.tp = r2(v.il + (v.sp === "hang" && n ? n : 0.63)); } else { q.in = 0; q.first = false; q.il = r2(v.il); q.fi = v.sp === "first" ? n : 0; q.hg = v.sp === "hang" ? n : 0; }
+            if (env.has("flow")) { q.nw = !v.wo; q.kn = v.kn; q.kl = v.kl; }
+          }, "The paragraph settings have changed.");
+        }, { check: function (v) { return v.sp !== "none" && !(Number(v.by) > 0 && Number(v.by) <= 10) ? "By: type a number from 0.1 to 10." : ""; } });
+      });
+    }
+    if (env.has("tabs")) {
+      ui.button(row, "tabs", "Tabs", "Tabs", function () { if (ui.start("tabs", "Tabs")) { tabBox(); } });
+    }
+    function stopsOf(o) { return o.tb ? o.tb.split("|").filter(Boolean) : o.ts ? ["l" + o.ts] : []; }
+    var KINDS = { l: "Left", c: "Center", r: "Right", d: "Decimal" };
+    function setStops(list, done) { list.sort(function (a, b) { return Number(a.slice(1)) - Number(b.slice(1)); }); each(env, function (q) { q.ts = 0; q.tb = list.join("|"); }, done); }
+    function tabBox() {
+      var box = env.toolBox, list = stopsOf(firstPara(env)), form = el("div", "wd-form"), now = el("div", "wd-menu"), rowb = el("p", "wd-savebox-buttons"), msg = el("p", "wd-savebox-msg"), l1 = el("label", "wd-cmbox"), pos = el("input"), l2 = el("label", "wd-field"), al = el("select");
+      Array.prototype.slice.call(box.children, 1).forEach(function (x) { box.removeChild(x); });
+      msg.setAttribute("role", "alert");
+      pos.type = "number"; pos.min = "0.1"; pos.max = "20"; pos.step = "any"; pos.inputMode = "decimal"; pos.setAttribute("data-k", "pos"); al.setAttribute("data-k", "al");
+      [el("span", null, "Tab stop position"), pos, el("span", null, "cm")].forEach(function (x) { l1.appendChild(x); });
+      Object.keys(KINDS).forEach(function (k) { var op = el("option", null, KINDS[k]); op.value = k; al.appendChild(op); });
+      l2.appendChild(el("span", null, "Alignment")); l2.appendChild(al);
+      form.appendChild(l1); form.appendChild(l2);
+      list.forEach(function (s) { var b = el("button", "wd-opt", "Clear " + s.slice(1) + " cm, " + KINDS[s.charAt(0)]); b.type = "button"; b.addEventListener("click", function () { setStops(list.filter(function (x) { return x !== s; }), "The tab stop at " + s.slice(1) + " cm is gone."); tabBox(); }); now.appendChild(b); });
+      if (!list.length) { now.appendChild(el("span", "wd-form-note", "No tab stops yet. Word uses its own stops, every 1.27 cm.")); }
+      [form, now, msg, rowb].forEach(function (x) { box.appendChild(x); });
+      var add = function () {
+        var n = r2(Number(pos.value));
+        if (!(n > 0 && n <= 20)) { msg.textContent = "Type a position from 0.1 to 20 cm."; return; }
+        setStops(list.filter(function (x) { return Number(x.slice(1)) !== n; }).concat([al.value + n]), "There is a " + KINDS[al.value].toLowerCase() + " tab stop at " + n + " cm.");
+        tabBox();
+      };
+      env.toolButton(rowb, "Set", true, add);
+      env.toolButton(rowb, "Clear All", false, function () { setStops([], "All the tab stops are gone."); tabBox(); });
+      env.toolButton(rowb, "Close", false, function () { env.shutTool(!env.touchy()); });
+      pos.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
+      pos.focus({ preventScroll: true });
+    }
+    if (env.has("sort")) {
+      ui.button(row, "sort", "Sort", "Sort", function () {
+        if (env.focused()) { env.readSel(); }
+        if (MORE.sortTable && env.herePara().c) { MORE.sortTable(env, ui); return; }
+        var list = env.touched(), keep = env.sel;
+        if (list.length < 2) { env.say("Select the lines that you want to sort first.", true); return; }
+        ui.form("Sort Text", [{ k: "type", label: "Type", type: "pick", v: list.every(function (p) { return /^\s*[\d.,]+/.test(p.t); }) ? "num" : "text", opts: [["text", "Text"], ["num", "Number"]] }, { k: "dir", label: "Order", type: "pick", v: "up", opts: [["up", "Ascending"], ["down", "Descending"]] }], function (v) {
+          env.sel = keep;
+          var at = list.map(function (p) { return env.paras.indexOf(p); }), next = K.copy(env.paras), sorted = at.map(function (i) { return next[i]; }).sort(function (a, b) { return compare(a.t, b.t, v.type, v.dir); });
+          at.forEach(function (i, n) { next[i] = sorted[n]; });
+          env.swapKeep(K.withStyles(next, env.paras.styles)); env.showSel();
+          env.say("The " + at.length + " lines are sorted.");
+        });
+      });
+    }
+    if (env.has("dropcap")) {
+      ui.menu(row, "dropcap", "Drop Cap", "Drop Cap", function () { return [["None", 0], ["Dropped, 2 lines", 2], ["Dropped, 3 lines", 3], ["Dropped, 4 lines", 4]].map(function (x) { return { label: x[0], go: function () { env.ready(); var n = 0; each(env, function (o) { o.dc = n++ ? o.dc : x[1]; }, x[1] ? "The first letter is " + x[1] + " lines high." : "The drop cap is gone."); } }; }); });
+    }
+    if (row.children.length > 1) { bars.appendChild(row); }
+    return null;
+  });
+  function compare(a, b, type, dir) {
+    var x, num = function (t) { var m = /-?[\d.]+/.exec(String(t).replace(/,(?=\d{3})/g, "")); return m ? Number(m[0]) : Infinity; };
+    x = type === "num" ? num(a) - num(b) : String(a).trim().localeCompare(String(b).trim(), "en", { sensitivity: "base" });
+    return dir === "down" ? -x : x;
+  }
+  MORE.compare = compare;
+
+  /* The paragraphs that start with these words ("on") are as in "is": left, right, first, hanging (cm), before, after (pt), line, align, tabs ([["l", 4], ["d", 12]]), bullet, number, bullet_at, text_at (cm),
+     level, keep_next, keep_lines, widow, dropcap */
+  MORE.checks.para = function (c, paras) {
+    var bad = "", near = function (a, b) { return Math.abs(a - b) < 0.03; }, KIND = { l: "left", c: "center", r: "right", d: "decimal" };
+    c.on.some(function (w) {
+      var p = paras.filter(function (q) { return K.loose(q.t).indexOf(K.loose(w)) === 0; })[0], o = p && W.readPara(p.f), g = p && place(o), out = "";
+      if (!p) { bad = "\u201c" + w + "\u201d is missing"; return true; }
+      Object.keys(c.is).some(function (k) {
+        var v = c.is[k], left = o.li ? g.left - g.hang : g.left + Math.min(0, g.first), stops, want;
+        if (k === "left" && !near(left, v)) { out = "has a left indent of " + r2(left) + " cm"; } else if (k === "right" && !near(o.ir, v)) { out = "has a right indent of " + o.ir + " cm"; }
+        else if (k === "first" && !near(Math.max(0, g.first), v)) { out = g.first > 0 ? "has a first line indent of " + r2(g.first) + " cm" : "has no first line indent"; }
+        else if (k === "hanging" && !near(Math.max(0, -g.first), v)) { out = g.first < 0 ? "has a hanging indent of " + r2(-g.first) + " cm" : "has no hanging indent"; }
+        else if (k === "before" && o.sb !== v) { out = "has " + o.sb + " pt before"; } else if (k === "after" && o.sa !== v) { out = "has " + o.sa + " pt after"; } else if (k === "line" && !near(o.ls, v)) { out = "has the line spacing " + o.ls; }
+        else if (k === "align" && o.al !== v) { out = "is " + K.ALIGN[o.al][1]; }
+        else if (k === "tabs") {
+          stops = o.tb ? o.tb.split("|").filter(Boolean) : o.ts ? ["l" + o.ts] : []; want = v.map(function (x) { return x[0] + x[1]; });
+          if (stops.join("|") !== want.join("|")) { out = stops.length ? "has the tab stops " + stops.map(function (s) { return s.slice(1) + " cm " + KIND[s.charAt(0)]; }).join(", ") : "has no tab stops"; }
+        }
+        else if (k === "bullet" && (o.li === "bullet" ? o.bu || "disc" : "") !== v) { out = o.li === "bullet" ? "has the bullet " + (o.bu || "disc") : "has no bullet"; }
+        else if (k === "number" && (o.li === "number" ? o.nu || ["123", "abc", "iii"][o.lv] : "") !== v) { out = o.li === "number" ? "is in a list that counts " + NUMBERS[o.nu || ["123", "abc", "iii"][o.lv]] : "is not in a numbered list"; }
+        else if (k === "level" && o.lv + 1 !== v) { out = o.lv ? "is in the sub-list" : "is in the main list"; }
+        else if (k === "bullet_at" && !(o.li && near(g.left - g.hang, v))) { out = o.li ? "has its bullet or number at " + r2(g.left - g.hang) + " cm" : "is not in a list"; }
+        else if (k === "text_at" && !(o.li && near(g.left, v))) { out = o.li ? "has its text at " + r2(g.left) + " cm" : "is not in a list"; }
+        else if (k === "keep_next" && o.kn !== v) { out = o.kn ? "has Keep with next on" : "does not have Keep with next"; } else if (k === "keep_lines" && o.kl !== v) { out = o.kl ? "has Keep lines together on" : "does not have Keep lines together"; }
+        else if (k === "widow" && o.nw === v) { out = o.nw ? "does not have Widow/Orphan control" : "has Widow/Orphan control on"; }
+        else if (k === "dropcap" && o.dc !== v) { out = o.dc ? "has a drop cap of " + o.dc + " lines" : "has no drop cap"; }
+        return !!out;
+      });
+      if (out) { bad = "\u201c" + K.short(p.t.trim().replace(/\t+/g, " ")) + "\u201d " + out; }
+      return !!bad;
+    });
+    return bad;
+  };
+  MORE.checks.order = function (c, paras) {   // the paragraphs in "is" stand in this order
+    var last = -1, bad = "", prev = "";
+    c.is.some(function (w) {
+      var i = -1;
+      paras.some(function (p, n) { if (K.loose(p.t).indexOf(K.loose(w)) === 0) { i = n; } return i >= 0; });
+      if (i < 0) { bad = "\u201c" + w + "\u201d is missing"; } else if (i < last) { bad = "\u201c" + w + "\u201d comes before \u201c" + prev + "\u201d"; }
+      last = i; prev = w;
+      return !!bad;
+    });
+    return bad;
+  };
+
+  /* ---------- 9. Tables (Section 5) ---------- */
+
+  /* "bw" on a cell: how thick its lines are, in points: top, left, bottom, right. Lines of 0.5 pt need no "bw". A line inside the table belongs to two cells, so each one draws half of it */
+  var SIDES = ["t", "l", "b", "r"], WEIGHTS = [0.5, 1, 1.5, 2.25, 3, 4.5];
+  function weights(x) {   // the four weights of cell x. 0: no line
+    var o = W.readPara(x.p.f), w = o.bw ? o.bw.split(",").map(Number) : [];
+    return SIDES.map(function (s, k) { return x.bd.indexOf(s) < 0 ? 0 : w[k] || 0.5; });
+  }
+  function setWeights(x, w) {
+    var o = W.readPara(x.p.f);
+    x.bd = SIDES.filter(function (s, k) { return w[k]; }).join("");
+    o.bw = w.some(function (v) { return v && v !== 0.5; }) ? w.map(function (v) { return v || 0.5; }).join(",") : "";
+    x.p.f = K.writePara(o);
+  }
+  MORE.cellCss = function (p, i, paras) {
+    var o = W.readPara(p.f), css = "", t, x, edge, w;
+    if (o.bw) {
+      t = K.tableAt(paras, i); x = t.cells[i - t.at]; w = weights(x);
+      edge = [x.r === 0, x.c === 0, x.r + x.rs === t.rows, x.c + x.cs === t.w.length];
+      css += ";border-width:" + [0, 3, 2, 1].map(function (k) { return "max(1px," + r2(w[k] * (edge[k] ? 1 : 0.5)) + "*var(--pt))"; }).join(" ");
+    }
+    if (o.rh) { css += ";min-height:calc(" + o.rh + "*var(--wd-cm))"; }
+    if (o.va) { css += ";align-content:" + (o.va === "m" ? "center" : "end"); }
+    if (o.td) { css += ";white-space:nowrap;writing-mode:vertical-rl" + (o.td === "up" ? ";writing-mode:sideways-lr" : ""); if (!o.va) { css += ";align-content:start"; } }
+    return css.replace(/\*var\(--pt\)/g, " * var(--pt)");
+  };
+  function setLines(t, z, out, inn) {   // the lines around a block of cells and inside it, in points. 0 hides them. The cells beside the block share its lines
+    z.list.forEach(function (x) { setWeights(x, [x.r === z.r1 ? out : inn, x.c === z.c1 ? out : inn, x.r + x.rs - 1 === z.r2 ? out : inn, x.c + x.cs - 1 === z.c2 ? out : inn]); });
+    t.cells.forEach(function (x) {
+      if (z.list.indexOf(x) >= 0) { return; }
+      var across = x.c <= z.c2 && x.c + x.cs > z.c1, down = x.r <= z.r2 && x.r + x.rs > z.r1, w = weights(x);
+      if (across && x.r === z.r2 + 1) { w[0] = out; } if (down && x.c === z.c2 + 1) { w[1] = out; } if (across && x.r + x.rs === z.r1) { w[2] = out; } if (down && x.c + x.cs === z.c1) { w[3] = out; }
+      setWeights(x, w);
+    });
+  }
+  function splitInto(t, x, cols, rows) {   // one cell becomes cols x rows cells. The words stay in the first one. Returns what is wrong, or ""
+    var c0 = x.c, r0 = x.r, k, j, w, add = [];
+    if (cols > 1 && x.cs === 1) {
+      w = t.w[c0] / cols;
+      t.cells.forEach(function (y) { if (y === x) { return; } if (y.c > c0) { y.c += cols - 1; } else if (y.c + y.cs > c0) { y.cs += cols - 1; } });
+      t.w.splice(c0, 1); for (k = 0; k < cols; k++) { t.w.splice(c0, 0, w); }
+      x.cs = cols;
+    } else if (cols > x.cs) { return "This cell was merged from " + x.cs + " columns. Split it into " + x.cs + " or fewer."; }
+    if (rows > 1 && x.rs === 1) {
+      t.cells.forEach(function (y) { if (y === x) { return; } if (y.r > r0) { y.r += rows - 1; } else if (y.r + y.rs > r0) { y.rs += rows - 1; } });
+      t.rows += rows - 1; x.rs = rows;
+    } else if (rows > x.rs) { return "This cell was merged from " + x.rs + " rows. Split it into " + x.rs + " or fewer."; }
+    var cs = x.cs, rs = x.rs, cw = Math.floor(cs / cols), rw = Math.floor(rs / rows), cells = [];
+    for (j = 0; j < rows; j++) {
+      for (k = 0; k < cols; k++) {
+        var y = j || k ? K.newCell(x, 0, 0) : x;
+        cells.push([y, r0 + j * rw, c0 + k * cw, j === rows - 1 ? rs - rw * j : rw, k === cols - 1 ? cs - cw * k : cw]);
+        if (y !== x) { add.push(y); }
+      }
+    }
+    cells.forEach(function (q) { q[0].r = q[1]; q[0].c = q[2]; q[0].rs = q[3]; q[0].cs = q[4]; });
+    t.cells = t.cells.concat(add);
+    return "";
+  }
+  function roomFor(paras, i) {   // how wide a table at paragraph i can be: the column it is in, or 16 cm on a page without paper
+    if (!W.setupOf(paras).flow) { return 16; }
+    var s = sections(paras)[sectionAt(paras, i)].set, g = W.setupOf(paras), p = K.paperCm(g), wide = (s.land ? Math.max(p[0], p[1]) : Math.min(p[0], p[1])) - s.m[2] - s.m[3] - (s.gut || 0);
+    return s.w && s.w.length ? s.w[0] : (wide - (s.cols - 1) * s.gap) / s.cols;
+  }
+  MORE.roomFor = roomFor;
+  function total(t) { return t.w.reduce(function (a, b) { return a + b; }, 0); }
+  function fitTo(t, room) { var k = room / total(t); t.w = t.w.map(function (w) { return Math.floor(w * k * 100) / 100; }); }
+  function sortRows(t, keys, head) {   // keys: [{c, type, dir}]
+    var rows = [], from = head ? 1 : 0, r;
+    for (r = from; r < t.rows; r++) { rows.push(t.cells.filter(function (x) { return x.r === r; })); }
+    var word = function (row, c) { var x = row.filter(function (y) { return y.c === c; })[0]; return x ? x.p.t : ""; };
+    rows.sort(function (a, b) { var n = 0; keys.some(function (k) { n = compare(word(a, k.c), word(b, k.c), k.type, k.dir); return n; }); return n; });
+    rows.forEach(function (row, n) { row.forEach(function (x) { x.r = from + n; }); });
+  }
+  MORE.tableOps = { setLines: setLines, splitInto: splitInto, sortRows: sortRows, fitTo: fitTo };
+  function onTable(env, fn) {   // fn(t, z): changes table t for the block of cells z. It returns what to say, "!" and what is wrong, or [what to say, true: the cursor goes to the first cell of the block]
+    env.ready();
+    var i = K.find(env.paras, env.sel.a).i, z = env.block(), next, t, x, res, list;
+    if (!env.paras[i].c) { env.say("Click in the table first.", true); return; }
+    next = K.copy(env.paras); t = K.tableAt(next, i); x = t.cells[i - t.at];
+    z = z ? W.blockIn(t, K.cellAt(t, z.r1, z.c1), K.cellAt(t, z.r2, z.c2)) : W.blockIn(t, x, x);
+    var at = t.at, n = t.n, spot = [z.r1, z.c1];
+    res = fn(t, z, next, i);
+    if (typeof res === "string" && res.charAt(0) === "!") { env.say(res.slice(1), true); return; }
+    list = K.withStyles(W.tableParas(t), env.paras.styles);
+    next.splice.apply(next, [at, n].concat(list));
+    if (!env.swapKeep(K.withStyles(next, env.paras.styles))) { return; }
+    if (typeof res !== "string") { x = K.cellAt(K.tableAt(env.paras, at), spot[0], spot[1]); var pos = K.placeOfCell(env.paras, x); env.sel = { a: pos, b: pos }; res = res[0]; }
+    env.draw(); env.showSel(); env.say(res);
+  }
+  function tableHere(env) { var i = K.find(env.paras, env.sel.a).i, t = env.paras[i].c ? K.tableAt(env.paras, i) : null; return t ? { t: t, x: t.cells[i - t.at] } : null; }
+  MORE.sortTable = function (env, ui) {
+    var h = tableHere(env), t = h.t, names = [], c, x;
+    if (t.cells.some(function (y) { return y.rs > 1 || y.cs > 1; })) { env.say("This table has merged cells, so it cannot be sorted. Sort first, then merge.", true); return; }
+    for (c = 0; c < t.w.length; c++) { x = K.cellAt(t, 0, c).p.t.trim(); names.push([String(c), "Column " + (c + 1) + (x ? ": " + K.short(x) : "")]); }
+    var kind = [["text", "Text"], ["num", "Number"]], dir = [["up", "Ascending"], ["down", "Descending"]];
+    ui.form("Sort the table", [{ k: "head", label: "My list has a header row", type: "tick", v: true }, { k: "c1", label: "Sort by", type: "pick", v: String(h.x.c), opts: names, sub: "First" }, { k: "type", label: "Type", type: "pick", v: "text", opts: kind }, { k: "dir", label: "Order", type: "pick", v: "up", opts: dir },
+      { k: "c2", label: "Then by", type: "pick", v: "", opts: [["", "(none)"]].concat(names), sub: "When two rows are equal" }, { k: "type2", label: "Type", type: "pick", v: "text", opts: kind }, { k: "dir2", label: "Order", type: "pick", v: "up", opts: dir }], function (v) {
+      onTable(env, function (q) {
+        sortRows(q, [{ c: Number(v.c1), type: v.type, dir: v.dir }].concat(v.c2 === "" ? [] : [{ c: Number(v.c2), type: v.type2, dir: v.dir2 }]), v.head);
+        return "The rows are sorted by " + names[Number(v.c1)][1].replace(/^Column \d+: /, "") + ". Every row stayed together.";
+      });
+    });
+  };
+  TOOLS.push(function (env, ui, bars, B) {
+    var top = ui.group("Insert"), row = ui.group("Table"), wt = function (v) { return v ? v + " pt" : "No line"; };
+    if (env.has("insfile")) {
+      ui.menu(top, "insfile", "Text from File", "Text from File", function () {
+        return env.cfg.files.map(function (f) { return { label: f.name, go: function () {
+          env.ready();
+          var i = K.find(env.paras, env.sel.b).i, next = K.copy(env.paras), add = W.startParas({ paras: f.paras }), a;
+          if (next[i].c) { env.say("Click outside the table first.", true); return; }
+          if (!next[i].t && !next[i].c) { next.splice.apply(next, [i, 1].concat(add)); } else { i++; next.splice.apply(next, [i, 0].concat(add)); }
+          env.swapKeep(K.withStyles(K.checkTables(next), env.paras.styles));
+          a = K.placeOfPara(env.paras, i);
+          env.sel = { a: a, b: a + add.map(function (p) { return p.t; }).join("\n").length };
+          env.draw(); env.showSel(); env.follow();
+          env.say("The text of " + f.name + " is on the page, and its lines are selected.");
+        } }; });
+      });
+    }
+    if (env.has("totable")) {
+      ui.button(top, "totable", "Convert Text to Table", "Convert Text to Table", function () {
+        if (env.focused()) { env.readSel(); }
+        var list = env.touched(), keep = env.sel, most = function (sep) { return Math.max.apply(null, list.map(function (p) { return p.t.split(sep).length; })); };
+        if (list.length < 2 || list.some(function (p) { return p.c; })) { env.say("Select all the lines of the text first.", true); return; }
+        var by = most(",") > 1 ? "," : most("\t") > 1 ? "\t" : ",";
+        ui.form("Convert Text to Table", [{ k: "cols", label: "Number of columns", type: "num", v: most(by), min: 1, max: 10 }, { k: "sep", label: "Separate text at", type: "pick", v: by, opts: [[",", "Commas"], ["\t", "Tabs"], [";", "Semicolons"]], change: function (q) { q.cols.value = most(q.sep.value); } }], function (v) {
+          env.sel = keep;
+          var n = Math.round(v.cols), at = env.paras.indexOf(env.touched()[0]), parts = env.touched().map(function (p) { return p.t.split(v.sep); }), t = W.newTable(n, parts.length), next = K.copy(env.paras);
+          t.cells.forEach(function (x) { x.p.t = (parts[x.r][x.c] || "").trim(); });
+          fitTo(t, Math.min(16, roomFor(env.paras, at)));
+          next.splice.apply(next, [at, parts.length].concat(W.tableParas(t)));
+          env.swapKeep(K.withStyles(K.checkTables(next), env.paras.styles));
+          var pos = K.placeOfPara(env.paras, at); env.sel = { a: pos, b: pos };
+          env.draw(); env.showSel(); env.follow();
+          env.say("The table has " + n + " columns and " + parts.length + " rows.");
+        }, { check: function (v) { return most(v.sep) < 2 ? "There are none of these in the text." : v.cols < 1 ? "Type the number of columns." : ""; } });
+      });
+    }
+    if (env.has("lines")) {
+      ui.button(row, "lines", "Borders and Shading", "Borders and Shading", function () {
+        if (env.focused()) { env.readSel(); }
+        var h = tableHere(env), z = env.block(), opts = [0].concat(WEIGHTS).map(function (v) { return [String(v), wt(v)]; }), w;
+        if (!h) { env.say("Click in the table first.", true); return; }
+        w = weights(h.t.cells[0]);
+        ui.form("Borders and Shading", [{ k: "to", label: "Apply to", type: "pick", v: "table", opts: [["table", "Table"], ["cells", z ? "Selected cells" : "Cell"]] }, { k: "out", label: "Outside lines", type: "pick", v: String(w[0]), opts: opts }, { k: "inn", label: "Inside lines", type: "pick", v: String(w[3]), opts: opts }], function (v) {
+          onTable(env, function (t, q) {
+            setLines(t, v.to === "table" ? W.blockIn(t, t.cells[0], t.cells[t.cells.length - 1]) : q, Number(v.out), Number(v.inn));
+            return "Outside: " + wt(Number(v.out)) + ". Inside: " + wt(Number(v.inn)) + ".";
+          });
+        });
+      });
+    }
+    if (env.has("cells")) {
+      ui.button(row, "rowh", "Row Height", "Row Height", function () {
+        if (env.focused()) { env.readSel(); }
+        var h = tableHere(env);
+        if (!h) { env.say("Click in the table first.", true); return; }
+        ui.form("Row Height", [{ k: "to", label: "Rows", type: "pick", v: "sel", opts: [["sel", "Selected rows"], ["all", "All rows"]] }, { k: "h", label: "Height, at least", type: "num", v: W.readPara(h.x.p.f).rh || 0.6, unit: "cm", max: 10 }], function (v) {
+          onTable(env, function (t, z) {
+            t.cells.forEach(function (x) { if (v.to === "all" || x.r <= z.r2 && x.r + x.rs > z.r1) { var o = W.readPara(x.p.f); o.rh = r2(v.h); x.p.f = K.writePara(o); } });
+            return "The height is " + r2(v.h) + " cm.";
+          });
+        });
+      });
+      var set = function (key, v, say) { return function () { onTable(env, function (t, z) { z.list.forEach(function (x) { var o = W.readPara(x.p.f); o[key] = v; x.p.f = K.writePara(o); }); return say; }); }; };
+      ui.menu(row, "valign", "Vertical Alignment", "Vertical Alignment", function () { return [{ label: "Top", go: set("va", "", "The text is at the top of the cell.") }, { label: "Center", go: set("va", "m", "The text is in the middle of the cell.") }, { label: "Bottom", go: set("va", "b", "The text is at the bottom of the cell.") }]; });
+      ui.menu(row, "textdir", "Text Direction", "Text Direction", function () { return [{ label: "Horizontal", go: set("td", "", "The text goes across again.") }, { label: "Rotate all text 90\u00b0", go: set("td", "dn", "The text reads down.") }, { label: "Rotate all text 270\u00b0", go: set("td", "up", "The text reads up.") }]; });
+    }
+    if (env.has("splitcells")) {
+      ui.button(row, "splitcells", "Split Cells", "Split Cells", function () {
+        if (env.focused()) { env.readSel(); }
+        if (!tableHere(env)) { env.say("Click in the table first.", true); return; }
+        ui.form("Split Cells", [{ k: "cols", label: "Number of columns", type: "num", v: 2, min: 1, max: 5 }, { k: "rows", label: "Number of rows", type: "num", v: 1, min: 1, max: 5 }], function (v) {
+          onTable(env, function (t, z) {
+            if (z.list.length > 1) { return "!Click in one cell only."; }
+            var bad = splitInto(t, z.list[0], Math.round(v.cols), Math.round(v.rows));
+            return bad ? "!" + bad : ["The cell is now " + Math.round(v.cols * v.rows) + " cells.", true];
+          });
+        }, { check: function (v) { return v.cols * v.rows < 2 ? "Type 2 or more for the columns or the rows." : ""; } });
+      });
+    }
+    if (env.has("fit")) {
+      ui.menu(row, "fit", "AutoFit", "AutoFit", function () {
+        return [{ label: "AutoFit Contents", go: function () { onTable(env, function (t, z, all, i) { var room = roomFor(all, i); W.autoFit(t); if (total(t) > room) { fitTo(t, room); } return "Each column is as wide as its words need."; }); } },
+          { label: "AutoFit Window", go: function () { onTable(env, function (t, z, all, i) { fitTo(t, roomFor(all, i)); return "The table is now as wide as the text."; }); } }];
+      });
+    }
+    if (top.children.length > 1) { bars.appendChild(top); }
+    if (row.children.length > 1) { bars.appendChild(row); }
+    return null;
+  });
+
+  /* The first table (or number "n") is as in "is": out and in (points, 0 for no line), room (true: it is not wider than its column, "full": it is exactly as wide), row_height {"1": cm} ("all" for every row),
+     valign {"1": "center"} (row, or "all"), direction {"1,2": "up"} (row,column, or a row), style, sorted {col, type, dir}, after (points above the paragraph below the table) */
+  MORE.checks.table_is = function (c, paras) {
+    var t = W.tables(paras)[(c.n || 1) - 1], is = c.is_ || c.is, bad = "", last;
+    if (!t) { return "is not on your page yet"; }
+    last = K.sortCells({ cells: t.cells.slice() }).cells;
+    var name = function (x) { return "\u201c" + K.short(x.p.t || "an empty cell") + "\u201d"; }, VA = { "": "top", m: "center", b: "bottom" }, rows = function (key, x) { return key === "all" || String(x.r + 1) === key || x.r + 1 + "," + (x.c + 1) === key; };
+    Object.keys(is).some(function (k) {
+      var v = is[k];
+      if (k === "out" || k === "in") {
+        last.some(function (x) {
+          var w = weights(x), edge = [x.r === 0, x.c === 0, x.r + x.rs === t.rows, x.c + x.cs === t.w.length];
+          return w.some(function (q, n) { if (edge[n] === (k === "out") && q !== v) { bad = "has " + (q ? "a line of " + q + " pt" : "no line") + (k === "out" ? " on the outside, at " : " on the inside, at ") + name(x); } return !!bad; });
+        });
+      } else if (k === "room") {
+        var room = roomFor(paras, t.at), wide = total(t);
+        if (wide > room + 0.06) { bad = "is " + r2(wide) + " cm wide, but there is only room for " + r2(room) + " cm"; } else if (v === "full" && wide < room - 0.1) { bad = "is " + r2(wide) + " cm wide, but the text is " + r2(room) + " cm wide"; }
+      } else if (k === "row_height" || k === "valign" || k === "direction") {
+        Object.keys(v).some(function (key) {
+          return last.some(function (x) {
+            var o = W.readPara(x.p.f);
+            if (!rows(key, x)) { return false; }
+            if (k === "row_height" && Math.abs((o.rh || 0) - v[key]) > 0.01) { bad = "has " + (o.rh ? "a height of " + o.rh + " cm" : "no exact height") + " in row " + (x.r + 1); }
+            else if (k === "valign" && VA[o.va || ""] !== v[key]) { bad = "has " + name(x) + " at the " + VA[o.va || ""]; }
+            else if (k === "direction" && (o.td || "") !== v[key]) { bad = "has " + name(x) + ({ up: " reading up", dn: " reading down" }[o.td] || " reading across"); }
+            return !!bad;
+          });
+        });
+      } else if (k === "style") {
+        last.some(function (x) { var key = W.readPara(x.p.f).st || "", nm = key.indexOf("x-") === 0 ? key.slice(2).replace(/_/g, " ") : "Normal"; if (nm !== v) { bad = "has " + name(x) + " in the style " + nm; } return !!bad; });
+      } else if (k === "sorted") {
+        for (var r = 2; r < t.rows && !bad; r++) { var a = K.cellAt(t, r - 1, v.col - 1).p, b = K.cellAt(t, r, v.col - 1).p; if (compare(a.t, b.t, v.type || "text", v.dir || "up") > 0) { bad = "has \u201c" + a.t + "\u201d above \u201c" + b.t + "\u201d"; } }
+      } else if (k === "after") { var p = paras[t.at + t.n], sb = p ? W.readPara(p.f).sb : 0; if (sb !== v) { bad = "has " + sb + " pt below it"; } }
+      return !!bad;
+    });
+    return bad;
   };
 
   MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS;

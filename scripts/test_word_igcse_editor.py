@@ -48,6 +48,7 @@ def save(name, kind="docx", folder="Paper 2"): return ["c:saveas", f"f:name={nam
 def rep(a, b): return ["c:find", f"find:{a}", f"put:{b}", "b:Replace All"]
 def margins(*m): return ["c:margins", "b:Custom", *[f"f:m{k}={v}" for k, v in enumerate(m)], "B:OK"]
 FOOT = ["at:0", "c:info", "b:File Name", "at:1", "c:num", "b:Current Position: Page X", "at:2", "c:date", "x:auto", "B:OK"]
+ONLY = next((x[1:] for x in argv if x.startswith("=")), "")   # "=one-lesson" tests only that lesson
 JOBS = {1: [("the-document-task", 6, ["sel:The small room", "c:bold", *rep("clock", "watch"), "c:snip", "b:Close", *save("WATCHES")]),
             ("quick-recap-in-exam-words", 6, ["sel:Museum Garden", "c:font", "b:Georgia", "c:size", "B:20", "sel:free", "c:bold", "c:underline", "sel:2", "c:sup", *rep("guest", "visitor"), *margins(2, 2, 3, 3)]),
             ("open-an-rtf-file", 6, ["c:open", "b:workshop", *save("WORKSHOP PLAN")]),
@@ -74,14 +75,26 @@ JOBS[3] = [("which-break-and-why", 6, [*brk(2, "Section Breaks: Continuous"), *b
            ("one-landscape-page", 6, [*brk(2, "Section Breaks: Next Page"), *brk(5, "Section Breaks: Next Page"), "p:4", "c:orient", "b:Landscape"]),
            ("custom-margins-and-the-gutter", 6, ["c:paper", "b:A5", *margins(1.8, 1.8, 1.5, 1.5)[:-1], "f:gut=0.7", "B:OK"]),
            ("section-3-quiz-and-exam-task", 9, [*margins(2, 2, 2, 2)[:-1], "f:gut=0", "B:OK", *brk(2, "Section Breaks: Continuous"), *brk(11, "Section Breaks: Next Page"), "p:3", *more(2, 1.5, "f:to=sec"), "B:OK", *brk(7, "Column"), "p:14", "c:orient", "b:Landscape", *save("BEES3")])]
+def pbox(**v): return ["c:para", *[f"f:{k}={x}" for k, x in v.items()], "B:OK"]
+def tabs(*t): return ["c:tabs", *[x for a in t for x in (f"f:pos={a[1:]}", f"f:al={a[0]}", "B:Set")], "B:Close"]
+def adj(bp, tp): return ["c:adjust", f"f:bp={bp}", f"f:tp={tp}", "B:OK"]
+JOBS[4] = [("exact-spacing", 6, ["p:0", *pbox(al="center", sa=18), "p:1", *pbox(al="justify", ls=1.4, sa=10), "p:2", *pbox(al="justify", ls=1.4, sb=22)]),
+           ("indented-and-hanging-paragraphs", 6, ["p:1", *pbox(il=1.5, ir=1.5), "p:0", *pbox(sp="first", by=0.8), "row:2,3", *pbox(sp="hang", by=2.5)]),
+           ("left-center-and-right-tab-stops", 6, [*["sel:, ", "k:Tab"] * 6, "row:0,2", *tabs("l3", "r15")]),
+           ("decimal-tab-stops", 5, ["row:0,3", "c:tabs", "B:Clear All", "B:Close", *tabs("d8")]),
+           ("decimal-tab-stops", 6, ["row:0,3", *tabs("c6.5", "d12"), *pbox(sa=3)]),
+           ("bullets-with-exact-indents", 6, ["row:1,5", "c:bul", "b:➢", *adj(1.5, 2.2), *pbox(sa=0), "p:5", *pbox(sa=12)]),
+           ("numbered-lists-abc-and-roman", 6, ["row:0,5", "c:num2", "B:I, II, III", "row:1,2", "c:indent", "c:num2", "B:i, ii, iii", "row:4,5", "c:indent", "c:num2", "B:i, ii, iii"]),
+           ("sort-a-list-and-add-a-drop-cap", 6, ["row:3,7", "c:sort", "f:type=num", "f:dir=down", "B:OK", "p:1", "c:dropcap", "b:Dropped, 2 lines"]),
+           ("section-4-quiz-and-exam-task", 9, ["p:1", "c:dropcap", "b:Dropped, 3 lines", "row:3,6", "c:sort", "B:OK", "c:bul", "b:▪", *adj(1, 1.8), "row:8,10", *tabs("d9"), "row:12,17", "c:num2", "b:1, 2, 3 with a full", "row:13,14", "c:indent", "c:num2", "B:a, b, c", "row:16,17", "c:indent", "c:num2", "B:a, b, c", "p:18", *pbox(sp="hang", by=2.5, sb=12), *save("BOATRACE")])]
 async def main():
     bad = n = 0
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome")
-        for s in [int(x) for x in argv[1:]] or JOBS:
-            for les, step, acts in JOBS[s]:
+        for s in [int(x) for x in argv[1:] if x.isdigit()] or JOBS:
+            for les, step, acts in [j for j in JOBS[s] if not ONLY or j[0][:len(ONLY)] == ONLY]:
                 for w in (1280, 390):
-                    n += 1; c, pg = await T.page_(b, w, les, step); await run(pg, acts, w == 390)
+                    n += 1; print("  ", les, w, flush=True) if "-v" in argv else None; c, pg = await T.page_(b, w, les, step); await run(pg, acts, w == 390)
                     if not await T.submit(pg): bad += 1; print("FAIL", les, step + 1, w, await pg.locator(CUR + ".pc-check-msg").all_inner_texts()); await pg.screenshot(path=f"/tmp/fail-{les[:20]}-{w}.png")
                     if pg.errs: bad += 1; print("ERR", les, w, pg.errs[:2])
                     await c.close()

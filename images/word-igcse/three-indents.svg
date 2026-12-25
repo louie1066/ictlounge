@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three paragraphs beside the left margin. Left indent: all the lines move in. First line indent: only line 1 moves in. Hanging indent: line 1 stays at the margin, and the other lines move in</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where do the lines start?</text>
+  <rect x="24" y="62" width="592" height="124" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="96" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Left indent</text>
+  <rect x="272" y="74" width="328" height="100" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M290 80L290 168" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <path d="M330 92L580 92" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M330 113L580 113" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M330 134L580 134" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M330 155L470 155" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="42" y="128" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">All the lines move in.</text>
+  <text x="42" y="154" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="24" y="198" width="592" height="124" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="232" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">First line indent</text>
+  <rect x="272" y="210" width="328" height="100" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M290 216L290 304" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <path d="M330 228L580 228" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M290 249L580 249" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M290 270L580 270" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M290 291L470 291" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="42" y="264" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Only line 1 moves in.</text>
+  <text x="42" y="290" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <rect x="24" y="334" width="592" height="124" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="368" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Hanging indent</text>
+  <rect x="272" y="346" width="328" height="100" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M290 352L290 440" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <path d="M290 364L580 364" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M330 385L580 385" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M330 406L580 406" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M330 427L470 427" stroke="#1e293b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="42" y="400" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Line 1 stays, the</text>
+  <text x="42" y="426" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">others move in.</text>
+</svg>

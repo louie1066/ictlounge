@@ -176,6 +176,48 @@ def section_3():
         *[rect(x + 14, y, 18, 6, INK, INK, 1, 0) for x in (40, 350) for y in (150, 296)], left(56, 386, "Text is lost in the join.", 20), cross(264, 372, 1), left(366, 386, "All the text is there.", 20), tick(564, 380), text(320, 440, "Word adds the gutter to the left margin.", 21, bold=True)])
 
 
+def ruler(x, y, w, n, step):
+    return [rect(x, y, w, 26, "#f1f5f9", LINE, 2, 2), *[q for k in range(1, n) for q in (text(x + k * step, y + 19, str(k), 15), )]]
+
+
+def section_4():
+    pic("section-4-paragraphs-tabs-and-lists", "A price list with names on the left and prices lined up at the decimal point, and a list with square bullets", [
+        sheet(70, 14, 340, 312, True), text(240, 52, "Museum Shop", 25, bold=True), *[q for k, (a, b) in enumerate([("Map", "2.50"), ("Pocket clock", "14.75"), ("Pencil", "0.80")]) for q in (left(92, 94 + k * 32, a, 20), right(340, 94 + k * 32, b, 20, bold=True))], line(315, 66, 315, 76, WB, 3), line(315, 166, 315, 176, WB, 3),
+        *[q for k, a in enumerate(["Open every day", "Pay by card", "Ask for a bag"]) for q in (rect(112, 208 + k * 36, 11, 11, INK, INK, 1, 0), left(138, 221 + k * 36, a, 20))]])
+    write("paragraph-box", "The Paragraph box. Indentation has Left, Right and Special. Spacing has Before, After and Line spacing with the number at At. The small arrow in the corner of the Paragraph group opens it", [
+        rect(40, 20, 560, 330, "#f8fafc", WB, 4, 8), f'<path d="M42 58V28a8 8 0 0 1 8-8h540a8 8 0 0 1 8 8v30z" fill="{WB}"/>', left(58, 46, "Paragraph", 22, bold=True, fill="#ffffff"),
+        left(60, 94, "Indentation", 21, bold=True), *[q for (x, y, a, b) in ((60, 134, "Left:", "1 cm"), (60, 178, "Right:", "0 cm"), (330, 134, "Special:", "Hanging"), (330, 178, "By:", "1.5 cm")) for q in (left(x, y, a, 20), rect(x + 90, y - 25, 130, 36), left(x + 102, y, b, 20))],
+        left(60, 228, "Spacing", 21, bold=True), *[q for (x, y, a, b) in ((60, 268, "Before:", "12 pt"), (60, 312, "After:", "6 pt"), (330, 268, "Line:", "Multiple"), (330, 312, "At:", "1.25")) for q in (left(x, y, a, 20), rect(x + 90, y - 25, 130, 36, "#dbeafe"), left(x + 102, y, b, 20, bold=True))],
+        rect(40, 372, 240, 88), text(150, 444, "Paragraph", 20), line(40, 416, 280, 416, LINE, 2), f'<path d="M250 428h12v12m0 0l-14 -14" fill="none" stroke="{WB}" stroke-width="4"/>', f'<circle cx="256" cy="434" r="20" fill="none" stroke="{RED[1]}" stroke-width="4"/>', left(304, 410, "Click the small arrow in the", 21), left(304, 440, "corner of the group to open it.", 21)])
+    p = [head("Where do the lines start?")]
+    for k, (n, a, b, col) in enumerate([("Left indent", 40, 40, BLUE), ("First line indent", 40, 0, GREEN), ("Hanging indent", 0, 40, AMBER)]):
+        y = 62 + k * 136
+        p += [box(24, y, 592, 124, col, rx=10), left(42, y + 34, n, 23, bold=True), rect(272, y + 12, 328, 100), line(290, y + 18, 290, y + 106, "#94a3b8", 2, "4 5"), *[line(290 + (a if j == 0 else b), y + 30 + j * 21, 580 if j < 3 else 470, y + 30 + j * 21, INK, 6) for j in range(4)],
+              left(42, y + 66, ("All the lines move in.", "Only line 1 moves in.", "Line 1 stays, the")[k], 19), left(42, y + 92, ("", "", "others move in.")[k], 19)]
+    write("three-indents", "Three paragraphs beside the left margin. Left indent: all the lines move in. First line indent: only line 1 moves in. Hanging indent: line 1 stays at the margin, and the other lines move in", p)
+    p = [head("Four kinds of tab stops"), sheet(24, 60, 592, 214, True)]
+    for x, n, ws, an in ((60, "Left", ("Map", "Pencil", "Clock"), "start"), (226, "Center", ("red", "yellow", "blue"), "middle"), (392, "Right", ("9", "120", "48"), "end")):
+        p += [line(x, 102, x, 118, WB, 3), line(x, 238, x, 260, WB, 3), text(x, 92, n, 20, bold=True, anchor=an if an != "middle" else "middle"), *[text(x, 142 + k * 42, w, 22, anchor=an) for k, w in enumerate(ws)]]
+    p += [line(530, 102, 530, 118, WB, 3), line(530, 238, 530, 260, WB, 3), text(530, 92, "Decimal", 20, bold=True), *[q for k, (a, b) in enumerate((("2", "50"), ("0", "8"), ("14", "75"))) for q in (right(527, 142 + k * 42, a, 22), left(527, 142 + k * 42, "." + b, 22))]]
+    for k, (a, b) in enumerate([("Left", "The text starts at the stop."), ("Center", "The middle of the text is at the stop."), ("Right", "The text ends at the stop."), ("Decimal", "The decimal points are at the stop.")]):
+        p += [left(40, 316 + k * 40, a, 21, bold=True), left(150, 316 + k * 40, b, 21)]
+    write("four-tab-stops", "Four columns of text, each with another kind of tab stop. Left: the text starts at the stop. Center: the middle of the text is at the stop. Right: the text ends at the stop. Decimal: the decimal points of the numbers are at the stop", p)
+    write("bullet-position", "A bullet list beside a ruler. The bullet is 1.5 centimeters from the left margin, and the text starts at 2.5 centimeters. The box Adjust List Indents has Bullet position 1.5 cm and Text indent 2.5 cm", [
+        head("Bullet at 1.5 cm, text at 2.5 cm"), sheet(24, 60, 592, 210, True), line(60, 60, 60, 270, "#64748b", 2, "5 5"), *ruler(60, 74, 530, 5, 110), line(225, 100, 225, 250, RED[1], 2, "4 5"), line(335, 100, 335, 250, WB, 2, "4 5"),
+        *[q for k, w in enumerate(("Clocks", "Watches", "Bells")) for q in (rect(225, 128 + k * 40, 13, 13, INK, INK, 1, 0), left(335, 142 + k * 40, w, 23))], left(66, 142, "margin", 17), arrow("M62 200H219", RED[1], width=3), left(110, 192, "1.5 cm", 19, bold=True, fill=RED[1]),
+        rect(100, 296, 440, 164, "#f8fafc", WB, 3, 8), left(120, 328, "Adjust List Indents", 21, bold=True), left(120, 372, "Bullet position:", 20), rect(300, 346, 120, 38, "#fee2e2", RED[1]), left(314, 372, "1.5 cm", 20, bold=True), left(120, 424, "Text indent:", 20), rect(300, 398, 120, 38, "#dbeafe", WB), left(314, 424, "2.5 cm", 20, bold=True)])
+    p = [head("Choose how the list counts")]
+    for k, (n, m) in enumerate([("1, 2, 3", ("1.", "2.", "3.")), ("a, b, c", ("a.", "b.", "c.")), ("i, ii, iii", ("i.", "ii.", "iii."))]):
+        x = 24 + k * 202
+        p += [sheet(x, 62, 188, 190, k == 2), text(x + 94, 96, n, 23, bold=True), *[q for j, w in enumerate(m) for q in (left(x + 24, 140 + j * 40, w, 22, bold=True), line(x + 66, 133 + j * 40, x + 164, 133 + j * 40, "#94a3b8", 5))]]
+    p += [sheet(24, 274, 288, 186), left(44, 310, "1.  Before the race", 21, bold=True), left(82, 342, "a.  Fold the boat", 20), left(82, 372, "b.  Write your name", 20), left(44, 406, "2.  On the day", 21, bold=True), left(82, 438, "a.  Come at nine", 20), *card(328, 274, 288, 186, GREEN, "A sub-list", "Click Increase Indent.", "The sub-list has its", "own kind of number,", "and it starts again at a.")]
+    write("number-formats", "Three lists that count in different ways: 1, 2, 3, then a, b, c, then i, ii, iii. Below, a numbered list with a sub-list that counts a, b under each number", p)
+    write("sort-and-drop-cap", "Left, a list in any order, tree, boat, lamp, bell, and the same list sorted in ascending order: bell, boat, lamp, tree. Right, a paragraph that starts with a drop cap, a letter T that is three lines high", [
+        head("Sort a list, and start with a big letter"), sheet(24, 64, 130, 210), *[left(44, 108 + k * 44, w, 23) for k, w in enumerate(("tree", "boat", "lamp", "bell"))], arrow("M162 168H196", width=5), sheet(206, 64, 130, 210, True), *[left(226, 108 + k * 44, w, 23, bold=True) for k, w in enumerate(("bell", "boat", "lamp", "tree"))], text(180, 304, "Ascending: A to Z", 20, bold=True),
+        sheet(356, 64, 260, 210, True), text(400, 160, "T", 92, bold=True, fill=WB), *[line(442, 96 + k * 26, 596, 96 + k * 26, "#94a3b8", 6) for k in range(3)], *rows(376, 188, 220, 4, 22, sw=6), text(486, 304, "Drop cap: 3 lines", 20, bold=True),
+        *card(24, 330, 288, 126, BLUE, "Ascending", "A to Z, 1 to 9", "the oldest date first"), *card(328, 330, 288, 126, AMBER, "Descending", "Z to A, 9 to 1", "the newest date first")])
+
+
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_")]:
         f()

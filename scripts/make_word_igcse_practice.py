@@ -278,6 +278,15 @@ def build(page, title, name):
         o = words(f)
         if "li" not in o:
             numbering(None)
+        if "dc" in o:   # a drop cap is a paragraph of its own, in a frame, as Word makes it
+            size, n = float(words(keys.get(o.get("st"), ("", "", ""))[1]).get("s", 12)), int(o["dc"])
+            c = d.add_paragraph()
+            ppr = c._p.get_or_add_pPr()
+            element("w:keepNext", ppr)
+            element("w:framePr", ppr, dropCap="drop", lines=n, wrap="around", vAnchor="text", hAnchor="text")
+            element("w:spacing", ppr, before=0, after=0, line=round(size * 1.4 * n * 20), lineRule="exact")
+            c.add_run(q["t"][0]).font.size = Pt(round(size * 1.4 * n * 1.02))
+            q = {**q, "t": q["t"][1:], "m": [[k - (j == 0), l] for j, (k, l) in enumerate(q.get("m") or [[len(q["t"]), ""]])]}
         p = d.add_paragraph()
         if newpage or breakcol:
             p.add_run().add_break(WD_BREAK.PAGE if newpage else WD_BREAK.COLUMN)
@@ -286,6 +295,10 @@ def build(page, title, name):
         p.style = d.styles[base[0]]
         have = words(base[2])
         shape(p._p.get_or_add_pPr(), " ".join(k if v is True else f"{k}:{v}" for k, v in o.items() if have.get(k) != v), numbering)
+        nxt = paras[i + 1] if i + 1 < len(paras) else {}
+        near = p._p.pPr.find(qn("w:contextualSpacing"))
+        if near is not None and "li" not in words(nxt.get("f", "")):   # the space after a list stays
+            p._p.pPr.remove(near)
         if not len(p._p.pPr):
             p._p.remove(p._p.pPr)
         runs(p, q, base[1])
@@ -359,6 +372,13 @@ def section_3():
     step = exam(3)
     build(step["doc"], "Rooftop Bees (practice)", "section-3-practice.docx")
     build(step["finish"], "Rooftop Bees (model answer)", "section-3-model-answer.docx")
+
+
+def section_4():
+    """Paper Boat Race, before and after."""
+    step = exam(4)
+    build(step["doc"], "Paper Boat Race (practice)", "section-4-practice.docx")
+    build(step["finish"], "Paper Boat Race (model answer)", "section-4-model-answer.docx")
 
 
 if __name__ == "__main__":

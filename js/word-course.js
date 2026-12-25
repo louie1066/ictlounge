@@ -1424,7 +1424,7 @@
     var android = /Android/i.test(navigator.userAgent);
     var has = function (t) { return (cfg.tools || []).indexOf(t) >= 0; }, hits = [], hit = null, ignored = {}, spells = !!(cfg.spell || cfg.grammar);
     var tableAny = ["table", "rows", "width", "merge", "design"].some(has) || start.some(function (p) { return p.c; });
-    var tabKey = has("indent") || has("tab") || has("list") || tableAny, leaving = false;   // the Tab key works on the page, until Esc is pressed
+    var tabKey = has("indent") || has("tab") || has("list") || tableAny || !!MORE && (has("tabs") || has("bullets")), leaving = false;   // the Tab key works on the page, until Esc is pressed
 
     // --- The window: title bar, buttons, page, status bar
     var root = elx("div", "wd" + (o.task ? " wd--task" : ""));
@@ -1554,7 +1554,7 @@
       return k < 0 ? lineHtml(t, null) : '<span class="wd-toc-t">' + escHtml(t.slice(0, k)) + '</span><span class="wd-toc-dots">\t</span><span>' + escHtml(t.slice(k + 1)) + "</span>";
     }
     function bitHtml(bit) { if (bit.indexOf(BRK) >= 0) { return bit.split(BRK).map(bitHtml).join('<span class="wd-brk" data-brk="" contenteditable="false"></span>'); } return picTools.bar ? wordHtml(bit).replace(/\ufffc/g, function () { var o = picQueue.shift(); return o ? picHtml(o) : ""; }) : wordHtml(bit); }
-    function wordHtml(bit) { return marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
+    function wordHtml(bit) { return MORE ? (marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>') : escHtml(bit)).replace(/\t/g, '<span class="wd-tabx' + (marks ? " wd-tab" : "") + '">\t</span>') : marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
     function paint() {   // the classes for each paragraph: looks, spelling marks and found words. null where there are none
       var all = paras.map(function (p) { return p.m ? unpack(p).map(lookClass) : null; });
       var add = function (h, cls) {

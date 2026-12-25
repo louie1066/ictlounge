@@ -11709,6 +11709,9 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .wd-page.has-marks .wd-brk[data-name]::after { content: attr(data-name); }
 .wd-page.is-flow .wd-brkline { height: 0; line-height: 1; }
 .wd-page.is-flow.has-marks .wd-brkline { z-index: 1; margin-top: -0.5em; font-size: 0.8em; }
+.wd-tabx { display: inline-block; overflow: hidden; white-space: pre; height: 1em; vertical-align: text-bottom; text-indent: 0; line-height: 1; }
+.wd-page.has-marks .wd-tabx.wd-tab::before { left: 0; }
+.wd-dc-2:not(.is-split)::first-letter { float: left; padding-right: 0.08em; font-size: 2.95em; line-height: 0.88; } .wd-dc-3:not(.is-split)::first-letter { float: left; padding-right: 0.08em; font-size: 4.8em; line-height: 0.82; } .wd-dc-4:not(.is-split)::first-letter { float: left; padding-right: 0.08em; font-size: 6.7em; line-height: 0.8; }
 .wd-exbars { display: flex; flex-wrap: wrap; background: var(--surface); border-bottom: 1px solid var(--wd-line); }
 .wd-exbars .wd-ribbon { flex: 0 1 auto; border-bottom: 0; }
 .wd-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 14px; margin: 0 0 8px; }
