@@ -45,7 +45,7 @@ COURSE = {
             {"ask": "A cell should accept only whole numbers from 1 to 5. Which tool do you use?", "options": ["Data Validation", "Conditional Formatting", "Filter", "Number Format"], "skill": "Data validation", "href": M + "VALID_LINK"},
         ],
     },
-    "next_course": {"href": "../sql-course/index.html", "label": "Next: SQL Basic"},   # the last lesson links to Excel Expert too: make it the main button when that course is finished
+    "next_course": {"href": "../excel-expert/index.html", "label": "Next: Excel Expert", "also": {"href": "../sql-course/index.html", "label": "Or go to SQL Basic"}},
     "sections": [
         {"number": 1, "title": "Bigger Workbooks", "summary": "Fill a grid with one formula, work across sheets, freeze headings, add notes, and protect cells, sheets and workbooks.",
          "picture": {"src": "excel-advanced/section-1-bigger-workbooks.svg", "width": 480, "height": 340,

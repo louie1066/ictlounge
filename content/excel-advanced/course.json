@@ -112,8 +112,12 @@
   ]
  },
  "next_course": {
-  "href": "../sql-course/index.html",
-  "label": "Next: SQL Basic"
+  "href": "../excel-expert/index.html",
+  "label": "Next: Excel Expert",
+  "also": {
+   "href": "../sql-course/index.html",
+   "label": "Or go to SQL Basic"
+  }
  },
  "sections": [
   {
@@ -216,12 +220,7 @@
    "practice": {
     "file": "excel-advanced/section-6-practice.xlsx",
     "answer": "excel-advanced/section-6-model-answer.xlsx",
-    "data": "excel-advanced/section-6-desk.txt",
-    "pack": {
-     "file": "data-packs/clean-up-the-shop-sales-pack.zip",
-     "title": "Clean Up the Shop Sales",
-     "text": "has 250 shop orders with 29 mistakes to fix, a worksheet, a help sheet and the answers."
-    }
+    "data": "excel-advanced/section-6-desk.txt"
    }
   },
   {
