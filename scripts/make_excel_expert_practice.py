@@ -852,7 +852,7 @@ def section_10():
               "4.3": "Copy the code from sheet 4.3. Press Alt + F11, choose Insert > Module and paste it. You need Excel on a computer.",
               "5.2": "First make a pivot table: Kind in Rows, and Sales in Values two times.", "5.3": "First make a pivot table: Kind in Rows and Sales in Values."},
         "B": {"4.3": "First make a pivot table: Room type in Rows and Paid in Values.", "4.4": "First make a pivot table: Age in Rows and Paid in Values.", "5.1": "First make a pivot table: Room type in Rows and Paid in Values."}}
-    after = {"A": {"2.3": "This setting works for all of Excel. When you have checked your answer, set it back to Automatic."}, "B": {"3.2": "If the number does not change, press F9."}}
+    after = {"A": {"2.3": "This setting works for all of Excel. When you have checked your answer, set it back to Automatic."}, "B": {"3.2": "If the number does not change, open Bills.xlsx too, refresh the link again and press F9."}}
     intro = {
         "A": ["Save this file and Suppliers.xlsx in the same folder."],
         "B": ["Save this file and Bills.xlsx in the same folder. Close all other Excel files before you open this one, because task 3.1 needs its calculation setting.",
