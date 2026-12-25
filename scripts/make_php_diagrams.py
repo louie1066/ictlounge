@@ -292,6 +292,118 @@ def section_2():
     write("php-text-functions.svg", "What goes into strlen, strtoupper, trim and str_replace, and what comes out", parts)
 
 
+def section_3():
+    dark = lambda x, y, w, h, pieces, s: [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0b1220"/>',   # noqa: E731
+                                          line(x + w / 2 - sum(len(t) for t, _ in pieces) * 0.602 * s / 2, y + h / 2 + s * 0.34, pieces, s)]
+
+    # 1. The four operators
+    parts = [text(320, 42, "Four signs for sums", size=26, bold=True)]
+    for k, (sign, word, out, col) in enumerate((("+", "add", "15", BLUE), ("-", "take away", "5", PURPLE), ("*", "multiply", "50", GREEN), ("/", "divide", "2", AMBER))):
+        y = 66 + k * 92
+        parts += [box(20, y, 600, 80, col, rx=12), text(66, y + 54, sign, size=42, bold=True, mono=True), text(112, y + 48, word, size=23, bold=True, anchor="start"),
+                  *dark(270, y + 14, 190, 52, [("10 ", PUN), (sign, PH), (" 5", PUN)], 27), arrow(f"M470 {y + 40}H506"), text(562, y + 50, out, size=32, bold=True)]
+    parts.append(text(320, 462, "Use a star and a slash, not x and \u00f7.", size=21, bold=True))
+    write("php-operators.svg", "The four operators: plus, minus, star and forward slash", parts)
+
+    # 2. The order of a sum, with and without brackets
+    parts = [text(320, 42, "Which part comes first?", size=26, bold=True)]
+    for x, name, a, b, c, mid, out, first, col in ((20, "No brackets", "10 + ", "5 * 2", "", "10 + 10", "20", "PHP multiplies first", BLUE), (330, "Brackets", "", "(10 + 5)", " * 2", "15 * 2", "30", "PHP starts in the brackets", GREEN)):
+        parts += [box(x, 66, 290, 338, col, rx=12), text(x + 145, 100, name, size=22, bold=True, fill=col[1]), *dark(x + 20, 114, 250, 58, [(a, PUN), (b, V), (c, PUN)], 26),
+                  text(x + 145, 204, first, size=19), arrow(f"M{x + 145} 216V244"), *dark(x + 60, 252, 170, 52, [(mid, PUN)], 26), arrow(f"M{x + 145} 310V338"), text(x + 145, 384, out, size=42, bold=True)]
+    parts.append(text(320, 450, "The yellow part is worked out first.", size=21, bold=True))
+    write("php-order-of-sums.svg", "Brackets change which part of a sum PHP works out first", parts)
+
+    # 3. / and intdiv and %
+    parts = [text(320, 42, "Three ways to divide 17 by 5", size=26, bold=True)]
+    for k, (code, out, note, col) in enumerate((([("17 / 5", PUN)], "3.4", "the exact answer", BLUE), ([("intdiv", PH), ("(17, 5)", PUN)], "3", "the full boxes", GREEN), ([("17 % 5", PUN)], "2", "what is left", AMBER))):
+        y = 68 + k * 118
+        parts += [box(20, y, 600, 102, col, rx=12), *dark(36, y + 22, 264, 58, code, 27), arrow(f"M308 {y + 51}H346"), text(394, y + 65, out, size=40, bold=True), text(446, y + 58, note, size=20, bold=True, anchor="start", fill=col[1])]
+    parts.append(text(320, 456, "Choose the one that answers your question.", size=21, bold=True))
+    write("php-divide-three-ways.svg", "Slash gives 3.4, intdiv gives 3 and modulo gives 2", parts)
+
+    # 4. 17 games in boxes of 5
+    parts = [text(320, 42, "17 games, 5 in each box", size=26, bold=True)]
+    dot = lambda x, y, col: f'<rect x="{x - 13}" y="{y - 13}" width="26" height="26" rx="5" fill="{col}"/>'   # noqa: E731
+    for k in range(3):
+        x = 20 + k * 150
+        parts += [box(x, 84, 136, 130, GREEN, rx=10), *[dot(x + 68 + dx, 149 + dy, GREEN[1]) for dx, dy in ((-36, -30), (36, -30), (0, 0), (-36, 30), (36, 30))], text(x + 68, 242, f"box {k + 1}", size=20, bold=True)]
+    parts += [f'<rect x="478" y="84" width="142" height="130" rx="10" fill="none" stroke="{AMBER[1]}" stroke-width="3" stroke-dasharray="9 7"/>', dot(525, 149, AMBER[1]), dot(573, 149, AMBER[1]), text(549, 242, "left over", size=20, bold=True),
+              box(20, 280, 436, 132, GREEN, rx=12), *dark(40, 298, 396, 56, [("intdiv", PH), ("(17, 5)", PUN)], 27), text(238, 394, "3 full boxes", size=25, bold=True),
+              box(478, 280, 142, 132, AMBER, rx=12), *dark(488, 298, 122, 56, [("17 % 5", PUN)], 24), text(549, 394, "2 left", size=25, bold=True),
+              text(320, 456, "3 boxes of 5 is 15, and 2 more is 17.", size=21, bold=True)]
+    write("php-boxes-left.svg", "17 games fill three boxes of 5, and 2 games are left over", parts)
+
+    # 5. A running total
+    parts = [text(320, 42, "The total grows", size=26, bold=True)]
+    for k, (code, val, note) in enumerate(((" = 0;", "0", "start at 0"), (" += 20;", "20", "0 + 20"), (" += 15;", "35", "20 + 15"))):
+        y = 92 + k * 120
+        parts += [*code_panel(24, y + 6, 262, 60, [[("$total", V), (code, PUN)]], size=24, pad=16), arrow(f"M294 {y + 36}H344"), *var_box(356, y, 150, 76, "$total", val, 32), text(518, y + 46, note, size=20, bold=True, anchor="start")]
+    parts.append(text(320, 458, "+= adds to the value that is already there.", size=21, bold=True))
+    write("php-running-total.svg", "A running total starts at 0 and grows to 20 and then to 35", parts)
+
+    # 6. Short ways to change a number
+    parts = [text(320, 42, "$n holds 5. What happens?", size=26, bold=True)]
+    for k, (code, note, out, col) in enumerate((("$n += 2;", "adds 2", "7", BLUE), ("$n -= 2;", "takes 2 away", "3", PURPLE), ("$n++;", "adds 1", "6", GREEN), ("$n--;", "takes 1 away", "4", AMBER))):
+        y = 66 + k * 92
+        parts += [box(20, y, 600, 80, col, rx=12), *dark(36, y + 13, 190, 54, [("$n", V), (code[2:], PUN)], 27), text(250, y + 49, note, size=23, bold=True, anchor="start"), arrow(f"M446 {y + 40}H500"), text(556, y + 53, out, size=36, bold=True)]
+    parts.append(text(320, 462, "Each line keeps the new value in $n.", size=21, bold=True))
+    write("php-short-sums.svg", "What +=, -=, ++ and -- do to a variable that holds 5", parts)
+
+    # 7. The parts of number_format
+    s = 30
+    x = 320 - 22 * 0.602 * s / 2
+    write("php-number-format.svg", "number_format takes a number and a number of decimal places, and gives back neat text", [
+        text(320, 42, "The parts of number_format", size=26, bold=True),
+        box(70, 66, 250, 56, BLUE, rx=10), text(195, 102, "The number", size=22, bold=True), arrow(f"M300 122V146H{at(x, s, 15)}V163", color=BLUE[1], width=3),
+        box(370, 66, 250, 56, GREEN, rx=10), text(495, 102, "Decimal places", size=22, bold=True), arrow(f"M{at(x, s, 20)} 122V163", color=GREEN[1], width=3),
+        '<rect x="60" y="166" width="520" height="80" rx="12" fill="#0b1220"/>', line(x, 216, [("number_format", PH), ("(", PUN), ("1250", V), (", ", PUN), ("2", STR), (")", PUN)], s),
+        arrow("M320 252V288"), text(340, 276, "gives back", size=20, bold=True, anchor="start"),
+        box(180, 298, 280, 84, AMBER, rx=10), text(320, 356, "1,250.00", size=44, bold=True),
+        text(320, 424, "A comma for thousands,", size=22, bold=True), text(320, 456, "and two digits after the point.", size=21)])
+
+    # 8. Sums first, format last
+    parts = [text(320, 42, "Sums first, format last", size=26, bold=True)]
+    for k, (n, name, code, out, col) in enumerate((("1", "Do the sums", [("24.9 * 3", PUN)], "74.7", BLUE), ("2", "Format", [("number_format", PH)], "74.70", PURPLE), ("3", "Show", [('"$"', STR), (" . ", PUN), ("$show", V)], "$74.70", GREEN))):
+        y = 68 + k * 122
+        parts += [box(20, y, 600, 100, col, rx=12), f'<circle cx="54" cy="{y + 50}" r="20" fill="{col[1]}"/>', text(54, y + 58, n, size=23, bold=True, fill="#ffffff"), text(88, y + 58, name, size=22, bold=True, anchor="start"),
+                  *dark(242, y + 22, 204, 56, code, 24), text(536, y + 62, out, size=32, bold=True)]
+        if k:
+            parts.append(arrow(f"M536 {y - 22}V{y + 20}"))
+    parts.append(text(320, 456, "A formatted price is for people, not for sums.", size=21, bold=True))
+    write("php-format-last.svg", "First do the sums, then format the price, then show it", parts)
+
+    # 9. Rounding on a number line
+    px = lambda v: 70 + (v - 4) * 500   # noqa: E731
+    parts = [text(320, 42, "Which whole number is nearest?", size=26, bold=True), f'<path d="M50 230H590" stroke="{INK}" stroke-width="4"/>']
+    for k in range(11):
+        big = k in (0, 5, 10)
+        parts.append(f'<path d="M{px(4 + k / 10):.0f} {216 if big else 222}V{244 if big else 238}" stroke="{INK}" stroke-width="{4 if big else 2}"/>')
+    parts += [text(70, 278, "4", size=32, bold=True), text(570, 278, "5", size=32, bold=True), text(320, 272, "the middle", size=19)]
+    for v, to, col, y in ((4.4, 4, BLUE, 150), (4.5, 5, PURPLE, 90), (4.8, 5, GREEN, 150)):
+        c = px(v)
+        parts += [f'<path d="M{c:.0f} {y + 34}V212" stroke="{col[1]}" stroke-width="3" stroke-dasharray="6 5"/>', f'<circle cx="{c:.0f}" cy="230" r="9" fill="{col[1]}"/>', box(c - 38, y - 6, 76, 40, col, rx=8), text(c, y + 22, str(v), size=23, bold=True)]
+    for k, (a, b, col) in enumerate((("round(4.4)", "4", BLUE), ("round(4.5)", "5", PURPLE), ("round(4.8)", "5", GREEN))):
+        parts += [box(20 + k * 204, 306, 192, 104, col, rx=10), text(116 + k * 204, 340, a, size=22, bold=True, mono=True), text(116 + k * 204, 394, b, size=40, bold=True)]
+    parts.append(text(320, 454, "Halves round up.", size=21, bold=True))
+    write("php-round-line.svg", "On a number line, 4.4 is nearer to 4, and 4.5 and 4.8 round to 5", parts)
+
+    # 10. A random number from a range
+    s = 34
+    x = 320 - 16 * 0.602 * s / 2
+    parts = [text(320, 42, "PHP picks a number", size=26, bold=True),
+             box(60, 66, 230, 56, BLUE, rx=10), text(175, 102, "Smallest number", size=21, bold=True), arrow(f"M240 122V144H{at(x, s, 11)}V163", color=BLUE[1], width=3),
+             box(380, 66, 230, 56, GREEN, rx=10), text(495, 102, "Largest number", size=21, bold=True), arrow(f"M{at(x, s, 14)} 122V163", color=GREEN[1], width=3),
+             '<rect x="110" y="166" width="420" height="78" rx="12" fill="#0b1220"/>', line(x, 216, [("random_int", PH), ("(", PUN), ("1", V), (", ", PUN), ("6", STR), (")", PUN)], s)]
+    for n in range(1, 7):
+        x, hit = 26 + (n - 1) * 100, n == 4
+        parts += [box(x, 296, 88, 88, AMBER if hit else WHITE, rx=12), text(x + 44, 354, str(n), size=38, bold=True)]
+        if hit:
+            parts += [arrow(f"M{x + 44} 250V288"), text(x + 60, 278, "this time", size=19, bold=True, anchor="start")]
+    parts += [text(320, 424, "It can pick any of these, 1 and 6 too.", size=22, bold=True), text(320, 456, "Run the page again, and PHP picks again.", size=20)]
+    write("php-random-range.svg", "random_int(1, 6) picks one whole number from 1 to 6", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()

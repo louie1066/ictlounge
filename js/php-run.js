@@ -182,6 +182,12 @@
       if (/^(let|var|const|int|string)$/i.test(prev.v)) { return { line: prev.line, html: "PHP does not use " + chip(prev.v) + " to make a variable. Start with the dollar sign." }; }
       return { line: prev.line, html: "PHP does not know the word " + chip(prev.v) + "." + (w ? " Did you mean " + chip(w) + "?" : " Check the spelling.") };
     }
+    if (tok && ends(prev) && prev.t !== "str" && /^[xX\u00d7\u00f7\u2212\u2013\u2014]$/.test(tok.v)) {   // 5 x 3, 6 \u00f7 2, 5 \u2013 3
+      return { line: line, html: /[xX\u00d7]/.test(tok.v) ? "To multiply, use a star " + chip("*") + ", not " + chip(tok.v) + "." : tok.v === "\u00f7" ? "To divide, use a forward slash " + chip("/") + ", not " + chip(tok.v) + "." : "This dash is too long for PHP. Type a plain minus sign " + chip("-") + "." };
+    }
+    if (tok && prev && tok.v === "=" && /^[-+*\/.]$/.test(prev.v) && prev.e < tok.s) {   // $total + = 5
+      return { line: line, html: "Write " + chip(prev.v + "=") + " with no space in it." };
+    }
     if (ends(prev) && (!tok || /^(word|var|id|str|num)$/.test(tok.t) || tok.v === "}")) {
       if (tok && tok.v === "}" && tok.line === prev.last) { return { line: line, html: "Something is missing before " + chip("}") + ". Add a semicolon " + chip(";") + "." }; }
       if (!tok || tok.line > prev.last) {
@@ -240,6 +246,8 @@
       if (m[2] === "+" && (m[1] === "string" || m[3] === "string")) { return out("PHP cannot add text with " + chip("+") + ". To join text, use a dot: " + chip(".") + "."); }
       return out("PHP cannot use " + chip(m[2]) + " with " + kind(m[1]) + " and " + kind(m[3]) + ". Check the values on this line.");
     }
+    if (/^(?:ValueError: )?random_int\(\): Argument #1.*less than or equal/.test(text)) { return out("Put the smallest number first in " + chip("random_int()") + ", such as " + chip("random_int(1, 6)") + "."); }
+    if ((m = /Implicit conversion from float(?:-string)? "?([\d.-]+)"? to int/.exec(text))) { return out("This line needs whole numbers, but " + chip(m[1]) + " has a decimal part. Use whole numbers, or " + chip("round()") + " the number first."); }
     if (/A non-numeric value|A well formed/.test(text)) { return out("This line does maths with a value that is not only a number, such as " + chip("\"5 apples\"") + ". Use a plain number."); }
     if ((m = /Undefined array key ("?)([^"]*)\1/.exec(text))) {
       return out("There is no item " + chip(m[1] + m[2] + m[1]) + " in this array." + (m[1] ? " Check the spelling of the key." : " The first item is number 0, so the last one is one less than the count."));
@@ -287,6 +295,10 @@
       }
       if (k.t === "str" && k.v[0] === "'" && (m = /\$[A-Za-z_]\w*/.exec(k.v)) && toks.some(function (x) { return x.t === "var" && x.v === m[0]; })) {
         list.push({ line: k.line, html: "In single quotes, " + chip(m[0]) + " is printed as it is. Use double quotes to print its value." });
+      }
+      var sign = toks[i + 1], after = toks[i + 2];
+      if (k.v === "=" && k.t === "op" && sign && after && sign.s === k.e && (sign.v === "+" || sign.v === "-" && after.s > sign.e)) {   // $total =+ 5
+        list.push({ line: k.line, html: chip("=" + sign.v) + " puts in a new value, and the old one is lost. To " + (sign.v === "+" ? "add to" : "take away from") + " the value, write " + chip(sign.v + "=") + "." });
       }
       if (k.t === "word" && /^(if|elseif|while)$/i.test(k.v)) {   // if ($a = 5)
         for (var j = i + 1, open = 0; j < toks.length; j++) {

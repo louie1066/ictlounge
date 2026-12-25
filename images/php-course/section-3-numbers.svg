@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A sum, 24.9 times 3, goes into a shop receipt. The receipt shows a total of $74.70.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="66" width="190" height="62" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="115" y="106" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">24.9 * 3</text>
+  <rect x="20" y="172" width="190" height="62" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="115" y="211" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">number_format</text>
+  <path d="M115 134V164" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M216 203H262" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M272 40H460V250L441 236L422 250L403 236L384 250L366 236L347 250L328 236L309 250L290 236L272 250Z" fill="#ffffff" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="366" y="84" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700">Receipt</text>
+  <path d="M292 104H440M292 128H400" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="366" y="194" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700">$74.70</text>
+  <text x="240" y="306" font-size="24" text-anchor="middle" fill="#475569" font-weight="700">Do the sum, then show the price</text>
+</svg>

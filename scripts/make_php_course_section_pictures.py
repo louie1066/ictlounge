@@ -25,5 +25,16 @@ p.text(364, 186, "Lava Maze", 24, True); p.text(364, 222, "24.99", 24)
 p.text(240, 306, "One value, used on the page", 24, True, fill=LINE)
 c.add(2, "section-2-variables-and-text.svg", p)
 
+# 3 Numbers
+p = Pic("A sum, 24.9 times 3, goes into a shop receipt. The receipt shows a total of $74.70.")
+p.rect(20, 66, 190, 62, AMBER, 10); p.text(115, 106, "24.9 * 3", 28, True, True)
+p.rect(20, 172, 190, 62, PURPLE, 10); p.text(115, 211, "number_format", 21, True, True)
+p.line("M115 134V164"); p.line("M216 203H262")
+p.path("M272 40H460V250L441 236L422 250L403 236L384 250L366 236L347 250L328 236L309 250L290 236L272 250Z", LINE, "#ffffff", 4)
+p.text(366, 84, "Receipt", 26, True); p.path("M292 104H440M292 128H400", LINE, sw=4)
+p.text(366, 194, "$74.70", 38, True)
+p.text(240, 306, "Do the sum, then show the price", 24, True, fill=LINE)
+c.add(3, "section-3-numbers.svg", p)
+
 if __name__ == "__main__":
     c.patch()
