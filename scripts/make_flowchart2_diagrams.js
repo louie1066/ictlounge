@@ -279,4 +279,25 @@ save("jobs-and-marks", marked([["The bus begins with 0 people", COLOURS.process]
   const row = (y, l, title, good) => (good ? tick : cross)(36, y + 8) + text(64, y + 18, title, { size: 29, fill: good ? GREEN : RED }) + l.map((v, i) => rect(64 + i * 128, y + 34, 128, 62, good ? COLOURS.terminator : ["#fef2f2", RED], { rx: 4 }) + mid(128 + i * 128, y + 76, v, { size: 33 })).join("");
   save("sorted-or-not", row(20, [12, 19, 25, 34], "Sorted: ascending", true) + row(156, [34, 25, 19, 12], "Sorted: descending", true) + row(292, [25, 12, 34, 19], "Not sorted", false), 420);
 }
+{
+  const rows = [["Name the middle", "The middle value is 50.", COLOURS.io], ["Compare", "38 is smaller than 50.", COLOURS.decision], ["Throw away", "50 and everything before it.", COLOURS.process], ["Do it again, or stop", "The new middle is 21.", COLOURS.terminator]];
+  save("describe-each-check", mid(320, 42, "Find 38 in 90, 77, 64, 50, 38, 21, 9", { size: 29 }) + rows.map(([a, b, c], k) => { const y = 64 + k * 122; return rect(14, y, 612, 110, c, { rx: 12 }) + `<circle cx="66" cy="${y + 55}" r="29" fill="${c[1]}"/>` + mid(66, y + 67, k + 1, { size: 34, fill: "#ffffff" }) + text(114, y + 46, a, { size: 32 }) + text(114, y + 86, b, { size: 29, plain: true }); }).join(""), 560);
+}
+{
+  const L = [3, 7, 11, 18, 24, 30, 42, 55], W = 76, X = 16;
+  save("two-in-the-middle", mid(320, 44, "8 items: two are in the middle", { size: 31 }) + L.map((v, i) => rect(X + i * W, 74, W, 84, i === 3 ? ["#fef9c3", ORANGE] : i === 4 ? ["#e2e8f0", INK] : ["#ffffff", INK], { rx: 4, sw: i === 3 ? 6 : 3 }) + mid(X + i * W + W / 2, 128, v, { size: 33 })).join("") +
+    mid(X + 3.5 * W, 204, "Take the left one", { size: 30, fill: ORANGE }) + mid(X + 1.5 * W, 262, "3 items before", { size: 28, plain: true }) + mid(X + 6 * W, 262, "4 items after", { size: 28, plain: true }), 300);
+}
+{
+  const W = 88, card = (x, y, v, c) => rect(x, y, W - 8, 96, c, { rx: 10 }) + mid(x + (W - 8) / 2, y + 62, v, { size: 40 }), hold = ["#fef9c3", ORANGE], G = COLOURS.terminator;
+  const hand = (y, l, c) => l.map((v, i) => (v === "" ? rect(214 + i * W, y, W - 8, 96, ["#ffffff", ORANGE], { rx: 10, dash: "9 7" }) : card(214 + i * W, y, v, c(v)))).join("");
+  const line = (y, a, b) => text(18, y + 44, a, { size: 28 }) + text(18, y + 78, b, { size: 28 });
+  save("insert-a-card", line(20, "1. Take the", "next card") + hand(20, [3, 6, 8], () => G) + card(214 + 3 * W + 14, 20, 2, hold) + line(192, "2. Make", "room") + hand(192, ["", 3, 6, 8], () => G) + line(364, "3. Put it in", "its place") + hand(364, [2, 3, 6, 8], (v) => (v === 2 ? hold : G)) +
+    mid(214 + 1.5 * W - 4, 150, "Sorted", { size: 27, fill: GREEN }) + text(214, 322, "8, 6 and 3 move right", { size: 27, plain: true }) + text(214, 494, "Now 4 cards are sorted", { size: 27, fill: GREEN }), 520);
+}
+{
+  const R = [["Start", [6, 3, 8, 2, 5]], ["Stage 1", [3, 6, 8, 2, 5]], ["Stage 2", [3, 6, 8, 2, 5]], ["Stage 3", [2, 3, 6, 8, 5]], ["Stage 4", [2, 3, 5, 6, 8]]];
+  save("insertion-stages", R.map(([a, l], k) => { const y = 16 + k * 78; return text(20, y + 44, a, { size: 31 }) + l.map((v, i) => rect(180 + i * 88, y, 88, 66, i <= k ? COLOURS.terminator : ["#ffffff", INK], { rx: 4 }) + mid(224 + i * 88, y + 45, v, { size: 34 })).join(""); }).join("") +
+    rect(180, 412, 34, 34, COLOURS.terminator) + text(228, 440, "The sorted part", { size: 29 }), 470);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");

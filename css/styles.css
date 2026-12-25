@@ -11286,6 +11286,7 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .fa-was { min-height: 1.1em; font-size: 0.82rem; line-height: 1.1; color: var(--text); }
 .fa-empty { border-style: dashed; }
 .fa-empty .fa-value { font-weight: 400; font-size: 0.95rem; color: var(--text-muted); }
+.fa .fa-cells:has(> :nth-child(6)) .fa-empty .fa-value { font-size: 0.6rem; white-space: nowrap; }     /* 6 or more boxes: "empty" stays on one line */
 .fa-new { border-color: var(--fa-edge); background: var(--fa-fill); }
 .fa-read { border-color: var(--fa-read); box-shadow: 0 0 0 2px var(--fa-read); }
 .fa-array { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 8px; }     /* an array: its name, then one box for each element with the index on top */
@@ -11354,6 +11355,8 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .fa--data .fa-var:has(> .fa-was:empty) .fa-value { grid-column: 1 / span 2; }
   .fa--data .fa-vars--4 .fa-name { font-size: 0.82rem; }     /* GoodDays fits on one line */
   .fa--data .fa-was { grid-row: 2; }
+  .fa--data .fa-vars--4 .fa-flag > :is(.fa-value, .fa-was) { grid-column: 1 / span 2; overflow-wrap: normal; }     /* four boxes in a row: TRUE never breaks, and "was FALSE" goes under it */
+  .fa--data .fa-vars--4 .fa-flag > .fa-was { grid-row: 3; font-size: 0.78rem; white-space: nowrap; }
   .fa--data .fa-was:empty { display: none; }
   .fa--data .fa-vars { margin-top: 4px; }
   .fa--data .fa-screenrow { margin: 0; }

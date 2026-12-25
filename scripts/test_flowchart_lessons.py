@@ -184,7 +184,7 @@ with sync_playwright() as p:
     def build(g, w, box, flow, where):
         """Draws the answer on the board in box (a CSS selector), from whatever is there, with the buttons that a learner uses."""
         words_ = [s["text"] for s in laid(flow["answer"])["shapes"]]
-        if ADV and ((flow.get("sub") or {}).get("name") == "Swap" or len(set(words_)) < len(words_) or "Deepest ← 0" in str(flow.get("start"))): build_ids(g, w, box, flow, where); return
+        if ADV and ((flow.get("sub") or {}).get("name") == "Swap" or len(set(words_)) < len(words_) or "Deepest ← 0" in str(flow.get("start")) or "Low ← Middle" in str(flow.get("start"))): build_ids(g, w, box, flow, where); return
         if flow.get("sub"): build_sub(g, w, box, flow, where); return
         if ADV and isinstance(flow.get("start"), str) and any("in" in c for c in flow["cases"]):      # a symbol to add and other words to change: change the words, do not delete the symbol
             first = [s["text"] for s in laid(flow["start"])["shapes"]]

@@ -276,6 +276,988 @@
      ]
     }
    ]
+  },
+  {
+   "id": "describe-a-binary-search",
+   "title": "Describe a Binary Search",
+   "summary": "Explain each check in words, as an exam asks. Search a list that goes down, a list with 8 items, and for a value that is not there.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tell a friend what to do",
+     "html": "<p>A friend is in the dark room with the lockers. You are on the phone. You must <strong>say</strong> each step.</p><p>“Look in the middle and go left” is not clear enough. Which number is in the middle? Why left?</p><p>An exam question can also say: “<strong>Describe</strong> the steps of a binary search.” For each check, say these things:</p>",
+     "image": {
+      "src": "flowchart-course-2/describe-each-check.svg",
+      "alt": "How to describe a search for 38, in four steps. 1 Name the middle: the middle value is 50. 2 Compare: 38 is smaller than 50. 3 Throw away: 50 and everything before it. 4 Do it again, or stop: the new middle is 21.",
+      "width": 640,
+      "height": 560
+     },
+     "cheat": [
+      {
+       "code": "Describe a check",
+       "say": "Middle, compare, throw away, do it again"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When the list goes down",
+     "html": "<p>This list is in <strong>descending</strong> order: 90, 77, 64, 50, 38, 21, 9.</p><p>You want 38. The middle is 50, and 38 is smaller. Where are the smaller numbers? They come <strong>after</strong> 50 here!</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">The list</th><th scope=\"col\">Value is larger: look</th><th scope=\"col\">Value is smaller: look</th></tr></thead><tbody><tr><td>Ascending: 12, 19, 25</td><td>After</td><td>Before</td></tr><tr><td>Descending: 25, 19, 12</td><td>Before</td><td>After</td></tr></tbody></table></div><p>So look at the order of the list first. Then decide which side to throw away.</p>",
+     "cheat": [
+      {
+       "code": "Descending list",
+       "say": "Larger values are before the middle, smaller values are after it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>The numbers go down from left to right. Choose a number to find.</p><!--flow--><p><strong>What to notice:</strong> for 38, the search goes to the right. The smaller numbers are there.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Numbers",
+      "list": [
+       90,
+       77,
+       64,
+       50,
+       38,
+       21,
+       9
+      ],
+      "down": true,
+      "pick": "Find",
+      "tries": [
+       {
+        "label": "38",
+        "find": 38
+       },
+       {
+        "label": "77",
+        "find": 77
+       },
+       {
+        "label": "90",
+        "find": 90
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 80, 66, 52, 45, 30, 17, 6. You want 17, and you checked 45. Which items are left?",
+     "options": [
+      "30, 17, 6",
+      "80, 66, 52",
+      "45, 30, 17, 6",
+      "17, 6"
+     ],
+     "answer": 0,
+     "explain": "The list goes down. 17 is smaller than 45, so it must come after 45. Throw away 45 and everything before it.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: an answer with 4 marks",
+     "html": "<p><strong>Question:</strong> Describe the steps of a binary search that finds 38 in this list. <strong>(4 marks)</strong></p><p>90, 77, 64, 50, 38, 21, 9</p><ol><li>The middle value is 50. <strong>(1 mark)</strong></li><li>38 is smaller, so throw away 50 and everything before it. <strong>(1 mark)</strong></li><li>The new middle is 21. 38 is larger, so throw away 21 and everything after it. <strong>(1 mark)</strong></li><li>Only 38 is left. It is the value, so stop. <strong>(1 mark)</strong></li></ol><p>Every sentence has a <strong>number</strong> from the list. That makes the answer clear.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "Your turn: describe it",
+     "ask": "The same list: 90, 77, 64, 50, 38, 21, 9. Describe the search for 77.",
+     "code": [
+      "The middle value is [[50]].",
+      "77 is [[larger]], so throw away 50 and everything [[after]] it.",
+      "The new middle is [[77]].",
+      "It is the value, so [[stop]]."
+     ],
+     "extra": [
+      "smaller",
+      "before",
+      "64"
+     ],
+     "explain": "90, 77 and 64 are left after the first check. 77 is in the middle, so two checks are enough."
+    },
+    {
+     "type": "learn",
+     "title": "What if the value is not there?",
+     "html": "<p>Your key says 30, but there is no locker 30. How does the search know?</p><!--flow--><p><strong>What to notice:</strong> three checks are enough to be sure. The search stops because <strong>no items are left</strong>.</p><p>So there are two reasons to stop. You find the value, or no items are left.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Lockers",
+      "list": [
+       12,
+       19,
+       25,
+       34,
+       41,
+       56,
+       63
+      ],
+      "look": "lockers",
+      "find": 30
+     },
+     "cheat": [
+      {
+       "code": "No items left",
+       "say": "Stop: the value is not in the list"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A binary search looks for 20 in this list: 4, 9, 13, 18, 22, 27, 35. When does it stop?",
+     "options": [
+      "After 27 and 22, when no items are left",
+      "After the first check, because 18 is not 20",
+      "After it checks all 7 items",
+      "It never stops"
+     ],
+     "answer": 0,
+     "explain": "18 is the first middle. 20 is larger, so check 27, and then 22. Now nothing is left, so 20 is not in the list.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Two items in the middle",
+     "html": "<p>This list has <strong>8</strong> items, so there is no single middle one. Two items are in the middle: 18 and 24.</p><p>Take the <strong>left</strong> one. Do this every time in the same search.</p><p>Some books take the right one. That works too, but never mix the two rules.</p>",
+     "image": {
+      "src": "flowchart-course-2/two-in-the-middle.svg",
+      "alt": "Eight boxes: 3, 7, 11, 18, 24, 30, 42 and 55. Two are in the middle: 18 and 24. 18 is on the left, so take 18. Three boxes are before it and four boxes are after it.",
+      "width": 640,
+      "height": 300
+     },
+     "cheat": [
+      {
+       "code": "Two in the middle",
+       "say": "Take the left one, every time"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch 8 items",
+     "html": "<p>Watch the search for 42. Two items are in the middle two times.</p><!--flow--><p><strong>What to notice:</strong> the first middle is 18. Then 24, 30, 42 and 55 are left, so the next middle is 30.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Numbers",
+      "list": [
+       3,
+       7,
+       11,
+       18,
+       24,
+       30,
+       42,
+       55
+      ],
+      "pick": "Find",
+      "own": true,
+      "tries": [
+       {
+        "label": "42",
+        "find": 42
+       },
+       {
+        "label": "7",
+        "find": 7
+       },
+       {
+        "label": "55",
+        "find": 55
+       }
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The same rule with DIV",
+     "html": "<p>A program finds the middle with the places, not with the values:</p><p><strong>Middle ← DIV(Low + High, 2)</strong></p><p>Low is the first place that is left. High is the last one. DIV divides and drops the part after the point. So you always get the left one.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Places left</th><th scope=\"col\">Middle place</th><th scope=\"col\">Value</th></tr></thead><tbody><tr><td>1 to 8</td><td>9 DIV 2 = <strong>4</strong></td><td>18</td></tr><tr><td>5 to 8</td><td>13 DIV 2 = <strong>6</strong></td><td>30</td></tr><tr><td>7 to 8</td><td>15 DIV 2 = <strong>7</strong></td><td>42</td></tr></tbody></table></div><p><strong>Note:</strong> in this course the first place is 1. In Python, and in 0478 exams from 2029, it is 0. The rule checks the same items.</p>",
+     "cheat": [
+      {
+       "code": "Middle ← DIV(Low + High, 2)",
+       "say": "The place of the middle item"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: 8 items",
+     "ask": "Find 50 in this list. There are 8 items, so remember the rule for the middle. Which values do you check?",
+     "stages": {
+      "method": "binary",
+      "name": "Numbers",
+      "list": [
+       5,
+       12,
+       16,
+       21,
+       33,
+       48,
+       50,
+       67
+      ],
+      "task": true,
+      "find": 50
+     },
+     "explain": "21 and 33 are in the middle, so take 21. Then 33, 48, 50 and 67 are left, so take 48. Then 50 and 67 are left, so take 50."
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: going down",
+     "ask": "This list goes down. Look for 75. Which values do you check before you know that it is not there?",
+     "stages": {
+      "method": "binary",
+      "name": "Numbers",
+      "list": [
+       95,
+       82,
+       70,
+       61,
+       44,
+       20,
+       8
+      ],
+      "task": true,
+      "find": 75,
+      "down": true
+     },
+     "explain": "75 is larger than 61, so look before it. 75 is smaller than 82, so look after it. Only 70 is left, and it is not 75."
+    },
+    {
+     "type": "learn",
+     "title": "Bonus: the flowchart",
+     "html": "<p>This part is extra. Exams do not ask you to draw a binary search.</p><p>The first box fills the 7 lockers. The program shows the <strong>place</strong> of the locker.</p><!--flow--><p><strong>What to notice:</strong> Low and High move closer together. If Low is larger than High, no items are left.</p>",
+     "watch": {
+      "name": "Binary search",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 180,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Locker[1] ← 12\nLocker[2] ← 19\nLocker[3] ← 25\nLocker[4] ← 34\nLocker[5] ← 41\nLocker[6] ← 56\nLocker[7] ← 63",
+         "x": 180,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 180,
+         "y": 306
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Found ← FALSE",
+         "x": 180,
+         "y": 398
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Low ← 1",
+         "x": 180,
+         "y": 490
+        },
+        {
+         "id": 10,
+         "type": "process",
+         "text": "High ← 7",
+         "x": 180,
+         "y": 582
+        },
+        {
+         "id": 12,
+         "type": "process",
+         "text": "Middle ← DIV(Low + High, 2)",
+         "x": 180,
+         "y": 674
+        },
+        {
+         "id": 14,
+         "type": "decision",
+         "text": "Locker[Middle] = Find?",
+         "x": 180,
+         "y": 774
+        },
+        {
+         "id": 16,
+         "type": "io",
+         "text": "OUTPUT Middle",
+         "x": 180,
+         "y": 906
+        },
+        {
+         "id": 18,
+         "type": "process",
+         "text": "Found ← TRUE",
+         "x": 180,
+         "y": 998
+        },
+        {
+         "id": 20,
+         "type": "decision",
+         "text": "Locker[Middle] < Find?",
+         "x": 460,
+         "y": 906
+        },
+        {
+         "id": 22,
+         "type": "process",
+         "text": "Low ← Middle + 1",
+         "x": 460,
+         "y": 1038
+        },
+        {
+         "id": 24,
+         "type": "process",
+         "text": "High ← Middle - 1",
+         "x": 710,
+         "y": 1038
+        },
+        {
+         "id": 26,
+         "type": "decision",
+         "text": "Found = TRUE OR Low > High?",
+         "x": 180,
+         "y": 1130
+        },
+        {
+         "id": 31,
+         "type": "decision",
+         "text": "Found = FALSE?",
+         "x": 180,
+         "y": 1262
+        },
+        {
+         "id": 33,
+         "type": "io",
+         "text": "OUTPUT \"Not here\"",
+         "x": 180,
+         "y": 1384
+        },
+        {
+         "id": 35,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 180,
+         "y": 1476
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 14,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 17,
+         "from": 14,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 19,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 18,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 21,
+         "from": 14,
+         "fromSide": "right",
+         "to": 20,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 23,
+         "from": 20,
+         "fromSide": "bottom",
+         "to": 22,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 25,
+         "from": 20,
+         "fromSide": "right",
+         "to": 24,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 27,
+         "from": 18,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 28,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 29,
+         "from": 24,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 30,
+         "from": 26,
+         "fromSide": "left",
+         "to": 12,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 32,
+         "from": 26,
+         "fromSide": "bottom",
+         "to": 31,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 34,
+         "from": 31,
+         "fromSide": "bottom",
+         "to": 33,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 36,
+         "from": 33,
+         "fromSide": "bottom",
+         "to": 35,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 37,
+         "from": 31,
+         "fromSide": "right",
+         "to": 35,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "pick": "Find",
+      "tries": [
+       {
+        "label": "41",
+        "in": [
+         41
+        ]
+       },
+       {
+        "label": "12",
+        "in": [
+         12
+        ]
+       },
+       {
+        "label": "30",
+        "in": [
+         30
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Bonus: fill in the blanks",
+     "ask": "Bonus: tap the missing parts of the flowchart, written as pseudocode.",
+     "code": [
+      "Low ← [[1]]",
+      "High ← 7",
+      "REPEAT",
+      "  Middle ← DIV(Low + High, 2)",
+      "  IF Locker[Middle] = Find",
+      "    THEN",
+      "      OUTPUT Middle",
+      "      Found ← TRUE",
+      "    ELSE",
+      "      IF Locker[Middle] < Find",
+      "        THEN",
+      "          Low ← Middle [[+ 1]]",
+      "        ELSE",
+      "          High ← Middle [[- 1]]",
+      "      ENDIF",
+      "  ENDIF",
+      "UNTIL Found = TRUE OR [[Low]] > High"
+     ],
+     "extra": [
+      "Find",
+      "7"
+     ],
+     "explain": "The middle item is checked, so leave it out: Middle + 1 or Middle - 1. When Low is larger than High, nothing is left."
+    },
+    {
+     "type": "code",
+     "title": "Bonus: the search that never stops",
+     "html": "<p>You look for locker <strong>63</strong>, and this program goes on for ever!</p><ol><li>Run it with 63. Watch Low and Middle.</li><li>They stay at 6. So the program checks locker 6 again and again.</li><li>Find <strong>Low ← Middle</strong>. The middle is already checked, so Low must go one place past it. Correct the box.</li></ol><p>This task is extra. You can continue without it.</p>",
+     "flow": {
+      "answer": "Locker[1] ← 12\nLocker[2] ← 19\nLocker[3] ← 25\nLocker[4] ← 34\nLocker[5] ← 41\nLocker[6] ← 56\nLocker[7] ← 63\nINPUT Find\nFound ← FALSE\nLow ← 1\nHigh ← 7\nREPEAT\nMiddle ← DIV(Low + High, 2)\nIF Locker[Middle] = Find? THEN\nOUTPUT Middle\nFound ← TRUE\nELSE\nIF Locker[Middle] < Find? THEN\nLow ← Middle + 1\nELSE\nHigh ← Middle - 1\nENDIF\nENDIF\nUNTIL Found = TRUE OR Low > High?\nIF Found = FALSE? THEN\nOUTPUT \"Not here\"\nENDIF",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         63
+        ],
+        "out": [
+         7
+        ]
+       },
+       {
+        "in": [
+         25
+        ],
+        "out": [
+         3
+        ]
+       },
+       {
+        "in": [
+         41
+        ],
+        "out": [
+         5
+        ]
+       },
+       {
+        "in": [
+         12
+        ],
+        "out": [
+         1
+        ]
+       },
+       {
+        "in": [
+         30
+        ],
+        "out": [
+         "Not here"
+        ]
+       }
+      ],
+      "start": "Locker[1] ← 12\nLocker[2] ← 19\nLocker[3] ← 25\nLocker[4] ← 34\nLocker[5] ← 41\nLocker[6] ← 56\nLocker[7] ← 63\nINPUT Find\nFound ← FALSE\nLow ← 1\nHigh ← 7\nREPEAT\nMiddle ← DIV(Low + High, 2)\nIF Locker[Middle] = Find? THEN\nOUTPUT Middle\nFound ← TRUE\nELSE\nIF Locker[Middle] < Find? THEN\nLow ← Middle\nELSE\nHigh ← Middle - 1\nENDIF\nENDIF\nUNTIL Found = TRUE OR Low > High?\nIF Found = FALSE? THEN\nOUTPUT \"Not here\"\nENDIF",
+      "extra": [
+       "Low ← Middle - 1",
+       "Low ← High"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Look at High ← Middle - 1. It leaves the middle out. Low must do the same on its side.",
+     "solution": [
+      "START",
+      "Process: Locker[1] ← 12",
+      "Process: Locker[2] ← 19",
+      "Process: Locker[3] ← 25",
+      "Process: Locker[4] ← 34",
+      "Process: Locker[5] ← 41",
+      "Process: Locker[6] ← 56",
+      "Process: Locker[7] ← 63",
+      "Input / output: INPUT Find",
+      "Process: Found ← FALSE",
+      "Process: Low ← 1",
+      "Process: High ← 7",
+      "Process: Middle ← DIV(Low + High, 2)",
+      "Decision: Locker[Middle] = Find? Yes goes to “OUTPUT Middle”. No goes to “Locker[Middle] < Find?”.",
+      "Input / output: OUTPUT Middle",
+      "Process: Found ← TRUE",
+      "Decision: Locker[Middle] < Find? Yes goes to “Low ← Middle + 1”. No goes to “High ← Middle - 1”.",
+      "Process: Low ← Middle + 1",
+      "Process: High ← Middle - 1",
+      "Decision: Found = TRUE OR Low > High? Yes goes to “Found = FALSE?”. No goes to “Middle ← DIV(Low + High, 2)”.",
+      "Decision: Found = FALSE? Yes goes to “OUTPUT \"Not here\"”. No goes to “STOP”.",
+      "Input / output: OUTPUT \"Not here\"",
+      "STOP"
+     ],
+     "done": "Low now goes past the middle, so the search always stops.",
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now describe a binary search with numbers and reasons.</p>",
+     "remember": [
+      "Say which value you compare, and which half you throw away.",
+      "Stop when you find the value, or when no items are left."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insertion-sort",
+   "title": "Insertion Sort",
+   "summary": "Sort a list like cards in your hand: take the next one and put it in its place. Write down every stage.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Cards in your hand",
+     "html": "<p>You play a card game. You hold 3, 6 and 8, in order. Then you get a <strong>2</strong>.</p><p>You do not mix all the cards again. You put the 2 in its place, before the 3. The other cards move a little to the right.</p><p>A computer can sort a whole list like this.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Insertion sort",
+       "say": "Take the next item and put it in the right place among the items before it.",
+       "eg": "3, 6, 8 and 2 becomes 2, 3, 6, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/insert-a-card.svg",
+      "alt": "Sorted cards 3, 6 and 8, and the next card, 2. Step 1: take the 2. Step 2: 8, 6 and 3 each move one place to the right, so the first place is empty. Step 3: put the 2 in the empty place. Now the cards are 2, 3, 6, 8.",
+      "width": 640,
+      "height": 520
+     },
+     "cheat": [
+      {
+       "code": "Insertion sort",
+       "say": "Take the next item, put it in its place"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How it works",
+     "html": "<p>The list has two parts: a <strong>sorted</strong> part on the left, and the rest.</p><ol><li>The first item is alone, so it is already sorted.</li><li>Take the next item.</li><li>Compare it with the items before it, from right to left.</li><li>Move each larger item one place to the right.</li><li>Put your item in the empty place.</li><li>Do this again for every item.</li></ol><p>The sorted part grows by one item each time.</p>",
+     "cheat": [
+      {
+       "code": "Sorted part",
+       "say": "On the left. It grows by one item each time"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: sort 5 cards",
+     "html": "<p>Sort 6, 3, 8, 2, 5 into ascending order. The sorted part is <strong>bold</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What happens</th><th scope=\"col\">The list</th></tr></thead><tbody><tr><td>Start</td><td><strong>6</strong>, 3, 8, 2, 5</td></tr><tr><td>3 goes before 6</td><td><strong>3, 6</strong>, 8, 2, 5</td></tr><tr><td>8 stays after 6</td><td><strong>3, 6, 8</strong>, 2, 5</td></tr><tr><td>2 goes first</td><td><strong>2, 3, 6, 8</strong>, 5</td></tr><tr><td>5 goes between 3 and 6</td><td><strong>2, 3, 5, 6, 8</strong></td></tr></tbody></table></div><p>8 is already in place. The list does not change, but still write the stage.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>The card with the orange edge is the one in your hand.</p><!--flow--><p><strong>What to notice:</strong> 8 needs only one comparison. But 2 must go past 8, 6 and 3.</p>",
+     "stages": {
+      "method": "insertion",
+      "name": "Cards",
+      "list": [
+       6,
+       3,
+       8,
+       2,
+       5
+      ],
+      "pick": "Order",
+      "tries": [
+       {
+        "label": "Ascending"
+       },
+       {
+        "label": "Descending",
+        "down": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You sort 9, 4, 7, 1 with an insertion sort. Which item do you take first?",
+     "options": [
+      "4, because 9 is already sorted",
+      "9, because it is the first item",
+      "1, because it is the smallest",
+      "7, because it is in the middle"
+     ],
+     "answer": 0,
+     "explain": "One item alone is always sorted. So begin with the second item.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is now 4, 9, 7, 1. The sorted part is 4, 9. Where does 7 go?",
+     "options": [
+      "Between 4 and 9",
+      "Before 4",
+      "After 9",
+      "At the end of the list"
+     ],
+     "answer": 0,
+     "explain": "7 is smaller than 9, so 9 moves to the right. 7 is not smaller than 4, so stop there.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Write every stage",
+     "html": "<p>An exam from 2029 can ask you to <strong>show the stages</strong> of an insertion sort. Write the <strong>whole list</strong> after each item is put in place.</p><p>5 items need <strong>4</strong> stages, because the first item needs no work.</p><p>Two stages can look the same. Write both. They show that you checked the item.</p>",
+     "image": {
+      "src": "flowchart-course-2/insertion-stages.svg",
+      "alt": "The list 6, 3, 8, 2, 5 and its four stages. The sorted part is green and grows by one item each time. Stage 1: 3, 6, 8, 2, 5. Stage 2: 3, 6, 8, 2, 5. Stage 3: 2, 3, 6, 8, 5. Stage 4: 2, 3, 5, 6, 8.",
+      "width": 640,
+      "height": 470
+     },
+     "cheat": [
+      {
+       "code": "5 items",
+       "say": "4 stages: one for each item after the first"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: ascending",
+     "ask": "Sort 7, 2, 9, 4 into ascending order. Write the whole list after each item is put in place.",
+     "stages": {
+      "method": "insertion",
+      "name": "Cards",
+      "list": [
+       7,
+       2,
+       9,
+       4
+      ],
+      "task": true
+     },
+     "explain": "2 goes before 7. 9 stays in its place, so stage 2 is the same as stage 1. Then 4 goes between 2 and 7."
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 5, 8, 3, 6. The sorted part is 5, 8, and you take 3. What is the list after 3 is put in place?",
+     "options": [
+      "3, 5, 8, 6",
+      "3, 8, 5, 6",
+      "5, 3, 8, 6",
+      "3, 5, 6, 8"
+     ],
+     "answer": 0,
+     "explain": "8 moves to the right, and then 5 moves to the right. 3 goes first. 3 and 5 do not just change places, and 6 must wait.",
+     "pos": 3,
+     "title": "Find the right stage"
+    },
+    {
+     "type": "learn",
+     "title": "Now the other way: descending",
+     "html": "<p>For descending order, the largest item goes first. So <strong>smaller</strong> items move to the right.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What happens</th><th scope=\"col\">The list</th></tr></thead><tbody><tr><td>Start</td><td><strong>2</strong>, 6, 4</td></tr><tr><td>6 goes before 2</td><td><strong>6, 2</strong>, 4</td></tr><tr><td>4 goes between 6 and 2</td><td><strong>6, 4, 2</strong></td></tr></tbody></table></div><p>Read the question two times. Is it ascending or descending?</p>",
+     "cheat": [
+      {
+       "code": "Ascending",
+       "say": "Insertion sort: larger items move to the right"
+      },
+      {
+       "code": "Descending",
+       "say": "Insertion sort: smaller items move to the right"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: descending",
+     "ask": "Sort 4, 9, 1, 7 into descending order. Write the whole list after each item is put in place.",
+     "stages": {
+      "method": "insertion",
+      "name": "Cards",
+      "list": [
+       4,
+       9,
+       1,
+       7
+      ],
+      "task": true,
+      "down": true
+     },
+     "explain": "9 goes before 4. 1 is the smallest so far, so it stays. Then 7 goes between 9 and 4."
+    },
+    {
+     "type": "sort",
+     "ask": "You know two sorts now. Which one does each sentence describe?",
+     "sort": {
+      "groups": [
+       "Insertion sort",
+       "Bubble sort"
+      ],
+      "items": [
+       [
+        "Compare neighbours and swap them",
+        "Bubble sort"
+       ],
+       [
+        "Put the next item in its place",
+        "Insertion sort"
+       ],
+       [
+        "The first item is already sorted",
+        "Insertion sort"
+       ],
+       [
+        "Stop after a pass with no swaps",
+        "Bubble sort"
+       ],
+       [
+        "It is like cards in your hand",
+        "Insertion sort"
+       ],
+       [
+        "The largest value is last after pass 1",
+        "Bubble sort"
+       ]
+      ]
+     },
+     "explain": "A bubble sort swaps neighbours in passes. An insertion sort takes one item and finds its place.",
+     "title": "Bubble or insertion?"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing words. This sorts into ascending order.",
+     "code": [
+      "1. The [[first]] item is already sorted.",
+      "2. Take the [[next]] item.",
+      "3. Move each [[larger]] item one place to the right.",
+      "4. Put your item in the [[empty]] place.",
+      "5. Do this until no items are [[left]]."
+     ],
+     "extra": [
+      "last",
+      "smaller"
+     ],
+     "explain": "The sorted part begins with one item. It grows until it is the whole list."
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: five parcels",
+     "ask": "Five parcels weigh 12, 5, 9, 20 and 3 kg. Sort them into ascending order with an insertion sort. Write each stage.",
+     "stages": {
+      "method": "insertion",
+      "name": "Parcels",
+      "list": [
+       12,
+       5,
+       9,
+       20,
+       3
+      ],
+      "task": true
+     },
+     "explain": "5 goes before 12. 9 goes between 5 and 12. 20 stays in its place. 3 goes past all the others to the first place."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now show every stage of an insertion sort.</p>",
+     "remember": [
+      "The first item is already “sorted”. Begin with the second item.",
+      "Write the whole list after each item is put in place."
+     ]
+    }
+   ]
   }
  ]
 }

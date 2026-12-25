@@ -313,6 +313,7 @@
         b.box.classList.toggle("fa-long", b.value.textContent.length > 4);
         b.box.classList.toggle("fa-longer", b.value.textContent.length > 6);
         b.box.classList.toggle("fa-empty", !has);
+        b.box.classList.toggle("fa-flag", /^(TRUE|FALSE)$/.test(b.value.textContent));
         b.box.classList.toggle("fa-new", fresh);
         b.box.classList.toggle("fa-read", !!f && !fresh && f.reads.indexOf(x) >= 0);
         b.was.textContent = fresh && x in f.was ? "was " + show(f.was[x]) : "";
