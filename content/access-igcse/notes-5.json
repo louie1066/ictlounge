@@ -1,0 +1,171 @@
+{
+ "title": "Section 5 Notes: Calculated Fields",
+ "summary": "Notes for Access for IGCSE ICT Section 5: calculated fields in queries, exact names, operators, brackets, percentages and formats.",
+ "concepts": [
+  {
+   "id": "what-a-calculated-field-is",
+   "lesson": "what-a-calculated-field-is",
+   "title": "What a calculated field is",
+   "intro": "<p>A query can work out new values from the fields of a record.</p>",
+   "terms": [
+    {
+     "term": "Calculated field",
+     "say": "A field whose values Access works out from other fields each time the query runs."
+    },
+    {
+     "term": "Run time",
+     "say": "The time when the query or report runs. Values worked out at run time are not stored in a table."
+    }
+   ],
+   "steps": [
+    "Decide which fields you need.",
+    "Decide what to do with them: multiply, divide, add or subtract.",
+    "Work out one answer yourself first."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/a-field-that-access-works-out.svg",
+     "alt": "Hire H305 has Days 21 and the cello has the price 9.00. The query multiplies them and shows Total_Cost 189.00. The answer is not stored in a table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "The total cost typed in a table",
+     "why": "It stays the same when a price changes, so it becomes wrong.",
+     "right": "A calculated field in a query"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A calculated field is made in a query. Its values are always up to date."
+   ]
+  },
+  {
+   "id": "name-it-exactly",
+   "lesson": "name-it-exactly",
+   "title": "Name it exactly",
+   "intro": "<p>A calculated field has a name, a colon and a calculation.</p>",
+   "terms": [
+    {
+     "term": "Expression",
+     "say": "A calculation that Access can read, such as [Days]*[Daily_Price]."
+    }
+   ],
+   "steps": [
+    "Click an empty box in the row Field.",
+    "Type the name from the task and a colon.",
+    "Type the calculation, with each field in square brackets.",
+    "Run the query and check one answer."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/parts-of-a-calculated-field.svg",
+     "alt": "Total_Cost: [Days]*[Daily_Price] has four parts: the name, a colon, field names in square brackets and an operator",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Total Cost: [Days]*[Daily_Price] when the task says Total_Cost",
+     "why": "The underscore is missing, so the name is not exact.",
+     "right": "Total_Cost: [Days]*[Daily_Price]"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Type the exact name, a colon and then the calculation. Put each field name in square brackets."
+   ]
+  },
+  {
+   "id": "add-subtract-divide-and-brackets",
+   "lesson": "add-subtract-divide-and-brackets",
+   "title": "Operators and brackets",
+   "intro": "<p>Access multiplies and divides before it adds and subtracts.</p>",
+   "terms": [
+    {
+     "term": "Operator",
+     "say": "A sign in a calculation: + adds, - subtracts, * multiplies and / divides."
+    },
+    {
+     "term": "Order of operations",
+     "say": "Access does * and / before + and -. Round brackets come first."
+    }
+   ],
+   "steps": [
+    "Read the task: what happens first?",
+    "Is it an add or a subtract? Put round brackets around it.",
+    "Test the calculation with easy numbers."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "[Price]+[Fee]/4 to share both",
+     "why": "Only the fee is divided by 4.",
+     "right": "([Price]+[Fee])/4"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Put round brackets around the part that must come first."
+   ]
+  },
+  {
+   "id": "percentages-off-and-more",
+   "lesson": "percentages-off-and-more",
+   "title": "Percentages",
+   "intro": "<p>Write a percentage as a decimal number.</p>",
+   "terms": [],
+   "steps": [
+    "Change the percentage to a decimal: 15% is 0.15.",
+    "For less, take it from 1: 0.85.",
+    "For more, add it to 1: 1.15.",
+    "Multiply the price by this number."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "[Price]*15%",
+     "why": "Access cannot read % in a calculation.",
+     "right": "[Price]*0.15"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "For 15% off, multiply by 0.85. For 5% more, multiply by 1.05."
+   ]
+  },
+  {
+   "id": "format-search-and-sort-the-answer",
+   "lesson": "format-search-and-sort-the-answer",
+   "title": "Format, search and sort",
+   "intro": "<p>Treat a calculated field like any other field.</p>",
+   "terms": [
+    {
+     "term": "Property Sheet",
+     "say": "The panel where you set how a field looks, such as its Format."
+    }
+   ],
+   "steps": [
+    "Click the calculated field in the grid.",
+    "Open the Property Sheet and set the Format.",
+    "Type criteria or choose a sort under the field.",
+    "Run the query."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "A £ sign inside the calculation",
+     "why": "Access cannot read it.",
+     "right": "A format with £ in the Property Sheet"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Set the Format in the Property Sheet. You can sort and search a calculated field like any other field."
+   ]
+  }
+ ]
+}
