@@ -1,0 +1,1848 @@
+{
+ "lessons": [
+  {
+   "id": "reading-a-longer-plan",
+   "title": "Reading a Longer Plan",
+   "summary": "Read a plan with several lines, and find the steps that make the database do extra work.",
+   "db": "shop-large",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More than one line",
+     "html": "<p>In SQL Intermediate you read plans with one line. A query with a join, a group and a sort gives a longer plan.</p><p>This report shows how many copies of each game were sold. Ask for its plan.</p>",
+     "code": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT g.title,",
+      "  SUM(i.quantity) AS sold",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "GROUP BY g.title",
+      "ORDER BY sold DESC;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Look at the last column, <strong>detail</strong>.</li><li>There are four lines. Each line is one job that the database will do.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Read from the top",
+     "html": "<p>Read one line at a time. The first table line is the table that is read first. This is called the <strong>join order</strong>.</p><!--term--><p><code>SCAN i</code> reads every order item. Then <code>SEARCH g</code> finds the game for each one by its primary key. The letters <code>i</code> and <code>g</code> are the short names from the query.</p>",
+     "terms": [
+      {
+       "word": "Join order",
+       "say": "The order the database reads the tables in.",
+       "eg": "SCAN i, then SEARCH g",
+       "mark": "SCAN i"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-long-plan.svg",
+      "alt": "A query plan with four lines, read from the top. SCAN i reads every row of order_items. SEARCH g finds each game by its primary key. USE TEMP B-TREE FOR GROUP BY groups the rows. USE TEMP B-TREE FOR ORDER BY sorts the result.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "SCAN i\nSEARCH g USING ...",
+       "say": "The first table line is the table read first."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A sorted list for one query",
+     "html": "<p>To group or sort rows, the database often builds a <strong>temporary B-tree</strong>. It is a sorted list that is thrown away when the query ends.</p><!--term--><p>A B-tree is the shape that databases use to keep a list in order. Indexes are B-trees too.</p>",
+     "terms": [
+      {
+       "word": "Temporary B-tree",
+       "say": "A temporary sorted list the database builds to group or sort rows.",
+       "eg": "USE TEMP B-TREE FOR ORDER BY",
+       "mark": "TEMP B-TREE"
+      }
+     ],
+     "code": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT city,",
+      "  COUNT(*) AS total",
+      "FROM customers",
+      "GROUP BY city;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan has a <code>SCAN</code> line and a <code>USE TEMP B-TREE FOR GROUP BY</code> line.</li></ul>",
+     "cheat": [
+      {
+       "code": "USE TEMP B-TREE FOR ORDER BY",
+       "say": "Extra work to sort the rows."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "An index you did not make",
+     "html": "<p>Sometimes the database sees that an index would help, and there is none. So it builds one for this query only. This is an <strong>automatic index</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Automatic index",
+       "say": "A short-lived index the database builds by itself for one query.",
+       "eg": "USING AUTOMATIC COVERING INDEX",
+       "mark": "AUTOMATIC"
+      }
+     ],
+     "code": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  COUNT(o.order_id) AS total",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.customer_id <= 200",
+      "GROUP BY c.customer_id",
+      "ORDER BY c.customer_id;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Find the line with <code>AUTOMATIC COVERING INDEX</code>.</li><li>A <code>BLOOM FILTER</code> line may show too. It is a quick first check, and you do not need it here.</li><li>Building the index takes time on every run. If a query runs often, a real index can be better.</li></ul>",
+     "remember": [
+      "Read the plan one line at a time.",
+      "The first table line is the table read first.",
+      "TEMP B-TREE means extra work to group or sort."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "If you use MySQL or SQL Server",
+     "html": "<ul><li><strong>MySQL:</strong> write <code>EXPLAIN</code> before the query. It shows a table with one row for each table in the query.</li><li><strong>SQL Server:</strong> in SQL Server Management Studio, show the <strong>execution plan</strong>. It is drawn as boxes and arrows.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A plan starts with SCAN o, then SEARCH c. Which table is read first?",
+     "options": [
+      "The table with the short name o",
+      "The table with the short name c",
+      "Both at the same moment",
+      "The one first in the alphabet"
+     ],
+     "answer": 0,
+     "explain": "The first table line is the table read first."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does USE TEMP B-TREE FOR ORDER BY tell you?",
+     "options": [
+      "The database must sort the rows itself",
+      "The table has been deleted",
+      "An index was used to sort the rows",
+      "The query has a mistake"
+     ],
+     "answer": 0,
+     "explain": "It builds a sorted list for this query, which is extra work."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what does this code show?",
+     "options": [
+      "The steps of the query",
+      "The titles in A to Z order",
+      "The number of games",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "EXPLAIN QUERY PLAN shows the plan. It does not show the rows.",
+     "predict": true,
+     "code": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT title FROM games",
+      "ORDER BY title;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code to see the plan of this query.",
+     "code": [
+      "[[EXPLAIN]] QUERY",
+      "  [[PLAN]]",
+      "SELECT * FROM games",
+      "ORDER BY price;"
+     ],
+     "extra": [
+      "SHOW",
+      "LIST",
+      "SCAN"
+     ],
+     "explain": "The three words are EXPLAIN QUERY PLAN."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: rows, not a plan",
+     "html": "<p>You want the <strong>plan</strong> of this report, but the code shows the rows. Add what is missing.</p>",
+     "starter": [
+      "-- Show the plan",
+      "SELECT g.title,",
+      "  SUM(i.quantity) AS sold",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "GROUP BY g.title",
+      "ORDER BY sold DESC;"
+     ],
+     "hint": "Write EXPLAIN QUERY PLAN on the line above SELECT.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the plan of the report",
+       "fail": "Put <code>EXPLAIN QUERY PLAN</code> in front of the query, and do not change the query."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Show the plan",
+      "EXPLAIN QUERY PLAN",
+      "SELECT g.title,",
+      "  SUM(i.quantity) AS sold",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "GROUP BY g.title",
+      "ORDER BY sold DESC;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: remove the sort",
+     "html": "<p>This plan has two temporary B-trees. The shop does not need the games in order of sales. Change the query so that it does <strong>not sort</strong>, then look at the plan.</p>",
+     "starter": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT g.title,",
+      "  SUM(i.quantity) AS sold",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "GROUP BY g.title",
+      "ORDER BY sold DESC;"
+     ],
+     "hint": "Take out the ORDER BY line. Keep a semicolon at the end of the GROUP BY line.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "The plan has no sorting step for ORDER BY",
+       "fail": "Take out <code>ORDER BY</code> only, and keep the rest of the query."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT g.title,",
+      "  SUM(i.quantity) AS sold",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "GROUP BY g.title;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ask about your own query",
+     "html": "<p>Show the plan for a query that lists every <strong>title</strong> in <code>games</code> in order of <strong>price</strong>, the cheapest first.</p>",
+     "starter": [
+      "-- The plan for games by price"
+     ],
+     "hint": "EXPLAIN QUERY PLAN SELECT title FROM games ORDER BY price;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the plan for titles in price order",
+       "fail": "Select <code>title</code> from <code>games</code>, and order by <code>price</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "uses",
+       "label": "Uses ORDER BY",
+       "fail": "Use <code>ORDER BY</code> in your code.",
+       "min": 1,
+       "word": "ORDER BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- The plan for games by price",
+      "EXPLAIN QUERY PLAN",
+      "SELECT title FROM games",
+      "ORDER BY price;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "an-index-on-two-columns",
+   "title": "An Index on Two Columns",
+   "summary": "Make one index on two columns, choose which column goes first, and remove a sorting step.",
+   "db": "shop-visits",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Found, but not sorted",
+     "html": "<p>The website shows the visits to one game, the newest first. An index on <code>game_id</code> finds the rows. What about the order?</p>",
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game",
+      "ON visits (game_id);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 77",
+      "ORDER BY visit_date DESC;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan says <code>SEARCH</code>, but then <code>USE TEMP B-TREE FOR ORDER BY</code>.</li><li>The index finds the rows. Then the database must still sort them by date.</li><li>The DROP INDEX lines clear away your last try, so you can run the code again.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Two columns in one index",
+     "html": "<p>A <strong>two-column index</strong> is sorted by the first column. Rows with the same first value are then sorted by the second column.</p><!--term--><p>It is like a class list sorted by family name, and then by first name.</p>",
+     "terms": [
+      {
+       "word": "Two-column index",
+       "say": "One index sorted by a first column, then by a second.",
+       "eg": "ON visits (game_id, visit_date)",
+       "mark": "(game_id, visit_date)"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-two-column.svg",
+      "alt": "A two-column index on game_id and then visit_date. The list is sorted by game first. All the rows for game 77 are together, and inside that block the dates are in order.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 77",
+      "ORDER BY visit_date DESC;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The sorting line has gone.</li><li>The dates for game 77 are already in order inside the index.</li></ul>",
+     "cheat": [
+      {
+       "code": "CREATE INDEX name\nON visits (game_id, visit_date);",
+       "say": "Sorted by game, then by date."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which column goes first?",
+     "html": "<p><strong>Column order</strong> matters. This index starts with <code>game_id</code>. What if you search by date alone?</p><!--term-->",
+     "terms": [
+      {
+       "word": "Column order",
+       "say": "Which column comes first in an index.",
+       "eg": "game_id first, then visit_date",
+       "mark": "game_id first"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-column-order.svg",
+      "alt": "Column order matters. With an index on game_id and visit_date, a search for game_id 77 jumps to one block. A search for one date alone cannot jump, because that date is spread through every game, so the whole table is read.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE visit_date",
+      "  = '2026-11-01';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan says <code>SCAN visits</code>. Every row is read.</li><li>The dates are in order only inside each game.</li><li>A search on <code>game_id</code> alone can still use this index, because that column is first.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Everything is in the index",
+     "html": "<p>If the index holds every column that the query needs, the database does not have to open the table. This is a <strong>covering index</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Covering index",
+       "say": "An index that holds every column the query needs.",
+       "eg": "USING COVERING INDEX",
+       "mark": "COVERING INDEX"
+      }
+     ],
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 77;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan says <code>USING COVERING INDEX</code>.</li><li>Change <code>visit_date</code> to <code>*</code>. Now the word COVERING is gone, because <code>customer_id</code> is not in the index.</li></ul>",
+     "remember": [
+      "Put the column you match with = first.",
+      "An index on (game_id, visit_date) does not help a search on visit_date alone.",
+      "The right index can also remove a sorting step."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "An index is on (game_id, visit_date). Which search cannot use it to jump to the rows?",
+     "options": [
+      "WHERE visit_date = '2026-05-01'",
+      "WHERE game_id = 5",
+      "WHERE game_id = 5 AND visit_date = '2026-05-01'",
+      "WHERE game_id = 5 ORDER BY visit_date"
+     ],
+     "answer": 0,
+     "explain": "The first column is game_id, and this search does not use it."
+    },
+    {
+     "type": "quiz",
+     "ask": "A query often asks for WHERE customer_id = 9 ORDER BY visit_date. Which index fits best?",
+     "options": [
+      "(customer_id, visit_date)",
+      "(visit_date, customer_id)",
+      "(visit_date)",
+      "(game_id, visit_date)"
+     ],
+     "answer": 0,
+     "explain": "Put the column matched with = first, then the column to sort by."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: with an index on (game_id, visit_date), will this plan have a TEMP B-TREE line?",
+     "options": [
+      "No",
+      "Yes",
+      "Only on a phone",
+      "It gives an error"
+     ],
+     "answer": 0,
+     "explain": "Inside game 5, the dates are already in order.",
+     "predict": true,
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 5",
+      "ORDER BY visit_date;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the index. It is for searches on customer_id, sorted by date.",
+     "code": [
+      "CREATE INDEX visits_cust_date",
+      "[[ON]] visits (",
+      "  [[customer_id]],",
+      "  [[visit_date]]);"
+     ],
+     "extra": [
+      "game_id",
+      "visit_id",
+      "FROM"
+     ],
+     "explain": "The column matched with = goes first, and the column to sort by goes second."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong way round",
+     "html": "<p>This index should help the search for game 77, but the plan still says it reads everything. Fix the index.</p><ul><li>The DROP INDEX lines clear away your last try, so you can run the code again.</li></ul>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (visit_date,",
+      "  game_id);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 77",
+      "ORDER BY visit_date DESC;"
+     ],
+     "hint": "Which column is matched with = in WHERE? Put that one first.",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "game_id"
+       ],
+       "label": "There is an index on game_id",
+       "fail": "Make an index on <code>visits (game_id)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "The plan searches by game, with no sorting step",
+       "fail": "Put <code>game_id</code> first and <code>visit_date</code> second. Keep the name visits_game_date."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 77",
+      "ORDER BY visit_date DESC;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make the sort go",
+     "html": "<p>Make an index called <strong>visits_game_date</strong> so that this plan has <strong>no</strong> sorting step.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Make the index",
+      "",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 250",
+      "ORDER BY visit_date;"
+     ],
+     "hint": "CREATE INDEX visits_game_date ON visits (game_id, visit_date);",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "game_id"
+       ],
+       "label": "There is an index on game_id",
+       "fail": "Make an index on <code>visits (game_id)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "The plan searches the index, with no sorting step",
+       "fail": "Index <code>game_id</code> first, then <code>visit_date</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Make the index",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 250",
+      "ORDER BY visit_date;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ask for less",
+     "html": "<p>Change the query so that its plan says <code>COVERING INDEX</code>. The report needs only the <strong>visit_date</strong>.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 42;"
+     ],
+     "hint": "Change * to visit_date.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "The plan uses a covering index",
+       "fail": "Select only <code>visit_date</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 42;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "functions-that-stop-an-index",
+   "title": "Functions That Stop an Index",
+   "summary": "See why a function in WHERE makes the database read every row, and write a date range instead.",
+   "db": "shop-visits",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "An index that does nothing",
+     "html": "<p>There is an index on <code>visit_date</code>. This query asks for November 2026.</p><p><code>strftime()</code> is a <strong>function on a column</strong>. It changes each date before it is compared.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Function on a column",
+       "say": "A function that changes a value before it is compared.",
+       "eg": "strftime('%Y-%m', visit_date)",
+       "mark": "visit_date"
+      }
+     ],
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE strftime('%Y-%m',",
+      "  visit_date) = '2026-11';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan says <code>SCAN visits</code>.</li><li>The index is sorted by the full date, not by the answer of the function. So the database must work out every row.</li><li>The DROP INDEX lines clear away your last try, so you can run the code again.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Leave the column alone",
+     "html": "<p>Ask for a start and an end, and leave the column on its own. This is a <strong>range search</strong>.</p><!--term--><p>Use <code>&gt;=</code> for the first day of the month, and <code>&lt;</code> for the first day of the next month. Then you do not need to know how many days the month has.</p>",
+     "terms": [
+      {
+       "word": "Range search",
+       "say": "Finds values from a start point up to an end point.",
+       "eg": "visit_date >= '2026-11-01'",
+       "mark": ">="
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-function-stops.svg",
+      "alt": "A function stops an index. On the left, strftime changes every date before it is compared, so every row is read. On the right, the column is left on its own between a start date and an end date, so the database jumps to the start and stops at the end.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE visit_date",
+      "    >= '2026-11-01'",
+      "  AND visit_date",
+      "    < '2026-12-01';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan says <code>SEARCH</code>, using the index.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE d >= '2026-11-01'\n  AND d < '2026-12-01'",
+       "say": "A whole month, with no function."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The same count, less work",
+     "html": "<p>Both ways must count the same visits. Run the two queries and look at the answers.</p>",
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "SELECT",
+      "  (SELECT COUNT(*) FROM visits",
+      "   WHERE strftime('%Y-%m',",
+      "     visit_date) = '2026-11')",
+      "    AS old_way,",
+      "  (SELECT COUNT(*) FROM visits",
+      "   WHERE visit_date",
+      "       >= '2026-11-01'",
+      "     AND visit_date",
+      "       < '2026-12-01')",
+      "    AS new_way;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The two numbers are the same.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "LIKE and SUBSTR",
+     "html": "<p>Other ways of picking the month have the same problem. <code>SUBSTR()</code> is a function, so the plan is <code>SCAN</code>.</p><p>In this database, <code>LIKE '2026-11%'</code> reads the whole table too.</p>",
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE visit_date",
+      "  LIKE '2026-11%';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The plan says <code>SCAN visits</code>.</li></ul>",
+     "remember": [
+      "A function around a column stops a normal index from helping.",
+      "For a month, use &gt;= the first day and &lt; the first day of the next month.",
+      "In this database, LIKE '2026-11%' reads the whole table too."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "If you use MySQL or SQL Server",
+     "html": "<p>A function around a column can stop a normal index there too. But both can often use an index for <code>LIKE '2026-11%'</code> on a text column, because the pattern does not start with <code>%</code>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why can a normal index not help WHERE strftime('%Y', visit_date) = '2025'?",
+     "options": [
+      "The function changes the value first",
+      "The year is written in quotes",
+      "An index works only on numbers",
+      "COUNT stops all indexes"
+     ],
+     "answer": 0,
+     "explain": "The index holds the dates, not the answers of the function."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which WHERE line finds all of June 2026 with a range?",
+     "options": [
+      "d >= '2026-06-01' AND d < '2026-07-01'",
+      "d > '2026-06-01' AND d < '2026-06-30'",
+      "d >= '2026-06-01' AND d < '2026-06-30'",
+      "d LIKE '2026-06%'"
+     ],
+     "answer": 0,
+     "explain": "Start on the first day, and stop before the first day of July."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: there is an index on visit_date. What will the plan say?",
+     "options": [
+      "SCAN visits",
+      "SEARCH visits",
+      "No plan at all",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "SUBSTR is a function around the column, so every row is read.",
+     "predict": true,
+     "code": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE SUBSTR(visit_date,",
+      "  1, 4) = '2026';"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the range for March 2026.",
+     "code": [
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date",
+      "    [[>=]] '2026-03-01'",
+      "  AND visit_date",
+      "    [[<]]",
+      "    '[[2026-04-01]]';"
+     ],
+     "extra": [
+      "=",
+      "<=",
+      "2026-03-31"
+     ],
+     "explain": "From the first day of March, up to but not including 1 April."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one day missing",
+     "html": "<p>This should count all of <strong>November 2026</strong>, but it misses the last day. Fix it.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date",
+      "    >= '2026-11-01'",
+      "  AND visit_date",
+      "    < '2026-11-30';"
+     ],
+     "hint": "The end of the range should be the first day of the next month.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts every day of November",
+       "fail": "Use <code>&lt; '2026-12-01'</code> for the end."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date",
+      "    >= '2026-11-01'",
+      "  AND visit_date",
+      "    < '2026-12-01';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: free the date",
+     "html": "<p>Rewrite the WHERE part as a <strong>range</strong>, so that the plan says <code>SEARCH</code>.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE strftime('%Y-%m',",
+      "  visit_date) = '2026-11';"
+     ],
+     "hint": "Use visit_date >= '2026-11-01' AND visit_date < '2026-12-01'.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "The plan searches the index",
+       "fail": "Leave <code>visit_date</code> on its own, and give a start and an end."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE visit_date",
+      "    >= '2026-11-01'",
+      "  AND visit_date",
+      "    < '2026-12-01';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a whole year",
+     "html": "<p>Count the visits in <strong>2025</strong> with a range. Do not use a function.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "-- Count 2025"
+     ],
+     "hint": "SELECT COUNT(*) FROM visits WHERE visit_date >= '2025-01-01' AND visit_date < '2026-01-01';",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts all the visits in 2025",
+       "fail": "Start on 1 January 2025, and stop before 1 January 2026."
+      },
+      {
+       "type": "uses",
+       "label": "Has a start date and an end date",
+       "fail": "Give a start date and an end date, with no function around <code>visit_date</code>.",
+       "min": 1,
+       "word": "AND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_date",
+      "ON visits (visit_date);",
+      "-- Count 2025",
+      "SELECT COUNT(*) FROM visits",
+      "WHERE visit_date",
+      "    >= '2025-01-01'",
+      "  AND visit_date",
+      "    < '2026-01-01';"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rewrite-a-slow-query",
+   "title": "Rewrite a Slow Query",
+   "summary": "Swap a subquery that runs again and again for a join, and check that the answer is the same.",
+   "db": "shop-large",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One query inside each row",
+     "html": "<p>The shop wants the number of orders for each of its first 200 customers.</p><p>The query in brackets uses <code>c.customer_id</code> from the row outside it. This is a <strong>correlated subquery</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Correlated subquery",
+       "say": "A subquery that uses a value from the outer row.",
+       "eg": "o.customer_id = c.customer_id",
+       "mark": "c.customer_id"
+      }
+     ],
+     "code": [
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  (SELECT COUNT(*)",
+      "   FROM orders AS o",
+      "   WHERE o.customer_id",
+      "     = c.customer_id)",
+      "    AS total",
+      "FROM customers AS c",
+      "WHERE c.customer_id <= 200",
+      "ORDER BY c.customer_id;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The answer is right, but you may notice a short wait.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "What the plan says",
+     "html": "<p>Ask for the plan of the same query.</p>",
+     "code": [
+      "EXPLAIN QUERY PLAN",
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  (SELECT COUNT(*)",
+      "   FROM orders AS o",
+      "   WHERE o.customer_id",
+      "     = c.customer_id)",
+      "    AS total",
+      "FROM customers AS c",
+      "WHERE c.customer_id <= 200",
+      "ORDER BY c.customer_id;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Find <code>CORRELATED SCALAR SUBQUERY</code>, and the <code>SCAN o</code> under it.</li><li><strong>Scalar</strong> means that it gives one value.</li><li>The orders table can be read again for every customer. For 200 customers, that is 200 times.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Write it another way",
+     "html": "<p>To <strong>rewrite</strong> a query is to ask for the same answer in a new way.</p><!--term--><p>Join the customers to their orders once. Then count each group.</p>",
+     "terms": [
+      {
+       "word": "Rewrite",
+       "say": "To write a query a new way that gives the same answer.",
+       "eg": "subquery to LEFT JOIN",
+       "mark": "LEFT JOIN"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-rewrite.svg",
+      "alt": "Two ways to count orders for each customer. The correlated subquery reads the orders table once for every customer. The LEFT JOIN with GROUP BY matches customers and orders, then counts each group. Both give the same rows.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  COUNT(o.order_id) AS total",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.customer_id <= 200",
+      "GROUP BY c.customer_id",
+      "ORDER BY c.customer_id;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The rows are the same, and they come faster.</li><li><code>LEFT JOIN</code> keeps a customer with no orders, and <code>COUNT(o.order_id)</code> gives them 0.</li></ul>",
+     "cheat": [
+      {
+       "code": "LEFT JOIN orders AS o\nON ...\nGROUP BY c.customer_id",
+       "say": "Counts for each customer in one pass."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Are they really the same?",
+     "html": "<p>Do not trust a few rows. Do a <strong>same-answer check</strong>. <code>EXCEPT</code> shows the rows of the first result that are not in the second.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Same-answer check",
+       "say": "Comparing the old and new results to be sure they match.",
+       "eg": "old EXCEPT new: no rows",
+       "mark": "EXCEPT"
+      }
+     ],
+     "code": [
+      "WITH old_way AS (",
+      "  SELECT c.customer_id,",
+      "    c.first_name,",
+      "    (SELECT COUNT(*)",
+      "     FROM orders AS o",
+      "     WHERE o.customer_id",
+      "       = c.customer_id)",
+      "      AS total",
+      "  FROM customers AS c",
+      "  WHERE c.customer_id <= 200",
+      "  ORDER BY c.customer_id",
+      "),",
+      "new_way AS (",
+      "  SELECT c.customer_id,",
+      "    c.first_name,",
+      "    COUNT(o.order_id) AS total",
+      "  FROM customers AS c",
+      "  LEFT JOIN orders AS o",
+      "  ON o.customer_id",
+      "    = c.customer_id",
+      "  WHERE c.customer_id <= 200",
+      "  GROUP BY c.customer_id",
+      "  ORDER BY c.customer_id",
+      ")",
+      "SELECT * FROM old_way",
+      "EXCEPT",
+      "SELECT * FROM new_way;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. No rows means that every old row is also in the new result.</li><li>To check the other way, swap <code>old_way</code> and <code>new_way</code> in the last three lines.</li></ul>",
+     "remember": [
+      "A correlated subquery can run once for every outer row.",
+      "A JOIN with GROUP BY can often do the same job faster.",
+      "Use LEFT JOIN so rows with no match stay in.",
+      "Check that both queries give the same answer."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "If you use MySQL or SQL Server",
+     "html": "<p>Their planners can sometimes rewrite a subquery for you. So a join is not always faster. Read the plan, and test both.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What makes a subquery correlated?",
+     "options": [
+      "It uses a value from the outer row",
+      "It is written after FROM",
+      "It gives more than one column",
+      "It has a COUNT in it"
+     ],
+     "answer": 0,
+     "explain": "Because it needs the outer row, it can run again for each one."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why use LEFT JOIN when you count orders for each customer?",
+     "options": [
+      "To keep customers with no orders",
+      "To sort the customers by name",
+      "To make the count bigger",
+      "To remove repeated rows"
+     ],
+     "answer": 0,
+     "explain": "An INNER JOIN would drop every customer who has no order."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: customer 1 has 6 orders. What will this show?",
+     "options": [
+      "6",
+      "1",
+      "100",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "The join gives one row for each order of customer 1, and COUNT counts them.",
+     "predict": true,
+     "code": [
+      "SELECT COUNT(o.order_id)",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.customer_id = 1;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rewrite.",
+     "code": [
+      "SELECT c.customer_id,",
+      "  COUNT(o.order_id)",
+      "FROM customers AS c",
+      "[[LEFT JOIN]] orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "[[GROUP BY]] c.customer_id;"
+     ],
+     "extra": [
+      "ORDER BY",
+      "UNION",
+      "WHERE"
+     ],
+     "explain": "LEFT JOIN keeps every customer, and GROUP BY makes one row for each."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: somebody is missing",
+     "html": "<p>This rewrite counts orders, but customers with <strong>no orders</strong> have gone. Fix it.</p>",
+     "starter": [
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  COUNT(o.order_id) AS total",
+      "FROM customers AS c",
+      "INNER JOIN orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.customer_id <= 200",
+      "GROUP BY c.customer_id",
+      "ORDER BY c.customer_id;"
+     ],
+     "hint": "Which join keeps every customer?",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows each customer with the right number of orders",
+       "fail": "Show <code>customer_id</code>, <code>first_name</code> and the number of orders, for customers 1 to 200, in order."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LEFT JOIN",
+       "fail": "Use <code>LEFT JOIN</code> in your code.",
+       "min": 1,
+       "word": "LEFT JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  COUNT(o.order_id) AS total",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.customer_id <= 200",
+      "GROUP BY c.customer_id",
+      "ORDER BY c.customer_id;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rewrite it",
+     "html": "<p>Rewrite this query with <strong>LEFT JOIN</strong> and <strong>GROUP BY</strong>. It must give the same rows.</p>",
+     "starter": [
+      "-- Rewrite me",
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  (SELECT COUNT(*)",
+      "   FROM orders AS o",
+      "   WHERE o.customer_id",
+      "     = c.customer_id)",
+      "    AS total",
+      "FROM customers AS c",
+      "WHERE c.customer_id <= 200",
+      "ORDER BY c.customer_id;"
+     ],
+     "hint": "Join orders to customers, use COUNT(o.order_id), then GROUP BY c.customer_id.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows each customer with the right number of orders",
+       "fail": "Show <code>customer_id</code>, <code>first_name</code> and the number of orders, for customers 1 to 200, in order."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LEFT JOIN",
+       "fail": "Use <code>LEFT JOIN</code> in your code.",
+       "min": 1,
+       "word": "LEFT JOIN"
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your code.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Rewrite me",
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  COUNT(o.order_id) AS total",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.customer_id <= 200",
+      "GROUP BY c.customer_id",
+      "ORDER BY c.customer_id;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: newest order",
+     "html": "<p>This query shows the date of each customer's <strong>newest order</strong>. Rewrite it with <strong>LEFT JOIN</strong>, <strong>GROUP BY</strong> and <strong>MAX</strong>. Call the column <code>newest</code>.</p>",
+     "starter": [
+      "SELECT c.customer_id,",
+      "  (SELECT MAX(order_date)",
+      "   FROM orders AS o",
+      "   WHERE o.customer_id",
+      "     = c.customer_id)",
+      "    AS newest",
+      "FROM customers AS c",
+      "WHERE c.customer_id <= 200",
+      "ORDER BY c.customer_id;"
+     ],
+     "hint": "Use MAX(o.order_date) AS newest, and GROUP BY c.customer_id.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the newest order date of each customer",
+       "fail": "Show <code>customer_id</code> and <code>MAX(o.order_date)</code> for customers 1 to 200, in order."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LEFT JOIN",
+       "fail": "Use <code>LEFT JOIN</code> in your code.",
+       "min": 1,
+       "word": "LEFT JOIN"
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your code.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT c.customer_id,",
+      "  MAX(o.order_date) AS newest",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.customer_id <= 200",
+      "GROUP BY c.customer_id",
+      "ORDER BY c.customer_id;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project: Fix the Slow Report",
+   "summary": "Check what you know about plans and indexes, then fix a slow report one change at a time.",
+   "db": "shop-visits",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four steps to a faster report",
+     "html": "<p>A <strong>slow report</strong> is often slow because of how it is asked. Work in small steps, so you know which change helped.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Slow report",
+       "say": "A report that takes too long because of how it is asked.",
+       "eg": "every row read for one month",
+       "mark": "every row read"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-fix-report.svg",
+      "alt": "How to fix a slow report in four steps: read the plan, change one thing, read the plan again, then check that the answer is still right.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Read the plan first.",
+      "Change one thing, then read the plan again.",
+      "A faster query must still give the right answer."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A plan says SCAN visits and USE TEMP B-TREE FOR ORDER BY. What is happening?",
+     "options": [
+      "Every row is read, then rows are sorted",
+      "An index finds the rows in order",
+      "Only the first row is read",
+      "The table is being sorted and saved"
+     ],
+     "answer": 0,
+     "explain": "SCAN reads everything, and the temporary B-tree does the sorting."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which index helps WHERE game_id = 3 ORDER BY visit_date?",
+     "options": [
+      "(game_id, visit_date)",
+      "(visit_date, game_id)",
+      "(visit_date)",
+      "(customer_id)"
+     ],
+     "answer": 0,
+     "explain": "Match on game_id first, then the dates are already in order."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these can use an index on visit_date to jump to the rows?",
+     "options": [
+      "visit_date >= '2026-01-01'",
+      "SUBSTR(visit_date, 1, 4) = '2026'",
+      "strftime('%Y', visit_date) = '2026'",
+      "visit_date LIKE '2026%'"
+     ],
+     "answer": 0,
+     "explain": "Only here is the column left on its own, in a way this database can search."
+    },
+    {
+     "type": "quiz",
+     "ask": "You rewrite a query and it is much faster. What must you do next?",
+     "options": [
+      "Check that it gives the same answer",
+      "Delete every index",
+      "Add ORDER BY to the query",
+      "Nothing, because faster is enough"
+     ],
+     "answer": 0,
+     "explain": "A fast wrong answer is no use."
+    },
+    {
+     "type": "code",
+     "title": "Fix the Slow Report 1 of 6: read the plan",
+     "html": "<p>The shop's page for game 11 is slow. It lists the visits, the newest first. Show the <strong>plan</strong> of its query.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Show the plan",
+      "SELECT * FROM visits",
+      "WHERE game_id = 11",
+      "ORDER BY visit_date DESC;"
+     ],
+     "hint": "Write EXPLAIN QUERY PLAN on the line above SELECT.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the plan of the report",
+       "fail": "Put <code>EXPLAIN QUERY PLAN</code> in front of the query."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Show the plan",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 11",
+      "ORDER BY visit_date DESC;"
+     ],
+     "project": true,
+     "db": "shop-visits"
+    },
+    {
+     "type": "code",
+     "title": "Fix the Slow Report 2 of 6: remove the sort",
+     "html": "<p>The plan reads every row and then sorts. Make an index called <strong>visits_game_date</strong> that fixes both. Keep the plan line.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Make the index",
+      "",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 11",
+      "ORDER BY visit_date DESC;"
+     ],
+     "hint": "CREATE INDEX visits_game_date ON visits (game_id, visit_date);",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "game_id"
+       ],
+       "label": "There is an index on game_id",
+       "fail": "Make an index on <code>visits (game_id)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "The plan searches, with no sorting step",
+       "fail": "Index <code>game_id</code> first, then <code>visit_date</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Make the index",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 11",
+      "ORDER BY visit_date DESC;"
+     ],
+     "project": true,
+     "db": "shop-visits"
+    },
+    {
+     "type": "code",
+     "title": "Fix the Slow Report 3 of 6: free the date",
+     "html": "<p>The report for November 2026 uses a function on the date. Rewrite it as a <strong>range</strong>. The result must be the same.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "-- Rewrite this query",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 11",
+      "  AND strftime('%Y-%m',",
+      "    visit_date) = '2026-11'",
+      "ORDER BY visit_date;"
+     ],
+     "hint": "Use visit_date >= '2026-11-01' AND visit_date < '2026-12-01'.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the same November visits",
+       "fail": "Keep game 11 and the order, and use a start and an end date."
+      },
+      {
+       "type": "uses",
+       "label": "Has a start date and an end date",
+       "fail": "Give a start date and an end date, with no function around <code>visit_date</code>.",
+       "min": 2,
+       "word": "AND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "-- Rewrite this query",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 11",
+      "  AND visit_date",
+      "    >= '2026-11-01'",
+      "  AND visit_date",
+      "    < '2026-12-01'",
+      "ORDER BY visit_date;"
+     ],
+     "project": true,
+     "db": "shop-visits"
+    },
+    {
+     "type": "code",
+     "title": "Fix the Slow Report 4 of 6: cover it",
+     "html": "<p>The page shows only the dates. Change the query so that its plan says <code>COVERING INDEX</code>.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT * FROM visits",
+      "WHERE game_id = 11",
+      "ORDER BY visit_date DESC;"
+     ],
+     "hint": "Ask for visit_date only, not *.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "The plan uses a covering index",
+       "fail": "Select only <code>visit_date</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXPLAIN QUERY PLAN",
+       "fail": "Use <code>EXPLAIN QUERY PLAN</code> in your code.",
+       "min": 1,
+       "word": "EXPLAIN QUERY PLAN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "EXPLAIN QUERY PLAN",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 11",
+      "ORDER BY visit_date DESC;"
+     ],
+     "project": true,
+     "db": "shop-visits"
+    },
+    {
+     "type": "code",
+     "title": "Fix the Slow Report 5 of 6: rewrite the count",
+     "html": "<p>The customer report counts orders with a subquery. Rewrite it with <strong>LEFT JOIN</strong> and <strong>GROUP BY</strong>.</p>",
+     "starter": [
+      "-- The customer report",
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  (SELECT COUNT(*)",
+      "   FROM orders AS o",
+      "   WHERE o.customer_id",
+      "     = c.customer_id)",
+      "    AS total",
+      "FROM customers AS c",
+      "WHERE c.customer_id <= 200",
+      "ORDER BY c.customer_id;"
+     ],
+     "hint": "Join orders to customers, use COUNT(o.order_id), then GROUP BY c.customer_id.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows each customer with the right number of orders",
+       "fail": "Show <code>customer_id</code>, <code>first_name</code> and the number of orders, for customers 1 to 200, in order."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LEFT JOIN",
+       "fail": "Use <code>LEFT JOIN</code> in your code.",
+       "min": 1,
+       "word": "LEFT JOIN"
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your code.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- The customer report",
+      "SELECT c.customer_id,",
+      "  c.first_name,",
+      "  COUNT(o.order_id) AS total",
+      "FROM customers AS c",
+      "LEFT JOIN orders AS o",
+      "ON o.customer_id",
+      "  = c.customer_id",
+      "WHERE c.customer_id <= 200",
+      "GROUP BY c.customer_id",
+      "ORDER BY c.customer_id;"
+     ],
+     "project": true,
+     "db": "shop-large"
+    },
+    {
+     "type": "code",
+     "title": "Fix the Slow Report 6 of 6: fast and correct",
+     "html": "<p>Put it together. Make the index <strong>visits_game_date</strong>. Then show the <strong>visit_date</strong> of every visit to <strong>game 11</strong> in <strong>November 2026</strong>, the earliest first. Use a range.</p>",
+     "starter": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Make the index",
+      "",
+      "-- The November report"
+     ],
+     "hint": "CREATE INDEX first. Then SELECT visit_date with game_id = 11, a range of dates and ORDER BY visit_date.",
+     "checks": [
+      {
+       "type": "index_has",
+       "table": "visits",
+       "columns": [
+        "game_id"
+       ],
+       "label": "There is an index on game_id",
+       "fail": "Make an index on <code>visits (game_id)</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows November's visits to game 11 in order",
+       "fail": "Match game 11, start on 1 November, stop before 1 December, and order by <code>visit_date</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Has a start date and an end date",
+       "fail": "Give a start date and an end date, with no function around <code>visit_date</code>.",
+       "min": 2,
+       "word": "AND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP INDEX IF EXISTS",
+      "  visits_game;",
+      "DROP INDEX IF EXISTS",
+      "  visits_game_date;",
+      "DROP INDEX IF EXISTS",
+      "  visits_date;",
+      "-- Make the index",
+      "CREATE INDEX visits_game_date",
+      "ON visits (",
+      "  game_id, visit_date);",
+      "",
+      "-- The November report",
+      "SELECT visit_date FROM visits",
+      "WHERE game_id = 11",
+      "  AND visit_date",
+      "    >= '2026-11-01'",
+      "  AND visit_date",
+      "    < '2026-12-01'",
+      "ORDER BY visit_date;"
+     ],
+     "project": true,
+     "db": "shop-visits"
+    }
+   ]
+  }
+ ]
+}
