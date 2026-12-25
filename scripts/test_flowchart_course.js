@@ -67,7 +67,8 @@ fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => 
     if (k === "watch") { if (st.watch.scene) { ok(S.SCENES[st.watch.scene], at + ": scene"); } st.watch.tries.forEach((t) => { const l = C.frames(chart, t); ok(l.length && (st.watch.forever ? l.length === 400 && st.watch.forever <= 14 : st.watch.stuck ? l.some((x) => x.error) : !l.some((x) => x.error) && /finished/.test(l[l.length - 1].text)), at + ": try " + t.label, l[l.length - 1].text); }); }
   });
   if (st.type === "trace") {      // the table holds what the flowchart does. "ins" is not in the content, so look for the inputs in the first column that is an input
-    const chart = draw(st.chart.code), io = (chart.shapes.find((s) => /^INPUT/.test(s.text)) || { text: "" }).text.slice(6), at2 = st.columns.indexOf(io), ins = at2 < 0 ? [] : st.rows.map((x) => x[at2]).filter(Boolean).map(Number);
+    const chart = C.chartOf(st.chart), ios = chart.shapes.filter((s) => /^INPUT/.test(s.text)).map((s) => st.columns.indexOf(s.text.slice(6))), ins = [];
+    st.rows.forEach((x) => x.forEach((v, c) => { if (v && ios.includes(c) && ins.length < (/REPEAT[^]*INPUT/.test(st.chart.code) ? 99 : ios.length)) { ins.push(isFinite(v) ? Number(v) : v); } }));      // values typed, from left to right
     ok(JSON.stringify(C.traceRows(C.frames(chart, { in: ins }), st.columns).rows.map((x) => x.map((v) => v || ""))) === JSON.stringify(st.rows.map((x) => x.map((v) => v || ""))), at + ": the trace table");
   }
   parts(st, at);

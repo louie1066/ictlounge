@@ -1,0 +1,2230 @@
+{
+ "title": "Section 2 Notes: Read, Trace and Fix",
+ "summary": "The purpose of an algorithm, trace tables, user prompts, three kinds of loop, and how to find and correct errors, with worked examples and tasks.",
+ "concepts": [
+  {
+   "id": "stating-the-purpose",
+   "lesson": "purpose-of-an-algorithm",
+   "title": "Purpose and processes",
+   "intro": "<p>The <strong>purpose</strong> says what an algorithm is for, in one sentence. The <strong>processes</strong> are the steps: what the algorithm does, one after the other.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">The question says</th><th scope=\"col\">A good answer</th></tr></thead><tbody><tr><td>State the purpose</td><td>It works out the cost of hiring a bike</td></tr><tr><td>Describe the processes</td><td>It inputs the hours. It multiplies them by 4. If the cost is more than 20, it changes it to 20. It outputs the cost</td></tr></tbody></table></div><p>If the variable names do not help, try real numbers. This algorithm has two inputs, A and B. It finds the difference between two numbers:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">A</th><th scope=\"col\">B</th><th scope=\"col\">Output</th></tr></thead><tbody><tr><td>9</td><td>4</td><td>5</td></tr><tr><td>4</td><td>9</td><td>5</td></tr><tr><td>6</td><td>6</td><td>0</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Purpose",
+     "say": "What an algorithm is for, in one sentence.",
+     "eg": "It works out the cost of hiring a bike"
+    },
+    {
+     "term": "Describe the processes",
+     "say": "Say what the algorithm does, step by step.",
+     "eg": "It multiplies the hours by 4"
+    }
+   ],
+   "steps": [
+    "What goes in? Look at the inputs.",
+    "What happens to it? Look at the processes and the decisions.",
+    "What comes out? Look at the outputs.",
+    "Try real numbers. Use one for each path.",
+    "Write one sentence. Begin with “It works out…”, “It shows…” or “It finds…”."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course-2/purpose-and-processes.svg",
+     "alt": "Two cards about the same algorithm. Purpose, the whole job in one sentence: it works out the cost of hiring a bike. Processes, the steps: 1, multiply the hours by 4. 2, if the cost is more than 20, make it 20. 3, show the cost.",
+     "height": 560
+    }
+   ],
+   "example": {
+    "title": "the bike shop",
+    "intro": "<p>Press Play. Try 3, 5 and 6 hours.</p>",
+    "watch": {
+     "name": "What is it for?",
+     "code": "INPUT Hours\nCost ← Hours * 4\nIF Cost > 20? THEN\nCost ← 20\nENDIF\nOUTPUT Cost",
+     "pick": "Hours",
+     "tries": [
+      {
+       "label": "3",
+       "in": [
+        3
+       ]
+      },
+      {
+       "label": "5",
+       "in": [
+        5
+       ]
+      },
+      {
+       "label": "6",
+       "in": [
+        6
+       ]
+      }
+     ],
+     "scene": "bike"
+    },
+    "explain": [
+     "The input is a number of hours.",
+     "The process Hours * 4 makes a cost.",
+     "The decision stops the cost at 20.",
+     "Purpose: it works out the cost of hiring a bike, and the most you pay is 20."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "It inputs Hours, times 4, output",
+     "why": "This only reads the symbols.",
+     "right": "It works out the cost of hiring a bike"
+    },
+    {
+     "wrong": "It does a sum",
+     "why": "This is true for many algorithms. Say which sum, and what it is for.",
+     "right": "It works out the pay for a job"
+    },
+    {
+     "wrong": "Only one test number",
+     "why": "You see only one path.",
+     "right": "Try one number for each path"
+    }
+   ],
+   "remember": [
+    "The purpose is the whole job in one sentence. The processes are the steps.",
+    "Use the story, not only the signs: “the cost of hiring a bike”, not “Hours times 4”."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Purpose or process?",
+     "task": "<p>Put each sentence in its group.</p>",
+     "starter": {
+      "sort": {
+       "groups": [
+        "Purpose",
+        "Process"
+       ],
+       "items": [
+        [
+         "It works out how much paint a wall needs",
+         "Purpose"
+        ],
+        [
+         "It multiplies Width by Height",
+         "Process"
+        ],
+        [
+         "It checks if Litres is more than 5",
+         "Process"
+        ],
+        [
+         "It finds the oldest person in a team",
+         "Purpose"
+        ]
+       ]
+      }
+     },
+     "solution": {
+      "list": "<ul><li>It works out how much paint a wall needs: <strong>Purpose</strong></li><li>It multiplies Width by Height: <strong>Process</strong></li><li>It checks if Litres is more than 5: <strong>Process</strong></li><li>It finds the oldest person in a team: <strong>Purpose</strong></li></ul>"
+     },
+     "explain": "<ul class=\"pc-points\"><li>A purpose is the whole job. A process is one step.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Share a gift",
+     "task": "<p><strong>Purpose:</strong> It works out how much each friend pays for a gift. Draw the whole program. Type the price, then the number of friends.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Price\nINPUT Friends\nShare ← Price / Friends\nOUTPUT Share",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          30,
+          5
+         ],
+         "out": [
+          6
+         ]
+        },
+        {
+         "in": [
+          20,
+          4
+         ],
+         "out": [
+          5
+         ]
+        },
+        {
+         "in": [
+          8,
+          1
+         ],
+         "out": [
+          8
+         ]
+        }
+       ],
+       "extra": [
+        "Share ← Friends / Price",
+        "Share ← Price * Friends"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Share a gift",
+      "code": "INPUT Price\nINPUT Friends\nShare ← Price / Friends\nOUTPUT Share"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Two inputs, one process and one output.</li><li>Share the price between the friends, so divide.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Too fast",
+     "task": "<p><strong>Purpose:</strong> It shows how much too fast a car goes. Draw the whole program. Type the speed limit, then the speed of the car. If the car is not too fast, it shows: Safe.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Limit\nINPUT Speed\nIF Speed > Limit? THEN\nOUTPUT Speed - Limit\nELSE\nOUTPUT \"Safe\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          50,
+          62
+         ],
+         "out": [
+          12
+         ]
+        },
+        {
+         "in": [
+          50,
+          50
+         ],
+         "out": [
+          "Safe"
+         ]
+        },
+        {
+         "in": [
+          90,
+          70
+         ],
+         "out": [
+          "Safe"
+         ]
+        },
+        {
+         "in": [
+          30,
+          31
+         ],
+         "out": [
+          1
+         ]
+        }
+       ],
+       "extra": [
+        "Speed >= Limit?",
+        "OUTPUT Limit - Speed"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Too fast",
+      "code": "INPUT Limit\nINPUT Speed\nIF Speed > Limit? THEN\nOUTPUT Speed - Limit\nELSE\nOUTPUT \"Safe\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>At exactly the limit, a car is not too fast. So use &gt; and not &gt;=.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "tracing-decisions",
+   "lesson": "trace-tables-with-decisions",
+   "title": "Dry runs, prompts and decisions",
+   "intro": "<p>In a <strong>dry run</strong>, you follow an algorithm by hand. You write each new value in a <strong>trace table</strong>. It has one column for each variable and one column for OUTPUT.</p><p>A <strong>user prompt</strong> is a message such as “Weight?”. The screen shows it, so it goes in the OUTPUT column. Copy it exactly, without speech marks.</p><p>At a decision, you write nothing. You only choose the path.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Symbol</th><th scope=\"col\">What you do</th></tr></thead><tbody><tr><td>INPUT Coins</td><td>Write the value that the user types</td></tr><tr><td>Lives ← Lives + 1</td><td>Work it out. Write only the answer</td></tr><tr><td>Coins &gt;= 10?</td><td>Write nothing. Choose Yes or No</td></tr><tr><td>OUTPUT Lives</td><td>Write it in the OUTPUT column</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Dry run",
+     "say": "Follow an algorithm by hand, one step at a time. No computer.",
+     "eg": "Use a pencil and a trace table"
+    },
+    {
+     "term": "Trace table",
+     "say": "A table that shows each new value during a dry run.",
+     "eg": "Coins, Lives, OUTPUT"
+    },
+    {
+     "term": "User prompt",
+     "say": "A message that tells the user what to type.",
+     "eg": "OUTPUT \"Weight?\""
+    }
+   ],
+   "steps": [
+    "Make a column for each variable, and one for OUTPUT.",
+    "Put your finger on START. Do one symbol at a time.",
+    "Write a value only when it changes. Leave the other boxes empty.",
+    "Go from left to right. When the box is full or further left, begin a new row.",
+    "At a decision, use the newest value in the column."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course-2/trace-table-columns.svg",
+     "alt": "A trace table with the columns Coins, Lives and OUTPUT. The first row is 12 and 3. The next row has 4 under Lives. The last row has 2 under Coins and 4 under OUTPUT. Labels: one column for each variable, one column for the output, an empty box means no change.",
+     "height": 500
+    }
+   ],
+   "example": {
+    "title": "buy a life",
+    "intro": "<p>With 10 coins or more, you buy one more life. Press Next and watch the table. Then try 7.</p>",
+    "watch": {
+     "name": "Buy a life",
+     "code": "INPUT Coins\nLives ← 3\nIF Coins >= 10? THEN\nLives ← Lives + 1\nCoins ← Coins - 10\nENDIF\nOUTPUT Lives",
+     "pick": "Coins",
+     "tries": [
+      {
+       "label": "12",
+       "in": [
+        12
+       ]
+      },
+      {
+       "label": "7",
+       "in": [
+        7
+       ]
+      }
+     ],
+     "trace": [
+      "Coins",
+      "Lives",
+      "OUTPUT"
+     ]
+    },
+    "explain": [
+     "12 &gt;= 10 is true, so the program goes to Yes.",
+     "Lives changes from 3 to 4, and Coins from 12 to 2.",
+     "7 &gt;= 10 is false. The program jumps over both boxes."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "You type 11, then yes. Finish the trace table.",
+     "chart": {
+      "name": "Delivery price",
+      "code": "OUTPUT \"Weight?\"\nINPUT Weight\nOUTPUT \"Far?\"\nINPUT Far\nPrice ← 5\nIF Weight > 10? THEN\nPrice ← Price + 3\nENDIF\nIF Far = \"yes\"? THEN\nPrice ← Price * 2\nENDIF\nOUTPUT Price"
+     },
+     "columns": [
+      "Weight",
+      "Far",
+      "Price",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "11 > 10 is true, so 5 + 3 is 8. It is far away, so 8 * 2 is 16.",
+     "rows": [
+      [
+       null,
+       null,
+       null,
+       "Weight?"
+      ],
+      [
+       "11",
+       "",
+       "",
+       "Far?"
+      ],
+      [
+       "",
+       "yes",
+       "5",
+       ""
+      ],
+      [
+       "",
+       "",
+       "8",
+       ""
+      ],
+      [
+       "",
+       "",
+       "16",
+       "16"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    },
+    {
+     "ask": "You type 65. Finish the trace table.",
+     "chart": {
+      "name": "Stars for points",
+      "code": "OUTPUT \"Points?\"\nINPUT Points\nStars ← 1\nIF Points >= 50? THEN\nStars ← Stars + 1\nENDIF\nIF Points >= 80? THEN\nStars ← Stars + 1\nENDIF\nOUTPUT Stars"
+     },
+     "columns": [
+      "Points",
+      "Stars",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "65 >= 50 is true, so Stars is 2. 65 >= 80 is false, so Stars stays 2.",
+     "rows": [
+      [
+       null,
+       null,
+       "Points?"
+      ],
+      [
+       "65",
+       "1",
+       ""
+      ],
+      [
+       "",
+       "2",
+       "2"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Write the condition in the table",
+     "why": "A decision changes no variable.",
+     "right": "Write nothing at a decision"
+    },
+    {
+     "wrong": "Leave out the user prompt",
+     "why": "The screen shows it, so it is an output.",
+     "right": "Write it in the OUTPUT column"
+    },
+    {
+     "wrong": "Copy the old value in every row",
+     "why": "Then nobody can see what changed.",
+     "right": "Leave the box empty"
+    }
+   ],
+   "remember": [
+    "Do one symbol at a time. Write a value only when it changes.",
+    "User prompts and outputs go in the OUTPUT column, exactly as they are shown."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The swimming pool",
+     "task": "<p>Children <strong>under 5</strong> swim for free. All other people pay 6 dollars. Draw the program. It shows the price. Then trace it on paper with 4 and with 5.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Age\nIF Age < 5? THEN\nPrice ← 0\nELSE\nPrice ← 6\nENDIF\nOUTPUT Price",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          4
+         ],
+         "out": [
+          0
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          6
+         ]
+        },
+        {
+         "in": [
+          30
+         ],
+         "out": [
+          6
+         ]
+        }
+       ],
+       "extra": [
+        "Age <= 5?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "The swimming pool",
+      "code": "INPUT Age\nIF Age < 5? THEN\nPrice ← 0\nELSE\nPrice ← 6\nENDIF\nOUTPUT Price"
+     },
+     "explain": "<ul class=\"pc-points\"><li>5 is not under 5. So a child who is 5 pays 6 dollars.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Phone bill",
+     "task": "<p>A phone costs 10 dollars a month. If you talk for <strong>more than 100</strong> minutes, you pay 5 dollars more. Draw the program. It shows the cost.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Minutes\nCost ← 10\nIF Minutes > 100? THEN\nCost ← Cost + 5\nENDIF\nOUTPUT Cost",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          100
+         ],
+         "out": [
+          10
+         ]
+        },
+        {
+         "in": [
+          101
+         ],
+         "out": [
+          15
+         ]
+        },
+        {
+         "in": [
+          30
+         ],
+         "out": [
+          10
+         ]
+        }
+       ],
+       "extra": [
+        "Minutes >= 100?",
+        "Cost ← 5"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Phone bill",
+      "code": "INPUT Minutes\nCost ← 10\nIF Minutes > 100? THEN\nCost ← Cost + 5\nENDIF\nOUTPUT Cost"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Begin with Cost ← 10. Add 5 only on the Yes path.</li><li>100 is not more than 100.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "At least 10 litres",
+     "task": "<p>A plant needs 2 litres of water. The can always gives <strong>at least 10</strong> litres. Draw the program. Type the number of plants. It shows how many litres the can gives.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Plants\nLitres ← Plants * 2\nIF Litres < 10? THEN\nLitres ← 10\nENDIF\nOUTPUT Litres",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          3
+         ],
+         "out": [
+          10
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          10
+         ]
+        },
+        {
+         "in": [
+          8
+         ],
+         "out": [
+          16
+         ]
+        }
+       ],
+       "extra": [
+        "Plants < 10?",
+        "Litres ← Litres + 10"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "At least 10 litres",
+      "code": "INPUT Plants\nLitres ← Plants * 2\nIF Litres < 10? THEN\nLitres ← 10\nENDIF\nOUTPUT Litres"
+     },
+     "explain": "<ul class=\"pc-points\"><li>First work out Plants * 2. If it is under 10, change it to 10.</li><li>3 plants: the table shows 6, and then 10.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "tracing-loops",
+   "lesson": "trace-tables-with-loops",
+   "title": "Tracing loops",
+   "intro": "<p>In a loop, each time round gets its own row. The first row holds the values before the loop. The output after the loop is in the last row.</p><p>Check the condition every time round. Use the newest values. This is the table for a ball that begins at 80. The loop stops when Height &lt; 10:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Height</th><th scope=\"col\">Bounces</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td>80</td><td>0</td><td></td></tr><tr><td>40</td><td>1</td><td></td></tr><tr><td>20</td><td>2</td><td></td></tr><tr><td>10</td><td>3</td><td></td></tr><tr><td>5</td><td>4</td><td>4</td></tr></tbody></table></div><p>A prompt inside the loop is shown again each time round. So write it again each time.</p>",
+   "steps": [
+    "Write the starting values in the first row.",
+    "Go once round the loop. Write each new value.",
+    "Check the condition with the newest values. Go back or go on.",
+    "Begin a new row for the next time round.",
+    "To find a program from its table, ask how each column changes and why it stops."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course-2/one-row-each-time.svg",
+     "alt": "A trace table for a bouncing ball. The first row, 80 and 0, holds the starting values. Then there is one row for each time round the loop: 40 and 1, 20 and 2, 10 and 3, 5 and 4. The output 4 is in the last row.",
+     "height": 520
+    }
+   ],
+   "example": {
+    "title": "a decision inside a loop",
+    "intro": "<p>A robot cleans 4 rooms. Each room uses 20 power. Under 20, it charges to 100.</p>",
+    "watch": {
+     "name": "The cleaning robot",
+     "code": "INPUT Power\nRooms ← 0\nREPEAT\nPower ← Power - 20\nRooms ← Rooms + 1\nIF Power < 20? THEN\nPower ← 100\nENDIF\nUNTIL Rooms = 4?\nOUTPUT Power",
+     "pick": "Power",
+     "tries": [
+      {
+       "label": "60",
+       "in": [
+        60
+       ]
+      }
+     ],
+     "trace": [
+      "Power",
+      "Rooms",
+      "OUTPUT"
+     ]
+    },
+    "explain": [
+     "The first decision is inside the loop. It can change Power.",
+     "The second decision ends the loop after 4 rooms.",
+     "20 &lt; 20 is false, so the robot does not charge after room 2.",
+     "After room 3 the power is 0, so it charges."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "The tea is 95 degrees hot. Finish the trace table.",
+     "chart": {
+      "name": "Cool the tea",
+      "code": "INPUT Heat\nMinutes ← 0\nREPEAT\nHeat ← Heat - 10\nMinutes ← Minutes + 1\nUNTIL Heat <= 60?\nOUTPUT Minutes"
+     },
+     "columns": [
+      "Heat",
+      "Minutes",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "95, 85, 75, 65, 55. 65 <= 60 is false, so the loop goes round once more.",
+     "rows": [
+      [
+       "95",
+       "0",
+       null
+      ],
+      [
+       "85",
+       "1",
+       ""
+      ],
+      [
+       "75",
+       "2",
+       ""
+      ],
+      [
+       "65",
+       "3",
+       ""
+      ],
+      [
+       "55",
+       "4",
+       "4"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    },
+    {
+     "ask": "You fold a sheet of paper 4 times. Finish the trace table.",
+     "chart": {
+      "name": "Fold the paper",
+      "code": "Folds ← 0\nLayers ← 1\nREPEAT\nLayers ← Layers * 2\nFolds ← Folds + 1\nUNTIL Folds = 4?\nOUTPUT Layers"
+     },
+     "columns": [
+      "Folds",
+      "Layers",
+      "OUTPUT"
+     ],
+     "given": 2,
+     "explain": "The layers double each time: 1, 2, 4, 8, 16.",
+     "rows": [
+      [
+       "0",
+       "1",
+       null
+      ],
+      [
+       null,
+       "2",
+       null
+      ],
+      [
+       "1",
+       "4",
+       ""
+      ],
+      [
+       "2",
+       "8",
+       ""
+      ],
+      [
+       "3",
+       "16",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "16"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first 2 rows are done for you."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Stop one round too soon",
+     "why": "80, 40, 20, 10 looks finished. But 10 &lt; 10 is false.",
+     "right": "Check the condition every time"
+    },
+    {
+     "wrong": "Use an old value",
+     "why": "The newest value is the last one in the column.",
+     "right": "Look at the bottom of the column"
+    },
+    {
+     "wrong": "Write the output in every row",
+     "why": "The output is after the loop, so it is shown once.",
+     "right": "Write it in the last row"
+    }
+   ],
+   "remember": [
+    "Each time round the loop, check the condition with the newest values.",
+    "Stop when the condition says stop, not when you think it is finished."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The snail",
+     "task": "<p>A snail climbs 4 metres each day. This program must show how many days it needs for a wall. One box is wrong. Find it with a trace table, and put it right.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Wall\nHeight ← 0\nDays ← 0\nREPEAT\nHeight ← Height + 4\nDays ← Days + 1\nUNTIL Height >= Wall?\nOUTPUT Days",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          8
+         ],
+         "out": [
+          2
+         ]
+        },
+        {
+         "in": [
+          9
+         ],
+         "out": [
+          3
+         ]
+        },
+        {
+         "in": [
+          4
+         ],
+         "out": [
+          1
+         ]
+        }
+       ],
+       "start": "INPUT Wall\nHeight ← 0\nDays ← 0\nREPEAT\nHeight ← Height + 4\nDays ← Days + 4\nUNTIL Height >= Wall?\nOUTPUT Days",
+       "extra": [
+        "Days ← Days + 4",
+        "Days ← Height + 1"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "The snail",
+      "code": "INPUT Wall\nHeight ← 0\nDays ← 0\nREPEAT\nHeight ← Height + 4\nDays ← Days + 1\nUNTIL Height >= Wall?\nOUTPUT Days"
+     },
+     "explain": "<ul class=\"pc-points\"><li>In the table, Days must go 0, 1, 2. So the box must add 1.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Rabbits",
+     "task": "<p>This is a finished trace table. Draw its program. The loop stops when there are <strong>more than 20</strong> rabbits.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Rabbits</th><th scope=\"col\">Months</th><th scope=\"col\">OUTPUT</th></tr></thead><tbody><tr><td>2</td><td>0</td><td></td></tr><tr><td>4</td><td>1</td><td></td></tr><tr><td>8</td><td>2</td><td></td></tr><tr><td>16</td><td>3</td><td></td></tr><tr><td>32</td><td>4</td><td>4</td></tr></tbody></table></div><p>There is no input.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Rabbits ← 2\nMonths ← 0\nREPEAT\nRabbits ← Rabbits * 2\nMonths ← Months + 1\nUNTIL Rabbits > 20?\nOUTPUT Months",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          4
+         ]
+        }
+       ],
+       "extra": [
+        "Rabbits ← Rabbits + 2",
+        "Rabbits < 20?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Rabbits",
+      "code": "Rabbits ← 2\nMonths ← 0\nREPEAT\nRabbits ← Rabbits * 2\nMonths ← Months + 1\nUNTIL Rabbits > 20?\nOUTPUT Months"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Rabbits doubles each time, so multiply by 2.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Hot tea",
+     "task": "<p>Tea gets 10 degrees cooler each minute. You can drink it at <strong>60 degrees or less</strong>. Draw the whole program. Type the heat of the tea. It shows the minutes that you wait. The tea is always hotter than 60 at the start.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Heat\nMinutes ← 0\nREPEAT\nHeat ← Heat - 10\nMinutes ← Minutes + 1\nUNTIL Heat <= 60?\nOUTPUT Minutes",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          90
+         ],
+         "out": [
+          3
+         ]
+        },
+        {
+         "in": [
+          95
+         ],
+         "out": [
+          4
+         ]
+        },
+        {
+         "in": [
+          61
+         ],
+         "out": [
+          1
+         ]
+        }
+       ],
+       "extra": [
+        "Heat < 60?",
+        "Heat ← Heat - 60"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Hot tea",
+      "code": "INPUT Heat\nMinutes ← 0\nREPEAT\nHeat ← Heat - 10\nMinutes ← Minutes + 1\nUNTIL Heat <= 60?\nOUTPUT Minutes"
+     },
+     "explain": "<ul class=\"pc-points\"><li>95, 85, 75, 65, 55: that is 4 minutes.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "loops-of-three-kinds",
+   "lesson": "three-kinds-of-loop",
+   "title": "Three kinds of loop",
+   "intro": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Loop</th><th scope=\"col\">Pseudocode</th><th scope=\"col\">The question comes</th><th scope=\"col\">Times round</th></tr></thead><tbody><tr><td>Pre-condition</td><td>WHILE ... DO ... ENDWHILE</td><td>Before the steps</td><td>0 or more</td></tr><tr><td>Post-condition</td><td>REPEAT ... UNTIL</td><td>After the steps</td><td>1 or more</td></tr><tr><td>Count-controlled</td><td>FOR ... TO ... NEXT</td><td>A counter does it</td><td>A set number</td></tr></tbody></table></div><p><strong>WHILE</strong> goes on when the condition is true. <strong>UNTIL</strong> stops when the condition is true. So the two conditions are opposite.</p><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pre-condition</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Biscuits\nEaten ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">WHILE</span> Biscuits &gt; <span class=\"ce-num\">0</span> <span class=\"ce-kw\">DO</span>\n    Biscuits ← Biscuits - <span class=\"ce-num\">1</span>\n    Eaten ← Eaten + <span class=\"ce-num\">1</span>\n<span class=\"ce-kw\">ENDWHILE</span>\n<span class=\"ce-kw\">OUTPUT</span> Eaten</code></pre></div>\n<div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Post-condition</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Biscuits\nEaten ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">REPEAT</span>\n    Biscuits ← Biscuits - <span class=\"ce-num\">1</span>\n    Eaten ← Eaten + <span class=\"ce-num\">1</span>\n<span class=\"ce-kw\">UNTIL</span> Biscuits &lt;= <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">OUTPUT</span> Eaten</code></pre></div>\n<div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Count-controlled</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">FOR</span> Count ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">4</span>\n    <span class=\"ce-kw\">OUTPUT</span> Count * <span class=\"ce-num\">3</span>\n<span class=\"ce-kw\">NEXT</span> Count</code></pre></div>\n<details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>for count in range(1, 5):\n    print(count * 3)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details>",
+   "terms": [
+    {
+     "term": "Pre-condition loop",
+     "say": "The condition is checked before the steps. The steps may not run at all.",
+     "eg": "WHILE ... DO ... ENDWHILE"
+    },
+    {
+     "term": "Post-condition loop",
+     "say": "The condition is checked after the steps. The steps run at least once.",
+     "eg": "REPEAT ... UNTIL"
+    },
+    {
+     "term": "Count-controlled loop",
+     "say": "The steps run a set number of times.",
+     "eg": "FOR Count ← 1 TO 4 ... NEXT Count"
+    }
+   ],
+   "steps": [
+    "Do you know how many times? Use FOR.",
+    "Can it be zero times? Use WHILE.",
+    "Must the steps run at least once? Use REPEAT.",
+    "To draw WHILE, put the question first. Yes goes into the loop. The last step goes back to the question.",
+    "To draw REPEAT, put the steps first. No goes back to the first step.",
+    "To draw FOR, set the counter, ask the question, do the steps, add 1 and go back."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course-2/three-kinds-of-loop.svg",
+     "alt": "Three small flowcharts. Pre-condition, WHILE: the question comes first, then the steps, then an arrow back to the question. Post-condition, REPEAT: the steps come first, then the question. Count-controlled, FOR: set the counter, ask the question, do the steps, add 1 to the counter and go back.",
+     "height": 700
+    }
+   ],
+   "example": {
+    "title": "an empty biscuit tin",
+    "intro": "<p>This loop checks first. Try 3 biscuits, and then 0.</p>",
+    "watch": {
+     "name": "Look first",
+     "code": "INPUT Biscuits\nEaten ← 0\nWHILE Biscuits > 0? DO\nBiscuits ← Biscuits - 1\nEaten ← Eaten + 1\nENDWHILE\nOUTPUT Eaten",
+     "pick": "Biscuits",
+     "tries": [
+      {
+       "label": "3",
+       "in": [
+        3
+       ]
+      },
+      {
+       "label": "0",
+       "in": [
+        0
+       ]
+      }
+     ],
+     "scene": "biscuits"
+    },
+    "explain": [
+     "With 0 biscuits, the first answer is No.",
+     "The steps do not run at all, so Eaten stays 0.",
+     "A REPEAT loop would eat a biscuit before it looks. Then Biscuits is -1."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Finish the trace table. The counter goes up by 1 each time.",
+     "chart": {
+      "name": "The 5 times table",
+      "code": "FOR Count ← 1 TO 3\nOUTPUT Count * 5\nNEXT Count"
+     },
+     "columns": [
+      "Count",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "The loop runs for 1, 2 and 3. When Count is 4, it stops.",
+     "rows": [
+      [
+       "1",
+       "5"
+      ],
+      [
+       "2",
+       "10"
+      ],
+      [
+       "3",
+       "15"
+      ],
+      [
+       "4",
+       ""
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    },
+    {
+     "ask": "You have 5 dollars. Finish the trace table.",
+     "chart": {
+      "name": "Bus rides",
+      "code": "INPUT Money\nRides ← 0\nWHILE Money >= 2? DO\nMoney ← Money - 2\nRides ← Rides + 1\nENDWHILE\nOUTPUT Rides"
+     },
+     "columns": [
+      "Money",
+      "Rides",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "After 2 rides you have 1 dollar. 1 >= 2 is false, so the loop stops.",
+     "rows": [
+      [
+       "5",
+       "0",
+       null
+      ],
+      [
+       "3",
+       "1",
+       ""
+      ],
+      [
+       "1",
+       "2",
+       "2"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "The same condition for WHILE and UNTIL",
+     "why": "WHILE says go on. UNTIL says stop.",
+     "right": "Turn the sign round: > becomes <="
+    },
+    {
+     "wrong": "REPEAT for a tin that may be empty",
+     "why": "The steps run once before the question.",
+     "right": "Use WHILE"
+    },
+    {
+     "wrong": "The last step goes back to a step, not to the question",
+     "why": "Then a WHILE loop never checks again.",
+     "right": "Go back to the question"
+    }
+   ],
+   "remember": [
+    "A pre-condition loop may not run at all. A post-condition loop always runs at least once.",
+    "Do you know how many times? Use a count-controlled loop."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Choose the loop",
+     "task": "<p>Which loop fits each job best?</p>",
+     "starter": {
+      "sort": {
+       "groups": [
+        "Pre-condition",
+        "Post-condition",
+        "Count-controlled"
+       ],
+       "items": [
+        [
+         "Show the numbers 1 to 100",
+         "Count-controlled"
+        ],
+        [
+         "Roll a dice until you get a 6",
+         "Post-condition"
+        ],
+        [
+         "Read the messages on a phone that may have none",
+         "Pre-condition"
+        ],
+        [
+         "Sing Happy Birthday 2 times",
+         "Count-controlled"
+        ]
+       ]
+      }
+     },
+     "solution": {
+      "list": "<ul><li>Show the numbers 1 to 100: <strong>Count-controlled</strong></li><li>Roll a dice until you get a 6: <strong>Post-condition</strong></li><li>Read the messages on a phone that may have none: <strong>Pre-condition</strong></li><li>Sing Happy Birthday 2 times: <strong>Count-controlled</strong></li></ul>"
+     },
+     "explain": "<ul class=\"pc-points\"><li>You must roll the dice at least once. There may be no messages, so check first.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bus rides",
+     "task": "<p>One bus ride costs 2 dollars. How many rides can you pay for? You may have no money at all. Draw the whole program. Type the money. It shows the number of rides.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Money\nRides ← 0\nWHILE Money >= 2? DO\nMoney ← Money - 2\nRides ← Rides + 1\nENDWHILE\nOUTPUT Rides",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          6
+         ],
+         "out": [
+          3
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          2
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          0
+         ]
+        },
+        {
+         "in": [
+          0
+         ],
+         "out": [
+          0
+         ]
+        }
+       ],
+       "extra": [
+        "Money > 2?",
+        "Money ← Money / 2"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Bus rides",
+      "code": "INPUT Money\nRides ← 0\nWHILE Money >= 2? DO\nMoney ← Money - 2\nRides ← Rides + 1\nENDWHILE\nOUTPUT Rides"
+     },
+     "explain": "<ul class=\"pc-points\"><li>With 0 or 1 dollar the answer is 0. So check first.</li><li>The last step in the loop goes back to the question.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Bags of sweets",
+     "task": "<p>You put 5 sweets in each bag. Draw the whole program. Type the number of sweets. It shows how many full bags you get, and then how many sweets are left.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Sweets\nBags ← 0\nWHILE Sweets >= 5? DO\nSweets ← Sweets - 5\nBags ← Bags + 1\nENDWHILE\nOUTPUT Bags\nOUTPUT Sweets",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          12
+         ],
+         "out": [
+          2,
+          2
+         ]
+        },
+        {
+         "in": [
+          10
+         ],
+         "out": [
+          2,
+          0
+         ]
+        },
+        {
+         "in": [
+          4
+         ],
+         "out": [
+          0,
+          4
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          1,
+          0
+         ]
+        }
+       ],
+       "extra": [
+        "Sweets > 5?",
+        "Bags ← Bags + 5"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Bags of sweets",
+      "code": "INPUT Sweets\nBags ← 0\nWHILE Sweets >= 5? DO\nSweets ← Sweets - 5\nBags ← Bags + 1\nENDWHILE\nOUTPUT Bags\nOUTPUT Sweets"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Go on while there are 5 sweets or more.</li><li>Show the bags first. Then show the sweets that are left.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "correcting-errors",
+   "lesson": "find-and-correct-errors",
+   "title": "Errors and corrections",
+   "intro": "<p>An <strong>error</strong> is a mistake in an algorithm. To find it, compare the <strong>expected result</strong> with the <strong>actual result</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Place</th><th scope=\"col\">Error</th><th scope=\"col\">Correct</th></tr></thead><tbody><tr><td>Starting value</td><td>Total ← 1</td><td>Total ← 0</td></tr><tr><td>Sign in a condition</td><td>Price &gt; 100</td><td>Price &gt;= 100</td></tr><tr><td>Sum</td><td>Total ← Score</td><td>Total ← Total + Score</td></tr><tr><td>Loop stops too soon</td><td>Count = 3?</td><td>Count &gt; 3?</td></tr><tr><td>Inside or outside the loop</td><td>Fare ← 4 inside</td><td>Fare ← 4 before the loop</td></tr><tr><td>An arrow</td><td>Back to the starting value</td><td>Back to the question</td></tr></tbody></table></div><p>In an exam, say where the error is <strong>and</strong> write the correct line.</p>",
+   "terms": [
+    {
+     "term": "Error",
+     "say": "A mistake in an algorithm. The result is wrong, or it never stops.",
+     "eg": "Price > 100, but it must be >="
+    },
+    {
+     "term": "Expected result",
+     "say": "The right answer. Work it out by hand first.",
+     "eg": "100 must give 90"
+    },
+    {
+     "term": "Actual result",
+     "say": "What the algorithm really shows.",
+     "eg": "100 gives 100"
+    }
+   ],
+   "steps": [
+    "Work out the expected result by hand.",
+    "Run the program and write the actual result.",
+    "Are they different? Do a dry run. Find the first wrong value.",
+    "Correct the symbol that made this value.",
+    "Test again. Test the numbers at the edge too."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course-2/find-an-error.svg",
+     "alt": "Four steps in a loop. 1, expected result: work it out by hand, 10. 2, actual result: run it, 6. 3, dry run: find the first wrong value. 4, correct it: write the right line. Then an arrow goes back: test again.",
+     "height": 560
+    },
+    {
+     "src": "flowchart-course-2/taxi-trace-tables.svg",
+     "alt": "Two trace tables for Fare. Wrong: 4, 6, 4, 6, 4, 6. The fare goes back to 4 each time. Right: 4, 6, 8, 10. The fare grows by 2 each time.",
+     "height": 500
+    }
+   ],
+   "example": {
+    "title": "the taxi that is too cheap",
+    "intro": "<p>A taxi costs 4 dollars, and then 2 dollars for each km. This program has an error.</p>",
+    "watch": {
+     "name": "The taxi, with an error",
+     "code": "INPUT Km\nCount ← 0\nREPEAT\nFare ← 4\nFare ← Fare + 2\nCount ← Count + 1\nUNTIL Count = Km?\nOUTPUT Fare",
+     "pick": "Km",
+     "tries": [
+      {
+       "label": "3",
+       "in": [
+        3
+       ]
+      },
+      {
+       "label": "1",
+       "in": [
+        1
+       ]
+      }
+     ],
+     "scene": "taxi",
+     "oops": [
+      "3"
+     ]
+    },
+    "explain": [
+     "Expected result for 3 km: 4 + 2 + 2 + 2 = 10.",
+     "Actual result: 6.",
+     "The box Fare goes back to 4 each time round.",
+     "Correction: move Fare ← 4. It must be before the loop.",
+     "For 1 km the answer is right. So one test is not enough."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The answer is wrong",
+     "why": "This does not say where the error is.",
+     "right": "Total ← 1 must be Total ← 0"
+    },
+    {
+     "wrong": "Test only easy numbers",
+     "why": "Many errors hide at the edge.",
+     "right": "Test the number in the condition, too"
+    },
+    {
+     "wrong": "Stop after the first error",
+     "why": "There can be more than one.",
+     "right": "Test again after each correction"
+    }
+   ],
+   "remember": [
+    "Compare the expected result with the actual result. If they are different, there is an error.",
+    "Say where the error is, and write the correct line. Then test again."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The film",
+     "task": "<p>You must be <strong>15 or older</strong> to see a film. The program has one error. Test 14, 15 and 16. Then correct it.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Age\nIF Age >= 15? THEN\nOUTPUT \"Come in\"\nELSE\nOUTPUT \"Too young\"\nENDIF",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          14
+         ],
+         "out": [
+          "Too young"
+         ]
+        },
+        {
+         "in": [
+          15
+         ],
+         "out": [
+          "Come in"
+         ]
+        },
+        {
+         "in": [
+          16
+         ],
+         "out": [
+          "Come in"
+         ]
+        }
+       ],
+       "start": "INPUT Age\nIF Age > 15? THEN\nOUTPUT \"Come in\"\nELSE\nOUTPUT \"Too young\"\nENDIF",
+       "extra": [
+        "Age > 15?",
+        "Age <= 15?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "The film",
+      "code": "INPUT Age\nIF Age >= 15? THEN\nOUTPUT \"Come in\"\nELSE\nOUTPUT \"Too young\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Only 15 shows the error. 15 &gt; 15 is false.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bags of rubbish",
+     "task": "<p>4 classes clean the beach. The program must ask for the bags of each class and show the total. It has <strong>two</strong> errors. For 2, 3, 1 and 4 bags, it must show 10.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Total ← 0\nCount ← 1\nREPEAT\nINPUT Bags\nTotal ← Total + Bags\nCount ← Count + 1\nUNTIL Count > 4?\nOUTPUT Total",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          2,
+          3,
+          1,
+          4
+         ],
+         "out": [
+          10
+         ]
+        },
+        {
+         "in": [
+          0,
+          0,
+          0,
+          5
+         ],
+         "out": [
+          5
+         ]
+        },
+        {
+         "in": [
+          1,
+          1,
+          1,
+          1
+         ],
+         "out": [
+          4
+         ]
+        }
+       ],
+       "start": "Total ← 1\nCount ← 1\nREPEAT\nINPUT Bags\nTotal ← Total + Bags\nCount ← Count + 1\nUNTIL Count = 4?\nOUTPUT Total",
+       "extra": [
+        "Total ← 1",
+        "Count = 4?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Bags of rubbish",
+      "code": "Total ← 0\nCount ← 1\nREPEAT\nINPUT Bags\nTotal ← Total + Bags\nCount ← Count + 1\nUNTIL Count > 4?\nOUTPUT Total"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Total must begin at 0.</li><li>The loop must also run when Count is 4.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Save for a game",
+     "task": "<p>You save 6 dollars each week. The program must show how many weeks you need. It has <strong>two</strong> errors: one wrong sign and one wrong arrow. For a game of 12 dollars, it must show 2.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Target\nSaved ← 0\nWeeks ← 0\nWHILE Saved < Target? DO\nSaved ← Saved + 6\nWeeks ← Weeks + 1\nENDWHILE\nOUTPUT Weeks",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          12
+         ],
+         "out": [
+          2
+         ]
+        },
+        {
+         "in": [
+          13
+         ],
+         "out": [
+          3
+         ]
+        },
+        {
+         "in": [
+          6
+         ],
+         "out": [
+          1
+         ]
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 140,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "io",
+          "text": "INPUT Target",
+          "x": 140,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "process",
+          "text": "Saved ← 0",
+          "x": 140,
+          "y": 206
+         },
+         {
+          "id": 6,
+          "type": "process",
+          "text": "Weeks ← 0",
+          "x": 140,
+          "y": 298
+         },
+         {
+          "id": 8,
+          "type": "decision",
+          "text": "Saved <= Target?",
+          "x": 140,
+          "y": 390
+         },
+         {
+          "id": 10,
+          "type": "process",
+          "text": "Saved ← Saved + 6",
+          "x": 140,
+          "y": 512
+         },
+         {
+          "id": 12,
+          "type": "process",
+          "text": "Weeks ← Weeks + 1",
+          "x": 140,
+          "y": 604
+         },
+         {
+          "id": 15,
+          "type": "io",
+          "text": "OUTPUT Weeks",
+          "x": 140,
+          "y": 696
+         },
+         {
+          "id": 17,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 140,
+          "y": 788
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 7,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 6,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 9,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 8,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 11,
+          "from": 8,
+          "fromSide": "bottom",
+          "to": 10,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 13,
+          "from": 10,
+          "fromSide": "bottom",
+          "to": 12,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 14,
+          "from": 12,
+          "fromSide": "bottom",
+          "to": 6,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 16,
+          "from": 8,
+          "fromSide": "right",
+          "to": 15,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 18,
+          "from": 15,
+          "fromSide": "bottom",
+          "to": 17,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       },
+       "extra": [
+        "Saved <= Target?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Save for a game",
+      "code": "INPUT Target\nSaved ← 0\nWeeks ← 0\nWHILE Saved < Target? DO\nSaved ← Saved + 6\nWeeks ← Weeks + 1\nENDWHILE\nOUTPUT Weeks"
+     },
+     "explain": "<ul class=\"pc-points\"><li>With 12 dollars saved you have enough, so the loop must stop. Use &lt; and not &lt;=.</li><li>The last step must go back to the question. Weeks ← 0 must run only once.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "read-trace-and-fix",
+   "lesson": "bug-hunt",
+   "title": "Read, trace and fix",
+   "intro": "<p>Use all your skills for one algorithm: say what it is for, trace it, find the errors and correct them.</p><p><strong>Problem:</strong> In a claw machine, one go costs 3 coins. The machine shows how many goes you get, and then the coins that are left. For 7 coins it must show 2 and 1.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Error</th><th scope=\"col\">Correct</th><th scope=\"col\">Why</th></tr></thead><tbody><tr><td>Coins &gt; 3</td><td>Coins &gt;= 3</td><td>3 coins are enough for one go</td></tr><tr><td>Arrow to Goes ← 0</td><td>Arrow to the question</td><td>Goes ← 0 must run only once</td></tr></tbody></table></div>",
+   "steps": [
+    "Read the story. What is the purpose?",
+    "Work out the expected result.",
+    "Trace the algorithm.",
+    "Find the first wrong value. Which symbol made it?",
+    "Correct it. Test the numbers at the edge: 2, 3 and 6 coins."
+   ],
+   "example": {
+    "title": "the claw machine, corrected",
+    "intro": "<p>Try 7, 3 and 2 coins.</p>",
+    "watch": {
+     "name": "The claw machine",
+     "code": "INPUT Coins\nGoes ← 0\nWHILE Coins >= 3? DO\nCoins ← Coins - 3\nGoes ← Goes + 1\nENDWHILE\nOUTPUT Goes\nOUTPUT Coins",
+     "pick": "Coins",
+     "tries": [
+      {
+       "label": "7",
+       "in": [
+        7
+       ]
+      },
+      {
+       "label": "3",
+       "in": [
+        3
+       ]
+      },
+      {
+       "label": "2",
+       "in": [
+        2
+       ]
+      }
+     ],
+     "scene": "claw"
+    },
+    "explain": [
+     "7 coins: 2 goes, and 1 coin is left.",
+     "3 coins: 1 go, and 0 coins are left.",
+     "2 coins: the first answer is No, so there are 0 goes."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "This is the broken machine. You type 6. It must show 2, then 0. Trace it to see what it really does.",
+     "chart": {
+      "name": "Claw machine (broken)",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 130,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Coins",
+         "x": 130,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "Goes ← 0",
+         "x": 130,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "decision",
+         "text": "Coins > 3?",
+         "x": 130,
+         "y": 298
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Coins ← Coins - 3",
+         "x": 130,
+         "y": 420
+        },
+        {
+         "id": 10,
+         "type": "process",
+         "text": "Goes ← Goes + 1",
+         "x": 130,
+         "y": 512
+        },
+        {
+         "id": 13,
+         "type": "io",
+         "text": "OUTPUT Goes",
+         "x": 130,
+         "y": 604
+        },
+        {
+         "id": 15,
+         "type": "io",
+         "text": "OUTPUT Coins",
+         "x": 130,
+         "y": 696
+        },
+        {
+         "id": 17,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 130,
+         "y": 788
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 12,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 14,
+         "from": 6,
+         "fromSide": "right",
+         "to": 13,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 16,
+         "from": 13,
+         "fromSide": "bottom",
+         "to": 15,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 15,
+         "fromSide": "bottom",
+         "to": 17,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      }
+     },
+     "columns": [
+      "Coins",
+      "Goes",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "3 > 3 is false, so the loop stops too soon. And Goes goes back to 0.",
+     "rows": [
+      [
+       "6",
+       "0",
+       null
+      ],
+      [
+       "3",
+       "1",
+       ""
+      ],
+      [
+       "",
+       "0",
+       "0"
+      ],
+      [
+       "",
+       "",
+       "3"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Change boxes until it works",
+     "why": "You may hide the error, and make a new one.",
+     "right": "Trace first. Then change one thing"
+    },
+    {
+     "wrong": "2 coins work, so the machine is fine",
+     "why": "The broken machine is right for 2 coins too.",
+     "right": "Test many numbers"
+    },
+    {
+     "wrong": "Forget to test again",
+     "why": "A correction can be wrong, too.",
+     "right": "Run all your tests again"
+    }
+   ],
+   "remember": [
+    "One right answer does not prove that there are no errors."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The lift",
+     "task": "<p><strong>Purpose:</strong> It says if a lift is too heavy to move. <strong>More than 300</strong> kg is too heavy. The program has one error. Correct it.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Weight\nIF Weight > 300? THEN\nOUTPUT \"Too heavy\"\nELSE\nOUTPUT \"Going up\"\nENDIF",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          300
+         ],
+         "out": [
+          "Going up"
+         ]
+        },
+        {
+         "in": [
+          301
+         ],
+         "out": [
+          "Too heavy"
+         ]
+        },
+        {
+         "in": [
+          80
+         ],
+         "out": [
+          "Going up"
+         ]
+        }
+       ],
+       "start": "INPUT Weight\nIF Weight < 300? THEN\nOUTPUT \"Too heavy\"\nELSE\nOUTPUT \"Going up\"\nENDIF",
+       "extra": [
+        "Weight < 300?",
+        "Weight >= 300?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "The lift",
+      "code": "INPUT Weight\nIF Weight > 300? THEN\nOUTPUT \"Too heavy\"\nELSE\nOUTPUT \"Going up\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The sign was the wrong way round.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "At the gym",
+     "task": "<p>One visit to a gym costs 5 dollars. For <strong>10 visits or more</strong>, you pay 8 dollars less in total. The program has <strong>two</strong> errors. For 10 visits it must show 42.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Visits\nCost ← Visits * 5\nIF Visits >= 10? THEN\nCost ← Cost - 8\nENDIF\nOUTPUT Cost",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          10
+         ],
+         "out": [
+          42
+         ]
+        },
+        {
+         "in": [
+          9
+         ],
+         "out": [
+          45
+         ]
+        },
+        {
+         "in": [
+          12
+         ],
+         "out": [
+          52
+         ]
+        }
+       ],
+       "start": "INPUT Visits\nCost ← Visits * 5\nIF Visits > 10? THEN\nCost ← Cost + 8\nENDIF\nOUTPUT Cost",
+       "extra": [
+        "Visits > 10?",
+        "Cost ← Cost + 8"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "At the gym",
+      "code": "INPUT Visits\nCost ← Visits * 5\nIF Visits >= 10? THEN\nCost ← Cost - 8\nENDIF\nOUTPUT Cost"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The first error is the sign: 10 visits already get the lower price.</li><li>The second error is the sum: take 8 away.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Grow a plant",
+     "task": "<p>A plant is 2 cm high. It grows 3 cm each week. Draw a program that shows how many weeks it takes to be <strong>10 cm or more</strong>. There is no input. Trace it first: the heights are 2, 5, 8 and 11.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Height ← 2\nWeeks ← 0\nREPEAT\nHeight ← Height + 3\nWeeks ← Weeks + 1\nUNTIL Height >= 10?\nOUTPUT Weeks",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          3
+         ]
+        }
+       ],
+       "extra": [
+        "Height > 11?",
+        "Height ← Height * 3"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "loop"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Grow a plant",
+      "code": "Height ← 2\nWeeks ← 0\nREPEAT\nHeight ← Height + 3\nWeeks ← Weeks + 1\nUNTIL Height >= 10?\nOUTPUT Weeks"
+     },
+     "explain": "<ul class=\"pc-points\"><li>8 &gt;= 10 is false, so the loop goes round once more.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

@@ -117,6 +117,12 @@ with sync_playwright() as p:
             if len(now) == len(good) and [s[1] for s in now] == [t for t, _ in good]:
                 for (i, t, x), (_, y) in zip(now, good):
                     if x != y: press(box + f'[data-shape][aria-label^="{NAMES[t]}: "]' + f'[data-shape="{i}"]'); words(y)
+                place = {i: k for k, (i, _, _) in enumerate(now)}; goal = {s["id"]: k for k, s in enumerate(want["shapes"])}      # an arrow to the wrong symbol
+                there = {(place[l["from"]], l["label"]): place[l["to"]] for l in begin["lines"]}
+                for l in want["lines"]:
+                    a, c = goal[l["from"]], goal[l["to"]]
+                    if ADV and there.get((a, l["label"])) != c:
+                        press(part(names[l["from"]])); g.locator(box + "[data-join]").select_option(label=text[l["to"]])
                 if [s[2] for s in now] != [y for _, y in good]: return
             else:
                 best = max(([s for k, s in enumerate(now) if m >> k & 1] for m in range(1 << len(now))), key=lambda keep: (len(keep) if (it := iter(good)) and all((s[1], s[2]) in it for s in keep) else -1))

@@ -4,7 +4,7 @@
  "intro": "Learn to plan a program before you write it. You break a problem into parts, draw structure diagrams and flowcharts, and write pseudocode. Then you run your flowcharts to test them. This course follows topic 7 of Cambridge IGCSE Computer Science (0478), and it is just as useful for GCSE students and curious adults.",
  "description": "A free course on flowcharts and algorithms for IGCSE and GCSE Computer Science. Draw structure diagrams and flowcharts, write pseudocode and run your designs.",
  "level": "GCSE and IGCSE",
- "teaches": "Algorithm design for GCSE and IGCSE Computer Science: program development life cycle, decomposition, structure diagrams, flowcharts, subroutines and pseudocode",
+ "teaches": "Algorithm design for GCSE and IGCSE Computer Science: program development life cycle, decomposition, structure diagrams, flowcharts, subroutines, pseudocode, trace tables and correcting errors",
  "before": "Best after Flowcharts Basic. You should know the symbols, variables, decisions and loops. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
  "how": [
   "<strong>Learn:</strong> each lesson explains one idea with a story, a picture and a worked example.",
@@ -54,8 +54,17 @@
   },
   {
    "number": 2,
+     "picture": {"src": "flowchart-course-2/section-2-read-trace-and-fix.svg", "width": 480, "height": 340,
+                 "alt": "A flowchart with a loop: Goes ← 0, then Coins > 3? and Goes + 1. A red bug sits on the question. Beside it, a trace table for Coins and Goes, with one wrong value in red, and a magnifying glass"},
    "title": "Read, Trace and Fix",
-   "summary": "Say what an algorithm is for, follow it with a trace table, and find and correct its errors."
+   "summary": "Say what an algorithm is for, follow it with a trace table, and find and correct its errors.",
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "worksheet": {
+    "online": "worksheet-2.json",
+    "file": "flowchart-course-2/section-2-worksheet.pdf",
+    "answer": "flowchart-course-2/section-2-answers.pdf"
+   }
   },
   {
    "number": 3,
