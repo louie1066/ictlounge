@@ -1415,23 +1415,35 @@
       say("");
       startPhp(function (r) { phpSaid(r, showHelp()); }, to);
     }
-    // Phones and tablets: once the keyboard is open, scrolls the page so the form starts just under the site header. If the box is
-    // further down than the free space, it scrolls on until the box is above the keyboard, with room for the next line
-    var typeAt = 0, typeWait = false;
+    // Phones and tablets: scrolls the page so the form starts just under the site header while the visitor types in it. If the box is
+    // further down than the free space, it scrolls on until the box is above the keyboard, with room for the next line.
+    // A keyboard can take a second or more to open, so this waits for the screen to change size, not for a fixed time.
+    var typeAt = null, typeTimer = null;   // typeAt: the lower edge of the box with the cursor, or null
     function showTyping(bottom) {
-      typeAt = Number(bottom) || 0;
-      if (typeWait) { return; }
-      typeWait = true;
-      kit.waitForSettle(function () {
-        typeWait = false;
-        if (!kit.keyboardOpen()) { return; }
-        var vv = window.visualViewport, header = document.querySelector(".site-header"), box = frame.getBoundingClientRect();
-        var top = Math.max(vv ? vv.offsetTop : 0, header ? header.getBoundingClientRect().bottom : 0) + 6, end = vv ? vv.offsetTop + vv.height : window.innerHeight;
-        window.scrollBy({ top: Math.max(box.top - top, box.top + Math.min(typeAt + 56, box.height) - end), behavior: kit.REDUCE ? "auto" : "smooth" });
-      });
+      typeAt = bottom;
+      clearTimeout(typeTimer);
+      if (typeAt !== null) { typeSoon(); }
+    }
+    function typeSoon() {
+      if (typeAt === null) { return; }
+      clearTimeout(typeTimer);
+      typeTimer = setTimeout(function () { if (typeScroll()) { typeTimer = setTimeout(typeScroll, 700); } }, 200);   // the second time: the browser's own scrolling can stop the first
+    }
+    function typeScroll() {
+      if (typeAt === null || !kit.keyboardOpen()) { return false; }
+      var vv = window.visualViewport, header = document.querySelector(".site-header"), box = frame.getBoundingClientRect();
+      var top = Math.max(vv ? vv.offsetTop : 0, header ? header.getBoundingClientRect().bottom : 0) + 6, end = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      var by = Math.max(box.top - top, box.top + Math.min(typeAt + 56, box.height) - end);
+      if (Math.abs(by) > 8) { window.scrollBy({ top: by, behavior: kit.REDUCE ? "auto" : "smooth" }); }
+      return true;
+    }
+    if (PHPC) {
+      window.addEventListener("resize", typeSoon);
+      if (window.visualViewport) { window.visualViewport.addEventListener("resize", typeSoon); }
     }
     function heard(d) {   // the visitor pressed Send, clicked a link or started to type in the preview
-      if (d.typing) { showTyping(d.bottom); return; }
+      if ("typing" in d) { showTyping(d.typing ? Number(d.bottom) || 0 : null); return; }
+      showTyping(null);
       openPage(d.form ? PR.web.sending(webAt, String(d.method), String(d.action), d.fields) : PR.web.address(d.href, webAt));
     }
 

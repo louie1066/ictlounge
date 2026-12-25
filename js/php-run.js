@@ -852,7 +852,7 @@
 
   // The learner's page cannot run scripts, send forms, open windows or load anything from the internet
   // onSend (the pretend browser): called with { form: true, method, action, fields } or { form: false, href } when a visitor sends a form
-  // or clicks a link, and with { typing: true, bottom } when a box gets the cursor (bottom: its lower edge in the frame). The frame then allows scripts, but only the one below: the page's policy names its secret key (nonce), so scripts
+  // or clicks a link, and with { typing: true, bottom } when a box gets the cursor (bottom: its lower edge in the frame), or { typing: false } when it leaves the box. The frame then allows scripts, but only the one below: the page's policy names its secret key (nonce), so scripts
   // and onclick in the learner's page stay off. The frame is still a stranger to this site (no allow-same-origin).
   function bridge(key) {
     function tell(d) { d.key = key; parent.postMessage(d, "*"); }
@@ -869,6 +869,7 @@
       where();
       setTimeout(where, 200);   // the browser may have scrolled the page inside the preview
     });
+    addEventListener("focusout", function () { tell({ typing: false }); });
     addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a, area");
       if (!a) { return; }
