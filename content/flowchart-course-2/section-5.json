@@ -1,0 +1,2367 @@
+{
+ "lessons": [
+  {
+   "id": "write-an-algorithm",
+   "title": "Write an Algorithm from a Problem Statement",
+   "summary": "Read a problem, find the inputs, the outputs and the method, and then draw and test your own flowchart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "An empty page",
+     "html": "<p>So far, many flowcharts were half finished. In an exam you often get only a text and an empty page. Where do you begin?</p><p>The text is called a <strong>problem statement</strong>.</p><!--term--><p>Do not draw at once. First read and plan. Then drawing is easy.</p>",
+     "terms": [
+      {
+       "word": "Problem statement",
+       "say": "The text that says what a program must do.",
+       "eg": "“Show the total number of pancakes.”"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/plan-an-answer.svg",
+      "alt": "Four steps, one under the other. 1 Read: mark the inputs and the outputs. 2 Plan: choose the method, such as a total. 3 Draw: one symbol at a time. 4 Test: use the numbers in the question. An orange arrow goes back from Test to Draw, with the words: wrong? correct it.",
+      "width": 640,
+      "height": 560
+     },
+     "cheat": [
+      {
+       "code": "Read, plan, draw, test",
+       "say": "Four steps for every answer"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Read the problem",
+     "html": "<p><strong>Story:</strong> You work in a pancake café. Here is the problem statement:</p><p>“Type the number of pancakes for each table. Type 0 to stop. Show the total number of pancakes. Also show how many tables ordered more than 5.”</p><p>Each part tells you something. Mark the parts before you draw.</p>",
+     "image": {
+      "src": "flowchart-course-2/read-the-problem.svg",
+      "alt": "The problem statement of the pancake café with coloured labels. Type the pancakes for each table is an input. 0 to stop is a loop. Show the total is totalling. How many tables ordered more than 5 is counting.",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make a plan",
+     "html": "<p>Now write short answers to these questions:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Pancake café</th></tr></thead><tbody><tr><td>What are the inputs?</td><td>Pancakes, again and again</td></tr><tr><td>When does it stop?</td><td>When Pancakes is 0</td></tr><tr><td>What are the outputs?</td><td>Total and Big</td></tr><tr><td>Which methods do I need?</td><td>Totalling and counting</td></tr><tr><td>Which starting values?</td><td>Total ← 0 and Big ← 0</td></tr></tbody></table></div><p>Give each variable a clear name. <strong>Big</strong> counts the big orders.</p>",
+     "cheat": [
+      {
+       "code": "Plan",
+       "say": "Inputs, outputs, method, starting values"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: from the plan to the flowchart",
+     "html": "<p>Press <strong>Next symbol</strong>. Each symbol comes from one part of the plan.</p>",
+     "grow": {
+      "name": "Pancake café",
+      "code": "Total ← 0\nBig ← 0\nINPUT Pancakes\nWHILE Pancakes <> 0? DO\nTotal ← Total + Pancakes\nIF Pancakes > 5? THEN\nBig ← Big + 1\nENDIF\nINPUT Pancakes\nENDWHILE\nOUTPUT Total\nOUTPUT Big",
+      "why": [
+       "Every flowchart begins with START.",
+       "The total needs a starting value.",
+       "The counter needs one too.",
+       "Ask for the first table before the loop. Maybe it is 0 at once!",
+       "0 means stop. So go on only when Pancakes is not 0.",
+       "Totalling: add the number of pancakes.",
+       "Is this a big order? “More than 5” is the sign >.",
+       "Counting: add 1, not the number of pancakes.",
+       "Ask for the next table. Then go back to the question.",
+       "After the loop, show the total.",
+       "Then show the number of big orders.",
+       "The job is finished."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Test the program with an easy list, and then with only 0.</p><!--flow--><p><strong>What to notice:</strong> 5 is not a big order, because 5 &gt; 5 is false. And with only 0, the loop does not run at all.</p>",
+     "watch": {
+      "name": "Pancake café",
+      "code": "Total ← 0\nBig ← 0\nINPUT Pancakes\nWHILE Pancakes <> 0? DO\nTotal ← Total + Pancakes\nIF Pancakes > 5? THEN\nBig ← Big + 1\nENDIF\nINPUT Pancakes\nENDWHILE\nOUTPUT Total\nOUTPUT Big",
+      "pick": "You type",
+      "tries": [
+       {
+        "label": "3, 8, 5, 0",
+        "in": [
+         3,
+         8,
+         5,
+         0
+        ]
+       },
+       {
+        "label": "6, 0",
+        "in": [
+         6,
+         0
+        ]
+       },
+       {
+        "label": "0",
+        "in": [
+         0
+        ]
+       }
+      ],
+      "scene": "pancakes"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The same answer in pseudocode",
+     "html": "<p>You can also write this answer in pseudocode. It gets the same marks if the question lets you choose.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code>Total ← <span class=\"ce-num\">0</span>\nBig ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">INPUT</span> Pancakes\n<span class=\"ce-kw\">WHILE</span> Pancakes &lt;&gt; <span class=\"ce-num\">0</span> <span class=\"ce-kw\">DO</span>\n    Total ← Total + Pancakes\n    <span class=\"ce-kw\">IF</span> Pancakes &gt; <span class=\"ce-num\">5</span>\n      <span class=\"ce-kw\">THEN</span>\n        Big ← Big + <span class=\"ce-num\">1</span>\n    <span class=\"ce-kw\">ENDIF</span>\n    <span class=\"ce-kw\">INPUT</span> Pancakes\n<span class=\"ce-kw\">ENDWHILE</span>\n<span class=\"ce-kw\">OUTPUT</span> Total\n<span class=\"ce-kw\">OUTPUT</span> Big</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>total = 0\nbig = 0\npancakes = int(input())\nwhile pancakes != 0:\n    total = total + pancakes\n    if pancakes &gt; 5:\n        big = big + 1\n    pancakes = int(input())\nprint(total)\nprint(big)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><p>Say it in words: “While the number is not 0, add it to the total. If it is more than 5, count it.”</p>",
+     "chart": {
+      "name": "Pancake café",
+      "code": "Total ← 0\nBig ← 0\nINPUT Pancakes\nWHILE Pancakes <> 0? DO\nTotal ← Total + Pancakes\nIF Pancakes > 5? THEN\nBig ← Big + 1\nENDIF\nINPUT Pancakes\nENDWHILE\nOUTPUT Total\nOUTPUT Big"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You must read this: “Type the age of each visitor. Type -1 to stop. Show how many are under 18.” Which method do you need?",
+     "options": [
+      "Counting",
+      "Totalling",
+      "Finding the maximum",
+      "Linear search"
+     ],
+     "answer": 0,
+     "explain": "“How many” means counting. Add 1 for each visitor who is under 18.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which starting value belongs in this program: “Show the total price of 4 books”?",
+     "options": [
+      "Total ← 0",
+      "Total ← 4",
+      "Price ← 0",
+      "Books ← Total"
+     ],
+     "answer": 0,
+     "explain": "The program adds each price to Total. So Total must be 0 before the loop. The number 4 belongs in the loop.",
+     "pos": 0
+    },
+    {
+     "type": "sort",
+     "ask": "What does each part of a problem statement tell you?",
+     "sort": {
+      "groups": [
+       "Input",
+       "Process",
+       "Output"
+      ],
+      "items": [
+       [
+        "Type the length of the garden",
+        "Input"
+       ],
+       [
+        "Work out the average",
+        "Process"
+       ],
+       [
+        "Show the longest time",
+        "Output"
+       ],
+       [
+        "Add 10 for each extra hour",
+        "Process"
+       ],
+       [
+        "The user enters a name",
+        "Input"
+       ],
+       [
+        "Display a message",
+        "Output"
+       ]
+      ]
+     },
+     "explain": "Type and enter are inputs. Show and display are outputs. Work out and add are processes.",
+     "title": "Sort the parts"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. “Type 5 prices. Show how many are more than 100.”",
+     "code": [
+      "Dear ← [[0]]",
+      "FOR Count ← 1 TO [[5]]",
+      "    INPUT Price",
+      "    IF Price [[>]] 100",
+      "      THEN",
+      "        Dear ← Dear + [[1]]",
+      "    ENDIF",
+      "NEXT Count",
+      "OUTPUT Dear"
+     ],
+     "extra": [
+      "Price",
+      ">=",
+      "100"
+     ],
+     "explain": "There are 5 prices, so the loop goes to 5. “More than” is the sign >. Counting adds 1."
+    },
+    {
+     "type": "trace",
+     "ask": "You type 2, 7 and 0. Finish the trace table.",
+     "chart": {
+      "name": "Pancake café",
+      "code": "Total ← 0\nBig ← 0\nINPUT Pancakes\nWHILE Pancakes <> 0? DO\nTotal ← Total + Pancakes\nIF Pancakes > 5? THEN\nBig ← Big + 1\nENDIF\nINPUT Pancakes\nENDWHILE\nOUTPUT Total\nOUTPUT Big"
+     },
+     "columns": [
+      "Total",
+      "Big",
+      "Pancakes",
+      "OUTPUT"
+     ],
+     "given": 2,
+     "explain": "2 is not a big order, but 7 is. The total is 2 + 7 = 9. Then 0 stops the loop, and the two results are shown.",
+     "rows": [
+      [
+       "0",
+       "0",
+       "2",
+       null
+      ],
+      [
+       "2",
+       null,
+       "7",
+       null
+      ],
+      [
+       "9",
+       "1",
+       "0",
+       "9"
+      ],
+      [
+       "",
+       "",
+       "",
+       "1"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first 2 rows are done for you.",
+     "title": "Your turn: trace your answer"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: laser tag",
+     "html": "<p><strong>Problem statement:</strong> “A laser tag team has <strong>2 to 6</strong> players. Type the number of players. Ask again until it is allowed. Each player pays <strong>9</strong>. A team of <strong>5 or more</strong> gets <strong>10</strong> off the price. Show the price.”</p><ol><li>Plan it first on paper: inputs, outputs, method.</li><li>Draw the check for 2 to 6.</li><li>Work out the price.</li><li>Take 10 off for a big team. Then show the price.</li></ol><p>Test it with 1, 7, 4. It must show 36. Then test 5. It must show 35.</p>",
+     "flow": {
+      "answer": "REPEAT\nINPUT Players\nUNTIL Players >= 2 AND Players <= 6?\nPrice ← Players * 9\nIF Players >= 5? THEN\nPrice ← Price - 10\nENDIF\nOUTPUT Price",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         1,
+         7,
+         4
+        ],
+        "out": [
+         36
+        ]
+       },
+       {
+        "in": [
+         5
+        ],
+        "out": [
+         35
+        ]
+       },
+       {
+        "in": [
+         2
+        ],
+        "out": [
+         18
+        ]
+       },
+       {
+        "in": [
+         6
+        ],
+        "out": [
+         44
+        ]
+       }
+      ],
+      "scene": "laser",
+      "extra": [
+       "Players > 2 AND Players < 6?",
+       "Players > 5?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "First comes the range check with AND. Then comes the price. Then ask if there are 5 or more players.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Players",
+      "Decision: Players >= 2 AND Players <= 6? Yes goes to “Price ← Players * 9”. No goes to “INPUT Players”.",
+      "Process: Price ← Players * 9",
+      "Decision: Players >= 5? Yes goes to “Price ← Price - 10”. No goes to “OUTPUT Price”.",
+      "Process: Price ← Price - 10",
+      "Input / output: OUTPUT Price",
+      "STOP"
+     ],
+     "done": "You went from a text to a program. Your limits work too: 2, 5 and 6."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now begin with a text and end with a tested flowchart.</p>",
+     "remember": [
+      "Find the inputs, the outputs and the method before you draw.",
+      "Test your answer with the numbers in the question."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "complete-and-change",
+   "title": "Complete and Change a Flowchart",
+   "summary": "Fill in the missing parts of a flowchart, and change an algorithm so that it does something new.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The ice rink has a new rule",
+     "html": "<p>An ice rink has a program for groups of 3 people. Under 12, you pay 3. All others pay 5.</p><p>Today the rink has a new rule. Do you throw the program away and begin again? No! You <strong>amend</strong> it.</p><!--term--><p>Exam questions do this too. They give you an algorithm, and then they ask for a change.</p>",
+     "terms": [
+      {
+       "word": "Amend",
+       "say": "Change an algorithm so that it does something new.",
+       "eg": "Add a highest price of 12"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Amend",
+       "say": "Change it to do something new"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "First, understand it",
+     "html": "<p>Read the whole flowchart and run it before you change anything.</p><!--flow--><p><strong>What to notice:</strong> 12 is not under 12. So a 12-year-old pays 5.</p>",
+     "watch": {
+      "name": "Ice rink, 3 people",
+      "code": "Total ← 0\nFOR Count ← 1 TO 3\nINPUT Age\nIF Age < 12? THEN\nTotal ← Total + 3\nELSE\nTotal ← Total + 5\nENDIF\nNEXT Count\nOUTPUT Total",
+      "pick": "Ages",
+      "tries": [
+       {
+        "label": "10, 12, 40",
+        "in": [
+         10,
+         12,
+         40
+        ]
+       },
+       {
+        "label": "5, 6, 7",
+        "in": [
+         5,
+         6,
+         7
+        ]
+       }
+      ],
+      "scene": "rink"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Three ways to amend",
+     "html": "<p>Most changes are small. Find the one place that must change:</p><ul><li><strong>Change a value or a condition.</strong> A new price or a new limit.</li><li><strong>Add an input.</strong> The user decides something new.</li><li><strong>Add a decision.</strong> There is a new rule.</li></ul><p>All the other symbols stay the same.</p>",
+     "image": {
+      "src": "flowchart-course-2/three-ways-to-amend.svg",
+      "alt": "Three ways to change an algorithm. Change a value: Count <= 3? becomes Count <= People? Add an input: INPUT People. Add a decision: Total > 12? Everything else stays the same.",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: the new rule",
+     "html": "<p><strong>The change:</strong> “A group never pays more than 12.”</p><ol><li><strong>What is new?</strong> A highest price. So we need a decision.</li><li><strong>Where does it go?</strong> After the loop, when the total is ready. But before the output!</li><li><strong>What does it say?</strong> Total &gt; 12? If the answer is Yes, Total becomes 12.</li></ol><!--flow--><p><strong>What to notice:</strong> 13 becomes 12, but 9 does not change.</p>",
+     "watch": {
+      "name": "Ice rink with a highest price",
+      "code": "Total ← 0\nFOR Count ← 1 TO 3\nINPUT Age\nIF Age < 12? THEN\nTotal ← Total + 3\nELSE\nTotal ← Total + 5\nENDIF\nNEXT Count\nIF Total > 12? THEN\nTotal ← 12\nENDIF\nOUTPUT Total",
+      "pick": "Ages",
+      "tries": [
+       {
+        "label": "10, 12, 40",
+        "in": [
+         10,
+         12,
+         40
+        ]
+       },
+       {
+        "label": "5, 6, 7",
+        "in": [
+         5,
+         6,
+         7
+        ]
+       }
+      ],
+      "scene": "rink"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The change in pseudocode",
+     "html": "<p>Only the last IF is new. Everything above it is the same as before.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code>Total ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">FOR</span> Count ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">3</span>\n    <span class=\"ce-kw\">INPUT</span> Age\n    <span class=\"ce-kw\">IF</span> Age &lt; <span class=\"ce-num\">12</span>\n      <span class=\"ce-kw\">THEN</span>\n        Total ← Total + <span class=\"ce-num\">3</span>\n      <span class=\"ce-kw\">ELSE</span>\n        Total ← Total + <span class=\"ce-num\">5</span>\n    <span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">NEXT</span> Count\n<span class=\"ce-kw\">IF</span> Total &gt; <span class=\"ce-num\">12</span>\n  <span class=\"ce-kw\">THEN</span>\n    Total ← <span class=\"ce-num\">12</span>\n<span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">OUTPUT</span> Total</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>total = 0\nfor count in range(3):\n    age = int(input())\n    if age &lt; 12:\n        total = total + 3\n    else:\n        total = total + 5\nif total &gt; 12:\n    total = 12\nprint(total)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details>",
+     "chart": {
+      "name": "Ice rink with a highest price",
+      "code": "Total ← 0\nFOR Count ← 1 TO 3\nINPUT Age\nIF Age < 12? THEN\nTotal ← Total + 3\nELSE\nTotal ← Total + 5\nENDIF\nNEXT Count\nIF Total > 12? THEN\nTotal ← 12\nENDIF\nOUTPUT Total"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody puts the new question Total > 12? inside the loop. Total ← 0 moves there too. What goes wrong?",
+     "options": [
+      "The total begins again for each person",
+      "The program is only slower",
+      "The highest price becomes 5",
+      "Nothing goes wrong"
+     ],
+     "answer": 0,
+     "explain": "Total ← 0 must stay before the loop. Inside the loop, it throws away the old total each time.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The rink changes one rule: children under 14 pay 3. What do you change?",
+     "options": [
+      "Only the condition: Age < 14?",
+      "The loop: Count <= 14?",
+      "Both prices",
+      "The output"
+     ],
+     "answer": 0,
+     "explain": "Only the limit is new, so only the condition changes. Do not touch the other symbols.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "How to complete a flowchart",
+     "html": "<p>In other questions, some parts are missing. Then work like a detective:</p><ol><li>Read the problem statement.</li><li>Look at the symbol. A parallelogram needs INPUT or OUTPUT. A diamond needs a condition.</li><li>Look at the parts before and after it. Which variable has no value yet?</li><li>Run the finished flowchart in your head.</li></ol>",
+     "cheat": [
+      {
+       "code": "Missing part",
+       "say": "Look at the symbol and its neighbours"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This program finds the highest of 6 scores. A score is never less than 0.",
+     "code": [
+      "Highest ← [[0]]",
+      "FOR Count ← 1 TO [[6]]",
+      "    [[INPUT]] Score",
+      "    IF Score [[>]] Highest",
+      "      THEN",
+      "        Highest ← [[Score]]",
+      "    ENDIF",
+      "NEXT Count",
+      "OUTPUT Highest"
+     ],
+     "extra": [
+      "<",
+      "Count",
+      "OUTPUT"
+     ],
+     "explain": "A larger score takes the place of the old one. Scores are never less than 0, so 0 is safe here."
+    },
+    {
+     "type": "trace",
+     "ask": "Three people come. Their ages are 11, 12 and 13. Finish the trace table.",
+     "chart": {
+      "name": "Ice rink with a highest price",
+      "code": "Total ← 0\nFOR Count ← 1 TO 3\nINPUT Age\nIF Age < 12? THEN\nTotal ← Total + 3\nELSE\nTotal ← Total + 5\nENDIF\nNEXT Count\nIF Total > 12? THEN\nTotal ← 12\nENDIF\nOUTPUT Total"
+     },
+     "columns": [
+      "Total",
+      "Count",
+      "Age",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "11 pays 3, and the other two pay 5 each. The total is 13. That is more than 12, so it becomes 12.",
+     "rows": [
+      [
+       "0",
+       "1",
+       "11",
+       null
+      ],
+      [
+       "3",
+       "2",
+       "12",
+       ""
+      ],
+      [
+       "8",
+       "3",
+       "13",
+       ""
+      ],
+      [
+       "13",
+       "4",
+       "",
+       ""
+      ],
+      [
+       "12",
+       "",
+       "",
+       "12"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the new rule"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: any number of people",
+     "html": "<p><strong>The change:</strong> “A group can have any number of people. The user types the number of people first.”</p><ol><li>Run the program. It always asks for 3 ages.</li><li>Tap <strong>Total ← 0</strong> and add an input: INPUT People.</li><li>Which symbol says 3 people? Change it.</li></ol><p>Test it with 2, 10, 12. There are 2 people, and they pay 8.</p>",
+     "flow": {
+      "answer": "Total ← 0\nINPUT People\nFOR Count ← 1 TO People\nINPUT Age\nIF Age < 12? THEN\nTotal ← Total + 3\nELSE\nTotal ← Total + 5\nENDIF\nNEXT Count\nOUTPUT Total",
+      "symbols": [
+       "input",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         2,
+         10,
+         12
+        ],
+        "out": [
+         8
+        ]
+       },
+       {
+        "in": [
+         1,
+         40
+        ],
+        "out": [
+         5
+        ]
+       },
+       {
+        "in": [
+         4,
+         5,
+         5,
+         5,
+         5
+        ],
+        "out": [
+         12
+        ]
+       }
+      ],
+      "start": "Total ← 0\nFOR Count ← 1 TO 3\nINPUT Age\nIF Age < 12? THEN\nTotal ← Total + 3\nELSE\nTotal ← Total + 5\nENDIF\nNEXT Count\nOUTPUT Total",
+      "scene": "rink",
+      "extra": [
+       "Count <= 3?",
+       "Age <= People?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The loop must go on until Count is more than People. So change the 3 in the question.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Input / output: INPUT People",
+      "Process: Count ← 1",
+      "Decision: Count <= People? Yes goes to “INPUT Age”. No goes to “OUTPUT Total”.",
+      "Input / output: INPUT Age",
+      "Decision: Age < 12? Yes goes to “Total ← Total + 3”. No goes to “Total ← Total + 5”.",
+      "Process: Total ← Total + 3",
+      "Process: Total ← Total + 5",
+      "Process: Count ← Count + 1",
+      "Input / output: OUTPUT Total",
+      "STOP"
+     ],
+     "done": "One new input and one new condition. Everything else stayed the same."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the comic shop",
+     "html": "<p><strong>Problem statement:</strong> “Buy 3 comics, and the <strong>cheapest</strong> one is free. Type the 3 prices. Show how much you pay.”</p><p>The board has most of the answer. Complete it:</p><ol><li>The first price is the lowest so far. Tap <strong>Total ← Price</strong> and add this process.</li><li>In the loop, each price must go into the total. Tap the <strong>second</strong> INPUT Price and add a process.</li><li>Tap <strong>Count &lt;= 3?</strong> and add the output. Then add STOP.</li></ol><p>For 5, 3, 4 it must show 9.</p>",
+     "flow": {
+      "answer": "INPUT Price\nTotal ← Price\nLowest ← Price\nFOR Count ← 2 TO 3\nINPUT Price\nTotal ← Total + Price\nIF Price < Lowest? THEN\nLowest ← Price\nENDIF\nNEXT Count\nOUTPUT Total - Lowest",
+      "symbols": [
+       "terminator",
+       "process",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         5,
+         3,
+         4
+        ],
+        "out": [
+         9
+        ]
+       },
+       {
+        "in": [
+         2,
+         6,
+         6
+        ],
+        "out": [
+         12
+        ]
+       },
+       {
+        "in": [
+         7,
+         7,
+         7
+        ],
+        "out": [
+         14
+        ]
+       },
+       {
+        "in": [
+         8,
+         5,
+         2
+        ],
+        "out": [
+         13
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 130,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Price",
+         "x": 130,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "Total ← Price",
+         "x": 130,
+         "y": 206
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Count ← 2",
+         "x": 130,
+         "y": 390
+        },
+        {
+         "id": 10,
+         "type": "decision",
+         "text": "Count <= 3?",
+         "x": 130,
+         "y": 482
+        },
+        {
+         "id": 12,
+         "type": "io",
+         "text": "INPUT Price",
+         "x": 130,
+         "y": 604
+        },
+        {
+         "id": 16,
+         "type": "decision",
+         "text": "Price < Lowest?",
+         "x": 130,
+         "y": 796
+        },
+        {
+         "id": 18,
+         "type": "process",
+         "text": "Lowest ← Price",
+         "x": 130,
+         "y": 918
+        },
+        {
+         "id": 20,
+         "type": "process",
+         "text": "Count ← Count + 1",
+         "x": 130,
+         "y": 1010
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 19,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 18,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 21,
+         "from": 18,
+         "fromSide": "bottom",
+         "to": 20,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 22,
+         "from": 16,
+         "fromSide": "right",
+         "to": 20,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 23,
+         "from": 20,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "comics",
+      "extra": [
+       "Lowest ← 0",
+       "OUTPUT Total"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "You pay for all the comics, but not for the cheapest one. So the output is Total - Lowest.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Price",
+      "Process: Total ← Price",
+      "Process: Lowest ← Price",
+      "Process: Count ← 2",
+      "Decision: Count <= 3? Yes goes to “INPUT Price”. No goes to “OUTPUT Total - Lowest”.",
+      "Input / output: INPUT Price",
+      "Process: Total ← Total + Price",
+      "Decision: Price < Lowest? Yes goes to “Lowest ← Price”. No goes to “Count ← Count + 1”.",
+      "Process: Lowest ← Price",
+      "Process: Count ← Count + 1",
+      "Input / output: OUTPUT Total - Lowest",
+      "STOP"
+     ],
+     "done": "You found three missing parts. The program needs a total and a minimum."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now complete an algorithm, and change it without breaking it.</p>",
+     "remember": [
+      "Read the whole algorithm before you change it.",
+      "Change only what the question asks for."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "title": "Common Mistakes That Lose Marks",
+   "summary": "See how an answer gets its marks, learn the mistakes that lose them, and mark an exam answer yourself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where do the marks come from?",
+     "html": "<p>A teacher does not say “this looks good”. A list says what earns each mark.</p><!--term--><p>So an answer with one mistake still gets most of its marks. Never leave the page empty!</p><p>Here is a question for 6 marks: “Type the minutes of guitar practice for 3 days. Show the average. If it is 30 or more, show Great. If not, show Keep going.”</p>",
+     "terms": [
+      {
+       "word": "Mark scheme",
+       "say": "The list of what earns each mark in a question.",
+       "eg": "1 mark for Total ← 0"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/marks-in-an-answer.svg",
+      "alt": "The guitar question as six parts with one mark each. Total ← 0, a loop for 3 days, input in the loop, add to Total, Total / 3 after the loop, and an exact condition with both messages. Together they are 6 marks.",
+      "width": 640,
+      "height": 540
+     },
+     "cheat": [
+      {
+       "code": "Mark scheme",
+       "say": "What earns each mark"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Be precise",
+     "html": "<p>A computer cannot guess. So your conditions must be <strong>precise</strong>.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Not precise</th><th scope=\"col\">Precise</th></tr></thead><tbody><tr><td>Average is more than 30</td><td>Average &gt; 30</td></tr><tr><td>Age between 5 and 12</td><td>Age &gt;= 5 AND Age &lt;= 12</td></tr><tr><td>Answer is yes</td><td>Answer = \"yes\"</td></tr><tr><td>Is it big enough?</td><td>Size &gt;= 40</td></tr></tbody></table></div><p>Words such as “is more than” are not accepted in an algorithm. Use the signs.</p>",
+     "terms": [
+      {
+       "word": "Precise",
+       "say": "Exact, with only one meaning.",
+       "eg": "Age >= 12, not “Age is 12 or more”"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "x > y",
+       "say": "Precise. Not: x is greater than y"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Mistakes in the drawing",
+     "html": "<ul><li><strong>No Yes or No.</strong> Label both arrows of a decision.</li><li><strong>The wrong symbol.</strong> INPUT and OUTPUT go in a parallelogram.</li><li><strong>No way out.</strong> A loop must be able to stop.</li><li><strong>No starting value.</strong> A total begins at 0.</li></ul>",
+     "image": {
+      "src": "flowchart-course-2/wrong-and-right.svg",
+      "alt": "Pairs of mistakes and corrections. Average is over 30 becomes Average > 30. A decision with no labels becomes a decision with Yes and No. No starting value becomes Total ← 0. INPUT Age in a rectangle becomes INPUT Age in a parallelogram.",
+      "width": 640,
+      "height": 500
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Mistakes in the thinking",
+     "html": "<ul><li><strong>The edge is wrong.</strong> “30 or more” is &gt;= 30, not &gt; 30.</li><li><strong>A new name for the same thing.</strong> Total and Sum are two different variables. Use one name.</li><li><strong>Output inside the loop.</strong> Then the result is shown again and again.</li><li><strong>One job is missing.</strong> Read the question again at the end.</li></ul><p>Tick each job in the question when it is in your answer.</p>",
+     "cheat": [
+      {
+       "code": "30 or more",
+       "say": ">= 30"
+      },
+      {
+       "code": "More than 30",
+       "say": "> 30"
+      },
+      {
+       "code": "Under 30",
+       "say": "< 30"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch the right answer",
+     "html": "<p>This answer gets 6 marks. Find each part from the picture.</p><!--flow--><p><strong>What to notice:</strong> 30 is enough for Great. This is the edge, so test it.</p>",
+     "watch": {
+      "name": "Guitar practice",
+      "code": "Total ← 0\nFOR Day ← 1 TO 3\nINPUT Minutes\nTotal ← Total + Minutes\nNEXT Day\nAverage ← Total / 3\nOUTPUT Average\nIF Average >= 30? THEN\nOUTPUT \"Great\"\nELSE\nOUTPUT \"Keep going\"\nENDIF",
+      "pick": "Minutes",
+      "tries": [
+       {
+        "label": "20, 40, 30",
+        "in": [
+         20,
+         40,
+         30
+        ]
+       },
+       {
+        "label": "10, 20, 30",
+        "in": [
+         10,
+         20,
+         30
+        ]
+       }
+      ],
+      "scene": "guitar"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which condition is precise?",
+     "options": [
+      "Speed <= 50",
+      "Speed is 50 or less",
+      "Speed is not too high",
+      "Speed 50"
+     ],
+     "answer": 0,
+     "explain": "Speed <= 50 has a variable, a sign and a value. There is only one way to read it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The question says: “Players must be under 16.” Which condition is right?",
+     "options": [
+      "Age < 16",
+      "Age <= 16",
+      "Age > 16",
+      "Age = 16"
+     ],
+     "answer": 0,
+     "explain": "A 16-year-old is not under 16. So 16 must give No, and the sign is <.",
+     "pos": 0
+    },
+    {
+     "type": "sort",
+     "ask": "Here are parts of answers. Which ones get the mark, and which ones lose it?",
+     "sort": {
+      "groups": [
+       "Gets the mark",
+       "Loses the mark"
+      ],
+      "items": [
+       [
+        "Total ← 0 before the loop",
+        "Gets the mark"
+       ],
+       [
+        "Age is bigger than 5",
+        "Loses the mark"
+       ],
+       [
+        "A diamond with only a Yes arrow",
+        "Loses the mark"
+       ],
+       [
+        "Count ← Count + 1 in the loop",
+        "Gets the mark"
+       ],
+       [
+        "OUTPUT Total in a rectangle",
+        "Loses the mark"
+       ],
+       [
+        "Marks >= 50 in a diamond",
+        "Gets the mark"
+       ]
+      ]
+     },
+     "explain": "Look for exact signs, two labelled arrows and the right symbol.",
+     "title": "You are the teacher"
+    },
+    {
+     "type": "learn",
+     "title": "Glitch’s answer",
+     "html": "<div class=\"lb-glitch\" data-lb-glitch><img src=\"../images/logic-course/glitch-loose.svg\" width=\"84\" height=\"84\" alt=\"Glitch, a small purple gremlin with three eyes and a plug for a tail. He holds a spanner and grins.\"><p><strong>Glitch was here!</strong> “I am so fast! I finished before I read the question.”</p></div><p>Here is his answer to the guitar question. He forgot something at the beginning. And look at the last question!</p><!--flow--><p>Look for these six parts. Each one is worth 1 mark:</p><ol><li>Total begins at 0.</li><li>A loop for 3 days.</li><li>The input is inside the loop.</li><li>The minutes are added to Total.</li><li>The average comes after the loop.</li><li>An exact condition with both messages.</li></ol>",
+     "chart": {
+      "name": "Glitch’s answer",
+      "code": "FOR Day ← 1 TO 3\nINPUT Minutes\nTotal ← Total + Minutes\nNEXT Day\nAverage ← Total / 3\nOUTPUT Average\nIF Average > 30? THEN\nOUTPUT \"Great\"\nELSE\nOUTPUT \"Keep going\"\nENDIF"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "How many of the 6 marks does Glitch get?",
+     "options": [
+      "4",
+      "6",
+      "0",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "He loses 1 mark for no Total ← 0. He loses 1 mark because > 30 is not “30 or more”. The other four parts are right.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fix the conditions",
+     "ask": "Tap the correct parts. Each line had a mistake.",
+     "code": [
+      "“10 or more”: Points [[>=]] 10",
+      "“more than 10”: Points [[>]] 10",
+      "“under 10”: Points [[<]] 10",
+      "“from 1 to 10”: Points >= 1 [[AND]] Points <= 10"
+     ],
+     "extra": [
+      "=",
+      "OR"
+     ],
+     "explain": "“Or more” needs the equal part. “More than” and “under” do not."
+    },
+    {
+     "type": "trace",
+     "ask": "You type 29, 30 and 31. Finish the trace table for the right answer.",
+     "chart": {
+      "name": "Guitar practice",
+      "code": "Total ← 0\nFOR Day ← 1 TO 3\nINPUT Minutes\nTotal ← Total + Minutes\nNEXT Day\nAverage ← Total / 3\nOUTPUT Average\nIF Average >= 30? THEN\nOUTPUT \"Great\"\nELSE\nOUTPUT \"Keep going\"\nENDIF"
+     },
+     "columns": [
+      "Total",
+      "Day",
+      "Minutes",
+      "Average",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "The total is 90, and 90 / 3 is 30. The average is shown first. Then 30 >= 30 is true, so Great is shown.",
+     "rows": [
+      [
+       "0",
+       "1",
+       "29",
+       null,
+       null
+      ],
+      [
+       "29",
+       "2",
+       "30",
+       "",
+       ""
+      ],
+      [
+       "59",
+       "3",
+       "31",
+       "",
+       ""
+      ],
+      [
+       "90",
+       "4",
+       "",
+       "30",
+       "30"
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "Great"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the edge"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: give Glitch his marks back",
+     "html": "<p>Correct Glitch’s answer. There are <strong>two</strong> mistakes.</p><ol><li>Run it. It stops with an error. Which variable has no value?</li><li>Tap <strong>START</strong> and add the missing process.</li><li>Run it with 20, 40, 30. The average is 30, but the message is wrong. Correct the condition.</li></ol>",
+     "flow": {
+      "answer": "Total ← 0\nFOR Day ← 1 TO 3\nINPUT Minutes\nTotal ← Total + Minutes\nNEXT Day\nAverage ← Total / 3\nOUTPUT Average\nIF Average >= 30? THEN\nOUTPUT \"Great\"\nELSE\nOUTPUT \"Keep going\"\nENDIF",
+      "symbols": [
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         20,
+         40,
+         30
+        ],
+        "out": [
+         30,
+         "Great"
+        ]
+       },
+       {
+        "in": [
+         10,
+         20,
+         30
+        ],
+        "out": [
+         20,
+         "Keep going"
+        ]
+       },
+       {
+        "in": [
+         29,
+         29,
+         29
+        ],
+        "out": [
+         29,
+         "Keep going"
+        ]
+       },
+       {
+        "in": [
+         60,
+         50,
+         40
+        ],
+        "out": [
+         50,
+         "Great"
+        ]
+       }
+      ],
+      "start": "FOR Day ← 1 TO 3\nINPUT Minutes\nTotal ← Total + Minutes\nNEXT Day\nAverage ← Total / 3\nOUTPUT Average\nIF Average > 30? THEN\nOUTPUT \"Great\"\nELSE\nOUTPUT \"Keep going\"\nENDIF",
+      "scene": "guitar",
+      "extra": [
+       "Average > 30?",
+       "Average ← 0"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The total needs a starting value. And “30 or more” needs the equal part.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Day ← 1",
+      "Decision: Day <= 3? Yes goes to “INPUT Minutes”. No goes to “Average ← Total / 3”.",
+      "Input / output: INPUT Minutes",
+      "Process: Total ← Total + Minutes",
+      "Process: Day ← Day + 1",
+      "Process: Average ← Total / 3",
+      "Input / output: OUTPUT Average",
+      "Decision: Average >= 30? Yes goes to “OUTPUT \"Great\"”. No goes to “OUTPUT \"Keep going\"”.",
+      "Input / output: OUTPUT \"Great\"",
+      "Input / output: OUTPUT \"Keep going\"",
+      "STOP"
+     ],
+     "done": "6 out of 6! Glitch says he knew it all the time."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now see an answer with the eyes of the teacher who marks it.</p>",
+     "remember": [
+      "Write exact conditions, and label both arrows: Yes and No.",
+      "Give every total and every counter a starting value."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exam-set-a",
+   "title": "Exam-Style Set A: Read, Trace and Correct",
+   "summary": "Warm up with a coin machine. Then answer six exam-style questions for 20 marks, with a mark scheme.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How set A works",
+     "html": "<p>First, warm up. Then answer <strong>six questions</strong>. They have <strong>20 marks</strong> in all.</p><ul><li>Use paper. Write down the marks you get for your <strong>first</strong> try.</li><li>A mark scheme comes after question 6.</li><li>In an exam you get about 1 and a half minutes for each mark. So this set takes about 30 minutes. Here you have no timer.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Look for the command word",
+     "html": "<p>One word in the question tells you what to do. It is the <strong>command word</strong>.</p><!--term--><p>The marks help too. For 1 mark, write one clear point. For 2 marks, write two points.</p>",
+     "terms": [
+      {
+       "word": "Command word",
+       "say": "The word that tells you what to do in a question.",
+       "eg": "State, Describe, Identify"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/command-words.svg",
+      "alt": "Five command words and what to write. State: one clear answer. Describe: the main points. Explain: how or why. Identify: find it and name it. Suggest: a good idea that fits.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "State",
+       "say": "One clear answer"
+      },
+      {
+       "code": "Describe",
+       "say": "The main points"
+      },
+      {
+       "code": "Explain",
+       "say": "How or why"
+      },
+      {
+       "code": "Identify",
+       "say": "Find it and name it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: the coin machine",
+     "html": "<p>A machine has coins of 5 and coins of 1. Watch what it does with 17.</p><!--flow--><p>DIV gives the number of whole fives. MOD gives what is left.</p>",
+     "watch": {
+      "name": "Coin machine",
+      "code": "INPUT Change\nFives ← DIV(Change, 5)\nOnes ← MOD(Change, 5)\nOUTPUT Fives\nOUTPUT Ones",
+      "pick": "Change",
+      "tries": [
+       {
+        "label": "17",
+        "in": [
+         17
+        ]
+       },
+       {
+        "label": "20",
+        "in": [
+         20
+        ]
+       },
+       {
+        "label": "4",
+        "in": [
+         4
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: two kinds of answer",
+     "html": "<p>Here are two questions about the coin machine, with good answers.</p><p><strong>State the purpose of the algorithm. (1 mark)</strong><br>“It shows the fewest coins of 5 and 1 for the change.”</p><p><strong>Describe the processes in the algorithm. (2 marks)</strong><br>“It divides the change by 5 to find the number of 5 coins. It uses the remainder for the number of 1 coins.”</p><p>The first answer says what it is <strong>for</strong>. The second one says what it <strong>does</strong>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at the flowchart. A and B are whole numbers above 0. State the purpose of this algorithm.",
+     "options": [
+      "It shows the remainder when A is divided by B",
+      "It shows how many times B fits into A",
+      "It shows the difference between A and B",
+      "It shows the smaller of the two numbers"
+     ],
+     "answer": 0,
+     "explain": "Try 17 and 5: 17, 12, 7, 2. Then 2 is less than 5, so it stops. 2 is the remainder.",
+     "pos": 1,
+     "title": "Question 1 (a) of 6 (1 mark)",
+     "chart": {
+      "name": "What is it for?",
+      "code": "INPUT A\nINPUT B\nWHILE A >= B? DO\nA ← A - B\nENDWHILE\nOUTPUT A"
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Question 1 (b) of 6 (2 marks)",
+     "ask": "Look at the same flowchart. Describe the processes in it.",
+     "code": [
+      "It takes [[B]] away from [[A]] again and again.",
+      "It stops when A is [[less]] than B."
+     ],
+     "extra": [
+      "more"
+     ],
+     "explain": "Your answer needs two points: what the loop does, and when it stops.",
+     "chart": {
+      "name": "What is it for?",
+      "code": "INPUT A\nINPUT B\nWHILE A >= B? DO\nA ← A - B\nENDWHILE\nOUTPUT A"
+     }
+    },
+    {
+     "type": "trace",
+     "ask": "The scores are 7, 3, 9 and 5. Complete the trace table.",
+     "chart": {
+      "name": "A game of darts",
+      "code": "Points ← 0\nFOR Throw ← 1 TO 4\nINPUT Score\nIF Score > 5? THEN\nPoints ← Points + Score\nELSE\nPoints ← Points - 1\nENDIF\nNEXT Throw\nOUTPUT Points"
+     },
+     "columns": [
+      "Throw",
+      "Score",
+      "Points",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "7 and 9 are more than 5, so they are added. 3 and 5 are not, so each one takes 1 point away. 5 > 5 is false!",
+     "rows": [
+      [
+       null,
+       null,
+       "0",
+       null
+      ],
+      [
+       "1",
+       "7",
+       "7",
+       ""
+      ],
+      [
+       "2",
+       "3",
+       "6",
+       ""
+      ],
+      [
+       "3",
+       "9",
+       "15",
+       ""
+      ],
+      [
+       "4",
+       "5",
+       "14",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       "14"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Question 2 of 6 (5 marks)"
+    },
+    {
+     "type": "learn",
+     "title": "Watch the darts",
+     "html": "<p>Did you find 14? Here is the game from question 2.</p><!--flow--><p><strong>What to notice:</strong> 5 is at the edge. It is not <strong>more than</strong> 5.</p>",
+     "watch": {
+      "name": "A game of darts",
+      "code": "Points ← 0\nFOR Throw ← 1 TO 4\nINPUT Score\nIF Score > 5? THEN\nPoints ← Points + Score\nELSE\nPoints ← Points - 1\nENDIF\nNEXT Throw\nOUTPUT Points",
+      "pick": "Scores",
+      "tries": [
+       {
+        "label": "7, 3, 9, 5",
+        "in": [
+         7,
+         3,
+         9,
+         5
+        ]
+       }
+      ],
+      "scene": "darts"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Question 3 of 6: read the algorithm",
+     "html": "<p>You type how many days each of 5 library books was kept. The program counts the books that were kept for <strong>more than 14 days</strong>. This algorithm has <strong>two errors</strong>.</p><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode with line numbers</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-num\">01</span> Late ← <span class=\"ce-num\">1</span>\n<span class=\"ce-num\">02</span> <span class=\"ce-kw\">FOR</span> Book ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">5</span>\n<span class=\"ce-num\">03</span>     <span class=\"ce-kw\">INPUT</span> Days\n<span class=\"ce-num\">04</span>     <span class=\"ce-kw\">IF</span> Days &lt; <span class=\"ce-num\">14</span>\n<span class=\"ce-num\">05</span>       <span class=\"ce-kw\">THEN</span>\n<span class=\"ce-num\">06</span>         Late ← Late + <span class=\"ce-num\">1</span>\n<span class=\"ce-num\">07</span>     <span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-num\">08</span> <span class=\"ce-kw\">NEXT</span> Book\n<span class=\"ce-num\">09</span> <span class=\"ce-kw\">OUTPUT</span> Late</code></pre></div>\n<p>Find them before you go on. Write down the two line numbers and the correct lines.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Identify the two lines with errors.",
+     "options": [
+      "Lines 01 and 04",
+      "Lines 02 and 06",
+      "Lines 03 and 04",
+      "Lines 01 and 09"
+     ],
+     "answer": 0,
+     "explain": "Line 01: the counter must begin at 0. Line 04: “more than 14” is Days > 14.",
+     "pos": 2,
+     "title": "Question 3 (a) of 6 (2 marks)"
+    },
+    {
+     "type": "code",
+     "title": "Question 3 (b) of 6 (2 marks)",
+     "html": "<p>Correct the two errors. This is the same algorithm as a flowchart.</p><p>It must count the books that were kept for <strong>more than 14 days</strong>.</p>",
+     "flow": {
+      "answer": "Late ← 0\nFOR Book ← 1 TO 5\nINPUT Days\nIF Days > 14? THEN\nLate ← Late + 1\nENDIF\nNEXT Book\nOUTPUT Late",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         14,
+         15,
+         3,
+         20,
+         30
+        ],
+        "out": [
+         3
+        ]
+       },
+       {
+        "in": [
+         14,
+         14,
+         14,
+         14,
+         14
+        ],
+        "out": [
+         0
+        ]
+       },
+       {
+        "in": [
+         15,
+         15,
+         15,
+         15,
+         15
+        ],
+        "out": [
+         5
+        ]
+       }
+      ],
+      "start": "Late ← 1\nFOR Book ← 1 TO 5\nINPUT Days\nIF Days < 14? THEN\nLate ← Late + 1\nENDIF\nNEXT Book\nOUTPUT Late",
+      "extra": [
+       "Late ← 1",
+       "Days < 14?",
+       "Days >= 14?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Only two symbols change: the first process and the question.",
+     "solution": [
+      "START",
+      "Process: Late ← 0",
+      "Process: Book ← 1",
+      "Decision: Book <= 5? Yes goes to “INPUT Days”. No goes to “OUTPUT Late”.",
+      "Input / output: INPUT Days",
+      "Decision: Days > 14? Yes goes to “Late ← Late + 1”. No goes to “Book ← Book + 1”.",
+      "Process: Late ← Late + 1",
+      "Process: Book ← Book + 1",
+      "Input / output: OUTPUT Late",
+      "STOP"
+     ],
+     "done": "14 days is not late, but 15 days is. Both errors are gone."
+    },
+    {
+     "type": "fill",
+     "title": "Question 4 of 6 (3 marks)",
+     "ask": "Give the name of the check for each problem.",
+     "code": [
+      "A username has 6 to 12 characters: a [[length]] check",
+      "A month is a number from 1 to 12: a [[range]] check",
+      "A new password is typed two times: a [[double entry]] check"
+     ],
+     "extra": [
+      "presence",
+      "visual"
+     ],
+     "explain": "A length check counts characters. A range check tests a value. Double entry compares two copies."
+    },
+    {
+     "type": "fill",
+     "title": "Question 5 of 6 (3 marks)",
+     "ask": "A minibus takes 1 to 8 people. Suggest test data.",
+     "code": [
+      "The largest extreme value: [[8]]",
+      "Boundary data at the top limit: 8 and [[9]]",
+      "Abnormal data of the wrong type: [[\"six\"]]"
+     ],
+     "extra": [
+      "4",
+      "7"
+     ],
+     "explain": "8 is the largest accepted value, and 9 is the first rejected value. “six” is a word, not a number."
+    },
+    {
+     "type": "fill",
+     "title": "Question 6 of 6 (2 marks)",
+     "ask": "You carry shopping bags to the car, 4 on each trip. A program counts the trips. Explain why WHILE is better than REPEAT when there are 0 bags.",
+     "code": [
+      "WHILE checks the condition [[before]] the steps.",
+      "So with 0 bags, the answer is [[0]] trips."
+     ],
+     "extra": [
+      "after",
+      "1"
+     ],
+     "explain": "REPEAT always does the steps one time. With 0 bags it counts 1 trip, and that is wrong."
+    },
+    {
+     "type": "learn",
+     "title": "Mark scheme for set A",
+     "html": "<p>Give yourself marks for your <strong>first</strong> try. Then add them up.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">What gets the marks</th><th scope=\"col\">Marks</th></tr></thead><tbody><tr><td><strong>1 (a)</strong></td><td>1 mark for the purpose: it shows the remainder</td><td>1</td></tr><tr><td><strong>1 (b)</strong></td><td>1 mark for taking B away from A again and again. 1 mark for when it stops: A is less than B</td><td>2</td></tr><tr><td><strong>2</strong></td><td>The Throw column (1)<br>The Score column (1)<br>The Points column (2)<br>The OUTPUT column (1)</td><td>5</td></tr><tr><td><strong>3</strong></td><td>1 mark for each line with an error, and 1 mark for each correction</td><td>4</td></tr><tr><td><strong>4</strong></td><td>1 mark for each check</td><td>3</td></tr><tr><td><strong>5</strong></td><td>1 mark for each value</td><td>3</td></tr><tr><td><strong>6</strong></td><td>1 mark for “before the steps”. 1 mark for “0 trips”</td><td>2</td></tr><tr><td><strong>Total</strong></td><td></td><td>20</td></tr></tbody></table></div><p>In question 1, your own words get the marks too. The meaning must be the same.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Which lesson can help me?",
+     "html": "<p>Did you lose marks in a question? Go back to the lesson that teaches it. Then try the question again.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Lesson</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><a href=\"purpose-of-an-algorithm.html\">Explain the Purpose</a></td></tr><tr><td><strong>2</strong></td><td><a href=\"trace-tables-with-loops.html\">Trace Tables with Loops</a></td></tr><tr><td><strong>3</strong></td><td><a href=\"find-and-correct-errors.html\">Find and Correct Errors</a></td></tr><tr><td><strong>4</strong></td><td><a href=\"range-and-length-checks.html\">Range and Length Checks</a> and <a href=\"verification-checks.html\">Verification</a></td></tr><tr><td><strong>5</strong></td><td><a href=\"test-data.html\">Test Data</a></td></tr><tr><td><strong>6</strong></td><td><a href=\"three-kinds-of-loop.html\">Three Kinds of Loop</a></td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Set A is done. You can read, trace and correct algorithms for marks.</p>",
+     "remember": [
+      "The command word and the marks tell you how much to write.",
+      "In a trace table, write each new value in a new row."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exam-set-b",
+   "title": "Exam-Style Set B: Write and Change",
+   "summary": "Warm up on the night bus. Then complete, change and write algorithms in four exam-style questions for 20 marks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How set B works",
+     "html": "<p>First, warm up with one long question. Then answer <strong>four questions</strong>. They have <strong>20 marks</strong> in all.</p><ul><li>Plan each answer on paper first.</li><li>Write down the marks you get for your <strong>first</strong> try.</li><li>A mark scheme comes after question 4.</li><li>In an exam, this set takes about 30 minutes. Here you have no timer.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: find the jobs",
+     "html": "<p><strong>Problem statement (6 marks):</strong> “A night bus stops 3 times. At each stop, type how many people get on and how many get off. At the end, show how many people are on the bus. If there are 20 or more, show Full. If not, show Seats free.”</p><p>Long questions are only many small jobs. Each job can get a mark.</p>",
+     "image": {
+      "src": "flowchart-course-2/jobs-and-marks.svg",
+      "alt": "The night bus question with six jobs and one mark each: start at 0, repeat for 3 stops, two inputs in the loop, add and take away, output after the loop, and an exact decision with two messages.",
+      "width": 640,
+      "height": 540
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: one job at a time",
+     "html": "<p>Press <strong>Next symbol</strong>. Look for the six marks.</p>",
+     "grow": {
+      "name": "Night bus",
+      "code": "People ← 0\nFOR Stop ← 1 TO 3\nINPUT Board\nINPUT Leave\nPeople ← People + Board - Leave\nNEXT Stop\nOUTPUT People\nIF People >= 20? THEN\nOUTPUT \"Full\"\nELSE\nOUTPUT \"Seats free\"\nENDIF",
+      "why": [
+       "Begin with START.",
+       "The bus is empty at first. (1 mark)",
+       "Count the stops. The first stop is 1.",
+       "Repeat for 3 stops. (1 mark)",
+       "In the loop, ask how many get on.",
+       "Also ask how many get off. (1 mark for both inputs)",
+       "Add the people who get on. Take away the people who get off. (1 mark)",
+       "Go to the next stop.",
+       "After the loop, show the number of people. (1 mark)",
+       "“20 or more” is >= 20.",
+       "Show Full on the Yes path.",
+       "Show Seats free on the No path. (1 mark for an exact decision with both messages)",
+       "The job is finished."
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: watch the bus",
+     "html": "<p>Now test the answer. The second list ends with exactly 20 people.</p><!--flow--><p><strong>What to notice:</strong> the number is shown only one time. The output is after the loop.</p>",
+     "watch": {
+      "name": "Night bus",
+      "code": "People ← 0\nFOR Stop ← 1 TO 3\nINPUT Board\nINPUT Leave\nPeople ← People + Board - Leave\nNEXT Stop\nOUTPUT People\nIF People >= 20? THEN\nOUTPUT \"Full\"\nELSE\nOUTPUT \"Seats free\"\nENDIF",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Busy night",
+        "in": [
+         10,
+         0,
+         8,
+         2,
+         6,
+         1
+        ]
+       },
+       {
+        "label": "Exactly 20",
+        "in": [
+         10,
+         0,
+         10,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "label": "Quiet night",
+        "in": [
+         5,
+         0,
+         4,
+         3,
+         2,
+         2
+        ]
+       }
+      ],
+      "scene": "nightbus"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Warm up: the same in pseudocode",
+     "html": "<p>Many exam answers are in pseudocode. The six marks are the same.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code>People ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">FOR</span> Stop ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">3</span>\n    <span class=\"ce-kw\">INPUT</span> Board\n    <span class=\"ce-kw\">INPUT</span> Leave\n    People ← People + Board - Leave\n<span class=\"ce-kw\">NEXT</span> Stop\n<span class=\"ce-kw\">OUTPUT</span> People\n<span class=\"ce-kw\">IF</span> People &gt;= <span class=\"ce-num\">20</span>\n  <span class=\"ce-kw\">THEN</span>\n    <span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Full&quot;</span>\n  <span class=\"ce-kw\">ELSE</span>\n    <span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Seats free&quot;</span>\n<span class=\"ce-kw\">ENDIF</span></code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>people = 0\nfor stop in range(3):\n    board = int(input())\n    leave = int(input())\n    people = people + board - leave\nprint(people)\nif people &gt;= 20:\n    print(\"Full\")\nelse:\n    print(\"Seats free\")</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details>",
+     "chart": {
+      "name": "Night bus",
+      "code": "People ← 0\nFOR Stop ← 1 TO 3\nINPUT Board\nINPUT Leave\nPeople ← People + Board - Leave\nNEXT Stop\nOUTPUT People\nIF People >= 20? THEN\nOUTPUT \"Full\"\nELSE\nOUTPUT \"Seats free\"\nENDIF"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens if OUTPUT People is inside the loop?",
+     "options": [
+      "The number is shown 3 times",
+      "The number is always 0",
+      "The program never stops",
+      "The number is shown one time"
+     ],
+     "answer": 0,
+     "explain": "The loop runs 3 times, so the output comes 3 times. The question wants only the number at the end.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Question 1 of 4 (4 marks)",
+     "ask": "On a sponsored walk, you get 2 for each lap. Type the laps of each walker, and type 0 to stop. The program shows all the money. Complete the pseudocode.",
+     "code": [
+      "Money ← [[0]]",
+      "INPUT Laps",
+      "WHILE Laps [[<>]] 0 DO",
+      "    Money ← [[Money]] + Laps * 2",
+      "    [[INPUT]] Laps",
+      "ENDWHILE",
+      "OUTPUT Money"
+     ],
+     "extra": [
+      "=",
+      "OUTPUT",
+      "1"
+     ],
+     "explain": "Go on while Laps is not 0. Add to the old money. Ask for the next walker at the end of the loop."
+    },
+    {
+     "type": "code",
+     "title": "Question 2 of 4 (4 marks)",
+     "html": "<p>A box opens when you guess the secret number, <strong>7</strong>. Here is the algorithm.</p><p><strong>Amend it.</strong> It must also count the guesses. After Open, it shows how many guesses you needed. Use the variable <strong>Tries</strong>.</p><p>For 3, 9, 7 it must show Open, and then 3.</p>",
+     "flow": {
+      "answer": "Tries ← 0\nREPEAT\nINPUT Guess\nTries ← Tries + 1\nUNTIL Guess = 7?\nOUTPUT \"Open\"\nOUTPUT Tries",
+      "symbols": [
+       "process",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         7
+        ],
+        "out": [
+         "Open",
+         1
+        ]
+       },
+       {
+        "in": [
+         3,
+         9,
+         7
+        ],
+        "out": [
+         "Open",
+         3
+        ]
+       },
+       {
+        "in": [
+         1,
+         2,
+         3,
+         4,
+         7
+        ],
+        "out": [
+         "Open",
+         5
+        ]
+       }
+      ],
+      "start": "REPEAT\nINPUT Guess\nUNTIL Guess = 7?\nOUTPUT \"Open\"",
+      "scene": "secretbox",
+      "extra": [
+       "Tries ← 1",
+       "Tries ← Tries + Guess",
+       "OUTPUT Guess"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "A counter needs three things: a starting value, + 1 in the loop, and an output at the end.",
+     "solution": [
+      "START",
+      "Process: Tries ← 0",
+      "Input / output: INPUT Guess",
+      "Process: Tries ← Tries + 1",
+      "Decision: Guess = 7? Yes goes to “OUTPUT \"Open\"”. No goes to “INPUT Guess”.",
+      "Input / output: OUTPUT \"Open\"",
+      "Input / output: OUTPUT Tries",
+      "STOP"
+     ],
+     "done": "The box opens, and it knows how many guesses you made."
+    },
+    {
+     "type": "code",
+     "title": "Question 3 of 4 (6 marks)",
+     "html": "<p>You watch birds for <strong>4 days</strong>. Draw a flowchart for this problem:</p><ul><li>Type the number of birds for each day.</li><li>Show the <strong>total</strong> number of birds.</li><li>Then show the <strong>highest</strong> number in one day.</li></ul><p>Use the variables Birds, Total, Highest and Day. For 3, 9, 4, 6 it must show 22 and then 9.</p>",
+     "flow": {
+      "answer": "Total ← 0\nHighest ← 0\nFOR Day ← 1 TO 4\nINPUT Birds\nTotal ← Total + Birds\nIF Birds > Highest? THEN\nHighest ← Birds\nENDIF\nNEXT Day\nOUTPUT Total\nOUTPUT Highest",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         3,
+         9,
+         4,
+         6
+        ],
+        "out": [
+         22,
+         9
+        ]
+       },
+       {
+        "in": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "out": [
+         0,
+         0
+        ]
+       },
+       {
+        "in": [
+         8,
+         2,
+         5,
+         1
+        ],
+        "out": [
+         16,
+         8
+        ]
+       },
+       {
+        "in": [
+         1,
+         2,
+         3,
+         7
+        ],
+        "out": [
+         13,
+         7
+        ]
+       }
+      ],
+      "scene": "birds",
+      "extra": [
+       "Birds < Highest?",
+       "Total ← Total + 1",
+       "Highest ← Highest + 1"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Use a loop from 1 to 4. In the loop: input, add to the total, and compare with the highest.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Highest ← 0",
+      "Process: Day ← 1",
+      "Decision: Day <= 4? Yes goes to “INPUT Birds”. No goes to “OUTPUT Total”.",
+      "Input / output: INPUT Birds",
+      "Process: Total ← Total + Birds",
+      "Decision: Birds > Highest? Yes goes to “Highest ← Birds”. No goes to “Day ← Day + 1”.",
+      "Process: Highest ← Birds",
+      "Process: Day ← Day + 1",
+      "Input / output: OUTPUT Total",
+      "Input / output: OUTPUT Highest",
+      "STOP"
+     ],
+     "done": "You used totalling and a maximum in one loop. Highest can begin at 0, because birds are never less than 0."
+    },
+    {
+     "type": "code",
+     "title": "Question 4 of 4 (6 marks)",
+     "html": "<p>A zip line is safe for riders from <strong>30 to 100 kg</strong>. Draw a flowchart for this problem:</p><ul><li>Type the weight. Ask again until it is allowed.</li><li>Under <strong>50</strong>, show: Small harness.</li><li>For 50 or more, show: Large harness.</li></ul><p>Use the variable Weight. For 20, 45 it must show only Small harness.</p>",
+     "flow": {
+      "answer": "REPEAT\nINPUT Weight\nUNTIL Weight >= 30 AND Weight <= 100?\nIF Weight < 50? THEN\nOUTPUT \"Small harness\"\nELSE\nOUTPUT \"Large harness\"\nENDIF",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         20,
+         45
+        ],
+        "out": [
+         "Small harness"
+        ]
+       },
+       {
+        "in": [
+         50
+        ],
+        "out": [
+         "Large harness"
+        ]
+       },
+       {
+        "in": [
+         100
+        ],
+        "out": [
+         "Large harness"
+        ]
+       },
+       {
+        "in": [
+         101,
+         30
+        ],
+        "out": [
+         "Small harness"
+        ]
+       },
+       {
+        "in": [
+         29,
+         49
+        ],
+        "out": [
+         "Small harness"
+        ]
+       }
+      ],
+      "scene": "zipline",
+      "extra": [
+       "Weight >= 30 OR Weight <= 100?",
+       "Weight > 30 AND Weight < 100?",
+       "Weight <= 50?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "First comes a range check with AND. No goes back to the input. Then comes the second question.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Weight",
+      "Decision: Weight >= 30 AND Weight <= 100? Yes goes to “Weight < 50?”. No goes to “INPUT Weight”.",
+      "Decision: Weight < 50? Yes goes to “OUTPUT \"Small harness\"”. No goes to “OUTPUT \"Large harness\"”.",
+      "Input / output: OUTPUT \"Small harness\"",
+      "Input / output: OUTPUT \"Large harness\"",
+      "STOP"
+     ],
+     "done": "30, 50 and 100 all work. Your riders are safe at every limit."
+    },
+    {
+     "type": "learn",
+     "title": "Mark scheme for set B",
+     "html": "<p>Give yourself marks for your <strong>first</strong> try. Then add them up.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">What gets the marks</th><th scope=\"col\">Marks</th></tr></thead><tbody><tr><td><strong>1</strong></td><td>1 mark for each missing part</td><td>4</td></tr><tr><td><strong>2</strong></td><td>Tries ← 0 before the loop (1)<br>Add 1 to Tries (1)<br>Do this inside the loop (1)<br>Show Tries after Open (1)</td><td>4</td></tr><tr><td><strong>3</strong></td><td>Starting values (1)<br>A loop for 4 days (1)<br>An input for each day (1)<br>The total (1)<br>Compare, and store the highest (1)<br>Both outputs after the loop (1)</td><td>6</td></tr><tr><td><strong>4</strong></td><td>Input the weight (1)<br>Both limits, exact, with AND (2)<br>Ask again (1)<br>An exact decision for 50 (1)<br>Both messages (1)</td><td>6</td></tr><tr><td><strong>Total</strong></td><td></td><td>20</td></tr></tbody></table></div><p>In questions 2, 3 and 4, another correct algorithm gets the marks too. For example, Highest can begin with the first number of birds.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Which lesson can help me?",
+     "html": "<p>Did you lose marks in a question? Go back to the lesson that teaches it. Then try the question again.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">Lesson</th></tr></thead><tbody><tr><td><strong>1</strong></td><td><a href=\"find-the-average.html\">Find the Average</a>, with a stop value</td></tr><tr><td><strong>2</strong></td><td><a href=\"totalling-and-counting.html\">Totalling and Counting</a> and <a href=\"complete-and-change.html\">Complete and Change</a></td></tr><tr><td><strong>3</strong></td><td><a href=\"maximum-and-minimum.html\">Maximum and Minimum</a></td></tr><tr><td><strong>4</strong></td><td><a href=\"range-and-length-checks.html\">Range and Length Checks</a></td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Set B is done. You can write and change algorithms for marks.</p>",
+     "remember": [
+      "Each job in the problem statement can earn marks, so do them all.",
+      "Put the output after the loop when you need only the final result."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final-quiz",
+   "title": "Final Quiz and Certificate",
+   "summary": "Answer 12 questions from all five sections and get your certificate.",
+   "certificate": true,
+   "certificate_text": "and answered two sets of exam-style questions on flowcharts, trace tables and pseudocode.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One last challenge",
+     "html": "<p>You began this course with a cake stall. Now you can plan, draw, trace, correct and test algorithms.</p><p>There are 12 questions, from all five sections. You can try each one again until it is right.</p><p>Your certificate is waiting at the end. Good luck!</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You draw a flowchart for a new program. Which stage of the life cycle is this?",
+     "options": [
+      "Design",
+      "Analysis",
+      "Coding",
+      "Testing"
+     ],
+     "answer": 0,
+     "explain": "In the design stage you plan the program. Flowcharts, structure diagrams and pseudocode belong here.",
+     "pos": 1,
+     "title": "Question 1 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "A symbol has double lines at the sides and the words Clean tank. What happens there?",
+     "options": [
+      "The flowchart called Clean tank runs",
+      "The user types Clean tank",
+      "The words Clean tank are shown",
+      "The program stops"
+     ],
+     "answer": 0,
+     "explain": "It is a subroutine. The program does its steps, and then it comes back.",
+     "pos": 3,
+     "title": "Question 2 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "The program does X ← 1. Then it does REPEAT X ← X * 4 UNTIL X > 50. What is in X at the end?",
+     "options": [
+      "64",
+      "16",
+      "50",
+      "256"
+     ],
+     "answer": 0,
+     "explain": "X is 4, 16 and then 64. 64 > 50 is true, so the loop stops.",
+     "pos": 0,
+     "title": "Question 3 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the purpose of this algorithm?",
+     "options": [
+      "It shows the smaller of two numbers",
+      "It shows the larger of two numbers",
+      "It puts two numbers in order",
+      "It adds two numbers"
+     ],
+     "answer": 0,
+     "explain": "If A is less than B, it shows A. If not, it shows B. So you always see the smaller number.",
+     "pos": 2,
+     "title": "Question 4 of 12",
+     "chart": {
+      "name": "Two numbers",
+      "code": "INPUT A\nINPUT B\nIF A < B? THEN\nOUTPUT A\nELSE\nOUTPUT B\nENDIF"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You type 25 for Fuel. What does this program show?",
+     "options": [
+      "3",
+      "2",
+      "2.5",
+      "-5"
+     ],
+     "answer": 0,
+     "explain": "Fuel is 25, 15, 5 and then -5. The steps ran 3 times, so Laps is 3.",
+     "pos": 1,
+     "title": "Question 5 of 12",
+     "chart": {
+      "name": "Race car",
+      "code": "Laps ← 0\nINPUT Fuel\nWHILE Fuel > 0? DO\nFuel ← Fuel - 10\nLaps ← Laps + 1\nENDWHILE\nOUTPUT Laps"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You type 45, 60, 72 and 59. What does this program show?",
+     "options": [
+      "2",
+      "3",
+      "104",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "Only 45 and 59 are less than 60. The program counts them. It does not add them.",
+     "pos": 3,
+     "title": "Question 6 of 12",
+     "chart": {
+      "name": "Quick times",
+      "code": "Quick ← 0\nFOR Count ← 1 TO 4\nINPUT Time\nIF Time < 60? THEN\nQuick ← Quick + 1\nENDIF\nNEXT Count\nOUTPUT Quick"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "An array has 20 names. A linear search looks for a name that is not there. How many names does it check?",
+     "options": [
+      "20",
+      "1",
+      "10",
+      "19"
+     ],
+     "answer": 0,
+     "explain": "It checks each name, from the first to the last. Only then does it know that the name is not there.",
+     "pos": 0,
+     "title": "Question 7 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "An array holds 4, 9, 1, 6. What does it hold after one pass of a bubble sort, in ascending order?",
+     "options": [
+      "4, 1, 6, 9",
+      "1, 4, 6, 9",
+      "4, 9, 6, 1",
+      "9, 6, 4, 1"
+     ],
+     "answer": 0,
+     "explain": "4 and 9 stay. 9 and 1 swap. 9 and 6 swap. So 9 is now at the end.",
+     "pos": 2,
+     "title": "Question 8 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "A code must be 2 letters, and then 4 digits. Which check tests this pattern?",
+     "options": [
+      "Format check",
+      "Range check",
+      "Presence check",
+      "Visual check"
+     ],
+     "answer": 0,
+     "explain": "A format check tests if the characters follow a set pattern.",
+     "pos": 3,
+     "title": "Question 9 of 12"
+    },
+    {
+     "type": "quiz",
+     "ask": "A number must be from 10 to 99. What is the boundary data for the lowest limit?",
+     "options": [
+      "9 and 10",
+      "10 and 11",
+      "10 and 99",
+      "99 and 100"
+     ],
+     "answer": 0,
+     "explain": "9 is the last rejected value, and 10 is the first accepted value.",
+     "pos": 1,
+     "title": "Question 10 of 12"
+    },
+    {
+     "type": "fill",
+     "title": "Question 11 of 12: fill in the blanks",
+     "ask": "Tap the missing signs and words.",
+     "code": [
+      "“From 5 to 12”: Age [[>=]] 5 [[AND]] Age <= 12",
+      "“Under 18”: Age [[<]] 18"
+     ],
+     "extra": [
+      "OR",
+      ">"
+     ],
+     "explain": "5 is accepted, so use >=. Both parts must be true, so use AND. 18 is not under 18, so use <."
+    },
+    {
+     "type": "fill",
+     "title": "Question 12 of 12: fill in the blanks",
+     "ask": "How do you answer a problem statement? Fill in the order.",
+     "code": [
+      "1. Find the [[inputs and outputs]].",
+      "2. Choose the [[method]].",
+      "3. [[Draw]] the flowchart.",
+      "4. [[Test]] it with numbers."
+     ],
+     "extra": [
+      "Guess",
+      "colour"
+     ],
+     "explain": "Read, plan, draw, test. It works for every algorithm question."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You finished Flowcharts Advanced! Tap <strong>Finish lesson</strong> to get your certificate.</p><p><strong>What next?</strong></p><ul><li><a href=\"../python-course-2/index.html\">Python Intermediate</a>: turn your algorithms into real code.</li><li><a href=\"../igcse-cs/algorithm-design-and-problem-solving.html\">Unit 7 Algorithm Design and Problem-solving</a>: see the whole IGCSE unit.</li><li><a href=\"../tools/flowchart-creator.html\">Flowchart Creator</a>: draw anything you like.</li></ul>",
+     "remember": [
+      "Read, plan, draw, test."
+     ]
+    }
+   ]
+  }
+ ]
+}

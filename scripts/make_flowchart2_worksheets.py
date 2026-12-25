@@ -9,7 +9,7 @@ from make_flowchart_worksheets import numbered, page, repeats, sheet_html, sums
 from playwright.sync_api import sync_playwright
 
 FILES = ROOT / "files" / "flowchart-course-2"
-TITLES = {1: "Plan the Solution", 2: "Read, Trace and Fix", 3: "Standard Methods", 4: "Check the Data"}
+TITLES = {1: "Plan the Solution", 2: "Read, Trace and Fix", 3: "Standard Methods", 4: "Check the Data", 5: "Exam Skills"}
 SHEETS = {1: {
     "symbols": ["subroutine", "decision", "io"],
     "order": {"text": "A school wants a program for its canteen. Which job is first? Write a number for each job.",
@@ -87,7 +87,26 @@ SHEETS = {1: {
     "draw": [sums("A paddle boat takes 2 to 4 people. Type the number of people. Show: Go, or: Stop.", ["INPUT People", *choose("People >= 2 AND People <= 4?", out("Go"), out("Stop"))], [([1], ["Stop"]), ([2], ["Go"]), ([4], ["Go"]), ([5], ["Stop"])], "People >= 2 OR People <= 4?", symbols=ASK, checks=["decision"]),
              repeats("Type a password twice. Ask for both again until they are the same. Then show: Saved.", [*until("First = Second?", "INPUT First", "INPUT Second"), *out("Saved")], [(["moon", "mooon", "moon", "moon"], ["Saved"]), (["sun", "sun"], ["Saved"]), (["a", "b", "c", "d", "e", "e"], ["Saved"])], "First <> Second?")],
     "mistake": {"text": "Omar tests a program that accepts ages from 5 to 12. He writes: “My boundary data is 5 and 12.” He gets no marks for it. What is wrong?",
-                "options": ["5 and 12 are extreme data. Boundary data is a pair at one limit, such as 12 and 13.", "He must use numbers in the middle, such as 8 and 9. They are more sensible.", "Boundary data is always the wrong type. He must write a word, not a number.", "Nothing is wrong. Boundary data is the lowest and the highest accepted value."]}}}
+                "options": ["5 and 12 are extreme data. Boundary data is a pair at one limit, such as 12 and 13.", "He must use numbers in the middle, such as 8 and 9. They are more sensible.", "Boundary data is always the wrong type. He must write a word, not a number.", "Nothing is wrong. Boundary data is the lowest and the highest accepted value."]}},
+ 5: {
+    "symbols": ["decision", "subroutine", "io"],
+    "order": {"text": "You must write an algorithm for a problem statement. Which job is first? Write a number for each job.",
+              "steps": ["Find the inputs and outputs", "Choose the method", "Draw the flowchart", "Test it with numbers"],
+              "shown": ["Draw the flowchart", "Find the inputs and outputs", "Test it with numbers", "Choose the method"]},
+    "follow": {**chart("How many bags?", "INPUT Apples", "OUTPUT DIV(Apples, 6)"),
+               "asks": [["Apples is 20. What does the screen show?", ["3", "2", "14"]],
+                        ["Apples is 12. What does the screen show?", ["2", "0", "6"]],
+                        ["What is the purpose? 6 apples go in each bag.", ["It shows how many bags are full", "It shows the price of the apples", "It adds 6 apples to each bag"]]]},
+    "words": [["To change an algorithm is to", "it.", ["amend", "trace", "state"]],
+              ["A list of what earns each mark is a mark", ".", ["scheme", "word", "loop"]],
+              ["\u201cGive the main points\u201d is the meaning of", ".", ["describe", "identify", "state"]],
+              ["A total needs a", "value.", ["starting", "boundary", "wrong"]]],
+    "gaps": {**numbered("The night market", [*until("Bag >= 1 AND Bag <= 20?", "INPUT Bag"), "OUTPUT Bag * 3"]), "text": "A stall sells 1 to 20 bags of nuts to each person. The program asks until the number is good. One bag costs 3. Then it shows the price. Which words go in each symbol?",
+             "right": ["INPUT Bag", "Bag >= 1 AND Bag <= 20?", "OUTPUT Bag * 3"], "extra": []},
+    "draw": [sums("A guide takes at least 10 people. Type the number of people. Show: Go, or: Wait.", ["INPUT People", *choose("People >= 10?", out("Go"), out("Wait"))], [([10], ["Go"]), ([9], ["Wait"]), ([25], ["Go"])], "People > 10?", symbols=ASK, checks=["decision"]),
+             repeats("Type the kilometres of each run. Type 0 to stop. Show the number of runs.", ["Runs ← 0", "INPUT Km", "WHILE Km <> 0? DO", "Runs ← Runs + 1", "INPUT Km", "ENDWHILE", "OUTPUT Runs"], [([5, 3, 8, 0], [3]), ([12, 0], [1]), ([0], [0])], "Runs ← Runs + Km")],
+    "mistake": {"text": "The question says: \u201cShow Pass for 40 marks or more.\u201d Ella writes this in her decision: \u201cMarks is more than 40?\u201d She gets no mark for it. What is wrong?",
+                "options": ["She must use signs, and 40 must be a Yes: Marks >= 40?", "She must use a rectangle, because Marks is a number.", "She must write the word Pass in the decision, not the number 40.", "Nothing is wrong. The words are easy to understand."]}}}
 
 if __name__ == "__main__":
     FILES.mkdir(parents=True, exist_ok=True)

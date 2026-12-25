@@ -96,8 +96,21 @@
   },
   {
    "number": 5,
+     "picture": {"src": "flowchart-course-2/section-5-exam-skills.svg", "width": 480, "height": 340,
+                 "alt": "An exam paper with a small flowchart: Total ← 0, INPUT Age and the decision Age < 12? with Yes and No. Each part has a green tick. Beside it, a certificate with a gold star, and a mark scheme with 6 marks"},
    "title": "Exam Skills",
-   "summary": "Write, complete and correct algorithms in exam-style questions. Then get your certificate."
+   "summary": "Write, complete and correct algorithms. Answer two sets of exam-style questions, with mark schemes. Then take the final quiz and get your certificate.",
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "worksheet": {
+    "online": "worksheet-5.json",
+    "file": "flowchart-course-2/section-5-worksheet.pdf",
+    "answer": "flowchart-course-2/section-5-answers.pdf"
+   }
   }
- ]
+ ],
+ "next_course": {
+  "href": "../python-course-2/index.html",
+  "label": "Next: Python Intermediate"
+ }
 }
