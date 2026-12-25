@@ -164,6 +164,18 @@
       return { line: line, html: "This looks like HTML, but PHP is still running. Put " + chip("?>") + " on the line above it, or send it with " + chip("echo") + "." };
     }
     if (/unexpected (integer|token) "/.test(msg) && prev && prev.v === "$") { return { line: line, html: "A variable name cannot start with a number. Use a letter after the " + chip("$") + "." }; }
+    if (tok && prev && tok.v === "=" && prev.t === "id" && before && before.v === "-" && sig[k - 3] && sig[k - 3].t === "var") {   // $game-name = ...
+      return { line: prev.line, html: "A variable name cannot have a hyphen in it. Write " + chip(sig[k - 3].v + "_" + prev.v) + "." };
+    }
+    if (tok && prev && tok.t === "id" && prev.t === "var" && tok.line === prev.line && sig[k + 1] && sig[k + 1].v === "=") {   // $game name = ...
+      return { line: line, html: "A variable name cannot have a space in it. Write " + chip(prev.v + "_" + tok.v) + "." };
+    }
+    if (tok && prev && prev.v === "<?=" && /^(echo|print)$/i.test(tok.v)) {   // <?= echo $game ?>
+      return { line: line, html: chip("<?=") + " already sends the value. Delete " + chip(tok.v) + "." };
+    }
+    if (tok && prev && tok.v === "/" && prev.v === "<") {   // <?= $game </h2>
+      return { line: line, html: "PHP is still running when it gets to the HTML tag. Put " + chip("?>") + " before the tag." };
+    }
     if (tok && prev && /^(=|\+=|-=|\+\+|--|\.=)$/.test(tok.v) && prev.t === "id") { return { line: prev.line, html: "Variable names need a dollar sign. Write " + chip("$" + prev.v) + ", not " + chip(prev.v) + "." }; }
     if (tok && prev && prev.t === "id" && (!before || /^[;{}]$/.test(before.v) || before.t === "tag") && /^(str|var|num|id)$/.test(tok.t)) {
       var w = nearest(prev.v, ["echo", "print", "return", "include", "require", "function", "foreach", "for", "while", "if", "else", "elseif"]);
@@ -267,7 +279,12 @@
     var list = [], toks = scan(code), hasPhp = toks.some(function (k) { return k.t === "tag"; }), m;
     if ((m = /<\?(?!php\b|=|xml)/i.exec(code))) { list.push({ line: lineAt(code, m.index), html: "Start PHP code with " + chip("<?php") + ". " + chip("<?") + " on its own is not enough." }); }
     else if (!hasPhp && (m = /^[ \t]*(echo\b|print\b|\$\w+\s*=)/m.exec(code))) { list.push({ line: lineAt(code, m.index + m[0].length), html: "This is sent as plain text, because PHP never started. Put " + chip("<?php") + " before your code." }); }
+    var known = {};
+    toks.forEach(function (k) { if (k.t === "var") { known[k.v] = true; } });
     toks.forEach(function (k, i) {
+      if (k.t === "html" && (m = (k.v.match(/\$[A-Za-z_]\w*/g) || []).filter(function (v) { return known[v]; })[0])) {   // $game typed in the HTML
+        list.push({ line: lineAt(code, k.s + k.v.indexOf(m)), html: "This " + chip(m) + " is in the HTML, so PHP does not see it. Write " + chip("<?= " + m + " ?>") + "." });
+      }
       if (k.t === "str" && k.v[0] === "'" && (m = /\$[A-Za-z_]\w*/.exec(k.v)) && toks.some(function (x) { return x.t === "var" && x.v === m[0]; })) {
         list.push({ line: k.line, html: "In single quotes, " + chip(m[0]) + " is printed as it is. Use double quotes to print its value." });
       }
