@@ -6843,7 +6843,7 @@ WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "
 # PHP Basic tasks (G.PhpRun.mark in js/php-run.js, where each check is explained): what each check needs. "with" runs the page again with other
 # values and holds inner checks. "has", "count", "attr", "style" and "computed" read the HTML that PHP sent, as in HTML_CHECK_TYPES.
 PHP_CHECK_NEEDS = {"runs": (), "shows": ("text", "texts", "lacks"), "from_php": ("selector",), "in_html": ("selector",), "uses": ("word", "any"), "comment": (),
-                   "code_has": ("pattern",), "code_lacks": ("pattern",), "var": ("name",), "call": ("fn",), "with": ("checks",),
+                   "code_has": ("pattern",), "code_lacks": ("pattern",), "var": ("name",), "call": ("fn",), "with": ("checks",), "submit": ("checks",),
                    "has": ("selector",), "count": ("selector",), "attr": ("selector",), "style": ("selector",), "computed": ("selector",)}
 PHP_CHECK_TYPES = set(PHP_CHECK_NEEDS)
 SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "trigger_works", "schema_has", "view_has", "index_has"}
@@ -7479,11 +7479,14 @@ PC_CSS_FIRST = [False]   # set while a "css_first" course (CSS Basic) is written
 PC_JS_FIRST = [False]    # set while JavaScript Basic is written: a page-mode example shows script.js first, the given files folded
 
 
-def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=False, numbered=False):
+def pc_code(lines, tryit=False, later=False, files=None, vfiles=None, unlock=False, numbered=False, address=""):
     """An example program. With tryit, js/py-course.js adds a Try it button that opens it in a small editor.
     With later (a "Predict, then run" quiz), the Try it button appears only after the right answer is chosen.
     files (HTML Course 2): the other files of a website, {"styles.css": [lines]}. Each is shown under its name, and Try it opens
-    them all in one editor with file tabs."""
+    them all in one editor with file tabs. address (PHP Basic, Section 8 on): where the pretend browser starts, such as "index.php?game=Maze"."""
+    if address:
+        return (f'<p class="pc-file-label hc-web-label">Address: {esc(address)}</p>'
+                + pc_code(lines, tryit, later, files, vfiles, unlock, numbered).replace('<div class="ce pc-example', f'<div data-address="{esc(address)}" class="ce pc-example', 1))
     code = "\n".join(lines)
     # numbered (a step with "lines": true): line numbers down the left, for questions that name a line. The numbers sit outside
     # <code>, so Try it and the colouring still read only the program.
@@ -8453,7 +8456,7 @@ def pc_step_html(lesson, number, step):
         else:
             body += pc_circuit(step.get("circuit"))   # Logic Gates: a circuit to try
         body = body.replace("<!--flow-->", pc_flowart(step)) if "<!--flow-->" in body else body + pc_flowart(step)   # Flowcharts
-        body += (pc_code(step["code"], tryit=True, files=step["files"]) if step.get("files") else
+        body += (pc_code(step["code"], tryit=True, files=step.get("files"), address=step.get("address", "")) if step.get("files") or step.get("address") else
                  pc_pair(step.get("code"), step.get("pseudo"), tryit=bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
                          vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
         body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
@@ -8470,7 +8473,7 @@ def pc_step_html(lesson, number, step):
         body += pc_base_static(step["base"]) if step.get("base") else ""   # Access Basic
         body += pc_circuit(step.get("circuit"))   # Logic Gates: the circuit the question is about
         body += pc_flowart(step)   # Flowcharts: the flowchart the question is about
-        body += (pc_code(step["code"], later=bool(step.get("predict")), files=step["files"]) if step.get("files") and step.get("code") else   # HTML Course 2: a website of several files
+        body += (pc_code(step["code"], later=bool(step.get("predict")), files=step.get("files"), address=step.get("address", "")) if (step.get("files") or step.get("address")) and step.get("code") else   # HTML Course 2: a website of several files
                  pc_pair(step.get("code"), step.get("pseudo"), later=bool(step.get("predict")) and bool(step.get("code")), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"),
                          vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
         letters = "ABCD"
@@ -8549,6 +8552,8 @@ def pc_step_html(lesson, number, step):
             task["save_as"] = step["save_as"]
         if step.get("pictures"):   # HTML course: the editor shows its Add picture button even when the starter has no img tag
             task["pictures"] = True
+        if step.get("address"):   # PHP Basic: where the pretend browser starts
+            task["address"] = step["address"]
         if step.get("files"):   # HTML Course 2: the other files of the website (file tabs), and the solution's versions of them
             task["files"] = {name: "\n".join(body) for name, body in step["files"].items()}
             if step.get("unlock"):   # CSS Basic: index.html can be changed in this task
@@ -8905,7 +8910,7 @@ def pc_notes_concept(section, concept, number):
     if ex:
         out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}')
         out.append(pc_pair(ex["code"], ex["pseudo"], tryit=True, vfiles=ex.get("vfiles")) if ex.get("pseudo")   # Python beside Cambridge pseudocode (Python Course 2)
-                   else pc_code(ex["code"], tryit=True, files=ex.get("files"), vfiles=ex.get("vfiles")))   # vfiles: the starting virtual files (Section 8 on)
+                   else pc_code(ex["code"], tryit=True, files=ex.get("files"), vfiles=ex.get("vfiles"), address=ex.get("address", "")))   # vfiles: the starting virtual files (Section 8 on)
         out.append('<ul class="pc-points">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ul>")
     if concept.get("trace"):   # trace tables to fill in (engine item F), checked by js/py-course.js as in a lesson trace step
         out.append('<h3 class="section-divider">Trace it yourself</h3>')
@@ -8981,9 +8986,9 @@ def pc_notes_concept(section, concept, number):
             tasks.append(
                 f'<div class="pc-practice pc-practice--{PC_LEVELS[level]}">'
                 f'<h4 class="pc-practice-title"><span class="pc-level">{esc(level)}</span> {esc(task["title"])}</h4>{task["task"]}'
-                f'<p class="pc-tiles-label">Starter code:</p>{pc_code(task["starter"], tryit=True, files=task.get("files"), unlock=task.get("unlock"))}'
+                f'<p class="pc-tiles-label">Starter code:</p>{pc_code(task["starter"], tryit=True, files=task.get("files"), unlock=task.get("unlock"), address=task.get("address", ""))}'
                 f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-                f'{pc_code(task["solution"], tryit=True, files=task.get("solution_files"))}{task.get("explain", "")}</details></div>')
+                f'{pc_code(task["solution"], tryit=True, files=task.get("solution_files"), address=task.get("address", ""))}{task.get("explain", "")}</details></div>')
         out.append('<h3 class="section-divider">Practice tasks</h3>'
                    f'<p class="pc-practice-intro">Click <strong>Try it</strong> under a task to open its starter code in an editor {"that shows the turtle\'s drawing" if section["course"]["lang"] == "logo" else "with a live preview and a console" if section["course"]["lang"] == "js" and any(t.get("files") for t in concept["practice"]) else "with a console" if section["course"]["lang"] == "js" else "that shows the result table" if section["course"]["lang"] == "sql" else "with its own screen" if section["course"]["lang"] == "basic" else "with a live preview"}. '
                    'Try it yourself before you look at the solution.</p>' + "".join(tasks))

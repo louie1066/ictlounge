@@ -5,7 +5,8 @@
    1. Reading PHP: splits a file into HTML, tags, variables, words, text, numbers and comments, and colours it
    2. The error log: turns PHP's own log into a list of { level, message, file, line }, and tidies the errors in the HTML
    3. Help: one plain sentence for each error (with "did you mean"), and tips for mistakes that give no error
-   4. The preview: shows the HTML in an iframe with sandbox="" (no scripts, no forms, a stranger to the site)
+   4. The preview: shows the HTML in an iframe with sandbox="" (no scripts, no forms, a stranger to the site). For pages with a form, a
+      pretend browser (Section 8): one small script of ours in the iframe catches Send and links, and tells the page. Nothing is sent
    5. The engine: one worker for the page. load / run / stop, a time limit, and a fresh worker after Stop. The compiled PHP is
       kept in this page's memory, so a fresh worker starts without a download
    6. Marking: the checks of a task (PHP_CHECK_TYPES in generate.py) */
@@ -431,6 +432,85 @@
     return list;
   }
 
+  /* ---------- Forms ---------- */
+
+  // Every form in the files: [{ file (where it sends), post, names: { name: true } }]. PHP parts are taken out first, so a > in them does not end a tag
+  function formsIn(files) {
+    var out = [];
+    Object.keys(files || {}).forEach(function (n) {
+      var text = String(files[n]).replace(/<\?(?:php|=)[\s\S]*?(\?>|$)/g, function (all) { return all.replace(/[<>"']/g, " "); });
+      text.split(/(?=<form\b)/i).forEach(function (part) {
+        var tag = /^<form\b[^>]*>/i.exec(part), names = {};
+        if (!tag) { return; }
+        var action = /\baction\s*=\s*["']?([^"'\s>?]*)/i.exec(tag[0]);
+        (part.split(/<\/form/i)[0].match(/<(input|textarea|select)\b[^>]*>/gi) || []).forEach(function (t) { var m = /\bname\s*=\s*["']?([^"'\s>]+)/i.exec(t); if (m) { names[m[1]] = true; } });
+        out.push({ file: action && action[1] || n, post: /\bmethod\s*=\s*["']?post/i.test(tag[0]), names: names });
+      });
+    });
+    return out;
+  }
+  // The keys that a file reads: [{ from: "$_GET" or "$_POST", key, line }]
+  function readsIn(sig) {
+    return sig.reduce(function (list, k, i) {
+      if (/^\$_(GET|POST)$/.test(k.v) && (sig[i + 1] || {}).v === "[" && (sig[i + 2] || {}).t === "str") { list.push({ from: k.v, key: sig[i + 2].v.slice(1, -1), line: k.line }); }
+      return list;
+    }, []);
+  }
+  // Why a key was not sent: the wrong array, or no box with this name. Returns HTML, or null. file: the page that reads it
+  function notSent(read, file, files) {
+    var forms = formsIn(files).filter(function (f) { return f.file === file; }), names = [], near, other = read.from === "$_GET" ? "$_POST" : "$_GET";
+    if (!forms.length || Object.keys(files).some(function (n) { return new RegExp("[?&]" + read.key.replace(/\W/g, "\\$&") + "=").test(files[n]); })) { return null; }   // no form, or a link sends it
+    forms.forEach(function (f) { names = names.concat(Object.keys(f.names)); });
+    if (names.indexOf(read.key) === -1) {
+      near = nearest(read.key, names) || names.length === 1 && names[0];
+      return "No box in the form has the name " + chip(read.key) + "." + (near ? " Did you mean " + chip(near) + "?" : " Add " + chip("name=\"" + read.key + "\"") + " to the box, or change the key.");
+    }
+    if (forms.every(function (f) { return f.post !== (read.from === "$_POST"); })) {
+      return read.from === "$_GET" ? "The form uses " + chip("method=\"post\"") + ", so its values are in " + chip(other) + ", not in " + chip("$_GET") + "." :
+        "The form does not use POST, so its values are in " + chip(other) + ". Add " + chip("method=\"post\"") + " to the form tag, or read " + chip(other) + ".";
+    }
+    return null;
+  }
+  // Errors about values from a form. Returns HTML, or null
+  function formErrors(text, err, files) {
+    var sig = codeOf(files[err.file]), here = sig.filter(function (k) { return k.line === err.line; }), m, read, bad;
+    bad = here.filter(function (k, i) { return k.t === "var" && /^\$_?(get|post)$/i.test(k.v) && !/^\$_(GET|POST)$/.test(k.v) && (here[i + 1] || {}).v === "["; })[0];
+    if (bad && /^Undefined variable|array offset on null|Passing null/.test(text) && !gives(sig, bad.v, 0, sig.length)) { return "Write " + chip("$_" + bad.v.replace(/\W|_/g, "").toUpperCase()) + ", not " + chip(bad.v) + ": an underscore, and then capital letters."; }
+    if ((m = /Undefined constant "_?(GET|POST)"/i.exec(text))) { return "The dollar sign is missing. Write " + chip("$_" + m[1].toUpperCase()) + "."; }
+    if ((m = /Undefined constant "(\w*(?:VALIDATE|FILTER)\w*)"/i.exec(text))) { return "PHP does not know " + chip(m[1]) + ". For an email address, write " + chip("FILTER_VALIDATE_EMAIL") + "."; }
+    if (/callback must|not callable/.test(text) && (m = here.filter(function (k, i) { return /^\$_(GET|POST)$/.test(k.v) && (here[i + 1] || {}).v === "("; })[0])) { return "Use square brackets: " + chip(m.v + "[\"name\"]") + "."; }
+    read = readsIn(here)[0];
+    if (/Undefined array key "/.test(text) || /Passing null to parameter/.test(text)) {
+      m = /Undefined array key "([^"]*)"/.exec(text);
+      if (m) { read = readsIn(here).filter(function (r) { return r.key === m[1]; })[0]; }
+      return read ? notSent(read, err.file, files) || "No value with the name " + chip(read.key) + " was sent. On the first visit this is normal. Give a second value with " + chip("??") + ": " + chip(read.from + "[\"" + read.key + "\"] ?? \"\"") : null;
+    }
+    if (/Unsupported operand types: (string \S+ (int|float)|(int|float) \S+ string|string \S+ string)|A non-numeric value/.test(text) && readsIn(sig).length) {
+      return "This line does maths with a value that is not a number. A visitor can type any text, or nothing. Check the value first, with " + chip("is_numeric()") + " or " + chip("ctype_digit()") + ".";
+    }
+    return null;
+  }
+  // Tips for forms that send, but not as planned. visit: what was sent ({ file, query, body }), html: the page that came back
+  function formTips(code, files, html, visit) {
+    var list = [], open = visit && visit.file || "index.php", seen = {}, m, re = /<(input|textarea|select)\b/gi, tag;
+    readsIn(codeOf(code)).forEach(function (r) {
+      var why = !seen[r.from + r.key] && notSent(r, open, files);
+      seen[r.from + r.key] = true;
+      if (why) { list.push({ line: r.line, html: why }); }
+    });
+    while ((m = re.exec(code)) && /<form\b/i.test(code)) {
+      tag = code.slice(m.index).replace(/<\?(?:php|=)[\s\S]*?\?>/g, function (all) { return all.replace(/[<>]/g, " "); }).split(">")[0];
+      if (!/\bname\s*=/i.test(tag) && !/\btype\s*=\s*["']?(submit|button|reset|image)/i.test(tag)) { list.push({ line: lineAt(code, m.index), html: "This box has no " + chip("name") + ", so its value is not sent. Add one, such as " + chip("name=\"game\"") + "." }); }
+    }
+    if (html && visit) {
+      new URLSearchParams((visit.query || "") + "&" + (visit.body || "")).forEach(function (v, k) {
+        if (/<[a-z!\/]/i.test(v) && html.indexOf(v.trim()) !== -1 && !seen.html) { seen.html = true; list.push({ line: 0, html: "The HTML that was typed in " + chip(k) + " is now part of your page. Show the value with " + chip("htmlspecialchars()") + ", so that it stays text." }); }
+      });
+      if (/&amp;(lt|gt|amp|quot|#0?39);/.test(html)) { list.push({ line: 0, html: chip("htmlspecialchars()") + " was used two times on the same value. Use it once, when you show the value." }); }
+    }
+    return list;
+  }
+
   function parseHelp(msg, line, code) {
     var all = scan(code), sig = all.filter(function (k) { return k.t !== "com" && k.t !== "html"; }), m, i;
     var curly = all.filter(function (k) { return k.t === "id" && /[\u2018\u2019\u201c\u201d]/.test(k.v); })[0];
@@ -467,6 +547,7 @@
       }
     }
     var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], decision = null;
+    if (tok && tok.v === ";" && before && before.v === "?" && ends(prev)) { return { line: line, html: "For a second value, write two question marks: " + chip("?? " + short(prev.v)) + "." }; }
     for (i = 1; tok && i < sig.length && !decision; i++) {   // a for line can hold the same sign many times: look at each one
       if (sig[i].v === tok.v && sig[i].line === line) { decision = functionHelp(sig, i, line) || arrayHelp(sig, i, line) || loopHelp(sig, i, line) || isWord(sig[opener(sig, i) - 1], /^for$/i) && decisionHelp(sig, i, line); }
     }
@@ -591,10 +672,12 @@
       if (k.t === "word" && /^function$/i.test(k.v) && a[i + 1] && a[i + 1].t === "id") { made.push(a[i + 1].v); }
     });
     var text = msg.replace(/^Uncaught /, "");
-    var array = arrayErrors(text, scan(code).filter(function (k) { return k.t !== "com" && k.t !== "html"; }), line);
-    if (array) { return out(array); }
     var site = files || {}, ours;
     if (!files) { site[err.file] = code; }
+    ours = formErrors(text, err, site);
+    if (ours) { return out(ours); }
+    var array = arrayErrors(text, scan(code).filter(function (k) { return k.t !== "com" && k.t !== "html"; }), line);
+    if (array) { return out(array); }
     ours = functionErrors(text, err, site);
     if (ours) { return ours; }
     if ((m = /^Undefined variable (\$\S+)/.exec(text))) {
@@ -714,7 +797,8 @@
   }
 
   // ended: true when the run was stopped at its limit. files: every file of the page (optional), for functions in other files
-  function tips(code, html, ended, files) {
+  // visit: what was sent to the page (the pretend browser)
+  function tips(code, html, ended, files, visit) {
     var list = [], toks = scan(code), hasPhp = toks.some(function (k) { return k.t === "tag"; }), m;
     if ((m = /<\?(?!php\b|=|xml)/i.exec(code))) { list.push({ line: lineAt(code, m.index), html: "Start PHP code with " + chip("<?php") + ". " + chip("<?") + " on its own is not enough." }); }
     else if (!hasPhp && (m = /^[ \t]*(echo\b|print\b|\$\w+\s*=)/m.exec(code))) { list.push({ line: lineAt(code, m.index + m[0].length), html: "This is sent as plain text, because PHP never started. Put " + chip("<?php") + " before your code." }); }
@@ -755,7 +839,7 @@
         }
       }
     });
-    list = list.concat(functionTips(code, files));
+    list = list.concat(functionTips(code, files), files ? formTips(code, files, html, visit) : []);
     if (!list.length && html !== undefined && hasPhp && !html.trim()) { list.push({ line: 0, html: "Your code ran, but it sent nothing. Use " + chip("echo") + " to send something to the page." }); }
     return list;
   }
@@ -767,14 +851,71 @@
   /* ---------- 4. The preview ---------- */
 
   // The learner's page cannot run scripts, send forms, open windows or load anything from the internet
-  G.PhpRun.show = function (frame, html) {
+  // onSend (the pretend browser): called with { form: true, method, action, data } or { form: false, href } when a visitor sends a form
+  // or clicks a link. The frame then allows scripts, but only the one below: the page's policy names its secret key (nonce), so scripts
+  // and onclick in the learner's page stay off. The frame is still a stranger to this site (no allow-same-origin).
+  function bridge(key) {
+    function tell(d) { d.key = key; parent.postMessage(d, "*"); }
+    addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = e.target, b = e.submitter, out = [];
+      new FormData(f, b).forEach(function (v, k) { out.push([k, typeof v === "string" ? v : v.name]); });
+      tell({ form: true, method: b && b.getAttribute("formmethod") || f.getAttribute("method") || "get", action: b && b.getAttribute("formaction") || f.getAttribute("action") || "", fields: out });
+    });
+    addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a, area");
+      if (!a) { return; }
+      e.preventDefault();
+      if (a.getAttribute("href")) { tell({ form: false, href: a.getAttribute("href") }); }
+    });
+  }
+  // Fields as a browser sends them: "game=Lava+Maze&qty=2". Line ends in a textarea are sent as \r\n
+  function encode(fields) {
+    return new URLSearchParams(fields.map(function (f) { return [f[0], String(f[1]).replace(/\r\n|\r|\n/g, "\r\n")]; })).toString();
+  }
+  function noRefresh(html) {   // <meta http-equiv="refresh"> would take the preview to another page
+    if (!/http-equiv/i.test(html)) { return html; }
+    var doc = new DOMParser().parseFromString(html, "text/html"), found = false;
+    doc.querySelectorAll("meta[http-equiv]").forEach(function (m) { if (/^\s*refresh\s*$/i.test(m.getAttribute("http-equiv"))) { m.remove(); found = true; } });
+    return found ? "<!DOCTYPE html>" + doc.documentElement.outerHTML : html;
+  }
+  G.PhpRun.show = function (frame, html, onSend) {
+    var key = onSend ? Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (b) { return (b + 256).toString(16).slice(1); }).join("") : "";
     var head = "<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
-      "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:\">" +
-      "<style>html{background:#fff;color:#111;font-family:system-ui,sans-serif;overflow-wrap:anywhere}body{margin:12px}</style>";
-    frame.setAttribute("sandbox", "");
+      "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; img-src data:" + (key ? "; form-action 'none'; base-uri 'none'; script-src 'nonce-" + key + "'" : "") + "\">" +
+      "<style>html{background:#fff;color:#111;font-family:system-ui,sans-serif;overflow-wrap:anywhere}body{margin:12px}" +
+      (key ? "input,textarea,select,button{font:inherit;font-size:16px;max-width:100%;box-sizing:border-box}" : "") + "</style>" +
+      (key ? "<script nonce=\"" + key + "\">(" + bridge + ")(\"" + key + "\")</" + "script>" : "");
+    if (frame.phpHears) { window.removeEventListener("message", frame.phpHears); frame.phpHears = null; }
+    if (key) {
+      html = noRefresh(html);
+      frame.phpHears = function (e) { if (e.source === frame.contentWindow && e.data && e.data.key === key) { onSend(e.data); } };
+      window.addEventListener("message", frame.phpHears);
+    }
+    frame.setAttribute("sandbox", key ? "allow-scripts allow-forms" : "");
     var doctype = /^\s*<!doctype[^>]*>/i.exec(html);
     frame.srcdoc = (doctype ? doctype[0] : "<!DOCTYPE html>") + head + (doctype ? html.slice(doctype[0].length) : html);
   };
+
+  /* The pretend browser's addresses. A visit is { file, query, method, body }: what PHP needs to run a page */
+  var HOST = "pixelgames.example";
+  // An address as typed, or the action or href of the page that is open (from: its visit). Gives { file, query }, { outside: true } for another website, or null for a place on the same page (#top)
+  function address(text, from) {
+    text = String(text).trim().replace(new RegExp("^((https?:)?//)?" + HOST.replace(".", "\\.") + "(?=/|\\?|$)", "i"), "").replace(/^(?=\?.)/, from ? from.file : "index.php");
+    if (/^([a-z][a-z\d+.-]*:|\/\/)/i.test(text)) { return { outside: true }; }
+    if (/^#/.test(text)) { return null; }
+    var m = /^([^?#]*)(?:\?([^#]*))?/.exec(text), file = m[1].replace(/^(\.?\/)+/, "");
+    try { file = decodeURIComponent(file); } catch (e) { /* as typed */ }
+    return { file: file || "index.php", query: m[2] || "", method: "GET", body: "" };
+  }
+  // Where a form sends its fields. With no action, the page sends to itself
+  function sending(from, method, action, fields) {
+    var to = action.trim() ? address(action, from) : { file: from.file, query: from.query, method: "GET", body: "" }, data = encode(fields);
+    if (!to || to.outside) { return to; }
+    if (/^\s*post\s*$/i.test(method)) { to.method = "POST"; to.body = data; } else { to.query = data; }
+    return to;
+  }
+  G.PhpRun.web = { host: HOST, address: address, sending: sending };
 
   /* ---------- 5. The engine ---------- */
 
@@ -842,16 +983,18 @@
     timer = setTimeout(function () { kill("time"); }, LIMIT);
   }
 
+  function fromObject(o) { return encode(Object.keys(o || {}).map(function (k) { return [k, o[k]]; })); }
   G.PhpRun.load = load;
   G.PhpRun.state = function () { return state; };
   G.PhpRun.watch = function (fn) { watchers.push(fn); fn(state); return function () { watchers = watchers.filter(function (x) { return x !== fn; }); }; };
   G.PhpRun.busy = function () { return !!waiting; };
-  // job: { files: { "index.php": code }, main, get, post, method, keep }
+  // job: { files: { "index.php": code }, main, query, body, method, keep }. query and body are the raw text of a form ("game=Maze&qty=2");
+  // get and post: the same as objects ({ game: "Maze" })
   // cb({ html, errors, ended: "" | "time" | "stopped" | "flood" | "memory" | "crash" | "engine", message, ms })
   G.PhpRun.run = function (job, cb) {
     if (waiting) { return false; }
     var id = nextId++;
-    waiting = { id: id, cb: cb, sent: false, msg: { op: "run", id: id, files: job.files, main: job.main || "index.php", get: job.get || {}, post: job.post || {}, method: job.method || "GET", keep: !!job.keep } };
+    waiting = { id: id, cb: cb, sent: false, msg: { op: "run", id: id, files: job.files, main: job.main || "index.php", query: job.query || fromObject(job.get), body: job.body || fromObject(job.post), method: job.method || "GET", keep: !!job.keep } };
     if (state.state === "ready" && worker) { send(); } else { load(); }
     return true;
   };
@@ -924,6 +1067,8 @@
        var: { name: "$total", is }: the value at the end of the page
        call: { fn, args: [...], expect }: what the learner's function gives back (with "file", only that file runs, so a mistake in index.php does not matter)
        with: { set: { "$age": 12 }, get, post, checks: [...] }: run again with other values, then every inner check must pass
+       submit: { fill: { game: "Maze" }, open: "index.php?x=1" (optional), checks: [...] }: opens the page, fills in the learner's own form by
+         the names of its boxes, sends it with its own method and action, then every inner check must pass on the answer page
      Every check that looks at one file takes "file" (default: the main file) */
   G.PhpRun.mark = function (checks, job, r, runChecks, callback) {
     var main = job.main || "index.php", out = [], n = 0;
@@ -937,7 +1082,7 @@
       });
     }
     function one(c, done) {
-      if (r.ended && /^(var|call|with)$/.test(c.type)) { done(false); return; }   // the page never ends: do not wait for it again
+      if (r.ended && /^(var|call|with|submit)$/.test(c.type)) { done(false); return; }   // the page never ends: do not wait for it again
       var code = String(job.files[c.file || main] || ""), toks = scan(code), typed, k;
       switch (c.type) {
       case "runs": done(!r.errors.length && !r.ended); return;
@@ -976,6 +1121,24 @@
         f[main] = swap(String(job.files[main] || ""), c.set || {});
         var next = { files: files(f), main: main, get: c.get, post: c.post, method: c.post ? "POST" : "GET" };
         again(next, function (d) { G.PhpRun.mark(c.checks, next, d, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); }); });
+        return;
+      case "submit":
+        var at = address(c.open || main);
+        again({ files: job.files, main: at.file, query: at.query }, function (d) {
+          var names = Object.keys(c.fill || {}), form = Array.prototype.filter.call(pageOf(d.html).querySelectorAll("form"), function (f) {
+            return names.every(function (n) { return f.elements.namedItem(n); });
+          })[0];
+          if (!form) { done(false); return; }
+          var fields = [];
+          Array.prototype.forEach.call(form.elements, function (x) {
+            if (!x.name || x.disabled || /^(submit|button|reset|image|file)$/.test(x.type) || /^(checkbox|radio)$/.test(x.type) && !x.checked) { return; }
+            fields.push([x.name, names.indexOf(x.name) === -1 ? x.value : c.fill[x.name]]);
+          });
+          var to = sending(at, form.getAttribute("method") || "get", form.getAttribute("action") || "", fields);
+          if (!to || to.outside || !has(job.files, to.file)) { done(false); return; }
+          var answer = { files: job.files, main: to.file, query: to.query, body: to.body, method: to.method };
+          again(answer, function (d2) { G.PhpRun.mark(c.checks, answer, d2, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); }); });
+        });
         return;
       default: runChecks([c], r.html, function (marks) { done(marks[0].ok); });
       }

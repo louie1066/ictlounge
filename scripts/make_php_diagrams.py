@@ -849,6 +849,124 @@ def section_7():
     write("php-toolkit-files.svg", "index.php includes header.php and requires tools.php, which holds money, sale and postage", parts)
 
 
+def section_8():
+    dark = lambda x, y, w, h, pieces, s: [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0b1220"/>',   # noqa: E731
+                                          line(x + w / 2 - sum(len(t) for t, _ in pieces) * 0.602 * s / 2, y + h / 2 + s * 0.34, pieces, s)]
+    note = lambda y, words, s=21: text(320, y, words, size=s, bold=True)   # noqa: E731
+    head = lambda words: text(320, 42, words, size=26, bold=True)   # noqa: E731
+    key = lambda arr, k: [(arr, V), ("[", PUN), (f'"{k}"', STR), ("]", PUN)]   # noqa: E731
+    pill = lambda x, y, w, words, s=20: [f'<rect x="{x}" y="{y}" width="{w}" height="40" rx="20" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>', text(x + w / 2, y + 27, words, size=s, mono=True)]   # noqa: E731
+    field = lambda x, y, w, words, bad=False: [box(x, y, w, 42, ("#ffffff", RED[1] if bad else "#94a3b8"), rx=4), text(x + 12, y + 29, words, size=22, anchor="start")]   # noqa: E731
+
+    # 1. The journey of a value
+    write("php-form-journey.svg", "A value goes from the box in the form to PHP, and an answer comes back", [
+        head("From the box to PHP"),
+        box(16, 66, 608, 108, BLUE, rx=12), text(34, 98, "1  The visitor types", size=22, bold=True, anchor="start", fill=BLUE[1]), text(34, 146, "game", size=22, anchor="start", mono=True), *field(110, 116, 250, "Maze"), box(380, 116, 130, 42, GREY, rx=8), text(445, 144, "Search", size=22, bold=True),
+        arrow("M320 178V196"),
+        box(16, 204, 608, 92, AMBER, rx=12), text(34, 236, "2  The browser sends", size=22, bold=True, anchor="start", fill=AMBER[1]), *pill(120, 244, 400, "search.php?game=Maze", 22),
+        arrow("M320 300V318"),
+        box(16, 326, 608, 134, GREEN, rx=12), text(34, 358, "3  PHP reads and answers", size=22, bold=True, anchor="start", fill=GREEN[1]), *dark(34, 378, 260, 56, key("$_GET", "game"), 26), arrow("M302 406H342"), box(352, 378, 254, 56, WHITE, rx=8), text(479, 414, "You want Maze", size=25, bold=True)])
+
+    # 2. The parts of a form
+    s, x = 25, 50
+    write("php-form-parts.svg", "The parts of a form: action, name and the button", [
+        head("Three parts of a form"),
+        '<rect x="30" y="150" width="580" height="176" rx="12" fill="#0b1220"/>',
+        line(x, 192, [("<form ", C_TAG), ('action="search.php"', STR), (">", C_TAG)], s), line(x, 230, [("  <input ", C_TAG), ('name="game"', STR), (">", C_TAG)], s), line(x, 268, [("  <button>", C_TAG), ("Search", C_TEXT), ("</button>", C_TAG)], s), line(x, 306, [("</form>", C_TAG)], s),
+        box(20, 62, 340, 62, GREEN, rx=10), text(190, 101, "action: where the values go", size=22, bold=True), arrow(f"M{at(x, s, 9)} 124V164", color=GREEN[1], width=3),
+        box(376, 62, 244, 62, AMBER, rx=10), text(498, 101, "name: the key for PHP", size=21, bold=True), arrow(f"M520 124V223H{at(x, s, 23)}", color=AMBER[1], width=3),
+        box(70, 354, 330, 62, BLUE, rx=10), text(235, 393, "button: sends the form", size=22, bold=True), arrow(f"M{at(x, s, 12)} 354V280", color=BLUE[1], width=3),
+        note(456, "The visitor does not see the name.")])
+
+    # 3. The query string
+    write("php-query-string.svg", "The query string search.php?game=Maze&qty=2 and the two values that PHP gets", [
+        head("Values in the address"),
+        '<rect x="30" y="72" width="580" height="62" rx="31" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>',
+        line(66, 112, [("search.php", LINE), ("?", RED[1]), ("game=Maze", BLUE[1]), ("&", RED[1]), ("qty=2", GREEN[1])], 32),
+        arrow("M162 176V142", color=LINE, width=3), text(162, 200, "the page", size=21, bold=True),
+        arrow(f"M{at(66, 32, 15)} 142V252", color=BLUE[1]), arrow(f"M{at(66, 32, 23)} 142V252", color=GREEN[1]),
+        box(110, 262, 420, 128, PURPLE, rx=12), *dark(128, 274, 220, 46, key("$_GET", "game"), 21), *dark(128, 332, 220, 46, key("$_GET", "qty"), 21),
+        text(376, 306, "Maze", size=28, bold=True, anchor="start", fill=BLUE[1]), text(376, 364, "2", size=28, bold=True, anchor="start", fill=GREEN[1]),
+        text(320, 424, "? starts the values, and & stands between them.", size=22, bold=True), text(320, 456, "Anyone can change them.", size=21)])
+
+    # 4. Missing or empty
+    parts = [head("Missing or empty?"), text(150, 88, "The address", size=21, bold=True), text(382, 88, "isset", size=21, bold=True, mono=True), text(536, 88, "The value", size=21, bold=True)]
+    for k, (col, addr, yes, val, words) in enumerate(((GREY, "index.php", "false", "none", "Nothing was sent."), (AMBER, "?game=", "true", '""', "The box was empty."), (GREEN, "?game=Maze", "true", '"Maze"', "The visitor typed Maze."))):
+        y = 102 + k * 112
+        parts += [box(16, y, 608, 100, col, rx=12), *pill(34, y + 14, 240, addr, 21), text(382, y + 43, yes, size=25, bold=True), text(536, y + 43, val, size=25, bold=True, mono=k > 0), text(34, y + 84, words, size=21, anchor="start")]
+    parts.append(note(462, 'With ?? "" the first two are the same: an empty text.', 20))
+    write("php-missing-or-empty.svg", "A value can be missing, empty or filled in", parts)
+
+    # 5. GET or POST
+    parts = [head("GET or POST?")]
+    for k, (col, word, arr, where, uses_) in enumerate(((BLUE, "GET", "$_GET", ("in the address", "?game=Maze"), ("a search", "a menu", "a page number")), (GREEN, "POST", "$_POST", ("inside the request", "game=Maze"), ("an order", "a message", "a log-in")))):
+        px = 16 + k * 312
+        parts += [box(px, 62, 296, 350, col, rx=12), text(px + 148, 102, word, size=32, bold=True, fill=col[1]), text(px + 148, 138, where[0], size=22, bold=True), *pill(px + 38, 150, 220, where[1], 21), *dark(px + 68, 206, 160, 48, [(arr, V)], 27),
+                  text(px + 148, 292, "Good for", size=21, bold=True), *[text(px + 148, 324 + n * 30, w, size=22) for n, w in enumerate(uses_)]]
+    parts.append(note(452, "GET looks something up. POST does something."))
+    write("php-get-or-post.svg", "GET puts the values in the address. POST sends them inside the request", parts)
+
+    # 6. The checks, one after the other
+    parts = [head("Check it step by step"), box(16, 60, 290, 46, GREY, rx=8), text(161, 91, "trim the spaces", size=22, bold=True)]
+    for k, (q, msg) in enumerate((("Is it empty?", "Type a number."), ("Not only digits?", "Type a number."), ("Less than 1?", "Order 1 or more."))):
+        y = 132 + k * 84
+        parts += [arrow(f"M161 {y - 24}V{y - 8}"), box(16, y, 290, 54, BLUE, rx=8), text(161, y + 35, q, size=23, bold=True), arrow(f"M310 {y + 27}H372", color=RED[1]), text(338, y + 16, "yes", size=19, bold=True), box(380, y, 244, 54, RED, rx=8), text(502, y + 35, msg, size=22, bold=True)]
+    parts += [arrow("M161 358V376"), text(184, 374, "no", size=19, bold=True, anchor="start"), box(16, 384, 290, 54, GREEN, rx=8), text(161, 419, "Use the value", size=24, bold=True), text(470, 419, "ctype_digit finds the", size=20), text(470, 444, "first two mistakes.", size=20)]
+    write("php-check-ladder.svg", "A value goes through three checks before the page uses it", parts)
+
+    # 7. Which check
+    parts = [head("Which check do you need?")]
+    for k, (col, what, ex, code) in enumerate(((GREY, "any text", "Ana", [('trim($n) === ""', C_TEXT)]), (AMBER, "a number", "2.5", [("is_numeric", C_TAG), ("($p)", PUN)]), (GREEN, "a whole number", "3", [("ctype_digit", C_TAG), ("($q)", PUN)]), (BLUE, "an email", "ana@example.com", [("filter_var", C_TAG), ("(...)", PUN)]))):
+        y = 62 + k * 96
+        parts += [box(16, y, 608, 84, col, rx=12), text(34, y + 36, what, size=23, bold=True, anchor="start"), text(34, y + 66, "such as " + ex, size=20, anchor="start"), *dark(330, y + 16, 278, 52, code, 24)]
+    parts.append(note(464, "The first one asks: is it empty?"))
+    write("php-which-check.svg", "Four kinds of values, and the check for each one", parts)
+
+    # 8. HTML in the input
+    parts = [head("What if a visitor types HTML?"), text(34, 88, "The visitor types:", size=21, bold=True, anchor="start"), *field(240, 62, 330, "<h1>Ha ha</h1>")]
+    for k, (col, word, code) in enumerate(((RED, "Not safe", [("echo ", PH), ("$name", V), (";", PUN)]), (GREEN, "Safe", [("echo ", PH), ("e", C_TAG), ("(", PUN), ("$name", V), (");", PUN)]))):
+        px = 16 + k * 312
+        parts += [box(px, 124, 296, 280, col, rx=12), text(px + 148, 162, word, size=26, bold=True, fill=col[1]), *dark(px + 24, 178, 248, 52, code, 25), arrow(f"M{px + 148} 236V256"), box(px + 18, 264, 260, 120, WHITE, rx=8),
+                  text(px + 148, 344 if k == 0 else 332, "Ha ha" if k == 0 else "<h1>Ha ha</h1>", size=54 if k == 0 else 24, bold=k == 0)]
+    parts += [note(440, "e() is a short name for htmlspecialchars.")]
+    write("php-html-danger.svg", "Without htmlspecialchars the tags work. With it, they are only text", parts)
+
+    # 9. Entities
+    parts = [head("Each sign gets a code"), text(140, 88, "The sign", size=22, bold=True), text(470, 88, "The entity", size=22, bold=True)]
+    for k, (sign, ent, why) in enumerate((("<", "&lt;", "less than"), (">", "&gt;", "greater than"), ("&", "&amp;", "ampersand"), ('"', "&quot;", "quote mark"))):
+        y = 102 + k * 82
+        parts += [box(16, y, 608, 72, (AMBER, GREEN, BLUE, PURPLE)[k], rx=12), text(80, y + 48, sign, size=36, bold=True, mono=True), text(118, y + 45, why, size=21, anchor="start"), arrow(f"M284 {y + 36}H346"), *dark(368, y + 10, 204, 52, [(ent, STR)], 30)]
+    parts.append(note(462, "The browser shows the sign, and starts no tag."))
+    write("php-entities.svg", "The entities for four signs", parts)
+
+    # 10. A sticky form
+    parts = [head("After a mistake"), text(320, 80, "The visitor sent: Ana, and ana@", size=21)]
+    for k, (col, word, a, b, end) in enumerate(((RED, "Forgets", "", "", "Type it all again"), (GREEN, "Sticky", "Ana", "ana@", "Repair one box"))):
+        px = 16 + k * 312
+        parts += [box(px, 98, 296, 300, col, rx=12), text(px + 148, 134, word, size=26, bold=True, fill=col[1]), box(px + 18, 150, 260, 190, WHITE, rx=8), text(px + 34, 180, "Check email.", size=20, bold=True, anchor="start", fill=RED[1]),
+                  text(px + 34, 224, "Name", size=20, anchor="start"), *field(px + 104, 196, 158, a), text(px + 34, 280, "Email", size=20, anchor="start"), *field(px + 104, 252, 158, b, bad=True), text(px + 148, 378, end, size=22, bold=True)]
+    parts += dark(120, 412, 400, 50, [("value=", C_TAG), ('"', STR), ("<?=", PH), (" e($name) ", V), ("?>", PH), ('"', STR)], 24)
+    write("php-sticky-form.svg", "A form that forgets, and a sticky form that keeps the text", parts)
+
+    # 11. The form or a thank-you
+    write("php-form-or-thanks.svg", "With errors the page shows the form again. Without errors it says thank you", [
+        head("The form or a thank-you?"), box(190, 62, 260, 54, GREY, rx=8), text(320, 97, "The form was sent", size=23, bold=True), arrow("M320 120V140"),
+        f'<path d="M320 148L460 200L320 252L180 200Z" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="3"/>', text(320, 208, "Any errors?", size=23, bold=True),
+        arrow("M176 200H150V280"), text(120, 246, "yes", size=22, bold=True), arrow("M464 200H490V280"), text(520, 246, "no", size=22, bold=True),
+        box(16, 290, 292, 130, RED, rx=12), text(162, 326, "The errors", size=24, bold=True), text(162, 360, "and the form,", size=24, bold=True), text(162, 396, "with the text still in it", size=21),
+        box(332, 290, 292, 130, GREEN, rx=12), text(478, 340, "Thank you!", size=30, bold=True), text(478, 384, "and no form", size=21),
+        note(458, "First visit: only the empty form.")])
+
+    # 12. The plan of the project
+    parts = [head("The plan of the contact form")]
+    for k, (col, word, items) in enumerate(((BLUE, "1  Get", "name, email and message"), (AMBER, "2  Check", "collect the errors"))):
+        y = 62 + k * 98
+        parts += [box(16, y, 608, 76, col, rx=12), text(34, y + 48, word, size=26, bold=True, anchor="start", fill=col[1]), text(200, y + 48, items, size=24, anchor="start"), arrow(f"M320 {y + 78}V{y + 92}" if k == 0 else "M250 238L180 262")]
+    parts += [arrow("M390 238L460 262"), box(16, 270, 292, 172, RED, rx=12), text(162, 306, "3  With errors", size=24, bold=True, fill=RED[1]), text(162, 348, "the errors", size=23), text(162, 382, "and the form,", size=23), text(162, 416, "still filled in", size=23),
+              box(332, 270, 292, 172, GREEN, rx=12), text(478, 306, "3  No errors", size=24, bold=True, fill=GREEN[1]), text(352, 344, "To: shop@example.com", size=20, anchor="start"), text(352, 374, "Reply to: ana@...", size=20, anchor="start"), text(352, 404, "Subject: Message", size=20, anchor="start"), text(352, 430, "from Ana", size=20, anchor="start")]
+    write("php-contact-plan.svg", "Get the values, check them, then show the form again or the email preview", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
@@ -857,3 +975,4 @@ if __name__ == "__main__":
     section_5()
     section_6()
     section_7()
+    section_8()

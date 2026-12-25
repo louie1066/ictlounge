@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four kinds of values, and the check for each one</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which check do you need?</text>
+  <rect x="16" y="62" width="608" height="84" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="34" y="98" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">any text</text>
+  <text x="34" y="128" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">such as Ana</text>
+  <rect x="330" y="78" width="278" height="52" rx="8" fill="#0b1220"/>
+  <text x="360.6 375.1 389.5 404.0 418.4 432.9 447.3 461.8 476.2 490.7 505.1 519.6 534.0 548.5 562.9" y="112.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f8fafc">trim($n) === ""</tspan></text>
+  <rect x="16" y="158" width="608" height="84" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="194" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">a number</text>
+  <text x="34" y="224" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">such as 2.5</text>
+  <rect x="330" y="174" width="278" height="52" rx="8" fill="#0b1220"/>
+  <text x="367.9 382.3 396.8 411.2 425.7 440.1 454.6 469.0 483.4 497.9 512.3 526.8 541.2 555.7" y="208.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">is_numeric</tspan><tspan fill="#e2e8f0">($p)</tspan></text>
+  <rect x="16" y="254" width="608" height="84" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="290" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">a whole number</text>
+  <text x="34" y="320" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">such as 3</text>
+  <rect x="330" y="270" width="278" height="52" rx="8" fill="#0b1220"/>
+  <text x="360.6 375.1 389.5 404.0 418.4 432.9 447.3 461.8 476.2 490.7 505.1 519.6 534.0 548.5 562.9" y="304.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">ctype_digit</tspan><tspan fill="#e2e8f0">($q)</tspan></text>
+  <rect x="16" y="350" width="608" height="84" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="386" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">an email</text>
+  <text x="34" y="416" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">such as ana@example.com</text>
+  <rect x="330" y="366" width="278" height="52" rx="8" fill="#0b1220"/>
+  <text x="360.6 375.1 389.5 404.0 418.4 432.9 447.3 461.8 476.2 490.7 505.1 519.6 534.0 548.5 562.9" y="400.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">filter_var</tspan><tspan fill="#e2e8f0">(...)</tspan></text>
+  <text x="320" y="464" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The first one asks: is it empty?</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A form that forgets, and a sticky form that keeps the text</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After a mistake</text>
+  <text x="320" y="80" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The visitor sent: Ana, and ana@</text>
+  <rect x="16" y="98" width="296" height="300" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="134" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Forgets</text>
+  <rect x="34" y="150" width="260" height="190" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="50" y="180" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Check email.</text>
+  <text x="50" y="224" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Name</text>
+  <rect x="120" y="196" width="158" height="42" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="132" y="225" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="50" y="280" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Email</text>
+  <rect x="120" y="252" width="158" height="42" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="132" y="281" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="164" y="378" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Type it all again</text>
+  <rect x="328" y="98" width="296" height="300" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="134" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Sticky</text>
+  <rect x="346" y="150" width="260" height="190" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="362" y="180" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Check email.</text>
+  <text x="362" y="224" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Name</text>
+  <rect x="432" y="196" width="158" height="42" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="444" y="225" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Ana</text>
+  <text x="362" y="280" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Email</text>
+  <rect x="432" y="252" width="158" height="42" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="3"/>
+  <text x="444" y="281" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">ana@</text>
+  <text x="476" y="378" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Repair one box</text>
+  <rect x="120" y="412" width="400" height="50" rx="8" fill="#0b1220"/>
+  <text x="153.8 168.3 182.7 197.2 211.6 226.1 240.5 255.0 269.4 283.9 298.3 312.8 327.2 341.7 356.1 370.6 385.0 399.5 413.9 428.4 442.8 457.3 471.7" y="445.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">value=</tspan><tspan fill="#86efac">"</tspan><tspan fill="#f0abfc">&lt;?=</tspan><tspan fill="#fcd34d"> e($name) </tspan><tspan fill="#f0abfc">?&gt;</tspan><tspan fill="#86efac">"</tspan></text>
+</svg>

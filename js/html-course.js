@@ -1342,6 +1342,83 @@
       mdHtml.setAttribute("aria-labelledby", views[1][0].id);
       previewHead.appendChild(viewBar);
     }
+    // PHP Basic, pages with a form: a pretend browser. Its address bar is part of the preview, and Send in the page runs the PHP file that
+    // the form names, with the values (js/php-run.js, part 4). It shows as soon as the code has a form or uses $_GET or $_POST
+    var webBar = null, webAddr = null, webBack = null, webPost = null, webOn = false, webAt = null, webPast = [];
+    if (PHPC) {
+      webBar = el("form", "hc-web");
+      webBar.hidden = true;
+      webBar.setAttribute("aria-label", "Pretend browser");
+      webBack = webButton("←", "Back", function () { if (webPast.length) { openPage(webPast.pop(), true); } });
+      webBack.disabled = true;
+      webButton("↻", "Reload this page", function () { openPage(webAt || webStart(), true); });
+      var webBox = el("label", "hc-web-box");
+      webBox.appendChild(el("span", "visually-hidden", "Address: "));
+      webBox.appendChild(el("span", "hc-web-host", PR.web.host + "/"));
+      webAddr = el("input", "hc-web-addr");
+      webAddr.type = "text";
+      webAddr.autocomplete = "off";
+      webAddr.spellcheck = false;
+      webAddr.setAttribute("autocapitalize", "off");
+      webAddr.setAttribute("autocorrect", "off");
+      webAddr.setAttribute("enterkeyhint", "go");
+      webAddr.value = opts.address || opts.task && opts.task.address || mainName;
+      webBox.appendChild(webAddr);
+      webBar.appendChild(webBox);
+      var webGo = el("button", "hc-web-btn", "Go");
+      webGo.type = "submit";
+      webBar.appendChild(webGo);
+      webBar.addEventListener("submit", function (e) { e.preventDefault(); kit.closeKeyboard(); openPage(PR.web.address(webAddr.value)); });
+      previewBox.appendChild(webBar);
+      webPost = el("p", "hc-web-post");   // goes under the page
+      webPost.hidden = true;
+      wantWeb();
+    }
+    function webButton(sign, name, fn) {
+      var b = el("button", "hc-web-btn", sign);
+      b.type = "button";
+      b.title = name;
+      b.setAttribute("aria-label", name);
+      b.addEventListener("click", fn);
+      webBar.appendChild(b);
+      return b;
+    }
+    function webStart() { return PR.web.address(opts.address || opts.task && opts.task.address || mainName); }
+    function wantWeb() {   // once it shows, it stays
+      var all = files || {};
+      webOn = webOn || !!opts.address || !!(opts.task && opts.task.address) || [opts.code, area && area.value].concat(Object.keys(all).map(function (k) { return all[k]; })).some(function (t) { return /<form\b|\$_(GET|POST|REQUEST)\b/i.test(t || ""); });
+      webBar.hidden = !webOn;
+      root.classList.toggle("hc-has-web", webOn);
+      return webOn;
+    }
+    // Shows where the pretend browser is: the address, Back, and the values that were sent with POST
+    function drawWeb() {
+      webAddr.value = webAt.file + (webAt.query ? "?" + webAt.query : "");
+      webBack.disabled = !webPast.length;
+      webPost.hidden = webAt.method !== "POST";
+      webPost.textContent = "";
+      if (webPost.hidden) { return; }
+      webPost.appendChild(el("strong", null, "Sent with POST: "));
+      var sent = Array.from(new URLSearchParams(webAt.body));
+      if (!sent.length) { webPost.appendChild(document.createTextNode("nothing")); }
+      sent.forEach(function (f, k) {
+        var v = f[1].replace(/\s+/g, " ");
+        webPost.appendChild(document.createTextNode(k ? ", " : ""));
+        webPost.appendChild(el("code", null, f[0] + "=" + (v.length > 30 ? v.slice(0, 28) + "…" : v)));
+      });
+    }
+    // Opens a page of the pretend website, as a link or a form does. stay: Back and Reload do not add to the list of visited pages
+    function openPage(to, stay) {
+      if (phpBusy || !to) { return; }
+      if (to.outside) { say("That address is on another website. The pretend browser opens only the pages of this example.", true); return; }
+      if (!stay && webAt) { webPast.push(webAt); }
+      say("");
+      startPhp(function (r) { phpSaid(r, showHelp()); }, to);
+    }
+    function heard(d) {   // the visitor pressed Send or clicked a link in the preview
+      openPage(d.form ? PR.web.sending(webAt, String(d.method), String(d.action), d.fields) : PR.web.address(d.href, webAt));
+    }
+
     var cover = el("p", "hc-cover");   // "Press Run" before the first run, then "Loading..." for a moment after each Run
     frameWrap.appendChild(cover);
     var widthRow = null, widthNote = null, shownWidth = 0;
@@ -1362,6 +1439,7 @@
       widthRow.appendChild(widthNote);
     }
     previewBox.appendChild(frameWrap);
+    if (webPost) { previewBox.appendChild(webPost); }
     // CSS Basic: the hover hint (shown while the CSS has a :hover rule) and the Goal preview (a task's finished page, to match)
     var hoverHint = null, hoverOver = "the part you styled";
     if (CSSC) {
@@ -1440,7 +1518,7 @@
       }
     }
     if (!JSC || PAGEJS) {
-      previewBox.appendChild(el("p", "hc-preview-note", PHPC ? "Page is how it looks in a browser. HTML sent is what the server sends."
+      previewBox.appendChild(el("p", "hc-preview-note", PHPC ? "Page is how it looks in a browser. HTML sent is what the server sends." + (webOn ? " You can fill in the form and send it: nothing leaves this device." : "")
         : MDC ? "This is your Markdown as a finished page. Press ▶ Run to see your latest changes."
         : "This is how a browser shows your page. Press ▶ Run to see your latest code."));
       if (conBlock) { previewBox.appendChild(conBlock); }
@@ -1853,12 +1931,25 @@
 
     /* ---------- PHP Basic: running index.php (js/php-run.js) ---------- */
     // One PHP runs for the whole page, so a second editor waits for its turn. done() is called once the page is showing
-    function startPhp(done) {
+    // to: the page to open in the pretend browser (with no "to", the page in its address bar)
+    function startPhp(done, to) {
       clearTimeout(runTimer);
       syncFiles();
+      var site = getSite(), job = { files: site, main: mainName };
+      if (wantWeb()) {
+        to = to || PR.web.address(webAddr.value) || webStart();
+        if (to.outside) { to = webStart(); }
+        webAt = to;
+        drawWeb();
+        job = { files: site, main: to.file, query: to.query, body: to.body, method: to.method };
+        if (!has(site, to.file)) {   // what a real server answers
+          finished({ html: "<h1>Not Found</h1><p>The server has no file with the name " + escapeHtml(to.file) + ".</p>", errors: [], ended: "", ms: 0, missing: to.file });
+          return;
+        }
+      }
       var ready = PR.state().state === "ready";
       if (!ready) { cover.classList.remove("is-loading"); cover.textContent = "Getting PHP ready. Your code runs as soon as it is here."; cover.hidden = false; }
-      var ok = PR.run({ files: getSite(), main: mainName }, function (r) {
+      function finished(r) {
         phpBusy = false;
         phpLast = r;
         stopBtn.hidden = true;
@@ -1867,22 +1958,24 @@
         if (r.ended !== "engine") {
           hasRun = true;
           runNext(false);
-          PR.show(frame, r.html);
+          PR.show(frame, r.html, webOn ? heard : null);
           if (r.html) { mdHtml.innerHTML = colourHtml(r.html); } else { mdHtml.textContent = "(nothing was sent)"; }
         }
         done(r);
-      });
-      if (!ok) { cover.hidden = true; submitDone(); say("Another example is still running. Wait a moment, then try again.", true); return; }
+      }
+      if (!PR.run(job, finished)) { cover.hidden = true; submitDone(); say("Another example is still running. Wait a moment, then try again.", true); return; }
       phpBusy = true;
       stopBtn.hidden = false;
     }
     function submitDone() { if (submitBtn) { submitBtn.disabled = false; } }
     // The yellow box for PHP: why the run was ended, or the errors PHP found, or tips for mistakes that give no error (not counted)
     function showPhpHelp() {
-      var r = phpLast || { errors: [] }, site = getSite(), list = [], tips = false;
-      if (r.ended) { if (r.ended !== "stopped" && r.ended !== "engine") { list = [{ line: 0, html: PR.ENDED[r.ended] }].concat(PR.tips(site[mainName], undefined, true, site).slice(0, 2)); } }
+      var r = phpLast || { errors: [] }, site = getSite(), list = [], tips = false, open = webOn && webAt ? webAt.file : mainName;   // open: the page that ran
+      if (r.ended) { if (r.ended !== "stopped" && r.ended !== "engine") { list = [{ line: 0, html: PR.ENDED[r.ended] }].concat(PR.tips(site[open], undefined, true, site).slice(0, 2)).map(inOpen); } }
+      else if (r.missing) { list = [{ line: 0, html: "This site has no file with the name <code>" + escapeHtml(r.missing) + "</code>. Check the address, or the <code>action</code> of the form." }]; }
       else if (r.errors.length) { list = PR.help(r.errors, site); }
-      else { list = PR.tips(site[mainName], r.html, false, site).slice(0, 3); tips = true; }
+      else { list = PR.tips(site[open], r.html, false, site, webOn && webAt).slice(0, 3).map(inOpen); tips = true; }
+      function inOpen(p) { p.file = p.file || open; return p; }
       helpList.textContent = "";
       errorLines = tips ? [] : list.filter(function (p) { return (p.file || mainName) === cur; }).map(function (p) { return p.line; }).filter(Boolean);
       paint();
@@ -2267,12 +2360,13 @@
         checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
         submitBtn.disabled = true;   // a style check draws the page first, which takes a moment
         if (PHPC) {   // run the page (shown as for Run), then mark the HTML it sent and the code
+          if (webOn) { webPast = []; }
           startPhp(function (r) {
             var phpCount = showHelp();
             if (r.ended === "stopped" || r.ended === "engine") { submitDone(); phpSaid(r, phpCount); return; }
             result.hidden = true;
             PR.mark(opts.task.checks || [], { files: getSite(), main: mainName }, r, runChecks, function (marks) { showMarks(marks, phpCount, typing); });
-          });
+          }, wantWeb() ? webStart() : null);
           return;
         }
         if (JSC) {   // run the code (shown as for Run), then mark: console checks from that run, page checks on hidden copies of the page
@@ -2313,6 +2407,7 @@
         else { kit.reveal(result, typing); }
       }
       resetBtn.addEventListener("click", function () {
+        if (webOn) { webPast = []; webAt = webStart(); drawWeb(); }
         if (files) {
           beforeReset = getSite();
           var start = {};

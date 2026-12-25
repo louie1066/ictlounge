@@ -76,5 +76,15 @@ p.circle(414, 156, 42, GREEN); p.text(414, 169, "10", 36, True)
 p.text(240, 306, "Your own command", 24, True, fill=LINE)
 c.add(7, "section-7-functions.svg", p)
 
+# 8 Forms
+p = Pic("A form has one box with the word Maze and a Send button. An arrow takes the word to a page that answers: Yes, we have Maze!")
+p.rect(20, 50, 190, 190, BLUE, 12); p.text(115, 88, "Game?", 26, True)
+p.rect(36, 106, 158, 46, WHITE, 6); p.text(115, 138, "Maze", 26)
+p.rect(56, 172, 118, 48, AMBER, 10); p.text(115, 204, "Send", 26, True)
+p.line("M218 145H262")
+top = p.window(270, 50, 192, 190); p.text(366, top + 62, "Yes, we", 28, True); p.text(366, top + 98, "have Maze!", 28, True)
+p.text(240, 306, "Ask, check and answer", 24, True, fill=LINE)
+c.add(8, "section-8-forms.svg", p)
+
 if __name__ == "__main__":
     c.patch()

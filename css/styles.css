@@ -10395,6 +10395,22 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .ph-com { color: var(--ce-com); font-style: italic; }
 .hc-php .hc-colhead .pc-label { flex: none; }
 .hc-php .hc-cover { padding: 0 14px; text-align: center; }
+/* The pretend browser (Section 8 on): an address bar on top of the preview, and a line with the values that were sent with POST */
+.hc-web { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px; border: 2px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--surface); }
+.hc-web[hidden], .hc-web-post[hidden] { display: none; }
+.hc-has-web .hc-preview, .hc-has-web .hc-mdhtml { border-top-left-radius: 0; border-top-right-radius: 0; }
+.hc-web-btn { flex: none; min-width: 40px; min-height: 40px; padding: 4px 8px; font: inherit; font-weight: 700; color: var(--text); background: var(--bg); border: 2px solid var(--border); border-radius: 8px; cursor: pointer; }
+.hc-web-btn:disabled { opacity: 0.45; cursor: default; }
+.hc-web-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hc-web-box { display: flex; flex: 1 1 auto; align-items: center; min-width: 0; min-height: 40px; box-sizing: border-box; padding: 0 10px; color: var(--ce-text); background: var(--ce-bg); border: 2px solid var(--border); border-radius: 999px; }
+.hc-web-box:focus-within { outline: 3px solid var(--focus); outline-offset: 1px; }
+.hc-web-host { display: none; color: var(--ce-com); font-size: 0.95rem; }
+.hc-web-addr { flex: 1 1 auto; min-width: 0; width: 100%; padding: 0; font: inherit; font-size: 16px; color: inherit; background: transparent; border: 0; outline: 0; }
+@media (min-width: 560px) { .hc-web-host { display: inline; } }
+.hc-web-post { margin: 0; padding: 6px 12px; font-size: 0.95rem; overflow-wrap: anywhere; color: var(--text); background: var(--surface); border: solid var(--border); border-width: 0 2px 2px; border-radius: 0 0 8px 8px; }
+@media (max-width: 1023px) { .hc-has-web .hc-preview, .hc-has-web .hc-mdhtml { height: 340px; } }
+@media (min-width: 1024px) { .hc-has-web.pc-editor--html .hc-preview, .hc-has-web.pc-editor--html .hc-mdhtml { height: calc(var(--ce-h) - 54px); min-height: 200px; } }   /* 54px: the address bar, so the preview still ends level with the code */
+.hc-web-label { margin-top: 14px; }
 
 /* Logic Gates courses (js/logic-course.js): the build board. Switches, gates, lamps and wires share the colours of the Logic Gate Simulator (.lg-...). */
 .lb { margin: 14px 0 0; }
