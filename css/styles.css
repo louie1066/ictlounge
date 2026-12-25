@@ -11525,3 +11525,9 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .task-answer > summary:hover { border-color: var(--text); }
 .task-answer > summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
 .task-answer[open] > summary { margin-bottom: 14px; }
+
+/* Picture compression tool (js/lossy.js, Lossy Compression lesson). Two pictures side by side with sharp pixels. */
+.lossy-pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 240px)); gap: 12px 24px; }
+.lossy-picture canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; border: 1px solid var(--border); }
+.lossy-picture p { margin: 6px 0 0; }
+.lossy-picture .lossy-title { margin: 0 0 6px; font-weight: 700; }

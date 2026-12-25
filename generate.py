@@ -3451,6 +3451,9 @@ def lesson_activity_script(lesson):
     # The file size tool (data-filesize, Calculating File Sizes lesson) loads js/filesize.js.
     if "data-filesize" in text:
         scripts += f'<script src="../js/filesize.js?v={asset_version()}" defer></script>'
+    # The picture compression tool (data-lossy, Lossy Compression lesson) loads js/lossy.js.
+    if "data-lossy" in text:
+        scripts += f'<script src="../js/lossy.js?v={asset_version()}" defer></script>'
     # Lessons flagged "calculator" in lessons.json get the floating calculator (see calculator_card).
     if lesson.get("calculator"):
         scripts += '<script src="../js/calculator.js" defer></script>'
