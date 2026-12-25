@@ -226,7 +226,23 @@
   {
    "number": 5,
    "title": "Tables the Exam Way",
-   "summary": "Bring in a table from a file, sort it, format it, and make it fit its column."
+   "summary": "Bring in a table from a file, sort it, format it, and make it fit its column.",
+   "picture": {
+    "src": "word-igcse/section-5-tables-the-exam-way.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A table of tickets with a thick line around it, thin lines inside and a shaded header row"
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "word-igcse/section-5-practice.docx",
+    "answer": "word-igcse/section-5-model-answer.docx",
+    "text": "It is the notice of the exam task in this section, before any change. The .csv file has the data for the table.",
+    "data": [
+     "word-igcse/kites.csv"
+    ]
+   }
   },
   {
    "number": 6,

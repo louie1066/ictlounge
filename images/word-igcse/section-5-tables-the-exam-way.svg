@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A table of tickets with a thick line around it, thin lines inside and a shaded header row</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="50" y="14" width="380" height="312" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="240" y="54" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tickets</text>
+  <rect x="78" y="76" width="324" height="192" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+  <rect x="78" y="76" width="324" height="48" rx="0" fill="#dbeafe" stroke="#dbeafe" stroke-width="0"/>
+  <path d="M78 124L402 124" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M78 172L402 172" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M78 220L402 220" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M262 76L262 268" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="88" y="107.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Ticket</text>
+  <text x="272" y="107.7" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <text x="88" y="155.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Day ticket</text>
+  <text x="272" y="155.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">6.50</text>
+  <text x="88" y="203.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Night tour</text>
+  <text x="272" y="203.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">12.00</text>
+  <text x="88" y="251.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Family</text>
+  <text x="272" y="251.7" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">15.00</text>
+  <rect x="78" y="76" width="324" height="192" rx="0" fill="none" stroke="#1e293b" stroke-width="6"/>
+  <path d="M78 292L402 292" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M78 308L272.4 308" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

@@ -218,6 +218,52 @@ def section_4():
         *card(24, 330, 288, 126, BLUE, "Ascending", "A to Z, 1 to 9", "the oldest date first"), *card(328, 330, 288, 126, AMBER, "Descending", "Z to A, 9 to 1", "the newest date first")])
 
 
+def grid(x, y, ws, h, data, size=20, bold0=True, sw=2, outer=2, fill0="#dbeafe", anchor=None, hidden=False):
+    """A table: column widths ws, row height h, rows of words."""
+    W, H = sum(ws), h * len(data)
+    p = [rect(x, y, W, H, "#ffffff", "#ffffff", 0, 0), rect(x, y, W, h, fill0, fill0, 0, 0)]
+    if not hidden:
+        p += [line(x, y + k * h, x + W, y + k * h, INK, sw) for k in range(1, len(data))] + [line(x + sum(ws[:k]), y, x + sum(ws[:k]), y + H, INK, sw) for k in range(1, len(ws))]
+    for r, row_ in enumerate(data):
+        for c, t in enumerate(row_):
+            p.append(left(x + sum(ws[:c]) + 10, y + r * h + h / 2 + size * 0.35, t, size, bold=r == 0 and bold0))
+    return p + ([rect(x, y, W, H, "none", INK, outer, 0)] if outer else [])
+
+
+def section_5():
+    pic("section-5-tables-the-exam-way", "A table of tickets with a thick line around it, thin lines inside and a shaded header row", [
+        sheet(50, 14, 380, 312, True), text(240, 54, "Tickets", 26, bold=True), *grid(78, 76, [184, 140], 48, [("Ticket", "Price"), ("Day ticket", "6.50"), ("Night tour", "12.00"), ("Family", "15.00")], 22, outer=6), *rows(78, 292, 324, 2, 16, sw=6)])
+    write("csv-to-table", "A csv file has one row on each line, with commas between the cells. Text from File puts it on the page, and Convert Text to Table makes a table with three columns", [
+        head("From commas to cells"), rect(24, 62, 270, 158, "#f8fafc", LINE, 3, 4), left(40, 94, "tickets.csv", 20, bold=True, fill=WB), *[left(40, 128 + k * 32, t, 20) for k, t in enumerate(("Ticket,Price,Places", "Day ticket,6.50,80", "Night tour,12.00,20"))],
+        arrow("M306 140H346", width=5), *grid(358, 82, [112, 74, 72], 40, [("Ticket", "Price", "Places"), ("Day ticket", "6.50", "80"), ("Night tour", "12.00", "20")], 18), text(487, 226, "each comma: a new cell", 19),
+        *card(24, 244, 592, 106, BLUE, "1. Text from File", "Insert > Object (small arrow) > Text from File", "Show All Files to see the .csv file."), *card(24, 360, 592, 106, GREEN, "2. Convert Text to Table", "Select the lines. Insert > Table > Convert Text to Table.", "Separate text at: Commas.")])
+    write("sort-whole-rows", "A table of clocks before and after a sort by year. Every row stays together: the name, the room and the year of a clock move as one", [
+        head("Sort by year: the whole row moves"), text(160, 80, "before", 21), *grid(24, 92, [100, 90, 80], 42, [("Clock", "Room", "Year"), ("Dragon", "Tower", "1788"), ("Cuckoo", "Cafe", "1902"), ("Sundial", "Garden", "950")], 19), arrow("M302 176H338", width=5),
+        text(482, 80, "after", 21), *grid(346, 92, [100, 90, 80], 42, [("Clock", "Room", "Year"), ("Sundial", "Garden", "950"), ("Dragon", "Tower", "1788"), ("Cuckoo", "Cafe", "1902")], 19),
+        *card(24, 290, 288, 170, GREEN, "Right", "Click in the table.", "Tick Header row.", "Choose the column,", "the type and the order."), *card(328, 290, 288, 170, RED, "Wrong", "Cutting and pasting", "one column. The years", "then belong to the", "wrong clocks.")])
+    write("rows-columns-split", "Left, a new row is added below the Night tour row. Right, one cell is split into two columns, and the other rows do not change", [
+        head("Put it in exactly the right place"), text(160, 82, "Insert Below", 22, bold=True), *grid(24, 96, [150, 120], 42, [("Ticket", "Price"), ("Day ticket", "6.50"), ("Night tour", "12.00"), ("", ""), ("Family", "15.00")], 20), rect(27, 224, 264, 36, "#bbf7d0", GREEN[1], 3), text(159, 249, "new row", 19),
+        text(484, 82, "Split Cells", 22, bold=True), *grid(348, 96, [110, 160], 42, [("Tour", "Times"), ("Tower", ""), ("Workshop", "14:00")], 20), line(538, 138, 538, 180, RED[1], 4), left(468, 166, "10:00", 18), left(548, 166, "11:30", 18), text(484, 250, "one cell, now two", 19),
+        *card(24, 330, 592, 130, BLUE, "First click in the right cell", "Insert Above and Below, Left and Right count from your cursor.", "To delete, use Delete > Rows or Columns.", "The Delete key takes away only the words.")])
+    write("borders-of-a-table", "Three tables. The first has a thick line outside and thin lines inside. The second has only the outside line. The third has no lines, only light dotted gridlines that do not print", [
+        head("Outside lines and inside lines"), *[q for k, (n, m, o, i) in enumerate([("Outside 3 pt", "inside 0.5 pt", 7, 2), ("Outside 1.5 pt", "inside: no line", 4, 0), ("No lines", "gridlines do not print", 0, 0)]) for x in [24 + k * 202] for q in (
+            *grid(x + 4, 74, [90, 90], 44, [("Day", "Open"), ("Monday", "10:00"), ("Friday", "12:00")], 19, sw=i, outer=o, hidden=not i), *([rect(x + 4, 74, 180, 132, "none", "#94a3b8", 1.5, 0, dash="3 4") if False else "", *[line(a, b, c, d, "#64748b", 1.5, "2 5") for a, b, c, d in ((x + 4, 74, x + 184, 74), (x + 4, 118, x + 184, 118), (x + 4, 162, x + 184, 162), (x + 4, 206, x + 184, 206), (x + 4, 74, x + 4, 206), (x + 94, 74, x + 94, 206), (x + 184, 74, x + 184, 206))]] if not o else []),
+            text(x + 94, 240, n, 20, bold=True), text(x + 94, 266, m, 18))],
+        *card(24, 300, 288, 160, BLUE, "Borders and Shading", "Choose the setting,", "the width of the line,", "and Apply to: Table."), *card(328, 300, 288, 160, AMBER, "Gridlines", "Hidden lines show as", "dots on the screen.", "They do not print.")])
+    write("inside-a-cell", "A table row that is 2 centimeters high. The text of one cell is at the top, of one in the middle and of one at the bottom. The first cell of the table has text that reads up", [
+        head("Where is the text in the cell?"), rect(24, 70, 592, 160, "#ffffff", INK, 3, 0), rect(24, 70, 70, 160, "#dbeafe", INK, 3, 0), '<g transform="translate(68 150) rotate(-90)">' + text(0, 0, "Opening", 22, bold=True) + "</g>",
+        *[line(94 + k * 174, 70, 94 + k * 174, 230, INK, 2) for k in (1, 2)], text(181, 98, "Top", 23, bold=True), text(355, 158, "Center", 23, bold=True), text(529, 218, "Bottom", 23, bold=True),
+        *card(24, 262, 188, 198, BLUE, "Row height", "At least 2 cm:", "the row can get", "taller for more", "text."), *card(226, 262, 188, 198, GREEN, "Vertical", "Top, center or", "bottom of the", "cell."), *card(428, 262, 188, 198, AMBER, "Direction", "Turn the text", "by 90 or 270", "degrees.")])
+    def two(x, w, col, ok):
+        return [sheet(x, 66, 288, 220), *rows(x + 18, 96, 116, 7, 26, sw=6), *rows(x + 154, 96, 116, 1, 26, sw=6), *rows(x + 154, 214, 116, 3, 26, sw=6), line(x + 144, 84, x + 144, 270, "#94a3b8", 2, "4 5"), *grid(x + 154, 116, [w / 2, w / 2], 26, [("Day", "Open"), ("Mon", "10:00"), ("Fri", "12:00")], 15, outer=3), (tick if ok else cross)(x + 266, 300)]
+    write("fit-the-column", "Two pages with two columns of text. On the left page, the table is wider than its column and goes over the edge of the paper. On the right page, AutoFit Window makes the table as wide as the column", [
+        head("The table must fit in its column"), *two(24, 176, RED, False), *two(328, 116, GREEN, True), left(40, 316, "Too wide", 21, bold=True), left(344, 316, "AutoFit Window", 21, bold=True),
+        *card(24, 340, 288, 120, BLUE, "AutoFit Contents", "Each column is as wide", "as its words need."), *card(328, 340, 288, 120, GREEN, "AutoFit Window", "The table is as wide", "as the text column.")])
+    write("space-below-a-table", "A table with a paragraph below it. A double arrow between them shows 12 points. The space is set as Before on the paragraph under the table", [
+        head("12 pt of space below the table"), sheet(24, 62, 330, 398, True), *rows(52, 96, 274, 2, 24), *grid(52, 142, [150, 124], 40, [("Ticket", "Price"), ("Day ticket", "6.50"), ("Night tour", "12.00")], 20, outer=3), rect(168, 264, 16, 40, RED[1], RED[1], 0, 0), left(196, 288, "12 pt", 21, bold=True, fill=RED[1]), *rows(52, 316, 274, 5, 26),
+        *card(372, 62, 244, 190, BLUE, "Click under it", "A table has no setting", "for the space under it.", "Click in the paragraph", "after the table."), *card(372, 268, 244, 192, GREEN, "Before: 12 pt", "Open the Paragraph", "box. Type 12 at Before.", "Do not press Enter:", "an empty line is wrong.")])
+
+
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_")]:
         f()

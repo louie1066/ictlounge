@@ -39,6 +39,7 @@ async def run(pg, acts, ph=False):
             elif k == "find": await pg.fill(box + ".wd-find-what", v)
             elif k == "put": await pg.fill(box + ".wd-find-put", v)
             elif k == "tick": await pg.locator(box).get_by_label(v).click()
+            elif k == "w": e = pg.locator(CUR + ".wd-tabbars input[type=number]").first; await e.fill(v); await e.press("Enter")
             elif k == "js": await pg.evaluate(v)
         except Exception as e:
             print("   cannot do", a, str(e).split("\n")[0][:160]); return
@@ -86,7 +87,24 @@ JOBS[4] = [("exact-spacing", 6, ["p:0", *pbox(al="center", sa=18), "p:1", *pbox(
            ("bullets-with-exact-indents", 6, ["row:1,5", "c:bul", "b:➢", *adj(1.5, 2.2), *pbox(sa=0), "p:5", *pbox(sa=12)]),
            ("numbered-lists-abc-and-roman", 6, ["row:0,5", "c:num2", "B:I, II, III", "row:1,2", "c:indent", "c:num2", "B:i, ii, iii", "row:4,5", "c:indent", "c:num2", "B:i, ii, iii"]),
            ("sort-a-list-and-add-a-drop-cap", 6, ["row:3,7", "c:sort", "f:type=num", "f:dir=down", "B:OK", "p:1", "c:dropcap", "b:Dropped, 2 lines"]),
-           ("section-4-quiz-and-exam-task", 9, ["p:1", "c:dropcap", "b:Dropped, 3 lines", "row:3,6", "c:sort", "B:OK", "c:bul", "b:▪", *adj(1, 1.8), "row:8,10", *tabs("d9"), "row:12,17", "c:num2", "b:1, 2, 3 with a full", "row:13,14", "c:indent", "c:num2", "B:a, b, c", "row:16,17", "c:indent", "c:num2", "B:a, b, c", "p:18", *pbox(sp="hang", by=2.5, sb=12), *save("BOATRACE")])]
+           ("section-4-quiz-and-exam-task", 9, ["sel:Paper Boat Race", "c:font", "b:Georgia", "c:size", "B:26", "sel:very serious", "c:bold", "c:italic", "p:1", "c:dropcap", "b:Dropped, 3 lines", "row:3,6", "c:sort", "B:OK", "c:bul", "b:▪", *adj(1, 1.8), "row:8,10", *tabs("d9"), "row:12,17", "c:num2", "b:1, 2, 3 with a full", "row:13,14", "c:indent", "c:num2", "B:a, b, c", "row:16,17", "c:indent", "c:num2", "B:a, b, c", "p:18", *pbox(sp="hang", by=2.5, sb=12), *save("BOATRACE")])]
+def lines(o, i, to="table"): return ["c:lines", f"f:to={to}", f"f:out={o}", f"f:inn={i}", "B:OK"]
+def pick(x): return ["c:tselect", f"b:Select {x}"]
+def cell(w, n=0): return [f"sel:{w}@{n}", "k:ArrowLeft"]
+def tsort(*k): return ["c:sort", *[x for n, (c, t, d) in enumerate(k) for x in (f"f:{('c1', 'c2')[n]}={c}", f"f:{('type', 'type2')[n]}={t}", f"f:{('dir', 'dir2')[n]}={d}")], "B:OK"]
+def typed(*w): return [x for n, a in enumerate(w) for x in ((["k:Tab"] if n else []) + [f"t:{a}"])]
+JOBS[5] = [("a-table-from-a-csv-file", 5, ["sel: 8.75", "t:,8.75", "c:all", "c:totable", "B:OK"]), ("a-table-from-a-csv-file", 6, ["p:1", "c:insfile", "b:clocks", "c:totable", "B:OK"]),
+           ("sort-a-table-and-keep-rows-together", 6, [*cell("Tower"), *tsort((1, "text", "down"), (2, "num", "down"))]),
+           ("add-delete-and-split-in-the-right-place", 5, [*cell("Night tour"), "c:below", *typed("Student", "4.00", "60"), *cell("Student", 1), "c:tdelete", "b:Delete Rows", *cell("Family"), "k:ArrowDown", "c:tdelete", "b:Delete Rows"]),
+           ("add-delete-and-split-in-the-right-place", 6, [*cell("Places"), "c:tdelete", "b:Delete Columns", *cell("School"), "c:above", *typed("Clock keeper", "0.00"), *cell("12.00"), "c:splitcells", "B:OK", "k:Tab", "t:with cocoa"]),
+           ("borders-thick-thin-and-hidden", 6, [*cell("Day"), *lines(1.5, 0), *pick("Row"), "c:shading", "b:Light Grey"]),
+           ("row-height-alignment-and-turned-text", 5, [*cell("Day"), *pick("Row"), "c:rowh", "f:h=1.2", "B:OK", "c:valign", "b:Center"]),
+           ("row-height-alignment-and-turned-text", 6, [*cell("Week"), "c:rowh", "f:to=all", "f:h=1.5", "B:OK", "c:textdir", "b:Rotate all text 270", *pick("Table"), "c:valign", "b:Center"]),
+           ("make-the-table-fit-its-column", 5, [*cell("Friday"), "c:fit", "b:AutoFit Window"]), ("make-the-table-fit-its-column", 6, [x for w, v in (("Night", 3), ("Guide", 2.6), ("Places", 1.9)) for x in (*cell(w, 1 if w == "Night" else 0), f"w:{v}")]),
+           ("table-style-and-space-below", 5, [*cell("Day ticket"), *pick("Table"), *style("LC-Table"), "s:18", "k:ArrowUp", "k:Delete", "sel:Children", "k:ArrowLeft", *pbox(sb=12)]),
+           ("table-style-and-space-below", 6, [*cell("Day"), *pick("Table"), *style("LC-Table"), *cell("Day"), *pick("Row"), "c:shading", "b:Light Blue", "c:bold", "sel:Children", "k:ArrowLeft", *pbox(sb=15)]),
+           ("section-5-quiz-and-exam-task", 9, ["p:4", "c:insfile", "b:kites", "c:totable", "B:OK", *cell("Box kites"), "c:below", *typed("Knots", "14:00", "20"), *tsort((2, "num", "up")), *cell("Knots"), *pick("Table"), *style("KF-Table"), *cell("Knots"), *lines(2.25, 0.5), *cell("Time"), *pick("Row"), "c:shading", "b:Light Grey", *cell("Knots"), "c:fit", "b:AutoFit Window",
+             "sel:All the", "k:ArrowLeft", *pbox(sb=12), "sel:2 of old", *["k:Shift+ArrowLeft"] * 7, "c:sup", "c:find", "find:workshop", "put:lesson", "tick:Match case", "b:Replace All", "b:Close", *save("KITES")])]
 async def main():
     bad = n = 0
     async with async_playwright() as p:

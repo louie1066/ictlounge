@@ -2271,7 +2271,7 @@
           items().forEach(function (x) {
             var b = elx("button", "wd-opt");
             b.type = "button";
-            if (x.pic) { var i = elx("img"); i.src = PIC_DIR + x.pic + ".svg"; i.alt = ""; b.appendChild(i); }
+            if (x.pic) { var i = elx("img"); i.src = MORE ? MORE.picSrc(x.pic) : PIC_DIR + x.pic + ".svg"; i.alt = ""; b.appendChild(i); }
             b.appendChild(elx("span", null, x.label));
             if ("on" in x) { b.setAttribute("aria-pressed", x.on ? "true" : "false"); }
             b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
@@ -2396,7 +2396,9 @@
         frame.hidden = !n || !n.getBoundingClientRect().width;
         if (frame.hidden) { return; }
         frame.className = "wd-frame" + (cropping ? " is-crop" : has("size") && !herePara().k ? " is-size" : "");
-        if (cropping && ghost.getAttribute("src") !== PIC_DIR + o.name + ".svg") { ghost.src = bright.src = PIC_DIR + o.name + ".svg"; }
+        var file = MORE ? MORE.picSrc(o.name) : PIC_DIR + o.name + ".svg";
+        if (cropping && ghost.getAttribute("src") !== file) { ghost.src = bright.src = file; }
+        if (MORE && MORE.turned(o)) { MORE.frameTurned(frame, n, desk); return; }
         measure(o, n);
         place(o);
       }
@@ -2479,7 +2481,7 @@
         window.addEventListener("resize", layout);
         if (window.ResizeObserver) { new ResizeObserver(function () { if (!busy) { layout(); } }).observe(page); }
       }
-      return { bar: tab, frame: frame, show: show, at: at, leave: leave, listen: listen, closed: function () { if (open && B[open] && B[open].hasAttribute("aria-expanded")) { B[open].setAttribute("aria-expanded", "false"); } open = ""; } };
+      return { bar: tab, frame: frame, show: show, at: at, set: set, choose: choose, leave: leave, listen: listen, closed: function () { if (open && B[open] && B[open].hasAttribute("aria-expanded")) { B[open].setAttribute("aria-expanded", "false"); } open = ""; } };
     }
 
     // --- Tables (Section 7). The buttons work on the cell the cursor is in, or on the selected cells

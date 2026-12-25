@@ -1,0 +1,5615 @@
+{
+ "lessons": [
+  {
+   "id": "a-table-from-a-csv-file",
+   "title": "A Table from a .csv File",
+   "summary": "Bring data into your document and turn it into a real table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Commas between the cells",
+     "html": "<p>In the exam, table data often comes in a file. You do not type it.</p><!--term--><!--term--><!--term--><ol><li>Click on the empty line under the title.</li><li>Click <strong>Text from File</strong> and choose <strong>tickets.csv</strong>. The lines are on the page, with commas.</li><li>The lines are selected. Click <strong>Convert Text to Table</strong>.</li><li>Check: <strong>3</strong> columns, separate at <strong>Commas</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": ".csv file",
+       "say": "A text file with table data. Commas stand between the cells."
+      },
+      {
+       "word": "Text from File",
+       "say": "Puts the text of another file into your document."
+      },
+      {
+       "word": "Convert Text to Table",
+       "say": "Makes a table from lines of text with commas or tabs."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/csv-to-table.svg",
+      "alt": "A csv file has one row on each line, with commas between the cells. Text from File puts it on the page, and Convert Text to Table makes a table with three columns",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Tickets",
+       "",
+       "We are open every day but Tuesday."
+      ],
+      "tools": [
+       "insfile",
+       "totable",
+       "select"
+      ],
+      "files": [
+       {
+        "name": "tickets.csv",
+        "paras": [
+         "Ticket,Price,Places",
+         "Day ticket,6.50,80",
+         "Night tour,12.00,20",
+         "Family ticket,15.00,40",
+         "School group,45.00,30"
+        ]
+       }
+      ]
+     },
+     "after": "<p>In Word, the lines are not selected after you insert them. Select them yourself first.</p>",
+     "word": {
+      "path": "Insert > Object (arrow) > Text from File",
+      "note": "Choose <strong>All Files</strong> to see a .csv file. If a box asks about the file type, click <strong>OK</strong>. Then select the lines and click <strong>Insert</strong> &gt; <strong>Table</strong> &gt; <strong>Convert Text to Table</strong>. You can also open the file in Excel, copy the cells and paste them in Word."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Text from File",
+       "say": "Brings in the text of a file"
+      },
+      {
+       "code": "Convert Text to Table",
+       "say": "Makes a table from text"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A line of a .csv file is Moon clock,Tower,1650. How many cells does it make?",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Two commas divide the line into three cells."
+    },
+    {
+     "type": "learn",
+     "title": "Another separator",
+     "html": "<p>Not all files use commas. This text has a <kbd>Tab</kbd> between the words. Click <strong>¶</strong> to see them.</p><!--term--><ol><li>Click <strong>Select All</strong>.</li><li>Click <strong>Convert Text to Table</strong>. Choose <strong>Tabs</strong> if it is not chosen. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Separator",
+       "say": "The sign between two pieces of data, such as a comma."
+      }
+     ],
+     "doc": {
+      "paras": [
+       "Day\tOpens\tCloses",
+       "Monday\t10:00\t17:00",
+       "Friday\t12:00\t21:00",
+       "Sunday\t11:00\t16:00"
+      ],
+      "tools": [
+       "totable",
+       "select"
+      ]
+     },
+     "after": "<p>Word looks at the text and guesses the separator. Check it before you click OK.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: do not change the data",
+      "note": "Do not correct or shorten anything in the file, unless the task says so. A changed number is a mistake."
+     },
+     "remember": [
+      "Insert the file as text, then convert the text to a table.",
+      "Check the number of columns before you click OK."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The text is Tuesday,closed and you choose Tabs as the separator. What do you get?",
+     "options": [
+      "One cell with the comma in it",
+      "Two cells",
+      "An empty table",
+      "Three cells"
+     ],
+     "answer": 0,
+     "explain": "There is no Tab in the line, so all the text stays in one cell."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "In a .csv file, the cells are",
+      "separated by [[commas]].",
+      "To make a table, use Convert",
+      "[[Text]] to Table."
+     ],
+     "extra": [
+      "dots",
+      "Styles"
+     ],
+     "explain": "The letters csv stand for comma-separated values."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a comma is missing",
+     "html": "<p>These lines should make a table with <strong>3 columns</strong> and <strong>4 rows</strong>. In one line, the separator between the last two pieces of data is missing.</p><ol><li>Find the line and type the comma.</li><li>Convert all four lines to a table.</li></ol>",
+     "doc": {
+      "paras": [
+       "Thing,Color,Price",
+       "Pocket clock,gold,24.50",
+       "Clock mug,blue 8.75",
+       "Paper sundial,white,3.20"
+      ],
+      "tools": [
+       "totable",
+       "select"
+      ]
+     },
+     "hint": "Look at the line with the mug. Change the space between blue and 8.75 to a comma.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The table has 3 columns and 4 rows",
+       "fail": "Your table {got}. Select the four lines. Convert Text to Table, 3 columns, Commas.",
+       "is": {
+        "rows": 4,
+        "cols": 3
+       }
+      },
+      {
+       "type": "table",
+       "label": "Every cell has the right words",
+       "fail": "Your table {got}. Undo, check the commas and convert again.",
+       "is": {
+        "cells": [
+         [
+          "Thing",
+          "Color",
+          "Price"
+         ],
+         [
+          "Pocket clock",
+          "gold",
+          "24.50"
+         ],
+         [
+          "Clock mug",
+          "blue",
+          "8.75"
+         ],
+         [
+          "Paper sundial",
+          "white",
+          "3.20"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "label": "There are no commas left",
+       "fail": "The commas are the separators. Convert the text.",
+       "lacks": ","
+      }
+     ],
+     "solution": [
+      "Type a comma in place of the space between blue and 8.75.",
+      "Select All. Convert Text to Table: 3 columns, separate at Commas."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Thing",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Color",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Pocket clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "gold",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24.50",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Clock mug",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "8.75",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Paper sundial",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "white",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.20",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: data from a file",
+     "html": "<p>Put the data of <strong>clocks.csv</strong> under the line <strong>Our five oldest clocks:</strong> and make it a table. The last sentence stays below the table.</p>",
+     "doc": {
+      "paras": [
+       "Our five oldest clocks:",
+       "",
+       "Please do not touch them. They are older than you."
+      ],
+      "tools": [
+       "insfile",
+       "totable",
+       "select"
+      ],
+      "files": [
+       {
+        "name": "tickets.csv",
+        "paras": [
+         "Ticket,Price,Places",
+         "Day ticket,6.50,80",
+         "Night tour,12.00,20",
+         "Family ticket,15.00,40",
+         "School group,45.00,30"
+        ]
+       },
+       {
+        "name": "clocks.csv",
+        "paras": [
+         "Clock,Room,Year",
+         "Dragon clock,Tower,1788",
+         "Cuckoo clock,Cafe,1902",
+         "Sundial,Garden,950",
+         "Water clock,Garden,1130",
+         "Moon clock,Tower,1650"
+        ]
+       }
+      ]
+     },
+     "hint": "Click on the empty line first. There are two files, so read the name.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The table has 3 columns and 6 rows",
+       "fail": "Your table {got}. Insert clocks.csv, then convert the text.",
+       "is": {
+        "rows": 6,
+        "cols": 3
+       }
+      },
+      {
+       "type": "table",
+       "label": "Every cell has the data of clocks.csv",
+       "fail": "Your table {got}. Choose the right file and do not change the data.",
+       "is": {
+        "cells": [
+         [
+          "Clock",
+          "Room",
+          "Year"
+         ],
+         [
+          "Dragon clock",
+          "Tower",
+          "1788"
+         ],
+         [
+          "Cuckoo clock",
+          "Cafe",
+          "1902"
+         ],
+         [
+          "Sundial",
+          "Garden",
+          "950"
+         ],
+         [
+          "Water clock",
+          "Garden",
+          "1130"
+         ],
+         [
+          "Moon clock",
+          "Tower",
+          "1650"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "The table is under the first line",
+       "fail": "Your table {got}. Click on the empty line before you insert the file.",
+       "is": {
+        "after": 1
+       }
+      },
+      {
+       "type": "text",
+       "label": "There are no commas between the data",
+       "fail": "Convert the text to a table.",
+       "lacks": ",Tower"
+      }
+     ],
+     "solution": [
+      "Click on the empty line. Text from File: clocks.csv.",
+      "Select the six new lines. Convert Text to Table: 3 columns, Commas."
+     ],
+     "finish": {
+      "paras": [
+       "Our five oldest clocks:",
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sundial",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "950",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       "Please do not touch them. They are older than you."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sort-a-table-and-keep-rows-together",
+   "title": "Sort a Table and Keep Rows Together",
+   "summary": "Sort by one or two columns, and keep each row whole.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The whole row moves",
+     "html": "<p>Each row is about one clock. When you sort, the whole row must move.</p><!--term--><ol><li>Click in the table and click <strong>Sort</strong>.</li><li>Leave the tick at <strong>My list has a header row</strong>.</li><li>Sort by <strong>Year</strong>, type <strong>Number</strong>, <strong>Ascending</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Row data",
+       "say": "All the facts in one row. They belong together."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/sort-whole-rows.svg",
+      "alt": "A table of clocks before and after a sort by year. Every row stays together: the name, the room and the year of a clock move as one",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sundial",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "950",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "sort",
+       "select"
+      ]
+     },
+     "after": "<p>The sundial is the oldest. It is still in the garden: its room moved with it.</p>",
+     "word": {
+      "path": "Table Layout > Sort",
+      "note": "At the bottom of the box, choose <strong>Header row</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Table Layout > Sort",
+       "say": "Sorts the rows of a table"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you tick Header row?",
+     "options": [
+      "So that the top row stays at the top",
+      "So that the top row is bold",
+      "So that the table gets a new row",
+      "So that only the top row is sorted"
+     ],
+     "answer": 0,
+     "explain": "Without it, the word Year is sorted with the numbers."
+    },
+    {
+     "type": "learn",
+     "title": "Two sorts at once",
+     "html": "<p>Two clocks are in the tower and two are in the garden. Which one comes first? The second sort decides.</p><!--term--><ol><li>Open <strong>Sort</strong>. Sort by <strong>Room</strong>, <strong>Text</strong>, <strong>Ascending</strong>.</li><li>Then by <strong>Clock</strong>, <strong>Text</strong>, <strong>Ascending</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Then by",
+       "say": "The second sort. It is used when two rows are equal."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sundial",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "950",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "sort",
+       "select"
+      ]
+     },
+     "after": "<p>Cafe, Garden, Tower. In the garden, <strong>Sundial</strong> comes before <strong>Water clock</strong>.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: rows that belong together",
+      "note": "Examiners look at one row before and after the sort. If its data is mixed, the marks for the table are gone."
+     },
+     "remember": [
+      "Click in the table and use Sort. Never cut and paste one column.",
+      "Tick Header row, so that the top row stays at the top."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You sort by Price, Descending. Which ticket is in the first row under the header?",
+     "options": [
+      "The most expensive one",
+      "The cheapest one",
+      "The first one from A to Z",
+      "The newest one"
+     ],
+     "answer": 0,
+     "explain": "Descending goes from the biggest number to the smallest."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The second sort is called",
+      "[[Then by]].",
+      "For years and prices, choose",
+      "the type [[Number]]."
+     ],
+     "extra": [
+      "Text",
+      "Header row"
+     ],
+     "explain": "As text, 1130 comes before 950."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong type",
+     "html": "<p>This table should start with the <strong>oldest</strong> clock. Somebody sorted the years as <strong>Text</strong>, so 950 is at the bottom.</p><p>Sort it again, the right way.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sundial",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "950",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "sort",
+       "select"
+      ]
+     },
+     "hint": "Sort by Year, type Number, Ascending.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The rows are in order, from the oldest to the newest",
+       "fail": "Your table {got}. Sort by Year, type Number, Ascending.",
+       "is": {
+        "cells": [
+         [
+          "Clock",
+          "Room",
+          "Year"
+         ],
+         [
+          "Sundial",
+          "Garden",
+          "950"
+         ],
+         [
+          "Water clock",
+          "Garden",
+          "1130"
+         ],
+         [
+          "Moon clock",
+          "Tower",
+          "1650"
+         ],
+         [
+          "Dragon clock",
+          "Tower",
+          "1788"
+         ],
+         [
+          "Cuckoo clock",
+          "Cafe",
+          "1902"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Click in the table. Sort by Year, Number, Ascending, with a header row."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sundial",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "950",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: room, then year",
+     "html": "<p>Sort the table by <strong>Room</strong> in <strong>descending</strong> order, then by <strong>Year</strong> in <strong>descending</strong> order. The header row stays at the top.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sundial",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "950",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "sort",
+       "select"
+      ]
+     },
+     "hint": "Room is text. Year is a number. Both are descending.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The rows are in the right order and every row is whole",
+       "fail": "Your table {got}. Sort by Room, Text, Descending. Then by Year, Number, Descending.",
+       "is": {
+        "cells": [
+         [
+          "Clock",
+          "Room",
+          "Year"
+         ],
+         [
+          "Dragon clock",
+          "Tower",
+          "1788"
+         ],
+         [
+          "Moon clock",
+          "Tower",
+          "1650"
+         ],
+         [
+          "Water clock",
+          "Garden",
+          "1130"
+         ],
+         [
+          "Sundial",
+          "Garden",
+          "950"
+         ],
+         [
+          "Cuckoo clock",
+          "Cafe",
+          "1902"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Click in the table. Sort by Room, Text, Descending. Then by Year, Number, Descending."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Room",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Year",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Dragon clock",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1788",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moon clock",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1650",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water clock",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1130",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sundial",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Garden",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "950",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Cuckoo clock",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1902",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "add-delete-and-split-in-the-right-place",
+   "title": "Add, Delete and Split in the Right Place",
+   "summary": "Put new rows, columns and cells exactly where the task says.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A new row in the middle",
+     "html": "<p>A task may say: <em>insert a new row after Night tour</em>. Your cursor decides where it goes.</p><ol><li>Click in <strong>Night tour</strong>.</li><li>Click <strong>Insert Below</strong>.</li><li>Type <strong>Student</strong>, press <kbd>Tab</kbd>, type <strong>4.00</strong>, press <kbd>Tab</kbd> and type <strong>60</strong>.</li></ol>",
+     "image": {
+      "src": "word-igcse/rows-columns-split.svg",
+      "alt": "Left, a new row is added below the Night tour row. Right, one cell is split into two columns, and the other rows do not change",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Ticket",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "80",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "40",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "30",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows",
+       "splitcells",
+       "select"
+      ]
+     },
+     "after": "<p>The buttons show when your cursor is in the table.</p>",
+     "word": {
+      "path": "Table Layout > Insert Above, Below, Left or Right",
+      "mouse": "Right-click a cell, then click Insert, Delete Cells or Split Cells",
+      "note": "<strong>Split Cells</strong> asks for the number of columns and rows."
+     },
+     "cheat": [
+      {
+       "code": "Insert Below",
+       "say": "A new row under the cursor"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You select a row and press the Delete key. What happens?",
+     "options": [
+      "The words go, but the row stays",
+      "The row goes",
+      "The whole table goes",
+      "Nothing happens"
+     ],
+     "answer": 0,
+     "explain": "To take away the row, use Table Layout > Delete > Delete Rows."
+    },
+    {
+     "type": "learn",
+     "title": "One cell becomes two",
+     "html": "<p>The tower tour has two times now. Split its cell, and leave the other cells as they are.</p><ol><li>Click in <strong>10:00</strong>.</li><li>Click <strong>Split Cells</strong>. Leave <strong>2</strong> columns and <strong>1</strong> row. Click <strong>OK</strong>.</li><li>Click in the new cell and type <strong>11:30</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tour",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;8,8"
+       },
+       {
+        "t": "Times",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tower",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Workshop",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "14:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows",
+       "splitcells",
+       "select"
+      ]
+     },
+     "after": "<p>The other rows did not change.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: copy the new data exactly",
+      "note": "Look at capitals, full stops and decimal places. If the task says 4.00, do not type 4."
+     },
+     "cheat": [
+      {
+       "code": "Split Cells",
+       "say": "Makes one cell into more cells"
+      }
+     ],
+     "remember": [
+      "Click in the right cell first, then insert, delete or split.",
+      "Read your new text again. It must match the task letter by letter."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Your cursor is in the second column. You click Insert Left. Where is the new column?",
+     "options": [
+      "Between the first and the second column",
+      "After the second column",
+      "Before the first column",
+      "At the right end of the table"
+     ],
+     "answer": 0,
+     "explain": "Left and right count from the cell with the cursor."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To take away a row, use",
+      "Delete > Delete [[Rows]].",
+      "To make two cells from one,",
+      "use [[Split Cells]]."
+     ],
+     "extra": [
+      "Merge Cells",
+      "Words"
+     ],
+     "explain": "Merge Cells does the opposite."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the row is in the wrong place",
+     "html": "<p>The row <strong>Student, 4.00, 60</strong> should be directly under <strong>Night tour</strong>. It is at the bottom, and there is an empty row too.</p><p>Fix the table, so that it has six rows in the right order.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Ticket",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "80",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "40",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "30",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Student",
+        "f": "ls:1 sa:0",
+        "c": "6,0,1,1;none;tlbr"
+       },
+       {
+        "t": "4.00",
+        "f": "ls:1 sa:0",
+        "c": "6,1,1,1;none;tlbr"
+       },
+       {
+        "t": "60",
+        "f": "ls:1 sa:0",
+        "c": "6,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows",
+       "splitcells",
+       "select"
+      ]
+     },
+     "hint": "Insert a row below Night tour and type the data there. Then delete the last row and the empty row.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The table has six rows",
+       "fail": "Your table {got}. Delete the rows that should not be there.",
+       "is": {
+        "rows": 6
+       }
+      },
+      {
+       "type": "table",
+       "label": "All the rows are in the right place",
+       "fail": "Your table {got}. Student is under Night tour. There is no empty row.",
+       "is": {
+        "cells": [
+         [
+          "Ticket",
+          "Price",
+          "Places"
+         ],
+         [
+          "Day ticket",
+          "6.50",
+          "80"
+         ],
+         [
+          "Night tour",
+          "12.00",
+          "20"
+         ],
+         [
+          "Student",
+          "4.00",
+          "60"
+         ],
+         [
+          "Family ticket",
+          "15.00",
+          "40"
+         ],
+         [
+          "School group",
+          "45.00",
+          "30"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Click in Night tour. Insert Below. Type Student, 4.00, 60.",
+      "Click in the last row. Delete Rows.",
+      "Click in the empty row. Delete Rows."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Ticket",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "80",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Student",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "4.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "60",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "40",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "30",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three changes",
+     "html": "<ol><li>Delete the column <strong>Places</strong>.</li><li>Insert a row directly <strong>above</strong> <strong>School group</strong> with the data <strong>Clock keeper</strong> and <strong>0.00</strong>.</li><li>Split the cell <strong>12.00</strong> into <strong>2 columns</strong>, and type <strong>with cocoa</strong> in the new cell.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Ticket",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "80",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "40",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "30",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows",
+       "splitcells",
+       "select"
+      ]
+     },
+     "hint": "Do the three steps in this order. After the split, the other rows have one wide price cell.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The column Places is gone",
+       "fail": "Your table {got}. Click in it. Delete Columns.",
+       "is": {
+        "lacks": [
+         "Places",
+         "80"
+        ]
+       }
+      },
+      {
+       "type": "table",
+       "label": "The cells are right, with the new row and the split cell",
+       "fail": "Your table {got}. Compare each row with the task.",
+       "is": {
+        "rows": 6,
+        "cells": [
+         [
+          "Ticket",
+          "Price",
+          "Price"
+         ],
+         [
+          "Day ticket",
+          "6.50",
+          "6.50"
+         ],
+         [
+          "Night tour",
+          "12.00",
+          "with cocoa"
+         ],
+         [
+          "Family ticket",
+          "15.00",
+          "15.00"
+         ],
+         [
+          "Clock keeper",
+          "0.00",
+          "0.00"
+         ],
+         [
+          "School group",
+          "45.00",
+          "45.00"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Click in Places. Delete Columns.",
+      "Click in School group. Insert Above. Type Clock keeper and 0.00.",
+      "Click in 12.00. Split Cells: 2 columns, 1 row. Type with cocoa in the new cell."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Ticket",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,2.6,2.6"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,2;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,2;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "with cocoa",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,2;none;tlbr"
+       },
+       {
+        "t": "Clock keeper",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "0.00",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,2;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,2;none;tlbr"
+       },
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "borders-thick-thin-and-hidden",
+   "title": "Borders: Thick, Thin and Hidden",
+   "summary": "Make the outside lines thick, the inside lines thin, or hide them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two weights",
+     "html": "<p>Tasks often ask for a thick line around the table and thin lines inside.</p><!--term--><ol><li>Click in the table and click <strong>Borders and Shading</strong>.</li><li>Apply to: <strong>Table</strong>. Outside lines: <strong>3 pt</strong>. Inside lines: <strong>0.5 pt</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Line weight",
+       "say": "How thick a line is, in points."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/borders-of-a-table.svg",
+      "alt": "Three tables. The first has a thick line outside and thin lines inside. The second has only the outside line. The third has no lines, only light dotted gridlines that do not print",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "lines",
+       "design",
+       "select"
+      ]
+     },
+     "after": "<p>A thick line keeps the table together. Thin lines divide the cells.</p>",
+     "word": {
+      "path": "Table Design > Borders (arrow) > Borders and Shading",
+      "note": "For two weights, click <strong>Custom</strong>: click the outside lines in the preview with one width, and the inside lines with the other. See hidden lines with <strong>Table Layout</strong> &gt; <strong>View Gridlines</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Borders and Shading",
+       "say": "Weight of the outside and inside lines"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A task says: all gridlines must be shown when printed. What does it mean?",
+     "options": [
+      "The table needs borders",
+      "The table needs no borders",
+      "The page needs a grid",
+      "Only the outside line is needed"
+     ],
+     "answer": 0,
+     "explain": "Only real borders are printed. The dotted gridlines on the screen are not."
+    },
+    {
+     "type": "learn",
+     "title": "Hide the lines",
+     "html": "<p>Sometimes a table should not look like a table. Then you hide the lines.</p><!--term--><ol><li>Open <strong>Borders and Shading</strong>. Choose <strong>No line</strong> for the outside and the inside.</li><li>Look at the dotted lines. They are only on the screen.</li><li>Now give only the header row a line: click in it, click <strong>Select</strong> &gt; <strong>Select Row</strong>, open the box, choose <strong>Selected cells</strong> and an outside line of <strong>1.5 pt</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Gridlines",
+       "say": "Light lines that show hidden borders. They do not print."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "lines",
+       "design",
+       "select"
+      ]
+     },
+     "after": "<p>Text in a table with hidden lines is always lined up. You do not need any tab stops.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: match the picture",
+      "note": "Tasks often show the finished table. Look at each line: is it thick, thin or missing? Is a row shaded?"
+     },
+     "remember": [
+      "Set the outside and the inside lines, and apply them to the whole table.",
+      "Hidden lines are not printed, so check them in Print Preview."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A table has no borders. You print the page. What do you see around the words?",
+     "options": [
+      "Nothing",
+      "Dotted lines",
+      "Thin black lines",
+      "A grey box"
+     ],
+     "answer": 0,
+     "explain": "Gridlines are only a help on the screen."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The thickness of a line is its",
+      "[[weight]].",
+      "It is measured in [[points]]."
+     ],
+     "extra": [
+      "shading",
+      "pixels"
+     ],
+     "explain": "A line of 3 pt is about 1 mm thick."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: thick and thin the wrong way round",
+     "html": "<p>The task asked for an outside line of <strong>2.25 pt</strong> and inside lines of <strong>0.5 pt</strong>. Somebody did the opposite.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0 bw:0.5,0.5,2.25,2.25",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0 bw:0.5,2.25,2.25,2.25",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0 bw:0.5,2.25,2.25,0.5",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0 bw:2.25,0.5,2.25,2.25",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0 bw:2.25,2.25,2.25,2.25",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0 bw:2.25,2.25,2.25,0.5",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0 bw:2.25,0.5,2.25,2.25",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0 bw:2.25,2.25,2.25,2.25",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0 bw:2.25,2.25,2.25,0.5",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0 bw:2.25,0.5,0.5,2.25",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0 bw:2.25,2.25,0.5,2.25",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0 bw:2.25,2.25,0.5,0.5",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "lines",
+       "design",
+       "select"
+      ]
+     },
+     "hint": "Apply to: Table.",
+     "checks": [
+      {
+       "type": "table_is",
+       "label": "The outside line is 2.25 pt",
+       "fail": "Your table {got}. Use Borders and Shading, Apply to: Table.",
+       "is": {
+        "out": 2.25
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The inside lines are 0.5 pt",
+       "fail": "Your table {got}. Use Borders and Shading, Apply to: Table.",
+       "is": {
+        "in": 0.5
+       }
+      }
+     ],
+     "solution": [
+      "Click in the table. Borders and Shading: Table, Outside 2.25 pt, Inside 0.5 pt."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0 bw:2.25,2.25,0.5,0.5",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0 bw:2.25,0.5,0.5,0.5",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0 bw:2.25,0.5,0.5,2.25",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0 bw:0.5,2.25,0.5,0.5",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,0.5,2.25",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0 bw:0.5,2.25,0.5,0.5",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,0.5,2.25",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0 bw:0.5,2.25,2.25,0.5",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,2.25,0.5",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,2.25,2.25",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a box with a grey header",
+     "html": "<ol><li>An outside line of <strong>1.5 pt</strong> around the table.</li><li><strong>No</strong> lines inside.</li><li><strong>Light Grey</strong> shading for the three cells of the <strong>header row</strong> only.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "lines",
+       "design",
+       "select"
+      ]
+     },
+     "hint": "Set the lines first. Then click in the top row, choose Select Row and use Shading.",
+     "checks": [
+      {
+       "type": "table_is",
+       "label": "The outside line is 1.5 pt",
+       "fail": "Your table {got}. Use Borders and Shading.",
+       "is": {
+        "out": 1.5
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "There are no lines inside",
+       "fail": "Your table {got}. Inside lines: No line.",
+       "is": {
+        "in": 0
+       }
+      },
+      {
+       "type": "table",
+       "label": "The header row is shaded",
+       "fail": "Your table {got}. Select the top row and use Shading.",
+       "is": {
+        "head_shaded": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "The other rows are not shaded",
+       "fail": "Your table {got}. Choose No Color for them.",
+       "is": {
+        "body_shaded": false
+       }
+      }
+     ],
+     "solution": [
+      "Click in the table. Borders and Shading: Table, Outside 1.5 pt, Inside No line.",
+      "Click in the top row. Select Row. Shading: Light Grey."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0 bw:1.5,1.5,0.5,0.5",
+        "c": "0,0,1,1;lightgrey;tl;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0 bw:1.5,0.5,0.5,0.5",
+        "c": "0,1,1,1;lightgrey;t"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0 bw:1.5,0.5,0.5,1.5",
+        "c": "0,2,1,1;lightgrey;tr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0 bw:0.5,1.5,0.5,0.5",
+        "c": "1,0,1,1;none;l"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,0.5,1.5",
+        "c": "1,2,1,1;none;r"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0 bw:0.5,1.5,0.5,0.5",
+        "c": "2,0,1,1;none;l"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,0.5,1.5",
+        "c": "2,2,1,1;none;r"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0 bw:0.5,1.5,1.5,0.5",
+        "c": "3,0,1,1;none;lb"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,1.5,0.5",
+        "c": "3,1,1,1;none;b"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,1.5,1.5",
+        "c": "3,2,1,1;none;br"
+       },
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "row-height-alignment-and-turned-text",
+   "title": "Row Height, Alignment and Turned Text",
+   "summary": "Set the height of a row, and put the text where you want it in the cell.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Up, middle and down",
+     "html": "<p>Horizontal alignment is left, center or right. In a cell, you can also choose the top, the middle or the bottom.</p><!--term--><!--term--><ol><li>Click in the top row and click <strong>Row Height</strong>. Type <strong>1.5</strong> for the selected rows. Click <strong>OK</strong>.</li><li>Click <strong>Select</strong> &gt; <strong>Select Row</strong>.</li><li>Click <strong>Vertical Alignment</strong> &gt; <strong>Center</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Row height",
+       "say": "How tall a row is, in centimeters."
+      },
+      {
+       "word": "Vertical alignment",
+       "say": "Where the text is in a cell: top, center or bottom."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/inside-a-cell.svg",
+      "alt": "A table row that is 2 centimeters high. The text of one cell is at the top, of one in the middle and of one at the bottom. The first cell of the table has text that reads up",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "cells",
+       "align",
+       "select",
+       "rows"
+      ]
+     },
+     "after": "<p>A header row with some space is easier to read.</p>",
+     "word": {
+      "path": "Table Layout > Height, Alignment and Text Direction",
+      "note": "The <strong>Alignment</strong> group has nine buttons, one for each place in the cell. Each click on <strong>Text Direction</strong> turns the text by 90 degrees."
+     },
+     "cheat": [
+      {
+       "code": "Table Layout > Height",
+       "say": "Exact height of a row"
+      },
+      {
+       "code": "Vertical Alignment",
+       "say": "Top, center or bottom of a cell"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The row height is set to at least 1 cm. You type four lines of text in a cell. What happens?",
+     "options": [
+      "The row gets taller",
+      "The text is cut off",
+      "The letters get smaller",
+      "The text goes to the next cell"
+     ],
+     "answer": 0,
+     "explain": "At least means: 1 cm or more. With Exactly, the text would be cut off."
+    },
+    {
+     "type": "learn",
+     "title": "Turn the text",
+     "html": "<p>A long heading over a narrow column looks better when it reads up.</p><!--term--><ol><li>Click in the tall cell <strong>Opening times</strong>.</li><li>Click <strong>Text Direction</strong> &gt; <strong>Rotate all text 270°</strong>.</li><li>Click <strong>Vertical Alignment</strong> &gt; <strong>Center</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Text direction",
+       "say": "Turns the text of a cell so that it reads up or down."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Opening times",
+        "f": "ls:1 sa:0",
+        "c": "0,0,4,1;none;tlbr;0;2,6,6"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00 to 17:00",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00 to 21:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00 to 16:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Holidays",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "closed",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "cells",
+       "align",
+       "select",
+       "rows"
+      ]
+     },
+     "after": "<p>Turn only short headings. Nobody wants to read a long text with their head on one side.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: center means two things",
+      "note": "A task may say: center the text horizontally and vertically. Then you need two settings."
+     },
+     "remember": [
+      "Select the cells first, then change the height or the alignment.",
+      "Vertical is up and down. Horizontal is left and right."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A row is 3 cm high. The text is one line, at the bottom. Where is the empty space?",
+     "options": [
+      "Above the text",
+      "Below the text",
+      "To the left of the text",
+      "There is no empty space"
+     ],
+     "answer": 0,
+     "explain": "The text sits at the bottom of the cell, so the space is above it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Top, center and bottom are",
+      "[[vertical]] alignment.",
+      "To make text read up, use Text",
+      "[[Direction]]."
+     ],
+     "extra": [
+      "horizontal",
+      "Height"
+     ],
+     "explain": "Left, center and right are horizontal alignment."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: only one kind of center",
+     "html": "<p>The task said: <em>the header row is <strong>1.2 cm</strong> high, and its text is centered <strong>horizontally and vertically</strong></em>. Only one of the three things is done.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0 al:center",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0 al:center",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0 al:center",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "cells",
+       "align",
+       "select",
+       "rows"
+      ]
+     },
+     "hint": "Select the top row. Set the height, then Vertical Alignment, Center.",
+     "checks": [
+      {
+       "type": "table_is",
+       "label": "The header row is 1.2 cm high",
+       "fail": "Your table {got}. Click in the top row. Row Height, 1.2, Selected rows.",
+       "is": {
+        "row_height": {
+         "1": 1.2
+        }
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The text of the header row is centered vertically",
+       "fail": "Your table {got}. Select the top row. Vertical Alignment, Center.",
+       "is": {
+        "valign": {
+         "1": "center"
+        }
+       }
+      },
+      {
+       "type": "table",
+       "label": "The text of the header row is still centered horizontally",
+       "fail": "Your table {got}. Select the top row and click Center.",
+       "is": {
+        "cell_align": [
+         1,
+         2,
+         "center"
+        ]
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The other rows did not change",
+       "fail": "Your table {got}. Set their text back to the top.",
+       "is": {
+        "valign": {
+         "2": "top",
+         "3": "top",
+         "4": "top"
+        }
+       }
+      }
+     ],
+     "solution": [
+      "Click in the top row. Select Row. Row Height: 1.2, Selected rows.",
+      "Vertical Alignment: Center."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0 al:center rh:1.2 va:m",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0 al:center rh:1.2 va:m",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0 al:center rh:1.2 va:m",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a week plan",
+     "html": "<ol><li>All the rows are at least <strong>1.5 cm</strong> high.</li><li>The cell <strong>Week</strong> reads <strong>up</strong> (rotate 270°).</li><li>The text of <strong>all</strong> the cells is at the <strong>center</strong> vertically.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Week",
+        "f": "ls:1 sa:0",
+        "c": "0,0,3,1;none;tlbr;0;2,6,6"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "cells",
+       "align",
+       "select",
+       "rows"
+      ]
+     },
+     "hint": "Row Height has the choice All rows. Use Select Table before you set the vertical alignment.",
+     "checks": [
+      {
+       "type": "table_is",
+       "label": "All the rows are 1.5 cm high",
+       "fail": "Your table {got}. Row Height: All rows, 1.5.",
+       "is": {
+        "row_height": {
+         "all": 1.5
+        }
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "Week reads up",
+       "fail": "Your table {got}. Click in Week. Text Direction, Rotate all text 270°.",
+       "is": {
+        "direction": {
+         "1,1": "up"
+        }
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The other cells read across",
+       "fail": "Your table {got}. Text Direction, Horizontal.",
+       "is": {
+        "direction": {
+         "1,2": "",
+         "1,3": "",
+         "2": "",
+         "3": ""
+        }
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "All the text is centered vertically",
+       "fail": "Your table {got}. Select Table. Vertical Alignment, Center.",
+       "is": {
+        "valign": {
+         "all": "center"
+        }
+       }
+      }
+     ],
+     "solution": [
+      "Row Height: All rows, 1.5.",
+      "Click in Week. Text Direction: Rotate all text 270°.",
+      "Select Table. Vertical Alignment: Center."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Week",
+        "f": "ls:1 sa:0 rh:1.5 va:m td:up",
+        "c": "0,0,3,1;none;tlbr;0;2,6,6"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0 rh:1.5 va:m",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0 rh:1.5 va:m",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0 rh:1.5 va:m",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0 rh:1.5 va:m",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0 rh:1.5 va:m",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0 rh:1.5 va:m",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "make-the-table-fit-its-column",
+   "title": "Make the Table Fit Its Column",
+   "summary": "Make a wide table as wide as its text column, with no split words.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Too wide for the column",
+     "html": "<p>This page has two columns. The table is wider than its column, so it covers the other one.</p><!--term--><ol><li>Click in the table.</li><li>Click <strong>AutoFit</strong> &gt; <strong>AutoFit Window</strong>.</li><li>Look: the table is now as wide as the text above it.</li></ol>",
+     "terms": [
+      {
+       "word": "AutoFit Window",
+       "say": "Makes the table exactly as wide as the text around it."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/fit-the-column.svg",
+      "alt": "Two pages with two columns of text. On the left page, the table is wider than its column and goes over the edge of the paper. On the right page, AutoFit Window makes the table as wide as the column",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Night Tours",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "The museum is a different place in the dark. The clocks sound louder, the stairs feel longer, and the guide carries the only lamp.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Each tour ends in the cafe with hot chocolate.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Night",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4.5,4.5,3"
+       },
+       {
+        "t": "Guide",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Thursday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Imani",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lucas",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Theo",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Tours start when the tower clock strikes eight. Please do not be late, because the clock never is.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:6"
+       },
+       {
+        "t": "The youngest visitor so far was six years old. She was also the bravest. She asked the guide to switch off the lamp, and then she counted all the clocks in the room by listening to them.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The guide, who has worked here for thirty years, had never done that. He tried it the next night and found one more clock than there is on the list.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "fit",
+       "width",
+       "select",
+       "print"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "after": "<p>In Word, a table that you bring in from a file is often as wide as the page. Check it every time.</p>",
+     "word": {
+      "path": "Table Layout > AutoFit > AutoFit Window",
+      "note": "In columns, <strong>AutoFit Window</strong> uses the width of the text column."
+     },
+     "cheat": [
+      {
+       "code": "AutoFit Window",
+       "say": "The table is as wide as the text"
+      },
+      {
+       "code": "AutoFit Contents",
+       "say": "Columns as wide as their words"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between AutoFit Contents and AutoFit Window?",
+     "options": [
+      "Contents looks at the words, Window at the text column",
+      "Contents is for text, Window is for pictures",
+      "Contents makes the letters smaller",
+      "There is no difference"
+     ],
+     "answer": 0,
+     "explain": "Window fills the whole width. Contents makes a table only as wide as it needs to be."
+    },
+    {
+     "type": "learn",
+     "title": "Exact widths",
+     "html": "<p>You can type the width of each column. The text column here is 7.9 cm wide.</p><ol><li>Click in <strong>Night</strong>. Type <strong>3.4</strong> at <strong>Width</strong> and press <kbd>Enter</kbd>.</li><li>Click in <strong>Guide</strong> and type <strong>2.5</strong>.</li><li>Click in <strong>Places</strong> and type <strong>2</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Night Tours",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "The museum is a different place in the dark. The clocks sound louder, the stairs feel longer, and the guide carries the only lamp.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Each tour ends in the cafe with hot chocolate.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Night",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4.5,4.5,3"
+       },
+       {
+        "t": "Guide",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Thursday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Imani",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lucas",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Theo",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Tours start when the tower clock strikes eight. Please do not be late, because the clock never is.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:6"
+       },
+       {
+        "t": "The youngest visitor so far was six years old. She was also the bravest. She asked the guide to switch off the lamp, and then she counted all the clocks in the room by listening to them.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The guide, who has worked here for thirty years, had never done that. He tried it the next night and found one more clock than there is on the list.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "fit",
+       "width",
+       "select",
+       "print"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "after": "<p>3.4 + 2.5 + 2 = 7.9 cm. It fits exactly.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: no split words",
+      "note": "After you make a table fit, look at each cell. If a long word breaks in two, make that column a little wider."
+     },
+     "remember": [
+      "A table must not be wider than its column.",
+      "Look for words that are cut in two after you make a table narrow."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The page has three columns of 5 cm each. Your table has two columns of 3 cm. Does it fit?",
+     "options": [
+      "No, it is 1 cm too wide",
+      "Yes, exactly",
+      "Yes, with 1 cm to spare",
+      "No, it is 3 cm too wide"
+     ],
+     "answer": 0,
+     "explain": "3 + 3 = 6 cm, and there is only room for 5 cm."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To make the table as wide as",
+      "the text, use AutoFit",
+      "[[Window]].",
+      "No [[word]] should break in two."
+     ],
+     "extra": [
+      "Contents",
+      "page"
+     ],
+     "explain": "Check long words after every change."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: over the edge",
+     "html": "<p>This table is <strong>9.5 cm</strong> wide, but its column is narrower. Make the table exactly as wide as the text column. The three table columns can have any width, but no word breaks in two.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Night Tours",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "The museum is a different place in the dark. The clocks sound louder, the stairs feel longer, and the guide carries the only lamp.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Each tour ends in the cafe with hot chocolate.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Night",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5,2.5,2"
+       },
+       {
+        "t": "Guide",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Thursday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Imani",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lucas",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Theo",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Tours start when the tower clock strikes eight. Please do not be late, because the clock never is.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:6"
+       },
+       {
+        "t": "The youngest visitor so far was six years old. She was also the bravest. She asked the guide to switch off the lamp, and then she counted all the clocks in the room by listening to them.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The guide, who has worked here for thirty years, had never done that. He tried it the next night and found one more clock than there is on the list.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "fit",
+       "width",
+       "select",
+       "print"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "hint": "Click in the table and use AutoFit Window.",
+     "checks": [
+      {
+       "type": "table_is",
+       "label": "The table is as wide as the text column",
+       "fail": "Your table {got}. Use AutoFit Window.",
+       "is": {
+        "room": "full"
+       }
+      },
+      {
+       "type": "table",
+       "label": "The data did not change",
+       "fail": "Your table {got}. Click Reset and try again.",
+       "is": {
+        "cells": [
+         [
+          "Night",
+          "Guide",
+          "Places"
+         ],
+         [
+          "Thursday",
+          "Imani",
+          "20"
+         ],
+         [
+          "Friday",
+          "Lucas",
+          "24"
+         ],
+         [
+          "Saturday",
+          "Theo",
+          "24"
+         ]
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Click in the table. AutoFit: AutoFit Window."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Night Tours",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "The museum is a different place in the dark. The clocks sound louder, the stairs feel longer, and the guide carries the only lamp.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Each tour ends in the cafe with hot chocolate.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Night",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;3.94,1.97,1.57"
+       },
+       {
+        "t": "Guide",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Thursday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Imani",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lucas",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Theo",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Tours start when the tower clock strikes eight. Please do not be late, because the clock never is.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:6"
+       },
+       {
+        "t": "The youngest visitor so far was six years old. She was also the bravest. She asked the guide to switch off the lamp, and then she counted all the clocks in the room by listening to them.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The guide, who has worked here for thirty years, had never done that. He tried it the next night and found one more clock than there is on the list.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: widths from the task",
+     "html": "<p>Set the widths of the three table columns: <strong>Night 3 cm</strong>, <strong>Guide 2.6 cm</strong>, <strong>Places 1.9 cm</strong>. The table must fit in its column.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Night Tours",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "The museum is a different place in the dark. The clocks sound louder, the stairs feel longer, and the guide carries the only lamp.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Each tour ends in the cafe with hot chocolate.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Night",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.5,5.5,5"
+       },
+       {
+        "t": "Guide",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Thursday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Imani",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lucas",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Theo",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Tours start when the tower clock strikes eight. Please do not be late, because the clock never is.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:6"
+       },
+       {
+        "t": "The youngest visitor so far was six years old. She was also the bravest. She asked the guide to switch off the lamp, and then she counted all the clocks in the room by listening to them.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The guide, who has worked here for thirty years, had never done that. He tried it the next night and found one more clock than there is on the list.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "fit",
+       "width",
+       "select",
+       "print"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "hint": "Click in a cell of the column, type the width and press Enter. Do this three times.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "Night is 3 cm wide",
+       "fail": "Your table {got}. Click in Night and type 3 at Width.",
+       "is": {
+        "width": {
+         "1": [
+          2.95,
+          3.05
+         ]
+        }
+       }
+      },
+      {
+       "type": "table",
+       "label": "Guide is 2.6 cm wide",
+       "fail": "Your table {got}. Click in Guide and type 2.6 at Width.",
+       "is": {
+        "width": {
+         "2": [
+          2.55,
+          2.65
+         ]
+        }
+       }
+      },
+      {
+       "type": "table",
+       "label": "Places is 1.9 cm wide",
+       "fail": "Your table {got}. Click in Places and type 1.9 at Width.",
+       "is": {
+        "width": {
+         "3": [
+          1.85,
+          1.95
+         ]
+        }
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The table fits in its column",
+       "fail": "Your table {got}. Check the three widths.",
+       "is": {
+        "room": true
+       }
+      }
+     ],
+     "solution": [
+      "Click in Night. Width: 3.",
+      "Click in Guide. Width: 2.6.",
+      "Click in Places. Width: 1.9."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Night Tours",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "The museum is a different place in the dark. The clocks sound louder, the stairs feel longer, and the guide carries the only lamp.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Each tour ends in the cafe with hot chocolate.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Night",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;3,2.6,1.9"
+       },
+       {
+        "t": "Guide",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Thursday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Imani",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lucas",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Saturday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Theo",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Tours start when the tower clock strikes eight. Please do not be late, because the clock never is.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:6"
+       },
+       {
+        "t": "The youngest visitor so far was six years old. She was also the bravest. She asked the guide to switch off the lamp, and then she counted all the clocks in the room by listening to them.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The guide, who has worked here for thirty years, had never done that. He tried it the next night and found one more clock than there is on the list.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "table-style-and-space-below",
+   "title": "Table Style and Space Below",
+   "summary": "Give the table its style, and set the exact space under it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A style for every cell",
+     "html": "<p>House styles are for tables too. The Clock Museum has the style <strong>LC-Table</strong>.</p><ol><li>Click in the table. Click <strong>Select</strong> &gt; <strong>Select Table</strong>.</li><li>Click <strong>Styles</strong> and choose <strong>LC-Table</strong>.</li><li>Click in some cells. The name of the style shows in the Styles list.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Ticket",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "80",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "40",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "30",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "para",
+       "design",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     },
+     "after": "<p>The letters are smaller now, and every cell has the same style.</p>",
+     "word": {
+      "path": "Home > Styles (small arrow)",
+      "note": "Select the whole table with the small square at its top left corner. In Word, <strong>Table Design</strong> has table styles too. A task with a style name means a style in the <strong>Styles</strong> list."
+     },
+     "cheat": [
+      {
+       "code": "Select Table, then a style",
+       "say": "Every cell gets the style"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You click in one cell and choose LC-Table. How many cells get the style?",
+     "options": [
+      "One",
+      "All of them",
+      "One row",
+      "One column"
+     ],
+     "answer": 0,
+     "explain": "Without a selection, only the paragraph with the cursor changes. So select the table first."
+    },
+    {
+     "type": "learn",
+     "title": "The space below the table",
+     "html": "<p>The text sticks to the table. A table has no setting for the space below it, so use the next paragraph.</p><ol><li>Click in the paragraph under the table: <strong>Children under five</strong>.</li><li>Open the <strong>Paragraph box</strong>.</li><li>Type <strong>12</strong> at <strong>Before</strong> and click <strong>OK</strong>.</li></ol>",
+     "image": {
+      "src": "word-igcse/space-below-a-table.svg",
+      "alt": "A table with a paragraph below it. A double arrow between them shows 12 points. The space is set as Before on the paragraph under the table",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Ticket",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Price",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "80",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "40",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "30",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "para",
+       "design",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     },
+     "after": "<p>Change only this paragraph. Do not change the style LC-Body, or all the text moves.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: the space below",
+      "note": "A task may say: make sure there is a 12 pt space after the table. That is the setting <strong>Before</strong> on the next paragraph, not an empty line."
+     },
+     "cheat": [
+      {
+       "code": "Before, on the next paragraph",
+       "say": "Space below a table"
+      }
+     ],
+     "remember": [
+      "Select the whole table before you apply the table style.",
+      "Set the space below a table as Before on the next paragraph."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The style LC-Table has 0 pt after. The next paragraph has 9 pt before. How big is the space below the table?",
+     "options": [
+      "9 pt",
+      "0 pt",
+      "18 pt",
+      "12 pt"
+     ],
+     "answer": 0,
+     "explain": "The table gives nothing, and the paragraph gives 9 pt."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "First select the whole",
+      "[[table]], then choose the style.",
+      "For the space below it, set",
+      "[[Before]] on the next paragraph."
+     ],
+     "extra": [
+      "After",
+      "row"
+     ],
+     "explain": "Change only the paragraph under the table."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a forgotten row and an empty line",
+     "html": "<p>Two things are wrong here:</p><ul><li>One row does not have the style <strong>LC-Table</strong>.</li><li>There is an empty line under the table. There should be <strong>12 pt</strong> of space.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Ticket",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Price",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "80",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "40",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "30",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       "",
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "para",
+       "design",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     },
+     "hint": "Look at the size of the letters in each row. Delete the empty line, then set Before on the paragraph under the table.",
+     "checks": [
+      {
+       "type": "table_is",
+       "label": "Every cell has the style LC-Table",
+       "fail": "Your table {got}. Select the table and choose LC-Table.",
+       "is": {
+        "style": "LC-Table"
+       }
+      },
+      {
+       "type": "no_blank_lines",
+       "label": "There are no empty lines between the paragraphs",
+       "fail": "Your page has {got} empty line(s). Click on the empty line and press Backspace."
+      },
+      {
+       "type": "table_is",
+       "label": "There are 12 pt below the table",
+       "fail": "Your table {got}. Click in the paragraph under the table. Paragraph box, Before 12.",
+       "is": {
+        "after": 12
+       }
+      }
+     ],
+     "solution": [
+      "Select the whole table. Styles: LC-Table.",
+      "Click on the empty line and press Delete.",
+      "Click in Children under five. Paragraph box: Before 12."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Ticket",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Price",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Places",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Day ticket",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "6.50",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "80",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Night tour",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Family ticket",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "40",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "School group",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "45.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "30",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:12"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: style, header and space",
+     "html": "<ol><li>Apply the style <strong>LC-Table</strong> to the whole table.</li><li>Shade the header row <strong>Light Blue</strong> and make its text <strong>bold</strong>.</li><li>Set <strong>15 pt</strong> of space below the table.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "para",
+       "design",
+       "select",
+       "biu"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     },
+     "hint": "Apply the style first. Then select the top row for the shading and Bold.",
+     "checks": [
+      {
+       "type": "table_is",
+       "label": "Every cell has the style LC-Table",
+       "fail": "Your table {got}. Select the table and choose LC-Table.",
+       "is": {
+        "style": "LC-Table"
+       }
+      },
+      {
+       "type": "table",
+       "label": "The header row is shaded",
+       "fail": "Your table {got}. Select the top row and use Shading.",
+       "is": {
+        "head_shaded": true
+       }
+      },
+      {
+       "type": "table",
+       "label": "The other rows are not shaded",
+       "fail": "Your table {got}. Choose No Color for them.",
+       "is": {
+        "body_shaded": false
+       }
+      },
+      {
+       "type": "table",
+       "label": "The header row is bold",
+       "fail": "Your table {got}. Select the top row and click Bold.",
+       "is": {
+        "head_look": {
+         "bold": true
+        }
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "There are 15 pt below the table",
+       "fail": "Your table {got}. Click in the paragraph under the table. Paragraph box, Before 15.",
+       "is": {
+        "after": 15
+       }
+      }
+     ],
+     "solution": [
+      "Select Table. Styles: LC-Table.",
+      "Select the top row. Shading: Light Blue. Click Bold.",
+      "Click in Children under five. Paragraph box: Before 15."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Day",
+        "look": "b f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,0,1,1;lightblue;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "look": "b f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,1,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "Closes",
+        "look": "b f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,2,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "Monday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:15"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-exam-task",
+   "title": "Section 5 Quiz and Exam Task",
+   "summary": "Check what you know, then finish the notice for a kite festival.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first seven lessons. Now you can:</p><ul><li>make a table from a .csv file</li><li>sort a table and keep the rows whole</li><li>add, delete and split in the right place</li><li>set thick, thin and hidden lines</li><li>set the row height, the vertical alignment and the text direction</li><li>make a table fit its column</li><li>give it a style and exact space below</li></ul><p>This lesson has a short quiz and an exam-style task.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What stands between the cells in a .csv file?",
+     "options": [
+      "Commas",
+      "Full stops",
+      "Lines",
+      "Colors"
+     ],
+     "answer": 0,
+     "explain": "The file is plain text. Word makes the cells."
+    },
+    {
+     "type": "quiz",
+     "ask": "When you sort a table, only one column moves.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The whole row moves, so the data stays together."
+    },
+    {
+     "type": "quiz",
+     "ask": "You need a new row under Friday. What do you do?",
+     "options": [
+      "Click in Friday, then Insert Below",
+      "Click in Friday, then Insert Above",
+      "Click at the end of the table and press Tab",
+      "Press Enter in Friday"
+     ],
+     "answer": 0,
+     "explain": "Pressing Tab in the last cell adds a row at the bottom only."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which lines are printed?",
+     "options": [
+      "Borders",
+      "Gridlines",
+      "Both",
+      "Neither"
+     ],
+     "answer": 0,
+     "explain": "Gridlines only help you on the screen."
+    },
+    {
+     "type": "quiz",
+     "ask": "Vertical alignment can put text in the middle of a tall cell.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Choose center in the Vertical Alignment menu."
+    },
+    {
+     "type": "quiz",
+     "ask": "A table in a page with two columns is too wide. Which button helps?",
+     "options": [
+      "AutoFit Window",
+      "Text Direction",
+      "Sort",
+      "Split Cells"
+     ],
+     "answer": 0,
+     "explain": "It makes the table as wide as the text column."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you set 12 pt below a table?",
+     "options": [
+      "Before, on the next paragraph",
+      "After, on the last cell",
+      "Row Height",
+      "Borders and Shading"
+     ],
+     "answer": 0,
+     "explain": "A table has no setting for the space under it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The thickness of a line is its",
+      "[[weight]].",
+      "In a sort, keep the [[header row]]",
+      "at the top."
+     ],
+     "extra": [
+      "shade",
+      "last row"
+     ],
+     "explain": "Tick Header row in the Sort box."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Hill Top Kite Festival",
+     "html": "<p>Finish this notice for a kite festival.</p><ol><li>Click on the empty line. Insert the file <strong>kites.csv</strong> and make it a table with 3 columns. <em>(1 mark)</em></li><li>Insert a row directly under <strong>Box kites</strong>: <strong>Knots</strong>, <strong>14:00</strong>, <strong>20</strong>. <em>(1 mark)</em></li><li>Sort the table by <strong>Places</strong>, as numbers, in <strong>ascending</strong> order. The header row stays at the top. <em>(1 mark)</em></li><li>Give the whole table the style <strong>KF-Table</strong>. <em>(1 mark)</em></li><li>Lines: <strong>2.25 pt</strong> outside and <strong>0.5 pt</strong> inside. Shade the header row <strong>Light Grey</strong>. <em>(2 marks)</em></li><li>The table is exactly as wide as the text column. <em>(1 mark)</em></li><li><strong>12 pt</strong> of space below the table. <em>(1 mark)</em></li><li>Make the <strong>2</strong> in <strong>m2</strong> a superscript. <em>(1 mark)</em></li><li>Replace every <strong>workshop</strong> in small letters with <strong>lesson</strong>. <em>(1 mark)</em></li><li>Save the document as <strong>KITES</strong>, a <strong>Word Document</strong>, in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Hill Top Kite Festival",
+        "look": "b f:georgia s:24",
+        "f": "st:x-KF-Head al:center ls:1 sa:10"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Once a year, the sky above Hill Top is full of fish, dragons and one flying sofa. Everybody can bring a kite.",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       {
+        "t": "If you do not have a kite, you can make one here. These are the workshops:",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       "",
+       {
+        "t": "All the workshops are in the big tent. Wind is free, but we cannot promise it.",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       {
+        "t": "Last year the longest kite was 41 m2 of old curtains. It flew for six minutes and landed on the bakery.",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       {
+        "t": "The festival starts at ten and ends when the last kite is down. Bring a warm coat, some string and a friend who can run fast.",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.5,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Hill Top is a ten minute walk from the station. Follow the fish.",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-KF-Head": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sa:10"
+       },
+       "x-KF-Text": {
+        "l": "f:arial s:11",
+        "f": "ls:1.2 sa:6"
+       },
+       "x-KF-Table": {
+        "l": "f:arial s:10",
+        "f": "ls:1 sa:0"
+       }
+      },
+      "tools": [
+       "insfile",
+       "totable",
+       "rows",
+       "sort",
+       "styles",
+       "lines",
+       "design",
+       "fit",
+       "para",
+       "case",
+       "find",
+       "select",
+       "save"
+      ],
+      "files": [
+       {
+        "name": "kites.csv",
+        "paras": [
+         "Workshop,Time,Places",
+         "Paper kites,10:30,24",
+         "Box kites,13:00,12",
+         "Dragon kites,11:30,8",
+         "Kite photos,15:00,15"
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Do the steps in this order. Tick Match case for the last replace, so that the heading Workshop in the table stays as it is.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The table has 3 columns and 6 rows",
+       "fail": "Your table {got}. Convert the text to a table and add one row.",
+       "is": {
+        "rows": 6,
+        "cols": 3
+       }
+      },
+      {
+       "type": "table",
+       "label": "The rows are whole and in the right order",
+       "fail": "Your table {got}. Sort by Places, Number, Ascending, with a header row.",
+       "is": {
+        "cells": [
+         [
+          "Workshop",
+          "Time",
+          "Places"
+         ],
+         [
+          "Dragon kites",
+          "11:30",
+          "8"
+         ],
+         [
+          "Box kites",
+          "13:00",
+          "12"
+         ],
+         [
+          "Kite photos",
+          "15:00",
+          "15"
+         ],
+         [
+          "Knots",
+          "14:00",
+          "20"
+         ],
+         [
+          "Paper kites",
+          "10:30",
+          "24"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "Every cell has the style KF-Table",
+       "fail": "Your table {got}. Select the table and choose the style.",
+       "is": {
+        "style": "KF-Table"
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The lines are 2.25 pt outside and 0.5 pt inside",
+       "fail": "Your table {got}. Use Borders and Shading.",
+       "is": {
+        "out": 2.25,
+        "in": 0.5
+       }
+      },
+      {
+       "type": "table",
+       "label": "Only the header row is shaded",
+       "fail": "Your table {got}. Select the top row and use Shading.",
+       "is": {
+        "head_shaded": true,
+        "body_shaded": false
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The table is as wide as the text column",
+       "fail": "Your table {got}. Use AutoFit Window.",
+       "is": {
+        "room": "full"
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "There are 12 pt below the table",
+       "fail": "Your table {got}. Click in the paragraph under the table. Paragraph box, Before 12.",
+       "is": {
+        "after": 12
+       }
+      },
+      {
+       "type": "format",
+       "label": "The 2 in m2 is a superscript",
+       "fail": "The 2 is {got}.",
+       "words": "m2",
+       "part": "2",
+       "is": {
+        "script": "sup"
+       }
+      },
+      {
+       "type": "text",
+       "label": "The word workshop is replaced in the text",
+       "fail": "Use Replace All.",
+       "has": "These are the lessons"
+      },
+      {
+       "type": "text",
+       "label": "No workshop in small letters is left",
+       "fail": "Use Replace All with Match case.",
+       "lacks": "workshops"
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as KITES.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type KITES exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "KITES",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Click on the empty line. Text from File: kites.csv. Convert Text to Table: 3 columns, Commas.",
+      "Click in Box kites. Insert Below. Type Knots, 14:00, 20.",
+      "Sort by Places, Number, Ascending, with a header row.",
+      "Select Table. Styles: KF-Table.",
+      "Borders and Shading: Table, 2.25 pt and 0.5 pt. Select the top row. Shading: Light Grey.",
+      "AutoFit: AutoFit Window.",
+      "Click in All the workshops. Paragraph box: Before 12.",
+      "Select the 2 in m2. Click Superscript.",
+      "Click Replace. Find what: workshop. Replace with: lesson. Tick Match case. Click Replace All.",
+      "Click Save As. File name: KITES. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Hill Top Kite Festival",
+        "look": "b f:georgia s:24",
+        "f": "st:x-KF-Head al:center ls:1 sa:10"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Once a year, the sky above Hill Top is full of fish, dragons and one flying sofa. Everybody can bring a kite.",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       {
+        "t": "If you do not have a kite, you can make one here. These are the lessons:",
+        "m": [
+         [
+          72,
+          "f:arial s:11"
+         ]
+        ],
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       {
+        "t": "Workshop",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:2.25,2.25,0.5,0.5",
+        "c": "0,0,1,1;lightgrey;tlbr;1;2.4,2.4,2.4"
+       },
+       {
+        "t": "Time",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:2.25,0.5,0.5,0.5",
+        "c": "0,1,1,1;lightgrey;tlbr"
+       },
+       {
+        "t": "Places",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:2.25,0.5,0.5,2.25",
+        "c": "0,2,1,1;lightgrey;tlbr"
+       },
+       {
+        "t": "Dragon kites",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,2.25,0.5,0.5",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:30",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "8",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,0.5,0.5,2.25",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Box kites",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,2.25,0.5,0.5",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "13:00",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "12",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,0.5,0.5,2.25",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Kite photos",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,2.25,0.5,0.5",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "15:00",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "15",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,0.5,0.5,2.25",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Knots",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,2.25,0.5,0.5",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "14:00",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "20",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,0.5,0.5,2.25",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Paper kites",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,2.25,2.25,0.5",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:30",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,0.5,2.25,0.5",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "24",
+        "look": "f:arial s:10",
+        "f": "st:x-KF-Table ls:1 sa:0 bw:0.5,0.5,2.25,2.25",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       {
+        "t": "All the lessons are in the big tent. Wind is free, but we cannot promise it.",
+        "m": [
+         [
+          76,
+          "f:arial s:11"
+         ]
+        ],
+        "f": "st:x-KF-Text ls:1.2 sa:6 sb:12"
+       },
+       {
+        "t": "Last year the longest kite was 41 m2 of old curtains. It flew for six minutes and landed on the bakery.",
+        "m": [
+         [
+          35,
+          "f:arial s:11"
+         ],
+         [
+          1,
+          "f:arial s:11 sup"
+         ],
+         [
+          67,
+          "f:arial s:11"
+         ]
+        ],
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       {
+        "t": "The festival starts at ten and ends when the last kite is down. Bring a warm coat, some string and a friend who can run fast.",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.5,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Hill Top is a ten minute walk from the station. Follow the fish.",
+        "look": "f:arial s:11",
+        "f": "st:x-KF-Text ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-KF-Head": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sa:10"
+       },
+       "x-KF-Text": {
+        "l": "f:arial s:11",
+        "f": "ls:1.2 sa:6"
+       },
+       "x-KF-Table": {
+        "l": "f:arial s:10",
+        "f": "ls:1 sa:0"
+       }
+      },
+      "saved": {
+       "name": "KITES",
+       "folder": "Paper 2",
+       "type": "docx"
+      }
+     },
+     "project": true,
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact names",
+      "note": "File names are checked letter by letter. If the task shows capital letters, type capital letters."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "html": "<p>Do the same task in the real program.</p><ol><li>Download the practice file and the file <strong>kites.csv</strong>. Open the document in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the ten steps of the exam task above.</li><li>Open <strong>Print Preview</strong> and look at the lines and the width of the table.</li></ol>",
+     "practice": true,
+     "after": "<p>Compare your document with the model answer. Click in the table and look at the Table Layout tab.</p>"
+    }
+   ]
+  }
+ ]
+}

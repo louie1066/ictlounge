@@ -11709,6 +11709,9 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .wd-page.has-marks .wd-brk[data-name]::after { content: attr(data-name); }
 .wd-page.is-flow .wd-brkline { height: 0; line-height: 1; }
 .wd-page.is-flow.has-marks .wd-brkline { z-index: 1; margin-top: -0.5em; font-size: 0.8em; }
+.wd-pic-free { position: absolute; max-width: none; }
+.wd-turn { position: absolute; left: 50%; top: 50%; overflow: hidden; }
+.wd-page:has(.wd-pic-free) { isolation: isolate; }
 .wd-tabx { display: inline-block; overflow: hidden; white-space: pre; height: 1em; vertical-align: text-bottom; text-indent: 0; line-height: 1; }
 .wd-page.has-marks .wd-tabx.wd-tab::before { left: 0; }
 .wd-dc-2:not(.is-split)::first-letter { float: left; padding-right: 0.08em; font-size: 2.95em; line-height: 0.88; } .wd-dc-3:not(.is-split)::first-letter { float: left; padding-right: 0.08em; font-size: 4.8em; line-height: 0.82; } .wd-dc-4:not(.is-split)::first-letter { float: left; padding-right: 0.08em; font-size: 6.7em; line-height: 0.8; }

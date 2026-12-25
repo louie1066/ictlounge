@@ -12,6 +12,7 @@
    7. Breaks and columns: "breaks" and "cols" in tools
    8. Paragraphs, tab stops and lists: "para", "tabs", "bullets", "sort" and "dropcap" in tools
    9. Tables: "insfile" (with "files"), "totable", "lines", "cells", "splitcells" and "fit" in tools, beside those of js/word-course.js
+  10. Pictures and objects: "picsize", "rotate", "picwrap", "position", "corrections", "shapes", "pane", "excel" (with "excel": {"chart", "cells"}) and "shot" (with "shots") in tools
 
    Content format (content/word-igcse/section-N.json), more than in js/word-course.js:
      "page": {"flow": true, ...}   the pages of this file. Its header and footer are one text with tabs between the left, center and right part, and with fields:
@@ -27,7 +28,7 @@
 
   var W = null, K = null, STYLES = null;   // js/word-course.js: its functions, its inner parts and its styles
   var MORE = { init: init };
-  function init(api) { W = api; K = api.k; STYLES = api.STYLES; K.LOOK0.ac = false; TOOLS.forEach(function (f) { if (f.init) { f.init(); } }); }
+  function init(api) { W = api; K = api.k; STYLES = api.STYLES; K.LOOK0.ac = false; [DRAWN, SHAPES].forEach(function (l) { Object.keys(l).forEach(function (k) { W.PICS[k] = l[k].slice(0, 3); }); }); TOOLS.forEach(function (f) { if (f.init) { f.init(); } }); }
   function el(tag, cls, text) { return K.elx(tag, cls, text); }
   function r2(n) { return Math.round(n * 100) / 100; }
 
@@ -169,7 +170,8 @@
       if (c === "\u000b") { end(i + 1); continue; }
       if (c === W.PIC && l.pic) {
         var pic = W.readPic(l.pic), at = MORE.picPlace(pic);
-        if (at === "float") { floats.push({ y: y, h: pic.h + 0.2, w: pic.w + 0.32 }); } else if (at === "block") { if (i > a) { end(i); } tall = pic.h; end(i + 1); } else if (at === "line") { x += pic.w; tall = Math.max(tall, pic.h); }
+        var box = boxOf(pic), px = readX(pic);
+        if (at === "float") { floats.push({ y: y, h: box.h + 0.2 + (px.vp || 0), w: box.w + 0.32 + (px.hp || 0) }); } else if (at === "block") { if (i > a) { end(i); } tall = box.h + 0.25; end(i + 1); } else if (at === "line") { x += box.w; tall = Math.max(tall, box.h); }
         continue;
       }
       if (c === "\t") {
@@ -286,12 +288,58 @@
     return out;
   }
   MORE.pagesOf = function (paras) { var l = layout(paras); return { of: l.of, n: l.n }; };
-  MORE.picPlace = function (o) { return o.wrap === "left" || o.wrap === "right" ? "float" : o.wrap === "top" ? "block" : "line"; };
+  /* A picture has more settings here, in "x" (see readPic): words with "~" between them. k: tight, front or behind (Square and Top and Bottom are in "wrap"). r: turned, in degrees. fh and fv: flipped. br and ct:
+     brightness and contrast, -100 to 100. ha: left, center or right, for a picture with no text beside it. hr: what it is lined up with, margin or column. hp and vp: cm from the left, and cm below the top of the
+     paragraph. g: its group. z: its layer. fill and tx: the color and the words of a shape */
+  var XN = { r: 1, br: 1, ct: 1, hp: 1, vp: 1, z: 1 };
+  function readX(o) {
+    var x = {};
+    String(o.x || "").split("~").forEach(function (w) { var m = /^([a-z]+)(?::(.*))?$/.exec(w); if (m) { x[m[1]] = m[2] === undefined ? true : XN[m[1]] ? Number(m[2]) || 0 : m[1] === "tx" ? decodeURIComponent(m[2]) : m[2]; } });
+    return x;
+  }
+  function writeX(o, x) { o.x = Object.keys(x).sort().filter(function (k) { return x[k] !== undefined && x[k] !== "" && x[k] !== false && x[k] !== 0; }).map(function (k) { return x[k] === true ? k : k + ":" + (k === "tx" ? encodeURIComponent(x[k]) : XN[k] ? r2(x[k]) : x[k]); }).join("~"); return o; }
+  function boxOf(o) {   // the room that a turned picture needs, in cm
+    var a = (readX(o).r || 0) * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a));
+    return { w: r2(o.w * c + o.h * s), h: r2(o.w * s + o.h * c) };
+  }
+  function wrapOf(o) { return readX(o).k || (o.wrap === "left" || o.wrap === "right" ? "square" : o.wrap); }
+  var WRAP = { line: "In Line with Text", square: "Square", tight: "Tight", top: "Top and Bottom", behind: "Behind Text", front: "In Front of Text" };
+  /* The drawings of this course: name -> [file name, width and height in cm, round]. They are images/word-igcse/pic-....svg */
+  var DRAWN = { watch: ["watch.png", 6, 6, true], tram: ["tram.png", 9, 6], tower: ["tower.png", 6, 8], plan: ["plan.png", 10, 7], cellar: ["cellar.png", 8, 6], balloon: ["balloon.png", 6, 8], lantern: ["lantern.png", 5, 7], snail: ["snail.png", 8, 5],
+    visitors: ["Chart of visitors", 10, 6], tickets: ["Screenshot of the ticket page", 10, 6], stalls: ["Chart of stalls", 10, 6] };
+  var SHAPES = { srect: ["Rectangle", 5, 2.5], soval: ["Oval", 4, 3], sarrow: ["Right arrow", 3.5, 1.6], sstar: ["Star", 3, 3], stext: ["Text Box", 4, 1.2] };
+  var FILLS = { blue: ["Blue", "#0070c0", "#ffffff"], green: ["Green", "#007a37", "#ffffff"], yellow: ["Yellow", "#ffe066", "#1f1f1f"], red: ["Red", "#c00000", "#ffffff"], white: ["White", "#ffffff", "#1f1f1f"] };
+  MORE.picPlace = function (o) { var k = wrapOf(o); return k === "front" || k === "behind" ? "none" : k === "square" || k === "tight" ? "float" : k === "top" ? "block" : "line"; };
+  function shapeSvg(name, w, h, fill, words) {   // a shape as a drawing, with its words in the middle
+    var f = FILLS[fill] || FILLS[name === "stext" ? "white" : "blue"], W1 = w * 100, H1 = h * 100, st = ' fill="' + f[1] + '" stroke="#1f1f1f" stroke-width="4"', out, pts = [], i, a, lines = [""], most = (name === "soval" || name === "sstar" ? 0.6 : 0.88) * w / (12 * PT);
+    if (name === "soval") { out = '<ellipse cx="' + W1 / 2 + '" cy="' + H1 / 2 + '" rx="' + (W1 / 2 - 3) + '" ry="' + (H1 / 2 - 3) + '"' + st + "/>"; }
+    else if (name === "sarrow") { out = '<path d="M3 ' + H1 * 0.27 + "H" + (W1 - H1 * 0.6) + "V4L" + (W1 - 5) + " " + H1 / 2 + "L" + (W1 - H1 * 0.6) + " " + (H1 - 4) + "V" + H1 * 0.73 + 'H3z"' + st + "/>"; }
+    else if (name === "sstar") { for (i = 0; i < 10; i++) { a = Math.PI * (i / 5 - 0.5); pts.push(r2(W1 / 2 + Math.cos(a) * (i % 2 ? 0.2 : 0.48) * W1) + "," + r2(H1 * 0.53 + Math.sin(a) * (i % 2 ? 0.2 : 0.48) * H1)); } out = '<polygon points="' + pts.join(" ") + '"' + st + "/>"; }
+    else { out = '<rect x="2" y="2" width="' + (W1 - 4) + '" height="' + (H1 - 4) + '"' + st + "/>"; }
+    String(words || "").split(" ").forEach(function (q) { var t = lines[lines.length - 1], n = (t ? t + " " : "") + q; if (t && n.split("").reduce(function (m, c) { return m + charEm(c); }, 0) > most) { lines.push(q); } else { lines[lines.length - 1] = n; } });
+    out += lines.map(function (t, k) { return '<text x="' + W1 / 2 + '" y="' + (H1 / 2 + 15 + (k - (lines.length - 1) / 2) * 50) + '" text-anchor="middle" font-family="Carlito, Calibri, Arial, sans-serif" font-size="42" fill="' + f[2] + '">' + K.escHtml(t) + "</text>"; }).join("");
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W1 + " " + H1 + '" preserveAspectRatio="none">' + out + "</svg>";
+  }
   MORE.picHtml = function (o) {
-    var s = K.picStyle(o), alt = (o.deco ? "" : o.alt || W.PICS[o.name][0] + " (this picture has no alt text)").replace(/[<>]/g, " ").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-    return '<span class="wd-pic wd-pic-' + o.wrap + '" data-pic="' + o.name + '" contenteditable="false" style="' + s[0] + '"><img src="' + MORE.picSrc(o.name) + '" alt="' + alt + '" draggable="false" style="' + s[1] + '"></span>';
+    var x = readX(o), s = K.picStyle(o), shape = SHAPES[o.name], b = boxOf(o), k = wrapOf(o), turn = (x.r || 0) % 360, cm = "*var(--wd-cm))", css = "--w:" + b.w + ";--h:" + b.h, cls = k === "square" || k === "tight" ? o.wrap === "right" ? "right" : "left" : k === "top" ? "top" : k === "line" ? "line" : "free";
+    var name = shape ? shape[0] + (x.tx ? ": " + x.tx : "") : o.alt || W.PICS[o.name][0] + " (this picture has no alt text)", alt = (o.deco ? "" : name).replace(/[<>]/g, " ").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    var flip = (x.fh ? " scaleX(-1)" : "") + (x.fv ? " scaleY(-1)" : ""), look = x.br || x.ct ? ";filter:brightness(" + r2(1 + (x.br || 0) / 100) + ") contrast(" + r2(1 + (x.ct || 0) / 100) + ")" : "";
+    if (cls === "left" && x.hp) { css += ";margin-left:calc(" + x.hp + cm; }
+    if ((cls === "left" || cls === "right") && x.vp) { css += ";margin-top:calc(" + x.vp + cm; }
+    if (k === "tight" && (DRAWN[o.name] || [])[3]) { css += ";shape-outside:ellipse(50% 50%)"; }
+    if (cls === "top" && x.ha) { css += x.ha === "center" ? ";margin-left:auto;margin-right:auto" : x.ha === "right" ? ";margin-left:auto" : ""; }
+    if (cls === "free") { css += (x.ha === "right" ? ";right:0" : x.ha === "center" ? ";left:calc(50% - " + r2(b.w / 2) + cm : ";left:calc(" + (x.hp || 0) + cm) + ";top:calc(" + (x.vp || 0) + cm + ";z-index:" + ((k === "behind" ? -20 : 5) + (x.z || 0)); }
+    var img = '<img src="' + (shape ? "data:image/svg+xml," + encodeURIComponent(shapeSvg(o.name, o.w, o.h, x.fill, x.tx)) : MORE.picSrc(o.name)) + '" alt="' + alt + '" draggable="false" style="' + s[1] + look + '">';
+    if (turn) { img = '<span class="wd-turn" style="width:calc(' + o.w + cm + ";height:calc(" + o.h + cm + ";transform:translate(-50%,-50%) rotate(" + turn + "deg)" + flip + '">' + img + "</span>"; } else if (flip) { css += ";transform:" + flip.trim(); }
+    return '<span class="wd-pic wd-pic-' + cls + (x.g ? " is-grouped" : "") + '" data-pic="' + o.name + '" contenteditable="false" style="' + css + '">' + img + "</span>";
   };
-  MORE.picSrc = function (name) { return K.PIC_DIR + name + ".svg"; };
+  MORE.picSrc = function (name) { return DRAWN[name] ? K.PIC_DIR.replace("word-pics/", "word-igcse/pic-") + name + ".svg" : SHAPES[name] ? "data:image/svg+xml," + encodeURIComponent(shapeSvg(name, SHAPES[name][1], SHAPES[name][2])) : K.PIC_DIR + name + ".svg"; };
+  MORE.turned = function (o) { return !!((readX(o).r || 0) % 360); };
+  MORE.frameTurned = function (frame, n, desk) {   // a turned picture has a plain frame. Its size is in the Size box
+    var r = n.getBoundingClientRect(), d = desk.getBoundingClientRect();
+    frame.className = "wd-frame";
+    frame.style.left = r.left - d.left - desk.clientLeft + desk.scrollLeft + "px"; frame.style.top = r.top - d.top - desk.clientTop + desk.scrollTop + "px"; frame.style.width = r.width + "px"; frame.style.height = r.height + "px";
+  };
 
   /* ---------- 3. The paper ---------- */
 
@@ -1232,7 +1280,7 @@
     if (o.bw) {
       t = K.tableAt(paras, i); x = t.cells[i - t.at]; w = weights(x);
       edge = [x.r === 0, x.c === 0, x.r + x.rs === t.rows, x.c + x.cs === t.w.length];
-      css += ";border-width:" + [0, 3, 2, 1].map(function (k) { return "max(1px," + r2(w[k] * (edge[k] ? 1 : 0.5)) + "*var(--pt))"; }).join(" ");
+      css += ";border-width:" + [0, 3, 2, 1].map(function (k) { return edge[k] ? "max(1px,calc(" + w[k] + "*var(--pt) + 0.1px))" : "max(1px,calc((" + w[k] + "*var(--pt) + 1.2px)/2))"; }).join(" ");
     }
     if (o.rh) { css += ";min-height:calc(" + o.rh + "*var(--wd-cm))"; }
     if (o.va) { css += ";align-content:" + (o.va === "m" ? "center" : "end"); }
@@ -1274,8 +1322,7 @@
   }
   function roomFor(paras, i) {   // how wide a table at paragraph i can be: the column it is in, or 16 cm on a page without paper
     if (!W.setupOf(paras).flow) { return 16; }
-    var s = sections(paras)[sectionAt(paras, i)].set, g = W.setupOf(paras), p = K.paperCm(g), wide = (s.land ? Math.max(p[0], p[1]) : Math.min(p[0], p[1])) - s.m[2] - s.m[3] - (s.gut || 0);
-    return s.w && s.w.length ? s.w[0] : (wide - (s.cols - 1) * s.gap) / s.cols;
+    return geometry(sections(paras)[sectionAt(paras, i)].set, W.setupOf(paras)).cols[0].w;
   }
   MORE.roomFor = roomFor;
   function total(t) { return t.w.reduce(function (a, b) { return a + b; }, 0); }
@@ -1443,6 +1490,175 @@
       return !!bad;
     });
     return bad;
+  };
+
+  /* ---------- 10. Pictures and other objects (Section 6) ---------- */
+
+  function onPic(env, fn, say) { return env.pics.set(function (o) { var x = readX(o); fn(o, x); writeX(o, x); }, say); }
+  function putObject(env, name, fn) {   // a new picture or shape at the cursor
+    env.ready();
+    if (env.pics.at()) { env.pics.leave(); }
+    var i = K.find(env.paras, env.sel.a), o = K.wholePic ? { name: name, w: W.PICS[name][1], h: W.PICS[name][2], wrap: "line", crop: [0, 0, 0, 0], alt: "", deco: false } : null, x = {}, a = env.sel.a;
+    if (env.paras[i.i].c) { env.say("Click outside the table first.", true); return false; }
+    fn(o, x); writeX(o, x);
+    if (!env.change(a, env.sel.b, W.PIC, "", [K.withPic(env.lookHere().replace(/pic:\S+/, "").trim(), o)])) { return false; }
+    env.sel = { a: a, b: a + 1 }; env.lastKind = "";
+    env.draw(); env.showSel();
+    return true;
+  }
+  function toStart(env) {   // the anchor of the selected picture goes to the start of its paragraph
+    var f = K.find(env.paras, env.sel.a), p = env.paras[f.i], t = p.t.slice(0, f.o).replace(/\ufffc/g, ""), looks, next, q;
+    if (!t) { return; }
+    next = K.copy(env.paras); q = next[f.i]; looks = W.unpack(q);
+    var l = looks.splice(f.o, 1)[0]; looks.unshift(l);
+    q.t = W.PIC + q.t.slice(0, f.o) + q.t.slice(f.o + 1); q.m = K.pack(looks);
+    var a = K.placeOfPara(env.paras, f.i);
+    env.swapKeep(K.withStyles(next, env.paras.styles)); env.sel = { a: a, b: a + 1 }; env.draw(); env.showSel();
+  }
+  function setWrap(o, x, k) {
+    delete x.k;
+    if (k === "square" || k === "tight") { o.wrap = o.wrap === "right" || x.ha === "right" ? "right" : "left"; if (k === "tight") { x.k = "tight"; } delete x.ha; }
+    else if (k === "top") { o.wrap = "top"; delete x.hp; delete x.vp; } else if (k === "line") { o.wrap = "line"; ["ha", "hr", "hp", "vp", "z", "g"].forEach(function (q) { delete x[q]; }); } else { if (o.wrap === "right") { x.ha = "right"; } o.wrap = "line"; x.k = k; }
+  }
+  TOOLS.push(function (env, ui, bars, B) {
+    var ins = ui.group("Insert"), fmt = ui.group("Picture"), any = ["picsize", "rotate", "picwrap", "position", "corrections", "shapes", "pane"].some(env.has), LETTER = { left: "Left", center: "Center", right: "Right" };
+    if (env.has("shapes")) {
+      ui.menu(ins, "shapes", "Shapes", "Shapes", function () { return ["srect", "soval", "sarrow", "sstar"].map(function (k) { return { pic: k, label: SHAPES[k][0], go: function () { if (putObject(env, k, function (o, x) { x.k = "front"; x.vp = 0.2; x.z = top(env); })) { env.say(SHAPES[k][0] + ": the shape is in front of the text."); } } }; }); });
+      ui.button(ins, "textbox", "Text Box", "Text Box", function () { ui.form("Text Box", [{ k: "t", label: "Words in the box", type: "text", v: "", wide: true }], function (v) { if (putObject(env, "stext", function (o, x) { x.k = "front"; x.tx = v.t.trim(); x.vp = 0.2; x.z = top(env); })) { env.say("The text box is in front of the text."); } }, { check: function (v) { return v.t.trim() ? "" : "Type the words first."; } }); });
+    }
+    if (env.has("excel")) {   // cfg.excel: {"chart": name, "cells": [[...]]}
+      ui.menu(ins, "excel", "Paste from Excel", "Paste from Excel", function () {
+        var e = env.cfg.excel, l = [];
+        if (e.chart) { l.push({ pic: e.chart, label: "The chart", go: function () { if (putObject(env, e.chart, function (o, x) { o.wrap = "line"; })) { env.say("The chart is on your page, and it is selected."); } } }); }
+        if (e.cells) { l.push({ label: "The cells A1 to " + "ABCDEF".charAt(e.cells[0].length - 1) + e.cells.length, go: function () {
+          env.ready();
+          var t = W.newTable(e.cells[0].length, e.cells.length), res;
+          t.cells.forEach(function (x) { x.p.t = e.cells[x.r][x.c]; });
+          fitTo(t, Math.min(16, roomFor(env.paras, K.find(env.paras, env.sel.a).i)));
+          res = K.putTable(env.paras, env.sel.b, t);
+          if (!res) { env.say("Click outside the table first.", true); return; }
+          env.swapKeep(res.paras); var a = K.placeOfPara(env.paras, res.at); env.sel = { a: a, b: a }; env.draw(); env.showSel(); env.say("The cells are a table on your page.");
+        } }); }
+        return l;
+      });
+    }
+    if (env.has("shot")) { ui.menu(ins, "shot", "Screenshot of a window", "Screenshot", function () { return env.cfg.shots.map(function (k) { return { pic: k, label: DRAWN[k][0], go: function () { if (putObject(env, k, function () {})) { env.say("The screenshot is on your page, and it is selected."); } } }; }); }); }
+    if (env.has("pane")) { ui.button(ins, "pane", "Selection Pane", "Selection Pane", function () { if (ui.start("pane", "Selection Pane")) { pane(); } }); }
+    if (env.has("picsize")) {
+      ui.button(fmt, "picsize", "Size", "Layout: Size", function () {
+        var o = env.pics.at(), spot = env.sel; if (!o) { return; }
+        var x = readX(o), p = W.PICS[o.name], ratio = o.w / o.h, tie = function (from) { return function (q) { if (!q.lock.checked) { return; } if (from === "w" && Number(q.w.value) > 0) { q.h.value = r2(Number(q.w.value) / ratio); } if (from === "h" && Number(q.h.value) > 0) { q.w.value = r2(Number(q.h.value) * ratio); } }; };
+        ui.form("Layout: Size", [{ k: "h", label: "Height", type: "num", v: o.h, unit: "cm", max: 20, change: tie("h") }, { k: "w", label: "Width", type: "num", v: o.w, unit: "cm", max: 16, change: tie("w") }, { k: "lock", label: "Lock aspect ratio", type: "tick", v: true }].concat(env.has("rotate") ? [{ k: "r", label: "Rotation", type: "num", v: x.r || 0, unit: "\u00b0", max: 359 }] : []), function (v) {
+          env.sel = spot;
+          onPic(env, function (q, y) { q.w = Number(v.w); q.h = Number(v.h); if (v.r !== undefined) { y.r = Math.round(v.r) % 360; } }, "The picture is " + r2(v.w) + " cm wide and " + r2(v.h) + " cm high" + (v.r ? ", turned by " + Math.round(v.r) + " degrees" : "") + ".");
+        }, { check: function (v) { return v.w < 0.5 || v.h < 0.5 ? "Type a size of 0.5 cm or more." : ""; }, note: "The first size of this picture is " + p[1] + " cm wide and " + p[2] + " cm high." });
+      });
+    }
+    if (env.has("rotate")) {
+      ui.menu(fmt, "rotate", "Rotate", "Rotate", function () {
+        var by = function (d) { return function () { onPic(env, function (o, x) { x.r = ((x.r || 0) + d + 360) % 360; }, d > 0 ? "The picture is turned to the right." : "The picture is turned to the left."); }; }, flip = function (k, t) { return function () { onPic(env, function (o, x) { x[k] = !x[k]; }, t); }; };
+        return [{ label: "Rotate Right 90\u00b0", go: by(90) }, { label: "Rotate Left 90\u00b0", go: by(-90) }, { label: "Flip Vertical", go: flip("fv", "The picture is flipped: top and bottom have changed places.") }, { label: "Flip Horizontal", go: flip("fh", "The picture is flipped: left and right have changed places.") }];
+      });
+    }
+    if (env.has("picwrap")) {
+      ui.menu(fmt, "picwrap", "Wrap Text", "Wrap Text", function () {
+        var o = env.pics.at(), now = o && wrapOf(o);
+        return Object.keys(WRAP).map(function (k) { return { label: WRAP[k], on: now === k, go: function () { if (k !== "line") { toStart(env); } onPic(env, function (q, x) { setWrap(q, x, k); if (k === "front" || k === "behind") { x.z = x.z || top(env); } }, "Wrap Text: " + WRAP[k] + "."); } }; });
+      });
+    }
+    if (env.has("position")) {
+      ui.button(fmt, "position", "Position", "Layout: Position", function () {
+        var o = env.pics.at(), spot = env.sel, x = o && readX(o), k = o && wrapOf(o);
+        if (!o) { return; }
+        if (k === "line") { env.say("This picture is in line with the text, like a letter. Choose another Wrap Text first.", true); return; }
+        var side = k === "square" || k === "tight", ha = side ? x.hp ? "abs" : o.wrap : x.ha || "abs";
+        if (k === "top" && !x.ha) { ha = "left"; }
+        ui.form("Layout: Position", [{ k: "ha", label: "Alignment", type: "pick", v: ha, opts: [["left", "Left"], ["center", "Centered"], ["right", "Right"], ["abs", "Absolute position"]], sub: "Horizontal" }, { k: "hr", label: "Relative to", type: "pick", v: x.hr || "column", opts: [["margin", "Margin"], ["column", "Column"]] }, { k: "hp", label: "Absolute position", type: "num", v: x.hp || 0, unit: "cm", max: 15 },
+          { k: "vp", label: "Absolute position", type: "num", v: x.vp || 0, unit: "cm below the top of the paragraph", max: 15, sub: "Vertical" }], function (v) {
+          env.sel = spot; toStart(env);
+          onPic(env, function (q, y) {
+            y.hr = v.hr; y.vp = r2(v.vp); y.hp = v.ha === "abs" ? r2(v.hp) : 0;
+            if (side) { q.wrap = v.ha === "right" ? "right" : "left"; } else { y.ha = v.ha === "abs" ? "" : v.ha; }
+          }, "The picture has a new place.");
+        }, { check: function (v) { return side && v.ha === "center" ? "On this page, a centered picture needs Top and Bottom." : ""; }, note: "0 cm below the paragraph: the top of the picture is level with the first line." });
+      });
+    }
+    if (env.has("corrections")) {
+      ui.button(fmt, "corrections", "Corrections", "Picture Corrections", function () {
+        var o = env.pics.at(), spot = env.sel, x; if (!o) { return; } x = readX(o);
+        ui.form("Picture Corrections", [{ k: "br", label: "Brightness", type: "num", v: x.br || 0, unit: "%", min: -100, max: 100 }, { k: "ct", label: "Contrast", type: "num", v: x.ct || 0, unit: "%", min: -100, max: 100 }], function (v) {
+          env.sel = spot; onPic(env, function (q, y) { y.br = Math.round(v.br); y.ct = Math.round(v.ct); }, "Brightness " + Math.round(v.br) + "%, contrast " + Math.round(v.ct) + "%.");
+        }, { note: "0% is the picture as it was. A number below 0 makes it darker, or its colors closer together." });
+      });
+    }
+    if (env.has("shapes")) {
+      ui.menu(fmt, "fill", "Shape Fill", "Shape Fill", function () { return Object.keys(FILLS).map(function (k) { return { label: FILLS[k][0], go: function () { onPic(env, function (o, x) { if (SHAPES[o.name]) { x.fill = k; } }, "The fill is " + FILLS[k][0] + "."); } }; }); });
+      ui.button(fmt, "words", "Edit Text", "Edit Text", function () { var o = env.pics.at(), spot = env.sel; if (!o || !SHAPES[o.name]) { return; } ui.form("Edit Text", [{ k: "t", label: "Words in the shape", type: "text", v: readX(o).tx || "", wide: true }], function (v) { env.sel = spot; onPic(env, function (q, x) { x.tx = v.t.trim(); }, "The words are in the shape."); }); });
+    }
+    function names() { var n = {}; return W.pictures(env.paras).map(function (q) { var l = W.PICS[q.pic.name][0], x = readX(q.pic); n[l] = (n[l] || 0) + 1; return { q: q, x: x, label: l + (n[l] > 1 ? " " + n[l] : "") + (x.tx ? ": " + x.tx : "") }; }); }
+    function pane(note) {   // the list of all objects, the front one at the top
+      var box = env.toolBox, list = names().sort(function (a, b) { return (b.x.k === "behind" ? -99 : 0) + (b.x.z || 0) - (a.x.k === "behind" ? -99 : 0) - (a.x.z || 0); }), menu = el("div", "wd-form"), row = el("p", "wd-savebox-buttons"), msg = el("p", "wd-savebox-msg");
+      Array.prototype.slice.call(box.children, 1).forEach(function (c) { box.removeChild(c); });
+      msg.setAttribute("role", "alert");
+      box.appendChild(el("p", "wd-form-note", list.length ? "Tick the objects. The object at the top of the list is in front." : "There are no objects on this page yet."));
+      list.forEach(function (n, k) { var l = el("label", "wd-tick"), i = el("input"); i.type = "checkbox"; i.setAttribute("data-k", "o" + k); l.appendChild(i); l.appendChild(el("span", null, n.label + (n.x.g ? " (Group " + n.x.g + ")" : ""))); n.box = i; menu.appendChild(l); });
+      box.appendChild(menu); box.appendChild(msg); box.appendChild(row);
+      if (note) { env.say(note); }
+      var run = function (least, fn, say) { return function () {
+        var on = list.filter(function (n) { return n.box.checked; }), next = env.paras;
+        on.forEach(function (n) { if (n.x.g) { list.forEach(function (m) { if (m.x.g === n.x.g && on.indexOf(m) < 0) { on.push(m); } }); } });   // a group stays together
+        if (on.length < least) { msg.textContent = least > 1 ? "Tick two or more objects first." : "Tick an object first."; return; }
+        if (on.some(function (n) { return wrapOf(n.q.pic) === "line"; })) { msg.textContent = "An object in line with the text cannot be in a group or a layer. Choose another Wrap Text for it."; return; }
+        var g = String(1 + list.reduce(function (m, n) { return Math.max(m, Number(n.x.g) || 0); }, 0)), zs = list.map(function (n) { return n.x.z || 0; }), hi = Math.max.apply(null, zs), lo = Math.min.apply(null, zs);
+        on.forEach(function (n, k) { fn(n.x, g, hi + on.length - k, lo - 1 - k); var o = writeX(n.q.pic, n.x); next = W.reshape(next, n.q.pos, n.q.pos + 1, function (l) { return K.withPic(l, o); }); });
+        env.swapKeep(next); env.draw(); pane(say);
+      }; };
+      env.toolButton(row, "Group", true, run(2, function (x, g) { x.g = g; }, "The objects are one group."));
+      env.toolButton(row, "Ungroup", false, run(1, function (x) { delete x.g; }, "The objects are single again."));
+      env.toolButton(row, "Bring to Front", false, run(1, function (x, g, hi) { x.z = hi; if (x.k === "behind") { x.k = "front"; } }, "It is in front of the other objects."));
+      env.toolButton(row, "Send to Back", false, run(1, function (x, g, hi, lo) { x.z = lo; }, "It is behind the other objects."));
+      env.toolButton(row, "Close", false, function () { env.shutTool(!env.touchy()); });
+    }
+    if (ins.children.length > 1) { bars.appendChild(ins); }
+    if (!any || fmt.children.length < 2) { return null; }
+    fmt.hidden = true; bars.appendChild(fmt);
+    return function () { var o = env.pics.at(), shape = o && SHAPES[o.name]; fmt.hidden = !o; ["fill", "words"].forEach(function (k) { if (B[k]) { B[k].hidden = !shape; } }); if (B.corrections) { B.corrections.hidden = !!shape; } };
+  });
+  function top(env) { return 1 + W.pictures(env.paras).reduce(function (m, q) { return Math.max(m, readX(q.pic).z || 0); }, 0); }
+
+  /* The picture "name" is as in "is": width, height (cm), stretched, rotate (degrees), flip ("", "h", "v"), wrap, side (left, center, right), rel (margin, column), below (cm below the top of the paragraph), left (cm),
+     brightness, contrast, in (it is anchored in the paragraph that starts with these words), words, fill, group (it is in one group with this object), above (it is in front of this object), count, alt */
+  MORE.checks.pic_is = function (c, paras) {
+    var all = W.pictures(paras), mine = all.filter(function (q) { return q.pic.name === c.name && (!c.says || K.loose(readX(q.pic).tx || "") === K.loose(c.says)); }), is = c.is, out = "";
+    if (!mine.length) { return "is not on your page"; }
+    mine.some(function (q, n) {
+      var o = q.pic, x = readX(o), bad = "", k = wrapOf(o), side = k === "square" || k === "tight" ? x.hp ? "" : o.wrap : x.ha || (k === "top" ? "left" : ""), get = function (name) { return all.filter(function (y) { return y.pic.name === name; })[0]; };
+      Object.keys(is).some(function (w) {
+        var v = is[w], p = paras[q.i], y;
+        if (w === "width" && Math.abs(o.w - v) > 0.051) { bad = "is " + o.w + " cm wide"; } else if (w === "height" && Math.abs(o.h - v) > 0.051) { bad = "is " + o.h + " cm high"; }
+        else if (w === "stretched" && W.isStretched(o) !== v) { bad = v ? "is not stretched" : "is stretched"; }
+        else if (w === "rotate" && (x.r || 0) % 360 !== v) { bad = x.r ? "is turned by " + x.r + "\u00b0" : "is not turned"; }
+        else if (w === "flip" && (x.fh ? "h" : "") + (x.fv ? "v" : "") !== v) { bad = x.fh || x.fv ? "is flipped " + (x.fh && x.fv ? "both ways" : x.fh ? "horizontally" : "vertically") : "is not flipped"; }
+        else if (w === "wrap" && k !== v) { bad = "is " + WRAP[k]; }
+        else if (w === "side" && side !== v) { bad = side ? "is on the " + side : "is not lined up with a side"; }
+        else if (w === "rel" && (x.hr || "column") !== v) { bad = "is lined up with the " + (x.hr || "column"); }
+        else if (w === "below" && Math.abs((x.vp || 0) - v) > 0.051) { bad = "is " + (x.vp || 0) + " cm below the top of the paragraph"; }
+        else if (w === "left" && (x.ha || Math.abs((x.hp || 0) - v) > 0.051)) { bad = "is " + (x.ha ? "lined up " + x.ha : (x.hp || 0) + " cm from the left"); }
+        else if (w === "brightness" && (x.br || 0) !== v) { bad = "has a brightness of " + (x.br || 0) + "%"; } else if (w === "contrast" && (x.ct || 0) !== v) { bad = "has a contrast of " + (x.ct || 0) + "%"; }
+        else if (w === "in" && K.loose(p.t.replace(/\ufffc/g, "")).indexOf(K.loose(v)) !== 0) { bad = "is in another paragraph"; }
+        else if (w === "at_start" && q.o) { bad = "is not at the start of the paragraph"; }
+        else if (w === "words" && K.loose(x.tx || "") !== K.loose(v)) { bad = x.tx ? "says \u201c" + x.tx + "\u201d" : "has no words"; }
+        else if (w === "fill" && (x.fill || (o.name === "stext" ? "white" : "blue")) !== v) { bad = "is " + (FILLS[x.fill || "blue"][0]).toLowerCase(); }
+        else if (w === "group") { y = get(v); if (!x.g || !y || readX(y.pic).g !== x.g) { bad = "is not in a group with the " + W.PICS[v][0].toLowerCase(); } }
+        else if (w === "above") { y = get(v); if (!y || (x.k === "behind" ? -99 : 0) + (x.z || 0) <= (readX(y.pic).k === "behind" ? -99 : 0) + (readX(y.pic).z || 0)) { bad = "is behind the " + W.PICS[v][0].toLowerCase(); } }
+        else if (w === "count" && mine.length !== v) { bad = "is there " + mine.length + " times"; }
+        else if (w === "alt" && (o.deco || K.loose(o.alt || "").length < 8)) { bad = o.alt ? "has a very short alt text" : "has no alt text"; }
+        return !!bad;
+      });
+      if (!n || !bad) { out = bad; }
+      return !bad;
+    });
+    return out;
   };
 
   MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS;

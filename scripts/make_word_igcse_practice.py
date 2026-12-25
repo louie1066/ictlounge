@@ -58,6 +58,10 @@ def new_document(title):
     for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
         fonts.set(qn(a), "Aptos")
     n.paragraph_format.space_after, n.paragraph_format.line_spacing = Pt(8), 1.15
+    st = d.settings.element   # a file of today's Word, so it does not open in Compatibility Mode
+    for x in st.iter(qn("w:compatSetting")):
+        if x.get(qn("w:name")) == "compatibilityMode":
+            x.set(qn("w:val"), "15")
     c = d.core_properties
     c.title, c.author, c.last_modified_by, c.comments, c.language = title, "Compute Lounge", "Compute Lounge", "", "en-GB"
     c.created = c.modified = datetime.datetime(2026, 12, 26)
@@ -331,8 +335,68 @@ def build(page, title, name):
     print("wrote", name)
 
 
-def TABLE(d, paras, i, numbering, keys):   # Section 5 fills this in
-    raise NotImplementedError
+def TABLE(d, paras, i, numbering, keys):
+    """The table that starts at paragraph i, as a real Word table. Returns the number of the paragraph after it."""
+    cells, w = [], [float(x) for x in paras[i]["c"].split(";")[4].split(",")]
+    head = paras[i]["c"].split(";")[3] == "1"
+    while i < len(paras) and paras[i].get("c") and (not cells or paras[i]["c"].count(";") < 4):
+        place, sh, bd = paras[i]["c"].split(";")[:3]
+        cells.append((*[int(x) for x in place.split(",")], sh, bd, paras[i]))
+        i += 1
+    n = max(r + rs for r, _, rs, *_ in cells)
+    t = d.add_table(rows=n, cols=len(w))
+    t.autofit = False
+    pr = t._tbl.tblPr
+    look = pr.find(qn("w:tblLook"))
+    if look is not None:
+        pr.remove(look)
+    tw_ = pr.find(qn("w:tblW"))
+    tw_.set(qn("w:type"), "dxa")
+    tw_.set(qn("w:w"), str(tw(sum(w))))
+    ind = element("w:tblInd", w=0, type="dxa")
+    lay = pr.find(qn("w:tblLayout"))
+    if lay is not None:
+        lay.addprevious(ind)
+    else:
+        tw_.addnext(ind)
+    for k, c in enumerate(t.columns):
+        c.width = Cm(w[k])
+    for r, c, rs, cs, sh, bd, q in cells:
+        cell = t.cell(r, c)
+        if rs > 1 or cs > 1:
+            cell = cell.merge(t.cell(r + rs - 1, c + cs - 1))
+        cell.width = Cm(sum(w[c:c + cs]))
+        o = words(q.get("f", ""))
+        ws = [float(x) for x in o["bw"].split(",")] if "bw" in o else [0.5] * 4
+        for x in range(r, r + rs):   # every part of a merged cell has the lines
+            tc = t.rows[x]._tr.tc_at_grid_offset(c)
+            pr_ = tc.get_or_add_tcPr()
+            b = element("w:tcBorders")
+            for s, side in ((0, "top"), (1, "left"), (2, "bottom"), (3, "right")):
+                on = "tlbr"[s] in bd
+                element("w:" + side, b, val="single" if on else "nil", **({"sz": round(ws[s] * 8), "space": 0, "color": "000000"} if on else {}))
+            pr_.append(b)
+            if sh != "none":
+                element("w:shd", pr_, val="clear", color="auto", fill=SHADES[sh])
+            if "td" in o:
+                element("w:textDirection", pr_, val="btLr" if o["td"] == "up" else "tbRl")
+            if "va" in o:
+                element("w:vAlign", pr_, val="center" if o["va"] == "m" else "bottom")
+        if "rh" in o:
+            t.rows[r].height = Cm(float(o["rh"]))
+        p = cell.paragraphs[0]
+        for extra in cell.paragraphs[1:]:
+            extra._p.getparent().remove(extra._p)
+        base = keys.get(o.pop("st", None), ("Normal", "", ""))
+        p.style = d.styles[base[0]]
+        for k in ("bw", "td", "va", "rh"):
+            o.pop(k, None)
+        have = words(base[2])
+        shape(p._p.get_or_add_pPr(), " ".join(k if v is True else f"{k}:{v}" for k, v in o.items() if have.get(k) != v), numbering)
+        runs(p, q, base[1])
+    if head:
+        element("w:tblHeader", t.rows[0]._tr.get_or_add_trPr())
+    return i
 
 
 def rtf(name, paras, looks=False):
@@ -379,6 +443,14 @@ def section_4():
     step = exam(4)
     build(step["doc"], "Paper Boat Race (practice)", "section-4-practice.docx")
     build(step["finish"], "Paper Boat Race (model answer)", "section-4-model-answer.docx")
+
+
+def section_5():
+    """Hill Top Kite Festival: the document before and after, and the data."""
+    step = exam(5)
+    build(step["doc"], "Hill Top Kite Festival (practice)", "section-5-practice.docx")
+    (OUT / "kites.csv").write_text("\n".join(step["doc"]["files"][0]["paras"]) + "\n", encoding="utf-8", newline="\r\n")
+    build(step["finish"], "Hill Top Kite Festival (model answer)", "section-5-model-answer.docx")
 
 
 if __name__ == "__main__":

@@ -2183,7 +2183,7 @@
     {
      "type": "code",
      "title": "Exam task: Paper Boat Race",
-     "html": "<p>Finish this leaflet for a race with paper boats.</p><ol><li>The paragraph that starts with <strong>Every June</strong>: a drop cap of <strong>3 lines</strong>. <em>(1 mark)</em></li><li>Sort the four things under <strong>What you need</strong> in <strong>ascending</strong> order. <em>(1 mark)</em></li><li>Make them a list with <strong>square</strong> bullets. The bullets are at <strong>1 cm</strong> and the text at <strong>1.8 cm</strong>. <em>(2 marks)</em></li><li>The three lines under <strong>Prices</strong>: a <strong>decimal</strong> tab stop at <strong>9 cm</strong>. <em>(1 mark)</em></li><li>The six lines under <strong>Rules</strong>: a numbered list that counts <strong>1, 2, 3</strong>. The two lines under <strong>Before the race</strong> and under <strong>On the day</strong> are a sub-list that counts <strong>a, b, c</strong>. <em>(3 marks)</em></li><li>The last paragraph: a <strong>hanging</strong> indent of <strong>2.5 cm</strong> and <strong>12 pt before</strong>. <em>(2 marks)</em></li><li>Save the document as <strong>BOATRACE</strong>, a <strong>Word Document</strong>, in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li></ol>",
+     "html": "<p>Finish this leaflet for a race with paper boats.</p><ol><li>The title: font <strong>Georgia</strong>, <strong>26 pt</strong>. In the first paragraph, make the words <strong>very serious</strong> <strong>bold and italic</strong>. <em>(2 marks)</em></li><li>The paragraph that starts with <strong>Every June</strong>: a drop cap of <strong>3 lines</strong>. <em>(1 mark)</em></li><li>Sort the four things under <strong>What you need</strong> in <strong>ascending</strong> order. <em>(1 mark)</em></li><li>Make them a list with <strong>square</strong> bullets. The bullets are at <strong>1 cm</strong> and the text at <strong>1.8 cm</strong>. <em>(2 marks)</em></li><li>The three lines under <strong>Prices</strong>: a <strong>decimal</strong> tab stop at <strong>9 cm</strong>. <em>(1 mark)</em></li><li>The six lines under <strong>Rules</strong>: a numbered list that counts <strong>1, 2, 3</strong>. The two lines under <strong>Before the race</strong> and under <strong>On the day</strong> are a sub-list that counts <strong>a, b, c</strong>. <em>(3 marks)</em></li><li>The last paragraph: a <strong>hanging</strong> indent of <strong>2.5 cm</strong> and <strong>12 pt before</strong>. <em>(2 marks)</em></li><li>Save the document as <strong>BOATRACE</strong>, a <strong>Word Document</strong>, in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li></ol>",
      "doc": {
       "paras": [
        {
@@ -2219,6 +2219,8 @@
        "Good luck\tNobody goes home without a prize. The smallest boat, the strangest boat and the boat that sinks first all win something."
       ],
       "tools": [
+       "biu",
+       "font",
        "bullets",
        "indent",
        "tabs",
@@ -2238,6 +2240,26 @@
      },
      "hint": "Select only the lines that each step names. Sort first, then add the bullets. Save last.",
      "checks": [
+      {
+       "type": "format",
+       "label": "The title is Georgia, 26 pt",
+       "fail": "The title is {got}.",
+       "para": 1,
+       "is": {
+        "font": "Georgia",
+        "size": 26
+       }
+      },
+      {
+       "type": "format",
+       "label": "“very serious” is bold and italic",
+       "fail": "“very serious” is {got}.",
+       "words": "very serious",
+       "is": {
+        "bold": true,
+        "italic": true
+       }
+      },
       {
        "type": "para",
        "label": "The first paragraph has a drop cap of 3 lines",
@@ -2373,6 +2395,8 @@
       }
      ],
      "solution": [
+      "Select the title. Georgia, 26.",
+      "Select very serious. Click Bold and Italic.",
       "Click in the first paragraph. Drop Cap: Dropped, 3 lines.",
       "Select the four things. Sort: Text, Ascending.",
       "Bullets: square. Adjust List Indents: 1 and 1.8.",
@@ -2386,10 +2410,29 @@
       "paras": [
        {
         "t": "Paper Boat Race",
-        "look": "b s:22"
+        "m": [
+         [
+          15,
+          "b s:26 f:georgia"
+         ]
+        ]
        },
        {
         "t": "Every June, a hundred paper boats race across Mill Lake. The boats are small, but the captains are very serious. Last year the winner was a boat made from a pizza box.",
+        "m": [
+         [
+          99,
+          ""
+         ],
+         [
+          12,
+          "b i"
+         ],
+         [
+          56,
+          ""
+         ]
+        ],
         "f": "dc:3"
        },
        {
@@ -2477,7 +2520,7 @@
     {
      "type": "learn",
      "title": "Now try it in Word",
-     "html": "<p>Do the same task in the real program.</p><ol><li>Download the practice file and open it in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the seven steps of the exam task above.</li><li>Click <strong>¶</strong> and check that there is only one tab in each line.</li></ol>",
+     "html": "<p>Do the same task in the real program.</p><ol><li>Download the practice file and open it in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the eight steps of the exam task above.</li><li>Click <strong>¶</strong> and check that there is only one tab in each line.</li></ol>",
      "practice": true,
      "after": "<p>Compare your document with the model answer. Click in each part and look at its settings.</p>"
     }
