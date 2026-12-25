@@ -153,17 +153,26 @@ async def main():
             async def open4(i):
                 await grid4(i)
                 if not await pg.is_visible(CUR + ".ppt-sheet"): await press(t4 + ".ppt-pb-cdata")
+            pasted = []
             box4 = lambda r, c: press(CUR + f".ppt-dcell >> nth={(r - 1) * 4 + c - 1}")
             async def cut4(what, k): await box4(*((k, 1) if what == "row" else (1, k))); await press(CUR + (".ppt-delrow" if what == "row" else ".ppt-delcol"))
             async def chart_line(l):   # True when it was a line about charts
-                m = re.match(r"\[Insert (Column|Pie) Chart on slide (\d+)\]$", l)
+                m = re.match(r"\[Insert (Column|Pie|Clustered Column|Stacked Column|Clustered Bar|Stacked Bar) Chart on slide (\d+)\]$", l)   # the longer names: PowerPoint for IGCSE ICT, Section 4
                 if m:
                     if await pg.get_attribute(thumb(int(m[2]) - 1), "aria-current") is None: await press(thumb(int(m[2]) - 1))
-                    await press(CUR + ".ppt-rb-chart"); await press(CUR + f"[data-pick={m[1].lower()}]"); return True
+                    await press(CUR + ".ppt-rb-chart"); await press(CUR + f"[data-pick={ {'Clustered Column': 'column', 'Stacked Column': 'stack', 'Clustered Bar': 'bar', 'Stacked Bar': 'sbar'}.get(m[1], m[1].lower())}]"); return True
+                m = re.match(r"\[Data file (.+\.csv): copy columns ([A-H, and]+)(?:, rows ([\d, and]+))?\]$", l)
+                if m:   # the grid is open: select, Copy, Paste. The next line, Fill in, then only takes away what is left of the sample
+                    f = next(f for f in st["deck"]["sheets"] if f["name"] == m[1]); await press(CUR + ".ppt-df-open")
+                    if len(st["deck"]["sheets"]) > 1: await press(CUR + f".ppt-df-name[data-file='{m[1]}']")
+                    for c in re.findall(r"\b[A-H]\b", m[2]): await press(CUR + f"[data-col='{'ABCDEFGH'.index(c)}']")
+                    for r in range(len(f["rows"])):
+                        if m[3] and str(r + 1) not in re.findall(r"\d+", m[3]): await press(CUR + f"[data-row='{r}']")
+                    await press(CUR + ".ppt-df-copy"); await press(CUR + ".ppt-df-paste"); await press(CUR + ".ppt-df-open"); pasted.append(l); return True
                 m = re.match(r"\[Fill in Chart 1, slide (\d+): (.+)\]$", l)
                 if m:   # type over the sample, a click for each cell, then delete what is left
                     await open4(int(m[1]) - 1); rows = [[x.strip().replace("(empty)", "") for x in r.split("|")] for r in m[2].split(" / ")]
-                    for r, row in enumerate(rows, 1):
+                    for r, row in enumerate(rows if not pasted else [], 1):
                         for c, x in enumerate(row, 1):
                             if x: await box4(r, c); await pg.keyboard.type(x)
                     for r in range(5, len(rows), -1): await cut4("row", r)
@@ -179,6 +188,11 @@ async def main():
                 for w in m[2].split(", "):
                     if w.startswith("Delete"): await open4(int(m[1]) - 1); await cut4(w.split()[1], int(w[-1]) if w[-1].isdigit() else "ABCD".index(w[-1]) + 1)
                     elif w.startswith("Type"): await press(t4 + ".ppt-pb-ctype"); await pick7(w[5:])
+                    elif " axis title " in w: await press(t4 + ".ppt-pb-ctitles"); await pg.fill(CUR + f"[data-ax={'vt' if w.startswith('Value') else 'ct'}]", w.split(" axis title ")[1]); await press(CUR + ".ppt-axis-ok")
+                    elif w.startswith("Scale"):
+                        await press(t4 + ".ppt-pb-cscale")
+                        for k, v in zip(("mn", "mx", "mu"), re.findall(r"[\d.]+", w)): await pg.fill(CUR + f"[data-ax={k}]", v)
+                        await press(CUR + ".ppt-axis-ok")
                     elif w.startswith("Title"): await press(t4 + ".ppt-pb-ctitle"); await pg.fill(CUR + ".ppt-titlefield input", w[6:]); await press(CUR + ".ppt-title-ok")
                     elif w.startswith("Data Labels"): await press(t4 + ".ppt-pb-celems"); await pick7(w[12:])
                     else: raise SystemExit("no hands for: " + w)

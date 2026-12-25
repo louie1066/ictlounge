@@ -6938,7 +6938,7 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
 # From Section 6: shape (one of the objects "of" on slide "slide" is as asked, with any of PPT_SHAPE_KEYS, see badShape), shapes (how many objects "of", and the same keys for all of them), row (the
 # objects "of" are in a line, "how", with equal "gaps": "across" or "down", and the words in "order") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access", "presenter", "rehearse", "print", "pdf", "source", "master", "follows", "room", "exact", "points", "tidy", "alttext", "cells"}
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access", "presenter", "rehearse", "print", "pdf", "source", "master", "follows", "room", "exact", "points", "tidy", "alttext", "cells", "plot"}
 PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
             "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat", "tap": "Tap"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
 PPT_PIC_KEYS = {"gone", "whole", "inside", "clear", "min_w", "max_w", "box", "side", "level", "crop", "deco", "alt", "described"}
@@ -6949,7 +6949,11 @@ PPT_PAINTS = {"teal": "#156082", "deep": "#0a3041", "white": "#ffffff", "paleyel
 # PowerPoint for IGCSE ICT Section 3 (see part 3 at the top of js/powerpoint-igcse.js): more shapes, as SHAPES there, more keys of shapes, pictures and tables, and the keys of its checks
 PPT_MORE_SHAPES = {"line": ("Line", (0, 0, 1, 1)), "arrow": ("Arrow", (0, 0, 1, 1)), "crect": ("Rectangular Callout", (0, 0, 1, 1)), "cround": ("Rounded Callout", (0.03, 0.03, 0.97, 0.97)), "coval": ("Oval Callout", (0.146, 0.146, 0.854, 0.854))}
 PPT_MORE_KEYS = {"lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty"}
-PPT_MORE_CHECKS = {"exact": {"of", "w", "h", "x", "y", "says", "fill", "line", "wt", "whole", "straight"}, "points": {"of", "to", "at", "part", "from"}, "tidy": set(), "alttext": {"of", "is", "min", "deco"}, "cells": {"of", "is", "shade", "valign"}}
+PPT_MORE_CHECKS = {"exact": {"of", "w", "h", "x", "y", "says", "fill", "line", "wt", "whole", "straight"}, "points": {"of", "to", "at", "part", "from"}, "tidy": set(), "alttext": {"of", "is", "min", "deco"}, "cells": {"of", "is", "shade", "valign"},
+                   "plot": {"kind", "cells", "title", "cat", "val", "min", "max", "unit"}}
+# Section 4 (part 4 there): more kinds of chart, more keys of a chart, and data files to copy from ("sheets" in a deck)
+PPT_MORE_CHARTS = {"column": "Clustered Column", "stack": "Stacked Column", "bar": "Clustered Bar", "sbar": "Stacked Bar", "pie": "Pie"}   # as CHARTS there
+PPT_CHART_MORE_KEYS = {"ct", "vt", "mn", "mx", "mu", "lk"}
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
 PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Table Grid"}   # as TSTYLES there
@@ -7070,6 +7074,9 @@ def ppt_deck_problem(deck):
         return '"deck" needs "slides": a list of slides'
     if not PPT_MASTER.fullmatch(deck.get("master", "")):
         return f'the "master" is not as js/powerpoint-igcse.js writes it: {deck["master"]}'
+    for f in deck.get("sheets", []):   # PowerPoint for IGCSE ICT, Section 4: data files
+        if set(f) != {"name", "rows"} or not re.fullmatch(r"[a-z0-9-]+\.csv", f["name"]) or not 2 <= len(f["rows"]) <= 10 or not 2 <= len(f["rows"][0]) <= 8 or any(len(r) != len(f["rows"][0]) or any(not isinstance(c, str) or "," in c for c in r) for r in f["rows"]):
+            return f'a data file needs a "name" that ends in .csv, and 2 to 10 "rows" of 2 to 8 words or numbers as text, with no commas: {f}'
     for n, s in enumerate(slides, 1):
         if s.get("layout") not in PPT_LAYOUTS:
             return f'slide {n} needs a "layout" from {", ".join(PPT_LAYOUTS)}'
@@ -7098,8 +7105,8 @@ def ppt_deck_problem(deck):
                 return f"slide {n} has a table that js/powerpoint-course.js does not know: {p}"
         for p in (p for p in s.get("pics", []) if "chart" in p):
             t = p.get("data")
-            if p["chart"] not in PPT_CHARTS or not t or not 2 <= len(t) <= 7 or not 2 <= len(t[0]) <= 4 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w", "h"} <= set(p) \
-                    or set(p) - {"chart", "id", "x", "y", "w", "h", "data", "title", "lab", "leg", "alt", "deco", "box", "grp"} or p.get("lab", "") not in ("", "value", "percent") or p.get("lab") == "percent" and p["chart"] != "pie" or p["w"] < 6 or p["h"] < 5:
+            if p["chart"] not in PPT_CHARTS | PPT_MORE_CHARTS or not t or not 2 <= len(t) <= 7 or not 2 <= len(t[0]) <= 4 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w", "h"} <= set(p) \
+                    or set(p) - {"chart", "id", "x", "y", "w", "h", "data", "title", "lab", "leg", "alt", "deco", "box", "grp"} - PPT_CHART_MORE_KEYS or p.get("lab", "") not in ("", "value", "percent") or p.get("lab") == "percent" and p["chart"] != "pie" or p["w"] < 6 or p["h"] < 5:
                 return f"slide {n} has a chart that js/powerpoint-course.js does not know: {p}"
         if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp", "lk"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
             return f'slide {n} has a picture that needs a "pic" from {", ".join(PPT_PICS)}, and "x", "y", "w" and "h" in cm'
@@ -7193,7 +7200,7 @@ def load_pycourse(slug):
                     if check["type"] in ("master", "follows", "room") and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "want" if check["type"] == "master" else "slides" if check["type"] == "follows" else "type"} or check["type"] == "master" and not (check.get("want") and PPT_MASTER.fullmatch(check["want"]))
                                                                                                 or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message and a \"want\" as a master text, and only js/powerpoint-igcse.js knows it")
-                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] != "tidy" and not check.get("slide") or check["type"] not in ("tidy", "cells") and not check.get("of")
+                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] != "tidy" and not check.get("slide") or check["type"] not in ("tidy", "cells", "plot") and not check.get("of")
                                                                                              or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message, \"slide\", \"of\" and only its own keys, and only js/powerpoint-igcse.js knows it")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
@@ -8200,6 +8207,114 @@ def ppt_text_wide(t, em):
     return sum(0.3 if re.match(r"[iljtfrI.,:;'!|()\[\] ]", c) else 0.86 if re.match(r"[mwMW@%]", c) else 0.64 if re.match(r"[A-Z]", c) else 0.54 for c in t) * em
 
 
+def ppt_axis(o, nums):
+    """The scale of a chart: (lowest, highest, step, marks). As axisOf() in js/powerpoint-igcse.js."""
+    nice = lambda v: (lambda p: (1 if v / p <= 1.0001 else 2 if v / p <= 2.0001 else 5 if v / p <= 5.0001 else 10) * p)(10 ** math.floor(math.log10(v) + 1e-9))   # noqa: E731
+    rows = [[v for v in r if v is not None] for r in nums]
+    most = max([0, *((sum(r) if o["chart"] in ("stack", "sbar") else max([0, *r])) for r in rows)])
+    lo = o.get("mn", 0)
+    hi = o["mx"] if o.get("mx", 0) > lo else 0
+    step = o.get("mu") or nice(max((hi or max(most, lo)) - lo, 1e-6) / 5)
+    hi = hi or lo + max(1, math.ceil((most - lo) / step - 1e-9)) * step
+    marks, k = [], 0
+    while lo + k * step <= hi + 1e-9 and k <= 50:
+        marks.append(math.floor((lo + k * step) * 100 + 0.5) / 100)
+        k += 1
+    return lo, hi, step, marks
+
+
+def ppt_is_plot(o):
+    """A chart with parts that only PowerPoint for IGCSE ICT has. As isPlot() in js/powerpoint-igcse.js."""
+    return o["chart"] != "pie" and (o["chart"] != "column" or any(o.get(k) not in (None, "") for k in ("ct", "vt", "mn", "mx", "mu")))
+
+
+def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines):
+    """The axes, the bars and the axis titles of a chart. As plot() in js/powerpoint-igcse.js, with the same names."""
+    num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
+    w, side, pile, lab = o["w"], o["chart"] in ("bar", "sbar"), o["chart"] in ("stack", "sbar"), o.get("lab", "")
+    lo, hi, _, steps = ppt_axis(o, nums)
+    marks, count = [f"{v:g}" if v < 1e6 else str(int(v)) for v in steps], len(names)
+    low, tall = (o.get("vt"), o.get("ct")) if side else (o.get("ct"), o.get("vt"))
+    x0, x1, low_y = 0.95 if tall else 0.25, w - 0.2, end - 0.12
+    fit = lambda v: max(lo, min(hi, v))   # noqa: E731
+
+    def rect(j, a, b, c, d):
+        if c > 0.004 and d > 0.004:
+            out.append(f'<rect class="ppt-c{j + 1}" x="{num(a)}" y="{num(b)}" width="{num(c)}" height="{num(d)}"/>')
+
+    def grid(i, d):
+        out.append(f'<path class="ppt-gridline{"" if i else " is-axis"}" d="{d}"/>')
+
+    def in_lab(a, b, v):
+        out.append(f'<text class="ppt-inlab" x="{num(a)}" y="{num(b)}" font-size="{num(em)}" text-anchor="middle">{num(v)}</text>')
+    if low:
+        end -= 0.85
+    if side:
+        room = min(w * 0.38, max(wide(r[0].strip(), em) for r in rows))
+        cats = [cut(r[0].strip(), room + 0.01, em) for r in rows]
+        x0 += room + 0.15
+        x1 -= max(wide("" if v is None else num(v), em) for r in nums for v in r) + 0.2 if lab and not pile else wide(marks[-1], em) / 2
+        end -= 0.86
+        top += 0.2
+        along = lambda v: x0 + (fit(v) - lo) / (hi - lo) * (x1 - x0)   # noqa: E731
+        band = (end - top) / len(rows)
+        thick = band * 0.66 / (1 if pile else count)
+        for i, v in enumerate(steps):
+            grid(i, f"M{num(along(v))} {num(top)}V{num(end)}")
+            txt(along(v), end + 0.72, marks[i], "middle")
+        for i, r in enumerate(nums):
+            foot, total = end - band * (i + 0.17), 0
+            for j, v in enumerate(r):
+                if v is None:
+                    continue
+                a, b, y1 = along(total if pile else lo), along(total + v if pile else v), foot - thick * (1 if pile else j + 1)
+                total += v
+                rect(j, a, y1, b - a, thick * (1 if pile or count == 1 else 0.92))
+                if lab and not pile:
+                    txt(b + 0.15, y1 + thick / 2 + em * 0.36, num(v), "start")
+                elif lab and b - a > wide(num(v), em):
+                    in_lab((a + b) / 2, y1 + thick / 2 + em * 0.36, v)
+            txt(x0 - 0.15, end - band * (i + 0.5) + em * 0.36, cats[i], "end")
+    else:
+        x0 += max(wide(t, em) for t in marks) + 0.15
+        band = (x1 - x0) / len(rows)
+        bar, under = band * 0.66 / (1 if pile else count), cat_lines(band)
+        end -= max(len(x) for x in under) * 0.76 + 0.1
+        top += 0.85 if lab and not pile else 0.35
+        up = lambda v: end - (fit(v) - lo) / (hi - lo) * (end - top)   # noqa: E731
+        for i, v in enumerate(steps):
+            grid(i, f"M{num(x0)} {num(up(v))}H{num(x1)}")
+            txt(x0 - 0.15, up(v) + em * 0.36, marks[i], "end")
+        for i, r in enumerate(nums):
+            total = 0
+            for j, v in enumerate(r):
+                if v is None:
+                    continue
+                a, b, left = up(total if pile else lo), up(total + v if pile else v), x0 + band * (i + 0.17) + (0 if pile else bar * j)
+                total += v
+                rect(j, left, b, bar * (1 if pile or count == 1 else 0.92), a - b)
+                if lab and not pile:
+                    txt(left + bar / 2, b - 0.2, num(v), "middle")
+                elif lab and a - b > em:
+                    in_lab(left + bar / 2, (a + b) / 2 + em * 0.36, v)
+            for j, t in enumerate(under[i]):
+                txt(x0 + band * (i + 0.5), end + 0.72 + j * 0.76, t, "middle")
+    if low:
+        txt((x0 + x1) / 2, low_y, cut(low, x1 - x0, em), "middle")
+    if tall:
+        y = (top + end) / 2
+        out.append(f'<text x="0.75" y="{num(y)}" font-size="{num(em)}" text-anchor="middle" transform="rotate(-90 0.75 {num(y)})">{esc(cut(tall, end - top + 1.2, em))}</text>')
+
+
+def ppt_axis_words(o, nums):
+    """What a screen reader says about the axes. As axisWords() in js/powerpoint-igcse.js."""
+    if not ppt_is_plot(o):
+        return ""
+    num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
+    lo, hi, step, _ = ppt_axis(o, nums)
+    return (f'; title of the category axis: {o["ct"]}' if o.get("ct") else "") + (f'; title of the value axis: {o["vt"]}' if o.get("vt") else "") + (f"; value axis from {num(lo)} to {num(hi)} in steps of {num(step)}" if any(k in o for k in ("mn", "mx", "mu")) else "")
+
+
 def ppt_chart_html(o):
     """One chart on a slide, as picHtml() and chartInside() in js/powerpoint-course.js. The names are the same there."""
     def num(t):
@@ -8213,6 +8328,20 @@ def ppt_chart_html(o):
         while len(t) > 1 and wide(t + "\u2026", em) > room:
             t = t[:-1]
         return t.strip() + "\u2026"
+
+    def cat_lines(band):
+        """The categories, in one or two lines."""
+        under = []
+        for r in rows:
+            line = [""]
+            for t in r[0].split() or [""]:
+                longer = f"{line[-1]} {t}" if line[-1] else t
+                if line[-1] and len(line) < 2 and wide(longer, ct) > band - 0.15:
+                    line.append(t)
+                else:
+                    line[-1] = longer
+            under.append([cut(t, band - 0.1, ct) for t in line])
+        return under
 
     n = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"
     wide, ct, big, w, h, pie, rows, lab = ppt_text_wide, 18 * 0.0353, 24 * 0.0353, o["w"], o["h"], o["chart"] == "pie", o["data"][1:], o.get("lab", "")
@@ -8261,6 +8390,8 @@ def ppt_chart_html(o):
             if said[i - 1]:
                 txt(mx, my + ct * 0.36 * (1 - math.cos(mid)), said[i - 1], "start" if math.sin(mid) > 0.2 else "end" if math.sin(mid) < -0.2 else "middle")
             start = to
+    elif ppt_is_plot(o):
+        ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, ct, cat_lines)
     else:
         raw = most / 5
         p = 10 ** math.floor(math.log10(raw) + 1e-9)
@@ -8271,16 +8402,7 @@ def ppt_chart_html(o):
         x0, x1 = 0.4 + max(wide(t, ct) for t in marks), w - 0.2
         band = (x1 - x0) / len(rows)
         bar = band * 0.66 / len(names)
-        under = []
-        for r in rows:
-            line = [""]
-            for t in r[0].split() or [""]:
-                longer = f"{line[-1]} {t}" if line[-1] else t
-                if line[-1] and len(line) < 2 and wide(longer, ct) > band - 0.15:
-                    line.append(t)
-                else:
-                    line[-1] = longer
-            under.append([cut(t, band - 0.1, ct) for t in line])
+        under = cat_lines(band)
         end -= max(len(x) for x in under) * 0.76 + 0.1
         top += 0.85 if lab else 0.35
         up = lambda v: end - v / (high * step) * (end - top)
@@ -8298,8 +8420,8 @@ def ppt_chart_html(o):
                     txt(x + bar / 2, up(v) - 0.2, n(v), "middle")
             for j, t in enumerate(under[i]):
                 txt(x0 + band * (i + 0.5), end + 0.72 + j * 0.76, t, "middle")
-    words = o.get("alt") or f'{PPT_CHARTS[o["chart"]]} chart{", " + title if title else ""}: ' + "; ".join(
-        (r[0].strip() or "no name") + " " + ", ".join((f"{s} " if len(series) > 1 else "") + (r[i].strip() or "nothing") for i, s in enumerate(series, 1)) for r in rows)
+    words = o.get("alt") or f'{(PPT_MORE_CHARTS | PPT_CHARTS)[o["chart"]]} chart{", " + title if title else ""}: ' + "; ".join(
+        (r[0].strip() or "no name") + " " + ", ".join((f"{s} " if len(series) > 1 else "") + (r[i].strip() or "nothing") for i, s in enumerate(series, 1)) for r in rows) + ppt_axis_words(o, nums)
     said = ' aria-hidden="true"' if o.get("deco") else f' role="img" aria-label="{esc(words)}"'
     return (f'<span class="ppt-pic ppt-chart" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{w / 33.87 * 100:.2f}%;height:{h / 19.05 * 100:.2f}%">'
             f'<svg viewBox="0 0 {w:g} {h:g}"{said}>{"".join(out)}</svg></span>')
