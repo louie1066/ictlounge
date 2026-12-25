@@ -11581,3 +11581,8 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .lossy-picture canvas { display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; border: 1px solid var(--border); }
 .lossy-picture p { margin: 6px 0 0; }
 .lossy-picture .lossy-title { margin: 0 0 6px; font-weight: 700; }
+/* RLE picture tool (js/rle.js, Lossless Compression lesson). The grid comes from .pixelgrid; the code sits beside it. */
+.rle-side { flex: 1 1 240px; min-width: 0; }
+.rle-side p { margin: 0 0 10px; }
+.rle-side .rle-title { margin-bottom: 4px; font-weight: 700; }
+.rle-side .rle-code { padding: 8px 12px; font-family: monospace; overflow-wrap: break-word; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }

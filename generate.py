@@ -3454,6 +3454,9 @@ def lesson_activity_script(lesson):
     # The picture compression tool (data-lossy, Lossy Compression lesson) loads js/lossy.js.
     if "data-lossy" in text:
         scripts += f'<script src="../js/lossy.js?v={asset_version()}" defer></script>'
+    # The RLE picture tool (data-rle, Lossless Compression lesson) loads js/rle.js.
+    if "data-rle" in text:
+        scripts += f'<script src="../js/rle.js?v={asset_version()}" defer></script>'
     # Lessons flagged "calculator" in lessons.json get the floating calculator (see calculator_card).
     if lesson.get("calculator"):
         scripts += '<script src="../js/calculator.js" defer></script>'
