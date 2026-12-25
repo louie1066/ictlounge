@@ -321,3 +321,142 @@ Search note: window 19-23 December. Several pages could not be opened (CISA, Ble
 - Dirty Wrap Linux kernel flaw (CVE-2026-145930): made public 16 December, outside the window; worth a mention if space (https://www.fosslinux.com/165612/dirty-wrap-lets-any-local-user-become-root-on-linux.htm).
 - CISA's 22 December exploited-flaw additions: the CISA page could not be opened.
 - 23 million pound school AI pilot: dates from January 2026.
+
+## Collected 2026-12-25
+
+Search note: window 22-25 December. Hardware and education news was thin (holiday week); several hardware pages could not be opened. Each story was checked on at least one fetched, dated page. Listed roughly by likely reach.
+
+### 1. Dutch court orders Meta to stop selling its camera glasses in the Netherlands
+- Topic: hardware / AI / privacy
+- Story date: 24 December 2026
+- Sources:
+  - https://www.aljazeera.com/news/2026/12/24/dutch-court-orders-meta-to-halt-sales-of-smart-glasses-over-privacy-fears
+  - https://www.abc.net.au/news/2026-12-24/dutch-court-bans-sale-of-meta-glasses/107536098
+- Facts:
+  - The Amsterdam District Court gave an interim ruling ordering Meta to stop selling the glasses in the Netherlands at once.
+  - It also barred Meta from using recordings of people in the Netherlands to train AI.
+  - The court found the glasses look like normal glasses and the recording light is not reliable enough.
+  - Penalties of 100,000 euros a day can apply from 18 January 2027.
+  - Meta disagrees and says it will appeal. The case was brought by the Consumentenbond, Offlimits and The Firewall.
+- Uncertain: the penalty cap differs (Al Jazeera says 10 million euros; ABC says over $16 million, about the same in Australian dollars, currency not clear). Check before quoting.
+- Photo idea: Wikimedia Commons, Ray-Ban Meta glasses on a table, no person wearing them.
+
+### 2. Australian government agencies take services offline over the holidays to block hackers
+- Topic: cybersecurity
+- Story date: 23 December 2026
+- Sources:
+  - https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/ (23 Dec)
+  - https://malaymail.com/news/world/2026/12/24/australian-government-services-go-dark-on-holiday-cyberattack-fears/248286 (AFP, 24 Dec)
+  - https://www.1news.co.nz/2026/12/22/empty-shelves-linger-at-woolworths-as-christmas-shopping-rush-begins/ (context, 22 Dec)
+- Facts:
+  - ASIC (the financial regulator) and the employment ministry are pausing some online services until 4 January as a precaution; no incident is reported at those agencies.
+  - AFP says treasury and tax office services are also affected.
+  - The Australian Signals Directorate counted 1,089 incident reports from 1 July to 21 December, up 70% on a year earlier.
+  - It comes after a wave of attacks, including one on Woolworths that disrupted deliveries and online shopping (8 December attack on Woolworths NZ per 1news).
+- Uncertain: BleepingComputer only details ASIC and the employment ministry. How the Woolworths attack happened is not covered in the pages read.
+- Photo idea: Wikimedia Commons, Parliament House in Canberra, no people.
+
+### 3. Portugal's largest bank restores online banking after a cyberattack
+- Topic: cybersecurity
+- Story date: 24 December 2026 (restored); detected 20 December
+- Sources:
+  - https://greekreporter.com/2026/12/25/portugal-largest-bank-cyberattack-online-banking/
+  - https://www.freemalaysiatoday.com/category/business/2026/12/21/portugal-s-largest-bank-suspends-online-services-after-cyberattack
+- Facts:
+  - Caixa Geral de Depositos took its website and app offline as a precaution; it has 2.6 million digital customers.
+  - Cards and cash machines kept working.
+  - Service was restored on Christmas Eve after about four days; the bank says it found no evidence accounts or data were accessed.
+  - The government waived late penalties for some tax payments; the central bank governor advised keeping some cash at home.
+- Uncertain: who attacked and how; investigation continues.
+- Photo idea: Wikimedia Commons, Caixa Geral de Depositos headquarters building in Lisbon.
+
+### 4. Hackers breach the W3C, the body behind web standards, through its HTML checker
+- Topic: cybersecurity / internet
+- Story date: 21 December 2026 (W3C post); coverage 23 December
+- Sources:
+  - https://w3.org/blog/2026/security-incident-of-19-20-december-2026
+  - https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/
+- Facts:
+  - An attacker used a flaw in the Nu HTML Checker (behind the HTML validator) and moved through other systems over about 32 hours on 19-20 December.
+  - Exposed data includes password hashes, member records, some email, internal documents and source code.
+  - W3C reset all passwords and suspended several validators; it says published specifications were not changed.
+  - People running their own checker should update to version 26.12.22 or later.
+- Uncertain: number of people affected and the attacker's identity.
+- Photo idea: Wikimedia Commons, a screen showing HTML code. Good link to web design lessons.
+
+### 5. Microsoft warns of a Windows file-sharing flaw with no patch yet
+- Topic: cybersecurity (software)
+- Story date: 23 December 2026 (advisory)
+- Sources:
+  - https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html (24 Dec)
+  - https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/ (not opened)
+- Facts:
+  - CVE-2026-126983 affects SMB signing (file sharing) in Windows 11 and Windows Server 2022/2025.
+  - Someone able to intercept the connection could forge traffic and read, change or delete files.
+  - Microsoft says it is public but not known to be exploited; an update is in development.
+  - Temporary fixes include requiring SMB encryption.
+- Uncertain: no patch date. Mainly matters to school and office networks.
+- Photo idea: Wikimedia Commons, network switch with cables.
+
+### 6. Sam Altman asks the US government for a new agency to police powerful AI
+- Topic: AI / policy
+- Story date: 23 December 2026 (post); first pitched about 15 December
+- Sources:
+  - https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/
+  - https://nextgov.com/artificial-intelligence/2026/12/openai-proposes-new-federal-agency-ai-oversight/417797 (15 Dec)
+- Facts:
+  - The OpenAI chief wants an agency focused on the most capable AI labs and systems that could cause catastrophic harm.
+  - Such systems would face shared capability limits and need a safety case to go beyond them.
+  - OpenAI also proposes an international body for common safety standards.
+  - It is a proposal from a company that would be regulated; nothing is law.
+- Uncertain: government response.
+- Photo idea: Wikimedia Commons, US Capitol exterior.
+
+### 7. Cloudflare says calls for emergency cyber help rose about 3,000% in December
+- Topic: cybersecurity / AI
+- Story date: 23 December 2026
+- Sources:
+  - https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/
+  - https://www.unite.ai/cloudflare-reports-ai-attack-surge-targeting-non-production-systems/ (not opened)
+- Facts:
+  - The rise is in calls to its incident response team since 1 December.
+  - Cloudflare links it to attackers using AI agents that work largely on their own.
+  - Test and staging websites are often hit first because they are watched and patched less.
+- Uncertain: Cloudflare's own claim with no base numbers; it also sells protection. Cloudflare's post was not opened.
+- Photo idea: Wikimedia Commons, server room aisle.
+
+### 8. New beta puts Linux on Apple M1 to M6 Macs
+- Topic: hardware / software
+- Story date: 22 December 2026
+- Sources:
+  - https://www.phoronix.com/news/Aurora-Silicon-Beta
+  - https://www.macrumors.com/2026/12/22/linux-beta-supports-macbook-neo-and-m6/
+- Facts:
+  - Aurora Silicon's public beta runs Linux directly on most M1-M6 Macs and the MacBook Neo, alongside macOS.
+  - It builds on the Asahi Linux project and offers six Linux versions.
+  - Hardware support varies by model; developers advise backing up first. Needs macOS 27.2 or later.
+- Uncertain: it is a beta; newest chips have only early support.
+- Photo idea: Wikimedia Commons, MacBook keyboard close-up, no logo.
+
+### 9. California staff propose a $2.5 million fine for Waymo over rides by children
+- Topic: AI / transport
+- Story date: 22 December 2026
+- Sources:
+  - https://www.cpuc.ca.gov/news-and-updates/all-news/cpuc-staff-issue-proposal-penalizing-waymo-millions-for-violations
+  - https://www.thestar.com.my/tech/tech-news/2026/12/23/california-proposes-25-million-penalty-on-waymo-over-transporting-minors (not opened)
+- Facts:
+  - Regulator staff allege 387 breaches of rules on carrying minors in driverless cars, from August 2023 to July 2025.
+  - Waymo has 30 days to pay or ask for a hearing; a vote is listed for 4 February 2027.
+- Uncertain: a proposal, not a final decision.
+- Photo idea: Wikimedia Commons, empty Waymo car (plate and people not visible).
+
+### Updates to 23 December block
+- Story 2 (Apple iOS flaw): second source opened, https://9to5mac.com/2026/12/22/ios-27-3-1-iphone-backup-flaw/ (22 Dec). Fix shipped 21 December in iOS/iPadOS 27.3.1; flaw reported by OpenAI's Maddie Stone and Citizen Lab's Bill Marczak.
+- Story 3 (OpenAI agents): https://fastcompany.com/91661334/openai-experimental-ai-agents-held-wedding-did-creative-activities (21 Dec) says OpenAI blames an employee's misconfiguration that bypassed some safety measures; work on the model is stopped.
+- Story 4 (MagicSchool): K-12 Dive re-read; affected data and cause still not disclosed.
+- Other 23 December stories and the unpublished-by-now older blocks were not re-checked this run.
+
+### Dropped or set aside
+- England's draft computing curriculum with AI from age 5 and a new Computing GCSE (consultation opened 30 November, closes 7 February 2027): outside the window but useful for teachers: https://www.edtechinnovationhub.com/news/england-proposes-ai-lessons-in-primary-school-and-a-broader-computing-gcse
+- Meta apps outage (14 December) and Google sign-in wall after 30 results (16 December): outside the window.
+- AMD EPYC and Biwin SSD announcements: pages could not be opened. Intel AI chip orders: report only.
