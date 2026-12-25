@@ -1,5 +1,5 @@
 """Builds content/flowchart-course-2/section-3.json (Flowcharts Advanced, Section 3 Standard Methods). Run: python3 scripts/make_flowchart2_section3.py
-Lessons 1 to 4 (PR 7a). Lessons 5 to 8, the notes and the worksheet come in PR 7b. Key words, Remember boxes and examples were approved by Mark (claude/flowchart-advanced-section3a-proposal.md).
+Lessons 1 to 4 are here. Lessons 5 to 8 are in make_flowchart2_section3b.py, and this script puts them all in one file. Key words, Remember boxes and examples were approved by Mark (claude/flowchart-advanced-section3a-proposal.md).
 Pictures: node scripts/make_flowchart2_diagrams.js. Tests: node scripts/test_flowchart_course.js. Syllabus: Cambridge 0478 for 2026 to 2028, 7.4 (page 26), 8.1.4(d) (page 27), 8.2 (page 29), arrays in pseudocode (page 38).
 Arrays begin at index 1, as in the syllabus. Python begins at 0, and lesson 4 says so.
 Wording: for a 13-year-old, one idea in each sentence, and nothing that only Flowcharts Basic explains."""
@@ -45,7 +45,7 @@ def terms_of(*names):
 def gap(code, gone, cut=()):
     """The finished chart without some boxes, so there is room for them on the board. The arrow into a box of gone goes on to the next symbol. A box of cut leaves an open end: no arrow goes on.
     (On the board, a box that is added after a decision with two arrows goes on the No path. So the learner adds the decision to an open end, and both its arrows are free.)"""
-    c = laid_out("\n".join(code))
+    c = code if isinstance(code, dict) else laid_out("\n".join(code))
     ids = {t: next(s["id"] for s in c["shapes"] if s["text"] == t) for t in (*gone, *cut)}
     for t in gone:
         after = next(x for x in c["lines"] if x["from"] == ids[t])
@@ -357,6 +357,9 @@ LESSONS = [
 ]
 
 if __name__ == "__main__":
+    from make_flowchart2_section3b import MORE, prove
+    prove()
+    LESSONS += MORE
     same(PY_BOTTLES, BOTTLES, *WEEKS.values())
     same(PY_FILM, FILM, [5, 0, -1], [-1])      # Python shows 3.0 for 3, so this average is not a whole number
     same(PY_HIGH, HIGH, *DAYS.values())

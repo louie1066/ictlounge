@@ -51,6 +51,13 @@ let tasks = 0;
   ok(at("A[I] > 5?").sum.join("|") === "A[I] > 5?|A[1] > 5?|4 > 5?|No", "an array in a question", at("A[I] > 5?").sum);
   ok(at("OUTPUT A[I + 1]").sum.join("|") === "OUTPUT A[I + 1]|A[2]|8", "an array in an output", at("OUTPUT A[I + 1]").sum);
 }
+// Phones: a wide subroutine goes under the main flowchart, and the program still does the same
+{
+  const st = JSON.parse(fs.readFileSync(path.join(__dirname, "../content/flowchart-course-2/section-3.json"))).lessons.find((l) => l.id === "bubble-sort-passes").steps.find((x) => x.watch).watch;
+  const wide = (c) => { const b = F.bounds(c, F.routes(c)); return b.r - b.l; }, side = C.chartOf(st), low = C.under(C.chartOf(st)), end = (c) => JSON.stringify(F.finish(c, [5, 2, 8, 4]).vars);
+  ok(wide(side) > 480 && wide(low) < 330, "Swap goes under the main flowchart on a phone", [wide(side), wide(low)]);
+  ok(end(side) === end(low), "the sort is the same in both drawings");
+}
 // Structure diagrams and parts to sort: every empty box has its own words, no wrong word is also a right one, and every group is used
 function parts(st, at) {
   if (st.tree) {

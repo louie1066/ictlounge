@@ -31,7 +31,7 @@
      cases    what Submit tests (a program with no input needs only one: { "in": [], "out": [15] }). Everyday: [{ "name": "When it is raining", "ask": { "Is it raining?": ["yes"] } }], and the learner's flowchart must do the
               same steps in the same order as the answer. Programs: [{ "in": [139], "out": ["Too short"] }], at least 3 of them
      most     the most symbols it may have
-     sub      { name, code }: a subroutine with its own flowchart on the board (also in watch and chart) }
+     sub      { name, code }: a subroutine with its own flowchart on the board (also in watch and chart). On a phone it goes under the main flowchart }
    Flowcharts Advanced: a step of type "tree" has a structure diagram to finish, and a step of type "sort" has parts to put in groups (part 5b)
    Checks, each with "label": complete, symbols, path (everyday), output (programs), decision, loop, no_loop, most. mark(chart, flow, checks) works in Node too.
 
@@ -142,7 +142,8 @@
 
   // sub: { name: "Heat oven", code } draws the flowchart of a subroutine to the right of the main one. Its first symbol has its name, and the run goes there and comes back
   function chartOf(o) {
-    if (o.chart) { return F.clean(JSON.parse(JSON.stringify(o.chart))); }
+    const phone = root.matchMedia && root.matchMedia("(max-width: 767.98px)").matches;
+    if (o.chart) { const c = F.clean(JSON.parse(JSON.stringify(o.chart))); return phone ? under(c) : c; }
     const c = F.fromPseudocode(o.code);
     if (!o.sub) { return c; }
     const s = F.fromPseudocode(o.sub.code), top = Math.max.apply(null, c.shapes.map(function (x) { return x.id; }).concat(c.lines.map(function (x) { return x.id; }))) + 1, by = F.bounds(c, F.routes(c)).r + 36 - F.bounds(s, F.routes(s)).l;
@@ -150,6 +151,17 @@
     s.lines.forEach(function (l) { l.id += top; l.from += top; l.to += top; });
     c.shapes = c.shapes.concat(s.shapes);
     c.lines = c.lines.concat(s.lines);
+    return phone ? under(c) : c;
+  }
+  // On a phone, a subroutine that makes the drawing too wide goes under the main flowchart (from beside it). Its first symbol has the name that the main flowchart calls
+  function under(c) {
+    const plainName = function (s) { return s.text.trim().toLowerCase(); }, calls = c.shapes.filter(function (s) { return s.type === "subroutine"; }).map(plainName);
+    const head = c.shapes.find(function (s) { return s.type === "terminator" && calls.indexOf(plainName(s)) >= 0; }), all = F.bounds(c, F.routes(c)), part = {}, todo = head ? [head.id] : [];
+    if (!head || all.r - all.l <= 420) { return c; }
+    while (todo.length) { const id = todo.pop(); if (!part[id]) { part[id] = true; c.lines.forEach(function (l) { if (l.from === id) { todo.push(l.to); } }); } }
+    const mine = c.shapes.filter(function (s) { return part[s.id]; }), main = { words: c.words, shapes: c.shapes.filter(function (s) { return !part[s.id]; }), lines: c.lines.filter(function (l) { return !part[l.from]; }) };
+    const dx = main.shapes[0].x - head.x, dy = 10 * Math.ceil((F.bounds(main, F.routes(main)).b + 50 - head.y) / 10);
+    mine.forEach(function (s) { s.x += dx; s.y += dy; });
     return c;
   }
 
@@ -263,6 +275,7 @@
     }
     let screen = null;
     if (!table && chart.shapes.some(function (s) { return kindOf(s) === "output"; })) { const place = el("div", "fa-screenrow", null, side); el("p", "fa-label", "Screen", place); screen = el("div", "fa-screen", null, place); }
+    host.classList.toggle("fa--tall", !!scene && !!screen && host.classList.contains("fa--array") && side.querySelectorAll(".fa-vars .fa-var").length > 2);      // a phone needs a smaller frame for all this
 
     const bar = el("div", "fa-bar", null, host);
     function control(text, fn, main2) { const b = el("button", main2 ? "fa-go" : "fa-step", text, bar); b.type = "button"; b.addEventListener("click", fn); return b; }
@@ -297,6 +310,7 @@
         const b = boxes[x], has = !!old && x in old.vars, fresh = !!f && !early && f.set.indexOf(x) >= 0;
         b.value.textContent = has ? show(old.vars[x]) : "empty";
         b.box.classList.toggle("fa-long", b.value.textContent.length > 4);
+        b.box.classList.toggle("fa-longer", b.value.textContent.length > 6);
         b.box.classList.toggle("fa-empty", !has);
         b.box.classList.toggle("fa-new", fresh);
         b.box.classList.toggle("fa-read", !!f && !fresh && f.reads.indexOf(x) >= 0);
@@ -954,5 +968,5 @@
   if (typeof document !== "undefined") { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", begin); } else { begin(); } }
 
 
-  return { frames: frames, traceRows: traceRows, watch: watch, grow: grow, still: still, mark: mark, walk: walk, chartOf: chartOf, initParts: initParts, editor: editor, colour: colour };
+  return { frames: frames, traceRows: traceRows, watch: watch, grow: grow, still: still, mark: mark, walk: walk, chartOf: chartOf, under: under, initParts: initParts, editor: editor, colour: colour };
 });

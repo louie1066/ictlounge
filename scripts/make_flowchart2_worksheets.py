@@ -4,11 +4,12 @@ import json
 import sys
 
 from make_flowchart2_section1 import ASK, FC2, ROOT, chart, choose, diagram, out, until
+from make_flowchart2_section3 import count
 from make_flowchart_worksheets import numbered, page, repeats, sheet_html, sums
 from playwright.sync_api import sync_playwright
 
 FILES = ROOT / "files" / "flowchart-course-2"
-TITLES = {1: "Plan the Solution", 2: "Read, Trace and Fix"}
+TITLES = {1: "Plan the Solution", 2: "Read, Trace and Fix", 3: "Standard Methods"}
 SHEETS = {1: {
     "symbols": ["subroutine", "decision", "io"],
     "order": {"text": "A school wants a program for its canteen. Which job is first? Write a number for each job.",
@@ -48,7 +49,26 @@ SHEETS = {1: {
     "draw": [sums("Purpose: it works out what you pay for a late library book. You pay 2 dollars for each day, but never more than 12 dollars. Type the days. Show the cost.", ["INPUT Days", "Cost ← Days * 2", *choose("Cost > 12?", ["Cost ← 12"]), "OUTPUT Cost"], [([3], [6]), ([6], [12]), ([9], [12])], "Days > 12?", symbols=ASK, checks=["decision"]),
              repeats("A drone uses 30 power for each flight. It flies until the power is under 30. Type the power. It is always 30 or more. Show the number of flights.", ["INPUT Power", "Flights ← 0", *until("Power < 30?", "Power ← Power - 30", "Flights ← Flights + 1"), "OUTPUT Flights"], [([100], [3]), ([60], [2]), ([30], [1])], "Power <= 30?")],
     "mistake": {"text": "Ada wants to show the numbers 1, 2, 3, 4 and 5. Her program has \u201cCount ← 1\u201d. Then the loop shows Count, adds 1 to Count, and stops when \u201cCount = 5\u201d. The screen shows only 1, 2, 3 and 4. What is wrong?",
-                "options": ["The loop stops one round too soon. The condition must be Count > 5.", "Count must begin at 0. Then the program shows one number more.", "The output must be after the loop. Then the program shows all the numbers.", "Nothing is wrong. The program counts to 5 but does not show it."]}}}
+                "options": ["The loop stops one round too soon. The condition must be Count > 5.", "Count must begin at 0. Then the program shows one number more.", "The output must be after the loop. Then the program shows all the numbers.", "Nothing is wrong. The program counts to 5 but does not show it."]}},
+ 3: {
+    "symbols": ["process", "io", "subroutine"],
+    "order": {"text": "A linear search looks for a value in an array. It has not found it yet. Which step is first? Write a number for each step.",
+              "steps": ["Set the flag to FALSE and the index to 1", "Compare this element with the value", "Add 1 to the index", "Ask if there is a reason to stop"],
+              "shown": ["Add 1 to the index", "Ask if there is a reason to stop", "Set the flag to FALSE and the index to 1", "Compare this element with the value"]},
+    "follow": {**chart("Look at them all", "INPUT Find", *count(4, "INPUT Num[Index]", *choose("Num[Index] = Find?", ["OUTPUT Index"]), name="Index")),
+               "asks": [["You type 3 for Find. Then you type 8, 3, 6 and 3. What does the screen show?", ["2, then 4", "Only 2", "3, then 3"]],
+                        ["You type 8 for Find. Then you type 8, 3, 6 and 3. What does the screen show?", ["1", "8", "Nothing"]],
+                        ["You type 5 for Find. Then you type 8, 3, 6 and 3. What does the screen show?", ["Nothing", "5", "0"]]]},
+    "words": [["The number that shows a position in an array is the", ".", ["index", "element", "total"]],
+              ["For the maximum, begin with", ".", ["the first value", "0", "the last value"]],
+              ["Counting adds", "each time.", ["1", "the value", "0"]],
+              ["A bubble sort stops after a pass with no", ".", ["swaps", "loops", "numbers"]]],
+    "gaps": {**numbered("Swap two values", ["Temp ← A", "A ← B", "B ← Temp"]), "text": "A holds 5 and B holds 2. The program must swap them, and no value may be lost. Which words go in each symbol?",
+             "right": ["Temp ← A", "A ← B", "B ← Temp"], "extra": []},
+    "draw": [sums("Three judges give a diver a score. Type the three scores: A, B and C. Show the average.", ["INPUT A", "INPUT B", "INPUT C", "Average ← (A + B + C) / 3", "OUTPUT Average"], [([6, 7, 8], [7]), ([10, 10, 4], [8]), ([1, 1, 1], [1])], "Average ← A + B + C / 3"),
+             repeats("Type how many ice creams each customer buys. Type 0 to stop. Show the total.", ["Total ← 0", "INPUT Sold", "WHILE Sold <> 0? DO", "Total ← Total + Sold", "INPUT Sold", "ENDWHILE", "OUTPUT Total"], [([5, 3, 0], [8]), ([12, 0], [12]), ([0], [0])], "Total ← Total + 1")],
+    "mistake": {"text": "Finn wants to swap A and B. A is 5 and B is 2. He writes \u201cA ← B\u201d and then \u201cB ← A\u201d. At the end, both variables are 2. What is wrong?",
+                "options": ["The 5 is lost in the first step. He must keep it in Temp before he changes A.", "The two steps are in the wrong order. He must write B ← A first.", "He must use a loop. Then the two values change places.", "Nothing is wrong. A swap always makes the two values equal."]}}}
 
 if __name__ == "__main__":
     FILES.mkdir(parents=True, exist_ok=True)

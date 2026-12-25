@@ -2325,6 +2325,4475 @@
      ]
     }
    ]
+  },
+  {
+   "id": "linear-search",
+   "title": "Linear Search",
+   "summary": "Look for a value in an array, one element at a time. Stop when you find it, and know what to do when it is not there.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which chest has the ruby?",
+     "html": "<p>You find 5 treasure chests on a beach. They are all closed. One of them has a ruby.</p><p>How do you find it? Open chest 1. No ruby? Open chest 2. Go on like this until you see the ruby.</p><p>This is a <strong>linear search</strong>.</p><!--term--><p>A computer does the same with an array. It looks at one element at a time.</p>",
+     "terms": [
+      {
+       "word": "Linear search",
+       "say": "Check each element in order, from the first one, until you find the value or reach the end.",
+       "eg": "Chest 1, chest 2, chest 3: found!"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/linear-search-steps.svg",
+      "alt": "Five treasure chests with the numbers 1 to 5. You look for the ruby. Chest 1 has a sock: no. Chest 2 has a map: no. Chest 3 has the ruby: yes, so stop. Chests 4 and 5 stay closed.",
+      "width": 640,
+      "height": 440
+     },
+     "cheat": [
+      {
+       "code": "Linear search",
+       "say": "Check each element in order"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two reasons to stop",
+     "html": "<p>When do you stop opening chests? There are <strong>two</strong> reasons:</p><ul><li><strong>You find it.</strong> There is no need to open the others.</li><li><strong>There are no more chests.</strong> Then you know that it is not here.</li></ul><p>How does the program remember that it found the ruby? It uses a <strong>flag</strong>.</p><!--term--><p>Think of a small flag on a letter box. It is down at the start. It goes up when a letter comes. In this program, Found begins as FALSE. It becomes TRUE when we find the ruby.</p>",
+     "terms": [
+      {
+       "word": "Flag",
+       "say": "A variable that is only TRUE or FALSE. It remembers if something has happened.",
+       "eg": "Found ← TRUE"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Found ← FALSE",
+       "say": "The flag is down: not found yet"
+      },
+      {
+       "code": "Found ← TRUE",
+       "say": "The flag is up: found"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The question at the end of the loop",
+     "html": "<p>Both reasons go into one condition. Join them with <strong>OR</strong>, because one reason is enough:</p><p><strong>Found = TRUE OR Index &gt; 5?</strong></p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">When</th><th scope=\"col\">Found</th><th scope=\"col\">Index</th><th scope=\"col\">The condition</th><th scope=\"col\">What next?</th></tr></thead><tbody><tr><td>Found after chest 3</td><td>TRUE</td><td>4</td><td>TRUE OR FALSE</td><td>Stop</td></tr><tr><td>Not found, chest 4 is next</td><td>FALSE</td><td>4</td><td>FALSE OR FALSE</td><td>Go on</td></tr><tr><td>Not found, no more chests</td><td>FALSE</td><td>6</td><td>FALSE OR TRUE</td><td>Stop</td></tr></tbody></table></div><p>The last chest is number 5. So when Index is 6, every chest is open.</p>",
+     "cheat": [
+      {
+       "code": "Found = TRUE OR Index > 5",
+       "say": "Stop: found, or no more elements"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>The first box fills the five chests. Then choose what to find.</p><!--flow--><p><strong>What to notice:</strong> the sock needs only one look. The crown is not there, so the program must open all five chests.</p>",
+     "watch": {
+      "name": "Look in the chests",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 180,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Chest[1] ← \"sock\"\nChest[2] ← \"map\"\nChest[3] ← \"ruby\"\nChest[4] ← \"spoon\"\nChest[5] ← \"coin\"",
+         "x": 180,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 180,
+         "y": 266
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Found ← FALSE",
+         "x": 180,
+         "y": 358
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 450
+        },
+        {
+         "id": 10,
+         "type": "decision",
+         "text": "Chest[Index] = Find?",
+         "x": 180,
+         "y": 542
+        },
+        {
+         "id": 12,
+         "type": "io",
+         "text": "OUTPUT Index",
+         "x": 180,
+         "y": 674
+        },
+        {
+         "id": 14,
+         "type": "process",
+         "text": "Found ← TRUE",
+         "x": 180,
+         "y": 766
+        },
+        {
+         "id": 16,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 858
+        },
+        {
+         "id": 19,
+         "type": "decision",
+         "text": "Found = TRUE OR Index > 5?",
+         "x": 180,
+         "y": 950
+        },
+        {
+         "id": 22,
+         "type": "decision",
+         "text": "Found = FALSE?",
+         "x": 180,
+         "y": 1082
+        },
+        {
+         "id": 24,
+         "type": "io",
+         "text": "OUTPUT \"Not here\"",
+         "x": 180,
+         "y": 1204
+        },
+        {
+         "id": 26,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 180,
+         "y": 1296
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 14,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 17,
+         "from": 14,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 10,
+         "fromSide": "right",
+         "to": 16,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 20,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 19,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 21,
+         "from": 19,
+         "fromSide": "left",
+         "to": 10,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 23,
+         "from": 19,
+         "fromSide": "bottom",
+         "to": 22,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 25,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 24,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 27,
+         "from": 24,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 28,
+         "from": 22,
+         "fromSide": "right",
+         "to": 26,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "pick": "Find",
+      "tries": [
+       {
+        "label": "ruby",
+        "in": [
+         "ruby"
+        ]
+       },
+       {
+        "label": "sock",
+        "in": [
+         "sock"
+        ]
+       },
+       {
+        "label": "crown",
+        "in": [
+         "crown"
+        ]
+       }
+      ],
+      "scene": "chests"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The same search in pseudocode",
+     "html": "<p>The first box of the flowchart fills the chests. The pseudocode begins after it.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Find\nFound ← <span class=\"ce-kw\">FALSE</span>\nIndex ← <span class=\"ce-num\">1</span>\n<span class=\"ce-kw\">REPEAT</span>\n    <span class=\"ce-kw\">IF</span> Chest[Index] = Find\n      <span class=\"ce-kw\">THEN</span>\n        <span class=\"ce-kw\">OUTPUT</span> Index\n        Found ← <span class=\"ce-kw\">TRUE</span>\n    <span class=\"ce-kw\">ENDIF</span>\n    Index ← Index + <span class=\"ce-num\">1</span>\n<span class=\"ce-kw\">UNTIL</span> Found = <span class=\"ce-kw\">TRUE</span> <span class=\"ce-kw\">OR</span> Index &gt; <span class=\"ce-num\">5</span>\n<span class=\"ce-kw\">IF</span> Found = <span class=\"ce-kw\">FALSE</span>\n  <span class=\"ce-kw\">THEN</span>\n    <span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Not here&quot;</span>\n<span class=\"ce-kw\">ENDIF</span></code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>chest = [\"sock\", \"map\", \"ruby\",\n         \"spoon\", \"coin\"]\nfind = input()\nfound = False\ni = 0\nwhile not found and i &lt; 5:\n    if chest[i] == find:\n        print(i + 1)\n        found = True\n    i = i + 1\nif not found:\n    print(\"Not here\")</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><ul><li>The question <strong>Chest[Index] = Find</strong> compares one element with the value.</li><li>The output is <strong>Index</strong>, because we want to know <strong>where</strong> it is.</li><li>After the loop, the flag tells us if we need the message.</li></ul><p>The array does not have to be in order. A linear search works on any array.</p>",
+     "chart": {
+      "name": "Look in the chests",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 180,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Chest[1] ← \"sock\"\nChest[2] ← \"map\"\nChest[3] ← \"ruby\"\nChest[4] ← \"spoon\"\nChest[5] ← \"coin\"",
+         "x": 180,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 180,
+         "y": 266
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Found ← FALSE",
+         "x": 180,
+         "y": 358
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 450
+        },
+        {
+         "id": 10,
+         "type": "decision",
+         "text": "Chest[Index] = Find?",
+         "x": 180,
+         "y": 542
+        },
+        {
+         "id": 12,
+         "type": "io",
+         "text": "OUTPUT Index",
+         "x": 180,
+         "y": 674
+        },
+        {
+         "id": 14,
+         "type": "process",
+         "text": "Found ← TRUE",
+         "x": 180,
+         "y": 766
+        },
+        {
+         "id": 16,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 858
+        },
+        {
+         "id": 19,
+         "type": "decision",
+         "text": "Found = TRUE OR Index > 5?",
+         "x": 180,
+         "y": 950
+        },
+        {
+         "id": 22,
+         "type": "decision",
+         "text": "Found = FALSE?",
+         "x": 180,
+         "y": 1082
+        },
+        {
+         "id": 24,
+         "type": "io",
+         "text": "OUTPUT \"Not here\"",
+         "x": 180,
+         "y": 1204
+        },
+        {
+         "id": 26,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 180,
+         "y": 1296
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 14,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 17,
+         "from": 14,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 10,
+         "fromSide": "right",
+         "to": 16,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 20,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 19,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 21,
+         "from": 19,
+         "fromSide": "left",
+         "to": 10,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 23,
+         "from": 19,
+         "fromSide": "bottom",
+         "to": 22,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 25,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 24,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 27,
+         "from": 24,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 28,
+         "from": 22,
+         "fromSide": "right",
+         "to": 26,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      }
+     },
+     "cheat": [
+      {
+       "code": "IF Chest[Index] = Find",
+       "say": "Is it this one?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The trap: do not say it too soon",
+     "html": "<p>This program has a message on the No path, <strong>inside</strong> the loop. Run it.</p><!--flow--><p>It says “Not here” four times, but the ruby <strong>is</strong> here! One wrong chest does not mean that there is no ruby. You know it only after the last chest.</p>",
+     "image": {
+      "src": "flowchart-course-2/not-here-after-the-loop.svg",
+      "alt": "Two ways to look for the ruby. Wrong: the message is inside the loop, so the screen shows Not here, Not here, 3, Not here, Not here. Right: the message is after the loop, so the screen shows only 3.",
+      "width": 640,
+      "height": 440
+     },
+     "watch": {
+      "name": "The message is in the loop",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Chest[1] ← \"sock\"\nChest[2] ← \"map\"\nChest[3] ← \"ruby\"\nChest[4] ← \"spoon\"\nChest[5] ← \"coin\"",
+         "x": 150,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 150,
+         "y": 266
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 150,
+         "y": 358
+        },
+        {
+         "id": 8,
+         "type": "decision",
+         "text": "Index <= 5?",
+         "x": 150,
+         "y": 450
+        },
+        {
+         "id": 10,
+         "type": "decision",
+         "text": "Chest[Index] = Find?",
+         "x": 150,
+         "y": 572
+        },
+        {
+         "id": 12,
+         "type": "io",
+         "text": "OUTPUT Index",
+         "x": 150,
+         "y": 704
+        },
+        {
+         "id": 14,
+         "type": "io",
+         "text": "OUTPUT \"Not here\"",
+         "x": 410,
+         "y": 704
+        },
+        {
+         "id": 16,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 150,
+         "y": 796
+        },
+        {
+         "id": 20,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 150,
+         "y": 888
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 15,
+         "from": 10,
+         "fromSide": "right",
+         "to": 14,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 17,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 14,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 19,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 21,
+         "from": 8,
+         "fromSide": "right",
+         "to": 20,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "ruby",
+        "in": [
+         "ruby"
+        ]
+       }
+      ],
+      "scene": "chests",
+      "oops": [
+       "ruby"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The end condition is only Found = TRUE. You look for a crown, and there is no crown. What happens?",
+     "options": [
+      "It stops with an error at Chest[6]",
+      "It shows “Not here”",
+      "It shows 5",
+      "It shows nothing and stops"
+     ],
+     "answer": 0,
+     "explain": "The program never finds the crown, so it never stops looking. It goes on to chest 6, but there is no chest 6.",
+     "pos": 2,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "The search with no end",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Chest[1] ← \"sock\"\nChest[2] ← \"map\"\nChest[3] ← \"ruby\"\nChest[4] ← \"spoon\"\nChest[5] ← \"coin\"",
+         "x": 150,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 150,
+         "y": 266
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Found ← FALSE",
+         "x": 150,
+         "y": 358
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 150,
+         "y": 450
+        },
+        {
+         "id": 10,
+         "type": "decision",
+         "text": "Chest[Index] = Find?",
+         "x": 150,
+         "y": 542
+        },
+        {
+         "id": 12,
+         "type": "io",
+         "text": "OUTPUT Index",
+         "x": 150,
+         "y": 674
+        },
+        {
+         "id": 14,
+         "type": "process",
+         "text": "Found ← TRUE",
+         "x": 150,
+         "y": 766
+        },
+        {
+         "id": 16,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 150,
+         "y": 858
+        },
+        {
+         "id": 19,
+         "type": "decision",
+         "text": "Found = TRUE?",
+         "x": 150,
+         "y": 950
+        },
+        {
+         "id": 22,
+         "type": "decision",
+         "text": "Found = FALSE?",
+         "x": 150,
+         "y": 1072
+        },
+        {
+         "id": 24,
+         "type": "io",
+         "text": "OUTPUT \"Not here\"",
+         "x": 150,
+         "y": 1194
+        },
+        {
+         "id": 26,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 150,
+         "y": 1286
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 14,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 17,
+         "from": 14,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 10,
+         "fromSide": "right",
+         "to": 16,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 20,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 19,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 21,
+         "from": 19,
+         "fromSide": "left",
+         "to": 10,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 23,
+         "from": 19,
+         "fromSide": "bottom",
+         "to": 22,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 25,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 24,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 27,
+         "from": 24,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 28,
+         "from": 22,
+         "fromSide": "right",
+         "to": 26,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "crown",
+        "in": [
+         "crown"
+        ]
+       }
+      ],
+      "wait": true,
+      "stuck": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody writes Found = TRUE AND Index > 5. You look for the ruby in chest 3. What is different?",
+     "options": [
+      "It opens all 5 chests",
+      "It never finds the ruby",
+      "It stops after chest 1",
+      "It shows the wrong number"
+     ],
+     "answer": 0,
+     "explain": "AND needs both reasons. So the search goes on after the ruby, until there are no more chests. And with a crown, it never stops in time.",
+     "pos": 0
+    },
+    {
+     "type": "trace",
+     "ask": "The array holds cat, dog and fish. You type dog. Finish the trace table.",
+     "chart": {
+      "name": "Find a pet",
+      "code": "Pet[1] ← \"cat\"\nPet[2] ← \"dog\"\nPet[3] ← \"fish\"\nINPUT Find\nFound ← FALSE\nIndex ← 1\nREPEAT\nIF Pet[Index] = Find? THEN\nOUTPUT Index\nFound ← TRUE\nENDIF\nIndex ← Index + 1\nUNTIL Found = TRUE OR Index > 3?\nIF Found = FALSE? THEN\nOUTPUT \"No\"\nENDIF"
+     },
+     "columns": [
+      "Find",
+      "Found",
+      "Index",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "Pet[1] is cat, so go on. Pet[2] is dog, so show 2, and Found is TRUE. Index becomes 3, and then the loop stops.",
+     "rows": [
+      [
+       "dog",
+       "FALSE",
+       "1",
+       null
+      ],
+      [
+       "",
+       "",
+       "2",
+       "2"
+      ],
+      [
+       "",
+       "TRUE",
+       "3",
+       ""
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the search"
+    },
+    {
+     "type": "quiz",
+     "ask": "A linear search looks for fish in this array: fish, cat, fish, dog. It stops when it finds the value. What does it show?",
+     "options": [
+      "1",
+      "3",
+      "1 and 3",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "It begins at the first element, and that is a fish. So it stops at once. It does not look at the other fish.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: draw the search",
+     "html": "<p>Draw the search one symbol at a time.</p><p>Press <strong>Next symbol</strong>.</p>",
+     "grow": {
+      "name": "Look in the chests",
+      "chart": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 180,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Chest[1] ← \"sock\"\nChest[2] ← \"map\"\nChest[3] ← \"ruby\"\nChest[4] ← \"spoon\"\nChest[5] ← \"coin\"",
+         "x": 180,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 180,
+         "y": 266
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Found ← FALSE",
+         "x": 180,
+         "y": 358
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 450
+        },
+        {
+         "id": 10,
+         "type": "decision",
+         "text": "Chest[Index] = Find?",
+         "x": 180,
+         "y": 542
+        },
+        {
+         "id": 12,
+         "type": "io",
+         "text": "OUTPUT Index",
+         "x": 180,
+         "y": 674
+        },
+        {
+         "id": 14,
+         "type": "process",
+         "text": "Found ← TRUE",
+         "x": 180,
+         "y": 766
+        },
+        {
+         "id": 16,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 858
+        },
+        {
+         "id": 19,
+         "type": "decision",
+         "text": "Found = TRUE OR Index > 5?",
+         "x": 180,
+         "y": 950
+        },
+        {
+         "id": 22,
+         "type": "decision",
+         "text": "Found = FALSE?",
+         "x": 180,
+         "y": 1082
+        },
+        {
+         "id": 24,
+         "type": "io",
+         "text": "OUTPUT \"Not here\"",
+         "x": 180,
+         "y": 1204
+        },
+        {
+         "id": 26,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 180,
+         "y": 1296
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 14,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 17,
+         "from": 14,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 10,
+         "fromSide": "right",
+         "to": 16,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 20,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 19,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 21,
+         "from": 19,
+         "fromSide": "left",
+         "to": 10,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 23,
+         "from": 19,
+         "fromSide": "bottom",
+         "to": 22,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 25,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 24,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 27,
+         "from": 24,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 28,
+         "from": 22,
+         "fromSide": "right",
+         "to": 26,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "why": [
+       "Every flowchart begins with START.",
+       "Fill the array: one thing in each chest.",
+       "What are we looking for?",
+       "We have not found it yet, so the flag is FALSE.",
+       "Begin at the first chest.",
+       "Is it in this chest?",
+       "Yes: show the number of the chest.",
+       "Yes: put the flag up. Now the program remembers it.",
+       "Both paths join here. Get ready for the next chest.",
+       "Is there a reason to stop? No goes back to look in the next chest.",
+       "The loop is finished. Is the flag still down?",
+       "Yes: we looked everywhere, and it is not here.",
+       "The job is finished."
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This search looks for a name in an array with 6 names.",
+     "code": [
+      "Found ← [[FALSE]]",
+      "Index ← [[1]]",
+      "REPEAT",
+      "    IF Name[Index] [[=]] Find",
+      "      THEN",
+      "        OUTPUT Index",
+      "        Found ← TRUE",
+      "    ENDIF",
+      "    Index ← Index + 1",
+      "UNTIL Found = TRUE [[OR]] Index > 6"
+     ],
+     "extra": [
+      "AND",
+      "0",
+      ">"
+     ],
+     "explain": "The flag begins as FALSE and the index begins at 1. One reason is enough to stop, so use OR."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mend the coat hooks",
+     "html": "<p><strong>Story:</strong> 4 coats hang on hooks in a school. You type the colours, and then the colour that you want. The program shows the number of the hook.</p><p>Type red, blue, green, pink, and then look for <strong>pink</strong>. The expected result is 4, but the program shows “Not here”.</p><ol><li>Run it. What is Index when the loop stops?</li><li>Which hook does the program never check?</li><li>Correct the condition, and test it again.</li></ol>",
+     "flow": {
+      "answer": "FOR Index ← 1 TO 4\nINPUT Hook[Index]\nNEXT Index\nINPUT Find\nFound ← FALSE\nIndex ← 1\nREPEAT\nIF Hook[Index] = Find? THEN\nOUTPUT Index\nFound ← TRUE\nENDIF\nIndex ← Index + 1\nUNTIL Found = TRUE OR Index > 4?\nIF Found = FALSE? THEN\nOUTPUT \"Not here\"\nENDIF",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "red",
+         "blue",
+         "green",
+         "pink",
+         "pink"
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         "red",
+         "blue",
+         "green",
+         "pink",
+         "red"
+        ],
+        "out": [
+         1
+        ]
+       },
+       {
+        "in": [
+         "red",
+         "blue",
+         "green",
+         "pink",
+         "blue"
+        ],
+        "out": [
+         2
+        ]
+       },
+       {
+        "in": [
+         "red",
+         "blue",
+         "green",
+         "pink",
+         "gold"
+        ],
+        "out": [
+         "Not here"
+        ]
+       }
+      ],
+      "start": "FOR Index ← 1 TO 4\nINPUT Hook[Index]\nNEXT Index\nINPUT Find\nFound ← FALSE\nIndex ← 1\nREPEAT\nIF Hook[Index] = Find? THEN\nOUTPUT Index\nFound ← TRUE\nENDIF\nIndex ← Index + 1\nUNTIL Found = TRUE OR Index > 3?\nIF Found = FALSE? THEN\nOUTPUT \"Not here\"\nENDIF",
+      "scene": "hooks",
+      "extra": [
+       "Found = TRUE OR Index > 3?",
+       "Found = TRUE OR Index > 5?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "There are 4 hooks. So the search must also look at hook 4 before it stops.",
+     "solution": [
+      "START",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “INPUT Hook[Index]”. No goes to “INPUT Find”.",
+      "Input / output: INPUT Hook[Index]",
+      "Process: Index ← Index + 1",
+      "Input / output: INPUT Find",
+      "Process: Found ← FALSE",
+      "Process: Index ← 1",
+      "Decision: Hook[Index] = Find? Yes goes to “OUTPUT Index”. No goes to “Index ← Index + 1”.",
+      "Input / output: OUTPUT Index",
+      "Process: Found ← TRUE",
+      "Process: Index ← Index + 1",
+      "Decision: Found = TRUE OR Index > 4? Yes goes to “Found = FALSE?”. No goes to “Hook[Index] = Find?”.",
+      "Decision: Found = FALSE? Yes goes to “OUTPUT \"Not here\"”. No goes to “STOP”.",
+      "Input / output: OUTPUT \"Not here\"",
+      "STOP"
+     ],
+     "done": "Now the program checks the last hook too. Always test the last value!"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find your seat",
+     "html": "<p><strong>Story:</strong> 4 people have a ticket for a concert. You type their names. Then somebody comes to the door, and you type this name. The program shows the seat number, or: No seat.</p><p>The board asks for the names and sets up the search. Add the rest under the last <strong>Index ← 1</strong>:</p><ol><li>Ask if this seat has the right name.</li><li>On the Yes path, show Index. Then put the flag up.</li><li>Add 1 to Index, to go on to the next seat. Both paths meet here, at number 2 from the top.</li><li>Ask if there is a reason to stop. <strong>No</strong> goes back to your first question.</li><li>After the loop, ask if the flag is still down. If it is, show the message.</li><li>End with STOP.</li></ol><p>Test it with Ana, Ben, Sam, Dee. Look for Sam, and then for Zoe.</p>",
+     "flow": {
+      "answer": "FOR Index ← 1 TO 4\nINPUT Seat[Index]\nNEXT Index\nINPUT Find\nFound ← FALSE\nIndex ← 1\nREPEAT\nIF Seat[Index] = Find? THEN\nOUTPUT Index\nFound ← TRUE\nENDIF\nIndex ← Index + 1\nUNTIL Found = TRUE OR Index > 4?\nIF Found = FALSE? THEN\nOUTPUT \"No seat\"\nENDIF",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "Ana",
+         "Ben",
+         "Sam",
+         "Dee",
+         "Sam"
+        ],
+        "out": [
+         3
+        ]
+       },
+       {
+        "in": [
+         "Ana",
+         "Ben",
+         "Sam",
+         "Dee",
+         "Dee"
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         "Ana",
+         "Ben",
+         "Sam",
+         "Dee",
+         "Zoe"
+        ],
+        "out": [
+         "No seat"
+        ]
+       },
+       {
+        "in": [
+         "Ben",
+         "Ana",
+         "Ana",
+         "Leo",
+         "Ana"
+        ],
+        "out": [
+         2
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 180,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "decision",
+         "text": "Index <= 4?",
+         "x": 180,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "io",
+         "text": "INPUT Seat[Index]",
+         "x": 180,
+         "y": 328
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 420
+        },
+        {
+         "id": 11,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 180,
+         "y": 512
+        },
+        {
+         "id": 13,
+         "type": "process",
+         "text": "Found ← FALSE",
+         "x": 180,
+         "y": 604
+        },
+        {
+         "id": 15,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 696
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 10,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 12,
+         "from": 4,
+         "fromSide": "right",
+         "to": 11,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 14,
+         "from": 11,
+         "fromSide": "bottom",
+         "to": 13,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 16,
+         "from": 13,
+         "fromSide": "bottom",
+         "to": 15,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "seats",
+      "extra": [
+       "Found = TRUE AND Index > 4?",
+       "OUTPUT Seat[Index]",
+       "Found ← FALSE"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "It is the same search as the treasure chests, but with 4 places. The message comes after the loop.",
+     "solution": [
+      "START",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “INPUT Seat[Index]”. No goes to “INPUT Find”.",
+      "Input / output: INPUT Seat[Index]",
+      "Process: Index ← Index + 1",
+      "Input / output: INPUT Find",
+      "Process: Found ← FALSE",
+      "Process: Index ← 1",
+      "Decision: Seat[Index] = Find? Yes goes to “OUTPUT Index”. No goes to “Index ← Index + 1”.",
+      "Input / output: OUTPUT Index",
+      "Process: Found ← TRUE",
+      "Process: Index ← Index + 1",
+      "Decision: Found = TRUE OR Index > 4? Yes goes to “Found = FALSE?”. No goes to “Seat[Index] = Find?”.",
+      "Decision: Found = FALSE? Yes goes to “OUTPUT \"No seat\"”. No goes to “STOP”.",
+      "Input / output: OUTPUT \"No seat\"",
+      "STOP"
+     ],
+     "done": "Your search stops at the right time, and it knows when somebody has no seat."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now search an array, and say when a value is not there.</p>",
+     "remember": [
+      "Begin at the first element. Stop when you find the value, or when there are no more elements.",
+      "Say “not here” only after the loop, never inside it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bubble-sort-one-pass",
+   "title": "Bubble Sort: Compare and Swap",
+   "summary": "Swap two values without losing one. Then compare every pair of neighbours in an array, from the first pair to the last.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two drinks in the wrong glasses",
+     "html": "<p>There is milk in the red glass and water in the blue glass. You want them to change places.</p><p>You cannot pour the water into the milk! You need a third, <strong>empty</strong> glass.</p><!--term--><p>It is the same with variables. The empty glass is a variable for a short time. We call it <strong>Temp</strong>, from the word “temporary”.</p>",
+     "terms": [
+      {
+       "word": "Swap",
+       "say": "Two values change places.",
+       "eg": "5, 2 becomes 2, 5"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/swap-with-temp.svg",
+      "alt": "Three glasses in a row: Red, Temp and Blue. At the start, Red has milk, Temp is empty and Blue has water. Step 1: the milk goes into Temp. Step 2: the water goes into Red. Step 3: the milk goes into Blue. Now Red has water and Blue has milk.",
+      "width": 640,
+      "height": 560
+     },
+     "cheat": [
+      {
+       "code": "Temp",
+       "say": "Keeps one value safe during a swap"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch the swap",
+     "html": "<p>A variable holds only one value. A new value pushes the old one out. So keep the first value safe in Temp.</p><!--flow--><p><strong>What to notice:</strong> after the second step, Red and Blue both hold water. But the milk is not lost. It is in Temp.</p>",
+     "watch": {
+      "name": "Swap two drinks",
+      "code": "INPUT Red\nINPUT Blue\nTemp ← Red\nRed ← Blue\nBlue ← Temp\nOUTPUT Red\nOUTPUT Blue",
+      "pick": "Drinks",
+      "tries": [
+       {
+        "label": "milk, water",
+        "in": [
+         "milk",
+         "water"
+        ]
+       },
+       {
+        "label": "tea, cola",
+        "in": [
+         "tea",
+         "cola"
+        ]
+       }
+      ],
+      "scene": "glasses"
+     },
+     "cheat": [
+      {
+       "code": "Temp ← Red",
+       "say": "1. Keep the first value"
+      },
+      {
+       "code": "Red ← Blue",
+       "say": "2. Move the second value"
+      },
+      {
+       "code": "Blue ← Temp",
+       "say": "3. Put the first value back"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "This program has no Temp. You type milk, and then water. What are the two outputs?",
+     "options": [
+      "water, water",
+      "water, milk",
+      "milk, water",
+      "milk, milk"
+     ],
+     "answer": 0,
+     "explain": "Red ← Blue pushes the milk out. Nobody kept it, so it is gone. Then Blue gets the water back from Red.",
+     "pos": 1,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "A swap with no Temp",
+      "code": "INPUT Red\nINPUT Blue\nRed ← Blue\nBlue ← Red\nOUTPUT Red\nOUTPUT Blue",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Run",
+        "in": [
+         "milk",
+         "water"
+        ]
+       }
+      ],
+      "scene": "glasses",
+      "wait": true,
+      "oops": [
+       "Run"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Penguins in a line",
+     "html": "<p>Four penguins want a photo. The shortest must stand first, and the tallest last. Their heights are 5, 2, 8 and 4.</p><p>A computer cannot look at the whole line. It compares only <strong>two neighbours</strong> at a time:</p><ul><li>Is the first one taller? They are in the wrong order, so swap them.</li><li>If not, leave them.</li></ul><p>Then it goes on to the next pair. From the first pair to the last pair is one <strong>pass</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Pass",
+       "say": "One trip through the array, from the first pair to the last pair.",
+       "eg": "4 elements: 3 pairs in one pass"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/one-pass-three-pairs.svg",
+      "alt": "One pass of a bubble sort on 5, 2, 8, 4. Pair 1: 5 and 2 swap, so the array is 2, 5, 8, 4. Pair 2: 5 and 8 stay. Pair 3: 8 and 4 swap, so the array is 2, 5, 4, 8. The largest value, 8, is now last.",
+      "width": 640,
+      "height": 560
+     },
+     "cheat": [
+      {
+       "code": "Pass",
+       "say": "Compare every pair once"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Index and Index + 1",
+     "html": "<p>How do you write “this one and its neighbour”? You know the way from the lesson on arrays:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Index</th><th scope=\"col\">Height[Index]</th><th scope=\"col\">Height[Index + 1]</th></tr></thead><tbody><tr><td>1</td><td>Height[1]</td><td>Height[2]</td></tr><tr><td>2</td><td>Height[2]</td><td>Height[3]</td></tr><tr><td>3</td><td>Height[3]</td><td>Height[4]</td></tr></tbody></table></div><p>4 penguins make only <strong>3 pairs</strong>. So the loop goes from 1 to 3, not from 1 to 4.</p>",
+     "cheat": [
+      {
+       "code": "Height[Index] > Height[Index + 1]",
+       "say": "Is this one larger than its neighbour?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch one pass",
+     "html": "<p>First, the heights go into the array. Then the pass begins. The red lines show the pair.</p><!--flow--><p><strong>What to notice:</strong> the tallest penguin moves to the end. It is like a bubble that goes up in water. But the line is not in order yet.</p>",
+     "watch": {
+      "name": "One pass",
+      "code": "FOR Index ← 1 TO 4\nINPUT Height[Index]\nNEXT Index\nFOR Index ← 1 TO 3\nIF Height[Index] > Height[Index + 1]? THEN\nTemp ← Height[Index]\nHeight[Index] ← Height[Index + 1]\nHeight[Index + 1] ← Temp\nENDIF\nNEXT Index",
+      "pick": "Line",
+      "tries": [
+       {
+        "label": "5, 2, 8, 4",
+        "in": [
+         5,
+         2,
+         8,
+         4
+        ]
+       },
+       {
+        "label": "8, 5, 4, 2",
+        "in": [
+         8,
+         5,
+         4,
+         2
+        ]
+       }
+      ],
+      "scene": "penguins"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The same pass in pseudocode",
+     "html": "<p>The three lines of the swap are on the Yes path.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">FOR</span> Index ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">4</span>\n    <span class=\"ce-kw\">INPUT</span> Height[Index]\n<span class=\"ce-kw\">NEXT</span> Index\n<span class=\"ce-kw\">FOR</span> Index ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">3</span>\n    <span class=\"ce-kw\">IF</span> Height[Index] &gt; Height[Index + <span class=\"ce-num\">1</span>]\n      <span class=\"ce-kw\">THEN</span>\n        Temp ← Height[Index]\n        Height[Index] ← Height[Index + <span class=\"ce-num\">1</span>]\n        Height[Index + <span class=\"ce-num\">1</span>] ← Temp\n    <span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">NEXT</span> Index</code></pre></div>\n</div><p>Say the swap in words: “Keep this one in Temp. Move the neighbour here. Put Temp in the place of the neighbour.”</p>",
+     "chart": {
+      "name": "One pass",
+      "code": "FOR Index ← 1 TO 4\nINPUT Height[Index]\nNEXT Index\nFOR Index ← 1 TO 3\nIF Height[Index] > Height[Index + 1]? THEN\nTemp ← Height[Index]\nHeight[Index] ← Height[Index + 1]\nHeight[Index + 1] ← Temp\nENDIF\nNEXT Index"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody writes FOR Index ← 1 TO 4 for the pass. There are 4 penguins. What happens?",
+     "options": [
+      "It stops with an error at Height[5]",
+      "It works in the same way",
+      "It sorts the whole line",
+      "It compares only 2 pairs"
+     ],
+     "answer": 0,
+     "explain": "When Index is 4, the neighbour is Height[4 + 1]. There is no penguin 5.",
+     "pos": 3,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "One pass, with an error",
+      "code": "FOR Index ← 1 TO 4\nINPUT Height[Index]\nNEXT Index\nFOR Index ← 1 TO 4\nIF Height[Index] > Height[Index + 1]? THEN\nTemp ← Height[Index]\nHeight[Index] ← Height[Index + 1]\nHeight[Index + 1] ← Temp\nENDIF\nNEXT Index",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "5, 2, 8, 4",
+        "in": [
+         5,
+         2,
+         8,
+         4
+        ]
+       }
+      ],
+      "wait": true,
+      "stuck": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "An array holds 9, 3, 7. What does it hold after one pass?",
+     "options": [
+      "3, 7, 9",
+      "3, 9, 7",
+      "7, 3, 9",
+      "9, 7, 3"
+     ],
+     "answer": 0,
+     "explain": "9 > 3, so swap: 3, 9, 7. Then 9 > 7, so swap: 3, 7, 9.",
+     "pos": 2
+    },
+    {
+     "type": "trace",
+     "ask": "N holds 6, 9 and 4. Do one pass, and finish the trace table.",
+     "chart": {
+      "name": "One pass, 3 numbers",
+      "code": "N[1] ← 6\nN[2] ← 9\nN[3] ← 4\nFOR Index ← 1 TO 2\nIF N[Index] > N[Index + 1]? THEN\nTemp ← N[Index]\nN[Index] ← N[Index + 1]\nN[Index + 1] ← Temp\nENDIF\nNEXT Index"
+     },
+     "columns": [
+      "N[1]",
+      "N[2]",
+      "N[3]",
+      "Index",
+      "Temp"
+     ],
+     "given": 1,
+     "explain": "6 > 9 is false, so there is no swap. 9 > 4 is true. Temp keeps 9, then N[2] is 4 and N[3] is 9.",
+     "rows": [
+      [
+       "6",
+       "9",
+       "4",
+       "1",
+       null
+      ],
+      [
+       "",
+       "",
+       "",
+       "2",
+       "9"
+      ],
+      [
+       "",
+       "4",
+       "9",
+       "3",
+       ""
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace one pass"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This is a pass for an array with 10 marks.",
+     "code": [
+      "FOR Index ← 1 TO [[9]]",
+      "    IF Mark[Index] > Mark[Index + 1]",
+      "      THEN",
+      "        [[Temp]] ← Mark[Index]",
+      "        Mark[Index] ← Mark[Index + 1]",
+      "        Mark[Index + 1] [[←]] Temp",
+      "    ENDIF",
+      "NEXT [[Index]]"
+     ],
+     "extra": [
+      "10",
+      "11",
+      "="
+     ],
+     "explain": "10 marks make 9 pairs. Temp keeps the first value safe, and then it goes into the second place."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mend the swap",
+     "html": "<p><strong>Story:</strong> The red glass and the blue glass must change drinks. For milk and water, the program must show water, and then milk. But the milk is gone!</p><ol><li>Add the variable <strong>Temp</strong> at the right place.</li><li>Correct the box that puts the first drink into Blue.</li><li>Test it again.</li></ol>",
+     "flow": {
+      "answer": "INPUT Red\nINPUT Blue\nTemp ← Red\nRed ← Blue\nBlue ← Temp\nOUTPUT Red\nOUTPUT Blue",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "milk",
+         "water"
+        ],
+        "out": [
+         "water",
+         "milk"
+        ]
+       },
+       {
+        "in": [
+         "tea",
+         "cola"
+        ],
+        "out": [
+         "cola",
+         "tea"
+        ]
+       },
+       {
+        "in": [
+         5,
+         2
+        ],
+        "out": [
+         2,
+         5
+        ]
+       }
+      ],
+      "start": "INPUT Red\nINPUT Blue\nRed ← Blue\nBlue ← Red\nOUTPUT Red\nOUTPUT Blue",
+      "scene": "glasses",
+      "extra": [
+       "Blue ← Red",
+       "Temp ← Blue"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Keep the first drink safe before you change Red. Then take it from Temp, not from Red.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Red",
+      "Input / output: INPUT Blue",
+      "Process: Temp ← Red",
+      "Process: Red ← Blue",
+      "Process: Blue ← Temp",
+      "Input / output: OUTPUT Red",
+      "Input / output: OUTPUT Blue",
+      "STOP"
+     ],
+     "done": "Temp keeps the first value safe, so nothing is lost."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one pass with boxes",
+     "html": "<p><strong>Story:</strong> A robot puts 4 boxes in a row. It does one pass, so the heaviest box goes to the end. Then it shows the row.</p><p>The board has the loops, but the pass is empty. Finish it:</p><ol><li>Tap the question <strong>Index &lt;= 3?</strong> and add the next question. Is this box heavier than its neighbour?</li><li>On the Yes path, do the three steps of the swap.</li><li>Join both paths to <strong>Index ← Index + 1</strong>. There are three of them, so choose number 2 from the top.</li></ol><p>Test it with 6, 3, 7, 1. The row must be 3, 6, 1, 7.</p>",
+     "flow": {
+      "answer": "FOR Index ← 1 TO 4\nINPUT Box[Index]\nNEXT Index\nFOR Index ← 1 TO 3\nIF Box[Index] > Box[Index + 1]? THEN\nTemp ← Box[Index]\nBox[Index] ← Box[Index + 1]\nBox[Index + 1] ← Temp\nENDIF\nNEXT Index\nFOR Index ← 1 TO 4\nOUTPUT Box[Index]\nNEXT Index",
+      "symbols": [
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         6,
+         3,
+         7,
+         1
+        ],
+        "out": [
+         3,
+         6,
+         1,
+         7
+        ]
+       },
+       {
+        "in": [
+         9,
+         8,
+         7,
+         6
+        ],
+        "out": [
+         8,
+         7,
+         6,
+         9
+        ]
+       },
+       {
+        "in": [
+         1,
+         2,
+         3,
+         4
+        ],
+        "out": [
+         1,
+         2,
+         3,
+         4
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 150,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "decision",
+         "text": "Index <= 4?",
+         "x": 150,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "io",
+         "text": "INPUT Box[Index]",
+         "x": 150,
+         "y": 328
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 150,
+         "y": 420
+        },
+        {
+         "id": 11,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 150,
+         "y": 512
+        },
+        {
+         "id": 13,
+         "type": "decision",
+         "text": "Index <= 3?",
+         "x": 150,
+         "y": 604
+        },
+        {
+         "id": 23,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 150,
+         "y": 1150
+        },
+        {
+         "id": 27,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 150,
+         "y": 1242
+        },
+        {
+         "id": 29,
+         "type": "decision",
+         "text": "Index <= 4?",
+         "x": 150,
+         "y": 1334
+        },
+        {
+         "id": 31,
+         "type": "io",
+         "text": "OUTPUT Box[Index]",
+         "x": 150,
+         "y": 1456
+        },
+        {
+         "id": 33,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 150,
+         "y": 1548
+        },
+        {
+         "id": 36,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 150,
+         "y": 1640
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 10,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 12,
+         "from": 4,
+         "fromSide": "right",
+         "to": 11,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 14,
+         "from": 11,
+         "fromSide": "bottom",
+         "to": 13,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 26,
+         "from": 23,
+         "fromSide": "bottom",
+         "to": 13,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 28,
+         "from": 13,
+         "fromSide": "right",
+         "to": 27,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 30,
+         "from": 27,
+         "fromSide": "bottom",
+         "to": 29,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 32,
+         "from": 29,
+         "fromSide": "bottom",
+         "to": 31,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 34,
+         "from": 31,
+         "fromSide": "bottom",
+         "to": 33,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 35,
+         "from": 33,
+         "fromSide": "bottom",
+         "to": 29,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 37,
+         "from": 29,
+         "fromSide": "right",
+         "to": 36,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "extra": [
+       "Box[Index] < Box[Index + 1]?",
+       "Box[Index] ← Temp"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "First Temp ← Box[Index]. Then move the neighbour. Then use Temp.",
+     "solution": [
+      "START",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “INPUT Box[Index]”. No goes to “Index ← 1”.",
+      "Input / output: INPUT Box[Index]",
+      "Process: Index ← Index + 1",
+      "Process: Index ← 1",
+      "Decision: Index <= 3? Yes goes to “Box[Index] > Box[Index + 1]?”. No goes to “Index ← 1”.",
+      "Decision: Box[Index] > Box[Index + 1]? Yes goes to “Temp ← Box[Index]”. No goes to “Index ← Index + 1”.",
+      "Process: Temp ← Box[Index]",
+      "Process: Box[Index] ← Box[Index + 1]",
+      "Process: Box[Index + 1] ← Temp",
+      "Process: Index ← Index + 1",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “OUTPUT Box[Index]”. No goes to “STOP”.",
+      "Input / output: OUTPUT Box[Index]",
+      "Process: Index ← Index + 1",
+      "STOP"
+     ],
+     "done": "After one pass, the heaviest box is always last."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now swap two values, and do one full pass.</p>",
+     "remember": [
+      "A swap needs a third variable, Temp. Without it, you lose a value.",
+      "An array with 4 elements has 3 pairs. So the loop goes from 1 to 3."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bubble-sort-passes",
+   "title": "Bubble Sort: Until There Are No Swaps",
+   "summary": "Do pass after pass until the array is in order, and use a flag to know when to stop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One pass is not enough",
+     "html": "<p>After one pass, the penguins stand like this: 2, 5, 4, 8. The tallest is in the right place, but 5 and 4 are not.</p><p>So do another pass. And another one, if you need it. This method is the <strong>bubble sort</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Bubble sort",
+       "say": "Compare each pair of neighbours and swap them if the order is wrong. Do passes until there are no swaps.",
+       "eg": "5, 2, 8, 4 becomes 2, 4, 5, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/passes-until-no-swaps.svg",
+      "alt": "Three passes of a bubble sort. Start: 5, 2, 8, 4. After pass 1: 2, 5, 4, 8, with 2 swaps. After pass 2: 2, 4, 5, 8, with 1 swap. After pass 3: 2, 4, 5, 8, with 0 swaps, so stop.",
+      "width": 640,
+      "height": 520
+     },
+     "cheat": [
+      {
+       "code": "Bubble sort",
+       "say": "Passes until there are no swaps"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How do you know that it is finished?",
+     "html": "<p>You can see that 2, 4, 5, 8 is in order. The computer cannot see it. But it can remember if it did a swap.</p><ul><li><strong>There was a swap:</strong> maybe the array is not in order yet. Do another pass.</li><li><strong>There were no swaps:</strong> every pair is fine, so the whole array is in order. Stop!</li></ul><p>This is a job for a <strong>flag</strong>, and we call it Swapped:</p><ol><li>Before each pass, set Swapped to FALSE.</li><li>In each swap, set Swapped to TRUE.</li><li>After the pass, look at the flag.</li></ol>",
+     "cheat": [
+      {
+       "code": "Swapped ← FALSE",
+       "say": "At the start of every pass"
+      },
+      {
+       "code": "Swapped ← TRUE",
+       "say": "In every swap"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Swap is a subroutine",
+     "html": "<p>The whole sort is long. So the swap gets its own flowchart, a <strong>subroutine</strong>. You use its name in the main flowchart, in the box with double lines.</p><p>When the program comes to <strong>Swap</strong>, it jumps to the other flowchart. It does the four steps there. At STOP it comes back, and goes on.</p><!--flow--><p>Find the two loops. The small loop does one pass. The big loop does it again and again.</p>",
+     "chart": {
+      "name": "Bubble sort",
+      "code": "FOR Index ← 1 TO 4\nINPUT Height[Index]\nNEXT Index\nREPEAT\nSwapped ← FALSE\nFOR Index ← 1 TO 3\nIF Height[Index] > Height[Index + 1]? THEN\nCALL Swap\nENDIF\nNEXT Index\nUNTIL Swapped = FALSE?",
+      "sub": {
+       "name": "Swap",
+       "code": "Temp ← Height[Index]\nHeight[Index] ← Height[Index + 1]\nHeight[Index + 1] ← Temp\nSwapped ← TRUE"
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Watch the whole sort",
+     "html": "<p>Try both lines. The second line is already in order.</p><!--flow--><p><strong>What to notice:</strong> 5, 2, 8, 4 is in order after pass 2. But pass 2 had a swap. So the program needs pass 3 to be sure.</p>",
+     "watch": {
+      "name": "Bubble sort",
+      "code": "FOR Index ← 1 TO 4\nINPUT Height[Index]\nNEXT Index\nREPEAT\nSwapped ← FALSE\nFOR Index ← 1 TO 3\nIF Height[Index] > Height[Index + 1]? THEN\nCALL Swap\nENDIF\nNEXT Index\nUNTIL Swapped = FALSE?",
+      "pick": "Line",
+      "tries": [
+       {
+        "label": "5, 2, 8, 4",
+        "in": [
+         5,
+         2,
+         8,
+         4
+        ]
+       },
+       {
+        "label": "2, 4, 5, 8",
+        "in": [
+         2,
+         4,
+         5,
+         8
+        ]
+       }
+      ],
+      "scene": "penguins",
+      "sub": {
+       "name": "Swap",
+       "code": "Temp ← Height[Index]\nHeight[Index] ← Height[Index + 1]\nHeight[Index + 1] ← Temp\nSwapped ← TRUE"
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The bubble sort in pseudocode",
+     "html": "<p>In pseudocode, a subroutine like this is a <strong>procedure</strong>. Write it at the start of the code. Use it with <strong>CALL</strong>.</p><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">The subroutine</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">PROCEDURE</span> Swap\n    Temp ← Height[Index]\n    Height[Index] ← Height[Index + <span class=\"ce-num\">1</span>]\n    Height[Index + <span class=\"ce-num\">1</span>] ← Temp\n    Swapped ← <span class=\"ce-kw\">TRUE</span>\n<span class=\"ce-kw\">ENDPROCEDURE</span></code></pre></div>\n<div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">The bubble sort</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">REPEAT</span>\n    Swapped ← <span class=\"ce-kw\">FALSE</span>\n    <span class=\"ce-kw\">FOR</span> Index ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">3</span>\n        <span class=\"ce-kw\">IF</span> Height[Index] &gt; Height[Index + <span class=\"ce-num\">1</span>]\n          <span class=\"ce-kw\">THEN</span>\n            <span class=\"ce-kw\">CALL</span> Swap\n        <span class=\"ce-kw\">ENDIF</span>\n    <span class=\"ce-kw\">NEXT</span> Index\n<span class=\"ce-kw\">UNTIL</span> Swapped = <span class=\"ce-kw\">FALSE</span></code></pre></div>\n<details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>h = [5, 2, 8, 4]\nswapped = True\nwhile swapped:\n    swapped = False\n    for i in range(3):\n        if h[i] &gt; h[i + 1]:\n            temp = h[i]\n            h[i] = h[i + 1]\n            h[i + 1] = temp\n            swapped = True\nprint(h)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><p>The array is full before this part begins. Look at the two loops:</p><ul><li><strong>FOR</strong> does one pass. We know that there are 3 pairs.</li><li><strong>REPEAT</strong> does the passes. We do not know how many we need.</li></ul>",
+     "cheat": [
+      {
+       "code": "PROCEDURE Swap ... ENDPROCEDURE",
+       "say": "The steps of the subroutine"
+      },
+      {
+       "code": "CALL Swap",
+       "say": "Use the subroutine"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The line is 2, 4, 5, 8. How many passes does the bubble sort do?",
+     "options": [
+      "1",
+      "0",
+      "3",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "It must do one pass to look at the pairs. There are no swaps, so it stops.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The line is 8, 5, 4, 2, the worst order. The tallest needs one pass to go to the end. How many passes are there in total?",
+     "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Pass 1 gives 5, 4, 2, 8. Pass 2 gives 4, 2, 5, 8. Pass 3 gives 2, 4, 5, 8. Pass 4 has no swaps, so it stops.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Up or down?",
+     "html": "<p>So far, the smallest value comes first. This is <strong>ascending order</strong>, like stairs that go up.</p><!--term--><p>For a table of high scores, you want the largest value first. This is <strong>descending order</strong>.</p><!--term--><p>You change only <strong>one sign</strong>:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Order</th><th scope=\"col\">Swap when</th><th scope=\"col\">Result</th></tr></thead><tbody><tr><td>Ascending</td><td>Height[Index] &gt; Height[Index + 1]</td><td>2, 4, 5, 8</td></tr><tr><td>Descending</td><td>Height[Index] &lt; Height[Index + 1]</td><td>8, 5, 4, 2</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Ascending order",
+       "say": "From the smallest to the largest.",
+       "eg": "2, 4, 5, 8"
+      },
+      {
+       "word": "Descending order",
+       "say": "From the largest to the smallest.",
+       "eg": "8, 5, 4, 2"
+      }
+     ],
+     "cheat": [
+      {
+       "code": ">",
+       "say": "Ascending: swap if the first is larger"
+      },
+      {
+       "code": "<",
+       "say": "Descending: swap if the first is smaller"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody writes >= in place of >. The numbers are 4, 4, 2 and 1. What happens?",
+     "options": [
+      "The sort never stops",
+      "The sort works, but in descending order",
+      "It stops with an error",
+      "It is faster"
+     ],
+     "answer": 0,
+     "explain": "4 >= 4 is true, so the program swaps two equal values. It does this in every pass, for ever. Use > here.",
+     "pos": 3
+    },
+    {
+     "type": "trace",
+     "ask": "N holds 4, 9 and 7. The swap is inside the loop here. Finish the trace table.",
+     "chart": {
+      "name": "Sort 3 numbers",
+      "code": "N[1] ← 4\nN[2] ← 9\nN[3] ← 7\nREPEAT\nSwapped ← FALSE\nFOR Index ← 1 TO 2\nIF N[Index] > N[Index + 1]? THEN\nTemp ← N[Index]\nN[Index] ← N[Index + 1]\nN[Index + 1] ← Temp\nSwapped ← TRUE\nENDIF\nNEXT Index\nUNTIL Swapped = FALSE?"
+     },
+     "columns": [
+      "N[1]",
+      "N[2]",
+      "N[3]",
+      "Swapped",
+      "Index",
+      "Temp"
+     ],
+     "given": 2,
+     "explain": "Pass 1 swaps 9 and 7, so Swapped is TRUE. Pass 2 has no swaps, so Swapped stays FALSE and the sort stops.",
+     "rows": [
+      [
+       "4",
+       "9",
+       "7",
+       "FALSE",
+       "1",
+       null
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       "2",
+       "9"
+      ],
+      [
+       "",
+       "7",
+       "9",
+       "TRUE",
+       "3",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "FALSE",
+       "1",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "2",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "3",
+       ""
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first 2 rows are done for you.",
+     "title": "Your turn: trace the sort"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This sorts 8 prices in ascending order.",
+     "code": [
+      "REPEAT",
+      "    Swapped ← [[FALSE]]",
+      "    FOR Index ← 1 TO [[7]]",
+      "        IF Price[Index] [[>]] Price[Index + 1]",
+      "          THEN",
+      "            [[CALL]] Swap",
+      "        ENDIF",
+      "    NEXT Index",
+      "UNTIL Swapped = FALSE"
+     ],
+     "extra": [
+      "8",
+      "<",
+      "TRUE"
+     ],
+     "explain": "8 prices make 7 pairs. Set the flag to FALSE before each pass."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the sort that never stops",
+     "html": "<p>These penguins are tired. The sort goes on and on! With 5, 2, 8, 4 it never comes to STOP.</p><p>Look at <strong>Swapped ← FALSE</strong>. It is before the big loop. So after the first swap, the flag is TRUE for ever.</p><ol><li>Find the last question, <strong>Swapped = FALSE?</strong> Its No arrow goes back.</li><li>Tap the question and delete its No arrow.</li><li>Tap the question again. Use “Join an arrow to” and choose <strong>Swapped ← FALSE</strong>.</li><li>Test it.</li></ol>",
+     "flow": {
+      "answer": "FOR Index ← 1 TO 4\nINPUT Height[Index]\nNEXT Index\nREPEAT\nSwapped ← FALSE\nFOR Index ← 1 TO 3\nIF Height[Index] > Height[Index + 1]? THEN\nCALL Swap\nENDIF\nNEXT Index\nUNTIL Swapped = FALSE?\nFOR Index ← 1 TO 4\nOUTPUT Height[Index]\nNEXT Index",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         5,
+         2,
+         8,
+         4
+        ],
+        "out": [
+         2,
+         4,
+         5,
+         8
+        ]
+       },
+       {
+        "in": [
+         8,
+         5,
+         4,
+         2
+        ],
+        "out": [
+         2,
+         4,
+         5,
+         8
+        ]
+       },
+       {
+        "in": [
+         2,
+         4,
+         5,
+         8
+        ],
+        "out": [
+         2,
+         4,
+         5,
+         8
+        ]
+       },
+       {
+        "in": [
+         4,
+         4,
+         2,
+         1
+        ],
+        "out": [
+         1,
+         2,
+         4,
+         4
+        ]
+       }
+      ],
+      "start": "FOR Index ← 1 TO 4\nINPUT Height[Index]\nNEXT Index\nSwapped ← FALSE\nREPEAT\nFOR Index ← 1 TO 3\nIF Height[Index] > Height[Index + 1]? THEN\nCALL Swap\nENDIF\nNEXT Index\nUNTIL Swapped = FALSE?\nFOR Index ← 1 TO 4\nOUTPUT Height[Index]\nNEXT Index",
+      "scene": "penguins",
+      "extra": [
+       "Swapped ← TRUE"
+      ],
+      "sub": {
+       "name": "Swap",
+       "code": "Temp ← Height[Index]\nHeight[Index] ← Height[Index + 1]\nHeight[Index + 1] ← Temp\nSwapped ← TRUE"
+      }
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The No arrow must go back to Swapped ← FALSE. Then every pass begins with the flag down.",
+     "solution": [
+      "START",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “INPUT Height[Index]”. No goes to “Swapped ← FALSE”.",
+      "Input / output: INPUT Height[Index]",
+      "Process: Index ← Index + 1",
+      "Process: Swapped ← FALSE",
+      "Process: Index ← 1",
+      "Decision: Index <= 3? Yes goes to “Height[Index] > Height[Index + 1]?”. No goes to “Swapped = FALSE?”.",
+      "Decision: Height[Index] > Height[Index + 1]? Yes goes to “Swap”. No goes to “Index ← Index + 1”.",
+      "Subroutine: Swap",
+      "Process: Index ← Index + 1",
+      "Decision: Swapped = FALSE? Yes goes to “Index ← 1”. No goes to “Swapped ← FALSE”.",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “OUTPUT Height[Index]”. No goes to “STOP”.",
+      "Input / output: OUTPUT Height[Index]",
+      "Process: Index ← Index + 1",
+      "STOP"
+     ],
+     "done": "Now each pass begins with the flag down. The penguins can have their photo!"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the high score table",
+     "html": "<p><strong>Story:</strong> 4 friends play a game. The table must show the <strong>highest score first</strong>.</p><p>The board has a bubble sort, but it is not ready. Two things are missing:</p><ol><li>The sort goes up, not down. Which sign must change?</li><li>The subroutine <strong>Swap</strong> does not put the flag up. Tap its last box and add a process.</li></ol><p>Test it with 30, 70, 50, 90. The table must be 90, 70, 50, 30.</p>",
+     "flow": {
+      "answer": "FOR Index ← 1 TO 4\nINPUT Score[Index]\nNEXT Index\nREPEAT\nSwapped ← FALSE\nFOR Index ← 1 TO 3\nIF Score[Index] < Score[Index + 1]? THEN\nCALL Swap\nENDIF\nNEXT Index\nUNTIL Swapped = FALSE?\nFOR Index ← 1 TO 4\nOUTPUT Score[Index]\nNEXT Index",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         30,
+         70,
+         50,
+         90
+        ],
+        "out": [
+         90,
+         70,
+         50,
+         30
+        ]
+       },
+       {
+        "in": [
+         10,
+         10,
+         40,
+         20
+        ],
+        "out": [
+         40,
+         20,
+         10,
+         10
+        ]
+       },
+       {
+        "in": [
+         4,
+         3,
+         2,
+         1
+        ],
+        "out": [
+         4,
+         3,
+         2,
+         1
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 180,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "decision",
+         "text": "Index <= 4?",
+         "x": 180,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "io",
+         "text": "INPUT Score[Index]",
+         "x": 180,
+         "y": 328
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 420
+        },
+        {
+         "id": 11,
+         "type": "process",
+         "text": "Swapped ← FALSE",
+         "x": 180,
+         "y": 512
+        },
+        {
+         "id": 13,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 604
+        },
+        {
+         "id": 15,
+         "type": "decision",
+         "text": "Index <= 3?",
+         "x": 180,
+         "y": 696
+        },
+        {
+         "id": 17,
+         "type": "decision",
+         "text": "Score[Index] > Score[Index + 1]?",
+         "x": 180,
+         "y": 818
+        },
+        {
+         "id": 19,
+         "type": "subroutine",
+         "text": "Swap",
+         "x": 180,
+         "y": 968
+        },
+        {
+         "id": 21,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 1060
+        },
+        {
+         "id": 25,
+         "type": "decision",
+         "text": "Swapped = FALSE?",
+         "x": 180,
+         "y": 1152
+        },
+        {
+         "id": 28,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 1274
+        },
+        {
+         "id": 30,
+         "type": "decision",
+         "text": "Index <= 4?",
+         "x": 180,
+         "y": 1366
+        },
+        {
+         "id": 32,
+         "type": "io",
+         "text": "OUTPUT Score[Index]",
+         "x": 180,
+         "y": 1488
+        },
+        {
+         "id": 34,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 1580
+        },
+        {
+         "id": 37,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 180,
+         "y": 1672
+        },
+        {
+         "id": 40,
+         "type": "terminator",
+         "text": "Swap",
+         "x": 452,
+         "y": 30
+        },
+        {
+         "id": 41,
+         "type": "process",
+         "text": "Temp ← Score[Index]",
+         "x": 452,
+         "y": 114
+        },
+        {
+         "id": 43,
+         "type": "process",
+         "text": "Score[Index] ← Score[Index + 1]",
+         "x": 452,
+         "y": 206
+        },
+        {
+         "id": 45,
+         "type": "process",
+         "text": "Score[Index + 1] ← Temp",
+         "x": 452,
+         "y": 306
+        },
+        {
+         "id": 49,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 452,
+         "y": 498
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 10,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 12,
+         "from": 4,
+         "fromSide": "right",
+         "to": 11,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 14,
+         "from": 11,
+         "fromSide": "bottom",
+         "to": 13,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 16,
+         "from": 13,
+         "fromSide": "bottom",
+         "to": 15,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 15,
+         "fromSide": "bottom",
+         "to": 17,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 20,
+         "from": 17,
+         "fromSide": "bottom",
+         "to": 19,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 22,
+         "from": 19,
+         "fromSide": "bottom",
+         "to": 21,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 23,
+         "from": 17,
+         "fromSide": "right",
+         "to": 21,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 24,
+         "from": 21,
+         "fromSide": "bottom",
+         "to": 15,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 26,
+         "from": 15,
+         "fromSide": "right",
+         "to": 25,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 27,
+         "from": 25,
+         "fromSide": "left",
+         "to": 11,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 29,
+         "from": 25,
+         "fromSide": "bottom",
+         "to": 28,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 31,
+         "from": 28,
+         "fromSide": "bottom",
+         "to": 30,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 33,
+         "from": 30,
+         "fromSide": "bottom",
+         "to": 32,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 35,
+         "from": 32,
+         "fromSide": "bottom",
+         "to": 34,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 36,
+         "from": 34,
+         "fromSide": "bottom",
+         "to": 30,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 38,
+         "from": 30,
+         "fromSide": "right",
+         "to": 37,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 42,
+         "from": 40,
+         "fromSide": "bottom",
+         "to": 41,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 44,
+         "from": 41,
+         "fromSide": "bottom",
+         "to": 43,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 46,
+         "from": 43,
+         "fromSide": "bottom",
+         "to": 45,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 48,
+         "from": 45,
+         "fromSide": "bottom",
+         "to": 49,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "scores",
+      "extra": [
+       "Score[Index] > Score[Index + 1]?",
+       "Swapped ← TRUE"
+      ],
+      "sub": {
+       "name": "Swap",
+       "code": "Temp ← Score[Index]\nScore[Index] ← Score[Index + 1]\nScore[Index + 1] ← Temp\nSwapped ← TRUE"
+      }
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "For descending order, swap when the first score is smaller. And each swap must set Swapped to TRUE.",
+     "solution": [
+      "START",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “INPUT Score[Index]”. No goes to “Swapped ← FALSE”.",
+      "Input / output: INPUT Score[Index]",
+      "Process: Index ← Index + 1",
+      "Process: Swapped ← FALSE",
+      "Process: Index ← 1",
+      "Decision: Index <= 3? Yes goes to “Score[Index] < Score[Index + 1]?”. No goes to “Swapped = FALSE?”.",
+      "Decision: Score[Index] < Score[Index + 1]? Yes goes to “Swap”. No goes to “Index ← Index + 1”.",
+      "Subroutine: Swap",
+      "Process: Index ← Index + 1",
+      "Decision: Swapped = FALSE? Yes goes to “Index ← 1”. No goes to “Swapped ← FALSE”.",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “OUTPUT Score[Index]”. No goes to “STOP”.",
+      "Input / output: OUTPUT Score[Index]",
+      "Process: Index ← Index + 1",
+      "STOP"
+     ],
+     "done": "The best player is at the top of the table."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now sort a whole array, up or down.</p>",
+     "remember": [
+      "Set Swapped to FALSE at the start of every pass.",
+      "A pass with no swaps means that the array is in order. Then stop."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "race-results",
+   "title": "Quiz and Project: Race Results",
+   "summary": "Answer 8 questions. Then make the results screen for a race: the facts, the medals and a search for your place.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 3 review",
+     "html": "<p>You know all the standard methods now. Each method answers a different question:</p><ul><li>First, answer 8 questions.</li><li>Then do the project: a results screen for sports day.</li></ul><p>If you get stuck, go back to the lesson and come again.</p>",
+     "image": {
+      "src": "flowchart-course-2/which-method.svg",
+      "alt": "A table of questions and methods. How much altogether? Totalling. How many times? Counting. What is the fair share? Average. Which is the largest or smallest? Maximum or minimum. Where is it? Linear search. Put them in order: bubble sort.",
+      "width": 640,
+      "height": 520
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You type -2, 5, 0 and -1. What does this flowchart show?",
+     "options": [
+      "2",
+      "3",
+      "-3",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "It counts the temperatures under 0. Only -2 and -1 are under 0. 0 is not.",
+     "pos": 1,
+     "title": "Question 1 of 8",
+     "chart": {
+      "name": "Count something",
+      "code": "Cold ← 0\nFOR Day ← 1 TO 4\nINPUT Temp\nIF Temp < 0? THEN\nCold ← Cold + 1\nENDIF\nNEXT Day\nOUTPUT Cold"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A program finds an average. -1 is the stop value. You type 6, 10, 8 and -1. What is the average?",
+     "options": [
+      "8",
+      "5.75",
+      "24",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "The total is 24 and the count is 3. The stop value is not part of the data. 24 / 3 is 8.",
+     "pos": 3,
+     "title": "Question 2 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "You type -6, -3 and -9. What does this flowchart show?",
+     "options": [
+      "0",
+      "-3",
+      "-9",
+      "-6"
+     ],
+     "answer": 0,
+     "explain": "Highest begins at 0, and no number is higher than 0. So it stays 0. This is an error: the right answer is -3.",
+     "pos": 0,
+     "title": "Question 3 of 8",
+     "chart": {
+      "name": "The highest?",
+      "code": "Highest ← 0\nFOR Day ← 1 TO 3\nINPUT Temp\nIF Temp > Highest? THEN\nHighest ← Temp\nENDIF\nNEXT Day\nOUTPUT Highest"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The array Num holds 4, 7, 2, 7, 9. A linear search looks for 7. It stops when it finds the value, and shows the index. What is shown?",
+     "options": [
+      "2",
+      "4",
+      "7",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "Num[1] is 4 and Num[2] is 7. The search stops there, so it never sees the second 7.",
+     "pos": 2,
+     "title": "Question 4 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "When does a linear search know that a value is not in the array?",
+     "options": [
+      "After it checks the last element",
+      "After it checks the first element",
+      "When it finds a larger value",
+      "When two elements are the same"
+     ],
+     "answer": 0,
+     "explain": "The value can be in any place. So the search must check them all.",
+     "pos": 1,
+     "title": "Question 5 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "An array holds 7, 3, 5, 1. What does it hold after one pass of a bubble sort (ascending)?",
+     "options": [
+      "3, 5, 1, 7",
+      "1, 3, 5, 7",
+      "3, 7, 5, 1",
+      "7, 5, 3, 1"
+     ],
+     "answer": 0,
+     "explain": "7 swaps with 3, then with 5, then with 1. The largest value goes to the end, but the array is not in order yet.",
+     "pos": 3,
+     "title": "Question 6 of 8"
+    },
+    {
+     "type": "fill",
+     "title": "Question 7 of 8: fill in the blanks",
+     "ask": "This search looks at 6 rooms. Tap the missing parts.",
+     "code": [
+      "Found ← [[FALSE]]",
+      "Index ← 1",
+      "REPEAT",
+      "    IF Room[Index] [[=]] Find",
+      "      THEN",
+      "        Found ← [[TRUE]]",
+      "    ENDIF",
+      "    Index ← Index + [[1]]",
+      "UNTIL Found = TRUE OR Index > 6"
+     ],
+     "extra": [
+      "0",
+      ">"
+     ],
+     "explain": "The flag begins as FALSE. It becomes TRUE when the room is the right one."
+    },
+    {
+     "type": "fill",
+     "title": "Question 8 of 8: fill in the blanks",
+     "ask": "This bubble sort puts 6 ages in ascending order. Tap the missing parts.",
+     "code": [
+      "REPEAT",
+      "    Swapped ← [[FALSE]]",
+      "    FOR Index ← 1 TO [[5]]",
+      "        IF Age[Index] [[>]] Age[Index + 1]",
+      "          THEN",
+      "            CALL Swap",
+      "        ENDIF",
+      "    NEXT Index",
+      "UNTIL Swapped = FALSE"
+     ],
+     "extra": [
+      "TRUE",
+      "6",
+      "<"
+     ],
+     "explain": "6 ages make 5 pairs. Swap when the first one is larger."
+    },
+    {
+     "type": "learn",
+     "title": "Project: race results",
+     "html": "<p>It is sports day. Five runners finish a race. You make the program for the results screen. The <strong>lowest</strong> time wins.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">What it does</th><th scope=\"col\">Methods</th></tr></thead><tbody><tr><td>1. Facts</td><td>Show the fastest time, the slowest time and the average</td><td>Total, average, maximum, minimum</td></tr><tr><td>2. Medals</td><td>Put the times in order. Show the three medal times</td><td>Bubble sort</td></tr><tr><td>3. Your place</td><td>Type your time. Show your place</td><td>Linear search</td></tr></tbody></table></div><p>The times are 12, 15, 11, 14 and 13 seconds. Before you begin, work out the expected results by hand.</p>",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 1: the facts",
+     "html": "<p>The program must show the fastest time, the slowest time and the average, in this order.</p><p>The board finds only the fastest. Runner 1 is before the loop. Runners 2 to 5 are in the loop. Add the rest:</p><ol><li>Give <strong>Slowest</strong> its first value, after Fastest.</li><li>Tap <strong>Total ← Total + Time[Index]</strong>. Ask if this time is slower than the slowest so far.</li><li>If it is, store it. Join both paths to the question about Fastest.</li><li>Tap <strong>Index &lt;= 5?</strong> and add the average on the No path. Join it to <strong>OUTPUT Fastest</strong>.</li><li>Show the slowest time, and then the average.</li></ol><p>For 12, 15, 11, 14, 13 the answers must be 11, 15, 13.</p>",
+     "flow": {
+      "answer": "INPUT Time[1]\nTotal ← Time[1]\nFastest ← Time[1]\nSlowest ← Time[1]\nFOR Index ← 2 TO 5\nINPUT Time[Index]\nTotal ← Total + Time[Index]\nIF Time[Index] > Slowest? THEN\nSlowest ← Time[Index]\nENDIF\nIF Time[Index] < Fastest? THEN\nFastest ← Time[Index]\nENDIF\nNEXT Index\nAverage ← Total / 5\nOUTPUT Fastest\nOUTPUT Slowest\nOUTPUT Average",
+      "symbols": [
+       "process",
+       "decision",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         12,
+         15,
+         11,
+         14,
+         13
+        ],
+        "out": [
+         11,
+         15,
+         13
+        ]
+       },
+       {
+        "in": [
+         9,
+         8,
+         7,
+         6,
+         5
+        ],
+        "out": [
+         5,
+         9,
+         7
+        ]
+       },
+       {
+        "in": [
+         20,
+         20,
+         20,
+         20,
+         20
+        ],
+        "out": [
+         20,
+         20,
+         20
+        ]
+       },
+       {
+        "in": [
+         10,
+         11,
+         12,
+         13,
+         15
+        ],
+        "out": [
+         10,
+         15,
+         "12.2"
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Time[1]",
+         "x": 150,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "Total ← Time[1]",
+         "x": 150,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Fastest ← Time[1]",
+         "x": 150,
+         "y": 298
+        },
+        {
+         "id": 10,
+         "type": "process",
+         "text": "Index ← 2",
+         "x": 150,
+         "y": 482
+        },
+        {
+         "id": 12,
+         "type": "decision",
+         "text": "Index <= 5?",
+         "x": 150,
+         "y": 574
+        },
+        {
+         "id": 14,
+         "type": "io",
+         "text": "INPUT Time[Index]",
+         "x": 150,
+         "y": 696
+        },
+        {
+         "id": 16,
+         "type": "process",
+         "text": "Total ← Total + Time[Index]",
+         "x": 150,
+         "y": 788
+        },
+        {
+         "id": 22,
+         "type": "decision",
+         "text": "Time[Index] < Fastest?",
+         "x": 150,
+         "y": 1120
+        },
+        {
+         "id": 25,
+         "type": "process",
+         "text": "Fastest ← Time[Index]",
+         "x": 150,
+         "y": 1252
+        },
+        {
+         "id": 27,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 150,
+         "y": 1352
+        },
+        {
+         "id": 33,
+         "type": "io",
+         "text": "OUTPUT Fastest",
+         "x": 150,
+         "y": 1536
+        },
+        {
+         "id": 39,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 150,
+         "y": 1812
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 14,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 17,
+         "from": 14,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 26,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 25,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 28,
+         "from": 25,
+         "fromSide": "bottom",
+         "to": 27,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 29,
+         "from": 22,
+         "fromSide": "right",
+         "to": 27,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 30,
+         "from": 27,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 36,
+         "from": 33,
+         "fromSide": "bottom",
+         "to": 39,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "race",
+      "extra": [
+       "Slowest ← 0",
+       "Average ← Total / Index",
+       "Time[Index] < Slowest?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Slowest begins with Time[1], like Fastest. A slower time is a larger number. Divide the total by 5.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Time[1]",
+      "Process: Total ← Time[1]",
+      "Process: Fastest ← Time[1]",
+      "Process: Slowest ← Time[1]",
+      "Process: Index ← 2",
+      "Decision: Index <= 5? Yes goes to “INPUT Time[Index]”. No goes to “Average ← Total / 5”.",
+      "Input / output: INPUT Time[Index]",
+      "Process: Total ← Total + Time[Index]",
+      "Decision: Time[Index] > Slowest? Yes goes to “Slowest ← Time[Index]”. No goes to “Time[Index] < Fastest?”.",
+      "Process: Slowest ← Time[Index]",
+      "Decision: Time[Index] < Fastest? Yes goes to “Fastest ← Time[Index]”. No goes to “Index ← Index + 1”.",
+      "Process: Fastest ← Time[Index]",
+      "Process: Index ← Index + 1",
+      "Process: Average ← Total / 5",
+      "Input / output: OUTPUT Fastest",
+      "Input / output: OUTPUT Slowest",
+      "Input / output: OUTPUT Average",
+      "STOP"
+     ],
+     "done": "Three facts from one loop. The first part of the screen is ready!",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 2: the medals",
+     "html": "<p>Now sort the times in ascending order. Then the first three times win gold, silver and bronze.</p><p>This bubble sort has <strong>two</strong> errors. For 12, 15, 11, 14, 13 it must show 11, 12, 13.</p><ol><li>Run it. Which element does it look for, and is it there?</li><li>5 runners make how many pairs? Correct the loop.</li><li>Test it again. Who gets the gold medal now? Correct the sign.</li></ol>",
+     "flow": {
+      "answer": "FOR Index ← 1 TO 5\nINPUT Time[Index]\nNEXT Index\nREPEAT\nSwapped ← FALSE\nFOR Index ← 1 TO 4\nIF Time[Index] > Time[Index + 1]? THEN\nCALL Swap\nENDIF\nNEXT Index\nUNTIL Swapped = FALSE?\nFOR Index ← 1 TO 3\nOUTPUT Time[Index]\nNEXT Index",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         12,
+         15,
+         11,
+         14,
+         13
+        ],
+        "out": [
+         11,
+         12,
+         13
+        ]
+       },
+       {
+        "in": [
+         9,
+         8,
+         7,
+         6,
+         5
+        ],
+        "out": [
+         5,
+         6,
+         7
+        ]
+       },
+       {
+        "in": [
+         20,
+         20,
+         20,
+         20,
+         20
+        ],
+        "out": [
+         20,
+         20,
+         20
+        ]
+       },
+       {
+        "in": [
+         10,
+         11,
+         12,
+         13,
+         15
+        ],
+        "out": [
+         10,
+         11,
+         12
+        ]
+       }
+      ],
+      "start": "FOR Index ← 1 TO 5\nINPUT Time[Index]\nNEXT Index\nREPEAT\nSwapped ← FALSE\nFOR Index ← 1 TO 5\nIF Time[Index] < Time[Index + 1]? THEN\nCALL Swap\nENDIF\nNEXT Index\nUNTIL Swapped = FALSE?\nFOR Index ← 1 TO 3\nOUTPUT Time[Index]\nNEXT Index",
+      "scene": "race",
+      "extra": [
+       "Index <= 5?",
+       "Time[Index] < Time[Index + 1]?"
+      ],
+      "sub": {
+       "name": "Swap",
+       "code": "Temp ← Time[Index]\nTime[Index] ← Time[Index + 1]\nTime[Index + 1] ← Temp\nSwapped ← TRUE"
+      }
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "5 runners make 4 pairs. And for ascending order, swap when the first time is larger.",
+     "solution": [
+      "START",
+      "Process: Index ← 1",
+      "Decision: Index <= 5? Yes goes to “INPUT Time[Index]”. No goes to “Swapped ← FALSE”.",
+      "Input / output: INPUT Time[Index]",
+      "Process: Index ← Index + 1",
+      "Process: Swapped ← FALSE",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “Time[Index] > Time[Index + 1]?”. No goes to “Swapped = FALSE?”.",
+      "Decision: Time[Index] > Time[Index + 1]? Yes goes to “Swap”. No goes to “Index ← Index + 1”.",
+      "Subroutine: Swap",
+      "Process: Index ← Index + 1",
+      "Decision: Swapped = FALSE? Yes goes to “Index ← 1”. No goes to “Swapped ← FALSE”.",
+      "Process: Index ← 1",
+      "Decision: Index <= 3? Yes goes to “OUTPUT Time[Index]”. No goes to “STOP”.",
+      "Input / output: OUTPUT Time[Index]",
+      "Process: Index ← Index + 1",
+      "STOP"
+     ],
+     "done": "Look at the sorted array: the fastest time is first, and the slowest is last. After a sort, you get the minimum and the maximum for free!",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 3: your place",
+     "html": "<p>The runners want to find their place. The times are now in order, so the index is the place!</p><p>Type the five sorted times, and then the time of one runner. The program shows the place, or: No runner.</p><p>The search has no flag and no message yet. Add them:</p><ol><li>Set the flag to FALSE before the search.</li><li>Put the flag up after OUTPUT Index.</li><li>Tap the question <strong>Found = TRUE OR Index &gt; 5?</strong> Add the next question. Is the flag still down?</li><li>If it is, show the message. Join both paths to STOP.</li></ol><p>For 11, 12, 13, 14, 15, look for 14. The place must be 4.</p>",
+     "flow": {
+      "answer": "FOR Index ← 1 TO 5\nINPUT Time[Index]\nNEXT Index\nINPUT Find\nFound ← FALSE\nIndex ← 1\nREPEAT\nIF Time[Index] = Find? THEN\nOUTPUT Index\nFound ← TRUE\nENDIF\nIndex ← Index + 1\nUNTIL Found = TRUE OR Index > 5?\nIF Found = FALSE? THEN\nOUTPUT \"No runner\"\nENDIF",
+      "symbols": [
+       "process",
+       "decision",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         11,
+         12,
+         13,
+         14,
+         15,
+         14
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         11,
+         12,
+         13,
+         14,
+         15,
+         11
+        ],
+        "out": [
+         1
+        ]
+       },
+       {
+        "in": [
+         11,
+         12,
+         13,
+         14,
+         15,
+         15
+        ],
+        "out": [
+         5
+        ]
+       },
+       {
+        "in": [
+         11,
+         12,
+         13,
+         14,
+         15,
+         10
+        ],
+        "out": [
+         "No runner"
+        ]
+       },
+       {
+        "in": [
+         11,
+         12,
+         12,
+         14,
+         15,
+         12
+        ],
+        "out": [
+         2
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 180,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "decision",
+         "text": "Index <= 5?",
+         "x": 180,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "io",
+         "text": "INPUT Time[Index]",
+         "x": 180,
+         "y": 328
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 420
+        },
+        {
+         "id": 11,
+         "type": "io",
+         "text": "INPUT Find",
+         "x": 180,
+         "y": 512
+        },
+        {
+         "id": 15,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 180,
+         "y": 696
+        },
+        {
+         "id": 17,
+         "type": "decision",
+         "text": "Time[Index] = Find?",
+         "x": 180,
+         "y": 788
+        },
+        {
+         "id": 19,
+         "type": "io",
+         "text": "OUTPUT Index",
+         "x": 180,
+         "y": 920
+        },
+        {
+         "id": 23,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 180,
+         "y": 1104
+        },
+        {
+         "id": 26,
+         "type": "decision",
+         "text": "Found = TRUE OR Index > 5?",
+         "x": 180,
+         "y": 1196
+        },
+        {
+         "id": 33,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 180,
+         "y": 1542
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 10,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 12,
+         "from": 4,
+         "fromSide": "right",
+         "to": 11,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 14,
+         "from": 11,
+         "fromSide": "bottom",
+         "to": 15,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 15,
+         "fromSide": "bottom",
+         "to": 17,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 20,
+         "from": 17,
+         "fromSide": "bottom",
+         "to": 19,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 22,
+         "from": 19,
+         "fromSide": "bottom",
+         "to": 23,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 25,
+         "from": 17,
+         "fromSide": "right",
+         "to": 23,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 27,
+         "from": 23,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 28,
+         "from": 26,
+         "fromSide": "left",
+         "to": 17,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "scene": "race",
+      "extra": [
+       "Found = TRUE?",
+       "OUTPUT Time[Index]"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The flag is Found. After the loop, Found = FALSE means that nobody has this time.",
+     "solution": [
+      "START",
+      "Process: Index ← 1",
+      "Decision: Index <= 5? Yes goes to “INPUT Time[Index]”. No goes to “INPUT Find”.",
+      "Input / output: INPUT Time[Index]",
+      "Process: Index ← Index + 1",
+      "Input / output: INPUT Find",
+      "Process: Found ← FALSE",
+      "Process: Index ← 1",
+      "Decision: Time[Index] = Find? Yes goes to “OUTPUT Index”. No goes to “Index ← Index + 1”.",
+      "Input / output: OUTPUT Index",
+      "Process: Found ← TRUE",
+      "Process: Index ← Index + 1",
+      "Decision: Found = TRUE OR Index > 5? Yes goes to “Found = FALSE?”. No goes to “Time[Index] = Find?”.",
+      "Decision: Found = FALSE? Yes goes to “OUTPUT \"No runner\"”. No goes to “STOP”.",
+      "Input / output: OUTPUT \"No runner\"",
+      "STOP"
+     ],
+     "done": "The results screen is finished. You used every standard method in one project!",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Bonus, if you like: quick runners",
+     "html": "<p>You can skip this one. How many runners are <strong>faster than the average</strong>?</p><p>The board fills the array and works out the average. Add a counter and a second loop. Then show the count.</p><p>For 12, 15, 11, 14, 13 the answer must be 2.</p>",
+     "flow": {
+      "answer": "Total ← 0\nFOR Index ← 1 TO 5\nINPUT Time[Index]\nTotal ← Total + Time[Index]\nNEXT Index\nAverage ← Total / 5\nQuick ← 0\nFOR Index ← 1 TO 5\nIF Time[Index] < Average? THEN\nQuick ← Quick + 1\nENDIF\nNEXT Index\nOUTPUT Quick",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         12,
+         15,
+         11,
+         14,
+         13
+        ],
+        "out": [
+         2
+        ]
+       },
+       {
+        "in": [
+         20,
+         20,
+         20,
+         20,
+         20
+        ],
+        "out": [
+         0
+        ]
+       },
+       {
+        "in": [
+         10,
+         11,
+         12,
+         13,
+         15
+        ],
+        "out": [
+         3
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Total ← 0",
+         "x": 150,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 150,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "decision",
+         "text": "Index <= 5?",
+         "x": 150,
+         "y": 298
+        },
+        {
+         "id": 8,
+         "type": "io",
+         "text": "INPUT Time[Index]",
+         "x": 150,
+         "y": 420
+        },
+        {
+         "id": 10,
+         "type": "process",
+         "text": "Total ← Total + Time[Index]",
+         "x": 150,
+         "y": 512
+        },
+        {
+         "id": 12,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 150,
+         "y": 612
+        },
+        {
+         "id": 15,
+         "type": "process",
+         "text": "Average ← Total / 5",
+         "x": 150,
+         "y": 704
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 14,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 16,
+         "from": 6,
+         "fromSide": "right",
+         "to": 15,
+         "toSide": "top",
+         "label": "no"
+        }
+       ]
+      },
+      "extra": [
+       "Time[Index] > Average?",
+       "Quick ← 1"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Quick begins at 0. The second loop goes from 1 to 5. A faster time is a smaller number.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Index ← 1",
+      "Decision: Index <= 5? Yes goes to “INPUT Time[Index]”. No goes to “Average ← Total / 5”.",
+      "Input / output: INPUT Time[Index]",
+      "Process: Total ← Total + Time[Index]",
+      "Process: Index ← Index + 1",
+      "Process: Average ← Total / 5",
+      "Process: Quick ← 0",
+      "Process: Index ← 1",
+      "Decision: Index <= 5? Yes goes to “Time[Index] < Average?”. No goes to “OUTPUT Quick”.",
+      "Decision: Time[Index] < Average? Yes goes to “Quick ← Quick + 1”. No goes to “Index ← Index + 1”.",
+      "Process: Quick ← Quick + 1",
+      "Process: Index ← Index + 1",
+      "Input / output: OUTPUT Quick",
+      "STOP"
+     ],
+     "done": "You needed the array here, because you know the average only at the end.",
+     "project": true,
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now total, count, find an average, find the maximum and minimum, search and sort.</p>",
+     "remember": [
+      "Choose the method first: total, count, average, maximum, minimum, search or sort. Then draw.",
+      "Test the first value, the last value, and a value that is not there."
+     ]
+    }
+   ]
   }
  ]
 }

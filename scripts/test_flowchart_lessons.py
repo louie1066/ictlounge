@@ -1,6 +1,6 @@
 """Flowcharts Basic in Chrome: does every lesson from start to end (taps at 390, mouse at 768, keyboard at 1280), answers each question wrong and then right, checks that every
 draw task fails at first and passes when the flowchart is drawn with the buttons, then does the notes page and the online worksheet, tests saved work and the help
-ladder, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_flowchart_lessons.py [folder for pictures] [--only=decisions] [--advanced]
+ladder, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_flowchart_lessons.py [folder for pictures] [--only=decisions] [--sections=3] [--notes] [--advanced]
 --advanced does the same for Flowcharts Advanced, with its structure diagrams, parts to sort and subroutines, and the quiz on its start page."""
 import functools, http.server, json, re, subprocess, sys, threading
 from pathlib import Path
@@ -16,13 +16,13 @@ if ADV: sys.argv.remove("--advanced")
 SLUG = "flowchart-course-2" if ADV else "flowchart-course"
 B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/{SLUG}/", f"computelounge-flowcharts-v{2 if ADV else 1}", ".pc-step.is-current "
 ONLY = next((a[7:].split(",") for a in sys.argv if a.startswith("--only=")), None)
-sys.argv = [a for a in sys.argv if not a.startswith("--only=")]
-SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+SHOTS = next((Path(a) for a in sys.argv[1:] if not a.startswith("--")), None)
 if SHOTS: SHOTS.mkdir(parents=True, exist_ok=True)
 DIR = ROOT / "content" / SLUG
 course = json.loads((DIR / "course.json").read_text(encoding="utf-8"))
-SECTIONS = [s for s in course["sections"] if s.get("file")]
-LESSONS = [les for s in SECTIONS for les in json.loads((DIR / s["file"]).read_text(encoding="utf-8"))["lessons"] if not ONLY or les["id"] in ONLY]
+PARTS = next((a[11:].split(",") for a in sys.argv if a.startswith("--sections=")), None)      # --sections=3: only these sections, with their notes and worksheets
+SECTIONS = [s for s in course["sections"] if s.get("file") and (not PARTS or str(s["number"]) in PARTS)]
+LESSONS = [les for s in SECTIONS for les in json.loads((DIR / s["file"]).read_text(encoding="utf-8"))["lessons"] if (not ONLY or les["id"] in ONLY) and "--notes" not in sys.argv]      # --notes: only the notes pages and worksheets
 bad = n = 0
 def ok(good, label, extra=""):
     global bad, n
@@ -66,6 +66,67 @@ with sync_playwright() as p:
         press(box + '[data-add="decision"]'); words("Water < 5?")
         g.locator(box + "[data-join]").select_option(label="OUTPUT Water")
 
+    def build_ids(g, w, box, flow, where):
+        """For flowcharts with the same words in more than one symbol (two loops with Index), or with the subroutine Swap: symbols go by number, not by words.
+        The arrows are followed here in the same way as on the board, so only what is missing is changed."""
+        press = presser(g, w)
+        whole = lambda o: json.loads(subprocess.run(["node", "-e", "console.log(JSON.stringify(require('./js/flowchart-course.js').chartOf(JSON.parse(process.argv[1]))))", json.dumps(o)], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+        want, begin = whole({"code": flow["answer"], "sub": flow.get("sub")}), flow.get("start")
+        begin = {"shapes": [], "lines": []} if not begin else whole({"code": begin, "sub": flow.get("sub")} if isinstance(begin, str) else {"chart": begin})
+        lines = [dict(l) for l in begin["lines"]]
+        A, B_ = want["shapes"], begin["shapes"]
+        same_ = lambda a, c: (a["type"], a["text"]) == (c["type"], c["text"])
+        best = [[0] * (len(B_) + 1) for _ in range(len(A) + 1)]      # the longest list of symbols that are right already
+        for i in range(len(A) - 1, -1, -1):
+            for j in range(len(B_) - 1, -1, -1): best[i][j] = max(best[i + 1][j], best[i][j + 1], best[i + 1][j + 1] + 1 if same_(A[i], B_[j]) else 0)
+        at, i, j, new, old = {}, 0, 0, [], []      # at: the symbol of the answer > its number on the board
+        shape = lambda k: press(box + f'[data-shape="{k}"]')
+        word = lambda t: press(g.locator(box + "[data-wordlist] button").get_by_text(t, exact=True))
+        def settle():
+            if len(new) == len(old) and all(a["type"] == c["type"] for a, c in zip(new, old)):      # only the words are wrong
+                for a, c in zip(new, old): shape(c["id"]); word(a["text"]); at[a["id"]] = c["id"]
+            else:
+                for c in old:
+                    shape(c["id"]); press(box + "[data-delete]")
+                    after = [l for l in lines if l["from"] == c["id"]]
+                    for l in lines:
+                        if l["to"] == c["id"] and len(after) == 1: l["to"] = after[0]["to"]
+                    lines[:] = [l for l in lines if c["id"] not in (l["from"], l["to"])]
+            new.clear(); old.clear()
+        while i < len(A) or j < len(B_):
+            if i < len(A) and j < len(B_) and same_(A[i], B_[j]) and best[i][j] == best[i + 1][j + 1] + 1: settle(); at[A[i]["id"]] = B_[j]["id"]; i += 1; j += 1
+            elif j == len(B_) or i < len(A) and best[i + 1][j] >= best[i][j + 1]: new.append(A[i]); i += 1
+            else: old.append(B_[j]); j += 1
+        settle()
+        kind = {s["id"]: s["type"] for s in A}
+        for s in A:
+            if s["id"] in at: continue
+            into = sorted((l for l in want["lines"] if l["to"] == s["id"] and l["from"] in at), key=lambda l: (kind[l["from"]] == "decision", -[x["id"] for x in A].index(l["from"])))
+            if into:
+                a = at[into[0]["from"]]; shape(a)
+            press(box + f'[data-add="{s["text"].split()[0].lower() if s["type"] == "io" else s["type"]}"]')
+            if s["type"] != "terminator": word(s["text"])
+            k = max(g.locator(box + "[data-shape]").evaluate_all("l => l.map(e => Number(e.getAttribute('data-shape')))"))
+            ok(k not in at.values(), where + f": {s['text']} is on the board")
+            at[s["id"]] = k
+            if into:
+                out_ = [l for l in lines if l["from"] == a]
+                if kind[into[0]["from"]] != "decision" and out_ and s["type"] != "terminator":
+                    lines.append({"id": 0, "from": k, "to": out_[0]["to"], "label": "yes" if s["type"] == "decision" else ""}); out_[0]["to"] = k
+                else: lines.append({"id": 0, "from": a, "to": k, "label": "" if kind[into[0]["from"]] != "decision" else "no" if any(l["label"] == "yes" for l in out_) else "yes"})
+        for l in sorted(want["lines"], key=lambda l: l["label"] == "no"):
+            a, c = at[l["from"]], at[l["to"]]
+            now = next((x for x in lines if x["from"] == a and x["label"] == l["label"]), None)
+            if now and now["to"] == c: continue
+            if now and l["label"]:      # an arrow of a decision: tap it and delete it first
+                x, y = g.evaluate("""([sel, k]) => { const w = document.querySelector(sel + `[data-line="${k}"] .lg-wire-hit`), f = document.querySelector(sel + '[data-frame]'), m = w.getPointAtLength(w.getTotalLength() * 0.2); f.scrollIntoView({ block: 'center' });
+                    const p = m.matrixTransform(w.getScreenCTM()), r = f.getBoundingClientRect(); f.scrollTop += p.y - r.top - r.height / 2; f.scrollLeft += p.x - r.left - r.width / 2; const q = m.matrixTransform(w.getScreenCTM()); return [q.x, q.y]; }""", [box, now["id"]])
+                g.touchscreen.tap(x, y) if w < 768 else g.mouse.click(x, y)
+                press(box + "[data-delete]"); lines.remove(now); now = None
+            shape(a); g.locator(box + "[data-join]").select_option(value=str(c))
+            if now: now["to"] = c
+            else: lines.append({"id": 0, "from": a, "to": c, "label": l["label"]})
+
     def parts(g, w, box, st, where, done):
         """A structure diagram or parts to sort: empty, then wrong, then right."""
         press = presser(g, w)
@@ -91,6 +152,8 @@ with sync_playwright() as p:
 
     def build(g, w, box, flow, where):
         """Draws the answer on the board in box (a CSS selector), from whatever is there, with the buttons that a learner uses."""
+        words_ = [s["text"] for s in laid(flow["answer"])["shapes"]]
+        if ADV and ((flow.get("sub") or {}).get("name") == "Swap" or len(set(words_)) < len(words_) or "Deepest ← 0" in str(flow.get("start"))): build_ids(g, w, box, flow, where); return
         if flow.get("sub"): build_sub(g, w, box, flow, where); return
         press, want, begin = presser(g, w), laid(flow["answer"]), flow.get("start")
         begin = laid(begin) if isinstance(begin, str) else begin or {"shapes": [], "lines": []}
@@ -188,10 +251,10 @@ with sync_playwright() as p:
                     for t in range(len(st["watch"]["tries"])):
                         if len(st["watch"]["tries"]) > 1: press(g.locator(CUR + ".fa-try").nth(t)); press(CUR + ".fa-go")   # choosing plays it: pause, then step
                         nxt = g.locator(CUR + ".fa-step").nth(1)
-                        for _ in range(60):
+                        for _ in range(130):
                             if not nxt.is_enabled(): break
                             press(nxt)
-                        ok(("for ever" if st["watch"].get("forever") else ("divided by 0" if "Total / Count" in st["watch"]["code"] else "no value yet") if st["watch"].get("stuck") else "finished") in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to the end", g.inner_text(CUR + ".fa-words"))
+                        ok(("for ever" if st["watch"].get("forever") else ("divided by 0" if "Total / Count" in st["watch"].get("code", "") else "no value yet") if st["watch"].get("stuck") else "finished") in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to the end", g.inner_text(CUR + ".fa-words"))
                         if st["watch"].get("stuck") or not st["watch"].get("scene"): continue
                         end = g.inner_text(CUR + ".lbs-text strong")
                         wrong = st["type"] == "quiz" and ("wrong" in st["ask"] or "changed places" in st["ask"] or "before the bread" in st["ask"] or "on the Yes path in" in st["ask"]) or st["watch"]["tries"][t]["label"] in st["watch"].get("oops", [])
@@ -205,7 +268,7 @@ with sync_playwright() as p:
                     press(CUR + ".pc-submit"); ok(cont.is_enabled() and g.locator(CUR + ".pc-result.is-pass").count() == 1, where + ": the drawn flowchart passes", g.inner_text(CUR + ".pc-result"))
                     if SHOTS: g.locator(CUR + ".fc-main").screenshot(path=str(SHOTS / f"draw-{w}-{les['id']}-{k + 1}.png"))
                     if "in" in st["flow"]["cases"][0]:
-                        want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] not in ("terminator", "decision", "subroutine") and not s["text"].startswith("OUTPUT")}
+                        want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"] + ("\n" + st["flow"]["sub"]["code"] if (st["flow"].get("sub") or {}).get("name") == "Swap" else ""))["shapes"] if s["type"] not in ("terminator", "decision", "subroutine") and not s["text"].startswith("OUTPUT")}
                         want = {x for x in want if "[" not in x}      # an array gets its boxes when it gets its values
                         ok(set(g.locator(CUR + ".fc-datum:not(.fc-datum--screen) > b").all_inner_texts()) == want, where + ": a box for each variable", want)
                     g.wait_for_timeout(200)      # phones: the page scrolls to Continue 120 ms after a pass, and a tap at that moment misses
@@ -230,6 +293,7 @@ with sync_playwright() as p:
                 ok("Ana Lee" in (g.evaluate("window.printed") or "") and g.locator(".lc-print-copy").count() == 0, f"{w}: only the certificate is printed, and the page is tidy again")
                 g.locator("[data-lc-cert-input]").fill(""); ok(g.inner_text(name) == "Your name", f"{w}: an empty name")
             ok(not g.errs, f"{w} {les['id']}: no script errors", g.errs)
+        if not LESSONS: continue
         g.goto(B + "index.html")
         ok("finished" in g.inner_text("[data-pc-section-progress]"), "the course page counts the finished lessons", g.inner_text("[data-pc-section-progress]"))
 
@@ -315,7 +379,7 @@ with sync_playwright() as p:
                         const f = document.querySelector(sel + '[data-frame]'), m = w.getPointAtLength(w.getTotalLength() * 0.2); f.scrollTop = 0; const p = m.matrixTransform(w.getScreenCTM()), r = f.getBoundingClientRect(); f.scrollTop = p.y - r.top - r.height / 2;
                         const q = w.getPointAtLength(w.getTotalLength() * 0.2).matrixTransform(w.getScreenCTM()); return [q.x, q.y]; }""", [box, k])
                     g.touchscreen.tap(x, y) if w < 768 else g.mouse.click(x, y)
-                if "Swap" in t["task"]: arrow("yes"); press(box + "[data-swap]")
+                if not ADV and "Swap" in t["task"]: arrow("yes"); press(box + "[data-swap]")
                 elif "Delete" in t["task"] and "biscuit" in json.dumps(t):
                     arrow("no"); press(box + "[data-delete]"); press(box + '[data-shape][aria-label*="Is the plate full?"]')
                     g.locator(box + "[data-join]").select_option(label="Put a biscuit on the plate")
