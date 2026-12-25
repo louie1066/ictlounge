@@ -184,6 +184,10 @@ def main():
     for name in FILES:
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / name, out / name)
+    # The preview host does not send .gz files, so there the same zipped file is called .wasm (the worker looks at the bytes, not the name)
+    (out / "js/vendor/php/php8.5.wasm.gz").rename(out / "js/vendor/php/php8.5.wasm")
+    worker = out / "js/php-worker.js"
+    worker.write_text(worker.read_text(encoding="utf-8").replace("php8.5.wasm.gz?v=", "php8.5.wasm?v="), encoding="utf-8")
     (out / "index.html").write_text(PAGE, encoding="utf-8")
     print("Open", out / "index.html", "through a web server, not by double-clicking")
 
