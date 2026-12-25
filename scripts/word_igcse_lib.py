@@ -1,0 +1,316 @@
+"""Helpers for the sections of Word for IGCSE ICT (scripts/make_word_igcse_section*.py): pages, steps, checks and finished pages.
+
+A page ("doc") is as in js/word-course.js and js/word-igcse.js. A finished page is made with Sol: every method changes a copy of the page and writes the step in words, so
+the solution that a learner reads and the page that "Copy it into my editor" gives always agree. scripts/test_word_igcse_tasks.js checks each one."""
+import copy
+import json
+from pathlib import Path
+
+from make_word_igcse_diagrams import ALT
+
+ROOT = Path(__file__).resolve().parent.parent
+WC = ROOT / "content" / "word-igcse"
+WC.mkdir(parents=True, exist_ok=True)
+FLOW = {"flow": True}
+FOLDERS = ["Documents", "Paper 2"]
+CONT, NEXT, COLB, PAGEB = "\u1680", "\u205f", "\u2000", "\f"   # the breaks: see BREAKS in js/word-igcse.js
+
+
+# ---------- pages
+def doc(*paras, **kw):
+    return {"paras": list(paras), **kw}
+
+
+def paper(*paras, page=None, **kw):
+    """A page with paper, sections, header and footer."""
+    return {"paras": list(paras), "page": {**FLOW, **(page or {})}, **kw}
+
+
+def p(t, f="", look=""):
+    return {"t": t, **({"look": look} if look else {}), **({"f": f} if f else {})}
+
+
+def words_of(q):
+    return q if isinstance(q, str) else q["t"]
+
+
+def looks(q):
+    """The look of each letter of a paragraph, as a list."""
+    if isinstance(q, str):
+        return [""] * len(q)
+    if q.get("look"):
+        return [q["look"]] * len(q["t"])
+    out = [l for n, l in q.get("m", []) for _ in range(n)]
+    return out + [""] * (len(q["t"]) - len(out))
+
+
+def pack(t, ls, f="", **more):
+    m = []
+    for l in ls:
+        if m and m[-1][1] == l:
+            m[-1][0] += 1
+        else:
+            m.append([1, l])
+    return {"t": t, **({"m": m} if any(l for _, l in m) else {}), **({"f": f} if f else {}), **more}
+
+
+def fmt(f, **kw):
+    """Changes words of a paragraph format: fmt("al:center sa:8", sa="6")  (None takes one away)."""
+    d = {}
+    for w in f.split():
+        k, _, v = w.partition(":")
+        d[k] = v
+    for k, v in kw.items():
+        if v is None:
+            d.pop(k, None)
+        else:
+            d[k] = str(v)
+    return " ".join(k if v in ("", "True") else f"{k}:{v}" for k, v in d.items())
+
+
+def look_add(l, new):
+    """Adds formats to a look: look_add("s:12 b", "s:14") gives "b s:14"."""
+    d = {}
+    for w in (l + " " + new).split():
+        d[w.partition(":")[0]] = w
+    return " ".join(d.values())
+
+
+def styled(t, style, **defs):
+    """A paragraph with a style. style: (name, look, format)."""
+    name, l, f = style
+    key = "x-" + name.replace(" ", "_")
+    return p(t, (f"st:{key} " + f).strip(), l)
+
+
+def style_defs(*styles):
+    return {"x-" + n.replace(" ", "_"): {"l": l, "f": f} for n, l, f in styles}
+
+
+# ---------- finished pages
+class Sol:
+    def __init__(self, d):
+        self.d = copy.deepcopy(d)
+        self.lines = []
+        self.jobs = {}
+        self.saved = None
+
+    def say(self, *t):
+        self.lines += t
+        return self
+
+    def at(self, start):   # the number of the paragraph that starts with these words
+        for k, q in enumerate(self.d["paras"]):
+            if words_of(q).startswith(start):
+                return k
+        raise KeyError(start)
+
+    def setp(self, k, **kw):
+        q = self.d["paras"][k]
+        q = {"t": q} if isinstance(q, str) else dict(q)
+        q.update(kw)
+        self.d["paras"][k] = {a: b for a, b in q.items() if b not in ("", None)}
+
+    def open(self, name):
+        f = next(x for x in self.d["files"] if x["name"] == name)
+        self.d["paras"] = copy.deepcopy(f["paras"])
+        if f.get("page"):
+            self.d["page"] = copy.deepcopy(f["page"])
+        if f.get("styles"):
+            self.d["styles"] = copy.deepcopy(f["styles"])
+        self.jobs["opened"] = name
+        return self.say(f"Click Open and choose {name}.")
+
+    def save(self, name, kind="docx", folder="Paper 2", again=False):
+        self.saved = {"name": name, "folder": folder, "type": kind}
+        kinds = {"docx": "Word Document (*.docx)", "rtf": "Rich Text Format (*.rtf)", "pdf": "PDF (*.pdf)"}
+        if kind == "pdf":
+            self.saved = None if not again else again
+            self.jobs["pdf"] = {"name": name, "folder": folder}
+        return self.say(f"Click Save As. File name: {name}. Save as type: {kinds[kind]}. Folder: {folder}. Click Save.")
+
+    def snip(self, box, line=""):
+        self.jobs["snips"] = self.jobs.get("snips", []) + [box]
+        return self.say(line or f"Open the box {box} and click Screenshot.")
+
+    def replace(self, a, b, note=""):
+        n = 0
+        for k, q in enumerate(self.d["paras"]):
+            t = words_of(q)
+            while a in t:
+                i = t.index(a)
+                ls = looks(q)
+                t = t[:i] + b + t[i + len(a):]
+                ls = ls[:i] + [ls[i]] * len(b) + ls[i + len(a):]
+                q = pack(t, ls, "" if isinstance(q, str) else q.get("f", ""), **({"c": q["c"]} if isinstance(q, dict) and q.get("c") else {}))
+                self.d["paras"][k] = q
+                n += 1
+        assert n, a
+        return self.say(f"Click Replace. Find what: {a}. Replace with: {b}. {note}Click Replace All.")
+
+    def look(self, words, new, line, part=None, every=False, inside=None):
+        """Gives the first place of the words (or every place) a format. part: a piece of them."""
+        done = 0
+        for k, q in enumerate(self.d["paras"]):
+            t, i = words_of(q), 0
+            if inside and not t.startswith(inside):
+                continue
+            while (i := t.find(words, i)) >= 0:
+                ls = looks(q)
+                a = i + (words.index(part) if part else 0)
+                for x in range(a, a + len(part or words)):
+                    ls[x] = look_add(ls[x], new)
+                q = pack(t, ls, "" if isinstance(q, str) else q.get("f", ""), **({"c": q["c"]} if isinstance(q, dict) and q.get("c") else {}))
+                self.d["paras"][k] = q
+                done += 1
+                i += len(words)
+                if not every:
+                    return self.say(line)
+        assert done, words
+        return self.say(line)
+
+    def form(self, starts, line, **kw):
+        """Changes the paragraph format of the paragraphs that start with these words ("*": all that have words)."""
+        for k, q in enumerate(self.d["paras"]):
+            if starts == "*" and words_of(q).strip() or starts != "*" and any(words_of(q).startswith(s) for s in ([starts] if isinstance(starts, str) else starts)):
+                self.setp(k, f=fmt("" if isinstance(q, str) else q.get("f", ""), **kw))
+        return self.say(line)
+
+    def style(self, starts, style, line=""):
+        """Gives paragraphs a style: (name, look, format)."""
+        name, l, f = style
+        key = "x-" + name.replace(" ", "_")
+        for s in [starts] if isinstance(starts, str) else starts:
+            k = self.at(s)
+            q = self.d["paras"][k]
+            self.d["paras"][k] = {**p(words_of(q), (f"st:{key} " + f).strip(), l), **({"c": q["c"]} if isinstance(q, dict) and q.get("c") else {})}
+        self.d.setdefault("styles", {})[key] = {"l": l, "f": f}
+        return self.say(line) if line else self
+
+    def page(self, line, **kw):
+        self.d["page"] = {**FLOW, **self.d.get("page", {}), **kw}
+        return self.say(line)
+
+    def margins(self, t, b, l, r, gutter=None):
+        self.page(f"Click Margins, then Custom Margins. Top {t}, Bottom {b}, Left {l}, Right {r}" + (f", Gutter {gutter}" if gutter is not None else "") + ". Click OK.", margins=[t, b, l, r], **({"gutter": gutter} if gutter is not None else {}))
+        return self
+
+    def hf(self, on, left="", center="", right="", line=""):
+        return self.page(line or f"{on.capitalize()}: left {left or 'empty'}, center {center or 'empty'}, right {right or 'empty'}.", **{on: "\t".join((left, center, right)).rstrip("\t")})
+
+    def insert(self, before, *paras, line=""):
+        k = self.at(before)
+        self.d["paras"][k:k] = list(paras)
+        return self.say(line)
+
+    def after(self, start, *paras, line=""):
+        k = self.at(start) + 1
+        self.d["paras"][k:k] = list(paras)
+        return self.say(line)
+
+    def drop(self, *starts, line=""):
+        for s in starts:
+            del self.d["paras"][self.at(s)]
+        return self.say(line)
+
+    def finish(self):
+        out = {k: self.d[k] for k in ("paras", "page", "styles") if k in self.d}
+        if self.saved:
+            out["saved"] = self.saved
+        if self.jobs:
+            out["jobs"] = self.jobs
+        return out
+
+
+# ---------- steps
+def img(name):
+    return {"src": f"word-igcse/{name}.svg", "alt": ALT[name], "width": 640, "height": 480}
+
+
+def chk(kind, label, fail, **kw):
+    return {"type": kind, "label": label, "fail": fail, **{k.rstrip("_"): v for k, v in kw.items()}}
+
+
+def cheat(*pairs):
+    return [{"code": a, "say": b} for a, b in pairs]
+
+
+def learn(title, html, **kw):
+    return {"type": "learn", "title": title, "html": html, **kw}
+
+
+def quiz(ask, options, explain, **kw):
+    return {"type": "quiz", "ask": ask, "options": options, "answer": 0, "explain": explain, **kw}
+
+
+def true_false(ask, right, explain, **kw):
+    return {"type": "quiz", "ask": ask, "options": ["True", "False"], "answer": 0 if right else 1, "explain": explain, **kw}
+
+
+def predict(ask, options, explain, view=None, **kw):
+    return {"type": "quiz", "title": "Predict the result", "ask": ask, "options": options, "answer": 0, "explain": explain, **({"view": view} if view else {}), **kw}
+
+
+def fill(ask, code, extra, explain):
+    return {"type": "fill", "ask": ask, "code": code, "extra": extra, "explain": explain}
+
+
+def task(title, html, d, hint, checks, sol, **kw):
+    return {"type": "code", "title": title, "html": html, "doc": d, "hint": hint, "checks": checks, "solution": sol.lines, "finish": sol.finish(), **kw}
+
+
+def lesson(lid, title, summary, *steps):
+    return {"id": lid, "title": title, "summary": summary, "steps": list(steps)}
+
+
+def cards(T):
+    def term(w):
+        return {"word": w.replace("&amp;", "&"), "say": T[w].replace("&lt;", "<")}
+    return term
+
+
+def tip(title, note):
+    return {"exam": True, "title": f"Exam tip: {title}", "note": note}
+
+
+# ---------- checks that many sections use
+def SAVED(name, kind="docx", folder="Paper 2"):
+    return chk("file", f"The file is saved as {name}.{kind} in {folder}", f"Your file {{got}}. Click Save As, type {name} exactly and choose the right type. If you change the page after saving, click Save again.", name=name, file_type=kind, folder=folder)
+
+
+def HAS(words, label, fail, **kw):
+    return chk("text", label, fail, has=words, **kw)
+
+
+def LACKS(words, label, fail, **kw):
+    return chk("text", label, fail, lacks=words, **kw)
+
+
+def HF(on, label, fail, **is_):
+    exact = is_.pop("exact", False)
+    return chk("header_part", label, f"Your document {{got}}. {fail}", on=on, is_=is_, **({"exact": True} if exact else {}))
+
+
+def SNIP(box, label=None):
+    return chk("evidence", label or f"A screenshot shows the box {box}", "Your evidence {got}. Open the box, then click Screenshot before you click OK.", has=box)
+
+
+NO_BLANK = chk("no_blank_lines", "There are no empty lines between the paragraphs", "Your page has {got} empty line(s). Click on the empty line and press Backspace.")
+
+
+def write_section(n, lessons, **more):
+    (WC / f"section-{n}.json").write_text(json.dumps({**more, "lessons": lessons}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote section-{n}.json:", len(lessons), "lessons,", sum(len(x["steps"]) for x in lessons), "steps")
+
+
+def write_notes(n, title, summary, concepts):
+    (WC / f"notes-{n}.json").write_text(json.dumps({"title": title, "summary": summary, "concepts": concepts}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote notes-{n}.json:", len(concepts), "concepts,", sum(len(c["practice"]) for c in concepts), "practice tasks")
+
+
+def concept(cid, title, intro, terms, steps, word, images, example, mistakes, practice, remember):
+    """One part of a notes page. example: (title, intro, doc, explain list). mistakes: (wrong, why, right). practice: (level, title, task, start doc, Sol, explain)."""
+    return {"id": cid, "lesson": cid, "title": title, "intro": intro, "terms": [{"term": w["word"].replace("&", "&amp;"), "say": w["say"]} for w in terms], "steps": steps, "word": word,
+            "images": [img(i) for i in images], "example": {"title": example[0], "intro": example[1], "doc": example[2], "explain": example[3]},
+            "mistakes": [{"wrong": a, "why": b, "right": c} for a, b, c in mistakes],
+            "practice": [{"level": lv, "title": t, "task": h, "starter": d, "solution": s.finish(), "explain": "<ol>" + "".join(f"<li>{x}</li>" for x in s.lines) + "</ol>" + e} for lv, t, h, d, s, e in practice], "remember": remember}

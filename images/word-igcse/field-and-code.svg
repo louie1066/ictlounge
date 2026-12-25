@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A field has two faces. The result is what you see, such as museum.docx. The code is the instruction behind it, FILENAME in curly brackets. Alt and F9 switch between them. F9 updates the result</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A field has two faces</text>
+  <rect x="24" y="70" width="270" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="159" y="106" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The result</text>
+  <rect x="44" y="130" width="230" height="54" rx="3" fill="#e7eaee" stroke="#475569" stroke-width="2"/>
+  <text x="159" y="165" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">museum.docx</text>
+  <rect x="346" y="70" width="270" height="150" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="481" y="106" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The field code</text>
+  <rect x="366" y="130" width="230" height="54" rx="3" fill="#e7eaee" stroke="#475569" stroke-width="2"/>
+  <text x="481" y="165" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">{ FILENAME }</text>
+  <path d="M300 132H338" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M340 172H302" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="262" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Alt + F9 switches between the two</text>
+  <rect x="24" y="292" width="592" height="74" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="324" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">F9 updates the field you clicked</text>
+  <text x="42" y="352" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Use it after you save with a new name.</text>
+  <rect x="24" y="380" width="592" height="74" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="412" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Update automatically</text>
+  <text x="42" y="440" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Tick this box, and the date changes to today's date.</text>
+</svg>

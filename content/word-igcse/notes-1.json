@@ -1,0 +1,1141 @@
+{
+ "title": "Section 1 Notes: Set Up the Document",
+ "summary": "Notes for Word for IGCSE ICT Section 1: the five parts of the document task, exam words, opening an .rtf file and saving it as .docx, headers and footers in three places, automatic file name, date and time, and Page X of Y, with pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "the-document-task",
+   "lesson": "the-document-task",
+   "title": "The document task in Paper 2",
+   "intro": "<p>You get a source file with plain text. You turn it into a finished document in small steps, and each step earns marks. The task has five parts: open, set up, style, lay out, check.</p>",
+   "terms": [
+    {
+     "term": "Source file",
+     "say": "A file you are given to use in a task."
+    },
+    {
+     "term": "Evidence Document",
+     "say": "A document where you put screenshots that prove what you did."
+    }
+   ],
+   "steps": [
+    "Read the whole task first.",
+    "Open the source file and save it with the new name.",
+    "Do the steps in order. Tick each one on the paper.",
+    "Save after every step.",
+    "Look at every page at the end."
+   ],
+   "word": {
+    "exam": true,
+    "title": "Exam tip: save often",
+    "note": "Save at the start, and again after every step. If something goes wrong, you lose only one step."
+   },
+   "images": [
+    {
+     "src": "word-igcse/document-task-steps.svg",
+     "alt": "The document task in five steps, from top to bottom. 1, Open the source file and save it as a Word file. 2, Set up the margins, header, footer and page numbers. 3, Style: create and apply the house styles. 4, Lay out the columns, lists, tables and pictures. 5, Check: proofread, look at every page, save",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three steps in order",
+    "intro": "<p>Make the title bold, replace <strong>jar</strong> with <strong>can</strong>, then save.</p>",
+    "doc": {
+     "paras": [
+      "Lamp oil list",
+      "Two jars are in the shed.",
+      "One jar is empty."
+     ],
+     "tools": [
+      "select",
+      "biu",
+      "find",
+      "save"
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "Paper 2"
+      ],
+      "name": "Document1"
+     }
+    },
+    "explain": [
+     "Select the title and click <strong>B</strong>.",
+     "Click <strong>Replace</strong>, type both words and click <strong>Replace All</strong>.",
+     "Click <strong>Save</strong> last, so the file has every change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Doing the easy steps first",
+     "why": "Later steps often need the earlier ones.",
+     "right": "Work from step 1 to the last step"
+    },
+    {
+     "wrong": "Saving once, at the end",
+     "why": "If the computer stops, all your work has gone.",
+     "right": "Save after every step"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bold, then save",
+     "task": "<p>Make the title <strong>bold</strong>. Then save the document as <strong>TOUR</strong> in Paper 2.</p>",
+     "starter": {
+      "paras": [
+       "Night tour",
+       "The tour starts at nine. Bring a torch."
+      ],
+      "tools": [
+       "select",
+       "biu",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Night tour",
+        "m": [
+         [
+          10,
+          "b"
+         ]
+        ]
+       },
+       "The tour starts at nine. Bring a torch."
+      ],
+      "saved": {
+       "name": "TOUR",
+       "folder": "Paper 2",
+       "type": "docx"
+      }
+     },
+     "explain": "<ol><li>Select the title and click B.</li><li>Click Save As. File name: TOUR. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Replace and save",
+     "task": "<p>Replace every <strong>jar</strong> with <strong>can</strong>. Save the document as <strong>OIL</strong> in Paper 2.</p>",
+     "starter": {
+      "paras": [
+       "Lamp oil list",
+       "Two jars are in the shed.",
+       "One jar is empty."
+      ],
+      "tools": [
+       "select",
+       "biu",
+       "find",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       "Lamp oil list",
+       {
+        "t": "Two cans are in the shed."
+       },
+       {
+        "t": "One can is empty."
+       }
+      ],
+      "saved": {
+       "name": "OIL",
+       "folder": "Paper 2",
+       "type": "docx"
+      }
+     },
+     "explain": "<ol><li>Click Replace. Find what: jar. Replace with: can. Click Replace All.</li><li>Click Save As. File name: OIL. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save.</li></ol><p>Two words change. If you save first, the file still has the old words.</p>"
+    }
+   ],
+   "remember": [
+    "Read the whole task first.",
+    "Do the steps in order, and save after each one."
+   ]
+  },
+  {
+   "id": "quick-recap-in-exam-words",
+   "lesson": "quick-recap-in-exam-words",
+   "title": "Quick recap in exam words",
+   "intro": "<p>Exam tasks use short, exact words. <strong>Emphasis</strong> means bold, italic or underline. <strong>All occurrences</strong> means every place in the document.</p>",
+   "terms": [
+    {
+     "term": "Default",
+     "say": "The setting that Word uses until you change it."
+    }
+   ],
+   "steps": [
+    "Select only what the task names.",
+    "Choose the font, the size or the emphasis.",
+    "For a small number, use <strong>Superscript</strong> or <strong>Subscript</strong>.",
+    "To change a word everywhere, press <kbd>Ctrl</kbd> + <kbd>H</kbd> and click <strong>Replace All</strong>.",
+    "For exact margins, use <strong>Layout</strong> &gt; <strong>Margins</strong> &gt; <strong>Custom Margins</strong>."
+   ],
+   "word": {
+    "path": "Layout > Margins > Custom Margins",
+    "note": "Type the number in each box. Word adds <strong>cm</strong> for you. For Find and Replace, press <kbd>Ctrl</kbd> + <kbd>H</kbd>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/exam-words.svg",
+     "alt": "Five exam instructions, each with what to do. Set the font to Arial, 14 point: select, then choose the font and size. Make the word bold: select the word, then press Ctrl and B. CO2 with the 2 as a subscript: select only the 2, then Subscript. Replace all occurrences: Ctrl and H, then Replace All. Set the left margin to 3 cm: Layout, Margins, Custom Margins",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Superscript and margins",
+    "intro": "<p>Format the <strong>2</strong> in <strong>m2</strong> as a superscript. Set the left margin to <strong>4 cm</strong>.</p>",
+    "doc": {
+     "paras": [
+      "Rain at the station",
+      "Last year, 640 mm of rain fell on 1 m2 of the roof.",
+      "The roof of the shed is new. The big roof is old."
+     ],
+     "page": {
+      "flow": true
+     },
+     "tools": [
+      "select",
+      "biu",
+      "font",
+      "case",
+      "find",
+      "setup"
+     ]
+    },
+    "explain": [
+     "Select only the <strong>2</strong> and click <strong>Superscript</strong>.",
+     "Open <strong>Custom Margins</strong> and type <strong>4</strong> at Left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Selecting the whole word for a superscript",
+     "why": "Then all the letters are small and high.",
+     "right": "Select only the character that the task names"
+    },
+    {
+     "wrong": "Changing a setting that the task does not name",
+     "why": "It can cost marks, because the rest should stay at its default.",
+     "right": "Change only what you are told to change"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two kinds of emphasis",
+     "task": "<p>Make the title <strong>bold</strong> and <strong>underlined</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Rain at the station",
+       "Last year, 640 mm of rain fell on 1 m2 of the roof.",
+       "The roof of the shed is new. The big roof is old."
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "select",
+       "biu",
+       "font",
+       "case",
+       "find",
+       "setup"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Rain at the station",
+        "m": [
+         [
+          19,
+          "b u"
+         ]
+        ]
+       },
+       "Last year, 640 mm of rain fell on 1 m2 of the roof.",
+       "The roof of the shed is new. The big roof is old."
+      ],
+      "page": {
+       "flow": true
+      }
+     },
+     "explain": "<ol><li>Select the title. Click B and U.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Replace and margins",
+     "task": "<p>Replace every <strong>roof</strong> with <strong>cover</strong>. Set all four margins to <strong>2 cm</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Rain at the station",
+       "Last year, 640 mm of rain fell on 1 m2 of the roof.",
+       "The roof of the shed is new. The big roof is old."
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "select",
+       "biu",
+       "font",
+       "case",
+       "find",
+       "setup"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Rain at the station",
+       {
+        "t": "Last year, 640 mm of rain fell on 1 m2 of the cover."
+       },
+       {
+        "t": "The cover of the shed is new. The big cover is old."
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Replace. Find what: roof. Replace with: cover. Click Replace All.</li><li>Click Margins, then Custom Margins. Top 2, Bottom 2, Left 2, Right 2. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Select the text first, then format it.",
+    "Do not use spaces or empty lines to move text."
+   ]
+  },
+  {
+   "id": "open-an-rtf-file",
+   "lesson": "open-an-rtf-file",
+   "title": "Open an .rtf file and save it as .docx",
+   "intro": "<p>Source files are often <strong>.rtf</strong> files. They keep text and formatting, but not all of Word's features. So save the file as a <strong>Word Document</strong> before you do anything else.</p>",
+   "terms": [
+    {
+     "term": "File type",
+     "say": "The kind of file. The end of the file name shows it, such as .docx."
+    },
+    {
+     "term": "Rich text (.rtf)",
+     "say": "A file type that keeps text and its formatting. Many word processors can open it."
+    },
+    {
+     "term": "Save as type",
+     "say": "The list in the Save As box where you choose the file type."
+    }
+   ],
+   "steps": [
+    "Click <strong>File</strong> &gt; <strong>Open</strong> and choose the source file.",
+    "Click <strong>File</strong> &gt; <strong>Save As</strong>.",
+    "Type the new name exactly as the task shows it.",
+    "Choose <strong>Word Document (*.docx)</strong> as the type.",
+    "Click <strong>Save</strong>. The words Compatibility Mode go away."
+   ],
+   "word": {
+    "path": "File > Save As > Browse",
+    "win": "F12",
+    "note": "<strong>Save as type</strong> is under the File name box. For a file in OneDrive, the menu says <strong>Save a Copy</strong>. If Word says that your document will use the newest file format, click <strong>OK</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/open-rtf-save-docx.svg",
+     "alt": "On the left a file called cave.rtf, the source file. An arrow goes to the Save As box, with the file name CAVE GUIDE and the type Word Document. A second arrow goes to the new file CAVE GUIDE.docx. The source file stays as it was",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Open and save",
+    "intro": "<p>Open <strong>tickets.rtf</strong> and save it as <strong>PRICES</strong>, a Word document.</p>",
+    "doc": {
+     "paras": [
+      ""
+     ],
+     "page": {
+      "flow": true
+     },
+     "tools": [
+      "open",
+      "save"
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "Paper 2"
+      ],
+      "name": ""
+     },
+     "files": [
+      {
+       "name": "tickets.rtf",
+       "paras": [
+        "Ticket prices",
+        "Adults pay six pounds. Children go in free."
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "Click <strong>Open</strong> and choose the file.",
+     "Click <strong>Save As</strong> and type <strong>PRICES</strong>.",
+     "Choose the type <strong>.docx</strong> and click <strong>Save</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing Ctrl + S on the source file",
+     "why": "The file stays an .rtf file, with its old name.",
+     "right": "Use Save As and choose the type"
+    },
+    {
+     "wrong": "Typing Prices when the task says PRICES",
+     "why": "Capital letters count in a file name.",
+     "right": "Copy the name letter by letter"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Open and save",
+     "task": "<p>Open <strong>tickets.rtf</strong>. Save it as a Word document with the name <strong>TICKETS2</strong> in Paper 2.</p>",
+     "starter": {
+      "paras": [
+       ""
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "open",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": ""
+      },
+      "files": [
+       {
+        "name": "tickets.rtf",
+        "paras": [
+         "Ticket prices",
+         "Adults pay six pounds. Children go in free."
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Ticket prices",
+       "Adults pay six pounds. Children go in free."
+      ],
+      "page": {
+       "flow": true
+      },
+      "saved": {
+       "name": "TICKETS2",
+       "folder": "Paper 2",
+       "type": "docx"
+      },
+      "jobs": {
+       "opened": "tickets.rtf"
+      }
+     },
+     "explain": "<ol><li>Click Open and choose tickets.rtf.</li><li>Click Save As. File name: TICKETS2. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Keep it as rich text",
+     "task": "<p>A friend has another word processor. Open <strong>tickets.rtf</strong> and save it as <strong>FOR ANA</strong>, but keep the type <strong>Rich Text Format</strong>.</p>",
+     "starter": {
+      "paras": [
+       ""
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "open",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": ""
+      },
+      "files": [
+       {
+        "name": "tickets.rtf",
+        "paras": [
+         "Ticket prices",
+         "Adults pay six pounds. Children go in free."
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Ticket prices",
+       "Adults pay six pounds. Children go in free."
+      ],
+      "page": {
+       "flow": true
+      },
+      "saved": {
+       "name": "FOR ANA",
+       "folder": "Paper 2",
+       "type": "rtf"
+      },
+      "jobs": {
+       "opened": "tickets.rtf"
+      }
+     },
+     "explain": "<ol><li>Click Open and choose tickets.rtf.</li><li>Click Save As. File name: FOR ANA. Save as type: Rich Text Format (*.rtf). Folder: Paper 2. Click Save.</li></ol><p>Many word processors can open an .rtf file.</p>"
+    }
+   ],
+   "remember": [
+    "Choose File &gt; Save As, and set the type to Word Document (*.docx).",
+    "Type the file name exactly as the task shows it."
+   ]
+  },
+  {
+   "id": "headers-and-footers-in-three-places",
+   "lesson": "headers-and-footers-in-three-places",
+   "title": "Headers and footers in three places",
+   "intro": "<p>One line in a header or footer has three places: <strong>left</strong>, <strong>center</strong> and <strong>right</strong>. An alignment tab takes you from one to the next, and keeps the text lined up with the margins.</p>",
+   "terms": [
+    {
+     "term": "Alignment tab",
+     "say": "Moves text in a header or footer to the left, center or right, and keeps it lined up with the margins."
+    }
+   ],
+   "steps": [
+    "Click <strong>Insert</strong> &gt; <strong>Header</strong> &gt; <strong>Edit Header</strong>.",
+    "Type the left part.",
+    "Click <strong>Insert Alignment Tab</strong>, choose <strong>Right</strong> and <strong>Margin</strong>.",
+    "Type the right part.",
+    "Click <strong>Close Header and Footer</strong>."
+   ],
+   "word": {
+    "path": "Insert > Header > Edit Header",
+    "mouse": "Double-click the top or bottom of a page",
+    "note": "Then use <strong>Header &amp; Footer</strong> &gt; <strong>Insert Alignment Tab</strong> and choose <strong>Center</strong> or <strong>Right</strong>, aligned to the <strong>Margin</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/three-places.svg",
+     "alt": "A footer with three places. Left lines up with the left margin, center is in the middle, and right lines up with the right margin. Below, Insert Alignment Tab moves from one place to the next",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two names",
+    "intro": "<p>Put <strong>Sam Reed</strong> on the left of the header and <strong>0001</strong> on the right.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Larkmere Clock Museum",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+      {
+       "t": "The long hall",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+     ],
+     "page": {
+      "flow": true
+     },
+     "tools": [
+      "hf",
+      "setup"
+     ]
+    },
+    "explain": [
+     "Click <strong>Header</strong> &gt; <strong>Edit Header</strong> and type the name on the left.",
+     "Click <strong>Insert Alignment Tab</strong> &gt; <strong>Right</strong> and type the number.",
+     "Change the margins. Both parts stay lined up."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using spaces to push text to the right",
+     "why": "It never lines up exactly, and it moves when the text changes.",
+     "right": "Insert Alignment Tab > Right"
+    },
+    {
+     "wrong": "Making the whole header right aligned",
+     "why": "Then the left part moves to the right too.",
+     "right": "Use an alignment tab for the right part only"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A name in the center",
+     "task": "<p>Type <strong>Clock Museum</strong> in the center of the footer.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "hf",
+       "setup"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "page": {
+       "flow": true,
+       "footer": "\tClock Museum"
+      }
+     },
+     "explain": "<ol><li>Footer: left empty, center Clock Museum, right empty.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three parts",
+     "task": "<p>Header: <strong>Sam Reed</strong> on the left, <strong>ZZ999</strong> in the center, <strong>0001</strong> on the right.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "hf",
+       "setup"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "page": {
+       "flow": true,
+       "header": "Sam Reed\tZZ999\t0001"
+      }
+     },
+     "explain": "<ol><li>Header: left Sam Reed, center ZZ999, right 0001.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Line up each part with the left margin, the center or the right margin.",
+    "Do not use spaces."
+   ]
+  },
+  {
+   "id": "automatic-file-name-date-and-time",
+   "lesson": "automatic-file-name-date-and-time",
+   "title": "Automatic file name, date and time",
+   "intro": "<p><strong>Automated</strong> means that Word fills it in. A field reads the file name, the date or the time, so you never type it.</p>",
+   "terms": [
+    {
+     "term": "Document Info",
+     "say": "The button that adds facts about the file, such as its name, to a header or footer."
+    },
+    {
+     "term": "File path",
+     "say": "The list of folders that leads to a file, followed by the file name."
+    },
+    {
+     "term": "Field code",
+     "say": "The instruction behind a field. FILENAME is the code for the file name."
+    },
+    {
+     "term": "Update automatically",
+     "say": "The tick box that lets Word change a date or time to the current one."
+    }
+   ],
+   "steps": [
+    "Open the header or footer and click the right place.",
+    "For the file name, click <strong>Document Info</strong> &gt; <strong>File Name</strong>.",
+    "For the date or time, click <strong>Date &amp; Time</strong> and tick <strong>Update automatically</strong>.",
+    "For evidence, press <kbd>Alt</kbd> + <kbd>F9</kbd> and take a screenshot.",
+    "After you save with a new name, click the field and press <kbd>F9</kbd>."
+   ],
+   "word": {
+    "path": "Header & Footer > Document Info > File Name",
+    "note": "You can also use <strong>Quick Parts</strong> &gt; <strong>Field</strong> &gt; <strong>FileName</strong>. On a Mac, use <strong>Insert</strong> &gt; <strong>Field</strong>. For the date: <strong>Header &amp; Footer</strong> &gt; <strong>Date &amp; Time</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/field-and-code.svg",
+     "alt": "A field has two faces. The result is what you see, such as museum.docx. The code is the instruction behind it, FILENAME in curly brackets. Alt and F9 switch between them. F9 updates the result",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A footer that fills itself in",
+    "intro": "<p>Add the automated file name on the left and the automated date on the right.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Larkmere Clock Museum",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+      {
+       "t": "The long hall",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+     ],
+     "page": {
+      "flow": true
+     },
+     "tools": [
+      "hf",
+      "save"
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "Paper 2"
+      ],
+      "name": "museum1"
+     }
+    },
+    "explain": [
+     "Click <strong>Footer</strong> &gt; <strong>Edit Footer</strong>. Then click <strong>Document Info</strong> &gt; <strong>File Name</strong>.",
+     "Click the right box, then <strong>Date &amp; Time</strong>. Tick <strong>Update automatically</strong>.",
+     "Click <strong>Close Header and Footer</strong> to see the results."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the file name",
+     "why": "It is wrong as soon as you save the file with another name.",
+     "right": "Document Info > File Name"
+    },
+    {
+     "wrong": "Leaving Update automatically empty",
+     "why": "Then the date is normal text and never changes.",
+     "right": "Tick Update automatically"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The file name",
+     "task": "<p>Add the automated <strong>file name</strong> in the center of the footer.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "hf",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "museum1"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "page": {
+       "flow": true,
+       "footer": "\t{FILENAME}"
+      }
+     },
+     "explain": "<ol><li>In the center box, click Document Info, File Name.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Replace typed text",
+     "task": "<p>Somebody typed the file name and the date. Put fields in their place.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "page": {
+       "flow": true,
+       "footer": "museum1\t\t24 December"
+      },
+      "tools": [
+       "hf",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "museum1"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "page": {
+       "flow": true,
+       "footer": "{FILENAME}\t\t{DATE}"
+      }
+     },
+     "explain": "<ol><li>Delete both texts. Left: Document Info, File Name. Right: Date & Time with the tick.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Do not type the file name or the date. Add a field.",
+    "If you rename the file, click the field and press F9."
+   ]
+  },
+  {
+   "id": "page-x-of-y",
+   "lesson": "page-x-of-y",
+   "title": "Page numbers and the total number of pages",
+   "intro": "<p><strong>Page X of Y</strong> shows the page number and the total, such as Page 2 of 5. Both numbers are fields.</p><p>If the footer already has text, choose <strong>Current Position</strong>. The choices <strong>Top of Page</strong> and <strong>Bottom of Page</strong> put a new header or footer in place of yours.</p>",
+   "terms": [
+    {
+     "term": "Page X of Y",
+     "say": "The page number and the total number of pages, such as Page 2 of 5."
+    },
+    {
+     "term": "Current Position",
+     "say": "Adds a page number where your cursor is, and keeps the other text in the header or footer."
+    }
+   ],
+   "steps": [
+    "Open the footer and click where the number should go.",
+    "Click <strong>Page Number</strong> &gt; <strong>Current Position</strong>.",
+    "Choose <strong>Page X of Y</strong>, or <strong>Plain Number</strong> for the number only.",
+    "Look at the footer on every page."
+   ],
+   "word": {
+    "path": "Header & Footer > Page Number > Current Position > Page X of Y",
+    "note": "Click where the number should go first. <strong>Bottom of Page</strong> is fine when the footer is still empty."
+   },
+   "images": [
+    {
+     "src": "word-igcse/current-position.svg",
+     "alt": "The same footer, Sam Reed, twice. With Page Number, Bottom of Page, the name is gone and only a number is left. With Current Position, the name stays and Page 1 of 3 is added on the right",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Keep the name",
+    "intro": "<p>The footer has a name. Add <strong>Page X of Y</strong> on the right.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Larkmere Clock Museum",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+      {
+       "t": "The long hall",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+      "\f",
+      {
+       "t": "The workshop",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup."
+     ],
+     "page": {
+      "flow": true,
+      "footer": "Sam Reed"
+     },
+     "tools": [
+      "hf"
+     ]
+    },
+    "explain": [
+     "Click <strong>Footer</strong> &gt; <strong>Edit Footer</strong> and click the right box.",
+     "Click <strong>Page Number</strong> &gt; <strong>Current Position: Page X of Y</strong>.",
+     "The name is still on the left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing Page 1 of 3",
+     "why": "Every page shows the same words.",
+     "right": "Page Number > Current Position > Page X of Y"
+    },
+    {
+     "wrong": "Choosing Bottom of Page when the footer has text",
+     "why": "Your text goes.",
+     "right": "Choose Current Position"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A plain number",
+     "task": "<p>Add only the page number in the <strong>center</strong> of the footer.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+       "\f",
+       {
+        "t": "The workshop",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup."
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "hf"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+       "\f",
+       {
+        "t": "The workshop",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup."
+      ],
+      "page": {
+       "flow": true,
+       "footer": "\t{PAGE}"
+      }
+     },
+     "explain": "<ol><li>In the center box, click Page Number, Current Position: Plain Number.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add to a footer",
+     "task": "<p>Keep <strong>Sam Reed</strong> on the left. Add <strong>Page X of Y</strong> on the right.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+       "\f",
+       {
+        "t": "The workshop",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup."
+      ],
+      "page": {
+       "flow": true,
+       "footer": "Sam Reed"
+      },
+      "tools": [
+       "hf"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       {
+        "t": "The long hall",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+       "\f",
+       {
+        "t": "The workshop",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup."
+      ],
+      "page": {
+       "flow": true,
+       "footer": "Sam Reed\t\tPage {PAGE} of {NUMPAGES}"
+      }
+     },
+     "explain": "<ol><li>In the right box, click Page Number, Current Position: Page X of Y.</li></ol>"
+    }
+   ],
+   "remember": [
+    "If the footer already has text, use Page Number &gt; Current Position.",
+    "The other choices can replace your text."
+   ]
+  }
+ ]
+}
