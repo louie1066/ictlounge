@@ -852,11 +852,14 @@ def section_10():
               "4.3": "Copy the code from sheet 4.3. Press Alt + F11, choose Insert > Module and paste it. You need Excel on a computer.",
               "5.2": "First make a pivot table: Kind in Rows, and Sales in Values two times.", "5.3": "First make a pivot table: Kind in Rows and Sales in Values."},
         "B": {"4.3": "First make a pivot table: Room type in Rows and Paid in Values.", "4.4": "First make a pivot table: Age in Rows and Paid in Values.", "5.1": "First make a pivot table: Room type in Rows and Paid in Values."}}
-    after = {"A": {"2.3": "This setting works for all of Excel. When you have checked your answer, set it back to Automatic."}, "B": {}}
+    after = {"A": {"2.3": "This setting works for all of Excel. When you have checked your answer, set it back to Automatic."}, "B": {"3.2": "If the number does not change, press F9."}}
     intro = {
         "A": ["Save this file and Suppliers.xlsx in the same folder."],
         "B": ["Save this file and Bills.xlsx in the same folder. Close all other Excel files before you open this one, because task 3.1 needs its calculation setting.",
-              "Excel shows a warning about a circular reference when you open the file. It belongs to task 4.2. Click OK. If Excel asks about links, do not update them yet: they belong to task 3.2."]}
+              "Excel shows a warning about a circular reference when you open the file. It belongs to task 4.2. Click OK. If Excel asks about links, do not update them yet: they belong to task 3.2.",
+              "This workbook starts with Manual calculation. A number with a line through it is old. Press F9 to work it out again. When you finish, set Formulas > Calculation Options to Automatic."]}
+    # Excel uses the calculation setting of the first open file for all files: with the practice file open, SORTBY in the model answer showed #VALUE! (Mark, 25 Dec 2026)
+    manual = "Close the practice file before you open this one. If you see an error or numbers with a line through them, set Formulas > Calculation Options to Automatic. If an error stays, click the cell, press F2 and then Enter."
     extra = {"A": ("the headings in A1:C1", S.KINDS), "B": ("the headings in A1:C1", S.TEAM)}
     CODE = ["Sub BoldHeadings()", "'", "' BoldHeadings Macro", "'", "", "'", '    Range("A1:C1").Select', "    Selection.Font.Bold = True", "End Sub"]
     books = {"Suppliers.xlsx": ("March", [["Supplier", "Amount"], ["Northgate Books", 1260], ["Fern Press", 745], ["Harbour Maps", 390], ["Total", "=SUM(B2:B4)"]], 2395), "Bills.xlsx": ("May", [["Bill", "Amount"], ["Water", 210], ["Power", 412]], None)}
@@ -890,7 +893,7 @@ def section_10():
             info.set_landscape()
             info.fit_to_pages(1, 0)
             info.write_string("B1", les["title"] + (": model answer" if answer else ""), bold)
-            lines = ["Compare this file with your own work. The pivot tables are shown as formulas, and the charts and the slicer are only pictures, so you cannot click them."] if answer else \
+            lines = ["Compare this file with your own work. The pivot tables are shown as formulas, and the charts and the slicer are only pictures, so you cannot click them.", *([manual] if letter == "B" else [])] if answer else \
                     ["20 tasks, 1 mark for each task, 50 minutes. Our goal is 14. Each task has its own sheet: click its number. All the data is made up.", *intro[letter]]
             row = 1
             for line in lines:
