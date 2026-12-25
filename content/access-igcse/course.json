@@ -139,52 +139,168 @@
     "alt": "A text file of instruments with commas between the values, an arrow, and the same data as a table with InstrumentID as the key"
    },
    "file": "section-1.json",
+   "notes": "notes-1.json",
    "practice": {
     "file": "access-igcse/section-1-practice.csv",
     "answer": "access-igcse/section-1-model-answer.accdb",
     "text": "Import entries (the practice file) as the table Entries, as in the exam task. Compare your Design View with the model answer."
-   },
-   "notes": "notes-1.json"
+   }
   },
   {
    "number": 2,
    "title": "Numbers, Dates and Yes/No",
-   "summary": "Set decimal places, currency symbols, percentages, dates, times and Yes/No displays."
+   "summary": "Set decimal places, currency symbols, percentages, dates, times and Yes/No displays.",
+   "picture": {
+    "src": "access-igcse/section-2-formats.svg",
+    "alt": "The same values in two looks: 0.15 as 15%, 9 as £9.00, a date as 08-Jan-27 and Yes as a tick",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "practice": {
+    "file": "access-igcse/section-2-practice.accdb",
+    "answer": "access-igcse/section-2-model-answer.accdb",
+    "text": "Set the formats of the table Readings, as in the exam task."
+   }
   },
   {
    "number": 3,
    "title": "Linked Tables",
-   "summary": "Link tables with primary and foreign keys, then add and change records safely."
+   "summary": "Link tables with primary and foreign keys, then add and change records safely.",
+   "picture": {
+    "src": "access-igcse/section-3-linked-tables.svg",
+    "alt": "Three tables in a row. Customers and Instruments each have a line to Hires, with a 1 at their side and the sign for many at the side of Hires",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "access-igcse/section-3-practice.accdb",
+    "answer": "access-igcse/section-3-model-answer.accdb",
+    "text": "Link the three tables, add the booking and change the phone number, as in the exam task."
+   }
   },
   {
    "number": 4,
    "title": "Searching",
-   "summary": "Find exactly the records asked for with AND, OR, NOT, wildcards and two sorts."
+   "summary": "Find exactly the records asked for with AND, OR, NOT, wildcards and two sorts.",
+   "picture": {
+    "src": "access-igcse/section-4-searching.svg",
+    "alt": "A list of instruments with two rows picked out by the criteria Strings and more than 5",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "access-igcse/section-4-practice.accdb",
+    "answer": "access-igcse/section-4-model-answer.pdf",
+    "text": "Make the two queries of the exam task."
+   }
   },
   {
    "number": 5,
    "title": "Calculated Fields",
-   "summary": "Work out new values in a query, with sums, brackets and percentages."
+   "summary": "Work out new values in a query, with sums, brackets and percentages.",
+   "picture": {
+    "src": "access-igcse/section-5-calculated-fields.svg",
+    "alt": "Days 3 times price 9.00 makes a new field Total_Cost with 27.00",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "access-igcse/section-5-practice.accdb",
+    "answer": "access-igcse/section-5-model-answer.pdf",
+    "text": "Make the query of the exam task, with its two calculated fields."
+   }
   },
   {
    "number": 6,
    "title": "Reports the Exam Way",
-   "summary": "Headers, footers, totals, alignment and a one page PDF."
+   "summary": "Headers, footers, totals, alignment and a one page PDF.",
+   "picture": {
+    "src": "access-igcse/section-6-reports.svg",
+    "alt": "A report page with a title, column headings, three lines of data, an average at the end and a name at the bottom of the page",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "access-igcse/section-6-practice.accdb",
+    "answer": "access-igcse/section-6-model-answer.pdf",
+    "text": "Make the query and the report of the exam task, and export the report as a PDF."
+   }
   },
   {
    "number": 7,
    "title": "Labels",
-   "summary": "Make sheets of labels with the Label Wizard."
+   "summary": "Make sheets of labels with the Label Wizard.",
+   "picture": {
+    "src": "access-igcse/section-7-labels.svg",
+    "alt": "A sheet of labels, two across, each with the name in large bold text and a town under it",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "practice": {
+    "file": "access-igcse/section-7-practice.accdb",
+    "answer": "access-igcse/section-7-model-answer.pdf",
+    "text": "Make the query and the labels of the exam task."
+   }
   },
   {
    "number": 8,
    "title": "Data Entry Forms",
-   "summary": "Design a clear form with drop-down lists, check boxes and radio buttons."
+   "summary": "Design a clear form with drop-down lists, check boxes and radio buttons.",
+   "picture": {
+    "src": "access-igcse/section-8-forms.svg",
+    "alt": "A form with a title, a drop-down list for the family, two radio buttons and a check box",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "access-igcse/section-8-practice.accdb",
+    "answer": "access-igcse/section-8-model-answer.pdf",
+    "text": "Make the form of the exam task and use it to add the new pilot."
+   }
   },
   {
    "number": 9,
    "title": "Practice Papers",
-   "summary": "Two exam-style papers, a final quiz and a certificate."
+   "summary": "Two exam-style papers, a final quiz and a certificate.",
+   "picture": {
+    "src": "access-igcse/section-9-practice-papers.svg",
+    "alt": "An exam paper with ticks beside the steps, a clock and a certificate",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "name": "Paper 1: Greywell Castle",
+    "file": "access-igcse/section-9-paper-1-practice.accdb",
+    "data": "access-igcse/section-9-workshops.csv",
+    "answer": "access-igcse/section-9-paper-1-model-answer.accdb",
+    "answer2": "access-igcse/section-9-model-answer.pdf",
+    "text": "Do all the parts of Paper 1 in this one file, and save the text file in the same folder. The PDF has the answers for both papers.",
+    "more": [
+     {
+      "name": "Paper 2: Clover Hill Honey",
+      "file": "access-igcse/section-9-paper-2-practice.accdb",
+      "answer": "access-igcse/section-9-paper-2-model-answer.accdb",
+      "answer2": "access-igcse/section-9-model-answer.pdf",
+      "text": "Do all the parts of Paper 2 in this one file."
+     }
+    ]
+   }
   }
  ]
 }
