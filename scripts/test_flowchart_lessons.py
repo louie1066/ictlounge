@@ -188,10 +188,10 @@ with sync_playwright() as p:
                     for t in range(len(st["watch"]["tries"])):
                         if len(st["watch"]["tries"]) > 1: press(g.locator(CUR + ".fa-try").nth(t)); press(CUR + ".fa-go")   # choosing plays it: pause, then step
                         nxt = g.locator(CUR + ".fa-step").nth(1)
-                        for _ in range(30):
+                        for _ in range(60):
                             if not nxt.is_enabled(): break
                             press(nxt)
-                        ok(("for ever" if st["watch"].get("forever") else "no value yet" if st["watch"].get("stuck") else "finished") in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to the end", g.inner_text(CUR + ".fa-words"))
+                        ok(("for ever" if st["watch"].get("forever") else ("divided by 0" if "Total / Count" in st["watch"]["code"] else "no value yet") if st["watch"].get("stuck") else "finished") in g.inner_text(CUR + ".fa-words"), where + f": try {t} runs to the end", g.inner_text(CUR + ".fa-words"))
                         if st["watch"].get("stuck") or not st["watch"].get("scene"): continue
                         end = g.inner_text(CUR + ".lbs-text strong")
                         wrong = st["type"] == "quiz" and ("wrong" in st["ask"] or "changed places" in st["ask"] or "before the bread" in st["ask"] or "on the Yes path in" in st["ask"]) or st["watch"]["tries"][t]["label"] in st["watch"].get("oops", [])
@@ -206,6 +206,7 @@ with sync_playwright() as p:
                     if SHOTS: g.locator(CUR + ".fc-main").screenshot(path=str(SHOTS / f"draw-{w}-{les['id']}-{k + 1}.png"))
                     if "in" in st["flow"]["cases"][0]:
                         want = {re.sub(r"^INPUT | ←.*", "", s["text"]) for s in laid(st["flow"]["answer"])["shapes"] if s["type"] not in ("terminator", "decision", "subroutine") and not s["text"].startswith("OUTPUT")}
+                        want = {x for x in want if "[" not in x}      # an array gets its boxes when it gets its values
                         ok(set(g.locator(CUR + ".fc-datum:not(.fc-datum--screen) > b").all_inner_texts()) == want, where + ": a box for each variable", want)
                     g.wait_for_timeout(200)      # phones: the page scrolls to Continue 120 ms after a pass, and a tap at that moment misses
                     press(CUR + "[data-end]")      # Run to end, and answer Yes to each question

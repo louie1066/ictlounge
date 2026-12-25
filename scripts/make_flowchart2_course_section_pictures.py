@@ -51,4 +51,21 @@ for k, row in enumerate((("Coins", "Goes"), ("7", "0"), ("4", "1"), ("1", "0")))
 p.raw('<circle cx="408" cy="214" r="26" fill="none" stroke="#1e293b" stroke-width="6"/><path d="M428 234L460 268" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>')
 c.add(2, "section-2-read-trace-and-fix.svg", p)
 
+# 3 Standard Methods: an array of scores as bars, with its indexes, and the highest, the lowest, the total and the average
+p = Pic("Five bars with the values 5, 9, 2, 8 and 6, and the indexes 1 to 5 under them. The bar 9 has a crown and the word Highest. The bar 2 has the word Lowest. Below: Total 30, Count 5 and Average 6")
+p.line("M20 218H460", arrow=False)
+for k, v in enumerate((5, 9, 2, 8, 6)):
+    x = 32 + k * 86
+    p.rect(x, 218 - v * 17, 70, v * 17, ("#fde047", "#a16207") if v == 9 else ("#bfdbfe", "#1d4ed8") if v == 2 else ("#e2e8f0", "#64748b"), 3)
+    p.text(x + 35, 210 if v == 2 else 246 - v * 17, str(v), 24, True)
+    p.text(x + 35, 244, f"[{k + 1}]", 20, True, mono=True)
+p.raw('<path d="M132 60l-6 -30l15 12l12 -18l12 18l15 -12l-6 30z" fill="#f59e0b" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>')
+p.text(190, 46, "Highest", 20, True, anchor="start")
+p.text(239, 170, "Lowest", 20, True)
+for k, (a, b, colour) in enumerate((("Total", "30", SKY), ("Count", "5", TEAL), ("Average", "6", LILAC))):
+    p.rect(24 + k * 148, 262, 136, 66, colour, 8)
+    p.text(92 + k * 148, 289, a, 19, True)
+    p.text(92 + k * 148, 317, b, 24, True)
+c.add(3, "section-3-standard-methods.svg", p)
+
 c.patch()

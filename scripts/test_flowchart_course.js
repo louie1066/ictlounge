@@ -43,6 +43,14 @@ ok(rowsOf([5, 5, 0], ["Price", "Total"]) === '[[null,"0"],["5","5"],["5","10"],[
 
 // Every draw task: the start fails, the answer passes, the scene exists and the help lists every symbol
 let tasks = 0;
+// Arrays: the element in use is marked, and the sum shows its value (Flowcharts Advanced, Section 3)
+{
+  const l = C.frames(draw("A[1] <- 4\nA[2] <- 8\nI <- 1\nTotal <- A[I] + A[I + 1]\nIF A[I] > 5? THEN\nOUTPUT 1\nENDIF\nOUTPUT A[I + 1]"), { in: [] }), at = (t) => l.find((f) => f.sum[0] === t);
+  ok(at("Total \u2190 A[I] + A[I + 1]").sum.slice(1).join("|") === "A[1] + A[1 + 1]|4 + 8|12", "an array in a sum", at("Total \u2190 A[I] + A[I + 1]"));
+  ok(at("Total \u2190 A[I] + A[I + 1]").reads.slice().sort().join() === "A[1],A[2],I", "the elements in use", at("Total \u2190 A[I] + A[I + 1]").reads);
+  ok(at("A[I] > 5?").sum.join("|") === "A[I] > 5?|A[1] > 5?|4 > 5?|No", "an array in a question", at("A[I] > 5?").sum);
+  ok(at("OUTPUT A[I + 1]").sum.join("|") === "OUTPUT A[I + 1]|A[2]|8", "an array in an output", at("OUTPUT A[I + 1]").sum);
+}
 // Structure diagrams and parts to sort: every empty box has its own words, no wrong word is also a right one, and every group is used
 function parts(st, at) {
   if (st.tree) {
@@ -68,7 +76,7 @@ fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => 
   });
   if (st.type === "trace") {      // the table holds what the flowchart does. "ins" is not in the content, so look for the inputs in the first column that is an input
     const chart = C.chartOf(st.chart), ios = chart.shapes.filter((s) => /^INPUT/.test(s.text)).map((s) => st.columns.indexOf(s.text.slice(6))), ins = [];
-    st.rows.forEach((x) => x.forEach((v, c) => { if (v && ios.includes(c) && ins.length < (/REPEAT[^]*INPUT/.test(st.chart.code) ? 99 : ios.length)) { ins.push(isFinite(v) ? Number(v) : v); } }));      // values typed, from left to right
+    st.rows.forEach((x) => x.forEach((v, c) => { if (v && ios.includes(c) && ins.length < (/(REPEAT|WHILE|FOR)[^]*INPUT/.test(st.chart.code) ? 99 : ios.length)) { ins.push(isFinite(v) ? Number(v) : v); } }));      // values typed, from left to right
     ok(JSON.stringify(C.traceRows(C.frames(chart, { in: ins }), st.columns).rows.map((x) => x.map((v) => v || ""))) === JSON.stringify(st.rows.map((x) => x.map((v) => v || ""))), at + ": the trace table");
   }
   parts(st, at);

@@ -138,4 +138,34 @@ const grid = (x, y, w, heads, rows, mark = () => "#ffffff", h = 46, size = 26) =
   save("taxi-trace-tables", mid(158, 46, "With the error", { size: 31, fill: RED }) + mid(482, 46, "Corrected", { size: 31, fill: GREEN }) + grid(78, 68, [160], ["Fare"], bad, (r) => (r % 2 === 0 && r ? "#fecaca" : "#ffffff"), h, 28) + grid(402, 68, [160], ["Fare"], good, () => "#dcfce7", h, 28) +
     mid(158, 474, "Back to 4 each time", { size: 27, fill: RED }) + mid(482, 370, "It grows by 2", { size: 27, fill: GREEN }) + mid(482, 404, "each time", { size: 27, fill: GREEN }), 500);
 }
+// ---------- Section 3 (alt text in make_flowchart2_section3.py) ----------
+{
+  const half = (x, c, title, line, notes) => rect(x, 14, 298, 440, c, { rx: 12 }) + mid(x + 149, 62, title, { size: 34, fill: c[1] }) + rect(x + 14, 84, 270, 92, ["#ffffff", c[1]], { rx: 4 }) + line.map((t, k) => mid(x + 149, 122 + k * 36, t, { mono: true, size: 25 })).join("") + notes.map(([a, b], k) => mid(x + 149, 222 + k * 42, a, { size: b ? 30 : 27, plain: !b })).join("");
+  save("totalling-or-counting", half(14, COLOURS.io, "Totalling", ["Total \u2190", "Total + Bottles"], [["Add the value", 1], ["12, then 20,", 0], ["then 25"], ["0 + 12 = 12"], ["12 + 20 = 32"], ["32 + 25 = 57"]]) +
+    half(328, COLOURS.terminator, "Counting", ["GoodDays \u2190", "GoodDays + 1"], [["Add 1", 1], ["12: not a good day", 0], ["20: a good day"], ["0 + 1 = 1"], ["25: a good day"], ["1 + 1 = 2"]]), 470);
+}
+{
+  const dots = (x, y, n, c) => Array.from({ length: n }, (_, k) => `<circle cx="${x + (k % 3) * 34}" cy="${y - Math.floor(k / 3) * 34}" r="14" fill="${c}" stroke="${INK}" stroke-width="2.5"/>`).join(""), four = [3, 7, 5, 9], X = [58, 214, 370, 526], C = ["#fca5a5", "#93c5fd", "#86efac", "#fcd34d"];
+  save("average-is-fair-sharing", mid(320, 40, "Before", { size: 30 }) + four.map((n, k) => dots(X[k] - 6, 168, n, C[k]) + mid(X[k] + 28, 220, String(n), { size: 30 })).join("") + wire("M20 236H620", "#cbd5e1", 3) + mid(320, 278, "3 + 7 + 5 + 9 = 24", { size: 31, mono: true }) + mid(320, 320, "24 / 4 = 6", { size: 31, mono: true, fill: "#1d4ed8" }) + wire("M20 340H620", "#cbd5e1", 3) +
+    mid(320, 380, "After fair sharing", { size: 30 }) + X.map((x, k) => dots(x - 6, 446, 6, "#c4b5fd") + mid(x + 28, 500, "6", { size: 30 })).join(""), 520);
+}
+{
+  const Y = 150, box = (x, t, c, d) => rect(x, Y, 108, 84, c, { rx: 8, dash: d }) + mid(x + 54, Y + 55, t, { size: 38 });
+  save("stop-value", mid(230, 44, "The data", { size: 32, fill: GREEN }) + wire("M30 118V84H430V118", GREEN, 4) + box(30, "4", COLOURS.terminator) + box(176, "5", COLOURS.terminator) + box(322, "3", COLOURS.terminator) + box(496, "-1", ["#fee2e2", RED], "9 7") + mid(550, 44, "Stop value", { size: 32, fill: RED }) + down(550, 60, 140, RED) +
+    mid(230, 290, "Total = 12", { size: 31 }) + mid(230, 330, "Count = 3", { size: 31 }) + mid(550, 290, "Do not", { size: 29, fill: RED }) + mid(550, 326, "add it", { size: 29, fill: RED }) + mid(550, 362, "or count it", { size: 29, fill: RED }) + mid(320, 420, "12 / 3 = 4", { size: 34, mono: true, fill: "#1d4ed8" }), 446);
+}
+{
+  const rows = [["-3", "first value", "-3"], ["2", "2 > -3: yes", "2"], ["-7", "-7 > 2: no", "2"], ["1", "1 > 2: no", "2"]];
+  save("highest-so-far", grid(20, 20, [120, 300, 180], ["Temp", "Is it higher?", "Highest"], rows, (r, c) => (c === 2 ? (r < 2 ? "#bbf7d0" : "#f1f5f9") : "#ffffff"), 64, 29) + mid(320, 386, "Green: Highest gets a new value", { size: 29, fill: GREEN }) + mid(320, 430, "Grey: Highest stays the same", { size: 29, fill: "#475569" }), 456);
+}
+{
+  const card = (x, c, a, b, v, end) => rect(x, 14, 298, 418, c, { rx: 12 }) + mid(x + 149, 58, a, { size: 31, fill: c[1] }) + mid(x + 149, 96, b, { mono: true, size: 25 }) + grid(x + 30, 118, [110, 128], ["Temp", "Highest"], v, (r, k) => (k ? "#fef9c3" : "#ffffff"), 46, 26) + mid(x + 149, 386, end[0], { size: 30, fill: c[1] }) + mid(x + 149, 420, end[1], { size: 26, fill: c[1] });
+  save("start-with-the-first-value", card(14, ["#fef2f2", RED], "Start with 0", "Highest \u2190 0", [["-5", "0"], ["-2", "0"], ["-8", "0"], ["-4", "0"]], ["Shows 0", "Nobody typed 0!"]) + card(328, ["#f0fdf4", GREEN], "Start with the first", "INPUT Highest", [["-5", "-5"], ["-2", "-2"], ["-8", "-2"], ["-4", "-2"]], ["Shows -2", "Right!"]), 446);
+}
+{
+  const X = 150, W = 116, Y = 150, v = ["4", "8", "6", "10"];
+  save("array-parts", text(18, Y + 60, "Score", { size: 38, mono: true }) + v.map((t, k) => mid(X + W * k + W / 2, Y - 16, `[${k + 1}]`, { size: 32, mono: true, fill: "#7e22ce" }) + rect(X + W * k, Y, W, 94, k === 1 ? ["#fef9c3", "#a16207"] : ["#ffffff", "#475569"], { rx: 0 }) + mid(X + W * k + W / 2, Y + 62, t, { size: 40 })).join("") +
+    mid(X + W * 2, 40, "Index: the position", { size: 30, fill: "#7e22ce" }) + wire(`M${X + W / 2} 98V72H${X + W * 3.5}V98`, "#7e22ce", 3) + tip(X + W * 1.5, Y + 104, "up", "#a16207") + wire(`M${X + W * 1.5} ${Y + 118}V${Y + 150}`, "#a16207") + mid(X + W * 1.5, Y + 182, "Element: one value", { size: 30, fill: "#a16207" }) +
+    text(18, 262, "Name", { size: 28, fill: "#1d4ed8" }) + wire("M58 236V224", "#1d4ed8") + mid(320, 398, "Score[2] is 8", { size: 38, mono: true }) + mid(320, 444, "Say: \u201cScore, number 2, is 8\u201d", { size: 30, plain: true }), 470);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");
