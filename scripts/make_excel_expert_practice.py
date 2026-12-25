@@ -1,5 +1,5 @@
 """Writes the Excel Expert practice files and model answers into files/excel-expert/ (one pair per section).
-Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 8: pip install openpyxl XlsxWriter; section 8 also needs node, playwright and Chrome)
+Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 8 and 10: pip install openpyxl XlsxWriter; sections 8 and 10 also need node, playwright and Chrome)
 Each practice file has the same task as the section's project, so learners can try it in Excel itself. All data is original."""
 import sys
 from pathlib import Path
@@ -789,6 +789,298 @@ def section_9():
         ("Parts 2 and 6", S.EDITED[:cut]), ("Parts 4 and 6", S.EDITED[cut + 1:]), ("Parts 7 to 9: the limit is 40 now", S.late_jobs(40))])
 
 
+def add_link(path, book, tab, cells):
+    """The parts that a link to another workbook needs. XlsxWriter cannot write them: the formula in the sheet is =[1]May!$B$3, and these parts say which file [1] is and keep the last values."""
+    import zipfile
+    ns, rel = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    rows = "".join(f'<row r="{k[1:]}"><cell r="{k}"><v>{v}</v></cell></row>' for k, v in cells.items())
+    new = {"xl/externalLinks/externalLink1.xml": f'{head}<externalLink xmlns="{ns}"><externalBook xmlns:r="{rel}" r:id="rId1"><sheetNames><sheetName val="{tab}"/></sheetNames><sheetDataSet><sheetData sheetId="0">{rows}</sheetData></sheetDataSet></externalBook></externalLink>',
+           "xl/externalLinks/_rels/externalLink1.xml.rels": f'{head}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="{rel}/externalLinkPath" Target="{book}" TargetMode="External"/></Relationships>'}
+    swap = {"xl/workbook.xml": ("</sheets>", '</sheets><externalReferences><externalReference r:id="rIdLink1"/></externalReferences>'),
+            "xl/_rels/workbook.xml.rels": ("</Relationships>", f'<Relationship Id="rIdLink1" Type="{rel}/externalLink" Target="externalLinks/externalLink1.xml"/></Relationships>'),
+            "[Content_Types].xml": ("</Types>", '<Override PartName="/xl/externalLinks/externalLink1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.externalLink+xml"/></Types>')}
+    with zipfile.ZipFile(path) as z:
+        files = [(i, z.read(i.filename)) for i in z.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for i, data in files:
+            if i.filename in swap:
+                a, b = swap[i.filename]
+                text = data.decode("utf-8")
+                assert text.count(a) == 1, (i.filename, a)
+                data = text.replace(a, b).encode("utf-8")
+            z.writestr(i, data)
+        for name, text in new.items():
+            z.writestr(name, text)
+
+
+def add_scenarios(path, sheet, result, scens):
+    """Saved scenarios (Scenario Manager), right after the cells of the sheet."""
+    import zipfile
+    from openpyxl import load_workbook
+    part = f"xl/worksheets/sheet{load_workbook(path).sheetnames.index(sheet) + 1}.xml"
+    xml = f'<scenarios current="0" show="0" sqref="{result}">' + "".join(f'<scenario name="{n}" locked="1" count="{len(c)}" user="Compute Lounge">' + "".join(f'<inputCells r="{k}" val="{v}"/>' for k, v in c.items()) + "</scenario>" for n, c in scens) + "</scenarios>"
+    with zipfile.ZipFile(path) as z:
+        files = [(i, z.read(i.filename)) for i in z.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for i, data in files:
+            if i.filename == part:
+                text = data.decode("utf-8")
+                assert text.count("</sheetData>") == 1
+                data = text.replace("</sheetData>", "</sheetData>" + xml).encode("utf-8")
+            z.writestr(i, data)
+
+
+def section_10():
+    """The two practice exams. Each task has its own sheet (1.1 to 5.4) with the same cells as on the page, and the Tasks sheet has the text of every task.
+    A script cannot make pivot tables or the new chart types: the learner makes the pivot table first, and the model answer has the finished numbers (formulas) and pictures of the charts."""
+    import html
+    import re
+    from datetime import datetime
+    from io import BytesIO
+    import xlsxwriter
+    import make_excel_expert_section10 as S
+
+    def plain(text):
+        """The text of a task without HTML."""
+        text = re.sub(r"</li><li>", "; ", text)
+        text = re.sub(r"</p>|<ul>|</ul>", " ", text)
+        return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", text))).strip()
+
+    first = {   # what is different in real Excel: goes before the text of the task (practice files)
+        "A": {"2.1": "Open Suppliers.xlsx too.", "2.4": "Sheet 2.4 is empty. The sheets Bridge and Market are at the end of this workbook.",
+              "4.3": "Copy the code from sheet 4.3. Press Alt + F11, choose Insert > Module and paste it. You need Excel on a computer.",
+              "5.2": "First make a pivot table: Kind in Rows, and Sales in Values two times.", "5.3": "First make a pivot table: Kind in Rows and Sales in Values."},
+        "B": {"4.3": "First make a pivot table: Room type in Rows and Paid in Values.", "4.4": "First make a pivot table: Age in Rows and Paid in Values.", "5.1": "First make a pivot table: Room type in Rows and Paid in Values."}}
+    after = {"A": {"2.3": "This setting works for all of Excel. When you have checked your answer, set it back to Automatic."}, "B": {}}
+    intro = {
+        "A": ["Save this file and Suppliers.xlsx in the same folder."],
+        "B": ["Save this file and Bills.xlsx in the same folder. Close all other Excel files before you open this one, because task 3.1 needs its calculation setting.",
+              "Excel shows a warning about a circular reference when you open the file. It belongs to task 4.2. Click OK. If Excel asks about links, do not update them yet: they belong to task 3.2."]}
+    extra = {"A": ("the headings in A1:C1", S.KINDS), "B": ("the headings in A1:C1", S.TEAM)}
+    CODE = ["Sub BoldHeadings()", "'", "' BoldHeadings Macro", "'", "", "'", '    Range("A1:C1").Select', "    Selection.Font.Bold = True", "End Sub"]
+    books = {"Suppliers.xlsx": ("March", [["Supplier", "Amount"], ["Northgate Books", 1260], ["Fern Press", 745], ["Harbour Maps", 390], ["Total", "=SUM(B2:B4)"]], 2395), "Bills.xlsx": ("May", [["Bill", "Amount"], ["Water", 210], ["Power", 412]], None)}
+    for name, (tab, rows, total) in books.items():
+        wb = xlsxwriter.Workbook(str(OUT / name))
+        ws, bold = wb.add_worksheet(tab), wb.add_format({"bold": True})
+        ws.set_column("A:A", 18)
+        for r, row in enumerate(rows):
+            for c, v in enumerate(row):
+                if str(v).startswith("="):
+                    ws.write_formula(r, c, v, None, total)
+                else:
+                    ws.write(r, c, v, bold if r == 0 else None)
+        wb.close()
+        print("wrote", name)
+
+    lessons = {"A": S.lesson2(), "B": S.lesson3()}
+    for letter, les in lessons.items():
+        tasks = {f'{st["exam"]["project"]}.{st["exam"]["task"]}': st for st in les["steps"] if "exam" in st}
+        charts = {n: st for n, st in tasks.items() if any(x["type"] == "expert_chart" for x in st["checks"])}
+        pics = dict(zip(charts, chart_pictures([(st["sheet"]["cells"], [x for x in st["solution"] if not re.match(r"[A-Z]+\d+:", x)]) for st in charts.values()])))
+        for answer in (False, True):
+            path = OUT / f"section-10-exam-{letter.lower()}{'-model-answer' if answer else ''}.xlsx"
+            wb = xlsxwriter.Workbook(str(path))
+            fm = lambda **k: wb.add_format(k)
+            bold, note, wrap, link, day = fm(bold=True), fm(italic=True, font_color="#1F4E79", text_wrap=True, valign="top"), fm(text_wrap=True, valign="top"), fm(font_color="#0563C1", underline=1, valign="top"), fm(num_format="dd/mm/yyyy")
+            pct, n0, n2, head, red, yellow = fm(num_format="0%"), fm(num_format="#,##0"), fm(num_format="0.00"), fm(bold=True, bg_color="#DDEBF7"), fm(bg_color="#FFC7CE", font_color="#9C0006"), fm(bg_color="#FFEB9C", font_color="#9C5700")
+            info = wb.add_worksheet("Tasks")
+            info.set_column("A:A", 8)
+            info.set_column("B:B", 130)
+            info.set_landscape()
+            info.fit_to_pages(1, 0)
+            info.write_string("B1", les["title"] + (": model answer" if answer else ""), bold)
+            lines = ["Compare this file with your own work. The pivot tables are shown as formulas, and the charts and the slicer are only pictures, so you cannot click them."] if answer else \
+                    ["20 tasks, 1 mark for each task, 50 minutes. Our goal is 14. Each task has its own sheet: click its number. All the data is made up.", *intro[letter]]
+            row = 1
+            for line in lines:
+                info.write_string(row, 1, line, note)
+                row += 1
+            sheets = {n: wb.add_worksheet(n) for n in tasks}
+            for n, st in tasks.items():
+                p, k = n.split(".")
+                if k == "1":
+                    row += 1
+                    info.write_string(row, 1, f'Project {p}: {les["exam"]["projects"][int(p) - 1]}', bold)
+                    row += 1
+                info.write_url(row, 0, f"internal:'{n}'!A1", link, n)
+                text = " ".join(x for x in (first[letter].get(n, ""), plain(st["html"]), after[letter].get(n, "")) if x)
+                info.write_string(row, 1, plain(st["title"].split(": ", 1)[1]) if answer else text.replace("The pivot table has the sales two times. ", ""), wrap)
+                row += 1
+            info.write_string(row + 1, 1, "Extra job (no marks)", bold)
+            info.write_url(row + 2, 0, "internal:'Extra macro'!A1", link, "Extra")
+            info.write_string(row + 2, 1, "Record a macro" if answer else f"Record a macro with the name BoldHeadings. It makes {extra[letter][0]} bold on the sheet Extra macro. Then save the file as an Excel Macro-Enabled Workbook (.xlsm).", wrap)
+
+            def cell(ws, key, v, fmt=None, shown=None):
+                """Writes a cell as Excel stores it: a number, a date, a percentage, text or a formula with its answer."""
+                v = str(v)
+                if v.startswith("="):
+                    ws.write_formula(key, v, fmt, shown)
+                elif re.fullmatch(r"\d\d?/\d\d?/\d{4}", v):
+                    ws.write_datetime(key, datetime.strptime(v, "%d/%m/%Y"), fmt or day)
+                elif re.fullmatch(r"\d+%", v):
+                    ws.write_number(key, int(v[:-1]) / 100, fmt or pct)
+                elif re.fullmatch(r"-?\d+(\.\d+)?", v):
+                    ws.write_number(key, float(v), fmt)
+                elif v:
+                    ws.write_string(key, v, fmt)
+
+            def fill(n, cells, fmt=None, shown=()):
+                """The answers of a task: {cell: value}. shown: the results of the formulas, in the same order."""
+                shown = list(shown)
+                for key, v in cells.items():
+                    cell(sheets[n], key, v, fmt, shown.pop(0) if str(v).startswith("=") and shown else None)
+
+            def table(n, at, heads, rows, fmts=None):
+                """A small table beside the data: the finished pivot table. A row holds text or (formula, answer)."""
+                c0, r0 = "ABCDEFGHIJ".index(at[0]), int(at[1:]) - 1
+                for c, h in enumerate(heads):
+                    sheets[n].write_string(r0, c0 + c, h, head)
+                for r, line in enumerate(rows, 1):
+                    for c, v in enumerate(line):
+                        fmt = (fmts or {}).get(c)
+                        if isinstance(v, tuple):
+                            sheets[n].write_formula(r0 + r, c0 + c, v[0], fmt, v[1])
+                        elif isinstance(v, str) and re.fullmatch(r"\d\d/\d\d/\d{4}", v):
+                            sheets[n].write_datetime(r0 + r, c0 + c, datetime.strptime(v, "%d/%m/%Y"), day)
+                        else:
+                            sheets[n].write(r0 + r, c0 + c, v, fmt)
+
+            start = {"A": {"2.3": [60, 84, 70], "4.2": [12, 4600 - 3250 / 135, 8]}, "B": {"3.1": [180], "3.2": [385, 595], "4.1": [380], "4.2": [0]}}[letter]   # what the formulas show at first
+            done = {"A": {"2.3": [78, 108, 80], "4.2": [12, 10, 8]}, "B": {"3.1": [270], "3.2": [622], "4.1": [380], "4.2": [30]}}[letter]
+            for n, st in tasks.items():
+                ws = sheets[n]
+                ws.set_landscape()
+                ws.fit_to_pages(1, 1)
+                if "vba" in st:
+                    ws.set_column("A:A", 60)
+                    for r, line in enumerate(st["solution"] if answer else st["vba"]["start"]):
+                        ws.write_string(r, 0, line)
+                    continue
+                sh = st["sheet"]
+                for c, w in sh["widths"].items():
+                    ws.set_column(f"{c}:{c}", w / 7)
+                known = list((done if answer else start).get(n, []))
+                skip = answer and n in {"A": ("3.1",), "B": ("2.2",)}[letter]
+                for key, v in sh["cells"].items():
+                    if skip or (letter, n, key, answer) == ("B", "3.2", "B3", True):
+                        continue
+                    if (letter, n, key) == ("A", "4.2", "E3") and answer:
+                        v = "=(B3-C3)/D3"
+                    if (letter, n, key) == ("B", "4.2", "B6") and answer:
+                        v = "=SUM(B2:B5)"
+                    if (letter, n, key) == ("B", "3.2", "B3"):
+                        v = "=[1]May!$B$3"
+                    cell(ws, key, v, bold if key in sh["bold"] else n2 if (letter, n) == ("A", "4.2") and key[0] == "E" else None, known.pop(0) if v.startswith("=") else None)
+                if n in pics and answer:
+                    at = "F1" if (letter, n) == ("B", "5.4") else "E1"
+                    ws.insert_image(at, f"chart{letter}{n}.png", {"image_data": BytesIO(pics[n][0]), "x_scale": 0.5, "y_scale": 0.5, "description": "Picture of the finished chart. " + pics[n][1]})
+
+            if letter == "A":
+                for name, rows in (("Bridge", [["Crime", 42], ["Travel", 18], ["Children", 55]]), ("Market", [["Travel", 24], ["Cooking", 31], ["Crime", 29]])):
+                    ws = wb.add_worksheet(name)
+                    ws.write_row("A1", ["Kind", "Copies"], bold)
+                    for r, x in enumerate(rows, 1):
+                        ws.write_row(r, 0, x)
+                rule = lambda n_, style: {"type": "cell", "criteria": "<", "value": n_, "format": style}
+                for limit, style in ((5, red), (10, yellow)) if answer else ((10, yellow), (5, red)):   # the first rule is at the top of the list
+                    sheets["1.4"].conditional_format("B2:B7", rule(limit, style))
+            else:
+                if not answer:
+                    wb.set_calc_mode("manual")   # task 3.1: the income is old, and the answers in the file stay as they are
+            if answer and letter == "A":
+                fill("1.1", {f"A{r}": v for r, v in enumerate(range(210, 281, 10), 2)})
+                fill("1.2", {f"B{r}": f"{a[0]}. {a.split()[1]}" for r, a in enumerate(S.AUTHORS, 2)})
+                fill("1.3", {"A2": 4, "A3": 11, "A4": 27, "A5": 103}, fm(num_format='"Box "000'))
+                fill("1.3", {"B2": 18, "B3": 0, "B4": 6, "B5": 0}, fm(num_format='0;-0;"Sold out"'))
+                fill("2.1", {"B3": "=[1]March!$B$5", "B4": "=B2-B3"}, None, [2395, 1785])
+                for (box, title, pw) in (("B2:B4", "Bridge", "bridge1"), ("C2:C4", "Market", "market1")):
+                    sheets["2.2"].unprotect_range(box, title, pw)
+                sheets["2.2"].protect("owner1")
+                fill("2.3", {"B2": 26, "B3": 18, "B4": 40})
+                table("2.4", "A1", ["", "Copies"], [["Crime", 71], ["Travel", 42], ["Children", 55], ["Cooking", 31]])
+                for r, x in enumerate([["Order", "Customer", "Copies"], [3101, "Ivy Marsh", 2], [3102, "Omar Said", 1], [3103, "Ivy Marsh", 4], [3104, "Lena Fox", 1]]):
+                    sheets["3.1"].write_row(r, 0, x, bold if r == 0 else None)
+                sheets["3.2"].data_validation("B2:B5", {"validate": "integer", "criteria": "between", "minimum": 1, "maximum": 20})
+                sheets["3.3"].write_dynamic_array_formula("E2:E4", tasks["3.3"]["solution"][0].split(": ", 1)[1], None, "The Salt Road")
+                sheets["3.3"].write_column("E3", ["Paper Moons", "Hollow Lane"])
+                fill("3.4", {f"D{r}": f"=WORKDAY(B{r},C{r},$F$2:$F$3)" for r in (2, 3, 4)}, day, [46483, 46483, 46489])
+                fill("4.1", {"B4": "=PMT(B2/12,B3*12,-B1)", "B5": "=B4*B3*12-B1"}, n2, [S.PAY, S.PAY * 36 - 9600])
+                sheets["4.4"].write_row("N1", ["Spent", "Customers"], bold)
+                for r, (t, f, v) in enumerate((("Up to 5", '=COUNTIF(A2:A21,"<=5")', 2), *[(f"{a} to {a + 5}", f'=COUNTIFS(A2:A21,">{a}",A2:A21,"<={a + 5}")', v) for a, v in ((5, 6), (10, 6), (15, 3), (20, 1))], ("Over 25", '=COUNTIF(A2:A21,">25")', 2)), 1):
+                    sheets["4.4"].write_string(r, 13, t)
+                    sheets["4.4"].write_formula(r, 14, f, None, v)
+                q = lambda a, b: f"=SUMIFS(D2:D13,A2:A13,\">=\"&DATE(2026,{a},1),A2:A13,\"<\"&DATE(2026,{b},1))"
+                table("5.1", "F1", ["Row Labels", "Sum of Sales"], [["Qtr1", (q(1, 4), 640)], ["Qtr2", (q(4, 7), 660)], ["Grand Total", ("=SUM(D2:D13)", 1300)]], {1: n0})
+                kinds = ["Children", "Crime", "Travel"]
+                table("5.2", "F1", ["Row Labels", "Sum of Sales", "Share"], [*[[k, (f'=SUMIFS(D$2:D$13,C$2:C$13,F{r})', S.total(kind=k)), (f"=G{r}/G$5", S.total(kind=k) / 1300)] for r, k in enumerate(kinds, 2)], ["Grand Total", ("=SUM(G2:G4)", 1300), ("=SUM(H2:H4)", 1)]], {1: n0, 2: fm(num_format="0.00%")})
+                table("5.3", "F1", ["Row Labels", "Sum of Sales"], [*[[k, (f'=SUMIFS(D$2:D$13,C$2:C$13,F{r},B$2:B$13,"Market Sq")', S.total(kind=k, shop="Market Sq"))] for r, k in enumerate(kinds, 2)], ["Grand Total", ("=SUM(G2:G4)", 640)]], {1: n0})
+                sheets["5.3"].write_string("I1", "Shop", fm(bold=True, bottom=2, bottom_color="#5B87AD"))
+                sheets["5.3"].write_string("I2", "Bridge St", fm(border=1, border_color="#BFBFBF"))
+                sheets["5.3"].write_string("I3", "Market Sq", fm(border=1, border_color="#5B87AD", bg_color="#BDD7EE", bold=True))
+                for n in ("5.1", "5.2", "5.3"):
+                    sheets[n].set_column("E:E", 4)
+                    sheets[n].set_column("F:I", 14)
+                sheets["2.4"].set_column("A:A", 14)
+            if answer and letter == "B":
+                fill("1.1", {f"B{r}": v for r, v in enumerate((4817, 2093, 7360, 1548, 9126, 5574), 2)})
+                sheets["1.1"].write_string("D2", "Your codes are different. They must be whole numbers from 1000 to 9999, with no formula.")
+                fill("1.2", {f"B{r}": g.lower().replace(" ", ".") + "@guest.example" for r, g in enumerate(S.GUESTS, 2)})
+                fill("1.3", {"B2": 46.5, "B3": -20, "B4": 0, "B5": 118}, fm(num_format='$0.00;-$0.00;"Paid"'))
+                sheets["1.4"].conditional_format("A2:D7", {"type": "formula", "criteria": '=AND($C2=$B2,$D2="No")', "format": red})
+                fill("2.1", {f"A{r}": f"{d:02}/01/2027" for r, d in enumerate((4, 5, 6, 7, 8, 11, 12, 13), 2)})
+                r = 2
+                ws = sheets["2.2"]
+                ws.write_row("A1", S.NIGHTS[0], bold)
+                for land in ("Japan", "Norway", "Spain"):
+                    mine = [x for x in S.NIGHTS[1:] if x[0] == land]
+                    for x in mine:
+                        ws.write_row(r - 1, 0, x)
+                        ws.set_row(r - 1, None, None, {"level": 2})
+                        r += 1
+                    ws.write_string(r - 1, 0, f"{land} Total", bold)
+                    ws.write_formula(r - 1, 2, f"=SUBTOTAL(9,C{r - len(mine)}:C{r - 1})", bold, sum(x[2] for x in mine))
+                    ws.set_row(r - 1, None, None, {"level": 1})
+                    r += 1
+                ws.write_string(r - 1, 0, "Grand Total", bold)
+                ws.write_formula(r - 1, 2, f"=SUBTOTAL(9,C2:C{r - 1})", bold, 27)
+                sheets["2.3"].data_validation("B2:B5", {"validate": "list", "source": ["Dorm", "Twin", "Family"]})
+                fill("2.3", {"B3": "Twin"})
+                fill("2.4", {f"D{k}": f"=_xlfn.LET(_xlpm.total,B{k}*C{k},IF(B{k}>=7,_xlpm.total*0.9,_xlpm.total))" for k in range(2, 6)}, None, [72, 172.8, 150, 189])
+                fill("3.1", {"B1": 15})
+                fill("3.2", {"B3": 412})
+                sheets["3.3"].write_dynamic_array_formula("E2:E6", "=SORTBY(A2:A6,C2:C6,-1)", None, "Bo")
+                sheets["3.3"].write_column("E3", ["Dee", "Ada", "Eli", "Cy"])
+                fill("3.4", dict(x.split(": ", 1) for x in tasks["3.4"]["solution"]), None, ["Yes", "No", "No", "Yes"])
+                table("4.1", "D1", ["Scenario Summary", "Current values", "Winter", "Summer"], [["Beds a night (B1)", 40, 28, 56], ["Price (B2)", 25, 21, 29], ["Money left (B4)", ("=E2*E3-$B$3", 380), ("=F2*F3-$B$3", -32), ("=G2*G3-$B$3", 1004)]], {1: n0, 2: n0, 3: n0})
+                sheets["4.1"].set_column("D:G", 18)
+                kinds, f = ["Dorm", "Family", "Twin"], lambda c, r_: f"SUMIFS({c}$2:{c}$11,A$2:A$11,F{r_})"
+                table("4.3", "F1", ["Row Labels", "Sum of Paid", "Sum of Profit"], [*[[k, ("=" + f("C", r_), S.paid(k)), (f"={f('C', r_)}-{f('D', r_)}", S.paid(k) - S.paid(k, k=3))] for r_, k in enumerate(kinds, 2)], ["Grand Total", ("=SUM(G2:G4)", S.paid()), ("=SUM(H2:H4)", S.paid() - S.paid(k=3))]], {1: n0, 2: n0})
+                table("4.4", "F1", ["Row Labels", "Sum of Paid"], [*[[f"{a}-{a + 9}", (f'=SUMIFS(C$2:C$11,B$2:B$11,">={a}",B$2:B$11,"<={a + 9}")', S.paid(ages=(a, a + 9)))] for a in (18, 28, 38, 48)], ["Grand Total", ("=SUM(G2:G5)", S.paid())]], {1: n0})
+                table("5.1", "F1", ["Room type", "Age", "Paid", "Costs"], [x for x in S.PAID[1:] if x[0] == "Twin"])
+                sheets["5.1"].write_string("F6", "The 3 rows behind 410. Excel puts them on a new sheet.")
+                for n in ("4.3", "4.4", "5.1"):
+                    sheets[n].set_column("E:E", 4)
+                    sheets[n].set_column("F:I", 14)
+                fill("5.3", {"B7": "=B5/B2"}, pct, [0.2])
+            ex = wb.add_worksheet("Extra macro")
+            ex.set_column("A:C", 14)
+            for r, x in enumerate(extra[letter][1]):
+                ex.write_row(r, 0, x, bold if answer and r == 0 else None)
+            if answer:
+                ex.set_column("E:E", 44)
+                ex.write_string("E1", "The code that Excel records", bold)
+                ex.write_column("E2", CODE)
+            wb.close()
+            if (letter, answer) == ("A", True):
+                add_link(path, "Suppliers.xlsx", "March", {"B5": 2395})
+            if (letter, answer) == ("B", False):
+                add_link(path, "Bills.xlsx", "May", {"B3": 385})
+            if (letter, answer) == ("B", True):
+                add_scenarios(path, "4.1", "B4", [("Winter", {"B1": 28, "B2": 21}), ("Summer", {"B1": 56, "B2": 29})])
+            print("wrote", path)
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]:
         globals()[f"section_{n}"]()

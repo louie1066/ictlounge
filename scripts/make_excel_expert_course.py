@@ -47,6 +47,7 @@ COURSE = {
             {"ask": "A model gives a profit of 200. Which tool finds the price that gives a profit of 500?", "options": ["Goal Seek", "Subtotal", "Remove Duplicates", "Custom Sort"], "skill": "Goal Seek", "href": A + "goal-seek.html"},
         ],
     },
+    "next_course": {"href": "../sql-course/index.html", "label": "Next: SQL Basic", "also": {"href": "../python-course/index.html", "label": "Or go to Python Basic"}},   # shown after the certificate, until a bonus section has lessons
     "sections": [
         {"number": 1, "title": "Tables and Fast Data Entry", "summary": "Turn a list into an Excel Table that grows by itself, and use its names in formulas. Then fill cells fast with Fill Series and Flash Fill, write your own number formats and manage colour rules.",
          "picture": {"src": "excel-expert/section-1-tables-and-fast-data-entry.svg", "width": 480, "height": 340,
@@ -95,10 +96,14 @@ COURSE = {
          "practice": {"name": "Project: Red Kite Couriers", "file": "excel-expert/Deliveries.xlsx", "answer": "excel-expert/section-9-model-answer.xlsx", "data": "excel-expert/Wednesday.xlsx", "data_name": "Second workbook", "code": "excel-expert/section-9-project-code.txt",
                       "more": [{"name": "Lessons 2 to 7: Copper Kettle Tea Shop", "file": "excel-expert/CopperKettle.xlsx", "answer": "excel-expert/section-9-lesson-code.txt", "data": "excel-expert/RiverShop.xlsx", "data_name": "Second workbook",
                                 "text": "You make the macros yourself, so the files have none. The model answer is the code as text."}]}},
-        {"number": 10, "title": "Practice Exams and Certificate", "summary": "See how the MO-211 exam works, and do a full practice exam of 20 tasks with a timer. The result page shows what to study next. A second practice exam, the final quiz and your certificate are coming next.",
+        {"number": 10, "title": "Practice Exams and Certificate", "summary": "See how the MO-211 exam works, and do two full practice exams of 20 tasks with a timer. The result page shows what to study next. Then answer the final quiz and print your certificate.",
          "picture": {"src": "excel-expert/section-10-practice-exams.svg", "width": 480, "height": 340,
                      "alt": "A clock with 50 minutes, a list of tasks with ticks and one flag, and a bar for each exam area"},
-         "file": "section-10.json"},
+         "file": "section-10.json", "notes": "notes-10.json",
+         "practice": {"name": "Practice Exam A: Second Page Bookshop", "file": "excel-expert/section-10-exam-a.xlsx", "answer": "excel-expert/section-10-exam-a-model-answer.xlsx", "data": "excel-expert/Suppliers.xlsx",
+                      "text": "It has the 20 tasks of the exam and one extra macro job. Save the source workbook in the same folder.",
+                      "more": [{"name": "Practice Exam B: Anchor Street Hostel", "file": "excel-expert/section-10-exam-b.xlsx", "answer": "excel-expert/section-10-exam-b-model-answer.xlsx", "data": "excel-expert/Bills.xlsx",
+                                "text": "It has the 20 tasks of the exam and one extra macro job. Save the source workbook in the same folder."}]}},
     ] + [{"number": n, "title": a, "summary": b} for n, (a, b) in enumerate(SOON, 11)],
 }
 

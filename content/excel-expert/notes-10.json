@@ -1,0 +1,1175 @@
+{
+ "title": "Section 10 Notes: Practice Exams",
+ "summary": "Notes for Excel Expert Section 10: how the MO-211 exam works, how to read a task, how to use your time and how to find what to study.",
+ "concepts": [
+  {
+   "id": "inside-the-exam",
+   "lesson": "how-the-exam-works",
+   "title": "Inside the Exam",
+   "intro": "<p>In the exam you work in Excel. You get small workbooks, and each one has a few tasks.</p>",
+   "terms": [
+    {
+     "term": "Performance-based exam",
+     "say": "You do real jobs in Excel. You do not only choose answers.",
+     "eg": "Make a chart, fix a formula"
+    },
+    {
+     "term": "Project",
+     "say": "A small workbook with a short story and some tasks.",
+     "eg": "Second Page Bookshop: the stock list"
+    }
+   ],
+   "steps": [
+    "Read the short story of the project.",
+    "Read the first task, and do it in the workbook.",
+    "Go to the next task. After the last one, open the next project.",
+    "At the end, look at the summary and finish the exam."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/exam-screen.svg",
+     "alt": "The exam screen. At the top is a workbook. Under it is a panel with the time left, three task tabs and the text of the task",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "How long for one task?",
+    "intro": "<p>Kofi's exam has 6 projects. He has 50 minutes. Change the number of tasks and see what happens to <strong>B10</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Project",
+      "B1": "Tasks",
+      "A2": "1",
+      "B2": "5",
+      "A3": "2",
+      "B3": "4",
+      "A4": "3",
+      "B4": "6",
+      "A5": "4",
+      "B5": "3",
+      "A6": "5",
+      "B6": "4",
+      "A7": "6",
+      "B7": "5",
+      "A8": "All tasks",
+      "B8": "=SUM(B2:B7)",
+      "A9": "Minutes",
+      "B9": "50",
+      "A10": "For each task",
+      "B10": "=B9/B8"
+     },
+     "cols": 3,
+     "rows": 12,
+     "widths": {
+      "A": 118,
+      "B": 72,
+      "C": 50
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "fmt": {
+      "B10": {
+       "nf": "number",
+       "dp": 1
+      }
+     },
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7"
+     ]
+    },
+    "explain": [
+     "There are 27 tasks in this exam, so Kofi has about 1.9 minutes for each one.",
+     "The number of tasks is different in every exam. Do not learn the 27."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You explain your answer in a text box.",
+     "why": "The exam looks at the finished file. It does not read an explanation.",
+     "right": "Do the job in the workbook"
+    },
+    {
+     "wrong": "You look for the \"right\" button.",
+     "why": "Every way that gives the right result is fine.",
+     "right": "Use the way that you know best"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Five projects",
+     "task": "<p>Ines has 50 minutes for 5 projects. Work out all the tasks in <strong>B7</strong> and the minutes for each task in <strong>B9</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Project",
+       "B1": "Tasks",
+       "A2": "1",
+       "B2": "7",
+       "A3": "2",
+       "B3": "4",
+       "A4": "3",
+       "B4": "5",
+       "A5": "4",
+       "B5": "6",
+       "A6": "5",
+       "B6": "3",
+       "A7": "All tasks",
+       "A8": "Minutes",
+       "B8": "50",
+       "A9": "For each task"
+      },
+      "cols": 3,
+      "rows": 11,
+      "widths": {
+       "A": 118,
+       "B": 72,
+       "C": 50
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "B9": {
+        "nf": "number",
+        "dp": 1
+       }
+      },
+      "target": [
+       "B7",
+       "B9"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Project",
+       "B1": "Tasks",
+       "A2": "1",
+       "B2": "7",
+       "A3": "2",
+       "B3": "4",
+       "A4": "3",
+       "B4": "5",
+       "A5": "4",
+       "B5": "6",
+       "A6": "5",
+       "B6": "3",
+       "A7": "All tasks",
+       "A8": "Minutes",
+       "B8": "50",
+       "A9": "For each task",
+       "B7": "=SUM(B2:B6)",
+       "B9": "=B8/B7"
+      },
+      "cols": 3,
+      "rows": 11,
+      "widths": {
+       "A": 118,
+       "B": 72,
+       "C": 50
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "B9": {
+        "nf": "number",
+        "dp": 1
+       }
+      },
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>25 tasks in 50 minutes is 2 minutes for each task.</p>"
+    }
+   ],
+   "remember": []
+  },
+  {
+   "id": "what-to-study",
+   "lesson": "how-the-exam-works",
+   "title": "Find What to Study",
+   "intro": "<p>The exam has four areas. A practice exam shows which area you need to study.</p>",
+   "terms": [
+    {
+     "term": "Exam area",
+     "say": "A group of skills. Each area is a part of the whole exam.",
+     "eg": "Manage and format data: 30-35%"
+    },
+    {
+     "term": "Practice exam",
+     "say": "A test for learning. It shows what to study next.",
+     "eg": "14 of 20 here is a good sign"
+    }
+   ],
+   "steps": [
+    "Do Practice Exam A.",
+    "Look at your marks for each area, not only at the total.",
+    "Work out the share of each area: right tasks divided by all tasks.",
+    "Study the area with the lowest share first. The result page links to the lessons.",
+    "Do every wrong task again."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/four-exam-areas.svg",
+     "alt": "Four bars. Workbook options 10 to 15 percent, data 30 to 35 percent, formulas and macros 25 to 30 percent, charts and tables 25 to 30 percent",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Kofi's marks",
+    "intro": "<p>Kofi got 13 of 20 in Practice Exam A. Which area does he study first?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Area",
+      "B1": "Right",
+      "C1": "Of",
+      "D1": "Share",
+      "A2": "Workbook",
+      "B2": "2",
+      "C2": "3",
+      "D2": "=B2/C2",
+      "A3": "Data",
+      "B3": "5",
+      "C3": "6",
+      "D3": "=B3/C3",
+      "A4": "Formulas",
+      "B4": "2",
+      "C4": "6",
+      "D4": "=B4/C4",
+      "A5": "Charts",
+      "B5": "4",
+      "C5": "5",
+      "D5": "=B5/C5",
+      "A6": "All",
+      "B6": "=SUM(B2:B5)",
+      "C6": "=SUM(C2:C5)"
+     },
+     "cols": 5,
+     "rows": 8,
+     "widths": {
+      "A": 92,
+      "B": 58,
+      "C": 48,
+      "D": 66,
+      "E": 40
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "fmt": {
+      "D2": {
+       "nf": "percent",
+       "dp": 0
+      },
+      "D3": {
+       "nf": "percent",
+       "dp": 0
+      },
+      "D4": {
+       "nf": "percent",
+       "dp": 0
+      },
+      "D5": {
+       "nf": "percent",
+       "dp": 0
+      }
+     },
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ]
+    },
+    "explain": [
+     "Formulas is his lowest area: 2 of 6 is 33%.",
+     "Formulas are also 25-30% of the real exam, so this is a good place to start.",
+     "He got 5 of 6 in Data. One wrong task there needs only a short look."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "13 of 20 is bad, so I start the whole course again.",
+     "why": "You would study many things that you know already.",
+     "right": "Study the lowest area first"
+    },
+    {
+     "wrong": "You read the answers and do the exam again at once.",
+     "why": "Then you test what you remember, not what you can do.",
+     "right": "Do the wrong tasks again without looking"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ines's marks",
+     "task": "<p>In <strong>D2:D5</strong>, work out the share for each area. Which area does Ines study first?</p>",
+     "starter": {
+      "cells": {
+       "A1": "Area",
+       "B1": "Right",
+       "C1": "Of",
+       "D1": "Share",
+       "A2": "Workbook",
+       "B2": "1",
+       "C2": "3",
+       "A3": "Data",
+       "B3": "5",
+       "C3": "6",
+       "A4": "Formulas",
+       "B4": "5",
+       "C4": "6",
+       "A5": "Charts",
+       "B5": "5",
+       "C5": "5",
+       "A6": "All",
+       "B6": "=SUM(B2:B5)",
+       "C6": "=SUM(C2:C5)"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 92,
+       "B": 58,
+       "C": 48,
+       "D": 66,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fmt": {
+       "D2": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D3": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D4": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D5": {
+        "nf": "percent",
+        "dp": 0
+       }
+      },
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Area",
+       "B1": "Right",
+       "C1": "Of",
+       "D1": "Share",
+       "A2": "Workbook",
+       "B2": "1",
+       "C2": "3",
+       "A3": "Data",
+       "B3": "5",
+       "C3": "6",
+       "A4": "Formulas",
+       "B4": "5",
+       "C4": "6",
+       "A5": "Charts",
+       "B5": "5",
+       "C5": "5",
+       "A6": "All",
+       "B6": "=SUM(B2:B5)",
+       "C6": "=SUM(C2:C5)",
+       "D2": "=B2/C2",
+       "D3": "=B3/C3",
+       "D4": "=B4/C4",
+       "D5": "=B5/C5"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 92,
+       "B": 58,
+       "C": 48,
+       "D": 66,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fmt": {
+       "D2": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D3": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D4": {
+        "nf": "percent",
+        "dp": 0
+       },
+       "D5": {
+        "nf": "percent",
+        "dp": 0
+       }
+      },
+      "fill": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Workbook is the lowest: 1 of 3 is 33%. She can study Section 2 first.</p>"
+    }
+   ],
+   "remember": [
+    "Use the first practice exam to find your weak areas, not to get a high mark.",
+    "After the exam, do every wrong task again without looking at the answer."
+   ]
+  },
+  {
+   "id": "read-a-task",
+   "lesson": "how-the-exam-works",
+   "title": "Read a Task",
+   "intro": "<p>Many lost marks come from reading too fast, not from missing skills.</p>",
+   "terms": [
+    {
+     "term": "Task",
+     "say": "One job inside a project.",
+     "eg": "Show only the crime books"
+    }
+   ],
+   "steps": [
+    "Find the place: the sheet and the cells.",
+    "Find the exact words: names, titles and headings.",
+    "Find the limits: words such as only, without and at least.",
+    "Ask yourself what the sheet must look like at the end, and choose the tool.",
+    "Read the task again when you are finished."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/read-the-task.svg",
+     "alt": "A task text with three marked parts: the cells D2 to D4, the title Games lost, and the word only",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The Long Pond ferry",
+    "intro": "<p>Here is a task: <em>In D1, add the heading Seats left. In D2:D4, work out the seats that are left on each trip. Do not change the other cells.</em></p>",
+    "sheet": {
+     "cells": {
+      "A1": "Trip",
+      "B1": "Seats",
+      "C1": "Sold",
+      "D1": "Seats left",
+      "A2": "9:00",
+      "B2": "40",
+      "C2": "28",
+      "D2": "=B2-C2",
+      "A3": "12:00",
+      "B3": "40",
+      "C3": "40",
+      "D3": "=B3-C3",
+      "A4": "15:00",
+      "B4": "25",
+      "C4": "17",
+      "D4": "=B4-C4"
+     },
+     "cols": 5,
+     "rows": 6,
+     "widths": {
+      "A": 66,
+      "B": 60,
+      "C": 54,
+      "D": 92,
+      "E": 40
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ]
+    },
+    "explain": [
+     "The places are D1 and D2:D4.",
+     "The exact words are <strong>Seats left</strong>. \"Left\" or \"Seats free\" is wrong.",
+     "The limit is \"Do not change the other cells\". So do not sort the trips."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The heading says: seats left over",
+     "why": "The task asks for other words.",
+     "right": "Seats left"
+    },
+    {
+     "wrong": "You also make the full trips red.",
+     "why": "Nobody asked for it, and it can break a later task.",
+     "right": "Do only what the task asks"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Two places, one limit",
+     "task": "<p>In <strong>D1</strong>, add the heading <strong>Full?</strong>. In <strong>D2:D4</strong>, show <strong>Yes</strong> for a trip with no seats left, and <strong>No</strong> for the other trips. Use formulas.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Seats",
+       "C1": "Sold",
+       "A2": "9:00",
+       "B2": "40",
+       "C2": "28",
+       "A3": "12:00",
+       "B3": "40",
+       "C3": "40",
+       "A4": "15:00",
+       "B4": "25",
+       "C4": "17"
+      },
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 66,
+       "B": 60,
+       "C": 54,
+       "D": 72,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "D1",
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Trip",
+       "B1": "Seats",
+       "C1": "Sold",
+       "A2": "9:00",
+       "B2": "40",
+       "C2": "28",
+       "A3": "12:00",
+       "B3": "40",
+       "C3": "40",
+       "A4": "15:00",
+       "B4": "25",
+       "C4": "17",
+       "D1": "Full?",
+       "D2": "=IF(C2=B2,\"Yes\",\"No\")",
+       "D3": "=IF(C3=B3,\"Yes\",\"No\")",
+       "D4": "=IF(C4=B4,\"Yes\",\"No\")"
+      },
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 66,
+       "B": 60,
+       "C": 54,
+       "D": 72,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Only the trip at 12:00 is full. The heading has a question mark, because the task shows one.</p>"
+    }
+   ],
+   "remember": [
+    "Read the whole task first. Look for the cell, the name and the exact text.",
+    "The task says what you need, not which tool to use. Choose the tool yourself.",
+    "Type names and titles exactly as the task shows them.",
+    "Do only what the task asks. Extra changes can break another task."
+   ]
+  },
+  {
+   "id": "use-your-time",
+   "lesson": "how-the-exam-works",
+   "title": "Use Your 50 Minutes",
+   "intro": "<p>Every task that you never open is a lost chance. So go through the whole exam first, and come back to the hard tasks.</p>",
+   "terms": [
+    {
+     "term": "Mark for review",
+     "say": "A flag on a task that you want to look at again.",
+     "eg": "Skip it now, come back later"
+    },
+    {
+     "term": "Restart project",
+     "say": "Puts the project back to the start. All your work in that project is lost.",
+     "eg": "Use it only when you are stuck"
+    }
+   ],
+   "steps": [
+    "Do the task if you know how.",
+    "If you do not know how, mark it for review and go on.",
+    "After two minutes without an idea, mark it and go on.",
+    "At the end, open the marked tasks from the summary.",
+    "Finish the exam when you have no time or no marked tasks left."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/mark-and-come-back.svg",
+     "alt": "Four tasks in a row. Task 2 has a flag. An arrow goes on to tasks 3 and 4, and then back to task 2",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Nine minutes on one task",
+    "intro": "<p>Ravi worked nine minutes on task 2. Column C shows the clock after each task. Change <strong>B3</strong> to 2.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Task",
+      "B1": "Minutes",
+      "C1": "Clock",
+      "A2": "1",
+      "B2": "2",
+      "C2": "=B2",
+      "A3": "2",
+      "B3": "9",
+      "C3": "=C2+B3",
+      "A4": "3",
+      "B4": "1",
+      "C4": "=C3+B4",
+      "A5": "4",
+      "B5": "2",
+      "C5": "=C4+B5"
+     },
+     "cols": 4,
+     "rows": 7,
+     "widths": {
+      "A": 66,
+      "B": 78,
+      "C": 66,
+      "D": 40
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ]
+    },
+    "explain": [
+     "With nine minutes on task 2, four tasks take 14 minutes.",
+     "With two minutes, the same tasks take 7 minutes. He has 7 minutes more for other tasks."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You restart the project because of one mistake.",
+     "why": "Restart project deletes all your work in that project.",
+     "right": "Use Undo (Ctrl + Z) for a small mistake"
+    },
+    {
+     "wrong": "You do Exam B one hour after Exam A.",
+     "why": "You are tired, and you have not studied your weak areas.",
+     "right": "Do Exam B on another day"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Time left",
+     "task": "<p>Ravi started with 50 minutes. In <strong>F2</strong>, work out how many minutes are left after task 4. Use the clock in column C.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Task",
+       "B1": "Minutes",
+       "C1": "Clock",
+       "E1": "Minutes",
+       "F1": "50",
+       "A2": "1",
+       "B2": "2",
+       "C2": "=B2",
+       "E2": "Left",
+       "A3": "2",
+       "B3": "9",
+       "C3": "=C2+B3",
+       "A4": "3",
+       "B4": "1",
+       "C4": "=C3+B4",
+       "A5": "4",
+       "B5": "2",
+       "C5": "=C4+B5"
+      },
+      "cols": 6,
+      "rows": 7,
+      "widths": {
+       "A": 66,
+       "B": 78,
+       "C": 66,
+       "D": 18,
+       "E": 78,
+       "F": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "F2"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Task",
+       "B1": "Minutes",
+       "C1": "Clock",
+       "E1": "Minutes",
+       "F1": "50",
+       "A2": "1",
+       "B2": "2",
+       "C2": "=B2",
+       "E2": "Left",
+       "A3": "2",
+       "B3": "9",
+       "C3": "=C2+B3",
+       "A4": "3",
+       "B4": "1",
+       "C4": "=C3+B4",
+       "A5": "4",
+       "B5": "2",
+       "C5": "=C4+B5",
+       "F2": "=F1-C5"
+      },
+      "cols": 6,
+      "rows": 7,
+      "widths": {
+       "A": 66,
+       "B": 78,
+       "C": 66,
+       "D": 18,
+       "E": 78,
+       "F": 60
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>50 minus 14 is 36.</p>"
+    }
+   ],
+   "remember": [
+    "If a task takes more than two minutes, leave it and come back.",
+    "Do Exam B on another day, with the timer on.",
+    "Finish the easy tasks first. Every task here gives the same mark."
+   ]
+  },
+  {
+   "id": "your-score",
+   "lesson": "how-the-exam-works",
+   "title": "Your Score, and Booking the Exam",
+   "intro": "<p>The real exam gives you a score on a scale. It does not tell you how many tasks were right.</p>",
+   "terms": [
+    {
+     "term": "Scaled score",
+     "say": "A score from 1 to 1,000. It is not the same as a percentage.",
+     "eg": "700 is not always 70%"
+    }
+   ],
+   "steps": [
+    "Find the MO-211 exam on Microsoft's website, and follow the link to Certiport.",
+    "Read what the page says today about the price, the language and the score that you need.",
+    "Choose a test centre and a date.",
+    "Ask the test centre what you must bring with you."
+   ],
+   "images": [],
+   "example": {
+    "title": "Three scores",
+    "intro": "<p>Test centres say that you need 700 to pass. Three friends have their scores. Who passes?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Score",
+      "C1": "Pass?",
+      "E1": "Pass score",
+      "F1": "700",
+      "A2": "Kofi",
+      "B2": "742",
+      "C2": "=IF(B2>=$F$1,\"Yes\",\"Not yet\")",
+      "A3": "Ines",
+      "B3": "700",
+      "C3": "=IF(B3>=$F$1,\"Yes\",\"Not yet\")",
+      "A4": "Ravi",
+      "B4": "655",
+      "C4": "=IF(B4>=$F$1,\"Yes\",\"Not yet\")"
+     },
+     "cols": 6,
+     "rows": 6,
+     "widths": {
+      "A": 58,
+      "B": 60,
+      "C": 74,
+      "D": 18,
+      "E": 92,
+      "F": 58
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "open": [
+      "F1",
+      "B2",
+      "B3",
+      "B4"
+     ]
+    },
+    "explain": [
+     "Ines has 700, and that is enough. The formula uses &gt;=, so 700 is also a pass.",
+     "Kofi's 742 does not mean that 74.2% of his tasks were right."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "700 means 70% of the tasks.",
+     "why": "700 is a place on a scale from 1 to 1,000. It is not a percentage.",
+     "right": "700 is a scaled score"
+    },
+    {
+     "wrong": "You trust an old blog about the exam.",
+     "why": "Prices and rules can change.",
+     "right": "Read the exam provider's page"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Our own goal",
+     "task": "<p>Our goal for a practice exam is 14 of 20. In <strong>C2:C4</strong>, show <strong>Yes</strong> for everybody with 14 or more, and <strong>Not yet</strong> for the others. The goal is in F1.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Marks",
+       "C1": "Goal?",
+       "E1": "Goal",
+       "F1": "14",
+       "A2": "Kofi",
+       "B2": "13",
+       "A3": "Ines",
+       "B3": "16",
+       "A4": "Ravi",
+       "B4": "14"
+      },
+      "cols": 6,
+      "rows": 6,
+      "widths": {
+       "A": 58,
+       "B": 60,
+       "C": 74,
+       "D": 18,
+       "E": 60,
+       "F": 50
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Marks",
+       "C1": "Goal?",
+       "E1": "Goal",
+       "F1": "14",
+       "A2": "Kofi",
+       "B2": "13",
+       "A3": "Ines",
+       "B3": "16",
+       "A4": "Ravi",
+       "B4": "14",
+       "C2": "=IF(B2>=$F$1,\"Yes\",\"Not yet\")",
+       "C3": "=IF(B3>=$F$1,\"Yes\",\"Not yet\")",
+       "C4": "=IF(B4>=$F$1,\"Yes\",\"Not yet\")"
+      },
+      "cols": 6,
+      "rows": 6,
+      "widths": {
+       "A": 58,
+       "B": 60,
+       "C": 74,
+       "D": 18,
+       "E": 60,
+       "F": 50
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "fill": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Lock F1 with $ signs before you fill down. 14 is enough, so use &gt;=.</p>"
+    }
+   ],
+   "remember": [
+    "Check the exam provider's page before you book. Rules and prices can change."
+   ]
+  },
+  {
+   "id": "after-the-course",
+   "lesson": "excel-expert-final-quiz-and-certificate",
+   "title": "After the Course",
+   "intro": "<p>A skill that you do not use goes away again. Make a small plan while the course is still fresh.</p>",
+   "terms": [],
+   "steps": [
+    "Do the final quiz and print your certificate.",
+    "Choose one job at work that takes too long.",
+    "Choose one tool from this course for that job, and use it this week.",
+    "Do a practice exam again after two weeks, also in real Excel."
+   ],
+   "images": [],
+   "example": {
+    "title": "Kofi's plan",
+    "intro": "<p>Kofi waits 14 days between two practice exams. Change the first date in <strong>B2</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "What",
+      "B1": "Date",
+      "A2": "Exam A",
+      "B2": "4/1/2027",
+      "A3": "Exam B",
+      "B3": "=B2+14",
+      "A4": "Exam A again",
+      "B4": "=B3+14"
+     },
+     "cols": 3,
+     "rows": 6,
+     "widths": {
+      "A": 112,
+      "B": 104,
+      "C": 40
+     },
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "open": [
+      "B2"
+     ],
+     "adv": [
+      "dates"
+     ],
+     "fmt": {
+      "B3": {
+       "nf": "shortdate"
+      },
+      "B4": {
+       "nf": "shortdate"
+      }
+     }
+    },
+    "explain": [
+     "A date is a number in Excel, so +14 gives the date two weeks later.",
+     "All the dates under B2 change when he starts on another day."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\"I have a Microsoft certificate from Compute Lounge.\"",
+     "why": "Our certificate shows that you finished this course. Only the real exam gives you a Microsoft certificate.",
+     "right": "\"I finished the Excel Expert course of Compute Lounge\""
+    },
+    {
+     "wrong": "You want to use ten new tools on Monday.",
+     "why": "That is too much at one time.",
+     "right": "Start with one tool and one job"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Who got better?",
+     "task": "<p>Three friends did both practice exams. In <strong>D2:D4</strong>, work out how many marks more they got in Exam B.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Exam A",
+       "C1": "Exam B",
+       "D1": "More",
+       "A2": "Kofi",
+       "B2": "13",
+       "C2": "17",
+       "A3": "Ines",
+       "B3": "16",
+       "C3": "15",
+       "A4": "Ravi",
+       "B4": "9",
+       "C4": "14"
+      },
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 58,
+       "B": 70,
+       "C": 70,
+       "D": 62,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ],
+      "fill": true
+     },
+     "solution": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Exam A",
+       "C1": "Exam B",
+       "D1": "More",
+       "A2": "Kofi",
+       "B2": "13",
+       "C2": "17",
+       "A3": "Ines",
+       "B3": "16",
+       "C3": "15",
+       "A4": "Ravi",
+       "B4": "9",
+       "C4": "14",
+       "D2": "=C2-B2",
+       "D3": "=C3-B3",
+       "D4": "=C4-B4"
+      },
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 58,
+       "B": 70,
+       "C": 70,
+       "D": 62,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "fill": true,
+      "dv": [],
+      "named": {},
+      "state": {
+       "fz": "",
+       "unlocked": [],
+       "prot": false,
+       "notes": {},
+       "wprot": false
+      }
+     },
+     "explain": "<p>Ines has one mark less. That is normal: the tasks are different. She can look at her areas and study one of them.</p>"
+    }
+   ],
+   "remember": [
+    "Our certificate shows that you finished this course. It is not a Microsoft certificate.",
+    "Use a new tool in your own work this week, so that you do not forget it."
+   ]
+  }
+ ]
+}

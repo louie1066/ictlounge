@@ -8646,12 +8646,13 @@ def pc_step_html(lesson, number, step):
                          vfiles=step.get("vfiles"), numbered=bool(step.get("lines"))))
         body += pc_bullets(pc_with_terms(step.get("after", ""), step.get("terms", [])) if in_after else step.get("after", ""))
         body += pc_in_excel(step.get("excel")) + pc_in_word(step.get("word")) + pc_in_powerpoint(step.get("powerpoint")) + pc_in_access(step.get("access"))
-        body += pc_practice_files({"practice": step["practice"]}) if isinstance(step.get("practice"), dict) else ""   # Excel Basic: "Now try it in Excel"
+        body += pc_practice_files({"practice": step["practice"]}) if isinstance(step.get("practice"), dict) and not step.get("exam_part") else ""   # Excel Basic: "Now try it in Excel"
         body += pc_remember(step.get("remember", [])) if step.get("exam_part") != "result" else ""
         if step.get("exam_part"):   # Excel Expert, Section 10: the start and the result of a practice exam (js/excel-exam.js)
             body += (f'<div data-exam-{step["exam_part"]}></div>\n<noscript><p class="tool-noscript">The practice exam needs JavaScript. '
                      'Turn JavaScript on in your browser and reload the page.</p></noscript>')
             body += pc_remember(step.get("remember", [])) if step["exam_part"] == "result" else ""   # under the marks
+            body += f'<div class="ex-files"><h3>Do this exam in Excel</h3>{pc_practice_files({"practice": step["practice"]})}</div>' if isinstance(step.get("practice"), dict) else ""   # css: only after the exam, because of the model answer
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)
@@ -8903,7 +8904,8 @@ def pc_certificate(section, lesson):
         f'<div class="lc-cert" data-lc-cert>\n<p class="lc-cert-top">Certificate of achievement</p>\n'
         f'<p class="lc-cert-name" data-lc-cert-name>Your name</p>\n'
         f'<p>finished <strong>Section {section["number"]}: {esc(section["title"])}</strong> of <strong>{esc(section["course"]["title"])}</strong> '
-        f'{esc(lesson.get("certificate_text", "and made a picture for the Art Gallery."))}</p>\n<p class="lc-cert-star" aria-hidden="true">&#9733; &#9733; &#9733;</p>\n</div>\n'
+        f'{esc(lesson.get("certificate_text", "and made a picture for the Art Gallery."))}</p>\n<p class="lc-cert-star" aria-hidden="true">&#9733; &#9733; &#9733;</p>\n'
+        + (f'<p class="lc-cert-note">{esc(lesson["certificate_note"])}</p>\n' if lesson.get("certificate_note") else "") + '</div>\n'   # Excel Expert: not a Microsoft certificate
         '<p class="lc-cert-form"><label for="lc-cert-input">Type your name for the certificate:</label> '
         '<input type="text" id="lc-cert-input" maxlength="40" autocomplete="off" data-lc-cert-input> '
         '<button type="button" class="quiz-button pdf-secondary" data-lc-cert-print>Print certificate</button></p>\n</div>\n')

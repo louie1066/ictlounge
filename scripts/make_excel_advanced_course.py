@@ -45,7 +45,7 @@ COURSE = {
             {"ask": "A cell should accept only whole numbers from 1 to 5. Which tool do you use?", "options": ["Data Validation", "Conditional Formatting", "Filter", "Number Format"], "skill": "Data validation", "href": M + "VALID_LINK"},
         ],
     },
-    "next_course": {"href": "../sql-course/index.html", "label": "Next: SQL Basic"},   # the last lesson links to Excel Expert too: make it the main button when that course is finished
+    "next_course": {"href": "../excel-expert/index.html", "label": "Next: Excel Expert", "also": {"href": "../sql-course/index.html", "label": "Or go to SQL Basic"}},
     "sections": [
         {"number": 1, "title": "Bigger Workbooks", "summary": "Fill a grid with one formula, work across sheets, freeze headings, add notes, and protect cells, sheets and workbooks.",
          "picture": {"src": "excel-advanced/section-1-bigger-workbooks.svg", "width": 480, "height": 340,
@@ -76,7 +76,8 @@ COURSE = {
          "picture": {"src": "excel-advanced/section-6-cleaning-data.svg", "width": 480, "height": 340,
                      "alt": "A messy list with Med, Medium and a repeated Ana goes through an arrow and becomes a clean list with three different people and one spelling of Medium"},
          "file": "section-6.json", "notes": "notes-6.json",
-         "practice": {"file": "excel-advanced/section-6-practice.xlsx", "answer": "excel-advanced/section-6-model-answer.xlsx", "data": "excel-advanced/section-6-desk.txt"}},
+         "practice": {"file": "excel-advanced/section-6-practice.xlsx", "answer": "excel-advanced/section-6-model-answer.xlsx", "data": "excel-advanced/section-6-desk.txt",
+                      "pack": {"file": "data-packs/clean-up-the-shop-sales-pack.zip", "title": "Clean Up the Shop Sales", "text": "has 250 shop orders with 29 mistakes to fix, a worksheet, a help sheet and the answers."}}},
         {"number": 7, "title": "Summarising Data", "summary": "Add up filtered rows with SUBTOTAL, add subtotals and groups to a list, and summarise data with pivot tables and pivot charts.",
          "picture": {"src": "excel-advanced/section-7-summarising-data.svg", "width": 480, "height": 340,
                      "alt": "A long list of stalls goes through an arrow and becomes a short list with one total for Books, Cakes and Toys and a grand total of 265"},
