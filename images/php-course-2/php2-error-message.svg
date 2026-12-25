@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A database error: the kind, a code to skip, and the useful words at the end</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How to read a database error</text>
+  <rect x="20" y="66" width="600" height="134" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="40" y="102" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Uncaught PDOException:</text>
+  <text x="40" y="140" font-size="21" text-anchor="start" fill="#475569" xml:space="preserve">SQLSTATE[HY000]: General error: 1</text>
+  <text x="40" y="180" font-size="25" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">no such table: gmes</text>
+  <rect x="20" y="222" width="600" height="62" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="40" y="261" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">PDOException</text>
+  <text x="230" y="261" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The database could not do it.</text>
+  <rect x="20" y="296" width="600" height="62" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="40" y="335" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">SQLSTATE ...</text>
+  <text x="230" y="335" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">A code. You can skip it.</text>
+  <rect x="20" y="370" width="600" height="90" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="40" y="408" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The last words</text>
+  <text x="230" y="408" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">This is what went wrong.</text>
+  <text x="230" y="438" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The table is games, not gmes.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>With the right file name PHP opens the shop. With a wrong name SQLite makes an empty database</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Check the file name</text>
+  <rect x="16" y="66" width="608" height="176" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="34" y="100" width="230" height="52" rx="8" fill="#0b1220"/>
+  <text x="47.9 62.3 76.8 91.2 105.7 120.1 134.6 149.0 163.4 177.9 192.3 206.8 221.2 235.7" y="134.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">sqlite:shop.db</tspan></text>
+  <text x="149" y="192" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The shop, with 4 tables</text>
+  <path d="M274 126H350" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M364 96V212A118.0 16 0 0 0 600 212V96" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <ellipse cx="482.0" cy="96" rx="118.0" ry="16" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="482" y="140" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">shop.db</text>
+  <text x="482" y="172" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">games, customers,</text>
+  <text x="482" y="198" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">orders, order_items</text>
+  <rect x="16" y="256" width="608" height="176" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="34" y="290" width="230" height="52" rx="8" fill="#0b1220"/>
+  <text x="55.1 69.5 84.0 98.4 112.9 127.3 141.8 156.2 170.7 185.1 199.6 214.0 228.5" y="324.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">sqlite:shp.db</tspan></text>
+  <text x="149" y="382" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">New and empty</text>
+  <path d="M274 316H350" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M364 286V402A118.0 16 0 0 0 600 402V286" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <ellipse cx="482.0" cy="286" rx="118.0" ry="16" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="482" y="330" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">shp.db</text>
+  <text x="482" y="362" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">no tables</text>
+  <text x="320" y="468" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SQLite shows no error. It makes a new file.</text>
+</svg>

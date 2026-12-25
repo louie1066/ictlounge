@@ -107,7 +107,7 @@ $('pick').innerHTML = Object.keys(samples).map(k => `<option>${k}</option>`).joi
 $('pick').onchange = () => { $('code').value = samples[$('pick').value]; };
 $('code').value = samples['One game from the database'];
 
-P.database({ 'shop.db': 'files/sql-course/shop-small.db' });
+P.database({ 'shop.db': '../files/sql-course/shop-small.db' });
 P.watch(s => {
   const bar = $('bar');
   bar.hidden = s.state !== 'loading' || !s.total;

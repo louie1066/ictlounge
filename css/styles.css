@@ -10395,6 +10395,15 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .ph-str { color: var(--ce-str); }
 .ph-com { color: var(--ce-com); font-style: italic; }
 .hc-php .hc-colhead .pc-label { flex: none; }
+/* PHP and SQL: the Database view. A button for each table, then its rows (js/php-run.js, showDb; the table looks as in the SQL courses) */
+.hc-dbbox { padding: 8px; font-family: inherit; white-space: normal; }
+@media (max-width: 379.98px) { .hc-db .hc-colhead > .pc-label { display: none; } }   /* small phones: room for the three tabs */
+.hc-dbbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.hc-dbbtn { min-height: 40px; padding: 4px 10px; font: inherit; font-weight: 700; color: var(--text); background: var(--bg); border: 2px solid var(--border); border-radius: 8px; cursor: pointer; }
+.hc-dbbtn[aria-pressed="true"] { color: #ffffff; background: #1d5fa6; border-color: #1d5fa6; }
+.hc-dbbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hc-dbbox .hc-sqlnote { margin: 8px 2px; }
+.hc-dbrows { overflow-x: auto; overflow-wrap: normal; font-size: 0.95rem; }
 .hc-php .hc-cover { padding: 0 14px; text-align: center; }
 /* The pretend browser (Section 8 on): an address bar on top of the preview, and a line with the values that were sent with POST */
 .hc-web { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px; border: 2px solid var(--border); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--surface); }

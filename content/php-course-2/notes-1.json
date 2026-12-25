@@ -1,0 +1,801 @@
+{
+ "title": "Section 1 notes: PHP Meets the Database",
+ "summary": "Step-by-step notes for Section 1: how PHP and a database work together, objects, PDO, query, fetch and database errors, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "page-php-and-database",
+   "lesson": "page-php-and-database",
+   "title": "Page, PHP and database",
+   "intro": "<p>A shop keeps its games in a <strong>database</strong>. In this course it is an <strong>SQLite</strong> database: one file, called <code>shop.db</code>. PHP sends a <strong>query</strong> and gets back a <strong>result</strong>. Data in the database is <strong>stored data</strong>. It stays when the page has finished.</p>",
+   "terms": [
+    {
+     "term": "Database",
+     "say": "Data kept in tables, so it can be searched and changed.",
+     "eg": "games",
+     "mark": "games"
+    },
+    {
+     "term": "SQLite",
+     "say": "A database that keeps everything in one file.",
+     "eg": "shop.db",
+     "mark": ".db"
+    },
+    {
+     "term": "Query",
+     "say": "A request to the database, written in SQL.",
+     "eg": "SELECT * FROM games",
+     "mark": "SELECT"
+    },
+    {
+     "term": "Result",
+     "say": "What the database sends back to PHP.",
+     "eg": "40 rows"
+    },
+    {
+     "term": "Stored data",
+     "say": "Data that is still there after the page has finished.",
+     "eg": "a new customer"
+    }
+   ],
+   "steps": [
+    "The browser asks PHP for a page.",
+    "PHP sends a query to the database.",
+    "The database sends back a result.",
+    "PHP puts the data into HTML.",
+    "The browser gets the HTML and shows the page."
+   ],
+   "images": [
+    {
+     "src": "php-course-2/php2-three-parts.svg",
+     "alt": "Three boxes from left to right: browser, PHP and database. 1: the browser asks PHP for a page. 2: PHP sends a query to the database. 3: the database sends back a result. 4: PHP sends the finished HTML page to the browser. The browser never talks to the database."
+    },
+    {
+     "src": "php-course-2/php2-stored-data.svg",
+     "alt": "Two rows. A variable, $game, has a value while the page runs, and it is gone when the page has finished. A row in the database is there while the page runs, and it is still there when the page has finished."
+    }
+   ],
+   "example": {
+    "title": "one game from the database",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then look at <strong>HTML sent</strong> and <strong>Database</strong>.</p>",
+    "code": [
+     "<h1>Game of the day</h1>",
+     "<?php",
+     "$dsn = \"sqlite:shop.db\";",
+     "$db = new PDO($dsn);",
+     "$sql = \"SELECT * FROM games\";",
+     "$result = $db->query($sql);",
+     "$game = $result->fetch();",
+     "echo $game[\"title\"];",
+     "?>"
+    ],
+    "explain": [
+     "Lines 3 and 4 open the database.",
+     "Line 5 is the SQL, and line 6 sends it.",
+     "Line 7 takes one row, and line 8 shows its title.",
+     "HTML sent has no SQL in it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$new = \"Lava Racer\";\n// saved for tomorrow?",
+     "why": "A variable is gone when the page has finished. To keep data, put it in the database.",
+     "right": "Keep it in the database"
+    },
+    {
+     "wrong": "Put shop.db where visitors\ncan download it",
+     "why": "The database file holds all the data, such as customers. On a real server, keep it outside the public folder.",
+     "right": "Keep shop.db private"
+    }
+   ],
+   "remember": [
+    "The browser asks for a page. PHP asks the database for data.",
+    "PHP puts the data into HTML and sends the page.",
+    "The browser never sees your SQL or your database file.",
+    "In this course, each Run starts with a fresh copy of the shop database."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show the price",
+     "task": "<p>Change the last line. It must show the <code>price</code> of the game.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"price\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The word in the square brackets is the column name.</li><li>The page shows 19.99.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A customer, not a game",
+     "task": "<p>Read from the table <code>customers</code>, and show the <code>city</code> of the first customer.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT *",
+      "  FROM customers\";",
+      "$result = $db->query($sql);",
+      "$person = $result->fetch();",
+      "echo $person[\"city\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change the table name in the SQL.</li><li>Change the column name in the last line.</li><li><code>$person</code> is a better name than <code>$game</code> now.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The cheapest game",
+     "task": "<p>Show the title of the cheapest game. Use <code>ORDER BY</code> and <code>LIMIT 1</code>.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY price",
+      "  LIMIT 1\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The database does the sorting. PHP only shows the answer.</li><li>It is Rocket Maze, for 4.99.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "objects-and-the-arrow",
+   "lesson": "objects-and-the-arrow",
+   "title": "Objects, new and -&gt;",
+   "intro": "<p>An <strong>object</strong> holds data and can do jobs. It is made from a plan, called a <strong>class</strong>. The word <strong>new</strong> makes the object. A job is a <strong>method</strong>. Call it with an <strong>arrow</strong>: <code>$now-&gt;format(\"Y\")</code>.</p>",
+   "terms": [
+    {
+     "term": "Object",
+     "say": "A value that holds data and can do jobs.",
+     "eg": "$now",
+     "mark": "$now"
+    },
+    {
+     "term": "Class",
+     "say": "The plan that an object is made from.",
+     "eg": "DateTime",
+     "mark": "DateTime"
+    },
+    {
+     "term": "new",
+     "say": "Makes an object from a class.",
+     "eg": "$now = new DateTime();",
+     "mark": "new"
+    },
+    {
+     "term": "Method",
+     "say": "A function that belongs to an object.",
+     "eg": "format()",
+     "mark": "format()"
+    },
+    {
+     "term": "Arrow -&gt;",
+     "say": "Goes between an object and its method.",
+     "eg": "$now->format(\"Y\")",
+     "mark": "->"
+    }
+   ],
+   "steps": [
+    "Choose a class, such as <code>DateTime</code>.",
+    "Make an object with <code>new</code> and keep it in a variable.",
+    "Write the variable, then the arrow <code>-&gt;</code>.",
+    "Write the method with round brackets.",
+    "Put what the method needs inside the brackets."
+   ],
+   "images": [
+    {
+     "src": "php-course-2/php2-object.svg",
+     "alt": "The class DateTime is a plan. The word new makes an object from the plan and puts it in the variable $now. The object holds a date and a time, and it can do jobs: format() and modify()."
+    },
+    {
+     "src": "php-course-2/php2-arrow.svg",
+     "alt": "The parts of the code $now, arrow, format, Y in brackets. $now is the object. The arrow means: use this object. format is the method, the job to do. Y in the brackets says how to do it: show the year."
+    }
+   ],
+   "example": {
+    "title": "two objects from one class",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "<?php",
+     "$one = \"2026-01-01\";",
+     "$a = new DateTime($one);",
+     "$two = \"2027-01-01\";",
+     "$b = new DateTime($two);",
+     "echo $a->format(\"l\");",
+     "echo \", \";",
+     "echo $b->format(\"l\");"
+    ],
+    "explain": [
+     "Both objects come from the class <code>DateTime</code>.",
+     "Each object holds its own date.",
+     "The same method gives a different answer for each object."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$now = DateTime();",
+     "why": "The word new is missing, so PHP looks for a function called DateTime.",
+     "right": "$now = new DateTime();"
+    },
+    {
+     "wrong": "$now.format(\"Y\")",
+     "why": "A dot joins text. A method needs an arrow.",
+     "right": "$now->format(\"Y\")"
+    },
+    {
+     "wrong": "$now->format;",
+     "why": "A method needs round brackets, like a function.",
+     "right": "$now->format(\"Y\");"
+    }
+   ],
+   "remember": [
+    "<code>new</code> makes an object. Keep it in a variable.",
+    "Use <code>-&gt;</code> to call a method. A dot joins text.",
+    "A method needs round brackets, like a function."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "This month",
+     "task": "<p>Show the name of the month. The letter for it is <code>F</code>.</p>",
+     "starter": [
+      "<?php",
+      "$now = new DateTime();",
+      "echo $now->format(\"Y\");"
+     ],
+     "solution": [
+      "<?php",
+      "$now = new DateTime();",
+      "echo $now->format(\"F\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the letter in the brackets changes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Leap day",
+     "task": "<p>Show the name of the day for 29 February 2028.</p>",
+     "starter": [
+      "<?php",
+      "$date = \"2028-02-29\";"
+     ],
+     "solution": [
+      "<?php",
+      "$date = \"2028-02-29\";",
+      "$day = new DateTime($date);",
+      "echo $day->format(\"l\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Make the object first, then call the method.</li><li>It is a Tuesday.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "One week later",
+     "task": "<p>An object can also change its data. Use <code>$day-&gt;modify(\"+7 days\");</code> and then show the new date with <code>format(\"j F\")</code>.</p>",
+     "starter": [
+      "<?php",
+      "$date = \"2026-12-25\";",
+      "$day = new DateTime($date);"
+     ],
+     "solution": [
+      "<?php",
+      "$date = \"2026-12-25\";",
+      "$day = new DateTime($date);",
+      "$day->modify(\"+7 days\");",
+      "echo $day->format(\"j F\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>modify()</code> changes the date inside the object.</li><li>The page shows 1 January.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "open-the-database",
+   "lesson": "open-the-database",
+   "title": "Open the database",
+   "intro": "<p><strong>PDO</strong> is the PHP class for databases. The <strong>DSN</strong> says which kind of database it is and where it is. <code>new PDO($dsn)</code> opens it. The object is your <strong>connection</strong>. The <strong>Database tab</strong> shows what is inside after a run.</p>",
+   "terms": [
+    {
+     "term": "PDO",
+     "say": "The PHP class that works with databases.",
+     "eg": "new PDO($dsn)",
+     "mark": "PDO"
+    },
+    {
+     "term": "DSN",
+     "say": "Text that says which kind of database to open, and where it is.",
+     "eg": "\"sqlite:shop.db\"",
+     "mark": "sqlite:shop.db"
+    },
+    {
+     "term": "Connection",
+     "say": "The open line between PHP and the database.",
+     "eg": "$db",
+     "mark": "$db"
+    },
+    {
+     "term": "Database tab",
+     "say": "Shows the tables and rows after your code has run.",
+     "eg": "games: 40 rows"
+    }
+   ],
+   "steps": [
+    "Store the DSN: <code>$dsn = \"sqlite:shop.db\";</code>",
+    "Open the database: <code>$db = new PDO($dsn);</code>",
+    "Press Run.",
+    "Open the Database tab and check that your tables are there."
+   ],
+   "images": [
+    {
+     "src": "php-course-2/php2-dsn.svg",
+     "alt": "The parts of the DSN sqlite:shop.db. sqlite says which kind of database it is. A colon stands in the middle. shop.db is the name of the file. Below it, new PDO($dsn) opens the database and puts the connection in $db."
+    },
+    {
+     "src": "php-course-2/php2-wrong-file.svg",
+     "alt": "Two file names. With sqlite:shop.db, PHP opens the shop database with its four tables. With sqlite:shp.db, a spelling mistake, there is no such file, so SQLite makes a new, empty database with no tables."
+    }
+   ],
+   "example": {
+    "title": "open the shop",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then open the <strong>Database</strong> tab.</p>",
+    "code": [
+     "<?php",
+     "$dsn = \"sqlite:shop.db\";",
+     "$db = new PDO($dsn);",
+     "echo \"<p>Open!</p>\";"
+    ],
+    "explain": [
+     "The DSN has two parts, with a colon between them.",
+     "<code>$db</code> holds the connection. You use it for every query on the page.",
+     "The shop has four tables: games, customers, orders and order_items."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$dsn = \"shop.db\";",
+     "why": "PDO does not know which kind of database this is.",
+     "right": "$dsn = \"sqlite:shop.db\";"
+    },
+    {
+     "wrong": "$dsn = \"sqlite: shop.db\";",
+     "why": "The space becomes part of the file name. SQLite makes a new, empty file.",
+     "right": "$dsn = \"sqlite:shop.db\";"
+    },
+    {
+     "wrong": "$db = PDO($dsn);",
+     "why": "The word new is missing.",
+     "right": "$db = new PDO($dsn);"
+    }
+   ],
+   "remember": [
+    "<code>$db = new PDO($dsn);</code> opens the database.",
+    "The DSN starts with <code>sqlite:</code> and then the file name.",
+    "Check the file name. If the file does not exist, SQLite makes a new, empty one."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Complete the DSN",
+     "task": "<p>Add the missing part, so that PHP can open the shop.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"shop.db\";",
+      "$db = new PDO($dsn);",
+      "echo \"Open\";"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "echo \"Open\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The kind of database comes first, then a colon.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "From an empty page",
+     "task": "<p>Open <code>shop.db</code> and send the paragraph <code>Ready</code>.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "echo \"<p>Ready</p>\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two lines open the database.</li><li>The variable names <code>$dsn</code> and <code>$db</code> are a habit, not a rule.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three mistakes",
+     "task": "<p>Fix the code. It must show <code>Ready</code>, and the Database tab must show the shop.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite;shop.db\";",
+      "$db = PDO($dns);",
+      "echo \"Ready\";"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "echo \"Ready\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 2 has a semicolon where the colon must be.</li><li>Line 3 needs the word <code>new</code>.</li><li>Line 3 also has a spelling mistake: <code>$dns</code>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "first-query-and-fetch",
+   "lesson": "first-query-and-fetch",
+   "title": "Your first query and fetch",
+   "intro": "<p>Keep your SQL as text in <strong><code>$sql</code></strong>. Send it with <strong><code>query()</code></strong>. Take a <strong>row</strong> with <strong><code>fetch()</code></strong>. A row is an array, and the <strong>column names</strong> are its keys.</p>",
+   "terms": [
+    {
+     "term": "$sql",
+     "say": "A variable that holds your SQL as text.",
+     "eg": "$sql = \"SELECT * FROM games\";",
+     "mark": "$sql"
+    },
+    {
+     "term": "query()",
+     "say": "Sends SQL to the database and gives back a result.",
+     "eg": "$db->query($sql)",
+     "mark": "query"
+    },
+    {
+     "term": "fetch()",
+     "say": "Takes the next row from the result.",
+     "eg": "$result->fetch()",
+     "mark": "fetch()"
+    },
+    {
+     "term": "Row",
+     "say": "One record, as an array with named keys.",
+     "eg": "$game[\"title\"]",
+     "mark": "$game"
+    },
+    {
+     "term": "Column name",
+     "say": "The key for one value in the row.",
+     "eg": "\"price\"",
+     "mark": "\"price\""
+    }
+   ],
+   "steps": [
+    "Write the SQL in <code>$sql</code>.",
+    "Send it: <code>$result = $db-&gt;query($sql);</code>",
+    "Take a row: <code>$game = $result-&gt;fetch();</code>",
+    "Show a value: <code>echo $game[\"title\"];</code>"
+   ],
+   "images": [
+    {
+     "src": "php-course-2/php2-query-steps.svg",
+     "alt": "Three steps. 1: write the SQL as text in $sql. 2: query() sends it to the database, and $result holds the answer. 3: fetch() takes one row, and $game holds it. Then echo $game, title in square brackets, shows Space Racer."
+    },
+    {
+     "src": "php-course-2/php2-fetch-rows.svg",
+     "alt": "A result with two rows, Space Racer and Drum Planet. The first fetch() gives Space Racer. The second fetch() gives Drum Planet. The third fetch() gives false, because no rows are left."
+    }
+   ],
+   "example": {
+    "title": "two values from one row",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the number 5.</p>",
+    "code": [
+     "<?php",
+     "$dsn = \"sqlite:shop.db\";",
+     "$db = new PDO($dsn);",
+     "$sql = \"SELECT * FROM games",
+     "  WHERE game_id = 5\";",
+     "$result = $db->query($sql);",
+     "$game = $result->fetch();",
+     "echo $game[\"title\"];",
+     "echo \" is for \";",
+     "echo $game[\"platform\"];"
+    ],
+    "explain": [
+     "The SQL can go over two lines. The quote marks are at the start and at the end.",
+     "One <code>fetch()</code> is enough, because only one game has the number 5.",
+     "You can read many columns from the same row."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$sql = SELECT * FROM games;",
+     "why": "SQL is text in PHP, so it needs quote marks.",
+     "right": "$sql = \"SELECT * FROM games\";"
+    },
+    {
+     "wrong": "echo $result[\"title\"];",
+     "why": "The result is not a row. Take a row first.",
+     "right": "$game = $result->fetch();\necho $game[\"title\"];"
+    },
+    {
+     "wrong": "$game = $db->fetch();",
+     "why": "fetch() belongs to the result, not to the connection.",
+     "right": "$game = $result->fetch();"
+    }
+   ],
+   "remember": [
+    "SQL is text in PHP, so it goes in quote marks.",
+    "Three steps: write the SQL, send it with <code>query()</code>, take a row with <code>fetch()</code>.",
+    "Each <code>fetch()</code> gives the next row. When no rows are left, it gives <code>false</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Another number",
+     "task": "<p>Show the title of the game with <code>game_id</code> 20.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 5\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 20\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the SQL changes. It is Moon Quest.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The second row",
+     "task": "<p>Show the <strong>second</strong> game in the table, not the first.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second <code>fetch()</code> gives the next row.</li><li>The new row takes the place of the old one in <code>$game</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The full name",
+     "task": "<p>Show the first name and the last name of the customer with <code>customer_id</code> 3, with a space between them.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  WHERE customer_id = 3\";",
+      "$result = $db->query($sql);",
+      "$person = $result->fetch();",
+      "echo $person[\"first_name\"];",
+      "echo \" \";",
+      "echo $person[\"last_name\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The customer is Ella Martin.</li><li>The space is text, so it has its own <code>echo</code>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "reading-a-database-error",
+   "lesson": "reading-a-database-error",
+   "title": "Reading a database error",
+   "intro": "<p>When the database cannot do what you asked, PHP stops with a <strong>PDOException</strong>. Skip the <strong>SQLSTATE</strong> code and read the last words. Three messages are the most common: <strong>no such table</strong>, <strong>no such column</strong> and <strong>near \"...\": syntax error</strong>.</p>",
+   "terms": [
+    {
+     "term": "PDOException",
+     "say": "The error PHP shows when the database cannot do what you asked.",
+     "eg": "Uncaught PDOException",
+     "mark": "PDOException"
+    },
+    {
+     "term": "SQLSTATE",
+     "say": "A code for the kind of error. The useful words come after it.",
+     "eg": "SQLSTATE[HY000]",
+     "mark": "SQLSTATE"
+    },
+    {
+     "term": "no such table",
+     "say": "The table name is wrong, or the wrong file is open.",
+     "eg": "no such table: gmes",
+     "mark": "gmes"
+    },
+    {
+     "term": "no such column",
+     "say": "The column name is wrong, or text has no quotes.",
+     "eg": "no such column: titel",
+     "mark": "titel"
+    },
+    {
+     "term": "near \"...\": syntax error",
+     "say": "The SQL is wrong at this word, or just before it.",
+     "eg": "near \"FORM\": syntax error",
+     "mark": "\"FORM\""
+    }
+   ],
+   "steps": [
+    "Find the words after <code>General error: 1</code>.",
+    "Look for the word that they name in your SQL.",
+    "Check the spelling. For text, check the single quotes.",
+    "If a table is missing, check the file name in the DSN.",
+    "Fix one mistake and press Run again."
+   ],
+   "images": [
+    {
+     "src": "php-course-2/php2-error-message.svg",
+     "alt": "A database error in three parts. PDOException is the kind of error: the database said no. SQLSTATE and the code can be skipped. No such table: gmes is the useful part. It says that the table name gmes is wrong."
+    },
+    {
+     "src": "php-course-2/php2-three-errors.svg",
+     "alt": "Three messages and where to look. No such table: check the name after FROM, and the file name. No such column: check the column names, and put text in single quotes. Near a word, syntax error: check that word and the one before it."
+    }
+   ],
+   "example": {
+    "title": "text with no quotes",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then put single quotes round <code>PC</code>.</p>",
+    "code": [
+     "<?php",
+     "$dsn = \"sqlite:shop.db\";",
+     "$db = new PDO($dsn);",
+     "$sql = \"SELECT * FROM games",
+     "  WHERE platform = PC\";",
+     "$result = $db->query($sql);",
+     "$game = $result->fetch();",
+     "echo $game[\"title\"];"
+    ],
+    "explain": [
+     "The message says <code>no such column: PC</code>.",
+     "Without quotes, SQLite thinks that PC is the name of a column.",
+     "The right SQL is <code>WHERE platform = 'PC'</code>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Look for the word HY000\nin your code",
+     "why": "It is only a code for the kind of error. The useful words come at the end.",
+     "right": "Read the last words"
+    },
+    {
+     "wrong": "Look only at the line\nwith query()",
+     "why": "PHP names the line that sends the SQL. The mistake is often in the SQL above it.",
+     "right": "Look at the SQL too"
+    }
+   ],
+   "remember": [
+    "Skip the code. Read the words at the end of the message.",
+    "PHP names the line with <code>query()</code>. The mistake is often in the SQL above it.",
+    "PHP stops at the error, so the rest of the page is missing."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A wrong table",
+     "task": "<p>Press Run, read the message and fix the SQL.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM game\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The table is called <code>games</code>, with an s.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A word in the wrong place",
+     "task": "<p>Press Run, read the message and fix the SQL.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The message says: near \"games\".</li><li>The mistake is just before that word. <code>FROM</code> is missing.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two in one",
+     "task": "<p>Fix two mistakes. The page must show a music game.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  WERE genre = Music\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = 'Music'\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The keyword is <code>WHERE</code>.</li><li>Music is text, so it needs single quotes.</li><li>The game is Drum Planet.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

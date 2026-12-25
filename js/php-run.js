@@ -1,4 +1,4 @@
-/* PHP Basic course (/php-course/): reading PHP, explaining its errors, showing the page it makes, and talking to the PHP worker.
+/* PHP Basic (/php-course/) and PHP and SQL (/php-course-2/): reading PHP, explaining its errors, showing the page it makes, and talking to the PHP worker.
    window.PhpRun. PHP itself runs in js/php-worker.js.
 
    Parts of this file:
@@ -648,6 +648,13 @@
     var m, line = err.line, here = sig.filter(function (k) { return k.line === line; }), at, name, own, sql, list;
     function say(html, l) { return { line: l || line, file: err.file, html: html }; }
     function before(word, sign) { for (var i = 2; i < here.length; i++) { if (here[i].v === word && here[i - 1].v === sign) { return here[i - 2]; } } return null; }   // $db in $db->query
+    function made(v) { return sig.some(function (k, i) { return k.v === v && (sig[i + 1] || {}).v === "=" && isWord(sig[i + 2], /^new$/i); }); }   // $now = new DateTime()
+    if ((m = /undefined function (\w+)\(\)/i.exec(text)) && (at = before(m[1], ".")) && at.t === "var" && made(at.v)) { return say("PHP uses an arrow " + chip("->") + " here, not a dot. Write " + chip(at.v + "->" + m[1] + "()") + "."); }
+    if (/undefined function DateTime\(\)/i.test(text)) { return say("The word " + chip("new") + " is missing. Write " + chip("new DateTime(...)") + "."); }
+    if ((m = /Class "(\w+)" not found/.exec(text)) && nearest(m[1], ["DateTime"])) { return say("PHP does not know the class " + chip(m[1]) + ". Did you mean " + chip("DateTime") + "?"); }
+    if ((m = /Call to undefined method DateTime::(\w+)\(\)/.exec(text))) { name = nearest(m[1], ["format", "modify"]); return say("This object has no method " + chip(m[1] + "()") + "." + (name ? " Did you mean " + chip(name + "()") + "?" : " Check the spelling.")); }
+    if ((m = /Undefined property: DateTime::\$(format|modify)/.exec(text))) { return say("A method needs round brackets. Write " + chip(m[1] + "(...)") + "."); }
+    if (/Object of class DateTime could not/.test(text)) { return say("This variable holds an object, not text. Call one of its methods, such as " + chip("->format(\"Y\")") + "."); }
     if ((m = /undefined function (\w+)\(\)/i.exec(text)) && (own = owner(m[1]))) {
       at = before(m[1], ".");
       if (at && at.t === "var") { return say("PHP uses an arrow " + chip("->") + " here, not a dot. Write " + chip(at.v + "->" + m[1] + "()") + "."); }
@@ -679,6 +686,10 @@
       name = m[2] === "null" && list.indexOf(at.v) === -1 && nearest(at.v, list);
       if (name) { return say("The variable " + chip(at.v) + " has no value yet. Did you mean " + chip(name) + "?"); }
       return say(own === "PDO" ? chip(at.v) + " is not an open database. First write " + chip(at.v + " = new PDO(...);") : chip(at.v) + " is " + kind(m[2]) + ", not the result of a query. Keep the result first, such as " + chip("$result = $db->query($sql);"));
+    }
+    if (/array offset on null/.test(text) && !sig.some(function (k) { return k.v === "fetch" || k.v === "fetchAll"; }) && sig.some(function (k, i) { return k.v === "query" && (sig[i - 1] || {}).v === "->"; }) &&
+      (at = here.filter(function (k, i) { return k.t === "var" && (here[i + 1] || {}).v === "[" && !gives(sig, k.v, 0, sig.length); })[0])) {
+      return say("The variable " + chip(at.v) + " has no row in it yet. First take one from the result: " + chip(at.v + " = $result->fetch();"));
     }
     if (/array offset on false/.test(text) && sig.some(function (k) { return k.v === "fetch"; })) { return say("There is no row here. The query found nothing, or " + chip("fetch()") + " has already given you the last row."); }
     if ((m = /Undefined array key "(\w+)"/.exec(text)) && sig.some(function (k) { return /^fetch(All)?$/.test(k.v); }) && !here.some(function (k) { return /^\$_/.test(k.v); })) {
@@ -1119,7 +1130,7 @@
     if (!dbFiles || dbData) { return Promise.resolve(); }
     var names = Object.keys(dbFiles);
     return Promise.all(names.map(function (n) {
-      return fetch(dbFiles[n]).then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.arrayBuffer(); });
+      return fetch(new URL(dbFiles[n], SRC)).then(function (r) { if (!r.ok) { throw new Error("status " + r.status); } return r.arrayBuffer(); });
     })).then(function (all) {
       dbData = {};
       all.forEach(function (b, k) { dbData[names[k]] = new Uint8Array(b); });
@@ -1161,7 +1172,8 @@
 
   function fromObject(o) { return encode(Object.keys(o || {}).map(function (k) { return [k, o[k]]; })); }
   G.PhpRun.load = load;
-  // PHP and SQL: call this before load(). Every run then starts with a fresh copy of these files: { "shop.db": "/files/sql-course/shop-small.db" }
+  // PHP and SQL: call this before load(). Every run then starts with a fresh copy of these files: { "shop.db": "../files/sql-course/shop-small.db" }
+  // (addresses as seen from this script's folder)
   G.PhpRun.database = function (list) { dbFiles = list; dbData = null; };
   G.PhpRun.state = function () { return state; };
   G.PhpRun.watch = function (fn) { watchers.push(fn); fn(state); return function () { watchers = watchers.filter(function (x) { return x !== fn; }); }; };
