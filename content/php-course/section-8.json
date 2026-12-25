@@ -1,0 +1,3402 @@
+{
+ "lessons": [
+  {
+   "id": "how-a-form-sends-data",
+   "title": "How a Form Sends Data",
+   "summary": "Make a form with a box and a button, and let PHP read what the visitor typed.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A form asks a question",
+     "html": "<p>Until now, you typed every value in your code. A <strong>form</strong> lets the visitor type them.</p><!--term--><p>A box to type in is an <strong>input</strong> tag. It has no closing tag.</p><!--term--><p>The <strong>submit button</strong> sends the form.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Form",
+       "say": "A part of a page that visitors fill in and send.",
+       "eg": "<form> </form>",
+       "mark": [
+        "<form>",
+        "</form>"
+       ]
+      },
+      {
+       "word": "<input>",
+       "say": "A box to type in.",
+       "eg": "<input name=\"game\">",
+       "mark": "<input"
+      },
+      {
+       "word": "Submit button",
+       "say": "Sends the form.",
+       "eg": "<button>Send</button>",
+       "mark": [
+        "<button>",
+        "</button>"
+       ]
+      }
+     ],
+     "code": [
+      "<form>",
+      "<p><input name=\"game\"></p>",
+      "<button>Search</button>",
+      "</form>"
+     ],
+     "after": "<ul><li>Try it and press Run. The preview is now a small pretend browser with an address bar.</li><li>Type <code>Maze</code> in the box and press Search. Look at the address bar: what is new?</li><li>The browser sent your word. But no PHP reads it yet, so the page looks the same.</li><li>Nothing that you type in a form in this course leaves your device.</li></ul>",
+     "cheat": [
+      {
+       "code": "<input name=\"game\">",
+       "say": "A box to type in."
+      },
+      {
+       "code": "<button>Send</button>",
+       "say": "Sends the form."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do the boxes and the button of a form go?",
+     "options": [
+      "Between <form> and </form>",
+      "Between <?php and ?>",
+      "In the address bar",
+      "In a file called form.txt"
+     ],
+     "answer": 0,
+     "explain": "The browser sends the boxes that are inside the form element. A form is HTML, so it needs no PHP.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "From the box to PHP",
+     "html": "<p>Each box has a <strong>name</strong>. The visitor does not see it. PHP uses it to find the value.</p><!--term--><p>The <strong>action</strong> says which page gets the values.</p><!--term--><p>On that page, the values are in an array called <strong>$_GET</strong>. The name of the box is the key.</p><!--term-->",
+     "terms": [
+      {
+       "word": "name",
+       "say": "The key that PHP uses to find the value.",
+       "eg": "name=\"game\"",
+       "mark": "\"game\""
+      },
+      {
+       "word": "action",
+       "say": "The page that gets the values.",
+       "eg": "action=\"search.php\"",
+       "mark": "\"search.php\""
+      },
+      {
+       "word": "$_GET",
+       "say": "An array with the values from the form.",
+       "eg": "$_GET[\"game\"]",
+       "mark": "$_GET"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-form-journey.svg",
+      "alt": "Three steps. 1: a visitor types Maze in a box called game and presses Search. 2: the browser sends game=Maze to search.php. 3: PHP reads $_GET with the key game, gets Maze, and sends back a page that says: You want Maze.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<form action=\"search.php\">",
+      "<p><input name=\"game\"></p>",
+      "<button>Search</button>",
+      "</form>"
+     ],
+     "files": {
+      "search.php": [
+       "<?php",
+       "$game = $_GET[\"game\"];",
+       "echo \"<p>You want $game</p>\";"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The form is in <code>index.php</code>, and the answer comes from <code>search.php</code>.</li><li>Type a game and press Search. A new page opens.</li><li>Press the back arrow and search for another game.</li></ul>",
+     "cheat": [
+      {
+       "code": "$_GET[\"game\"]",
+       "say": "The value of the box with the name game."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The parts of a form",
+     "html": "<p>Look at the code again. Three words must fit together: the <code>action</code>, the file name, and the <code>name</code> with its key.</p>",
+     "image": {
+      "src": "php-course/php-form-parts.svg",
+      "alt": "The code of a form with its parts named. The form tag has the action search.php: where the values go. The input tag has the name game: the key for PHP. The button tag sends the form.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A box is <input name=\"city\">. How does PHP read its value?",
+     "options": [
+      "$_GET[\"city\"]",
+      "$_GET[city]",
+      "$city",
+      "$_GET[\"input\"]"
+     ],
+     "answer": 0,
+     "explain": "The name of the box is the key. It is text, so it needs quote marks.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Labels, and more than one box",
+     "html": "<p>A visitor must know what to type. Put the box and its words in a <code>&lt;label&gt;</code>. A click on the words then goes to the box, and screen readers read the words out.</p><p>With two boxes, use two names. PHP gets both values.</p>",
+     "code": [
+      "<form action=\"order.php\">",
+      "<p><label>Name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Order</button>",
+      "</form>"
+     ],
+     "files": {
+      "order.php": [
+       "<?php",
+       "$who = $_GET[\"who\"];",
+       "$game = $_GET[\"game\"];",
+       "echo \"$game for $who\";"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. Fill in both boxes and press Order.</li><li>Add a third box with the name <code>qty</code>. Then show its value in <code>order.php</code>.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "When the names do not match",
+     "html": "<p>PHP finds a value only if the key and the <code>name</code> are the same. Here, the box is called <code>game</code>, but PHP looks for <code>Game</code>.</p>",
+     "code": [
+      "<form action=\"search.php\">",
+      "<p><input name=\"game\"></p>",
+      "<button>Search</button>",
+      "</form>"
+     ],
+     "files": {
+      "search.php": [
+       "<?php",
+       "echo $_GET[\"Game\"];"
+      ]
+     },
+     "after": "<ul><li>Try it, press Run and send the form. Read the yellow box.</li><li>Repair the key in <code>search.php</code>. Press the back arrow and send the form again.</li><li>Now delete <code>name=\"game\"</code> from the box. What does PHP get?</li></ul>",
+     "remember": [
+      "Every box needs a <code>name</code>. Without it, PHP does not get the value.",
+      "The key in <code>$_GET</code> must match the <code>name</code> exactly. Capital letters matter.",
+      "With no <code>action</code>, the form sends its values to the same page."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The visitor sees the name of a box on the page.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The name is only for your code. The visitor reads the label."
+    },
+    {
+     "type": "quiz",
+     "ask": "A form has no action. Which page gets the values?",
+     "options": [
+      "The page with the form",
+      "The home page of the browser",
+      "No page: the form does not work",
+      "A page called action.php"
+     ],
+     "answer": 0,
+     "explain": "Without an action, the form sends its values to the same page. You will use this in the next lesson.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Make a form that sends a colour to paint.php.",
+     "code": [
+      "<form [[action]]=\"paint.php\">",
+      "<input [[name]]=\"colour\">",
+      "<[[button]]>Paint</button>",
+      "</form>"
+     ],
+     "extra": [
+      "input",
+      "method",
+      "key"
+     ],
+     "explain": "action is the page that gets the values. name is the key for PHP. The button sends the form."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the lost name",
+     "html": "<p>The page <code>hello.php</code> should say hello to the visitor, but it gets nothing. Press <strong>Run</strong>, type a name and press Send. Read the yellow box and repair the form.</p>",
+     "starter": [
+      "<form action=\"hello.php\">",
+      "<p><label>Your name:",
+      "<input>",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "hint": "Open hello.php. Which key does it read? The box needs a name with the same word.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "<input[^>]*\\bname\\s*=",
+       "flags": "",
+       "label": "The box has a name",
+       "fail": "Write a <code>name</code> in the <code>input</code> tag."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Hello, Kai!",
+         "label": "The page shows: Hello, Kai!",
+         "fail": "The page must show <code>Hello, Kai!</code>. Check the spelling."
+        }
+       ],
+       "label": "Sending the name Kai shows: Hello, Kai!",
+       "fail": "The name of the box must be the key in <code>hello.php</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\$_GET\\[\\s*[\"']who[\"']\\s*\\]",
+       "flags": "",
+       "label": "hello.php is not changed",
+       "fail": "Leave the key <code>who</code> in <code>hello.php</code>. Change the form.",
+       "file": "hello.php"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<form action=\"hello.php\">",
+      "<p><label>Your name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "hello.php": [
+       "<?php",
+       "$who = $_GET[\"who\"];",
+       "echo \"Hello, $who!\";"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: vote for a game",
+     "html": "<p>Pixel Games wants to know what people like.</p><ol><li>In <code>index.php</code>, make a form that sends its values to <code>vote.php</code>.</li><li>Add two boxes with the names <code>who</code> and <code>game</code>. Give each one a label.</li><li>Add a button with the word <code>Vote</code>.</li><li>In <code>vote.php</code>, show a sentence such as <code>Kai likes Star Golf</code>.</li></ol>",
+     "starter": [
+      "<h1>Best game?</h1>",
+      ""
+     ],
+     "hint": "Copy the order form from this lesson and change the action. In vote.php, store the two values first. Then use them in one echo line.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "<form[^>]*\\baction\\s*=\\s*[\"']?vote\\.php",
+       "flags": "",
+       "label": "The form sends to vote.php",
+       "fail": "Write <code>action=\"vote.php\"</code> in the <code>form</code> tag."
+      },
+      {
+       "type": "count",
+       "selector": "label",
+       "min": 2,
+       "label": "There are two labels",
+       "fail": "Put each box and its words in a <code><label></code>."
+      },
+      {
+       "type": "has",
+       "selector": "form button",
+       "text": "Vote",
+       "label": "The button says Vote",
+       "fail": "Write <code><button>Vote</button></code> inside the form."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "game": "Star Golf"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Kai likes Star Golf",
+         "label": "The page shows: Kai likes Star Golf",
+         "fail": "The page must show <code>Kai likes Star Golf</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Kai and Star Golf shows: Kai likes Star Golf",
+       "fail": "Check the names <code>who</code> and <code>game</code>, and the sentence in <code>vote.php</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Mia",
+        "game": "Chess"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Mia likes Chess",
+         "label": "The page shows: Mia likes Chess",
+         "fail": "The page must show <code>Mia likes Chess</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for another vote",
+       "fail": "Show the values from the form. Do not type them in your code."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Best game?</h1>",
+      "<form action=\"vote.php\">",
+      "<p><label>Name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Vote</button>",
+      "</form>"
+     ],
+     "files": {
+      "vote.php": [
+       "<?php",
+       ""
+      ]
+     },
+     "solution_files": {
+      "vote.php": [
+       "<?php",
+       "$who = $_GET[\"who\"];",
+       "$game = $_GET[\"game\"];",
+       "echo \"$who likes $game\";"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "get-and-the-address-bar",
+   "title": "GET and the Address Bar",
+   "summary": "See how values travel in the address of a page, and stop the warning on the first visit.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Values in the address",
+     "html": "<p>A form puts its values in the address of the next page. This part is called the <strong>query string</strong>. It starts with a question mark.</p><!--term--><p>Each value has its name in front: <code>game=Maze</code>. Between two values there is an <code>&amp;</code> sign.</p>",
+     "terms": [
+      {
+       "word": "Query string",
+       "say": "The values after the question mark in an address.",
+       "eg": "?game=Maze",
+       "mark": "game=Maze"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-query-string.svg",
+      "alt": "The address search.php?game=Maze&qty=2 in three parts. search.php is the page. After the question mark come two pairs, with an and sign between them: game=Maze and qty=2. PHP puts them in $_GET: the key game holds Maze, and the key qty holds 2.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = $_GET[\"game\"];",
+      "$qty = $_GET[\"qty\"];",
+      "echo \"$qty x $game\";"
+     ],
+     "address": "index.php?game=Maze&qty=2",
+     "after": "<ul><li>Try it and press Run. The values are already in the address bar.</li><li>Change <code>Maze</code> to <code>Race</code> in the address bar and press Go. You need no form.</li><li>Type a name with a space in it. The page still gets the full name.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "52",
+      "25",
+      "7",
+      "ba"
+     ],
+     "answer": 0,
+     "explain": "The code shows b first, and b is 5. Then it shows a, and a is 2.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "echo $_GET[\"b\"];",
+      "echo $_GET[\"a\"];"
+     ],
+     "address": "index.php?a=2&b=5",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "The first visit",
+     "html": "<p>Most pages hold the form <strong>and</strong> the answer. But on the first visit nobody has sent anything. The key is missing, so PHP gives a warning.</p><p>Two question marks repair this. <code>??</code> gives a second value if the first one is missing.</p><!--term-->",
+     "terms": [
+      {
+       "word": "??",
+       "say": "Gives a second value if the first one is missing.",
+       "eg": "$_GET[\"game\"] ?? \"\"",
+       "mark": "??"
+      }
+     ],
+     "code": [
+      "<?php",
+      "$game = $_GET[\"game\"] ?? \"\";",
+      "echo \"Game: [$game]\";"
+     ],
+     "after": "<ul><li>Try it and press Run. There is no warning, and <code>$game</code> is an empty text.</li><li>Add <code>?game=Golf</code> to the address and press Go.</li><li>Now delete <code>?? \"\"</code> and the space before it. Take the query string out of the address and run the page again. Read the yellow box.</li></ul>",
+     "cheat": [
+      {
+       "code": "$_GET[\"game\"] ?? \"\"",
+       "say": "The value, or an empty text if it was not sent."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A page that answers itself",
+     "html": "<p>To show a part of the page only after the form was sent, ask with <strong>isset</strong>. It gives true if the value is there.</p><!--term-->",
+     "terms": [
+      {
+       "word": "isset",
+       "say": "Asks if a value is there.",
+       "eg": "isset($_GET[\"game\"])",
+       "mark": "isset"
+      }
+     ],
+     "code": [
+      "<form>",
+      "<p><input name=\"game\"></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      "if (isset($_GET[\"game\"])) {",
+      "  $game = $_GET[\"game\"];",
+      "  echo \"<p>Look: $game</p>\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows only the form.</li><li>Search for a game. The same page now shows the form and the answer.</li><li>The form has no <code>action</code>, so it sends to its own page.</li></ul>",
+     "cheat": [
+      {
+       "code": "if (isset($_GET[\"game\"])) { }",
+       "say": "Runs the block only if game was sent."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Missing or empty?",
+     "html": "<p>These are two different things. On the first visit the value is <strong>missing</strong>. If the visitor sends an empty box, the value is there, but it is <strong>empty</strong>.</p><p>With <code>?? \"\"</code> both become an empty text, so one question is enough: <code>$game === \"\"</code></p>",
+     "image": {
+      "src": "php-course/php-missing-or-empty.svg",
+      "alt": "Three visits to the same page. With index.php, nothing was sent: isset is false. With ?game= the box was empty: isset is true, and the value is an empty text. With ?game=Maze, isset is true and the value is Maze.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = $_GET[\"game\"] ?? \"\";",
+      "if ($game === \"\") {",
+      "  echo \"Type a game.\";",
+      "} else {",
+      "  echo \"We look for $game\";",
+      "}"
+     ],
+     "address": "index.php?game=",
+     "after": "<ul><li>Try it and press Run. The address has the name, but no value.</li><li>Type <code>Maze</code> after the equals sign and press Go.</li><li>Delete everything after <code>index.php</code> and press Go. The page still works.</li></ul>",
+     "remember": [
+      "On the first visit, nothing has been sent, so <code>$_GET</code> is empty.",
+      "Use <code>??</code> to stop the warning about a missing key.",
+      "An empty box is still sent. <code>isset</code> is true, and the value is <code>\"\"</code>.",
+      "Anyone can change the values in the address bar."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Links can send values too",
+     "html": "<p>You can write a query string in a link. Shops use this for their menus: one page, and each link sends another value.</p>",
+     "code": [
+      "<a href=\"?c=new\">New</a>",
+      "<a href=\"?c=sale\">Sale</a>",
+      "<?php",
+      "$c = $_GET[\"c\"] ?? \"all\";",
+      "echo \"<h1>Games: $c</h1>\";"
+     ],
+     "after": "<ul><li>Try it, press Run and click the links. Look at the address each time.</li><li>Add a link for <code>kids</code>.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Look at the address. Choose your answer, then run the code to check.",
+     "options": [
+      "Hi []",
+      "Hi [Sam]",
+      "Hi [n]",
+      "A warning"
+     ],
+     "answer": 0,
+     "explain": "The value n was sent, but it is empty. ?? helps only if the value is missing.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = $_GET[\"n\"] ?? \"Sam\";",
+      "echo \"Hi [$n]\";"
+     ],
+     "address": "index.php?n=",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Look at the address. Choose your answer, then run the code to check.",
+     "options": [
+      "Hi [Sam]",
+      "Hi []",
+      "Hi [n]",
+      "A warning"
+     ],
+     "answer": 0,
+     "explain": "There is no n in the address, so PHP uses the second value.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = $_GET[\"n\"] ?? \"Sam\";",
+      "echo \"Hi [$n]\";"
+     ],
+     "address": "index.php",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A visitor can change a price that you put in the address, such as ?price=20.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Anyone can type in the address bar. Never trust a price from the address: look it up in your own code."
+    },
+    {
+     "type": "fill",
+     "ask": "Get the city, with an empty text for the first visit. Then ask if it was sent.",
+     "code": [
+      "<?php",
+      "$city = [[$_GET]][\"city\"] [[??]] \"\";",
+      "if ([[isset]]($_GET[\"city\"])) {",
+      "  echo \"City: $city\";",
+      "}"
+     ],
+     "extra": [
+      "&&",
+      "$GET",
+      "is"
+     ],
+     "explain": "$_GET has an underscore and capital letters. ?? gives the second value. isset asks if the value is there.",
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a warning for every new visitor",
+     "html": "<p>The search works, but the first visit shows a warning. Press <strong>Run</strong> to see it. Change one line, so that the page starts with <code>Type a game.</code></p>",
+     "starter": [
+      "<form>",
+      "<p><input name=\"game\"></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      "$game = $_GET[\"game\"];",
+      "if ($game === \"\") {",
+      "  echo \"Type a game.\";",
+      "} else {",
+      "  echo \"We look for $game\";",
+      "}"
+     ],
+     "hint": "On the first visit the key game is missing. Give PHP a second value: an empty text.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "shows",
+       "text": "Type a game.",
+       "label": "The page shows: Type a game.",
+       "fail": "The page must show <code>Type a game.</code>. Check the spelling."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "game": "Maze"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "We look for Maze",
+         "label": "The page shows: We look for Maze",
+         "fail": "The page must show <code>We look for Maze</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Type a game",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "Searching for Maze still works",
+       "fail": "Keep the form and the <code>if</code> as they are."
+      }
+     ],
+     "solution": [
+      "<form>",
+      "<p><input name=\"game\"></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      "$game = $_GET[\"game\"] ?? \"\";",
+      "if ($game === \"\") {",
+      "  echo \"Type a game.\";",
+      "} else {",
+      "  echo \"We look for $game\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: search the shop",
+     "html": "<p>Visitors want to know if the shop has a game. The array is ready.</p><ol><li>Make a form with a box called <code>game</code> and a button. The form sends to the same page.</li><li>Before the first search, the page shows only the form.</li><li>After a search, look in <code>$games</code>. If the game is there, show <code>Yes, we have Maze</code>, with the name of the game.</li><li>If not, show <code>Sorry, no Chess</code>.</li></ol>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\"",
+      "];",
+      "?>",
+      ""
+     ],
+     "hint": "First the form, then PHP. Use isset for the first visit. Inside that block, use in_array($g, $games) with if and else.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "has",
+       "selector": "form",
+       "label": "The page has a form",
+       "fail": "Write a <code>form</code> element with a box and a button."
+      },
+      {
+       "type": "shows",
+       "lacks": "Sorry",
+       "label": "The first visit shows only the form",
+       "fail": "Put the answer in a block with <code>if (isset($_GET[\"game\"])) {</code>"
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "game": "Maze"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Yes, we have Maze",
+         "label": "The page shows: Yes, we have Maze",
+         "fail": "The page must show <code>Yes, we have Maze</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Searching for Maze shows: Yes, we have Maze",
+       "fail": "Use <code>in_array</code> to look in <code>$games</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "game": "Golf"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Yes, we have Golf",
+         "label": "The page shows: Yes, we have Golf",
+         "fail": "The page must show <code>Yes, we have Golf</code>. Check the spelling."
+        }
+       ],
+       "label": "Searching for Golf shows: Yes, we have Golf",
+       "fail": "Show the name that the visitor typed."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "game": "Chess"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Sorry, no Chess",
+         "label": "The page shows: Sorry, no Chess",
+         "fail": "The page must show <code>Sorry, no Chess</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Yes",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "Searching for Chess shows: Sorry, no Chess",
+       "fail": "Use <code>else</code> for a game that is not in the array."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\"",
+      "];",
+      "?>",
+      "<form>",
+      "<p><input name=\"game\"></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      "if (isset($_GET[\"game\"])) {",
+      "  $g = $_GET[\"game\"];",
+      "  if (in_array($g, $games)) {",
+      "    echo \"Yes, we have $g\";",
+      "  } else {",
+      "    echo \"Sorry, no $g\";",
+      "  }",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "title": "POST",
+   "summary": "Send messages and orders with POST, use a big text box, and choose between GET and POST.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Send without the address bar",
+     "html": "<p>A message does not belong in the address. For this, the form gets a <strong>method</strong>.</p><!--term--><p>With <code>method=\"post\"</code>, the browser sends the values inside the request. PHP puts them in another array: <strong>$_POST</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "method",
+       "say": "Says how the form sends its values.",
+       "eg": "method=\"post\"",
+       "mark": "\"post\""
+      },
+      {
+       "word": "$_POST",
+       "say": "An array with the values from a POST form.",
+       "eg": "$_POST[\"name\"]",
+       "mark": "$_POST"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-get-or-post.svg",
+      "alt": "GET and POST side by side. GET puts the values in the address, fills $_GET, and is good for a search. POST sends the values inside the request, fills $_POST, and is good for a message or an order.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<form method=\"post\">",
+      "<p><input name=\"name\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "if (isset($_POST[\"name\"])) {",
+      "  $name = $_POST[\"name\"];",
+      "  echo \"<p>Hi, $name!</p>\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it, press Run and send a name. The address does not change.</li><li>Look under the page. The pretend browser shows what was sent with POST. A real browser does not show this line.</li><li>Delete <code>method=\"post\"</code> and send a name again. Read the yellow box.</li></ul>",
+     "cheat": [
+      {
+       "code": "<form method=\"post\">",
+       "say": "Sends the values inside the request."
+      },
+      {
+       "code": "$_POST[\"name\"]",
+       "say": "The value of the box name, from a POST form."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A form has method=\"post\" and a box with the name city. Where is the value?",
+     "options": [
+      "$_POST[\"city\"]",
+      "$_GET[\"city\"]",
+      "$_POST[\"post\"]",
+      "$POST[\"city\"]"
+     ],
+     "answer": 0,
+     "explain": "A POST form fills $_POST. The name of the box is the key, as before.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A big box for a message",
+     "html": "<p>An <code>input</code> has only one line. For a message, use a <strong>textarea</strong>. The visitor can press Enter in it.</p><!--term--><p>It needs a closing tag, and it has a <code>name</code> like every other box.</p>",
+     "terms": [
+      {
+       "word": "<textarea>",
+       "say": "A big box for longer text.",
+       "eg": "<textarea name=\"msg\">",
+       "mark": "<textarea"
+      }
+     ],
+     "code": [
+      "<form method=\"post\">",
+      "<p><label>Message:",
+      "<textarea name=\"msg\">",
+      "</textarea></label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "$msg = $_POST[\"msg\"] ?? \"\";",
+      "$n = strlen($msg);",
+      "echo \"<p>Letters: $n</p>\";"
+     ],
+     "after": "<ul><li>Try it, press Run and send a short message.</li><li><code>strlen</code> counts spaces too. An Enter counts as two.</li></ul>",
+     "cheat": [
+      {
+       "code": "<textarea name=\"msg\"></textarea>",
+       "say": "A box with more than one line."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "GET or POST?",
+     "html": "<p>Ask yourself: does the form only <strong>look something up</strong>, or does it <strong>do something</strong>?</p><ul><li><strong>GET</strong> looks something up. You can save the address of a search, or send it to a friend.</li><li><strong>POST</strong> does something, such as an order. You do not want a saved link that orders the game again.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which form should use GET?",
+     "options": [
+      "A search for games under $20",
+      "An order for two games",
+      "A message to the shop",
+      "A new password"
+     ],
+     "answer": 0,
+     "explain": "A search only looks something up, and people like to save or share its address.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which form should use POST?",
+     "options": [
+      "A form that orders a game",
+      "A search box",
+      "A menu that shows new games",
+      "A box to choose page 2 of a list"
+     ],
+     "answer": 0,
+     "explain": "An order does something. It should not happen again when somebody opens a saved link.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Not in the address, but not secret",
+     "html": "<p>POST values are not in the address bar, so nobody reads them over your shoulder. But they are sent as plain text. Only <strong>https</strong> locks them on the way.</p><p>A box with <code>type=\"password\"</code> shows dots on the screen. It does not lock the value.</p>",
+     "code": [
+      "<form method=\"post\">",
+      "<p><input type=\"password\"",
+      " name=\"pin\"></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "after": "<ul><li>Try it and press Run. Send a made-up word, never a real password.</li><li>The box shows dots. Now read the line under the page.</li><li>Press the reload arrow. The browser sends the form again.</li></ul>",
+     "remember": [
+      "Use GET for a search. Use POST to send a message or an order.",
+      "A form with <code>method=\"post\"</code> fills <code>$_POST</code>, not <code>$_GET</code>.",
+      "POST values are not in the address bar, but they are not secret. Real sites also need https.",
+      "If you reload the page after a POST, the browser can send the form again."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? After an order with POST, a reload can send the order again.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The browser repeats the last request. A real browser asks you first, and real shops check for double orders."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A box with type=\"password\" makes the value safe to send without https.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It only hides the letters on your screen. The value is still sent as plain text."
+    },
+    {
+     "type": "fill",
+     "ask": "Finish the message form.",
+     "code": [
+      "<form [[method]]=\"post\">",
+      "<[[textarea]] name=\"msg\">",
+      "</textarea>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "echo [[$_POST]][\"msg\"] ?? \"\";"
+     ],
+     "extra": [
+      "$_GET",
+      "action",
+      "input"
+     ],
+     "explain": "method says how the values are sent. A textarea has a closing tag. A POST form fills $_POST."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the empty hello",
+     "html": "<p>The form sends a name, but the page never says hello. There is no error message. Press <strong>Run</strong>, send a name and read the tip. Change only the PHP code: the form must keep POST.</p>",
+     "starter": [
+      "<form method=\"post\">",
+      "<p><input name=\"name\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "if ($name !== \"\") {",
+      "  echo \"<p>Hi, $name!</p>\";",
+      "}"
+     ],
+     "hint": "The form uses POST. Which array holds the values?",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "<form[^>]*\\bmethod\\s*=\\s*[\"']?(post|POST)\\b",
+       "flags": "",
+       "label": "The form uses POST",
+       "fail": "Keep <code>method=\"post\"</code> in the <code>form</code> tag."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Kai"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Hi, Kai!",
+         "label": "The page shows: Hi, Kai!",
+         "fail": "The page must show <code>Hi, Kai!</code>. Check the spelling."
+        }
+       ],
+       "label": "Sending Kai shows: Hi, Kai!",
+       "fail": "Read the name from the array for POST forms."
+      },
+      {
+       "type": "shows",
+       "lacks": "Hi,",
+       "label": "The first visit shows no hello",
+       "fail": "Keep the <code>if</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<form method=\"post\">",
+      "<p><input name=\"name\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "if ($name !== \"\") {",
+      "  echo \"<p>Hi, $name!</p>\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: review a game",
+     "html": "<p>Players can write a review of Lava Maze.</p><ol><li>Make a form that uses <strong>POST</strong> and sends to the same page.</li><li>Add an <code>input</code> with the name <code>who</code>, a <code>textarea</code> with the name <code>text</code>, and a button.</li><li>After the form was sent, show who wrote it and how many letters the review has, such as <code>Kai: 9 letters</code>. Use <code>strlen</code>.</li><li>Before that, show only the form.</li></ol>",
+     "starter": [
+      "<h1>Lava Maze</h1>",
+      ""
+     ],
+     "hint": "Start with the message form from this lesson and add an input. In PHP, use if (isset($_POST[\"who\"])) { and store the number of letters in a variable.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<form[^>]*\\bmethod\\s*=\\s*[\"']?(post|POST)\\b",
+       "flags": "",
+       "label": "The form uses POST",
+       "fail": "Write <code>method=\"post\"</code> in the <code>form</code> tag."
+      },
+      {
+       "type": "has",
+       "selector": "form textarea[name=text]",
+       "label": "There is a textarea with the name text",
+       "fail": "Write <code><textarea name=\"text\"></textarea></code> inside the form."
+      },
+      {
+       "type": "shows",
+       "lacks": "letters",
+       "label": "The first visit shows only the form",
+       "fail": "Put the answer in a block with <code>isset</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "text": "Great fun"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Kai: 9 letters",
+         "label": "The page shows: Kai: 9 letters",
+         "fail": "The page must show <code>Kai: 9 letters</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Kai and Great fun shows: Kai: 9 letters",
+       "fail": "Count the letters of the review with <code>strlen</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Mia",
+        "text": "Hard!"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Mia: 5 letters",
+         "label": "The page shows: Mia: 5 letters",
+         "fail": "The page must show <code>Mia: 5 letters</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for another review",
+       "fail": "Use the values from <code>$_POST</code>."
+      }
+     ],
+     "solution": [
+      "<h1>Lava Maze</h1>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>Review:",
+      "<textarea name=\"text\">",
+      "</textarea></label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "if (isset($_POST[\"who\"])) {",
+      "  $who = $_POST[\"who\"];",
+      "  $text = $_POST[\"text\"];",
+      "  $n = strlen($text);",
+      "  echo \"$who: $n letters\";",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check-the-input",
+   "title": "Check the Input",
+   "summary": "Find empty boxes, words in place of numbers and wrong email addresses before they break your page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Visitors type anything",
+     "html": "<p>People leave boxes empty, type <code>two</code> in place of 2, or make a mistake in their email. So <strong>validate</strong> each value before you use it.</p><!--term--><p>Start with <code>trim</code>. It takes away the spaces at both ends. Then ask if the text is empty.</p>",
+     "terms": [
+      {
+       "word": "Validate",
+       "say": "Check that a value is correct before you use it.",
+       "eg": "if ($name === \"\")",
+       "mark": "$name === \"\""
+      }
+     ],
+     "code": [
+      "<?php",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$name = trim($name);",
+      "if ($name === \"\") {",
+      "  echo \"Type a name.\";",
+      "} else {",
+      "  echo \"Hi, $name!\";",
+      "}"
+     ],
+     "address": "index.php?name=Ana",
+     "after": "<ul><li>Try it and press Run. In this lesson you test with the address bar. It is faster than a form.</li><li>Delete <code>Ana</code> from the address and press Go.</li><li>Type a few spaces after the equals sign and press Go. Thanks to <code>trim</code>, they count as empty.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Is it a number?",
+     "html": "<p>A form sends only text. If the visitor types 3, PHP gets the text <code>\"3\"</code>. It can do maths with it, but the text <code>\"three\"</code> stops the page.</p><p><strong>is_numeric</strong> asks if a value is a number. It accepts prices such as 2.5 too.</p><!--term-->",
+     "terms": [
+      {
+       "word": "is_numeric",
+       "say": "Asks if a value is a number.",
+       "eg": "is_numeric(\"2.5\")",
+       "mark": "is_numeric"
+      }
+     ],
+     "code": [
+      "<?php",
+      "$p = $_GET[\"price\"] ?? \"\";",
+      "if (is_numeric($p)) {",
+      "  echo $p / 2;",
+      "} else {",
+      "  echo \"Type a number.\";",
+      "}"
+     ],
+     "address": "index.php?price=2.5",
+     "after": "<ul><li>Try it and press Run.</li><li>Test the page with <code>10</code>, <code>three</code> and <code>-4</code>. It accepts -4, because that is a number too.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The visitor types 3 in a box called qty. What does $_GET[\"qty\"] === 3 give?",
+     "options": [
+      "false",
+      "true",
+      "3",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "The value is the text \"3\", and === also compares the type. Text and a number are not the same type.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A whole number, please",
+     "html": "<p>Nobody can order 2.5 games. <strong>ctype_digit</strong> asks if a text has only the digits 0 to 9. A minus sign, a dot or an empty text gives false.</p><!--term--><p>It accepts <code>\"0\"</code>, so ask one more question: is the number 1 or more?</p>",
+     "terms": [
+      {
+       "word": "ctype_digit",
+       "say": "Asks if a text has only the digits 0 to 9.",
+       "eg": "ctype_digit(\"3\")",
+       "mark": "ctype_digit"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-check-ladder.svg",
+      "alt": "A value goes through checks from top to bottom. First trim the spaces. Is it empty? Then show: Type a number. Is it not only digits? Then show the same message. Is it less than 1? Then show: Order 1 or more. If it passes every check, use it.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$qty = $_GET[\"qty\"] ?? \"\";",
+      "if (!ctype_digit($qty)) {",
+      "  echo \"Type a number.\";",
+      "} elseif ($qty < 1) {",
+      "  echo \"Order 1 or more.\";",
+      "} else {",
+      "  echo \"Total: \" . $qty * 20;",
+      "}"
+     ],
+     "address": "index.php?qty=3",
+     "after": "<ul><li>Try it and press Run.</li><li>Test the page with <code>0</code>, <code>-5</code>, <code>2.5</code>, <code>two</code> and nothing.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Is it an email address?",
+     "html": "<p>An email address has many rules. PHP knows them. Give <strong>filter_var</strong> the text and the name of the check: <code>FILTER_VALIDATE_EMAIL</code></p><!--term--><p>It gives back the address if it is right, and false if it is not. The check looks only at the form of the address. It does not know if the mailbox is real.</p>",
+     "terms": [
+      {
+       "word": "filter_var",
+       "say": "Checks a value, such as an email address.",
+       "eg": "filter_var($mail, ...)",
+       "mark": "filter_var"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-which-check.svg",
+      "alt": "Which check do you need? For any text, trim and compare with an empty text. For a number such as 2.5, use is_numeric. For a whole number such as 3, use ctype_digit. For an email address, use filter_var.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$mail = $_GET[\"mail\"] ?? \"\";",
+      "$ok = filter_var(",
+      "  $mail,",
+      "  FILTER_VALIDATE_EMAIL",
+      ");",
+      "if ($ok) {",
+      "  echo \"Thank you!\";",
+      "} else {",
+      "  echo \"Check the email.\";",
+      "}"
+     ],
+     "address": "index.php?mail=ana@example.com",
+     "after": "<ul><li>Try it and press Run.</li><li>Test the page with <code>ana</code>, <code>ana@</code> and <code>ana@example</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "filter_var($mail, FILTER_VALIDATE_EMAIL)",
+       "say": "The address if it is right, or false."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Collect all the errors",
+     "html": "<p>A form with three mistakes should show three messages, not one at a time. Start with an empty array. Each check adds its own message. At the end, a loop shows them all.</p>",
+     "code": [
+      "<?php",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$qty = $_GET[\"qty\"] ?? \"\";",
+      "$errors = [];",
+      "if (trim($name) === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if (!ctype_digit($qty)) {",
+      "  $errors[] = \"How many?\";",
+      "}",
+      "foreach ($errors as $err) {",
+      "  echo \"<p>$err</p>\";",
+      "}"
+     ],
+     "address": "index.php?name=&qty=two",
+     "after": "<ul><li>Try it and press Run. There are two mistakes, so there are two messages.</li><li>Repair the values in the address one by one.</li><li>Why do we not use <code>elseif</code>? With it, only the first message shows.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "The browser can help",
+     "html": "<p>Write <code>required</code> in a box, and the browser does not send the form while the box is empty.</p><p>But a visitor can go around the form and type in the address bar. So <code>required</code> is only a help. The real check is in PHP.</p>",
+     "code": [
+      "<form>",
+      "<p><input name=\"n\" required>",
+      "</p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "$n = $_GET[\"n\"] ?? \"-\";",
+      "if (trim($n) === \"\") {",
+      "  echo \"Type a name.\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it, press Run and send the empty form. The browser stops you.</li><li>Now add <code>?n=</code> to the address and press Go. You went around <code>required</code>, but PHP still finds the empty name.</li></ul>",
+     "remember": [
+      "A value from a form is always text, even <code>\"3\"</code>.",
+      "Use <code>trim</code> first, so a name made of spaces counts as empty.",
+      "<code>ctype_digit</code> accepts <code>\"0\"</code>, so also check that the number is 1 or more.",
+      "<code>required</code> helps the visitor, but it can be skipped. Always check in PHP too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Look at the address. Choose your answer, then run the code to check.",
+     "options": [
+      "no",
+      "yes",
+      "4.5",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "4.5 has a dot in it, and ctype_digit accepts only digits.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = $_GET[\"n\"] ?? \"\";",
+      "if (ctype_digit($n)) {",
+      "  echo \"yes\";",
+      "} else {",
+      "  echo \"no\";",
+      "}"
+     ],
+     "address": "index.php?n=4.5",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Look at the address. Choose your answer, then run the code to check.",
+     "options": [
+      "yes",
+      "no",
+      "4.5",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "is_numeric accepts numbers with a decimal part.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = $_GET[\"n\"] ?? \"\";",
+      "if (is_numeric($n)) {",
+      "  echo \"yes\";",
+      "} else {",
+      "  echo \"no\";",
+      "}"
+     ],
+     "address": "index.php?n=4.5",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If a box is required, you do not need to check it in PHP.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A visitor can send values without your form. Only the check in PHP always runs."
+    },
+    {
+     "type": "fill",
+     "ask": "Take away the spaces, and check that the age has only digits.",
+     "code": [
+      "<?php",
+      "$age = $_GET[\"age\"] ?? \"\";",
+      "$age = [[trim]]($age);",
+      "if (![[ctype_digit]]($age)) {",
+      "  echo \"Type [[a number]].\";",
+      "}"
+     ],
+     "extra": [
+      "is_string",
+      "count",
+      "filter_var"
+     ],
+     "explain": "trim removes the spaces at both ends. ctype_digit asks if there are only digits."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the visitor with no name",
+     "html": "<p>The page finds an empty name, but it accepts a name that is made of spaces. Add <code>trim</code>, so that three spaces also show <code>Type a name.</code></p>",
+     "starter": [
+      "<form>",
+      "<p><input name=\"name\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "if ($name === \"\") {",
+      "  echo \"Type a name.\";",
+      "} else {",
+      "  echo \"Hi, $name!\";",
+      "}"
+     ],
+     "hint": "Put a new line above the if: the trimmed name goes back into $name.",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "name": "   "
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Type a name.",
+         "label": "The page shows: Type a name.",
+         "fail": "The page must show <code>Type a name.</code>. Check the spelling."
+        }
+       ],
+       "label": "Three spaces show: Type a name.",
+       "fail": "Write <code>$name = trim($name);</code> above the <code>if</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": ""
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Type a name.",
+         "label": "The page shows: Type a name.",
+         "fail": "The page must show <code>Type a name.</code>. Check the spelling."
+        }
+       ],
+       "label": "An empty box shows: Type a name.",
+       "fail": "Keep the <code>if</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Kai"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Hi, Kai!",
+         "label": "The page shows: Hi, Kai!",
+         "fail": "The page must show <code>Hi, Kai!</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Type a name",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "Kai shows: Hi, Kai!",
+       "fail": "Keep the <code>else</code> part."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<form>",
+      "<p><input name=\"name\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$name = trim($name);",
+      "if ($name === \"\") {",
+      "  echo \"Type a name.\";",
+      "} else {",
+      "  echo \"Hi, $name!\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: order 1 to 10",
+     "html": "<p>A customer can order 1 to 10 copies of Robo Race. One copy costs $20. The form is ready.</p><ol><li>Get <code>qty</code>, with an empty text for the first visit.</li><li>If it is not a whole number, show <code>Type a number.</code></li><li>If it is less than 1 or more than 10, show <code>Order 1 to 10.</code></li><li>If not, show the total, such as <code>Total: 60</code></li></ol><p>On the first visit, the page may show <code>Type a number.</code></p>",
+     "starter": [
+      "<form>",
+      "<p><input name=\"qty\"></p>",
+      "<button>Order</button>",
+      "</form>",
+      "<?php",
+      ""
+     ],
+     "hint": "Use if, elseif and else. The first question is !ctype_digit($qty). The second one joins two comparisons with ||.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "qty": "3"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Total: 60",
+         "label": "The page shows: Total: 60",
+         "fail": "The page must show <code>Total: 60</code>. Check the spelling."
+        }
+       ],
+       "label": "3 shows: Total: 60",
+       "fail": "Multiply <code>$qty</code> by 20."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "qty": "two"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Type a number.",
+         "label": "The page shows: Type a number.",
+         "fail": "The page must show <code>Type a number.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Total",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "two and 2.5 show: Type a number.",
+       "fail": "Use <code>ctype_digit</code> for the first question."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "qty": "2.5"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Type a number.",
+         "label": "The page shows: Type a number.",
+         "fail": "The page must show <code>Type a number.</code>. Check the spelling."
+        }
+       ],
+       "label": "2.5 is not a whole number",
+       "fail": "<code>is_numeric</code> accepts 2.5. Use <code>ctype_digit</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "qty": "0"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Order 1 to 10.",
+         "label": "The page shows: Order 1 to 10.",
+         "fail": "The page must show <code>Order 1 to 10.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Total",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "0 shows: Order 1 to 10.",
+       "fail": "Check that <code>$qty</code> is not less than 1."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "qty": "11"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Order 1 to 10.",
+         "label": "The page shows: Order 1 to 10.",
+         "fail": "The page must show <code>Order 1 to 10.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Total",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "11 shows: Order 1 to 10.",
+       "fail": "Check that <code>$qty</code> is not more than 10."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "qty": "10"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Total: 200",
+         "label": "The page shows: Total: 200",
+         "fail": "The page must show <code>Total: 200</code>. Check the spelling."
+        }
+       ],
+       "label": "10 is allowed",
+       "fail": "The customer can order exactly 10."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "qty": "1"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Total: 20",
+         "label": "The page shows: Total: 20",
+         "fail": "The page must show <code>Total: 20</code>. Check the spelling."
+        }
+       ],
+       "label": "1 is allowed",
+       "fail": "The customer can order exactly 1."
+      }
+     ],
+     "solution": [
+      "<form>",
+      "<p><input name=\"qty\"></p>",
+      "<button>Order</button>",
+      "</form>",
+      "<?php",
+      "$qty = $_GET[\"qty\"] ?? \"\";",
+      "if (!ctype_digit($qty)) {",
+      "  echo \"Type a number.\";",
+      "} elseif ($qty < 1",
+      "  || $qty > 10) {",
+      "  echo \"Order 1 to 10.\";",
+      "} else {",
+      "  echo \"Total: \" . $qty * 20;",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "show-input-safely",
+   "title": "Show Input Safely",
+   "summary": "See what happens when a visitor types HTML, and make every value safe before you show it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A visitor types HTML",
+     "html": "<p>Your page puts the visitor's text into its HTML. But what if this text has tags in it? The browser cannot know who wrote them. It reads them like your own.</p>",
+     "image": {
+      "src": "php-course/php-html-danger.svg",
+      "alt": "A visitor types h1, Ha ha, end of h1 as a name. Without htmlspecialchars, the browser reads the tags, and the page shows Ha ha as a giant heading. With htmlspecialchars, the page shows the tags as plain text.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "echo \"<p>Hi, $name!</p>\";"
+     ],
+     "address": "index.php?name=<h1>Ha ha</h1>",
+     "after": "<ul><li>Try it and press Run. A visitor made a giant heading on your page.</li><li>Type your own name in the address. With normal text, everything looks fine.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Make it safe",
+     "html": "<p><strong>htmlspecialchars</strong> changes the signs that start HTML. The browser then shows them as text.</p><!--term--><p>It puts an <strong>entity</strong> in the place of each sign. The browser shows <code>&amp;lt;</code> as a less-than sign, and does not start a tag.</p><!--term-->",
+     "terms": [
+      {
+       "word": "htmlspecialchars",
+       "say": "Changes HTML signs, so the browser shows them as text.",
+       "eg": "htmlspecialchars($msg)",
+       "mark": "htmlspecialchars"
+      },
+      {
+       "word": "Entity",
+       "say": "A code that shows a sign.",
+       "eg": "&lt; shows <",
+       "mark": "&lt;"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-entities.svg",
+      "alt": "Four signs and their entities. The less-than sign becomes &lt; and the greater-than sign becomes &gt; The and sign becomes &amp; and the double quote mark becomes &quot;",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$n = $_GET[\"name\"] ?? \"\";",
+      "$safe = htmlspecialchars($n);",
+      "echo \"<p>Hi, $safe!</p>\";"
+     ],
+     "address": "index.php?name=<h1>Ha ha</h1>",
+     "after": "<ul><li>Try it and press Run. The visitor's tags are now harmless text.</li><li>Click <strong>HTML sent</strong> and find the entities.</li></ul>",
+     "cheat": [
+      {
+       "code": "htmlspecialchars($text)",
+       "say": "Makes text safe to show in HTML."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why this matters",
+     "html": "<p>A giant heading is only a joke. But a visitor can also send a <code>&lt;script&gt;</code>. Then the code runs in the browser of everybody who opens the page. It can change the page or steal data. This attack is called <strong>cross-site scripting</strong>, or XSS.</p><!--term--><p>It is one of the most common mistakes on the web. One function call stops it here. (The preview in this course does not run scripts, so you are safe.)</p>",
+     "terms": [
+      {
+       "word": "Cross-site scripting (XSS)",
+       "say": "An attack that puts code into a page through its input.",
+       "eg": "<script> in a message",
+       "mark": "<script>"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which text needs htmlspecialchars before you show it?",
+     "options": [
+      "A message from a visitor",
+      "A heading that you typed in your HTML",
+      "The number from count($games)",
+      "The word Total in your code"
+     ],
+     "answer": 0,
+     "explain": "You know your own text. You never know what a visitor typed.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "A short name for a long function",
+     "html": "<p>You will need <code>htmlspecialchars</code> all the time. So make a function with a very short name. Many PHP programmers call it <code>e</code>, for escape.</p><p>Keep it in <code>tools.php</code>. Then <code>&lt;?= e($name) ?&gt;</code> is all you type.</p>",
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "?>",
+      "<p>Hi, <?= e($name) ?>!</p>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "address": "index.php?name=<b>Ana</b>",
+     "after": "<ul><li>Try it and press Run. Then look at <code>tools.php</code>. The word <code>return</code> can stand on its own line.</li><li>Delete the <code>e</code> and its brackets, but leave <code>$name</code>. Run it again and read the tip.</li></ul>",
+     "cheat": [
+      {
+       "code": "<?= e($name) ?>",
+       "say": "Shows a value safely, with your own function e."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Once is enough",
+     "html": "<p>Use the function at the moment when you <strong>show</strong> the value. Keep the real text in your variable. You may need it for an email or a file, where entities look wrong.</p><p>If you use it two times, the visitor sees the entities.</p>",
+     "code": [
+      "<?php",
+      "$shop = \"Maze & Co\";",
+      "$a = htmlspecialchars($shop);",
+      "echo htmlspecialchars($a);"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>&amp;amp;</code> in the name.</li><li>Change the last line to <code>echo $a;</code> and run it again.</li></ul>",
+     "remember": [
+      "Never show a visitor's text without <code>htmlspecialchars</code>.",
+      "Use it when you show the value, not when you store it.",
+      "Use it only once. Two times shows <code>&amp;amp;</code> on the page.",
+      "A short function <code>e()</code> saves typing."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Keep the line breaks",
+     "html": "<p>HTML does not show an Enter from a text box. The function <code>nl2br</code> adds a <code>&lt;br&gt;</code> tag at the end of each line.</p><p>First make the text safe, and then add the tags: <code>nl2br(e($msg))</code>. In the other order, your own <code>&lt;br&gt;</code> tags become text.</p>",
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$msg = \"Hi!\\nI like <Maze>.\";",
+      "echo nl2br(e($msg));"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run.</li><li>Change the last line to <code>echo e(nl2br($msg));</code> and compare.</li></ul>",
+     "cheat": [
+      {
+       "code": "nl2br(e($msg))",
+       "say": "Safe text that keeps its line breaks."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict which HTML is sent. Choose your answer, then run the code to check.",
+     "options": [
+      "&lt;i&gt;new&lt;/i&gt;",
+      "<i>new</i>",
+      "new",
+      "&lt;new&gt;"
+     ],
+     "answer": 0,
+     "explain": "Each < becomes &lt; and each > becomes &gt; The browser shows them as text.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$t = \"<i>new</i>\";",
+      "echo htmlspecialchars($t);"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? htmlspecialchars takes the tags out of the text.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Nothing is taken out. The tags stay in the text, but the browser shows them and does not follow them."
+    },
+    {
+     "type": "quiz",
+     "ask": "You store a message and show it later. When do you use htmlspecialchars?",
+     "options": [
+      "When you show it",
+      "Before you store it",
+      "Both times",
+      "Only if it has a < in it"
+     ],
+     "answer": 0,
+     "explain": "Keep the real text, and make it safe at the moment when you put it into HTML.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Make the function e, and show the comment safely.",
+     "code": [
+      "<?php",
+      "[[function]] e($t) {",
+      "  [[return]]",
+      "    [[htmlspecialchars]]($t);",
+      "}",
+      "$c = \"<b>Wow</b>\";",
+      "echo [[e]]($c);"
+     ],
+     "extra": [
+      "nl2br",
+      "echo",
+      "include"
+     ],
+     "explain": "The function returns the safe text. echo shows what comes back."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one value is not safe",
+     "html": "<p>The page shows a game and a comment. Somebody typed HTML in both, and one of them changes the page. Press <strong>Run</strong> to see it. Repair one line in <code>index.php</code>.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "$game = $_GET[\"game\"] ?? \"\";",
+      "$c = $_GET[\"c\"] ?? \"\";",
+      "?>",
+      "<h2><?= e($game) ?></h2>",
+      "<p><?= $c ?></p>"
+     ],
+     "hint": "Which value does not go through the function e?",
+     "checks": [
+      {
+       "type": "with",
+       "get": {
+        "game": "Maze",
+        "c": "<b>Wow</b>"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "<b>Wow</b>",
+         "label": "The page shows: <b>Wow</b>",
+         "fail": "The page must show <code><b>Wow</b></code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "b",
+         "min": 0,
+         "max": 0,
+         "label": "No b",
+         "fail": ""
+        }
+       ],
+       "label": "HTML in the comment stays text",
+       "fail": "Show the comment with <code><?= e($c) ?></code>"
+      },
+      {
+       "type": "with",
+       "get": {
+        "game": "<i>Maze</i>",
+        "c": "ok"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "<i>Maze</i>",
+         "label": "The page shows: <i>Maze</i>",
+         "fail": "The page must show <code><i>Maze</i></code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "i",
+         "min": 0,
+         "max": 0,
+         "label": "No i",
+         "fail": ""
+        }
+       ],
+       "label": "HTML in the game stays text",
+       "fail": "Keep <code>e($game)</code>."
+      },
+      {
+       "type": "with",
+       "get": {
+        "game": "Maze & Co",
+        "c": "Good"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Maze & Co",
+         "label": "The page shows: Maze & Co",
+         "fail": "The page must show <code>Maze & Co</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Good",
+         "label": "The page shows: Good",
+         "fail": "The page must show <code>Good</code>. Check the spelling."
+        }
+       ],
+       "label": "Normal text is not changed",
+       "fail": "Use <code>e()</code> only once for each value."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$game = $_GET[\"game\"] ?? \"\";",
+      "$c = $_GET[\"c\"] ?? \"\";",
+      "?>",
+      "<h2><?= e($game) ?></h2>",
+      "<p><?= e($c) ?></p>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "address": "index.php?game=<i>Maze</i>&c=<b>Wow</b>"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a safe message board",
+     "html": "<p>Visitors can post a message. The form is ready, and <code>e</code> is in <code>tools.php</code>.</p><ol><li>Load <code>tools.php</code> at the top.</li><li>After the form was sent, show the name in an <code>h2</code> and the message in a <code>p</code>, under the form.</li><li>Make both values safe.</li><li>Keep the line breaks of the message with <code>nl2br</code>.</li></ol><p>Test your page: send <code>&lt;b&gt;Hi&lt;/b&gt;</code> and a message with two lines.</p>",
+     "starter": [
+      "<?php",
+      "",
+      "?>",
+      "<form method=\"post\">",
+      "<p><input name=\"who\"></p>",
+      "<p><textarea name=\"msg\">",
+      "</textarea></p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      ""
+     ],
+     "hint": "Use if (isset($_POST[\"who\"])) { for the first visit. Put each safe value in a variable, and then use the variables in echo.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "count",
+       "selector": "h2",
+       "min": 0,
+       "max": 0,
+       "label": "The first visit shows only the form",
+       "fail": "Put the <code>h2</code> and the <code>p</code> in a block with <code>isset</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "msg": "Nice shop"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "h2",
+         "text": "Kai",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Nice shop",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The name and the message are on the page",
+       "fail": "Show the name in an <code>h2</code> and the message in a <code>p</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "<b>Kai</b>",
+        "msg": "Hi"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "<b>Kai</b>",
+         "label": "The page shows: <b>Kai</b>",
+         "fail": "The page must show <code><b>Kai</b></code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "b",
+         "min": 0,
+         "max": 0,
+         "label": "No b",
+         "fail": ""
+        }
+       ],
+       "label": "HTML in the name stays text",
+       "fail": "Use <code>e()</code> for the name."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "msg": "<b>Hi</b>"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "<b>Hi</b>",
+         "label": "The page shows: <b>Hi</b>",
+         "fail": "The page must show <code><b>Hi</b></code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "b",
+         "min": 0,
+         "max": 0,
+         "label": "No b",
+         "fail": ""
+        }
+       ],
+       "label": "HTML in the message stays text",
+       "fail": "Use <code>e()</code> for the message."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "msg": "One\nTwo"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p br",
+         "min": 1,
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "<br",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "The message keeps its line breaks",
+       "fail": "Use <code>nl2br</code> after <code>e()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><input name=\"who\"></p>",
+      "<p><textarea name=\"msg\">",
+      "</textarea></p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "if (isset($_POST[\"who\"])) {",
+      "  $who = e($_POST[\"who\"]);",
+      "  $msg = e($_POST[\"msg\"]);",
+      "  $msg = nl2br($msg);",
+      "  echo \"<h2>$who</h2>\";",
+      "  echo \"<p>$msg</p>\";",
+      "}"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "keep-what-was-typed",
+   "title": "Keep What Was Typed",
+   "summary": "Bring a form back with its text still in it, show the errors above it, and say thank you when all is right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Text in the box at the start",
+     "html": "<p>A box can have text in it when the page opens. This text is its <strong>value</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "value",
+       "say": "The text that is in the box at the start.",
+       "eg": "value=\"Ana\"",
+       "mark": "\"Ana\""
+      }
+     ],
+     "code": [
+      "<form>",
+      "<p><input name=\"city\"",
+      " value=\"Macau\"></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "after": "<ul><li>Try it and press Run. The box is not empty.</li><li>Change <code>Macau</code> to another city in the code and run it again.</li><li>Now type a third city in the box and press Send. The page comes back with the city from your code.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "A sticky form",
+     "html": "<p>You typed ten answers, and one was wrong. The page comes back, and every box is empty. How annoying!</p><p>A <strong>sticky form</strong> puts the text of the visitor back into the box. PHP writes it in the <code>value</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Sticky form",
+       "say": "A form that keeps what the visitor typed.",
+       "eg": "value=\"<?= e($name) ?>\"",
+       "mark": "<?= e($name) ?>"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-sticky-form.svg",
+      "alt": "A form with a mistake, sent two times. In the first form the page comes back empty, and the visitor must type everything again. In the sticky form the name Ana is still in the box, and only the email needs a change.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><input name=\"name\"",
+      " value=\"<?= e($name) ?>\"></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it, press Run and send a name. It is still in the box.</li><li>Send a name with double quotes, such as <code>Ana \"Ace\" Li</code>. It still works.</li><li>Now change <code>e($name)</code> to <code>$name</code> and send the same name. The first quote mark ends the value.</li></ul>",
+     "cheat": [
+      {
+       "code": "value=\"<?= e($name) ?>\"",
+       "say": "Puts the visitor's text back in the box."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does value=\"<?= e($name) ?>\" need the function e?",
+     "options": [
+      "A quote mark in the name would end the value",
+      "A name is too long for a box",
+      "PHP cannot show text without it",
+      "It takes away the spaces"
+     ],
+     "answer": 0,
+     "explain": "e changes \" into &quot; so the text stays inside the quote marks. It also stops an attack.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "A textarea is different",
+     "html": "<p>A <code>textarea</code> has no <code>value</code>. Its text stands between the two tags.</p><p>Every space and every new line between the tags is part of the text. So the opening tag, the PHP code and the closing tag must touch.</p>",
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$msg = $_POST[\"msg\"] ?? \"\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><textarea name=\"msg\"><?=",
+      "  e($msg) ?></textarea></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it, press Run and send a message.</li><li>The line break is <strong>inside</strong> the PHP tags, so it is not part of the text.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "The form or a thank-you?",
+     "html": "<p>When everything is right, the visitor does not need the form any more. Use <code>if</code> and <code>else</code> around whole parts of your HTML.</p><p>Close PHP after the curly brace, write normal HTML, and open PHP again for the next brace.</p>",
+     "image": {
+      "src": "php-course/php-form-or-thanks.svg",
+      "alt": "The form was sent. Are there errors? If yes, the page shows the errors and the form, with the text still in it. If no, the page shows a thank-you message and no form.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$name = trim($name);",
+      "$sent = $_POST !== [];",
+      "$ok = $sent && $name !== \"\";",
+      "?>",
+      "<?php if ($ok) { ?>",
+      "<p>Hi, <?= e($name) ?>!</p>",
+      "<?php } else { ?>",
+      "<form method=\"post\">",
+      "<p><input name=\"name\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it, press Run and send a name. The form is gone.</li><li>Go back and send an empty box. The form stays.</li><li><code>$_POST !== []</code> asks if anything was sent.</li></ul>",
+     "cheat": [
+      {
+       "code": "<?php if ($ok) { ?>",
+       "say": "Shows the HTML under it only if $ok is true."
+      },
+      {
+       "code": "<?php } else { ?>",
+       "say": "Starts the HTML for all other cases."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Errors and form together",
+     "html": "<p>Now join the parts. Collect the errors in an array, as in Lesson 4. An empty array counts as false, so <code>!$errors</code> means: there are no errors.</p><p>Show the errors only after the form was sent. A new visitor has made no mistakes yet.</p>",
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$qty = $_POST[\"qty\"] ?? \"\";",
+      "$sent = $_POST !== [];",
+      "$errors = [];",
+      "if (!ctype_digit($qty)) {",
+      "  $errors[] = \"How many?\";",
+      "}",
+      "$ok = $sent && !$errors;",
+      "?>",
+      "<?php if ($ok) { ?>",
+      "<p>Thank you!</p>",
+      "<?php } else { ?>",
+      "<?php if ($sent) { ?>",
+      "<p><?= $errors[0] ?></p>",
+      "<?php } ?>",
+      "<form method=\"post\">",
+      "<p><input name=\"qty\"",
+      " value=\"<?= e($qty) ?>\"></p>",
+      "<button>Order</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. There is no error yet.</li><li>Send <code>two</code>. You see the error, and your word is still in the box.</li><li>Repair it and send it again.</li></ul>",
+     "remember": [
+      "Always put quote marks around <code>value</code>, and use <code>e()</code> inside.",
+      "A <code>&lt;textarea&gt;</code> has no <code>value</code>. Put the text between its tags.",
+      "Show the errors and the form together, so the visitor can fix them.",
+      "Show the form again only if there are errors. If not, show a thank-you message."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? An empty array counts as false in an if.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "That is why !$errors is true when there are no errors. You can also write count($errors) === 0."
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor opens the page for the first time. What should it show?",
+     "options": [
+      "The empty form with no errors",
+      "The form with all the errors",
+      "The thank-you message",
+      "A blank page"
+     ],
+     "answer": 0,
+     "explain": "Nothing was sent yet, so there is nothing to check.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Thanks",
+      "Form",
+      "Thanks and Form",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The form was sent, and the array of errors is empty. So $ok is true.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$sent = true;",
+      "$errors = [];",
+      "$ok = $sent && !$errors;",
+      "?>",
+      "<?php if ($ok) { ?>",
+      "<p>Thanks</p>",
+      "<?php } else { ?>",
+      "<p>Form</p>",
+      "<?php } ?>"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Keep the email in its box.",
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$m = $_POST[\"mail\"] ?? \"\";",
+      "?>",
+      "<input name=\"[[mail]]\"",
+      " [[value]]=\"<?= [[e]]($m) ?>\">"
+     ],
+     "extra": [
+      "text",
+      "echo",
+      "m"
+     ],
+     "explain": "The name is the key that PHP reads. The value holds the text, and e makes it safe."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the message is gone",
+     "html": "<p>The name stays in its box, but the message is lost every time. Press <strong>Run</strong>, fill in both boxes and press Send. Repair the <code>textarea</code>. The value from the visitor is already in <code>$msg</code>.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$msg = $_POST[\"msg\"] ?? \"\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><input name=\"who\"",
+      " value=\"<?= e($who) ?>\"></p>",
+      "<p><textarea name=\"msg\"",
+      " value=\"<?= e($msg) ?>\">",
+      "</textarea></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "hint": "A textarea has no value. Its text goes between the opening tag and the closing tag.",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "msg": "Where is my game?"
+       },
+       "checks": [
+        {
+         "type": "has",
+         "selector": "textarea",
+         "text": "Where is my game?",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "attr",
+         "selector": "input[name=who]",
+         "name": "value",
+         "value": "Kai",
+         "label": "who keeps Kai",
+         "fail": ""
+        }
+       ],
+       "label": "The message is still in the textarea",
+       "fail": "Put <code><?= e($msg) ?></code> between the two <code>textarea</code> tags."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "msg": "</textarea><b>Hi</b>"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "b",
+         "min": 0,
+         "max": 0,
+         "label": "No b",
+         "fail": ""
+        },
+        {
+         "type": "has",
+         "selector": "textarea",
+         "text": "<b>Hi</b>",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "HTML in the message stays text",
+       "fail": "Use <code>e($msg)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$msg = $_POST[\"msg\"] ?? \"\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><input name=\"who\"",
+      " value=\"<?= e($who) ?>\"></p>",
+      "<p><textarea name=\"msg\"><?=",
+      "  e($msg) ?></textarea></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: join the club",
+     "html": "<p>Build the form for the Pixel Games club. The form is ready, but it forgets everything.</p><ol><li>Get <code>who</code> and <code>age</code> from <code>$_POST</code>.</li><li>If the name is empty, the error is <code>Type a name.</code></li><li>If the age is not a whole number, the error is <code>Type an age.</code></li><li>After Send, show the errors above the form, and keep both values in their boxes.</li><li>If there are no errors, show <code>Welcome, Kai!</code> in place of the form.</li></ol>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>Age:",
+      "<input name=\"age\">",
+      "</label></p>",
+      "<button>Join</button>",
+      "</form>"
+     ],
+     "hint": "Work from top to bottom. First the values and the checks. Then if ($ok) with the welcome text, and else with the errors and the form.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "has",
+       "selector": "form",
+       "label": "The first visit shows the form",
+       "fail": "Show the form when nothing was sent."
+      },
+      {
+       "type": "shows",
+       "lacks": "Type",
+       "label": "The first visit shows no errors",
+       "fail": "Show the errors only if <code>$_POST</code> is not empty."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "",
+        "age": ""
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Type a name.",
+         "label": "The page shows: Type a name.",
+         "fail": "The page must show <code>Type a name.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Type an age.",
+         "label": "The page shows: Type an age.",
+         "fail": "The page must show <code>Type an age.</code>. Check the spelling."
+        },
+        {
+         "type": "has",
+         "selector": "form",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "An empty form shows both errors",
+       "fail": "Use two separate <code>if</code> lines, and a loop to show the errors."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "age": "ten"
+       },
+       "checks": [
+        {
+         "type": "attr",
+         "selector": "input[name=who]",
+         "name": "value",
+         "value": "Kai",
+         "label": "who keeps Kai",
+         "fail": ""
+        },
+        {
+         "type": "attr",
+         "selector": "input[name=age]",
+         "name": "value",
+         "value": "ten",
+         "label": "age keeps ten",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Type an age.",
+         "label": "The page shows: Type an age.",
+         "fail": "The page must show <code>Type an age.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Type a name",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "After a mistake, the name is still there",
+       "fail": "Write the value back: <code>value=\"<?= e($who) ?>\"</code>"
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "age": "12.5"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Type an age.",
+         "label": "The page shows: Type an age.",
+         "fail": "The page must show <code>Type an age.</code>. Check the spelling."
+        }
+       ],
+       "label": "12.5 is not a whole number",
+       "fail": "Use <code>ctype_digit</code> for the age."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai",
+        "age": "12"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Welcome, Kai!",
+         "label": "The page shows: Welcome, Kai!",
+         "fail": "The page must show <code>Welcome, Kai!</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "form",
+         "min": 0,
+         "max": 0,
+         "label": "No form",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Type",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "A right form shows: Welcome, Kai!",
+       "fail": "Use <code>if</code> and <code>else</code>: the welcome text or the form."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "<b>Kai</b>",
+        "age": "12"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "<b>Kai</b>",
+         "label": "The page shows: <b>Kai</b>",
+         "fail": "The page must show <code><b>Kai</b></code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "b",
+         "min": 0,
+         "max": 0,
+         "label": "No b",
+         "fail": ""
+        }
+       ],
+       "label": "HTML in the name stays text",
+       "fail": "Use <code>e()</code> each time you show the name."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Kai \"K\" Li",
+        "age": "x"
+       },
+       "checks": [
+        {
+         "type": "attr",
+         "selector": "input[name=who]",
+         "name": "value",
+         "value": "Kai \"K\" Li",
+         "label": "who keeps Kai \"K\" Li",
+         "fail": ""
+        }
+       ],
+       "label": "Quote marks in the name are safe",
+       "fail": "Use <code>e()</code> inside <code>value</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$age = $_POST[\"age\"] ?? \"\";",
+      "$sent = $_POST !== [];",
+      "$errors = [];",
+      "if (trim($who) === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if (!ctype_digit($age)) {",
+      "  $errors[] = \"Type an age.\";",
+      "}",
+      "$ok = $sent && !$errors;",
+      "?>",
+      "<?php if ($ok) { ?>",
+      "<p>Welcome,",
+      "<?= e($who) ?>!</p>",
+      "<?php } else { ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"who\"",
+      " value=\"<?= e($who) ?>\">",
+      "</label></p>",
+      "<p><label>Age:",
+      "<input name=\"age\"",
+      " value=\"<?= e($age) ?>\">",
+      "</label></p>",
+      "<button>Join</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Check what you know about forms, GET, POST, checks and safe output. Then build a contact form for the shop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 8 review",
+     "html": "<p>Time to check what you have learned in Section 8.</p><ol><li>Answer eight quiz questions.</li><li>Fill in the gaps in two pieces of code.</li><li>Build the section project: Contact form.</li></ol><p>Look at the picture. It shows the plan of the project.</p>",
+     "image": {
+      "src": "php-course/php-contact-plan.svg",
+      "alt": "The plan of the contact form. Step 1: get the name, the email and the message. Step 2: check them and collect the errors. Step 3: with errors, show the errors and the form again. With no errors, show the email preview.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Get the values, check them, and then show the answer.",
+      "Trust nothing that comes from a form."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A box is <input name=\"age\"> in a form with method=\"post\". Which line reads it?",
+     "options": [
+      "$_POST[\"age\"]",
+      "$_GET[\"age\"]",
+      "$_POST[\"input\"]",
+      "$_POST[age]"
+     ],
+     "answer": 0,
+     "explain": "The method decides the array, and the name of the box is the key.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Look at the address. Choose your answer, then run the code to check.",
+     "options": [
+      "7 and none",
+      "7 and b",
+      "none and none",
+      "a and none"
+     ],
+     "answer": 0,
+     "explain": "a was sent with the value 7. b is missing, so PHP uses the second value.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$a = $_GET[\"a\"] ?? \"none\";",
+      "$b = $_GET[\"b\"] ?? \"none\";",
+      "echo \"$a and $b\";"
+     ],
+     "address": "index.php?a=7",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which form should use GET?",
+     "options": [
+      "A search in a list of books",
+      "A form to pay for a book",
+      "A form to change your address",
+      "A comment under a photo"
+     ],
+     "answer": 0,
+     "explain": "A search only looks something up. The other forms do something, so they use POST.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? isset gives true for a box that was sent empty.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The value is there. It is an empty text, so also compare it with \"\"."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which check accepts 12 but not 1.5?",
+     "options": [
+      "ctype_digit",
+      "is_numeric",
+      "isset",
+      "trim"
+     ],
+     "answer": 0,
+     "explain": "ctype_digit accepts only digits. is_numeric accepts both numbers.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor sends <h1>Hi</h1> as a name. What stops the giant heading?",
+     "options": [
+      "htmlspecialchars($name)",
+      "trim($name)",
+      "method=\"post\"",
+      "isset($name)"
+     ],
+     "answer": 0,
+     "explain": "It turns the signs of the tags into entities, so the browser shows them as text.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict which HTML is sent. Choose your answer, then run the code to check.",
+     "options": [
+      "5 &gt; 3",
+      "5 > 3",
+      "5 &lt; 3",
+      "true"
+     ],
+     "answer": 0,
+     "explain": "The sign > becomes the entity &gt; The browser shows it as > again.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$q = \"5 > 3\";",
+      "echo htmlspecialchars($q);"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A sticky textarea keeps its text with value=\"...\".",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A textarea has no value. The text goes between its two tags."
+    },
+    {
+     "type": "fill",
+     "ask": "Get the message, trim it, and check its length.",
+     "code": [
+      "<?php",
+      "$msg = $_POST[\"msg\"] [[??]] \"\";",
+      "$msg = [[trim]]($msg);",
+      "if ([[strlen]]($msg) < 10) {",
+      "  [[$errors[]]] = \"Write more.\";",
+      "}"
+     ],
+     "extra": [
+      "count",
+      "isset",
+      "&&"
+     ],
+     "explain": "?? is for the first visit. trim takes away the spaces, and strlen counts the letters. Empty brackets add an item to the array."
+    },
+    {
+     "type": "fill",
+     "ask": "Show the thank-you message or the form.",
+     "code": [
+      "<?php",
+      "$sent = $_POST [[!==]] [];",
+      "$errors = [];",
+      "$ok = $sent && [[!]]$errors;",
+      "?>",
+      "<?php if ([[$ok]]) { ?>",
+      "<p>Thank you!</p>",
+      "<?php } [[else]] { ?>",
+      "<form method=\"post\">",
+      "<button>Send</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "extra": [
+      "===",
+      "$sent",
+      "elseif"
+     ],
+     "explain": "$_POST is not empty after the form was sent. With no errors, !$errors is true."
+    },
+    {
+     "type": "code",
+     "title": "Project: Contact form",
+     "html": "<p>Build the contact page of Pixel Games. It checks the message and shows a <strong>preview</strong> of the email. No real email is sent: that needs a server and a mail service.</p><p>The form is ready in <code>index.php</code>, and the function <code>e</code> is in <code>tools.php</code>.</p><ol><li>Get <code>name</code>, <code>mail</code> and <code>msg</code> from <code>$_POST</code>. Use <code>??</code>, and trim them.</li><li>If the name is empty, add the error <code>Type a name.</code></li><li>If the email address is not right, add the error <code>Check email.</code></li><li>If the message has fewer than 10 characters, add the error <code>Write more.</code></li><li>After Send, show the errors above the form, and keep what the visitor typed in all three boxes.</li><li>If there are no errors, show the email preview <strong>in place of</strong> the form. Make every value safe with <code>e()</code>. For the message, use <code>nl2br</code> too.</li></ol><p>The preview for a message from Ana:</p><ul><li>An <code>h2</code> with <code>Email preview</code></li><li><code>To: shop@example.com</code></li><li><code>Reply to: ana@example.com</code></li><li><code>Subject: Message from Ana</code></li><li>The message</li></ul><p>Press Run after each job, and test it with right and wrong values.</p><p><strong>Extra challenge:</strong> when all the checks pass, show how many letters the message still needs.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "$errors = [];",
+      "",
+      "?>",
+      "<h1>Contact us</h1>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Email:",
+      "<input name=\"mail\">",
+      "</label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\">",
+      "</textarea></label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<p>Practice page:",
+      "no email is sent.</p>"
+     ],
+     "hint": "Do one job at a time. First the values and the three checks. Then $ok = $sent && !$errors; At the end, put if ($ok) with the preview and else with the errors and the form.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "has",
+       "selector": "form textarea[name=msg]",
+       "label": "The first visit shows the form",
+       "fail": "Show the form when nothing was sent."
+      },
+      {
+       "type": "code_has",
+       "pattern": "<form[^>]*\\bmethod\\s*=\\s*[\"']?(post|POST)\\b",
+       "flags": "",
+       "label": "The form uses POST",
+       "fail": "Keep <code>method=\"post\"</code> in the <code>form</code> tag, and read the values from <code>$_POST</code>."
+      },
+      {
+       "type": "shows",
+       "lacks": "Type a name",
+       "label": "The first visit shows no errors",
+       "fail": "Show the errors only after the form was sent: <code>$_POST !== []</code>"
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "   ",
+        "mail": "ana@example.com",
+        "msg": "Do you sell Lava Maze?"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Type a name.",
+         "label": "The page shows: Type a name.",
+         "fail": "The page must show <code>Type a name.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Check email",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Write more",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "A name made of spaces shows: Type a name.",
+       "fail": "Use <code>trim</code>, and then compare the name with <code>\"\"</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "mail": "ana@",
+        "msg": "Do you sell Lava Maze?"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Check email.",
+         "label": "The page shows: Check email.",
+         "fail": "The page must show <code>Check email.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Type a name",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "The address ana@ shows: Check email.",
+       "fail": "Use <code>filter_var</code> with <code>FILTER_VALIDATE_EMAIL</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "mail": "ana@example.com",
+        "msg": "123456789"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Write more.",
+         "label": "The page shows: Write more.",
+         "fail": "The page must show <code>Write more.</code>. Check the spelling."
+        }
+       ],
+       "label": "A message with 9 letters shows: Write more.",
+       "fail": "Use <code>strlen($msg) < 10</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "",
+        "mail": "",
+        "msg": ""
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Type a name.",
+         "label": "The page shows: Type a name.",
+         "fail": "The page must show <code>Type a name.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Check email.",
+         "label": "The page shows: Check email.",
+         "fail": "The page must show <code>Check email.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Write more.",
+         "label": "The page shows: Write more.",
+         "fail": "The page must show <code>Write more.</code>. Check the spelling."
+        }
+       ],
+       "label": "An empty form shows all three errors",
+       "fail": "Use three separate <code>if</code> lines, and a loop to show the errors."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana \"Ace\"",
+        "mail": "ana@",
+        "msg": "Is it <b>open</b> today?"
+       },
+       "checks": [
+        {
+         "type": "attr",
+         "selector": "input[name=name]",
+         "name": "value",
+         "value": "Ana \"Ace\"",
+         "label": "name keeps Ana \"Ace\"",
+         "fail": ""
+        },
+        {
+         "type": "attr",
+         "selector": "input[name=mail]",
+         "name": "value",
+         "value": "ana@",
+         "label": "mail keeps ana@",
+         "fail": ""
+        },
+        {
+         "type": "has",
+         "selector": "textarea",
+         "text": "Is it <b>open</b> today?",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "After a mistake, all three boxes keep their text",
+       "fail": "Use <code>value=\"<?= e($name) ?>\"</code> for the inputs. In the <code>textarea</code>, the text goes between the tags."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "mail": "ana@example.com",
+        "msg": "Do you sell Lava Maze?"
+       },
+       "checks": [
+        {
+         "type": "has",
+         "selector": "h2",
+         "text": "Email preview",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "To: shop@example.com",
+         "label": "The page shows: To: shop@example.com",
+         "fail": "The page must show <code>To: shop@example.com</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Reply to: ana@example.com",
+         "label": "The page shows: Reply to: ana@example.com",
+         "fail": "The page must show <code>Reply to: ana@example.com</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Subject: Message from Ana",
+         "label": "The page shows: Subject: Message from Ana",
+         "fail": "The page must show <code>Subject: Message from Ana</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Do you sell Lava Maze?",
+         "label": "The page shows: Do you sell Lava Maze?",
+         "fail": "The page must show <code>Do you sell Lava Maze?</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A right form shows the email preview",
+       "fail": "Check the five parts of the preview, and their words."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "mail": "ana@example.com",
+        "msg": "Do you sell Lava Maze?"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "form",
+         "min": 0,
+         "max": 0,
+         "label": "No form",
+         "fail": ""
+        }
+       ],
+       "label": "The preview takes the place of the form",
+       "fail": "Put the form in the <code>else</code> part."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "mail": "ana@example.com",
+        "msg": "1234567890"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Email preview",
+         "label": "The page shows: Email preview",
+         "fail": "The page must show <code>Email preview</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Write more",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "A message with 10 letters is long enough",
+       "fail": "The error is only for <strong>fewer</strong> than 10."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "<b>Ana</b>",
+        "mail": "ana@example.com",
+        "msg": "<i>Hello</i> there!"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "<b>Ana</b>",
+         "label": "The page shows: <b>Ana</b>",
+         "fail": "The page must show <code><b>Ana</b></code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "<i>Hello</i> there!",
+         "label": "The page shows: <i>Hello</i> there!",
+         "fail": "The page must show <code><i>Hello</i> there!</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "b",
+         "min": 0,
+         "max": 0,
+         "label": "No b",
+         "fail": ""
+        },
+        {
+         "type": "count",
+         "selector": "i",
+         "min": 0,
+         "max": 0,
+         "label": "No i",
+         "fail": ""
+        }
+       ],
+       "label": "HTML in the preview stays text",
+       "fail": "Use <code>e()</code> for the name, the email and the message."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "mail": "ana@example.com",
+        "msg": "First line\nSecond line"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p br",
+         "min": 1,
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "<br",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "The message keeps its line breaks",
+       "fail": "Use <code>nl2br(e($msg))</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$mail = $_POST[\"mail\"] ?? \"\";",
+      "$msg = $_POST[\"msg\"] ?? \"\";",
+      "$name = trim($name);",
+      "$mail = trim($mail);",
+      "$msg = trim($msg);",
+      "$sent = $_POST !== [];",
+      "$errors = [];",
+      "if ($name === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "$valid = filter_var(",
+      "  $mail,",
+      "  FILTER_VALIDATE_EMAIL",
+      ");",
+      "if (!$valid) {",
+      "  $errors[] = \"Check email.\";",
+      "}",
+      "if (strlen($msg) < 10) {",
+      "  $errors[] = \"Write more.\";",
+      "}",
+      "$ok = $sent && !$errors;",
+      "?>",
+      "<h1>Contact us</h1>",
+      "<?php if ($ok) { ?>",
+      "<h2>Email preview</h2>",
+      "<p>To: shop@example.com</p>",
+      "<p>Reply to:",
+      "<?= e($mail) ?></p>",
+      "<p>Subject: Message from",
+      "<?= e($name) ?></p>",
+      "<p><?= nl2br(e($msg)) ?></p>",
+      "<?php } else { ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($name) ?>\">",
+      "</label></p>",
+      "<p><label>Email:",
+      "<input name=\"mail\"",
+      " value=\"<?= e($mail) ?>\">",
+      "</label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($msg) ?></textarea>",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php } ?>",
+      "<p>Practice page:",
+      "no email is sent.</p>"
+     ],
+     "project": true,
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

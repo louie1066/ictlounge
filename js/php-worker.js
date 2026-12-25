@@ -11,7 +11,8 @@
    - PHP's files (/www) exist only in this worker's memory.
 
    Messages in:  { op: "load", module }  module: compiled PHP from an earlier worker on this page (then nothing is downloaded)
-                 { op: "run", id, files: { "index.php": "..." }, main, get, post, method, keep }  keep: leave files made by the last run
+                 { op: "run", id, files: { "index.php": "..." }, main, query, body, method, keep }  query and body: the raw text of a form
+                 ("game=Maze&qty=2"), read by PHP itself. keep: leave files made by the last run
    Messages out: { type: "progress", loaded, total }, { type: "starting" }, { type: "module", module }, { type: "ready", ms, version },
                  { type: "failed", message }, { type: "flood", id, html }, { type: "done", id, html, log, ms, memory, broken } */
 importScripts("vendor/php/php8.5.js" + self.location.search);
@@ -185,15 +186,15 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
       if (!d.keep || !php.FS.analyzePath("/www").exists) { wipe("/www"); }
       wipe("/cl");
       Object.keys(d.files || {}).forEach(function (name) { write(name, d.files[name]); });
-      php.FS.writeFile("/cl/in.json", JSON.stringify({ get: d.get || {}, post: d.post || {}, method: d.method === "POST" ? "POST" : "GET", main: main }));
+      php.FS.writeFile("/cl/in.json", JSON.stringify({ query: String(d.query || ""), body: String(d.body || ""), method: d.method === "POST" ? "POST" : "GET", main: main }));
     } catch (e) {
       post({ type: "done", id: d.id, html: "", log: "", ms: 0, memory: 0, broken: true });
       return;
     }
     // Superglobals only, so the learner's page starts with no variables of ours
     var code = "?><?php ini_set('html_errors', '1'); chdir('/www'); $_SERVER['cl'] = json_decode(file_get_contents('/cl/in.json'), true); " +
-      "$_GET = $_SERVER['cl']['get']; $_POST = $_SERVER['cl']['post']; $_REQUEST = $_POST + $_GET; $_SERVER['REQUEST_METHOD'] = $_SERVER['cl']['method']; " +
-      "$_SERVER['PHP_SELF'] = $_SERVER['SCRIPT_NAME'] = '/' . $_SERVER['cl']['main']; $_SERVER['QUERY_STRING'] = http_build_query($_GET); " +
+      "$_GET = $_POST = []; parse_str($_SERVER['cl']['query'], $_GET); parse_str($_SERVER['cl']['body'], $_POST); $_REQUEST = $_POST + $_GET; $_SERVER['REQUEST_METHOD'] = $_SERVER['cl']['method']; " +
+      "$_SERVER['PHP_SELF'] = $_SERVER['SCRIPT_NAME'] = '/' . $_SERVER['cl']['main']; $_SERVER['QUERY_STRING'] = $_SERVER['cl']['query']; " +
       "$_SERVER['cl'] = '/www/' . $_SERVER['cl']['main']; require (function () { $f = $_SERVER['cl']; unset($_SERVER['cl']); return $f; })();";
     // When memory runs out PHP ends with an exception here, so the call is made inside a promise
     Promise.resolve().then(function () { return php.ccall("pib_run", "number", ["string"], [code], { async: true }); }).catch(function () { broken = true; }).then(function () {

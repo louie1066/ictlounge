@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without htmlspecialchars the tags work. With it, they are only text</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What if a visitor types HTML?</text>
+  <text x="34" y="88" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The visitor types:</text>
+  <rect x="240" y="62" width="330" height="42" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="252" y="91" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">&lt;h1&gt;Ha ha&lt;/h1&gt;</text>
+  <rect x="16" y="124" width="296" height="280" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="162" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Not safe</text>
+  <rect x="40" y="178" width="248" height="52" rx="8" fill="#0b1220"/>
+  <text x="81.2 96.3 111.3 126.4 141.4 156.5 171.5 186.6 201.6 216.7 231.7" y="212.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#fcd34d">$name</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <path d="M164 236V256" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="34" y="264" width="260" height="120" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="164" y="344" font-size="54" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ha ha</text>
+  <rect x="328" y="124" width="296" height="280" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="162" font-size="26" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Safe</text>
+  <rect x="352" y="178" width="248" height="52" rx="8" fill="#0b1220"/>
+  <text x="370.6 385.7 400.8 415.8 430.8 445.9 460.9 476.0 491.0 506.1 521.1 536.2 551.2 566.3" y="212.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#7dd3fc">e</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#fcd34d">$name</tspan><tspan fill="#e2e8f0">);</tspan></text>
+  <path d="M476 236V256" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="346" y="264" width="260" height="120" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="476" y="332" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">&lt;h1&gt;Ha ha&lt;/h1&gt;</text>
+  <text x="320" y="440" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">e() is a short name for htmlspecialchars.</text>
+</svg>

@@ -474,7 +474,7 @@ def save(name, lessons):
         long_lines(l["id"], [s.get(k) for s in l["steps"] for k in ("code", "starter", "solution")] + [body for s in l["steps"] for k in ("files", "solution_files") for body in s.get(k, {}).values()])
         cards, marks = sum(len(s.get("terms", [])) for s in l["steps"]), sum((s.get("html", "") + s.get("after", "")).count("<!--term-->") for s in l["steps"])
         assert cards == marks, f"{l['id']}: {cards} cards, {marks} markers"
-    out = [{**l, "steps": [{k: v for k, v in s.items() if k not in ("sent", "error", "ended", "test_files") and v != []} for s in l["steps"]]} for l in lessons]
+    out = [{**l, "steps": [{k: v for k, v in s.items() if k not in ("sent", "error", "ended", "test_files", "visits") and v != []} for s in l["steps"]]} for l in lessons]
     (PC / name).write_text(json.dumps({"lessons": out}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(name, len(lessons), "lessons,", sum(len(l["steps"]) for l in lessons), "steps")
 
