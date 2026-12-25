@@ -123,6 +123,18 @@ JOBS[6] = [("insert-and-resize-a-picture", 5, ["pic:0", *size(False, w=6, h=4)])
            ("shapes-text-boxes-and-groups", 6, ["sel:This", "k:ArrowLeft", "c:shapes", "b:Star", "c:fill", "b:Yellow", "c:words", "f:t=New", "B:OK", *place(ha="abs", hp=11, vp=0.5), "sel:This", "k:ArrowLeft", "c:textbox", "f:t=Moon clock", "B:OK", *place(ha="abs", hp=11, vp=4), *panel("Group", "Star", "Text Box")]),
            ("charts-extracts-and-screenshots", 5, ["pic:0", *size(False, w=9, h=5.4), *wrap("Top"), *place(ha="center")]), ("charts-extracts-and-screenshots", 6, ["p:2", "c:excel", "b:The chart", *size(w=7), "p:4", "c:excel", "b:The cells", "p:11", "c:shot", "b:Screenshot", *size(w=8)]),
            ("section-6-quiz-and-exam-task", 9, [*margins(2, 2, 2, 2), "sel:Our red", "k:ArrowLeft", *pics("balloon"), *size(w=4.5, r=5), *turn("Flip Hor"), *wrap("Square"), *place(ha="right", hr="margin", vp=0), *corr(20, 20), *alt("A red and yellow balloon"), "sel:Saturday evening", "c:bold", "c:underline", *save("BALLOON")])]
+def mark(n): return ["c:bookmark", f"f:name={n}", "b:Add"]
+def link(to, at): return ["c:link", f"f:to={to}", f"f:{to}={at}", "B:OK"]
+W7, M7 = "https://larkmere-clocks.example/", "info@larkmere-clocks.example"
+JOBS[7] = [("replace-and-show-how-many", 6, ["c:find", "find:train", "put:tram", "tick:Match case", "tick:Find whole words only", "b:Replace All", "c:snip"]),
+           ("add-bookmarks", 5, ["sel:Prices", *mark("Prices")]), ("add-bookmarks", 6, ["sel:Opening times", *mark("Times"), "sel:Prices", *mark("Prices"), "sel:Clock Cafe", *mark("Cafe")]),
+           ("add-links", 5, ["sel:web page", "c:unlink", "sel:web page", *link("w", W7 + "tickets")]), ("add-links", 6, ["sel:the opening times", *link("b", "Times"), "sel:the cafe", *link("b", "Cafe"), "sel:our map", *link("f", "map.docx"), "sel:the museum", *link("m", M7)]),
+           ("test-edit-and-remove-links", 5, ["sel:the prices", *link("b", "Prices")]), ("test-edit-and-remove-links", 6, ["sel:web page", *link("w", W7 + "shop"), "sel:the museum", "c:unlink", "sel:the cafe", *link("b", "Cafe"), "c:openlink"]),
+           ("widows-and-orphans", 5, ["s:3", "k:Delete", "k:Delete", "c:all", "c:para", "x:wo", "B:OK"]), ("widows-and-orphans", 6, ["row:1,3", "c:para", "f:sa=8", "x:wo", "B:OK"]),
+           ("keep-things-together", 5, ["sel:The five", "c:para", "x:kn", "B:OK", "row:5,16", "c:para", "x:kn", "B:OK"]),
+           ("keep-things-together", 6, ["s:4", "k:Backspace", "s:4", "k:Delete", "k:Delete", "sel:Next month", "c:para", "x:kn", "B:OK"]),
+           ("section-7-quiz-and-exam-task", 9, ["sel:hole", "t:whole", "sel:visiters", "t:visitors", "sel:form April", "t:from April", "c:find", "find:frog", "put:toad", "b:Replace All", "c:snip", "b:Close", "sel:2 of", *["k:Shift+ArrowLeft"] * 3, "c:sup", "sel:Garden Rules", *mark("Rules"), "sel:wooden steps", *link("b", "Rules"),
+             "sel:write to us", *link("m", "garden@fern-hall.example"), "sel:web page", *link("w", "https://fern-hall.example/moss"), "row:4,7", "c:para", "x:kn", "B:OK", *save("MOSS")])]
 async def main():
     bad = n = 0
     async with async_playwright() as p:

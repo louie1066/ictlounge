@@ -9,7 +9,7 @@ from make_word_igcse_diagrams import ALT
 
 WC = Path(__file__).resolve().parent.parent / "content" / "word-igcse"
 B = "../word-course/"
-BUILT = {1: "section-1-set-up-the-document", 2: "section-2-house-styles", 3: "section-3-columns-and-breaks", 4: "section-4-paragraphs-tabs-and-lists", 5: "section-5-tables-the-exam-way", 6: "section-6-images-and-other-objects"}   # section number -> its picture
+BUILT = {1: "section-1-set-up-the-document", 2: "section-2-house-styles", 3: "section-3-columns-and-breaks", 4: "section-4-paragraphs-tabs-and-lists", 5: "section-5-tables-the-exam-way", 6: "section-6-images-and-other-objects", 7: "section-7-links-and-proofing"}   # section number -> its picture
 HALF = set()   # sections with lessons but no notes page and practice files yet
 PRACTICE = {   # section number -> (practice file, files to import, text)
     1: ("cave.rtf", [], "It is the source file of the exam task in this section, before any change."),
@@ -18,6 +18,7 @@ PRACTICE = {   # section number -> (practice file, files to import, text)
     4: ("section-4-practice.docx", [], "It is the leaflet of the exam task in this section, before any change."),
     5: ("section-5-practice.docx", ["kites.csv"], "It is the notice of the exam task in this section, before any change. The .csv file has the data for the table."),
     6: ("section-6-practice.docx", ["balloon.png"], "It is the page of the exam task in this section, before any change. The picture is in its own file."),
+    7: ("section-7-practice.docx", [], "It is the guide of the exam task in this section, before any change."),
 }
 SECTIONS = [
     ("Set Up the Document", "Open the source file, save it as the right type, and add automatic headers, footers and page numbers."),

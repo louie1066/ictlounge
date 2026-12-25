@@ -791,6 +791,8 @@
     if (env.has("snip")) {
       ui.button(null, "snip", "Screenshot", "Take a screenshot of the open box", function () {
         var t = env.toolBox.hidden ? "" : env.toolBox.getAttribute("aria-label"), codes = env.root.querySelector('.wd-rb-codes[aria-pressed="true"]');
+        var done = !env.toolBox.hidden && /All done\. (\d+)/.exec(env.toolBox.textContent);
+        if (done) { t += ": " + done[1] + (done[1] === "1" ? " change" : " changes"); }   // the number that Word shows after Replace All
         if (!t && codes) { t = "Field codes"; }
         if (!t) { env.say("Open a box first. Then the screenshot can show it.", true); return; }
         env.jobs.snips = (env.jobs.snips || []).filter(function (x) { return x !== t; }).concat([t]);
@@ -1145,12 +1147,13 @@
     if (env.has("para")) {
       ui.button(row, "para", "Paragraph box", "Paragraph", function () {
         if (env.focused()) { env.readSel(); }
+        var all = function (k, v) { var l = env.touched(); return (l.length ? l : [env.herePara()]).every(function (p) { return !!W.readPara(p.f)[k] === v; }); };   // a tick only if all the selected paragraphs have it
         var o = firstPara(env), g = place(o), sp = o.li ? "hang" : g.first < 0 ? "hang" : g.first > 0 ? "first" : "none", by = o.li ? g.hang : Math.abs(g.first);
         ui.form("Paragraph", [{ k: "al", label: "Alignment", type: "pick", v: o.al, opts: [["left", "Left"], ["center", "Centered"], ["right", "Right"], ["justify", "Justified"]], sub: "Indents and Spacing" },
           { k: "il", label: "Left", type: "num", v: r2(o.li ? g.left - g.hang : g.left + Math.min(0, g.first)), unit: "cm", max: 12, sub: "Indentation" }, { k: "ir", label: "Right", type: "num", v: o.ir, unit: "cm", max: 12 },
           { k: "sp", label: "Special", type: "pick", v: sp, opts: [["none", "(none)"], ["first", "First line"], ["hang", "Hanging"]], change: function (q) { if (q.sp.value !== "none" && !(Number(q.by.value) > 0)) { q.by.value = "1.27"; } if (q.sp.value === "none") { q.by.value = ""; } } }, { k: "by", label: "By", type: "text", v: by ? r2(by) : "" },
           { k: "sb", label: "Before", type: "num", v: o.sb, unit: "pt", max: 200, sub: "Spacing" }, { k: "sa", label: "After", type: "num", v: o.sa, unit: "pt", max: 200 }, { k: "ls", label: "Line spacing: Multiple, at", type: "num", v: o.ls, min: 0.5, max: 6 }].concat(!env.has("flow") ? [] : [
-            { k: "wo", label: "Widow/Orphan control", type: "tick", v: !o.nw, sub: "Line and Page Breaks" }, { k: "kn", label: "Keep with next", type: "tick", v: o.kn }, { k: "kl", label: "Keep lines together", type: "tick", v: o.kl }]), function (v) {
+            { k: "wo", label: "Widow/Orphan control", type: "tick", v: all("nw", false), sub: "Line and Page Breaks" }, { k: "kn", label: "Keep with next", type: "tick", v: all("kn", true) }, { k: "kl", label: "Keep lines together", type: "tick", v: all("kl", true) }]), function (v) {
           var n = r2(Number(v.by) || 0);
           each(env, function (q) {
             q.al = v.al; q.ir = r2(v.ir); q.sb = v.sb; q.sa = v.sa; q.ls = v.ls;

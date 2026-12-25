@@ -303,6 +303,37 @@ def put_picture(p, t, look, own):
 EXTRA_RUNS.append(put_picture)
 
 
+def put_link(p, t, look, own):
+    """A link as a real w:hyperlink, and a bookmark as w:bookmarkStart and w:bookmarkEnd around its words."""
+    from urllib.parse import unquote
+    v = words(look)
+    if "bm" in v:
+        n = str(1 + len(list(p.part.document.element.iter(qn("w:bookmarkStart")))))
+        element("w:bookmarkStart", p._p, id=n, name=v["bm"])
+        r = p.add_run(t)
+        font(r.font, " ".join(w for w in own.split() if not w.startswith("bm:")))
+        element("w:bookmarkEnd", p._p, id=n)
+        return True
+    if "lk" not in v:
+        return False
+    to, _, at = v["lk"].partition(",")
+    at = unquote(at)
+    h = OxmlElement("w:hyperlink")
+    if to == "b":
+        h.set(qn("w:anchor"), at)
+    else:
+        h.set(qn("r:id"), p.part.relate_to(("mailto:" if to == "m" else "") + at, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", is_external=True))
+    r = p.add_run(t)
+    font(r.font, " ".join(w for w in own.split() if not w.startswith("lk:")))
+    r.font.color.rgb, r.font.underline = RGBColor.from_string("0563C1"), True
+    p._p.append(h)
+    h.append(r._r)
+    return True
+
+
+EXTRA_RUNS.append(put_link)
+
+
 def build(page, title, name):
     """A finished page as a real Word document."""
     d, x = new_document(title), read(page)
@@ -531,6 +562,13 @@ def section_6():
     step = exam(6)
     build(step["doc"], "Windmill Hill Balloon Club (practice)", "section-6-practice.docx")
     build(step["finish"], "Windmill Hill Balloon Club (model answer)", "section-6-model-answer.docx")
+
+
+def section_7():
+    """Fern Hall Moss Garden, before and after."""
+    step = exam(7)
+    build(step["doc"], "Fern Hall Moss Garden (practice)", "section-7-practice.docx")
+    build(step["finish"], "Fern Hall Moss Garden (model answer)", "section-7-model-answer.docx")
 
 
 if __name__ == "__main__":
