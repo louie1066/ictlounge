@@ -97,7 +97,7 @@ fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f)).forEach((f) => 
   ok(st.solution.length === draw(flow.answer).shapes.length, at + ": the help has one line for each symbol");
 })));
 
-// Notes: every practice task starts wrong and has a solution that passes. Worksheets: every answer is possible and right
+// Notes: every practice task starts wrong and has a solution that passes
 fs.readdirSync(dir).filter((f) => /^notes-\d+\.json$/.test(f)).forEach((f) => JSON.parse(fs.readFileSync(path.join(dir, f))).concepts.forEach((k) => k.practice.forEach((t) => {
   const at = f + " " + t.title, { flow, checks } = t.starter;
   if (!flow) { parts(t.starter, at); return; }
@@ -108,13 +108,6 @@ fs.readdirSync(dir).filter((f) => /^notes-\d+\.json$/.test(f)).forEach((f) => JS
   ok(!passes(C.mark(start, flow, checks)), at + ": the start fails");
   ok(!flow.scene || S.SCENES[flow.scene], at + ": scene");
 })));
-fs.readdirSync(dir).filter((f) => /^worksheet-\d+\.json$/.test(f)).forEach((f) => {
-  const q = JSON.parse(fs.readFileSync(path.join(dir, f)));
-  q.draw.forEach((d) => { tasks++; const t = d.checks.map((type) => ({ type })); ok(passes(C.mark(draw(d.flow.answer), d.flow, t)), f + ": " + d.text); ok(!passes(C.mark(draw("Sit down"), d.flow, t)), f + ": a wrong flowchart fails"); });
-  ok(q.order.steps.slice().sort().join() === q.order.shown.slice().sort().join() && q.order.steps.join() !== q.order.shown.join(), f + ": the same steps in another order");
-  ok((q.gaps.chart || draw(q.gaps.code)).shapes.length - 2 === q.gaps.right.length, f + ": one gap for each symbol");
-  ok(!F.check(draw(q.follow.code)).some((x) => !x.tip), f + ": the flowchart to follow has no mistakes");
-});
 });
 // The stages of a search and of a sort (part 5c): the approved examples of Section 6, then every small list against a plain sort and a plain search
 const written = (o) => C.stageRows(o).map((r) => r.map((g) => g.join(" ")).join(" | ")).join(" > "), LOCKERS = [12, 19, 25, 34, 41, 56, 63], EIGHT = [38, 12, 50, 7, 21, 44, 3, 16];

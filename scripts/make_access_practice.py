@@ -18,6 +18,7 @@ from make_access_section6 import VOLUNTEERS
 from make_access_section7 import BOOKINGS
 from make_access_section8 import SALES
 from make_access_section9 import BOOKED, BOOKED_DONE, BOOKED_LINK, COTTAGES
+from make_access_section10 import LOANS_DONE, LOANS_PLAIN, TOY_LINK, TOYS_DONE, TOYS_PLAIN
 
 OUT = Path(__file__).resolve().parent.parent / "files" / "access-course"
 LIB = Path.home() / ".cache" / "jackcess-5.3.0"
@@ -51,7 +52,7 @@ def make(name, *tables, link=None):   # link: [table, primary key, table, foreig
         for n, kind, *more in t["fields"]:
             x = more[0] if more else {}
             lines.append("\t".join(["FIELD", n, kind, str(x.get("size", "")), x.get("format", ""), x.get("desc", ""), "1" if x.get("required") else "", x.get("default", ""), x.get("rule", ""), x.get("message", ""), ";".join(x.get("list", [])), "1" if x.get("only") else ""]))
-        key = t.get("key") or next((f[0] for f in t["fields"] if f[1] == "auto"), None)
+        key = t["key"] if "key" in t else next((f[0] for f in t["fields"] if f[1] == "auto"), None)   # "" for no primary key
         lines += [f"KEY\t{key}"] if key else []
         lines += ["ROW\t" + "\t".join(cell(v) for v in r) for r in t["rows"]]
     lines += ["LINK\t" + "\t".join(link[:4])] if link else []
@@ -118,7 +119,12 @@ def section_9():   # the model answer has the relationship. Its query is in a PD
     make("section-9-model-answer", COTTAGES, BOOKED_DONE, link=BOOKED_LINK)
 
 
-SECTIONS = {1: section_1, 2: section_2, 3: section_3, 4: section_4, 5: section_5, 6: section_6, 7: section_7, 8: section_8, 9: section_9}
+def section_10():   # both tables with their records, but no keys, no rules, no relationship, and one wrong age. The queries, the form and the report are in a PDF
+    make("section-10-practice", TOYS_PLAIN, LOANS_PLAIN)
+    make("section-10-model-answer", TOYS_DONE, LOANS_DONE, link=TOY_LINK)
+
+
+SECTIONS = {1: section_1, 2: section_2, 3: section_3, 4: section_4, 5: section_5, 6: section_6, 7: section_7, 8: section_8, 9: section_9, 10: section_10}
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     CLASSES = tool()

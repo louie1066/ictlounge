@@ -384,7 +384,7 @@ def lessons():
                      "<p>If you share your talk online, leave out your home address and phone number, and ask people before you use a photo of them.</p>"},
             {"type": "learn", "title": "What next?",
              "html": "<p>Well done! You can now plan, build and give a whole talk. Choose what to learn next:</p>"
-                     "<ul><li><a href=\"../access-course/index.html\"><strong>Access Basic</strong></a>: databases for beginners. Keep lists in order and find things in them. More sections are on the way.</li><li><a href=\"../word-course/index.html\"><strong>Word Basic</strong></a>: letters, guides and reports.</li>"
+                     "<ul><li><a href=\"../access-course/index.html\"><strong>Access Basic</strong></a>: databases for beginners. Keep lists in order and find things in them.</li><li><a href=\"../word-course/index.html\"><strong>Word Basic</strong></a>: letters, guides and reports.</li>"
                      "<li><a href=\"../excel-course/index.html\"><strong>Excel Basic</strong></a>: spreadsheets for beginners. Add up numbers and make more charts.</li><li><a href=\"../html-course/index.html\"><strong>HTML Basic</strong></a>: build your first web pages.</li><li><a href=\"../powerpoint-igcse/index.html\"><strong>PowerPoint Intermediate (for IGCSE ICT)</strong></a>: turn text files into slides, with exam-style tasks. More sections are on the way.</li></ul>"
                      "<p>Click <strong>Finish lesson</strong> to get your certificate.</p>"},
         ]})

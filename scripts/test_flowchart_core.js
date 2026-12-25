@@ -128,6 +128,11 @@ examples.forEach(function (ex) {
     same(see(Pics.fromFrames(c, list, list.length - 1)), g, ex.id + ": the same picture in a lesson");
   });
 });
+// Two pictures with one name: the second would replace the first in every lesson, so each name is used once
+const code = require("fs").readFileSync(path.join(__dirname, "../js/flowchart-scenes.js"), "utf8"), top = code.indexOf("const SCENES = {"), list = code.slice(top, code.indexOf("\n  };", top));
+const names = Array.from(list.matchAll(/^    (\w+): /gm)).concat(Array.from(code.matchAll(/^\s*SCENES\.(\w+) = /gm))).map(m => m[1]);
+same(names.filter((x, i) => names.indexOf(x) !== i), [], "each picture name is used once");
+same(names.length, Object.keys(Pics.SCENES).length, "the name check finds every picture");
 const odd = F.fromPseudocode(examples[0].code); odd.scene = "ride";
 same(F.clean(JSON.parse(JSON.stringify(odd))).scene, "ride", "the picture is saved in the file");
 ok(!("scene" in F.clean(Object.assign({}, odd, { scene: "<img>" }))), "a strange picture name is dropped");

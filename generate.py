@@ -50,7 +50,13 @@ CATEGORIES = {
 }
 # Courses hidden from visitors while Mark checks them. Their pages still build, so the direct address works (with noindex),
 # but no menu, home page link, search, site map or Blast Off Quiz points to them. Empty the set to show them again.
-HIDDEN_COURSES = {"igcse-cs"}
+HIDDEN_COURSES = {"igcse-cs",
+                  # Non-basic coding courses (25 Dec 2026)
+                  "logo-course-2", "html-course-2", "sql-course-2", "sql-course-3", "php-course-2", "python-course-2",
+                  "logic-course-2", "flowchart-course-2",
+                  # Tobbo parts 3 and 4, and every Excel course except Excel Basic (25 Dec 2026)
+                  "blocks-course-3", "blocks-course-4", "excel-igcse", "excel-advanced", "excel-expert"}
+HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
 # A topic links to its first built lesson, or to its heading on the course page until the lesson exists.
@@ -484,7 +490,7 @@ def hidden_lesson_pages():
 def is_hidden(href):
     """True for the address (from the site root) of a page that belongs to a hidden course."""
     href = href.split("#")[0]
-    return href.split("/")[0] in HIDDEN_COURSES or href in hidden_lesson_pages()
+    return href == HIDDEN_LIST_PAGE or href.split("/")[0] in HIDDEN_COURSES or href in hidden_lesson_pages()
 
 
 def drop_hidden_links(path, text):
@@ -499,6 +505,8 @@ def drop_hidden_links(path, text):
 
     text = re.sub(r'<li><a href="([^"]*)"[^>]*>(?:(?!</li>).)*</li>\s*', lambda m: "" if hidden(m[1]) else m[0], text, flags=re.S)
     text = re.sub(r'(?:<h2>Learn how it works</h2>\s*)?(?:<p>These lessons explain[^<]*</p>\s*)?<ul>\s*</ul>\s*', "", text)
+    # A "Next course" button to a hidden course goes altogether (its class comes before its href).
+    text = re.sub(r'<a class="quiz-button[^"]*" href="([^"]*)"[^>]*>(?:(?!</a>).)*</a>', lambda m: "" if hidden(m[1]) else m[0], text, flags=re.S)
     return re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', lambda m: m[2] if hidden(m[1]) else m[0], text, flags=re.S)
 
 
@@ -911,7 +919,7 @@ PYTHON_CARDS = [
 def python_courses():
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
-    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
+    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key) and key not in HIDDEN_COURSES]
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
@@ -1003,7 +1011,7 @@ def skills_groups():
     built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
-        cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys]
+        cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys if key not in HIDDEN_COURSES]
         out.append((heading, program, cards or [("", f"{program} Basic", "Coming soon", SOON_ICON, False)]))
     return out
 
@@ -2566,7 +2574,7 @@ def home_course_list(lesson_counts):
     built = {card[0]: (card[0], card[1], card[3]) for card in python_courses()}
     science = [(sub, [built[k] for k in keys if k in built]) for sub, keys in dict(COURSE_SUBGROUPS)["Computer Science"]]
     science = [(sub, items) for sub, items in science if items]
-    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE)) if course]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE)) if course and key not in HIDDEN_COURSES]
     by_key = {row[0]: row for row in office}
     skills = [(program, [by_key[k] for k in keys if k in by_key]) for _, keys, program in SKILLS_GROUPS]
     skills = [(program, items) for program, items in skills if items]
@@ -3015,7 +3023,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             categories += f'<li><a href="{timeline_url(tl)}">{tl["title"]}</a><ul>{steps}</ul></li>'
         sections.append(f'<li><a href="blog/index.html">Blog</a><ul>{categories}</ul></li>')
     for course in PYCOURSES:
-        if not course:
+        if not course or course["slug"] in HIDDEN_COURSES:
             continue
         groups = "".join(
             f'<li>Section {sec["number"]}: {esc(sec["title"])}<ul>'
@@ -3023,7 +3031,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             for sec in course["sections"] if sec["lessons"])
         sections.append(f'<li><a href="{course["slug"]}/index.html">{esc(course["crumb"])}</a><ul>{groups}</ul></li>')
     for bc in (BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4):
-        if not bc:
+        if not bc or bc["slug"] in HIDDEN_COURSES:
             continue
         items = "".join(f'<li><a href="{bc["slug"]}/{s["id"]}.html">Section {s["number"]}: {esc(s["title"])}</a></li>' for s in bc_built(bc))
         sections.append(f'<li><a href="{bc["slug"]}/index.html">{esc(bc["crumb"])}</a>{f"<ul>{items}</ul>" if items else ""}</li>')
@@ -6726,10 +6734,10 @@ PHPCOURSE = {}
 PHPCOURSE2 = {}
 # Logic Gates Basic "Build Circuits That Decide" (/logic-course/, 23 Dec 2026): the same lesson player with "lang" "logic" (js/logic-course.js, which needs
 # js/logic-expression.js). Code steps are circuits to build: "logic" gives the switches, the gate buttons, a starting circuit and the answer, and checks are
-# the LOGIC_CHECK_TYPES. Any step can show a "circuit", a "table" step is a truth table to tap in and a "write" step is an expression to write. A section can have a "worksheet" (two PDF files).
+# the LOGIC_CHECK_TYPES. Any step can show a "circuit", a "table" step is a truth table to tap in and a "write" step is an expression to write.
 LOGICCOURSE = {}
 # Logic Gates Advanced (/logic-course-2/, 23 Dec 2026): the same player and board with all six gates, to the standard of Cambridge IGCSE Computer Science 0478,
-# topic 10. Its worksheets have "gates": all six (js/logic-course.js, initWorksheet), and its start page has a "Check what you know" quiz on Basic.
+# topic 10. Its start page has a "Check what you know" quiz on Basic.
 LOGICCOURSE2 = {}
 # Flowcharts Basic "Draw It, Run It" (/flowchart-course/, 24 Dec 2026): "lang" "flow" (js/flowchart-course.js, with the board of the Flowchart Creator). Any step
 # can show a "watch", "grow" or "chart" (see pc_flowart), and code steps are flowcharts to draw: "flow" gives the answer and what Submit tests.
@@ -7244,6 +7252,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a saved check needs a base with \"save\"")
                         if check["type"] == "relationship":
                             has = {(t["name"], f[0]) for t in step["base"]["tables"] for f in t["fields"]}
+                            made = {c["name"] for c in step["checks"] if c["type"] == "object_saved"} if step["base"].get("create") else set()   # a table that the learner makes in this task
+                            has |= {(c.get("table"), c["name"]) for c in step["checks"] if c["type"] == "field" and c.get("table") in made}
                             if not (step["base"].get("relate") and len(check.get("by", [])) == 2 and {(check.get("one"), check["by"][0]), (check.get("many"), check["by"][1])} <= has):
                                 sys.exit(f"{where}: a relationship check needs a base with \"relate\", and \"one\", \"many\" and \"by\" with fields of these tables")
                             continue
@@ -8501,30 +8511,6 @@ def pc_logic_practice(part):
     return pc_circuit(part.get("circuit")) + f'<div data-lb-practice="{esc(json.dumps({"logic": part["logic"], "checks": part["checks"]}))}"></div>'
 
 
-def pc_worksheet_online(section):
-    """Logic Gates and Flowcharts: the worksheet as questions on the notes page (js/logic-course.js, initWorksheet; js/flowchart-course.js, worksheet). course.json "worksheet": {"online": "worksheet-1.json"}."""
-    ws = section.get("worksheet") or {}
-    if not ws.get("online"):
-        return ""
-    flow = section["course"]["lang"] == "flow"
-    data = json.loads((ROOT / "content" / section["course"]["slug"] / ws["online"]).read_text(encoding="utf-8"))
-    return ('<section class="lesson-card pc-notes-card lb-sheet-card" id="worksheet" aria-labelledby="worksheet-title"><h2 id="worksheet-title">Worksheet</h2>'
-            '<p>Answer the questions here, then press <strong>Check my answers</strong>. Your answers are kept in this browser.</p>'
-            f'<div class="lb-sheet" data-{"fa" if flow else "lb"}-sheet="{esc(json.dumps(data))}" data-key="computelounge-{"flowcharts" if flow else "logicgates"}-sheet-{section["course"]["slug"]}-{section["number"]}">'
-            f'<noscript><p class="tool-noscript">The questions need JavaScript. You can print the <a href="../files/{esc(ws["file"])}">worksheet (PDF)</a> instead.</p></noscript></div></section>\n')
-
-
-def pc_worksheet(section):
-    """Logic Gates and Flowcharts: the printable worksheet of a section and its answers (course.json "worksheet": {"file", "answer"}, PDF files in files/)."""
-    ws = section.get("worksheet")
-    if not ws:
-        return ""
-    return ('<div class="xl-files"><p>Do the worksheet on this page, or print it to practise on paper.</p><p class="quiz-buttons xl-files-buttons">'
-            + ('<a class="quiz-button" href="#worksheet">Do the worksheet here</a>' if ws.get("online") else "") +
-            f'<a class="quiz-button pdf-secondary" href="../files/{esc(ws["file"])}" target="_blank" rel="noopener">Worksheet (PDF)</a>'
-            f'<a class="quiz-button pdf-secondary" href="../files/{esc(ws["answer"])}" target="_blank" rel="noopener">Answers (PDF)</a></p></div>\n')
-
-
 def pc_deck(deck):
     """Example slides in a lesson or notes page: js/powerpoint-course.js turns them into slides to work on (nothing is saved)."""
     return (f'<div class="ppt-example" data-ppt-deck="{esc(json.dumps(deck))}">{pc_deck_static(deck, "Example slides")}'
@@ -8595,8 +8581,9 @@ def pc_base_static(base):
         else:
             out += "<dl>" + "".join(f'<div><dt>{esc(l)}</dt><dd>{val(t["rows"][0], i) if t.get("rows") else ""}</dd></div>' for i, l in boxes) + f'</dl><p class="acc-viewnote">Record 1 of {len(t.get("rows", []))}</p></div>\n'
     for r in base.get("reports", []) if base.get("report") else []:   # a report: its title, its headings, and its design in words
-        t = next((t for t in base["tables"] if t["name"] == r["of"]), None) or next(t for t in base["tables"] if t["name"] == next(q["of"] for q in base["queries"] if q["name"] == r["of"]))
-        names = [x[0] for x in t["fields"]]
+        src = r["of"] if any(t["name"] == r["of"] for t in base["tables"]) else next(q for q in base["queries"] if q["name"] == r["of"])   # a table, or a query
+        of = src if isinstance(src, str) else src["of"]
+        names = [c[0] for c in src["grid"]] if isinstance(of, list) else next([x[0] for x in t["fields"]] for t in base["tables"] if t["name"] == of)   # a query on two tables: the fields of its grid
         cols = [(names.index(c[0]), (c[1] if len(c) > 1 else {}).get("label", c[0])) for c in (x if isinstance(x, list) else [x] for x in r.get("columns", names))]
         sort = " and then ".join(s[0] + (" (descending)" if s[1:] == ["desc"] else "") for s in r.get("sort", []))
         words = [f'Record source: {r["of"]}'] + [f'Groups: {r.get("group")}'] * bool(r.get("group")) + [f"Sorted by: {sort}"] * bool(sort) + [f"{how} of {f}" for f, how in r.get("totals", [])] + ["Page: " + ("landscape" if r.get("landscape") else "portrait")]
@@ -9354,11 +9341,10 @@ def pycourse_notes_content(section):
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(section["course"]["crumb"])}</a> / '
              f'<span aria-current="page">Section {section["number"]} notes</span>')
     toc = "".join(f'<li><a href="#{c["id"]}">{esc(c["title"])}</a></li>' for c in notes["concepts"])
-    toc += '<li><a href="#worksheet">Worksheet</a></li>' if (section.get("worksheet") or {}).get("online") else ""
     first = section["lessons"][0]["id"] if section["lessons"] else ""
     concepts = "\n".join(pc_notes_concept(section, c, n) for n, c in enumerate(notes["concepts"], 1))
-    # the bottom breadcrumb goes inside the last white card, whichever card that is (a concept or the online worksheet)
-    cards, end, after = f'{concepts}\n{pc_worksheet_online(section)}'.rpartition("</section>")
+    # the bottom breadcrumb goes inside the last white card
+    cards, end, after = f'{concepts}\n'.rpartition("</section>")
     cards += f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n' + end + after
     return (
         '<div class="lesson-layout">\n<article class="lesson pc-notes" data-pc-notes>\n'
@@ -9391,7 +9377,7 @@ def pycourse_notes_content(section):
            '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.') + '</p>\n'
         '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'
         + (f'<a class="quiz-button pdf-secondary" href="{first}.html">Go to the lessons</a>' if first else "") + '</p>\n'
-        + pc_practice_files(section) + pc_worksheet(section) +
+        + pc_practice_files(section) +
         f'<nav class="pc-notes-toc" aria-labelledby="pc-toc-title"><h2 id="pc-toc-title" class="pc-notes-toc-title">In these notes</h2><ul>{toc}</ul></nav>\n'
         '</section>\n'
         f'{cards}'
@@ -9883,6 +9869,18 @@ def main():
         nav_active="", content=not_found_content(), path=None,
         extra_head=f'<base href="{SITE_URL}/">\n  <meta name="robots" content="noindex">\n  ',
     ))
+    # Mark's list of hidden courses, to open each one and check it. Not in menus, search or the sitemap (see is_hidden).
+    hidden_rows = "".join(
+        f'<li><a href="{c["slug"]}/index.html">{esc(c["crumb"])}</a></li>'
+        for c in PYCOURSES + [BLOCKSCOURSE, BLOCKSCOURSE2, BLOCKSCOURSE3, BLOCKSCOURSE4] if c and c["slug"] in HIDDEN_COURSES)
+    hidden_rows += "".join(f'<li><a href="{k}/index.html">{esc(v[0])}</a></li>' for k, v in CATEGORIES.items() if k in HIDDEN_COURSES)
+    write(OUT_DIR / HIDDEN_LIST_PAGE, render_page(
+        template, root="", title="Hidden courses | Compute Lounge",
+        description="Courses that are hidden from visitors while they are being checked. This page is not listed anywhere on Compute Lounge.",
+        nav_active="", path=None, extra_head='<meta name="robots" content="noindex">\n  ',
+        content=static_card("Hidden courses", '<h1>Hidden courses</h1><p class="lead">Open a course to check it.</p>'
+                            f'<ul class="sitemap">{hidden_rows}</ul>\n', static_side(None)),
+    ))
     add_git_lastmod(paths)   # dates for the pages that have none yet, from git history (see add_git_lastmod)
     write(OUT_DIR / "sitemap.xml", sitemap_xml([p for p in paths if not is_hidden(p)], page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
@@ -9894,7 +9892,11 @@ def main():
     # Cloudflare serves files by their exact name (html_handling "none" in wrangler.jsonc), so each folder address needs a
     # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
     folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
-    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders))
+    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
+          # the course worksheets were removed (25 Dec 2026): their old PDF addresses go to the notes page of that section
+          + "".join(f"/files/{c}/section-{n}-{kind}.pdf /{c}/section-{n}-notes.html 301\n"
+                    for c, last in (("logic-course", 4), ("logic-course-2", 5), ("flowchart-course", 4), ("flowchart-course-2", 5))
+                    for n in range(1, last + 1) for kind in ("worksheet", "answers")))
 
     # Browsers and search engines ask for /favicon.ico whatever the page's <link> tags say.
     shutil.copy(ROOT / "images" / "brand" / "favicon.ico", OUT_DIR / "favicon.ico")
