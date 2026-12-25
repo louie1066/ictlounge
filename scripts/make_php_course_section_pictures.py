@@ -45,5 +45,15 @@ p.rect(254, 176, 206, 82, GREY, 12); p.text(357, 227, "Full price", 30, True)
 p.text(240, 306, "The page chooses what to show", 24, True, fill=LINE)
 c.add(4, "section-4-decisions.svg", p)
 
+# 5 Loops
+p = Pic("A for loop with one echo line has an arrow going round it. It makes a list with four rows: Level 1, Level 2, Level 3 and Level 4.")
+p.code(16, 92, 226, ["for (...) {", "  echo $row;", "}"], 21)
+p.path("M60 84C60 34 198 34 198 72", PURPLE[1], sw=5); p.line("M198 70V82")
+p.line("M250 146H282")
+for k in range(4):
+    p.rect(292, 40 + k * 56, 172, 46, BLUE if k % 2 else GREEN, 8); p.text(378, 72 + k * 56, f"Level {k + 1}", 24, True)
+p.text(240, 312, "Write it once, repeat it", 24, True, fill=LINE)
+c.add(5, "section-5-loops.svg", p)
+
 if __name__ == "__main__":
     c.patch()

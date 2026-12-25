@@ -1,6 +1,6 @@
 """Tests PHP Basic in real PHP, in Chrome: python3 generate.py first, then python3 scripts/test_php_course.py [section number]
 - every task: the starter must fail and the solution must pass every check
-- every example and prediction: no error, or the one named in "error"; the HTML in "sent" must match exactly
+- every example and prediction: no error, or the one named in "error" (an endless loop: how it "ended", such as "flood"); the HTML in "sent" must match exactly
 - every notes example and solution: no error; every notes starter: it must not already give the solution's page
 Needs Playwright and Google Chrome."""
 import functools
@@ -18,7 +18,7 @@ RUN = """([code, checks]) => new Promise(done => {
   const job = { files: { 'index.php': code }, main: 'index.php' };
   PhpRun.run(job, r => {
     if (!checks) { done(r); return; }
-    PhpRun.mark(checks, job, r, HtmlCourse.runChecks, m => done({ ...r, marks: m.map(x => x.ok), help: PhpRun.help(r.errors, job.files), tips: PhpRun.tips(code, r.html) }));
+    PhpRun.mark(checks, job, r, HtmlCourse.runChecks, m => done({ ...r, marks: m.map(x => x.ok), help: PhpRun.help(r.errors, job.files), tips: PhpRun.tips(code, r.ended ? undefined : r.html, !!r.ended) }));
   });
 })"""
 
@@ -62,7 +62,7 @@ def main(numbers):
                         r = page.evaluate(RUN, [code, None])
                         count += 1
                         levels = [e["level"] for e in r["errors"]]
-                        if levels != ([s["error"]] if s.get("error") else []) or r["ended"]:
+                        if levels != ([s["error"]] if s.get("error") else []) or r["ended"] != s.get("ended", ""):
                             say(where, f"errors {levels} {r['ended']} in {code!r}")
                         if s.get("sent") is not None and r["html"] != s["sent"]:
                             say(where, f"sent {r['html']!r}, not {s['sent']!r}")

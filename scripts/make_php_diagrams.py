@@ -510,8 +510,114 @@ def section_4():
     write("php-if-or-match.svg", "Use if for questions and match for a list of exact values", parts)
 
 
+def section_5():
+    F = lambda a, b, c: [("for ", PH), ("(", PUN), (a, V), ("; ", PUN), (b, V), ("; ", PUN), (c, V), (") {", PUN)]   # noqa: E731
+    note = lambda y, words, s=21: text(320, y, words, size=s, bold=True)   # noqa: E731
+
+    # 1. Five lines or one loop
+    parts = [text(320, 42, "Write it once, repeat it 5 times", size=26, bold=True), box(16, 62, 608, 170, RED, rx=12), box(16, 250, 608, 136, GREEN, rx=12),
+             text(36, 92, "Without a loop: 5 lines", size=21, bold=True, anchor="start", fill=RED[1]), text(36, 280, "With a loop: 3 lines", size=21, bold=True, anchor="start", fill=GREEN[1]),
+             '<rect x="32" y="102" width="576" height="120" rx="8" fill="#0b1220"/>', '<rect x="32" y="290" width="576" height="88" rx="8" fill="#0b1220"/>']
+    parts += [line(46, 122 + k * 23, [("echo ", PH), (f'"<p>Level {k + 1}</p>"', STR), (";", PUN)], 18) for k in range(5)]
+    parts += [line(46, 314 + k * 26, r, 20) for k, r in enumerate((F("$i = 1", "$i <= 5", "$i++"), [("  echo ", PH), ('"<p>Level $i</p>"', STR), (";", PUN)], [("}", PUN)]))]
+    parts += [note(420, "Both send Level 1 to Level 5."), note(452, "For 100 levels, change only the 5.")]
+    write("php-why-loops.svg", "Five echo lines, or one loop that repeats one echo line five times", parts)
+
+    # 2. The parts of for
+    s, x = 31, 44
+    parts = [text(320, 42, "The three parts of for", size=26, bold=True), '<rect x="20" y="76" width="600" height="80" rx="12" fill="#0b1220"/>', line(x, 126, F("$i = 1", "$i <= 5", "$i++"), s)]
+    for k, (a, n, bx, col, name, l1, l2) in enumerate(((5, 6, 20, BLUE, "Start", "runs once,", "at the start"), (13, 7, 226, AMBER, "Condition", "asked before", "each repeat"), (22, 4, 432, GREEN, "Step", "runs after", "each repeat"))):
+        cx = x + (a + n / 2) * 0.602 * s
+        parts += [f'<path d="M{cx - n * 9:.0f} 140H{cx + n * 9:.0f}" stroke="{col[0]}" stroke-width="5"/>', box(bx, 232, 188, 142, col, rx=12), arrow(f"M{bx + 94} 230L{cx:.0f} 164", color=col[1]),
+                  text(bx + 94, 268, name, size=25, bold=True, fill=col[1]), text(bx + 94, 312, l1, size=21), text(bx + 94, 342, l2, size=21)]
+    parts += [note(420, "Put semicolons between the parts."), note(452, "No semicolon after the last round bracket.")]
+    write("php-for-parts.svg", "A for loop has a start, a condition and a step, with semicolons between them", parts)
+
+    # 3. The path of a for loop
+    write("php-for-path.svg", "PHP asks the question before each repeat, runs the block, does the step and asks again", [
+        text(320, 42, "Round and round", size=26, bold=True),
+        box(40, 62, 280, 54, BLUE, rx=10), text(180, 97, "Start: $i = 1", size=23, bold=True), arrow("M180 118V140"),
+        f'<polygon points="180,146 330,206 180,266 30,206" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="3"/>', text(180, 214, "$i <= 5 ?", size=25, bold=True, mono=True),
+        arrow("M180 268V312"), text(134, 298, "true", size=22, bold=True, fill=GREEN[1]),
+        box(40, 320, 280, 54, GREEN, rx=10), text(180, 355, "Run the block", size=23, bold=True), arrow("M180 376V400"),
+        box(40, 408, 280, 54, PURPLE, rx=10), text(180, 443, "Step: $i++", size=23, bold=True),
+        arrow("M322 435H386V240L300 224"), text(400, 340, "Ask again", size=22, bold=True, anchor="start"),
+        arrow("M332 200H424"), text(376, 186, "false", size=22, bold=True, fill=RED[1]),
+        box(432, 150, 188, 100, GREY, rx=10), text(526, 193, "The page", size=22, bold=True), text(526, 223, "carries on", size=22, bold=True)])
+
+    # 4. Saving with while
+    parts = [text(320, 42, "Save 15 a week until you have 60", size=26, bold=True)]
+    for k in range(5):
+        y, v = 66 + k * 62, k * 15
+        parts += [text(24, y + 34, "Start" if not k else f"Week {k}", size=21, bold=True, anchor="start"), box(126, y, 300, 48, WHITE, rx=8),
+                  *([f'<rect x="128" y="{y + 2}" width="{v / 60 * 296:.0f}" height="44" rx="6" fill="{GREEN[0]}"/>'] if v else []), text(276, y + 33, str(v), size=24, bold=True),
+                  text(446, y + 33, f"{v} < 60 ?", size=20, anchor="start", mono=True), text(588, y + 33, "true" if v < 60 else "false", size=20, bold=True, fill=(GREEN if v < 60 else RED)[1])]
+    parts += [box(100, 386, 440, 76, GREEN, rx=10), text(320, 417, "At 60 the condition is false.", size=22, bold=True), text(320, 446, "The loop stops after 4 weeks.", size=22, bold=True)]
+    write("php-while-saving.svg", "The loop repeats while the savings are less than 60, and stops after 4 weeks", parts)
+
+    # 5. for or while
+    parts = [text(320, 42, "Which loop do you need?", size=26, bold=True)]
+    for x, name, head, rs, col in ((20, "for", "You know how many", ("10 rows", "5 stars", "7 days"), BLUE), (330, "while", "You do not know yet", ("until you have 60", "until you roll a 6", "until stock is 0"), PURPLE)):
+        parts += [box(x, 66, 290, 342, col, rx=12), text(x + 145, 112, name, size=36, bold=True, mono=True, fill=col[1]), text(x + 145, 146, head, size=22, bold=True)]
+        for k, w in enumerate(rs):
+            parts += [box(x + 20, 170 + k * 76, 250, 60, WHITE, rx=10), text(x + 145, 208 + k * 76, w, size=22)]
+    parts.append(note(452, "Do you know the number before you start?"))
+    write("php-for-or-while.svg", "Use for when you know the number of repeats, and while when you do not", parts)
+
+    # 6. A trace table
+    parts = [text(320, 42, "Be the computer: trace the loop", size=26, bold=True), box(20, 62, 600, 56, GREY, rx=10), text(320, 98, "Start at 1. Add 2 after each repeat.", size=22)]
+    xs = (20, 170, 420, 620)
+    for r_, (a, b, c) in enumerate((("$i", "$i <= 5 ?", "sends"), ("1", "true", "1"), ("3", "true", "3"), ("5", "true", "5"), ("7", "false", "stop"))):
+        y = 134 + r_ * 56
+        for k, w in enumerate((a, b, c)):
+            col = BLUE if not r_ else RED if r_ == 4 else WHITE
+            parts += [f'<rect x="{xs[k]}" y="{y}" width="{xs[k + 1] - xs[k]}" height="56" fill="{col[0]}" stroke="{LINE}" stroke-width="2.5"/>',
+                      text((xs[k] + xs[k + 1]) / 2, y + 37, w, size=24, bold=not r_ or r_ == 4 or k == 1, mono=not r_ and k < 2, fill=INK if not r_ or k != 1 else (RED if r_ == 4 else GREEN)[1])]
+    parts.append(note(454, "Write one row for each question. Stop at false."))
+    write("php-trace-table.svg", "A trace table shows the value of the counter at each repeat", parts)
+
+    # 7. Three causes
+    parts = [text(320, 42, "Why does it never stop?", size=26, bold=True)]
+    for k, (name, why, bad, good) in enumerate((("1  No update", "1, 1, 1, 1 ...", "nothing", "$i++;"), ("2  The wrong direction", "1, 0, -1, -2 ...", "$i--", "$i++"), ("3  A jump over the end", "7, 9, 11, 13 ...", "$i !== 10", "$i < 10"))):
+        y = 62 + k * 128
+        parts += [box(16, y, 608, 116, AMBER, rx=12), text(34, y + 34, name, size=23, bold=True, anchor="start"), text(606, y + 34, why, size=20, anchor="end", mono=True),
+                  box(34, y + 50, 250, 52, RED, rx=8), text(159, y + 84, bad, size=23, bold=True, mono=k > 0, fill=RED[1]), arrow(f"M292 {y + 76}H346"), box(356, y + 50, 250, 52, GREEN, rx=8), text(481, y + 84, good, size=23, bold=True, mono=True, fill=GREEN[1])]
+    parts.append(note(466, "Red never ends. Green stops."))
+    write("php-endless-causes.svg", "Three causes of an endless loop: no update, the wrong direction and a jump over the end", parts)
+
+    # 8. Inside or outside the loop
+    parts = [text(320, 42, "What goes inside the loop?", size=26, bold=True)]
+    for y, h, col, code, head, sub in ((66, 76, BLUE, [("<ul>", C_TAG)], "Before", "sent once"), (156, 170, GREEN, [("<li>", C_TAG), ("Level $i", C_TEXT), ("</li>", C_TAG)], "Inside", "sent 3 times"), (340, 76, BLUE, [("</ul>", C_TAG)], "After", "sent once")):
+        parts += [box(16, y, 608, h, col, rx=12), f'<rect x="32" y="{y + 14}" width="322" height="48" rx="8" fill="#0b1220"/>', line(48, y + 46, code, 24 if len(code) == 1 else 25),
+                  text(376, y + 34, head, size=22, bold=True, anchor="start", fill=col[1]), text(376, y + 61, sub, size=20, anchor="start")]
+    parts += [part for k in range(3) for part in (box(32 + k * 194, 250, 184, 58, WHITE, rx=8), text(124 + k * 194, 286, f"\u2022 Level {k + 1}", size=23, bold=True))]
+    parts.append(note(454, "Things you need once stay outside."))
+    write("php-list-inside-outside.svg", "The ul tags are outside the loop, and the li line is inside it", parts)
+
+    # 9. One repeat, one row
+    parts = [text(320, 42, "One repeat makes one row", size=26, bold=True), '<rect x="16" y="98" width="306" height="190" rx="12" fill="#0b1220"/>', text(169, 86, "In the loop", size=22, bold=True)]
+    parts += [line(30, 136 + k * 42, [("echo ", PH), (f'"{w}"', STR), (";", PUN)], 20) for k, w in enumerate(("<tr>", "<td>$i</td>", "<td>$cost</td>", "</tr>"))]
+    parts += [text(500, 86, "On the page", size=22, bold=True), arrow("M328 193H378")]
+    for r_, (a, b) in enumerate((("Games", "Cost"), ("1", "20"), ("2", "40"), ("3", "60"))):
+        for k, w in enumerate((a, b)):
+            parts += [f'<rect x="{388 + k * 116}" y="{98 + r_ * 48}" width="116" height="48" fill="{(BLUE if not r_ else GREEN if r_ == 1 else WHITE)[0]}" stroke="{LINE}" stroke-width="2.5"/>', text(446 + k * 116, 130 + r_ * 48, w, size=23, bold=not r_)]
+    for k, (tag, words) in enumerate((("<tr>", "one row"), ("<td>", "one cell in a row"), ("<th>", "a heading cell"))):
+        parts += [box(16, 308 + k * 52, 608, 44, GREY, rx=8), text(90, 338 + k * 52, tag, size=22, bold=True, mono=True, fill=PURPLE[1]), text(170, 338 + k * 52, words, size=22, anchor="start")]
+    write("php-table-row.svg", "Each repeat sends an opening tr tag, the cells and a closing tr tag", parts)
+
+    # 10. A running total
+    parts = [text(320, 42, "Add up in a loop", size=26, bold=True), box(20, 62, 600, 56, BLUE, rx=10), text(40, 98, "Before the loop", size=22, bold=True, anchor="start", fill=BLUE[1]), text(600, 98, "$sum = 0", size=24, bold=True, mono=True, anchor="end"),
+             box(20, 132, 600, 234, GREEN, rx=12), text(40, 164, "In the loop:  $sum += $i", size=22, bold=True, anchor="start", fill=GREEN[1])]
+    for k, (i, a, b) in enumerate(((1, 0, 1), (2, 1, 3), (3, 3, 6), (4, 6, 10))):
+        x = 36 + k * 144
+        parts += [box(x, 180, 136, 172, WHITE, rx=8), text(x + 68, 214, f"$i is {i}", size=22, bold=True), text(x + 68, 256, f"{a} + {i}", size=24), arrow(f"M{x + 68} 268V292"), text(x + 68, 334, str(b), size=32, bold=True, fill=GREEN[1])]
+    parts += [box(20, 380, 600, 56, BLUE, rx=10), text(40, 416, "After the loop", size=22, bold=True, anchor="start", fill=BLUE[1]), text(600, 416, "Total: 10", size=25, bold=True, anchor="end"), note(466, "Set the total to 0 only once.")]
+    write("php-total-in-loop.svg", "The total starts at 0 before the loop and grows on each repeat", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()
