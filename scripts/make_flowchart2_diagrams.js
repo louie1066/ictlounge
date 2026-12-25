@@ -300,4 +300,33 @@ save("jobs-and-marks", marked([["The bus begins with 0 people", COLOURS.process]
   save("insertion-stages", R.map(([a, l], k) => { const y = 16 + k * 78; return text(20, y + 44, a, { size: 31 }) + l.map((v, i) => rect(180 + i * 88, y, 88, 66, i <= k ? COLOURS.terminator : ["#ffffff", INK], { rx: 4 }) + mid(224 + i * 88, y + 45, v, { size: 34 })).join(""); }).join("") +
     rect(180, 412, 34, 34, COLOURS.terminator) + text(228, 440, "The sorted part", { size: 29 }), 470);
 }
+{
+  const W = 54, G = COLOURS.terminator, A = COLOURS.io, B = COLOURS.decision, now = (c) => [c[0], ORANGE], gone = ["#f1f5f9", "#94a3b8"];
+  const cell = (x, y, v, c, o) => rect(x, y, W, 58, c, { rx: 4, ...o }) + (v === "" ? "" : mid(x + W / 2, y + 41, v, { size: 33 }));
+  const R = [["Compare 2 and 1", 0, 0, [1]], ["Compare 2 and 8", 0, 1, [1, 2]], ["Compare 5 and 8", 1, 1, [1, 2, 5]], ["Only 8 is left", 2, 1, [1, 2, 5, 8]]];
+  const queue = (x, y, l, from, c) => l.map((v, i) => (i < from ? cell(x + i * W, y, "", gone, { dash: "7 6" }) : cell(x + i * W, y, v, i === from ? now(c) : c, { sw: i === from ? 6 : 3 }))).join("");
+  save("merge-two-queues", mid(74, 34, "Queue A", { size: 27, fill: A[1] }) + mid(218, 34, "Queue B", { size: 27, fill: B[1] }) + mid(502, 34, "New queue", { size: 27, fill: G[1] }) + R.map(([t, a, b, l], k) => { const y = 84 + k * 100;
+    return text(20, y - 10, t, { size: 26, plain: true }) + queue(20, y, [2, 5], a, A) + queue(164, y, [1, 8], b, B) + across(296, 380, y + 29) + l.map((v, i) => cell(394 + i * W, y, v, G, { sw: i === l.length - 1 ? 6 : 3 })).join(""); }).join(""), 480);
+}
+{
+  const S = 96, X = 190, c = COLOURS, rows = [["Start", [[5, 2, 8, 1]], c.process], ["Split", [[5, 2], [8, 1]], c.process], ["Split", [[5], [2], [8], [1]], c.process], ["Merge", [[2, 5], [1, 8]], c.terminator], ["Merge", [[1, 2, 5, 8]], c.terminator]];
+  save("split-then-merge", rows.map(([t, groups, col], k) => { const y = 16 + k * 98; let x = X;
+    return text(20, y + 46, t, { size: 32, fill: col[1] }) + (k ? down(56, y - 24, y + 14, col[1]) : "") + groups.map((g) => { const s = rect(x + 5, y, g.length * S - 10, 68, col, { rx: 10 }) + g.map((v, i) => mid(x + i * S + S / 2, y + 47, v, { size: 37 })).join(""); x += g.length * S; return s; }).join(""); }).join(""), 500);
+}
+{
+  const L = [1000, 500, 250, 125, 62, 31, 15, 7, 3, 1];
+  save("halve-a-thousand", text(20, 40, "Items left at each check", { size: 31 }) + L.map((n, k) => { const y = 58 + k * 40, w = Math.max(8, n * 0.36); return text(20, y + 27, "Check " + (k + 1), { size: 26, plain: true }) + rect(154, y + 4, w, 28, COLOURS.io, { rx: 3 }) + text(166 + w, y + 27, n, { size: 27 }); }).join("") +
+    text(20, 500, "10 checks are enough", { size: 31, fill: GREEN }), 520);
+}
+{
+  const box = (x, w, a, b, c) => rect(x, 226, w, 104, c, { rx: 10 }) + mid(x + w / 2, b ? 270 : 288, a, { size: 32 }) + (b ? mid(x + w / 2, 306, b, { size: 27, plain: true }) : "");
+  save("choose-a-search", `<path d="M320 14L500 92L320 170L140 92Z" fill="${COLOURS.decision[0]}" stroke="${COLOURS.decision[1]}" stroke-width="3" stroke-linejoin="round"/>` + mid(320, 84, "Is the list", { size: 29 }) + mid(320, 118, "sorted?", { size: 29 }) +
+    wire("M140 92H100V214") + tip(100, 226, "down") + wire("M500 92H524V214") + tip(524, 226, "down") + text(54, 82, "Yes", { size: 28, fill: GREEN }) + text(540, 82, "No", { size: 28, fill: RED }) +
+    box(14, 270, "Binary search", "", COLOURS.terminator) + box(356, 270, "Linear search", "or sort it first", COLOURS.io), 350);
+}
+{
+  const W = 76, row = (x, y, l, c, o) => l.map((v, i) => rect(x + i * W, y, W, 62, c, { rx: 4, ...o }) + mid(x + i * W + W / 2, y + 43, v, { size: 34 })).join("");
+  save("memory-for-a-sort", text(20, 46, "Bubble sort: the same list", { size: 31, fill: COLOURS.io[1] }) + row(20, 66, [5, 2, 8, 1], COLOURS.io) + row(400, 66, [""], COLOURS.process) + text(490, 106, "Temp", { size: 29 }) +
+    `<path d="M20 164H620" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 8"/>` + text(20, 212, "Merge sort: a second list", { size: 31, fill: GREEN }) + row(20, 232, [5, 2, 8, 1], COLOURS.io) + text(340, 272, "The list", { size: 29 }) + down(172, 294, 342) + row(20, 342, [1, 2, 5, 8], COLOURS.terminator) + text(340, 382, "A new list", { size: 29 }), 430);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");

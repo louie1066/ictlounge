@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A foreach loop takes the rows one by one</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">In each round, $game is the next row</text>
+  <text x="94" y="90" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Round</text>
+  <text x="294" y="90" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$game</text>
+  <text x="520" y="90" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">HTML sent</text>
+  <rect x="16" y="106" width="608" height="76" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="94" y="154" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="190" y="118" width="208" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="294" y="152" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Space Racer</text>
+  <path d="M406 144H434" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="530" y="151" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;li&gt;Space ...</text>
+  <rect x="16" y="198" width="608" height="76" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="94" y="246" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="190" y="210" width="208" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="294" y="244" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Drum Planet</text>
+  <path d="M406 236H434" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="530" y="243" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;li&gt;Drum ...</text>
+  <rect x="16" y="290" width="608" height="76" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="94" y="338" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="190" y="302" width="208" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="294" y="336" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Frost Dash</text>
+  <path d="M406 328H434" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="530" y="335" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">&lt;li&gt;Frost ...</text>
+  <rect x="110" y="392" width="420" height="50" rx="8" fill="#0b1220"/>
+  <text x="154.5 167.7 180.9 194.2 207.4 220.7 233.9 247.2 260.4 273.6 286.9 300.1 313.4 326.6 339.9 353.1 366.4 379.6 392.8 406.1 419.3 432.6 445.8 459.1 472.3" y="424.48" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">foreach </tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#7dd3fc">$games</tspan><tspan fill="#f0abfc"> as </tspan><tspan fill="#7dd3fc">$game</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <text x="320" y="470" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 rows, so the block runs 3 times.</text>
+</svg>

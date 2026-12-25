@@ -1258,6 +1258,835 @@
      ]
     }
    ]
+  },
+  {
+   "id": "merge-sort",
+   "title": "Merge Sort",
+   "summary": "Split a list until every item is alone. Then merge the items in pairs, and write down every stage.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two queues become one",
+     "html": "<p>It is lunchtime. Two queues wait for pizza, and every person has a ticket number. The numbers in each queue are in order.</p><p>Then one of the two cooks goes home. Now the two queues must become <strong>one</strong> queue, and it must be in order too.</p><p>Do you have to look at everybody? No! Look only at the <strong>first</strong> person in each queue. The smaller number goes next.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Merge",
+       "say": "Join two sorted lists into one sorted list.",
+       "eg": "2, 5 and 1, 8 becomes 1, 2, 5, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/merge-two-queues.svg",
+      "alt": "Merge queue A, 2 and 5, with queue B, 1 and 8, in four steps. 1 Compare 2 and 1: take 1. 2 Compare 2 and 8: take 2. 3 Compare 5 and 8: take 5. 4 Only 8 is left: take 8. The new queue is 1, 2, 5, 8.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Merge",
+       "say": "Two sorted lists become one sorted list"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: merge 2, 5 and 1, 8",
+     "html": "<p>Read the table one row at a time.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Queue A</th><th scope=\"col\">Queue B</th><th scope=\"col\">Compare</th><th scope=\"col\">New queue</th></tr></thead><tbody><tr><td>2, 5</td><td>1, 8</td><td>1 is smaller than 2</td><td><strong>1</strong></td></tr><tr><td>2, 5</td><td>8</td><td>2 is smaller than 8</td><td>1, <strong>2</strong></td></tr><tr><td>5</td><td>8</td><td>5 is smaller than 8</td><td>1, 2, <strong>5</strong></td></tr><tr><td>empty</td><td>8</td><td>Only 8 is left</td><td>1, 2, 5, <strong>8</strong></td></tr></tbody></table></div><p>Why is the first item enough? Each queue is sorted, so its smallest number is always at the front.</p>",
+     "cheat": [
+      {
+       "code": "To merge",
+       "say": "Compare the first item of each list. Take the smaller one"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You merge 4, 9 and 3, 7 into ascending order. Which two values do you compare first?",
+     "options": [
+      "4 and 3",
+      "4 and 9",
+      "9 and 7",
+      "3 and 7"
+     ],
+     "answer": 0,
+     "explain": "Compare the first item of each list. 4 is first in one list, and 3 is first in the other.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You merge 4, 9 and 3, 7, and you took 3. Which two values do you compare next?",
+     "options": [
+      "4 and 7",
+      "9 and 7",
+      "4 and 9",
+      "3 and 4"
+     ],
+     "answer": 0,
+     "explain": "3 is gone, so 7 is now the first item of its list. 4 is still the first item of the other list.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "How do you sort a whole list?",
+     "html": "<p>You can only merge lists that are <strong>sorted</strong>. But 5, 2, 8, 1 is not sorted. What can you do?</p><p>Here is the trick: a list with <strong>one</strong> item is always sorted. So split the list until every item is alone. Then merge.</p><!--term--><p>First merge single items in pairs. Then merge the new lists in pairs. Stop when there is one list.</p>",
+     "terms": [
+      {
+       "word": "Merge sort",
+       "say": "Split the list into single items. Then merge them in pairs until there is one list.",
+       "eg": "5, 2, 8, 1 becomes 1, 2, 5, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/split-then-merge.svg",
+      "alt": "A merge sort of 5, 2, 8, 1. Split: 5, 2 and 8, 1. Split again: 5, 2, 8 and 1 are alone. Merge in pairs: 2, 5 and 1, 8. Merge again: 1, 2, 5, 8.",
+      "width": 640,
+      "height": 500
+     },
+     "cheat": [
+      {
+       "code": "Merge sort",
+       "say": "Split until every item is alone, then merge in pairs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>The lists that you merge are on top. The new list grows under them.</p><!--flow--><p><strong>What to notice:</strong> the splitting does not sort anything. All the sorting happens when you merge.</p>",
+     "stages": {
+      "method": "merge",
+      "name": "Tickets",
+      "list": [
+       5,
+       2,
+       8,
+       1
+      ],
+      "pick": "Order",
+      "tries": [
+       {
+        "label": "Ascending"
+       },
+       {
+        "label": "Descending",
+        "down": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does a merge sort split the list until every item is alone?",
+     "options": [
+      "Because a list with one item is always sorted",
+      "Because the computer can only store one item",
+      "Because small numbers must go first",
+      "Because the items change places when you split"
+     ],
+     "answer": 0,
+     "explain": "You can only merge sorted lists. A single item is the smallest sorted list.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Write every stage",
+     "html": "<p>An exam from 2029 can ask you to <strong>show the stages</strong> of a merge sort. Write one line after each round of merging. Put a line | between the lists.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">The lists</th></tr></thead><tbody><tr><td>Start</td><td>5 | 2 | 8 | 1</td></tr><tr><td>Stage 1</td><td>2 5 | 1 8</td></tr><tr><td>Stage 2</td><td>1 2 5 8</td></tr></tbody></table></div><p>4 lists become 2 lists, and then 1 list. When you have one list, you are finished.</p>",
+     "cheat": [
+      {
+       "code": "2 5 | 1 8",
+       "say": "Write each stage with a line between the lists"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: 4 numbers",
+     "ask": "Sort 9, 4, 6, 3 into ascending order with a merge sort. Write each stage.",
+     "stages": {
+      "method": "merge",
+      "name": "Tickets",
+      "list": [
+       9,
+       4,
+       6,
+       3
+      ],
+      "task": true
+     },
+     "explain": "9 and 4 become 4, 9. 6 and 3 become 3, 6. Then compare 4 and 3, 4 and 6, 9 and 6. Only 9 is left, so it goes last."
+    },
+    {
+     "type": "quiz",
+     "ask": "Ben merges 2, 5 and 1, 8. He writes 2, 5, 1, 8. What is his mistake?",
+     "options": [
+      "He joined the lists, but he did not compare the items",
+      "He must split the lists again first",
+      "He must begin with 8, the largest item",
+      "There is no mistake"
+     ],
+     "answer": 0,
+     "explain": "To merge is more than to join. Compare the first items each time. The right answer is 1, 2, 5, 8.",
+     "pos": 0,
+     "title": "Find the mistake"
+    },
+    {
+     "type": "learn",
+     "title": "Now with 8 numbers",
+     "html": "<p>Sort 38, 12, 50, 7, 21, 44, 3, 16. 8 numbers need only one more stage than 4 numbers:</p><ol><li>12 38 | 7 50 | 21 44 | 3 16</li><li>7 12 38 50 | 3 16 21 44</li><li>3 7 12 16 21 38 44 50</li></ol><p>Press Play. Each step now shows one whole merge.</p><!--flow--><p><strong>What to notice:</strong> 8 lists become 4, then 2, then 1. So 8 numbers need 3 stages.</p>",
+     "stages": {
+      "method": "merge",
+      "name": "Numbers",
+      "list": [
+       38,
+       12,
+       50,
+       7,
+       21,
+       44,
+       3,
+       16
+      ],
+      "quick": true
+     },
+     "cheat": [
+      {
+       "code": "8 items",
+       "say": "3 stages: 4 lists, 2 lists, 1 list"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A list with no partner",
+     "html": "<p>Now sort <strong>5</strong> numbers: 6, 3, 9, 1, 4. You cannot put 5 lists in pairs. One list has no partner.</p><p>That is fine. It waits, and you write it again in the next stage.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">The lists</th></tr></thead><tbody><tr><td>Start</td><td>6 | 3 | 9 | 1 | 4</td></tr><tr><td>Stage 1</td><td>3 6 | 1 9 | <strong>4</strong></td></tr><tr><td>Stage 2</td><td>1 3 6 9 | <strong>4</strong></td></tr><tr><td>Stage 3</td><td>1 3 4 6 9</td></tr></tbody></table></div><!--flow--><p><strong>Note:</strong> some books split the list in a different way. Then their stages look different, but the sorted list is the same.</p>",
+     "stages": {
+      "method": "merge",
+      "name": "Numbers",
+      "list": [
+       6,
+       3,
+       9,
+       1,
+       4
+      ],
+      "quick": true
+     },
+     "cheat": [
+      {
+       "code": "3 6 | 1 9 | 4",
+       "say": "No partner? The list waits for the next stage"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The single items are 6, 1, 9, 5, 2, 8, 7, 4. What is stage 1 in ascending order?",
+     "options": [
+      "1 6 | 5 9 | 2 8 | 4 7",
+      "1 5 6 9 | 2 4 7 8",
+      "6 1 | 9 5 | 2 8 | 7 4",
+      "1 2 | 4 5 | 6 7 | 8 9"
+     ],
+     "answer": 0,
+     "explain": "Stage 1 merges neighbours in pairs: 6 and 1, 9 and 5, 2 and 8, 7 and 4. Each pair must be in order.",
+     "pos": 2,
+     "title": "Find the right stage"
+    },
+    {
+     "type": "learn",
+     "title": "Now the other way: descending",
+     "html": "<p>For descending order, take the <strong>larger</strong> of the two first items.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">The lists</th></tr></thead><tbody><tr><td>Start</td><td>5 | 2 | 8 | 1</td></tr><tr><td>Stage 1</td><td>5 2 | 8 1</td></tr><tr><td>Stage 2</td><td>8 5 2 1</td></tr></tbody></table></div><p>Every list goes down, in every stage. Do not sort up first and then turn the list round.</p>",
+     "cheat": [
+      {
+       "code": "Descending",
+       "say": "Merge sort: take the larger first item"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: descending",
+     "ask": "Sort these 8 numbers into descending order. Write each stage.",
+     "stages": {
+      "method": "merge",
+      "name": "Numbers",
+      "list": [
+       38,
+       12,
+       50,
+       7,
+       21,
+       44,
+       3,
+       16
+      ],
+      "task": true,
+      "down": true
+     },
+     "explain": "Stage 1 makes 4 pairs, and each pair goes down. Stage 2 makes 2 lists of 4. In stage 3, compare the first items, 50 and 44, and take the larger one."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing words. This sorts into ascending order.",
+     "code": [
+      "1. [[Split]] the list until every item is alone.",
+      "2. [[Merge]] the lists in pairs.",
+      "3. Compare the [[first]] item of each list.",
+      "4. Take the [[smaller]] one.",
+      "5. Do this until there is [[one]] list."
+     ],
+     "extra": [
+      "last",
+      "larger"
+     ],
+     "explain": "Split first, then merge. For descending order, only line 4 changes: take the larger one."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now show every stage of a merge sort.</p>",
+     "remember": [
+      "Split until every item is alone. Then merge.",
+      "When you merge, compare only the first item of each list."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "which-method-is-best",
+   "title": "Which Method Is Best?",
+   "summary": "Compare two searches and two sorts. Count the checks, think about memory, and choose the right method.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One song in a million",
+     "html": "<p>A music app has 1,000,000 songs. Each song has a number, and the numbers are in order. You want one song.</p><p>A linear search checks the songs one after another. It may need <strong>1,000,000</strong> checks. A binary search needs <strong>20</strong> at most!</p><p>Both methods find the song. But one needs much less work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Efficiency",
+       "say": "How much time and memory a method needs.",
+       "eg": "10 checks are better than 1000"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Efficiency",
+       "say": "How much time and memory a method needs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Why are 20 checks enough?",
+     "html": "<p>Each check throws away about half of the items. The picture begins with 1000 items. How fast do they go?</p><p>The table shows the <strong>most</strong> checks that you can need:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Items</th><th scope=\"col\">Linear search</th><th scope=\"col\">Binary search</th></tr></thead><tbody><tr><td>7</td><td>7</td><td>3</td></tr><tr><td>1000</td><td>1000</td><td>10</td></tr><tr><td>1,000,000</td><td>1,000,000</td><td>20</td></tr></tbody></table></div><p>The list is 1000 times as long, but a binary search needs only 10 more checks.</p>",
+     "image": {
+      "src": "flowchart-course-2/halve-a-thousand.svg",
+      "alt": "Ten bars that get shorter. They show how many items are left at each check of a binary search: 1000, 500, 250, 125, 62, 31, 15, 7, 3 and 1. So 10 checks are enough.",
+      "width": 640,
+      "height": 520
+     },
+     "cheat": [
+      {
+       "code": "1000 items",
+       "say": "Linear: 1000 checks at most. Binary: 10 at most"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "1000 sorted items need 10 checks at most in a binary search. How many checks do 2000 items need?",
+     "options": [
+      "11",
+      "20",
+      "2000",
+      "12"
+     ],
+     "answer": 0,
+     "explain": "The first check throws away half. Then 1000 items are left, and they need 10 checks.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A linear search can be lucky",
+     "html": "<p>Is a binary search always quicker? Look at the lockers again.</p><!--flow--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Find</th><th scope=\"col\">Linear search</th><th scope=\"col\">Binary search</th></tr></thead><tbody><tr><td>12</td><td>1</td><td>3</td></tr><tr><td>34</td><td>4</td><td>1</td></tr><tr><td>63</td><td>7</td><td>3</td></tr></tbody></table></div><p><strong>What to notice:</strong> 12 is the first item, so a linear search finds it at once.</p><p>So we compare the <strong>most</strong> checks, not the lucky ones. For long lists, a binary search is much better.</p>",
+     "stages": {
+      "method": "binary",
+      "name": "Lockers",
+      "list": [
+       12,
+       19,
+       25,
+       34,
+       41,
+       56,
+       63
+      ],
+      "look": "lockers",
+      "pick": "Find",
+      "tries": [
+       {
+        "label": "12",
+        "find": 12
+       },
+       {
+        "label": "34",
+        "find": 34
+       },
+       {
+        "label": "63",
+        "find": 63
+       }
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Is the list sorted?",
+     "html": "<p>A binary search has one big rule: the list must be <strong>sorted</strong>. So ask this question first.</p><ul><li>You search a mixed list <strong>one time</strong>: use a linear search. Sorting takes longer than looking.</li><li>You search it <strong>many times</strong>: sort it once. Then every search is quick.</li></ul>",
+     "image": {
+      "src": "flowchart-course-2/choose-a-search.svg",
+      "alt": "A decision: is the list sorted? The Yes arrow goes to binary search. The No arrow goes to linear search, or sort the list first.",
+      "width": 640,
+      "height": 350
+     },
+     "cheat": [
+      {
+       "code": "Not sorted",
+       "say": "Linear search, or sort the list first"
+      }
+     ]
+    },
+    {
+     "type": "sort",
+     "ask": "Which search is better?",
+     "sort": {
+      "groups": [
+       "Linear search",
+       "Binary search"
+      ],
+      "items": [
+       [
+        "5000 names from A to Z",
+        "Binary search"
+       ],
+       [
+        "A bag of mixed cards, one search",
+        "Linear search"
+       ],
+       [
+        "A million ticket numbers in order",
+        "Binary search"
+       ],
+       [
+        "Books in a messy pile, one search",
+        "Linear search"
+       ],
+       [
+        "9000 prices in descending order",
+        "Binary search"
+       ]
+      ]
+     },
+     "explain": "Sorted lists are good for a binary search. A mixed list needs a linear search, or you must sort it first.",
+     "title": "Your turn: choose the search"
+    },
+    {
+     "type": "learn",
+     "title": "Compare two sorts",
+     "html": "<p>Now look at sorting. How many comparisons do 1000 items need?</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Order at the start</th><th scope=\"col\">Bubble sort</th><th scope=\"col\">Merge sort</th></tr></thead><tbody><tr><td>Backwards</td><td>999,000</td><td>about 5,000</td></tr><tr><td>Already sorted</td><td>999</td><td>about 5,000</td></tr></tbody></table></div><p>The bubble sort is the one from Section 3. It stops after a pass with no swaps.</p><ul><li>For a long, mixed list, a <strong>merge sort</strong> is much faster.</li><li>For a list that is already sorted, a <strong>bubble sort</strong> wins. It needs only one pass.</li></ul>",
+     "cheat": [
+      {
+       "code": "Bubble sort",
+       "say": "Slow for long lists, quick if the list is already sorted"
+      },
+      {
+       "code": "Merge sort",
+       "say": "Fast for long lists in any order"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Think about memory too",
+     "html": "<p>A bubble sort swaps items in the <strong>same</strong> list. It needs only one more variable, Temp.</p><p>A merge sort writes a <strong>new</strong> list when it merges. So it needs memory for a second list.</p><p>Is that a problem? Not for 1000 numbers. But it can be a problem for a very long list on a small device.</p>",
+     "image": {
+      "src": "flowchart-course-2/memory-for-a-sort.svg",
+      "alt": "Bubble sort uses the same list, 5, 2, 8, 1, and one more box called Temp. Merge sort uses the list and a second list of the same size.",
+      "width": 640,
+      "height": 430
+     },
+     "cheat": [
+      {
+       "code": "Memory",
+       "say": "Merge sort needs a second list. Bubble sort does not"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A small watch must sort 20 numbers. It has almost no free memory. Which sort fits best?",
+     "options": [
+      "Bubble sort: it needs almost no extra memory",
+      "Merge sort: it needs a second list",
+      "Binary search: it halves the list",
+      "Linear search: it checks every item"
+     ],
+     "answer": 0,
+     "explain": "The list is short, so time is not a problem. A bubble sort works in the same list. The searches do not sort.",
+     "pos": 2
+    },
+    {
+     "type": "sort",
+     "ask": "Bubble sort or merge sort?",
+     "sort": {
+      "groups": [
+       "Bubble sort",
+       "Merge sort"
+      ],
+      "items": [
+       [
+        "Fast for a long, mixed list",
+        "Merge sort"
+       ],
+       [
+        "Needs memory for a second list",
+        "Merge sort"
+       ],
+       [
+        "Swaps items in the same list",
+        "Bubble sort"
+       ],
+       [
+        "One pass if the list is sorted",
+        "Bubble sort"
+       ],
+       [
+        "Splits the list first",
+        "Merge sort"
+       ]
+      ]
+     },
+     "explain": "A merge sort saves time. A bubble sort saves memory.",
+     "title": "Which sort is it?"
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: a comparing question",
+     "html": "<p>This is our own question, in the style of an exam.</p><p><strong>Question:</strong> Compare a linear search with a binary search. <strong>(4 marks)</strong></p><ol><li>A linear search works on any list. <strong>(1 mark)</strong></li><li>A binary search only works on a sorted list. <strong>(1 mark)</strong></li><li>A linear search checks the items one after another. <strong>(1 mark)</strong></li><li>A binary search throws away half each time, so it needs fewer checks for long lists. <strong>(1 mark)</strong></li></ol><p>To <strong>compare</strong>, write about <strong>both</strong> methods. “A binary search is faster” is not enough. Say why.</p>",
+     "cheat": [
+      {
+       "code": "Compare",
+       "say": "Write about both methods, and say why"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing words.",
+     "code": [
+      "A binary search needs a [[sorted]] list.",
+      "Each check throws away [[half]] of the items.",
+      "A linear search works on [[any]] list.",
+      "A merge sort is fast for [[long]] lists.",
+      "But it needs more [[memory]]."
+     ],
+     "extra": [
+      "no",
+      "swaps"
+     ],
+     "explain": "Ask two questions: how much time, and how much memory? Then choose the method."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now choose a method, and give your reasons.</p>",
+     "remember": [
+      "Is the list sorted? Use a binary search. Is it not sorted? Use a linear search, or sort it first.",
+      "Merge sort is fast for long lists, but it needs more memory."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parcel-depot",
+   "title": "Quiz and Project: Parcel Depot",
+   "summary": "Answer 10 questions. Then sort 8 parcels with a merge sort, find one with a binary search, and choose the best method for three stories.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 review",
+     "html": "<p>You know one fast search and two new sorts now:</p><ul><li><strong>Binary search:</strong> check the middle, throw away half.</li><li><strong>Insertion sort:</strong> take the next item, put it in its place.</li><li><strong>Merge sort:</strong> split into single items, then merge in pairs.</li></ul><p>First, answer 10 questions. Then do the project. If you get stuck, go back to the lesson and come again.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What must be true before you use a binary search?",
+     "options": [
+      "The list is sorted",
+      "The list is short",
+      "The list has only numbers",
+      "The list has no gaps"
+     ],
+     "answer": 0,
+     "explain": "You can only throw away half if the items are in order.",
+     "pos": 2,
+     "title": "Question 1 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "The list is 5, 9, 14, 20, 26, 31, 47. Which value does a binary search check first?",
+     "options": [
+      "20",
+      "5",
+      "47",
+      "26"
+     ],
+     "answer": 0,
+     "explain": "There are 7 items. Three are before 20, and three are after it.",
+     "pos": 1,
+     "title": "Question 2 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "The same list: 5, 9, 14, 20, 26, 31, 47. You want 9. What is left after the first check?",
+     "options": [
+      "5, 9, 14",
+      "26, 31, 47",
+      "9, 14, 20",
+      "5, 9"
+     ],
+     "answer": 0,
+     "explain": "9 is smaller than 20. Throw away 20 and everything after it.",
+     "pos": 0,
+     "title": "Question 3 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A list has 1000 sorted items. What is the most checks that a binary search needs?",
+     "options": [
+      "10",
+      "1000",
+      "500",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "Each check throws away about half. After 10 checks, nothing is left.",
+     "pos": 3,
+     "title": "Question 4 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "An insertion sort puts 7, 4, 9, 1, 6 in ascending order. What is the list after 4 is put in place?",
+     "options": [
+      "4, 7, 9, 1, 6",
+      "1, 4, 6, 7, 9",
+      "4, 9, 7, 1, 6",
+      "7, 4, 1, 9, 6"
+     ],
+     "answer": 0,
+     "explain": "4 goes before 7. The other items stay where they are.",
+     "pos": 1,
+     "title": "Question 5 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "You merge 3, 8 and 5, 6 into ascending order. Which two values do you compare first?",
+     "options": [
+      "3 and 5",
+      "8 and 6",
+      "3 and 8",
+      "5 and 6"
+     ],
+     "answer": 0,
+     "explain": "Compare the first item of each list.",
+     "pos": 2,
+     "title": "Question 6 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which method splits the list into single items?",
+     "options": [
+      "Merge sort",
+      "Bubble sort",
+      "Insertion sort",
+      "Linear search"
+     ],
+     "answer": 0,
+     "explain": "A merge sort splits first. Then it merges the items in pairs.",
+     "pos": 0,
+     "title": "Question 7 of 10"
+    },
+    {
+     "type": "quiz",
+     "ask": "A long list is already sorted. You run both sorts on it. Which one is quicker?",
+     "options": [
+      "Bubble sort: one pass with no swaps",
+      "Merge sort: it has less to split",
+      "They are always the same",
+      "Neither: a sorted list cannot be sorted"
+     ],
+     "answer": 0,
+     "explain": "A bubble sort stops after the first pass. A merge sort still splits and merges everything.",
+     "pos": 3,
+     "title": "Question 8 of 10"
+    },
+    {
+     "type": "fill",
+     "title": "Question 9 of 10: fill in the blanks",
+     "ask": "This finds the place of the middle item. Tap the missing parts.",
+     "code": [
+      "Middle ← (Low + High) [[DIV]] [[2]]"
+     ],
+     "extra": [
+      "MOD",
+      "1"
+     ],
+     "explain": "DIV divides and drops the part after the point. So it gives a whole number."
+    },
+    {
+     "type": "fill",
+     "title": "Question 10 of 10: fill in the blanks",
+     "ask": "This describes a merge sort. Tap the missing words.",
+     "code": [
+      "Begin with single items.",
+      "Merge them in [[pairs]] until there is [[one]] list."
+     ],
+     "extra": [
+      "passes",
+      "no"
+     ],
+     "explain": "4 lists become 2 lists, and 2 lists become 1 list."
+    },
+    {
+     "type": "learn",
+     "title": "Project: parcel depot",
+     "html": "<p>You work at a parcel depot. Eight parcels arrive, and they are not in order:</p><p><strong>62, 17, 45, 8, 71, 33, 29, 54</strong></p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">The job</th><th scope=\"col\">Method</th></tr></thead><tbody><tr><td>1</td><td>Sort the parcels</td><td>Merge sort</td></tr><tr><td>2</td><td>Find a parcel</td><td>Binary search</td></tr><tr><td>3</td><td>Help a customer</td><td>Binary search</td></tr><tr><td>4</td><td>Choose for three stories</td><td>You decide</td></tr></tbody></table></div><p>You are the computer today. Show every stage.</p>",
+     "project": true
+    },
+    {
+     "type": "stages",
+     "project": true,
+     "title": "Part 1: sort the parcels",
+     "ask": "Sort the 8 parcels into ascending order with a merge sort. Write each stage.",
+     "stages": {
+      "method": "merge",
+      "name": "Parcels",
+      "list": [
+       62,
+       17,
+       45,
+       8,
+       71,
+       33,
+       29,
+       54
+      ],
+      "task": true
+     },
+     "explain": "8 lists become 4, then 2, then 1. The parcels are on the shelf in order now, so you can use a fast search."
+    },
+    {
+     "type": "stages",
+     "project": true,
+     "title": "Part 2: find a parcel",
+     "ask": "The parcels are on the shelf in order. Find parcel 45 with a binary search. Which parcels do you check?",
+     "stages": {
+      "method": "binary",
+      "name": "Shelf",
+      "list": [
+       8,
+       17,
+       29,
+       33,
+       45,
+       54,
+       62,
+       71
+      ],
+      "task": true,
+      "find": 45
+     },
+     "explain": "There are 8 parcels, so take the left one of the two in the middle: 33. Three checks are enough. A linear search needs 5."
+    },
+    {
+     "type": "stages",
+     "project": true,
+     "title": "Part 3: a customer asks",
+     "ask": "A customer asks for parcel 40. Which parcels do you check before you know that it is not here?",
+     "stages": {
+      "method": "binary",
+      "name": "Shelf",
+      "list": [
+       8,
+       17,
+       29,
+       33,
+       45,
+       54,
+       62,
+       71
+      ],
+      "task": true,
+      "find": 40
+     },
+     "explain": "33, 54 and 45 are not 40, and now no parcels are left. So you can say: “Not here.”"
+    },
+    {
+     "type": "quiz",
+     "ask": "Story 1: A new depot opens. 500,000 parcels arrive in mixed order. The computer has a lot of memory. Which method sorts them best?",
+     "options": [
+      "Merge sort",
+      "Bubble sort",
+      "Binary search",
+      "Linear search"
+     ],
+     "answer": 0,
+     "explain": "The list is long and mixed, so a merge sort is much faster. There is enough memory for a second list.",
+     "pos": 1,
+     "title": "Part 4: story 1",
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Story 2: 20 parcels lie on the floor in mixed order. You need parcel 88, one time only. Which method is best?",
+     "options": [
+      "Linear search",
+      "Binary search",
+      "Merge sort, then a linear search",
+      "Bubble sort, then a binary search"
+     ],
+     "answer": 0,
+     "explain": "The parcels are not sorted, and you search only once. Sorting takes more time than looking.",
+     "pos": 3,
+     "title": "Part 4: story 2",
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Story 3: The parcels are on the shelf in order. A machine checks that the order is still right. Which sort is quickest?",
+     "options": [
+      "Bubble sort",
+      "Merge sort",
+      "They need the same time",
+      "Neither of them works"
+     ],
+     "answer": 0,
+     "explain": "The list is already sorted. A bubble sort needs one pass with no swaps, and then it stops.",
+     "pos": 2,
+     "title": "Part 4: story 3",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Every parcel is in its place! You can now search and sort like a computer, and choose the best method.</p><p>What next? Write algorithms in code. <a href=\"../python-course-2/index.html\">Python Intermediate</a> teaches a linear search and a bubble sort in Python.</p>",
+     "remember": [
+      "Read the question: ascending or descending?",
+      "Show every stage."
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,2575 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-macro-is",
+   "title": "What a Macro Is, and Staying Safe",
+   "summary": "Meet macros and VBA, save a file that can keep macros, and learn when to press Enable Content.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Let Excel do the boring part",
+     "html": "<p>Every Saturday, the manager of <strong>Copper Kettle Tea Shop</strong> gets a plain list of sales. She makes the headings bold, adds a colour and fixes the column widths. She does the same steps every week.</p><p>Excel can remember steps like these and repeat them.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Macro",
+       "say": "A saved set of steps that Excel can repeat for you.",
+       "eg": "Format a report with one key press"
+      },
+      {
+       "word": "VBA",
+       "say": "The language that Excel macros are written in.",
+       "eg": "Visual Basic for Applications"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/macro-repeats-steps.svg",
+      "alt": "On the left, three steps by hand: bold, colour, widths. On the right, one key press does all three",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>You do not have to write VBA to make a macro. Excel can write it for you. You do that in the next lesson.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job is best for a macro?",
+     "options": [
+      "Every Monday, you format a new list in the same way",
+      "You choose a name for a new product",
+      "You read a report and decide what to do",
+      "You type one phone number"
+     ],
+     "answer": 0,
+     "explain": "A macro is good at the same steps, again and again. It cannot think or choose for you.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A file that can keep macros",
+     "html": "<p>An ordinary Excel file ends in <strong>.xlsx</strong>. It has no place for macros, and that makes it safe to share. If your file has macros, it needs another file type.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Macro-enabled workbook",
+       "say": "A file type that can keep macros.",
+       "eg": "Deliveries.xlsm"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/xlsx-or-xlsm.svg",
+      "alt": "Two files. Sales.xlsx keeps cells, formulas and charts but no macros. Sales.xlsm keeps all of them and macros too",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "File > Save As",
+      "mouse": "In the list of file types, choose <strong>Excel Macro-Enabled Workbook (*.xlsm)</strong>."
+     },
+     "after": "<p>If you try to save macros in an .xlsx file, Excel warns you. If you save the file anyway, the macros are lost.</p>",
+     "cheat": [
+      {
+       "code": ".xlsm",
+       "say": "The file type that keeps macros"
+      }
+     ],
+     "remember": [
+      "A normal .xlsx file cannot keep macros. Save the file as .xlsm."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You record a macro in Sales.xlsx. Excel warns you when you save, but you keep the .xlsx type. You close the file and open it again. What happened?",
+     "options": [
+      "The numbers are there, but the macro is gone",
+      "The macro is there, but it is slower",
+      "Excel changed the file to .xlsm",
+      "The file is empty"
+     ],
+     "answer": 0,
+     "explain": "An .xlsx file keeps the cells but not the macros. Read the warning, go back and save as .xlsm.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Two warning bars",
+     "html": "<p>A macro can change or delete files, so criminals use macros too. That is why Excel does not run the macros in a file before you say yes.</p><!--term--><!--term--><p>The first bar gives you a choice. The second bar has no <strong>Enable Content</strong> button: Windows knows that the file came from the internet or from an email.</p>",
+     "terms": [
+      {
+       "word": "Enable Content",
+       "say": "The button that lets the macros in a file run.",
+       "eg": "On the SECURITY WARNING bar"
+      },
+      {
+       "word": "Blocked macros",
+       "say": "Macros that Excel will not run because the file came from the internet.",
+       "eg": "The SECURITY RISK bar"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/two-warning-bars.svg",
+      "alt": "Two bars. SECURITY WARNING has the button Enable Content: you decide. SECURITY RISK has only Learn More: the macros stay blocked",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>If you make a macro yourself, the file is from your own computer. Then you see the first bar when you open it again.</p>",
+     "remember": [
+      "Press Enable Content only when you know who made the file and why it needs macros.",
+      "If Excel blocks the macros in a file, leave them blocked until you have checked with the sender."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The trick to watch for",
+     "html": "<p>An email says: \"Your bill is attached. Press <strong>Enable Content</strong> to see it.\" Stop! This is a common trick. The bill is not real, and the macro is harmful.</p><p>Are you not sure? Call the sender, but do not use a phone number from the email.</p>",
+     "remember": [
+      "You do not need macros just to read a file."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: enable or leave blocked?",
+     "html": "<p>Five files have macros. Choose <strong>Enable</strong> or <strong>Leave blocked</strong> for each one from the list in column B.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "File",
+       "B1": "Your choice",
+       "A2": "Your own stock file",
+       "A3": "Email: prize_winner.xlsm",
+       "A4": "File that your colleague Ana told you about",
+       "A5": "Bill that needs macros to open",
+       "A6": "Free template from the web"
+      },
+      "cols": 2,
+      "rows": 6,
+      "widths": {
+       "A": 176,
+       "B": 124
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       },
+       "A5": {
+        "wr": true
+       },
+       "A6": {
+        "wr": true
+       }
+      },
+      "dv": [
+       {
+        "range": "B2:B6",
+        "type": "list",
+        "source": "Enable, Leave blocked"
+       }
+      ]
+     },
+     "hint": "Do you know who made the file? Do you know why it needs macros? You need two times yes.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "B2 has the safe choice",
+       "fail": "B2 has {got}. You made this file and you know its macros.",
+       "is": "Enable"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "B3 has the safe choice",
+       "fail": "B3 has {got}. You do not know the sender.",
+       "is": "Leave blocked"
+      },
+      {
+       "type": "text",
+       "cell": "B4",
+       "label": "B4 has the safe choice",
+       "fail": "B4 has {got}. You know who made it and why it has macros.",
+       "is": "Enable"
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "B5 has the safe choice",
+       "fail": "B5 has {got}. Nobody needs macros to read a bill.",
+       "is": "Leave blocked"
+      },
+      {
+       "type": "text",
+       "cell": "B6",
+       "label": "B6 has the safe choice",
+       "fail": "B6 has {got}. You do not know who made it.",
+       "is": "Leave blocked"
+      }
+     ],
+     "solution": [
+      "B2: Enable",
+      "B3: Leave blocked",
+      "B4: Enable",
+      "B5: Leave blocked",
+      "B6: Leave blocked"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Excel macros are written in [[VBA]].",
+      "A file with macros ends in [[.xlsm]].",
+      "To run the macros in a safe file, press",
+      "  [[Enable Content]].",
+      "No such button? The macros are [[blocked]]."
+     ],
+     "extra": [
+      ".xlsx",
+      "HTML"
+     ],
+     "explain": "An .xlsx file cannot keep macros. HTML is the language of web pages."
+    }
+   ]
+  },
+  {
+   "id": "record-a-macro",
+   "title": "Record a Macro",
+   "summary": "Show the Developer tab, record your first macro and run it with a shortcut. You need Excel for this lesson.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Get the lesson files",
+     "practice": 2,
+     "html": "<p><strong>What you need:</strong> Excel on a computer. We used Microsoft 365 on Windows. Excel for the web and the phone apps cannot make or run macros. No Excel here? Read the lesson, do the quizzes and choose <strong>Skip this task</strong> in the help under each Excel task.</p><p>Download <strong>CopperKettle.xlsx</strong>. You use it in lessons 2 to 6. You need the second workbook only in lesson 7. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>. The file has no macros: you make them yourself.</p>",
+     "after": "<p>Now save the file as <strong>CopperKettle.xlsm</strong>, as in lesson 1.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Show the Developer tab",
+     "html": "<p>The macro tools are on a tab that Excel hides at first. You need to show it only one time.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Developer tab",
+       "say": "The tab with the macro tools. It is hidden at first.",
+       "eg": "File > Options > Customize Ribbon > Developer"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/developer-tab.svg",
+      "alt": "The Developer tab. The Code group has five buttons: Visual Basic, Macros, Record Macro, Use Relative References and Macro Security",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "File > Options > Customize Ribbon",
+      "mouse": "In the list on the right, tick <strong>Developer</strong> and click <strong>OK</strong>.",
+      "note": "<strong>On a Mac</strong> (we have not tested this): Excel &gt; Preferences &gt; Ribbon &amp; Toolbar, then tick Developer."
+     }
+    },
+    {
+     "type": "code",
+     "title": "In Excel: find the buttons",
+     "html": "<p>Show the Developer tab. Look at the <strong>Code</strong> group, on the left.</p><p>Which button opens the list of your macros? Type its name in <strong>B2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "Button that opens the list of macros"
+      },
+      "cols": 2,
+      "rows": 2,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "It is the big button beside Visual Basic. Its name is one word.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "B2 has the name of the button",
+       "fail": "B2 has {got}. Look at the second big button in the Code group.",
+       "is": "Macros"
+      }
+     ],
+     "solution": [
+      "B2: Macros"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Four boxes to fill in",
+     "html": "<p>When you click <strong>Record Macro</strong>, Excel asks four things. Then every step that you do becomes code.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Macro recorder",
+       "say": "Writes your steps as code while you work.",
+       "eg": "Record Macro, then Stop Recording"
+      },
+      {
+       "word": "Macro name",
+       "say": "Starts with a letter and has no spaces.",
+       "eg": "FormatReport"
+      },
+      {
+       "word": "Shortcut key",
+       "say": "Keys that run the macro.",
+       "eg": "Ctrl+Shift+Q"
+      },
+      {
+       "word": "Store macro in",
+       "say": "Where Excel keeps the macro.",
+       "eg": "This Workbook"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/record-macro-box.svg",
+      "alt": "The Record Macro box: Macro name TidyHeadings, Shortcut key Ctrl+Shift+Q, Store macro in This Workbook, and a description",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Developer > Record Macro",
+      "note": "The same button is now <strong>Stop Recording</strong>. <strong>On a Mac</strong> (we have not tested this): the buttons have the same names on the Developer tab."
+     },
+     "after": "<p>To get <strong>Ctrl+Shift+Q</strong>, hold <kbd>Shift</kbd> and press <kbd>Q</kbd> in the small box.</p>",
+     "remember": [
+      "Do not use a shortcut that you need, such as Ctrl+C. Your macro replaces it while the file is open."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which macro name does Excel accept?",
+     "options": [
+      "Tidy_Headings2",
+      "Tidy Headings",
+      "2TidyHeadings",
+      "Tidy-Headings"
+     ],
+     "answer": 0,
+     "explain": "A name starts with a letter. After that you can use letters, numbers and the underscore _, but no spaces and no hyphens.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Record your first macro",
+     "html": "<p>Go to the sheet <strong>Saturday</strong>. Read all the steps first. Then do them.</p><ol><li>Click <strong>Developer > Record Macro</strong>. Name: <strong>TidyHeadings</strong>. Shortcut: <strong>Ctrl+Shift+Q</strong>. Store it in <strong>This Workbook</strong>. Click <strong>OK</strong>.</li><li>Select <strong>A1:D1</strong> and press <kbd>Ctrl</kbd> + <kbd>B</kbd>.</li><li>Click the arrow beside <strong>Home > Fill Color</strong>. Under <strong>Standard Colors</strong>, choose yellow.</li><li>Drag over the column letters <strong>A</strong> to <strong>D</strong>. Double-click the line between two of the letters. The widths fit the text.</li><li>Click <strong>A1</strong>.</li><li>Click <strong>Developer > Stop Recording</strong>.</li></ol>",
+     "after": "<p>Do not click another sheet while you record. The macro would go to that sheet every time.</p>",
+     "remember": [
+      "Practise the steps once before you record. The recorder saves your mistakes too.",
+      "Press Stop Recording when you finish. If you forget, Excel keeps recording."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In Excel: check your macro",
+     "html": "<p>Now copy the code to this page:</p><ol><li>Click <strong>Developer > Macros</strong>, choose the macro and click <strong>Edit</strong>. A window with code opens.</li><li>Press <kbd>Ctrl</kbd> + <kbd>A</kbd>, then <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li><li>Paste the code in the box below with <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li></ol><p>The page only reads your code. It does not run it, and it does not send it anywhere.</p>",
+     "vba": {
+      "start": [],
+      "paste": true
+     },
+     "hint": "Is something missing? Record it again with the same name. Excel asks if you want to replace the old macro: click Yes.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "TidyHeadings",
+       "label": "The macro TidyHeadings is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "It makes A1:D1 bold",
+       "fail": "There is no line that makes the headings bold. Select A1:D1 while you record, and press Ctrl + B.",
+       "re": "\\.Bold = True",
+       "in": "TidyHeadings"
+      },
+      {
+       "type": "vba_has",
+       "label": "It uses the cells A1:D1",
+       "fail": "The code does not use A1:D1. Did you select those cells while you recorded?",
+       "re": "Range\\(\\\"A1:D1\\\"\\)",
+       "in": "TidyHeadings"
+      },
+      {
+       "type": "vba_has",
+       "label": "It gives the headings a fill colour",
+       "fail": "There is no fill colour in the code. Choose one with Home > Fill Color while you record.",
+       "re": "\\.(Color|ThemeColor) = ",
+       "in": "TidyHeadings"
+      },
+      {
+       "type": "vba_has",
+       "label": "It fits the column widths",
+       "fail": "There is no AutoFit in the code. Double-click the line between two column letters while you record.",
+       "re": "\\.AutoFit",
+       "in": "TidyHeadings"
+      }
+     ],
+     "solution": [
+      "Sub TidyHeadings()",
+      "'",
+      "' TidyHeadings Macro",
+      "'",
+      "' Keyboard Shortcut: Ctrl+Shift+Q",
+      "'",
+      "    Range(\"A1:D1\").Select",
+      "    Selection.Font.Bold = True",
+      "    With Selection.Interior",
+      "        .Pattern = xlSolid",
+      "        .PatternColorIndex = xlAutomatic",
+      "        .Color = 65535",
+      "        .TintAndShade = 0",
+      "        .PatternTintAndShade = 0",
+      "    End With",
+      "    Columns(\"A:D\").Select",
+      "    Columns(\"A:D\").EntireColumn.AutoFit",
+      "    Range(\"A1\").Select",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Run it",
+     "html": "<p>Close the window with the code. Now let the macro work for you:</p><ol><li>Save the file.</li><li>Click the sheet <strong>Sunday</strong>. Its headings are still plain.</li><li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Q</kbd>.</li></ol>",
+     "excel": {
+      "path": "Developer > Macros",
+      "win": "Alt + F8",
+      "mouse": "Click the name of the macro, then <strong>Run</strong>."
+     },
+     "after": "<p>Four steps took one key press. Save the file, close it and open it again. Do you see the bar with <strong>Enable Content</strong>? This is your own file, so you can press the button.</p>",
+     "cheat": [
+      {
+       "code": "Alt+F8",
+       "say": "Open the list of macros"
+      },
+      {
+       "code": "Ctrl+Shift+Q",
+       "say": "Run the macro with this shortcut"
+      }
+     ],
+     "remember": [
+      "Save the file before you run a macro. Ctrl+Z cannot undo a macro."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You recorded TidyHeadings on Saturday, and then you ran it on Sunday. What changed on Sunday?",
+     "options": [
+      "Only the look of the headings and the column widths",
+      "The numbers of Saturday came to Sunday",
+      "Nothing, because it was recorded on Saturday",
+      "All the cells became bold"
+     ],
+     "answer": 0,
+     "explain": "The macro repeats your steps on the sheet that is open. It does not copy the data.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You press Ctrl+Shift+Q on the wrong sheet. How do you get the old look back?",
+     "options": [
+      "Close the file without saving and open it again",
+      "Press Ctrl+Z",
+      "Press Ctrl+Shift+Q again",
+      "Click Stop Recording"
+     ],
+     "answer": 0,
+     "explain": "Ctrl+Z cannot undo a macro. This is why you save the file before you run one.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "absolute-or-relative-recording",
+   "title": "Absolute or Relative Recording",
+   "summary": "Record a macro that always goes to the same cells, and one that starts from where you are. You need Excel for this lesson.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which cell does the macro use?",
+     "html": "<p><strong>What you need:</strong> Excel on a computer. Use your file <strong>CopperKettle.xlsm</strong>. Excel for the web and the phone apps cannot make or run macros. No Excel here? Read the lesson, do the quizzes and choose <strong>Skip this task</strong> in the help under each Excel task.</p><p>The recorder can write down your cells in two ways.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Active cell",
+       "say": "The cell that is selected now.",
+       "eg": "B15"
+      },
+      {
+       "word": "Absolute recording",
+       "say": "Saves the exact cells that you use.",
+       "eg": "Always goes to B15"
+      },
+      {
+       "word": "Relative recording",
+       "say": "Saves how far you move from the active cell.",
+       "eg": "One cell down"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/absolute-or-relative.svg",
+      "alt": "The macro runs with C5 selected. The absolute macro goes to A9. The relative macro writes in C5 and then one cell down, in C6",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Excel uses absolute recording if you do not change anything. TidyHeadings is absolute, and that is right: headings are always in row 1.</p>",
+     "remember": [
+      "Use absolute recording when the cells are always in the same place, such as headings."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You record with absolute references: click A9 and type a note. Later you select D4 and run the macro. Where is the note?",
+     "options": [
+      "In A9",
+      "In D4",
+      "In D13",
+      "In the last empty cell of column A"
+     ],
+     "answer": 0,
+     "explain": "An absolute macro saves the exact cell. It does not matter where you are.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You start in A9 and record with relative references: type \"Counted by\", go one cell down and type \"Sam\". Later you select C5 and run the macro. Where is \"Sam\"?",
+     "options": [
+      "In C6",
+      "In A10",
+      "In C5",
+      "In A6"
+     ],
+     "answer": 0,
+     "explain": "A relative macro starts at the active cell, C5. One cell down is C6.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A note in a fixed place",
+     "html": "<p>The shop wants a note under each list. First, do it the wrong way and see what happens.</p><ol><li>On <strong>Saturday</strong>, click <strong>A1</strong>. Check that <strong>Use Relative References</strong> is off.</li><li>Record a macro with the name <strong>NoteFixed</strong>, without a shortcut.</li><li>Click <strong>A9</strong>, type <strong>Counted by</strong> and press <kbd>Enter</kbd>.</li><li>Stop recording, and save the file.</li><li>Go to <strong>Sunday</strong> and look at cell <strong>A9</strong>. Now run <strong>NoteFixed</strong> there.</li></ol>",
+     "vbacode": [
+      "Sub NoteFixed()",
+      "'",
+      "' NoteFixed Macro",
+      "'",
+      "    Range(\"A9\").Select",
+      "    ActiveCell.FormulaR1C1 = \"Counted by\"",
+      "    Range(\"A10\").Select",
+      "End Sub"
+     ],
+     "after": "<p>This is the code. It always goes to A9.</p>"
+    },
+    {
+     "type": "code",
+     "title": "In Excel: what went wrong?",
+     "html": "<p>Sunday has a longer list than Saturday. What does <strong>A9</strong> on Sunday say after you run NoteFixed? And which item was there before?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "A9 on Sunday now",
+       "A3": "A9 on Sunday before"
+      },
+      "cols": 2,
+      "rows": 3,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "You cannot press Ctrl+Z after a macro. Open the practice file again if you did not see the old item.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "B2 has the new text in A9",
+       "fail": "B2 has {got}. Run NoteFixed on the sheet Sunday and read A9.",
+       "is": "Counted by"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "B3 has the item that the macro wrote over",
+       "fail": "B3 has {got}. The item sold 26 on Sunday.",
+       "is": "Coffee"
+      }
+     ],
+     "solution": [
+      "B2: Counted by",
+      "B3: Coffee"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A note where you are",
+     "html": "<p>Type <strong>Coffee</strong> in A9 on Sunday again. Now make a better macro.</p><ol><li>On <strong>Saturday</strong>, delete the note in A9. Keep <strong>A9</strong> selected.</li><li>Click <strong>Use Relative References</strong>, so that it is on.</li><li>Record a macro with the name <strong>NoteHere</strong>.</li><li>Type <strong>Counted by</strong> and press <kbd>Enter</kbd>. Type <strong>Sam</strong> and press <kbd>Enter</kbd>.</li><li>Stop recording.</li></ol>",
+     "excel": {
+      "path": "Developer > Use Relative References",
+      "mouse": "The button is darker when it is on."
+     },
+     "after": "<p>This time you selected the cell <strong>before</strong> you started to record. The macro will start in the cell that you choose.</p>",
+     "remember": [
+      "Use relative recording when the place changes, such as the end of a list.",
+      "Check the Use Relative References button before you record. It stays on until you click it again."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In Excel: check NoteHere",
+     "html": "<p>Now copy the code to this page:</p><ol><li>Click <strong>Developer > Macros</strong>, choose the macro and click <strong>Edit</strong>. A window with code opens.</li><li>Press <kbd>Ctrl</kbd> + <kbd>A</kbd>, then <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li><li>Paste the code in the box below with <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li></ol><p>The page only reads your code. It does not run it, and it does not send it anywhere.</p>",
+     "vba": {
+      "start": [],
+      "paste": true
+     },
+     "hint": "Do you see Range(\"A10\").Select? Then Use Relative References was off. Record it again with the same name. Excel asks if you want to replace the old macro: click Yes.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "NoteHere",
+       "label": "The macro NoteHere is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "It writes \"Counted by\" and \"Sam\"",
+       "fail": "One of the two texts is not in the code. Type both while you record.",
+       "re": "\\\"Counted by\\\"[\\s\\S]*\\\"Sam\\\"",
+       "in": "NoteHere"
+      },
+      {
+       "type": "vba_has",
+       "label": "It moves one cell down from the active cell",
+       "fail": "There is no ActiveCell.Offset(1, 0) in the code. Turn on Use Relative References and record again.",
+       "re": "ActiveCell\\.Offset\\(1, ?0\\)",
+       "in": "NoteHere"
+      },
+      {
+       "type": "vba_lacks",
+       "label": "It does not go to a fixed cell",
+       "fail": "The code goes to a fixed cell. Select the cell before you start to record.",
+       "re": "^Range\\(\\\"[A-Z]+\\d+\\\"\\)\\.Select",
+       "in": "NoteHere"
+      }
+     ],
+     "solution": [
+      "Sub NoteHere()",
+      "'",
+      "' NoteHere Macro",
+      "'",
+      "    ActiveCell.FormulaR1C1 = \"Counted by\"",
+      "    ActiveCell.Offset(1, 0).Range(\"A1\").Select",
+      "    ActiveCell.FormulaR1C1 = \"Sam\"",
+      "    ActiveCell.Offset(1, 0).Range(\"A1\").Select",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Test it on the longer list",
+     "html": "<p>Save the file. Go to <strong>Sunday</strong>. The list ends in row 9, so leave row 10 empty.</p><ol><li>Click <strong>A11</strong>.</li><li>Run <strong>NoteHere</strong>.</li></ol>",
+     "remember": [
+      "Select the starting cell before you run a relative macro."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In Excel: where is Sam?",
+     "html": "<p>Which cell on Sunday has the name <strong>Sam</strong>? Type the cell, such as D5.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "The cell with Sam"
+      },
+      "cols": 2,
+      "rows": 2,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "The macro started in A11 and moved one cell down.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "B2 has the right cell",
+       "fail": "B2 has {got}. Click A11 before you run the macro.",
+       "is": "A12"
+      }
+     ],
+     "solution": [
+      "B2: A12"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Which recording do you need?",
+     "code": [
+      "Make row 1 bold: [[absolute]]",
+      "Sign under a list of any length: [[relative]]",
+      "ActiveCell.Offset(1, 0) comes from",
+      "  [[relative]] recording",
+      "Range(\"A9\").Select comes from",
+      "  [[absolute]] recording"
+     ],
+     "extra": [],
+     "explain": "Headings stay in one place. The end of a list moves. ActiveCell.Offset counts from the active cell, and Range(\"A9\") is a fixed cell."
+    }
+   ]
+  },
+  {
+   "id": "read-the-code",
+   "title": "Read the Code",
+   "summary": "Open the Visual Basic Editor and understand what each line of a macro does.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where the code lives",
+     "html": "<p>Recorded macros are not a secret. You can read every line.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Visual Basic Editor",
+       "say": "The window where you read and change code.",
+       "eg": "Alt+F11"
+      },
+      {
+       "word": "Module",
+       "say": "A page that holds macros.",
+       "eg": "Module1"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/visual-basic-editor.svg",
+      "alt": "The Visual Basic Editor. On the left, the workbook CopperKettle.xlsm with Module1. On the right, the code of the macro TidyHeadings",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "path": "Developer > Visual Basic",
+      "win": "Alt + F11",
+      "mouse": "Double-click <strong>Module1</strong> on the left to see the code.",
+      "note": "On some laptops, press <kbd>Fn</kbd> too. <strong>On a Mac</strong> (we have not tested this): use Developer &gt; Visual Basic."
+     },
+     "after": "<p>You can do this lesson without Excel. The code is on this page.</p>",
+     "cheat": [
+      {
+       "code": "Alt+F11",
+       "say": "Open the Visual Basic Editor"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The first line and the last line",
+     "html": "<p>Every macro is between two lines. The lines in between are the steps.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Sub and End Sub",
+       "say": "The first and last lines of a macro.",
+       "eg": "Sub FormatReport() ... End Sub"
+      },
+      {
+       "word": "Comment",
+       "say": "A note for people. Excel does not run it.",
+       "eg": "' Make the headings bold"
+      }
+     ],
+     "vbacode": [
+      "Sub TidyHeadings()",
+      "    ' Make the headings stand out",
+      "    Range(\"A1:D1\").Font.Bold = True",
+      "    Range(\"A1:D1\").Interior.Color = 65535",
+      "    Columns(\"A:D\").AutoFit",
+      "End Sub"
+     ],
+     "after": "<p>A comment starts with <strong>'</strong> and is green in Excel. The three steps make the headings bold, give them a yellow fill and fit the column widths.</p>",
+     "cheat": [
+      {
+       "code": "Sub Name()",
+       "say": "The first line of a macro"
+      },
+      {
+       "code": "End Sub",
+       "say": "The last line of a macro"
+      },
+      {
+       "code": "' note",
+       "say": "A comment for people"
+      }
+     ],
+     "remember": [
+      "Excel runs the code from top to bottom, one line at a time."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line does Excel not run?",
+     "options": [
+      "' Fit the widths",
+      "Columns(\"A:D\").AutoFit",
+      "Range(\"A1\").Select",
+      "Selection.Font.Bold = True"
+     ],
+     "answer": 0,
+     "explain": "It starts with ', so it is a comment. It helps people to understand the code.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Read around the dot",
+     "html": "<p>Most lines start with a thing. After the dot comes what you change, or what it does.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Object",
+       "say": "A thing in Excel that code can use.",
+       "eg": "Range(\"A1\")"
+      },
+      {
+       "word": "Property",
+       "say": "Something about an object that you can change.",
+       "eg": "Font.Bold = True"
+      },
+      {
+       "word": "Method",
+       "say": "An action that an object can do.",
+       "eg": "Columns(\"A:F\").AutoFit"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/object-property-method.svg",
+      "alt": "Two lines of code in parts. Range A1 to D1, Font, Bold = True: object, property and value. Columns A to D, AutoFit: object and method",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>A property often has <strong>=</strong> and a new value after it. A method has no <strong>=</strong>: it is an action.</p>",
+     "cheat": [
+      {
+       "code": "Range(\"A1\").Font.Bold = True",
+       "say": "Change a property"
+      },
+      {
+       "code": "Columns(\"A:D\").AutoFit",
+       "say": "Use a method"
+      }
+     ],
+     "remember": [
+      "The dot joins an object to its property or method: Range(\"A1\").Font.Bold."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Name each part of the code.",
+     "code": [
+      "Range(\"A1:D1\") is an [[object]]",
+      "Font.Bold = True changes a [[property]]",
+      "AutoFit is a [[method]]",
+      "' Check this later is a [[comment]]"
+     ],
+     "extra": [
+      "module",
+      "shortcut"
+     ],
+     "explain": "A module is the page that holds the macro. A shortcut only starts it."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this line do?",
+     "options": [
+      "It writes 25 in B2",
+      "It selects 25 cells",
+      "It adds 25 to B2",
+      "It goes to row 25"
+     ],
+     "answer": 0,
+     "explain": "Value is the content of the cell. The line changes it to 25, and the old content is lost.",
+     "title": "Predict the result",
+     "vbacode": [
+      "Range(\"B2\").Value = 25"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "You are the macro",
+     "html": "<p>Read the macro. Then do its steps yourself on the sheet, one line at a time.</p>",
+     "vbacode": [
+      "Sub GetReady()",
+      "    ' Prepare the list",
+      "    Range(\"A1:C1\").Font.Bold = True",
+      "    Range(\"A6\").Value = \"Total\"",
+      "    Range(\"C6\").Value = 120",
+      "End Sub"
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "C1": "Sold",
+       "A2": "Tea pot",
+       "B2": "3.5",
+       "C2": "40",
+       "A3": "Scones",
+       "B3": "2.8",
+       "C3": "50",
+       "A4": "Soup",
+       "B4": "4.6",
+       "C4": "30"
+      },
+      "cols": 4,
+      "rows": 7,
+      "widths": {
+       "A": 84,
+       "B": 64,
+       "C": 64,
+       "D": 48
+      },
+      "ribbon": true,
+      "target": [
+       "A6",
+       "C6"
+      ]
+     },
+     "hint": "Line 1 is a comment, so do nothing. Then use the Bold button for A1:C1, and type in A6 and C6.",
+     "checks": [
+      {
+       "type": "format",
+       "cell": "A1:C1",
+       "label": "A1:C1 is bold",
+       "fail": "A1:C1 should be bold. Select the three cells and click B.",
+       "is": {
+        "bold": true
+       }
+      },
+      {
+       "type": "text",
+       "cell": "A6",
+       "label": "A6 has the text from the code",
+       "fail": "A6 has {got}. Look at the line with A6.",
+       "is": "Total"
+      },
+      {
+       "type": "value",
+       "cell": "C6",
+       "label": "C6 has the number from the code",
+       "fail": "C6 shows {got}. Look at the line with C6.",
+       "is": 120
+      }
+     ],
+     "solution": [
+      "Format A1:C1: Bold",
+      "A6: Total",
+      "C6: 120"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The recorder writes a lot",
+     "html": "<p>This is TidyHeadings as Excel recorded it. It does the same as the short macro in step 2.</p>",
+     "vbacode": [
+      "Sub TidyHeadings()",
+      "'",
+      "' TidyHeadings Macro",
+      "'",
+      "' Keyboard Shortcut: Ctrl+Shift+Q",
+      "'",
+      "    Range(\"A1:D1\").Select",
+      "    Selection.Font.Bold = True",
+      "    With Selection.Interior",
+      "        .Pattern = xlSolid",
+      "        .PatternColorIndex = xlAutomatic",
+      "        .Color = 65535",
+      "        .TintAndShade = 0",
+      "        .PatternTintAndShade = 0",
+      "    End With",
+      "    Columns(\"A:D\").Select",
+      "    Columns(\"A:D\").EntireColumn.AutoFit",
+      "    Range(\"A1\").Select",
+      "End Sub"
+     ],
+     "image": {
+      "src": "excel-expert/recorded-or-short.svg",
+      "alt": "Recorded code: Range A1 to D1 Select, then Selection Font Bold = True. Short code: Range A1 to D1 Font Bold = True. Both do the same",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li><strong>Selection</strong> means the cells that are selected now.</li><li><strong>With ... End With</strong> changes many properties of one object. Each line in it starts with a dot.</li><li><strong>.Color = 65535</strong> is yellow. In the next lesson you use an easier way to write colours.</li></ul>",
+     "remember": [
+      "The recorder often writes more lines than you need."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which single line does the same as these two lines?",
+     "options": [
+      "Range(\"B2:B9\").Font.Italic = True",
+      "Range(\"B2:B9\").Select",
+      "Selection.Font.Italic",
+      "Range(\"B2\").Font.Italic = True"
+     ],
+     "answer": 0,
+     "explain": "The object goes first, then the property and its new value. You do not need to select the cells.",
+     "vbacode": [
+      "Range(\"B2:B9\").Select",
+      "Selection.Font.Italic = True"
+     ],
+     "pos": 1
+    }
+   ]
+  },
+  {
+   "id": "edit-the-code",
+   "title": "Edit the Code",
+   "summary": "Change the text and the colours in a macro, add a message, and find out why a macro stops. You practise on the page and then in Excel.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Change the words",
+     "html": "<p>Sam has a new job, and now Ana counts the stock. Do you have to record the macro again? No. Change one word in the code.</p><!--term-->",
+     "terms": [
+      {
+       "word": "String",
+       "say": "Text inside code, in double quotes.",
+       "eg": "\"Checked by\""
+      }
+     ],
+     "vbacode": [
+      "Sub NoteHere()",
+      "    ActiveCell.Value = \"Counted by\"",
+      "    ActiveCell.Offset(1, 0).Select",
+      "    ActiveCell.Value = \"Sam\"",
+      "End Sub"
+     ],
+     "after": "<p><strong>Value</strong> does the same job as <strong>FormulaR1C1</strong> in your recorded macro. It is shorter and easier to read.</p>",
+     "cheat": [
+      {
+       "code": "ActiveCell.Value = \"Ana\"",
+       "say": "Write text in the active cell"
+      }
+     ],
+     "remember": [
+      "Keep a copy of the code that works before you change it.",
+      "Text needs double quotes. Numbers do not."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new name",
+     "html": "<p>Change the macro. It must write <strong>Checked by</strong> in the first cell and <strong>Ana</strong> in the cell below.</p>",
+     "vba": {
+      "start": [
+       "Sub NoteHere()",
+       "    ActiveCell.Value = \"Counted by\"",
+       "    ActiveCell.Offset(1, 0).Select",
+       "    ActiveCell.Value = \"Sam\"",
+       "End Sub"
+      ]
+     },
+     "hint": "Change only the words between the double quotes.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "NoteHere",
+       "label": "The macro NoteHere is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "The first text is \"Checked by\"",
+       "fail": "There is no \"Checked by\" in the code. Change \"Counted by\".",
+       "re": "ActiveCell\\.Value = \\\"Checked by\\\"$"
+      },
+      {
+       "type": "vba_has",
+       "label": "The second text is \"Ana\"",
+       "fail": "There is no \"Ana\" in double quotes. Change \"Sam\".",
+       "re": "ActiveCell\\.Value = \\\"Ana\\\"$"
+      },
+      {
+       "type": "vba_has",
+       "label": "It still moves one cell down",
+       "fail": "The line with Offset is gone. Click Reset code to get it back.",
+       "re": "ActiveCell\\.Offset\\(1, ?0\\)"
+      }
+     ],
+     "solution": [
+      "Sub NoteHere()",
+      "    ActiveCell.Value = \"Checked by\"",
+      "    ActiveCell.Offset(1, 0).Select",
+      "    ActiveCell.Value = \"Ana\"",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Mix your own colour",
+     "html": "<p>The recorder writes a colour as one long number, such as 65535. Nobody can read that. Use <strong>RGB</strong> and say how much red, green and blue you want.</p><!--term-->",
+     "terms": [
+      {
+       "word": "RGB",
+       "say": "A colour made from red, green and blue, each from 0 to 255.",
+       "eg": "RGB(0, 112, 192)"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/rgb-colours.svg",
+      "alt": "Six colours with their numbers: red 255, 0, 0; green 0, 176, 80; blue 0, 112, 192; yellow 255, 255, 0; white 255, 255, 255; black 0, 0, 0",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Does your recorded macro have a line with <strong>.ThemeColor</strong>? Then you chose a colour from the top of the list. Delete that line and the line with <strong>.TintAndShade</strong> under it, and write <strong>.Color = RGB(0, 112, 192)</strong> in their place.</p>",
+     "cheat": [
+      {
+       "code": "Interior.Color = RGB(0, 112, 192)",
+       "say": "Change the fill colour"
+      },
+      {
+       "code": "Font.Color = RGB(255, 255, 255)",
+       "say": "Change the text colour"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which colour is RGB(255, 0, 0)?",
+     "options": [
+      "Red",
+      "Green",
+      "Blue",
+      "White"
+     ],
+     "answer": 0,
+     "explain": "The first number is red, and 255 is the most that you can have. There is no green and no blue.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: blue headings",
+     "html": "<p>The shop wants <strong>blue</strong> headings with <strong>white</strong> text.</p><ol><li>Change the fill colour to <strong>RGB(0, 112, 192)</strong>.</li><li>Under that line, add a new line that makes the text of A1:D1 white. White is <strong>RGB(255, 255, 255)</strong>.</li></ol>",
+     "vba": {
+      "start": [
+       "Sub TidyHeadings()",
+       "    ' Make the headings stand out",
+       "    Range(\"A1:D1\").Font.Bold = True",
+       "    Range(\"A1:D1\").Interior.Color = 65535",
+       "    Columns(\"A:D\").AutoFit",
+       "End Sub"
+      ]
+     },
+     "hint": "The new line is like the line above it, but with Font.Color in place of Interior.Color.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "TidyHeadings",
+       "label": "The macro TidyHeadings is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "The fill of A1:D1 is RGB(0, 112, 192)",
+       "fail": "The fill colour is not RGB(0, 112, 192). Change 65535 in the line with Interior.Color.",
+       "re": "^Range\\(\\\"A1:D1\\\"\\)\\.Interior\\.Color = RGB\\(0, ?112, ?192\\)$"
+      },
+      {
+       "type": "vba_has",
+       "label": "The text of A1:D1 is RGB(255, 255, 255)",
+       "fail": "There is no line that makes the text white. Start with Range(\"A1:D1\").Font.Color",
+       "re": "^Range\\(\\\"A1:D1\\\"\\)\\.Font\\.Color = RGB\\(255, ?255, ?255\\)$"
+      },
+      {
+       "type": "vba_has",
+       "label": "The headings are still bold",
+       "fail": "The line with Font.Bold is gone.",
+       "re": "\\.Font\\.Bold = True"
+      }
+     ],
+     "solution": [
+      "Sub TidyHeadings()",
+      "    ' Make the headings stand out",
+      "    Range(\"A1:D1\").Font.Bold = True",
+      "    Range(\"A1:D1\").Interior.Color = RGB(0, 112, 192)",
+      "    Range(\"A1:D1\").Font.Color = RGB(255, 255, 255)",
+      "    Columns(\"A:D\").AutoFit",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Say something",
+     "html": "<p>A macro is fast. Did it work? A message tells the user.</p><!--term--><p>Put the line at the end, before <strong>End Sub</strong>. The macro waits until you click <strong>OK</strong>.</p>",
+     "terms": [
+      {
+       "word": "MsgBox",
+       "say": "Shows a message on the screen.",
+       "eg": "MsgBox \"Finished\""
+      }
+     ],
+     "vbacode": [
+      "MsgBox \"The headings are ready\""
+     ],
+     "cheat": [
+      {
+       "code": "MsgBox \"Finished\"",
+       "say": "Show a message"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "When a macro stops",
+     "html": "<p>If Excel cannot run a line, it shows a box with an error. Click <strong>Debug</strong> to see the line. Correct it, and choose <strong>Run > Reset</strong>.</p><p>Do you want to watch the macro work? Go through it slowly.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Step Into",
+       "say": "Runs the code one line at a time.",
+       "eg": "F8"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/debug-yellow-line.svg",
+      "alt": "Code with one yellow line, Range A1 to D1 Font Bald = True. The word should be Bold. Debug shows the line where the macro stopped",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "win": "F8",
+      "mouse": "In the Visual Basic Editor: <strong>Debug &gt; Step Into</strong>. To stop, choose <strong>Run &gt; Reset</strong>."
+     },
+     "cheat": [
+      {
+       "code": "F8",
+       "say": "Run one line, then wait"
+      }
+     ],
+     "remember": [
+      "Change one thing, then run the macro again.",
+      "If the macro stops with an error, press Debug. The yellow line shows where it stopped."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two quotes and a name",
+     "html": "<p>Somebody changed this macro in a hurry, and now it does not work. Find the <strong>two</strong> mistakes and correct them. The macro must write <strong>Checked by</strong> and <strong>Ana</strong>.</p>",
+     "vba": {
+      "start": [
+       "Sub NoteHere()",
+       "    ActiveCell.Value = \"Checked by",
+       "    ActiveCell.Offset(1, 0).Select",
+       "    ActiveCell.Value = Ana",
+       "End Sub"
+      ]
+     },
+     "hint": "Every text needs a double quote at the start and at the end.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "NoteHere",
+       "label": "The macro NoteHere is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "\"Checked by\" has both of its quotes",
+       "fail": "\"Checked by\" needs a double quote at the end too.",
+       "re": "= \\\"Checked by\\\"$"
+      },
+      {
+       "type": "vba_has",
+       "label": "Ana is text",
+       "fail": "Ana has no quotes, so Excel thinks that it is a variable. Write \"Ana\".",
+       "re": "= \\\"Ana\\\"$"
+      }
+     ],
+     "solution": [
+      "Sub NoteHere()",
+      "    ActiveCell.Value = \"Checked by\"",
+      "    ActiveCell.Offset(1, 0).Select",
+      "    ActiveCell.Value = \"Ana\"",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In Excel: change your macro",
+     "html": "<p>Open <strong>CopperKettle.xlsm</strong> and press <kbd>Alt</kbd> + <kbd>F11</kbd>. Double-click <strong>Module1</strong>. Excel can put new macros in a new module, so look in <strong>Module2</strong> too.</p><ol><li>In <strong>TidyHeadings</strong>, change the fill colour to a colour of your own with <strong>RGB</strong>.</li><li>Before <strong>End Sub</strong>, add a <strong>MsgBox</strong> with a message.</li><li>Go back to Excel, save the file and run the macro.</li><li>Does it work? Copy the code of the macro and paste it below.</li></ol>",
+     "vba": {
+      "start": [],
+      "paste": true
+     },
+     "hint": "In the recorded code, the line is .Color = 65535. Change only the number: .Color = RGB(255, 192, 0).",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "TidyHeadings",
+       "label": "The macro TidyHeadings is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "The colour uses RGB",
+       "fail": "There is no .Color = RGB(...) in TidyHeadings.",
+       "re": "\\.Color = RGB\\(\\d{1,3}, ?\\d{1,3}, ?\\d{1,3}\\)",
+       "in": "TidyHeadings"
+      },
+      {
+       "type": "vba_has",
+       "label": "It shows a message",
+       "fail": "There is no MsgBox with a text in double quotes in TidyHeadings.",
+       "re": "^MsgBox ?\\(?\\\"[^\\\"]+\\\"",
+       "in": "TidyHeadings"
+      }
+     ],
+     "solution": [
+      "Sub TidyHeadings()",
+      "'",
+      "' TidyHeadings Macro",
+      "'",
+      "' Keyboard Shortcut: Ctrl+Shift+Q",
+      "'",
+      "    Range(\"A1:D1\").Select",
+      "    Selection.Font.Bold = True",
+      "    With Selection.Interior",
+      "        .Pattern = xlSolid",
+      "        .PatternColorIndex = xlAutomatic",
+      "        .Color = RGB(255, 192, 0)",
+      "        .TintAndShade = 0",
+      "        .PatternTintAndShade = 0",
+      "    End With",
+      "    Columns(\"A:D\").Select",
+      "    Columns(\"A:D\").EntireColumn.AutoFit",
+      "    Range(\"A1\").Select",
+      "    MsgBox \"The headings are ready\"",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Excel shows an error and you click Debug. One line is yellow. What does the yellow line tell you?",
+     "options": [
+      "The macro stopped at this line",
+      "This line is a comment",
+      "This line is correct",
+      "The macro is finished"
+     ],
+     "answer": 0,
+     "explain": "Read this line first: look for a spelling mistake or a missing quote. Then choose Run > Reset.",
+     "pos": 0
+    }
+   ]
+  },
+  {
+   "id": "decisions-and-loops",
+   "title": "Decisions and Loops",
+   "summary": "Write a macro that goes down a list of any length and decides what to do in each row. You practise on the page and then in Excel.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A macro that decides",
+     "html": "<p><span class=\"xl-beyond\">Beyond the exam</span> The recorder cannot write decisions or loops, and the exam asks only for simple macros. But this is where VBA saves you hours.</p><p>The shop must order an item when there are fewer than <strong>10</strong> left. A macro can check that.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Variable",
+       "say": "A name that holds a value.",
+       "eg": "lateCount = 0"
+      },
+      {
+       "word": "If ... Then ... Else",
+       "say": "Chooses what to do.",
+       "eg": "If minutes > 45 Then"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/if-then-else-paths.svg",
+      "alt": "A question, Is the stock less than 10? Yes goes to Order. No goes to OK. Both paths meet at End If",
+      "width": 640,
+      "height": 480
+     },
+     "vbacode": [
+      "Dim stock As Long",
+      "stock = Range(\"B3\").Value",
+      "",
+      "If stock < 10 Then",
+      "    Range(\"C3\").Value = \"Order\"",
+      "Else",
+      "    Range(\"C3\").Value = \"OK\"",
+      "End If"
+     ],
+     "after": "<p><strong>Dim</strong> makes a variable. <strong>As Long</strong> means that it holds a whole number.</p>",
+     "cheat": [
+      {
+       "code": "Dim n As Long",
+       "say": "Make a variable for a whole number"
+      },
+      {
+       "code": "If n < 10 Then",
+       "say": "Start a decision"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "B3 holds 10. What does the macro write in C3?",
+     "options": [
+      "OK",
+      "Order",
+      "10",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "10 is not less than 10, so Excel goes to Else.",
+     "title": "Predict the result",
+     "vbacode": [
+      "If Range(\"B3\").Value < 10 Then",
+      "    Range(\"C3\").Value = \"Order\"",
+      "Else",
+      "    Range(\"C3\").Value = \"OK\"",
+      "End If"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Cells with numbers",
+     "html": "<p>For a loop, you need a cell name that can change. <strong>Cells</strong> uses a number for the row and a number for the column. The row goes first.</p><!--term--><p>Click a cell on the sheet. <strong>B3</strong> is <strong>Cells(3, 2)</strong>: row 3, column 2.</p>",
+     "terms": [
+      {
+       "word": "Cells(row, column)",
+       "say": "One cell, using numbers.",
+       "eg": "Cells(2, 5) is E2"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Stock",
+       "C1": "Note",
+       "A2": "Tea bags",
+       "B2": "42",
+       "C2": "",
+       "A3": "Scones",
+       "B3": "8",
+       "C3": "",
+       "A4": "Soup",
+       "B4": "12",
+       "C4": "",
+       "A5": "Bread",
+       "B5": "6",
+       "C5": "",
+       "A6": "Juice",
+       "B6": "10",
+       "C6": ""
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 84,
+       "B": 64,
+       "C": 72
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Cells(3, 2)",
+       "say": "The cell B3"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which cell is Cells(5, 3)?",
+     "options": [
+      "C5",
+      "E3",
+      "C3",
+      "E5"
+     ],
+     "answer": 0,
+     "explain": "The row goes first: row 5. The third column is C.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Repeat it for every row",
+     "html": "<p>Ten items need ten decisions. Do not write the code ten times. Use a loop.</p><!--term-->",
+     "terms": [
+      {
+       "word": "For ... Next",
+       "say": "Repeats lines a set number of times.",
+       "eg": "For i = 2 To 13"
+      }
+     ],
+     "vbacode": [
+      "For i = 2 To 11",
+      "    Cells(i, 3).Value = \"OK\"",
+      "Next i"
+     ],
+     "image": {
+      "src": "excel-expert/loop-down-the-rows.svg",
+      "alt": "A list with rows 2 to 5. The variable i points to row 2, then 3, then 4, then 5. After Next i, the loop goes back to For",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The first time, <strong>i</strong> is 2, so the macro writes in C2. The next time, i is 3. After i = 11, the loop ends.</p>",
+     "cheat": [
+      {
+       "code": "For i = 2 To 11 ... Next i",
+       "say": "Repeat for rows 2 to 11"
+      }
+     ],
+     "remember": [
+      "Every For needs a Next. Every If block needs an End If.",
+      "Start the loop at row 2, because row 1 has the headings."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where does the list end?",
+     "html": "<p>Next week the list can have 14 items. Then <strong>For i = 2 To 11</strong> stops too early. Let the macro find the end.</p><!--term--><p>This line starts at the bottom of column A and goes up to the first cell that is not empty. It is the same as <kbd>Ctrl</kbd> + <kbd>↑</kbd>.</p>",
+     "terms": [
+      {
+       "word": "Last row",
+       "say": "The row where the list ends.",
+       "eg": "Cells(Rows.Count, 1).End(xlUp).Row"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/find-the-last-row.svg",
+      "alt": "Column A with a list that ends in row 11. An arrow goes up from the bottom of the sheet and stops at row 11, the last filled cell",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Cells(Rows.Count, 1).End(xlUp).Row",
+       "say": "The last filled row in column A"
+      }
+     ],
+     "remember": [
+      "Let the code find the last row, so the macro works on a list of any length."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The whole macro",
+     "html": "<p>Here are all the parts together. Read it from top to bottom.</p>",
+     "vbacode": [
+      "Sub MarkLowStock()",
+      "    Dim i As Long",
+      "    Dim lastRow As Long",
+      "    Dim lowCount As Long",
+      "",
+      "    lastRow = Cells(Rows.Count, 1).End(xlUp).Row",
+      "    lowCount = 0",
+      "",
+      "    For i = 2 To lastRow",
+      "        If Cells(i, 2).Value < 10 Then",
+      "            Cells(i, 3).Value = \"Order\"",
+      "            lowCount = lowCount + 1",
+      "        Else",
+      "            Cells(i, 3).Value = \"OK\"",
+      "        End If",
+      "    Next i",
+      "",
+      "    MsgBox lowCount & \" to order\"",
+      "End Sub"
+     ],
+     "copy": true,
+     "after": "<ul><li><strong>lowCount</strong> starts at 0. It goes up by 1 for each item to order.</li><li>The <strong>If</strong> block is inside the loop, so the macro decides again in every row.</li><li><strong>&amp;</strong> joins the number and the text: \"4 to order\".</li></ul>",
+     "remember": [
+      "> 45 does not include 45. Test the number on the edge."
+     ]
+    },
+    {
+     "type": "trace",
+     "ask": "Be the computer. What is in each variable and cell while the macro runs?",
+     "html": "<p>The macro <strong>MarkLowStock</strong> runs on this short list. Cells(i, 2) is the stock and Cells(i, 3) is the note.</p><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Row</th><th scope=\"col\">Item</th><th scope=\"col\">Stock</th></tr></thead><tbody><tr><td>2</td><td>Tea bags</td><td>42</td></tr><tr><td>3</td><td>Scones</td><td>8</td></tr><tr><td>4</td><td>Soup</td><td>12</td></tr><tr><td>5</td><td>Cake</td><td>4</td></tr></tbody></table>",
+     "columns": [
+      "i",
+      "Cells(i, 2)",
+      "Cells(i, 3)",
+      "lowCount"
+     ],
+     "rows": [
+      [
+       "",
+       "",
+       "",
+       "0"
+      ],
+      [
+       "2",
+       "42",
+       "OK",
+       ""
+      ],
+      [
+       "3",
+       "8",
+       "Order",
+       "1"
+      ],
+      [
+       "4",
+       "12",
+       "OK",
+       ""
+      ],
+      [
+       "5",
+       "4",
+       "Order",
+       "2"
+      ]
+     ],
+     "given": 2,
+     "note": "Each row is one time through the loop. Leave lowCount empty when it does not change.",
+     "explain": "Only 8 and 4 are less than 10, so lowCount goes up two times. The message is \"2 to order\"."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: an endless problem",
+     "html": "<p>This macro has <strong>two</strong> mistakes. The loop has no end, and the If line looks at the wrong column. The stock is in column B. Correct the code.</p>",
+     "vba": {
+      "start": [
+       "Sub MarkLowStock()",
+       "    Dim i As Long",
+       "    Dim lastRow As Long",
+       "    Dim lowCount As Long",
+       "",
+       "    lastRow = Cells(Rows.Count, 1).End(xlUp).Row",
+       "    lowCount = 0",
+       "",
+       "    For i = 2 To lastRow",
+       "        If Cells(i, 1).Value < 10 Then",
+       "            Cells(i, 3).Value = \"Order\"",
+       "            lowCount = lowCount + 1",
+       "        Else",
+       "            Cells(i, 3).Value = \"OK\"",
+       "        End If",
+       "",
+       "    MsgBox lowCount & \" to order\"",
+       "End Sub"
+      ]
+     },
+     "hint": "Add Next i after End If. In Cells(i, 1), the 1 is column A.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "MarkLowStock",
+       "label": "The macro MarkLowStock is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "The decision looks at column B",
+       "fail": "The If line must look at column B: Cells(i, 2).",
+       "re": "^If Cells\\(i, ?2\\)\\.Value < 10 Then$"
+      },
+      {
+       "type": "vba_has",
+       "label": "The count still goes up",
+       "fail": "The line lowCount = lowCount + 1 is gone.",
+       "re": "^lowCount = lowCount \\+ 1$"
+      }
+     ],
+     "solution": [
+      "Sub MarkLowStock()",
+      "    Dim i As Long",
+      "    Dim lastRow As Long",
+      "    Dim lowCount As Long",
+      "",
+      "    lastRow = Cells(Rows.Count, 1).End(xlUp).Row",
+      "    lowCount = 0",
+      "",
+      "    For i = 2 To lastRow",
+      "        If Cells(i, 2).Value < 10 Then",
+      "            Cells(i, 3).Value = \"Order\"",
+      "            lowCount = lowCount + 1",
+      "        Else",
+      "            Cells(i, 3).Value = \"OK\"",
+      "        End If",
+      "    Next i",
+      "",
+      "    MsgBox lowCount & \" to order\"",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In Excel: run the loop",
+     "html": "<p>Use your file <strong>CopperKettle.xlsm</strong>.</p><ol><li>Press <kbd>Alt</kbd> + <kbd>F11</kbd> and choose <strong>Insert > Module</strong>.</li><li>Paste the macro. The <strong>Copy code</strong> button is under it.</li><li>Go to the sheet <strong>Stock</strong>, save the file and run <strong>MarkLowStock</strong>. Type the number from the message in <strong>B2</strong>.</li><li>In the code, change 10 to <strong>12</strong>, so that the shop orders earlier. Run the macro again and type the new number in <strong>B3</strong>.</li></ol>",
+     "excel": {
+      "win": "Alt + F11 (to open the editor)",
+      "mouse": "In the Visual Basic Editor: <strong>Insert &gt; Module</strong>. Paste the code on the white page."
+     },
+     "vbacode": [
+      "Sub MarkLowStock()",
+      "    Dim i As Long",
+      "    Dim lastRow As Long",
+      "    Dim lowCount As Long",
+      "",
+      "    lastRow = Cells(Rows.Count, 1).End(xlUp).Row",
+      "    lowCount = 0",
+      "",
+      "    For i = 2 To lastRow",
+      "        If Cells(i, 2).Value < 10 Then",
+      "            Cells(i, 3).Value = \"Order\"",
+      "            lowCount = lowCount + 1",
+      "        Else",
+      "            Cells(i, 3).Value = \"OK\"",
+      "        End If",
+      "    Next i",
+      "",
+      "    MsgBox lowCount & \" to order\"",
+      "End Sub"
+     ],
+     "copy": true,
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "To order, limit 10",
+       "A3": "To order, limit 12"
+      },
+      "cols": 2,
+      "rows": 3,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "The sheet Stock must be open when you run the macro. Soup has 12, and 12 is not less than 12.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 has the number for the limit 10",
+       "fail": "B2 shows {got}. Run the macro on the sheet Stock with < 10 in the code.",
+       "is": 4
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 has the number for the limit 12",
+       "fail": "B3 shows {got}. Check that the code has < 12, not <= 12.",
+       "is": 6
+      }
+     ],
+     "solution": [
+      "B2: 4",
+      "B3: 6"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete a macro that colours big sales.",
+     "code": [
+      "For i = 2 To [[lastRow]]",
+      "    If Cells(i, 2).Value > 25 [[Then]]",
+      "        Cells(i, 2).Interior.Color =",
+      "            [[RGB]](255, 192, 0)",
+      "    [[End If]]",
+      "[[Next]] i"
+     ],
+     "extra": [
+      "End Sub",
+      "Else"
+     ],
+     "explain": "The If block ends before the loop does, because it is inside the loop."
+    }
+   ]
+  },
+  {
+   "id": "copy-a-macro-to-another-workbook",
+   "title": "Copy a Macro to Another Workbook",
+   "summary": "Use a macro in a second workbook, and keep your best macros ready for every file. You need Excel for this lesson.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One macro, two shops",
+     "html": "<p><strong>What you need:</strong> Excel on a computer. Use <strong>CopperKettle.xlsm</strong> and the second workbook, <strong>RiverShop.xlsx</strong>. Excel for the web and the phone apps cannot make or run macros. No Excel here? Read the lesson, do the quizzes and choose <strong>Skip this task</strong> in the help under each Excel task.</p><p>Copper Kettle opens a new shop by the river. It has its own stock list. You do not need to write MarkLowStock again.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Project Explorer",
+       "say": "The list of open workbooks and their modules.",
+       "eg": "Ctrl+R"
+      },
+      {
+       "word": "Copy a module",
+       "say": "Drag it from one workbook to the other.",
+       "eg": "Module1 to Wednesday.xlsm"
+      }
+     ],
+     "image": {
+      "src": "excel-expert/copy-a-module.svg",
+      "alt": "Project Explorer with two workbooks. Module2 is dragged from CopperKettle.xlsm to RiverShop.xlsm, and a copy of Module2 is there",
+      "width": 640,
+      "height": 480
+     },
+     "excel": {
+      "win": "Ctrl + R (to show Project Explorer)",
+      "mouse": "Hold the mouse button on <strong>Module1</strong> and drag it onto the name of the other workbook."
+     },
+     "after": "<p>The first workbook keeps its macros. If you change one copy later, the other copy does not change.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl+R",
+       "say": "Show Project Explorer in the editor"
+      }
+     ],
+     "remember": [
+      "Open both workbooks before you copy a module.",
+      "Copying a module copies every macro in it."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Do it in Excel",
+     "practice": 2,
+     "html": "<ol><li>Open <strong>CopperKettle.xlsm</strong> and enable its macros.</li><li>Open <strong>RiverShop.xlsx</strong> and save it as <strong>RiverShop.xlsm</strong>.</li><li>Press <kbd>Alt</kbd> + <kbd>F11</kbd>. Find the module with <strong>MarkLowStock</strong>: double-click each one to look.</li><li>Drag this module onto <strong>VBAProject (RiverShop.xlsm)</strong>.</li><li>Save RiverShop.xlsm. Close CopperKettle.xlsm, so that you test the copy.</li></ol>",
+     "remember": [
+      "Save the second workbook as .xlsm too, or the copied macros are lost."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In Excel: the river shop",
+     "html": "<p>Go to the sheet <strong>Stock</strong> in RiverShop.xlsm. Run <strong>MarkLowStock</strong>. The limit in your code is still <strong>12</strong>.</p><p>Type the number from the message in <strong>B2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "To order in the river shop"
+      },
+      "cols": 2,
+      "rows": 2,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "If you see 4, the limit in your code is 10. Change it to 12 and run the macro again.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 has the number from the message",
+       "fail": "B2 shows {got}. Check that the code has < 12 and that the sheet Stock of RiverShop.xlsm is open.",
+       "is": 5
+      }
+     ],
+     "solution": [
+      "B2: 5"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Module2 holds NoteHere and MarkLowStock. You need only MarkLowStock in the other workbook, but you drag Module2. What do you get there?",
+     "options": [
+      "Both macros",
+      "Only MarkLowStock",
+      "Only the first macro",
+      "A link to the first workbook"
+     ],
+     "answer": 0,
+     "explain": "A module is copied as a whole. You can delete the macro that you do not need, from Sub to End Sub.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You change the limit in RiverShop.xlsm. What happens in CopperKettle.xlsm?",
+     "options": [
+      "Nothing",
+      "The limit changes there too",
+      "Excel asks which limit is right",
+      "The macro is deleted"
+     ],
+     "answer": 0,
+     "explain": "Each workbook has its own copy of the module.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "A macro for every workbook",
+     "html": "<p>Do you use the same macro in many files? You can keep it in one place, and it is always ready on your computer.</p><!--term--><ol><li>Click <strong>Record Macro</strong>. In <strong>Store macro in</strong>, choose <strong>Personal Macro Workbook</strong>.</li><li>Record your steps.</li><li>When you close Excel, it asks if you want to save the Personal Macro Workbook. Click <strong>Save</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Personal Macro Workbook",
+       "say": "A hidden file for macros that you want in every workbook.",
+       "eg": "PERSONAL.XLSB"
+      }
+     ],
+     "excel": {
+      "path": "Developer > Insert > Button (Form Control)",
+      "note": "You can also run a macro from a button on the sheet. Draw the button and choose your macro in the <strong>Assign Macro</strong> box."
+     },
+     "after": "<p>Other people do not have your Personal Macro Workbook. If they need the macro, put it in the file itself.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Your team gets a new report file every week. Everybody must be able to use the macro in it. Where do you keep the macro?",
+     "options": [
+      "In the report file, saved as .xlsm",
+      "In your Personal Macro Workbook",
+      "In an .xlsx file",
+      "In a comment on the sheet"
+     ],
+     "answer": 0,
+     "explain": "The Personal Macro Workbook is only on your own computer. An .xlsx file cannot keep macros.",
+     "pos": 2
+    }
+   ]
+  },
+  {
+   "id": "red-kite-couriers",
+   "title": "Quiz and Project: Red Kite Couriers",
+   "summary": "Check the whole section with a quiz, then make three macros for a courier company in real Excel.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 9 in a nutshell",
+     "html": "<ul><li>A <strong>macro</strong> repeats steps. Save the file as <strong>.xlsm</strong> to keep it.</li><li><strong>Absolute</strong> recording goes to fixed cells. <strong>Relative</strong> recording starts at the active cell.</li><li>In the <strong>Visual Basic Editor</strong> you can read and change the code.</li><li><strong>If</strong> decides, and <strong>For ... Next</strong> repeats.</li><li>Copy a <strong>module</strong> to use its macros in another workbook.</li></ul><p>Other people will trust your macro. Test it well before you give it to them.</p>",
+     "remember": [
+      "Test a new macro on a copy of the file.",
+      "Check the macro's answer by hand on a short list first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A file from an unknown sender shows a SECURITY RISK bar. What do you do?",
+     "options": [
+      "Leave the macros blocked and check with the sender",
+      "Save the file as .xlsx and trust it",
+      "Copy the macros into your own file",
+      "Turn off the warnings in Excel"
+     ],
+     "answer": 0,
+     "explain": "You do not know who made the file or what its macros do.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What does this macro do with the active cell?",
+     "options": [
+      "It writes Done and then goes one cell down",
+      "It writes Done one cell down",
+      "It writes Done in A1",
+      "It deletes the cell"
+     ],
+     "answer": 0,
+     "explain": "Excel runs the lines from top to bottom: first it writes, and then it moves.",
+     "vbacode": [
+      "ActiveCell.Value = \"Done\"",
+      "ActiveCell.Offset(1, 0).Select"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A list has headings in row 1 and 20 names under them. What is in lastRow?",
+     "options": [
+      "21",
+      "20",
+      "1",
+      "22"
+     ],
+     "answer": 0,
+     "explain": "The names are in rows 2 to 21, so the last filled row is 21.",
+     "title": "Predict the result",
+     "vbacode": [
+      "lastRow = Cells(Rows.Count, 1).End(xlUp).Row"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "B2:B4 hold 5, 8 and 8. What does the message say?",
+     "options": [
+      "2",
+      "3",
+      "8",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "8 is more than 7 two times, so n goes up two times.",
+     "title": "Predict the result",
+     "vbacode": [
+      "n = 0",
+      "For i = 2 To 4",
+      "    If Cells(i, 2).Value > 7 Then",
+      "        n = n + 1",
+      "    End If",
+      "Next i",
+      "MsgBox n"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: a file for macros",
+     "html": "<p><strong>Red Kite Couriers</strong> delivers parcels in one town. Every evening, someone formats the list of the day and marks the late jobs by hand. Make macros that do it.</p><p>Download the files in the next step if you do not have them: <strong>Deliveries.xlsx</strong> has the sheets Monday and Tuesday, and <strong>Wednesday.xlsx</strong> is for part 9.</p><p>Open Deliveries.xlsx and save it so that it can keep macros. How does the name of the file end now? Type the ending in <strong>B2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "Deliveries now ends in"
+      },
+      "cols": 2,
+      "rows": 2,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "File > Save As > Excel Macro-Enabled Workbook. Type the dot too.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "B2 has the right file ending",
+       "fail": "B2 has {got}. A macro-enabled workbook has another ending.",
+       "is": ".xlsm"
+      }
+     ],
+     "solution": [
+      "B2: .xlsm"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Project files",
+     "practice": true,
+     "html": "<p>Download the practice file and the second workbook. Look at the VBA code and the model answer only when you finish.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: record FormatReport",
+     "html": "<p>Go to the sheet <strong>Monday</strong>. Check that <strong>Use Relative References</strong> is <strong>off</strong>. Record a macro with the name <strong>FormatReport</strong> and the shortcut <strong>Ctrl+Shift+Q</strong>:</p><ol><li>Make <strong>A1:F1</strong> bold and give it a yellow fill from <strong>Standard Colors</strong>.</li><li>Click the column letter <strong>D</strong>. Press <kbd>Ctrl</kbd> + <kbd>1</kbd> and choose <strong>Number</strong> with 2 decimal places.</li><li>Select the columns <strong>A</strong> to <strong>F</strong> and fit their widths.</li><li>Click <strong>A1</strong> and stop recording.</li></ol><p>Now copy the code to this page:</p><ol><li>Click <strong>Developer > Macros</strong>, choose the macro and click <strong>Edit</strong>. A window with code opens.</li><li>Press <kbd>Ctrl</kbd> + <kbd>A</kbd>, then <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li><li>Paste the code in the box below with <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li></ol><p>The page only reads your code. It does not run it, and it does not send it anywhere.</p>",
+     "vba": {
+      "start": [],
+      "paste": true
+     },
+     "hint": "Is something missing? Record it again with the same name. Excel asks if you want to replace the old macro: click Yes.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "FormatReport",
+       "label": "The macro FormatReport is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "It makes A1:F1 bold",
+       "fail": "There is no line that makes the headings bold. Select A1:F1 while you record, and press Ctrl + B.",
+       "re": "\\.Bold = True",
+       "in": "FormatReport"
+      },
+      {
+       "type": "vba_has",
+       "label": "It uses the cells A1:F1",
+       "fail": "The code does not use A1:F1. Did you select those cells while you recorded?",
+       "re": "Range\\(\\\"A1:F1\\\"\\)",
+       "in": "FormatReport"
+      },
+      {
+       "type": "vba_has",
+       "label": "It gives the headings a fill colour",
+       "fail": "There is no fill colour in the code. Choose one with Home > Fill Color while you record.",
+       "re": "\\.(Color|ThemeColor) = ",
+       "in": "FormatReport"
+      },
+      {
+       "type": "vba_has",
+       "label": "It fits the column widths",
+       "fail": "There is no AutoFit in the code. Double-click the line between two column letters while you record.",
+       "re": "\\.AutoFit",
+       "in": "FormatReport"
+      },
+      {
+       "type": "vba_has",
+       "label": "It gives column D two decimals",
+       "fail": "Column D has no number format with two decimals. Click the letter D first, so that the macro works on a longer list too.",
+       "re": "Columns\\(\\\"D:D\\\"\\)[\\s\\S]*NumberFormat = \\\"[^\\\"]*0\\.00",
+       "in": "FormatReport"
+      }
+     ],
+     "solution": [
+      "Sub FormatReport()",
+      "'",
+      "' FormatReport Macro",
+      "'",
+      "' Keyboard Shortcut: Ctrl+Shift+Q",
+      "'",
+      "    Range(\"A1:F1\").Select",
+      "    Selection.Font.Bold = True",
+      "    With Selection.Interior",
+      "        .Pattern = xlSolid",
+      "        .PatternColorIndex = xlAutomatic",
+      "        .Color = 65535",
+      "        .TintAndShade = 0",
+      "        .PatternTintAndShade = 0",
+      "    End With",
+      "    Columns(\"D:D\").Select",
+      "    Selection.NumberFormat = \"0.00\"",
+      "    Columns(\"A:F\").Select",
+      "    Columns(\"A:F\").EntireColumn.AutoFit",
+      "    Range(\"A1\").Select",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Run FormatReport on Tuesday with Ctrl+Shift+Q. What changes there?",
+     "options": [
+      "The headings, the look of the fees and the column widths",
+      "Only the headings, because Tuesday is longer",
+      "The jobs of Monday come to Tuesday",
+      "Nothing, because the macro belongs to Monday"
+     ],
+     "answer": 0,
+     "explain": "The macro works on the sheet that is open. You selected the whole column D, so all 15 fees have two decimals.",
+     "title": "Project, part 3: run it on Tuesday",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project, part 4: record AddSignOff",
+     "html": "<p>Somebody must sign under the list, and the lists do not have the same length. You need a <strong>relative</strong> macro.</p><ol><li>On <strong>Monday</strong>, select <strong>B15</strong>. Turn on <strong>Use Relative References</strong>.</li><li>Record a macro with the name <strong>AddSignOff</strong>.</li><li>Type <strong>Checked by</strong> and press <kbd>Enter</kbd>. Type <strong>Depot manager</strong> and press <kbd>Enter</kbd>.</li><li>Stop recording.</li></ol><p>Now copy the code to this page:</p><ol><li>Click <strong>Developer > Macros</strong>, choose the macro and click <strong>Edit</strong>. A window with code opens.</li><li>Press <kbd>Ctrl</kbd> + <kbd>A</kbd>, then <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li><li>Paste the code in the box below with <kbd>Ctrl</kbd> + <kbd>V</kbd>.</li></ol><p>The page only reads your code. It does not run it, and it does not send it anywhere.</p>",
+     "vba": {
+      "start": [],
+      "paste": true
+     },
+     "hint": "Do you see Range(\"B16\").Select? Then Use Relative References was off. Record it again with the same name. Excel asks if you want to replace the old macro: click Yes.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "AddSignOff",
+       "label": "The macro AddSignOff is complete, from Sub to End Sub",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "It writes \"Checked by\" and \"Depot manager\"",
+       "fail": "One of the two texts is not in the code.",
+       "re": "\\\"Checked by\\\"[\\s\\S]*\\\"Depot manager\\\"",
+       "in": "AddSignOff"
+      },
+      {
+       "type": "vba_has",
+       "label": "It moves one cell down from the active cell",
+       "fail": "There is no ActiveCell.Offset(1, 0) in the code. Turn on Use Relative References and record again.",
+       "re": "ActiveCell\\.Offset\\(1, ?0\\)",
+       "in": "AddSignOff"
+      },
+      {
+       "type": "vba_lacks",
+       "label": "It does not go to a fixed cell",
+       "fail": "The code goes to a fixed cell. Select B15 before you start to record.",
+       "re": "^Range\\(\\\"[A-Z]+\\d+\\\"\\)\\.Select",
+       "in": "AddSignOff"
+      }
+     ],
+     "solution": [
+      "Sub AddSignOff()",
+      "'",
+      "' AddSignOff Macro",
+      "'",
+      "    ActiveCell.FormulaR1C1 = \"Checked by\"",
+      "    ActiveCell.Offset(1, 0).Range(\"A1\").Select",
+      "    ActiveCell.FormulaR1C1 = \"Depot manager\"",
+      "    ActiveCell.Offset(1, 0).Range(\"A1\").Select",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 5: sign Tuesday",
+     "html": "<p>On <strong>Tuesday</strong>, the list ends in row 16. Click <strong>B18</strong> and run <strong>AddSignOff</strong>.</p><p>Which cell says <strong>Depot manager</strong>?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "The cell with Depot manager"
+      },
+      "cols": 2,
+      "rows": 2,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "The macro starts in B18 and moves one cell down.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "B2 has the right cell",
+       "fail": "B2 has {got}. Click B18 before you run the macro.",
+       "is": "B19"
+      }
+     ],
+     "solution": [
+      "B2: B19"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 6: edit both macros",
+     "html": "<p>The company has a new colour, and now the <strong>night manager</strong> signs the lists.</p><ol><li>In <strong>FormatReport</strong>, change the fill to a colour of your own with <strong>RGB</strong>.</li><li>In <strong>AddSignOff</strong>, change <strong>Depot manager</strong> to <strong>Night manager</strong>.</li><li>Test both macros. Then paste <strong>both</strong> of them in the box. Are they in two modules? Paste one under the other.</li></ol>",
+     "vba": {
+      "start": [],
+      "paste": true
+     },
+     "hint": "The colour line in the recorded code is .Color = 65535. Change only the number.",
+     "checks": [
+      {
+       "type": "vba_whole",
+       "name": "FormatReport",
+       "label": "Both macros are complete",
+       "fail": "The code is not complete."
+      },
+      {
+       "type": "vba_has",
+       "label": "FormatReport has a colour with RGB",
+       "fail": "There is no .Color = RGB(...) in FormatReport.",
+       "re": "\\.Color = RGB\\(\\d{1,3}, ?\\d{1,3}, ?\\d{1,3}\\)",
+       "in": "FormatReport"
+      },
+      {
+       "type": "vba_has",
+       "label": "AddSignOff writes \"Night manager\"",
+       "fail": "There is no \"Night manager\" in AddSignOff.",
+       "re": "\\\"Night manager\\\"",
+       "in": "AddSignOff"
+      },
+      {
+       "type": "vba_lacks",
+       "label": "\"Depot manager\" is gone",
+       "fail": "\"Depot manager\" is still in the code.",
+       "re": "Depot manager"
+      }
+     ],
+     "solution": [
+      "Sub FormatReport()",
+      "'",
+      "' FormatReport Macro",
+      "'",
+      "' Keyboard Shortcut: Ctrl+Shift+Q",
+      "'",
+      "    Range(\"A1:F1\").Select",
+      "    Selection.Font.Bold = True",
+      "    With Selection.Interior",
+      "        .Pattern = xlSolid",
+      "        .PatternColorIndex = xlAutomatic",
+      "        .Color = RGB(169, 208, 142)",
+      "        .TintAndShade = 0",
+      "        .PatternTintAndShade = 0",
+      "    End With",
+      "    Columns(\"D:D\").Select",
+      "    Selection.NumberFormat = \"0.00\"",
+      "    Columns(\"A:F\").Select",
+      "    Columns(\"A:F\").EntireColumn.AutoFit",
+      "    Range(\"A1\").Select",
+      "End Sub",
+      "",
+      "Sub AddSignOff()",
+      "'",
+      "' AddSignOff Macro",
+      "'",
+      "    ActiveCell.FormulaR1C1 = \"Checked by\"",
+      "    ActiveCell.Offset(1, 0).Range(\"A1\").Select",
+      "    ActiveCell.FormulaR1C1 = \"Night manager\"",
+      "    ActiveCell.Offset(1, 0).Range(\"A1\").Select",
+      "End Sub"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 7: mark the late jobs",
+     "html": "<p>A job is late when it takes <strong>more than 45 minutes</strong>. This macro writes Late or On time in column F and counts the late jobs.</p><ol><li>In the editor, choose <strong>Insert > Module</strong> and paste the code.</li><li>Save the file. Run <strong>MarkLateJobs</strong> on Monday and on Tuesday.</li><li>Type the two numbers from the messages.</li></ol>",
+     "vbacode": [
+      "Sub MarkLateJobs()",
+      "    Dim i As Long",
+      "    Dim lastRow As Long",
+      "    Dim lateCount As Long",
+      "",
+      "    lastRow = Cells(Rows.Count, 1).End(xlUp).Row",
+      "    lateCount = 0",
+      "",
+      "    For i = 2 To lastRow",
+      "        If Cells(i, 5).Value > 45 Then",
+      "            Cells(i, 6).Value = \"Late\"",
+      "            lateCount = lateCount + 1",
+      "        Else",
+      "            Cells(i, 6).Value = \"On time\"",
+      "        End If",
+      "    Next i",
+      "",
+      "    MsgBox lateCount & \" late jobs\"",
+      "End Sub"
+     ],
+     "copy": true,
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "Late jobs on Monday",
+       "A3": "Late jobs on Tuesday"
+      },
+      "cols": 2,
+      "rows": 3,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "Each day has one job of exactly 45 minutes. It is not late. Count by hand on Monday to check the macro.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 has the number for Monday",
+       "fail": "B2 shows {got}. Open the sheet Monday and run the macro again.",
+       "is": 3
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 has the number for Tuesday",
+       "fail": "B3 shows {got}. Open the sheet Tuesday and run the macro again.",
+       "is": 5
+      }
+     ],
+     "solution": [
+      "B2: 3",
+      "B3: 5"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 8: a faster promise",
+     "html": "<p>The company now promises to deliver in 40 minutes. A job is late when it takes <strong>more than 40 minutes</strong>.</p><p>Change the limit in the code. Run the macro on both days again, and type the new numbers.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "Late jobs on Monday",
+       "A3": "Late jobs on Tuesday"
+      },
+      "cols": 2,
+      "rows": 3,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2",
+       "B3"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "Change only the number 45 in the If line. Keep the sign >.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 has the new number for Monday",
+       "fail": "B2 shows {got}. Check that the code has > 40.",
+       "is": 6
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 has the new number for Tuesday",
+       "fail": "B3 shows {got}. One job takes exactly 40 minutes. It is not late, so do not use >=.",
+       "is": 8
+      }
+     ],
+     "solution": [
+      "B2: 6",
+      "B3: 8"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project, part 9: a new workbook",
+     "html": "<p>Wednesday's list is in another file.</p><ol><li>Open <strong>Wednesday.xlsx</strong> and save it as <strong>Wednesday.xlsm</strong>.</li><li>Copy the module with <strong>MarkLateJobs</strong> to it.</li><li>Run the macro there. The limit is still <strong>40</strong>.</li><li>Save the file, close it and open it again. Is the macro still there?</li></ol><p>Type the number of late jobs.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What I saw in Excel",
+       "B1": "Result",
+       "A2": "Late jobs on Wednesday"
+      },
+      "cols": 2,
+      "rows": 2,
+      "widths": {
+       "A": 176,
+       "B": 112
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "target": [
+       "B2"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       }
+      }
+     },
+     "hint": "Drag the module in Project Explorer. If you see 3, the limit in your code is 45.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 has the number for Wednesday",
+       "fail": "B2 shows {got}. Run the copy in Wednesday.xlsm, with > 40 in the code.",
+       "is": 5
+      }
+     ],
+     "solution": [
+      "B2: 5"
+     ]
+    }
+   ]
+  }
+ ]
+}
