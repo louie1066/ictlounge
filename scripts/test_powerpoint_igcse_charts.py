@@ -13,7 +13,7 @@ OUT = Path("/tmp/proto")   # the test page and the pictures go here
 OUT.mkdir(exist_ok=True)
 FERRY = [["Day", "Visitors", "Morning flights", "Evening flights", "Passengers"], ["Thursday", "1450", "18", "12", "96"], ["Friday", "2100", "24", "20", "141"], ["Saturday", "5300", "42", "35", "246"], ["Sunday", "4650", "38", "27", "208"]]
 TRAVEL = [["Travel", "Saturday", "Sunday"], ["Car", "2120", "1674"], ["Bus", "1325", "1395"], ["On foot", "265", "279"]]
-DECK = {"slides": [{"layout": "content", "title": "When we fly", "body": [""]}, {"layout": "only", "title": "More"}], "tools": ["charts", "ctitles", "cscale", "exact", "alt", "show"],
+DECK = {"slides": [{"layout": "content", "title": "When we fly", "body": [""]}, {"layout": "only", "title": "More"}], "tools": ["charts", "ctitles", "cscale", "clabels", "clegend", "cpull", "exact", "alt", "show"],
         "sheets": [{"name": "balloon-flights.csv", "rows": FERRY}, {"name": "visitors-travel.csv", "rows": TRAVEL}]}
 PAGE = lambda th: f'''<!doctype html><html data-theme="{th}"><meta name=viewport content="width=device-width"><base href="file://{R}powerpoint-igcse/"><link rel=stylesheet href="../css/styles.css"><body class="lesson"><main class="lesson" style="padding:12px;max-width:1000px;margin:auto"><div id=m></div></main>
 <script src="../js/word-course.js"></script><script src="../js/powerpoint-igcse.js"></script><script src="../js/powerpoint-course.js"></script>
@@ -24,6 +24,12 @@ SCALE = {"mn": 0, "mx": 48, "mu": 8}
 KINDS = [{"chart": k, "data": d, **extra} for k in ("column", "stack", "bar", "sbar") for d, extra in (
     (GRID, {}), (GRID, {"ct": "Day", "vt": "Number of Flights", "lab": "value"}), (GRID, {"ct": "Day", "vt": "Number of Flights", **SCALE, "title": "Balloon flights each day"}), (ONE, {"lab": "value", "leg": False, "vt": "Hires & more <b>"}), (ONE, {"mn": 10, "mx": 40, "mu": 7, "lab": "value"}))]
 KINDS += [{"chart": "pie", "data": TRAVEL, "ct": "kept", "lab": "percent"}, {"chart": "column", "data": [["", "A"], ["x", ""]], "ct": "Empty"}, {"chart": "bar", "data": [["", "A"], ["x", "0"], ["y", "1,200"]], "deco": True}]
+SHARE = [["Travel", "Saturday"], ["Car", "2120"], ["Bus", "1325"], ["Train", "1060"], ["Bicycle", "530"], ["On foot", "265"]]
+NP = {"lab": "percent", "lc": "np"}
+KINDS += [{"chart": "pie", "data": SHARE, **x} for x in ({**NP, "leg": False, "ex": [15, 0, 0, 0, 0], "title": "How visitors came on Saturday"}, {**NP, "leg": False, "lp": "fit"}, {**NP, "leg": False, "ex": [20, 20, 20, 20, 20]}, {"lab": "", "lc": "n", "lp": "in", "lg": "r"},
+           {"lab": "percent", "lc": "vp", "lg": "t"}, {"lab": "value", "lp": "ctr"}, {"lab": "percent", "lc": "nvp", "leg": False}, {"lab": "percent", "lg": "r", "ex": [0, 0, 100, 0, 0]})]
+KINDS += [{"chart": "pie", "data": [["", "A"], ["All & more", "5"], ["None", ""]], **NP}]
+KINDS += [{"chart": k, "data": GRID, "lab": "value", "lg": g, "lp": "in", "vt": "Flights"} for k in ("column", "stack", "bar", "sbar") for g in "rt"] + [{"chart": k, "data": GRID, "lab": "value", "lp": "ctr"} for k in ("column", "bar")]
 bad = n = 0
 
 
@@ -99,7 +105,15 @@ async def main():
             await press(".ppt-rb-undo") if await pg.locator(".ppt-rb-undo").count() else await pg.keyboard.press("Control+z"); ok("mx" not in await chart(), f"{w} Undo")
             await press(".ppt-pb-cscale"); await pg.fill("[data-ax=mx]", "48"); await pg.fill("[data-ax=mu]", "8"); await pg.keyboard.press("Enter")
             await press(".ppt-pb-ctitle"); await pg.fill(".ppt-titlefield input", "Balloon flights each day"); await press(".ppt-title-ok"); ok((await check(title="Balloon flights each day"))["ok"] and not (await check(title="Balloon Flights each day"))["ok"], f"{w} the chart title is exact")
-            await press(".ppt-pb-celems"); await press(".ppt-textbox .wd-opt >> text=/^Value$/")
+            await press(".ppt-pb-celems"); ok(await pg.locator(".ppt-textbox .wd-opt").count() == 2, f"{w} the labels have a button of their own")
+            await press(".ppt-pb-clabels"); ok(await pg.locator("[data-says]").count() == 1, f"{w} a column shows only the value"); await press("[data-says=v]"); await pg.select_option("[data-place]", "in"); await press(".ppt-axis-ok")
+            m = (await check(labels="v", place="out"))["message"]; ok("Inside End" in m, f"{w} labels in the wrong place", m)
+            await press(".ppt-pb-clabels"); await pg.select_option("[data-place]", "out"); await press(".ppt-axis-ok"); ok((await check(labels="v", place="out", legend=True, full=True))["ok"], f"{w} labels outside", await check(labels="v", place="out", legend=True, full=True))
+            await press(".ppt-pb-clegend"); ok(await pg.get_attribute("[data-legend=b]", "aria-pressed") == "true", f"{w} the legend is at the bottom"); await press("[data-legend=r]"); o = await chart(); ok(o.get("lg") == "r", f"{w} legend right", o)
+            m = (await check(legend=False))["message"]; ok("still has a legend" in m, f"{w} no legend, please", m); m = (await check(legend="b"))["message"]; ok("Right" in m, f"{w} the legend is on the right", m)
+            await press(".ppt-pb-clegend"); await press("[data-legend=none]"); ok((await check(legend=False))["ok"] and "no legend" in (await check(legend=True))["message"], f"{w} legend off")
+            await press(".ppt-pb-clegend"); await press("[data-legend=b]"); o = await chart(); ok(o["leg"] and "lg" not in o, f"{w} legend back", o)
+            await press(".ppt-pb-cpull"); ok("Only a pie" in await says(), f"{w} columns have no sectors", await says())
             ok(await narrow(), f"{w} no sideways scroll"); await pg.locator("#m").screenshot(path=str(OUT / f"charts-done-{w}-{th}.png"))
             ok("steps of 8" in await pg.get_attribute(".is-live .ppt-chart svg", "aria-label"), f"{w} a screen reader hears the scale")
             html = "[...document.querySelectorAll('.ppt-thumb .ppt-slide')].map(x=>x.outerHTML).join('')"
@@ -107,6 +121,42 @@ async def main():
             await (pg.locator(".is-live .ppt-chart").tap(force=True) if phone else pg.click(".is-live .ppt-chart"))
             await press(".ppt-pb-cscale"); await press(".ppt-axis-auto"); ok("mx" not in await chart(), f"{w} Reset makes the scale automatic")
             await press(".ppt-pb-ctype"); await press(".ppt-textbox .wd-opt >> text=/^Pie$/"); await press(".ppt-pb-ctitles"); ok("no axes" in await says() and not await pg.locator(".ppt-axisfield").count(), f"{w} a pie has no axis titles", await says())
+            # a pie: names and percentages, and one sector out
+            await press(".ppt-pb-cdata"); await press(".ppt-df-open"); await press("[data-file='visitors-travel.csv']"); await press("[data-col='0']"); await press("[data-col='1']"); await press(".ppt-df-copy"); await press(".ppt-df-paste")
+            await press(".ppt-dcell >> nth=2"); await press(".ppt-delcol")
+            await press(".ppt-dcell >> nth=16"); await press(".ppt-delrow")
+            ok((await check(kind="pie", cells=[r[:2] for r in TRAVEL]))["ok"], f"{w} the numbers of Saturday", await check(kind="pie", cells=[r[:2] for r in TRAVEL]))
+            await press(".ppt-pb-clabels"); await press("[data-says=v]")   # the value was on
+            await press("[data-says=n]"); await press("[data-says=p]"); await press(".ppt-axis-ok"); await pg.locator("#m").screenshot(path=str(OUT / f"charts-pie-{w}-{th}.png"))
+            ok((await check(labels="np", place="out"))["ok"], f"{w} name and percentage outside", await check(labels="np", place="out"))
+            m = (await check(labels="v"))["message"]; ok("the category name and the percentage" in m, f"{w} what the labels show", m)
+            await press(".ppt-pb-clabels"); await press("[data-says=n]"); await press("[data-says=p]"); await press(".ppt-axis-ok"); o = await chart(); ok(o["lab"] == "" and "lc" not in o, f"{w} no labels", o); ok("no data labels" in (await check(place="out"))["message"], f"{w} no labels to place")
+            await press(".ppt-pb-clabels"); ok(await pg.input_value("[data-place]") == "fit", f"{w} new labels of a pie start with Best Fit"); await press("[data-says=n]"); await press("[data-says=p]"); await pg.locator("#m").screenshot(path=str(OUT / f"charts-labels-{w}-{th}.png")); await press(".ppt-axis-ok")
+            m = (await check(labels="np", place="out"))["message"]; ok("Best Fit" in m, f"{w} Best Fit is not Outside End", m)
+            await press(".ppt-pb-clabels"); await pg.select_option("[data-place]", "out"); await press(".ppt-axis-ok"); await press(".ppt-pb-clegend"); await press("[data-legend=none]")
+            ok("No sector" in (await check(pull="Car"))["message"], f"{w} nothing is out yet")
+            await press(".ppt-pb-cpull"); await pg.select_option("[data-sector]", "-1"); await pg.fill("[data-by]", "x"); await press(".ppt-axis-ok"); ok("percentage" in await says(), f"{w} not a number", await says())
+            await pg.fill("[data-by]", "20"); await press(".ppt-axis-ok"); m = (await check(pull="Car"))["message"]; ok("All the sectors" in m, f"{w} all are out", m)
+            await press(".ppt-pb-cpull"); await press(".ppt-axis-auto"); ok("ex" not in await chart(), f"{w} all back")
+            mid = lambda k: pg.evaluate("k=>{let s=document.querySelector('.is-live .ppt-slice.ppt-c'+k),b=s.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}", k)   # noqa: E731
+            await pg.locator(".is-live .ppt-chart").scroll_into_view_if_needed()
+            click = pg.touchscreen.tap if phone else pg.mouse.click
+            x, y = await mid(2); await click(x, y); ok("Bus: this sector is selected" in await says() and await pg.locator(".is-live .ppt-slice.is-picked.ppt-c2").count() == 1, f"{w} a click on a sector", await says())
+            await press(".ppt-pb-cpull"); ok(await pg.input_value("[data-sector]") == "1", f"{w} the box starts with that sector"); await pg.locator("#m").screenshot(path=str(OUT / f"charts-pull-{w}-{th}.png")); await pg.keyboard.press("Escape"); await press(".ppt-textbox .pdf-secondary >> text=Cancel") if await pg.is_visible(".ppt-textbox") else None
+            await pg.locator(".is-live .ppt-chart").scroll_into_view_if_needed()
+            x, y = await mid(1); await click(x, y); before = await chart()
+            if phone:
+                cdp = await c.new_cdp_session(pg)
+                for kind, dx in (("touchStart", 0), ("touchMove", 6), ("touchMove", 12), ("touchEnd", None)): await cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": [] if dx is None else [{"x": x + dx, "y": y}]})
+            else: await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x + 8, y, steps=3); await pg.mouse.move(x + 24, y, steps=4); await pg.mouse.up()
+            o = await chart(); ok(o.get("ex", [0])[0] > 0 and not any(o["ex"][1:]) and o["x"] == before["x"], f"{w} the sector was dragged out, and the chart did not move", o)
+            ok("Car: pulled out by" in await says(), f"{w} it says how far", await says())
+            await press(".ppt-pb-cpull"); await pg.fill("[data-by]", "45"); await pg.keyboard.press("Enter"); m = (await check(pull="Car"))["message"]; ok("45%" in m, f"{w} too far", m)
+            await press(".ppt-pb-cpull"); await pg.fill("[data-by]", "15"); await press(".ppt-axis-ok")
+            ok((await check(pull="Car", labels="np", place="out", legend=False, full=True))["ok"], f"{w} the pie of the exam", await check(pull="Car", labels="np", place="out", legend=False, full=True))
+            ok("Car is pulled out" in (await check(pull="Bus"))["message"], f"{w} the wrong sector", await check(pull="Bus"))
+            await pg.locator("#m").screenshot(path=str(OUT / f"charts-pulled-{w}-{th}.png")); ok(await narrow(), f"{w} still no sideways scroll")
+            before = await pg.evaluate(html); await pg.evaluate("go(ED)"); ok(before == await pg.evaluate(html), f"{w} the pie comes back the same")
             ok(not errs, f"{w} script errors", errs)
             await c.close()
         # the same drawing in generate.py, and no words on top of each other
