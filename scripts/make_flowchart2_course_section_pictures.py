@@ -29,4 +29,26 @@ for k, t in enumerate(("REPEAT", "  Add 1 coach", "UNTIL enough", "OUTPUT Coache
     p.text(260, 182 + k * 36, t.replace(" ", "\u00a0"), 19, True, mono=True, anchor="start")
 c.add(1, "section-1-plan-the-solution.svg", p)
 
+# 2 Read, Trace and Fix: a small loop with a bug on it, and its trace table
+p = Pic("A flowchart with a loop: Goes \u2190 0, then Coins > 3? and Goes + 1. A red bug sits on the question. Beside it, a trace table for Coins and Goes, with one wrong value in red, and a magnifying glass")
+p.rect(40, 14, 172, 42, YELLOW, 2)
+p.text(126, 42, "Goes \u2190 0", 19, True, mono=True)
+p.line("M126 56V84")
+p.diamond(126, 130, 96, 44, LILAC)
+p.text(126, 136, "Coins > 3?", 18, True, mono=True)
+p.line("M126 174V212")
+p.text(138, 200, "Yes", 18, True, anchor="start")
+p.rect(40, 214, 172, 42, YELLOW, 2)
+p.text(126, 242, "Goes + 1", 19, True, mono=True)
+p.line("M126 256V280H14V130H28", stroke="#ea580c")
+p.line("M222 130H232V322")
+p.text(202, 312, "No", 18, True, anchor="start")
+p.raw('<g transform="translate(196 92)" stroke="#1e293b" stroke-width="3" stroke-linecap="round"><path d="M-14 -4l-10 -7M-15 5h-12M-13 13l-9 8M14 -4l10 -7M15 5h12M13 13l9 8M-5 -15l-6 -9M5 -15l6 -9" fill="none"/><ellipse cx="0" cy="4" rx="15" ry="18" fill="#dc2626"/><path d="M0 -8V22M-10 -8q10 -13 20 0z" fill="#1e293b"/></g>')   # a red bug
+for k, row in enumerate((("Coins", "Goes"), ("7", "0"), ("4", "1"), ("1", "0"))):
+    for n, t in enumerate(row):
+        p.rect(258 + n * 100, 60 + k * 44, 100, 44, ("#e2e8f0", "#64748b") if not k else ("#fecaca", "#b91c1c") if (k, n) == (3, 1) else ("#ffffff", "#64748b"), 0)
+        p.text(308 + n * 100, 89 + k * 44, t, 20, not k or (k, n) == (3, 1))
+p.raw('<circle cx="408" cy="214" r="26" fill="none" stroke="#1e293b" stroke-width="6"/><path d="M428 234L460 268" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>')
+c.add(2, "section-2-read-trace-and-fix.svg", p)
+
 c.patch()

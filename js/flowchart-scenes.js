@@ -537,6 +537,53 @@
     }
   };
 
+  // Flowcharts Advanced, Section 2. The same idea: each picture knows the right answer
+  function plural(n, one, many) { return short(n, 6) + " " + (n === 1 ? one : many); }
+  function scene(art, see) { return { art: art, see: function (m) { const g = see(m, m.last); return { on: !!g.on, flags: {}, slots: g.slots, say: g.say, end: g.end }; } }; }
+  function bike(x, y) { return dot(x, y, 17, "none", 'stroke="' + INK + '" stroke-width="4"') + dot(x + 54, y, 17, "none", 'stroke="' + INK + '" stroke-width="4"') + line("M" + x + " " + y + "l16 -26h28l10 26M" + (x + 16) + " " + (y - 26) + "l10 26l18 -26M" + (x + 26) + " " + y + "h-26M" + (x + 8) + " " + (y - 32) + "h14M" + (x + 44) + " " + (y - 26) + "l-3 -10h10", "#dc2626", 4); }
+  SCENES.bike = scene(sky("#e0f2fe", "#86efac") + bike(40, 101) + rect(150, 14, 156, 92, "#ffffff", 'rx="8" ' + EDGE) + word(228, 38, "4 for each hour", 15) + word(228, 58, "20 at most", 15) + slot("cost"), function (m, out) {      // Lesson 1: 4 an hour, and never more than 20
+    const h = m.v("Hours"), c = m.v("Cost"), right = isNum(h) ? Math.min(20, h * 4) : null;
+    return { slots: { cost: isNum(c) ? word(228, 92, "Cost " + short(c, 6), 22, "#b91c1c") : "" }, say: isNum(h) ? "You ride for " + plural(h, "hour.", "hours.") : "This bike is for hire.",
+      end: out !== null ? (Number(out) === right ? "You pay " + right + " dollars." : "Oh no! It should cost " + right + ".") : !isNum(h) ? "How many hours?" : isNum(c) && c > 20 ? short(c, 6) + " is more than 20." : "What will it cost?" };
+  });
+  SCENES.ball = scene(sky("#e0f2fe", "#a3a3a3") + line("M40 118V16M34 18h12", "#64748b", 3) + slot("ball"), function (m, out) {      // Lesson 3: each bounce is half as high, until it is under 10
+    const h = m.v("Height"), b = m.v("Bounces"), typed = m.ins.length ? m.ins[0].value : null, y = 108 - (isNum(h) && isNum(typed) && typed > 0 ? num(h / typed, 0, 1) * 82 : 0);
+    let right = 0, now = typed;
+    if (isNum(typed)) { do { now /= 2; right++; } while (now >= 10 && right < 60); }
+    return { slots: { ball: line("M46 " + y.toFixed(1) + "H144", "#94a3b8", 2) + dot(160, y.toFixed(1), 12, "#f97316") + (isNum(h) ? word(248, 58, "Height " + short(h, 6), 17) : "") + (isNum(b) ? word(248, 84, "Bounces " + short(b, 5), 17) : "") }, say: isNum(h) ? "The ball goes up to " + short(h, 6) + "." : "You hold a ball.",
+      end: out !== null ? (Number(out) === right ? "It is under 10 after " + plural(right, "bounce.", "bounces.") : "Oh no! It needs " + plural(right, "bounce.", "bounces.")) : !isNum(h) ? "How high is it?" : h < 10 ? "That is lower than 10." : "Each bounce is half as high." };
+  });
+  SCENES.biscuits = scene(sky("#fef3c7", "#b45309") + rect(26, 42, 130, 78, "#93c5fd", 'rx="10" ' + EDGE) + rect(20, 32, 142, 14, "#3b82f6", 'rx="5" ' + EDGE) + slot("tin") + slot("words"), function (m, out) {      // Lesson 4: you can eat only the biscuits that are there
+    const n = m.v("Biscuits"), e = m.v("Eaten"), had = m.ins.length ? m.ins[0].value : null, right = isNum(had) ? Math.max(0, had) : 0;
+    let s = "";
+    for (let k = 0; isNum(n) && k < Math.min(8, n); k++) { const x = 46 + (k % 4) * 30, y = 104 - Math.floor(k / 4) * 28; s += dot(x, y, 12, "#d97706") + dot(x - 4, y - 3, 2, "#451a03", "") + dot(x + 4, y + 1, 2, "#451a03", "") + dot(x - 1, y + 6, 2, "#451a03", ""); }
+    if (isNum(n) && n <= 0) { s += word(91, 88, n < 0 ? short(n, 5) + "?" : "Empty", 20, n < 0 ? "#b91c1c" : INK); }
+    return { slots: { tin: s, words: (isNum(n) ? word(238, 58, "Biscuits " + short(n, 5), 17) : "") + (isNum(e) ? word(238, 88, "Eaten " + short(e, 5), 17) : "") }, say: isNum(n) ? (n < 0 ? "There are " + short(n, 5) + " biscuits in the tin?" : plural(n, "biscuit is", "biscuits are") + " in the tin.") : "Here is the biscuit tin.",
+      end: out !== null ? (Number(out) === right ? (right ? "You ate " + plural(right, "biscuit.", "biscuits.") : "The tin was empty, so you ate nothing.") : "Oh no! You cannot eat " + plural(Number(out), "biscuit", "biscuits") + " from this tin.") : !isNum(n) ? "How many biscuits?" : isNum(e) && e > 0 ? "Yum!" : "Is there a biscuit to eat?" };
+  });
+  SCENES.taxi = scene(sky("#e0f2fe", "#64748b") + line("M0 129h320", "#facc15", 3) + slot("taxi") + rect(196, 12, 112, 52, "#1e293b", 'rx="6" ' + EDGE) + slot("meter"), function (m, out) {      // Lesson 5: 4 at the start, and 2 for each km
+    const km = m.v("Km"), f = m.v("Fare"), c = m.v("Count"), right = isNum(km) ? 4 + 2 * km : null, x = 12 + (isNum(km) && isNum(c) && km > 0 ? num(c / km, 0, 1) * 190 : 0);
+    const car = line("M" + (x + 16) + " 88l10 -18h38l12 18", INK, 2.5, "#bae6fd") + rect(x, 87, 94, 24, "#facc15", 'rx="7" ' + EDGE) + rect(x + 34, 60, 24, 10, "#ffffff", 'rx="2" ' + EDGE) + word(x + 47, 104, "TAXI", 13) + dot(x + 20, 112, 9, INK) + dot(x + 74, 112, 9, INK);
+    return { slots: { taxi: car, meter: word(252, 32, "Fare", 14, "#ffffff") + word(252, 55, isNum(f) ? short(f, 6) : "--", 20, "#4ade80") }, say: isNum(km) ? "You go " + short(km, 5) + " km." : "The taxi is waiting.",
+      end: out !== null ? (Number(out) === right ? "You pay " + right + " dollars." : "Oh no! " + short(km, 5) + " km should cost " + right + ".") : !isNum(km) ? "How far do you go?" : isNum(c) && c > 0 ? short(c, 5) + " km done." : "It costs 4 at the start, and 2 for each km." };
+  });
+  SCENES.prize = scene(sky("#fce7f3", "#9d174d") + rect(20, 14, 132, 104, "#7c3aed", 'rx="8" ' + EDGE) + rect(32, 26, 108, 70, "#ffffff", 'rx="4" ' + EDGE) + slot("prize") + slot("words"), function (m, out) {      // The project, machine 1: 20 a sticker, 50 a teddy
+    const t = m.v("Tickets"), p = String(m.v("Prize") === undefined ? "" : m.v("Prize")), right = isNum(t) ? (t >= 50 ? "Teddy" : t >= 20 ? "Sticker" : "None") : "";
+    return { slots: { prize: /teddy/i.test(p) ? put(60, 28, 1.1, teddy()) : /sticker/i.test(p) ? line("M86 34l8 17l19 2l-14 13l4 19l-17 -9l-17 9l4 -19l-14 -13l19 -2z", INK, 2, "#facc15") : p ? word(86, 68, "None", 20, "#64748b") : "", words: word(236, 40, "20: Sticker", 17) + word(236, 64, "50: Teddy", 17) + (isNum(t) ? word(236, 100, plural(t, "ticket", "tickets"), 18, "#9d174d") : "") }, say: isNum(t) ? "You have " + plural(t, "ticket.", "tickets.") : "The prize machine is on.",
+      end: out !== null ? (String(out).toLowerCase() === right.toLowerCase() ? (right === "None" ? "No prize this time." : "You win a " + right.toLowerCase() + "!") : "Oh no! " + short(t, 5) + " tickets should give: " + right + ".") : isNum(t) ? "What do you win?" : "How many tickets?" };
+  });
+  SCENES.dance = scene(rect(0, 0, 320, 140, "#1e1b4b", "") + ["#ef4444", "#facc15", "#22c55e", "#3b82f6", "#ec4899"].map(function (c, k) { return rect(10 + k * 30, 118, 28, 14, c, ""); }).join("") + slot("who") + rect(178, 14, 130, 112, "#0f172a", 'rx="8" stroke="#a78bfa" stroke-width="3"') + slot("words"), function (m, out) {      // The project, machine 2: add 3 scores
+    const all = m.ins.map(function (i) { return i.value; }), sum = all.reduce(function (a, b) { return a + (isNum(b) ? b : 0); }, 0), t = m.v("Total"), n = all.length, good = out !== null && n === 3 && Number(out) === sum;
+    return { slots: { who: person(84, 116, 82, "#f97316", good || n % 2 === 1 ? true : undefined), words: all.slice(0, 3).map(function (v, k) { return word(243, 38 + k * 21, "Song " + (k + 1) + ": " + short(v, 5), 15, "#ffffff"); }).join("") + (isNum(t) ? word(243, 114, "Total " + short(t, 6), 19, "#fde047") : "") }, say: n ? plural(n, "song", "songs") + " danced." : "The music begins.",
+      end: out !== null ? (good ? "Your total is " + short(sum, 6) + "!" : n < 3 ? "Oh no! The machine did not ask for 3 scores." : "Oh no! The total should be " + short(sum, 6) + ".") : n < 3 ? "Dance to song " + (n + 1) + "." : "That was the last song." };
+  });
+  SCENES.claw = scene(sky("#cffafe", "#0e7490") + rect(20, 10, 136, 110, "#f0f9ff", 'rx="6" ' + EDGE) + rect(20, 10, 136, 14, "#0891b2", EDGE) + [[42, 106, "#f472b6"], [70, 108, "#a78bfa"], [98, 106, "#34d399"], [128, 108, "#fb923c"]].map(function (b) { return dot(b[0], b[1], 11, b[2]); }).join("") + slot("claw") + slot("words"), function (m, out) {      // The project, machine 3: a go costs 3 coins
+    const c = m.v("Coins"), g = m.v("Goes"), had = m.ins.length ? m.ins[0].value : null, goes = isNum(had) ? Math.max(0, Math.floor(had / 3)) : 0, left = isNum(had) ? had - 3 * goes : 0, two = m.outs.length > 1, x = 46 + (isNum(g) ? (g % 3) * 40 : 0), deep = isNum(g) && g > 0 ? 78 : 44;
+    const good = two && Number(m.outs[m.outs.length - 2]) === goes && Number(out) === left;
+    return { slots: { claw: line("M" + x + " 24V" + deep, "#475569", 4) + line("M" + (x - 11) + " " + (deep + 14) + "q-3 -12 11 -14q14 2 11 14", "#475569", 4), words: (isNum(c) ? word(240, 52, "Coins " + short(c, 5), 18) : "") + (isNum(g) ? word(240, 82, "Goes " + short(g, 5), 18) : "") }, say: isNum(c) ? "You have " + plural(c, "coin.", "coins.") : "The claw machine is on.",
+      end: two ? (good ? plural(goes, "go", "goes") + ", and " + plural(left, "coin", "coins") + " left." : "Oh no! " + plural(had, "coin", "coins") + " should give " + plural(goes, "go", "goes") + ", and " + plural(left, "coin", "coins") + " left.") : !isNum(c) ? "How many coins?" : out !== null ? "How many coins are left?" : "One go costs 3 coins." };
+  });
+
   function look(chart, vars, list, outs, now, waiting) {
     const m = { ins: [], did: [], answers: {}, outs: outs, last: outs.length ? outs[outs.length - 1] : null, now: now ? now.text : "", went: null, waiting: waiting, v: function (n) { return vars[n.toLowerCase()]; } };
     list.forEach(function (x) {

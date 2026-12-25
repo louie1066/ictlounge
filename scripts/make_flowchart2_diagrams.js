@@ -95,4 +95,47 @@ const diamond = (x, y, w, h, words, c) => `<path d="M${x} ${y}L${x + w / 2} ${y 
     wire("M56 354H18V97H48", "#ea580c", 5) + tip(62, 97, "right", "#ea580c") + text(24, 400, "No", { size: 26, fill: ORANGE }) +
     CODE(134, [["REPEAT", E], ["    Height \u2190 Height + 3", B], ["    Jumps \u2190 Jumps + 1", B], ["UNTIL Height >= Depth", Q]]) + mid(474, 84, "Pseudocode", { size: 28 }) + text(322, 346, "No: go back to", { fill: ORANGE, size: 27 }) + text(322, 380, "REPEAT", { fill: ORANGE, size: 27 }) + text(322, 432, "Yes: leave the loop", { fill: GREEN, size: 27 }) + mid(320, 542, "Stop when UNTIL is true", { size: 32 }), 570);
 }
+
+// ---------- Section 2 (alt text in make_flowchart2_section2.py) ----------
+// A trace table: x, y of its top left corner, the width of each column, rows of text. mark(row, column) gives a fill colour
+const grid = (x, y, w, heads, rows, mark = () => "#ffffff", h = 46, size = 26) => [heads, ...rows].map((r, k) => r.map((t, c) => {
+  const left = x + w.slice(0, c).reduce((a, b) => a + b, 0);
+  return `<rect x="${left}" y="${y + k * h}" width="${w[c]}" height="${h}" fill="${k ? mark(k - 1, c) : "#e2e8f0"}" stroke="#64748b" stroke-width="2"/>` + mid(left + w[c] / 2, y + k * h + h / 2 + size * 0.35, t, { size, plain: !!k });
+}).join("")).join("");
+{
+  const card = (y, h, title, sub, c) => rect(16, y, 608, h, c, { rx: 12 }) + text(42, y + 48, title, { size: 34, fill: c[1] }) + text(42, y + 84, sub, { size: 26, plain: true });
+  save("purpose-and-processes", card(14, 206, "Purpose", "The whole job, in one sentence", COLOURS.io) + text(42, 154, "It works out the cost of", { size: 31 }) + text(42, 192, "hiring a bike.", { size: 31 }) +
+    card(240, 306, "Processes", "The steps, one after the other", COLOURS.process) + [["1", "Multiply the hours by 4."], ["2", "If the cost is more than 20,"], ["", "make it 20."], ["3", "Show the cost."]].map(([n, t], k) => (n ? text(42, 376 + k * 44, n + ".", { size: 29, fill: "#a16207" }) : "") + text(80, 376 + k * 44, t, { size: 29 })).join(""), 560);
+}
+{
+  const t = grid(60, 100, [170, 170, 180], ["Coins", "Lives", "OUTPUT"], [["12", "3", ""], ["", "4", ""], ["2", "", "4"]], (r, c) => (r === 1 && c === 0 ? "#ffedd5" : "#ffffff"), 62, 29);
+  save("trace-table-columns", t + mid(230, 34, "A column for each variable", { size: 27, fill: GREEN }) + wire("M145 46V84M315 46V84", GREEN, 4) + tip(145, 96, "down", GREEN) + tip(315, 96, "down", GREEN) + mid(560, 34, "The output", { size: 27, fill: "#1d4ed8" }) + wire("M530 46L500 82", "#1d4ed8", 4) + `<path d="M490 96l2 -19l15 11z" fill="#1d4ed8"/>` +
+    wire("M44 255H24V400H40", ORANGE, 4) + tip(58, 255, "right", ORANGE) + text(50, 410, "Empty box: nothing changed here", { size: 29, fill: ORANGE }) + text(50, 456, "Read each row from left to right", { size: 29 }), 500);
+}
+{
+  const rows = [["80", "0", ""], ["40", "1", ""], ["20", "2", ""], ["10", "3", ""], ["5", "4", "4"]], h = 62, y = 24, tint = ["#f1f5f9", "#fef9c3", "#dbeafe", "#fef9c3", "#dbeafe"];
+  save("one-row-each-time", grid(16, y, [128, 142, 130], ["Height", "Bounces", "OUTPUT"], rows, (r) => tint[r], h, 28) + ["Before the loop", "1st time round", "2nd time round", "3rd time round", "4th time round"].map((t, k) => text(430, y + (k + 1) * h + 41, t, { size: 26, fill: k ? "#1e40af" : "#475569" })).join("") +
+    mid(320, 446, "5 < 10 is true, so the loop stops.", { size: 30 }) + mid(320, 488, "Then the program shows 4.", { size: 30 }), 520);
+}
+{
+  const B = "#1d4ed8", X = [112, 320, 528], step = (x, y, a, c = COLOURS.process) => rect(x - 78, y, 156, 58, c, { rx: 0 }) + mid(x, y + 38, a, { size: 25 }), ask = (x, y, a) => `<path d="M${x} ${y}L${x + 74} ${y + 48}L${x} ${y + 96}L${x - 74} ${y + 48}Z" fill="#f3e8ff" stroke="#7e22ce" stroke-width="3"/>` + mid(x, y + 57, a, { size: 25 });
+  const head = (x, a, b, c) => mid(x, 40, a, { size: 28 }) + mid(x, 78, b, { size: 26, fill: B, mono: true }) + mid(x, 634, c[0], { size: 26, fill: ORANGE }) + mid(x, 668, c[1], { size: 26, fill: ORANGE });
+  const back = (x, y1, y2) => wire(`M${x} ${y1}V${y1 + 24}H${x - 96}V${y2}H${x - 92}`, "#ea580c", 4) + tip(x - 74, y2, "right", "#ea580c");
+  save("three-kinds-of-loop", wire("M216 20V680M424 20V680", "#cbd5e1", 3) +
+    head(X[0], "Check first", "WHILE", ["Maybe", "zero times"]) + down(X[0], 100, 180) + ask(X[0], 180, "Go on?") + down(X[0], 276, 330) + text(X[0] + 10, 312, "Yes", { size: 24, fill: GREEN }) + step(X[0], 330, "Steps") + back(X[0], 388, 228) + wire(`M${X[0] + 74} 228H${X[0] + 92}V560`, ARROW) + tip(X[0] + 92, 572, "down") + text(X[0] + 42, 446, "No", { size: 24, fill: RED }) +
+    head(X[1], "Check last", "REPEAT", ["At least", "one time"]) + down(X[1], 100, 180) + step(X[1], 180, "Steps") + down(X[1], 238, 300) + ask(X[1], 300, "Stop?") + down(X[1], 396, 572) + text(X[1] + 10, 470, "Yes", { size: 24, fill: GREEN }) + wire(`M${X[1] - 74} 348H${X[1] - 94}V209H${X[1] - 92}`, "#ea580c", 4) + tip(X[1] - 78, 209, "right", "#ea580c") + text(X[1] - 92, 392, "No", { size: 24, fill: RED }) +
+    head(X[2], "Count", "FOR", ["A set number", "of times"]) + down(X[2], 100, 134) + step(X[2], 134, "Set to 1") + down(X[2], 192, 228) + ask(X[2], 228, "More?") + down(X[2], 324, 372) + text(X[2] + 10, 357, "Yes", { size: 24, fill: GREEN }) + step(X[2], 372, "Steps") + down(X[2], 430, 462) + step(X[2], 462, "Add 1") + back(X[2], 520, 276) + wire(`M${X[2] + 74} 276H${X[2] + 94}V560`, ARROW) + tip(X[2] + 94, 572, "down") + text(X[2] + 52, 566, "No", { size: 24, fill: RED }), 690);
+}
+{
+  const H = 106, G = 28, rows = [["1", "Expected result", "By hand: 10", COLOURS.terminator], ["2", "Actual result", "The program shows: 6", COLOURS.io], ["3", "Dry run", "Find the first wrong value", COLOURS.decision], ["4", "Correct it", "Write the right line", COLOURS.process]];
+  save("find-an-error", rows.map(([n, a, b, c], k) => {
+    const y = 16 + k * (H + G);
+    return rect(20, y, 460, H, c, { rx: 12 }) + `<circle cx="70" cy="${y + H / 2}" r="29" fill="${c[1]}"/>` + mid(70, y + H / 2 + 12, n, { size: 33, fill: "#ffffff" }) + text(116, y + 45, a, { size: 32 }) + text(116, y + 81, b, { size: 27, plain: true }) + (k < 3 ? down(250, y + H, y + H + G) : "");
+  }).join("") + wire(`M480 ${16 + 3 * (H + G) + H / 2}H532V${16 + H + G + H / 2}H498`, ORANGE, 5) + tip(482, 16 + H + G + H / 2, "left", ORANGE) + ["Test", "it", "again"].map((t, k) => text(546, 316 + k * 34, t, { size: 28, fill: ORANGE })).join(""), 560);
+}
+{
+  const h = 52, bad = ["4", "6", "4", "6", "4", "6"].map((v) => [v]), good = ["4", "6", "8", "10"].map((v) => [v]);
+  save("taxi-trace-tables", mid(158, 46, "With the error", { size: 31, fill: RED }) + mid(482, 46, "Corrected", { size: 31, fill: GREEN }) + grid(78, 68, [160], ["Fare"], bad, (r) => (r % 2 === 0 && r ? "#fecaca" : "#ffffff"), h, 28) + grid(402, 68, [160], ["Fare"], good, () => "#dcfce7", h, 28) +
+    mid(158, 474, "Back to 4 each time", { size: 27, fill: RED }) + mid(482, 370, "It grows by 2", { size: 27, fill: GREEN }) + mid(482, 404, "each time", { size: 27, fill: GREEN }), 500);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");
