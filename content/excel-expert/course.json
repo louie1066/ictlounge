@@ -111,6 +111,14 @@
    }
   ]
  },
+ "next_course": {
+  "href": "../sql-course/index.html",
+  "label": "Next: SQL Basic",
+  "also": {
+   "href": "../python-course/index.html",
+   "label": "Or go to Python Basic"
+  }
+ },
  "sections": [
   {
    "number": 1,
@@ -283,14 +291,31 @@
   {
    "number": 10,
    "title": "Practice Exams and Certificate",
-   "summary": "See how the MO-211 exam works, and do a full practice exam of 20 tasks with a timer. The result page shows what to study next. A second practice exam, the final quiz and your certificate are coming next.",
+   "summary": "See how the MO-211 exam works, and do two full practice exams of 20 tasks with a timer. The result page shows what to study next. Then answer the final quiz and print your certificate.",
    "picture": {
     "src": "excel-expert/section-10-practice-exams.svg",
     "width": 480,
     "height": 340,
     "alt": "A clock with 50 minutes, a list of tasks with ticks and one flag, and a bar for each exam area"
    },
-   "file": "section-10.json"
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "practice": {
+    "name": "Practice Exam A: Second Page Bookshop",
+    "file": "excel-expert/section-10-exam-a.xlsx",
+    "answer": "excel-expert/section-10-exam-a-model-answer.xlsx",
+    "data": "excel-expert/Suppliers.xlsx",
+    "text": "It has the 20 tasks of the exam and one extra macro job. Save the source workbook in the same folder.",
+    "more": [
+     {
+      "name": "Practice Exam B: Anchor Street Hostel",
+      "file": "excel-expert/section-10-exam-b.xlsx",
+      "answer": "excel-expert/section-10-exam-b-model-answer.xlsx",
+      "data": "excel-expert/Bills.xlsx",
+      "text": "It has the 20 tasks of the exam and one extra macro job. Save the source workbook in the same folder."
+     }
+    ]
+   }
   },
   {
    "number": 11,

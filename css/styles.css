@@ -6713,6 +6713,7 @@ table.pc-trace { border-collapse: collapse; margin: 0; }
 .lc-cert-top { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .lc-cert-name { font-size: 1.9rem; font-weight: 700; overflow-wrap: anywhere; }
 .lc-cert-star { font-size: 1.6rem; color: #b45309; }
+.lc-cert .lc-cert-note { margin: 0; font-size: .95rem; }
 .lc-cert-form label { font-weight: 700; }
 .lc-cert-form input { max-width: 100%; padding: 8px 10px; font: inherit; border: 2px solid var(--panel-green-border); border-radius: 6px; }
 @media print {
@@ -11269,7 +11270,8 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .ex-track { flex: 1 1 100%; height: 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--current-row); overflow: hidden; }
 .ex-fill { display: block; height: 100%; background: #22c55e; }
 .ex-ask .quiz-button { margin: 0 10px 8px 0; }
-.is-exam .pc-step:last-child.is-current .remember { display: none; }
+.is-exam .pc-step:last-child.is-current .remember, .exam-new .ex-files, .is-exam .ex-files { display: none; }
+.ex-files { margin-top: 24px; }
 
 /* Section 6, Build Your Own Game: .bc-make is the maker (three steps: snow, parts, name), .bc-game-name the child's name for the game above the snow. */
 .bc-app--make .bc-maker > :not(.bc-make), .bc-make[hidden], .bc-app--making .bc-pad { display: none; }

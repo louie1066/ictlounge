@@ -2230,6 +2230,2090 @@
      "html": "",
      "remember": [
       "After the exam, do every wrong task again without looking at the answer."
+     ],
+     "practice": 1
+    }
+   ]
+  },
+  {
+   "id": "practice-exam-b",
+   "title": "Practice Exam B: Anchor Street Hostel",
+   "summary": "Do 20 new tasks for a hostel, with the timer on. Then compare your marks with Practice Exam A.",
+   "exam": {
+    "minutes": 50,
+    "goal": 14,
+    "areas": [
+     {
+      "id": "workbook",
+      "name": "Workbook options and settings"
+     },
+     {
+      "id": "data",
+      "name": "Manage and format data"
+     },
+     {
+      "id": "formulas",
+      "name": "Formulas and macros"
+     },
+     {
+      "id": "charts",
+      "name": "Charts and tables"
+     }
+    ],
+    "projects": [
+     "Rooms",
+     "Bookings",
+     "The office",
+     "Income",
+     "Charts for the wall"
+    ]
+   },
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "exam_part": "start",
+     "html": "<p>This exam works like Practice Exam A: 5 projects with 4 tasks each, and 50 minutes. The tasks are new.</p><ul><li>Did you do your wrong tasks from Exam A again? Do that first.</li><li>Leave the timer on this time, so that it feels like the real exam.</li><li>Our goal is 14 of 20.</li></ul><p>The hostel, the people and the numbers are made up.</p>",
+     "remember": [
+      "Do Exam B on another day, with the timer on.",
+      "Finish the easy tasks first. Every task here gives the same mark."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 1, task 1: New door codes",
+     "html": "<p><strong>Anchor Street Hostel</strong> has six rooms and many guests. In this project you prepare the rooms.</p><p>Make a random door code from 1000 to 9999 for 6 rooms, in <strong>B2:B7</strong>. The codes must not change later.</p>",
+     "exam": {
+      "project": 1,
+      "task": 1,
+      "area": "data",
+      "study": "sequence-and-randarray",
+      "study_title": "SEQUENCE and RANDARRAY"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Room",
+       "B1": "Door code",
+       "A2": "1",
+       "A3": "2",
+       "A4": "3",
+       "A5": "4",
+       "A6": "5",
+       "A7": "6"
+      },
+      "cols": 3,
+      "rows": 9,
+      "widths": {
+       "A": 66,
+       "B": 104,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "series",
+       "flash",
+       "arrays",
+       "pvals"
+      ],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7"
+      ]
+     },
+     "solution": [
+      "B2: =RANDARRAY(6,1,1000,9999,TRUE)",
+      "Paste values B2:B7 to B2"
+     ],
+     "checks": [
+      {
+       "type": "random",
+       "cell": "B2:B7",
+       "label": "B2:B7 has six whole numbers from 1000 to 9999, with no formula",
+       "fail": "{got}.",
+       "lo": 1000,
+       "hi": 9999,
+       "whole": true,
+       "typed": true
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 1, task 2: Email addresses",
+     "html": "<p>Write an email address for every guest, from one example. The first one is <strong>nora.beck@guest.example</strong>. The addresses go in <strong>B2:B6</strong>.</p>",
+     "exam": {
+      "project": 1,
+      "task": 2,
+      "area": "data",
+      "study": "flash-fill",
+      "study_title": "Flash Fill"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Guest",
+       "B1": "Email",
+       "A2": "Nora Beck",
+       "A3": "Idris Khan",
+       "A4": "Celia Ramos",
+       "A5": "Hugo Lund",
+       "A6": "Yuki Mori"
+      },
+      "cols": 2,
+      "rows": 8,
+      "widths": {
+       "A": 104,
+       "B": 196
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "series",
+       "flash",
+       "codes"
+      ],
+      "target": [
+       "B2"
+      ]
+     },
+     "solution": [
+      "B2: nora.beck@guest.example",
+      "Flash fill B2"
+     ],
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B6",
+       "label": "B2:B6 has the right address for every guest",
+       "fail": "{got}.",
+       "exact": true,
+       "is": [
+        [
+         "nora.beck@guest.example"
+        ],
+        [
+         "idris.khan@guest.example"
+        ],
+        [
+         "celia.ramos@guest.example"
+        ],
+        [
+         "hugo.lund@guest.example"
+        ],
+        [
+         "yuki.mori@guest.example"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 1, task 3: Who has paid?",
+     "html": "<p>In <strong>B2:B5</strong>, show 0 as <strong>Paid</strong>, and money with 2 decimal places and a dollar sign, like <strong>$46.50</strong>. Money that you give back looks like <strong>-$20.00</strong>. Keep the numbers.</p>",
+     "exam": {
+      "project": 1,
+      "task": 3,
+      "area": "data",
+      "study": "custom-number-formats",
+      "study_title": "Custom Number Formats"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Guest",
+       "B1": "To pay",
+       "A2": "Beck",
+       "B2": "46.5",
+       "A3": "Khan",
+       "B3": "-20",
+       "A4": "Ramos",
+       "B4": "0",
+       "A5": "Lund",
+       "B5": "118"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 88,
+       "B": 100,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "series",
+       "flash",
+       "codes"
+      ]
+     },
+     "solution": [
+      "Format B2:B5: Custom $0.00;-$0.00;\"Paid\""
+     ],
+     "checks": [
+      {
+       "type": "shown",
+       "cell": "B2:B5",
+       "label": "The cells look like $46.50, -$20.00, Paid and $118.00",
+       "fail": "{got}.",
+       "is": [
+        [
+         "$46.50"
+        ],
+        [
+         "-$20.00"
+        ],
+        [
+         "Paid"
+        ],
+        [
+         "$118.00"
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "B2:B5",
+       "label": "The cells still hold numbers",
+       "fail": "{got}.",
+       "is": [
+        [
+         46.5
+        ],
+        [
+         -20
+        ],
+        [
+         0
+        ],
+        [
+         118
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 1, task 4: Clean these rooms first",
+     "html": "<p>In <strong>A2:D7</strong>, colour the whole row <strong>red</strong> when a room is full and not clean. A room is full when the number of guests is the same as the number of beds. The colours must change when the numbers change.</p>",
+     "exam": {
+      "project": 1,
+      "task": 4,
+      "area": "data",
+      "study": "../excel-advanced/colour-a-whole-row",
+      "study_title": "Colour a Whole Row"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Room",
+       "B1": "Beds",
+       "C1": "Guests",
+       "D1": "Clean",
+       "A2": "Oak",
+       "B2": "6",
+       "C2": "6",
+       "D2": "No",
+       "A3": "Elm",
+       "B3": "4",
+       "C3": "2",
+       "D3": "Yes",
+       "A4": "Ash",
+       "B4": "8",
+       "C4": "8",
+       "D4": "Yes",
+       "A5": "Fir",
+       "B5": "6",
+       "C5": "5",
+       "D5": "No",
+       "A6": "Yew",
+       "B6": "4",
+       "C6": "4",
+       "D6": "No",
+       "A7": "Bay",
+       "B7": "8",
+       "C7": "3",
+       "D7": "No"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 62,
+       "B": 56,
+       "C": 64,
+       "D": 62,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "cond": true,
+      "adv": [
+       "f4",
+       "rules"
+      ]
+     },
+     "solution": [
+      "Highlight A2:D7: formula =AND($C2=$B2,$D2=\"No\") (red)"
+     ],
+     "checks": [
+      {
+       "type": "cond_format",
+       "cell": "A2:D7",
+       "label": "Only the rows of full rooms that are not clean are red: Oak and Yew",
+       "fail": "Look again: {got}.",
+       "rule": "formula",
+       "value": "=AND($C2=$B2,$D2=\"No\")",
+       "style": "red",
+       "try": [
+        {
+         "D2": "Yes"
+        },
+        {
+         "C3": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2, task 1: Kitchen checks",
+     "html": "<p>The hostel takes many bookings in winter. In this project you work with dates, guests and prices.</p><p>List the kitchen checks on 8 working days from 4 January 2027, in <strong>A2:A9</strong>. There are no checks on Saturday and Sunday. Show them as dates.</p>",
+     "exam": {
+      "project": 2,
+      "task": 1,
+      "area": "data",
+      "study": "fill-series",
+      "study_title": "Fill Series"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Kitchen check",
+       "A2": "04/01/2027"
+      },
+      "cols": 2,
+      "rows": 10,
+      "widths": {
+       "A": 118,
+       "B": 80
+      },
+      "bold": [
+       "A1"
+      ],
+      "adv": [
+       "series",
+       "flash",
+       "dates"
+      ],
+      "target": [
+       "A2"
+      ]
+     },
+     "solution": [
+      "Fill series A2:A9: Columns, Weekday, step 1"
+     ],
+     "checks": [
+      {
+       "type": "shown",
+       "cell": "A2:A9",
+       "label": "There are 8 working days, and the last one is 13 January",
+       "fail": "{got}.",
+       "is": [
+        [
+         "04/01/2027"
+        ],
+        [
+         "05/01/2027"
+        ],
+        [
+         "06/01/2027"
+        ],
+        [
+         "07/01/2027"
+        ],
+        [
+         "08/01/2027"
+        ],
+        [
+         "11/01/2027"
+        ],
+        [
+         "12/01/2027"
+        ],
+        [
+         "13/01/2027"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2, task 2: Where do they come from?",
+     "html": "<p>Put the countries together, with a total of nights under each one and a grand total at the end. The countries must be in order from A to Z.</p>",
+     "exam": {
+      "project": 2,
+      "task": 2,
+      "area": "data",
+      "study": "../excel-advanced/add-subtotals-to-a-list",
+      "study_title": "Add Subtotals to a List"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Country",
+       "B1": "Guest",
+       "C1": "Nights",
+       "A2": "Spain",
+       "B2": "Ramos",
+       "C2": "4",
+       "A3": "Japan",
+       "B3": "Mori",
+       "C3": "6",
+       "A4": "Norway",
+       "B4": "Lund",
+       "C4": "2",
+       "A5": "Spain",
+       "B5": "Vidal",
+       "C5": "3",
+       "A6": "Japan",
+       "B6": "Sato",
+       "C6": "5",
+       "A7": "Norway",
+       "B7": "Berg",
+       "C7": "7"
+      },
+      "cols": 4,
+      "rows": 14,
+      "widths": {
+       "A": 112,
+       "B": 68,
+       "C": 62,
+       "D": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "adv": [
+       "outline",
+       "subt",
+       "dups"
+      ],
+      "sort": true
+     },
+     "solution": [
+      "Sort A2:C7 by A: A to Z",
+      "Subtotal A1:C7 at each change in A: Sum of C"
+     ],
+     "checks": [
+      {
+       "type": "values",
+       "cell": "A4:C4",
+       "label": "Row 4 shows 11 nights for Japan",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Japan Total",
+         "",
+         11
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A7:C7",
+       "label": "Row 7 shows 9 nights for Norway",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Norway Total",
+         "",
+         9
+        ]
+       ]
+      },
+      {
+       "type": "values",
+       "cell": "A10:C11",
+       "label": "Rows 10 and 11 show 7 nights for Spain and 27 for all",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Spain Total",
+         "",
+         7
+        ],
+        [
+         "Grand Total",
+         "",
+         27
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2, task 3: Choose a room type",
+     "html": "<p>In <strong>B2:B5</strong>, people choose the room type from a list: <strong>Dorm, Twin, Family</strong>. Make the list. Then give Khan a <strong>Twin</strong>.</p>",
+     "exam": {
+      "project": 2,
+      "task": 3,
+      "area": "data",
+      "study": "../excel-igcse/drop-down-lists",
+      "study_title": "Drop-down Lists"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Guest",
+       "B1": "Room type",
+       "A2": "Beck",
+       "A3": "Khan",
+       "A4": "Ramos",
+       "A5": "Lund"
+      },
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 84,
+       "B": 112,
+       "C": 50
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "valid": true,
+      "dv": [],
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "solution": [
+      "Validate B2:B5: list Dorm, Twin, Family",
+      "B3: Twin"
+     ],
+     "checks": [
+      {
+       "type": "validation",
+       "cell": "B2:B5",
+       "label": "B2:B5 has a list with Dorm, Twin and Family",
+       "fail": "Check the rule on B2:B5: {got}.",
+       "is": {
+        "type": "list",
+        "items": [
+         "Dorm",
+         "Twin",
+         "Family"
+        ]
+       }
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "Khan has a Twin",
+       "fail": "B3 should say Twin. It has {got}.",
+       "is": "Twin"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 2, task 4: Long stays cost less",
+     "html": "<p>In <strong>D2:D5</strong>, work out nights * price, with 10% off from 7 nights. Give the total a name inside the formula, so that you write nights * price only once.</p>",
+     "exam": {
+      "project": 2,
+      "task": 4,
+      "area": "formulas",
+      "study": "let-function",
+      "study_title": "LET"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Guest",
+       "B1": "Nights",
+       "C1": "Price",
+       "D1": "To pay",
+       "A2": "Beck",
+       "B2": "3",
+       "C2": "24",
+       "A3": "Khan",
+       "B3": "8",
+       "C3": "24",
+       "A4": "Ramos",
+       "B4": "5",
+       "C4": "30",
+       "A5": "Lund",
+       "B5": "7",
+       "C5": "30"
+      },
+      "cols": 5,
+      "rows": 7,
+      "widths": {
+       "A": 72,
+       "B": 62,
+       "C": 58,
+       "D": 92,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "f4",
+       "arrays"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ]
+     },
+     "solution": [
+      "D2: =LET(total,B2*C2,IF(B2>=7,total*0.9,total))",
+      "D3: =LET(total,B3*C3,IF(B3>=7,total*0.9,total))",
+      "D4: =LET(total,B4*C4,IF(B4>=7,total*0.9,total))",
+      "D5: =LET(total,B5*C5,IF(B5>=7,total*0.9,total))"
+     ],
+     "checks": [
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 gives the total a name",
+       "fail": "D2 should use LET. It shows {got}.",
+       "name": "LET"
+      },
+      {
+       "type": "values",
+       "cell": "D2:D5",
+       "label": "The prices are 72, 172.8, 150 and 189",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         72
+        ],
+        [
+         172.8
+        ],
+        [
+         150
+        ],
+        [
+         189
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 3, task 1: The income is old",
+     "html": "<p>The office has some problems with its workbooks. You help the team.</p><p>Change the tour price to <strong>15</strong>. The income must always be right from now on.</p>",
+     "exam": {
+      "project": 3,
+      "task": 1,
+      "area": "workbook",
+      "study": "calculation-options",
+      "study_title": "Calculation Options"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Tour price",
+       "B1": "12",
+       "A2": "Guests",
+       "B2": "18",
+       "A3": "Income",
+       "B3": "=B1*B2"
+      },
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 104,
+       "B": 84,
+       "C": 60
+      },
+      "bold": [],
+      "adv": [
+       "calc",
+       "trace",
+       "watch"
+      ],
+      "open": [
+       "B1"
+      ],
+      "target": [
+       "B1"
+      ],
+      "state": {
+       "calc": "manual",
+       "old": {
+        "B3": "180"
+       }
+      }
+     },
+     "solution": [
+      "B1: 15",
+      "Calculate now",
+      "Calculation automatic"
+     ],
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B1",
+       "label": "The tour price is 15",
+       "fail": "B1 should show 15. It shows {got}.",
+       "is": 15
+      },
+      {
+       "type": "calculated",
+       "cell": "B3",
+       "label": "The income is up to date: 270",
+       "fail": "{got}.",
+       "is": [
+        [
+         270
+        ]
+       ]
+      },
+      {
+       "type": "calc_mode",
+       "cell": "A1",
+       "label": "Excel works out the income by itself from now on",
+       "fail": "{got}.",
+       "is": "automatic"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 3, task 2: The newest power bill",
+     "html": "<p>The power bill in <strong>B3</strong> comes from <strong>Bills.xlsx</strong>. That file has a new number now.</p><p>Get the newest power bill, then keep the number without the other file.</p>",
+     "exam": {
+      "project": 3,
+      "task": 2,
+      "area": "workbook",
+      "study": "links-to-other-workbooks",
+      "study_title": "Links to Other Workbooks"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Bills",
+       "B1": "Amount",
+       "A2": "Water",
+       "B2": "210",
+       "A3": "Power",
+       "B3": "='C:\\Hostel\\[Bills.xlsx]May'!$B$3",
+       "A4": "Total",
+       "B4": "=B2+B3"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 84,
+       "B": 92,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "links"
+      ],
+      "links": {
+       "open": false,
+       "path": "C:\\Hostel\\",
+       "new": {
+        "B3": "412"
+       }
+      },
+      "other": {
+       "name": "[Bills.xlsx]May",
+       "tab": "Hostel.xlsx",
+       "cols": 2,
+       "rows": 3,
+       "cells": {
+        "A1": "Bill",
+        "B1": "Amount",
+        "A2": "Water",
+        "B2": "210",
+        "A3": "Power",
+        "B3": "385"
+       },
+       "bold": [
+        "A1",
+        "B1"
+       ],
+       "widths": {
+        "A": 84,
+        "B": 84
+       }
+      }
+     },
+     "solution": [
+      "Links: refresh",
+      "Links: break"
+     ],
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "B3 has the newest power bill, 412",
+       "fail": "B3 should show 412. It shows {got}.",
+       "is": 412
+      },
+      {
+       "type": "no_formulas",
+       "cell": "B3",
+       "label": "B3 has no link any more",
+       "fail": "{got}."
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 still adds the two bills: 622",
+       "fail": "B4 should show 622. It shows {got}.",
+       "formula": true,
+       "is": 622
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 3, task 3: Who works the most?",
+     "html": "<p>In <strong>E2</strong>, write one formula that lists the names, most hours first. Show only the names.</p>",
+     "exam": {
+      "project": 3,
+      "task": 3,
+      "area": "formulas",
+      "study": "sort-and-sortby",
+      "study_title": "SORT and SORTBY"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Job",
+       "C1": "Hours",
+       "A2": "Ada",
+       "B2": "Desk",
+       "C2": "28",
+       "A3": "Bo",
+       "B3": "Kitchen",
+       "C3": "35",
+       "A4": "Cy",
+       "B4": "Desk",
+       "C4": "16",
+       "A5": "Dee",
+       "B5": "Cleaning",
+       "C5": "31",
+       "A6": "Eli",
+       "B6": "Tours",
+       "C6": "22"
+      },
+      "cols": 5,
+      "rows": 8,
+      "widths": {
+       "A": 58,
+       "B": 76,
+       "C": 58,
+       "D": 24,
+       "E": 92
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "adv": [
+       "f4",
+       "arrays"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": [
+      "E2: =SORTBY(A2:A6,C2:C6,-1)"
+     ],
+     "checks": [
+      {
+       "type": "values",
+       "cell": "E2:E6",
+       "label": "The names are in the order Bo, Dee, Ada, Eli, Cy, from one formula",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         "Bo"
+        ],
+        [
+         "Dee"
+        ],
+        [
+         "Ada"
+        ],
+        [
+         "Eli"
+        ],
+        [
+         "Cy"
+        ]
+       ]
+      },
+      {
+       "type": "spills",
+       "cell": "E2:E6",
+       "label": "One formula in E2 fills the list",
+       "fail": "{got}."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 3, task 4: A loan for new beds",
+     "html": "<p>The hostel needs a loan of 7,500 for new beds. Four lenders each ask for a different payment.</p><p>In <strong>D2:D5</strong>, say <strong>Yes</strong> when it is 350 a month or less and ends within 24 months, and <strong>No</strong> when it is not. Use formulas. The limits are in column G.</p>",
+     "exam": {
+      "project": 3,
+      "task": 4,
+      "area": "formulas",
+      "study": "forecast-with-if-and-nper",
+      "study_title": "Forecast with IF, AND and NPER"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Lender",
+       "B1": "Yearly rate",
+       "C1": "A month",
+       "D1": "OK?",
+       "F1": "Loan",
+       "G1": "7500",
+       "A2": "Quay Bank",
+       "B2": "8%",
+       "C2": "340",
+       "F2": "Most a month",
+       "G2": "350",
+       "A3": "Hill Credit",
+       "B3": "6%",
+       "C3": "300",
+       "F3": "Most months",
+       "G3": "24",
+       "A4": "Swift Loans",
+       "B4": "12%",
+       "C4": "420",
+       "A5": "Old Town",
+       "B5": "7%",
+       "C5": "345"
+      },
+      "cols": 7,
+      "rows": 7,
+      "widths": {
+       "A": 90,
+       "B": 86,
+       "C": 66,
+       "D": 48,
+       "E": 16,
+       "F": 104,
+       "G": 56
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "f4",
+       "arrays"
+      ],
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ]
+     },
+     "solution": [
+      "D2: =IF(AND(C2<=$G$2,NPER(B2/12,-C2,$G$1)<=$G$3),\"Yes\",\"No\")",
+      "D3: =IF(AND(C3<=$G$2,NPER(B3/12,-C3,$G$1)<=$G$3),\"Yes\",\"No\")",
+      "D4: =IF(AND(C4<=$G$2,NPER(B4/12,-C4,$G$1)<=$G$3),\"Yes\",\"No\")",
+      "D5: =IF(AND(C5<=$G$2,NPER(B5/12,-C5,$G$1)<=$G$3),\"Yes\",\"No\")"
+     ],
+     "checks": [
+      {
+       "type": "values",
+       "cell": "D2:D5",
+       "label": "The answers are Yes, No, No, Yes, from formulas",
+       "fail": "{got}.",
+       "formula": true,
+       "is": [
+        [
+         "Yes"
+        ],
+        [
+         "No"
+        ],
+        [
+         "No"
+        ],
+        [
+         "Yes"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 4, task 1: Winter and summer",
+     "html": "<p>How much money does the hostel make? In this project you look at its income.</p><p>Save the numbers for Winter and Summer, and make a report that compares them. The report shows the money left, <strong>B4</strong>.</p><ul><li><strong>Winter</strong>: B1 is 28 and B2 is 21</li><li><strong>Summer</strong>: B1 is 56 and B2 is 29</li></ul>",
+     "exam": {
+      "project": 4,
+      "task": 1,
+      "area": "formulas",
+      "study": "scenario-manager",
+      "study_title": "Scenario Manager"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Beds a night",
+       "B1": "40",
+       "A2": "Price",
+       "B2": "25",
+       "A3": "Costs a night",
+       "B3": "620",
+       "A4": "Money left",
+       "B4": "=B1*B2-B3"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 118,
+       "B": 84,
+       "C": 60
+      },
+      "bold": [],
+      "adv": [
+       "f4",
+       "scen",
+       "dtable"
+      ],
+      "open": [
+       "B1",
+       "B2",
+       "B3"
+      ]
+     },
+     "solution": [
+      "Scenario Winter: B1:B2 = 28, 21",
+      "Scenario Summer: B1:B2 = 56, 29",
+      "Scenario summary of B4"
+     ],
+     "checks": [
+      {
+       "type": "scenario",
+       "cell": "B1:B2",
+       "label": "Winter is saved with 28 and 21",
+       "fail": "{got}.",
+       "name": "Winter",
+       "is": [
+        28.0,
+        21.0
+       ]
+      },
+      {
+       "type": "scenario",
+       "cell": "B1:B2",
+       "label": "Summer is saved with 56 and 29",
+       "fail": "{got}.",
+       "name": "Summer",
+       "is": [
+        56.0,
+        29.0
+       ]
+      },
+      {
+       "type": "scenario_summary",
+       "cell": "B4",
+       "label": "The report compares the money left",
+       "fail": "{got}."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 4, task 2: A strange total",
+     "html": "<p>The laundry list has a mistake in <strong>B6</strong>: the total adds itself. Correct it.</p>",
+     "exam": {
+      "project": 4,
+      "task": 2,
+      "area": "formulas",
+      "study": "circular-references",
+      "study_title": "Circular References"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Laundry",
+       "B1": "Loads",
+       "A2": "Mon",
+       "B2": "6",
+       "A3": "Tue",
+       "B3": "9",
+       "A4": "Wed",
+       "B4": "7",
+       "A5": "Thu",
+       "B5": "8",
+       "A6": "Total",
+       "B6": "=SUM(B2:B6)"
+      },
+      "cols": 3,
+      "rows": 8,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "trace",
+       "steps",
+       "errors",
+       "watch",
+       "loops"
+      ],
+      "open": [
+       "B6"
+      ]
+     },
+     "solution": [
+      "B6: =SUM(B2:B5)"
+     ],
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "B6 adds the four days: 30",
+       "fail": "B6 should show 30. It shows {got}.",
+       "formula": true,
+       "is": 30
+      },
+      {
+       "type": "no_loop",
+       "cell": "B6",
+       "label": "The total does not add itself any more",
+       "fail": "The status bar still shows {got}."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 4, task 3: Profit for each room type",
+     "html": "<p>Add <strong>Profit</strong> (paid minus costs) inside the pivot table. Do not change the list.</p>",
+     "exam": {
+      "project": 4,
+      "task": 3,
+      "area": "charts",
+      "study": "calculated-fields",
+      "study_title": "Calculated Fields"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Room type",
+       "B1": "Age",
+       "C1": "Paid",
+       "D1": "Costs",
+       "A2": "Dorm",
+       "B2": "19",
+       "C2": "60",
+       "D2": "35",
+       "A3": "Twin",
+       "B3": "34",
+       "C3": "140",
+       "D3": "80",
+       "A4": "Dorm",
+       "B4": "23",
+       "C4": "75",
+       "D4": "40",
+       "A5": "Family",
+       "B5": "41",
+       "C5": "210",
+       "D5": "120",
+       "A6": "Dorm",
+       "B6": "28",
+       "C6": "60",
+       "D6": "35",
+       "A7": "Twin",
+       "B7": "52",
+       "C7": "120",
+       "D7": "70",
+       "A8": "Family",
+       "B8": "37",
+       "C8": "190",
+       "D8": "115",
+       "A9": "Dorm",
+       "B9": "20",
+       "C9": "90",
+       "D9": "50",
+       "A10": "Twin",
+       "B10": "26",
+       "C10": "150",
+       "D10": "85",
+       "A11": "Family",
+       "B11": "45",
+       "C11": "230",
+       "D11": "130"
+      },
+      "cols": 5,
+      "rows": 13,
+      "widths": {
+       "A": 86,
+       "B": 48,
+       "C": 56,
+       "D": 60,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D11",
+        "rows": [
+         "Room type"
+        ],
+        "values": [
+         "Sum of Paid"
+        ]
+       }
+      }
+     },
+     "solution": [
+      "Calculated field Profit = Paid-Costs"
+     ],
+     "checks": [
+      {
+       "type": "pivot_calc",
+       "cell": "A1",
+       "label": "Profit is paid minus costs",
+       "fail": "{got}.",
+       "name": "Profit",
+       "same": "Paid-Costs"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Dorm has a profit of 125",
+       "fail": "{got}.",
+       "at": {
+        "Room type": "Dorm"
+       },
+       "val": "Sum of Profit",
+       "is": 125
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Family has a profit of 265",
+       "fail": "{got}.",
+       "at": {
+        "Room type": "Family"
+       },
+       "val": "Sum of Profit",
+       "is": 265
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Twin has a profit of 175",
+       "fail": "{got}.",
+       "at": {
+        "Room type": "Twin"
+       },
+       "val": "Sum of Profit",
+       "is": 175
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 4, task 4: How old are the guests?",
+     "html": "<p>The pivot table has one row for every age. Show the total paid for ages 18-27, 28-37, 38-47, 48-57.</p>",
+     "exam": {
+      "project": 4,
+      "task": 4,
+      "area": "charts",
+      "study": "group-dates-and-numbers",
+      "study_title": "Group Dates and Numbers"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Room type",
+       "B1": "Age",
+       "C1": "Paid",
+       "D1": "Costs",
+       "A2": "Dorm",
+       "B2": "19",
+       "C2": "60",
+       "D2": "35",
+       "A3": "Twin",
+       "B3": "34",
+       "C3": "140",
+       "D3": "80",
+       "A4": "Dorm",
+       "B4": "23",
+       "C4": "75",
+       "D4": "40",
+       "A5": "Family",
+       "B5": "41",
+       "C5": "210",
+       "D5": "120",
+       "A6": "Dorm",
+       "B6": "28",
+       "C6": "60",
+       "D6": "35",
+       "A7": "Twin",
+       "B7": "52",
+       "C7": "120",
+       "D7": "70",
+       "A8": "Family",
+       "B8": "37",
+       "C8": "190",
+       "D8": "115",
+       "A9": "Dorm",
+       "B9": "20",
+       "C9": "90",
+       "D9": "50",
+       "A10": "Twin",
+       "B10": "26",
+       "C10": "150",
+       "D10": "85",
+       "A11": "Family",
+       "B11": "45",
+       "C11": "230",
+       "D11": "130"
+      },
+      "cols": 5,
+      "rows": 13,
+      "widths": {
+       "A": 86,
+       "B": 48,
+       "C": 56,
+       "D": 60,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D11",
+        "rows": [
+         "Age"
+        ],
+        "values": [
+         "Sum of Paid"
+        ]
+       }
+      }
+     },
+     "solution": [
+      "Group Age from 18 to 57 by 10"
+     ],
+     "checks": [
+      {
+       "type": "pivot_group",
+       "cell": "A1",
+       "label": "The ages are in groups of 10, from 18 to 57",
+       "fail": "{got}.",
+       "field": "Age",
+       "is": {
+        "from": 18,
+        "to": 57,
+        "by": 10
+       }
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Ages 18-27 paid 375",
+       "fail": "{got}.",
+       "at": {
+        "Age": "18-27"
+       },
+       "val": "Sum of Paid",
+       "is": 375
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Ages 48-57 paid 120",
+       "fail": "{got}.",
+       "at": {
+        "Age": "48-57"
+       },
+       "val": "Sum of Paid",
+       "is": 120
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 5, task 1: Behind the number",
+     "html": "<p>The team wants to put its best numbers on the wall. First it checks them.</p><p>Show the rows behind the total for <strong>Twin</strong> on a new sheet.</p>",
+     "exam": {
+      "project": 5,
+      "task": 1,
+      "area": "charts",
+      "study": "pivot-chart-styles-and-drill-down",
+      "study_title": "Pivot Chart Styles and Drill Down"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Room type",
+       "B1": "Age",
+       "C1": "Paid",
+       "D1": "Costs",
+       "A2": "Dorm",
+       "B2": "19",
+       "C2": "60",
+       "D2": "35",
+       "A3": "Twin",
+       "B3": "34",
+       "C3": "140",
+       "D3": "80",
+       "A4": "Dorm",
+       "B4": "23",
+       "C4": "75",
+       "D4": "40",
+       "A5": "Family",
+       "B5": "41",
+       "C5": "210",
+       "D5": "120",
+       "A6": "Dorm",
+       "B6": "28",
+       "C6": "60",
+       "D6": "35",
+       "A7": "Twin",
+       "B7": "52",
+       "C7": "120",
+       "D7": "70",
+       "A8": "Family",
+       "B8": "37",
+       "C8": "190",
+       "D8": "115",
+       "A9": "Dorm",
+       "B9": "20",
+       "C9": "90",
+       "D9": "50",
+       "A10": "Twin",
+       "B10": "26",
+       "C10": "150",
+       "D10": "85",
+       "A11": "Family",
+       "B11": "45",
+       "C11": "230",
+       "D11": "130"
+      },
+      "cols": 5,
+      "rows": 13,
+      "widths": {
+       "A": 86,
+       "B": 48,
+       "C": 56,
+       "D": 60,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "pivot",
+       "slicer",
+       "drill"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D11",
+        "rows": [
+         "Room type"
+        ],
+        "values": [
+         "Sum of Paid"
+        ]
+       }
+      }
+     },
+     "solution": [
+      "Show Details of Sum of Paid: Room type = Twin"
+     ],
+     "checks": [
+      {
+       "type": "pivot_details",
+       "cell": "A1",
+       "label": "The new sheet has the 3 rows for Twin",
+       "fail": "{got}.",
+       "at": {
+        "Room type": "Twin"
+       },
+       "rows": 3
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 5, task 2: Happy guests",
+     "html": "<p>Guests gave the hostel a score. Make a chart that compares the spread of scores: Website and Walk-in. Use <strong>A1:B15</strong>.</p><p>The chart title is <strong>Guest scores</strong>. The title of the vertical axis is <strong>Score out of 10</strong>.</p>",
+     "exam": {
+      "project": 5,
+      "task": 2,
+      "area": "charts",
+      "study": "box-and-whisker",
+      "study_title": "Box and Whisker"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Booked by",
+       "B1": "Score",
+       "A2": "Website",
+       "B2": "7",
+       "A3": "Website",
+       "B3": "8",
+       "A4": "Website",
+       "B4": "9",
+       "A5": "Website",
+       "B5": "8",
+       "A6": "Website",
+       "B6": "6",
+       "A7": "Website",
+       "B7": "9",
+       "A8": "Website",
+       "B8": "8",
+       "A9": "Walk-in",
+       "B9": "5",
+       "A10": "Walk-in",
+       "B10": "9",
+       "A11": "Walk-in",
+       "B11": "7",
+       "A12": "Walk-in",
+       "B12": "10",
+       "A13": "Walk-in",
+       "B13": "4",
+       "A14": "Walk-in",
+       "B14": "8",
+       "A15": "Walk-in",
+       "B15": "6"
+      },
+      "cols": 3,
+      "rows": 17,
+      "widths": {
+       "A": 92,
+       "B": 62,
+       "C": 40
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5",
+       "A6",
+       "B6",
+       "A7",
+       "B7",
+       "A8",
+       "B8",
+       "A9",
+       "B9",
+       "A10",
+       "B10",
+       "A11",
+       "B11",
+       "A12",
+       "B12",
+       "A13",
+       "B13",
+       "A14",
+       "B14",
+       "A15",
+       "B15"
+      ]
+     },
+     "solution": [
+      "Box and Whisker chart of A1:B15",
+      "The chart title is Guest scores",
+      "The vertical axis title is Score out of 10"
+     ],
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The chart compares 14 scores in two groups",
+       "fail": "{got}.",
+       "kind": "box",
+       "groups": [
+        "Website",
+        "Walk-in"
+       ],
+       "n": 14
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The title is Guest scores",
+       "fail": "{got}.",
+       "title": "Guest scores"
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The vertical axis title is Score out of 10",
+       "fail": "{got}.",
+       "y": "Score out of 10"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 5, task 3: From website to bed",
+     "html": "<p>Make a chart that shows where people stop between the website and paying. Use <strong>A1:B5</strong>. The chart title is <strong>From website to bed</strong>.</p><p>How many pay? In <strong>B7</strong>, use a formula to show the people who paid as a part of all the people who saw the website.</p>",
+     "exam": {
+      "project": 5,
+      "task": 3,
+      "area": "charts",
+      "study": "funnel-chart",
+      "study_title": "Funnel"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Step",
+       "B1": "People",
+       "A2": "Saw the website",
+       "B2": "800",
+       "A3": "Chose dates",
+       "B3": "320",
+       "A4": "Typed a name",
+       "B4": "200",
+       "A5": "Paid",
+       "B5": "160",
+       "A7": "Paid, of all"
+      },
+      "cols": 3,
+      "rows": 9,
+      "widths": {
+       "A": 132,
+       "B": 74,
+       "C": 40
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "A2",
+       "B2",
+       "A3",
+       "B3",
+       "A4",
+       "B4",
+       "A5",
+       "B5",
+       "B7"
+      ],
+      "target": [
+       "B7"
+      ],
+      "fmt": {
+       "B7": {
+        "nf": "percent",
+        "dp": 0
+       }
+      }
+     },
+     "solution": [
+      "Funnel chart of A1:B5",
+      "The chart title is From website to bed",
+      "B7: =B5/B2"
+     ],
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The chart shows the 4 steps, with fewer people in each one",
+       "fail": "{got}.",
+       "kind": "funnel",
+       "n": 4
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The title is From website to bed",
+       "fail": "{got}.",
+       "title": "From website to bed"
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "B7 shows that 20% pay",
+       "fail": "B7 should show 20%. It shows {got}.",
+       "formula": true,
+       "tol": 0.001,
+       "is": 0.2
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Project 5, task 4: What do guests buy?",
+     "html": "<p>Make a chart that shows takings by area, place and extra in rings. Use <strong>A1:D7</strong>.</p><p>The chart title is <strong>Extra takings</strong>.</p>",
+     "exam": {
+      "project": 5,
+      "task": 4,
+      "area": "charts",
+      "study": "sunburst-chart",
+      "study_title": "Sunburst"
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Area",
+       "B1": "Place",
+       "C1": "Extra",
+       "D1": "Takings",
+       "A2": "Inside",
+       "B2": "Cafe",
+       "C2": "Breakfast",
+       "D2": "540",
+       "C3": "Snacks",
+       "D3": "260",
+       "B4": "Laundry",
+       "C4": "Wash",
+       "D4": "180",
+       "A5": "Outside",
+       "B5": "Tours",
+       "C5": "City walk",
+       "D5": "420",
+       "C6": "Boat trip",
+       "D6": "380",
+       "B7": "Bikes",
+       "C7": "Day hire",
+       "D7": "220"
+      },
+      "cols": 5,
+      "rows": 9,
+      "widths": {
+       "A": 68,
+       "B": 72,
+       "C": 82,
+       "D": 70,
+       "E": 40
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "adv": [
+       "expcharts"
+      ],
+      "open": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "A2",
+       "B2",
+       "C2",
+       "D2",
+       "C3",
+       "D3",
+       "B4",
+       "C4",
+       "D4",
+       "A5",
+       "B5",
+       "C5",
+       "D5",
+       "C6",
+       "D6",
+       "B7",
+       "C7",
+       "D7"
+      ]
+     },
+     "solution": [
+      "Sunburst chart of A1:D7",
+      "The chart title is Extra takings"
+     ],
+     "checks": [
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The chart has three rings and all 6 extras",
+       "fail": "{got}.",
+       "kind": "sun",
+       "n": 6,
+       "levels": 3
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "Inside is 980 and Outside is 1,020",
+       "fail": "{got}.",
+       "sizes": {
+        "Inside": 980,
+        "Outside": 1020
+       }
+      },
+      {
+       "type": "expert_chart",
+       "cell": "A1",
+       "label": "The title is Extra takings",
+       "fail": "{got}.",
+       "title": "Extra takings"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Your exam",
+     "exam_part": "result",
+     "html": "",
+     "practice": 2
+    }
+   ]
+  },
+  {
+   "id": "excel-expert-final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Answer ten questions and do one matching task about the whole course. Then print your certificate.",
+   "certificate": true,
+   "certificate_text": "and completed Excel Expert: tables, dynamic arrays, LET and LAMBDA, error checking, forecasts, pivot tables, expert charts and macros.",
+   "certificate_note": "A Compute Lounge course certificate. Not a Microsoft certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The whole course on one screen",
+     "html": "<ul><li><strong>Tables:</strong> lists that grow, Flash Fill, number formats and colour rules.</li><li><strong>Teams:</strong> links, calculation options, passwords and Consolidate.</li><li><strong>Dynamic arrays:</strong> FILTER, SORTBY, UNIQUE and SEQUENCE.</li><li><strong>Clear formulas:</strong> SWITCH, LET, LAMBDA and working days.</li><li><strong>Errors:</strong> trace, evaluate and watch.</li><li><strong>Money:</strong> PMT, NPER, scenarios and Data Tables.</li><li><strong>Pivot tables:</strong> groups, Show Values As, calculated fields and slicers.</li><li><strong>Charts:</strong> histogram, box and whisker, waterfall, funnel and sunburst.</li><li><strong>Macros:</strong> record, read and change.</li></ul><p>Now try ten questions about these topics.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A table is called Orders. Which formula still adds the Total column after you add rows?",
+     "options": [
+      "=SUM(Orders[Total])",
+      "=SUM([@Total])",
+      "=SUM(Orders)",
+      "=SUM(Total[Orders])"
+     ],
+     "answer": 0,
+     "explain": "The table name goes first, and the column goes in square brackets. [@Total] is only the cell in the same row.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "The answers do not change until you press F9. Why?",
+     "options": [
+      "Calculation is Manual",
+      "The sheet is protected",
+      "The file is read-only",
+      "The formulas are arrays"
+     ],
+     "answer": 0,
+     "explain": "Set Formulas > Calculation Options back to Automatic. Then Excel works out every change by itself.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A formula in E2 fills E2:E9. Which formula adds all its answers, also when the list grows?",
+     "options": [
+      "=SUM(E2#)",
+      "=SUM(E2)",
+      "=SUM(#E2)",
+      "=SUM(E2:E9)"
+     ],
+     "answer": 0,
+     "explain": "E2# means all the cells that the formula in E2 fills. E2:E9 stays the same when the list gets longer.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A2 holds M. What does =SWITCH(A2,\"S\",\"Small\",\"L\",\"Large\",\"Check\") show?",
+     "options": [
+      "Check",
+      "Small",
+      "Large",
+      "#N/A"
+     ],
+     "answer": 0,
+     "explain": "M is not in the list. The last part, Check, is the answer for everything else. Without it, you see #N/A.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tool draws arrows from the cells that a formula uses?",
+     "options": [
+      "Trace Precedents",
+      "Trace Dependents",
+      "Watch Window",
+      "Evaluate Formula"
+     ],
+     "answer": 0,
+     "explain": "Precedents are the cells that go into a formula. Dependents are the formulas that use a cell.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "B1 loan, B2 yearly rate, B3 years. What is the monthly payment?",
+     "options": [
+      "=PMT(B2/12,B3*12,-B1)",
+      "=PMT(B2,B3,-B1)",
+      "=PMT(B2/12,B3,-B1)",
+      "=NPER(B2/12,B3*12,-B1)"
+     ],
+     "answer": 0,
+     "explain": "The payment is for one month, so divide the yearly rate by 12 and change the years to months.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You want each town as a part of all sales in a pivot table. What do you use?",
+     "options": [
+      "Show Values As",
+      "A slicer",
+      "Group",
+      "Show Details"
+     ],
+     "answer": 0,
+     "explain": "Choose % of Grand Total. The list and the sales stay the same. Only the way you see them changes.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You have 200 waiting times. Which chart shows how many are between 5 and 10 minutes?",
+     "options": [
+      "Histogram",
+      "Funnel",
+      "Waterfall",
+      "Sunburst"
+     ],
+     "answer": 0,
+     "explain": "A histogram puts numbers into bins and counts them. Set the bin width to 5.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file type keeps your macros?",
+     "options": [
+      ".xlsm",
+      ".xlsx",
+      ".csv",
+      ".pdf"
+     ],
+     "answer": 0,
+     "explain": "The m at the end is for macro. If you save the file as .xlsx, the macros are lost.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to save three sets of input numbers and compare them. What do you use?",
+     "options": [
+      "Scenario Manager",
+      "Goal Seek",
+      "Consolidate",
+      "Watch Window"
+     ],
+     "answer": 0,
+     "explain": "Save each set as a scenario. The summary shows them side by side.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Match each job with the right tool.",
+     "code": [
+      "Fill a column from one example:",
+      "  [[Flash Fill]]",
+      "Combine lists from many sheets:",
+      "  [[Consolidate]]",
+      "Buttons that filter a pivot table:",
+      "  [[Slicer]]",
+      "Go through a formula step by step:",
+      "  [[Evaluate Formula]]"
+     ],
+     "extra": [
+      "Fill Series",
+      "Break Links"
+     ],
+     "explain": "Fill Series makes steps such as 10, 20, 30. Break Links keeps the values and takes away the links to other files."
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! You have finished the last main section of Excel Expert. Here are some good next steps:</p><ul><li><strong>Do an exam again:</strong> open <a href=\"practice-exam-a.html\">Practice Exam A</a> or <a href=\"practice-exam-b.html\">Practice Exam B</a> in a week, and see how much you still know. You can also do them in real Excel.</li><li><a href=\"../sql-course/index.html\"><strong>SQL Basic</strong></a>: ask questions about data in a database.</li><li><a href=\"../python-course/index.html\"><strong>Python Basic</strong></a>: learn a programming language. It is a good step after macros.</li><li><strong>Bonus sections:</strong> Power Query, Power Pivot and Python in Excel come to this course later.</li></ul>",
+     "after": "<p>Click <strong>Finish lesson</strong> to get your certificate.</p>",
+     "remember": [
+      "Our certificate shows that you finished this course. It is not a Microsoft certificate.",
+      "Use a new tool in your own work this week, so that you do not forget it."
      ]
     }
    ]

@@ -1,9 +1,9 @@
 """Builds content/excel-expert/section-10.json (Excel Expert, Section 10 Practice Exams and Certificate). Run: python3 scripts/make_excel_expert_section10.py
-PR 10a: lesson 1 and Practice Exam A. PR 10b adds Practice Exam B, the final quiz and the certificate (cards and sentences are ready in T and REM; set LAST to 12).
+PR 10a: lesson 1 and Practice Exam A. PR 10b: Practice Exam B, the final quiz and the certificate. The data of both exams is also in the practice files (scripts/make_excel_expert_practice.py 10).
 Diagrams: section_10() in scripts/make_excel_expert_diagrams.py. Test the tasks with: node scripts/test_excel_tasks.js excel-expert, and the pages with
 scripts/test_excel_expert_section10_browser.py. Engine: js/excel-exam.js (timer, task list, marks).
 
-All data is original (Fern Hill Chess Club, Second Page Bookshop, both made up). The key word cards (T), Remember sentences (REM) and exam tasks are as Mark approved them on 25 Dec 2026
+All data is original (Fern Hill Chess Club, Second Page Bookshop, Anchor Street Hostel, all made up). The key word cards (T), Remember sentences (REM) and exam tasks are as Mark approved them on 25 Dec 2026
 (claude/excel-expert-section10-proposal.md): do not reword them. A task never names the tool, because the real exam does not.
 Checked on 25 Dec 2026: Certiport's tutorial for the Microsoft 365 Apps exams (5 to 8 projects with 1 to 7 tasks each, Mark for Review, Restart Project, Exam Summary, go back until you finish,
 the final file is marked and not the method, enter text exactly as written, a timer that you can hide). Microsoft: the four areas and their weights, the scale of 1 to 1,000, 50 minutes for MO-210
@@ -17,7 +17,7 @@ from make_excel_section1 import fix  # noqa: E402
 from make_excel_advanced_section1 import balance  # noqa: E402
 
 XC = Path(__file__).resolve().parent.parent / "content" / "excel-expert"
-LAST = 8   # the last Remember sentence used so far
+LAST = 12   # the last Remember sentence used so far
 
 T = {
     "Performance-based exam": ("You do real jobs in Excel. You do not only choose answers.", "Make a chart, fix a formula"),
@@ -45,7 +45,8 @@ REM = [None,
 AREAS = [{"id": "workbook", "name": "Workbook options and settings"}, {"id": "data", "name": "Manage and format data"},
          {"id": "formulas", "name": "Formulas and macros"}, {"id": "charts", "name": "Charts and tables"}]
 STUDY = {les["id"]: les["title"] for n in range(1, 10) for les in json.loads((XC / f"section-{n}.json").read_text(encoding="utf-8"))["lessons"]}
-STUDY |= {"../excel-advanced/remove-duplicates": "Remove Duplicates", "../excel-igcse/validation-rules-and-test-plans": "Validation Rules and Test Plans"}   # taught in the older courses
+STUDY |= {"../excel-advanced/remove-duplicates": "Remove Duplicates", "../excel-igcse/validation-rules-and-test-plans": "Validation Rules and Test Plans",
+          "../excel-advanced/colour-a-whole-row": "Colour a Whole Row", "../excel-advanced/add-subtotals-to-a-list": "Add Subtotals to a List", "../excel-igcse/drop-down-lists": "Drop-down Lists"}   # taught in the older courses
 
 
 def term(word):
@@ -235,6 +236,100 @@ def tasks_a():
     ]
 
 
+# ---------- Practice Exam B: Anchor Street Hostel (all made up) ----------
+B_PROJECTS = ["Rooms", "Bookings", "The office", "Income", "Charts for the wall"]
+GUESTS = ["Nora Beck", "Idris Khan", "Celia Ramos", "Hugo Lund", "Yuki Mori"]
+ROOMS = [["Room", "Beds", "Guests", "Clean"], ["Oak", 6, 6, "No"], ["Elm", 4, 2, "Yes"], ["Ash", 8, 8, "Yes"], ["Fir", 6, 5, "No"], ["Yew", 4, 4, "No"], ["Bay", 8, 3, "No"]]
+NIGHTS = [["Country", "Guest", "Nights"], ["Spain", "Ramos", 4], ["Japan", "Mori", 6], ["Norway", "Lund", 2], ["Spain", "Vidal", 3], ["Japan", "Sato", 5], ["Norway", "Berg", 7]]
+STAYS = [["Guest", "Nights", "Price", "To pay"], ["Beck", 3, 24], ["Khan", 8, 24], ["Ramos", 5, 30], ["Lund", 7, 30]]
+TEAM = [["Name", "Job", "Hours"], ["Ada", "Desk", 28], ["Bo", "Kitchen", 35], ["Cy", "Desk", 16], ["Dee", "Cleaning", 31], ["Eli", "Tours", 22]]
+LOANS = [["Lender", "Yearly rate", "A month", "OK?", "", "Loan", 7500], ["Quay Bank", "8%", 340, "", "", "Most a month", 350], ["Hill Credit", "6%", 300, "", "", "Most months", 24], ["Swift Loans", "12%", 420], ["Old Town", "7%", 345]]
+PAID = [["Room type", "Age", "Paid", "Costs"], ["Dorm", 19, 60, 35], ["Twin", 34, 140, 80], ["Dorm", 23, 75, 40], ["Family", 41, 210, 120], ["Dorm", 28, 60, 35], ["Twin", 52, 120, 70], ["Family", 37, 190, 115], ["Dorm", 20, 90, 50],
+        ["Twin", 26, 150, 85], ["Family", 45, 230, 130]]
+SCORES = [["Booked by", "Score"]] + [[k, v] for k, vs in (("Website", (7, 8, 9, 8, 6, 9, 8)), ("Walk-in", (5, 9, 7, 10, 4, 8, 6))) for v in vs]
+STEPS = [["Step", "People"], ["Saw the website", 800], ["Chose dates", 320], ["Typed a name", 200], ["Paid", 160]]
+RINGS = [["Area", "Place", "Extra", "Takings"], ["Inside", "Cafe", "Breakfast", 540], ["", "", "Snacks", 260], ["", "Laundry", "Wash", 180], ["Outside", "Tours", "City walk", 420], ["", "", "Boat trip", 380], ["", "Bikes", "Day hire", 220]]
+paid = lambda kind=None, ages=(0, 99), k=2: sum(r[k] for r in PAID[1:] if kind in (None, r[0]) and ages[0] <= r[1] <= ages[1])
+assert [paid(t) - paid(t, k=3) for t in ("Dorm", "Family", "Twin")] == [125, 265, 175] and [paid(ages=(a, a + 9)) for a in (18, 28, 38, 48)] == [375, 390, 440, 120] and paid("Twin") == 410, "as in the approved exam"
+assert (28 * 21 - 620, 56 * 29 - 620, 40 * 25 - 620) == (-32, 1004, 380) and sum(r[3] for r in RINGS[1:4]) == 980 and sum(r[3] for r in RINGS[4:]) == 1020
+
+
+def stay(state):
+    return S(PAID, [86, 48, 56, 60, 40], adv=["pivot", "slicer", "drill"], state={"pivot": {"from": "A1:D11"} | state})
+
+
+def tasks_b():
+    """The same parts as tasks_a. Most sheets show more tools than the task needs, as real Excel does."""
+    allof = lambda rows: list(grid(rows))
+    steps = [*STEPS, [], ["Paid, of all"]]
+    fee = lambda r: f"D{r}: =LET(total,B{r}*C{r},IF(B{r}>=7,total*0.9,total))"
+    deal = lambda r: f'D{r}: =IF(AND(C{r}<=$G$2,NPER(B{r}/12,-C{r},$G$1)<=$G$3),"Yes","No")'
+    return [
+        (1, "data", "sequence-and-randarray", "New door codes", "<p><strong>Anchor Street Hostel</strong> has six rooms and many guests. In this project you prepare the rooms.</p><p>Make a random door code from 1000 to 9999 for 6 rooms, in <strong>B2:B7</strong>. The codes must not change later.</p>",
+         {"sheet": S([["Room", "Door code"], *col(1, 2, 3, 4, 5, 6)], [66, 104, 60], adv=["series", "flash", "arrays", "pvals"], target=rng("B", 2, 7)), "solution": ["B2: =RANDARRAY(6,1,1000,9999,TRUE)", "Paste values B2:B7 to B2"],
+          "checks": [c("random", "B2:B7", "B2:B7 has six whole numbers from 1000 to 9999, with no formula", lo=1000, hi=9999, whole=True, typed=True)]}),
+        (1, "data", "flash-fill", "Email addresses", "<p>Write an email address for every guest, from one example. The first one is <strong>nora.beck@guest.example</strong>. The addresses go in <strong>B2:B6</strong>.</p>",
+         {"sheet": S([["Guest", "Email"], *col(*GUESTS)], [104, 196], adv=["series", "flash", "codes"], target=["B2"]), "solution": ["B2: nora.beck@guest.example", "Flash fill B2"],
+          "checks": [c("values", "B2:B6", "B2:B6 has the right address for every guest", exact=True, is_=col(*[g.lower().replace(" ", ".") + "@guest.example" for g in GUESTS]))]}),
+        (1, "data", "custom-number-formats", "Who has paid?", "<p>In <strong>B2:B5</strong>, show 0 as <strong>Paid</strong>, and money with 2 decimal places and a dollar sign, like <strong>$46.50</strong>. Money that you give back looks like <strong>-$20.00</strong>. Keep the numbers.</p>",
+         {"sheet": S([["Guest", "To pay"], ["Beck", 46.5], ["Khan", -20], ["Ramos", 0], ["Lund", 118]], [88, 100, 60], adv=["series", "flash", "codes"]), "solution": ['Format B2:B5: Custom $0.00;-$0.00;"Paid"'],
+          "checks": [c("shown", "B2:B5", "The cells look like $46.50, -$20.00, Paid and $118.00", is_=col("$46.50", "-$20.00", "Paid", "$118.00")), c("values", "B2:B5", "The cells still hold numbers", is_=col(46.5, -20, 0, 118))]}),
+        (1, "data", "../excel-advanced/colour-a-whole-row", "Clean these rooms first", "<p>In <strong>A2:D7</strong>, colour the whole row <strong>red</strong> when a room is full and not clean. A room is full when the number of guests is the same as the number of beds. The colours must change when the numbers change.</p>",
+         {"sheet": S(ROOMS, [62, 56, 64, 62, 40], cond=True, adv=["f4", "rules"]), "solution": ['Highlight A2:D7: formula =AND($C2=$B2,$D2="No") (red)'],
+          "checks": [c("cond_format", "A2:D7", "Only the rows of full rooms that are not clean are red: Oak and Yew", "Look again: {got}.", rule="formula", value='=AND($C2=$B2,$D2="No")', style="red") | {"try": [{"D2": "Yes"}, {"C3": "4"}]}]}),
+        (2, "data", "fill-series", "Kitchen checks", "<p>The hostel takes many bookings in winter. In this project you work with dates, guests and prices.</p><p>List the kitchen checks on 8 working days from 4 January 2027, in <strong>A2:A9</strong>. There are no checks on Saturday and Sunday. Show them as dates.</p>",
+         {"sheet": S([["Kitchen check"], ["04/01/2027"]], [118, 80], 10, adv=["series", "flash", "dates"], target=["A2"]), "solution": ["Fill series A2:A9: Columns, Weekday, step 1"],
+          "checks": [c("shown", "A2:A9", "There are 8 working days, and the last one is 13 January", is_=col(*[f"{d:02}/01/2027" for d in (4, 5, 6, 7, 8, 11, 12, 13)]))]}),
+        (2, "data", "../excel-advanced/add-subtotals-to-a-list", "Where do they come from?", "<p>Put the countries together, with a total of nights under each one and a grand total at the end. The countries must be in order from A to Z.</p>",
+         {"sheet": S(NIGHTS, [112, 68, 62, 40], 14, adv=["outline", "subt", "dups"], sort=True), "solution": ["Sort A2:C7 by A: A to Z", "Subtotal A1:C7 at each change in A: Sum of C"],
+          "checks": [c("values", "A4:C4", "Row 4 shows 11 nights for Japan", is_=[["Japan Total", "", 11]]), c("values", "A7:C7", "Row 7 shows 9 nights for Norway", is_=[["Norway Total", "", 9]]),
+                     c("values", "A10:C11", "Rows 10 and 11 show 7 nights for Spain and 27 for all", is_=[["Spain Total", "", 7], ["Grand Total", "", 27]])]}),
+        (2, "data", "../excel-igcse/drop-down-lists", "Choose a room type", "<p>In <strong>B2:B5</strong>, people choose the room type from a list: <strong>Dorm, Twin, Family</strong>. Make the list. Then give Khan a <strong>Twin</strong>.</p>",
+         {"sheet": S([["Guest", "Room type"], ["Beck"], ["Khan"], ["Ramos"], ["Lund"]], [84, 112, 50], valid=True, dv=[], target=rng("B", 2, 5)), "solution": ["Validate B2:B5: list Dorm, Twin, Family", "B3: Twin"],
+          "checks": [c("validation", "B2:B5", "B2:B5 has a list with Dorm, Twin and Family", "Check the rule on B2:B5: {got}.", is_={"type": "list", "items": ["Dorm", "Twin", "Family"]}), c("text", "B3", "Khan has a Twin", "B3 should say Twin. It has {got}.", is_="Twin")]}),
+        (2, "formulas", "let-function", "Long stays cost less", "<p>In <strong>D2:D5</strong>, work out nights * price, with 10% off from 7 nights. Give the total a name inside the formula, so that you write nights * price only once.</p>",
+         {"sheet": S(STAYS, [72, 62, 58, 92, 40], adv=["f4", "arrays"], fill=True, target=rng("D", 2, 5)), "solution": [fee(r) for r in range(2, 6)],
+          "checks": [c("uses_function", "D2", "D2 gives the total a name", "D2 should use LET. It shows {got}.", name="LET"), c("values", "D2:D5", "The prices are 72, 172.8, 150 and 189", formula=True, is_=col(72, 172.8, 150, 189))]}),
+        (3, "workbook", "calculation-options", "The income is old", "<p>The office has some problems with its workbooks. You help the team.</p><p>Change the tour price to <strong>15</strong>. The income must always be right from now on.</p>",
+         {"sheet": S([["Tour price", 12], ["Guests", 18], ["Income", "=B1*B2"]], [104, 84, 60], adv=["calc", "trace", "watch"], bold=[], open=["B1"], target=["B1"], state={"calc": "manual", "old": {"B3": "180"}}), "solution": ["B1: 15", "Calculate now", "Calculation automatic"],
+          "checks": [c("value", "B1", "The tour price is 15", "B1 should show 15. It shows {got}.", is_=15), c("calculated", "B3", "The income is up to date: 270", is_=[[270]]), c("calc_mode", "A1", "Excel works out the income by itself from now on", is_="automatic")]}),
+        (3, "workbook", "links-to-other-workbooks", "The newest power bill", "<p>The power bill in <strong>B3</strong> comes from <strong>Bills.xlsx</strong>. That file has a new number now.</p><p>Get the newest power bill, then keep the number without the other file.</p>",
+         {"sheet": S([["Bills", "Amount"], ["Water", 210], ["Power", "='C:\\Hostel\\[Bills.xlsx]May'!$B$3"], ["Total", "=B2+B3"]], [84, 92, 60], adv=["links"], links={"open": False, "path": "C:\\Hostel\\", "new": {"B3": "412"}},
+                     other={"name": "[Bills.xlsx]May", "tab": "Hostel.xlsx", "cols": 2, "rows": 3, "cells": grid([["Bill", "Amount"], ["Water", 210], ["Power", 385]]), "bold": ["A1", "B1"], "widths": {"A": 84, "B": 84}}),
+          "solution": ["Links: refresh", "Links: break"],
+          "checks": [num("B3", 412, "B3 has the newest power bill, 412"), c("no_formulas", "B3", "B3 has no link any more"), num("B4", 622, "B4 still adds the two bills: 622", formula=True)]}),
+        (3, "formulas", "sort-and-sortby", "Who works the most?", "<p>In <strong>E2</strong>, write one formula that lists the names, most hours first. Show only the names.</p>",
+         {"sheet": S(TEAM, [58, 76, 58, 24, 92], adv=["f4", "arrays"], target=["E2"]), "solution": ["E2: =SORTBY(A2:A6,C2:C6,-1)"],
+          "checks": [c("values", "E2:E6", "The names are in the order Bo, Dee, Ada, Eli, Cy, from one formula", formula=True, is_=col("Bo", "Dee", "Ada", "Eli", "Cy")), c("spills", "E2:E6", "One formula in E2 fills the list")]}),
+        (3, "formulas", "forecast-with-if-and-nper", "A loan for new beds", "<p>The hostel needs a loan of 7,500 for new beds. Four lenders each ask for a different payment.</p><p>In <strong>D2:D5</strong>, say <strong>Yes</strong> when it is 350 a month or less and ends within 24 months, and <strong>No</strong> when it is not. Use formulas. The limits are in column G.</p>",
+         {"sheet": S(LOANS, [90, 86, 66, 48, 16, 104, 56], adv=["f4", "arrays"], fill=True, target=rng("D", 2, 5), bold=["A1", "B1", "C1", "D1"]), "solution": [deal(r) for r in range(2, 6)],
+          "checks": [c("values", "D2:D5", "The answers are Yes, No, No, Yes, from formulas", formula=True, is_=col("Yes", "No", "No", "Yes"))]}),
+        (4, "formulas", "scenario-manager", "Winter and summer", "<p>How much money does the hostel make? In this project you look at its income.</p><p>Save the numbers for Winter and Summer, and make a report that compares them. The report shows the money left, <strong>B4</strong>.</p><ul><li><strong>Winter</strong>: B1 is 28 and B2 is 21</li><li><strong>Summer</strong>: B1 is 56 and B2 is 29</li></ul>",
+         {"sheet": S([["Beds a night", 40], ["Price", 25], ["Costs a night", 620], ["Money left", "=B1*B2-B3"]], [118, 84, 60], adv=["f4", "scen", "dtable"], bold=[], open=["B1", "B2", "B3"]), "solution": ["Scenario Winter: B1:B2 = 28, 21", "Scenario Summer: B1:B2 = 56, 29", "Scenario summary of B4"],
+          "checks": [c("scenario", "B1:B2", "Winter is saved with 28 and 21", name="Winter", is_=[28.0, 21.0]), c("scenario", "B1:B2", "Summer is saved with 56 and 29", name="Summer", is_=[56.0, 29.0]), c("scenario_summary", "B4", "The report compares the money left")]}),
+        (4, "formulas", "circular-references", "A strange total", "<p>The laundry list has a mistake in <strong>B6</strong>: the total adds itself. Correct it.</p>",
+         {"sheet": S([["Laundry", "Loads"], ["Mon", 6], ["Tue", 9], ["Wed", 7], ["Thu", 8], ["Total", "=SUM(B2:B6)"]], [84, 76, 60], adv=["trace", "steps", "errors", "watch", "loops"], open=["B6"]), "solution": ["B6: =SUM(B2:B5)"],
+          "checks": [num("B6", 30, "B6 adds the four days: 30", formula=True), c("no_loop", "B6", "The total does not add itself any more", "The status bar still shows {got}.")]}),
+        (4, "charts", "calculated-fields", "Profit for each room type", "<p>Add <strong>Profit</strong> (paid minus costs) inside the pivot table. Do not change the list.</p>",
+         {"sheet": stay({"rows": ["Room type"], "values": ["Sum of Paid"]}), "solution": ["Calculated field Profit = Paid-Costs"],
+          "checks": [c("pivot_calc", "A1", "Profit is paid minus costs", name="Profit", same="Paid-Costs"), *[c("pivot_cell", "A1", f"{t} has a profit of {n}", at={"Room type": t}, val="Sum of Profit", is_=n) for t, n in (("Dorm", 125), ("Family", 265), ("Twin", 175))]]}),
+        (4, "charts", "group-dates-and-numbers", "How old are the guests?", "<p>The pivot table has one row for every age. Show the total paid for ages 18-27, 28-37, 38-47, 48-57.</p>",
+         {"sheet": stay({"rows": ["Age"], "values": ["Sum of Paid"]}), "solution": ["Group Age from 18 to 57 by 10"],
+          "checks": [c("pivot_group", "A1", "The ages are in groups of 10, from 18 to 57", field="Age", is_={"from": 18, "to": 57, "by": 10}), c("pivot_cell", "A1", "Ages 18-27 paid 375", at={"Age": "18-27"}, val="Sum of Paid", is_=375), c("pivot_cell", "A1", "Ages 48-57 paid 120", at={"Age": "48-57"}, val="Sum of Paid", is_=120)]}),
+        (5, "charts", "pivot-chart-styles-and-drill-down", "Behind the number", "<p>The team wants to put its best numbers on the wall. First it checks them.</p><p>Show the rows behind the total for <strong>Twin</strong> on a new sheet.</p>",
+         {"sheet": stay({"rows": ["Room type"], "values": ["Sum of Paid"]}), "solution": ["Show Details of Sum of Paid: Room type = Twin"], "checks": [c("pivot_details", "A1", "The new sheet has the 3 rows for Twin", at={"Room type": "Twin"}, rows=3)]}),
+        (5, "charts", "box-and-whisker", "Happy guests", "<p>Guests gave the hostel a score. Make a chart that compares the spread of scores: Website and Walk-in. Use <strong>A1:B15</strong>.</p><p>The chart title is <strong>Guest scores</strong>. The title of the vertical axis is <strong>Score out of 10</strong>.</p>",
+         {"sheet": S(SCORES, [92, 62, 40], adv=["expcharts"], open=allof(SCORES)), "solution": ["Box and Whisker chart of A1:B15", "The chart title is Guest scores", "The vertical axis title is Score out of 10"],
+          "checks": [c("expert_chart", "A1", "The chart compares 14 scores in two groups", kind="box", groups=["Website", "Walk-in"], n=14), c("expert_chart", "A1", "The title is Guest scores", title="Guest scores"), c("expert_chart", "A1", "The vertical axis title is Score out of 10", y="Score out of 10")]}),
+        (5, "charts", "funnel-chart", "From website to bed", "<p>Make a chart that shows where people stop between the website and paying. Use <strong>A1:B5</strong>. The chart title is <strong>From website to bed</strong>.</p><p>How many pay? In <strong>B7</strong>, use a formula to show the people who paid as a part of all the people who saw the website.</p>",
+         {"sheet": S(steps, [132, 74, 40], adv=["expcharts"], open=[*allof(STEPS), "B7"], target=["B7"], fmt={"B7": {"nf": "percent", "dp": 0}}), "solution": ["Funnel chart of A1:B5", "The chart title is From website to bed", "B7: =B5/B2"],
+          "checks": [c("expert_chart", "A1", "The chart shows the 4 steps, with fewer people in each one", kind="funnel", n=4), c("expert_chart", "A1", "The title is From website to bed", title="From website to bed"), num("B7", 0.2, "B7 shows that 20% pay", "B7 should show 20%. It shows {got}.", formula=True, tol=0.001)]}),
+        (5, "charts", "sunburst-chart", "What do guests buy?", "<p>Make a chart that shows takings by area, place and extra in rings. Use <strong>A1:D7</strong>.</p><p>The chart title is <strong>Extra takings</strong>.</p>",
+         {"sheet": S(RINGS, [68, 72, 82, 70, 40], adv=["expcharts"], open=allof(RINGS)), "solution": ["Sunburst chart of A1:D7", "The chart title is Extra takings"],
+          "checks": [c("expert_chart", "A1", "The chart has three rings and all 6 extras", kind="sun", n=6, levels=3), c("expert_chart", "A1", "Inside is 980 and Outside is 1,020", sizes={"Inside": 980, "Outside": 1020}), c("expert_chart", "A1", "The title is Extra takings", title="Extra takings")]}),
+    ]
+
+
 def exam(id_, title, letter, summary, projects, tasks, start, result):
     steps, seen = [], {}
     for p, area, study, name, html, parts in tasks:
@@ -251,11 +346,53 @@ def lesson2():
     return exam("practice-exam-a", "Practice Exam A: Second Page Bookshop", "A", "Do 20 tasks for a bookshop with two shops, with a timer if you like. Then see your marks for each exam area.", A_PROJECTS, ts,
                 {"type": "learn", "title": "Before you start", "exam_part": "start",
                  "html": "<p>This exam has 5 projects with 4 tasks each. You need about 50 minutes and a quiet place.</p><ul><li>Press <strong>Submit</strong> after each task. You see your marks at the end.</li><li>Press <strong>Mark for review</strong> if you want to look at a task again.</li><li>Do not know a task? Press <strong>Continue</strong> and come back later.</li></ul><p>The shop, the people and the numbers are made up.</p>", "remember": rem(7)},
-                {"type": "learn", "title": "Your exam", "exam_part": "result", "html": "", "remember": rem(8)})
+                {"type": "learn", "title": "Your exam", "exam_part": "result", "html": "", "remember": rem(8), "practice": 1})
+
+
+def lesson3():
+    ts = tasks_b()
+    count = {a["id"]: sum(t[1] == a["id"] for t in ts) for a in AREAS}
+    assert count == {"workbook": 2, "data": 7, "formulas": 5, "charts": 6}, count
+    return exam("practice-exam-b", "Practice Exam B: Anchor Street Hostel", "B", "Do 20 new tasks for a hostel, with the timer on. Then compare your marks with Practice Exam A.", B_PROJECTS, ts,
+                {"type": "learn", "title": "Before you start", "exam_part": "start",
+                 "html": "<p>This exam works like Practice Exam A: 5 projects with 4 tasks each, and 50 minutes. The tasks are new.</p><ul><li>Did you do your wrong tasks from Exam A again? Do that first.</li><li>Leave the timer on this time, so that it feels like the real exam.</li><li>Our goal is 14 of 20.</li></ul><p>The hostel, the people and the numbers are made up.</p>", "remember": rem(9, 10)},
+                {"type": "learn", "title": "Your exam", "exam_part": "result", "html": "", "practice": 2})
+
+
+def lesson4():
+    return {
+        "id": "excel-expert-final-quiz-and-certificate", "title": "Final Quiz and Certificate", "summary": "Answer ten questions and do one matching task about the whole course. Then print your certificate.",
+        "certificate": True, "certificate_text": "and completed Excel Expert: tables, dynamic arrays, LET and LAMBDA, error checking, forecasts, pivot tables, expert charts and macros.",
+        "certificate_note": "A Compute Lounge course certificate. Not a Microsoft certificate.",
+        "steps": [
+            {"type": "learn", "title": "The whole course on one screen",
+             "html": "<ul><li><strong>Tables:</strong> lists that grow, Flash Fill, number formats and colour rules.</li><li><strong>Teams:</strong> links, calculation options, passwords and Consolidate.</li><li><strong>Dynamic arrays:</strong> FILTER, SORTBY, UNIQUE and SEQUENCE.</li>"
+                     "<li><strong>Clear formulas:</strong> SWITCH, LET, LAMBDA and working days.</li><li><strong>Errors:</strong> trace, evaluate and watch.</li><li><strong>Money:</strong> PMT, NPER, scenarios and Data Tables.</li>"
+                     "<li><strong>Pivot tables:</strong> groups, Show Values As, calculated fields and slicers.</li><li><strong>Charts:</strong> histogram, box and whisker, waterfall, funnel and sunburst.</li><li><strong>Macros:</strong> record, read and change.</li></ul><p>Now try ten questions about these topics.</p>"},
+            q("A table is called Orders. Which formula still adds the Total column after you add rows?", ["=SUM(Orders[Total])", "=SUM([@Total])", "=SUM(Orders)", "=SUM(Total[Orders])"], "The table name goes first, and the column goes in square brackets. [@Total] is only the cell in the same row."),
+            q("The answers do not change until you press F9. Why?", ["Calculation is Manual", "The sheet is protected", "The file is read-only", "The formulas are arrays"], "Set Formulas > Calculation Options back to Automatic. Then Excel works out every change by itself."),
+            q("A formula in E2 fills E2:E9. Which formula adds all its answers, also when the list grows?", ["=SUM(E2#)", "=SUM(E2)", "=SUM(#E2)", "=SUM(E2:E9)"], "E2# means all the cells that the formula in E2 fills. E2:E9 stays the same when the list gets longer."),
+            q("A2 holds M. What does =SWITCH(A2,\"S\",\"Small\",\"L\",\"Large\",\"Check\") show?", ["Check", "Small", "Large", "#N/A"], "M is not in the list. The last part, Check, is the answer for everything else. Without it, you see #N/A."),
+            q("Which tool draws arrows from the cells that a formula uses?", ["Trace Precedents", "Trace Dependents", "Watch Window", "Evaluate Formula"], "Precedents are the cells that go into a formula. Dependents are the formulas that use a cell."),
+            q("B1 loan, B2 yearly rate, B3 years. What is the monthly payment?", ["=PMT(B2/12,B3*12,-B1)", "=PMT(B2,B3,-B1)", "=PMT(B2/12,B3,-B1)", "=NPER(B2/12,B3*12,-B1)"], "The payment is for one month, so divide the yearly rate by 12 and change the years to months."),
+            q("You want each town as a part of all sales in a pivot table. What do you use?", ["Show Values As", "A slicer", "Group", "Show Details"], "Choose % of Grand Total. The list and the sales stay the same. Only the way you see them changes."),
+            q("You have 200 waiting times. Which chart shows how many are between 5 and 10 minutes?", ["Histogram", "Funnel", "Waterfall", "Sunburst"], "A histogram puts numbers into bins and counts them. Set the bin width to 5."),
+            q("Which file type keeps your macros?", [".xlsm", ".xlsx", ".csv", ".pdf"], "The m at the end is for macro. If you save the file as .xlsx, the macros are lost."),
+            q("You want to save three sets of input numbers and compare them. What do you use?", ["Scenario Manager", "Goal Seek", "Consolidate", "Watch Window"], "Save each set as a scenario. The summary shows them side by side."),
+            {"type": "fill", "ask": "Match each job with the right tool.",
+             "code": ["Fill a column from one example:", "  [[Flash Fill]]", "Combine lists from many sheets:", "  [[Consolidate]]", "Buttons that filter a pivot table:", "  [[Slicer]]", "Go through a formula step by step:", "  [[Evaluate Formula]]"], "extra": ["Fill Series", "Break Links"],
+             "explain": "Fill Series makes steps such as 10, 20, 30. Break Links keeps the values and takes away the links to other files."},
+            {"type": "learn", "title": "What next?",
+             "html": "<p>Well done! You have finished the last main section of Excel Expert. Here are some good next steps:</p><ul><li><strong>Do an exam again:</strong> open <a href=\"practice-exam-a.html\">Practice Exam A</a> or <a href=\"practice-exam-b.html\">Practice Exam B</a> in a week, and see how much you still know. You can also do them in real Excel.</li>"
+                     "<li><a href=\"../sql-course/index.html\"><strong>SQL Basic</strong></a>: ask questions about data in a database.</li><li><a href=\"../python-course/index.html\"><strong>Python Basic</strong></a>: learn a programming language. It is a good step after macros.</li>"
+                     "<li><strong>Bonus sections:</strong> Power Query, Power Pivot and Python in Excel come to this course later.</li></ul>",
+             "after": "<p>Click <strong>Finish lesson</strong> to get your certificate.</p>", "remember": rem(11, 12)},
+        ]}
+
 
 
 def main():
-    data = {"lessons": [lesson1(), lesson2()]}
+    data = {"lessons": [lesson1(), lesson2(), lesson3(), lesson4()]}
     balance(data["lessons"])
     used = [t["word"] for les in data["lessons"] for st in les["steps"] for t in st.get("terms", [])]
     said = [r for les in data["lessons"] for st in les["steps"] for r in st.get("remember", [])]
