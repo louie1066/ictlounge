@@ -4,7 +4,7 @@
  "intro": "Learn the Excel tools that save hours at work. This course follows the topics of the Microsoft Excel Expert exam (MO-211) and adds tools that the exam leaves out. You practise in a spreadsheet right on the page, with instant checks. New sections are added often.",
  "description": "A free expert Excel course for work and for the MO-211 exam topics. Start with Excel Tables, Flash Fill and custom number formats, and practise on the page with instant checks.",
  "level": "Professional",
- "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles, dashboards, histograms, box and whisker charts, waterfall charts, funnel charts, sunburst charts, macros, absolute and relative recording, macro security, the Visual Basic Editor, VBA code, If statements and loops in VBA and copying a macro to another workbook",
+ "teaches": "Microsoft Excel for professionals: Excel Tables, table names, calculated columns, the Total Row, structured references such as Orders[Total] and [@Price], Fill Series, Flash Fill, custom number formats, conditional formatting rules, workbook links, calculation options, Allow Edit Ranges, Version History, Consolidate, dynamic array formulas, the spill sign (#), FILTER, SORT, SORTBY, UNIQUE, SEQUENCE, RANDARRAY, SWITCH, LET, LAMBDA, named functions, TODAY, NOW, WORKDAY, NETWORKDAYS, PMT, NPER, ROUNDUP, forecasts with IF and AND, loan tables, Scenario Manager, Data Tables, grouped pivot tables, Show Values As, calculated fields, slicers, pivot chart styles, dashboards, histograms, box and whisker charts, waterfall charts, funnel charts, sunburst charts, macros, absolute and relative recording, macro security, the Visual Basic Editor, VBA code, If statements and loops in VBA, copying a macro to another workbook, and Power Query: Applied Steps, append, merge, unpivot, From Folder and refresh",
  "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
  "trademark": "Microsoft and Excel are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
  "before": "Best after Excel Advanced, or if you already use Excel at work. The lessons use Microsoft 365 Excel for Windows, with notes where a Mac is different. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -320,7 +320,31 @@
   {
    "number": 11,
    "title": "Bonus: Power Query",
-   "summary": "Clean and combine lists with steps that Excel remembers. You need Excel for this section."
+   "summary": "Clean messy lists with steps that Excel remembers, put lists under each other, bring prices from another list and turn a crosstab into a list. Then add new data and let one click do all the work again. You need Excel for this section.",
+   "picture": {
+    "src": "excel-expert/section-11-power-query.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Two messy lists go into a box with three steps: clean, join, refresh. One clean table comes out"
+   },
+   "file": "section-11.json",
+   "notes": "notes-11.json",
+   "practice": {
+    "name": "Project: Velvet Curtain Cinemas",
+    "file": "excel-expert/VelvetCurtain.xlsx",
+    "answer": "excel-expert/section-11-model-answer.xlsx",
+    "code": "excel-expert/section-11-project-code.txt",
+    "code_name": "Power Query code",
+    "more": [
+     {
+      "name": "Lessons 1 to 6: Bramble Stitch Yarn Shop",
+      "file": "excel-expert/BrambleStitch.xlsx",
+      "answer": "excel-expert/section-11-lesson-code.txt",
+      "data": "excel-expert/BrambleWeeks.zip",
+      "text": "You make the queries yourself, so the files have none. The model answer is the code of the finished queries as text."
+     }
+    ]
+   }
   },
   {
    "number": 12,

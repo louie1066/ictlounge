@@ -1,0 +1,80 @@
+// Bramble Stitch Yarn Shop: the queries of lessons 1 to 6
+// To see this code in Excel: open the editor and click Home > Advanced Editor. Make one query for each part, with the name in the line that starts with Query.
+// ComputeLounge, Excel Expert, Section 11 (computelounge.com)
+
+// Query: Prices
+let
+    Source = Excel.CurrentWorkbook(){[Name="PriceList"]}[Content],
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Product", type text}, {"Price", Int64.Type}})
+in
+    #"Changed Type"
+
+
+// Query: North
+let
+    Source = Excel.CurrentWorkbook(){[Name="NorthList"]}[Content],
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Order", type text}, {"Product", type text}, {"Packs", Int64.Type}}),
+    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+    #"Trimmed Text" = Table.TransformColumns(#"Removed Blank Rows",{{"Product", Text.Trim, type text}}),
+    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{"Product", Text.Proper, type text}}),
+    #"Removed Duplicates" = Table.Distinct(#"Capitalized Each Word", {"Order"})
+in
+    #"Removed Duplicates"
+
+
+// Query: South
+let
+    Source = Excel.CurrentWorkbook(){[Name="SouthList"]}[Content],
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Order", type text}, {"Packs", Int64.Type}, {"Item", type text}}),
+    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Item", Text.Trim, type text}}),
+    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{"Item", Text.Proper, type text}}),
+    #"Removed Duplicates" = Table.Distinct(#"Capitalized Each Word", {"Order"}),
+    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"Item", "Product"}})
+in
+    #"Renamed Columns"
+
+
+// Query: AllSales
+let
+    Source = Table.Combine({North, South})
+in
+    Source
+
+
+// Query: NoPrice
+let
+    Source = Table.NestedJoin(AllSales, {"Product"}, Prices, {"Product"}, "Prices", JoinKind.LeftAnti)
+in
+    Source
+
+
+// Query: SalesPaid
+let
+    Source = Table.NestedJoin(AllSales, {"Product"}, Prices, {"Product"}, "Prices", JoinKind.LeftOuter),
+    #"Expanded Prices" = Table.ExpandTableColumn(Source, "Prices", {"Price"}, {"Price"}),
+    #"Added Custom" = Table.AddColumn(#"Expanded Prices", "Paid", each [Packs] * [Price]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Paid", Int64.Type}})
+in
+    #"Changed Type"
+
+
+// Query: MonthRows
+let
+    Source = Excel.CurrentWorkbook(){[Name="MonthlyList"]}[Content],
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Shop", type text}, {"Jan", Int64.Type}, {"Feb", Int64.Type}, {"Mar", Int64.Type}}),
+    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Changed Type", {"Shop"}, "Attribute", "Value"),
+    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{"Attribute", "Month"}, {"Value", "Sales"}})
+in
+    #"Renamed Columns"
+
+
+// Query: Stall
+// A short way to join the files. Change the folder in the first step to your own folder.
+let
+    Source = Folder.Files("C:\Weeks"),
+    #"Opened Files" = Table.AddColumn(Source, "Data", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter=",", Encoding=65001]))),
+    #"Kept Columns" = Table.SelectColumns(#"Opened Files",{"Name", "Data"}),
+    #"Expanded Data" = Table.ExpandTableColumn(#"Kept Columns", "Data", {"Day", "Product", "Packs"}),
+    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Data",{{"Packs", Int64.Type}})
+in
+    #"Changed Type"

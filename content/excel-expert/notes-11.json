@@ -1,0 +1,1229 @@
+{
+ "title": "Section 11 Notes: Power Query",
+ "summary": "Notes for Excel Expert Section 11: clean a list with saved steps, append and merge lists, unpivot a crosstab, join the files in a folder and refresh.",
+ "concepts": [
+  {
+   "id": "what-power-query-does",
+   "lesson": "what-power-query-does",
+   "title": "What Power Query Does",
+   "intro": "<p>Power Query reads a list, does your steps and puts a clean copy on a new sheet. Next time, it can do all of that again.</p>",
+   "terms": [
+    {
+     "term": "Power Query",
+     "say": "A tool in Excel that gets data, cleans it and remembers every step.",
+     "eg": "Data > Get Data"
+    },
+    {
+     "term": "Query",
+     "say": "One saved set of steps, with a name.",
+     "eg": "Sales"
+    },
+    {
+     "term": "Source",
+     "say": "The place that the data comes from.",
+     "eg": "A table, a CSV file, a folder"
+    },
+    {
+     "term": "Power Query Editor",
+     "say": "The window where you clean the data before it goes to a sheet.",
+     "eg": "Data > From Table/Range"
+    },
+    {
+     "term": "Load",
+     "say": "Puts the finished data in your workbook.",
+     "eg": "Home > Close & Load"
+    }
+   ],
+   "steps": [
+    "Click one cell in your list.",
+    "Click Data > From Table/Range. The editor opens.",
+    "Give the query a clear name on the right.",
+    "Do your steps.",
+    "Click Home > Close & Load."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/query-makes-a-clean-copy.svg",
+     "alt": "Three parts from left to right: a messy list, a query with three steps, and a clean table. The messy list does not change",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/power-query-editor.svg",
+     "alt": "The Power Query Editor in parts: the ribbon at the top, the queries on the left, the data in the middle, and the name and the steps on the right",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > From Table/Range",
+    "mouse": "Click one cell in the list first. The button is in the group <strong>Get &amp; Transform Data</strong>.",
+    "note": "<strong>On a Mac</strong> (we have not tested this): if you do not have this button, save the workbook, choose <strong>Data &gt; Get Data (Power Query)</strong> and import the list from the saved file."
+   },
+   "example": {
+    "title": "Little Comet Toy Repairs",
+    "intro": "<p>Little Comet repairs toys. This is the list of jobs that it gets every month. What is wrong with it?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Job",
+      "B1": "Toy",
+      "C1": "Hours",
+      "A2": "J1",
+      "B2": "teddy bear",
+      "C2": "2",
+      "A3": "J2",
+      "B3": "ROBOT",
+      "C3": "1",
+      "A4": "J3",
+      "B4": "Kite ",
+      "C4": "3",
+      "A5": "J2",
+      "B5": "Robot",
+      "C5": "1"
+     },
+     "cols": 3,
+     "rows": 5,
+     "widths": {
+      "A": 54,
+      "B": 104,
+      "C": 64
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "Teddy bear, Robot and Kite are not written in the same way.",
+     "There is an extra space after Kite. You cannot see it.",
+     "Job J2 is there twice.",
+     "The list comes every month, so it is a good job for Power Query."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You correct a number in the green table.",
+     "why": "The next refresh writes over it.",
+     "right": "Correct it in the source, and refresh"
+    },
+    {
+     "wrong": "The query has the name Table1_2.",
+     "why": "Nobody knows what it does.",
+     "right": "Jobs, or another clear name"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "What comes first?",
+     "task": "<p>Column A has four steps in the wrong order. Type the right order, 1 to 4, in column B.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Step",
+       "B1": "Order",
+       "A2": "Close & Load",
+       "A3": "Click the list",
+       "A4": "Clean the data",
+       "A5": "From Table/Range"
+      },
+      "cols": 2,
+      "rows": 5,
+      "widths": {
+       "A": 160,
+       "B": 70
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Step",
+       "B1": "Order",
+       "A2": "Close & Load",
+       "B2": "4",
+       "A3": "Click the list",
+       "B3": "1",
+       "A4": "Clean the data",
+       "B4": "3",
+       "A5": "From Table/Range",
+       "B5": "2"
+      },
+      "cols": 2,
+      "rows": 5,
+      "widths": {
+       "A": 160,
+       "B": 70
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "explain": "<p>First choose the source, then open the editor, clean the data, and load it.</p>"
+    }
+   ],
+   "remember": [
+    "Power Query does not change your original data. It makes a clean copy.",
+    "Use Power Query for a job that you repeat, such as a list that comes every week.",
+    "Give every query a clear name. The table on the sheet gets the same name.",
+    "Do not type in the table that Power Query makes. The next refresh can remove your changes."
+   ]
+  },
+  {
+   "id": "clean-with-saved-steps",
+   "lesson": "clean-with-saved-steps",
+   "title": "Clean with Saved Steps",
+   "intro": "<p>Every click in the editor becomes a step in a list. Excel does the steps from top to bottom.</p>",
+   "terms": [
+    {
+     "term": "Applied Steps",
+     "say": "The list of everything you did to the data, in order.",
+     "eg": "Source, Changed Type, Trimmed Text"
+    },
+    {
+     "term": "Data type",
+     "say": "Tells Power Query what a column holds.",
+     "eg": "Text, Whole Number, Date"
+    },
+    {
+     "term": "Trim",
+     "say": "Removes the spaces before and after the text.",
+     "eg": "\"  Red wool \" becomes \"Red wool\""
+    },
+    {
+     "term": "Capitalize Each Word",
+     "say": "Starts every word with a capital letter and makes the other letters small.",
+     "eg": "red WOOL becomes Red Wool"
+    },
+    {
+     "term": "Remove Duplicates",
+     "say": "Keeps one row for each value in the column that you select.",
+     "eg": "One row for each order number"
+    }
+   ],
+   "steps": [
+    "Take out empty rows: Home > Remove Rows > Remove Blank Rows.",
+    "Check the type of each column: ABC is text, 123 is a whole number.",
+    "Select the column with names. Use Trim and then Capitalize Each Word.",
+    "Select the column with the numbers of the orders or jobs. Use Remove Duplicates.",
+    "Look at the number of rows."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/applied-steps-list.svg",
+     "alt": "The list Applied Steps with five steps, from Source to Removed Duplicates. The last one has an X beside it",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/trim-and-capitals.svg",
+     "alt": "Three names before and after. Trim takes away the spaces, and Capitalize Each Word fixes the letters: Blue Wool, Red Wool, Cotton",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Transform > Format",
+    "mouse": "Or right-click the column heading and choose <strong>Transform</strong>."
+   },
+   "example": {
+    "title": "Clean the toy jobs",
+    "intro": "<p>This is the list of jobs after Trim, Capitalize Each Word and Remove Duplicates.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Job",
+      "B1": "Toy",
+      "C1": "Hours",
+      "A2": "J1",
+      "B2": "Teddy Bear",
+      "C2": "2",
+      "A3": "J2",
+      "B3": "Robot",
+      "C3": "1",
+      "A4": "J3",
+      "B4": "Kite",
+      "C4": "3"
+     },
+     "cols": 3,
+     "rows": 4,
+     "widths": {
+      "A": 54,
+      "B": 104,
+      "C": 64
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "The source had 4 rows. Now there are 3, because J2 was there twice.",
+     "Every toy has one clear name."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Remove Duplicates on Toy",
+     "why": "You keep only one job for each toy.",
+     "right": "Remove Duplicates on Job"
+    },
+    {
+     "wrong": "You press Ctrl+Z in the editor.",
+     "why": "It does not take back a step.",
+     "right": "Click the X next to the step"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Clean four names",
+     "task": "<p>Type the clean names in column B, as Trim and Capitalize Each Word do it.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Before",
+       "B1": "After",
+       "A2": "  paper boat",
+       "A3": "KITE",
+       "A4": "music Box ",
+       "A5": "train"
+      },
+      "cols": 2,
+      "rows": 5,
+      "widths": {
+       "A": 120,
+       "B": 120
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Before",
+       "B1": "After",
+       "A2": "  paper boat",
+       "B2": "Paper Boat",
+       "A3": "KITE",
+       "B3": "Kite",
+       "A4": "music Box ",
+       "B4": "Music Box",
+       "A5": "train",
+       "B5": "Train"
+      },
+      "cols": 2,
+      "rows": 5,
+      "widths": {
+       "A": 120,
+       "B": 120
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "explain": "<p>Each word starts with a capital letter. All the other letters are small.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Keep each job once",
+     "task": "<p>The list on top has four jobs. Do <strong>Remove Duplicates</strong> on <strong>Job</strong>: type the rows that stay under the headings in <strong>row 7</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Toy",
+       "A2": "K1",
+       "B2": "Kite",
+       "A3": "K2",
+       "B3": "Kite",
+       "A4": "K1",
+       "B4": "Kite",
+       "A5": "K3",
+       "B5": "Robot",
+       "A7": "Job",
+       "B7": "Toy"
+      },
+      "cols": 2,
+      "rows": 10,
+      "widths": {
+       "A": 80,
+       "B": 100
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A7",
+       "B7"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Toy",
+       "A2": "K1",
+       "B2": "Kite",
+       "A3": "K2",
+       "B3": "Kite",
+       "A4": "K1",
+       "B4": "Kite",
+       "A5": "K3",
+       "B5": "Robot",
+       "A7": "Job",
+       "B7": "Toy",
+       "A8": "K1",
+       "B8": "Kite",
+       "A9": "K2",
+       "B9": "Kite",
+       "A10": "K3",
+       "B10": "Robot"
+      },
+      "cols": 2,
+      "rows": 10,
+      "widths": {
+       "A": 80,
+       "B": 100
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A7",
+       "B7"
+      ]
+     },
+     "explain": "<p>K1 and K2 are two different jobs, so both stay. They are both about a kite, and that is fine.</p>"
+    }
+   ],
+   "remember": [
+    "Clean the data in the editor, not on the sheet. Then Excel can repeat your steps.",
+    "Ctrl+Z does not work in the editor. Click the X next to a step to remove it.",
+    "Capital letters matter in Power Query. \"red wool\" and \"Red Wool\" are different.",
+    "Trim and fix the capital letters before you remove duplicates or match lists.",
+    "Select the right column before you click Remove Duplicates."
+   ]
+  },
+  {
+   "id": "append-lists",
+   "lesson": "append-lists",
+   "title": "Append Lists",
+   "intro": "<p>Append makes one long list from two or more lists.</p>",
+   "terms": [
+    {
+     "term": "Append",
+     "say": "Puts the rows of one list under the rows of another list.",
+     "eg": "9 rows + 8 rows = 17 rows"
+    },
+    {
+     "term": "Append Queries as New",
+     "say": "Makes a new query with the rows of both lists. The first two queries stay the same.",
+     "eg": "North + South = AllSales"
+    },
+    {
+     "term": "null",
+     "say": "The word that Power Query shows for an empty cell.",
+     "eg": "null"
+    },
+    {
+     "term": "Connection only",
+     "say": "The query is ready to use, but its data is not on a sheet.",
+     "eg": "Only Create Connection"
+    }
+   ],
+   "steps": [
+    "Make a clean query from each list.",
+    "Load them as a connection only if you do not need them on a sheet.",
+    "In the editor, click Home > Append Queries > Append Queries as New.",
+    "Choose the lists and click OK.",
+    "Is there a column with null? Compare the headings and correct them."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/append-puts-rows-under.svg",
+     "alt": "The list North has two rows and the list South has two rows. After Append, one list has all four rows",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/append-other-heading.svg",
+     "alt": "North has the heading Product and South has the heading Item. After Append there are two columns, and each has null where the other list has names",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Append Queries > Append Queries as New",
+    "mouse": "This is in the Power Query Editor. Click the arrow beside <strong>Append Queries</strong>."
+   },
+   "example": {
+    "title": "April and May",
+    "intro": "<p>April has 3 jobs and May has 2. This is the list after Append.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Job",
+      "B1": "Toy",
+      "C1": "Hours",
+      "A2": "J1",
+      "B2": "Teddy Bear",
+      "C2": "2",
+      "A3": "J2",
+      "B3": "Robot",
+      "C3": "1",
+      "A4": "J3",
+      "B4": "Kite",
+      "C4": "3",
+      "A5": "J4",
+      "B5": "Kite",
+      "C5": "1",
+      "A6": "J5",
+      "B6": "Train",
+      "C6": "2"
+     },
+     "cols": 3,
+     "rows": 6,
+     "widths": {
+      "A": 54,
+      "B": 104,
+      "C": 64
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "The jobs of May are under the jobs of April.",
+     "3 + 2 = 5 rows.",
+     "The headings Job, Toy and Hours are the same in both lists."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Toy in one list and Toys in the other",
+     "why": "Append makes two columns.",
+     "right": "Use the same heading in both lists"
+    },
+    {
+     "wrong": "Append to get the price of each toy",
+     "why": "Append adds rows, not columns.",
+     "right": "Use Merge"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "One heading is different",
+     "task": "<p>List 1 starts in row 1, and list 2 starts in row 4. Append them by hand under the headings in <strong>row 7</strong>, as if both headings were the same. Write list 1 first.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Toy",
+       "A2": "J1",
+       "B2": "Kite",
+       "A4": "Job",
+       "B4": "Item",
+       "A5": "J8",
+       "B5": "Train",
+       "A7": "Job",
+       "B7": "Toy"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 80,
+       "B": 100
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A4",
+       "B4",
+       "A7",
+       "B7"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Job",
+       "B1": "Toy",
+       "A2": "J1",
+       "B2": "Kite",
+       "A4": "Job",
+       "B4": "Item",
+       "A5": "J8",
+       "B5": "Train",
+       "A7": "Job",
+       "B7": "Toy",
+       "A8": "J1",
+       "B8": "Kite",
+       "A9": "J8",
+       "B9": "Train"
+      },
+      "cols": 2,
+      "rows": 9,
+      "widths": {
+       "A": 80,
+       "B": 100
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "A4",
+       "B4",
+       "A7",
+       "B7"
+      ]
+     },
+     "explain": "<p>In Excel, change the heading Item to Toy first. If you do not, you get a third column with null in it.</p>"
+    }
+   ],
+   "remember": [
+    "Append adds rows. Merge adds columns.",
+    "Append matches columns by their headings, not by their order.",
+    "If one heading is different, you get an extra column with null in it.",
+    "Clean each list before you append it."
+   ]
+  },
+  {
+   "id": "merge-lists",
+   "lesson": "merge-lists",
+   "title": "Merge Lists",
+   "intro": "<p>Merge looks in a second list for you and brings the columns that you need.</p>",
+   "terms": [
+    {
+     "term": "Merge",
+     "say": "Adds columns from another list by matching a column.",
+     "eg": "Bring the price from the price list"
+    },
+    {
+     "term": "Matching column",
+     "say": "The column that connects two lists.",
+     "eg": "Product"
+    },
+    {
+     "term": "Join kind",
+     "say": "Chooses which rows stay after a merge.",
+     "eg": "Left Outer, Left Anti"
+    },
+    {
+     "term": "Left Outer",
+     "say": "Keeps every row of the first list and adds the matches from the second list.",
+     "eg": "Every sale, with its price"
+    },
+    {
+     "term": "Left Anti",
+     "say": "Keeps only the rows of the first list that have no match.",
+     "eg": "Sales with no price"
+    },
+    {
+     "term": "Expand button",
+     "say": "Chooses which columns to bring from the second list.",
+     "eg": "Two arrows in the column heading"
+    },
+    {
+     "term": "Custom Column",
+     "say": "A new column that you make with a formula.",
+     "eg": "[Tickets] * [Price]"
+    }
+   ],
+   "steps": [
+    "In the editor, click Home > Merge Queries > Merge Queries as New.",
+    "Choose the two lists. Click the matching column in each one.",
+    "Choose the join kind: Left Anti to find problems, Left Outer to bring columns.",
+    "Read how many rows match, and click OK.",
+    "Click the two arrows in the new column and tick the columns that you want.",
+    "Add a Custom Column if you need to work something out."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/merge-adds-a-column.svg",
+     "alt": "The list Sales has Product and Packs. The list Prices has Product and Price. After Merge, Sales has the column Price too",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/left-outer-or-left-anti.svg",
+     "alt": "Three sales: Cotton, Silk and Buttons. Silk has no price. Left Outer keeps all three rows, with null for Silk. Left Anti keeps only Silk",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Merge Queries > Merge Queries as New",
+    "mouse": "This is in the Power Query Editor. Click the arrow beside <strong>Merge Queries</strong>."
+   },
+   "example": {
+    "title": "What does each job cost?",
+    "intro": "<p>The price list has Kite, Robot and Teddy Bear. This is the list of jobs after a Left Outer merge.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Job",
+      "B1": "Toy",
+      "C1": "Hours",
+      "D1": "Price",
+      "A2": "J1",
+      "B2": "Teddy Bear",
+      "C2": "2",
+      "D2": "6",
+      "A3": "J2",
+      "B3": "Robot",
+      "C3": "1",
+      "D3": "8",
+      "A4": "J3",
+      "B4": "Kite",
+      "C4": "3",
+      "D4": "5",
+      "A5": "J4",
+      "B5": "Kite",
+      "C5": "1",
+      "D5": "5",
+      "A6": "J5",
+      "B6": "Train",
+      "C6": "2",
+      "D6": "null"
+     },
+     "cols": 4,
+     "rows": 6,
+     "widths": {
+      "A": 48,
+      "B": 96,
+      "C": 64,
+      "D": 60
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ]
+    },
+    "explain": [
+     "All 5 jobs are still there.",
+     "Train is not in the price list, so its price is null.",
+     "With Left Anti you see only the job with the train."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Left Anti, when you want all the jobs",
+     "why": "You see only the jobs with no price.",
+     "right": "Left Outer"
+    },
+    {
+     "wrong": "The price list has Kite twice.",
+     "why": "Every job with a kite comes twice.",
+     "right": "Remove the duplicates in the price list"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Outer or anti?",
+     "task": "<p>Type <strong>Outer</strong> or <strong>Anti</strong> in column B.</p>",
+     "starter": {
+      "cells": {
+       "A1": "You want",
+       "B1": "Left ...",
+       "A2": "All jobs and their prices",
+       "A3": "Jobs with no price",
+       "A4": "Toys that nobody repaired"
+      },
+      "cols": 2,
+      "rows": 4,
+      "widths": {
+       "A": 180,
+       "B": 76
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "You want",
+       "B1": "Left ...",
+       "A2": "All jobs and their prices",
+       "B2": "Outer",
+       "A3": "Jobs with no price",
+       "B3": "Anti",
+       "A4": "Toys that nobody repaired",
+       "B4": "Anti"
+      },
+      "cols": 2,
+      "rows": 4,
+      "widths": {
+       "A": 180,
+       "B": 76
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "fmt": {
+       "A2": {
+        "wr": true
+       },
+       "A3": {
+        "wr": true
+       },
+       "A4": {
+        "wr": true
+       }
+      }
+     },
+     "explain": "<p>For the last one, the list of toys is the first list and the list of jobs is the second.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A column with a formula",
+     "task": "<p>The train now costs 7 an hour. The Custom Column is <strong>[Hours] * [Price]</strong>. Type its results in column C.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Hours",
+       "B1": "Price",
+       "C1": "Pay",
+       "A2": "2",
+       "B2": "6",
+       "A3": "1",
+       "B3": "8",
+       "A4": "3",
+       "B4": "5",
+       "A5": "1",
+       "B5": "5",
+       "A6": "2",
+       "B6": "7"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 84,
+       "B": 84,
+       "C": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Hours",
+       "B1": "Price",
+       "C1": "Pay",
+       "A2": "2",
+       "B2": "6",
+       "C2": "12",
+       "A3": "1",
+       "B3": "8",
+       "C3": "8",
+       "A4": "3",
+       "B4": "5",
+       "C4": "15",
+       "A5": "1",
+       "B5": "5",
+       "C5": "5",
+       "A6": "2",
+       "B6": "7",
+       "C6": "14"
+      },
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 84,
+       "B": 84,
+       "C": 84
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ]
+     },
+     "explain": "<p>A Custom Column does the same sum in every row. In Excel you write the formula only once.</p>"
+    }
+   ],
+   "remember": [
+    "The matching columns must have the same data type.",
+    "Read the message at the bottom of the Merge box. It tells you how many rows match.",
+    "Use Left Anti to find the rows that have no match.",
+    "If a value is in the second list twice, its rows come twice in the result."
+   ]
+  },
+  {
+   "id": "unpivot-a-table",
+   "lesson": "unpivot-a-table",
+   "title": "Unpivot a Table",
+   "intro": "<p>A crosstab is good to read. A list is good to work with. Unpivot makes the list for you.</p>",
+   "terms": [
+    {
+     "term": "Crosstab",
+     "say": "A table with one group of headings across the top and another group down the side.",
+     "eg": "Months across, shops down"
+    },
+    {
+     "term": "Unpivot",
+     "say": "Turns columns into rows.",
+     "eg": "Jan, Feb and Mar become one Month column"
+    },
+    {
+     "term": "Attribute",
+     "say": "The new column that holds the old headings.",
+     "eg": "Rename it to Month"
+    },
+    {
+     "term": "Value",
+     "say": "The new column that holds the numbers.",
+     "eg": "Rename it to Sales"
+    },
+    {
+     "term": "Unpivot Other Columns",
+     "say": "Unpivots every column except the ones that you select.",
+     "eg": "Select Shop first"
+    }
+   ],
+   "steps": [
+    "Open the crosstab in the editor.",
+    "Select the column or columns on the left that must stay.",
+    "Click Transform > Unpivot Columns > Unpivot Other Columns.",
+    "Change Attribute and Value to clear names.",
+    "Close and load."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/unpivot-turns-columns-into-rows.svg",
+     "alt": "A table with North and South down the side and Jan and Feb across the top. After Unpivot, there is a list with four rows: Shop, Month, Sales",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/unpivot-other-columns.svg",
+     "alt": "The column Shop is selected and stays. Jan, Feb, Mar and the new column Apr all turn into rows",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Transform > Unpivot Columns > Unpivot Other Columns",
+    "mouse": "Or right-click the heading of the column that stays, and choose <strong>Unpivot Other Columns</strong>."
+   },
+   "example": {
+    "title": "Jobs in two years",
+    "intro": "<p>The table had one row for each toy, and one column for each year. This is the list after Unpivot.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Toy",
+      "B1": "Year",
+      "C1": "Jobs",
+      "A2": "Kite",
+      "B2": "2025",
+      "C2": "14",
+      "A3": "Kite",
+      "B3": "2026",
+      "C3": "18",
+      "A4": "Robot",
+      "B4": "2025",
+      "C4": "9",
+      "A5": "Robot",
+      "B5": "2026",
+      "C5": "12"
+     },
+     "cols": 3,
+     "rows": 5,
+     "widths": {
+      "A": 74,
+      "B": 60,
+      "C": 60
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "There are 2 toys and 2 years, so there are 4 rows.",
+     "Now you can filter by year, or make a pivot table."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You select the months and choose Unpivot Only Selected Columns.",
+     "why": "A new month does not become rows.",
+     "right": "Select what stays, then Unpivot Other Columns"
+    },
+    {
+     "wrong": "The headings Attribute and Value stay.",
+     "why": "Other people do not know what they mean.",
+     "right": "Year and Jobs"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Unpivot by hand",
+     "task": "<p>The table on top is a crosstab. Write the list under the headings in <strong>row 5</strong>. Do all of Hill first.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Sat",
+       "C1": "Sun",
+       "A2": "Hill",
+       "B2": "6",
+       "C2": "4",
+       "A3": "Port",
+       "B3": "3",
+       "C3": "8",
+       "A5": "Town",
+       "B5": "Day",
+       "C5": "Jobs"
+      },
+      "cols": 3,
+      "rows": 9,
+      "widths": {
+       "A": 80,
+       "B": 70,
+       "C": 70
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A5",
+       "B5",
+       "C5"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Town",
+       "B1": "Sat",
+       "C1": "Sun",
+       "A2": "Hill",
+       "B2": "6",
+       "C2": "4",
+       "A3": "Port",
+       "B3": "3",
+       "C3": "8",
+       "A5": "Town",
+       "B5": "Day",
+       "C5": "Jobs",
+       "A6": "Hill",
+       "B6": "Sat",
+       "C6": "6",
+       "A7": "Hill",
+       "B7": "Sun",
+       "C7": "4",
+       "A8": "Port",
+       "B8": "Sat",
+       "C8": "3",
+       "A9": "Port",
+       "B9": "Sun",
+       "C9": "8"
+      },
+      "cols": 3,
+      "rows": 9,
+      "widths": {
+       "A": 80,
+       "B": 70,
+       "C": 70
+      },
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "A5",
+       "B5",
+       "C5"
+      ]
+     },
+     "explain": "<p>Four numbers give four rows.</p>"
+    }
+   ],
+   "remember": [
+    "Pivot tables, filters and formulas work best with one row for each fact.",
+    "Select the columns that must stay, then choose Unpivot Other Columns.",
+    "Rename Attribute and Value, so that other people understand the table."
+   ]
+  },
+  {
+   "id": "refresh-with-new-data",
+   "lesson": "refresh-with-new-data",
+   "title": "Refresh with New Data",
+   "intro": "<p>This is why the work is worth it: new data comes, and you click once.</p>",
+   "terms": [
+    {
+     "term": "Refresh",
+     "say": "Runs all the steps again with the newest data.",
+     "eg": "Data > Refresh All"
+    },
+    {
+     "term": "From Folder",
+     "say": "Reads the files in one folder, so that you can join them into one list.",
+     "eg": "Week1.csv, Week2.csv"
+    },
+    {
+     "term": "Combine Files",
+     "say": "Joins the files with the same steps for each one.",
+     "eg": "Combine & Transform Data"
+    },
+    {
+     "term": "Sample File",
+     "say": "The file that shows Power Query what all the files look like.",
+     "eg": "First file"
+    },
+    {
+     "term": "Data Source Settings",
+     "say": "The box where you tell Excel that a file or folder has moved.",
+     "eg": "Change Source"
+    }
+   ],
+   "steps": [
+    "Add the new rows to the source, or put the new file in the folder.",
+    "Click Data > Refresh All.",
+    "Check the number of rows and one total.",
+    "Did the folder move? Data > Get Data > Data Source Settings > Change Source."
+   ],
+   "images": [
+    {
+     "src": "excel-expert/refresh-runs-the-steps.svg",
+     "alt": "New rows go into the messy list. Refresh runs all the steps again, and the clean table gets the new rows",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "excel-expert/one-list-from-a-folder.svg",
+     "alt": "A folder with the files Week1.csv and Week2.csv. An arrow goes to one list with the rows of both files",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Refresh All",
+    "win": "Ctrl + Alt + F5",
+    "mouse": "For one query: right-click it in <strong>Queries &amp; Connections</strong> and choose <strong>Refresh</strong>."
+   },
+   "example": {
+    "title": "Which files can join?",
+    "intro": "<p>Little Comet has a folder with four files. The query joins the files with the headings Day, Toy, Hours. Which files are right?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "File",
+      "B1": "Headings",
+      "C1": "OK?",
+      "A2": "June1.csv",
+      "B2": "Day, Toy, Hours",
+      "C2": "Yes",
+      "A3": "June2.csv",
+      "B3": "Day, Toy, Hours",
+      "C3": "Yes",
+      "A4": "June3.csv",
+      "B4": "Date, Toy, Hours",
+      "C4": "No",
+      "A5": "photo.jpg",
+      "B5": "No headings",
+      "C5": "No"
+     },
+     "cols": 3,
+     "rows": 5,
+     "widths": {
+      "A": 90,
+      "B": 140,
+      "C": 48
+     },
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ]
+    },
+    "explain": [
+     "June3.csv has Date in place of Day. Correct the heading in the file.",
+     "The photo has no data. Move it to another folder."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You add rows and wait.",
+     "why": "The query does not look by itself.",
+     "right": "Click Data > Refresh All"
+    },
+    {
+     "wrong": "Somebody changes the heading Hours to Time.",
+     "why": "The query looks for Hours and stops with an error.",
+     "right": "Give the heading its old name back"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the rows",
+     "task": "<p>Every file has 10 rows of data. How many rows does the query have after a refresh? Type the numbers in column B.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Files in the folder",
+       "B1": "Rows",
+       "A2": "2 files",
+       "A3": "3 files",
+       "A4": "12 files"
+      },
+      "cols": 2,
+      "rows": 4,
+      "widths": {
+       "A": 150,
+       "B": 70
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Files in the folder",
+       "B1": "Rows",
+       "A2": "2 files",
+       "B2": "20",
+       "A3": "3 files",
+       "B3": "30",
+       "A4": "12 files",
+       "B4": "120"
+      },
+      "cols": 2,
+      "rows": 4,
+      "widths": {
+       "A": 150,
+       "B": 70
+      },
+      "bold": [
+       "A1",
+       "B1"
+      ]
+     },
+     "explain": "<p>The headings of each file are not counted as rows.</p>"
+    }
+   ],
+   "remember": [
+    "A query does not update when the source changes. Refresh it.",
+    "Keep only the files that you want to join in the folder.",
+    "Every file must have the same headings.",
+    "If somebody renames a heading in the source, the query can stop with an error."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>New rows go into the messy list. Refresh runs all the steps again, and the clean table gets the new rows</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="110" y="50" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Source</text>
+  <rect x="20" y="66" width="180" height="52" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="100.05" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Product</text>
+  <rect x="20" y="118" width="180" height="52" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="152.05" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Cotton</text>
+  <rect x="20" y="170" width="180" height="52" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="204.05" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">RED WOOL</text>
+  <rect x="20" y="222" width="180" height="52" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="256.05" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">cotton</text>
+  <rect x="20" y="274" width="180" height="52" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="29" y="308.05" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">red wool</text>
+  <text x="110" y="358" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">2 new rows</text>
+  <path d="M204 196H230" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="238" y="128" width="164" height="136" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="182" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Refresh</text>
+  <text x="320" y="222" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">all the steps</text>
+  <path d="M406 196H432" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="530" y="50" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Clean table</text>
+  <rect x="440" y="66" width="180" height="52" fill="#107c41" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="449" y="100.05" font-size="23" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Product</text>
+  <rect x="440" y="118" width="180" height="52" fill="#e2f0d9" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="449" y="152.05" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Cotton</text>
+  <rect x="440" y="170" width="180" height="52" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="449" y="204.05" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Red Wool</text>
+  <rect x="440" y="222" width="180" height="52" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="449" y="256.05" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Cotton</text>
+  <rect x="440" y="274" width="180" height="52" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="449" y="308.05" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Red Wool</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One click does all the work</text>
+</svg>
