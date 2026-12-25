@@ -4,7 +4,7 @@
  "intro": "Ready to go further with PowerPoint? This course builds on PowerPoint Basic and gets you ready for the presentation task in the IGCSE ICT exam. You work on slides right on the page, with instant checks, and each section ends with an exam-style task, an exam tip and practice files to try in Microsoft PowerPoint.",
  "description": "A free PowerPoint course for IGCSE ICT students and anyone who knows the basics. Import slides from a text file, check them and fix them, with exam-style tasks and practice files.",
  "level": "IGCSE ICT",
- "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master",
+ "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master, exact size and position, lines and arrows, callouts, symbols, tables from given data",
  "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
  "trademark": "Microsoft and PowerPoint are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
  "before": "Best after <a href=\"../powerpoint-course/index.html\">PowerPoint Basic</a>. The lessons use Microsoft 365 PowerPoint for Windows, with notes where a Mac is different. You can do every lesson on this page, even without PowerPoint. The course goes with <a href=\"../igcse-ict/presentations.html\">Unit 19 Presentations</a>. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -180,7 +180,21 @@
   {
    "number": 3,
    "title": "Objects on a Slide",
-   "summary": "Place lines, arrows, callouts, symbols and tables exactly where the task asks."
+   "summary": "Place lines, arrows, callouts, symbols and tables exactly where the task asks.",
+   "picture": {
+    "src": "powerpoint-igcse/section-3-objects-on-a-slide.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "One slide with a picture of an octopus, a callout box that points at its head, an arrow that points at its arm, and a small table"
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "powerpoint-igcse/section-3-practice.pptx",
+    "answer": "powerpoint-igcse/section-3-model-answer.pptx",
+    "data": [],
+    "text": "It has the five slides of the exam task in this section, before any change. The octopus and the sun are already in it."
+   }
   },
   {
    "number": 4,

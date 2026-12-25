@@ -1,6 +1,8 @@
 """Draws the SVG diagrams for PowerPoint for IGCSE ICT into images/powerpoint-igcse/. Run: python3 scripts/make_powerpoint_igcse_diagrams.py
 The same look and helpers as PowerPoint Basic (scripts/make_powerpoint_diagrams.py): 640 x 480, text 17px or larger, drawn windows and no screenshots.
 Add each new section as a new function. New file names only."""
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -107,7 +109,7 @@ def section_1():
     write("demote-and-promote", "The same slide twice. On the left, Red is best is a bullet at level 1. On the right it is a sub-bullet at level 2: it has moved in and is smaller. Tab demotes a bullet by one level, and Shift plus Tab promotes it by one level", p)
 
 
-DARKBLUE, PALE = "#002060", "#fff6cc"
+DARKBLUE, PALE, DARKRED = "#002060", "#fff6cc", "#7f1d1d"
 SERIF = "'Times New Roman', Times, serif"
 
 
@@ -207,8 +209,122 @@ def section_2b():   # lessons 5 to 7
     write("moving-the-number-box", "On the slide master, the slide number box moves from the bottom right to the top right. On slides 2, 3 and 4 the numbers are now at the top right too. Two jobs: first move the box on the master, then show the numbers with Slide Number and Apply to All", p)
 
 
+def pic(name, x, y, w, h):   # one of our drawings, as wide and as high as asked: it can be distorted
+    root = OUT.parent
+    src = next(f for f in (root / "powerpoint-pics" / f"{name}.svg", root / "word-pics" / f"{name}.svg") if f.exists()).read_text(encoding="utf-8")
+    vb = re.search(r'viewBox="([^"]+)"', src)[1]
+    return f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{vb}" preserveAspectRatio="none">{re.sub(r"<title>.*?</title>", "", src[src.index(">", src.index("<svg")) + 1:src.rindex("</svg>")])}</svg>'
+
+
+def head(x1, y1, x2, y2, col, w=6, s=22):   # an arrow like the one in PowerPoint: a line and a triangle whose point is at (x2, y2)
+    n = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / n, (y2 - y1) / n
+    bx, by = x2 - ux * s, y2 - uy * s
+    return f'<path d="M{x1} {y1}L{bx:.1f} {by:.1f}" stroke="{col}" stroke-width="{w}"/><path d="M{x2} {y2}L{bx - uy * s / 2:.1f} {by + ux * s / 2:.1f}L{bx + uy * s / 2:.1f} {by - ux * s / 2:.1f}z" fill="{col}"/>'
+
+
+def callout(x, y, w, h, tx, ty, words, size=22, line=LINE):   # a rectangle with a tip at (tx, ty)
+    dx, dy = tx - x - w / 2, ty - y - h / 2
+    if abs(dy) * w >= abs(dx) * h:
+        a, b, e = (x + w * 7 / 12, x + w * 10 / 12, y + h if dy > 0 else y) if dx > 0 else (x + w * 2 / 12, x + w * 5 / 12, y + h if dy > 0 else y)
+        d = f"M{x} {y}" + (f"L{a} {e}L{tx} {ty}L{b} {e}" if dy < 0 else "") + f"L{x + w} {y}L{x + w} {y + h}" + (f"L{b} {e}L{tx} {ty}L{a} {e}" if dy > 0 else "") + f"L{x} {y + h}z"
+    else:
+        a, b = (y + h * 7 / 12, y + h * 10 / 12) if dy > 0 else (y + h * 2 / 12, y + h * 5 / 12)
+        d = f"M{x} {y}L{x + w} {y}" + (f"L{x + w} {a}L{tx} {ty}L{x + w} {b}" if dx > 0 else "") + f"L{x + w} {y + h}L{x} {y + h}" + (f"L{x} {b}L{tx} {ty}L{x} {a}" if dx < 0 else "") + "z"
+    ls = words if isinstance(words, (list, tuple)) else [words]
+    return [f'<path d="{d}" fill="{PALE}" stroke="{line}" stroke-width="3" stroke-linejoin="round"/>', *[text(x + w / 2, y + h / 2 + size * 0.36 + (k - (len(ls) - 1) / 2) * size * 1.25, t, size=size, bold=True) for k, t in enumerate(ls)]]
+
+
+def yellow(x, y, r=9):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffd500" stroke="#5c4a00" stroke-width="3"/>'
+
+
+def field(x, y, w, s, unit="cm"):   # a box with a number in it
+    return [rect(x, y, w, 34, "#ffffff", "#64748b", 2, 4), left(x + 10, y + 24, s, 19), left(x + w + 8, y + 24, unit, 18)]
+
+
+def table(x, y, w, rows, rh, size, heads=True, fills=None):
+    out, cw = [], w / len(rows[0])
+    for r, row in enumerate(rows):
+        for c, t in enumerate(row):
+            f = (fills or {}).get(r) or ("#156082" if heads and not r else "#ffffff")
+            out += [rect(x + c * cw, y + r * rh, cw, rh, f, "#64748b", 2, 0), text(x + (c + 0.5) * cw, y + r * rh + rh / 2 + size * 0.36, t, size=size, bold=heads and not r, fill="#ffffff" if f == "#156082" else INK)]
+    return out
+
+
+def section_3():
+    # Course page picture
+    write("section-3-objects-on-a-slide", "One slide with a picture of an octopus, a callout box that points at its head, an arrow that points at its arm, and a small table", [
+        rect(14, 14, 452, 312, line=PP, sw=5), left(34, 56, "Meet the octopus", 27, bold=True), pic("octopus", 34, 76, 210, 168), *callout(272, 78, 176, 62, 158, 116, "Hello!", 24), head(330, 200, 236, 200, DARKRED, 6), left(340, 207, "Arm", 23, bold=True), *table(34, 260, 412, [["Arms", "Bones"], ["8", "0"]], 27, 18)], h=340, w=480)
+
+    # 1. The Format pane
+    write("format-pane", "A slide with a penguin, and the Format pane beside it. The pane has a box for the height, a box for the width, a ticked Lock aspect ratio box, a box for the horizontal position and a box for the vertical position", [
+        text(320, 34, "The Format pane", size=27, bold=True), rect(14, 56, 340, 250, line=LINE, sw=4), left(30, 92, "Meet the penguins", 21, bold=True), pic("penguin", 150, 130, 108, 144), f'<rect x="150" y="130" width="108" height="144" fill="none" stroke="{INK}" stroke-width="3"/>',
+        f'<path d="M16 160H146" stroke="{PP}" stroke-width="4"/>', cap(17, 160, "h"), cap(147, 160, "h"), text(82, 150, "15", size=20, bold=True, fill=PP), f'<path d="M236 58V126" stroke="{PP}" stroke-width="4"/>', cap(236, 59, "v"), cap(236, 127, "v"), left(250, 114, "7", 20, bold=True, fill=PP),
+        rect(372, 56, 254, 408, "#f8fafc", LINE, 3, 6), left(388, 88, "Format Picture", 22, bold=True), left(388, 122, "Size", 20, bold=True, fill=PP), left(388, 154, "Height", 19), *field(496, 131, 74, "8"), left(388, 196, "Width", 19), *field(496, 173, 74, "6"),
+        rect(388, 220, 24, 24, "#1d4ed8", "#1d4ed8", 2, 4), f'<path d="M393 232l5 6l9 -12" fill="none" stroke="#ffffff" stroke-width="3.5"/>', left(422, 239, "Lock aspect ratio", 19), left(388, 288, "Position", 20, bold=True, fill=PP), left(388, 320, "Horizontal position", 19), *field(388, 330, 90, "15"), left(388, 394, "Vertical position", 19), *field(388, 404, 90, "7"),
+        box(14, 326, 340, 138, BLUE, rx=10), left(32, 360, "Type the numbers.", 22, bold=True), left(32, 394, "Positions start at the top", 20), left(32, 422, "left corner of the slide.", 20), left(32, 450, "They are in centimetres.", 20)])
+
+    # 1. The lock
+    p = [text(320, 36, "Type a new height: 4 cm", size=27, bold=True)]
+    for x, name, col, w, ok, a, b in ((14, "Lock aspect ratio is on", GREEN, 78, True, "The width changes too.", "The penguin looks right."), (330, "Lock aspect ratio is off", RED, 156, False, "Only the height changes.", "The penguin is distorted.")):
+        p += [text(x + 148, 74, name, size=21, bold=True), rect(x, 88, 296, 268, sw=3), pic("penguin", x + 12, 116, 117, 156), text(x + 70, 300, "8 x 6 cm", size=19), arrow(f"M{x + 134} 196H{x + 164}", width=4), pic("penguin", x + (194 if ok else 172), 194, 58 if ok else 117, 78),
+              text(x + 226, 300, "4 x 3 cm" if ok else "4 x 6 cm", size=19, bold=True), tick(x + 148, 334, ok), box(x, 372, 296, 92, col, rx=10), text(x + 148, 410, a, size=21, bold=True), text(x + 148, 442, b, size=20)]
+    write("lock-aspect-ratio", "The same penguin twice, 8 cm high and 6 cm wide. Both get a new height of 4 cm. With Lock aspect ratio on, the width becomes 3 cm and the penguin looks right. With the lock off, the width stays 6 cm and the penguin is distorted", p)
+
+    # 2. Lines and arrows
+    write("lines-and-arrows", "A blue horizontal line, a green vertical line and a red arrow. The arrow starts at the label Tent and its arrowhead is at the tent. The start of the arrow is next to the words, and the end, with the arrowhead, is next to the thing that it points at", [
+        text(320, 36, "Lines and arrows", size=27, bold=True), f'<path d="M30 84H290" stroke="#0070c0" stroke-width="8"/>', text(160, 118, "Horizontal line: blue, 6 pt", size=20), f'<path d="M350 62V164" stroke="#14532d" stroke-width="4"/>', left(370, 104, "Vertical line:", 20), left(370, 132, "dark green, 3 pt", 20),
+        rect(30, 178, 580, 172, sw=3), left(56, 272, "Our tent", 28, bold=True), head(196, 264, 412, 264, "#b91c1c", 7, 26), f'<path d="M424 326L510 200L596 326z" fill="#ffc000" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/><path d="M484 326L510 262L536 326z" fill="#7c2d12"/>',
+        text(210, 312, "start", size=20, fill="#334155"), text(362, 312, "arrowhead", size=20, bold=True), box(30, 370, 280, 94, BLUE, rx=10), text(170, 406, "Start", size=22, bold=True), text(170, 438, "next to the words", size=20), box(330, 370, 280, 94, GREEN, rx=10), text(470, 406, "Arrowhead", size=22, bold=True), text(470, 438, "next to the real thing", size=20)])
+
+    # 3. Callouts
+    p = [text(320, 36, "Box first, then the tip", size=27, bold=True)]
+    for x, name, (bx, by), (tx, ty) in ((14, "1. Move the box", (30, 104), (76, 196)), (330, "2. Drag the yellow handle", (346, 104), (548, 220))):
+        p += [text(x + 148, 72, name, size=21, bold=True), rect(x, 84, 296, 272, sw=3), pic("giraffe", x + 178, 176, 112, 168), *callout(bx, by, 156, 62, tx, ty, "I eat leaves", 21), yellow(tx, ty)]
+    p += [box(14, 374, 296, 90, BLUE, rx=10), text(162, 410, "The tip moves with it.", size=21, bold=True), text(162, 442, "It points at nothing yet.", size=20), box(330, 374, 296, 90, GREEN, rx=10), text(478, 410, "Now only the tip moves.", size=21, bold=True), text(478, 442, "It points at the giraffe.", size=20)]
+    write("callout-box-then-tip", "Two pictures of the same slide with a giraffe and a callout that says I eat leaves. First, the box is moved to its place, and the tip moves with it and points at nothing. Then the yellow handle is dragged, so that only the tip moves, and it points at the head of the giraffe", p)
+
+    # 4. The Symbol box
+    p = [text(320, 34, "The Symbol box", size=27, bold=True), rect(14, 52, 612, 318, "#f8fafc", LINE, 4, 8), left(34, 90, "Font:", 20), rect(90, 66, 200, 36, "#ffffff", "#64748b", 2, 4), left(102, 91, "(normal text)", 19), left(312, 90, "Subset:", 20), rect(392, 66, 216, 36, "#ffffff", "#64748b", 2, 4), left(404, 91, "Latin-1 Supplement", 19)]
+    for k, t in enumerate("\u00a2\u00a3\u00a5\u00a7\u00a9\u00ae\u00b0\u00b1\u00b2\u00b3\u00bc\u00bd\u00be\u00d7\u00f7\u00b5\u00b6\u00bf"):
+        x, y, on = 34 + k % 9 * 64, 118 + k // 9 * 60, t == "\u00b0"
+        p += [rect(x, y, 62, 58, "#fde7df" if on else "#ffffff", PP if on else "#94a3b8", 5 if on else 2, 2), text(x + 31, y + 40, t, size=30, bold=on)]
+    p += [left(34, 276, "Degree Sign", 21, bold=True), left(250, 276, "Character code:", 20), rect(404, 252, 90, 36, "#ffffff", PP, 4, 4), left(416, 277, "00B0", 20, bold=True), rect(382, 312, 106, 42, PP, PP, 2, 4), text(435, 340, "Insert", size=20, bold=True, fill="#ffffff"), rect(502, 312, 106, 42, "#ffffff", "#64748b", 2, 4), text(555, 340, "Close", size=20),
+          box(14, 384, 296, 82, RED, rx=10), text(140, 434, "20 oC", size=30, bold=True), tick(280, 425, False), box(330, 384, 296, 82, GREEN, rx=10), text(456, 434, "20 \u00b0C", size=30, bold=True), tick(596, 425, True)]
+    write("symbol-box", "The Symbol box in PowerPoint. At the top are the font and the subset Latin-1 Supplement. The degree sign is chosen, and its character code is 00B0. Under the box, 20 with a small letter o and C is wrong, and 20 with the degree sign and C is right", p)
+
+    # 5. From data to a table
+    data = [["Plant", "Price"], ["Basil", "\u20ac2"], ["Mint", "\u20ac3"]]
+    p = [text(320, 36, "From given data to a table", size=27, bold=True)]
+    for k, (name, a, col) in enumerate((("1. Count", "2 columns, 3 rows", BLUE), ("2. Insert", "Insert > Table", AMBER), ("3. Fill in", "Type each word", GREEN), ("4. Check", "Cell by cell", RED))):
+        x, y = 14 + k % 2 * 316, 54 + k // 2 * 210
+        p += [box(x, y, 296, 198, col, rx=10), left(x + 16, y + 34, name, 23, bold=True), left(x + 124, y + 34, a, 19)]
+        if k == 0:
+            p += [rect(x + 40, y + 52, 216, 130, "#ffffff", LINE, 2), *[q for r, row in enumerate(data) for q in (left(x + 66, y + 88 + r * 36, row[0], 22, bold=not r), left(x + 170, y + 88 + r * 36, row[1], 22, bold=not r))]]
+        else:
+            p += table(x + 40, y + 52, 216, [["", ""]] * 3 if k == 1 else data, 43, 22)
+        if k == 3:
+            p += [tick(x + 132 + c * 108, y + 116 + r * 43, True, 11) for r in range(2) for c in range(2)]
+    write("from-data-to-table", "Four steps. 1, count: the data has 2 columns and 3 rows. 2, insert an empty table of that size. 3, fill in: type each word in its cell. 4, check cell by cell against the data", p)
+
+    # 6. The three-part check
+    p = [text(320, 36, "Three checks for every slide", size=27, bold=True)]
+    for k, (name, q1, q2, col) in enumerate((("1. Overlap", "Does an object", "cover any words?", BLUE), ("2. Edges", "Is any part", "off the slide?", AMBER), ("3. Alt text", "Can a screen reader", "say what it shows?", GREEN))):
+        y = 58 + k * 138
+        p += [box(14, y, 612, 126, col, rx=10), left(270, y + 40, name, 24, bold=True), left(270, y + 72, q1, 21), left(270, y + 100, q2, 21)]
+        if k == 0:
+            p += [rect(34, y + 12, 180, 102, sw=3), left(46, y + 40, "\u2022 Keep calm", 19), left(46, y + 68, "\u2022 Call for help", 19), rect(96, y + 50, 104, 52, "#ffc000", INK, 3)]
+        elif k == 1:
+            p += [rect(34, y + 12, 180, 102, sw=3), left(46, y + 40, "First aid", 20, bold=True), pic("apple", 176, y + 50, 66, 60)]
+        else:
+            p += [pic("dog", 34, y + 12, 178, 102), f'<rect x="34" y="{y + 12}" width="178" height="102" fill="none" stroke="{LINE}" stroke-width="3"/>', rect(484, y + 14, 130, 98, "#ffffff", LINE, 3, 8), text(549, y + 44, "A brown", size=19), text(549, y + 70, "dog on", size=19), text(549, y + 96, "the grass", size=19)]
+    write("three-checks", "Three checks for every slide. 1, overlap: does an object cover any words? The picture shows a yellow box on top of a bullet. 2, edges: is any part off the slide? The picture shows an apple that hangs over the edge. 3, alt text: can a screen reader say what it shows? The picture shows a dog with the words A brown dog on the grass", p)
+
+
 section_1()
 section_2()
 section_2b()
+section_3()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

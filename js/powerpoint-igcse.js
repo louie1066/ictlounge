@@ -30,7 +30,17 @@
      lookWords(); "Not bold" takes bold away, "Theme look" takes all of it away), "[Master, background: Pale Yellow]",
    "[Master, Line: Dark Blue, 3 pt, 29.21 cm wide, 2.33 cm from the left, 17.4 cm from the top]", "[Master, Logo: Lighthouse, 2 cm high, 0.5 cm from the left, 16.9 cm from the top]" (it comes on the master if it is not there)
    and "[Master, Slide number box: 0 cm from the top]".
-   Slides that are only shown (questions, notes): generate.py writes the master as data-ppt-ma on the slide, and showMasters() draws it. */
+   Slides that are only shown (questions, notes): generate.py writes the master as data-ppt-ma on the slide, and showMasters() draws it.
+
+   3. Objects on a slide (Section 3)
+   New kinds of shape in "pics": line, arrow, crect, cround and coval (callouts). They work like the shapes of PowerPoint Basic. A line can be 0 cm high or wide. Its own keys: fx and fy: it starts at the right or at the
+   bottom, hd: "start", "end" or "" (the arrowhead; an arrow has "end"). A callout has its tip at tx and ty, as part of its width and height (1.125 is just under it), so the tip moves when the callout moves, as in PowerPoint.
+   More keys: lk: Lock aspect ratio (on for pictures, off for the rest), alt and deco for shapes and tables, and for tables sh (shading: a key of PAINTS for each cell) and va ("m" or "b" for each cell).
+   Tools: "exact" the Format pane, "arrows" arrowheads and flip, "symbol" the Symbol box, "tshade" cell shading and "tvalign" vertical alignment, both with a Select menu. "alt" works for shapes and tables too.
+   Solution lines: "[Insert Rectangular Callout on slide 1: Hello]", "[Insert Arrow on slide 1]", "[Shape Arrow 2, slide 1: Outline Dark Red, Weight 3 pt, 6 cm wide, Arrowhead at the start, Flip Horizontal]",
+     "[Shape Rectangular Callout 1, slide 1: Tip 9 cm from the left and 7 cm from the top]" (after its size and place), "[Change Table 1, slide 1: Shading row 1 Pale Yellow, Align Middle table]", "[Alt text Arrow 2, slide 1: ...]"
+     and "[Symbol \u00b0 (00B0), slide 2]", which only tells the learner what to do. The symbol itself is in the words.
+   Checks: exact, points, tidy, alttext and cells, see CHECKS. */
 (function () {
   "use strict";
 
@@ -367,10 +377,334 @@
     return { el: el, toggle: toggle, draw: draw, isOn: function () { return on; } };
   }
 
+  /* ---------- 3. Objects on a slide ---------- */
+  var SW = 33.87, SH = 19.05;
+  // The new kinds of shape, as in SHAPES of js/powerpoint-course.js: the name, the size it starts with (cm) and the part that holds the words. generate.py has the same list (PPT_MORE_SHAPES)
+  var SHAPES = { line: ["Line", 8, 0, [0, 0, 1, 1]], arrow: ["Arrow", 8, 0, [0, 0, 1, 1]], crect: ["Rectangular Callout", 8, 4, [0, 0, 1, 1]], cround: ["Rounded Callout", 8, 4, [0.03, 0.03, 0.97, 0.97]], coval: ["Oval Callout", 8, 5, [0.146, 0.146, 0.854, 0.854]] };
+  var TIP = [0.292, 1.125], HEADS = { "": "No arrowhead", start: "Arrowhead at the start", end: "Arrowhead at the end" };   // TIP: where the tip of a new callout is, as part of its width and height
+  var TOOLS = ["exact", "arrows", "tshade", "tvalign"];
+  function cm2(n) { return Math.round(n * 100) / 100; }
+  function isLine(o) { return !!o && (o.shape === "line" || o.shape === "arrow"); }
+  function isCall(o) { return !!o && /^c(rect|round|oval)$/.test(o.shape || ""); }
+  function headOf(o) { return o.hd === undefined ? o.shape === "arrow" ? "end" : "" : o.hd; }
+  function tipOf(o) { return { x: o.x + (o.tx === undefined ? TIP[0] : o.tx) * o.w, y: o.y + (o.ty === undefined ? TIP[1] : o.ty) * o.h }; }   // in cm on the slide
+  function endsOf(o) { return [{ x: o.fx ? o.x + o.w : o.x, y: o.fy ? o.y + o.h : o.y }, { x: o.fx ? o.x : o.x + o.w, y: o.fy ? o.y : o.y + o.h }]; }   // where a line starts and where it ends
+  function lockOf(o) { return o.lk === undefined ? !!o.pic : o.lk; }
+
+  function grid(v, t, good) {   // shading or vertical alignment of every cell, or undefined when it is all the usual one
+    if (!Array.isArray(v) || v.length !== t.length || !v.every(function (r) { return Array.isArray(r) && r.length === t[0].length && r.every(function (x) { return !x || good(x); }); })) { return undefined; }
+    return v.some(function (r) { return r.some(Boolean); }) ? v.map(function (r) { return r.map(function (x) { return x || ""; }); }) : undefined;
+  }
+  /* What only this course knows about an object. It is kept only when it is not the usual thing, so old saved work and PowerPoint Basic stay as they were. o: the new object, q: what it is made of */
+  function keep(o, q) {
+    var n3 = function (v) { return Math.round(v * 1000) / 1000; };
+    if (typeof q.lk === "boolean" && q.lk !== !!o.pic) { o.lk = q.lk; }
+    if (!o.pic && !o.chart) { if (q.deco === true) { o.deco = true; } else if (q.alt) { o.alt = String(q.alt).slice(0, 250); } }
+    if (isLine(o)) {
+      o.fill = o.text = "";
+      if (q.fx) { o.fx = true; }
+      if (q.fy) { o.fy = true; }
+      if (q.hd in HEADS && q.hd !== (o.shape === "arrow" ? "end" : "")) { o.hd = q.hd; }
+    }
+    if (isCall(o) && isFinite(q.tx) && isFinite(q.ty) && (n3(q.tx) !== TIP[0] || n3(q.ty) !== TIP[1])) { o.tx = n3(q.tx); o.ty = n3(q.ty); }
+    if (o.table) {
+      var sh = grid(q.sh, o.table, function (x) { return !!ppt().PAINTS[x]; }), va = grid(q.va, o.table, function (x) { return x === "m" || x === "b"; });
+      if (sh) { o.sh = sh; }
+      if (va) { o.va = va; }
+    }
+    return o;
+  }
+  function extra(p) {   // the same things from a lesson or from saved work, or null
+    var out = {}, any = false;
+    ["lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "sh", "va"].forEach(function (k) { if (p[k] !== undefined && !(p.pic && (k === "alt" || k === "deco")) && !p.chart) { out[k] = p[k]; any = true; } });
+    if (p.table && out.sh === undefined && out.va === undefined && !out.alt && out.lk === undefined && !out.deco) { any = false; }
+    return any ? out : null;
+  }
+  function fresh(o) { return isLine(o) ? { line: "teal", wt: 1 } : {}; }   // a new line is thin, as in PowerPoint
+
+  function span(o) {   // a line can be as thin as 0 cm. -> the smallest and the biggest places it can have
+    o.w = Math.max(0, Math.min(60, o.w));
+    o.h = Math.max(0, Math.min(60, o.h));
+    if (o.w + o.h < 0.2) { o.w = 0.2; }
+    o.x = Math.max(Math.min(0, 1 - o.w), Math.min(Math.max(SW - 1, SW - o.w), o.x));
+    o.y = Math.max(Math.min(0, 1 - o.h), Math.min(Math.max(SH - 1, SH - o.h), o.y));
+  }
+
+  /* The drawings, in cm. ppt_more_outline() in generate.py is the same */
+  function N(v) { return String(Math.round(v * 100) / 100); }
+  function outline(k, w, h, o) {
+    if (k === "line" || k === "arrow") { return linePath(o || { shape: k, x: 0, y: 0, w: w, h: h, wt: 2.25 }); }
+    var tx = o && o.tx !== undefined ? o.tx : TIP[0], ty = o && o.ty !== undefined ? o.ty : TIP[1], dx = (tx - 0.5) * w, dy = (ty - 0.5) * h, tip = N(tx * w) + " " + N(ty * h);
+    if (k === "coval") {   // the tip comes out of the oval, 11 degrees to each side
+      var a = Math.atan2(dy * w, dx * h), at = function (t) { return N(w / 2 + w / 2 * Math.cos(t)) + " " + N(h / 2 + h / 2 * Math.sin(t)); };
+      return "M" + at(a + 0.192) + "A" + N(w / 2) + " " + N(h / 2) + " 0 1 1 " + at(a - 0.192) + "L" + tip + "Z";
+    }
+    var r = k === "cround" ? Math.min(w, h) / 6 : 0, flat = Math.abs(dy) >= Math.abs(dx * h / w), side = flat ? dy < 0 ? 0 : 2 : dx > 0 ? 1 : 3;   // the side that the tip comes out of: 0 top, 1 right, 2 bottom, 3 left
+    var p1 = (flat ? dx : dy) > 0 ? 7 / 12 : 2 / 12, p2 = (flat ? dx : dy) > 0 ? 10 / 12 : 5 / 12;
+    var bend = function (x, y) { return r ? "A" + N(r) + " " + N(r) + " 0 0 1 " + N(x) + " " + N(y) : ""; };
+    return "M" + N(r) + " 0" + (side === 0 ? "L" + N(w * p1) + " 0L" + tip + "L" + N(w * p2) + " 0" : "") + "L" + N(w - r) + " 0" + bend(w, r) + (side === 1 ? "L" + N(w) + " " + N(h * p1) + "L" + tip + "L" + N(w) + " " + N(h * p2) : "") + "L" + N(w) + " " + N(h - r) + bend(w - r, h) +
+      (side === 2 ? "L" + N(w * p2) + " " + N(h) + "L" + tip + "L" + N(w * p1) + " " + N(h) : "") + "L" + N(r) + " " + N(h) + bend(0, h - r) + (side === 3 ? "L0 " + N(h * p2) + "L" + tip + "L0 " + N(h * p1) : "") + "L0 " + N(r) + bend(r, 0) + "Z";
+  }
+  function linePath(o) {   // a line and its arrowhead, from the top left corner of the object. The head is a triangle of 4.5 times the weight, and its point ends exactly at the end of the line
+    var e = endsOf(o), a = { x: e[0].x - o.x, y: e[0].y - o.y }, b = { x: e[1].x - o.x, y: e[1].y - o.y }, hd = headOf(o), at = hd === "start" ? a : b, from = hd === "start" ? b : a;
+    var long = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y)) || 1, ux = (at.x - from.x) / long, uy = (at.y - from.y) / long, pen = o.wt * PT, s = Math.min(long, Math.max(o.wt, 2.25) * 4.5 * PT), tip = pen / 2;
+    var P = function (back, out) { return N(at.x - ux * back - uy * out) + " " + N(at.y - uy * back + ux * out); };
+    if (!hd) { return "M" + N(a.x) + " " + N(a.y) + "L" + N(b.x) + " " + N(b.y); }
+    return "M" + N(from.x) + " " + N(from.y) + "L" + P(s, 0) + "M" + P(tip, 0) + "L" + P(s, s / 2 - pen / 2) + "L" + P(s, pen / 2 - s / 2) + "Z";
+  }
+  function said(o, words, name) { return o.deco ? ' aria-hidden="true"' : o.alt ? ' role="img" aria-label="' + esc(o.alt) + '"' : words ? ' aria-hidden="true"' : ' role="img" aria-label="' + name + '"'; }
+  function inside(o) {   // the drawing of a line. The clear line under it is wider, so that a finger can hit it. A line of 0 cm high has no box to draw in, so the drawing is 1 cm bigger at every side
+    var P = ppt().PAINTS, c = o.line ? P[o.line][1] : "none", d = linePath(o), q = function (v) { return Math.round(v / SW * 10000) / 100; };
+    return '<svg class="ppt-lineart" viewBox="-1 -1 ' + N(o.w + 2) + " " + N(o.h + 2) + '"' + said(o, false, SHAPES[o.shape][0]) + ' style="left:' + q(-1) + "cqw;top:" + q(-1) + "cqw;width:" + q(o.w + 2) + "cqw;height:" + q(o.h + 2) + 'cqw"><path class="ppt-hit" d="' + d + '"/><path d="' + d + '" fill="' + c + '" stroke="' + c + '" stroke-width="' + cm2(o.wt * PT) + '" stroke-linejoin="round"/></svg>';
+  }
+  function dark(hex) { var c = [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16); }); return c[0] * 0.299 + c[1] * 0.587 + c[2] * 0.114 < 140; }
+  function cellStyle(o, r, c) {   // ppt_cell_style() in generate.py is the same. The words turn white or dark, so that they are easy to read: simpler than PowerPoint
+    var s = o.sh && o.sh[r][c] ? ppt().PAINTS[o.sh[r][c]][1] : "", v = o.va ? o.va[r][c] : "";
+    s = (s ? "background:" + s + ";color:" + (dark(s) ? "#ffffff" : "#1f1f1f") + ";" : "") + (v ? "align-content:" + (v === "m" ? "center" : "end") : "");
+    return s ? ' style="' + s + '"' : "";
+  }
+  function movedCells(t, n, what, r, c) {   // after a row or a column came or went: the shading and the vertical alignment go with their cells
+    var out = {};
+    ["sh", "va"].forEach(function (k) {
+      if (!t[k]) { return; }
+      var l = t[k].map(function (x) { return x.slice(); });
+      if (what === "above" || what === "below") { l.splice(what === "below" ? r + 1 : r, 0, l[r].slice()); }
+      else if (what === "delrow") { l.splice(r, 1); }
+      else { l.forEach(function (x) { if (what === "delcol") { x.splice(c, 1); } else { x.splice(what === "right" ? c + 1 : c, 0, x[c]); } }); }
+      out[k] = l;
+    });
+    return Object.assign({}, n, out);
+  }
+  function inScope(scope, cell, r, c) { return scope === "all" || (scope === "row" ? r === cell[0] : scope === "col" ? c === cell[1] : r === cell[0] && c === cell[1]); }
+  function setCells(t, key, v, scope, cell) {   // -> what changes in the table
+    var out = {};
+    out[key] = t.table.map(function (row, r) { return row.map(function (x, c) { return inScope(scope, cell, r, c) ? v : t[key] ? t[key][r][c] : ""; }); });
+    return out;
+  }
+
+  /* Dragging: the ends of a line, and the tip of a callout. -> what changes in the object */
+  function pulled(o, d, dx, dy, straight) {
+    if (d === "tip") { var t = tipOf(o); return { tx: (t.x + dx - o.x) / o.w, ty: (t.y + dy - o.y) / o.h }; }
+    var e = endsOf(o), west = /w/.test(d), north = /n/.test(d), i = (e[0].x < e[1].x || e[0].x === e[1].x && !o.fx) === west && (e[0].y < e[1].y || e[0].y === e[1].y && !o.fy) === north ? 0 : 1, a = e[1 - i], b = { x: e[i].x + dx, y: e[i].y + dy }, w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y);
+    if (straight || h < 0.3 || w < 0.3) { if (w >= h) { b.y = a.y; } else { b.x = a.x; } }   // Shift keeps it straight. Without Shift, a line that is almost straight becomes straight
+    e[i] = b;
+    return fromEnds(e);
+  }
+  function fromEnds(e) { return { x: Math.min(e[0].x, e[1].x), y: Math.min(e[0].y, e[1].y), w: Math.abs(e[0].x - e[1].x), h: Math.abs(e[0].y - e[1].y), fx: e[0].x > e[1].x, fy: e[0].y > e[1].y }; }
+  function flipped(o, down) {   // Flip Horizontal or Flip Vertical. A line that goes straight down has no left and right, so nothing changes there
+    if (isLine(o)) { return down ? { fy: !o.fy } : { fx: !o.fx }; }
+    return down ? { tx: o.tx === undefined ? TIP[0] : o.tx, ty: 1 - (o.ty === undefined ? TIP[1] : o.ty) } : { tx: 1 - (o.tx === undefined ? TIP[0] : o.tx), ty: o.ty === undefined ? TIP[1] : o.ty };
+  }
+  function dress(frame, p) {   // the frame around a line has a handle at each end, and the frame around a callout has the yellow handle
+    var e = isLine(p) && endsOf(p), h = frame.querySelector(".ppt-h-tip"), t = isCall(p) && tipOf(p);
+    frame.classList.toggle("is-line", !!e);
+    frame.classList.toggle("is-rising", !!e && (e[0].x < e[1].x) !== (e[0].y < e[1].y) && p.w > 0 && p.h > 0);
+    frame.classList.toggle("is-callout", !!t);
+    if (t) { h.style.left = cut((t.x - p.x) / p.w * 100) + "%"; h.style.top = cut((t.y - p.y) / p.h * 100) + "%"; h.setAttribute("aria-label", "Yellow handle: the tip of the callout. The arrow keys move it."); }
+    if (h) { h.hidden = !t; }
+  }
+
+  // Solution lines: words that js/powerpoint-course.js does not know. -> what changes in the object, or null
+  function shapeWord(o, w) {
+    var m = /^Tip ([\d.]+) cm from the left and ([\d.]+) cm from the top$/.exec(w), h = Object.keys(HEADS).filter(function (k) { return HEADS[k] === w; })[0];
+    return m && isCall(o) ? { tx: (m[1] - o.x) / o.w, ty: (m[2] - o.y) / o.h } : h !== undefined && isLine(o) ? { hd: h } : /^Flip (Horizontal|Vertical)$/.test(w) ? flipped(o, /V/.test(w)) : null;
+  }
+  function tableWord(t, w) {   // "Shading row 1 Pale Yellow", "Align Middle table"
+    var m = /^(?:Shading (?:(row|column) (\d)|(table)) (.+)|Align (Top|Middle|Bottom) (?:(row|column) (\d)|(table)))$/.exec(w), P = ppt().PAINTS, k, one, n;
+    if (!m) { return null; }
+    one = m[1] || m[6]; n = Number(m[2] || m[7] || 1) - 1;
+    k = m[4] && Object.keys(P).filter(function (x) { return P[x][0] === m[4]; })[0];
+    if (m[4] && !k) { return null; }
+    return setCells(t, k ? "sh" : "va", k || { Top: "", Middle: "m", Bottom: "b" }[m[5]], one === "row" ? "row" : one ? "col" : "all", [n, n]);
+  }
+
+  /* The Symbol box. About 30 symbols in 4 subsets, with their names and codes. Any other code works too */
+  var SYMBOLS = {
+    "Latin-1 Supplement": ["\u00a9 Copyright sign", "\u00ae Registered sign", "\u00b0 Degree sign", "\u00b1 Plus-minus sign", "\u00d7 Multiplication sign", "\u00f7 Division sign", "\u00bd One half", "\u00bc One quarter", "\u00be Three quarters", "\u00b2 Squared", "\u00b3 Cubed", "\u00a3 Pound sign", "\u00a5 Yen sign", "\u00a2 Cent sign", "\u00a7 Section sign"],
+    "Currency Symbols": ["\u20ac Euro sign", "\u20b9 Indian rupee sign", "\u20a9 Won sign", "\u20ba Turkish lira sign", "\u20bd Rouble sign"],
+    Arrows: ["\u2190 Leftwards arrow", "\u2191 Upwards arrow", "\u2192 Rightwards arrow", "\u2193 Downwards arrow"],
+    "Mathematical Operators": ["\u221a Square root", "\u221e Infinity", "\u2248 Almost equal to", "\u2260 Not equal to", "\u2264 Less than or equal to", "\u2265 Greater than or equal to"]
+  };
+  function codeOf(ch) { return ("000" + ch.charCodeAt(0).toString(16).toUpperCase()).slice(-4); }
+  function charOf(code) {   // "00B0" -> the degree sign. "": not a code of something you can see
+    var t = String(code).trim().replace(/^U\+/i, ""), n = /^[0-9a-f]{2,4}$/i.test(t) ? parseInt(t, 16) : 0, c = n ? String.fromCharCode(n) : "";
+    return n > 32 && !/[\u007f-\u00a0\u00ad\u0300-\u036f\u200b-\u200f\u2028-\u202f\u2060-\u206f\ud800-\uf8ff\ufeff]/.test(c) ? c : "";
+  }
+  /* kit: elx, button, say, open(title), close(), where(): the place of the cursor as {el, put(ch)}, or null */
+  function symbolBox(kit) {
+    var spot = kit.where(), elx = kit.elx, row = elx("div", "ppt-symbar"), grid1 = elx("div", "ppt-symbols"), name = elx("p", "ppt-symname"), keys = elx("p", "wd-savebox-buttons"), pick = "", sub, code;
+    if (!spot) { kit.say("Click in the words first, at the place where the symbol goes. Then choose Symbol.", true); return; }
+    kit.open("Symbol");
+    function field(label, el) { var l = elx("label", "wd-cmbox"); l.appendChild(elx("span", null, label)); l.appendChild(el); row.appendChild(l); return el; }
+    sub = field("Subset", elx("select", "ppt-symsub"));
+    Object.keys(SYMBOLS).forEach(function (k) { var o = elx("option", null, k); o.value = k; sub.appendChild(o); });
+    code = field("Character code", elx("input", "ppt-symcode"));
+    code.type = "text"; code.maxLength = 6; code.autocomplete = "off"; code.spellcheck = false;
+    grid1.setAttribute("role", "group");
+    name.setAttribute("role", "status");
+    function list() {
+      grid1.textContent = "";
+      grid1.setAttribute("aria-label", "Symbols: " + sub.value);
+      SYMBOLS[sub.value].forEach(function (x) { var b = kit.button("ppt-symbol", x.charAt(0), function () { choose(x.charAt(0)); }); b.title = x.slice(2); b.setAttribute("aria-label", x.slice(2)); b.setAttribute("data-symbol", x.charAt(0)); b.addEventListener("dblclick", go); grid1.appendChild(b); });
+    }
+    function mark() { Array.prototype.forEach.call(grid1.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-symbol") === pick)); }); }
+    function choose(ch, typed) {
+      var its = "";
+      Object.keys(SYMBOLS).forEach(function (k) { SYMBOLS[k].forEach(function (x) { if (x.charAt(0) === ch) { its = x.slice(2); if (sub.value !== k) { sub.value = k; list(); } } }); });
+      pick = ch;
+      mark();
+      if (!typed) { code.value = ch && codeOf(ch); }
+      name.textContent = ch ? ch + "  " + (its || "Character") + ", code " + codeOf(ch) : typed ? "Type a code of 4 letters and numbers, such as 00B0." : "";
+    }
+    function go() {
+      if (!pick) { name.textContent = "Choose a symbol first."; return; }
+      if (spot.put(pick)) { kit.say("The symbol " + pick + " is in your words."); name.textContent = pick + " is in. Click Close when you are ready."; } else { kit.close(); kit.say("Click in the words first, at the place where the symbol goes.", true); }
+    }
+    sub.addEventListener("change", function () { list(); mark(); });
+    code.addEventListener("input", function () { choose(charOf(code.value), true); });
+    code.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
+    list();
+    keys.appendChild(kit.button("quiz-button ppt-symbol-ok", "Insert", go));
+    keys.appendChild(kit.button("quiz-button pdf-secondary ppt-symbol-close", "Close", function () { kit.close(); spot.back(); }));
+    [row, grid1, name, keys].forEach(function (x) { kit.box.appendChild(x); });
+    choose("");
+  }
+
+  /* The Format pane: exact size and position, and Lock aspect ratio. It stays open while the learner clicks other objects. kit: elx, button, say, at(): the object, put(object, words), with(object, changes), name(object), desk, app */
+  function formatPane(kit) {
+    var elx = kit.elx, el = elx("div", "ppt-pane ppt-fpane"), F = {}, note = elx("p", "ppt-pane-note"), box = elx("div", "ppt-ffields"), tick = elx("label", "wd-tick"), lock = elx("input"), head = elx("p", "ppt-panel-head"), title = elx("span");
+    var LABEL = { h: "Height", w: "Width", x: "Horizontal position", y: "Vertical position" };
+    el.hidden = true;
+    el.setAttribute("role", "group");
+    el.setAttribute("aria-label", "Format pane: size and position");
+    head.appendChild(title);
+    head.appendChild(kit.button("ppt-panel-done ppt-fpane-close", "Close", function () { toggle(); }));
+    ["h", "w", "lock", "x", "y"].forEach(function (k) {
+      if (k === "lock") { lock.type = "checkbox"; lock.className = "ppt-lock"; tick.appendChild(lock); tick.appendChild(elx("span", null, "Lock aspect ratio")); box.appendChild(tick); return; }
+      var l = elx("label", "wd-cmbox"), i = elx("input");
+      i.type = "text"; i.inputMode = "decimal"; i.autocomplete = "off"; i.maxLength = 6;
+      i.setAttribute("data-cm", k);
+      [elx("span", null, LABEL[k]), i, elx("span", null, "cm")].forEach(function (x) { l.appendChild(x); });
+      i.addEventListener("focus", function () { i.select(); });
+      i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); set(k, i); i.select(); } });
+      i.addEventListener("change", function () { set(k, i); });
+      box.appendChild(l);
+      F[k] = i;
+    });
+    lock.addEventListener("change", function () { var p = kit.at(); if (p) { kit.put(kit["with"](p, { lk: lock.checked }), "Lock aspect ratio is " + (lock.checked ? "on: height and width change together." : "off: height and width change one at a time.")); } });
+    [head, box, note].forEach(function (x) { el.appendChild(x); });
+    function set(k, i) {
+      var p = kit.at(), t = i.value.trim().replace(",", ".").replace(/ *cm$/i, ""), v = Math.round(Number(t) * 100) / 100, size = k === "w" || k === "h", low = size ? isLine(p) ? 0 : 1 : -30, c = {}, n;
+      if (!p || t === String(p[k])) { sync(); return; }
+      if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t) || v < low || v > (size ? 60 : 40)) { sync(); kit.say(size ? "Type a size from " + low + " to 60 cm." : "Type a position in cm, such as 3 or 6.5.", true); return; }
+      c[k] = v;
+      if (size && lockOf(p) && p.w && p.h) { c[k === "w" ? "h" : "w"] = k === "w" ? v * p.h / p.w : v * p.w / p.h; }
+      n = kit["with"](p, c);
+      kit.put(n, Math.abs(n[k] - v) > 0.005 ? (p.table && k === "w" ? "The table cannot be so narrow. " : "That is too far: the object would leave the slide. ") + LABEL[k] + ": " + n[k] + " cm." : kit.name(n) + ": " + (size ? cm2(n.h) + " cm high and " + cm2(n.w) + " cm wide." : n[k] + MEASURES[k] + "."));
+      sync();
+    }
+    function sync() {   // called after every change
+      if (el.hidden) { return; }
+      var p = kit.at(), one = !!p && !p.many;
+      kit.desk.classList.toggle("is-side", kit.desk.clientWidth >= 760);
+      title.textContent = "Format " + (!one ? "" : p.pic ? "Picture: " : p.table ? "Table: " : p.chart ? "Chart: " : "Shape: ") + (one ? kit.name(p) : "pane");
+      Object.keys(F).forEach(function (k) { F[k].disabled = !one || k === "h" && (!!p.table || p.shape === "text"); F[k].value = one ? String(cm2(p[k])) : ""; });
+      lock.disabled = !one || !!p.table || p.shape === "text";
+      lock.checked = one && lockOf(p);
+      note.textContent = !p ? "Click an object on the slide to see its size and its position." : !one ? "Select only one object to type its size and its position." : p.table ? "The height of a table follows its words. Positions are from the top left corner of the slide." : "Positions are from the top left corner of the slide. The slide is 33.87 cm wide and 19.05 cm high.";
+    }
+    function toggle() { el.hidden = !el.hidden; kit.app.querySelectorAll(".ppt-pb-exact").forEach(function (b) { b.setAttribute("aria-pressed", String(!el.hidden)); }); if (el.hidden) { kit.desk.classList.remove("is-side"); kit.back(); } else { sync(); el.scrollIntoView({ block: "nearest" }); } }
+    if (typeof ResizeObserver !== "undefined") { new ResizeObserver(function () { if (!el.hidden) { kit.desk.classList.toggle("is-side", kit.desk.clientWidth >= 760); } }).observe(kit.desk); }
+    return { el: el, toggle: toggle, sync: sync };
+  }
+
   /* Checks. t: helpers of js/powerpoint-course.js. -> "" when all is well, or what is wrong */
   function objWord(p, v) { return p === "c" ? wordFor("c", v) : p === "n" ? "the picture " + ppt().PICS[v][0] : v / 100 + (p === "wt" ? " pt" : MEASURES[p]); }
   function onTop(p, q) { return p.x + 0.05 < q.x + q.w && q.x + 0.05 < p.x + p.w && p.y + 0.05 < q.y + q.h && q.y + 0.05 < p.y + p.h; }
+  function along(o) { var e = endsOf(o), out = []; for (var i = 0; i <= 40; i++) { out.push({ x: e[0].x + (e[1].x - e[0].x) * i / 40, y: e[0].y + (e[1].y - e[0].y) * i / 40 }); } return out; }   // places on a line
+  function inArea(p, a) { return p.x > a.x + 0.05 && p.x < a.x + a.w - 0.05 && p.y > a.y + 0.05 && p.y < a.y + a.h - 0.05; }
+  function best(c, st, t, fn) {   // what is wrong with the best of the objects "of" on slide "slide", or ""
+    var s = st.slides[c.slide - 1], l = t.find(s, c.of).map(function (i) { return fn(s.pics[i]); });
+    return !l.length ? "is not on slide " + c.slide + " yet" : l.indexOf("") >= 0 ? "" : l[l.length - 1];
+  }
   var CHECKS = {
+    /* Section 3. "exact": one of the objects "of" (see findObjs) has the size and the position "w", "h", "x", "y" (in cm, right to 0.05), the words "says", the "fill", the "line" (a list is fine) and the weight "wt" */
+    exact: function (c, st, t) {
+      return best(c, st, t, function (o) {
+        var bad = "", P = ppt().PAINTS;
+        if (c.says && t.strict(o.text || "") !== t.strict(c.says)) { return o.text ? "says " + t.shown(o.text) : "has no words yet"; }
+        ["h", "w", "x", "y"].forEach(function (k) { if (!bad && k in c && Math.abs(o[k] - c[k]) > 0.0501) { bad = "is " + cm2(o[k]) + MEASURES[k].replace("cm wide", o.h || !isLine(o) ? "cm wide" : "cm long") + ". It should be " + c[k] + " cm"; } });
+        if (bad) { return bad; }
+        if ("fill" in c && [].concat(c.fill).indexOf(o.fill) < 0) { return o.fill ? "has the fill " + P[o.fill][0] : "has no fill"; }
+        if ("line" in c && [].concat(c.line).indexOf(o.line) < 0) { return o.line ? "has the colour " + P[o.line][0] : "has no colour"; }
+        if ("wt" in c && [].concat(c.wt).indexOf(o.wt) < 0) { return "has the weight " + o.wt + " pt"; }
+        return c.straight && o.w && o.h ? "is not straight yet" : c.whole && o.pic && ppt().isStretched(o) ? "is still distorted" : "";
+      });
+    },
+    /* "points": the tip of a callout, or the end of an arrow that has the arrowhead, is inside the part "part" ([left, top, right, bottom], from 0 to 1) of the object "to", or of the area "at" [x, y, w, h] in cm.
+       "from": the other end of an arrow is near this object */
+    points: function (c, st, t) {
+      var s = st.slides[c.slide - 1], goal = c.to ? t.find(s, c.to).map(function (i) { return s.pics[i]; })[0] : null, a = c.at || goal && [goal.x, goal.y, goal.w, goal.h], q = c.part || [0, 0, 1, 1];
+      if (!a) { return "Something is not on slide " + c.slide + " any more"; }
+      var x0 = a[0] + a[2] * q[0] - 0.25, x1 = a[0] + a[2] * q[2] + 0.25, y0 = a[1] + a[3] * q[1] - 0.25, y1 = a[1] + a[3] * q[3] + 0.25, hit = function (p) { return p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1; };
+      return best(c, st, t, function (o) {
+        if (isCall(o)) { return hit(tipOf(o)) ? "" : "does not point at the right place yet"; }
+        var hd = headOf(o), e = endsOf(o), head = e[hd === "start" ? 0 : 1], tail = e[hd === "start" ? 1 : 0], near = c.from && t.find(s, c.from).map(function (i) { return s.pics[i]; })[0];
+        if (!hd) { return "has no arrowhead"; }
+        if (!hit(head)) { return hit(tail) ? "points the wrong way" : "does not end at the right place yet"; }
+        return near && Math.max(near.x - tail.x, tail.x - near.x - near.w, near.y - tail.y, tail.y - near.y - near.h) > 1.5 ? "does not start next to its words" : "";
+      });
+    },
+    /* "tidy": on slide "slide", or on every slide, no object covers words or another object, and nothing is off the slide. A line, an arrow and the tip of a callout may touch a picture or a shape */
+    tidy: function (c, st, t) {
+      var wrong = "";
+      st.slides.some(function (s, i) {
+        if (c.slide && c.slide !== i + 1) { return false; }
+        var words = t.boxes(s).filter(function (b) { return s.text[b].trim(); }).map(function (b) { return { a: t.area(s, b), name: b === "title" ? "the title" : b === "subtitle" ? "the subtitle" : "the bullets" }; });
+        s.pics.some(function (o, k) {
+          var name = "On slide " + (i + 1) + ", " + ppt().objName(o), pts = isLine(o) ? along(o) : isCall(o) ? [tipOf(o)] : [], off = o.x < -0.05 || o.y < -0.05 || o.x + o.w > SW + 0.05 || o.y + o.h > SH + 0.05 || pts.some(function (p) { return p.x < -0.05 || p.y < -0.05 || p.x > SW + 0.05 || p.y > SH + 0.05; });
+          if (off) { wrong = name + " goes off the slide"; return true; }
+          var over = function (a) { return isLine(o) ? pts.some(function (p) { return inArea(p, a); }) : onTop(o, a) || pts.some(function (p) { return inArea(p, a); }); };
+          words.some(function (w) { if (over(w.a)) { wrong = name + " covers " + w.name; } return !!wrong; });
+          if (wrong) { return true; }
+          s.pics.some(function (q, n) {
+            if (n === k || q.grp && q.grp === o.grp || isLine(q)) { return false; }
+            var hasWords = !!q.table || !!q.chart || !!(q.text || "").trim();
+            if (isLine(o) ? hasWords && pts.some(function (p) { return inArea(p, q); }) : onTop(o, q) || isCall(o) && hasWords && inArea(tipOf(o), q)) { wrong = name + " and " + ppt().objName(q) + " are on top of each other"; }
+            return !!wrong;
+          });
+          return !!wrong;
+        });
+        return !!wrong;
+      });
+      return wrong;
+    },
+    // "alttext": the object "of" has the alt text "is" (word for word, but capital letters and a full stop do not matter), or at least "min" words, or it is marked as decorative ("deco": true)
+    alttext: function (c, st, t) {
+      return best(c, st, t, function (o) {
+        var a = o.alt || "", n = a.split(/\s+/).filter(Boolean).length, flat = function (x) { return t.strict(x).toLowerCase().replace(/\s+/g, " ").replace(/[.!]+$/, ""); };
+        if (c.deco) { return o.deco ? "" : "is not marked as decorative"; }
+        if (o.deco) { return "is marked as decorative"; }
+        if (!n) { return "has no alt text"; }
+        return c.is && flat(a) !== flat(c.is) ? "has the alt text " + t.shown(a) : c.min && n < c.min ? "has very short alt text" : "";
+      });
+    },
+    /* "cells": the table on slide "slide". "is": every word, exactly (capital letters too). "shade": {"row 1": "paleyellow"} (or "column 2", "table"). "valign": the same with "t", "m" or "b". "w", "x", "y" as in "exact" */
+    cells: function (c, st, t) {
+      return best(Object.assign({ of: { kind: "table" } }, c), st, t, function (o) {
+        var bad = "", wide = o.table[0].length;
+        if (c.is && (o.table.length !== c.is.length || wide !== c.is[0].length)) { return "has " + wide + (wide === 1 ? " column" : " columns") + " and " + o.table.length + (o.table.length === 1 ? " row" : " rows"); }
+        if (c.is) { o.table.some(function (row, r) { return row.some(function (x, k) { if (t.strict(x) !== t.strict(c.is[r][k])) { bad = "has " + (x.trim() ? t.shown(x) : "nothing") + " in row " + (r + 1) + ", column " + (k + 1); } return !!bad; }); }); }
+        ["shade", "valign"].forEach(function (key) {
+          Object.keys(c[key] || {}).forEach(function (where) {
+            var m = where.split(" "), list = [];
+            o.table.forEach(function (row, r) { row.forEach(function (x, k) { if (where === "table" || (m[0] === "row" ? r : k) === m[1] - 1) { list.push(key === "shade" ? o.sh ? o.sh[r][k] : "" : o.va && o.va[r][k] || "t"); } }); });
+            if (!bad && list.some(function (v) { return v !== c[key][where]; })) { bad = key === "shade" ? "does not have " + (c.shade[where] ? "the shading " + ppt().PAINTS[c.shade[where]][0] : "no shading") + " in " + (where === "table" ? "every cell" : where) : "does not have the words " + { t: "at the top", m: "in the middle", b: "at the bottom" }[c.valign[where]] + " of the cells in " + (where === "table" ? "the table" : where); }
+          });
+        });
+        return bad;
+      });
+    },
     room: function (c, st, t) {
       var ma = (/(?:^| )ma:(\S+)/.exec(st.slides[0].skin) || ["", ""])[1], wrong = "";
       st.slides.some(function (s, i) {
@@ -435,7 +769,8 @@
   function showMasters() { document.querySelectorAll("[data-ppt-ma]").forEach(function (e) { e.className += masterClass(tidyMaster(e.getAttribute("data-ppt-ma"))); }); }
   if (typeof document !== "undefined") { document.addEventListener("DOMContentLoaded", showMasters); }   // this file is a "defer" script, so it runs before that
 
-  var api = { masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$/.test(l); } };
+  var api = { SHAPES: SHAPES, TOOLS: TOOLS, HEADS: HEADS, TIP: TIP, isLine: isLine, isCall: isCall, tipOf: tipOf, endsOf: endsOf, headOf: headOf, lockOf: lockOf, keep: keep, extra: extra, fresh: fresh, span: span, outline: outline, inside: inside, said: said, cellStyle: cellStyle, movedCells: movedCells, inScope: inScope, setCells: setCells, pulled: pulled, flipped: flipped, dress: dress,
+    shapeWord: shapeWord, tableWord: tableWord, symbolBox: symbolBox, formatPane: formatPane, SYMBOLS: SYMBOLS, charOf: charOf, masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$|^\[Symbol . \([0-9A-F]{4}\), slide \d+\]$/.test(l); } };
   ROOT.PowerPointMore = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());
