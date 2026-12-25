@@ -2561,19 +2561,26 @@ def home_photo_tile(href, slide, title, label, text, cls=""):
 
 
 def home_course_list(lesson_counts):
-    """The coding and spreadsheet courses as four lists, in the same groups and order as the header menus."""
-    groups = [(heading, [(key, label, icon) for key, label, _, icon in items]) for heading, items in course_groups()]
+    """(coding, science, skills): the coding courses in the header menu's groups, its Computer Science courses, and the office courses."""
+    groups = [(heading, [(key, label, icon) for key, label, _, icon in items]) for heading, items in course_groups() if heading != "Computer Science"]
+    built = {card[0]: (card[0], card[1], card[3]) for card in python_courses()}
+    science = [(sub, [built[k] for k in keys if k in built]) for sub, keys in dict(COURSE_SUBGROUPS)["Computer Science"]]
+    science = [(sub, items) for sub, items in science if items]
     office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE)) if course]
-    groups += [("Computer Skills", office)] if office else []
-    out = []   # one block per heading; the third column holds Programming with Computer Skills under it, so the columns end level
-    for heading, items in groups:
+    by_key = {row[0]: row for row in office}
+    skills = [(program, [by_key[k] for k in keys if k in by_key]) for _, keys, program in SKILLS_GROUPS]
+    skills = [(program, items) for program, items in skills if items]
+    out = []   # one block per heading
+    for heading, items in groups + science + skills:
         rows = "".join(
             f'<li><a class="course-row" href="{key}/index.html">'
             f'<svg class="lx-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="{icon}"/></svg>'
             f'<span class="course-row-name">{esc(label)}</span><span class="course-row-count">{esc(lesson_counts[key])}</span>'
             f'<span class="course-row-text">{esc(HOME_COURSE_LINES.get(key, ""))}</span></a></li>' for key, label, icon in items)
         out.append(f'<div class="course-group"><h3>{esc(heading)}</h3><ul>{rows}</ul></div>')
-    return f'<div class="course-groups">{"".join(out[:2])}<div class="course-col">{"".join(out[2:])}</div></div>'
+    wrap = lambda blocks: f'<div class="course-groups">{"".join(blocks[:2])}<div class="course-col">{"".join(blocks[2:])}</div></div>'
+    cut = len(groups) + len(science)
+    return wrap(out[:len(groups)]), wrap(out[len(groups):cut]) if science else "", wrap(out[cut:]) if skills else ""
 
 
 def home_content(lessons=(), news=()):
@@ -2648,6 +2655,16 @@ def home_content(lessons=(), news=()):
     method_html = "".join(f'<div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in method)
     faq_html = "".join(f'<details class="faq"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in HOME_FAQ)
 
+    coding, science, skills = home_course_list(labels)
+    if science:
+        science = ('<section class="lx-sec" aria-labelledby="home-science"><div class="lx-in"><div class="lx-head"><h2 id="home-science">Think like a computer</h2>'
+                   '<p>Logic gates and flowcharts: the thinking behind Computer Science, with diagrams you can try out.</p></div>'
+                   f'{science}</div></section>')
+    if skills:
+        skills = ('<section class="lx-sec lx-sec--paper" aria-labelledby="home-skills"><div class="lx-in"><div class="lx-head"><h2 id="home-skills">Computer Skills</h2>'
+                  '<p>Excel, Word, PowerPoint and Access, step by step, for school, work and home.</p></div>'
+                  f'{skills}</div></section>')
+
     return (
         f'<div class="lx lx-home">{hero}'
         '<section class="lx-sec" aria-labelledby="home-lessons"><div class="lx-in"><div class="lx-head"><h2 id="home-lessons">School lessons, Key Stage 3 to IGCSE</h2>'
@@ -2655,7 +2672,7 @@ def home_content(lessons=(), news=()):
         f'<div class="photo-tiles">{school}</div></div></section>'
         '<section class="lx-sec lx-sec--paper" aria-labelledby="home-coding"><div class="lx-in"><div class="lx-head"><h2 id="home-coding">Learn to code, step by step</h2>'
         '<p>Picture blocks and Logo are the gentlest start, HTML builds web pages, and Python leads towards IGCSE Computer Science. Every course runs in your browser.</p></div>'
-        f'{home_course_list(labels)}</div></section>'
+        f'{coding}</div></section>{science}{skills}'
         '<section class="lx-sec lx-sec--tint" aria-labelledby="home-tools"><div class="lx-in home-tools"><div class="lx-head"><h2 id="home-tools">Free online tools</h2>'
         '<p>Merge or split a PDF, convert between binary and hexadecimal, try out some Python, or pick a name out of a hat in class. It all runs in your browser, so your files stay with you.</p>'
         f'<a class="lx-btn lx-btn--solid" href="tools/index.html">See all {tool_count} tools</a></div><div class="tool-links">{tool_html}</div></div></section>'
