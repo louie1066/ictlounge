@@ -6726,10 +6726,10 @@ PHPCOURSE = {}
 PHPCOURSE2 = {}
 # Logic Gates Basic "Build Circuits That Decide" (/logic-course/, 23 Dec 2026): the same lesson player with "lang" "logic" (js/logic-course.js, which needs
 # js/logic-expression.js). Code steps are circuits to build: "logic" gives the switches, the gate buttons, a starting circuit and the answer, and checks are
-# the LOGIC_CHECK_TYPES. Any step can show a "circuit", a "table" step is a truth table to tap in and a "write" step is an expression to write. A section can have a "worksheet" (two PDF files).
+# the LOGIC_CHECK_TYPES. Any step can show a "circuit", a "table" step is a truth table to tap in and a "write" step is an expression to write.
 LOGICCOURSE = {}
 # Logic Gates Advanced (/logic-course-2/, 23 Dec 2026): the same player and board with all six gates, to the standard of Cambridge IGCSE Computer Science 0478,
-# topic 10. Its worksheets have "gates": all six (js/logic-course.js, initWorksheet), and its start page has a "Check what you know" quiz on Basic.
+# topic 10. Its start page has a "Check what you know" quiz on Basic.
 LOGICCOURSE2 = {}
 # Flowcharts Basic "Draw It, Run It" (/flowchart-course/, 24 Dec 2026): "lang" "flow" (js/flowchart-course.js, with the board of the Flowchart Creator). Any step
 # can show a "watch", "grow" or "chart" (see pc_flowart), and code steps are flowcharts to draw: "flow" gives the answer and what Submit tests.
@@ -8375,30 +8375,6 @@ def pc_logic_practice(part):
     return pc_circuit(part.get("circuit")) + f'<div data-lb-practice="{esc(json.dumps({"logic": part["logic"], "checks": part["checks"]}))}"></div>'
 
 
-def pc_worksheet_online(section):
-    """Logic Gates and Flowcharts: the worksheet as questions on the notes page (js/logic-course.js, initWorksheet; js/flowchart-course.js, worksheet). course.json "worksheet": {"online": "worksheet-1.json"}."""
-    ws = section.get("worksheet") or {}
-    if not ws.get("online"):
-        return ""
-    flow = section["course"]["lang"] == "flow"
-    data = json.loads((ROOT / "content" / section["course"]["slug"] / ws["online"]).read_text(encoding="utf-8"))
-    return ('<section class="lesson-card pc-notes-card lb-sheet-card" id="worksheet" aria-labelledby="worksheet-title"><h2 id="worksheet-title">Worksheet</h2>'
-            '<p>Answer the questions here, then press <strong>Check my answers</strong>. Your answers are kept in this browser.</p>'
-            f'<div class="lb-sheet" data-{"fa" if flow else "lb"}-sheet="{esc(json.dumps(data))}" data-key="computelounge-{"flowcharts" if flow else "logicgates"}-sheet-{section["course"]["slug"]}-{section["number"]}">'
-            f'<noscript><p class="tool-noscript">The questions need JavaScript. You can print the <a href="../files/{esc(ws["file"])}">worksheet (PDF)</a> instead.</p></noscript></div></section>\n')
-
-
-def pc_worksheet(section):
-    """Logic Gates and Flowcharts: the printable worksheet of a section and its answers (course.json "worksheet": {"file", "answer"}, PDF files in files/)."""
-    ws = section.get("worksheet")
-    if not ws:
-        return ""
-    return ('<div class="xl-files"><p>Do the worksheet on this page, or print it to practise on paper.</p><p class="quiz-buttons xl-files-buttons">'
-            + ('<a class="quiz-button" href="#worksheet">Do the worksheet here</a>' if ws.get("online") else "") +
-            f'<a class="quiz-button pdf-secondary" href="../files/{esc(ws["file"])}" target="_blank" rel="noopener">Worksheet (PDF)</a>'
-            f'<a class="quiz-button pdf-secondary" href="../files/{esc(ws["answer"])}" target="_blank" rel="noopener">Answers (PDF)</a></p></div>\n')
-
-
 def pc_deck(deck):
     """Example slides in a lesson or notes page: js/powerpoint-course.js turns them into slides to work on (nothing is saved)."""
     return (f'<div class="ppt-example" data-ppt-deck="{esc(json.dumps(deck))}">{pc_deck_static(deck, "Example slides")}'
@@ -9212,11 +9188,10 @@ def pycourse_notes_content(section):
     crumb = (f'<a href="../index.html">Home</a> / <a href="index.html">{esc(section["course"]["crumb"])}</a> / '
              f'<span aria-current="page">Section {section["number"]} notes</span>')
     toc = "".join(f'<li><a href="#{c["id"]}">{esc(c["title"])}</a></li>' for c in notes["concepts"])
-    toc += '<li><a href="#worksheet">Worksheet</a></li>' if (section.get("worksheet") or {}).get("online") else ""
     first = section["lessons"][0]["id"] if section["lessons"] else ""
     concepts = "\n".join(pc_notes_concept(section, c, n) for n, c in enumerate(notes["concepts"], 1))
-    # the bottom breadcrumb goes inside the last white card, whichever card that is (a concept or the online worksheet)
-    cards, end, after = f'{concepts}\n{pc_worksheet_online(section)}'.rpartition("</section>")
+    # the bottom breadcrumb goes inside the last white card
+    cards, end, after = f'{concepts}\n'.rpartition("</section>")
     cards += f'<p class="breadcrumb lesson-crumb lesson-crumb--card">{crumb}</p>\n' + end + after
     return (
         '<div class="lesson-layout">\n<article class="lesson pc-notes" data-pc-notes>\n'
@@ -9249,7 +9224,7 @@ def pycourse_notes_content(section):
            '<a href="../tools/python-editor.html">Python Editor</a>, and its solution is hidden until you click to show it.') + '</p>\n'
         '<p class="quiz-buttons pc-notes-buttons"><button type="button" class="quiz-button pdf-secondary" data-pc-print>Print notes</button>'
         + (f'<a class="quiz-button pdf-secondary" href="{first}.html">Go to the lessons</a>' if first else "") + '</p>\n'
-        + pc_practice_files(section) + pc_worksheet(section) +
+        + pc_practice_files(section) +
         f'<nav class="pc-notes-toc" aria-labelledby="pc-toc-title"><h2 id="pc-toc-title" class="pc-notes-toc-title">In these notes</h2><ul>{toc}</ul></nav>\n'
         '</section>\n'
         f'{cards}'
@@ -9752,7 +9727,11 @@ def main():
     # Cloudflare serves files by their exact name (html_handling "none" in wrangler.jsonc), so each folder address needs a
     # line that shows its index.html, plus one that adds a missing end slash. GitHub Pages ignores this file.
     folders = sorted(f.parent.relative_to(OUT_DIR).as_posix() for f in OUT_DIR.rglob("index.html") if f.parent != OUT_DIR)
-    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders))
+    write(OUT_DIR / "_redirects", "/ /index.html 200\n/about /about.html 301\n" + "".join(f"/{f} /{f}/ 301\n/{f}/ /{f}/index.html 200\n" for f in folders)
+          # the course worksheets were removed (25 Dec 2026): their old PDF addresses go to the notes page of that section
+          + "".join(f"/files/{c}/section-{n}-{kind}.pdf /{c}/section-{n}-notes.html 301\n"
+                    for c, last in (("logic-course", 4), ("logic-course-2", 5), ("flowchart-course", 4), ("flowchart-course-2", 5))
+                    for n in range(1, last + 1) for kind in ("worksheet", "answers")))
 
     # Browsers and search engines ask for /favicon.ico whatever the page's <link> tags say.
     shutil.copy(ROOT / "images" / "brand" / "favicon.ico", OUT_DIR / "favicon.ico")
