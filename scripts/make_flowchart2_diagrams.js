@@ -196,4 +196,45 @@ const grid = (x, y, w, heads, rows, mark = () => "#ffffff", h = 46, size = 26) =
   const rows = [["How much altogether?", "Totalling", COLOURS.io], ["How many times?", "Counting", COLOURS.terminator], ["The fair share?", "Average", COLOURS.process], ["The largest? The smallest?", "Max, min", COLOURS.decision], ["Where is it?", "Linear search", COLOURS.subroutine], ["In what order?", "Bubble sort", ["#ffedd5", ORANGE]]];
   save("which-method", rows.map(([q, a, c], k) => { const y = 14 + k * 83; return rect(14, y, 612, 74, c, { rx: 10 }) + text(32, y + 47, q, { size: 27, plain: true }) + text(610, y + 47, a, { size: 29, fill: c[1], at: "end" }); }).join(""), 520);
 }
+// ---------- Section 4 (alt text in make_flowchart2_section4.py) ----------
+{
+  const pill = (x, y, t, c) => rect(x, y, 104, 66, ["#ffffff", c], { rx: 33 }) + mid(x + 52, y + 45, t, { size: 32, fill: c });
+  save("check-at-the-door", mid(80, 44, "Data", { size: 31 }) + mid(300, 44, "Check", { size: 31, fill: "#7e22ce" }) + mid(540, 44, "Program", { size: 31 }) + rect(216, 64, 168, 270, COLOURS.decision, { rx: 10 }) + mid(300, 184, "Is it", { size: 31 }) + mid(300, 222, "sensible?", { size: 31 }) + rect(466, 64, 148, 150, COLOURS.process, { rx: 10 }) + mid(540, 134, "The fish", { size: 29 }) + mid(540, 170, "are safe", { size: 29 }) +
+    pill(28, 96, "25", GREEN) + across(140, 210, 129, GREEN) + across(390, 460, 129, GREEN) + pill(28, 236, "80", RED) + across(140, 210, 269, RED) + wire("M300 338V378H80V326", RED) + tip(80, 310, "up", RED) + mid(500, 270, "Yes: go in", { size: 30, fill: GREEN }) + text(320, 390, "No: ask again", { size: 30, fill: RED }), 420);
+}
+{
+  const X = (n) => 48 + (n - 20) * 54;
+  save("range-check-line", mid(320, 36, "Good temperatures: 22 to 28", { size: 32 }) + rect(20, 128, 600, 80, ["#fecaca", RED], { rx: 8 }) + rect(X(22) - 27, 128, 54 * 7, 80, ["#bbf7d0", GREEN], { rx: 0 }) + Array.from({ length: 11 }, (_, k) => mid(X(20 + k), 180, String(20 + k), { size: 31, fill: k > 1 && k < 9 ? "#14532d" : "#991b1b" })).join("") +
+    down(X(22), 90, 126, GREEN) + down(X(28), 90, 126, GREEN) + mid(X(22), 82, "lowest", { size: 27, fill: GREEN }) + mid(X(28), 82, "highest", { size: 27, fill: GREEN }) + mid(75, 246, "Reject", { size: 28, fill: RED }) + mid(318, 246, "Accept", { size: 30, fill: GREEN }) + mid(565, 246, "Reject", { size: 28, fill: RED }) +
+    mid(320, 308, "Temp >= 22 AND Temp <= 28", { mono: true, size: 31 }) + mid(320, 352, "Both parts must be true", { size: 29, plain: true }), 380);
+}
+{
+  const box = (x, t, c, k) => rect(x, 74, 88, 88, c, { rx: 6 }) + mid(x + 44, 134, t, { size: 46, mono: true }) + mid(x + 44, 58, k, { size: 26, mono: true, fill: "#475569" }), bad = [["PL481", "The letters are wrong"], ["PK48", "Too short"], ["PK4A1", "A is not a digit"]];
+  save("format-check-parts", [..."PK481"].map((t, k) => box(100 + k * 90, t, k < 2 ? COLOURS.io : COLOURS.process, String(k + 1))).join("") + wire("M104 178V190H274V178", "#1d4ed8", 4) + wire("M284 178V190H544V178", "#a16207", 4) + mid(189, 224, "The letters PK", { size: 27, fill: "#1d4ed8" }) + mid(424, 224, "3 digits", { size: 27, fill: "#a16207" }) +
+    bad.map(([a, b], k) => cross(50, 286 + k * 56) + text(84, 296 + k * 56, a, { size: 33, mono: true }) + text(232, 296 + k * 56, b, { size: 30, plain: true })).join(""), 440);
+}
+{
+  const r = [["5", "3", "15"], ["2", "2", "4"], ["7", "1", "7"]];
+  save("check-digit-steps", mid(320, 46, "The number is 527", { size: 34 }) + r.map(([a, b, c], k) => { const y = 70 + k * 78; return rect(70, y, 70, 66, COLOURS.process) + mid(105, y + 46, a, { size: 38 }) + mid(178, y + 45, "\u00d7", { size: 36 }) + rect(216, y, 70, 66, COLOURS.decision) + mid(251, y + 46, b, { size: 38 }) + mid(326, y + 45, "=", { size: 36 }) + mid(400, y + 46, c, { size: 38 }); }).join("") + wire("M350 312H450", INK, 4) + text(70, 352, "Total", { size: 34 }) + mid(400, 354, "26", { size: 40 }) + text(488, 114, "Digit", { size: 28, fill: "#a16207" }) + text(488, 150, "\u00d7 weight", { size: 28, fill: "#7e22ce" }) +
+    mid(320, 410, "26 divided by 10 leaves 6", { size: 33 }) + mid(236, 468, "Card:", { size: 34 }) + text(296, 470, "527", { size: 42, mono: true }) + rect(382, 432, 44, 50, COLOURS.subroutine, { rx: 6 }) + mid(404, 471, "6", { size: 42, mono: true, fill: "#0f766e" }), 500);
+}
+{
+  const r = [["5276", "No mistake", "6", "Valid", GREEN], ["2576", "Two digits swapped", "3", "Found!", GREEN], ["5776", "One wrong digit", "6", "Missed!", RED]];
+  save("check-digit-found-and-missed", r.map(([a, b, c, d, f], k) => { const y = 16 + k * 134; return rect(14, y, 612, 122, [f === RED ? "#fef2f2" : "#f0fdf4", f], { rx: 10 }) + text(34, y + 52, a, { size: 42, mono: true }) + text(34, y + 98, b, { size: 28, plain: true }) + text(306, y + 52, `The rule gives ${c}`, { size: 30 }) + (k === 0 ? tick(450, y + 90) : k === 1 ? tick(450, y + 90) : cross(450, y + 90)) + text(478, y + 101, d, { size: 31, fill: f }); }).join(""), 430);
+}
+{
+  const card = (x, c, a, q, l) => rect(x, 14, 298, 300, c, { rx: 12 }) + mid(x + 149, 60, a, { size: 33, fill: c[1] }) + q.map((t, k) => mid(x + 149, 108 + k * 36, t, { size: 30 })).join("") + l.map((t, k) => mid(x + 149, 204 + k * 36, t, { size: 26, plain: true })).join("");
+  save("validation-or-verification", card(14, COLOURS.io, "Validation", ["Is it", "sensible?"], ["The computer has", "a rule, such as", "1 to 5 people"]) + card(328, COLOURS.subroutine, "Verification", ["Was it entered", "correctly?"], ["Compare it with", "the original, or", "type it twice"]) +
+    mid(320, 360, "The owner wrote Pickle. You typed Pikle.", { size: 28 }) + tick(70, 404) + text(96, 414, "Validation says: fine", { size: 27, fill: "#1d4ed8" }) + cross(70, 444) + text(96, 454, "Verification says: not the same", { size: 27, fill: "#0f766e" }), 470);
+}
+{
+  const spot = (x, t, c) => rect(x - 32, 130, 64, 64, [c === GREEN ? "#bbf7d0" : "#fecaca", c], { rx: 8 }) + mid(x, 173, t, { size: 32 }), P = "#7e22ce";
+  save("test-data-line", mid(320, 44, "Marks from 0 to 20", { size: 34 }) + wire("M14 162H626", "#94a3b8", 6) + spot(120, "-1", RED) + spot(192, "0", GREEN) + spot(300, "12", GREEN) + spot(408, "20", GREEN) + spot(480, "21", RED) + spot(588, "35", RED) +
+    mid(300, 86, "Extreme: 0 and 20", { size: 29, fill: GREEN }) + wire("M192 124V100H408V124", GREEN) + wire("M84 206V222H228V206", P) + wire("M372 206V222H516V206", P) + mid(156, 256, "Boundary", { size: 28, fill: P }) + mid(444, 256, "Boundary", { size: 28, fill: P }) + wire("M300 262V214", GREEN) + tip(300, 200, "up", GREEN) + mid(300, 292, "Normal", { size: 28, fill: GREEN }) + wire("M588 262V214", RED) + tip(588, 200, "up", RED) + mid(560, 292, "Abnormal", { size: 28, fill: RED }) +
+    rect(60, 330, 34, 34, ["#bbf7d0", GREEN]) + text(108, 357, "Accept", { size: 29 }) + rect(260, 330, 34, 34, ["#fecaca", RED]) + text(308, 357, "Reject", { size: 29 }) + mid(320, 408, "Boundary data is a pair: one of each colour", { size: 28, plain: true }), 430);
+}
+{
+  const rows = [["Is anything there?", "Presence", COLOURS.io], ["Is it the right kind?", "Type", COLOURS.terminator], ["Too big or too small?", "Range", COLOURS.process], ["How many characters?", "Length", COLOURS.decision], ["Does it fit the pattern?", "Format", COLOURS.subroutine], ["Is a digit wrong?", "Check digit", ["#ffedd5", ORANGE]]];
+  save("which-check", rows.map(([q, a, c], k) => { const y = 14 + k * 83; return rect(14, y, 612, 74, c, { rx: 10 }) + text(32, y + 47, q, { size: 29, plain: true }) + text(610, y + 47, a, { size: 31, fill: c[1], at: "end" }); }).join(""), 520);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");

@@ -737,7 +737,7 @@
       on("auto", "click", function () { if (timer) { pause(); return; } beginRun(); if (runner && (runner.state === "input" || runner.state === "ask")) { timer = -1; $("auto").textContent = "Pause"; } else { auto(); } });
       on("end", "click", function () { beginRun(); toEnd(); });
       on("stop", "click", stopRun);
-      on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "") { $("asklabel").textContent = "Type a value for " + runner.wants + " first"; } else { const phone = !MOUSE; if (phone) { $("answer").blur(); } reply(v); window.setTimeout(function () { showBoard(true); }, phone ? 350 : 0); } } });      // on a phone, wait for the keyboard to close
+      on("ask", "submit", function (e) { e.preventDefault(); const v = $("answer").value; if (runner && runner.state === "input") { if (v.trim() === "" && !(o.words && chart.shapes.some(function (x) { return /""/.test(x.text); }))) { $("asklabel").textContent = "Type a value for " + runner.wants + " first"; } else { const phone = !MOUSE; if (phone) { $("answer").blur(); } reply(v); window.setTimeout(function () { showBoard(true); }, phone ? 350 : 0); } } });      // a lesson with a presence check (Name <> "") may get an empty answer. On a phone, wait for the keyboard to close
       on("yes", "click", function () { reply("yes"); });
       on("no", "click", function () { reply("no"); });
       on("why", "toggle", showWhy);

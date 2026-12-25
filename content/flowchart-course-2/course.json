@@ -4,7 +4,7 @@
  "intro": "Learn to plan a program before you write it. You break a problem into parts, draw structure diagrams and flowcharts, and write pseudocode. Then you run your flowcharts to test them. This course follows topic 7 of Cambridge IGCSE Computer Science (0478), and it is just as useful for GCSE students and curious adults.",
  "description": "A free course on flowcharts and algorithms for IGCSE and GCSE Computer Science. Draw structure diagrams and flowcharts, write pseudocode and run your designs.",
  "level": "GCSE and IGCSE",
- "teaches": "Algorithm design for GCSE and IGCSE Computer Science: program development life cycle, decomposition, structure diagrams, flowcharts, subroutines, pseudocode, trace tables and correcting errors",
+ "teaches": "Algorithm design for GCSE and IGCSE Computer Science: program development life cycle, decomposition, structure diagrams, flowcharts, subroutines, pseudocode, trace tables, correcting errors, validation, verification and test data",
  "before": "Best after Flowcharts Basic. You should know the symbols, variables, decisions and loops. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
  "how": [
   "<strong>Learn:</strong> each lesson explains one idea with a story, a picture and a worked example.",
@@ -82,8 +82,17 @@
   },
   {
    "number": 4,
+     "picture": {"src": "flowchart-course-2/section-4-check-the-data.svg", "width": 480, "height": 340,
+                 "alt": "The values 3 and 6 go to a diamond with the question 1 to 5? Yes leads to Use the data. No goes back to the 6, with the words ask again. Below, the card number 527 with the check digit 6 in its own box"},
    "title": "Check the Data",
-   "summary": "Stop wrong data with validation and verification, and choose good test data."
+   "summary": "Stop wrong data with validation and verification, and choose good test data.",
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "worksheet": {
+    "online": "worksheet-4.json",
+    "file": "flowchart-course-2/section-4-worksheet.pdf",
+    "answer": "flowchart-course-2/section-4-answers.pdf"
+   }
   },
   {
    "number": 5,

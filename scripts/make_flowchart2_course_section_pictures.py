@@ -68,4 +68,30 @@ for k, (a, b, colour) in enumerate((("Total", "30", SKY), ("Count", "5", TEAL), 
     p.text(92 + k * 148, 317, b, 24, True)
 c.add(3, "section-3-standard-methods.svg", p)
 
+# 4 Check the Data: values go to a gate. Good ones go in, bad ones stay out
+p = Pic("The values 3 and 6 go to a diamond with the question 1 to 5? Yes leads to Use the data. No goes back to the 6, with the words ask again. Below, the card number 527 with the check digit 6 in its own box")
+for x, t, good in ((14, "3", True), (14, "6", False)):
+    y = 24 if good else 122
+    p.rect(x, y, 66, 58, ("#dcfce7", "#15803d") if good else ("#fecaca", "#b91c1c"), 8)
+    p.text(x + 33, y + 39, t, 28, True)
+p.line("M84 53H150V80")
+p.line("M84 151H150V128")
+p.diamond(204, 104, 92, 50, LILAC)
+p.text(204, 111, "1 to 5?", 22, True)
+p.line("M296 104H346")
+p.text(318, 92, "Yes", 18, True)
+p.rect(350, 62, 116, 84, YELLOW, 4)
+p.text(408, 98, "Use the", 19, True)
+p.text(408, 122, "data", 19, True)
+p.line("M204 154V212H47V186", stroke="#ea580c")
+p.text(216, 200, "No: ask again", 18, True, anchor="start")
+for k, t in enumerate("527"):
+    p.rect(60 + k * 72, 240, 62, 74, ("#ffffff", "#64748b"), 6)
+    p.text(91 + k * 72, 290, t, 36, True, mono=True)
+p.text(290, 289, "+", 34, True)
+p.rect(316, 240, 62, 74, TEAL, 6)
+p.text(347, 290, "6", 36, True, mono=True)
+p.text(347, 335, "check digit", 19, True)
+c.add(4, "section-4-check-the-data.svg", p)
+
 c.patch()
