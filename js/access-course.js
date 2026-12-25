@@ -529,11 +529,11 @@
   function startState(base) {
     var tabs = ((base && base.tables) || []).map(readTable), open = !base || base.open === undefined ? [tabs[0] && tabs[0].name] : [].concat(base.open || []);
     var st = { tabs: tabs, open: open.filter(Boolean), act: open[0] || "", cur: {}, on: !(base && base.bar), file: { name: (base && base.file) || "Database1", folder: (base && base.save && base.save.folder) || (base && base.save && base.save.folders || [])[0] || "", again: false } };
+    st.rel = (base && base.relations || []).map(function (x) { return { a: x[0], af: x[1], b: x[2], bf: x[3], e: !!x[4] }; });   // first, because a report can use a query on two tables
     st.qs = (base && base.query && base.queries || []).map(readQuery);
     st.fs = (base && base.form && base.forms || []).map(function (x) { return readForm(st, x); });
     st.rs = (base && base.report && base.reports || []).map(function (x) { return readReport(st, x); });
     st.pdf = null;
-    st.rel = (base && base.relations || []).map(function (x) { return { a: x[0], af: x[1], b: x[2], bf: x[3], e: !!x[4] }; });
     st.rsee = tabs.map(function (t) { return t.name; }).filter(function (n) { return Array.isArray(base && base.relate) && base.relate.indexOf(n) >= 0 || st.rel.some(function (r) { return r.a === n || r.b === n; }); });
     if (st.act && base && base.at) { st.cur[(formOf(st, st.act) || { of: st.act }).of] = base.at - 1; }
     return st;
@@ -3691,6 +3691,40 @@
   }
   if (DOC) {
     if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initExamples); } else { initExamples(); }
+  }
+
+  // The certificate on the last lesson ("certificate": true in the section file): type a name, then print only the certificate.
+  // Same markup and print rules as the Logo and HTML courses (generate.py pc_certificate, css .lc-cert and body.lc-print-cert).
+  function initCertificate() {
+    var box = DOC.querySelector("[data-lc-cert-box]");
+    if (!box) { return; }
+    var input = box.querySelector("[data-lc-cert-input]");
+    var name = box.querySelector("[data-lc-cert-name]");
+    var print = box.querySelector("[data-lc-cert-print]");
+    try { var saved = localStorage.getItem("lc-cert-name"); if (saved) { input.value = saved; name.textContent = saved; } } catch (e) { /* storage may be off */ }
+    input.addEventListener("input", function () {
+      name.textContent = input.value.trim() || "Your name";
+      try { localStorage.setItem("lc-cert-name", input.value); } catch (e) { /* ignore */ }
+    });
+    function cleanUp() {
+      DOC.body.classList.remove("lc-print-cert");
+      var old = DOC.querySelector(".lc-print-copy");
+      if (old) { old.parentNode.removeChild(old); }
+    }
+    print.addEventListener("click", function () {
+      var copy = DOC.createElement("div");
+      copy.className = "lc-print-copy";
+      copy.appendChild(box.querySelector("[data-lc-cert]").cloneNode(true));
+      copy.querySelector("[data-lc-cert]").removeAttribute("data-lc-cert");
+      DOC.body.appendChild(copy);
+      DOC.body.classList.add("lc-print-cert");
+      window.print();
+      setTimeout(cleanUp, 0);
+    });
+    window.addEventListener("afterprint", cleanUp);
+  }
+  if (DOC) {
+    if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initCertificate); } else { initCertificate(); }
   }
 
   var api = { colour: escHtml, editor: makeEditor, buildBase: buildBase, runChecks: runChecks, parseSolution: parseSolution, startState: startState, readEdits: readEdits, writeEdits: writeEdits,

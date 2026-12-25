@@ -7244,6 +7244,8 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a saved check needs a base with \"save\"")
                         if check["type"] == "relationship":
                             has = {(t["name"], f[0]) for t in step["base"]["tables"] for f in t["fields"]}
+                            made = {c["name"] for c in step["checks"] if c["type"] == "object_saved"} if step["base"].get("create") else set()   # a table that the learner makes in this task
+                            has |= {(c.get("table"), c["name"]) for c in step["checks"] if c["type"] == "field" and c.get("table") in made}
                             if not (step["base"].get("relate") and len(check.get("by", [])) == 2 and {(check.get("one"), check["by"][0]), (check.get("many"), check["by"][1])} <= has):
                                 sys.exit(f"{where}: a relationship check needs a base with \"relate\", and \"one\", \"many\" and \"by\" with fields of these tables")
                             continue
@@ -8595,8 +8597,9 @@ def pc_base_static(base):
         else:
             out += "<dl>" + "".join(f'<div><dt>{esc(l)}</dt><dd>{val(t["rows"][0], i) if t.get("rows") else ""}</dd></div>' for i, l in boxes) + f'</dl><p class="acc-viewnote">Record 1 of {len(t.get("rows", []))}</p></div>\n'
     for r in base.get("reports", []) if base.get("report") else []:   # a report: its title, its headings, and its design in words
-        t = next((t for t in base["tables"] if t["name"] == r["of"]), None) or next(t for t in base["tables"] if t["name"] == next(q["of"] for q in base["queries"] if q["name"] == r["of"]))
-        names = [x[0] for x in t["fields"]]
+        src = r["of"] if any(t["name"] == r["of"] for t in base["tables"]) else next(q for q in base["queries"] if q["name"] == r["of"])   # a table, or a query
+        of = src if isinstance(src, str) else src["of"]
+        names = [c[0] for c in src["grid"]] if isinstance(of, list) else next([x[0] for x in t["fields"]] for t in base["tables"] if t["name"] == of)   # a query on two tables: the fields of its grid
         cols = [(names.index(c[0]), (c[1] if len(c) > 1 else {}).get("label", c[0])) for c in (x if isinstance(x, list) else [x] for x in r.get("columns", names))]
         sort = " and then ".join(s[0] + (" (descending)" if s[1:] == ["desc"] else "") for s in r.get("sort", []))
         words = [f'Record source: {r["of"]}'] + [f'Groups: {r.get("group")}'] * bool(r.get("group")) + [f"Sorted by: {sort}"] * bool(sort) + [f"{how} of {f}" for f, how in r.get("totals", [])] + ["Page: " + ("landscape" if r.get("landscape") else "portrait")]

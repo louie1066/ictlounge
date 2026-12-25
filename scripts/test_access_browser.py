@@ -40,9 +40,12 @@ async def main():
             return await pg.locator(CUR + ".pc-result.is-pass").count() == 1
         async def by_hand(pg, st, phone):   # does what the solution says with clicks and keys
             press = pg.tap if phone else pg.click
+            at_form = [st['base']['tables'][0]['name']] if st['base']['tables'] else ['']   # the table of the form that is open
+            async def source(name):   # Tables/Queries in a wizard. With one table there is nothing to choose
+                if await pg.locator(CUR + '.acc-card select').count(): await pg.select_option(CUR + '.acc-card select >> nth=0', name)
             async def cell(row, field):
                 if await pg.locator(CUR + ".acc-one").count():   # a form with one record on the screen
-                    return CUR + f".acc-one [data-f='{[f[0] for f in st['base']['tables'][0]['fields']].index(field)}']"
+                    return CUR + f".acc-one [data-f='{[f[0] for t in st['base']['tables'] if t['name'] == at_form[0] for f in t['fields']].index(field)}']"
                 f = await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+' .acc-grid thead th')].slice(1).findIndex(x=>x.textContent===n)", [CUR.strip(), field])
                 return CUR + f".acc-grid tbody tr:nth-child({row}) [data-f='{f}']"
             async def put(row, pairs):
@@ -85,7 +88,7 @@ async def main():
                     await press(CUR + f".acc-obj >> text=/^{m[1]}$/"); await press(CUR + ".acc-rb-report"); continue
                 m = re.match(r"\[Report Wizard: (.+)\]", l)
                 if m:
-                    p = m[1].split("; "); nx, sel = CUR + ".acc-next", CUR + ".acc-card select"; await press(CUR + ".acc-rb-rwizard")
+                    p = m[1].split("; "); nx, sel = CUR + ".acc-next", CUR + ".acc-card select"; await press(CUR + ".acc-rb-rwizard"); await source(p[0])
                     for f in p[1].split(", "): o = pg.locator(CUR + f".acc-qfield[aria-label='Choose {f}']"); await (o.tap() if phone else o.dblclick())
                     opt = dict(x.split(" = ") for x in p[2:-2]); await press(nx); await pg.select_option(sel, opt.get("Group", "")); await press(nx)
                     if "Sort" in opt: await pg.select_option(sel + " >> nth=0", opt["Sort"].replace(" (desc)", "")); await pg.select_option(sel + " >> nth=1", "-1" if "(desc)" in opt["Sort"] else "1")
@@ -117,7 +120,7 @@ async def main():
                     continue
                 m = re.match(r"\[Form Wizard: (.+?); (.+?); (Columnar|Tabular); (.+)\]", l)
                 if m:
-                    nx = CUR + ".acc-next"; await press(CUR + ".acc-rb-wizard")
+                    nx = CUR + ".acc-next"; await press(CUR + ".acc-rb-wizard"); await source(m[1]); at_form[0] = m[1]
                     for f in m[2].split(", "): o = pg.locator(CUR + f".acc-qfield[aria-label='Choose {f}']"); await (o.tap() if phone else o.dblclick())
                     await press(nx); await press(CUR + f".acc-card .acc-option >> text={m[3]}"); await press(nx); await pg.fill(CUR + ".acc-card input", m[4]); await press(nx); continue
                 if l in ("[Go to Form View]", "[Go to Layout View]"): await press(CUR + ".acc-rb-layout"); continue

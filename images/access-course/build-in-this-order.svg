@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>1: make the tables with fields, data types and primary keys. 2: add the rules, such as lists, required fields and messages. 3: make the relationship. 4: type test data, a few made-up records. 5: type the real data</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Build in this order</text>
+  <rect x="16" y="58" width="608" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="44" y="92" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="74" y="91" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Tables</text>
+  <text x="260" y="91" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Fields, data types, primary keys</text>
+  <path d="M320 110V140" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="146" width="608" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="44" y="180" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="74" y="179" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Rules</text>
+  <text x="260" y="179" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Lists, required fields, messages</text>
+  <path d="M320 198V228" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="234" width="608" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="44" y="268" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="74" y="267" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Relationship</text>
+  <text x="260" y="267" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Primary key to foreign key</text>
+  <path d="M320 286V316" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="322" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="44" y="356" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="74" y="355" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Test data</text>
+  <text x="260" y="355" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">A few made-up records</text>
+  <path d="M320 374V404" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="410" width="608" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="44" y="444" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5</text>
+  <text x="74" y="443" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Real data</text>
+  <text x="260" y="443" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">All the records</text>
+</svg>

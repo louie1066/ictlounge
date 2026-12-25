@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Two linked tables, Toys and Loans, on the left. Arrows go to a query, a form and a report on the right</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="16" y="40" width="150" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M16 78V46a6 6 0 0 1 6 -6h138a6 6 0 0 1 6 6v32z" fill="#a4373a"/>
+  <text x="91.0" y="67" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Toys</text>
+  <rect x="19" y="80" width="144" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <g transform="translate(25 90.0) scale(0.9)" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="round"><circle cx="6" cy="7" r="5"/><path d="M11 7H25M20 7v5M25 7v5"/></g>
+  <text x="54" y="103.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">ToyID</text>
+  <text x="54" y="141.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">ToyName</text>
+  <rect x="16" y="200" width="150" height="114" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M16 238V206a6 6 0 0 1 6 -6h138a6 6 0 0 1 6 6v32z" fill="#a4373a"/>
+  <text x="91.0" y="227" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Loans</text>
+  <g transform="translate(25 250.0) scale(0.9)" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="round"><circle cx="6" cy="7" r="5"/><path d="M11 7H25M20 7v5M25 7v5"/></g>
+  <text x="54" y="263.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">LoanID</text>
+  <rect x="19" y="278" width="144" height="34" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="54" y="301.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">ToyID</text>
+  <path d="M166 97h26V295h-26" fill="none" stroke="#a4373a" stroke-width="5"/>
+  <text x="178" y="90" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="180" y="320" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">∞</text>
+  <path d="M200 196L262 76" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="272" y="38" width="192" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="368" y="70" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Query</text>
+  <text x="368" y="98" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Not back yet</text>
+  <path d="M200 196L262 172" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="272" y="134" width="192" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="368" y="166" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Form</text>
+  <text x="368" y="194" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Borrow a toy</text>
+  <path d="M200 196L262 268" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="272" y="230" width="192" height="76" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="368" y="262" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Report</text>
+  <text x="368" y="290" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">To bring back</text>
+</svg>
