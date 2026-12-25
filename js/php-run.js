@@ -182,7 +182,7 @@
           say("In a " + chip("match") + ", an arrow " + chip("=>") + " points from the value to its result.");
       }
     }
-    if (sig[open] && sig[open].v === "(" && isWord(sig[open - 1], /^(if|elseif|while)$/i)) {
+    if (sig[open] && sig[open].v === "(" && isWord(sig[open - 1], /^(if|elseif|while|for)$/i)) {
       if (tok.v === "=>") { return say("To ask if a value is more than or the same, write " + chip(">=") + ", not " + chip("=>") + "."); }
       if (prev.v === "=" && /^[<>]$/.test(tok.v)) { return say("The equals sign comes last: write " + chip(tok.v + "=") + ", not " + chip("=" + tok.v) + "."); }
       if (tok.v === "=" && (/^(=|==|===|!=|!==)$/.test(prev.v) || next && next.v === "=")) { return say("To compare two values, write " + chip("===") + ": three signs, with no spaces between them."); }
@@ -191,6 +191,31 @@
       if (CMP.test(tok.v) && (before && CMP.test(before.v) || next && sig[k + 2] && CMP.test(sig[k + 2].v))) {
         return say("PHP cannot compare three values at once. Write two comparisons and join them, such as " + chip("$a >= 12 && $a <= 17") + ".");
       }
+    }
+    return null;
+  }
+
+  // Mistakes in the round brackets of a for loop. k: the token PHP did not expect. Returns { line, html } or null
+  function loopHelp(sig, k, line) {
+    var tok = sig[k], prev = sig[k - 1], open, head, i, deep = 0, semis = 0, commas = 0;
+    function say(html) { return { line: line, html: html }; }
+    if (!tok || !prev) { return null; }
+    if (isWord(prev, /^for$/i) && tok.v !== "(") { return say("Put the three parts in round brackets: " + chip("for ($i = 1; $i <= 5; $i++) {") + "."); }
+    open = opener(sig, k);
+    head = sig[open - 1];
+    if (!sig[open] || sig[open].v !== "(" || !head) { return null; }
+    if (head.t === "id" && tok.v === ";" && /^(fro|ofr|fr|forr|foor|four)$/i.test(head.v)) { return say("PHP does not know the word " + chip(head.v) + ". Did you mean " + chip("for") + "?"); }
+    if (!isWord(head, /^for$/i)) { return null; }
+    for (i = open + 1; i < k; i++) {
+      if (/^[(\[]$/.test(sig[i].v)) { deep++; } else if (/^[)\]]$/.test(sig[i].v)) { deep--; }
+      else if (!deep && sig[i].v === ";") { semis++; } else if (!deep && sig[i].v === ",") { commas++; }
+    }
+    if (tok.t === "var" && isWord(prev, /^(let|var|const|int)$/i)) { return say("PHP does not use " + chip(prev.v) + " here. Delete it, and start with " + chip(tok.v) + "."); }
+    if (tok.v === ";" && semis === 2) { return say("Delete the semicolon after the last part. Semicolons go only between the three parts."); }
+    if (tok.v === ")" && /^[+-]$/.test(prev.v)) { return say("To " + (prev.v === "+" ? "add" : "take away") + " 1, write the sign two times: " + chip("$i" + prev.v + prev.v) + "."); }
+    if (tok.v === ")" && semis < 2) {
+      return say(commas ? "Put semicolons, not commas, between the three parts of " + chip("for") + "." :
+        "A " + chip("for") + " loop has three parts, with semicolons between them: a start, a condition and a step, such as " + chip("$i++") + ".");
     }
     return null;
   }
@@ -226,10 +251,17 @@
         }
       }
     }
-    var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], decision = k > 0 && decisionHelp(sig, k, line);
+    var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], decision = null;
+    for (i = 1; tok && i < sig.length && !decision; i++) {   // a for line can hold the same sign many times: look at each one
+      if (sig[i].v === tok.v && sig[i].line === line) { decision = loopHelp(sig, i, line) || isWord(sig[opener(sig, i) - 1], /^for$/i) && decisionHelp(sig, i, line); }
+    }
+    decision = decision || k > 0 && decisionHelp(sig, k, line);
     if (decision) { return decision; }
     if (tok && tok.v === "<" && sig[k + 1] && sig[k + 1].s === tok.e) {   // <p> typed inside PHP
       return { line: line, html: "This looks like HTML, but PHP is still running. Put " + chip("?>") + " on the line above it, or send it with " + chip("echo") + "." };
+    }
+    if (tok && prev && tok.t === "id" && prev.t === "str" && prev.e === tok.s && /^"[\s\S]*="$/.test(prev.v)) {   // "<li class="new">"
+      return { line: line, html: "The quote mark after " + chip("=") + " ends the text too early. Inside double quotes, use single quotes: " + chip("='" + tok.v + "'") + "." };
     }
     if (/unexpected (integer|token) "/.test(msg) && prev && prev.v === "$") { return { line: line, html: "A variable name cannot start with a number. Use a letter after the " + chip("$") + "." }; }
     if (tok && prev && tok.v === "=" && prev.t === "id" && before && before.v === "-" && sig[k - 3] && sig[k - 3].t === "var") {   // $game-name = ...
@@ -351,7 +383,50 @@
   }
 
   // Mistakes that give no error message. Returns [{ line, html }]
-  function tips(code, html) {
+  // Tips for loops that run, but not as planned. at: the place of for or while in toks. ended: the run was stopped at its limit
+  function loopTips(toks, at, ended) {
+    var list = [], isFor = /^for$/i.test(toks[at].v), parts = [[]], j, deep = 0, last, end, step, test, name;
+    function tip(k, html) { list.push({ line: k.line, html: html }); }
+    function changes(from, to, names) {   // is one of these variables given a new value between two places?
+      for (var i = from; i < to; i++) {
+        if (toks[i].t === "var" && names.indexOf(toks[i].v) !== -1 && (/^(\+\+|--|=|[-+*\/%.]=)$/.test((toks[i + 1] || {}).v) || /^(\+\+|--)$/.test((toks[i - 1] || {}).v))) { return true; }
+      }
+      return false;
+    }
+    if (!toks[at + 1] || toks[at + 1].v !== "(") { return list; }
+    for (j = at + 1; j < toks.length; j++) {
+      if (toks[j].v === "(" && !deep++) { continue; }
+      if (toks[j].v === ")" && !--deep) { break; }
+      if (toks[j].v === ";" && deep === 1) { parts.push([]); } else { parts[parts.length - 1].push(toks[j]); }
+    }
+    last = toks[j + 1];
+    if (last && last.v === ";" && (isFor || (toks[j + 2] || {}).v === "{")) {
+      tip(last, "The semicolon after the round brackets ends the loop too early, so the block is not repeated. Delete the semicolon.");
+      return list;
+    }
+    for (end = j + 1, deep = 0; end < toks.length; end++) {   // the end of the block
+      if (toks[end].v === "{") { deep++; } else if (toks[end].v === "}" && --deep <= 0) { break; }
+    }
+    test = isFor ? parts[1] || [] : parts[0];
+    var names = test.filter(function (k) { return k.t === "var"; }).map(function (k) { return k.v; });
+    if (isFor && test.length > 2 && test[0].t === "var" && test[1].v === "=") { tip(test[1], "One " + chip("=") + " stores a value, so the loop never ends. In the condition, use a sign such as " + chip("<=") + "."); }
+    if (isFor && parts.length === 3) {
+      step = parts[2];
+      name = (step.filter(function (k) { return k.t === "var"; })[0] || {}).v;
+      if (step.length === 3 && step[0].t === "var" && /^[-+]$/.test(step[1].v)) {
+        tip(step[0], chip(name + " " + step[1].v + " " + step[2].v) + " does a sum, but " + chip(name) + " does not change. Write " + chip(step[2].v === "1" ? name + step[1].v + step[1].v : name + " " + step[1].v + "= " + step[2].v) + ".");
+      } else if (step.length === 2 && test.length === 3 && test[0].v === name && /^(\+\+|--)$/.test(step[1].v)) {
+        if (step[1].v === "--" && /^<=?$/.test(test[1].v)) { tip(step[0], chip(name + "--") + " counts down, but " + chip(test[1].v) + " is the test for counting up. To count up, write " + chip(name + "++") + ". To count down, test with " + chip(">=") + "."); }
+        if (step[1].v === "++" && /^>=?$/.test(test[1].v)) { tip(step[0], chip(name + "++") + " counts up, but " + chip(test[1].v) + " is the test for counting down. To count down, write " + chip(name + "--") + ". To count up, test with " + chip("<=") + "."); }
+      }
+      if (ended && !step.length && names.length && !changes(j, end, names)) { tip(toks[at], "This loop has no step, so " + chip(names[0]) + " never changes. Write a step such as " + chip(names[0] + "++") + " after the second semicolon."); }
+    }
+    if (ended && !isFor && names.length && !changes(at, end, names)) { tip(toks[at], "Nothing in this loop changes " + names.filter(function (n, i) { return names.indexOf(n) === i; }).map(chip).join(" or ") + ", so the condition stays true. Add a line to the block that changes the value."); }
+    return list;
+  }
+
+  // ended: true when the run was stopped at its limit
+  function tips(code, html, ended) {
     var list = [], toks = scan(code), hasPhp = toks.some(function (k) { return k.t === "tag"; }), m;
     if ((m = /<\?(?!php\b|=|xml)/i.exec(code))) { list.push({ line: lineAt(code, m.index), html: "Start PHP code with " + chip("<?php") + ". " + chip("<?") + " on its own is not enough." }); }
     else if (!hasPhp && (m = /^[ \t]*(echo\b|print\b|\$\w+\s*=)/m.exec(code))) { list.push({ line: lineAt(code, m.index + m[0].length), html: "This is sent as plain text, because PHP never started. Put " + chip("<?php") + " before your code." }); }
@@ -373,6 +448,10 @@
       }
       if (k.v === "=" && sign && after && after.v === ";" && /^(["'])(true|false)\1$/i.test(sign.v)) {   // $open = "false"
         list.push({ line: sign.line, html: chip(sign.v) + " is text, because it has quote marks. PHP counts this text as true. For a Boolean, write " + chip(sign.v.slice(1, -1).toLowerCase()) + "." });
+      }
+      if (k.t === "word" && /^(for|while)$/i.test(k.v)) { list = list.concat(loopTips(toks.filter(function (x) { return x.t !== "com"; }), toks.slice(0, i).filter(function (x) { return x.t !== "com"; }).length, ended)); }
+      if (k.t === "str" && k.v[0] === "\"" && k.v.indexOf("=") === -1 && (m = /\$\w+ ?\* ?(\$\w+|\d+)/.exec(k.v))) {   // "$i * 7"
+        list.push({ line: k.line, html: "In quotes, PHP does not work out " + chip(m[0]) + ". It only shows the sum. Do you need the answer? Store it in a variable first." });
       }
       if (k.t === "word" && /^(if|elseif|while)$/i.test(k.v)) {   // if ($a = 5)
         for (var j = i + 1, open = 0; j < toks.length; j++) {
@@ -568,6 +647,7 @@
       });
     }
     function one(c, done) {
+      if (r.ended && /^(var|call|with)$/.test(c.type)) { done(false); return; }   // the page never ends: do not wait for it again
       var code = String(job.files[c.file || main] || ""), toks = scan(code), typed, k;
       switch (c.type) {
       case "runs": done(!r.errors.length && !r.ended); return;

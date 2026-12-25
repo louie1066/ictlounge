@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A for loop with one echo line has an arrow going round it. It makes a list with four rows: Level 1, Level 2, Level 3 and Level 4.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="16" y="92" width="226" height="101" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="28" y="121" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">for (...) {</text>
+  <text x="28" y="150" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  echo $row;</text>
+  <text x="28" y="179" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">}</text>
+  <path d="M60 84C60 34 198 34 198 72" fill="none" stroke="#6d28d9" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M198 70V82" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M250 146H282" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="292" y="40" width="172" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="378" y="72" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Level 1</text>
+  <rect x="292" y="96" width="172" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="378" y="128" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Level 2</text>
+  <rect x="292" y="152" width="172" height="46" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="378" y="184" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Level 3</text>
+  <rect x="292" y="208" width="172" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="378" y="240" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Level 4</text>
+  <text x="240" y="312" font-size="24" text-anchor="middle" fill="#475569" font-weight="700">Write it once, repeat it</text>
+</svg>
