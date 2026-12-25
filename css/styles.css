@@ -5008,6 +5008,25 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .nt-textarea { min-height: 5rem; resize: vertical; font-family: Consolas, monospace; }
 .nt-buttons { margin: 0 0 8px; }
 .nt-message { margin: 8px 0; }
+/* Number and text converters: From and To side by side, then the input, the buttons and the result, in one column. */
+.nt-conv { display: grid; gap: 12px; max-width: 44rem; margin: 0 0 12px; }
+.nt-conv > * { min-width: 0; }
+.nt-conv [hidden] { display: none; }
+.nt-conv label { display: block; margin-bottom: 4px; font-weight: 700; }
+.nt-conv .pdf-text { box-sizing: border-box; width: 100%; max-width: none; }
+.nt-conv .nt-message { margin: 0; }
+.nt-conv .nt-message:empty { display: none; }
+.nt-conv .nt-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.nt-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.nt-boxhead { display: flex; align-items: flex-end; justify-content: space-between; min-height: 32px; margin-bottom: 4px; }
+.nt-boxhead label { margin: 0; }
+.nt-conv .nt-big { font-family: Consolas, monospace; font-size: 1.2rem; }
+.nt-conv .nt-one { min-height: 0; }
+/* Phones: tighter result table, so the Copy buttons stay on screen. */
+@media (max-width: 479.98px) {
+  .nt-results :is(th, td) { padding: 6px 5px; font-size: 0.875rem; }
+  .nt-results th[scope="row"], .nt-results .bits-nowrap { white-space: normal; }
+}
 .nt-error { color: #fca5a5; font-weight: 700; }
 :root[data-theme="light"] .nt-error { color: #b71c1c; }
 .nt-code { font-family: Consolas, monospace; overflow-wrap: anywhere; }
