@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Three tables in a row. Customers and Instruments each have a line to Hires, with a 1 at their side and the sign for many at the side of Hires</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="14" y="60" width="140" height="34" rx="0" fill="#a4373a" stroke="#a4373a" stroke-width="2"/>
+  <text x="24" y="84" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Customers</text>
+  <rect x="14" y="94" width="140" height="32" rx="0" fill="#ffffff" stroke="#a4373a" stroke-width="2"/>
+  <text x="24" y="116" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">CustomerID</text>
+  <rect x="14" y="126" width="140" height="32" rx="0" fill="#ffffff" stroke="#a4373a" stroke-width="2"/>
+  <text x="24" y="148" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <rect x="326" y="60" width="140" height="34" rx="0" fill="#a4373a" stroke="#a4373a" stroke-width="2"/>
+  <text x="336" y="84" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Instruments</text>
+  <rect x="326" y="94" width="140" height="32" rx="0" fill="#ffffff" stroke="#a4373a" stroke-width="2"/>
+  <text x="336" y="116" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">InstrumentID</text>
+  <rect x="326" y="126" width="140" height="32" rx="0" fill="#ffffff" stroke="#a4373a" stroke-width="2"/>
+  <text x="336" y="148" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Family</text>
+  <rect x="170" y="170" width="140" height="34" rx="0" fill="#a4373a" stroke="#a4373a" stroke-width="2"/>
+  <text x="180" y="194" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Hires</text>
+  <rect x="170" y="204" width="140" height="32" rx="0" fill="#ffffff" stroke="#a4373a" stroke-width="2"/>
+  <text x="180" y="226" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">HireID</text>
+  <rect x="170" y="236" width="140" height="32" rx="0" fill="#ffffff" stroke="#a4373a" stroke-width="2"/>
+  <text x="180" y="258" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">CustomerID</text>
+  <rect x="170" y="268" width="140" height="32" rx="0" fill="#ffffff" stroke="#a4373a" stroke-width="2"/>
+  <text x="180" y="290" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">InstrumentID</text>
+  <path d="M84 158V252H170M396 158V284H310" fill="none" stroke="#a4373a" stroke-width="4"/>
+  <text x="98" y="182" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="410" y="182" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="156" y="244" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">∞</text>
+  <text x="324" y="276" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">∞</text>
+</svg>
