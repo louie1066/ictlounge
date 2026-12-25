@@ -1258,6 +1258,277 @@
      ]
     }
    ]
+  },
+  {
+   "id": "merge-sort",
+   "title": "Merge Sort",
+   "summary": "Split a list until every item is alone. Then merge the items in pairs, and write down every stage.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two queues become one",
+     "html": "<p>It is lunchtime. Two queues wait for pizza, and every person has a ticket number. The numbers in each queue are in order.</p><p>Then one of the two cooks goes home. Now the two queues must become <strong>one</strong> queue, and it must be in order too.</p><p>Do you have to look at everybody? No! Look only at the <strong>first</strong> person in each queue. The smaller number goes next.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Merge",
+       "say": "Join two sorted lists into one sorted list.",
+       "eg": "2, 5 and 1, 8 becomes 1, 2, 5, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/merge-two-queues.svg",
+      "alt": "Merge queue A, 2 and 5, with queue B, 1 and 8, in four steps. 1 Compare 2 and 1: take 1. 2 Compare 2 and 8: take 2. 3 Compare 5 and 8: take 5. 4 Only 8 is left: take 8. The new queue is 1, 2, 5, 8.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Merge",
+       "say": "Two sorted lists become one sorted list"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: merge 2, 5 and 1, 8",
+     "html": "<p>Read the table one row at a time.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Queue A</th><th scope=\"col\">Queue B</th><th scope=\"col\">Compare</th><th scope=\"col\">New queue</th></tr></thead><tbody><tr><td>2, 5</td><td>1, 8</td><td>1 is smaller than 2</td><td><strong>1</strong></td></tr><tr><td>2, 5</td><td>8</td><td>2 is smaller than 8</td><td>1, <strong>2</strong></td></tr><tr><td>5</td><td>8</td><td>5 is smaller than 8</td><td>1, 2, <strong>5</strong></td></tr><tr><td>empty</td><td>8</td><td>Only 8 is left</td><td>1, 2, 5, <strong>8</strong></td></tr></tbody></table></div><p>Why is the first item enough? Each queue is sorted, so its smallest number is always at the front.</p>",
+     "cheat": [
+      {
+       "code": "To merge",
+       "say": "Compare the first item of each list. Take the smaller one"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You merge 4, 9 and 3, 7 into ascending order. Which two values do you compare first?",
+     "options": [
+      "4 and 3",
+      "4 and 9",
+      "9 and 7",
+      "3 and 7"
+     ],
+     "answer": 0,
+     "explain": "Compare the first item of each list. 4 is first in one list, and 3 is first in the other.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You merge 4, 9 and 3, 7, and you took 3. Which two values do you compare next?",
+     "options": [
+      "4 and 7",
+      "9 and 7",
+      "4 and 9",
+      "3 and 4"
+     ],
+     "answer": 0,
+     "explain": "3 is gone, so 7 is now the first item of its list. 4 is still the first item of the other list.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "How do you sort a whole list?",
+     "html": "<p>You can only merge lists that are <strong>sorted</strong>. But 5, 2, 8, 1 is not sorted. What can you do?</p><p>Here is the trick: a list with <strong>one</strong> item is always sorted. So split the list until every item is alone. Then merge.</p><!--term--><p>First merge single items in pairs. Then merge the new lists in pairs. Stop when there is one list.</p>",
+     "terms": [
+      {
+       "word": "Merge sort",
+       "say": "Split the list into single items. Then merge them in pairs until there is one list.",
+       "eg": "5, 2, 8, 1 becomes 1, 2, 5, 8"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/split-then-merge.svg",
+      "alt": "A merge sort of 5, 2, 8, 1. Split: 5, 2 and 8, 1. Split again: 5, 2, 8 and 1 are alone. Merge in pairs: 2, 5 and 1, 8. Merge again: 1, 2, 5, 8.",
+      "width": 640,
+      "height": 500
+     },
+     "cheat": [
+      {
+       "code": "Merge sort",
+       "say": "Split until every item is alone, then merge in pairs"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it",
+     "html": "<p>The lists that you merge are on top. The new list grows under them.</p><!--flow--><p><strong>What to notice:</strong> the splitting does not sort anything. All the sorting happens when you merge.</p>",
+     "stages": {
+      "method": "merge",
+      "name": "Tickets",
+      "list": [
+       5,
+       2,
+       8,
+       1
+      ],
+      "pick": "Order",
+      "tries": [
+       {
+        "label": "Ascending"
+       },
+       {
+        "label": "Descending",
+        "down": true
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does a merge sort split the list until every item is alone?",
+     "options": [
+      "Because a list with one item is always sorted",
+      "Because the computer can only store one item",
+      "Because small numbers must go first",
+      "Because the items change places when you split"
+     ],
+     "answer": 0,
+     "explain": "You can only merge sorted lists. A single item is the smallest sorted list.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Write every stage",
+     "html": "<p>An exam from 2029 can ask you to <strong>show the stages</strong> of a merge sort. Write one line after each round of merging. Put a line | between the lists.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">The lists</th></tr></thead><tbody><tr><td>Start</td><td>5 | 2 | 8 | 1</td></tr><tr><td>Stage 1</td><td>2 5 | 1 8</td></tr><tr><td>Stage 2</td><td>1 2 5 8</td></tr></tbody></table></div><p>4 lists become 2 lists, and then 1 list. When you have one list, you are finished.</p>",
+     "cheat": [
+      {
+       "code": "2 5 | 1 8",
+       "say": "Write each stage with a line between the lists"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: 4 numbers",
+     "ask": "Sort 9, 4, 6, 3 into ascending order with a merge sort. Write each stage.",
+     "stages": {
+      "method": "merge",
+      "name": "Tickets",
+      "list": [
+       9,
+       4,
+       6,
+       3
+      ],
+      "task": true
+     },
+     "explain": "9 and 4 become 4, 9. 6 and 3 become 3, 6. Then compare 4 and 3, 4 and 6, 9 and 6. Only 9 is left, so it goes last."
+    },
+    {
+     "type": "quiz",
+     "ask": "Ben merges 2, 5 and 1, 8. He writes 2, 5, 1, 8. What is his mistake?",
+     "options": [
+      "He joined the lists, but he did not compare the items",
+      "He must split the lists again first",
+      "He must begin with 8, the largest item",
+      "There is no mistake"
+     ],
+     "answer": 0,
+     "explain": "To merge is more than to join. Compare the first items each time. The right answer is 1, 2, 5, 8.",
+     "pos": 0,
+     "title": "Find the mistake"
+    },
+    {
+     "type": "learn",
+     "title": "Now with 8 numbers",
+     "html": "<p>Sort 38, 12, 50, 7, 21, 44, 3, 16. 8 numbers need only one more stage than 4 numbers:</p><ol><li>12 38 | 7 50 | 21 44 | 3 16</li><li>7 12 38 50 | 3 16 21 44</li><li>3 7 12 16 21 38 44 50</li></ol><p>Press Play. Each step now shows one whole merge.</p><!--flow--><p><strong>What to notice:</strong> 8 lists become 4, then 2, then 1. So 8 numbers need 3 stages.</p>",
+     "stages": {
+      "method": "merge",
+      "name": "Numbers",
+      "list": [
+       38,
+       12,
+       50,
+       7,
+       21,
+       44,
+       3,
+       16
+      ],
+      "quick": true
+     },
+     "cheat": [
+      {
+       "code": "8 items",
+       "say": "3 stages: 4 lists, 2 lists, 1 list"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The single items are 6, 1, 9, 5, 2, 8, 7, 4. What is stage 1 in ascending order?",
+     "options": [
+      "1 6 | 5 9 | 2 8 | 4 7",
+      "1 5 6 9 | 2 4 7 8",
+      "6 1 | 9 5 | 2 8 | 7 4",
+      "1 2 | 4 5 | 6 7 | 8 9"
+     ],
+     "answer": 0,
+     "explain": "Stage 1 merges neighbours in pairs: 6 and 1, 9 and 5, 2 and 8, 7 and 4. Each pair must be in order.",
+     "pos": 2,
+     "title": "Find the right stage"
+    },
+    {
+     "type": "learn",
+     "title": "Now the other way: descending",
+     "html": "<p>For descending order, take the <strong>larger</strong> of the two first items.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Stage</th><th scope=\"col\">The lists</th></tr></thead><tbody><tr><td>Start</td><td>5 | 2 | 8 | 1</td></tr><tr><td>Stage 1</td><td>5 2 | 8 1</td></tr><tr><td>Stage 2</td><td>8 5 2 1</td></tr></tbody></table></div><p>Every list goes down, in every stage. Do not sort up first and then turn the list round.</p>",
+     "cheat": [
+      {
+       "code": "Descending",
+       "say": "Merge sort: take the larger first item"
+      }
+     ]
+    },
+    {
+     "type": "stages",
+     "title": "Your turn: descending",
+     "ask": "Sort these 8 numbers into descending order. Write each stage.",
+     "stages": {
+      "method": "merge",
+      "name": "Numbers",
+      "list": [
+       38,
+       12,
+       50,
+       7,
+       21,
+       44,
+       3,
+       16
+      ],
+      "task": true,
+      "down": true
+     },
+     "explain": "Stage 1 makes 4 pairs, and each pair goes down. Stage 2 makes 2 lists of 4. In stage 3, compare the first items, 50 and 44, and take the larger one."
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing words. This sorts into ascending order.",
+     "code": [
+      "1. [[Split]] the list until every item is alone.",
+      "2. [[Merge]] the lists in pairs.",
+      "3. Compare the [[first]] item of each list.",
+      "4. Take the [[smaller]] one.",
+      "5. Do this until there is [[one]] list."
+     ],
+     "extra": [
+      "last",
+      "larger"
+     ],
+     "explain": "Split first, then merge. For descending order, only line 4 changes: take the larger one."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now show every stage of a merge sort.</p>",
+     "remember": [
+      "Split until every item is alone. Then merge.",
+      "When you merge, compare only the first item of each list."
+     ]
+    }
+   ]
   }
  ]
 }

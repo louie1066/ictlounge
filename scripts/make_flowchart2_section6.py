@@ -16,11 +16,14 @@ from make_flowchart2_section3b import chest_box, result, until
 T26 = {w: {"word": w, "say": s, "eg": e} for w, s, e in (
     ("Binary search", "Check the middle of a sorted list. Throw away the half that cannot hold the value. Do it again.", "7 lockers: 3 checks at most"),
     ("Sorted list", "A list in order, ascending or descending.", "12, 19, 25, 34"),
-    ("Insertion sort", "Take the next item and put it in the right place among the items before it.", "3, 6, 8 and 2 becomes 2, 3, 6, 8"))}
+    ("Insertion sort", "Take the next item and put it in the right place among the items before it.", "3, 6, 8 and 2 becomes 2, 3, 6, 8"),
+    ("Merge", "Join two sorted lists into one sorted list.", "2, 5 and 1, 8 becomes 1, 2, 5, 8"),
+    ("Merge sort", "Split the list into single items. Then merge them in pairs until there is one list.", "5, 2, 8, 1 becomes 1, 2, 5, 8"))}
 REM26 = {k: [signs(x) for x in v] for k, v in {
     1: ["A binary search only works on a sorted list.", "Check the middle first, then throw away half."],
     2: ["Say which value you compare, and which half you throw away.", "Stop when you find the value, or when no items are left."],
     3: ["The first item is already \u201csorted\u201d. Begin with the second item.", "Write the whole list after each item is put in place."],
+    4: ["Split until every item is alone. Then merge.", "When you merge, compare only the first item of each list."],
 }.items()}
 ALT.update({
     "halve-the-lockers": "Seven lockers in order: 12, 19, 25, 34, 41, 56 and 63. You look for 41. Check 1 is the middle, 34. 41 is larger, so 12, 19, 25 and 34 are crossed out. Check 2 is 56. 41 is smaller, so 56 and 63 are crossed out. Check 3 is 41: found.",
@@ -29,6 +32,8 @@ ALT.update({
     "two-in-the-middle": "Eight boxes: 3, 7, 11, 18, 24, 30, 42 and 55. Two are in the middle: 18 and 24. 18 is on the left, so take 18. Three boxes are before it and four boxes are after it.",
     "insert-a-card": "Sorted cards 3, 6 and 8, and the next card, 2. Step 1: take the 2. Step 2: 8, 6 and 3 each move one place to the right, so the first place is empty. Step 3: put the 2 in the empty place. Now the cards are 2, 3, 6, 8.",
     "insertion-stages": "The list 6, 3, 8, 2, 5 and its four stages. The sorted part is green and grows by one item each time. Stage 1: 3, 6, 8, 2, 5. Stage 2: 3, 6, 8, 2, 5. Stage 3: 2, 3, 6, 8, 5. Stage 4: 2, 3, 5, 6, 8.",
+    "merge-two-queues": "Merge queue A, 2 and 5, with queue B, 1 and 8, in four steps. 1 Compare 2 and 1: take 1. 2 Compare 2 and 8: take 2. 3 Compare 5 and 8: take 5. 4 Only 8 is left: take 8. The new queue is 1, 2, 5, 8.",
+    "split-then-merge": "A merge sort of 5, 2, 8, 1. Split: 5, 2 and 8, 1. Split again: 5, 2, 8 and 1 are alone. Merge in pairs: 2, 5 and 1, 8. Merge again: 1, 2, 5, 8.",
 })
 
 
@@ -54,6 +59,7 @@ def finds(*values):      # one button for each value to find
 
 LOCKERS, MIXED, RUNNERS = [12, 19, 25, 34, 41, 56, 63], [34, 12, 63, 25, 56, 19, 41], [8, 14, 23, 37, 45, 58, 72]
 FALLING, EVEN, CARDS = [90, 77, 64, 50, 38, 21, 9], [3, 7, 11, 18, 24, 30, 42, 55], [6, 3, 8, 2, 5]
+TICKETS, EIGHT = [5, 2, 8, 1], [38, 12, 50, 7, 21, 44, 3, 16]
 MARK = "<strong>(1\u00a0mark)</strong>"
 
 
@@ -229,6 +235,60 @@ LESSONS = [
     stages("Five parcels weigh 12, 5, 9, 20 and 3 kg. Sort them into ascending order with an insertion sort. Write each stage.", "insertion", "Parcels", [12, 5, 9, 20, 3],
            "5 goes before 12. 9 goes between 5 and 12. 20 stays in its place. 3 goes past all the others to the first place.", title="Your turn: five parcels"),
     remember(3, "You can now show every stage of an insertion sort.")]},
+
+ {"id": "merge-sort", "title": "Merge Sort", "summary": "Split a list until every item is alone. Then merge the items in pairs, and write down every stage.", "steps": [
+    learn("Two queues become one",
+          "<p>It is lunchtime. Two queues wait for pizza, and every person has a ticket number. The numbers in each queue are in order.</p>"
+          "<p>Then one of the two cooks goes home. Now the two queues must become <strong>one</strong> queue, and it must be in order too.</p>"
+          "<p>Do you have to look at everybody? No! Look only at the <strong>first</strong> person in each queue. The smaller number goes next.</p><!--term-->",
+          terms=terms_of("Merge"), image=img("merge-two-queues", 480), cheat=[{"code": "Merge", "say": "Two sorted lists become one sorted list"}]),
+    learn("Worked example: merge 2, 5 and 1, 8",
+          "<p>Read the table one row at a time.</p>"
+          + rows(("2, 5", "1, 8", "1 is smaller than 2", "<strong>1</strong>"), ("2, 5", "8", "2 is smaller than 8", "1, <strong>2</strong>"), ("5", "8", "5 is smaller than 8", "1, 2, <strong>5</strong>"), ("empty", "8", "Only 8 is left", "1, 2, 5, <strong>8</strong>"), heads=("Queue A", "Queue B", "Compare", "New queue")) +
+          "<p>Why is the first item enough? Each queue is sorted, so its smallest number is always at the front.</p>",
+          cheat=[{"code": "To merge", "say": "Compare the first item of each list. Take the smaller one"}]),
+    quiz("You merge 4, 9 and 3, 7 into ascending order. Which two values do you compare first?", ["4 and 3", "4 and 9", "9 and 7", "3 and 7"], 1,
+         "Compare the first item of each list. 4 is first in one list, and 3 is first in the other."),
+    quiz("You merge 4, 9 and 3, 7, and you took 3. Which two values do you compare next?", ["4 and 7", "9 and 7", "4 and 9", "3 and 4"], 2,
+         "3 is gone, so 7 is now the first item of its list. 4 is still the first item of the other list."),
+    learn("How do you sort a whole list?",
+          "<p>You can only merge lists that are <strong>sorted</strong>. But 5, 2, 8, 1 is not sorted. What can you do?</p>"
+          "<p>Here is the trick: a list with <strong>one</strong> item is always sorted. So split the list until every item is alone. Then merge.</p><!--term-->"
+          "<p>First merge single items in pairs. Then merge the new lists in pairs. Stop when there is one list.</p>",
+          terms=terms_of("Merge sort"), image=img("split-then-merge", 500), cheat=[{"code": "Merge sort", "say": "Split until every item is alone, then merge in pairs"}]),
+    learn("Watch it",
+          "<p>The lists that you merge are on top. The new list grows under them.</p><!--flow-->"
+          "<p><strong>What to notice:</strong> the splitting does not sort anything. All the sorting happens when you merge.</p>",
+          stages=show("merge", "Tickets", TICKETS, pick="Order", tries=[{"label": "Ascending"}, {"label": "Descending", "down": True}])),
+    quiz("Why does a merge sort split the list until every item is alone?", ["Because a list with one item is always sorted", "Because the computer can only store one item", "Because small numbers must go first", "Because the items change places when you split"], 3,
+         "You can only merge sorted lists. A single item is the smallest sorted list."),
+    learn("Write every stage",
+          "<p>An exam from 2029 can ask you to <strong>show the stages</strong> of a merge sort. Write one line after each round of merging. Put a line | between the lists.</p>"
+          + rows(("Start", "5 | 2 | 8 | 1"), ("Stage 1", "2 5 | 1 8"), ("Stage 2", "1 2 5 8"), heads=("Stage", "The lists")) +
+          "<p>4 lists become 2 lists, and then 1 list. When you have one list, you are finished.</p>",
+          cheat=[{"code": "2 5 | 1 8", "say": "Write each stage with a line between the lists"}]),
+    stages("Sort 9, 4, 6, 3 into ascending order with a merge sort. Write each stage.", "merge", "Tickets", [9, 4, 6, 3],
+           "9 and 4 become 4, 9. 6 and 3 become 3, 6. Then compare 4 and 3, 4 and 6, 9 and 6. Only 9 is left, so it goes last.", title="Your turn: 4 numbers"),
+    quiz("Ben merges 2, 5 and 1, 8. He writes 2, 5, 1, 8. What is his mistake?", ["He joined the lists, but he did not compare the items", "He must split the lists again first", "He must begin with 8, the largest item", "There is no mistake"], 0,
+         "To merge is more than to join. Compare the first items each time. The right answer is 1, 2, 5, 8.", title="Find the mistake"),
+    learn("Now with 8 numbers",
+          "<p>Sort 38, 12, 50, 7, 21, 44, 3, 16. 8 numbers need only one more stage than 4 numbers:</p>"
+          "<ol><li>12\u00a038 | 7\u00a050 | 21\u00a044 | 3\u00a016</li><li>7\u00a012\u00a038\u00a050 | 3\u00a016\u00a021\u00a044</li><li>3 7 12 16 21 38 44 50</li></ol>"
+          "<p>Press Play. Each step now shows one whole merge.</p><!--flow-->"
+          "<p><strong>What to notice:</strong> 8 lists become 4, then 2, then 1. So 8 numbers need 3 stages.</p>",
+          stages=show("merge", "Numbers", EIGHT, quick=True), cheat=[{"code": "8 items", "say": "3 stages: 4 lists, 2 lists, 1 list"}]),
+    quiz("The single items are 6, 1, 9, 5, 2, 8, 7, 4. What is stage 1 in ascending order?", ["1 6 | 5 9 | 2 8 | 4 7", "1 5 6 9 | 2 4 7 8", "6 1 | 9 5 | 2 8 | 7 4", "1 2 | 4 5 | 6 7 | 8 9"], 2,
+         "Stage 1 merges neighbours in pairs: 6 and 1, 9 and 5, 2 and 8, 7 and 4. Each pair must be in order.", title="Find the right stage"),
+    learn("Now the other way: descending",
+          "<p>For descending order, take the <strong>larger</strong> of the two first items.</p>"
+          + rows(("Start", "5 | 2 | 8 | 1"), ("Stage 1", "5 2 | 8 1"), ("Stage 2", "8 5 2 1"), heads=("Stage", "The lists")) +
+          "<p>Every list goes down, in every stage. Do not sort up first and then turn the list round.</p>",
+          cheat=[{"code": "Descending", "say": "Merge sort: take the larger first item"}]),
+    stages("Sort these 8 numbers into descending order. Write each stage.", "merge", "Numbers", EIGHT,
+           "Stage 1 makes 4 pairs, and each pair goes down. Stage 2 makes 2 lists of 4. In stage 3, compare the first items, 50 and 44, and take the larger one.", title="Your turn: descending", down=True),
+    fill("Tap the missing words. This sorts into ascending order.", ["1. [[Split]] the list until every item is alone.", "2. [[Merge]] the lists in pairs.", "3. Compare the [[first]] item of each list.", "4. Take the [[smaller]] one.", "5. Do this until there is [[one]] list."], ["last", "larger"],
+         "Split first, then merge. For descending order, only line 4 changes: take the larger one."),
+    remember(4, "You can now show every stage of a merge sort.")]},
 ]
 
 
@@ -262,6 +322,16 @@ def prove():
     for items, down, want in ((CARDS, False, "3 6 8 2 5 > 3 6 8 2 5 > 2 3 6 8 5 > 2 3 5 6 8"), ([7, 2, 9, 4], False, "2 7 9 4 > 2 7 9 4 > 2 4 7 9"), ([4, 9, 1, 7], True, "9 4 1 7 > 9 4 1 7 > 9 7 4 1"),
                               ([9, 4, 7, 1], False, "4 9 7 1 > 4 7 9 1 > 1 4 7 9"), ([5, 8, 3, 6], False, "5 8 3 6 > 3 5 8 6 > 3 5 6 8"), ([2, 6, 4], True, "6 2 4 > 6 4 2"), ([12, 5, 9, 20, 3], False, "5 12 9 20 3 > 5 9 12 20 3 > 5 9 12 20 3 > 3 5 9 12 20")):
         assert " > ".join(" ".join(map(str, r[0])) for r in written(show("insertion", "", items, down=down))[0][1:]) == want, items
+    for items, down, want in ((TICKETS, False, "5 | 2 | 8 | 1 > 2 5 | 1 8 > 1 2 5 8"), (TICKETS, True, "5 | 2 | 8 | 1 > 5 2 | 8 1 > 8 5 2 1"), ([9, 4, 6, 3], False, "9 | 4 | 6 | 3 > 4 9 | 3 6 > 3 4 6 9"),
+                              (EIGHT, False, "38 | 12 | 50 | 7 | 21 | 44 | 3 | 16 > 12 38 | 7 50 | 21 44 | 3 16 > 7 12 38 50 | 3 16 21 44 > 3 7 12 16 21 38 44 50"),
+                              (EIGHT, True, "38 | 12 | 50 | 7 | 21 | 44 | 3 | 16 > 38 12 | 50 7 | 44 21 | 16 3 > 50 38 12 7 | 44 21 16 3 > 50 44 38 21 16 12 7 3"),
+                              ([6, 1, 9, 5, 2, 8, 7, 4], False, "6 | 1 | 9 | 5 | 2 | 8 | 7 | 4 > 1 6 | 5 9 | 2 8 | 4 7 > 1 5 6 9 | 2 4 7 8 > 1 2 4 5 6 7 8 9")):
+        assert " > ".join(" | ".join(" ".join(map(str, g)) for g in r) for r in written(show("merge", "", items, down=down))[0]) == want, items
+        lists, mine = [[v] for v in items], []      # the same stages, worked out again in Python
+        while len(lists) > 1:
+            lists = [sorted(lists[k] + lists[k + 1], reverse=down) for k in range(0, len(lists), 2)]
+            mine.append(" | ".join(" ".join(map(str, g)) for g in lists))
+        assert " > ".join(mine) == want.split(" > ", 1)[1], items
     for v in range(8, 70):
         assert result(HALVES, [v]) == [str(LOCKERS.index(v) + 1) if v in LOCKERS else "Not here"], v
     assert result([*FILL_LOCKERS, *halving("Low ← Middle")], [63]) == "for ever"

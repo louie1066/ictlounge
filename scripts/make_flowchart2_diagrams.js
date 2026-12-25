@@ -300,4 +300,17 @@ save("jobs-and-marks", marked([["The bus begins with 0 people", COLOURS.process]
   save("insertion-stages", R.map(([a, l], k) => { const y = 16 + k * 78; return text(20, y + 44, a, { size: 31 }) + l.map((v, i) => rect(180 + i * 88, y, 88, 66, i <= k ? COLOURS.terminator : ["#ffffff", INK], { rx: 4 }) + mid(224 + i * 88, y + 45, v, { size: 34 })).join(""); }).join("") +
     rect(180, 412, 34, 34, COLOURS.terminator) + text(228, 440, "The sorted part", { size: 29 }), 470);
 }
+{
+  const W = 54, G = COLOURS.terminator, A = COLOURS.io, B = COLOURS.decision, now = (c) => [c[0], ORANGE], gone = ["#f1f5f9", "#94a3b8"];
+  const cell = (x, y, v, c, o) => rect(x, y, W, 58, c, { rx: 4, ...o }) + (v === "" ? "" : mid(x + W / 2, y + 41, v, { size: 33 }));
+  const R = [["Compare 2 and 1", 0, 0, [1]], ["Compare 2 and 8", 0, 1, [1, 2]], ["Compare 5 and 8", 1, 1, [1, 2, 5]], ["Only 8 is left", 2, 1, [1, 2, 5, 8]]];
+  const queue = (x, y, l, from, c) => l.map((v, i) => (i < from ? cell(x + i * W, y, "", gone, { dash: "7 6" }) : cell(x + i * W, y, v, i === from ? now(c) : c, { sw: i === from ? 6 : 3 }))).join("");
+  save("merge-two-queues", mid(74, 34, "Queue A", { size: 27, fill: A[1] }) + mid(218, 34, "Queue B", { size: 27, fill: B[1] }) + mid(502, 34, "New queue", { size: 27, fill: G[1] }) + R.map(([t, a, b, l], k) => { const y = 84 + k * 100;
+    return text(20, y - 10, t, { size: 26, plain: true }) + queue(20, y, [2, 5], a, A) + queue(164, y, [1, 8], b, B) + across(296, 380, y + 29) + l.map((v, i) => cell(394 + i * W, y, v, G, { sw: i === l.length - 1 ? 6 : 3 })).join(""); }).join(""), 480);
+}
+{
+  const S = 96, X = 190, c = COLOURS, rows = [["Start", [[5, 2, 8, 1]], c.process], ["Split", [[5, 2], [8, 1]], c.process], ["Split", [[5], [2], [8], [1]], c.process], ["Merge", [[2, 5], [1, 8]], c.terminator], ["Merge", [[1, 2, 5, 8]], c.terminator]];
+  save("split-then-merge", rows.map(([t, groups, col], k) => { const y = 16 + k * 98; let x = X;
+    return text(20, y + 46, t, { size: 32, fill: col[1] }) + (k ? down(56, y - 24, y + 14, col[1]) : "") + groups.map((g) => { const s = rect(x + 5, y, g.length * S - 10, 68, col, { rx: 10 }) + g.map((v, i) => mid(x + i * S + S / 2, y + 47, v, { size: 37 })).join(""); x += g.length * S; return s; }).join(""); }).join(""), 500);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");
