@@ -28,6 +28,10 @@ def decides(text, code, cases, *extra):      # a program with a decision to draw
     return sums(text, code, cases, *extra, symbols=("terminator", "input", "output", "decision"), checks=["decision"])
 
 
+def repeats(text, code, cases, *extra):      # a program with a loop to draw
+    return sums(text, code, cases, *extra, symbols=("terminator", "input", "output", "process", "decision"), checks=["decision", "loop"])
+
+
 def numbered(name, code):      # a finished program with (1), (2) and so on in place of the words
     c = laid_out("\n".join(code))
     for k, s in enumerate([s for s in c["shapes"] if s["type"] != "terminator"], 1):
@@ -100,7 +104,26 @@ SHEETS = {1: {
              decides("Type an age. The youth ticket is for ages 13 to 17. Show: Youth ticket. For all other ages, show: Other ticket.", ["INPUT Age", *choose("Age >= 13 AND Age <= 17?", out("Youth ticket"), out("Other ticket"))],
                      [([13], ["Youth ticket"]), ([12], ["Other ticket"]), ([17], ["Youth ticket"]), ([18], ["Other ticket"])], "Age >= 13 OR Age <= 17?")],
     "mistake": {"text": "The rule is: you must be 18 or older to drive. Nora writes the condition Age > 18. She tests it with 10 and 30, and both answers are right. What is wrong?",
-                "options": ["A person who is 18 gets No. The sign must be >=, and she must test 17 and 18.", "The sign must be <. Then older people can drive.", "She must use two diamonds, because she has two tests.", "Nothing is wrong. Both of her tests are right."]}}}
+                "options": ["A person who is 18 gets No. The sign must be >=, and she must test 17 and 18.", "The sign must be <. Then older people can drive.", "She must use two diamonds, because she has two tests.", "Nothing is wrong. Both of her tests are right."]}},
+ 4: {
+    "symbols": ["process", "decision", "io"],
+    "order": {"text": "A program counts from 1 to 3 and then stops. Put the symbols in the order that you meet them for the first time. Write a number for each one.",
+              "steps": ["Count ← 1", "OUTPUT Count", "Count ← Count + 1", "Count > 3?"],
+              "shown": ["Count > 3?", "Count ← 1", "Count ← Count + 1", "OUTPUT Count"]},
+    "follow": {**chart("Add until it is more than 10", "Total ← 0", *until("Total > 10?", "INPUT Number", "Total ← Total + Number"), "OUTPUT Total"),
+               "asks": [["You type 5, 2 and 4. What does the screen show?", ["11", "4", "7"]],
+                        ["You type 12 first. How many times does the program ask for a number?", ["1", "2", "12"]],
+                        ["You type 5 and then 5. What does the program do next?", ["It asks for another number", "It shows 10", "It stops"]]]},
+    "words": [["A variable that adds the same number each time is a", ".", ["counter", "condition", "terminator"]],
+              ["Set a total to", "before the loop.", ["0", "1", "10"]],
+              ["A loop that never stops is an", "loop.", ["infinite", "indent", "input"]],
+              ["A table that shows how variables change is a", ".", ["trace table", "times table", "flowchart"]]],
+    "gaps": {**numbered("A secret number", [*until("Guess = 9?", "INPUT Guess"), *out("You win")]), "text": "The secret number is 9. The program asks for a guess until it is 9. Then it shows: You win. Which words go in each symbol?",
+             "right": ["INPUT Guess", "Guess = 9?", *out("You win")], "extra": []},
+    "draw": [repeats("Type a number. Count down from this number to 1. Then show: Go.", ["INPUT Count", *until("Count = 0?", "OUTPUT Count", "Count ← Count - 1"), *out("Go")], [([3], [3, 2, 1, "Go"]), ([1], [1, "Go"]), ([4], [4, 3, 2, 1, "Go"])], "Count ← Count + 1"),
+             repeats("Type how many minutes you read each day. Type 0 to finish. Show the total.", ["Total ← 0", *until("Minutes = 0?", "INPUT Minutes", "Total ← Total + Minutes"), "OUTPUT Total"], [([10, 20, 0], [30]), ([15, 0], [15]), ([5, 5, 5, 0], [15])], "Total ← Minutes")],
+    "mistake": {"text": "Leo wants to add up his points. In his loop he has \u201cTotal ← 0\u201d, then \u201cINPUT Points\u201d, then \u201cTotal ← Total + Points\u201d. He types 5, 3 and 0. The screen shows 0, not 8. What is wrong?",
+                "options": ["Total goes back to 0 each time round the loop. This box must be before the loop.", "He must type 0 first. Then the total can begin.", "The output must be inside the loop. Then the screen shows 8.", "Nothing is wrong. 5 + 3 + 0 is 0."]}}}
 
 
 def picture(spec, width=None):
@@ -123,9 +146,10 @@ def sheet_html(q, done):
     gaps = "".join(f'<div class="row"><b>({k})</b> {line(w, done, "14rem")}</div>' for k, w in enumerate(q["gaps"]["right"], 1))
     draws = "".join(f'<div class="cell"><p><b>{"ab"[k]}</b> {d["text"]}</p><div class="board">{picture({"code": d["flow"]["answer"]}, "auto") if done else "<small>Draw the flowchart here.</small>"}</div></div>' for k, d in enumerate(q["draw"]))
     wide = q["follow"]["code"].count("ENDIF") > 1      # two decisions side by side
+    tall = "UNTIL" in q["follow"]["code"] and "OUTPUT" in q["follow"]["code"]      # a program with a loop is long: smaller, so the sheet stays 3 pages
     return f'''<h2>1. Name each symbol</h2><div class="three">{symbols}</div>
 <h2>2. Put the steps in order</h2><p>{q["order"]["text"]}</p><div class="pair">{order}</div>
-<h2>3. Follow the flowchart. Circle the right answer</h2><div class="side"{' style="grid-template-columns:350px 1fr"' if wide else ""}><div>{picture(q["follow"], "345px" if wide else "262px")}</div><div>{asks}</div></div>
+<h2>3. Follow the flowchart. Circle the right answer</h2><div class="side"{' style="grid-template-columns:350px 1fr"' if wide else ""}><div>{picture(q["follow"], "345px" if wide else "136px" if tall else "262px")}</div><div>{asks}</div></div>
 <h2 class="new">4. Finish the sentences</h2><p>Words to use: {", ".join(sorted(w[2][0] for w in q["words"]))}</p><ol type="a">{words}</ol>
 <h2>5. Finish the flowchart</h2><p>{q["gaps"]["text"]}</p><div class="side"><div>{picture(q["gaps"], "230px")}</div><div><p>Words to use: {", ".join(sorted(q["gaps"]["right"]))}</p>{gaps}</div></div>
 <h2 class="new">6. Read the story. Draw the flowchart</h2><div class="two">{draws}</div>
@@ -133,7 +157,7 @@ def sheet_html(q, done):
 
 
 MORE = '''.side{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}.ask{margin:0 0 14px}.ask p{margin:0 0 4px}.row{margin:0 0 12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
-.two .cell p{min-height:4.4em;margin:0 0 8px}.board{border:1.5px solid #9ca3af;border-radius:6px;height:560px;padding:8px;box-sizing:border-box;text-align:center}.board small{display:block;text-align:left}.opt{width:auto}.yes{width:max-content;max-width:100%}'''
+.two .cell p{min-height:4.4em;margin:0 0 8px}.board{border:1.5px solid #9ca3af;border-radius:6px;height:560px;padding:8px;box-sizing:border-box;text-align:center}.board svg{max-height:540px}.board small{display:block;text-align:left}.opt{width:auto}.yes{width:max-content;max-width:100%}'''
 
 
 def page(number, title, body, done):
@@ -148,7 +172,7 @@ if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         g = b.new_page()
-        for number, title in ((1, "Everyday Flowcharts"), (2, "Your First Programs"), (3, "Programs That Decide")):
+        for number, title in ((1, "Everyday Flowcharts"), (2, "Your First Programs"), (3, "Programs That Decide"), (4, "Programs That Repeat")):
             (FC / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             for done, end in ((False, "worksheet"), (True, "answers")):
                 g.set_content(page(number, title, sheet_html(SHEETS[number], done), done))

@@ -11206,6 +11206,18 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .fa-screenrow .fa-label { margin: 0; }
 .fa-screen { height: 2.3rem; overflow: auto; padding: 4px 10px; border: 2px solid var(--fa-grey-edge); border-radius: 6px; background: #0f172a; color: #f8fafc; font: 0.95rem/1.45 Consolas, Menlo, "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
 .fa-fresh { color: #facc15; font-weight: 700; }
+.pc-pair .fa--still { margin-top: 0; }     /* level with the Python code beside it */
+.fa-tracestep { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }     /* a trace table to fill in, beside its flowchart */
+.fa-tracestep > div { min-width: 0; }
+.fa-tracestep .pc-trace { margin-top: 0; }
+@media (min-width: 768px) { .fa-tracestep { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); } }
+@media (max-width: 767px) { .fa-tracestep .fa--still .fa-frame { height: 300px; } }     /* phones: the flowchart scrolls, so the table stays near it */
+.fa-tracebox { overflow-x: auto; }     /* the trace table beside the animation */
+.fa-trace { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; background: var(--surface); }
+.fa-trace :is(th, td) { height: 1.9rem; padding: 2px 4px; border: 1px solid var(--fa-grey-edge); text-align: center; font: 1rem/1.3 Consolas, Menlo, "DejaVu Sans Mono", monospace; }
+.fa-trace th { background: var(--bg); font-weight: 700; }
+.fa-trace .fa-now-row { background: var(--current-row); color: var(--text); }
+.fa-trace .fa-now-cell { background: var(--fa-fill); box-shadow: inset 0 0 0 3px var(--fa-edge); font-weight: 700; }
 .fa-bar { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; margin: 10px 0 0; }
 @media (max-width: 420px) { .fa :is(.fa-tries, .fa-own, .fa-picks) { gap: 6px; } .fa .fa-try { padding: 6px 10px; } }
 .fa-fly { position: absolute; z-index: 3; top: 0; left: 0; max-width: 12rem; padding: 2px 10px; border: 2px solid #78350f; border-radius: 999px; background: #facc15; color: #1f2937; font: 700 1rem/1.4 Consolas, Menlo, "DejaVu Sans Mono", monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
@@ -11238,6 +11250,10 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .fa--scene .fa-main { gap: 6px; }
   .fa--scene .lbs { margin: 0; }
   .fa--scene .lbs svg { max-height: 18svh; }
+  .fa--trace:not(.fa--wait) .fa-frame { height: clamp(130px, calc(100svh - 560px), 252px); }
+  .fa--trace .fa-side > .fa-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fa--trace .fa-now { min-height: 5.6rem; margin-bottom: 6px; }
+  .fa--trace .fa-trace :is(th, td) { height: 1.6rem; font-size: 0.95rem; }
   .fa--data .fa-vars { gap: 6px; margin-bottom: 6px; }     /* programs: smaller boxes, so the variables and the screen fit too */
   .fa--data .fa-var { min-height: 0; padding: 1px 4px; grid-auto-flow: column; grid-template-rows: auto auto; column-gap: 8px; justify-content: center; align-items: baseline; }
   .fa--data .fa-name { grid-row: 1; grid-column: 1 / -1; }
