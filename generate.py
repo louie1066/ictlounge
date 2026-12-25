@@ -6666,7 +6666,7 @@ LOGICCOURSE2 = {}
 # can show a "watch", "grow" or "chart" (see pc_flowart), and code steps are flowcharts to draw: "flow" gives the answer and what Submit tests.
 FLOWCOURSE = {}
 # Flowcharts Advanced (/flowchart-course-2/, 25 Dec 2026): the same player and board, for topic 7 of Cambridge IGCSE Computer Science 0478. New steps: "tree" (a structure
-# diagram, with boxes to fill in) and "sort" (put each part in its group). A flowchart can have a "sub": a subroutine with its own flowchart beside it.
+# diagram, with boxes to fill in), "sort" (put each part in its group) and "stages" (write the stages of a search or a sort). A flowchart can have a "sub": a subroutine with its own flowchart beside it.
 FLOWCOURSE2 = {}
 # Code Like It's 1982 (/basic-course/, 24 Dec 2026): 1980s BASIC with "lang" "basic". js/basic-run.js is the language, js/basic-screen.js the screen and
 # js/basic-course.js the editor and the checks (BASIC_CHECK_TYPES below). "typein": true on a code step: the learner types one line at a time, as in 1982.
@@ -6727,7 +6727,7 @@ PC_COURSE_SETUP = {
     "access-course": {"nav": "access-course", "crumb": "Access Basic", "store": "computelounge-accesscourse-v1",
                       "app": "computelounge-access-course", "script_course": "access-course", "lang": "database"},
 }
-PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace", "table", "write", "tree", "sort"}   # table and write: Logic Gates only. tree and sort: Flowcharts Advanced only
+PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace", "table", "write", "tree", "sort", "stages"}   # table and write: Logic Gates only. tree, sort and stages: Flowcharts Advanced only
 # "trace" (engine item F, Python Course 2 Section 6 on): a trace table to fill in. "columns" names the variables (and OUTPUT),
 # "rows" holds the right value for every cell: "" for a cell that must be left empty, null for a cell shown blank with no box,
 # and the first "given" rows (default 0) are shown filled in as a start. Check marks each box green or red (see initTrace in js/py-course.js).
@@ -7370,11 +7370,17 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a program needs at least 3 test inputs in \"cases\", with the edge values")
                     if any(c["type"] == "most" for c in step.get("checks", [])) and not flow.get("most"):
                         sys.exit(f"{where}: a \"most\" check needs \"most\" in \"flow\"")
-                    for key in ("tree", "sort"):
+                    for key in ("tree", "sort", "stages"):
                         if step["type"] == key and not (step.get(key) and step.get("ask") and step.get("explain")):
                             sys.exit(f"{where}: a {key} step needs \"{key}\", \"ask\" and \"explain\"")
                     if step["type"] == "sort" and any(g not in step["sort"]["groups"] for _, g in step["sort"]["items"]):
                         sys.exit(f"{where}: every item of a sort step needs one of its groups")
+                    if "stages" in step:   # "task" belongs to a step of type "stages" only: on any other step it is an animation
+                        show = step["stages"]
+                        if show.get("method") not in ("binary", "insertion", "merge") or not show.get("name") or not 2 <= len(show.get("list", [])) <= 8 or bool(show.get("task")) != (step["type"] == "stages"):
+                            sys.exit(f"{where}: \"stages\" needs a method (binary, insertion or merge), a name and a list of 2 to 8 numbers. A stages step needs \"task\": true")
+                        if show["method"] == "binary" and "find" not in show and not all("find" in t for t in show.get("tries", [{}])):
+                            sys.exit(f"{where}: a binary search needs \"find\"")
                     for key in ("watch", "grow", "chart"):
                         if key in step and not (step[key].get("name") and (step[key].get("code") or step[key].get("chart")) and (key != "watch" or step[key].get("tries")) and (key != "grow" or step[key].get("why"))):
                             sys.exit(f"{where}: \"{key}\" needs a name, code (or chart)" + {"watch": " and tries", "grow": " and why"}.get(key, ""))
@@ -8169,15 +8175,16 @@ def pc_circuit(spec):
 
 def pc_flowart(step):
     """The flowcharts of a lesson or notes step, drawn by js/flowchart-course.js: "chart" (it does not move), "grow" (drawn one symbol at a time, with reasons),
-    "watch" (it runs), "tree" (a structure diagram: still, one level at a time with "why", or with boxes to fill in) and "sort" (parts to put in groups)."""
+    "watch" (it runs), "tree" (a structure diagram: still, one level at a time with "why", or with boxes to fill in), "sort" (parts to put in groups)
+    and "stages" (a search or a sort with number cards: an animation, or with "task" the stages to write)."""
     return "".join(f'<div data-fa-{attr}="{esc(json.dumps(step[key], ensure_ascii=False))}"><noscript><p class="tool-noscript">The flowchart needs JavaScript. '
                    'Turn JavaScript on in your browser and reload the page.</p></noscript></div>\n'
-                   for key, attr in (("chart", "still"), ("grow", "grow"), ("watch", "watch"), ("tree", "tree"), ("sort", "sort")) if isinstance(step.get(key), dict))
+                   for key, attr in (("chart", "still"), ("grow", "grow"), ("watch", "watch"), ("tree", "tree"), ("sort", "sort"), ("stages", "stages")) if isinstance(step.get(key), dict))
 
 
 def pc_flow_practice(part):
     """The start of a practice task in the Flowcharts notes: a board to draw on ("flow" and "checks", as in a lesson)."""
-    if part.get("tree") or part.get("sort"):   # Flowcharts Advanced: a structure diagram to finish, or parts to sort
+    if part.get("tree") or part.get("sort") or part.get("stages"):   # Flowcharts Advanced: a structure diagram to finish, parts to sort, or stages to write
         return f'<div>{pc_flowart(part)}<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p></div></div>'
     return f'<div data-fa-practice="{esc(json.dumps({"flow": part["flow"], "checks": part["checks"]}, ensure_ascii=False))}"></div>'
 
@@ -8442,7 +8449,7 @@ def pc_step_html(lesson, number, step):
     """One step of a lesson, as a <section>. The heading names the kind of step for quizzes and gaps."""
     kind = step["type"]
     sid = f'{lesson["id"]}-{number}'
-    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps", "trace": "Trace table", "table": "Fill the truth table", "write": "Write the expression", "tree": "Finish the structure diagram", "sort": "Sort the parts"}
+    titles = {"quiz": "Quick quiz", "fill": "Fill in the gaps", "trace": "Trace table", "table": "Fill the truth table", "write": "Write the expression", "tree": "Finish the structure diagram", "sort": "Sort the parts", "stages": "Write the stages"}
     if kind == "quiz" and step.get("predict"):
         titles["quiz"] = "Predict, then run"
     title = step.get("title") or titles.get(kind, "")
@@ -8518,7 +8525,7 @@ def pc_step_html(lesson, number, step):
     elif kind == "table":   # Logic Gates: a truth table to tap in
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_circuit(step.get("circuit")) + pc_logic_table(step["table"])
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
-    elif kind in ("tree", "sort"):   # Flowcharts Advanced: a structure diagram to finish, or parts to sort (js/flowchart-course.js)
+    elif kind in ("tree", "sort", "stages"):   # Flowcharts Advanced: a structure diagram to finish, parts to sort, or stages to write (js/flowchart-course.js)
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_flowart(step)
         body += f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n'
     elif kind == "write":   # Logic Gates: an expression to write
