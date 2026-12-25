@@ -20,6 +20,7 @@ import importlib
 import json
 import random
 import math
+import posixpath
 import re
 import shutil
 import subprocess
@@ -47,6 +48,10 @@ CATEGORIES = {
     "igcse-ict": ("IGCSE ICT", "IGCSE Information Communication Technology: theory notes and practical guides"),
     "igcse-cs": ("IGCSE Computer Science", "Cambridge IGCSE Computer Science 0478: the syllabus topics, one at a time"),
 }
+# Courses hidden from visitors while Mark checks them. Their pages still build, so the direct address works (with noindex),
+# but no menu, home page link, search, site map or Blast Off Quiz points to them. Empty the set to show them again.
+HIDDEN_COURSES = {"igcse-cs"}
+SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
 # A topic links to its first built lesson, or to its heading on the course page until the lesson exists.
 MENU = {
@@ -470,11 +475,38 @@ def add_silent_count(path, text):
     return text
 
 
+@lru_cache(maxsize=None)
+def hidden_lesson_pages():
+    """The addresses of the lesson pages of hidden courses."""
+    return frozenset(f"lessons/{i['id']}.html" for i in load_lessons() if i["course_key"] in HIDDEN_COURSES)
+
+
+def is_hidden(href):
+    """True for the address (from the site root) of a page that belongs to a hidden course."""
+    href = href.split("#")[0]
+    return href.split("/")[0] in HIDDEN_COURSES or href in hidden_lesson_pages()
+
+
+def drop_hidden_links(path, text):
+    """On pages that stay visible, remove links to hidden pages: a list item that starts with one goes (and its list and
+    "Learn how it works" heading, if nothing is left); a link inside a sentence stays as plain words."""
+    page = path.relative_to(OUT_DIR).as_posix()
+    if not HIDDEN_COURSES or is_hidden(page):
+        return text
+
+    def hidden(href):
+        return ":" not in href and not href.startswith("#") and is_hidden(posixpath.normpath(posixpath.join(posixpath.dirname(page), href)))
+
+    text = re.sub(r'<li><a href="([^"]*)"[^>]*>(?:(?!</li>).)*</li>\s*', lambda m: "" if hidden(m[1]) else m[0], text, flags=re.S)
+    text = re.sub(r'(?:<h2>Learn how it works</h2>\s*)?(?:<p>These lessons explain[^<]*</p>\s*)?<ul>\s*</ul>\s*', "", text)
+    return re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', lambda m: m[2] if hidden(m[1]) else m[0], text, flags=re.S)
+
+
 def write(path, text):
     """Create the folder if needed, then write the file as UTF-8."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".html":
-        text = folder_links(add_explore_row(path, add_silent_count(path, text)))
+        text = folder_links(drop_hidden_links(path, add_explore_row(path, add_silent_count(path, text))))
     path.write_text(text, encoding="utf-8")
 
 
@@ -799,7 +831,7 @@ def courses_nav_group(root, nav_active):
     Each topic is a card with its unit icon and the number of built lessons."""
     current = " is-current" if nav_active in CATEGORIES else ""
     items = []
-    for key in CATEGORIES:
+    for key in SHOWN_COURSES:
         course = CATEGORIES[key][0].replace("Computer Science", "CS")   # short in the section headings
         sections = []
         for heading, topics in MENU.get(key, []):
@@ -814,13 +846,13 @@ def courses_nav_group(root, nav_active):
                     f'<span class="nav-tool-blurb">{blurb}</span></span></a>')
             sections.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(course)} · {esc(heading)}</p>{"".join(cards)}</div>')
         items.append((f"nav-course-{key}", CATEGORIES[key][0], nav_active == key, "".join(sections)))
-    foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in CATEGORIES)
+    foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in SHOWN_COURSES)
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-courses"><span>Courses</span>{CHEVRON}</button>'
             + split_panel("nav-group-courses", "nav-group-panel--mega nav-group-panel--split", items,
                           foot=f'<div class="nav-mega-foot">{foot}</div>',
-                          hrefs={f"nav-course-{key}": f"{root}{key}/index.html" for key in CATEGORIES})
+                          hrefs={f"nav-course-{key}": f"{root}{key}/index.html" for key in SHOWN_COURSES})
             + '</div>')
 
 
@@ -1017,7 +1049,7 @@ def drawer_group(root, key, nav_active):
 
 def courses_drawer_group(root, nav_active):
     """The Courses entry in the phone menu: one group holding KS3, IGCSE ICT and IGCSE Computer Science, as the header does on tablets."""
-    return drawer_main("courses", "Courses", "".join(drawer_group(root, key, nav_active) for key in CATEGORIES))
+    return drawer_main("courses", "Courses", "".join(drawer_group(root, key, nav_active) for key in SHOWN_COURSES))
 
 
 # The CSS and JavaScript links in the layout get "?v=<fingerprint>" added. The fingerprint changes
@@ -1286,6 +1318,8 @@ def render_page(template, *, root, title, description, nav_active, content, path
         description += " A free, step-by-step lesson on Compute Lounge."
     image = image or share_image()
     head = extra_head
+    if nav_active in HIDDEN_COURSES:
+        head = '<meta name="robots" content="noindex">\n  ' + head
     if path is not None:
         head = f'<link rel="canonical" href="{SITE_URL}/{path}">\n  ' + breadcrumb_json_ld(content, path) + head
         # Link-preview tags (Open Graph and Twitter), so shared links show a title and picture.
@@ -2289,6 +2323,7 @@ def explore_groups(here="", inside="", root="../"):
     """The FOOTER_EXPLORE links as <details> groups. The arguments are those of explore_card()."""
     groups = []
     for heading, links in FOOTER_EXPLORE:
+        links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES]
         rows = "".join(
             f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
             else f'<li><a href="{root}{href}">{esc(label)}</a></li>' for label, href in links)
@@ -2509,7 +2544,7 @@ def home_bits():
             f'<div><dt>Denary</dt><dd data-bits-den>{HOME_BIT_START}</dd></div>'
             f'<div><dt>Hexadecimal</dt><dd data-bits-hex>{HOME_BIT_START:02X}</dd></div>'
             f'<div><dt>Character</dt><dd data-bits-chr>{chr(HOME_BIT_START)}</dd></div></dl>'
-            '<p class="bits-more"><a href="lessons/binary-and-denary.html">See how binary works</a></p></div>'
+            + ('' if "igcse-cs" in HIDDEN_COURSES else '<p class="bits-more"><a href="lessons/binary-and-denary.html">See how binary works</a></p>') + '</div>'
             f'<script src="js/home-bits.js?v={asset_version()}" defer></script>')
 
 
@@ -2556,8 +2591,8 @@ def home_content(lessons=(), news=()):
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
     labels.update({key: plural(sum(len(s["puzzles"]) for s in course["sections"]), "puzzle") for key, course in puzzles.items() if course})
-    lesson_total = len(built) + sum(count.values())
-    course_total = len(CATEGORIES) + len(labels)
+    lesson_total = sum(by_course[k] for k in SHOWN_COURSES) + sum(count.values())
+    course_total = len(SHOWN_COURSES) + len(labels)
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
@@ -2567,15 +2602,16 @@ def home_content(lessons=(), news=()):
         '<p class="lx-lead">Free lessons for Cambridge IGCSE ICT and Computer Science, written by a teacher, plus coding courses for ages 4 to adult. '
         'Every unit has diagrams, a short summary and a quick test.</p>'
         '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">Start IGCSE ICT</a>'
-        '<a class="lx-btn" href="igcse-cs/index.html">Start Computer Science</a></div>'
+        + ('' if "igcse-cs" in HIDDEN_COURSES else '<a class="lx-btn" href="igcse-cs/index.html">Start Computer Science</a>') + '</div>'
         f'<p class="home-count"><strong>{lesson_total}</strong> lessons, <strong>{course_total}</strong> courses, <strong>{tool_count}</strong> tools '
         f'and <strong>{tests}</strong> unit tests. All free, with no account.</p></div>{home_bits()}</div></section>')
 
     school = (
         home_photo_tile("igcse-ict/index.html", 1, "IGCSE ICT", course_label(by_course["igcse-ict"]),
                         "All ten theory units of the Cambridge 0417 syllabus, from types of computers right through to networks and online safety.", "photo-tile--wide")
-        + home_photo_tile("igcse-cs/index.html", 2, "IGCSE Computer Science", course_label(by_course["igcse-cs"]),
-                          "Binary and hexadecimal, then how computers store text, sound and pictures, with interactive tables to click.")
+        + ('' if "igcse-cs" in HIDDEN_COURSES else
+           home_photo_tile("igcse-cs/index.html", 2, "IGCSE Computer Science", course_label(by_course["igcse-cs"]),
+                           "Binary and hexadecimal, then how computers store text, sound and pictures, with interactive tables to click."))
         + home_photo_tile("ks3-ict/index.html", 0, "Key Stage 3 ICT", course_label(by_course["ks3-ict"]),
                           "Years 7 to 9 projects such as spreadsheet modelling, web design and databases.")
         + home_photo_tile("igcse-ict/index.html", 3, "Revision and unit tests", f"{plural(tests, 'test')}, {summaries} summaries",
@@ -2635,7 +2671,8 @@ def home_content(lessons=(), news=()):
         f'<div class="method">{method_html}</div></div></section>'
         f'<section class="lx-sec" aria-labelledby="home-faq"><div class="lx-in home-faq"><h2 id="home-faq">Common questions</h2><div>{faq_html}</div></div></section>'
         '<section class="lx-band home-final" aria-labelledby="home-final"><div class="lx-in"><h2 id="home-final">Pick a course and open the first lesson</h2>'
-        '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">IGCSE ICT</a><a class="lx-btn" href="igcse-cs/index.html">IGCSE Computer Science</a>'
+        '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">IGCSE ICT</a>'
+        + ('' if "igcse-cs" in HIDDEN_COURSES else '<a class="lx-btn" href="igcse-cs/index.html">IGCSE Computer Science</a>') +
         '<a class="lx-btn" href="python-course/index.html">Python Basic</a></div></div></section></div>'
     )
 
@@ -2921,6 +2958,8 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
     )
     sections = []
     for key, (name, _) in CATEGORIES.items():
+        if key in HIDDEN_COURSES:
+            continue
         # Sections and units follow the menu order, as on the course page. Under each unit come
         # its overview page (when built) and then its built lessons, in lesson order.
         groups = []
@@ -3311,7 +3350,7 @@ def not_found_content():
     links = [("IGCSE ICT lessons", "igcse-ict/index.html"), ("IGCSE Computer Science lessons", "igcse-cs/index.html"),
              ("Key Stage 3 ICT", "ks3-ict/index.html"), ("Python Basic course", "python-course/index.html"),
              ("Free online tools", "tools/index.html"), ("Site map", "sitemap.html")]
-    items = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in links)
+    items = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in links if href.split("/")[0] not in HIDDEN_COURSES)
     return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n<h1>Page not found</h1>\n'
             '<p class="lead">Sorry, that page does not exist. It may have moved, or the address may have a typo.</p>\n'
             f'<h2 class="section-title">Try one of these</h2>\n<ul>{items}</ul>\n'
@@ -6495,7 +6534,7 @@ def write_blast_off(template_dir):
     A part is listed on the page as soon as it has questions, so KS3 ICT appears with its first unit test."""
     write(OUT_DIR / "play" / "index.html", (template_dir / "index.html").read_text(encoding="utf-8").replace("{{version}}", asset_version()))
     groups = [("School courses", [(key, label, lambda key=key: quiz_set_tests(key) + (quiz_set_cs_lessons() if key == "igcse-cs" else []))
-                                  for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT"))])]
+                                  for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT")) if key not in HIDDEN_COURSES])]
     groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
     groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys]))
     options = ""
@@ -9575,7 +9614,7 @@ def main():
 
     # Search index, loaded by js/search.js. Written as a script file so it also works when opened from disk.
     write(OUT_DIR / "js" / "search-index.js",
-          "window.FIXWISE_SEARCH = " + json.dumps(search_records(guides, lessons, preview, news), ensure_ascii=False, separators=(",", ":")) + ";\n")
+          "window.FIXWISE_SEARCH = " + json.dumps([r for r in search_records(guides, lessons, preview, news) if not is_hidden(r["href"])], ensure_ascii=False, separators=(",", ":")) + ";\n")
     # 404 page (GitHub Pages shows it for any missing address). noindex keeps it out of search; <base> makes the
     # relative links and styles work from any folder depth. It is not in the sitemap.
     write(OUT_DIR / "404.html", render_page(
@@ -9585,7 +9624,7 @@ def main():
         extra_head=f'<base href="{SITE_URL}/">\n  <meta name="robots" content="noindex">\n  ',
     ))
     add_git_lastmod(paths)   # dates for the pages that have none yet, from git history (see add_git_lastmod)
-    write(OUT_DIR / "sitemap.xml", sitemap_xml(paths, page_images))
+    write(OUT_DIR / "sitemap.xml", sitemap_xml([p for p in paths if not is_hidden(p)], page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
     write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
