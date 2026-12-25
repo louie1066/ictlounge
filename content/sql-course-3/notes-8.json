@@ -1,0 +1,765 @@
+{
+ "title": "Section 8 notes: Final Project: Shop Analyst",
+ "summary": "Step-by-step notes for Section 8: planning a report, comparing years fairly, putting customers in groups and building a summary table that looks after itself, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-the-report",
+   "lesson": "plan-the-report",
+   "title": "Planning a report",
+   "db": "shop-large",
+   "intro": "<p>Start with a <strong>report brief</strong>: the questions, in plain words. Check which dates the data covers. Then build each answer from named steps, and end with a <strong>finding</strong>.</p>",
+   "terms": [
+    {
+     "term": "Report brief",
+     "say": "A short list of the questions a report must answer."
+    },
+    {
+     "term": "Finding",
+     "say": "What a number tells you, in one plain sentence."
+    }
+   ],
+   "steps": [
+    "Write the questions.",
+    "Find the first and last date in the data.",
+    "Write one named step, and run it.",
+    "Add the next step, and run it again.",
+    "Write one plain sentence about the result."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-report-plan.svg",
+     "alt": "From a question to a finding. The report brief asks: how was 2026? Next come the small steps: check the dates, add up the money, and compare. At the end is the finding: sales were 2.5% lower than in the same months of 2025."
+    }
+   ],
+   "example": {
+    "title": "the busiest month of all",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH monthly AS (",
+     "  SELECT",
+     "    strftime('%Y-%m',",
+     "      order_date) AS month,",
+     "    COUNT(*) AS total",
+     "  FROM orders",
+     "  GROUP BY month)",
+     "SELECT month, total",
+     "FROM monthly",
+     "ORDER BY total DESC",
+     "LIMIT 1;"
+    ],
+    "explain": [
+     "The step counts the orders in each month.",
+     "The main query sorts the months and keeps one.",
+     "The finding: January 2025 was the busiest month, with 2,230 orders."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Finding: total = 23,316",
+     "why": "This is only a number. Say what it means.",
+     "right": "Finding: 2026 has fewer orders\nso far. December is missing."
+    },
+    {
+     "wrong": "COUNT(strftime('%m', d))",
+     "why": "This counts every row. Count each month once.",
+     "right": "COUNT(DISTINCT\n  strftime('%m', d))"
+    }
+   ],
+   "remember": [
+    "Write the questions before you write any SQL.",
+    "Check which dates the data covers.",
+    "Give each step a clear name, and run it before you add the next.",
+    "End with a finding, not only a table."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How many days?",
+     "task": "<p>On how many <strong>different days</strong> of 2026 were there orders? Show one number.</p>",
+     "starter": [
+      "-- Days with orders in 2026"
+     ],
+     "solution": [
+      "-- Days with orders in 2026",
+      "SELECT COUNT(",
+      "  DISTINCT order_date)",
+      "FROM orders",
+      "WHERE order_date",
+      "  >= '2026-01-01';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use COUNT(DISTINCT order_date).</li><li>There were orders on every day from 1 January to 30 November.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The step has another name",
+     "task": "<p>This query should count the months in the data, but it stops with an error. Fix it.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT COUNT(*) FROM months;"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT COUNT(*)",
+      "FROM monthly;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The name after FROM must match the name after WITH.</li><li>3 years of 12 months, and 11 more.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Months over the average",
+     "task": "<p>How many months had <strong>more orders than the average</strong> month? The step is ready. Show one number.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT * FROM monthly;"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT COUNT(*) FROM monthly",
+      "WHERE total > (",
+      "  SELECT AVG(total)",
+      "  FROM monthly);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use the step twice: once in FROM, and once in a subquery with AVG.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "report-1-sales-and-trends",
+   "lesson": "report-1-sales-and-trends",
+   "title": "Comparing years fairly",
+   "db": "shop-large",
+   "intro": "<p>If one year has fewer months, a total is not fair. Make a <strong>like-for-like</strong> comparison, and show the <strong>percentage change</strong>. A <strong>total row</strong> at the end lets you check the whole table.</p>",
+   "terms": [
+    {
+     "term": "Like-for-like",
+     "say": "Comparing the same months in each year."
+    },
+    {
+     "term": "Percentage change",
+     "say": "How much a number went up or down, compared with the old number."
+    },
+    {
+     "term": "Total row",
+     "say": "A last row that adds up the rows above it."
+    }
+   ],
+   "steps": [
+    "Keep the same months in every year.",
+    "Take the old number away from the new number.",
+    "Multiply by 100.0, and divide by the old number.",
+    "Add a total row with UNION ALL.",
+    "Check that the total matches the number you found before."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-like-for-like.svg",
+     "alt": "A like-for-like comparison. With 12 months of 2025 against 11 months of 2026, sales look 10.6% lower. With January to November of both years, the real change is 2.5% lower."
+    },
+    {
+     "src": "sql-course-3/sql3-total-row.svg",
+     "alt": "A report with a total row. Three genre rows show 10, 25 and 15 copies. The last row says All, and shows 50, which is the sum of the rows above it."
+    }
+   ],
+   "example": {
+    "title": "games on each platform, with a total",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH platforms AS (",
+     "  SELECT platform,",
+     "    COUNT(*) AS total",
+     "  FROM games",
+     "  GROUP BY platform),",
+     "report AS (",
+     "  SELECT * FROM platforms",
+     "  UNION ALL",
+     "  SELECT 'All', SUM(total)",
+     "  FROM platforms)",
+     "SELECT * FROM report",
+     "ORDER BY platform = 'All',",
+     "  platform;"
+    ],
+    "explain": [
+     "The step gives one row for each platform.",
+     "The row All adds them up. There are 1,000 games.",
+     "The first line of ORDER BY keeps All at the end."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "(new - old) * 100.0 / new",
+     "why": "Compare with the old number, so divide by it.",
+     "right": "(new - old) * 100.0 / old"
+    },
+    {
+     "wrong": "(90 - 120) * 100 / 121",
+     "why": "With whole numbers only, the decimals are lost.",
+     "right": "(90 - 120) * 100.0 / 121"
+    },
+    {
+     "wrong": "SELECT * FROM report\nORDER BY genre;",
+     "why": "All is in the A to Z list, so it is not last.",
+     "right": "SELECT * FROM report\nORDER BY genre = 'All',\n  genre;"
+    }
+   ],
+   "remember": [
+    "Compare the same months in each year.",
+    "Show the change as money and as a percentage.",
+    "The total row must match the total you found before."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Up or down?",
+     "task": "<p>A game sold 80 copies last year and 92 this year. Show the <strong>percentage change</strong>, rounded to 1 decimal place.</p>",
+     "starter": [
+      "-- From 80 to 92"
+     ],
+     "solution": [
+      "-- From 80 to 92",
+      "SELECT ROUND((92 - 80)",
+      "  * 100.0 / 80, 1);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>(new - old) * 100.0 / old</li><li>The answer is 15.0.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two columns, then one",
+     "task": "<p>This query should end with a total row, but it stops with an error. Fix it.</p>",
+     "starter": [
+      "WITH platforms AS (",
+      "  SELECT platform,",
+      "    COUNT(*) AS total",
+      "  FROM games",
+      "  GROUP BY platform),",
+      "report AS (",
+      "  SELECT * FROM platforms",
+      "  UNION ALL",
+      "  SELECT SUM(total)",
+      "  FROM platforms)",
+      "SELECT * FROM report",
+      "ORDER BY platform = 'All',",
+      "  platform;"
+     ],
+     "solution": [
+      "WITH platforms AS (",
+      "  SELECT platform,",
+      "    COUNT(*) AS total",
+      "  FROM games",
+      "  GROUP BY platform),",
+      "report AS (",
+      "  SELECT * FROM platforms",
+      "  UNION ALL",
+      "  SELECT 'All', SUM(total)",
+      "  FROM platforms)",
+      "SELECT * FROM report",
+      "ORDER BY platform = 'All',",
+      "  platform;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Both parts of a UNION need the same number of columns.</li><li>Add 'All' as the first column.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "January to March",
+     "task": "<p>Count the orders in <strong>January to March</strong> of 2025 and of 2026. Show the <strong>year</strong> and the <strong>total</strong>.</p>",
+     "starter": [
+      "-- The first three months"
+     ],
+     "solution": [
+      "-- The first three months",
+      "SELECT",
+      "  strftime('%Y',",
+      "    order_date) AS year,",
+      "  COUNT(*) AS total",
+      "FROM orders",
+      "WHERE order_date",
+      "    >= '2025-01-01'",
+      "  AND strftime('%m',",
+      "    order_date) <= '03'",
+      "GROUP BY year;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Keep the months up to '03', and the years from 2025.</li><li>Then group by year.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "report-2-customers-and-top-games",
+   "lesson": "report-2-customers-and-top-games",
+   "title": "Groups of customers",
+   "db": "shop-large",
+   "intro": "<p>A <strong>customer group</strong> holds people who act in the same way. Find one fact about each customer, such as the last order, and use CASE to name the group. Use INTERSECT and EXCEPT to compare two lists of customers.</p>",
+   "terms": [
+    {
+     "term": "Customer group",
+     "say": "Customers put together because they act in the same way."
+    }
+   ],
+   "steps": [
+    "Start from customers, and LEFT JOIN orders.",
+    "Find the last order of each customer in a step.",
+    "In CASE, test for IS NULL first.",
+    "Count the customers in each group.",
+    "Check that the groups add up to all the customers."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-customer-groups.svg",
+     "alt": "All 20,000 customers split into three customer groups. Active, 13,470, ordered in 2026. Quiet, 4,677, ordered before 2026 but not in 2026. Never ordered, 1,853. The three groups add up to 20,000."
+    }
+   ],
+   "example": {
+    "title": "customers from Oakport who never ordered",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p><p>Then try another city.</p>",
+    "code": [
+     "SELECT c.city,",
+     "  COUNT(*) AS never",
+     "FROM customers AS c",
+     "LEFT JOIN orders AS o",
+     "ON o.customer_id",
+     "  = c.customer_id",
+     "WHERE o.order_id IS NULL",
+     "  AND c.city = 'Oakport'",
+     "GROUP BY c.city;"
+    ],
+    "explain": [
+     "LEFT JOIN keeps the customers with no orders.",
+     "IS NULL then keeps only those customers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "CASE\n  WHEN last_date\n    < '2026-01-01'\n    THEN 'Quiet'\n  ELSE 'Active' END",
+     "why": "A NULL date goes to ELSE, so people who never ordered look active.",
+     "right": "CASE\n  WHEN last_date IS NULL\n    THEN 'Never ordered'\n  ..."
+    },
+    {
+     "wrong": "this_year EXCEPT last_year",
+     "why": "This gives the new customers, not the ones who left.",
+     "right": "last_year EXCEPT this_year"
+    }
+   ],
+   "remember": [
+    "Start from customers with LEFT JOIN to count people who never ordered.",
+    "Every customer must be in one group only.",
+    "Use RANK when a tie should show both rows."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Old and new",
+     "task": "<p>Put the customers in two groups by the date they <strong>joined</strong>: <code>Old</code> (before 2025) and <code>New</code> (the rest). Show the group and the number of customers.</p>",
+     "starter": [
+      "-- Old and new customers"
+     ],
+     "solution": [
+      "-- Old and new customers",
+      "SELECT CASE",
+      "  WHEN joined",
+      "    < '2025-01-01'",
+      "    THEN 'Old'",
+      "  ELSE 'New' END AS status,",
+      "  COUNT(*) AS total",
+      "FROM customers",
+      "GROUP BY status;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use CASE WHEN joined < '2025-01-01'.</li><li>The two numbers add up to 20,000.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A comma too many",
+     "task": "<p>This query should count the customers who ordered in November 2026 but not in October 2026. It stops with an error. Fix it.</p>",
+     "starter": [
+      "WITH october AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-10-01'",
+      "    AND order_date",
+      "      < '2026-11-01'),",
+      "november AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-11-01'",
+      "    AND order_date",
+      "      < '2026-12-01'),",
+      "SELECT COUNT(*) FROM (",
+      "  SELECT * FROM november",
+      "  EXCEPT",
+      "  SELECT * FROM october);"
+     ],
+     "solution": [
+      "WITH october AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-10-01'",
+      "    AND order_date",
+      "      < '2026-11-01'),",
+      "november AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-11-01'",
+      "    AND order_date",
+      "      < '2026-12-01')",
+      "SELECT COUNT(*) FROM (",
+      "  SELECT * FROM november",
+      "  EXCEPT",
+      "  SELECT * FROM october);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There is no comma after the last step.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The top 5 customers",
+     "task": "<p>Show the <strong>place</strong>, <strong>customer_id</strong> and <strong>money</strong> (rounded to 2 decimal places) of the 5 customers who have spent the most. Use RANK, so that a tie shows both. The step is ready.</p>",
+     "starter": [
+      "WITH spent AS (",
+      "  SELECT o.customer_id,",
+      "    SUM(g.price * i.quantity)",
+      "      AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  GROUP BY o.customer_id)",
+      "SELECT * FROM spent",
+      "LIMIT 5;"
+     ],
+     "solution": [
+      "WITH spent AS (",
+      "  SELECT o.customer_id,",
+      "    SUM(g.price * i.quantity)",
+      "      AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  GROUP BY o.customer_id),",
+      "ranked AS (",
+      "  SELECT *, RANK() OVER (",
+      "    ORDER BY money DESC)",
+      "    AS place",
+      "  FROM spent)",
+      "SELECT place, customer_id,",
+      "  ROUND(money, 2)",
+      "FROM ranked",
+      "WHERE place <= 5",
+      "ORDER BY place;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add a second step with RANK() OVER (ORDER BY money DESC).</li><li>Then keep place <= 5. Customer 4342 is first.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "a-table-that-looks-after-itself",
+   "lesson": "a-table-that-looks-after-itself",
+   "title": "A table that looks after itself",
+   "intro": "<p>A <strong>summary table</strong> keeps totals ready, so that a report is quick. Triggers keep it right when the data changes. A <strong>self-check query</strong> proves that the totals still match.</p>",
+   "terms": [
+    {
+     "term": "Summary table",
+     "say": "A table that stores totals, so a report does not add them up each time."
+    },
+    {
+     "term": "Self-check query",
+     "say": "A query that shows no rows when two results match."
+    }
+   ],
+   "steps": [
+    "Ask first if a view is fast enough. It is simpler.",
+    "Create the table, and fill it with INSERT ... SELECT.",
+    "Write a trigger for a new row, with an UPSERT.",
+    "Write a trigger for a deleted row, and one for a changed row.",
+    "Change some data, then run the self-check."
+   ],
+   "images": [
+    {
+     "src": "sql-course-3/sql3-summary-table.svg",
+     "alt": "A summary table that looks after itself. Three changes to order_items each start their own trigger: a new sale adds copies, a deleted sale takes copies away, and a changed quantity takes away the old number and adds the new one. All three triggers update the table game_totals."
+    }
+   ],
+   "example": {
+    "title": "a sale is added, then deleted",
+    "intro": "<p>Press <strong>Reset database</strong>. Then click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "DROP TABLE IF EXISTS",
+     "  game_totals;",
+     "CREATE TABLE",
+     "  game_totals (",
+     "  game_id",
+     "    INTEGER PRIMARY KEY,",
+     "  copies INTEGER NOT NULL",
+     ");",
+     "INSERT INTO game_totals",
+     "SELECT game_id,",
+     "  SUM(quantity)",
+     "FROM order_items",
+     "GROUP BY game_id;",
+     "DROP TRIGGER IF EXISTS",
+     "  sale_added;",
+     "CREATE TRIGGER sale_added",
+     "AFTER INSERT ON order_items",
+     "BEGIN",
+     "  INSERT INTO game_totals",
+     "  VALUES (NEW.game_id,",
+     "    NEW.quantity)",
+     "  ON CONFLICT (game_id)",
+     "  DO UPDATE SET",
+     "    copies = copies",
+     "      + excluded.copies;",
+     "END;",
+     "DROP TRIGGER IF EXISTS",
+     "  sale_removed;",
+     "CREATE TRIGGER sale_removed",
+     "AFTER DELETE ON order_items",
+     "BEGIN",
+     "  UPDATE game_totals",
+     "  SET copies =",
+     "    copies - OLD.quantity",
+     "  WHERE game_id = OLD.game_id;",
+     "END;",
+     "INSERT INTO order_items (",
+     "  order_id, game_id, quantity)",
+     "VALUES (60, 1, 2);",
+     "SELECT * FROM game_totals",
+     "WHERE game_id = 1;",
+     "DELETE FROM order_items",
+     "WHERE item_id = 151;",
+     "SELECT * FROM game_totals",
+     "WHERE game_id = 1;"
+    ],
+    "explain": [
+     "Game 1 goes from 3 to 5, and back to 3.",
+     "Each trigger does one job."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "copies = copies + NEW.quantity",
+     "why": "After an update, this forgets to take away the old number.",
+     "right": "copies = copies\n  - OLD.quantity\n  + NEW.quantity"
+    },
+    {
+     "wrong": "INSERT INTO game_totals\nSELECT game_id, SUM(quantity)\nFROM order_items;",
+     "why": "With no GROUP BY, there is only one row.",
+     "right": "INSERT INTO game_totals\nSELECT game_id, SUM(quantity)\nFROM order_items\nGROUP BY game_id;"
+    }
+   ],
+   "remember": [
+    "Fill the summary table once, then let triggers keep it right.",
+    "Adding, changing and deleting each need their own trigger.",
+    "Test with a self-check query. No rows means the totals match."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Find the wrong total",
+     "task": "<p>Somebody changed a total by hand. Add a <strong>self-check</strong> that shows the wrong row. The table <code>game_totals</code> is ready.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "UPDATE game_totals",
+      "SET copies = 0",
+      "WHERE game_id = 3;",
+      "-- Your self-check:"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "UPDATE game_totals",
+      "SET copies = 0",
+      "WHERE game_id = 3;",
+      "-- Your self-check:",
+      "WITH real AS (",
+      "  SELECT game_id,",
+      "    SUM(quantity) AS copies",
+      "  FROM order_items",
+      "  GROUP BY game_id)",
+      "SELECT * FROM game_totals",
+      "EXCEPT",
+      "SELECT * FROM real;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Work out the real totals in a step.</li><li>Then SELECT * FROM game_totals EXCEPT SELECT * FROM the step.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The game is there already",
+     "task": "<p>This trigger works for a new game, but this code stops with an error, because game 1 is in the table already. Fix the trigger. Press <strong>Reset database</strong> before you run it again.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_added;",
+      "CREATE TRIGGER sale_added",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  INSERT INTO game_totals",
+      "  VALUES (NEW.game_id,",
+      "    NEW.quantity);",
+      "END;",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 2);",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 1;"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_added;",
+      "CREATE TRIGGER sale_added",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  INSERT INTO game_totals",
+      "  VALUES (NEW.game_id,",
+      "    NEW.quantity)",
+      "  ON CONFLICT (game_id)",
+      "  DO UPDATE SET",
+      "    copies = copies",
+      "      + excluded.copies;",
+      "END;",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 2);",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 1;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Add ON CONFLICT (game_id) DO UPDATE SET copies = copies + excluded.copies.</li><li>Game 1 should have 5.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "People in each city",
+     "task": "<p>The table <code>city_totals</code> has the number of customers in each city. Write a trigger that adds 1 to the right city when a <strong>new customer</strong> is added. Then the code adds Lia, from Seaview.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  city_totals;",
+      "CREATE TABLE",
+      "  city_totals (",
+      "  city TEXT PRIMARY KEY,",
+      "  people INTEGER NOT NULL",
+      ");",
+      "INSERT INTO city_totals",
+      "SELECT city, COUNT(*)",
+      "FROM customers",
+      "WHERE city IS NOT NULL",
+      "GROUP BY city;",
+      "",
+      "-- Your trigger:",
+      "",
+      "INSERT INTO customers",
+      "VALUES (26, 'Lia', 'Park',",
+      "  'lia.park@example.com',",
+      "  'Seaview', '2026-12-01');",
+      "SELECT * FROM city_totals",
+      "WHERE city = 'Seaview';"
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  city_totals;",
+      "CREATE TABLE",
+      "  city_totals (",
+      "  city TEXT PRIMARY KEY,",
+      "  people INTEGER NOT NULL",
+      ");",
+      "INSERT INTO city_totals",
+      "SELECT city, COUNT(*)",
+      "FROM customers",
+      "WHERE city IS NOT NULL",
+      "GROUP BY city;",
+      "",
+      "-- Your trigger:",
+      "DROP TRIGGER IF EXISTS",
+      "  person_added;",
+      "CREATE TRIGGER person_added",
+      "AFTER INSERT ON customers",
+      "BEGIN",
+      "  UPDATE city_totals",
+      "  SET people = people + 1",
+      "  WHERE city = NEW.city;",
+      "END;",
+      "",
+      "INSERT INTO customers",
+      "VALUES (26, 'Lia', 'Park',",
+      "  'lia.park@example.com',",
+      "  'Seaview', '2026-12-01');",
+      "SELECT * FROM city_totals",
+      "WHERE city = 'Seaview';"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>AFTER INSERT ON customers, then UPDATE city_totals SET people = people + 1.</li><li>The city is in NEW.city.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

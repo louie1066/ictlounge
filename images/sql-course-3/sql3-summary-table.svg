@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A summary table that looks after itself. Three changes to order_items each start their own trigger: a new sale adds copies, a deleted sale takes copies away, and a changed quantity takes away the old number and adds the new one. All three triggers update the table game_totals.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three changes, three triggers</text>
+  <text x="118" y="76" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">order_items</text>
+  <text x="320" y="76" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">trigger</text>
+  <text x="524" y="76" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">game_totals</text>
+  <rect x="432" y="90" width="184" height="302" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="524" y="220" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">copies</text>
+  <text x="524" y="254" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">always right</text>
+  <rect x="24" y="90" width="188" height="94" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="118" y="132" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">sale added</text>
+  <text x="118" y="162" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INSERT</text>
+  <path d="M214 137H238" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="244" y="90" width="154" height="94" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="321" y="145" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+ new</text>
+  <path d="M400 137H426" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="194" width="188" height="94" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="118" y="236" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">sale deleted</text>
+  <text x="118" y="266" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DELETE</text>
+  <path d="M214 241H238" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="244" y="194" width="154" height="94" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="321" y="249" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">- old</text>
+  <path d="M400 241H426" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="298" width="188" height="94" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="118" y="340" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">sale changed</text>
+  <text x="118" y="370" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">UPDATE</text>
+  <path d="M214 345H238" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="244" y="298" width="154" height="94" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="321" y="353" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">- old + new</text>
+  <path d="M400 345H426" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="412" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Then prove it with a self-check.</text>
+</svg>
