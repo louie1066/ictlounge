@@ -286,7 +286,27 @@
   {
    "number": 8,
    "title": "Practice Papers",
-   "summary": "Do two full exam-style tasks against the clock, and print your certificate."
+   "summary": "Do two full exam-style tasks against the clock, and print your certificate.",
+   "picture": {
+    "src": "word-igcse/section-8-practice-papers.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A clock beside an exam paper with ticks, and a certificate with a ribbon"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "word-igcse/lantern.rtf",
+    "answer": "word-igcse/section-8-model-answer.docx",
+    "text": "It is the source file of practice paper 1. The files stalls.csv and lantern.png belong to it. For practice paper 2, use snails.docx and snail.png. The last file is the model answer of paper 2.",
+    "data": [
+     "word-igcse/stalls.csv",
+     "word-igcse/lantern.png",
+     "word-igcse/snails.docx",
+     "word-igcse/snail.png",
+     "word-igcse/section-8-model-answer-2.docx"
+    ]
+   }
   }
  ]
 }

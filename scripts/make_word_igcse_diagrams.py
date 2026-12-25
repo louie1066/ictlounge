@@ -361,6 +361,23 @@ def section_7():
     write("proof-checklist", "A list with six ticks: Words, Data, Styles, Spaces, Pages and Links, each with what to look for", p)
 
 
+def section_8():
+    pic("section-8-practice-papers", "A clock beside an exam paper with ticks, and a certificate with a ribbon", [
+        sheet(40, 30, 190, 280, True), text(135, 70, "Task", 25, bold=True), *[q for k in range(6) for q in (rect(60, 92 + k * 34, 20, 20, "#dbeafe", WB, 2, 2), *([f'<path d="M64 {102 + k * 34}l5 5l8 -10" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>'] if k < 5 else []), line(92, 102 + k * 34, 208, 102 + k * 34, "#94a3b8", 6))],
+        use("watch", 256, 24, 130, 130), rect(256, 180, 200, 130, "#fffbeb", AMBER[1], 4, 4), text(356, 216, "Well done", 24, bold=True), line(286, 236, 426, 236, "#94a3b8", 5), line(300, 254, 412, 254, "#94a3b8", 5), '<circle cx="418" cy="288" r="18" fill="#b91c1c"/><path d="M408 300l-6 24l14 -8l14 8l-4 -24z" fill="#b91c1c"/>'])
+    p = [head("25 marks: about 50 minutes")]
+    x = 24
+    for n, w, col in (("5", 60, AMBER), ("35 minutes", 414, BLUE), ("10 min", 118, GREEN)):
+        p += [rect(x, 70, w, 96, col[0], col[1], 3, 0), text(x + w / 2, 126, n, 23, bold=True)]
+        x += w
+    p += [text(54, 194, "read", 20), text(291, 194, "do the steps in order", 20), text(557, 194, "check", 20), *card(24, 222, 190, 238, AMBER, "Read", "Read the whole", "task. Underline", "file names, style", "names, numbers."), *card(226, 222, 190, 238, BLUE, "Do", "Tick each step.", "Stuck for three", "minutes? Mark", "it and go on.", "Save often."), *card(428, 222, 188, 238, GREEN, "Check", "Go back to the", "marked steps.", "Look at all the", "pages. Save", "again.")]
+    write("time-plan", "A time bar for 25 marks and 50 minutes: 5 minutes to read, 35 minutes to do the steps in order, and 10 minutes to check. Stuck for three minutes? Mark the step and go on", p)
+    write("evidence-document", "An Evidence Document with a name and numbers in the header, two screenshots with a step number each, and notes: show the whole box, make it big enough to read, one screenshot for each step that asks for it", [
+        head("The Evidence Document"), sheet(24, 60, 280, 400, True), text(164, 90, "Sam Reed    ZZ999    0001", 17), line(44, 102, 284, 102, LINE, 2), left(44, 134, "Step 4", 20, bold=True), rect(44, 146, 240, 110, "#f1f5f9", WB, 3), rect(44, 146, 240, 26, WB, WB, 1, 0), left(54, 165, "Find and Replace", 16, bold=True, fill="#ffffff"), text(164, 210, "We made 6", 18), text(164, 234, "replacements.", 18),
+        left(44, 290, "Step 5", 20, bold=True), rect(44, 302, 240, 130, "#f1f5f9", WB, 3), rect(44, 302, 240, 26, WB, WB, 1, 0), left(54, 321, "Modify Style", 16, bold=True, fill="#ffffff"), *rows(58, 350, 210, 4, 22, sw=6),
+        *card(324, 60, 292, 190, BLUE, "Every screenshot", "shows the whole box", "is big enough to read", "has its step number", "is taken before OK"), *card(324, 268, 292, 192, AMBER, "Make it at the start", "Open a new document.", "Put your name and", "numbers in the header.", "Save it, then begin.")])
+
+
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_")]:
         f()

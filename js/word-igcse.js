@@ -773,7 +773,7 @@
   TOOLS.push(function (env, ui, bars, B) {
     if (env.has("open")) {
       var b = ui.menu(null, "open", "Open", "Open a file", function () {
-        return (env.cfg.files || []).map(function (f) { return { label: f.name, go: function () {
+        return (env.cfg.files || []).filter(function (f) { return !/\.csv$/.test(f.name); }).map(function (f) { return { label: f.name, go: function () {
           var next = W.startParas({ paras: f.paras, page: f.page || env.cfg.page, styles: f.styles });
           next.styled = true;
           env.sel = { a: 0, b: 0 };
@@ -1373,7 +1373,7 @@
     var top = ui.group("Insert"), row = ui.group("Table"), wt = function (v) { return v ? v + " pt" : "No line"; };
     if (env.has("insfile")) {
       ui.menu(top, "insfile", "Text from File", "Text from File", function () {
-        return env.cfg.files.map(function (f) { return { label: f.name, go: function () {
+        return env.cfg.files.filter(function (f) { return /\.csv$/.test(f.name); }).map(function (f) { return { label: f.name, go: function () {
           env.ready();
           var i = K.find(env.paras, env.sel.b).i, next = K.copy(env.paras), add = W.startParas({ paras: f.paras }), a;
           if (next[i].c) { env.say("Click outside the table first.", true); return; }

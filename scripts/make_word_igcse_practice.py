@@ -571,6 +571,17 @@ def section_7():
     build(step["finish"], "Fern Hall Moss Garden (model answer)", "section-7-model-answer.docx")
 
 
+def section_8():
+    """The two practice papers: source files and model answers."""
+    import make_word_igcse_section8 as p
+    one, two = p.paper_1(), p.paper_2()
+    rtf("lantern.rtf", one["doc"]["files"][0]["paras"])
+    (OUT / "stalls.csv").write_text("\n".join(one["doc"]["files"][1]["paras"]) + "\n", encoding="utf-8", newline="\r\n")
+    build(one["finish"], "Moonlit Lantern Walk (model answer)", "section-8-model-answer.docx")
+    build(two["doc"]["files"][0], "Snail Race Day (practice)", "snails.docx")
+    build(two["finish"], "Snail Race Day (model answer)", "section-8-model-answer-2.docx")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()
