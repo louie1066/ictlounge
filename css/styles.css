@@ -11469,3 +11469,19 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .soundwave-bar { height: 100%; background: var(--link); }
 @media (max-width: 479.98px) { .soundwave-row { grid-template-columns: 1fr; } .soundwave-value { text-align: left; } }
 @media print { .soundwave-row, .soundwave .bits-reset { display: none; } }
+
+/* Pixel grid (js/pixelgrid.js, Representing Images lesson). */
+.pixelgrid { margin: 28px 0; }
+.pixelgrid-depths { display: flex; flex-wrap: wrap; gap: 8px; }
+.pixelgrid-depth { min-height: 40px; padding: 6px 14px; font: inherit; font-weight: 700; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-radius: 8px; cursor: pointer; }
+.pixelgrid-depth[aria-pressed="true"] { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link); }
+.pixelgrid-depth[aria-pressed="true"]::before { content: "✓ "; }
+.pixelgrid-key { margin: 10px 0; }
+.pixelgrid-main { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: stretch; margin-bottom: 10px; }
+.pixelgrid-grid { display: grid; grid-template-columns: repeat(8, 1fr); width: min(100%, 320px); border: 1px solid #6b7280; }
+.pixelgrid-cell { aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid #6b7280; border-radius: 0; cursor: pointer; }
+.pixelgrid-cell:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: -1px; position: relative; z-index: 1; }
+.pixelgrid-code { display: flex; align-items: center; margin: 0; padding: 8px 14px; overflow-x: auto; max-width: 100%; font-size: 1rem; line-height: 2.3; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.pixelgrid-note { font-weight: 700; margin: 0 0 10px; }
+.pixelgrid .bits-reset { margin-right: 8px; }
+@media print { .pixelgrid-depths, .pixelgrid .bits-reset { display: none; } }
