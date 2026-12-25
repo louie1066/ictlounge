@@ -19,11 +19,17 @@
      "t=f.times,s.40,b.1,c.darkblue,al.center;1=k.square;2=i.1,k.dash;bg=paleyellow;title.t=c.red"
    t: the title, 1 to 3: the levels of text, bg: the background (a key of BACKS). title.t: the title of one layout only (a layout master).
    f: font, s: size, c: colour, al: left, center or right, b, i, u: 1, k: bullet, a key of BULLETS.
-   In a lesson: "deck": {"master": "t=c.red", ...} and "tools": ["master"].
+   Objects of the slide master come after that. Places and sizes are in hundredths of a cm (1690 is 16.9 cm), from the top left corner of the slide:
+     "line=x.233,y.1740,w.2921,wt.300,c.darkblue;pic=n.lighthouse,x.50,y.1690,h.200;num=x.2392,y.0"
+   line: a straight line (wt: hundredths of a point), pic: a logo (n: a key of PICS; its width follows its height), num: the place of the slide number box. They are behind the words, on every layout.
+   In a lesson: "deck": {"master": "t=c.red", ...} and "tools": ["master"]. More tools: "mobjects" a line and a logo ("logo": "kite" in the deck, or a lighthouse), "mnumber" moving the slide number box.
+   With "mnumber" or "footer" the view shows the three footer boxes. The words of the footer and the number of a slide are not in the master: they are s.ex in js/powerpoint-course.js, as in PowerPoint.
    Check "master": "want" is a master as text. The slide master must have all that it says, and no layout that is used can say something else. Check "follows": no slide has direct
-   formatting ("slides": [2, 3], or all).
+   formatting ("slides": [2, 3], or all). Check "room": the line, the logo, the footer and the number are inside the slide and cover no words and not each other, on every slide.
    Solution lines: "[Master, Title: Times New Roman, 40 pt, Bold, Dark Blue, Center]", "[Master, Second level: Italic, Dash bullet]", "[Master, Two Content layout, Title: Red]" (words as in
-   lookWords(); "Not bold" takes bold away, "Theme look" takes all of it away) and "[Master, background: Pale Yellow]".
+     lookWords(); "Not bold" takes bold away, "Theme look" takes all of it away), "[Master, background: Pale Yellow]",
+   "[Master, Line: Dark Blue, 3 pt, 29.21 cm wide, 2.33 cm from the left, 17.4 cm from the top]", "[Master, Logo: Lighthouse, 2 cm high, 0.5 cm from the left, 16.9 cm from the top]" (it comes on the master if it is not there)
+   and "[Master, Slide number box: 0 cm from the top]".
    Slides that are only shown (questions, notes): generate.py writes the master as data-ppt-ma on the slide, and showMasters() draws it. */
 (function () {
   "use strict";
@@ -111,13 +117,17 @@
   var LAYS = ["title", "content", "section", "two", "only"], KEYS = ["t", "1", "2", "3"], PROPS = ["f", "s", "b", "i", "u", "c", "al", "k"];
   var KEY_NAMES = { t: "Title", 1: "First level", 2: "Second level", 3: "Third level" }, COLOURS = ["auto", "white", "darkred", "red", "orange", "yellow", "lightgreen", "green", "lightblue", "blue", "darkblue", "purple", "lightgrey"], LAY_NAMES = { title: "Title Slide", content: "Title and Content", section: "Section Header", two: "Two Content", only: "Title Only" };
 
-  function keyName(lay, k) { return k === "1" && lay === "title" ? "Subtitle" : k === "1" && lay === "section" ? "Text" : KEY_NAMES[k]; }
+  var OBJS = { line: ["Line", ["x", "y", "w", "wt", "c"]], pic: ["Logo", ["n", "x", "y", "h"]], num: ["Slide number box", ["x", "y"]] }, NUM_BOX = { x: 2392, y: 1766, w: 762, h: 101 }, LINE_MAX = 3387, PT = 0.0353;   // NUM_BOX: its usual place, and its size
+  var MEASURES = { w: " cm wide", h: " cm high", x: " cm from the left", y: " cm from the top" };
+
+  function keyName(lay, k) { return OBJS[k] ? OBJS[k][0] : k === "1" && lay === "title" ? "Subtitle" : k === "1" && lay === "section" ? "Text" : KEY_NAMES[k]; }
 
   function readMaster(ma) {   // -> {"t": {f, s, ...}, "1": {...}, "title.t": {...}, bg: ""}
     var o = { bg: "" };
     String(ma || "").split(";").forEach(function (x) {
       var i = x.indexOf("="), k = x.slice(0, i), v = x.slice(i + 1), key = k.split(".");
       if (k === "bg") { o.bg = v; return; }
+      if (OBJS[k]) { o[k] = {}; v.split(",").forEach(function (y) { var j = y.indexOf("."), p = y.slice(0, j), w = y.slice(j + 1); if (OBJS[k][1].indexOf(p) >= 0 && (p === "c" || p === "n" ? /^[a-z]+$/ : /^\d{1,4}$/).test(w)) { o[k][p] = w; } }); return; }
       if (i < 0 || KEYS.indexOf(key[key.length - 1]) < 0 || key.length > 2 || key.length === 2 && LAYS.indexOf(key[0]) < 0) { return; }
       v.split(",").forEach(function (y) { var j = y.indexOf("."), p = y.slice(0, j), w = y.slice(j + 1); if (PROPS.indexOf(p) >= 0 && /^[a-z0-9]+$/.test(w)) { (o[k] = o[k] || {})[p] = w; } });
     });
@@ -126,10 +136,10 @@
   function writeMaster(o) {   // always in the same order, so two masters can be compared as text
     var out = [];
     [""].concat(LAYS).forEach(function (l) { KEYS.forEach(function (k) { var x = o[(l ? l + "." : "") + k], v = x ? PROPS.filter(function (p) { return x[p]; }).map(function (p) { return p + "." + x[p]; }).join(",") : ""; if (v) { out.push((l ? l + "." : "") + k + "=" + v); } }); });
-    return out.concat(o.bg ? ["bg=" + o.bg] : []).join(";");
+    return out.concat(o.bg ? ["bg=" + o.bg] : [], Object.keys(OBJS).filter(function (k) { return o[k]; }).map(function (k) { return k + "=" + OBJS[k][1].filter(function (p) { return o[k][p]; }).map(function (p) { return p + "." + o[k][p]; }).join(","); })).join(";");
   }
   function tidyMaster(ma) { return writeMaster(readMaster(ma)); }
-  function changeMaster(ma, key, set) { var o = readMaster(ma); if (key === "bg") { o.bg = set; } else { o[key] = Object.assign({}, o[key], set); } return writeMaster(o); }
+  function changeMaster(ma, key, set) { var o = readMaster(ma); if (key === "bg") { o.bg = set; } else if (set === null) { delete o[key]; } else { o[key] = Object.assign({}, o[key], set); } return writeMaster(o); }
   /* What a line gets. The master says it for every layout, and a layout master can say something else. As in PowerPoint, some layouts have a look of their own that the slide master does not change:
      the big headings of Title Slide and Section Header, the size of the words under them, the centred Title Slide, and the grey words of Section Header */
   function masterLook(ma, lay, b, lv) {
@@ -138,6 +148,29 @@
     if (under || b === "title") { delete base.k; }
     if (lay === "section" && under) { delete base.c; }
     return Object.assign(base, o[lay + "." + k]);
+  }
+
+  function logoRatio(n) { var p = ppt().PICS[n] || [0, 1, 1]; return p[1] / p[2]; }
+  function artOf(ma) {   // the objects as {key, name, x, y, w, h} in cm
+    var o = readMaster(ma), out = [];
+    if (o.line) { out.push({ key: "line", name: "line", x: o.line.x / 100, y: o.line.y / 100, w: o.line.w / 100, h: o.line.wt / 100 * PT }); }
+    if (o.pic) { out.push({ key: "pic", name: "logo", x: o.pic.x / 100, y: o.pic.y / 100, w: o.pic.h / 100 * logoRatio(o.pic.n), h: o.pic.h / 100 }); }
+    return out;
+  }
+  function numberBox(ma) { var n = Object.assign({}, NUM_BOX, readMaster(ma).num); return { key: "num", name: "slide number", x: n.x / 100, y: n.y / 100, w: n.w / 100, h: n.h / 100 }; }
+  function firstObj(key, logo) { return key === "line" ? { x: "1194", y: "952", w: "1000", wt: "100" } : key === "pic" ? { n: logo, x: String(Math.round(1693.5 - 400 * logoRatio(logo))), y: "553", h: "800" } : {}; }   // a new object is in the middle of the slide, as in PowerPoint
+  function cut(n) { return Math.round(n * 1000) / 1000; }
+  function artCss(ma, C) {   // the line and the logo are backgrounds of the slide, so they are behind the words in every view, and generate.py needs no copy of them
+    var o = readMaster(ma), art = artOf(ma), imgs = [], sizes = [], places = [], W = 33.87, H = 19.05, css = "";
+    art.forEach(function (a) {
+      var col = o.line && o.line.c ? HEX(o.line.c) : "#156082";
+      imgs.unshift(a.key === "line" ? "linear-gradient(" + col + "," + col + ")" : 'url("' + ppt().picSrc(o.pic.n) + '")');
+      sizes.unshift(cut(a.w / W * 100) + "% " + (a.key === "line" ? "max(1px," + cut(a.h / H * 100) + "%)" : cut(a.h / H * 100) + "%"));
+      places.unshift(cut(Math.abs(W - a.w) < 0.01 ? 0 : a.x / (W - a.w) * 100) + "% " + cut(a.y / (H - a.h) * 100) + "%");   // a percentage of a background place is of the space that is left
+    });
+    if (art.length) { css = ".ppt-slide" + C + "{background-image:" + imgs.join(",") + ";background-size:" + sizes.join(",") + ";background-position:" + places.join(",") + ";background-repeat:no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}\n"; }
+    if (o.num) { var n = numberBox(ma); css += C + " .ppt-foot.is-number{left:" + cut(n.x / W * 100) + "%;top:" + cut(n.y / H * 100) + "%}\n"; }
+    return css;
   }
 
   var made = {};   // the style rules of each master, made once
@@ -170,7 +203,7 @@
         });
       });
     });
-    return css;
+    return css + artCss(ma, C);
   }
   function BACK_HEX(k) { var P = ppt(); return P && P.BACKS[k] ? P.BACKS[k][1] : "#ffffff"; }
 
@@ -191,6 +224,15 @@
     var m = /^\[Master, (?:(.+) layout, )?(.+?): (.+)\]$/.exec(l);
     if (!m) { return null; }
     var lay = m[1] ? LAYS.filter(function (x) { return LAY_NAMES[x] === m[1]; })[0] : "", key = KEYS.filter(function (k) { return keyName(lay, k) === m[2]; })[0], B = ppt().BACKS, back = Object.keys(B).filter(function (k) { return B[k][0] === m[3]; })[0], sets;
+    var obj = Object.keys(OBJS).filter(function (k) { return OBJS[k][0] === m[2]; })[0];
+    if (obj) {
+      var put = {};
+      m[3].split(", ").forEach(function (w) {
+        var n = /^([\d.]+)( pt| cm .+)$/.exec(w), p = n && (n[2] === " pt" ? "wt" : Object.keys(MEASURES).filter(function (q) { return MEASURES[q] === n[2]; })[0]), c = COLOURS.filter(function (x) { return wordFor("c", x) === w; })[0], pic = Object.keys(ppt().PICS).filter(function (x) { return ppt().PICS[x][0] === w; })[0];
+        if (p && OBJS[obj][1].indexOf(p) >= 0) { put[p] = String(Math.round(n[1] * 100)); } else if (c && obj === "line") { put.c = c; } else if (pic && obj === "pic") { put.n = pic; } else { throw new Error("A solution line that is not understood: " + l); }
+      });
+      return function (ma) { return changeMaster(readMaster(ma)[obj] ? ma : changeMaster(ma, obj, firstObj(obj, put.n || "lighthouse")), obj, put); };
+    }
     if (m[2] === "background" && back) { return function (ma) { return changeMaster(ma, "bg", back); }; }
     sets = m[3] === "Theme look" ? [{ f: "", s: "", b: "", i: "", u: "", c: "", al: "", k: "" }] : m[3].split(", ").map(readWord);
     if (lay === undefined || !key || sets.indexOf(null) >= 0) { throw new Error("A solution line that is not understood: " + l); }
@@ -200,13 +242,13 @@
   /* Slide Master view. kit: what js/powerpoint-course.js gives. The masters are on the left (or above, on a phone) and the open one is beside them. A line is chosen on the slide or with the
      buttons above it, because a line on a phone is only a few pixels high. Every change goes to all the slides at once and is one step for Undo */
   function masterView(kit) {
-    var elx = kit.elx, el = elx("div", "ppt-master"), list = elx("div", "ppt-master-list"), side = elx("div", "ppt-master-side"), slide = elx("div"), bar = elx("div", "ppt-master-bar"), pick = elx("div", "ppt-master-pick"), panel = elx("div", "ppt-master-colours"), msg = elx("p", "ppt-master-note"), lay = "", key = "t", on = false, open = "", C = {};
+    var elx = kit.elx, el = elx("div", "ppt-master"), list = elx("div", "ppt-master-list"), side = elx("div", "ppt-master-side"), slide = elx("div"), bar = elx("div", "ppt-master-bar"), pick = elx("div", "ppt-master-pick"), panel = elx("div", "ppt-master-colours"), msg = elx("p", "ppt-master-note"), lay = "", key = "t", on = false, open = "", C = {}, F = {}, keys = KEYS.concat(kit.has("mobjects") ? ["line", "pic"] : [], kit.has("mnumber") ? ["num"] : []), feet = kit.has("mnumber") || kit.has("footer");
     el.hidden = true;
     pick.setAttribute("role", "group");
     pick.setAttribute("aria-label", "Line to change");
-    [""].concat(LAYS).forEach(function (l) { var b = kit.button("ppt-master-thumb" + (l ? "" : " is-top"), null, function () { lay = l; open = ""; if (!KEYS.some(function (k) { return k === key && hasKey(k); })) { key = "t"; } draw(); }); b.setAttribute("data-master", l || "top"); list.appendChild(b); });
-    KEYS.forEach(function (k) { var b = kit.button("wd-opt", KEY_NAMES[k], function () { key = k; open = ""; draw(); }); b.setAttribute("data-key", k); pick.appendChild(b); });
-    function hasKey(k) { return !lay || k === "t" || (lay === "title" || lay === "section" ? k === "1" : lay !== "only"); }
+    [""].concat(LAYS).forEach(function (l) { var b = kit.button("ppt-master-thumb" + (l ? "" : " is-top"), null, function () { lay = l; open = ""; if (!keys.some(function (k) { return k === key && hasKey(k); })) { key = "t"; } draw(); }); b.setAttribute("data-master", l || "top"); list.appendChild(b); });
+    keys.forEach(function (k) { var b = kit.button("wd-opt", keyName("", k), function () { key = k; open = ""; if (OBJS[k] && k !== "num" && !readMaster(kit.now())[k]) { kit.set(changeMaster(kit.now(), k, firstObj(k, kit.logo)), "The " + OBJS[k][0].toLowerCase() + " is on the slide master now, in the middle. Type its size and its position."); } draw(); }); b.setAttribute("data-key", k); pick.appendChild(b); });
+    function hasKey(k) { return !lay || !OBJS[k] && (k === "t" || (lay === "title" || lay === "section" ? k === "1" : lay !== "only")); }
     function sel(name, label, options, fn) {
       var w = elx("label", "ppt-master-field", label), s = elx("select");
       s.setAttribute("data-set", name);
@@ -243,9 +285,29 @@
     shades("c", "Color", COLOURS.map(function (c) { return [c === "auto" ? "" : c, kit.hex(c).colour, c === "auto" ? "" : kit.hex(c).hex]; }), function (v) { put("c", v); });
     [["b", "Bold"], ["i", "Italic"], ["u", "Underline"]].forEach(function (x) { var b = kit.button("wd-rb wd-rb-" + x[1].toLowerCase(), null, function () { put(x[0], b.getAttribute("aria-pressed") === "true" ? "" : "1"); }); b.innerHTML = "<span>" + x[1].charAt(0) + "</span>"; b.title = x[1]; b.setAttribute("aria-label", x[1]); b.setAttribute("data-set", x[0]); bar.appendChild(b); C[x[0]] = b; });
     sel("al", "Align", [["", "Usual"], ["left", "Left"], ["center", "Center"], ["right", "Right"]], function (v) { put("al", v); });
+    function cmBox(p, label) {   // Width, Height and the two positions of an object
+      var w = elx("label", "ppt-master-field ppt-master-cm", label + " (cm)"), i = elx("input"), was = "";
+      i.type = "text"; i.inputMode = "decimal"; i.autocomplete = "off"; i.maxLength = 6;
+      i.setAttribute("data-set", p);
+      i.addEventListener("focus", function () { was = i.value; i.select(); });
+      i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); i.blur(); } if (!e.ctrlKey && !e.metaKey) { e.stopPropagation(); } });
+      i.addEventListener("change", function () {
+        var t = i.value.trim().replace(",", ".").replace(/ *cm$/i, ""), n = Math.round(t * 100), low = p === "x" || p === "y" ? 0 : 20, high = p === "y" || p === "h" ? 1900 : LINE_MAX, set = {};
+        if (!/^\d*\.?\d+$|^\d+\.$/.test(t) || n < low || n > high) { i.value = was; kit.say("Type a number from " + low / 100 + " to " + high / 100 + " in the box " + label + "."); return; }
+        set[p] = String(n);
+        kit.set(changeMaster(kit.now(), key, set), "Slide master, " + OBJS[key][0].toLowerCase() + ": " + n / 100 + MEASURES[p] + ".");
+      });
+      w.appendChild(i); bar.appendChild(w); F[p] = i;
+    }
+    if (keys.length > KEYS.length) {
+      sel("wt", "Weight", [50, 100, 150, 225, 300, 450, 600].map(function (n) { return [String(n), n / 100 + " pt"]; }), function (v) { kit.set(changeMaster(kit.now(), "line", { wt: v }), "Slide master, line: " + v / 100 + " pt."); });
+      cmBox("w", "Width"); cmBox("h", "Height"); cmBox("x", "Horizontal position"); cmBox("y", "Vertical position");
+      F.gone = kit.button("wd-opt ppt-master-gone", "Delete", function () { var k = key; key = "t"; kit.set(changeMaster(kit.now(), k, null), "The " + OBJS[k][0].toLowerCase() + " is not on the master any more."); });
+      bar.appendChild(F.gone);
+    }
     sel("k", "Bullets", [["", "Usual"]].concat(Object.keys(BULLETS).map(function (k) { return [k, BULLETS[k][0]]; })), function (v) { put("k", v); });
     shades("bg", "Background Styles", [["", "Theme", "#ffffff"]].concat(Object.keys(kit.backs).map(function (k) { return [k, kit.backs[k][0], kit.backs[k][1]]; })), function (v) { kit.set(changeMaster(kit.now(), "bg", v), "Background of every slide: " + (v ? kit.backs[v][0] : "the theme") + "."); });
-    slide.addEventListener("click", function (e) { var l = e.target.closest(".ppt-line"); if (l) { key = l.getAttribute("data-key"); open = ""; draw(); } });
+    slide.addEventListener("click", function (e) { var l = e.target.closest("[data-key]"); if (l) { key = l.getAttribute("data-key"); open = ""; draw(); } });
     var shut = kit.button("quiz-button ppt-master-close", "Close Master View", function () { toggle(); });
     panel.setAttribute("role", "group");
     [pick, bar, panel, slide, msg, shut].forEach(function (x) { side.appendChild(x); });
@@ -255,6 +317,12 @@
       var t = { title: "Click to edit Master title style" }, levels = "Edit Master text styles\nSecond level\nThird level", f = [[0, ""], [0, "lv:1"], [0, "lv:2"]], a = l || "content";
       if (a === "title") { t.subtitle = "Click to edit Master subtitle style"; } else if (a === "section") { t.body = "Edit Master text styles"; } else if (a !== "only") { t.body = levels; if (a === "two") { t.body2 = levels; } }
       return kit.slide(a, t, a === "content" || a === "two" ? { body: f, body2: f } : {}, kit.now());
+    }
+    function spot(a, words, k) {   // a frame around an object, or one of the three footer boxes
+      var e = elx("span", "ppt-master-spot" + (k && k === key ? " is-picked" : "") + (words === undefined ? "" : " is-foot"), words);
+      e.style.cssText = "left:" + cut(a.x / 33.87 * 100) + "%;top:" + cut(a.y / 19.05 * 100) + "%;width:" + cut(a.w / 33.87 * 100) + "%;height:" + cut(a.h / 19.05 * 100) + "%";
+      if (k) { e.setAttribute("data-key", k); }
+      slide.appendChild(e);
     }
     function draw() {
       if (!on) { return; }
@@ -267,7 +335,9 @@
       slide.className = "ppt-slide ppt-master-slide" + kit.cls(s.skin);
       slide.innerHTML = kit.html(s, false);
       Array.prototype.forEach.call(slide.querySelectorAll(".ppt-line"), function (l) { var k = l.closest(".ppt-box-title") ? "t" : l.classList.contains("ppt-lv-1") ? "2" : l.classList.contains("ppt-lv-2") ? "3" : "1"; l.setAttribute("data-key", k); l.classList.toggle("is-picked", k === key); });
-      Array.prototype.forEach.call(pick.children, function (b) { var k = b.getAttribute("data-key"); b.hidden = !hasKey(k); b.textContent = keyName(lay, k); b.setAttribute("aria-pressed", String(k === key)); });
+      if (!lay && keys.length > KEYS.length) { artOf(kit.now()).forEach(function (a) { spot(a, undefined, a.key); }); }
+      if (feet) { spot({ x: 2.33, y: 17.66, w: 7.62, h: 1.01 }, "Date"); spot({ x: 11.22, y: 17.66, w: 11.43, h: 1.01 }, kit.foot() || "Footer"); spot(numberBox(kit.now()), "\u2039#\u203a", !lay && kit.has("mnumber") ? "num" : ""); slide.lastChild.classList.add("is-number"); }
+      Array.prototype.forEach.call(pick.children, function (b) { var k = b.getAttribute("data-key"); b.hidden = !hasKey(k); b.textContent = (k === "line" || k === "pic") && !readMaster(kit.now())[k] ? "Insert " + keyName("", k) : keyName(lay, k); b.setAttribute("aria-pressed", String(k === key)); });
       ["f", "s", "al", "k"].forEach(function (p) { C[p].value = at[p] || ""; });
       panel.textContent = "";
       panel.hidden = !open;
@@ -276,7 +346,15 @@
       ["b", "i", "u"].forEach(function (p) { C[p].setAttribute("aria-pressed", String(!!at[p])); C[p].hidden = !!lay; });
       ["s", "al", "bg"].forEach(function (p) { C[p].parentNode.hidden = !!lay; });
       C.k.parentNode.hidden = !!lay || key === "t";
-      msg.textContent = lay ? "This is a layout master. A change here reaches only slides with the layout " + LAY_NAMES[lay] + "." : "This is the slide master. Click a line on the slide, then choose its look. A change here reaches every slide.";
+      var obj = OBJS[key];
+      if (obj) { ["f", "s", "al", "k", "bg"].concat(key === "line" ? [] : ["c"]).forEach(function (p) { C[p].parentNode.hidden = true; }); ["b", "i", "u"].forEach(function (p) { C[p].hidden = true; }); } else { C.f.parentNode.hidden = C.c.parentNode.hidden = false; }
+      if (F.x) {
+        var box = key === "num" ? Object.assign({}, NUM_BOX, at) : at;
+        C.wt.parentNode.hidden = key !== "line"; C.wt.value = at.wt || "";
+        ["w", "h", "x", "y"].forEach(function (p) { F[p].parentNode.hidden = !obj || obj[1].indexOf(p) < 0; F[p].value = box[p] ? String(box[p] / 100) : ""; });
+        F.gone.hidden = !obj || key === "num";
+      }
+      msg.textContent = obj ? "The positions are from the left side and from the top of the slide. The slide is 33.87 cm wide and 19.05 cm high." : lay ? "This is a layout master. A change here reaches only slides with the layout " + LAY_NAMES[lay] + "." : "This is the slide master. Click a line on the slide, then choose its look. A change here reaches every slide.";
     }
     function toggle() {
       on = !on;
@@ -290,7 +368,23 @@
   }
 
   /* Checks. t: helpers of js/powerpoint-course.js. -> "" when all is well, or what is wrong */
+  function objWord(p, v) { return p === "c" ? wordFor("c", v) : p === "n" ? "the picture " + ppt().PICS[v][0] : v / 100 + (p === "wt" ? " pt" : MEASURES[p]); }
+  function onTop(p, q) { return p.x + 0.05 < q.x + q.w && q.x + 0.05 < p.x + p.w && p.y + 0.05 < q.y + q.h && q.y + 0.05 < p.y + p.h; }
   var CHECKS = {
+    room: function (c, st, t) {
+      var ma = (/(?:^| )ma:(\S+)/.exec(st.slides[0].skin) || ["", ""])[1], wrong = "";
+      st.slides.some(function (s, i) {
+        var n = numberBox(ma), l = artOf(ma), w = Math.min(11.43, (s.ex.ft || "").length * 0.24);
+        if (s.ex.nu) { l.push(Object.assign(n, { x: n.x + n.w - 1.2, w: 1.2 })); }   // the number is on the right of its box
+        if (s.ex.ft) { l.push({ name: "footer", x: 16.935 - w / 2, y: 17.66, w: w, h: 1.01 }); }
+        return l.some(function (a, k) {
+          var box = t.boxes(s).filter(function (b) { return s.text[b].trim() && onTop(a, t.area(s, b)); })[0], other = l.slice(k + 1).concat(s.pics.map(function (p) { return { name: "object on the slide", x: p.x, y: p.y, w: p.w, h: p.h }; })).filter(function (q) { return onTop(a, q); })[0];
+          wrong = a.x < -0.05 || a.y < -0.05 || a.x + a.w > 33.92 || a.y + a.h > 19.1 ? "The " + a.name + " goes over the edge of the slide" : box ? "On slide " + (i + 1) + ", the " + a.name + " and the words in the " + (box === "title" ? "title" : box === "subtitle" ? "subtitle" : "text") + " are in the same place" : other ? "On slide " + (i + 1) + ", the " + a.name + " and the " + other.name + " are in the same place" : "";
+          return !!wrong;
+        });
+      });
+      return wrong;
+    },
     source: function (c, st, t) {
       var used = [], wrong = "";
       c.want.some(function (w) {
@@ -310,6 +404,15 @@
       var want = readMaster(c.want), have = readMaster((/(?:^| )ma:(\S+)/.exec(st.slides[0].skin) || ["", ""])[1]), wrong = "";   // every slide has the same master
       if (want.bg && have.bg !== want.bg) { return "On the slide master, the background should be " + ppt().BACKS[want.bg][0]; }
       Object.keys(want).some(function (k) {
+        if (OBJS[k]) {
+          var is = k === "num" ? Object.assign({}, NUM_BOX, have.num) : have[k];
+          if (!is) { wrong = "There is no " + OBJS[k][0].toLowerCase() + " on the slide master yet"; return true; }
+          return OBJS[k][1].some(function (p) {
+            if (!(p in want[k]) || (p === "c" || p === "n" || p === "wt" ? is[p] === want[k][p] : Math.abs(is[p] - want[k][p]) <= 5)) { return false; }
+            wrong = "On the slide master, the " + OBJS[k][0].toLowerCase() + " should be " + objWord(p, want[k][p]) + (p === "n" ? "" : ". It is " + (is[p] ? objWord(p, is[p]) : "another colour"));
+            return true;
+          });
+        }
         return k !== "bg" && Object.keys(want[k]).some(function (p) {
           var key = k.split("."), lay = key.length > 1 ? key[0] : "", other;
           if ((have[k] || {})[p] !== want[k][p]) { wrong = (lay ? "The " + LAY_NAMES[lay] + " layout" : "The slide master") + " still needs this: " + keyName(lay, key[key.length - 1]).toLowerCase() + ", " + wordFor(p, want[k][p]); return true; }

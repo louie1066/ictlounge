@@ -355,6 +355,14 @@ async def main():
                     ma = CUR + ".ppt-master "
                     if not await pg.is_visible(ma): await press(CUR + ".ppt-rb-master")
                     await press(ma + f".ppt-master-list >> text='{m[1] + ' layout' if m[1] else 'Slide master'}'")
+                    if m[2] in ("Line", "Logo", "Slide number box"):   # an object: Insert Line, or Line when it is there already
+                        await press(ma + f".ppt-master-pick >> text=/^(Insert )?{m[2]}$/")
+                        for w in m[3].split(", "):
+                            q = re.match(r"([\d.]+) (pt|cm wide|cm high|cm from the left|cm from the top)$", w)
+                            if q and q[2] == "pt": await pg.select_option(ma + "[data-set=wt]", label=w)
+                            elif q: await pg.fill(ma + f"[data-set={ {'cm wide': 'w', 'cm high': 'h', 'cm from the left': 'x', 'cm from the top': 'y'}[q[2]] }]", q[1]); await pg.keyboard.press("Enter")
+                            elif m[2] == "Line": await press(ma + "[data-set=c]"); await press(ma + f".ppt-master-colours >> text='{w}'")
+                        await press(ma + ".ppt-master-close"); continue
                     if m[2] != "background": await press(ma + f".ppt-master-pick >> text='{m[2]}'")
                     for w in m[3].split(", "):
                         if w in ("Bold", "Italic", "Underline") or w.startswith("Not "): await press(ma + f"[data-set={w.replace('Not ', '')[0].lower()}]"); continue
@@ -373,6 +381,7 @@ async def main():
                 m = re.match(r"\[(Slide numbers|Footer): (.+?)(, not on the title slide)?\]$", l)
                 if m:
                     tick9 = lambda t: pg.check(CUR + f".ppt-textbox .wd-tick:has-text('{t}') input")
+                    if m[2] == "none": await press(CUR + ".ppt-rb-foot"); await pg.uncheck(CUR + ".ppt-textbox .wd-tick:has-text('Footer') input"); await press(CUR + ".ppt-foot-all"); continue
                     await press(CUR + (".ppt-rb-foot" if m[1] == "Footer" else ".ppt-rb-number")); await tick9("Footer" if m[1] == "Footer" else "Slide number")
                     if m[1] == "Footer": await pg.fill(CUR + ".ppt-footwords input", m[2])
                     if m[3]: await tick9("show on title slide")

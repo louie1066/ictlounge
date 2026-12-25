@@ -6828,7 +6828,7 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
 # From Section 6: shape (one of the objects "of" on slide "slide" is as asked, with any of PPT_SHAPE_KEYS, see badShape), shapes (how many objects "of", and the same keys for all of them), row (the
 # objects "of" are in a line, "how", with equal "gaps": "across" or "down", and the words in "order") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access", "presenter", "rehearse", "print", "pdf", "source", "master", "follows"}
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access", "presenter", "rehearse", "print", "pdf", "source", "master", "follows", "room"}
 PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
             "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat", "tap": "Tap"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
 PPT_PIC_KEYS = {"gone", "whole", "inside", "clear", "min_w", "max_w", "box", "side", "level", "crop", "deco", "alt", "described"}
@@ -6856,9 +6856,10 @@ PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times
 PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
 PPT_SKIN = re.compile(r"(?:th:(harbour|meadow|sunset))? ?(?:v:([2-4]))? ?(?:bg:(white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black))? ?(?:fo:(aptos|georgia|verdana|impact|arial))?")   # Section 4: a theme and a background, as changeSkin() in js/powerpoint-course.js writes them
 # PowerPoint for IGCSE ICT Section 2: "master" in a deck, the look of the slide master as one short text (see the top of js/powerpoint-igcse.js). The checks: master ("want": such a text) and follows ("slides", or all)
-PPT_MASTER = re.compile(r"(?:(?:(?:title|content|section|two|only)\.)?[t123]=(?:(?:f\.(?:aptos|arial|calibri|comic|georgia|impact|times|verdana)|s\.(?:10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|[biu]\.1|"
-                        r"c\.(?:white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey)|al\.(?:left|center|right)|k\.(?:dot|square|dash|arrow|tick|none))(?:,(?!$|;)|(?=;|$)))+(?:;(?!$)|$))*"
-                        r"(?:bg=(?:white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black))?")
+_PPT_LOOK = r"(?:f\.(?:aptos|arial|calibri|comic|georgia|impact|times|verdana)|s\.(?:10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|[biu]\.1|c\.(?:white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey)|al\.(?:left|center|right)|k\.(?:dot|square|dash|arrow|tick|none))"
+_PPT_SPOT = r"(?:(?:x|y|w|h|wt)\.\d{1,4}|n\.[a-z]+|c\.[a-z]+)"
+_PPT_PART = rf"(?:(?:(?:title|content|section|two|only)\.)?[t123]={_PPT_LOOK}(?:,{_PPT_LOOK})*|bg=(?:white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black)|(?:line|pic|num)={_PPT_SPOT}(?:,{_PPT_SPOT})*)"
+PPT_MASTER = re.compile(rf"(?:{_PPT_PART}(?:;{_PPT_PART})*)?")   # the objects line, pic and num came with lessons 5 to 7
 PPT_LAYOUTS = {"title": ("title", "subtitle"), "content": ("title", "body"), "section": ("title", "body"), "two": ("title", "body", "body2"), "only": ("title",)}   # the boxes of each layout, as LAYOUTS in js/powerpoint-course.js
 # Markdown Basic tasks (js/md-run.js mark): code_has and code_lacks look at the Markdown as typed; has, count and attr look at the page it makes
 # (CSS selectors, as in the HTML courses); valid: "Check your Markdown" finds no mistakes (tips do not count).
@@ -7071,7 +7072,7 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: a {check['type']} check has a key that js/powerpoint-course.js does not know, or no \"slide\"")
                     if course["lang"] == "slides" and check["type"] in PPT_END_KEYS and (set(check) - {"type", "label", "fail", "slide"} - PPT_END_KEYS[check["type"]] or check["type"] in ("notes", "reading") and not check.get("slide")):
                         sys.exit(f"{where}: a {check['type']} check has a key that js/powerpoint-course.js does not know, or no \"slide\"")
-                    if check["type"] in ("master", "follows") and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "want" if check["type"] == "master" else "slides"} or check["type"] == "master" and not (check.get("want") and PPT_MASTER.fullmatch(check["want"]))
+                    if check["type"] in ("master", "follows", "room") and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "want" if check["type"] == "master" else "slides" if check["type"] == "follows" else "type"} or check["type"] == "master" and not (check.get("want") and PPT_MASTER.fullmatch(check["want"]))
                                                                                                 or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message and a \"want\" as a master text, and only js/powerpoint-igcse.js knows it")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
@@ -8327,7 +8328,7 @@ def pc_practice_set(pr, intro):
     ext = pr["file"].rsplit(".", 1)[-1]
     text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel"}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
-    more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
+    more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Picture" if d.endswith(".png") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
     pack = pr.get("pack") if intro else None   # a free lesson pack with more practice (Excel Advanced, Section 6): {"file", "title", "text"}
     if pack and not (ROOT / "files" / pack["file"]).exists():
         sys.exit(f'practice pack: files/{pack["file"]} does not exist')

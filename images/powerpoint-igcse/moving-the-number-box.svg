@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On the slide master, the slide number box moves from the bottom right to the top right. On slides 2, 3 and 4 the numbers are now at the top right too. Two jobs: first move the box on the master, then show the numbers with Slide Number and Apply to All</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Move the box once</text>
+  <text x="150" y="74" font-size="21" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">On the master</text>
+  <text x="478" y="74" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">On every slide</text>
+  <rect x="20" y="88" width="260" height="280" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="5"/>
+  <text x="36" y="176" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Master title</text>
+  <text x="36" y="214" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">• First level</text>
+  <rect x="178" y="102" width="88" height="38" fill="#ffffff" stroke="#b7472a" stroke-width="4" stroke-dasharray="7 5"/>
+  <text x="222.0" y="128.0" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">‹#›</text>
+  <rect x="178" y="318" width="88" height="38" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 5"/>
+  <text x="222" y="343" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">before</text>
+  <path d="M222 312V148" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M288 228H338" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="352" y="88" width="256" height="84" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="368" y="128" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">What we do</text>
+  <text x="368" y="156" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">• Pick apples</text>
+  <circle cx="584" cy="110" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="584" y="117" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="352" y="186" width="256" height="84" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="368" y="226" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">What to bring</text>
+  <text x="368" y="254" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">• A strong bag</text>
+  <circle cx="584" cy="208" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="584" y="215" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="352" y="284" width="256" height="84" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="368" y="324" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">When to come</text>
+  <text x="368" y="352" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">• Saturday at 10</text>
+  <circle cx="584" cy="306" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="584" y="313" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <rect x="20" y="390" width="288" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="421" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Place</text>
+  <text x="36" y="450" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Move the box on the master</text>
+  <rect x="322" y="390" width="298" height="76" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="338" y="421" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Show</text>
+  <text x="338" y="450" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Slide Number, Apply to All</text>
+</svg>

@@ -1119,7 +1119,7 @@
         got = !file ? "is not there yet" : "folder" in c && loose(file.folder) !== loose(c.folder) ? "is in the folder " + file.folder : "name" in c && nameKey(file.name) !== nameKey(c.name) ? "is called " + file.name + ".pdf" : file.text !== deckText(st.slides) ? "is older than your last changes" : "";
         ok = !got;
       } else if (MORE && MORE.checks[c.type]) {   // the checks of js/powerpoint-igcse.js
-        got = MORE.checks[c.type](c, st, { strict: strict, shown: shown });
+        got = MORE.checks[c.type](c, st, { strict: strict, shown: shown, boxes: boxesOf, area: wordsArea });
         ok = !got;
       }
       return { ok: ok, message: ok ? "" : String(c.fail || "").split("{got}").join(got) };
@@ -1437,7 +1437,7 @@
     var hasEnd = function (t) { return Array.isArray(cfg.tools) && cfg.tools.indexOf(t) >= 0; }, E;   // Section 9. E: the Notes pane, the Header & Footer box, the Reading Order pane and the checker
     var transOn = TRANS_SET.some(hasMove), animOn = ANIM_SET.some(hasMove);
     var textTools = ["font", "biu", "colour", "align", "line", "list"].filter(hasText), words = {};   // words: the spellings that are marked now
-    var rich = textTools.length > 0 || !!cfg.spell || !!cfg.files || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
+    var rich = textTools.length > 0 || !!cfg.spell || !!cfg.files || !!cfg.master || Array.isArray(cfg.tools) && cfg.tools.indexOf("master") >= 0 || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
     var cur = null, T = {}, menuOpen = "", pressing = false;   // cur: the box that had the cursor last. T: the text buttons. menuOpen: the text menu that is open. pressing: a text button is at work
     var sorting = false, drag = null, menu = null;   // sorting: Slide Sorter is open. drag: the thumbnail that the mouse is moving. menu: the right-click menu
     var editors = {}, small = null, open = "", putting = false;   // open: the box that is in the typing box (small screens). putting: text goes into a box from here, not from the learner
@@ -1464,7 +1464,7 @@
     }
     var undoBtn = ribbonButton("ppt-rb-undo", "Undo", ICON.undo, "Undo (Ctrl + Z)", function () { step(undo, redo, "undo"); });
     var redoBtn = ribbonButton("ppt-rb-redo", "Redo", ICON.redo, "Redo (Ctrl + Y)", function () { step(redo, undo, "redo"); });
-    var MV = MORE && Array.isArray(cfg.tools) && cfg.tools.indexOf("master") >= 0 ? MORE.masterView({ elx: elx, button: button, sizes: SIZES, backs: BACKS, hex: function (c) { return W.formatOf("c:" + c); }, app: app, slide: here0, html: slideHtml, cls: skinClass, now: function () { return readSkin(here().skin).ma; }, set: function (ma, words) { setSlides(st.slides.map(function (s) { return withSkin(s, { ma: ma }); }), st.at); say(words); }, open: function () { settle(); closeGallery(); closeText(); draw(); }, close: function () { onShow = ""; draw(); toSlide(); say("Normal view. Every slide follows the master now."); } }) : null;
+    var MV = MORE && Array.isArray(cfg.tools) && cfg.tools.indexOf("master") >= 0 ? MORE.masterView({ elx: elx, button: button, sizes: SIZES, backs: BACKS, hex: function (c) { return W.formatOf("c:" + c); }, app: app, slide: here0, html: slideHtml, cls: skinClass, now: function () { return readSkin(here().skin).ma; }, set: function (ma, words) { setSlides(st.slides.map(function (s) { return withSkin(s, { ma: ma }); }), st.at); say(words); }, open: function () { settle(); closeGallery(); closeText(); draw(); }, close: function () { onShow = ""; draw(); toSlide(); say("Normal view. Every slide follows the master now."); }, say: say, logo: cfg.logo || "lighthouse", foot: function () { return footForNew(st.slides).ft; }, has: function (t) { return cfg.tools.indexOf(t) >= 0; } }) : null;
     if (MV) { ribbonButton("ppt-rb-master", "Slide Master", "", "Slide Master view", function () { MV.toggle(); }).setAttribute("aria-pressed", "false"); }
     if (has("new")) { ribbonButton("ppt-rb-new", "New Slide", ICON.add, "New Slide (Ctrl + M)", function () { addSlide(); }); }
     if (has("new") && has("layout")) { ribbonButton("ppt-rb-newas wd-rb-up wd-rb-menu", "", "", "New Slide: choose a layout", function () { openGallery("new"); }).setAttribute("aria-expanded", "false"); }
@@ -3221,7 +3221,7 @@
         openBox("Header & Footer");
         b.setAttribute("aria-expanded", "true");
         var now = here(), like = hasFoot(now) ? now : st.slides.filter(hasFoot)[0] || now, titles = st.slides.filter(function (s) { return s.lay === "title"; });
-        var n = tick("Slide number", like.ex.nu), f = tick("Footer", like.ex.ft), t = tick("Don\u2019t show on title slide", titles.length && st.slides.some(hasFoot) && !titles.some(hasFoot)), l = elx("label", "wd-field ppt-footwords"), words = elx("input"), msg = elx("p", "wd-savebox-msg"), row = elx("p", "wd-savebox-buttons");
+        var n = tick("Slide number", like.ex.nu), f = tick("Footer", like.ex.ft), t = tick("Don\u2019t show on title slide", titles.length && titles.length < st.slides.length && st.slides.every(function (s) { return hasFoot(s) !== (s.lay === "title"); })), l = elx("label", "wd-field ppt-footwords"), words = elx("input"), msg = elx("p", "wd-savebox-msg"), row = elx("p", "wd-savebox-buttons");
         words.type = "text"; words.maxLength = 60; words.autocomplete = "off"; words.value = like.ex.ft || ""; words.disabled = !f.box.checked;
         l.appendChild(elx("span", null, "Words for the footer"));
         l.appendChild(words);
@@ -4149,12 +4149,11 @@
       holder.classList.add("is-live");
     });
   }
-  if (DOC) {
-    if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initExamples); } else { initExamples(); }
-  }
-
   var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
-    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics };
+    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
+  if (DOC) {   // last: js/powerpoint-igcse.js needs window.PowerPointCourse to draw the examples
+    if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initExamples); } else { initExamples(); }
+  }
 }());
