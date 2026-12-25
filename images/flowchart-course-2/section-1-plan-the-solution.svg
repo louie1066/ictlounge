@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A structure diagram: School trip at the top, with Get the data, Do the sums and Show the results under it. Below, a small flowchart with a loop, and the same steps as pseudocode with REPEAT and UNTIL</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="160" y="10" width="160" height="38" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+  <text x="240" y="35" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">School trip</text>
+  <path d="M240 48V62M82 74V62H398V74M240 62V74" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="10" y="74" width="144" height="36" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+  <text x="82" y="98" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">Get the data</text>
+  <rect x="168" y="74" width="144" height="36" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+  <text x="240" y="98" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">Do the sums</text>
+  <rect x="326" y="74" width="144" height="36" rx="3" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+  <text x="398" y="98" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">Show results</text>
+  <path d="M130 122V146" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="40" y="148" width="180" height="44" rx="2" fill="#fef9c3" stroke="#a16207" stroke-width="3"/>
+  <text x="130" y="176" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Add 1 coach</text>
+  <path d="M130 192V216" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <polygon points="130,218 218,258 130,298 42,258" fill="#f3e8ff" stroke="#7e22ce" stroke-width="3"/>
+  <text x="130" y="264" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Enough?</text>
+  <path d="M130 298V334" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="142" y="326" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">Yes</text>
+  <path d="M42 258H14V170H38" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="20" y="284" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700">No</text>
+  <rect x="246" y="148" width="224" height="166" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+  <text x="260" y="182" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">REPEAT</text>
+  <text x="260" y="218" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">  Add 1 coach</text>
+  <text x="260" y="254" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">UNTIL enough</text>
+  <text x="260" y="290" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">OUTPUT Coaches</text>
+</svg>

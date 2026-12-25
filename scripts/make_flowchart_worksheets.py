@@ -137,8 +137,17 @@ def options(o, done):
     return "".join(f'<div class="opt{" yes" if done and t == o[0] else ""}">{escape(t)}</div>' for t in sorted(o))
 
 
+def tree_html(q, done):      # Flowcharts Advanced: a structure diagram with (1), (2) and so on in some boxes
+    box = lambda t: f'<div class="tb">{escape(t)}</div>'   # noqa: E731
+    kids = q["tree"]["root"]["kids"]
+    lines = "".join(f'<div class="row"><b>({k})</b> {line(w, done, "9rem")}</div>' for k, w in enumerate(q["tree"]["right"], 1))
+    return (f'<h2>6. Finish the structure diagram</h2><p>{q["tree"]["text"]}</p><div class="tt">{box(q["tree"]["root"]["t"])}</div><div class="tr">'
+            + "".join(f'<div class="tc">{box(k["t"])}<div class="tl">{"".join(box(x["t"]) for x in k["kids"])}</div></div>' for k in kids)
+            + f'</div><p>Words to use: {", ".join(sorted(q["tree"]["right"] + q["tree"].get("extra", [])))}</p><div class="pair" style="grid-template-columns:1fr 1fr 1fr">{lines}</div>')
+
+
 def sheet_html(q, done):
-    names = {"terminator": "Terminator", "process": "Process", "decision": "Decision", "io": "Input / output"}
+    names = {"terminator": "Terminator", "process": "Process", "decision": "Decision", "io": "Input / output", "subroutine": "Subroutine"}
     symbols = "".join(f'<div class="cell"><b>{"abc"[k]}</b>{picture({"type": s})}{line(names[s], done, "70%")}</div>' for k, s in enumerate(q["symbols"]))
     order = "".join(f'<div class="row">{line(str(q["order"]["steps"].index(s) + 1), done, "2.6rem")} {s}</div>' for s in q["order"]["shown"])
     asks = "".join(f'<div class="ask"><p><b>{"abc"[k]}</b> {a}</p>{options(o, done)}</div>' for k, (a, o) in enumerate(q["follow"]["asks"]))
@@ -149,22 +158,23 @@ def sheet_html(q, done):
     tall = "UNTIL" in q["follow"]["code"] and "OUTPUT" in q["follow"]["code"]      # a program with a loop is long: smaller, so the sheet stays 3 pages
     return f'''<h2>1. Name each symbol</h2><div class="three">{symbols}</div>
 <h2>2. Put the steps in order</h2><p>{q["order"]["text"]}</p><div class="pair">{order}</div>
-<h2>3. Follow the flowchart. Circle the right answer</h2><div class="side"{' style="grid-template-columns:350px 1fr"' if wide else ""}><div>{picture(q["follow"], "345px" if wide else "136px" if tall else "262px")}</div><div>{asks}</div></div>
+<h2>3. Follow the flowchart. Circle the right answer</h2><div class="side"{' style="grid-template-columns:350px 1fr"' if wide else ""}><div>{picture(q["follow"], "345px" if wide else "136px" if tall else "168px" if q.get("tree") else "262px")}</div><div>{asks}</div></div>
 <h2 class="new">4. Finish the sentences</h2><p>Words to use: {", ".join(sorted(w[2][0] for w in q["words"]))}</p><ol type="a">{words}</ol>
-<h2>5. Finish the flowchart</h2><p>{q["gaps"]["text"]}</p><div class="side"><div>{picture(q["gaps"], "230px")}</div><div><p>Words to use: {", ".join(sorted(q["gaps"]["right"]))}</p>{gaps}</div></div>
-<h2 class="new">6. Read the story. Draw the flowchart</h2><div class="two">{draws}</div>
-<h2>7. Find the mistake</h2><p>{q["mistake"]["text"]}</p>{line(q["mistake"]["options"][0] if done else "", done)}{"" if done else line("", False)}'''
+<h2>5. Finish the flowchart</h2><p>{q["gaps"]["text"]}</p><div class="side"><div>{picture(q["gaps"], "112px" if q.get("tree") else "230px")}</div><div><p>Words to use: {", ".join(sorted(q["gaps"]["right"]))}</p>{gaps}</div></div>{tree_html(q, done) if q.get("tree") else ""}
+<h2 class="new">{7 if q.get("tree") else 6}. Read the story. Draw the flowchart</h2><div class="two">{draws}</div>
+<h2>{8 if q.get("tree") else 7}. Find the mistake</h2><p>{q["mistake"]["text"]}</p>{line(q["mistake"]["options"][0] if done else "", done)}{"" if done else line("", False)}'''
 
 
 MORE = '''.side{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start}.ask{margin:0 0 14px}.ask p{margin:0 0 4px}.row{margin:0 0 12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
-.two .cell p{min-height:4.4em;margin:0 0 8px}.board{border:1.5px solid #9ca3af;border-radius:6px;height:560px;padding:8px;box-sizing:border-box;text-align:center}.board svg{max-height:540px}.board small{display:block;text-align:left}.opt{width:auto}.yes{width:max-content;max-width:100%}'''
+.two .cell p{min-height:4.4em;margin:0 0 8px}.board{border:1.5px solid #9ca3af;border-radius:6px;height:560px;padding:8px;box-sizing:border-box;text-align:center}.board svg{max-height:540px}.board small{display:block;text-align:left}.opt{width:auto}.yes{width:max-content;max-width:100%}
+.tb{border:1.5px solid #0f766e;border-radius:3px;padding:5px 6px;text-align:center;min-height:1.2em}.tt{width:12rem;margin:0 auto 10px;position:relative}.tt::after,.tc::before{content:"";position:absolute;left:50%;top:-10px;height:10px;border-left:1.5px solid #475569}.tt::after{top:100%}.tc{position:relative}.tr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border-top:1.5px solid #475569;padding-top:10px}.tl{border-left:1.5px solid #475569;margin:0 0 0 10px;padding:8px 0 0 10px;display:grid;gap:8px}'''
 
 
-def page(number, title, body, done):
+def page(number, title, body, done, course="Flowcharts Basic"):
     kind = "Answers" if done else "Worksheet"
     name = "" if done else '<div class="top"><div>Name: <span class="line" style="width:16rem">&nbsp;</span></div><div>Date: <span class="line" style="width:9rem">&nbsp;</span></div></div>'
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Flowcharts Basic, Section {number}: {title}. {kind}</title><style>{CSS}{MORE}</style></head><body>'
-            f'<h1>Section {number}: {title}. {kind}</h1><div>Flowcharts Basic</div>{name}{body}<p class="foot">Compute Lounge, computelounge.com</p></body></html>')
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{course}, Section {number}: {title}. {kind}</title><style>{CSS}{MORE}</style></head><body>'
+            f'<h1>Section {number}: {title}. {kind}</h1><div>{course}</div>{name}{body}<p class="foot">Compute Lounge, computelounge.com</p></body></html>')
 
 
 if __name__ == "__main__":
