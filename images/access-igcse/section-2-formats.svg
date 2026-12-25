@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>The same values in two looks: 0.15 as 15%, 9 as £9.00, a date as 08-Jan-27 and Yes as a tick</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="30" y="24" width="160" height="58" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="110" y="61" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0.15</text>
+  <path d="M200 53H268" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="280" y="24" width="170" height="58" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="365" y="61" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15%</text>
+  <rect x="30" y="100" width="160" height="58" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="110" y="137" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">9</text>
+  <path d="M200 129H268" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="280" y="100" width="170" height="58" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="365" y="137" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">£9.00</text>
+  <rect x="30" y="176" width="160" height="58" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="110" y="213" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">8/1/2027</text>
+  <path d="M200 205H268" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="280" y="176" width="170" height="58" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="365" y="213" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">08-Jan-27</text>
+  <rect x="30" y="252" width="160" height="58" rx="8" fill="#f1f3f5" stroke="#7b8794" stroke-width="2"/>
+  <text x="110" y="289" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Yes</text>
+  <path d="M200 281H268" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="280" y="252" width="170" height="58" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="365" y="289" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve"></text>
+  <rect x="354" y="270" width="22" height="22" rx="4" fill="#a4373a" stroke="#a4373a" stroke-width="2"/>
+  <path d="M359 281l5 5l8 -10" fill="none" stroke="#ffffff" stroke-width="3"/>
+</svg>
