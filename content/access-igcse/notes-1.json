@@ -1,0 +1,235 @@
+{
+ "title": "Section 1 Notes: Import and Set Up Tables",
+ "summary": "Notes for Access for IGCSE ICT Section 1: importing CSV files, field names and data types, primary keys, date order and checking an import.",
+ "concepts": [
+  {
+   "id": "the-database-task",
+   "lesson": "the-database-task",
+   "title": "The database task",
+   "intro": "<p>Paper 2 gives you source files. You import, link, search and report, and you prove each step with screenshots.</p>",
+   "terms": [
+    {
+     "term": "Source file",
+     "say": "A file you are given to use in a task."
+    },
+    {
+     "term": "Evidence Document",
+     "say": "A document where you put screenshots that prove what you did."
+    }
+   ],
+   "steps": [
+    "Read the whole task.",
+    "Open the source files and look at them.",
+    "Do the steps in order.",
+    "Save a screenshot after each step."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Screenshots taken only at the end",
+     "why": "An early mistake is found too late, and a step is easy to miss.",
+     "right": "A screenshot after each step"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Read the whole task first. Do the steps in order, and save your evidence after each one."
+   ]
+  },
+  {
+   "id": "tables-fields-and-keys",
+   "lesson": "tables-fields-and-keys",
+   "title": "Tables, fields and keys",
+   "intro": "<p>A table has records and fields. Each field has one data type, and the primary key is different in every record.</p>",
+   "terms": [
+    {
+     "term": "Table structure",
+     "say": "The field names, data types and primary key of a table."
+    }
+   ],
+   "steps": [
+    "Find the field names.",
+    "Decide the data type of each field.",
+    "Choose the field that is different in every record."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "A price stored as Short Text",
+     "why": "Text cannot be added up, and it sorts in the wrong order.",
+     "right": "A price stored as Currency"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Each field has one data type. The primary key is different in every record."
+   ]
+  },
+  {
+   "id": "import-a-csv-file",
+   "lesson": "import-a-csv-file",
+   "title": "Import a CSV file",
+   "intro": "<p>A CSV file holds a table as plain text. The Import Text Wizard turns it into an Access table.</p>",
+   "terms": [
+    {
+     "term": "CSV file",
+     "say": "A plain text file that holds a table, with commas between the values."
+    },
+    {
+     "term": "Delimiter",
+     "say": "The sign between the values in a text file, such as a comma."
+    }
+   ],
+   "steps": [
+    "Click External Data > New Data Source > From File > Text File.",
+    "Choose the file and click OK.",
+    "Keep Delimited and Comma.",
+    "Tick First Row Contains Field Names.",
+    "Finish the wizard and name the table."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "First Row Contains Field Names left empty",
+     "why": "The names become a record, and the fields are called Field1, Field2.",
+     "right": "The box ticked"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Choose External Data > New Data Source > From File > Text File. Tick First Row Contains Field Names."
+   ]
+  },
+  {
+   "id": "names-and-data-types",
+   "lesson": "names-and-data-types",
+   "title": "Field names and data types",
+   "intro": "<p>Field Options lets you set the name and type of each column.</p>",
+   "terms": [
+    {
+     "term": "Field Options",
+     "say": "The part of the import wizard where you set the name and data type of each field."
+    },
+    {
+     "term": "Integer",
+     "say": "A whole number, such as 12."
+    },
+    {
+     "term": "Decimal",
+     "say": "A number with a part after the point, such as 4.5."
+    },
+    {
+     "term": "Boolean",
+     "say": "Data with only two values, such as Yes and No. In Access, the data type is Yes/No."
+    }
+   ],
+   "steps": [
+    "Click a column.",
+    "Check its name against the task.",
+    "Choose its data type.",
+    "Do the same for every column."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Decimal values imported as Long Integer",
+     "why": "The part after the point is lost.",
+     "right": "Double for decimal values"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Click each column and check its name and data type. Type field names exactly as the task shows them."
+   ]
+  },
+  {
+   "id": "your-own-primary-key",
+   "lesson": "your-own-primary-key",
+   "title": "Your own primary key",
+   "intro": "<p>When the file has a key, choose it yourself.</p>",
+   "terms": [
+    {
+     "term": "Choose my own primary key",
+     "say": "The choice in the import wizard that makes one of your own fields the primary key."
+    }
+   ],
+   "steps": [
+    "Find the field that the task names as the key.",
+    "Click Choose my own primary key.",
+    "Pick the field from the list."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Let Access add primary key",
+     "why": "It adds an extra field called ID, which the task did not ask for.",
+     "right": "Choose my own primary key"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Choose your own primary key, and pick the field that the task names. Do not let Access add an ID field."
+   ]
+  },
+  {
+   "id": "dates-in-the-right-order",
+   "lesson": "dates-in-the-right-order",
+   "title": "Dates",
+   "intro": "<p>Access must know whether the day or the month comes first.</p>",
+   "terms": [
+    {
+     "term": "Date order",
+     "say": "The order of day, month and year in a date. DMY means day, month, year."
+    }
+   ],
+   "steps": [
+    "Look for a number above 12 in the dates.",
+    "Click Advanced in the wizard.",
+    "Set the Date Order.",
+    "Check some dates after the import."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "MDY used for UK dates",
+     "why": "Days above 12 cannot be months, so those dates are left empty.",
+     "right": "DMY when the day is first"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Look at the dates in the file first. If the day comes first, set the date order to DMY."
+   ]
+  },
+  {
+   "id": "check-the-import",
+   "lesson": "check-the-import",
+   "title": "Check the import",
+   "intro": "<p>Count the records, look for empty fields and open the errors table if there is one.</p>",
+   "terms": [
+    {
+     "term": "Import errors table",
+     "say": "A table Access makes when it cannot import some of the values. It shows the field and the row of each problem."
+    }
+   ],
+   "steps": [
+    "Count the records.",
+    "Look for empty fields.",
+    "Open the errors table.",
+    "Check the types in Design View."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "The errors table ignored",
+     "why": "Some values are missing, so searches and totals are wrong.",
+     "right": "Each error found and fixed"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Count the records and look for empty fields. Then check the data types in Design View."
+   ]
+  }
+ ]
+}

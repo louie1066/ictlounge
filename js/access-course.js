@@ -485,12 +485,22 @@
       return out.map(tidy);
     });
   }
-  function guessType(list) {
+  var SLASH = /^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/;
+  function slashDate(s, order) {   // "25/3/2027" read with the date order DMY or MDY -> "2027-03-25", or "" when there is no such date
+    var m = SLASH.exec(tidy(s)), d, mo, x;
+    if (!m) { return ""; }
+    d = +m[order === "DMY" ? 1 : 2]; mo = +m[order === "DMY" ? 2 : 1];
+    x = new Date(Date.UTC(+m[3], mo - 1, d));
+    return x.getUTCDate() === d && x.getUTCMonth() === mo - 1 ? x.toISOString().slice(0, 10) : "";
+  }
+  function guessType(list, order) {
     var full = list.filter(function (x) { return x !== ""; });
+    if (order && full.length && full.filter(function (x) { return slashDate(x, order); }).length * 2 > full.length) { return "date"; }
     function all(type) { return full.length > 0 && full.every(function (x) { return !readValue(type, x, "").bad; }); }
     return all("number") ? "number" : all("date") ? "date" : "text";
   }
   /* o: {file: {name, text}, sep, head: the first row has the field names, to: a table that is there, or name: a new table, key: Access adds a primary key}
+     Access Intermediate also gives: order: "DMY" or "MDY", cols: [{name, type, size, skip}] for the columns of the file, keyName: the learner's own primary key
      -> {t: the table, added: how many records, first: the place of the first one, notes: [what went wrong in which row]} or {bad: why nothing was imported} */
   function importFile(st, o) {
     var lines = splitCsv(o.file.text, o.sep || ","), names = o.head ? lines.shift() : (lines[0] || []).map(function (x, i) { return "Field" + (i + 1); }), t = o.to ? tableOf(st, o.to) : null, at, notes = [], first, lost;
@@ -503,16 +513,32 @@
     } else {
       t = newTable(st);
       renameIn(st, t, o.name);
-      t.fields = names.map(function (n, i) { var col = lines.map(function (l) { return l[i] || ""; }), type = guessType(col); return makeField(n, type, type === "number" && col.some(function (x) { return /\.\d/.test(x); }) ? { size: "Double" } : null, -1); });
-      if (o.key) { t.fields.unshift(makeField("ID", "auto", null, -1)); t.key = "ID"; }
-      at = names.map(function (n, i) { return i + (o.key ? 1 : 0); });
+      var cols = o.cols || importCols(names, lines, o.order), used = {};
+      for (var c = 0; c < cols.length; c++) {
+        if (cols[c].skip) { continue; }
+        var wrong = badName(cols[c].name) || (used[cols[c].name.toLowerCase()] ? "Two fields have the name " + cols[c].name + "." : "");
+        if (wrong) { st.tabs.splice(st.tabs.indexOf(t), 1); closeIn(st, o.name); return { bad: wrong }; }
+        used[cols[c].name.toLowerCase()] = true;
+      }
+      var n = 0;
+      at = cols.map(function (x) { return x.skip ? -1 : n++; });
+      t.fields = cols.filter(function (x) { return !x.skip; }).map(function (x) { return makeField(x.name, x.type, x.size ? { size: x.size } : null, -1); });
+      if (o.keyName) {
+        var k = fieldAt(t, o.keyName);
+        if (k < 0) { st.tabs.splice(st.tabs.indexOf(t), 1); closeIn(st, o.name); return { bad: "Choose a field for the primary key." }; }
+        t.key = t.fields[k].n;
+      } else if (o.key) { t.fields.unshift(makeField("ID", "auto", null, -1)); t.key = "ID"; at = at.map(function (i) { return i < 0 ? i : i + 1; }); }
       toSheet(t);
     }
     first = t.rows.length;
+    var errors = [];
     lines.forEach(function (l, k) {
       var row = newRecord(t), why = "", rowName = "Row " + (k + (o.head ? 2 : 1));
       at.forEach(function (f, i) {
-        var x = read(t.fields[f], l[i] || "");
+        if (f < 0) { return; }
+        var raw = l[i] || "", day = o.order && t.fields[f].t === "date" && SLASH.test(raw) ? slashDate(raw, o.order) : "";
+        var x = day ? { v: day } : read(t.fields[f], raw);
+        if (x.bad) { errors.push(["Type Conversion Failure", t.fields[f].n, k + 1]); }
         row.v[f] = x.bad ? null : x.v;
         if (x.bad) { notes.push(rowName + ", " + t.fields[f].n + ": \u201c" + l[i] + "\u201d is the wrong type, so the field is empty."); }
       });
@@ -522,9 +548,25 @@
       if (!why && keyProblem(t, row)) { why = t.key + ": the primary key is empty or there already."; }
       if (why) { notes.push(rowName + ", " + why + " This record is not imported."); t.next -= t.fields.some(function (f) { return f.t === "auto"; }) ? 1 : 0; } else { t.rows.push(row); }
     });
+    if (o.order && errors.length) { addErrors(st, t.name + "_ImportErrors", errors); }
     openIn(st, t.name);
     st.cur[t.name] = Math.min(first, Math.max(0, t.rows.length - 1));
-    return { t: t, added: t.rows.length - first, first: first, notes: notes };
+    return { errors: o.order && errors.length ? t.name + "_ImportErrors" : "", t: t, added: t.rows.length - first, first: first, notes: notes };
+  }
+  function importCols(names, lines, order) {   // the names and types that Access suggests
+    return names.map(function (n, i) {
+      var col = lines.map(function (l) { return l[i] || ""; }), type = guessType(col, order);
+      return { name: n, type: type, size: type === "number" && col.some(function (x) { return /\.\d/.test(x); }) ? "Double" : "", skip: false };
+    });
+  }
+  function addErrors(st, name, list) {
+    var t = newTable(st);
+    renameIn(st, t, name);
+    t.fields = [makeField("Error", "text", null, -1), makeField("Field", "text", null, -1), makeField("Row", "number", null, -1)];
+    toSheet(t);
+    t.unsaved = false;
+    list.forEach(function (x) { var row = newRecord(t); row.v = x.slice(); t.rows.push(row); });
+    closeIn(st, name);
   }
   function startState(base) {
     var tabs = ((base && base.tables) || []).map(readTable), open = !base || base.open === undefined ? [tabs[0] && tabs[0].name] : [].concat(base.open || []);
@@ -881,7 +923,7 @@
      query_tables: the query has the tables in "is", and no others, and they are linked. query_records with two tables: "also" is {table name: [more records]} */
   function runCheck(c, st, base) {
     var t = c.table ? tableOf(st, c.table) : st.tabs[0], start = startState(base), got = "", ok = false, rows;
-    if (/^(records|record|unchanged|complete|current|sorted|filtered|field|fields|primary_key)$/.test(c.type) && !t) { return [false, "not there"]; }
+    if (/^(records|record|unchanged|complete|current|sorted|filtered|field|fields|fields_exact|primary_key)$/.test(c.type) && !t) { return [false, "not there"]; }
     if (c.type === "records") {
       rows = allRows(t).filter(function (r) { return fits(t, r.v, c.find); });
       got = rows.length;
@@ -950,6 +992,7 @@
         ok = !got;
       }
     } else if (c.type === "fields") { got = t.fields.length; ok = got === c.is;
+    } else if (c.type === "fields_exact") { var miss = c.is.filter(function (n) { return !t.fields.some(function (f) { return f.n === n; }); }); ok = !miss.length; got = miss.join(", ");
     } else if (c.type === "primary_key") { ok = !!t.key && same(t.key, c.name); got = t.key || "not set";
     } else if (c.type === "relationship") {
       var rl = st.rel.filter(function (x) { return same(x.a, c.one) && same(x.b, c.many) || same(x.a, c.many) && same(x.b, c.one); })[0], right = rl && same(rl.a, c.one) && same(rl.af, c.by[0]) && same(rl.bf, c.by[1]);
@@ -959,7 +1002,7 @@
     } else if (/^form_/.test(c.type)) { return checkForm(c, st);
     } else if (/^report_/.test(c.type)) { return checkReport(c, st);
     } else if (c.type === "enabled") { ok = st.on !== !!c.not; got = st.on ? "on" : "off"; }
-    if (!ok && t && dirty(t) && /^(field|fields|primary_key)$/.test(c.type)) { got += " (the new design is not saved yet)"; }
+    if (!ok && t && dirty(t) && /^(field|fields|fields_exact|primary_key)$/.test(c.type)) { got += " (the new design is not saved yet)"; }
     return [ok, got];
   }
   function checkQuery(c, st) {
@@ -1143,14 +1186,34 @@
       else if ((m = /^Delete record (\d+)(?: \(.+\))?$/.exec(l)) && t && t.rows[m[1] - 1]) { if (keptBy(st, t, t.rows[m[1] - 1])) { throw new Error(keptBy(st, t, t.rows[m[1] - 1])); } t.rows.splice(m[1] - 1, 1); st.cur[t.name] = Math.min(m[1] - 1, t.rows.length); }
       else if ((m = /^\[Save the database as (.+) in (.+)\]$/.exec(l))) { st.file = { name: m[1], folder: m[2], again: true }; }
       else if ((m = /^\[Save (.+) as (.+)\]$/.exec(l)) && tableOf(st, m[1])) { renameIn(st, tableOf(st, m[1]), m[2]); }
-      else if ((m = /^\[Import (\S+) (into|as) (.+)\]$/.exec(l))) {
-        var im = importFile(st, { file: (base.import || []).filter(function (x) { return x.name === m[1]; })[0], head: true, to: m[2] === "into" ? m[3] : "", name: m[3], key: true });
+      else if ((m = /^\[Import (\S+) (into|as) ([^;\]]+)(; .+)?\]$/.exec(l))) {
+        var file = (base.import || []).filter(function (x) { return x.name === m[1]; })[0];
+        var im = importFile(st, Object.assign({ file: file, head: true, to: m[2] === "into" ? m[3] : "", name: m[3], key: true }, m[4] ? importWords(file, m[4].slice(2)) : {}));
         if (im.bad) { throw new Error(im.bad); }
       }
       else if (l === "[Enable Content]") { st.on = true; }
       else { throw new Error("cannot read this solution line: " + l); }
     });
     return st;
+  }
+  var IMPORT_TYPES = { "Short Text": ["text", ""], "Long Integer": ["number", "Long Integer"], "Double": ["number", "Double"], "Currency": ["money", ""], "Date With Time": ["date", ""], "Yes/No": ["yesno", ""] };
+  function importWords(file, text) {
+    var lines = splitCsv(file.text, ","), names = lines.shift(), out = { order: "MDY", keyName: "", key: true }, cols;
+    var parts = text.split("; ");
+    if (parts.indexOf("DMY") >= 0) { out.order = "DMY"; }
+    cols = importCols(names, lines, out.order);
+    parts.forEach(function (x) {
+      var m, c;
+      function col(n) { var y = cols[names.indexOf(n)]; if (!y) { throw new Error("no column in the file: " + n); } return y; }
+      if (x === "DMY" || x === "MDY") { return; }
+      if (x === "No key") { out.key = false; } else if ((m = /^Key = (.+)$/.exec(x))) { out.keyName = m[1]; out.key = false; }
+      else if ((m = /^Skip = (.+)$/.exec(x))) { col(m[1]).skip = true; }
+      else if ((m = /^(.+?)(?: > (.+?))?: (.+)$/.exec(x)) && IMPORT_TYPES[m[3]]) { c = col(m[1]); c.name = m[2] || m[1]; c.type = IMPORT_TYPES[m[3]][0]; c.size = IMPORT_TYPES[m[3]][1]; }
+      else if ((m = /^(.+?) > (.+)$/.exec(x))) { col(m[1]).name = m[2]; }
+      else { throw new Error("cannot read this import setting: " + x); }
+    });
+    out.cols = cols;
+    return out;
   }
   function formStep(st, l) {   // the steps of a solution that are about forms. false: this line is about something else
     var m, f = formOf(st, st.act), t = f && tableOf(st, f.of), i;
@@ -3249,7 +3312,8 @@
     // --- Import a text file: where it goes, how it is read, and what happened
     function askImport() {
       if (!commit(true)) { back(); return; }
-      var o = { file: base.import[0], to: st.tabs[0] && !st.tabs[0].added ? st.tabs[0].name : "", head: false, sep: ",", key: true }, f = field(), into = false;
+      var more = base.importMore && window.AccessMore;
+      var o = { file: base.import[0], to: st.tabs[0] && !st.tabs[0].added ? st.tabs[0].name : "", head: false, sep: ",", key: true, order: more ? "MDY" : "" }, f = field(), into = false;
       function no() { shut(); toCell(f); say("Nothing was imported."); }
       function keys(next) { return function (e) { if (e.key === "Escape") { e.preventDefault(); no(); } else if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); next(); } }; }
       function foot(back, next, word) { return [button("quiz-button acc-next", word || "Next", next)].concat(back ? [button("quiz-button pdf-secondary acc-back", "Back", back)] : [], [button("quiz-button pdf-secondary acc-cancel", "Cancel", no)]); }
@@ -3275,7 +3339,7 @@
         }
         function next() {
           o.sep = sep[1].value; o.head = head[1].checked;
-          if (!into) { shut(); three(); return; }
+          if (!into) { shut(); if (more) { fields(); } else { three(); } return; }
           var res = importFile(st, { file: o.file, sep: o.sep, head: o.head, to: o.to });
           if (res.bad) { msg.textContent = res.bad; return; }
           shut();
@@ -3287,17 +3351,23 @@
         ask("Import Text Wizard", [sep[0], head[0], look, msg], foot(function () { o.sep = sep[1].value; o.head = head[1].checked; shut(); one(); }, next, into ? "Finish" : "Next"), keys(next));
         head[1].focus({ preventScroll: true });
       }
+      function fields() {   // Access Intermediate: the Field Options page of js/access-igcse.js
+        more.fieldPage(o, { elx: elx, button: button, picker: picker, option: option, textField: textField, message: message, ask: ask, shut: shut, keys: keys, foot: foot, splitCsv: splitCsv, importCols: importCols }, two, three);
+      }
       function three() {
-        var a = option("radio", "acc-key", "Let Access add primary key", true), b = option("radio", "acc-key", "No primary key", false), x = textField("Import to Table", o.file.name.replace(/\.[^.]*$/, "")), msg = message();
+        var a = option("radio", "acc-key", "Let Access add primary key", !o.keyName && o.key), b = option("radio", "acc-key", "No primary key", !o.keyName && !o.key), x = textField("Import to Table", o.name || o.file.name.replace(/\.[^.]*$/, "")), msg = message();
+        var own = more && option("radio", "acc-key", "Choose my own primary key", !!o.keyName), pick = more && picker("Primary key field", o.cols.filter(function (y) { return !y.skip; }).map(function (y) { return [y.name, y.name]; }), o.keyName || "");
+        if (more) { pick[1].addEventListener("change", function () { own[1].checked = true; }); }
         function next() {
           var n = tidy(x[1].value), bad = badName(n) || (nameTaken(st, n) || otherOf(n) ? "There is already an object with this name." : ""), res;
           if (bad) { msg.textContent = bad; x[1].focus(); return; }
-          res = importFile(st, { file: o.file, sep: o.sep, head: o.head, name: n, key: a[1].checked });
+          o.name = n; o.key = a[1].checked; o.keyName = more && own[1].checked ? pick[1].value : "";
+          res = importFile(st, { file: o.file, sep: o.sep, head: o.head, name: n, key: o.key, keyName: o.keyName, cols: o.cols, order: o.order });
           if (res.bad) { msg.textContent = res.bad; return; }
           shut();
           done(res);
         }
-        ask("Import Text Wizard", [a[0], b[0], x[0], msg], foot(function () { shut(); two(); }, next, "Finish"), keys(next));
+        ask("Import Text Wizard", [a[0]].concat(more ? [own[0], pick[0]] : [], [b[0], x[0], msg]), foot(function () { shut(); if (more) { fields(); } else { two(); } }, next, "Finish"), keys(next));
         x[1].focus({ preventScroll: true });
         x[1].select();
       }
@@ -3307,7 +3377,7 @@
         draw();
         tell();
         res.notes.slice(0, 6).forEach(function (x) { ul.appendChild(elx("li", "", x)); });
-        ask("Import finished", [elx("p", "acc-ask", word)].concat(res.notes.length ? [elx("p", "acc-ask", "Problems in the file:"), ul] : []), [button("quiz-button acc-ok", "OK", function () { shut(); toCell(0); say(word); })], function (e) { if (e.key === "Escape") { e.preventDefault(); dialog.querySelector(".acc-ok").click(); } });
+        ask("Import finished", [elx("p", "acc-ask", word)].concat(res.notes.length ? [elx("p", "acc-ask", "Problems in the file:"), ul] : [], res.errors ? [elx("p", "acc-ask", "Access made the table " + res.errors + ". Open it to see each problem.")] : []), [button("quiz-button acc-ok", "OK", function () { shut(); toCell(0); say(word); })], function (e) { if (e.key === "Escape") { e.preventDefault(); dialog.querySelector(".acc-ok").click(); } });
         dialog.querySelector(".acc-ok").focus({ preventScroll: true });
       }
       one();
