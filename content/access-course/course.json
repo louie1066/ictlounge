@@ -190,7 +190,21 @@
   {
    "number": 10,
    "title": "Final Project: Toy Library",
-   "summary": "Plan and build a whole database with two tables, queries, a form and a report, then print your certificate."
+   "summary": "Plan and build a whole database with two tables, queries, a form and a report, then print your certificate.",
+   "picture": {
+    "src": "access-course/section-10-toy-library.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Two linked tables, Toys and Loans, on the left. Arrows go to a query, a form and a report on the right"
+   },
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "practice": {
+    "file": "access-course/section-10-practice.accdb",
+    "answer": "access-course/section-10-model-answer.accdb",
+    "text": "Finish the tables Toys and Loans, link them, and make three queries, a form and a report. There are two model answers: the finished tables as an Access file, and the queries, the form and the report as a PDF.",
+    "answer2": "access-course/section-10-model-answer.pdf"
+   }
   }
  ]
 }

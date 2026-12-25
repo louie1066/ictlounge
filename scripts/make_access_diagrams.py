@@ -1048,6 +1048,86 @@ def section_9():
     write("two-tables-step-by-step", "1: split the facts, a table for each kind of thing. 2: add a foreign key in the table on the many side. 3: mend the data, so every foreign key has a match. 4: link the tables, drag key to key. 5: switch on Enforce Referential Integrity. 6: ask questions with a query on both tables", p)
 
 
+def section_10():
+    write("section-10-toy-library", "Two linked tables, Toys and Loans, on the left. Arrows go to a query, a form and a report on the right", [
+        *tbox(16, 40, 150, "Toys", ["ToyID", "ToyName"], "ToyID", 38, 19, ("ToyID",)), *tbox(16, 200, 150, "Loans", ["LoanID", "ToyID"], "LoanID", 38, 19, ("ToyID",)),
+        f'<path d="M166 97h26V295h-26" fill="none" stroke="{AC}" stroke-width="5"/>', text(178, 90, "1", size=22, bold=True), text(180, 320, "\u221e", size=26, bold=True),
+        *[p for i, (a, b, col) in enumerate((("Query", "Not back yet", BLUE), ("Form", "Borrow a toy", AMBER), ("Report", "To bring back", GREEN))) for p in (
+            arrow(f"M200 196L262 {76 + i * 96}", color=AC), box(272, 38 + i * 96, 192, 76, col, rx=10), text(368, 70 + i * 96, a, size=22, bold=True), text(368, 98 + i * 96, b, size=19))]], h=340, w=480)
+
+    # 1. From the purpose to the fields
+    p = [text(320, 38, "From a question to a field", size=26, bold=True), box(16, 58, 608, 78, AMBER, rx=12), text(320, 90, "Purpose", size=22, bold=True), text(320, 120, "Helpers plan walks and see who is coming.", size=20),
+         text(170, 172, "People will ask", size=21, bold=True), text(494, 172, "So you need", size=21, bold=True)]
+    for i, (a, b) in enumerate((("How long is the walk?", "Miles"), ("Is it easy or hard?", "Level"), ("Who is coming?", "WalkerName"), ("Who has not paid?", "Paid"))):
+        y = 186 + i * 70
+        p += [box(16, y, 308, 58, BLUE, rx=10), text(170, y + 37, a, size=21), arrow(f"M330 {y + 29}H366", color=AC), box(378, y, 246, 58, GREEN, rx=10), text(501, y + 37, b, size=22, bold=True)]
+    write("from-a-question-to-a-field", "The purpose: helpers plan walks and see who is coming. How long is the walk? You need the field Miles. Is it easy or hard? Level. Who is coming? WalkerName. Who has not paid? Paid", p)
+
+    # 2. A plan on paper
+    write("a-database-plan", "A plan with two tables. Walks: WalkID, primary key, AutoNumber; WalkName, Short Text; Miles, Number; Level, Short Text. Signups: SignupID, primary key, AutoNumber; WalkID, foreign key, Number; WalkerName, Short Text; Paid, Yes/No. One walk has many sign-ups", [
+        text(320, 38, "A database plan", size=26, bold=True),
+        text(160, 82, "Walks", size=23, bold=True), *grid(16, 96, [138, 150], [["Field", "Data type"], ["WalkID", "AutoNumber"], ["WalkName", "Short Text"], ["Miles", "Number"], ["Level", "Short Text"]], 46, 20, fills={1: AMBER[0]}),
+        text(480, 82, "Signups", size=23, bold=True), *grid(336, 96, [138, 150], [["Field", "Data type"], ["SignupID", "AutoNumber"], ["WalkID", "Number"], ["WalkerName", "Short Text"], ["Paid", "Yes/No"]], 46, 20, fills={1: AMBER[0], 2: BLUE[0]}),
+        box(16, 346, 296, 52, AMBER, rx=10), text(164, 379, "Primary key", size=21, bold=True), box(328, 346, 296, 52, BLUE, rx=10), text(476, 379, "Foreign key", size=21, bold=True),
+        box(16, 412, 608, 52, GREEN, rx=10), text(320, 445, "One walk has many sign-ups.", size=22, bold=True)])
+
+    # 3. The order to build in
+    p = [text(320, 38, "Build in this order", size=26, bold=True)]
+    for i, (a, b, col) in enumerate((("Tables", "Fields, data types, primary keys", BLUE), ("Rules", "Lists, required fields, messages", BLUE), ("Relationship", "Primary key to foreign key", BLUE), ("Test data", "A few made-up records", AMBER), ("Real data", "All the records", GREEN))):
+        y = 58 + i * 88
+        p += [box(16, y, 608, 50, col, rx=10), text(44, y + 34, str(i + 1), size=26, bold=True), text(74, y + 33, a, size=22, anchor="start", bold=True), text(260, y + 33, b, size=21, anchor="start")]
+        p += [arrow(f"M320 {y + 52}V{y + 82}", color=AC)] if i < 4 else []
+    write("build-in-this-order", "1: make the tables with fields, data types and primary keys. 2: add the rules, such as lists, required fields and messages. 3: make the relationship. 4: type test data, a few made-up records. 5: type the real data", p)
+
+    # 4. Test a rule
+    p = [text(320, 38, "Test the rule with test data", size=26, bold=True), box(16, 58, 608, 76, BLUE, rx=12), text(320, 90, "Miles: Between 1 And 20", size=23, bold=True), text(320, 120, "Message: Type 1 to 20 miles.", size=20), text(120, 172, "You type", size=21, bold=True), text(430, 172, "Access should", size=21, bold=True)]
+    for i, (a, b, on) in enumerate((("5", "save the record", True), ("20", "save it: 20 is included", True), ("0", "stop you, with the message", False), ("50", "stop you, with the message", False))):
+        y = 186 + i * 70
+        p += [box(16, y, 608, 58, GREEN if on else RED, rx=10), text(120, y + 39, a, size=26, bold=True), text(236, y + 37, b, size=21, anchor="start"), (good if on else cross)(588, y + 29, 1.2)]
+    write("test-a-rule", "The rule for Miles is Between 1 And 20. Type 5: Access should save the record. Type 20: it should save it, because 20 is included. Type 0 or 50: Access should stop you and show the message", p)
+
+    # 5. Data and information
+    write("data-or-information", "Data: a table of sign-ups with walker names and tick boxes for Paid. A query asks who has not paid. Information: Ben and Finn have not paid yet", [
+        text(320, 38, "From data to information", size=26, bold=True), text(136, 84, "Data", size=23, bold=True), *grid(16, 98, [140, 100], [["Name", "Paid"], ["Ana", ""], ["Ben", ""], ["Cara", ""], ["Finn", ""]], 46, 20),
+        *[q for i, on in enumerate((True, False, True, False)) for q in tick(206, 167 + i * 46, on)], arrow("M262 212H298", color=AC), box(306, 160, 128, 104, BLUE, rx=12), text(370, 200, "Query", size=22, bold=True), text(370, 230, "Who has", size=19), text(370, 252, "not paid?", size=19), arrow("M438 212H474", color=AC),
+        text(552, 142, "Information", size=21, bold=True), box(484, 160, 140, 104, GREEN, rx=12), text(554, 206, "Ben", size=23, bold=True), text(554, 240, "Finn", size=23, bold=True),
+        box(16, 356, 608, 104, AMBER, rx=12), text(320, 398, "Data is facts.", size=23, bold=True), text(320, 434, "Information answers a question.", size=23, bold=True)])
+
+    # 6. The expected result
+    p = [text(320, 38, "Work out the answer first", size=26, bold=True), text(320, 74, "Which walks are shorter than 5 miles?", size=21), *grid(16, 92, [150, 90], [["WalkName", "Miles"], ["Lake Loop", "3"], ["Crow Hill", "7"], ["Mill Path", "4"], ["Pine Ridge", "6"], ["Sunset Walk", "2"]], 42, 20, fills={1: GREEN[0], 3: GREEN[0], 5: GREEN[0]}, right=(1,)),
+         box(276, 92, 348, 74, AMBER, rx=12), text(450, 122, "Expected result", size=21, bold=True), text(450, 151, "You count 3 walks.", size=20)]
+    for i, (a, b, on) in enumerate((("The query finds 3", "It agrees.", True), ("The query finds 6", "Look at the criteria.", False))):
+        y = 184 + i * 86
+        p += [box(276, y, 348, 74, GREEN if on else RED, rx=12), text(296, y + 32, a, size=21, anchor="start", bold=True), text(296, y + 60, b, size=20, anchor="start"), (good if on else cross)(590, y + 37, 1.3)]
+    write("work-out-the-answer-first", "Which walks are shorter than 5 miles? In the table you count three: Lake Loop, Mill Path and Sunset Walk. This is the expected result. If the query finds 3, it agrees. If it finds 6, look at the criteria", p + [
+        box(16, 372, 608, 90, BLUE, rx=12), text(320, 408, "Use a few records that you can count.", size=21, bold=True), text(320, 440, "Then trust the query with many.", size=21, bold=True)])
+
+    # 7. A checklist before you share a report
+    p = [text(320, 38, "Check before you share", size=26, bold=True), *sheet(16, 62, 286, 312, "Sign-up list"), *rlines(30, 112, [128, 130], [("h", ["Walk", "Walker"]), ("r", ["Crow Hill", "Ana Ruiz"]), ("r", ["Crow Hill", "Ben Cole"]), ("r", ["Lake Loop", "Finn Gray"]), ("r", ["Mill Path", "Eva Lind"]), ("e", ["4"])], 38, 20)]
+    for i, s in enumerate(("The title is clear", "No word is cut off", "The order helps", "The count is right", "It fits on the page")):
+        y = 62 + i * 64
+        p += [box(318, y, 306, 54, GREEN, rx=10), good(348, y + 27, 1.1), text(376, y + 35, s, size=21, anchor="start")]
+    write("check-before-you-share", "A report with the title Sign-up list and a checklist: the title is clear, no word is cut off, the order helps, the count is right, it fits on the page", p + [
+        box(16, 396, 608, 66, BLUE, rx=12), text(320, 437, "A checklist helps you remember every check.", size=22, bold=True)])
+
+    # 8. Back up and restore
+    def file(x, y, w, name, col, note=""):
+        return [box(x, y, w, 62, col, rx=10), text(x + w / 2, y + (28 if note else 38), name, size=19, bold=True)] + ([text(x + w / 2, y + 51, note, size=18)] if note else [])
+    write("back-up-and-restore", "Back up: Access copies walking-club.accdb to walking-club_2026_05_20.accdb, with the date in the name. Keep it on a different drive. Restore: walking-club.accdb is damaged. Rename it, and give the backup the name walking-club.accdb", [
+        text(320, 38, "Back up and restore", size=26, bold=True), text(16, 80, "Back up", size=22, anchor="start", bold=True), *file(16, 94, 220, "walking-club.accdb", BLUE, "your database"), arrow("M242 125H284", color=AC), *file(294, 94, 330, "walking-club_2026_05_20.accdb", GREEN, "the backup, with the date"),
+        text(320, 188, "Keep the backup in another place, such as a USB drive.", size=20),
+        f'<path d="M16 208H624" stroke="#94a3b8" stroke-width="2"/>', text(16, 242, "Restore", size=22, anchor="start", bold=True), *file(16, 256, 220, "walking-club.accdb", RED, "damaged"), arrow("M242 287H284", color=AC), *file(294, 256, 330, "walking-club-old.accdb", ("#f8fafc", "#94a3b8"), "1. Rename the damaged file"),
+        *file(16, 334, 330, "walking-club_2026_05_20.accdb", GREEN, "the backup"), arrow("M352 365H388", color=AC), *file(398, 334, 226, "walking-club.accdb", BLUE, "2. Give it the old name"),
+        box(16, 412, 608, 52, AMBER, rx=10), text(320, 445, "What you typed after the backup is not in it.", size=21, bold=True)])
+
+    # 9. The whole database
+    p = [text(320, 38, "A whole database, step by step", size=26, bold=True)]
+    for i, (a, b, col) in enumerate((("Plan", "Purpose, questions, tables, keys", AMBER), ("Build", "Tables, rules, relationship", BLUE), ("Test", "Good and bad values", BLUE), ("Ask", "Queries that give information", GREEN), ("Show", "A form to type, a report to read", GREEN), ("Protect", "A backup in another place", AMBER))):
+        y = 58 + i * 68
+        p += [box(16, y, 196, 58, col, rx=10), text(42, y + 38, str(i + 1), size=26, bold=True), text(66, y + 37, a, size=22, anchor="start", bold=True), text(232, y + 37, b, size=21, anchor="start")]
+    write("a-whole-database-step-by-step", "1: plan the purpose, questions, tables and keys. 2: build the tables, rules and relationship. 3: test with good and bad values. 4: ask with queries that give information. 5: show, with a form to type and a report to read. 6: protect the database with a backup in another place", p)
+
+
 section_1()
 section_2()
 section_3()
@@ -1057,5 +1137,6 @@ section_6()
 section_7()
 section_8()
 section_9()
+section_10()
 if __name__ == "__main__":
     print("drew", len(ALT), "diagrams")
