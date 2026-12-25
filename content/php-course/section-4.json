@@ -1,0 +1,2221 @@
+{
+ "lessons": [
+  {
+   "id": "comparing-values",
+   "title": "Comparing Values",
+   "summary": "Ask PHP questions with the answer true or false, and learn why three equals signs are safer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "True or false?",
+     "html": "<p>Is the game cheap? Is it sold out? Before a page can decide, it must ask a question.</p><p>In PHP, such a question is a <strong>comparison</strong>. <code>&gt;</code> means more than, and <code>&lt;</code> means less than.</p><!--term--><p>The answer is a <strong>Boolean</strong>. There are only two: <code>true</code> and <code>false</code>.</p><!--term--><p>To see a Boolean, use <strong>var_dump</strong>. It shows <code>bool</code>, short for Boolean, and the answer in brackets.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Comparison",
+       "say": "A question with the answer true or false.",
+       "eg": "$price > 20",
+       "mark": ">"
+      },
+      {
+       "word": "Boolean",
+       "say": "A value that is only true or false.",
+       "eg": "$open = true;",
+       "mark": "true"
+      },
+      {
+       "word": "var_dump",
+       "say": "Shows a value and its type.",
+       "eg": "var_dump(5 > 3); shows bool(true)",
+       "mark": "var_dump"
+      }
+     ],
+     "code": [
+      "<?php",
+      "$price = 25;",
+      "var_dump($price > 20);",
+      "var_dump($price < 20);"
+     ],
+     "after": "<ul><li>Try it and press Run. 25 is more than 20, so the first answer is true.</li><li>Change <code>$price</code> to 15 and run it again. Both answers change.</li><li>Why not use <code>echo</code>? It shows true as 1, and it shows nothing at all for false.</li></ul>",
+     "cheat": [
+      {
+       "code": "$price > 20",
+       "say": "Asks if $price is more than 20."
+      },
+      {
+       "code": "var_dump($open);",
+       "say": "Shows the value and its type, such as bool(true)."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line puts a Boolean into $open?",
+     "options": [
+      "$open = true;",
+      "$open = \"true\";",
+      "$open = \"yes\";",
+      "$open === true;"
+     ],
+     "answer": 0,
+     "explain": "true is a Boolean when it has no quote marks. With quote marks it is text. The last line only compares. It stores nothing.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Does the number itself count?",
+     "html": "<p>A game is for players who are 12 <strong>or older</strong>. Ana is exactly 12. Can she play?</p><p><code>$age &gt; 12</code> says no, because 12 is not more than 12. You need <code>&gt;=</code>, more than or the same.</p><p><code>&lt;=</code> means less than or the same.</p><!--term-->",
+     "terms": [
+      {
+       "word": ">= and <=",
+       "say": "The number itself counts too.",
+       "eg": "$age >= 12",
+       "mark": ">="
+      }
+     ],
+     "image": {
+      "src": "php-course/php-comparison-signs.svg",
+      "alt": "Six signs that compare, with $age holding 12. $age > 12, more than, is false. $age < 12, less than, is false. $age >= 12, 12 or more, is true. $age <= 12, 12 or less, is true. $age === 12, the same, is true. $age !== 12, different, is false.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$age = 12;",
+      "var_dump($age > 12);",
+      "var_dump($age >= 12);"
+     ],
+     "after": "<ul><li>Try it and press Run. Only the second answer is true.</li><li>The equals sign comes last: <code>&gt;=</code>, not <code>=&gt;</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "$age >= 12",
+       "say": "Asks if $age is 12 or more."
+      },
+      {
+       "code": "$age <= 17",
+       "say": "Asks if $age is 17 or less."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A bag holds 5 games at most. Which comparison is true when the games fit?",
+     "options": [
+      "$games <= 5",
+      "$games < 5",
+      "$games >= 5",
+      "$games > 5"
+     ],
+     "answer": 0,
+     "explain": "5 games still fit, so 5 must count too. $games < 5 would say no to exactly 5 games.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "The same, or different?",
+     "html": "<p>One <code>=</code> already has a job: it stores a value. To ask if two values are the same, write three: <code>===</code>.</p><!--term--><p>To ask if they are different, write <code>!==</code>.</p><!--term--><p>In other people's code you may see two signs, <code>==</code>. It is less strict: for <code>==</code>, the text <code>\"5\"</code> and the number 5 are the same. <code>===</code> also checks the type, so it gives fewer surprises. In this course we use <code>===</code>.</p>",
+     "terms": [
+      {
+       "word": "===",
+       "say": "Asks if two values are the same, and the same type.",
+       "eg": "$age === 12",
+       "mark": "==="
+      },
+      {
+       "word": "!==",
+       "say": "Asks if two values are different.",
+       "eg": "$game !== \"Maze\"",
+       "mark": "!=="
+      }
+     ],
+     "image": {
+      "src": "php-course/php-same-and-type.svg",
+      "alt": "Four pairs compared with three equals signs. 5 and 5 are the same number: true. 5 in quote marks and 5 are text and a number: false. Maze and Maze are the same text: true. Maze and maze have different capital letters: false.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = \"Maze\";",
+      "var_dump($game === \"Maze\");",
+      "var_dump($game === \"maze\");",
+      "var_dump($game !== \"Race\");"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Line 4 is false, because M and m are different letters for PHP.</li><li>Line 5 is true: Maze and Race <strong>are</strong> different.</li></ul>",
+     "cheat": [
+      {
+       "code": "$game === \"Maze\"",
+       "say": "Asks if $game is exactly Maze."
+      },
+      {
+       "code": "$game !== \"Maze\"",
+       "say": "Asks if $game is anything but Maze."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "bool(false)",
+      "bool(true)",
+      "5",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "\"5\" is text and 5 is a number. The types are different, so === gives false.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "var_dump(\"5\" === 5);"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Be careful with decimals",
+     "html": "<p><code>round(4.4)</code> gives 4. So is it <code>=== 4</code>? No! PHP has two types of number: whole numbers (<code>int</code>) and numbers with a decimal point (<code>float</code>). <code>round</code> gives back a float, even when nothing comes after the point.</p><p>So use <code>===</code> for text and whole numbers. For other numbers, <code>&gt;=</code> and <code>&lt;</code> work well.</p>",
+     "code": [
+      "<?php",
+      "$stars = round(4.4);",
+      "var_dump($stars);",
+      "var_dump($stars === 4);",
+      "var_dump($stars >= 4);"
+     ],
+     "after": "<ul><li>Try it and press Run. The first line shows <code>float(4)</code>: that is the type and the value.</li><li>Line 4 is false, because a float and an int are different types.</li><li>Line 5 is true. <code>&gt;=</code> compares only the size.</li></ul>",
+     "remember": [
+      "One <code>=</code> stores a value. Three <code>===</code> compare two values.",
+      "<code>\"5\" === 5</code> is false: one is text, the other is a number.",
+      "Capital letters matter: <code>\"Maze\" === \"maze\"</code> is false.",
+      "Do not put quote marks around true and false."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? $game = \"Maze\"; asks if $game is Maze.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "One = stores a value. To ask the question, write $game === \"Maze\"."
+    },
+    {
+     "type": "fill",
+     "ask": "Ask two questions: is the price 20 or less, and is the game not Race?",
+     "code": [
+      "<?php",
+      "$price = 20;",
+      "$game = \"Maze\";",
+      "var_dump($price [[<=]] 20);",
+      "var_dump($game [[!==]] \"Race\");"
+     ],
+     "extra": [
+      "=",
+      "=<",
+      "==="
+     ],
+     "explain": "<= counts 20 too. !== asks if the two texts are different. Both answers are true."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: 12 is not 12",
+     "html": "<p>Is the player 12? The page says <code>bool(false)</code>, but it should say <code>bool(true)</code>. There is no error message. Press <strong>Run</strong>, then look at the type of <code>$age</code>.</p>",
+     "starter": [
+      "<?php",
+      "$age = \"12\";",
+      "$ok = $age === 12;",
+      "var_dump($ok);"
+     ],
+     "hint": "$age holds text. How do you write a number?",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$age",
+       "is": 12,
+       "label": "$age holds the number 12",
+       "fail": "Make <code>$age</code> a number: no quote marks."
+      },
+      {
+       "type": "var",
+       "name": "$ok",
+       "is": true,
+       "label": "$ok holds true",
+       "fail": "Keep the comparison on line 3: <code>$ok = $age === 12;</code>"
+      },
+      {
+       "type": "shows",
+       "text": "bool(true)",
+       "label": "The page shows: bool(true)",
+       "fail": "The page must show <code>bool(true)</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$age": 13
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "bool(false)",
+         "label": "The page shows: bool(false)",
+         "fail": "The page must show <code>bool(false)</code>. Check the spelling."
+        }
+       ],
+       "label": "It is false for another age",
+       "fail": "Compare <code>$age</code> with 12. Do not type true."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$age = 12;",
+      "$ok = $age === 12;",
+      "var_dump($ok);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three questions",
+     "html": "<p>Keep the answers to three questions in variables. Compare, and do not type true or false.</p><ol><li><code>$cheap</code>: is <code>$price</code> less than 20?</li><li><code>$many</code>: is <code>$stock</code> 10 or more?</li><li><code>$other</code>: is <code>$game</code> different from <code>\"Race\"</code>?</li></ol><p>Then show each one with <code>var_dump</code>. All three must be true.</p>",
+     "starter": [
+      "<?php",
+      "$price = 15;",
+      "$stock = 10;",
+      "$game = \"Maze\";"
+     ],
+     "hint": "The first line is $cheap = $price < 20; Write the other two in the same way, with >= and !==.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$cheap",
+       "is": true,
+       "label": "$cheap holds true",
+       "fail": "Write <code>$cheap = $price < 20;</code>"
+      },
+      {
+       "type": "var",
+       "name": "$many",
+       "is": true,
+       "label": "$many holds true",
+       "fail": "10 must count too: <code>$many = $stock >= 10;</code>"
+      },
+      {
+       "type": "var",
+       "name": "$other",
+       "is": true,
+       "label": "$other holds true",
+       "fail": "Write <code>$other = $game !== \"Race\";</code>"
+      },
+      {
+       "type": "uses",
+       "word": "var_dump",
+       "min": 3,
+       "label": "Shows all three with var_dump",
+       "fail": "Write one <code>var_dump</code> line for each variable."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$price": 20,
+        "$stock": 9,
+        "$game": "Race"
+       },
+       "checks": [
+        {
+         "type": "var",
+         "name": "$cheap",
+         "is": false,
+         "label": "$cheap holds false",
+         "fail": "At the end of the page, <code>$cheap</code> must hold <code>False</code>."
+        },
+        {
+         "type": "var",
+         "name": "$many",
+         "is": false,
+         "label": "$many holds false",
+         "fail": "At the end of the page, <code>$many</code> must hold <code>False</code>."
+        },
+        {
+         "type": "var",
+         "name": "$other",
+         "is": false,
+         "label": "$other holds false",
+         "fail": "At the end of the page, <code>$other</code> must hold <code>False</code>."
+        }
+       ],
+       "label": "The answers change when the values change",
+       "fail": "Compare <code>$price</code>, <code>$stock</code> and <code>$game</code>. Do not type true."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$price = 15;",
+      "$stock = 10;",
+      "$game = \"Maze\";",
+      "$cheap = $price < 20;",
+      "$many = $stock >= 10;",
+      "$other = $game !== \"Race\";",
+      "var_dump($cheap);",
+      "var_dump($many);",
+      "var_dump($other);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "if-and-else",
+   "title": "if and else",
+   "summary": "Run code only when a condition is true, and choose what happens when it is false.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Only when it is true",
+     "html": "<p>You can ask a question. Now let the page act on the answer. The word <strong>if</strong> runs code only when the answer is true.</p><!--term--><p>After <code>if</code> comes the question, in round brackets. It is called the <strong>condition</strong>.</p><!--term--><p>Then comes a <strong>block</strong>: the code in curly braces. PHP runs the block or skips it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "if",
+       "say": "Runs code only when the answer is true.",
+       "eg": "if ($stock > 0) { }",
+       "mark": "if"
+      },
+      {
+       "word": "Condition",
+       "say": "The question in the brackets after if.",
+       "eg": "$stock > 0"
+      },
+      {
+       "word": "Block",
+       "say": "The code between { and }.",
+       "eg": "{ echo \"In stock\"; }",
+       "mark": [
+        "{",
+        "}"
+       ]
+      }
+     ],
+     "code": [
+      "<?php",
+      "$stock = 4;",
+      "if ($stock > 0) {",
+      "  echo \"In stock\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>In stock</code>.</li><li>Change <code>$stock</code> to 0 and run it again. PHP skips the block, so the page is empty.</li><li>The two spaces before <code>echo</code> are for people. They show what is inside the block.</li></ul>",
+     "cheat": [
+      {
+       "code": "if ($stock > 0) { }",
+       "say": "Runs the block only when $stock is more than 0."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line starts an if in the right way?",
+     "options": [
+      "if ($age >= 12) {",
+      "if $age >= 12 {",
+      "if ($age >= 12); {",
+      "if {$age >= 12} ("
+     ],
+     "answer": 0,
+     "explain": "The condition goes in round brackets, and the block starts with a curly brace. There is no semicolon between them.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Two paths",
+     "html": "<p>What should the page say when nothing is left? Add <strong>else</strong>. Its block runs when the condition is false.</p><!--term--><p>PHP always takes one of the two paths, and never both.</p>",
+     "terms": [
+      {
+       "word": "else",
+       "say": "Runs when the condition is false.",
+       "eg": "else { echo \"Sold out\"; }",
+       "mark": "else"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-if-else-path.svg",
+      "alt": "A path that splits in two. The question is: $stock > 0? If the answer is true, PHP goes to the if block and sends In stock. If it is false, PHP goes to the else block and sends Sold out. Then both paths join, and the page carries on.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$stock = 0;",
+      "if ($stock > 0) {",
+      "  echo \"In stock\";",
+      "} else {",
+      "  echo \"Sold out\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>Sold out</code>.</li><li>Change <code>$stock</code> to 3 and run it again. Now PHP takes the first path.</li></ul>",
+     "cheat": [
+      {
+       "code": "else { }",
+       "say": "Runs its block when the condition is false."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Wait",
+      "Play",
+      "PlayWait",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "12 is not more than 12, so the condition is false and the else block runs.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$age = 12;",
+      "if ($age > 12) {",
+      "  echo \"Play\";",
+      "} else {",
+      "  echo \"Wait\";",
+      "}"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Decide first, show later",
+     "html": "<p>You do not have to use <code>echo</code> in a block. You can store a value there. Then the HTML below shows it. This keeps the decision and the page apart.</p><p>Does a variable already hold true or false? Then it can be the condition on its own: <code>if ($open)</code>.</p>",
+     "image": {
+      "src": "php-course/php-if-else-parts.svg",
+      "alt": "The parts of if and else. The condition, $stock > 0, is in round brackets after if. The first pair of curly braces holds the if block, which runs when the condition is true. The second pair holds the else block, which runs when the condition is false.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$open = true;",
+      "if ($open) {",
+      "  $sign = \"Come in!\";",
+      "} else {",
+      "  $sign = \"Closed\";",
+      "}",
+      "?>",
+      "<h2><?= $sign ?></h2>"
+     ],
+     "after": "<ul><li>Try it and press Run. The heading says <code>Come in!</code></li><li>Change <code>true</code> to <code>false</code> and run it again.</li><li>Do not write <code>\"false\"</code>. With quote marks it is text, and PHP counts that text as true.</li></ul>",
+     "cheat": [
+      {
+       "code": "if ($open) { }",
+       "say": "Runs the block when $open holds true."
+      }
+     ],
+     "remember": [
+      "Put the condition in round brackets and the code in curly braces.",
+      "Do not put a semicolon after <code>if (...)</code>. The block would always run.",
+      "<code>else</code> has no condition.",
+      "Only one of the two blocks runs."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Look closely at line 3. Choose your answer, then run the code to check.",
+     "options": [
+      "In stock",
+      "Nothing",
+      "Sold out",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The semicolon ends the if too early. The block no longer belongs to it, so it always runs.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$stock = 0;",
+      "if ($stock > 0);",
+      "{",
+      "  echo \"In stock\";",
+      "}"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? When the condition is true, PHP runs the if block and then the else block.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "PHP runs only one of them. When the condition is true, it skips the else block."
+    },
+    {
+     "type": "fill",
+     "ask": "Show Free when the price is 0. Show Buy for any other price.",
+     "code": [
+      "<?php",
+      "$price = 0;",
+      "[[if]] ($price [[===]] 0) {",
+      "  echo \"Free\";",
+      "} [[else]] {",
+      "  echo \"Buy\";",
+      "}"
+     ],
+     "extra": [
+      "=",
+      "then"
+     ],
+     "explain": "=== asks if the price is 0. It is, so the page shows Free. else has no condition."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: always on sale",
+     "html": "<p>The price is 50, so the page should show only <code>Price: 50</code>. But it also says <code>Sale!</code>. Press <strong>Run</strong>, read the tip and delete one sign.</p>",
+     "starter": [
+      "<?php",
+      "$price = 50;",
+      "if ($price < 20); {",
+      "  echo \"Sale! \";",
+      "}",
+      "echo \"Price: $price\";"
+     ],
+     "hint": "Look between the round bracket and the curly brace on line 3.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "shows",
+       "text": "Price: 50",
+       "label": "The page shows: Price: 50",
+       "fail": "The page must show <code>Price: 50</code>. Check the spelling."
+      },
+      {
+       "type": "shows",
+       "lacks": "Sale",
+       "label": "The page does not say Sale",
+       "fail": "The block still runs. Delete the semicolon after the condition."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$price": 10
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Sale! Price: 10",
+         "label": "The page shows: Sale! Price: 10",
+         "fail": "The page must show <code>Sale! Price: 10</code>. Check the spelling."
+        }
+       ],
+       "label": "It says Sale for a low price",
+       "fail": "Keep the <code>if</code> and its block. Delete only the semicolon."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$price = 50;",
+      "if ($price < 20) {",
+      "  echo \"Sale! \";",
+      "}",
+      "echo \"Price: $price\";"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: free delivery",
+     "html": "<p>Orders of 40 or more get free delivery. The variable <code>$total</code> holds 45.</p><ol><li>If <code>$total</code> is 40 or more, put <code>\"Free delivery\"</code> into <code>$note</code>.</li><li>If not, put <code>\"Delivery costs 5\"</code> into <code>$note</code>.</li><li>Show <code>$note</code> in the paragraph, with a short echo.</li></ol>",
+     "starter": [
+      "<?php",
+      "$total = 45;",
+      "",
+      "?>",
+      "<p></p>"
+     ],
+     "hint": "Start with if ($total >= 40) { and store a text in $note in each block.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "if",
+       "min": 1,
+       "label": "Uses if",
+       "fail": "Ask the question with <code>if (...)</code>."
+      },
+      {
+       "type": "uses",
+       "word": "else",
+       "min": 1,
+       "label": "Uses else",
+       "fail": "Add <code>else</code> with its own block."
+      },
+      {
+       "type": "var",
+       "name": "$note",
+       "is": "Free delivery",
+       "label": "$note holds Free delivery",
+       "fail": "At the end of the page, <code>$note</code> must hold <code>\"Free delivery\"</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Free delivery",
+       "label": "The paragraph shows $note",
+       "fail": "Put <code><?= $note ?></code> between the <code>p</code> tags."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$total": 39
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Delivery costs 5",
+         "label": "The page shows: Delivery costs 5",
+         "fail": "The page must show <code>Delivery costs 5</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for a total of 39",
+       "fail": "In the <code>else</code> block, store <code>\"Delivery costs 5\"</code> in <code>$note</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$total": 40
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Free delivery",
+         "label": "The page shows: Free delivery",
+         "fail": "The page must show <code>Free delivery</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for a total of exactly 40",
+       "fail": "40 must count too. Use <code>>=</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$total = 45;",
+      "if ($total >= 40) {",
+      "  $note = \"Free delivery\";",
+      "} else {",
+      "  $note = \"Delivery costs 5\";",
+      "}",
+      "?>",
+      "<p><?= $note ?></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "more-choices-with-elseif",
+   "title": "More Choices with elseif",
+   "summary": "Choose between three or more paths with elseif, and put the questions in the right order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A third path",
+     "html": "<p>The shop has a bigger discount for a bigger order: 20% from 100, 10% from 50, and nothing below that. That makes three paths.</p><p>Put <strong>elseif</strong> between <code>if</code> and <code>else</code>. It asks another question, but only when the ones above are false.</p><!--term--><p>You can use as many <code>elseif</code> parts as you need.</p>",
+     "terms": [
+      {
+       "word": "elseif",
+       "say": "Asks another question when the ones above are false.",
+       "eg": "elseif ($t >= 50) { }",
+       "mark": "elseif"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-elseif-ladder.svg",
+      "alt": "PHP reads three choices from top to bottom, with $t holding 60. First, $t >= 100 is false, so PHP goes on. Next, $t >= 50 is true, so PHP sends 10% off and stops. PHP does not read the last part, else.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$t = 60;",
+      "if ($t >= 100) {",
+      "  echo \"20% off\";",
+      "} elseif ($t >= 50) {",
+      "  echo \"10% off\";",
+      "} else {",
+      "  echo \"No discount\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>10% off</code>.</li><li>Try 120 and then 30. Each time, PHP runs only one block.</li></ul>",
+     "cheat": [
+      {
+       "code": "elseif ($t >= 50) { }",
+       "say": "Asks another question when the ones above are false."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "$t holds 120. Both $t >= 100 and $t >= 50 are true. What does the example above show?",
+     "options": [
+      "20% off",
+      "10% off",
+      "20% off and 10% off",
+      "No discount"
+     ],
+     "answer": 0,
+     "explain": "PHP stops at the first true question. It never gets to $t >= 50.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "The order matters",
+     "html": "<p>PHP reads from top to bottom and stops at the first true question. So what happens when the smaller number comes first?</p><p>An order of 120 is also 50 or more. PHP stops there, and the customer gets the smaller discount. There is no error message.</p><p>With <code>&gt;=</code>, start with the biggest number.</p>",
+     "code": [
+      "<?php",
+      "$t = 120;",
+      "if ($t >= 50) {",
+      "  echo \"10% off\";",
+      "} elseif ($t >= 100) {",
+      "  echo \"20% off\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>10% off</code>, but it should be 20%.</li><li>Change the order: put 100 with <code>20% off</code> first. Run it again.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Test the boundary",
+     "html": "<p>A <strong>boundary</strong> is the number where the answer changes. In the shop, 50 and 100 are boundaries.</p><!--term--><p>Many mistakes hide there, such as <code>&gt;</code> in place of <code>&gt;=</code>. So test the number just below, the number itself and the number just above.</p>",
+     "terms": [
+      {
+       "word": "Boundary",
+       "say": "The number where the answer changes.",
+       "eg": "50 in $t >= 50",
+       "mark": "50"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-boundary-line.svg",
+      "alt": "A number line for the total. Below 50 there is no discount. From 50 to 99 it is 10% off. From 100 it is 20% off. 50 and 100 are the boundaries. 49 gives no discount, and 50 gives 10% off.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$t = 50;",
+      "if ($t >= 50) {",
+      "  echo \"$t: 10% off\";",
+      "} else {",
+      "  echo \"$t: no discount\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. 50 gets the discount.</li><li>Now test 49 and 51.</li><li>Change <code>&gt;=</code> to <code>&gt;</code> and test 50 again. What is different?</li></ul>",
+     "remember": [
+      "PHP checks from top to bottom and stops at the first true one.",
+      "With <code>&gt;=</code>, put the biggest number first.",
+      "<code>else</code> comes last and catches everything that is left.",
+      "Test the boundary: try 49, 50 and 51."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Good",
+      "Great",
+      "Weak",
+      "GoodWeak"
+     ],
+     "answer": 0,
+     "explain": "3 is not 5 or more. But it is 3 or more, so PHP shows Good and stops.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$s = 3;",
+      "if ($s >= 5) {",
+      "  echo \"Great\";",
+      "} elseif ($s >= 3) {",
+      "  echo \"Good\";",
+      "} else {",
+      "  echo \"Weak\";",
+      "}"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A game is free for players under 6. The condition is $age < 6. Which three ages test the boundary best?",
+     "options": [
+      "5, 6 and 7",
+      "1, 2 and 3",
+      "6, 16 and 60",
+      "0, 10 and 20"
+     ],
+     "answer": 0,
+     "explain": "The answer changes at 6. Test the number just below it, the number itself and the number just above it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? An elseif can come after the else.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "else comes last, because it catches everything that is left. PHP gives an error if an elseif comes after it."
+    },
+    {
+     "type": "fill",
+     "ask": "Show Hot from 25 degrees, Warm from 15 degrees, and Cold below that.",
+     "code": [
+      "<?php",
+      "$c = 15;",
+      "if ($c >= [[25]]) {",
+      "  echo \"Hot\";",
+      "} [[elseif]] ($c >= [[15]]) {",
+      "  echo \"Warm\";",
+      "} [[else]] {",
+      "  echo \"Cold\";",
+      "}"
+     ],
+     "extra": [
+      "elif",
+      "14"
+     ],
+     "explain": "The biggest number comes first. 15 is the boundary for Warm, and >= counts it too."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: nobody gets gold",
+     "html": "<p>Players with 100 points or more get Gold. This player has 150 points, but the page says <code>Silver</code>. Press <strong>Run</strong>. Then put the two questions in the right order.</p>",
+     "starter": [
+      "<?php",
+      "$points = 150;",
+      "if ($points >= 50) {",
+      "  echo \"Silver\";",
+      "} elseif ($points >= 100) {",
+      "  echo \"Gold\";",
+      "} else {",
+      "  echo \"Bronze\";",
+      "}"
+     ],
+     "hint": "Which number should PHP check first? Remember to move the words too.",
+     "checks": [
+      {
+       "type": "shows",
+       "text": "Gold",
+       "label": "The page shows: Gold",
+       "fail": "The page must show <code>Gold</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$points": 60
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Silver",
+         "label": "The page shows: Silver",
+         "fail": "The page must show <code>Silver</code>. Check the spelling."
+        }
+       ],
+       "label": "60 points still give Silver",
+       "fail": "50 or more must give Silver, after the question about 100."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$points": 10
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Bronze",
+         "label": "The page shows: Bronze",
+         "fail": "The page must show <code>Bronze</code>. Check the spelling."
+        }
+       ],
+       "label": "10 points still give Bronze",
+       "fail": "Keep the <code>else</code> block with Bronze."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$points = 150;",
+      "if ($points >= 100) {",
+      "  echo \"Gold\";",
+      "} elseif ($points >= 50) {",
+      "  echo \"Silver\";",
+      "} else {",
+      "  echo \"Bronze\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how much is left?",
+     "html": "<p>Show visitors how many games are left. Put one text into <code>$msg</code>:</p><ul><li>20 or more: <code>Plenty</code></li><li>1 to 19: <code>Hurry</code></li><li>0: <code>Sold out</code></li></ul><p>Then show <code>$msg</code> in the paragraph. The page must show <code>Hurry</code>. Test 20, 19, 1 and 0 too.</p>",
+     "starter": [
+      "<?php",
+      "$stock = 8;",
+      "",
+      "?>",
+      "<p></p>"
+     ],
+     "hint": "Start with the biggest number: if ($stock >= 20). Then elseif ($stock >= 1). else catches 0.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "else\\s*if\\b",
+       "flags": "",
+       "label": "Uses elseif",
+       "fail": "Ask the second question with <code>elseif (...)</code>."
+      },
+      {
+       "type": "var",
+       "name": "$msg",
+       "is": "Hurry",
+       "label": "$msg holds Hurry",
+       "fail": "At the end of the page, <code>$msg</code> must hold <code>\"Hurry\"</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Hurry",
+       "label": "The paragraph shows $msg",
+       "fail": "Put <code><?= $msg ?></code> between the <code>p</code> tags."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$stock": 20
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Plenty",
+         "label": "The page shows: Plenty",
+         "fail": "The page must show <code>Plenty</code>. Check the spelling."
+        }
+       ],
+       "label": "20 gives Plenty",
+       "fail": "20 must count too. Use <code>>=</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$stock": 19
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Hurry",
+         "label": "The page shows: Hurry",
+         "fail": "The page must show <code>Hurry</code>. Check the spelling."
+        },
+        {
+         "type": "with",
+         "set": {
+          "$stock": 1
+         },
+         "checks": [
+          {
+           "type": "shows",
+           "text": "Hurry",
+           "label": "The page shows: Hurry",
+           "fail": "The page must show <code>Hurry</code>. Check the spelling."
+          }
+         ],
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "19 and 1 give Hurry",
+       "fail": "From 1 to 19, <code>$msg</code> must hold <code>Hurry</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$stock": 0
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Sold out",
+         "label": "The page shows: Sold out",
+         "fail": "The page must show <code>Sold out</code>. Check the spelling."
+        }
+       ],
+       "label": "0 gives Sold out",
+       "fail": "In the last block, store <code>\"Sold out\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$stock = 8;",
+      "if ($stock >= 20) {",
+      "  $msg = \"Plenty\";",
+      "} elseif ($stock >= 1) {",
+      "  $msg = \"Hurry\";",
+      "} else {",
+      "  $msg = \"Sold out\";",
+      "}",
+      "?>",
+      "<p><?= $msg ?></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "and-or-not",
+   "title": "And, Or, Not",
+   "summary": "Join two questions with && and ||, and turn an answer around with !.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Both must be true",
+     "html": "<p>A club is for players from 12 to 17. That is two questions: is the player 12 or older, <strong>and</strong> 17 or younger?</p><p>Join them with <code>&amp;&amp;</code>. The answer is true only when both sides are true.</p><!--term-->",
+     "terms": [
+      {
+       "word": "&&",
+       "say": "And: both sides must be true.",
+       "eg": "$age >= 12 && $age <= 17",
+       "mark": "&&"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-and-or-tables.svg",
+      "alt": "Two tables. With and, true and true gives true. True and false, false and true, and false and false all give false. With or, true or true, true or false, and false or true all give true. Only false or false gives false.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$a = 15;",
+      "if ($a >= 12 && $a <= 17) {",
+      "  echo \"Welcome to the club\";",
+      "} else {",
+      "  echo \"Not this club\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Try 11 and 18. Each time, one side is false, so the whole condition is false.</li><li>Write <code>$a</code> on both sides. <code>$a &gt;= 12 &amp;&amp; &lt;= 17</code> gives an error.</li></ul>",
+     "cheat": [
+      {
+       "code": "$a >= 12 && $a <= 17",
+       "say": "True when both sides are true."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One is enough",
+     "html": "<p>Delivery is free at the weekend. The day can be Saturday <strong>or</strong> Sunday.</p><p>Join the questions with <code>||</code>. The answer is true when one side is true, or both.</p><!--term--><p>You find the <code>|</code> key near Enter or Shift on most keyboards. On a phone, look on the second page of signs.</p>",
+     "terms": [
+      {
+       "word": "||",
+       "say": "Or: one true side is enough.",
+       "eg": "$day === \"Sat\" || $vip",
+       "mark": "||"
+      }
+     ],
+     "code": [
+      "<?php",
+      "$d = \"Sun\";",
+      "$we = $d === \"Sat\"",
+      "  || $d === \"Sun\";",
+      "var_dump($we);"
+     ],
+     "after": "<ul><li>Try it and press Run. The second side is true, and that is enough.</li><li>Lines 3 and 4 are one statement, so the semicolon comes at the end of line 4.</li><li>Change the day to <code>\"Mon\"</code> and run it again.</li></ul>",
+     "cheat": [
+      {
+       "code": "$d === \"Sat\" || $vip",
+       "say": "True when at least one side is true."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "$age holds 20 and $vip holds true. Which one is true?",
+     "options": [
+      "$age < 18 || $vip",
+      "$age < 18 && $vip",
+      "$age < 18",
+      "$age >= 21 && $vip"
+     ],
+     "answer": 0,
+     "explain": "$age < 18 is false, but $vip is true. With ||, one true side is enough. With &&, both must be true.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Turn it around",
+     "html": "<p>An exclamation mark means <strong>not</strong>. It turns true into false, and false into true.</p><!--term--><p>So <code>if (!$open)</code> means: if the shop is not open.</p>",
+     "terms": [
+      {
+       "word": "!",
+       "say": "Not: turns true into false, and false into true.",
+       "eg": "!$open",
+       "mark": "!"
+      }
+     ],
+     "code": [
+      "<?php",
+      "$open = false;",
+      "if (!$open) {",
+      "  echo \"We are closed\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. <code>$open</code> is false, so <code>!$open</code> is true.</li><li>Change <code>false</code> to <code>true</code> and run it again. The page is empty.</li></ul>",
+     "cheat": [
+      {
+       "code": "!$open",
+       "say": "True when $open is false."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two traps",
+     "html": "<p><strong>Trap 1: half a question.</strong> In English you say: if the game is Maze or Race. In PHP, <code>$g === \"Maze\" || \"Race\"</code> does not work. The second side is only the text Race. PHP counts it as true, so the condition is always true. Write <code>$g ===</code> again.</p><p><strong>Trap 2: a mix.</strong> When you use <code>&amp;&amp;</code> and <code>||</code> together, PHP does <code>&amp;&amp;</code> first, just as it multiplies before it adds. Use brackets to show what goes together.</p>",
+     "image": {
+      "src": "php-course/php-full-comparison.svg",
+      "alt": "The game is Quiz, and two conditions are tested. In the wrong one, the second side is only the text Race. PHP counts text as true, so the whole condition is always true. In the right one, each side is a full comparison with $g. Both are false, so the condition is false.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$vip = true;",
+      "$sale = false;",
+      "$big = false;",
+      "$a = $vip || $sale && $big;",
+      "$b = ($vip || $sale) && $big;",
+      "var_dump($a);",
+      "var_dump($b);"
+     ],
+     "after": "<ul><li>Try it and press Run. The two answers are different.</li><li>Line 5: PHP does <code>$sale &amp;&amp; $big</code> first. A VIP then gets true, even with a small order.</li><li>Line 6: a VIP or a sale, <strong>and</strong> the order must be big. It is not, so the answer is false.</li></ul>",
+     "remember": [
+      "Write a full comparison on each side: <code>$a &gt; 3 &amp;&amp; $a &lt; 9</code>.",
+      "<code>$g === \"Maze\" || \"Race\"</code> is always true. Write <code>$g ===</code> again.",
+      "When you mix <code>&amp;&amp;</code> and <code>||</code>, use brackets to show what goes together."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Found",
+      "Not found",
+      "Chess",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "The second side is only the text \"Ludo\", and PHP counts it as true. So the page shows Found for every game.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$g = \"Chess\";",
+      "if ($g === \"Go\" || \"Ludo\") {",
+      "  echo \"Found\";",
+      "} else {",
+      "  echo \"Not found\";",
+      "}"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? false || false gives true.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "With ||, at least one side must be true. Here both are false."
+    },
+    {
+     "type": "fill",
+     "ask": "A game costs from 10 to 20, and it is not sold out. Finish the condition.",
+     "code": [
+      "<?php",
+      "$p = 15;",
+      "$out = false;",
+      "$ok = $p >= 10 [[&&]] $p [[<=]] 20;",
+      "if ($ok && [[!]]$out) {",
+      "  echo \"Buy it\";",
+      "}"
+     ],
+     "extra": [
+      "||",
+      "=<"
+     ],
+     "explain": "Both sides must be true, so use &&. $out is false, so !$out is true."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: every game is on sale",
+     "html": "<p>Only Maze and Race are on sale. The page should show <code>Full price</code> for Quiz, but it says <code>Sale</code>. Press <strong>Run</strong>, read the tip and fix line 4.</p>",
+     "starter": [
+      "<?php",
+      "$g = \"Quiz\";",
+      "$sale = $g === \"Maze\"",
+      "  || \"Race\";",
+      "if ($sale) {",
+      "  echo \"Sale\";",
+      "} else {",
+      "  echo \"Full price\";",
+      "}"
+     ],
+     "hint": "Each side of || needs a full comparison. What is missing before \"Race\"?",
+     "checks": [
+      {
+       "type": "shows",
+       "text": "Full price",
+       "label": "The page shows: Full price",
+       "fail": "The page must show <code>Full price</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$g": "Race"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Sale",
+         "label": "The page shows: Sale",
+         "fail": "The page must show <code>Sale</code>. Check the spelling."
+        }
+       ],
+       "label": "Race is on sale",
+       "fail": "Compare <code>$g</code> with <code>\"Race\"</code> after the <code>||</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$g": "Maze"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Sale",
+         "label": "The page shows: Sale",
+         "fail": "The page must show <code>Sale</code>. Check the spelling."
+        }
+       ],
+       "label": "Maze is on sale",
+       "fail": "Keep the first comparison, <code>$g === \"Maze\"</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$g = \"Quiz\";",
+      "$sale = $g === \"Maze\"",
+      "  || $g === \"Race\";",
+      "if ($sale) {",
+      "  echo \"Sale\";",
+      "} else {",
+      "  echo \"Full price\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who can come in?",
+     "html": "<p>The shop has a games night. A visitor needs a ticket <strong>or</strong> must be a VIP. The visitor must also be 12 or older.</p><ol><li><code>$pass</code> holds true if the visitor has a ticket or is a VIP. Use <code>||</code>.</li><li>If <code>$pass</code> is true <strong>and</strong> <code>$age</code> is 12 or more, show <code>Come in</code>. Use <code>&amp;&amp;</code>.</li><li>If not, show <code>Sorry</code>.</li></ol>",
+     "starter": [
+      "<?php",
+      "$age = 12;",
+      "$ticket = false;",
+      "$vip = true;"
+     ],
+     "hint": "Write $pass = $ticket || $vip; Then use $pass && $age >= 12 as the condition.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\|\\||\\bor\\b",
+       "flags": "",
+       "label": "Uses ||",
+       "fail": "Join the ticket and the VIP with <code>||</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "&&|\\band\\b",
+       "flags": "",
+       "label": "Uses &&",
+       "fail": "Join <code>$pass</code> and the age with <code>&&</code>."
+      },
+      {
+       "type": "var",
+       "name": "$pass",
+       "is": true,
+       "label": "$pass holds true",
+       "fail": "Write <code>$pass = $ticket || $vip;</code>"
+      },
+      {
+       "type": "shows",
+       "text": "Come in",
+       "label": "The page shows: Come in",
+       "fail": "The page must show <code>Come in</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$ticket": true,
+        "$vip": false
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Come in",
+         "label": "The page shows: Come in",
+         "fail": "The page must show <code>Come in</code>. Check the spelling."
+        }
+       ],
+       "label": "A ticket works too",
+       "fail": "One of the two is enough: a ticket or VIP."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$vip": false
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Sorry",
+         "label": "The page shows: Sorry",
+         "fail": "The page must show <code>Sorry</code>. Check the spelling."
+        }
+       ],
+       "label": "No ticket and no VIP: Sorry",
+       "fail": "In the <code>else</code> block, show <code>Sorry</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$age": 11
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Sorry",
+         "label": "The page shows: Sorry",
+         "fail": "The page must show <code>Sorry</code>. Check the spelling."
+        }
+       ],
+       "label": "An 11-year-old VIP: Sorry",
+       "fail": "The age must be 12 or more, for VIPs too."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$age = 12;",
+      "$ticket = false;",
+      "$vip = true;",
+      "$pass = $ticket || $vip;",
+      "if ($pass && $age >= 12) {",
+      "  echo \"Come in\";",
+      "} else {",
+      "  echo \"Sorry\";",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choosing-with-match",
+   "title": "Choosing with match",
+   "summary": "Pick a result from a list of exact values with match, => and default.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A list of answers",
+     "html": "<p>The price of postage depends on the area: city 3, island 8. You could write a long <code>if</code> and <code>elseif</code>. With a list of exact values, <strong>match</strong> is shorter.</p><!--term--><p>Each line has a value, then an arrow, then a result. The arrow is <code>=&gt;</code>.</p><!--term--><p>What if the area is not in the list? Then PHP takes the line that starts with <strong>default</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "match",
+       "say": "Compares one value with a list and gives back a result.",
+       "eg": "match ($area) { }",
+       "mark": "match"
+      },
+      {
+       "word": "=>",
+       "say": "Points from a value to its result.",
+       "eg": "\"city\" => 3,",
+       "mark": "=>"
+      },
+      {
+       "word": "default",
+       "say": "The result when nothing in the list fits.",
+       "eg": "default => 5,",
+       "mark": "default"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-match-parts.svg",
+      "alt": "The parts of match. match looks at the value in $area, which is island. The list has three lines: city points to 3, island points to 8, and default points to 5. The line for island fits, so $post gets 8.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$area = \"island\";",
+      "$post = match ($area) {",
+      "  \"city\" => 3,",
+      "  \"island\" => 8,",
+      "  default => 5,",
+      "};",
+      "echo \"Postage: $post\";"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows <code>Postage: 8</code>.</li><li>Change <code>\"island\"</code> on line 2 to <code>\"city\"</code>, and then to <code>\"farm\"</code>.</li><li><code>match</code> gives back the result, and <code>$post</code> keeps it. That is why there is a semicolon at the end.</li></ul>",
+     "cheat": [
+      {
+       "code": "$post = match ($area) { };",
+       "say": "Finds the line that fits $area and gives back its result."
+      },
+      {
+       "code": "default => 5,",
+       "say": "The result when no other line fits."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the example, $area holds \"farm\". What does the page show?",
+     "options": [
+      "Postage: 5",
+      "Postage: 3",
+      "Postage: 0",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "farm is not in the list, so PHP takes the default line, 5.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Exact, and no surprises",
+     "html": "<p><code>match</code> compares like <code>===</code>. The type and the capital letters must be the same. <code>\"City\"</code> does not fit <code>\"city\"</code>.</p><p>Do two values have the same result? Put them on one line, with a comma between them.</p><p>Did you forget the <code>default</code> line? Then PHP stops with a fatal error when nothing fits.</p>",
+     "code": [
+      "<?php",
+      "$day = \"Sun\";",
+      "$opens = match ($day) {",
+      "  \"Sat\", \"Sun\" => 10,",
+      "  \"Mon\" => 14,",
+      "  default => 9,",
+      "};",
+      "echo \"We open at $opens\";"
+     ],
+     "after": "<ul><li>Try it and press Run. Sat and Sun share one line.</li><li>Change the day to <code>\"sun\"</code> with a small s. Now PHP takes the default line.</li></ul>",
+     "cheat": [
+      {
+       "code": "\"Sat\", \"Sun\" => 10,",
+       "say": "Two values with the same result."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "if or match?",
+     "html": "<p>Look at the question. Is it about a range, such as 50 or more? Use <code>if</code>. Is it a list of exact values, such as names or codes? Use <code>match</code>.</p><p>You can use both on the same page.</p>",
+     "image": {
+      "src": "php-course/php-if-or-match.svg",
+      "alt": "Which one do you need? Use if for questions such as 50 or more, or for two questions at once. Use match for a list of exact values, such as city, island and farm.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Put a comma after each line in the list.",
+      "Put a semicolon after the last <code>}</code>, because match gives back a value.",
+      "<code>match</code> compares like <code>===</code>, so <code>\"5\"</code> does not fit <code>5</code>.",
+      "Add a <code>default</code>. Without it, a value that is not in the list gives an error."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "text",
+      "number",
+      "other",
+      "numbertext"
+     ],
+     "answer": 0,
+     "explain": "$n holds the text \"5\". match checks the type too, so the line with the number 5 does not fit.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = \"5\";",
+      "echo match ($n) {",
+      "  5 => \"number\",",
+      "  \"5\" => \"text\",",
+      "  default => \"other\",",
+      "};"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job is best for match?",
+     "options": [
+      "Turn a country code into a country name",
+      "Check if a price is under 20",
+      "Check if a player is from 12 to 17",
+      "Add 5 to a total"
+     ],
+     "answer": 0,
+     "explain": "Country codes are a list of exact values. The next two are questions about a range, so they need if. The last one is only a sum.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? Without a default line, match gives an error when nothing fits.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "PHP stops with a fatal error. A default line gives a result for every other value."
+    },
+    {
+     "type": "fill",
+     "ask": "Give each size its price. Any other size costs 20.",
+     "code": [
+      "<?php",
+      "$size = \"L\";",
+      "$cost = [[match]] ($size) {",
+      "  \"S\" [[=>]] 10,",
+      "  \"L\" => 15,",
+      "  [[default]] => 20,",
+      "[[};]]",
+      "echo $cost;"
+     ],
+     "extra": [
+      "->",
+      "else",
+      "}"
+     ],
+     "explain": "=> points from the size to its price. match gives back a value, so the statement ends with a semicolon after the last curly brace."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: an unknown code",
+     "html": "<p>The code <code>A9</code> is not in the list. The page should show <code>Discount: 0</code>. Press <strong>Run</strong> and read the yellow box. Then add one line to the list.</p>",
+     "starter": [
+      "<?php",
+      "$code = \"A9\";",
+      "$off = match ($code) {",
+      "  \"A5\" => 5,",
+      "  \"B10\" => 10,",
+      "};",
+      "echo \"Discount: $off\";"
+     ],
+     "hint": "Which line catches every value that is not in the list? Its result must be 0.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "uses",
+       "word": "default",
+       "min": 1,
+       "label": "Has a default line",
+       "fail": "Add <code>default => 0,</code> before the last curly brace."
+      },
+      {
+       "type": "shows",
+       "text": "Discount: 0",
+       "label": "The page shows: Discount: 0",
+       "fail": "The page must show <code>Discount: 0</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$code": "B10"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Discount: 10",
+         "label": "The page shows: Discount: 10",
+         "fail": "The page must show <code>Discount: 10</code>. Check the spelling."
+        }
+       ],
+       "label": "The code B10 still works",
+       "fail": "Keep the lines for <code>A5</code> and <code>B10</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$code": "ZZ"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Discount: 0",
+         "label": "The page shows: Discount: 0",
+         "fail": "The page must show <code>Discount: 0</code>. Check the spelling."
+        }
+       ],
+       "label": "Any other code gives 0",
+       "fail": "Use <code>default</code>, not a line for A9 only."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$code = \"A9\";",
+      "$off = match ($code) {",
+      "  \"A5\" => 5,",
+      "  \"B10\" => 10,",
+      "  default => 0,",
+      "};",
+      "echo \"Discount: $off\";"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find the shelf",
+     "html": "<p>Each type of game has its own shelf. Use <code>match</code> to put the shelf into <code>$shelf</code>:</p><ul><li><code>\"Puzzle\"</code> is on shelf <code>\"A\"</code>.</li><li><code>\"Racing\"</code> is on shelf <code>\"B\"</code>.</li><li>Every other type is on shelf <code>\"C\"</code>.</li></ul><p>Then show the shelf in the paragraph: <code>Shelf B</code>.</p>",
+     "starter": [
+      "<?php",
+      "$type = \"Racing\";",
+      "",
+      "?>",
+      "<p>Shelf </p>"
+     ],
+     "hint": "Start with $shelf = match ($type) { and write one line for each type, such as \"Puzzle\" => \"A\", End with };",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "match",
+       "min": 1,
+       "label": "Uses match",
+       "fail": "Choose the shelf with <code>match ($type)</code>."
+      },
+      {
+       "type": "var",
+       "name": "$shelf",
+       "is": "B",
+       "label": "$shelf holds B",
+       "fail": "At the end of the page, <code>$shelf</code> must hold <code>\"B\"</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Shelf B",
+       "label": "The paragraph shows: Shelf B",
+       "fail": "Put <code><?= $shelf ?></code> after <code>Shelf</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$type": "Puzzle"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Shelf A",
+         "label": "The page shows: Shelf A",
+         "fail": "The page must show <code>Shelf A</code>. Check the spelling."
+        }
+       ],
+       "label": "Puzzle is on shelf A",
+       "fail": "Add the line <code>\"Puzzle\" => \"A\",</code>"
+      },
+      {
+       "type": "with",
+       "set": {
+        "$type": "Sport"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Shelf C",
+         "label": "The page shows: Shelf C",
+         "fail": "The page must show <code>Shelf C</code>. Check the spelling."
+        }
+       ],
+       "label": "Every other type is on shelf C",
+       "fail": "Add the line <code>default => \"C\",</code>"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$type = \"Racing\";",
+      "$shelf = match ($type) {",
+      "  \"Puzzle\" => \"A\",",
+      "  \"Racing\" => \"B\",",
+      "  default => \"C\",",
+      "};",
+      "?>",
+      "<p>Shelf <?= $shelf ?></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you know about comparing, if, elseif, &&, || and match. Then build a discount checker.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 review",
+     "html": "<p>Time to check what you have learned in Section 4.</p><ol><li>Answer eight quiz questions.</li><li>Fill in the gaps in two pieces of code.</li><li>Build the section project: Discount checker.</li></ol><p>Look at the picture. In a shop, which questions need <code>if</code>, and which ones need <code>match</code>?</p>",
+     "image": {
+      "src": "php-course/php-if-or-match.svg",
+      "alt": "Which one do you need? Use if for questions such as 50 or more, or for two questions at once. Use match for a list of exact values, such as city, island and farm.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Use <code>if</code> for questions such as \"50 or more\". Use <code>match</code> for a list of exact values.",
+      "Test your page with different values, not just one."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one asks if $n is the number 8?",
+     "options": [
+      "$n === 8",
+      "$n = 8",
+      "$n === \"8\"",
+      "$n => 8"
+     ],
+     "answer": 0,
+     "explain": "Three equals signs compare. One = stores a value, \"8\" is text, and => belongs in a match.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "B",
+      "A",
+      "C",
+      "AB"
+     ],
+     "answer": 0,
+     "explain": "100 is not more than 100, so the first question is false. 100 is 50 or more, so the page shows B.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$t = 100;",
+      "if ($t > 100) {",
+      "  echo \"A\";",
+      "} elseif ($t >= 50) {",
+      "  echo \"B\";",
+      "} else {",
+      "  echo \"C\";",
+      "}"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? \"Lava\" === \"lava\" is true.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Capital and small letters are different for PHP, so the answer is false."
+    },
+    {
+     "type": "quiz",
+     "ask": "A ride is for people who are 120 cm or taller. Which condition is right?",
+     "options": [
+      "$cm >= 120",
+      "$cm > 120",
+      "$cm <= 120",
+      "$cm === 120"
+     ],
+     "answer": 0,
+     "explain": "A person of exactly 120 cm can ride too, so use >=.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Coat",
+      "Umbrella",
+      "Coat Umbrella",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "With ||, one true side is enough. With &&, both sides must be true, and $rain is false.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$rain = false;",
+      "$cold = true;",
+      "if ($rain || $cold) {",
+      "  echo \"Coat \";",
+      "}",
+      "if ($rain && $cold) {",
+      "  echo \"Umbrella\";",
+      "}"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which condition is true only for the games \"Maze\" and \"Race\"?",
+     "options": [
+      "$g === \"Maze\" || $g === \"Race\"",
+      "$g === \"Maze\" || \"Race\"",
+      "$g === \"Maze\" && $g === \"Race\"",
+      "$g !== \"Maze\" || $g !== \"Race\""
+     ],
+     "answer": 0,
+     "explain": "Each side needs a full comparison. With &&, the game would have to be both at the same time.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does a match need a semicolon?",
+     "options": [
+      "After the last curly brace",
+      "After each line in the list",
+      "After match ($area)",
+      "Nowhere"
+     ],
+     "answer": 0,
+     "explain": "match gives back a value, so the statement ends after the last curly brace. The lines in the list end with a comma.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Your page gives a discount from 50. Which values should you test first?",
+     "options": [
+      "49, 50 and 51",
+      "Only 50",
+      "10, 20 and 30",
+      "100, 200 and 300"
+     ],
+     "answer": 0,
+     "explain": "Mistakes often hide at the boundary. Test just below it, on it and just above it.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Show Open from 9 to 17, but not on a holiday.",
+     "code": [
+      "<?php",
+      "$h = 10;",
+      "$holiday = false;",
+      "$ok = $h >= 9 [[&&]] $h <= 17;",
+      "if ($ok && [[!]]$holiday) {",
+      "  echo \"Open\";",
+      "} [[else]] {",
+      "  echo \"Closed\";",
+      "}"
+     ],
+     "extra": [
+      "||",
+      "elseif"
+     ],
+     "explain": "Both questions about the hour must be true. ! turns false into true, because it is not a holiday."
+    },
+    {
+     "type": "fill",
+     "ask": "Give each prize its name. All other places get Thanks.",
+     "code": [
+      "<?php",
+      "$place = 2;",
+      "$prize = [[match]] ($place) {",
+      "  1 => \"Gold\",",
+      "  2 [[=>]] \"Silver\",",
+      "  [[default]] => \"Thanks\",",
+      "};",
+      "echo $prize;"
+     ],
+     "extra": [
+      "if",
+      "=",
+      "else"
+     ],
+     "explain": "match finds the line for 2, so $prize holds Silver. default catches every other place."
+    },
+    {
+     "type": "code",
+     "title": "Project: Discount checker",
+     "html": "<p>Build a page that works out what a customer pays. The total, the customer and the area are ready. Decide everything at the top. Then fill the gaps in the HTML.</p><ol><li><code>$off</code> is the discount in percent: 20 for a total of 100 or more, 10 for 50 or more, and 0 for less.</li><li>Add 5 to <code>$off</code> if <code>$vip</code> is true <strong>or</strong> <code>$code</code> is <code>\"A5\"</code>.</li><li>Take the discount off. Copy these two lines:<br><code>$cut = $total * $off / 100;</code><br><code>$pay = $total - $cut;</code><br>The first line works out the discount in dollars.</li><li><code>$post</code> is the postage. Use <code>match</code>: <code>\"city\"</code> is 3, <code>\"island\"</code> is 8, and every other area is 5.</li><li>If the customer is a VIP <strong>and</strong> <code>$pay</code> is 60 or more, set <code>$post</code> to 0.</li><li>Add <code>$post</code> to <code>$pay</code>. Show the discount, the postage and the price to pay. The price needs two decimal places.</li></ol><p>The page must show a discount of 15%, postage of $0 and <code>$68.00</code> to pay. Press Run after each job.</p><p><strong>Extra challenge:</strong> when all the checks pass, change <code>$vip</code> to false and the area to <code>\"island\"</code>. What does the customer pay now?</p>",
+     "starter": [
+      "<?php",
+      "$total = 80;",
+      "$vip = true;",
+      "$code = \"\";",
+      "$area = \"city\";",
+      "",
+      "?>",
+      "<h2>Discount checker</h2>",
+      "<p>Discount: %</p>",
+      "<p>Postage: $</p>",
+      "<p>To pay: $</p>"
+     ],
+     "hint": "Do the jobs in order. Job 1 needs if, elseif and else. Jobs 2 and 5 each need their own if, with no else. Keep the formatted price in a new variable, such as $show.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "else\\s*if\\b",
+       "flags": "",
+       "label": "Uses elseif",
+       "fail": "Ask the second question with <code>elseif (...)</code>."
+      },
+      {
+       "type": "var",
+       "name": "$off",
+       "is": 15,
+       "label": "$off holds 15",
+       "fail": "At the end, <code>$off</code> must hold 15: 10 for the total, and 5 more for the VIP."
+      },
+      {
+       "type": "uses",
+       "word": "match",
+       "min": 1,
+       "label": "Uses match for the postage",
+       "fail": "Choose the postage with <code>match ($area)</code>."
+      },
+      {
+       "type": "var",
+       "name": "$post",
+       "is": 0,
+       "label": "$post holds 0: free postage",
+       "fail": "This VIP pays 68, which is 60 or more. So set <code>$post = 0;</code> in an <code>if</code>, after the <code>match</code>."
+      },
+      {
+       "type": "var",
+       "name": "$pay",
+       "is": 68,
+       "label": "$pay holds 68",
+       "fail": "<code>$pay</code> must hold 68. Copy the two lines from job 3, then add <code>$post</code>. Keep the formatted price in another variable, such as <code>$show</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Discount: 15%",
+       "label": "The page shows: Discount: 15%",
+       "fail": "Put <code><?= $off ?></code> before the <code>%</code> sign."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Postage: $0",
+       "label": "The page shows: Postage: $0",
+       "fail": "Put <code><?= $post ?></code> after <code>Postage: $</code>"
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "To pay: $68.00",
+       "label": "The page shows: To pay: $68.00",
+       "fail": "Use <code>number_format</code> with two decimal places, and put the result after <code>To pay: $</code>"
+      },
+      {
+       "type": "with",
+       "set": {
+        "$vip": false,
+        "$code": "A5"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Discount: 15%",
+         "label": "The page shows: Discount: 15%",
+         "fail": "The page must show <code>Discount: 15%</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Postage: $3",
+         "label": "The page shows: Postage: $3",
+         "fail": "The page must show <code>Postage: $3</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "To pay: $71.00",
+         "label": "The page shows: To pay: $71.00",
+         "fail": "The page must show <code>To pay: $71.00</code>. Check the spelling."
+        }
+       ],
+       "label": "The code A5 works without VIP",
+       "fail": "Job 2: the discount grows for a VIP <strong>or</strong> for the code A5. Job 5: only a VIP gets free postage."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$total": 50
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Discount: 15%",
+         "label": "The page shows: Discount: 15%",
+         "fail": "The page must show <code>Discount: 15%</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Postage: $3",
+         "label": "The page shows: Postage: $3",
+         "fail": "The page must show <code>Postage: $3</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "To pay: $45.50",
+         "label": "The page shows: To pay: $45.50",
+         "fail": "The page must show <code>To pay: $45.50</code>. Check the spelling."
+        }
+       ],
+       "label": "A total of exactly 50 gets 10%",
+       "fail": "50 must count too. For this small order, a VIP still pays postage."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$total": 100,
+        "$vip": false,
+        "$area": "town"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Discount: 20%",
+         "label": "The page shows: Discount: 20%",
+         "fail": "The page must show <code>Discount: 20%</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Postage: $5",
+         "label": "The page shows: Postage: $5",
+         "fail": "The page must show <code>Postage: $5</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "To pay: $85.00",
+         "label": "The page shows: To pay: $85.00",
+         "fail": "The page must show <code>To pay: $85.00</code>. Check the spelling."
+        }
+       ],
+       "label": "A total of exactly 100 gets 20%",
+       "fail": "100 must count too, and any other area costs 5."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$total": 40,
+        "$vip": false,
+        "$area": "island"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Discount: 0%",
+         "label": "The page shows: Discount: 0%",
+         "fail": "The page must show <code>Discount: 0%</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Postage: $8",
+         "label": "The page shows: Postage: $8",
+         "fail": "The page must show <code>Postage: $8</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "To pay: $48.00",
+         "label": "The page shows: To pay: $48.00",
+         "fail": "The page must show <code>To pay: $48.00</code>. Check the spelling."
+        }
+       ],
+       "label": "A small order gets no discount",
+       "fail": "In the <code>else</code> block, set <code>$off</code> to 0. The island costs 8."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$total = 80;",
+      "$vip = true;",
+      "$code = \"\";",
+      "$area = \"city\";",
+      "if ($total >= 100) {",
+      "  $off = 20;",
+      "} elseif ($total >= 50) {",
+      "  $off = 10;",
+      "} else {",
+      "  $off = 0;",
+      "}",
+      "if ($vip || $code === \"A5\") {",
+      "  $off += 5;",
+      "}",
+      "$cut = $total * $off / 100;",
+      "$pay = $total - $cut;",
+      "$post = match ($area) {",
+      "  \"city\" => 3,",
+      "  \"island\" => 8,",
+      "  default => 5,",
+      "};",
+      "if ($vip && $pay >= 60) {",
+      "  $post = 0;",
+      "}",
+      "$pay += $post;",
+      "$show = number_format(",
+      "  $pay, 2",
+      ");",
+      "?>",
+      "<h2>Discount checker</h2>",
+      "<p>Discount: <?= $off ?>%</p>",
+      "<p>Postage: $<?= $post ?></p>",
+      "<p>To pay: $<?= $show ?></p>"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}
