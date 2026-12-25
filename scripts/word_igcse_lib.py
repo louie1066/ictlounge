@@ -16,6 +16,21 @@ FOLDERS = ["Documents", "Paper 2"]
 CONT, NEXT, COLB, PAGEB = "\u1680", "\u205f", "\u2000", "\f"   # the breaks: see BREAKS in js/word-igcse.js
 
 
+BREAK_NAMES = {CONT: "Section Breaks: Continuous", NEXT: "Section Breaks: Next Page", COLB: "Column", PAGEB: "Page"}
+MARGIN_SETS = {"normal": [2.54] * 4, "narrow": [1.27] * 4, "moderate": [2.54, 2.54, 1.91, 1.91], "wide": [2.54, 2.54, 5.08, 5.08]}
+
+
+def sx(cols=1, gap=1.25, w=(), line_=0, land=0, m=(2.54,) * 4, gut=0):
+    """The settings of a section, as writeSec() in js/word-igcse.js."""
+    g = lambda v: f"{v:g}"   # noqa: E731
+    return f"{cols},{g(gap)},{'/'.join(g(x) for x in w)},{int(line_)};{int(land)};{','.join(g(x) for x in m)};{g(gut)}"
+
+
+def cut(kind, **kw):
+    """A section break. The settings are those of the section above it."""
+    return {"t": kind, "f": "sx:" + sx(**kw)}
+
+
 # ---------- pages
 def doc(*paras, **kw):
     return {"paras": list(paras), **kw}
@@ -198,6 +213,35 @@ class Sol:
     def hf(self, on, left="", center="", right="", line=""):
         return self.page(line or f"{on.capitalize()}: left {left or 'empty'}, center {center or 'empty'}, right {right or 'empty'}.", **{on: "\t".join((left, center, right)).rstrip("\t")})
 
+    def brk(self, before, kind, line=""):   # a break above the paragraph that starts with these words
+        k = self.at(before)
+        self.d["paras"].insert(k, kind if kind in (COLB, PAGEB) else {"t": kind, "f": "sx:" + self.sec_of(k)})
+        return self.say(line or f"Click at the start of \u201c{before}\u201d. Click Breaks, then {BREAK_NAMES[kind]}.")
+
+    def sec_of(self, k):   # the settings of the section with paragraph k
+        for q in self.d["paras"][k:]:
+            if words_of(q) in (CONT, NEXT):
+                return q["f"][3:]
+        g = self.d.get("page", {})
+        if g.get("sx"):
+            return g["sx"]
+        m = g.get("margins", [2.54] * 4)
+        return sx(g.get("cols", 1), g.get("gap", 1.25), g.get("widths", ()), 0, int(g.get("orient") == "landscape"), MARGIN_SETS.get(m, m) if isinstance(m, str) else m, g.get("gutter", 0))
+
+    def sec(self, holds, line, **kw):
+        """Changes the section with the paragraph that starts with these words: cols, gap, w, line_, land, m, gut."""
+        k = self.at(holds)
+        c, land, m, gut = self.sec_of(k).split(";")
+        cols, gap, w, ln = c.split(",")
+        o = {"cols": int(cols), "gap": float(gap), "w": tuple(float(x) for x in w.split("/") if x), "line_": int(ln), "land": int(land), "m": [float(x) for x in m.split(",")], "gut": float(gut), **kw}
+        new = sx(**o)
+        for i in range(k, len(self.d["paras"])):
+            if words_of(self.d["paras"][i]) in (CONT, NEXT):
+                self.d["paras"][i] = {"t": words_of(self.d["paras"][i]), "f": "sx:" + new}
+                return self.say(line)
+        self.d["page"] = {**FLOW, **{a: b for a, b in self.d.get("page", {}).items() if a not in ("cols", "gap", "widths", "gutter")}, "sx": new, "margins": o["m"], "orient": "landscape" if o["land"] else "portrait"}
+        return self.say(line)
+
     def insert(self, before, *paras, line=""):
         k = self.at(before)
         self.d["paras"][k:k] = list(paras)
@@ -331,6 +375,19 @@ def style_table(*styles, serif=None):
         rows += "<tr>" + "".join(f"<th scope=\"row\">{c}</th>" if k == 0 else f"<td>{c}</td>" for k, c in enumerate(cells)) + "</tr>"
     head = "".join(f'<th scope="col">{c}</th>' for c in ("Style name", "Font", "Size", "Alignment", "Enhancement", "Line spacing", "Space before", "Space after"))
     return f'<div class="table-wrap"><table class="lesson-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def SEC(holds, label, fail, **is_):
+    return chk("section", label, f"The part with \u201c{holds}\u201d {{got}}. {fail}", with_=holds, is_={k.rstrip("_"): v for k, v in is_.items()})
+
+
+def ABOVE(holds, kind, fail=""):
+    names = {"cont": "continuous section break", "next": "next page section break", "col": "column break", "page": "page break"}
+    return chk("break_before", f"There is a {names[kind]} above \u201c{holds}\u201d", f"\u201c{holds}\u201d {{got}}. " + (fail or "Click at the start of it, then use Breaks."), with_=holds, brk=kind)
+
+
+def COUNT(kind, n, label, fail):
+    return chk("breaks", label, fail, brk=kind, is_=n)
 
 
 NO_BLANK = chk("no_blank_lines", "There are no empty lines between the paragraphs", "Your page has {got} empty line(s). Click on the empty line and press Backspace.")

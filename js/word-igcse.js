@@ -9,6 +9,7 @@
    4. The tools: boxes with fields, menus, files, Save As with a file type, Screenshot (tools)
    5. Checks for Submit
    6. Styles with your own names: "styles" in tools gives the list of styles, New Style and Modify Style
+   7. Breaks and columns: "breaks" and "cols" in tools
 
    Content format (content/word-igcse/section-N.json), more than in js/word-course.js:
      "page": {"flow": true, ...}   the pages of this file. Its header and footer are one text with tabs between the left, center and right part, and with fields:
@@ -221,10 +222,10 @@
     var add = function (f, h) { f.page = page; f.col = col; f.sec = sec; f.y = y; frags.push(f); y += h; };
     units.forEach(function (u) {
       if (u.brk) { add({ i: u.i, a: 0, b: 1, brk: true }, 0); if (u.brk === "col") { next(); } else if (u.brk === "page") { next(true); } return; }
-      var gap = y > 0.001 || page === from.page && col === 0 && !from.y && !frags.length ? after + u.sb : 0, h, k, a = 0, left;
+      var gap = y > 0.001 || !frags.length ? after + u.sb : 0, h, k, a = 0, left;
       if (u.cells) {
         h = u.h;
-        if (y > 0.001 && after + h > room() + 0.01) { carry(); }
+        if ((y > 0.001 || top) && after + h > room() + 0.01) { carry(); }
         add({ cells: u.cells, i: u.cells[0], a: 0, b: 0, u: u, gap: y > 0.001 ? after : 0 }, (y > 0.001 ? after : 0) + h);
         after = 0; return;
       }
@@ -234,9 +235,9 @@
         for (k = a; k < left.length && sum + left[k].h <= space + 0.01; k++) { sum += left[k].h; fit++; }
         var rest = left.length - a;
         if (fit < rest) {
-          if (u.kl && y > 0.001) { fit = 0; }
-          if (!u.nw && left.length > 1) { if (fit === 1 && a === 0 && y > 0.001) { fit = 0; } if (rest - fit === 1) { fit -= 1; if (fit === 1 && a === 0) { fit = 0; } } }
-          if (fit <= 0 && y < 0.001) { fit = Math.max(1, Math.min(rest, 1)); sum = left[a].h; }
+          if (u.kl && (y > 0.001 || top)) { fit = 0; }
+          if (!u.nw && left.length > 1) { if (fit === 1 && a === 0 && (y > 0.001 || top)) { fit = 0; } if (rest - fit === 1) { fit -= 1; if (fit === 1 && a === 0) { fit = 0; } } }
+          if (fit <= 0 && y < 0.001 && !top) { fit = Math.max(1, Math.min(rest, 1)); sum = left[a].h; }
           if (fit > 0) { sum = 0; for (k = a; k < a + fit; k++) { sum += left[k].h; } }
         }
         if (fit > 0) { add({ i: u.i, a: a, b: a + fit, n: left.length, u: u, gap: a ? 0 : gap }, (a ? 0 : gap) + sum); a += fit; }
@@ -257,23 +258,24 @@
       next();
       back.forEach(function (x) { var h = x.u.cells ? x.u.h : x.u.lines.reduce(function (m, l) { return m + l.h; }, 0), gp = y > 0.001 ? after + x.u.sb : 0; add(x.cells ? { cells: x.cells, i: x.i, a: 0, b: 0, u: x.u, gap: gp } : { i: x.i, a: 0, b: x.b, n: x.n, u: x.u, gap: gp }, gp + h); after = x.u.sa; });
     }
-    return { frags: frags, page: page, y: top + Math.max(low, y) };
+    return { frags: frags, page: page, y: top + Math.max(low, y), after: after };
   }
   var LAID = typeof WeakMap === "function" ? new WeakMap() : null;
   function layout(paras) {   // {frags, of: [the page of each paragraph], n, secs, geos, first: [the section that gives each page its paper]}
     var key = K.textKey ? K.textKey(paras) : W.textOf(paras) + W.looksOf(paras), old = LAID && LAID.get(paras);
     if (old && old.key === key) { return old; }
-    var g = W.setupOf(paras), secs = sections(paras), at = { page: 0, y: 0 }, out = { key: key, frags: [], of: [], secs: secs, geos: [], first: [0] }, was = null;
+    var g = W.setupOf(paras), secs = sections(paras), at = { page: 0, y: 0 }, out = { key: key, frags: [], of: [], secs: secs, geos: [], first: [0], lead: [] }, was = null;
     secs.forEach(function (s, k) {
       var geo = geometry(s.set, g), units = unitsOf(paras, s, geo), res, prev = secs[k - 1];
       if (prev && (prev.end === "next" || was.w !== geo.w || was.m[0] !== geo.m[0] || was.m[1] !== geo.m[1])) { at = { page: at.page + 1, y: 0 }; }
+      if (at.y) { at.y += at.after || 0; out.lead[k] = at.after || 0; }   // the space after the last paragraph above this section
       res = fill(units, geo, at, 0, k, -1);
       if (s.end === "cont" && geo.cols.length > 1) {   // Word makes the columns the same length above a continuous break (on the last page of the section)
         for (var h = 0.6, end = res.page, top = end === at.page ? at.y : 0, again; h < geo.room - top; h += 0.2) { again = fill(units, geo, at, h, k, end); if (again.page === end) { res = again; break; } }
       }
       res.frags.forEach(function (f) { out.frags.push(f); (f.cells || [f.i]).forEach(function (i) { if (out.of[i] === undefined) { out.of[i] = f.page; } }); if (out.first[f.page] === undefined) { out.first[f.page] = k; } });
       out.geos.push(geo);
-      at = { page: res.page, y: res.y };
+      at = { page: res.page, y: res.y, after: res.after };
       was = geo;
     });
     out.n = at.page + 1;
@@ -490,7 +492,7 @@
       Object.keys(parts).forEach(function (i) { var n = page.children[i]; if (n.classList.contains("is-split")) { n.style.position = "absolute"; n.style.left = "0"; n.style.top = "0"; n.style.width = "100%"; } });
       if (MORE.fitTabs) { MORE.fitTabs(page, env.paras, S); }
       jobs.forEach(function (j) { j.h = j.n.offsetHeight; });
-      var Y = 0, k = 0, y = null, band = -1, base = 0, colY = [], low = 0, tops = [], spanned = [];
+      var Y = 0, k = 0, y = null, band = -1, base = 0, colY = [], low = 0, tops = [], spanned = [], lined = [], now = null;
       var foot = function () { var geo = l.geos[l.first[k]], end = Math.max(Y + geo.h * S, low + Math.max(12, geo.m[1] * S)); spots[k] = { top: Y, bottom: end, left: (wide - geo.w) / 2 * S, w: geo.w * S, geo: geo }; Y = end + GAP; };
       spots = [];
       var at = 0;
@@ -499,7 +501,7 @@
         while (at < jobs.length && jobs[at].f === f) { list.push(jobs[at]); at++; }
         while (f.page > k) { foot(); k++; band = -1; }
         geo = l.geos[f.sec];
-        if (band !== f.sec) { base = band < 0 ? Y + geo.m[0] * S : low; band = f.sec; colY = []; low = base; }
+        if (band !== f.sec) { base = band < 0 ? Y + geo.m[0] * S : low + (l.lead[f.sec] || 0) * S; band = f.sec; colY = []; low = base; now = l.secs[f.sec].set.line && geo.cols.length > 1 ? { k: k, geo: geo, a: base, b: base } : null; if (now) { lined.push(now); } }
         if (colY[f.col] === undefined) { colY[f.col] = base; }
         y = colY[f.col] + (f.gap || 0) * S;
         if (f.cells) {
@@ -510,6 +512,7 @@
         } else { tops.push([list[0].n, y, null]); y += f.brk ? 0 : list[0].h; }
         colY[f.col] = y;
         low = Math.max(low, y);
+        if (now) { now.b = low; }
       }
       foot();
       while (k + 1 < l.n) { k++; low = 0; foot(); }
@@ -519,6 +522,7 @@
       while (sheets.children.length < spots.length) { var d = el("div", "wd-sheet"); d.appendChild(el("div", "wd-hf3")); d.appendChild(el("div", "wd-hf3")); sheets.appendChild(d); }
       while (sheets.children.length > spots.length) { sheets.removeChild(sheets.lastChild); }
       var name = docName(env);
+      lined.forEach(function (x) { if (spots[x.k]) { spots[x.k].lines = (spots[x.k].lines || []).concat([x]); } });
       spots.forEach(function (s, n) {
         var d = sheets.children[n], m = s.geo.m, side = { left: s.geo.left * S + "px", right: m[3] * S + "px" };
         d.style.cssText = "top:" + s.top + "px;height:" + (s.bottom - s.top) + "px;left:" + s.left + "px;width:" + s.w + "px";
@@ -528,6 +532,8 @@
           e.style.left = side.left; e.style.right = side.right;
           e.style[on === "h" ? "top" : "bottom"] = Math.min(1.25, m[on === "h" ? 0 : 1] / 2) * S + "px";
         });
+        while (d.children.length > 2) { d.removeChild(d.lastChild); }
+        (s.lines || []).forEach(function (x) { x.geo.cols.slice(1).forEach(function (c, q) { var e = el("div", "wd-colline"); e.style.cssText = "left:" + (x.geo.left + (x.geo.cols[q].x + x.geo.cols[q].w + c.x) / 2) * S + "px;top:" + (x.a - s.top) + "px;height:" + (x.b - x.a) + "px"; d.appendChild(e); }); });
       });
       if (hf) {
         hf.k = Math.min(hf.k, spots.length - 1);
@@ -944,6 +950,86 @@
     });
     if (!bad && c.only) { paras.some(function (p) { if (p.t.trim() && W.styleOf(p) === key && mine.indexOf(p) < 0) { bad = "\u201c" + K.short(p.t) + "\u201d has the style too, but it should not"; } return !!bad; }); }
     return bad;
+  };
+
+  /* ---------- 7. Breaks and columns (Section 3) ---------- */
+
+  function setColumns(env, fn, to) {   // fn(settings). to: "sel" (Word puts a continuous break above and below the selected text), "sec" or "all". One step for Undo
+    var a = K.find(env.paras, env.sel.a).i, b = K.find(env.paras, env.sel.b), last = b.o === 0 && b.i > a ? b.i - 1 : b.i, next = K.copy(env.paras), k = 0, sx, count = sections(env.paras).length;
+    if (to === "sel") {
+      sx = "sx:" + writeSec(sections(env.paras)[sectionAt(env.paras, a)].set);
+      while (a < last && breakOf(next[a])) { a++; }
+      if (last + 1 < next.length && !/cont|next/.test(breakOf(next[last + 1])) && next.slice(last + 1).some(function (p) { return p.t.trim(); })) { next.splice(last + 1, 0, K.para({ t: "\u1680", f: sx })); }
+      if (a > 0 && !/cont|next/.test(breakOf(next[a - 1]))) { next.splice(a, 0, K.para({ t: "\u1680", f: sx })); a++; }
+      next = K.withStyles(next, env.paras.styles);
+    }
+    sections(next).forEach(function (s, n) { if (to === "all" || a >= s.from && a <= Math.max(s.to, s.from)) { k = n; next = setSection(next, n, fn); } });
+    next.styled = true;
+    var did = env.swapKeep(next), pos = K.placeOfPara(env.paras, Math.min(a, env.paras.length - 1));
+    env.sel = { a: pos, b: pos };
+    env.draw(); env.showSel();
+    return { did: did, added: sections(env.paras).length - count, k: k };
+  }
+  function toward(env) { return env.sel.a !== env.sel.b && K.find(env.paras, env.sel.a).i !== K.find(env.paras, env.sel.b).i ? "sel" : sections(env.paras).length > 1 ? "sec" : "all"; }
+  function saidCols(r, n) { return (r.did ? (n === 1 ? "The text is in one column." : "The text is in " + n + " columns.") : "It was like that already.") + (r.added ? " Word added " + r.added + (r.added === 1 ? " section break." : " section breaks.") + " Click \u00b6 to see " + (r.added === 1 ? "it." : "them.") : ""); }
+  PAGE_TOOLS.push(function (env, ui, bar) {
+    if (!env.has("breaks") && !env.has("cols")) { return; }
+    var row = ui.group("Page Setup");
+    if (env.has("breaks")) { ui.menu(row, "breaks", "Breaks", "Breaks", function () { return [["\f", "Page"], ["\u2000", "Column"], ["\u205f", "Section Breaks: Next Page"], ["\u1680", "Section Breaks: Continuous"]].map(function (x) { return { label: x[1], go: function () { env.cut(x[0]); } }; }); }); }
+    if (env.has("cols")) {
+      ui.menu(row, "cols", "Columns", "Columns", function () {
+        return [["One", 1], ["Two", 2], ["Three", 3]].map(function (x) { return { label: x[0], go: function () { var r = setColumns(env, function (s) { s.cols = x[1]; s.gap = 1.25; s.w = []; }, toward(env)); env.say(saidCols(r, x[1])); } }; }).concat([{ label: "More Columns", stay: true, go: more }]);
+      });
+    }
+    function more() {
+      var s = sections(env.paras)[sectionAt(env.paras, K.find(env.paras, env.sel.a).i)].set, geo = geometry(s, W.setupOf(env.paras)), to = toward(env), keep = env.sel, room = r2(geo.wide);
+      var sync = function (g) {   // Equal column width: Word works out the widths
+        var n = Number(g.n.value) || 1, gap = Number(g.gap.value) || 0, one = r2((room - gap * (n - 1)) / n), k;
+        for (k = 0; k < 3; k++) { g["w" + k].disabled = g.eq.checked || k >= n; if (g.eq.checked) { g["w" + k].value = k < n ? one : ""; } else if (k >= n) { g["w" + k].value = ""; } else if (g["w" + k].value === "") { g["w" + k].value = one; } }
+      };
+      var g = ui.form("Columns", [{ k: "n", label: "Number of columns", type: "num", v: s.cols, min: 1, max: 3, step: 1, change: sync }, { k: "eq", label: "Equal column width", type: "tick", v: !s.w.length, change: sync }, { k: "ln", label: "Line between", type: "tick", v: s.line },
+        { k: "w0", label: "Column 1", type: "num", v: r2(geo.cols[0].w), unit: "cm", min: 1, max: 30, sub: "Width and spacing" }, { k: "w1", label: "Column 2", type: "num", v: geo.cols[1] ? r2(geo.cols[1].w) : "", unit: "cm", min: 1, max: 30 }, { k: "w2", label: "Column 3", type: "num", v: geo.cols[2] ? r2(geo.cols[2].w) : "", unit: "cm", min: 1, max: 30 },
+        { k: "gap", label: "Spacing", type: "num", v: s.gap, unit: "cm", max: 8, change: sync }, { k: "to", label: "Apply to", type: "pick", v: to, opts: (to === "sel" ? [["sel", "Selected text"]] : []).concat(sections(env.paras).length > 1 ? [["sec", "This section"]] : []).concat([["all", "Whole document"]]) }], function (v) {
+        env.sel = keep;
+        var r = setColumns(env, function (x) { x.cols = v.n; x.gap = r2(v.gap); x.w = v.eq || v.n === 1 ? [] : [v.w0, v.w1, v.w2].slice(0, v.n).map(r2); x.line = v.ln; }, v.to);
+        env.say(saidCols(r, v.n));
+      }, { check: function (v) { var n = v.n, sum = [v.w0, v.w1, v.w2].slice(0, n).reduce(function (a, b) { return a + b; }, 0) + v.gap * (n - 1); return n % 1 ? "Type a whole number of columns." : !v.eq && sum > room + 0.02 ? "The columns and the spaces are " + r2(sum) + " cm together. The page has only " + room + " cm of room." : ""; }, note: "The text area of this section is " + room + " cm wide." });
+      sync(g);
+    }
+    bar.appendChild(row);
+  });
+  function holding(paras, start) {   // the section with the paragraph that starts with these words
+    var i = -1;
+    paras.some(function (p, n) { if (K.loose(p.t).indexOf(K.loose(start)) === 0 && p.t.trim()) { i = n; } return i >= 0; });
+    return i < 0 ? null : { i: i, s: sections(paras)[sectionAt(paras, i)] };
+  }
+  MORE.checks.section = function (c, paras) {   // the section that holds the paragraph "with" is as in "is": cols, gap, widths, line, orient, margins, gutter
+    var h = holding(paras, c["with"]), out = "", s;
+    if (!h) { return "is missing"; }
+    s = h.s.set;
+    Object.keys(c.is).some(function (k) {
+      var v = c.is[k], near = function (a, b) { return Math.abs(a - b) < 0.03; };
+      if (k === "cols" && s.cols !== v) { out = "is in " + s.cols + (s.cols === 1 ? " column" : " columns"); }
+      else if (k === "gap" && !near(s.gap, v)) { out = "has " + s.gap + " cm between the columns"; }
+      else if (k === "widths" && !(s.w.length === v.length && v.every(function (w, n) { return near(w, s.w[n]); }))) { out = s.w.length ? "has columns of " + s.w.join(" and ") + " cm" : "has columns of the same width"; }
+      else if (k === "line" && s.line !== v) { out = s.line ? "has a line between the columns" : "has no line between the columns"; }
+      else if (k === "orient" && s.land !== (v === "landscape")) { out = "is " + (s.land ? "landscape" : "portrait"); }
+      else if (k === "gutter" && !near(s.gut, v)) { out = "has a gutter of " + s.gut + " cm"; }
+      else if (k === "margins") { ["top", "bottom", "left", "right"].some(function (w, n) { if (!near(s.m[n], v[n])) { out = "has a " + w + " margin of " + s.m[n] + " cm"; } return !!out; }); }
+      return !!out;
+    });
+    return out;
+  };
+  MORE.checks.break_before = function (c, paras) {   // the break "brk" (cont, next, col or page) is right above the paragraph "with"
+    var h = holding(paras, c["with"]), k, b, name = function (x) { return Object.keys(BREAKS).filter(function (q) { return BREAKS[q][1] === x; }).map(function (q) { return BREAKS[q][0]; })[0]; };
+    if (!h) { return "is missing"; }
+    for (k = h.i - 1; k >= 0 && !paras[k].t.trim() && !breakOf(paras[k]); k--) { /* empty lines are for another check */ }
+    b = k >= 0 ? breakOf(paras[k]) : "";
+    return b === c.brk ? "" : b ? "has a " + name(b) + " above it" : "has no break above it";
+  };
+  MORE.checks.breaks = function (c, paras) {   // how many breaks of this kind there are: "is"
+    var n = paras.filter(function (p) { return breakOf(p) === c.brk; }).length;
+    return n === c.is ? "" : String(n);
   };
 
   MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS;

@@ -25,7 +25,7 @@ async def run(pg, acts, ph=False):
                 if await e.evaluate("e=>e.tagName") == "SELECT": await e.select_option(x)
                 else: await e.fill(x)
             elif k == "x": await pg.locator(box + f"[data-k={v}]").click()
-            elif k in "ps": l = pg.locator(CUR + ".wd-page[contenteditable] > p").nth(int(v)); await hit(l); await pg.keyboard.press("End" if k == "p" else "Home")
+            elif k in "ps": l = pg.locator(CUR + ".wd-page[contenteditable] > p").nth(int(v)); await l.scroll_into_view_if_needed(); at = {"x": 3, "y": 6} if k == "s" else None; await (l.tap(position=at) if ph else l.click(position=at)); await pg.wait_for_timeout(90); await pg.keyboard.press("End" if k == "p" else "Home")
             elif k == "sel":
                 w, _, n = v.partition("@")
                 if not await pg.evaluate(SEL, [w, int(n or 0)]): raise Exception("not on the page")
@@ -64,6 +64,16 @@ JOBS[2] = [("what-a-house-style-is", 6, ["p:0", *style("LC-Title"), "p:1", *styl
            ("show-your-styles", 6, ["p:1", *new("LC-Table", font="calibri", size=10, ls=1, sb=0, sa=0), "B:OK", *mod("LC-Table", "c:snip", "B:Cancel"), "c:stylelist", "c:snip"]),
            ("section-2-quiz-and-exam-task", 9, ["p:0", *new("TH-Title", font="times", size=26, al="center", ls=1, sa=18), "x:b", "B:OK", "p:1", *new("TH-Text", font="calibri", size=11, al="justify", ls=1.2, sa=7), "B:OK", *[x for k in (3, 5, 7) for x in (f"p:{k}", *style("TH-Text"))],
              *mod("TH-Head", "f:font=arial", "f:size=15", "x:b", "x:i", "x:u", "f:c=auto", "f:al=left", "f:ls=1", "f:sb=10", "f:sa=4", "B:OK"), "p:6", *style("TH-Head"), *mod("TH-Text", "c:snip", "B:Cancel"), *save("TREEHOUSE")])]
+def brk(at, kind): return [f"s:{at}", "c:breaks", f"b:{kind}"]
+def more(n, gap, *a): return ["c:cols", "b:More", f"f:n={n}", *a, f"f:gap={gap}"]
+JOBS[3] = [("which-break-and-why", 6, [*brk(2, "Section Breaks: Continuous"), *brk(5, "Page"), *brk(8, "Section Breaks: Next Page")]),
+           ("a-continuous-section-break", 6, [*brk(2, "Section Breaks: Continuous"), *brk(9, "Section Breaks: Continuous"), "p:4", "c:cols", "b:Two"]),
+           ("two-columns-with-exact-spacing", 6, ["row:2,9", *more(2, 2), "B:OK"]),
+           ("three-columns-and-column-breaks", 5, ["s:11", *["k:Backspace"] * 6, "c:breaks", "b:Column"]),
+           ("three-columns-and-column-breaks", 6, ["p:3", *more(3, 0.8), "x:ln", "B:OK", *brk(5, "Column"), *brk(8, "Column")]),
+           ("one-landscape-page", 6, [*brk(2, "Section Breaks: Next Page"), *brk(5, "Section Breaks: Next Page"), "p:4", "c:orient", "b:Landscape"]),
+           ("custom-margins-and-the-gutter", 6, ["c:paper", "b:A5", *margins(1.8, 1.8, 1.5, 1.5)[:-1], "f:gut=0.7", "B:OK"]),
+           ("section-3-quiz-and-exam-task", 9, [*margins(2, 2, 2, 2)[:-1], "f:gut=0", "B:OK", *brk(2, "Section Breaks: Continuous"), *brk(11, "Section Breaks: Next Page"), "p:3", *more(2, 1.5, "f:to=sec"), "B:OK", *brk(7, "Column"), "p:14", "c:orient", "b:Landscape", *save("BEES3")])]
 async def main():
     bad = n = 0
     async with async_playwright() as p:

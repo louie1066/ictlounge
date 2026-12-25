@@ -144,6 +144,38 @@ def section_2():
         *card(24, 286, 592, 78, GREEN, "The long hall has the style LC-Subhead", "It changes with the style."), *card(24, 378, 592, 78, RED, "The workshop is Normal text, made bold by hand", "The style cannot change it. It earns no marks.")])
 
 
+def cols2(x, y, w, h, n=2, gap=16, g=15):
+    cw = (w - gap * (n - 1)) / n
+    return [q for k in range(n) for q in rows(x + k * (cw + gap), y, cw, int(h // g), g, 0.7, sw=4)]
+
+
+def section_3():
+    pic("section-3-columns-and-breaks", "A page with a title and one wide paragraph, a dotted line that says Section Break, and two columns of text under it", [
+        sheet(110, 12, 260, 316, True), text(240, 48, "Museum News", 25, bold=True), *rows(128, 72, 224, 3), line(128, 124, 352, 124, WB, 2, "3 5"), text(240, 144, "Section Break", 17, fill=WB), *cols2(128, 168, 224, 150)])
+    p = [head("Which break do I need?")]
+    for k, (a, b, col) in enumerate([("Page", "The rest starts on a new page. Same layout.", GREY), ("Column", "The rest starts at the top of the next column.", GREEN), ("Section: Next Page", "New page and new layout, such as landscape.", AMBER), ("Section: Continuous", "Same page, new layout, such as two columns.", BLUE)]):
+        y = 62 + k * 82
+        p += [box(24, y, 592, 72, col, rx=10), left(42, y + 30, a, 22, bold=True), left(42, y + 58, b, 20)]
+    p += [text(320, 418, "Does the layout change? Use a section break.", 21, bold=True), text(320, 448, "Does only the place change? Use a page or column break.", 20)]
+    write("which-break", "Four kinds of breaks. Page: the rest starts on a new page, with the same layout. Column: the rest starts at the top of the next column. Section, Next Page: a new page and a new layout, such as landscape. Section, Continuous: the same page, but a new layout, such as two columns. If the layout changes, use a section break. If only the place changes, use a page or column break", p)
+    write("sections-of-a-page", "One page with three sections. Section 1 has the title in one column. Section 2 has two columns. Section 3 has one column again. A continuous section break stands between them", [
+        head("One page, three sections"), sheet(40, 58, 330, 400, True), text(205, 100, "Museum News", 27, bold=True), *rows(60, 122, 290, 2), line(56, 158, 354, 158, WB, 3, "4 6"), *cols2(60, 180, 290, 170, gap=24, g=17), line(56, 360, 354, 360, WB, 3, "4 6"), *rows(60, 386, 290, 4),
+        *[q for y, h, a, b, col in ((62, 86, "Section 1", "one column", BLUE), (166, 184, "Section 2", "two columns", GREEN), (368, 86, "Section 3", "one column", BLUE)) for q in (box(392, y, 224, h, col, rx=10), text(504, y + h / 2 - 4, a, 23, bold=True), text(504, y + h / 2 + 24, b, 20))]])
+    write("space-between-columns", "Two columns of 7 centimeters with 2 centimeters between them. The spacing is the empty space in the middle. The Columns box has fields for the number, the width and the spacing", [
+        head("Spacing is the gap in the middle"), sheet(60, 60, 520, 210, True), *cols2(96, 88, 448, 170, gap=70, g=19), f'<rect x="286" y="76" width="68" height="184" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="2"/>', text(320, 162, "2 cm", 23, bold=True), text(190, 302, "7 cm", 22, bold=True), text(450, 302, "7 cm", 22, bold=True), line(98, 282, 284, 282, LINE, 3), line(356, 282, 542, 282, LINE, 3),
+        rect(60, 330, 520, 130, "#f8fafc", WB, 3, 8), left(78, 362, "Number of columns", 20), rect(290, 340, 60, 32), text(320, 363, "2", 20, bold=True), left(78, 402, "Spacing", 20), rect(290, 380, 90, 32, "#fef3c7", AMBER[1]), text(335, 403, "2 cm", 20, bold=True), left(78, 442, "Apply to", 20), rect(290, 420, 180, 32), left(302, 443, "Selected text", 20, bold=True)])
+    write("unequal-columns", "Left, two columns with different widths, 10 centimeters and 5 centimeters, with 1 centimeter between them. The widths and the spacing together must be the width of the text, 16 centimeters. Right, a column break moves the heading to the top of the second column", [
+        head("Your own widths, your own break"), sheet(24, 60, 288, 250, True), *rows(40, 86, 162, 12, 18, sw=4), *rows(222, 86, 74, 12, 18, sw=4), text(121, 336, "10 cm", 20, bold=True), text(259, 336, "5 cm", 20, bold=True), sheet(328, 60, 288, 250, True), *rows(344, 86, 122, 5, 18, sw=4), line(344, 176, 466, 176, WB, 3, "3 5"), text(405, 200, "Column Break", 17, fill=WB), left(484, 96, "Next part", 20, bold=True), *rows(484, 116, 116, 9, 18, sw=4), arrow("M475 176V108", width=3),
+        text(472, 336, "starts at the top", 20, bold=True), box(24, 360, 592, 96, AMBER), left(44, 396, "10 cm + 1 cm space + 5 cm = 16 cm", 24, bold=True), left(44, 432, "It must fit between the margins.", 21)])
+    write("one-landscape-page", "Three pages. Page 1 is portrait, page 2 is landscape with a wide table, page 3 is portrait again. A next page section break stands before and after the landscape page", [
+        head("One wide page in the middle"), sheet(24, 120, 130, 184), *rows(38, 146, 102, 9, 17, sw=4), sheet(228, 146, 184, 130, True), *[rect(242 + a * 39, 164 + b * 24, 39, 24) for a in range(4) for b in range(4)], sheet(486, 120, 130, 184), *rows(500, 146, 102, 9, 17, sw=4),
+        line(191, 92, 191, 322, WB, 4, "5 7"), line(449, 92, 449, 322, WB, 4, "5 7"), text(89, 336, "portrait", 20, bold=True), text(320, 336, "landscape", 20, bold=True), text(551, 336, "portrait", 20, bold=True), text(191, 78, "break", 19, fill=WB, bold=True), text(449, 78, "break", 19, fill=WB, bold=True),
+        *card(24, 362, 592, 94, BLUE, "Two breaks: Section Breaks > Next Page", "One before the wide page, and one after it.")])
+    write("margins-and-gutter", "Two pages of a booklet that are joined at the left. Without a gutter, some letters disappear in the join. With a gutter of 1 centimeter there is extra space at the edge where the pages are joined", [
+        head("The gutter keeps the text visible"), text(165, 80, "No gutter", 22, bold=True), text(475, 80, "Gutter: 1 cm", 22, bold=True), sheet(40, 94, 250, 260), f'<rect x="40" y="94" width="46" height="260" fill="{GREY[0]}" stroke="{LINE}" stroke-width="2"/>', *rows(66, 124, 196, 12, 19, sw=4), sheet(350, 94, 250, 260, True), f'<rect x="350" y="94" width="46" height="260" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="2"/>', *rows(422, 124, 150, 12, 19, sw=4),
+        *[rect(x + 14, y, 18, 6, INK, INK, 1, 0) for x in (40, 350) for y in (150, 296)], left(56, 386, "Text is lost in the join.", 20), cross(264, 372, 1), left(366, 386, "All the text is there.", 20), tick(564, 380), text(320, 440, "Word adds the gutter to the left margin.", 21, bold=True)])
+
+
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_")]:
         f()

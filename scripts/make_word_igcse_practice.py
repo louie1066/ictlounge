@@ -354,6 +354,13 @@ def section_2():
     build(step["finish"], "Pinewood Treehouses (model answer)", "section-2-model-answer.docx")
 
 
+def section_3():
+    """Rooftop Bees, before and after."""
+    step = exam(3)
+    build(step["doc"], "Rooftop Bees (practice)", "section-3-practice.docx")
+    build(step["finish"], "Rooftop Bees (model answer)", "section-3-model-answer.docx")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()

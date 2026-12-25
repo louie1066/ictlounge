@@ -9,11 +9,12 @@ from make_word_igcse_diagrams import ALT
 
 WC = Path(__file__).resolve().parent.parent / "content" / "word-igcse"
 B = "../word-course/"
-BUILT = {1: "section-1-set-up-the-document", 2: "section-2-house-styles"}   # section number -> its picture
+BUILT = {1: "section-1-set-up-the-document", 2: "section-2-house-styles", 3: "section-3-columns-and-breaks"}   # section number -> its picture
 HALF = set()   # sections with lessons but no notes page and practice files yet
 PRACTICE = {   # section number -> (practice file, files to import, text)
     1: ("cave.rtf", [], "It is the source file of the exam task in this section, before any change."),
     2: ("section-2-practice.docx", [], "It is the document of the exam task in this section, before any change."),
+    3: ("section-3-practice.docx", [], "It is the newsletter of the exam task in this section, before any change."),
 }
 SECTIONS = [
     ("Set Up the Document", "Open the source file, save it as the right type, and add automatic headers, footers and page numbers."),
