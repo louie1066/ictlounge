@@ -5047,8 +5047,9 @@ body.pp-dragging { cursor: grabbing; user-select: none; -webkit-user-select: non
 .nt-boxhead label { margin: 0; }
 .nt-conv .nt-big { font-family: Consolas, monospace; font-size: 1.2rem; }
 .nt-conv .nt-one { min-height: 0; }
-.nt-conv input.nt-big { min-height: 3.5rem; font-size: 1.6rem; font-weight: 700; border: 3px solid var(--accent-cyan); border-radius: 10px; }
-.nt-conv input.nt-big:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
+.nt-conv [data-input] { min-height: 3.5rem; font-size: 1rem; border: 3px solid var(--accent-cyan); border-radius: 10px; }
+.nt-conv [data-input]:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 3px; }
+.nt-conv textarea[data-input] { min-height: 7rem; }
 /* Phones: tighter result table, so the Copy buttons stay on screen. */
 @media (max-width: 479.98px) {
   .nt-results :is(th, td) { padding: 6px 5px; font-size: 0.875rem; }
