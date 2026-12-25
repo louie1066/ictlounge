@@ -1880,9 +1880,9 @@
     // The yellow box for PHP: why the run was ended, or the errors PHP found, or tips for mistakes that give no error (not counted)
     function showPhpHelp() {
       var r = phpLast || { errors: [] }, site = getSite(), list = [], tips = false;
-      if (r.ended) { if (r.ended !== "stopped" && r.ended !== "engine") { list = [{ line: 0, html: PR.ENDED[r.ended] }].concat(PR.tips(site[mainName], undefined, true).slice(0, 2)); } }
+      if (r.ended) { if (r.ended !== "stopped" && r.ended !== "engine") { list = [{ line: 0, html: PR.ENDED[r.ended] }].concat(PR.tips(site[mainName], undefined, true, site).slice(0, 2)); } }
       else if (r.errors.length) { list = PR.help(r.errors, site); }
-      else { list = PR.tips(site[mainName], r.html).slice(0, 3); tips = true; }
+      else { list = PR.tips(site[mainName], r.html, false, site).slice(0, 3); tips = true; }
       helpList.textContent = "";
       errorLines = tips ? [] : list.filter(function (p) { return (p.file || mainName) === cur; }).map(function (p) { return p.line; }).filter(Boolean);
       paint();

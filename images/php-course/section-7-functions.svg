@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A function called half is a machine. The number 20 goes in on the left, and the number 10 comes out on the right.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <circle cx="66" cy="156" r="42" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="66" y="169" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700">20</text>
+  <path d="M114 156H146" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="154" y="62" width="172" height="180" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="240" y="104" font-size="32" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">half()</text>
+  <rect x="174" y="126" width="132" height="86" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="240" y="180" font-size="28" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">$p / 2</text>
+  <path d="M332 156H364" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <circle cx="414" cy="156" r="42" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="414" y="169" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700">10</text>
+  <text x="240" y="306" font-size="24" text-anchor="middle" fill="#475569" font-weight="700">Your own command</text>
+</svg>

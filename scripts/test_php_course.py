@@ -14,11 +14,11 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-RUN = """([code, checks]) => new Promise(done => {
-  const job = { files: { 'index.php': code }, main: 'index.php' };
+RUN = """([code, checks, more]) => new Promise(done => {
+  const job = { files: { 'index.php': code, ...more }, main: 'index.php' };
   PhpRun.run(job, r => {
     if (!checks) { done(r); return; }
-    PhpRun.mark(checks, job, r, HtmlCourse.runChecks, m => done({ ...r, marks: m.map(x => x.ok), help: PhpRun.help(r.errors, job.files), tips: PhpRun.tips(code, r.ended ? undefined : r.html, !!r.ended) }));
+    PhpRun.mark(checks, job, r, HtmlCourse.runChecks, m => done({ ...r, marks: m.map(x => x.ok), help: PhpRun.help(r.errors, job.files), tips: PhpRun.tips(code, r.ended ? undefined : r.html, !!r.ended, job.files) }));
   });
 })"""
 
@@ -26,6 +26,17 @@ RUN = """([code, checks]) => new Promise(done => {
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def others(step, *keys):
+    """The other files of a step, such as header.php (Section 7 on): from the first of these keys that it has."""
+    return {name: "\n".join(body) for name, body in next((step[k] for k in keys if step.get(k)), {}).items()}
+
+
+def levels_of(step):
+    """The errors that an example should give: none, one, or a list (include gives two warnings)."""
+    e = step.get("error") or []
+    return e if isinstance(e, list) else [e]
 
 
 def main(numbers):
@@ -47,11 +58,11 @@ def main(numbers):
                 for k, s in enumerate(lesson["steps"], 1):
                     where = f"{lesson['id']} step {k}"
                     if s["type"] == "code":
-                        r = page.evaluate(RUN, ["\n".join(s["starter"]), s["checks"]])
+                        r = page.evaluate(RUN, ["\n".join(s["starter"]), s["checks"], others(s, "files")])
                         if all(r["marks"]):
                             say(where, "the starter passes")
                         print("  starter", where, "|", " / ".join(f"line {h['line']}: {h['html']}" for h in r["help"] or r["tips"]))
-                        r = page.evaluate(RUN, ["\n".join(s["solution"]), s["checks"]])
+                        r = page.evaluate(RUN, ["\n".join(s["solution"]), s["checks"], others(s, "solution_files", "files")])
                         if not all(r["marks"]):
                             say(where, f"the solution fails: {[c['label'] for c, ok in zip(s['checks'], r['marks']) if not ok]} {r['html']!r}")
                         if r["tips"]:
@@ -59,23 +70,23 @@ def main(numbers):
                         count += 2
                     elif s.get("code") and s["type"] in ("learn", "quiz", "fill") and not (s["type"] == "fill" and "<?php" not in "".join(s["code"])):
                         code = "\n".join(s["code"]).replace("[[", "").replace("]]", "")
-                        r = page.evaluate(RUN, [code, None])
+                        r = page.evaluate(RUN, [code, None, others(s, "files", "test_files")])   # test_files: for a fill step, which has no file tabs
                         count += 1
                         levels = [e["level"] for e in r["errors"]]
-                        if levels != ([s["error"]] if s.get("error") else []) or r["ended"] != s.get("ended", ""):
+                        if levels != levels_of(s) or r["ended"] != s.get("ended", ""):
                             say(where, f"errors {levels} {r['ended']} in {code!r}")
                         if s.get("sent") is not None and r["html"] != s["sent"]:
                             say(where, f"sent {r['html']!r}, not {s['sent']!r}")
             for c in importlib.import_module(f"make_php_notes{n}").concepts:
                 ex = c["example"]
-                r = page.evaluate(RUN, ["\n".join(ex["code"]), None])
-                if [e["level"] for e in r["errors"]] != ([ex["error"]] if ex.get("error") else []) or ex.get("sent", r["html"]) != r["html"]:
+                r = page.evaluate(RUN, ["\n".join(ex["code"]), None, others(ex, "files")])
+                if [e["level"] for e in r["errors"]] != levels_of(ex) or ex.get("sent", r["html"]) != r["html"]:
                     say(f"notes {c['id']} example", r)
                 for t in c["practice"]:
-                    a, b = (page.evaluate(RUN, ["\n".join(t[key]), None]) for key in ("starter", "solution"))
+                    a, b = (page.evaluate(RUN, ["\n".join(t[key]), None, others(t, *more)]) for key, more in (("starter", ("files",)), ("solution", ("solution_files", "files"))))
                     if b["errors"] or b["ended"]:
                         say(f"notes {c['id']} {t['title']}", b["errors"])
-                    if t["starter"] == t["solution"]:
+                    if t["starter"] == t["solution"] and t.get("files") == t.get("solution_files"):
                         say(f"notes {c['id']} {t['title']}", "nothing to do")
                     count += 2
                 count += 1
