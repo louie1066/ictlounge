@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The plan for Move and fire. 1, lines 20 to 45 read the keys and move the ship. 2, line 50 rubs out the old ship. 3, lines 55 to 57 fire the laser. 4, lines 58 and 59 move the laser. 5, lines 60 and 61 draw the ship and the laser. Line 65 waits, and line 70 goes back to line 20.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.75" markerHeight="3.75" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s457" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.57" markerHeight="4.57" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: Move and fire</text>
   <rect x="44" y="62" width="270" height="58" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
@@ -9,20 +9,20 @@
   <rect x="44" y="136" width="270" height="58" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
   <text x="179" y="162" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Rub out the old ship</text>
   <text x="179" y="185" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">line 50</text>
-  <path d="M179 121V133" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a)"/>
+  <path d="M179 121V133" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a-s457)"/>
   <rect x="44" y="210" width="270" height="58" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
   <text x="179" y="236" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Space: fire</text>
   <text x="179" y="259" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 55 to 57</text>
-  <path d="M179 195V207" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a)"/>
+  <path d="M179 195V207" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a-s457)"/>
   <rect x="44" y="284" width="270" height="58" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="179" y="310" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4. Move the laser</text>
   <text x="179" y="333" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 58 and 59</text>
-  <path d="M179 269V281" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a)"/>
+  <path d="M179 269V281" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a-s457)"/>
   <rect x="44" y="358" width="270" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="179" y="384" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">5. Draw ship and laser</text>
   <text x="179" y="407" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 60 and 61</text>
-  <path d="M179 343V355" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a)"/>
-  <path d="M44 387H18V91H38" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M179 343V355" fill="none" stroke="#475569" stroke-width="2.3" marker-end="url(#a-s457)"/>
+  <path d="M44 387H18V91H38" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
   <text x="179" y="444" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 65 waits. Line 70 goes</text>
   <text x="179" y="466" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">back to line 20.</text>
   <rect x="340" y="62" width="280" height="354" rx="12" fill="#1e293b"/><rect x="350" y="72" width="260" height="334" fill="#000000"/>

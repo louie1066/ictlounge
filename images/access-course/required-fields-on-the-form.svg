@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>Species is a required field. The form on the left has no box for Species, so Access stops the new record. The form on the right has boxes for Name and Species, so Access saves the record</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Put every required field on the form</text>
   <text x="320" y="74" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">In the table, Species is required.</text>
@@ -26,7 +26,7 @@
   <rect x="448" y="250" width="80" height="44" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
   <text x="457" y="280.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
   <path d="M160 268V322" fill="none" stroke="#b91c1c" stroke-width="4" marker-end="url(#a)"/>
-  <path d="M480 318V330" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M480 318V330" fill="none" stroke="#15803d" stroke-width="2.9" marker-end="url(#a-s362)"/>
   <rect x="16" y="336" width="288" height="124" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
   <text x="160" y="374" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Not saved</text>
   <text x="160" y="408" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Species is empty, and</text>

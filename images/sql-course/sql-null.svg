@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>NULL is an empty value. Of three customers, Ava has no city, so her city is NULL. WHERE city IS NULL finds Ava. WHERE city = NULL finds no rows at all</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s406" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.06" markerHeight="4.06" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NULL: an empty value</text>
   <rect x="100" y="56" width="320" height="160" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
@@ -19,7 +19,7 @@
   <path d="M100 136H420" stroke="#cbd5e1" stroke-width="1.5"/>
   <path d="M100 176H420" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="450" y="158" font-size="19" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">nothing stored</text>
-  <path d="M446 152H428" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M446 152H428" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="20" y="236" width="290" height="40" rx="10" fill="#0b1220"/>
   <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8 182.2 193.6 205.0 216.4 227.8" y="262.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">WHERE </tspan><tspan fill="#e2e8f0">city </tspan><tspan fill="#93c5fd">IS NULL</tspan></text>
   <rect x="20" y="290" width="290" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>

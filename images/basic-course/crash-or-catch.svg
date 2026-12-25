@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>Line 1110 asks if k is less than 3. If no, it is an astronaut: line 1120 adds 1 to saved, and line 1130 jumps to line 1200. If yes, it is a crash: lines 1140 to 1170 take a life and make the border red. Then line 1200 empties the place.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.75" markerHeight="3.75" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 1110 chooses the path</text>
   <rect x="200" y="64" width="240" height="62" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="320" y="103" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is k less than 3?</text>
-  <path d="M240 126V170H160V190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
-  <path d="M400 126V170H480V190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M240 126V170H160V190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
+  <path d="M400 126V170H480V190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
   <text x="170" y="160" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
   <text x="472" y="160" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
   <rect x="30" y="196" width="260" height="138" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
@@ -29,8 +29,8 @@
   <text x="508" y="258" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 1140 to 1170</text>
   <text x="480" y="292" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">lives=lives-1</text>
   <text x="480" y="322" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">red border</text>
-  <path d="M160 334V372H250V388" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
-  <path d="M480 334V372H390V388" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M160 334V372H250V388" fill="none" stroke="#475569" stroke-width="3.8" marker-end="url(#a-s362)"/>
+  <path d="M480 334V372H390V388" fill="none" stroke="#475569" stroke-width="3.8" marker-end="url(#a-s362)"/>
   <rect x="170" y="394" width="300" height="62" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="320" y="433" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 1200: empty the place</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The formula =RANDARRAY(5,1,1,6,TRUE) in five parts: 5 rows, 1 column, smallest 1, biggest 6, and TRUE for whole numbers. Five dice show the results</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s406" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.06" markerHeight="4.06" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Five throws of a dice</text>
   <rect x="20" y="70" width="600" height="66" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
@@ -9,27 +9,27 @@
   <text x="75.2" y="196" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
   <text x="75.2" y="228" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">rows</text>
   <text x="75.2" y="254" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve"></text>
-  <path d="M75.2 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M75.2 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="142.4" y="162" width="110.4" height="110" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
   <text x="197.6" y="196" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
   <text x="197.6" y="228" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">column</text>
   <text x="197.6" y="254" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve"></text>
-  <path d="M197.6 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M197.6 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="264.8" y="162" width="110.4" height="110" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
   <text x="320.0" y="196" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
   <text x="320.0" y="228" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">smallest</text>
   <text x="320.0" y="254" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">number</text>
-  <path d="M320.0 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M320.0 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="387.2" y="162" width="110.4" height="110" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
   <text x="442.4" y="196" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">6</text>
   <text x="442.4" y="228" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">biggest</text>
   <text x="442.4" y="254" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">number</text>
-  <path d="M442.4 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M442.4 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="509.6" y="162" width="110.4" height="110" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
   <text x="564.8" y="196" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">TRUE</text>
   <text x="564.8" y="228" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">whole</text>
   <text x="564.8" y="254" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">numbers</text>
-  <path d="M564.8 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M564.8 160V142" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="64" y="304" width="80" height="80" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
   <circle cx="83" cy="323" r="7.5" fill="#1e293b"/>
   <circle cx="125" cy="323" r="7.5" fill="#1e293b"/>

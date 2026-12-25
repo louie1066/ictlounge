@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The program 10 PRINT "Hi", 20 GO TO 10. An arrow goes from line 20 back to line 10. The screen fills with Hi, row after row.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s438" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.38" markerHeight="4.38" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GO TO jumps back</text>
   <rect x="70" y="110" width="260" height="129" rx="8" fill="#0b1220"/>
   <text x="94" y="162.0" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"Hi"</tspan></text>
   <text x="94" y="202.6" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">GO TO</tspan><tspan fill="#f8fafc"> 10</tspan></text>
-  <path d="M70 194H34V146H60" fill="none" stroke="#6d28d9" stroke-width="6" marker-end="url(#a)"/>
+  <path d="M70 194H34V146H60" fill="none" stroke="#6d28d9" stroke-width="6" marker-end="url(#a-s438)"/>
   <text x="190" y="280" font-size="23" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Line 20 sends BASIC</text>
   <text x="190" y="310" font-size="23" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">back to line 10.</text>
   <path d="M344 160H404" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>Line 1620 asks if lasers is 2. If no, the player gets the double laser. If yes, the player gets the shield.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.75" markerHeight="3.75" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which power-up do you get?</text>
   <rect x="180" y="64" width="280" height="62" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="320" y="103" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is lasers equal to 2?</text>
-  <path d="M240 126V170H160V190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
-  <path d="M400 126V170H480V190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M240 126V170H160V190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
+  <path d="M400 126V170H480V190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
   <text x="170" y="160" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
   <text x="472" y="160" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
   <rect x="24" y="196" width="272" height="180" rx="10" fill="#000000"/>

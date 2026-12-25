@@ -3,6 +3,8 @@
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
+    </marker><marker id="arr-s361" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.61" markerHeight="3.61" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
     </marker>
   </defs>
   <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
@@ -28,12 +30,12 @@
   <rect x="18" y="222" width="22" height="3" fill="#EF5D15"/>
   <text x="52" y="231" font-size="17" fill="#1f2937">Scanner</text>
   <!-- Computer in the middle -->
-  <path d="M 142 150 L 160 150" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <path d="M 142 150 L 160 150" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr-s361)"/>
   <rect x="164" y="104" width="72" height="92" rx="10" fill="#fde68a" stroke="#8a5a00" stroke-width="2.5"/>
   <rect x="176" y="116" width="48" height="30" rx="3" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
   <circle cx="200" cy="168" r="6" fill="#8a5a00"/>
   <text x="200" y="224" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">PC</text>
-  <path d="M 240 150 L 258 150" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <path d="M 240 150 L 258 150" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr-s361)"/>
   <!-- Output column -->
   <rect x="262" y="12" width="132" height="276" rx="10" fill="#dfe7ef" stroke="#EF5D15" stroke-width="2.5"/>
   <rect x="262" y="12" width="132" height="40" rx="10" fill="#EF5D15"/><rect x="262" y="36" width="132" height="16" fill="#EF5D15"/>

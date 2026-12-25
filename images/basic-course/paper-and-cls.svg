@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>Two screens after PAPER 1. Without CLS, only the squares behind the new text are blue. With CLS after PAPER, the whole screen is blue.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s425" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.25" markerHeight="4.25" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">CLS fills the screen with the paper</text>
   <text x="162" y="88" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Without CLS</text>
@@ -8,7 +8,7 @@
   <text x="36" y="144.0" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PAPER</tspan><tspan fill="#f8fafc"> 1</tspan></text>
   <text x="36" y="178.8" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">INK</tspan><tspan fill="#f8fafc"> 7</tspan></text>
   <text x="36" y="213.6" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"Hello"</tspan></text>
-  <path d="M162 282V304" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M162 282V304" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s425)"/>
   <rect x="52" y="314" width="220" height="124" rx="10" fill="#1e293b"/>
   <rect x="60" y="322" width="204" height="108" fill="#cdcdcd"/>
   <rect x="70" y="332" width="184" height="88" fill="#cdcdcd"/>
@@ -20,7 +20,7 @@
   <text x="351" y="178.8" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">INK</tspan><tspan fill="#f8fafc"> 7</tspan></text>
   <text x="351" y="213.6" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">25</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">CLS</tspan></text>
   <text x="351" y="248.39999999999998" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"Hello"</tspan></text>
-  <path d="M477 282V304" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M477 282V304" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s425)"/>
   <rect x="367" y="314" width="220" height="124" rx="10" fill="#1e293b"/>
   <rect x="375" y="322" width="204" height="108" fill="#cdcdcd"/>
   <rect x="385" y="332" width="184" height="88" fill="#0000cd"/>

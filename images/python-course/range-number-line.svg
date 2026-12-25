@@ -21,13 +21,13 @@
   <text x="526" y="210" font-size="28" text-anchor="middle" fill="#475569">7</text>
   <circle cx="594" cy="200" r="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/>
   <text x="594" y="210" font-size="28" text-anchor="middle" fill="#475569">8</text>
-  <path d="M118 150V164" stroke="#15803d" stroke-width="4" marker-end="url(#rl-a)"/>
+  <path d="M118 150V164" stroke="#15803d" stroke-width="3.1" marker-end="url(#rl-a-s363)"/>
   <text x="118" y="136" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700">start</text>
-  <path d="M458 150V164" stroke="#b91c1c" stroke-width="4" marker-end="url(#rl-b)"/>
+  <path d="M458 150V164" stroke="#b91c1c" stroke-width="3.1" marker-end="url(#rl-b-s363)"/>
   <text x="458" y="136" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700">stop</text>
   <defs>
-    <marker id="rl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
-    <marker id="rl-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
+    <marker id="rl-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="rl-a-s363" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.63" markerHeight="3.63" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+    <marker id="rl-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="rl-b-s363" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.63" markerHeight="3.63" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker>
   </defs>
   <text x="320" y="320" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700">The loop uses 1, 2, 3, 4, 5</text>
   <text x="320" y="372" font-size="28" text-anchor="middle" fill="#b91c1c" font-weight="700">It stops before 6, so 6 is not used</text>

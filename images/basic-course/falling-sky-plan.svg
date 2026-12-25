@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The plan for Falling sky. The loop has four parts: 1, read the keys and move the ship. 2, move the laser. 3, move the falling things. 4, draw the ship, wait and go back to part 1. The screen shows a red meteor, a green alien and a yellow astronaut above a white ship with a laser.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s357" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.57" markerHeight="3.57" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.75" markerHeight="3.75" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: Falling sky</text>
   <rect x="44" y="66" width="252" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
@@ -9,16 +9,16 @@
   <rect x="44" y="158" width="252" height="70" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
   <text x="170" y="189" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Move the laser</text>
   <text x="170" y="215" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 340 to 395</text>
-  <path d="M170 136V153" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M170 136V153" fill="none" stroke="#475569" stroke-width="4.2" marker-end="url(#a-s357)"/>
   <rect x="44" y="250" width="252" height="70" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
   <text x="170" y="281" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Move the things</text>
   <text x="170" y="307" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 400 to 620</text>
-  <path d="M170 228V245" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M170 228V245" fill="none" stroke="#475569" stroke-width="4.2" marker-end="url(#a-s357)"/>
   <rect x="44" y="342" width="252" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="170" y="373" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4. Draw the ship</text>
   <text x="170" y="399" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 630 to 680</text>
-  <path d="M170 320V337" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
-  <path d="M44 377H18V101H38" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M170 320V337" fill="none" stroke="#475569" stroke-width="4.2" marker-end="url(#a-s357)"/>
+  <path d="M44 377H18V101H38" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
   <text x="170" y="446" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 700 waits. Line 710 goes</text>
   <text x="170" y="468" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">back to part 1.</text>
   <rect x="322" y="66" width="300" height="350" rx="12" fill="#1e293b"/><rect x="332" y="76" width="280" height="330" fill="#000000"/>
