@@ -6923,7 +6923,7 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
                     "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption", "table", "tables",
                     "page", "page_break", "page_breaks", "contents", "printed", "pdf"}
-WORD_MORE_CHECKS = {"header_part", "file", "opened", "margins_are", "evidence", "previewed", "style_def", "style_used", "section", "break_before", "breaks", "para", "order", "table_is", "pic_is"}   # only for Word for IGCSE ICT: MORE.checks in js/word-igcse.js
+WORD_MORE_CHECKS = {"header_part", "file", "opened", "margins_are", "evidence", "previewed", "style_def", "style_used", "section", "break_before", "breaks", "para", "order", "table_is", "pic_is", "bookmark", "link", "tried", "flows"}   # only for Word for IGCSE ICT: MORE.checks in js/word-igcse.js
 WORD_PAGE_KEYS = {"size", "orient", "margins", "header", "header_align", "footer", "footer_align", "number", "pages"}
 WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
 WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title", "Caption"}
@@ -7981,7 +7981,9 @@ def word_list_marks(paras):
 
 def word_pic(look):
     """A picture on a Word Basic page, from its look ("p:frog;8;6;line;0,0,0,0;alt"): the same HTML as picHtml() in js/word-course.js."""
-    name, w, h, wrap, crop, alt = look[2:].split(";")
+    name, w, h, wrap, crop, alt = look[2:].split(";")[:6]
+    if name not in WORD_PICS:   # Word for IGCSE ICT: its page draws the pictures itself. This is only for a browser with no JavaScript
+        return f'<img src="../images/word-igcse/pic-{name}.svg" alt="{esc(unquote(alt))}" width="{round(float(w) * 38)}" height="{round(float(h) * 38)}">' if (ROOT / "images" / "word-igcse" / f"pic-{name}.svg").exists() else ""
     left, top, right, bottom = (float(x) for x in crop.split(","))
     a, b = 1 - (left + right) / 100, 1 - (top + bottom) / 100
     alt = "" if alt == "%" else unquote(alt) or f"{WORD_PICS[name]} (this picture has no alt text)"

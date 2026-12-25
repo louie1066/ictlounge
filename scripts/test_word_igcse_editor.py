@@ -40,6 +40,7 @@ async def run(pg, acts, ph=False):
             elif k == "put": await pg.fill(box + ".wd-find-put", v)
             elif k == "tick": await pg.locator(box).get_by_label(v).click()
             elif k == "w": e = pg.locator(CUR + ".wd-tabbars input[type=number]").first; await e.fill(v); await e.press("Enter")
+            elif k == "altt": await pg.fill(box + "textarea", v)
             elif k == "js": await pg.evaluate(v)
         except Exception as e:
             print("   cannot do", a, str(e).split("\n")[0][:160]); return
@@ -105,6 +106,23 @@ JOBS[5] = [("a-table-from-a-csv-file", 5, ["sel: 8.75", "t:,8.75", "c:all", "c:t
            ("table-style-and-space-below", 6, [*cell("Day"), *pick("Table"), *style("LC-Table"), *cell("Day"), *pick("Row"), "c:shading", "b:Light Blue", "c:bold", "sel:Children", "k:ArrowLeft", *pbox(sb=15)]),
            ("section-5-quiz-and-exam-task", 9, ["p:4", "c:insfile", "b:kites", "c:totable", "B:OK", *cell("Box kites"), "c:below", *typed("Knots", "14:00", "20"), *tsort((2, "num", "up")), *cell("Knots"), *pick("Table"), *style("KF-Table"), *cell("Knots"), *lines(2.25, 0.5), *cell("Time"), *pick("Row"), "c:shading", "b:Light Grey", *cell("Knots"), "c:fit", "b:AutoFit Window",
              "sel:All the", "k:ArrowLeft", *pbox(sb=12), "sel:2 of old", *["k:Shift+ArrowLeft"] * 7, "c:sup", "c:find", "find:workshop", "put:lesson", "tick:Match case", "b:Replace All", "b:Close", *save("KITES")])]
+def pics(n): return ["c:pic", f"b:{n}"]
+def size(lock=True, **v): return ["c:picsize", *([] if lock else ["x:lock"]), *[y for k, x in v.items() for y in (f"f:{k}={x}", "k:Tab")][:-1], "B:OK"]
+def wrap(k): return ["c:picwrap", f"b:{k}"]
+def place(**v): return ["c:position", *[f"f:{k}={x}" for k, x in v.items()], "B:OK"]
+def corr(b, k): return ["c:corrections", f"f:br={b}", f"f:ct={k}", "B:OK"]
+def alt(t): return ["c:alt", f"altt:{t}", "b:Done"]
+def turn(k): return ["c:rotate", f"b:{k}"]
+def panel(what, *on): return ["c:pane", *[f"tick:{o}" for o in on], f"b:{what}", "b:Close"]
+JOBS[6] = [("insert-and-resize-a-picture", 5, ["pic:0", *size(False, w=6, h=4)]), ("insert-and-resize-a-picture", 6, ["p:1", *pics("tower"), *size(h=5), *alt("A tall clock tower"), "p:4", *pics("tram"), *size(False, w=6, h=3), *alt("A red river tram")]),
+           ("rotate-and-flip-a-picture", 5, ["pic:0", *turn("Rotate Right"), *turn("Rotate Right"), *turn("Flip Hor")]), ("rotate-and-flip-a-picture", 6, ["pic:0", *size(w=5, r=10), *turn("Flip Hor")]),
+           ("wrap-text-around-a-picture", 5, ["pic:0", *wrap("Square"), *size(w=3.5)]), ("wrap-text-around-a-picture", 6, ["pic:0", *size(w=3), *wrap("Tight"), "pic:1", *size(w=6), *wrap("Top")]),
+           ("line-up-a-picture", 5, ["pic:0", *wrap("Square"), *place(ha="right", hr="margin", vp=0)]), ("line-up-a-picture", 6, ["pic:0", *size(w=3.2), *wrap("Tight"), *place(ha="left", hr="column", vp=0)]),
+           ("brightness-and-contrast", 6, ["pic:0", *corr(40, 20), *size(h=4), "pic:1", *corr(-20, 0), *size(h=4)]),
+           ("shapes-text-boxes-and-groups", 5, [*panel("Bring to Front", "Text Box"), *panel("Group", "Text Box", "Oval")]),
+           ("shapes-text-boxes-and-groups", 6, ["sel:This", "k:ArrowLeft", "c:shapes", "b:Star", "c:fill", "b:Yellow", "c:words", "f:t=New", "B:OK", *place(ha="abs", hp=11, vp=0.5), "sel:This", "k:ArrowLeft", "c:textbox", "f:t=Moon clock", "B:OK", *place(ha="abs", hp=11, vp=4), *panel("Group", "Star", "Text Box")]),
+           ("charts-extracts-and-screenshots", 5, ["pic:0", *size(False, w=9, h=5.4), *wrap("Top"), *place(ha="center")]), ("charts-extracts-and-screenshots", 6, ["p:2", "c:excel", "b:The chart", *size(w=7), "p:4", "c:excel", "b:The cells", "p:11", "c:shot", "b:Screenshot", *size(w=8)]),
+           ("section-6-quiz-and-exam-task", 9, [*margins(2, 2, 2, 2), "sel:Our red", "k:ArrowLeft", *pics("balloon"), *size(w=4.5, r=5), *turn("Flip Hor"), *wrap("Square"), *place(ha="right", hr="margin", vp=0), *corr(20, 20), *alt("A red and yellow balloon"), "sel:Saturday evening", "c:bold", "c:underline", *save("BALLOON")])]
 async def main():
     bad = n = 0
     async with async_playwright() as p:

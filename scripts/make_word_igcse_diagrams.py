@@ -264,6 +264,103 @@ def section_5():
         *card(372, 62, 244, 190, BLUE, "Click under it", "A table has no setting", "for the space under it.", "Click in the paragraph", "after the table."), *card(372, 268, 244, 192, GREEN, "Before: 12 pt", "Open the Paragraph", "box. Type 12 at Before.", "Do not press Enter:", "an empty line is wrong.")])
 
 
+def use(name, x, y, w, h, more=""):
+    """A picture of images/word-igcse/pic-....svg inside a diagram."""
+    import re
+    from pathlib import Path
+    src = (Path(__file__).resolve().parent.parent / "images" / "word-igcse" / f"pic-{name}.svg").read_text(encoding="utf-8")
+    box, inner = re.search(r'viewBox="([^"]+)"', src).group(1), re.search(r"<svg[^>]*>(.*)</svg>", src, re.S).group(1)
+    return f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{box}" preserveAspectRatio="none" {more}>{inner}</svg>'
+
+
+def section_6():
+    pic("section-6-images-and-other-objects", "A page with text around a picture of a clock tower on the right, and a round watch below", [
+        sheet(60, 14, 360, 312, True), text(240, 52, "The Tower Clock", 25, bold=True), *rows(82, 84, 176, 6, 24, sw=6), use("tower", 276, 74, 118, 157), *rows(180, 252, 214, 3, 24, sw=6), use("watch", 84, 226, 80, 80)])
+    write("exact-size", "Three pictures of a tram. The first has its first size. The second is smaller, with the same proportions. The third is stretched. Below, the Size box with Width 4.5 and Lock aspect ratio ticked", [
+        head("Change the size, not the shape"), use("tram", 24, 74, 240, 160), text(144, 262, "9 cm x 6 cm", 21, bold=True), use("tram", 296, 154, 120, 80), text(356, 262, "4.5 x 3", 21, bold=True), tick(356, 126), use("tram", 460, 94, 70, 140), text(495, 262, "stretched", 21, bold=True), cross(570, 150),
+        rect(24, 290, 592, 170, "#f8fafc", WB, 3, 8), left(44, 324, "Layout: Size", 21, bold=True), left(44, 368, "Width:", 20), rect(120, 342, 130, 38, "#dbeafe", WB), left(134, 368, "4.5 cm", 20, bold=True), left(300, 368, "Height:", 20), rect(384, 342, 130, 38), left(398, 368, "3 cm", 20),
+        rect(44, 404, 26, 26, "#dbeafe", WB), '<path d="M49 417l6 7l11 -14" fill="none" stroke="#1d4ed8" stroke-width="4"/>', left(84, 424, "Lock aspect ratio: the other side follows", 20)])
+    g = lambda t: f'transform="{t}"'   # noqa: E731
+    def turned(name, x, y, w, h, how):
+        return f'<g transform="translate({x} {y}) {how}">' + use(name, -w / 2, -h / 2, w, h) + "</g>"
+    write("rotate-and-flip", "A tram that drives to the right. Flip Horizontal: it drives to the left, and its words are mirrored. Flip Vertical: it is upside down. Rotate Right 90 degrees: it points down", [
+        head("Rotate turns. Flip makes a mirror picture."), use("tram", 24, 66, 180, 120), text(114, 212, "the first picture", 20, bold=True), turned("tram", 320, 126, 180, 120, "scale(-1 1)"), text(320, 212, "Flip Horizontal", 20, bold=True), turned("tram", 526, 126, 180, 120, "scale(1 -1)"), text(526, 212, "Flip Vertical", 20, bold=True),
+        turned("tram", 100, 338, 180, 120, "rotate(90)"), text(100, 456, "Rotate Right 90\u00b0", 20, bold=True), *card(204, 246, 412, 100, BLUE, "Rotate", "The picture turns like a wheel.", "Type any angle in the Size box."), *card(204, 358, 412, 104, GREEN, "Flip", "Left and right, or top and bottom, change", "places. Words in the picture are mirrored.")])
+    p = [head("How does the text go around it?")]
+    for k, (n, y1) in enumerate([("In Line", 0), ("Square", 1), ("Tight", 2), ("Top and Bottom", 3)]):
+        x = 20 + k * 152
+        p += [sheet(x, 64, 144, 190), text(x + 72, 282, n, 19, bold=True)]
+        if k == 0:
+            p += [*rows(x + 14, 84, 116, 1, 20, 116, 5), use("watch", x + 14, 98, 56, 56), line(x + 78, 151, x + 130, 151, "#94a3b8", 5), *rows(x + 14, 176, 116, 4, 20, sw=5)]
+        elif k == 3:
+            p += [*rows(x + 14, 84, 116, 2, 20, 116, 5), use("watch", x + 44, 116, 56, 56), *rows(x + 14, 192, 116, 3, 20, sw=5)]
+        else:
+            sides = [0] * 8 if k == 1 else [0, 6, 0, 0, 0, 0, 0, 0]
+            import math
+            for j in range(8):
+                yy = 84 + j * 21
+                hit = 112 < yy < 196 if k == 1 else 116 < yy < 190
+                cut_ = x + 14
+                if hit:
+                    cut_ = x + 86 if k == 1 else x + 48 + math.sqrt(max(0, 36 ** 2 - (yy - 153) ** 2)) + 8
+                p.append(line(cut_, yy, x + 130, yy, "#94a3b8", 5))
+            p.append(use("watch", x + 14, 119, 68, 68))
+    p += [*card(24, 308, 288, 152, BLUE, "Square and Tight", "The text is beside the", "picture. Tight follows", "its shape."), *card(328, 308, 288, 152, GREEN, "Top and Bottom", "The text is above and", "below the picture. The", "sides stay empty.")]
+    write("wrap-around", "Four small pages. In Line: the picture is in the text, like a big letter. Square: the text is beside a square around the picture. Tight: the text follows the round edge. Top and Bottom: text is only above and below", p)
+    write("line-it-up", "A page with two columns. A picture is at the right edge of the second column, and its top is level with the first line of a paragraph. A dashed line shows the right margin", [
+        head("Level with the text, at the margin"), sheet(24, 60, 330, 400, True), text(189, 98, "Night Tours", 22, bold=True), *rows(48, 128, 126, 12, 24, sw=6), *rows(200, 128, 126, 3, 24, sw=6), *[line(200, 214 + k * 24, 236 if k < 5 else 326, 214 + k * 24, "#94a3b8", 6) for k in range(10)], use("tower", 246, 208, 80, 107), line(326, 66, 326, 454, RED[1], 2, "6 5"), line(190, 208, 346, 208, WB, 2, "6 5"),
+        *card(372, 60, 244, 186, RED, "Horizontal", "Alignment: Right", "relative to: Margin", "or Column.", "Read which one."), *card(372, 262, 244, 198, BLUE, "Vertical", "0 cm below", "Paragraph: the top of", "the picture is level", "with the first line."), ])
+    write("brightness-contrast", "The same dark cellar picture three times. As it was, with brightness plus 40 percent, and with brightness and contrast changed so that the clock and the stairs are easy to see", [
+        head("Too dark? Change two numbers."), use("cellar", 24, 70, 188, 141), use("cellar", 226, 70, 188, 141, 'style="filter:brightness(1.9)"'), use("cellar", 428, 70, 188, 141, 'style="filter:brightness(3) contrast(1.3)"'), text(118, 238, "as it was", 20, bold=True), text(320, 238, "brighter", 20, bold=True), text(522, 238, "and more contrast", 20, bold=True),
+        *card(24, 270, 288, 190, AMBER, "Brightness", "How light or dark the", "whole picture is.", "+40% is lighter,", "-40% is darker."), *card(328, 270, 288, 190, BLUE, "Contrast", "How different the light", "and the dark parts are.", "More contrast: clearer.", "Less: it looks foggy.")])
+    write("layers-and-groups", "A plan of the museum with an arrow and a text box on top of it. The Selection Pane lists three objects, with the text box at the top and the plan at the bottom", [
+        head("Objects lie on top of each other"), use("plan", 24, 64, 330, 231), '<path d="M120 266L216 220L206 206L258 208L240 252L228 238L134 284z" fill="#c00000" stroke="#1e293b" stroke-width="2"/>', rect(40, 262, 130, 44, "#ffe066", INK, 2, 0), text(105, 291, "Start here", 20, bold=True),
+        rect(376, 64, 240, 231, "#f8fafc", WB, 3, 6), left(392, 96, "Selection Pane", 20, bold=True), *[q for k, n in enumerate(("Text Box", "Right arrow", "plan.png")) for q in (rect(392, 112 + k * 56, 208, 46, "#dbeafe" if k < 2 else "#ffffff", LINE, 2, 4), left(406, 142 + k * 56, n, 19))],
+        *card(24, 326, 288, 134, BLUE, "Layer", "The top of the list is", "in front. Bring to Front", "moves an object up."), *card(328, 326, 288, 134, GREEN, "Group", "Grouped objects move", "together, as if they", "were one.")])
+    write("from-other-programs", "Three things from other programs on one page: a chart from Excel, two rows of cells from Excel as a table, and a screenshot of a web page", [
+        head("From another program to your page"), use("visitors", 24, 64, 188, 113), text(118, 204, "a chart", 21, bold=True), *grid(230, 84, [96, 84], 32, [("Month", "Visitors"), ("May", "880")], 17), text(320, 204, "cells: an extract", 21, bold=True), use("tickets", 428, 64, 188, 113), text(522, 204, "a screenshot", 21, bold=True),
+        *card(24, 232, 592, 104, BLUE, "Chart or cells", "Select it in Excel and copy. Paste it in Word.", "An extract is only a part: the cells that the task names."), *card(24, 350, 592, 110, GREEN, "Screenshot", "Insert > Screenshot, or Windows + Shift + S.", "Crop it to the part that matters, so that the text is easy to read.")])
+
+
+def section_7():
+    ul = lambda x, y, w: line(x, y + 5, x + w, y + 5, "#0563c1", 2)   # noqa: E731
+    pic("section-7-links-and-proofing", "A page with a blue link, a magnifying glass that finds a spelling mistake, and a tick", [
+        sheet(70, 14, 340, 312, True), text(240, 52, "Visitor Guide", 25, bold=True), *rows(94, 84, 290, 3, 26, sw=6), left(94, 178, "See the prices", 21, fill="#0563c1"), ul(94, 178, 136), *rows(94, 208, 290, 2, 26, sw=6), left(94, 274, "Open evry day", 22), '<path d="M154 282q5 -6 10 0t10 0t10 0t10 0" fill="none" stroke="#dc2626" stroke-width="3"/>',
+        '<circle cx="176" cy="266" r="44" fill="none" stroke="#1e293b" stroke-width="7"/>', line(208, 298, 246, 330, INK, 11), tick(346, 278)])
+    write("replace-and-count", "The Find and Replace box with guest in Find what and visitor in Replace with, and Match case ticked. After Replace All, a message says: All done. We made 6 replacements", [
+        rect(40, 20, 560, 250, "#f8fafc", WB, 4, 8), f'<path d="M42 58V28a8 8 0 0 1 8-8h540a8 8 0 0 1 8 8v30z" fill="{WB}"/>', left(58, 46, "Find and Replace", 22, bold=True, fill="#ffffff"), left(60, 102, "Find what:", 21), rect(210, 76, 360, 40), left(224, 103, "guest", 21), left(60, 154, "Replace with:", 21), rect(210, 128, 360, 40), left(224, 155, "visitor", 21),
+        rect(60, 190, 26, 26, "#dbeafe", WB), '<path d="M65 203l6 7l11 -14" fill="none" stroke="#1d4ed8" stroke-width="4"/>', left(98, 211, "Match case", 21), rect(420, 206, 150, 44, WB, WB, 2, 4), text(495, 235, "Replace All", 20, bold=True, fill="#ffffff"),
+        arrow("M320 276V306", width=5), rect(110, 316, 420, 74, "#ffffff", INK, 3, 6), text(320, 348, "All done.", 21), text(320, 376, "We made 6 replacements.", 21, bold=True), text(320, 430, "Take the screenshot now, before you click OK.", 21), text(320, 458, "It shows the words and the number.", 21)])
+    write("bookmark-and-link", "Page 1 has the words See the prices as a blue link. An arrow goes to page 3, where the heading Prices has a bookmark with the name Prices", [
+        head("A bookmark is a named place"), sheet(24, 64, 240, 260), text(144, 98, "page 1", 20), *rows(46, 126, 196, 3, 26, sw=6), left(46, 220, "See the prices", 22, fill="#0563c1"), ul(46, 220, 144), *rows(46, 250, 196, 2, 26, sw=6), sheet(376, 64, 240, 260, True), text(496, 98, "page 3", 20), rect(396, 116, 90, 38, "#fef3c7", AMBER[1], 3, 4), text(441, 143, "Prices", 23, bold=True), *rows(398, 180, 196, 5, 26, sw=6),
+        arrow("M200 214C290 200 300 140 384 136", RED[1], width=5), *card(24, 346, 288, 114, AMBER, "1. The bookmark", "Select the heading.", "Name it: Prices"), *card(328, 346, 288, 114, BLUE, "2. The link", "Select the words. Link to", "Place in This Document.")])
+    p = [head("Four places that a link can go to")]
+    for k, (n, a, b, col) in enumerate([("Bookmark", "a place in this document", "Prices", AMBER), ("File", "another file, in the same folder", "map.docx", GREEN), ("Web page", "an address with https://", "https://larkmere-clocks.example", BLUE), ("E-mail", "opens a new message", "info@larkmere-clocks.example", RED)]):
+        y = 58 + k * 102
+        p += [box(24, y, 592, 92, col, rx=10), left(44, y + 38, n, 23, bold=True), left(44, y + 70, a, 20), right(600, y + 38, b, 20, bold=True)]
+    write("four-links", "Four kinds of links. A bookmark in this document, such as Prices. A file, such as map.docx. A web page that starts with https. An email address with one at sign", p)
+    write("parts-of-a-link", "A blue link with the words Buy a ticket. The words are the text to display. Under them, in a box, is the address, which the reader does not see. Right-click shows Edit Hyperlink, Open Hyperlink and Remove Hyperlink", [
+        head("The words and the address are two things"), sheet(24, 62, 330, 210), left(50, 120, "Buy a ticket", 30, fill="#0563c1"), ul(50, 122, 166), text(120, 162, "text to display", 19, bold=True), rect(44, 188, 290, 58, "#dbeafe", WB, 2, 4), left(56, 212, "address:", 17, bold=True), left(56, 236, "https://larkmere-clocks.example", 17), rect(376, 62, 240, 210, "#ffffff", INK, 3, 4), left(394, 94, "Right-click the link:", 19, bold=True), *[q for k, t in enumerate(("Edit Hyperlink", "Open Hyperlink", "Remove Hyperlink")) for q in (rect(390, 108 + k * 52, 212, 44, "#f1f5f9", LINE, 1, 3), left(404, 137 + k * 52, t, 20))],
+        *card(24, 296, 592, 164, GREEN, "Test every link", "Hold Ctrl and click it. Does it go to the right place?", "Wrong place: Edit Hyperlink. Change only the address.", "Not a link any more: Remove Hyperlink. The words stay.")])
+    def pages(x, a, b, ok, bad_a=None):
+        y1 = [92 + k * 22 for k in range(a)]
+        p = [sheet(x, 62, 126, 190), sheet(x + 138, 62, 126, 190)]
+        p += [line(x + 16, 236 - (a - 1 - k) * 22, x + 110, 236 - (a - 1 - k) * 22, INK if k >= a - ok[0] else "#cbd5e1", 7) for k in range(a)]
+        p += [line(x + 154, 84 + k * 22, x + (248 if k < ok[1] - 1 or k >= ok[1] else 214), 84 + k * 22, INK if k < ok[1] else "#cbd5e1", 7) for k in range(b)]
+        return p
+    write("widow-and-orphan", "Two pages. On the left, a widow: the last line of a paragraph is alone at the top of the next page. On the right, an orphan: the first line of a paragraph is alone at the bottom of a page. Widow/Orphan control keeps at least two lines together", [
+        head("No line is left alone"), *pages(24, 7, 6, (4, 1)), *pages(352, 7, 6, (1, 4)), f'<circle cx="209" cy="84" r="0" fill="none"/>', rect(170, 70, 88, 28, "none", RED[1], 4, 4), rect(360, 222, 110, 28, "none", RED[1], 4, 4), text(156, 288, "Widow: last line alone", 20, bold=True), text(484, 288, "Orphan: first line alone", 20, bold=True),
+        *card(24, 316, 592, 144, GREEN, "Widow/Orphan control", "Paragraph box > Line and Page Breaks.", "With the tick, Word keeps two or more lines together", "on each side of the page break.")])
+    write("keep-together", "Before: a heading is at the bottom of page 1 and its text is on page 2. After: with Keep with next, the heading moves to page 2 with its text", [
+        head("A heading belongs to its text"), text(156, 72, "before", 21), *[q for x, h1, h2 in ((24, True, False), (352, False, True)) for q in (sheet(x, 86, 126, 170), sheet(x + 138, 86, 126, 170), *rows(x + 14, 112, 98, 4 if h1 else 4, 24, sw=6), *([left(x + 14, 240, "Prices", 21, bold=True, fill=RED[1])] if h1 else []), *([left(x + 152, 120, "Prices", 21, bold=True, fill=GREEN[1])] if h2 else []), *rows(x + 152, 116 if h1 else 146, 98, 4, 24, sw=6))], text(484, 72, "after: Keep with next", 21, bold=True), arrow("M298 170H342", width=5),
+        *card(24, 280, 288, 180, BLUE, "Keep with next", "Stays on the same page", "as the next paragraph.", "For headings, and for", "the rows of a table."), *card(328, 280, 288, 180, GREEN, "Keep lines together", "One paragraph is not", "split into two parts.", "", "")])
+    p = [head("Check by eye, in this order")]
+    for k, (a, b) in enumerate([("Words", "a right word in the wrong place: form, from"), ("Data", "names, dates and prices as in the source"), ("Styles", "every heading and every paragraph"), ("Spaces", "no empty lines, one space after a full stop"), ("Pages", "no blank page, no heading alone"), ("Links", "every link goes to the right place")]):
+        y = 62 + k * 67
+        p += [box(24, y, 592, 58, (BLUE, GREEN)[k % 2], rx=8), rect(40, y + 16, 26, 26, "#ffffff", INK), f'<path d="M45 {y + 29}l6 7l11 -14" fill="none" stroke="{GREEN[1]}" stroke-width="4"/>', left(82, y + 37, a, 22, bold=True), left(180, y + 37, b, 20)]
+    write("proof-checklist", "A list with six ticks: Words, Data, Styles, Spaces, Pages and Links, each with what to look for", p)
+
+
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_")]:
         f()

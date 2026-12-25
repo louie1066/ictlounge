@@ -1948,7 +1948,8 @@
       var f = find(paras, sel.a), l = unpack(paras[f.i]);
       if (sel.a !== sel.b && l[f.o] === undefined && paras[f.i + 1]) { return unpack(paras[f.i + 1])[0] || ""; }
       if (!l.length) { return styleDef(paras, styleOf(paras[f.i])).l; }
-      return (sel.a !== sel.b ? l[f.o] : l[f.o - 1] !== undefined ? l[f.o - 1] : l[f.o]) || "";
+      var got = (sel.a !== sel.b ? l[f.o] : l[f.o - 1] !== undefined ? l[f.o - 1] : l[f.o]) || "";
+      return MORE && sel.a === sel.b ? MORE.typed(got, l[f.o]) : got;
     }
     function block() { return tableAny ? blockOf(paras, sel) : null; }   // the selected cells, when there are two or more
     function spans(a, b) {   // the text a button works on: from a to b, or the selected cells one by one

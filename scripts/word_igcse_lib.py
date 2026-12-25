@@ -5,6 +5,7 @@ the solution that a learner reads and the page that "Copy it into my editor" giv
 import copy
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 from make_word_igcse_diagrams import ALT
 
@@ -120,6 +121,17 @@ def table(rows, w, head=True, look="", f="ls:1 sa:0", sh="none", bd="tlbr", merg
             place = f"{r},{c},{rs},{cs};{get(sh, r, c)};{sides}" + ("" if out else f";{int(head)};{','.join(f'{x:g}' for x in w)}")
             out.append({**p(rows[r][c], ff, get(look, r, c)), "c": place})
     return out
+
+
+def picture(name, w, h, wrap="line", alt="", crop=(0, 0, 0, 0), **x):
+    """The look of a picture. wrap: line, left, right or top. x: the other settings, see readX in js/word-igcse.js: k, r, fh, fv, br, ct, ha, hr, hp, vp, g, z, fill, tx."""
+    more = "~".join(k if v is True else f"{k}:{quote(v, safe='') if k == 'tx' else v if isinstance(v, str) else f'{v:g}'}" for k, v in sorted(x.items()) if v not in ("", 0, None, False))
+    return f"p:{name};{w:g};{h:g};{wrap};{','.join(f'{c:g}' for c in crop)};{quote(alt, safe='')}" + (f";{more}" if more else "")
+
+
+def with_pics(q, *pics):
+    """Paragraph q with pictures at its start."""
+    return pack("\ufffc" * len(pics) + words_of(q), [*pics, *looks(q)], "" if isinstance(q, str) else q.get("f", ""))
 
 
 # ---------- finished pages
@@ -277,6 +289,19 @@ class Sol:
             del self.d["paras"][self.at(s)]
         return self.say(line)
 
+    def pic(self, start, *pics, lines=(), drop=None):
+        """Puts pictures at the start of the paragraph that starts with these words ("" for an empty one). drop: how many pictures there go first."""
+        ps = self.d["paras"]
+        for k, q in enumerate(ps):
+            t = words_of(q).replace("\ufffc", "")
+            if (t.startswith(start) if start else not t) and not (isinstance(q, dict) and q.get("c")):
+                n = words_of(q).count("\ufffc") if drop is None else drop
+                ls = [l for c, l in zip(words_of(q), looks(q)) if c != "\ufffc"]
+                assert drop is None or n == drop
+                self.d["paras"][k] = with_pics(pack(t, ls, "" if isinstance(q, str) else q.get("f", "")), *pics)
+                return self.say(*lines)
+        raise KeyError(start)
+
     def table(self, cells, *lines, n=1):   # puts these cells in the place of table n
         ps = self.d["paras"]
         starts = [k for k, q in enumerate(ps) if isinstance(q, dict) and q.get("c") and q["c"].count(";") > 2]
@@ -424,6 +449,30 @@ def TAB(label, fail, n=1, **is_):   # the checks of tables in js/word-course.js:
 
 def TIS(label, fail, n=1, **is_):   # see MORE.checks.table_is in js/word-igcse.js
     return chk("table_is", label, f"Your table {{got}}. {fail}", is_={k.rstrip("_"): v for k, v in is_.items()}, **({"n": n} if n > 1 else {}))
+
+
+def PIC(name, label, fail, **is_):   # see MORE.checks.pic_is in js/word-igcse.js
+    says = is_.pop("says", None)
+    what = {"stext": "text box", "sstar": "star", "soval": "oval", "sarrow": "arrow", "visitors": "chart", "stalls": "chart", "tickets": "screenshot"}.get(name, "picture")
+    return chk("pic_is", label, f"The {what} {{got}}. {fail}", name=name, is_={k.rstrip("_"): v for k, v in is_.items()}, **({"says": says} if says else {}))
+
+
+def link(to, at):
+    """The look of a link. to: b (bookmark), f (file), w (web page) or m (e-mail)."""
+    return f"lk:{to},{quote(at, safe='')}"
+
+
+def LINK(words, to, at, label=None, **kw):
+    kinds = {"b": f"the bookmark {at}", "f": f"the file {at}", "w": at, "m": at}
+    return chk("link", label or f"\u201c{words}\u201d links to {kinds[to]}", f"\u201c{words}\u201d {{got}}. Click in the words, or select exactly these words, and use Link.", words=words, is_={"to": to, "at": at}, **kw)
+
+
+def MARK(name, on):
+    return chk("bookmark", f"The bookmark {name} is at \u201c{on}\u201d", f"The bookmark {{got}}. Select the words, click Bookmark, type {name} and click Add.", name=name, on=on)
+
+
+def FLOWS(label, fail, **is_):   # see MORE.checks.flows in js/word-igcse.js
+    return chk("flows", label, f"Your document {{got}}. {fail}", is_={k.rstrip("_"): v for k, v in is_.items()})
 
 
 def ABOVE(holds, kind, fail=""):

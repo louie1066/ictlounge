@@ -228,6 +228,79 @@ def runs(p, q, base=""):   # the words of a paragraph with their looks. base: th
 
 
 EXTRA_RUNS = []   # fn(paragraph, text, look, own look): pictures and links
+EMU = 360000   # in a cm
+
+
+def put_picture(p, t, look, own):
+    """A picture (files/word-igcse/NAME.png) as Word makes it: in line, or in an anchor with its text wrap, place, angle, mirror, brightness and contrast."""
+    if t != "\ufffc":
+        return False
+    from urllib.parse import unquote
+    v = next(w[2:] for w in look.split() if w.startswith("p:")).split(";")
+    x = {}
+    for w in (v[6] if len(v) > 6 else "").split("~"):
+        k, _, a = w.partition(":")
+        x[k] = a or True
+    r = p.add_run()
+    inline = r.add_picture(str(OUT / f"{v[0]}.png"), Cm(float(v[1])), Cm(float(v[2])))._inline
+    pr = inline.find(qn("wp:docPr"))
+    pr.set("name", v[0] + ".png")
+    pr.set("descr", unquote(v[5]))
+    pic = next(e for e in inline.iter() if e.tag.endswith("}pic"))
+    xfrm = next(e for e in pic.iter() if e.tag.endswith("}xfrm"))
+    if x.get("r"):
+        xfrm.set("rot", str(int(float(x["r"]) * 60000)))
+    for k, name in (("fh", "flipH"), ("fv", "flipV")):
+        if x.get(k):
+            xfrm.set(name, "1")
+    if x.get("br") or x.get("ct"):
+        blip = next(e for e in pic.iter() if e.tag.endswith("}blip"))
+        lum = OxmlElement("a:lum")
+        for k, name in (("br", "bright"), ("ct", "contrast")):
+            if x.get(k):
+                lum.set(name, str(int(float(x[k]) * 1000)))
+        blip.insert(0, lum)
+    wrap = x.get("k") or ("square" if v[3] in ("left", "right") else v[3])
+    if wrap == "line":
+        return True
+    side = x.get("ha") or (v[3] if v[3] in ("left", "right") else None)
+    a = OxmlElement("wp:anchor")
+    for k, z in dict(distT=0 if wrap != "top" else 45720, distB=0 if wrap != "top" else 45720, distL=114300, distR=114300, simplePos=0, relativeHeight=251658240 + int(float(x.get("z", 0) or 0)) * 1024, behindDoc=int(wrap == "behind"), locked=0, layoutInCell=1, allowOverlap=1).items():
+        a.set(k, str(z))
+    sp = OxmlElement("wp:simplePos")
+    sp.set("x", "0")
+    sp.set("y", "0")
+    a.append(sp)
+    for tag, rel, at in (("wp:positionH", x.get("hr", "column"), side), ("wp:positionV", "paragraph", None)):
+        e = OxmlElement(tag)
+        e.set("relativeFrom", rel)
+        q = OxmlElement("wp:align" if at else "wp:posOffset")
+        q.text = at or str(int(float(x.get("hp" if tag.endswith("H") else "vp", 0) or 0) * EMU))
+        e.append(q)
+        a.append(e)
+    kids = {e.tag.split("}")[1]: e for e in inline}
+    a.append(kids["extent"])
+    w = OxmlElement({"square": "wp:wrapSquare", "tight": "wp:wrapTight", "top": "wp:wrapTopAndBottom"}.get(wrap, "wp:wrapNone"))
+    if wrap in ("square", "tight"):
+        w.set("wrapText", "bothSides")
+    if wrap == "tight":   # the edge of the picture, in 21600ths
+        poly = OxmlElement("wp:wrapPolygon")
+        poly.set("edited", "0")
+        for k, (h, y) in enumerate(((0, 0), (0, 21600), (21600, 21600), (21600, 0), (0, 0))):
+            pt = OxmlElement("wp:start" if not k else "wp:lineTo")
+            pt.set("x", str(h))
+            pt.set("y", str(y))
+            poly.append(pt)
+        w.append(poly)
+    a.append(w)
+    for k in ("docPr", "cNvGraphicFramePr", "graphic"):
+        if k in kids:
+            a.append(kids[k])
+    inline.getparent().replace(inline, a)
+    return True
+
+
+EXTRA_RUNS.append(put_picture)
 
 
 def build(page, title, name):
@@ -451,6 +524,13 @@ def section_5():
     build(step["doc"], "Hill Top Kite Festival (practice)", "section-5-practice.docx")
     (OUT / "kites.csv").write_text("\n".join(step["doc"]["files"][0]["paras"]) + "\n", encoding="utf-8", newline="\r\n")
     build(step["finish"], "Hill Top Kite Festival (model answer)", "section-5-model-answer.docx")
+
+
+def section_6():
+    """Windmill Hill Balloon Club, before and after. The picture comes from scripts/make_word_igcse_pics.py."""
+    step = exam(6)
+    build(step["doc"], "Windmill Hill Balloon Club (practice)", "section-6-practice.docx")
+    build(step["finish"], "Windmill Hill Balloon Club (model answer)", "section-6-model-answer.docx")
 
 
 if __name__ == "__main__":

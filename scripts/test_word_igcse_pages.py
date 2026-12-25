@@ -13,7 +13,7 @@ async def page_(b, w, les, step=0, theme="light", code=None):
     c = await b.new_context(viewport={"width": w, "height": 900}, has_touch=w < 1000, is_mobile=w < 768)
     pr = {"done": {}, "reached": {les: step}, "code": code or {}, "last": "", "help": {}}
     await c.add_init_script(f"try{{localStorage.setItem('fixwise-theme','{theme}');if(!sessionStorage.s){{sessionStorage.s=1;localStorage.setItem('{KEY}',{json.dumps(json.dumps(pr))})}}}}catch(e){{}}")
-    pg = await c.new_page(); pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e))); pg.on("response", lambda r: pg.errs.append(f"{r.status} {r.url}") if r.status >= 400 and "localhost" in r.url and "/api/" not in r.url else None)
+    pg = await c.new_page(); pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append((e.stack or str(e))[:400])); pg.on("response", lambda r: pg.errs.append(f"{r.status} {r.url}") if r.status >= 400 and "localhost" in r.url and "/api/" not in r.url else None)
     r = await pg.goto(B + les + ".html"); await pg.wait_for_timeout(250)
     if r.status != 200: fail(les, r.status)
     return c, pg

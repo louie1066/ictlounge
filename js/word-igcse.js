@@ -13,6 +13,7 @@
    8. Paragraphs, tab stops and lists: "para", "tabs", "bullets", "sort" and "dropcap" in tools
    9. Tables: "insfile" (with "files"), "totable", "lines", "cells", "splitcells" and "fit" in tools, beside those of js/word-course.js
   10. Pictures and objects: "picsize", "rotate", "picwrap", "position", "corrections", "shapes", "pane", "excel" (with "excel": {"chart", "cells"}) and "shot" (with "shots") in tools
+  11. "bookmark" and "link" (with "linkfiles") in tools. "flow" adds Line and Page Breaks to the Paragraph box
 
    Content format (content/word-igcse/section-N.json), more than in js/word-course.js:
      "page": {"flow": true, ...}   the pages of this file. Its header and footer are one text with tabs between the left, center and right part, and with fields:
@@ -323,14 +324,15 @@
   MORE.picHtml = function (o) {
     var x = readX(o), s = K.picStyle(o), shape = SHAPES[o.name], b = boxOf(o), k = wrapOf(o), turn = (x.r || 0) % 360, cm = "*var(--wd-cm))", css = "--w:" + b.w + ";--h:" + b.h, cls = k === "square" || k === "tight" ? o.wrap === "right" ? "right" : "left" : k === "top" ? "top" : k === "line" ? "line" : "free";
     var name = shape ? shape[0] + (x.tx ? ": " + x.tx : "") : o.alt || W.PICS[o.name][0] + " (this picture has no alt text)", alt = (o.deco ? "" : name).replace(/[<>]/g, " ").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-    var flip = (x.fh ? " scaleX(-1)" : "") + (x.fv ? " scaleY(-1)" : ""), look = x.br || x.ct ? ";filter:brightness(" + r2(1 + (x.br || 0) / 100) + ") contrast(" + r2(1 + (x.ct || 0) / 100) + ")" : "";
+    var flip = (x.fh ? " scaleX(-1)" : "") + (x.fv ? " scaleY(-1)" : ""), look = x.br > 0 ? ";opacity:" + r2(1 - x.br / 100) : x.br ? ";filter:brightness(" + r2(1 + x.br / 100) + ")" : "", light = (x.br > 0 ? ";background:#ffffff" : "") + (x.ct ? ";filter:contrast(" + r2(x.ct > 0 ? 1 / Math.max(0.05, 1 - x.ct / 100) : 1 + x.ct / 100) + ")" : "");   // brighter: mixed with white
+    if (cls === "left" || cls === "right") { css += ";z-index:1"; }   // it can reach into the next paragraph, and a click there is still a click on the picture
     if (cls === "left" && x.hp) { css += ";margin-left:calc(" + x.hp + cm; }
     if ((cls === "left" || cls === "right") && x.vp) { css += ";margin-top:calc(" + x.vp + cm; }
-    if (k === "tight" && (DRAWN[o.name] || [])[3]) { css += ";shape-outside:ellipse(50% 50%)"; }
+    if (k === "tight" && (DRAWN[o.name] || [])[3]) { css += ";shape-outside:ellipse(50% 50%);shape-margin:calc(0.3*var(--wd-cm))"; }
     if (cls === "top" && x.ha) { css += x.ha === "center" ? ";margin-left:auto;margin-right:auto" : x.ha === "right" ? ";margin-left:auto" : ""; }
     if (cls === "free") { css += (x.ha === "right" ? ";right:0" : x.ha === "center" ? ";left:calc(50% - " + r2(b.w / 2) + cm : ";left:calc(" + (x.hp || 0) + cm) + ";top:calc(" + (x.vp || 0) + cm + ";z-index:" + ((k === "behind" ? -20 : 5) + (x.z || 0)); }
     var img = '<img src="' + (shape ? "data:image/svg+xml," + encodeURIComponent(shapeSvg(o.name, o.w, o.h, x.fill, x.tx)) : MORE.picSrc(o.name)) + '" alt="' + alt + '" draggable="false" style="' + s[1] + look + '">';
-    if (turn) { img = '<span class="wd-turn" style="width:calc(' + o.w + cm + ";height:calc(" + o.h + cm + ";transform:translate(-50%,-50%) rotate(" + turn + "deg)" + flip + '">' + img + "</span>"; } else if (flip) { css += ";transform:" + flip.trim(); }
+    if (turn) { img = '<span class="wd-turn" style="width:calc(' + o.w + cm + ";height:calc(" + o.h + cm + ";transform:translate(-50%,-50%) rotate(" + turn + "deg)" + flip + light + '">' + img + "</span>"; } else { css += light + (flip ? ";transform:" + flip.trim() : ""); }
     return '<span class="wd-pic wd-pic-' + cls + (x.g ? " is-grouped" : "") + '" data-pic="' + o.name + '" contenteditable="false" style="' + css + '">' + img + "</span>";
   };
   MORE.picSrc = function (name) { return DRAWN[name] ? K.PIC_DIR.replace("word-pics/", "word-igcse/pic-") + name + ".svg" : SHAPES[name] ? "data:image/svg+xml," + encodeURIComponent(shapeSvg(name, SHAPES[name][1], SHAPES[name][2])) : K.PIC_DIR + name + ".svg"; };
@@ -1501,7 +1503,7 @@
     var i = K.find(env.paras, env.sel.a), o = K.wholePic ? { name: name, w: W.PICS[name][1], h: W.PICS[name][2], wrap: "line", crop: [0, 0, 0, 0], alt: "", deco: false } : null, x = {}, a = env.sel.a;
     if (env.paras[i.i].c) { env.say("Click outside the table first.", true); return false; }
     fn(o, x); writeX(o, x);
-    if (!env.change(a, env.sel.b, W.PIC, "", [K.withPic(env.lookHere().replace(/pic:\S+/, "").trim(), o)])) { return false; }
+    if (!env.change(a, env.sel.b, W.PIC, "", [K.withPic(K.withPic(env.lookHere(), null), o)])) { return false; }
     env.sel = { a: a, b: a + 1 }; env.lastKind = "";
     env.draw(); env.showSel();
     return true;
@@ -1627,7 +1629,7 @@
   function top(env) { return 1 + W.pictures(env.paras).reduce(function (m, q) { return Math.max(m, readX(q.pic).z || 0); }, 0); }
 
   /* The picture "name" is as in "is": width, height (cm), stretched, rotate (degrees), flip ("", "h", "v"), wrap, side (left, center, right), rel (margin, column), below (cm below the top of the paragraph), left (cm),
-     brightness, contrast, in (it is anchored in the paragraph that starts with these words), words, fill, group (it is in one group with this object), above (it is in front of this object), count, alt */
+     brightness, contrast, in (it is anchored in the paragraph that starts with these words), under (the paragraph above it starts so), words, fill, group (it is in one group with this object), above (it is in front of this object), count, alt */
   MORE.checks.pic_is = function (c, paras) {
     var all = W.pictures(paras), mine = all.filter(function (q) { return q.pic.name === c.name && (!c.says || K.loose(readX(q.pic).tx || "") === K.loose(c.says)); }), is = c.is, out = "";
     if (!mine.length) { return "is not on your page"; }
@@ -1646,6 +1648,7 @@
         else if (w === "left" && (x.ha || Math.abs((x.hp || 0) - v) > 0.051)) { bad = "is " + (x.ha ? "lined up " + x.ha : (x.hp || 0) + " cm from the left"); }
         else if (w === "brightness" && (x.br || 0) !== v) { bad = "has a brightness of " + (x.br || 0) + "%"; } else if (w === "contrast" && (x.ct || 0) !== v) { bad = "has a contrast of " + (x.ct || 0) + "%"; }
         else if (w === "in" && K.loose(p.t.replace(/\ufffc/g, "")).indexOf(K.loose(v)) !== 0) { bad = "is in another paragraph"; }
+        else if (w === "under" && !(paras[q.i - 1] && K.loose(paras[q.i - 1].t.replace(/\ufffc/g, "")).indexOf(K.loose(v)) === 0)) { bad = "is in another place"; }
         else if (w === "at_start" && q.o) { bad = "is not at the start of the paragraph"; }
         else if (w === "words" && K.loose(x.tx || "") !== K.loose(v)) { bad = x.tx ? "says \u201c" + x.tx + "\u201d" : "has no words"; }
         else if (w === "fill" && (x.fill || (o.name === "stext" ? "white" : "blue")) !== v) { bad = "is " + (FILLS[x.fill || "blue"][0]).toLowerCase(); }
@@ -1659,6 +1662,119 @@
       return !bad;
     });
     return out;
+  };
+
+  /* ---------- 11. Bookmarks and links (Section 7) ---------- */
+
+  /* A link is a look: lk:b,Name (a bookmark), lk:f,file, lk:w,address of a web page or lk:m,e-mail address, with the address encoded. A bookmark is the look bm:Name on the words that it marks */
+  MORE.typed = function (l, next) {   // the look of a letter that is typed after a link: not a link, unless the cursor is inside it
+    if (!/(^| )(lk|bm):/.test(l)) { return l; }
+    var o = K.readLook(l), n = K.readLook(next || "");
+    if (o.lk !== n.lk) { delete o.lk; } if (o.bm !== n.bm) { delete o.bm; }
+    return K.writeLook(o);
+  };
+  var LINKS = { b: "Place in This Document", f: "Existing File", w: "Web Page", m: "E-mail Address" };
+  function readLink(v) { var m = /^([bfwm]),(.*)$/.exec(v || ""); return m ? { to: m[1], at: decodeURIComponent(m[2]) } : null; }
+  function marked(paras, key) {   // every bookmark (key bm) or link (key lk): [{v, a, b, i, t}]
+    var out = [], base = 0;
+    paras.forEach(function (p, i) {
+      var now = null;
+      W.unpack(p).forEach(function (l, n) { var v = l.indexOf(key + ":") >= 0 ? K.readLook(l)[key] : ""; if (now && now.v === v) { now.b = base + n + 1; now.t += p.t.charAt(n); } else { now = v ? { v: v, a: base + n, b: base + n + 1, i: i, t: p.t.charAt(n) } : null; if (now) { out.push(now); } } });
+      base += p.t.length + 1;
+    });
+    return out;
+  }
+  function setLook(env, a, b, key, v) { env.swapKeep(W.reshape(env.paras, a, b, function (l) { var o = K.readLook(l); if (v) { o[key] = v; } else { delete o[key]; } return K.writeLook(o); })); env.draw(); env.showSel(); }
+  function linkAt(env) { return marked(env.paras, "lk").filter(function (q) { return env.sel.a >= q.a && env.sel.a <= q.b && env.sel.b <= q.b; })[0] || null; }
+  function badLink(to, at) {
+    if (!at) { return to === "b" ? "Choose a bookmark. If the list is empty, make the bookmark first." : "Type the address."; }
+    if (to === "w" && !/^https?:\/\/[^\s/.]+(\.[^\s/.]+)+(\/\S*)?$/.test(at)) { return "A web address starts with https:// and has no spaces."; }
+    if (to === "m" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(at)) { return "An e-mail address has one @ and no spaces."; }
+    return "";
+  }
+  TOOLS.push(function (env, ui, bars) {
+    var row = ui.group("Links");
+    if (env.has("bookmark")) { ui.button(row, "bookmark", "Bookmark", "Bookmark", function () { if (ui.start("bookmark", "Bookmark")) { box(); } }); }
+    function box() {
+      var b = env.toolBox, list = marked(env.paras, "bm"), l = el("label", "wd-field"), i = el("input"), menu = el("div", "wd-menu"), msg = el("p", "wd-savebox-msg"), rowb = el("p", "wd-savebox-buttons"), spot = env.sel;
+      Array.prototype.slice.call(b.children, 1).forEach(function (c) { b.removeChild(c); });
+      msg.setAttribute("role", "alert"); i.type = "text"; i.autocomplete = "off"; i.spellcheck = false; i.maxLength = 40; i.setAttribute("data-k", "name");
+      l.appendChild(el("span", null, "Bookmark name")); l.appendChild(i); b.appendChild(l);
+      list.forEach(function (q) { var x = el("button", "wd-opt", q.v); x.type = "button"; x.addEventListener("click", function () { i.value = q.v; }); menu.appendChild(x); });
+      if (!list.length) { menu.appendChild(el("span", "wd-form-note", "There are no bookmarks in this document yet.")); }
+      [menu, msg, rowb].forEach(function (x) { b.appendChild(x); });
+      var here = function () { return list.filter(function (q) { return q.v === i.value.trim(); })[0]; };
+      env.toolButton(rowb, "Add", true, function () {
+        var n = i.value.trim();
+        if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(n)) { msg.textContent = !n ? "Type a name first." : / /.test(n) ? "A bookmark name cannot have a space. Use _ or no space." : "A bookmark name starts with a letter and has only letters, numbers and _."; return; }
+        if (spot.a === spot.b) { msg.textContent = "Select the words for the bookmark first."; return; }
+        var next = env.paras; list.filter(function (q) { return q.v === n; }).forEach(function (q) { next = W.reshape(next, q.a, q.b, function (k) { var o = K.readLook(k); delete o.bm; return K.writeLook(o); }); });
+        env.paras = next; env.sel = spot;
+        setLook(env, spot.a, spot.b, "bm", n); env.shutTool(!env.touchy()); env.say("The bookmark " + n + " is there. You see it with \u00b6 on, in grey brackets.");
+      });
+      env.toolButton(rowb, "Delete", false, function () { var q = here(); if (!q) { msg.textContent = "Choose a bookmark in the list first."; return; } setLook(env, q.a, q.b, "bm", ""); box(); env.say("The bookmark is gone. The words are still there."); });
+      env.toolButton(rowb, "Go To", false, function () { var q = here(); if (!q) { msg.textContent = "Choose a bookmark in the list first."; return; } env.shutTool(false); env.sel = { a: q.a, b: q.b }; env.showSel(); env.follow(); env.say("This is the bookmark " + q.v + "."); });
+      env.toolButton(rowb, "Close", false, function () { env.shutTool(!env.touchy()); });
+      i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); rowb.firstChild.click(); } });
+      i.focus({ preventScroll: true });
+    }
+    if (env.has("link")) {
+      ui.button(row, "link", "Link", "Insert Link or Edit Link", function () {
+        if (env.focused()) { env.readSel(); }
+        var q = linkAt(env), was = q && readLink(q.v), spot = q ? { a: q.a, b: q.b } : env.sel, many = env.text().slice(spot.a, spot.b).indexOf("\n") >= 0, names = marked(env.paras, "bm").map(function (x) { return x.v; }), files = env.cfg.linkfiles || [], sw = function (g) { ["b", "f", "w", "m"].forEach(function (k) { g[k].parentNode.hidden = g.to.value !== k; }); };
+        if (spot.a === spot.b) { env.say("Select the words for the link first.", true); return; }
+        if (many) { env.say("Select words in one paragraph only.", true); return; }
+        var to = was ? was.to : "b", get = function (k, d) { return was && was.to === k ? was.at : d; };
+        var g = ui.form(q ? "Edit Hyperlink" : "Insert Hyperlink", [{ k: "to", label: "Link to", type: "pick", v: to, opts: Object.keys(LINKS).map(function (k) { return [k, LINKS[k]]; }), change: sw }, { k: "b", label: "Bookmark", type: "pick", v: get("b", names[0] || ""), opts: names.length ? names.map(function (n) { return [n, n]; }) : [["", "(no bookmarks)"]] },
+          { k: "f", label: "File", type: "pick", v: get("f", files[0] || ""), opts: files.length ? files.map(function (n) { return [n, n]; }) : [["", "(no files)"]] }, { k: "w", label: "Address", type: "text", v: get("w", ""), wide: true }, { k: "m", label: "E-mail address", type: "text", v: get("m", ""), wide: true }], function (v) {
+          env.sel = spot; setLook(env, spot.a, spot.b, "lk", v.to + "," + encodeURIComponent(v[v.to].trim())); env.say("The words are a link now: " + LINKS[v.to] + ", " + v[v.to].trim() + ".");
+        }, { check: function (v) { return badLink(v.to, v[v.to].trim()); }, note: "Text to display: " + env.text().slice(spot.a, spot.b) });
+        var f = {}; ["to", "b", "f", "w", "m"].forEach(function (k) { f[k] = env.toolBox.querySelector("[data-k=" + k + "]"); }); sw(f); return g;
+      });
+      ui.button(row, "openlink", "Open Link", "Open Link (Ctrl + click)", function () {
+        env.ready();
+        var q = linkAt(env), v = q && readLink(q.v), to;
+        if (!q) { env.say("Click in a link first.", true); return; }
+        env.jobs.tried = (env.jobs.tried || []).filter(function (x) { return x !== q.t; }).concat([q.t]); env.changed();
+        if (v.to === "b") {
+          to = marked(env.paras, "bm").filter(function (x) { return x.v === v.at; })[0];
+          if (!to) { env.say("This link does not work: there is no bookmark called " + v.at + ".", true); return; }
+          env.sel = { a: to.a, b: to.b }; env.showSel(); env.follow(); env.say("The link works. It goes to the bookmark " + v.at + ".");
+        } else if (v.to === "f" && (env.cfg.linkfiles || []).indexOf(v.at) < 0) { env.say("This link does not work: there is no file called " + v.at + ".", true); } else { env.say("The link opens: " + v.at + "."); }
+      });
+      ui.button(row, "unlink", "Remove Link", "Remove Hyperlink", function () { env.ready(); var q = linkAt(env); if (!q) { env.say("Click in a link first.", true); return; } setLook(env, q.a, q.b, "lk", ""); env.say("The link is gone. The words are still there."); });
+    }
+    if (row.children.length > 1) { bars.appendChild(row); }
+    return null;
+  });
+
+  // The bookmark "name" is on the words "on" (its paragraph starts with them)
+  MORE.checks.bookmark = function (c, paras) {
+    var l = marked(paras, "bm"), q = l.filter(function (x) { return x.v === c.name; })[0], near = l.filter(function (x) { return x.v.toLowerCase() === c.name.toLowerCase(); })[0];
+    if (c.none) { return q ? "is still there" : ""; }
+    return !q ? near ? "is called " + near.v + " (look at the capital letters)" : "is not there yet" : K.loose(paras[q.i].t).indexOf(K.loose(c.on)) === 0 ? "" : "is at \u201c" + K.short(paras[q.i].t) + "\u201d";
+  };
+  // The words "words" are a link: "is" {to: b, f, w or m, at}. With "none": they are not a link. They can stand in more than one place: "in" is the start of the paragraph
+  MORE.checks.link = function (c, paras) {
+    var l = marked(paras, "lk"), q = l.filter(function (x) { return K.loose(x.t) === K.loose(c.words) && (!c.in || K.loose(paras[x.i].t).indexOf(K.loose(c.in)) === 0); })[0], v = q && readLink(q.v), part = l.filter(function (x) { return x.t.indexOf(c.words) >= 0 || c.words.indexOf(x.t.trim()) >= 0; })[0], at = function (t) { return t.toLowerCase().replace(/\/$/, ""); };
+    if (c.none) { return q || part ? "is still a link" : ""; }
+    if (!q) { return part ? "is not exactly the link: the link is on \u201c" + part.t + "\u201d" : "is not a link yet"; }
+    if (v.to !== c.is.to) { return "links to: " + LINKS[v.to]; }
+    if (c.is.to === "b" && !marked(paras, "bm").some(function (x) { return x.v === v.at; })) { return "links to a bookmark that is not there"; }
+    return at(v.at) === at(c.is.at) ? "" : "links to " + v.at;
+  };
+  MORE.checks.tried = function (c, paras, ex) { var l = ex.jobs && ex.jobs.tried || [], bad = c.is.filter(function (w) { return !l.some(function (x) { return K.loose(x) === K.loose(w); }); }); return bad.length ? "\u201c" + bad[0] + "\u201d" : ""; };
+
+  /* How the pages come out. "is": pages (how many), blank (how many pages have no words), together: [[start, start], ...] (these paragraphs are in the same column of the same page), whole: [start, ...] (these paragraphs are not split),
+     last_lines: the least number of lines of a split paragraph on each side */
+  MORE.checks.flows = function (c, paras) {
+    var l = layout(paras), is = c.is, bad = "", find = function (w) { for (var i = 0; i < paras.length; i++) { if (K.loose(paras[i].t).indexOf(K.loose(w)) === 0) { return i; } } return -1; };
+    var parts = function (w) { var i = find(w); return l.frags.filter(function (f) { return (f.cells || [f.i]).indexOf(i) >= 0; }); }, name = function (w) { return "\u201c" + w + "\u201d"; };
+    if ("pages" in is && l.n !== is.pages) { bad = "has " + l.n + (l.n === 1 ? " page" : " pages"); }
+    if (!bad && "blank" in is) { var full = {}; l.frags.forEach(function (f) { if (!f.brk && (f.cells || [f.i]).some(function (i) { return paras[i].t.trim(); })) { full[f.page] = 1; } }); var n = l.n - Object.keys(full).length; if (n !== is.blank) { bad = "has " + n + " empty " + (n === 1 ? "page" : "pages"); } }
+    if (!bad && is.together) { is.together.some(function (x) { var a = parts(x[0]), b = parts(x[1]); if (!a.length || !b.length) { bad = "does not have " + name(a.length ? x[1] : x[0]); } else if (a[a.length - 1].page !== b[0].page || a[a.length - 1].col !== b[0].col) { bad = "has " + name(x[0]) + " and " + name(x[1]) + (a[a.length - 1].page !== b[0].page ? " on different pages" : " in different columns"); } return !!bad; }); }
+    if (!bad && is.whole) { is.whole.some(function (w) { if (parts(w).length > 1) { bad = "has " + name(w) + " in two parts"; } return !!bad; }); }
+    return bad;
   };
 
   MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS;
