@@ -169,7 +169,7 @@ LESSONS = [
          "<p>The board already has the totalling. There is a gap in the loop. Add the counting:</p>"
          "<ol><li>Which variable must begin at 0? Put it after Total ← 0.</li><li>Tap <strong>Total ← Total + Rain</strong>. Add the question under it.</li><li>On the Yes path, count the day.</li><li>Join both paths to <strong>Day ← Day + 1</strong>.</li><li>Show the dry days after the total.</li></ol>"
          "<p>Test it with 2, 0, 3, 0. The answers must be 5 and 2.</p>",
-         RAIN, "The question is Rain = 0? On the Yes path, add 1 to DryDays. Both paths go on to Day ← Day + 1.", [([2, 0, 3, 0], [5, 2]), ([0, 0, 0, 0], [0, 4]), ([1, 4, 2, 3], [10, 0])], start=RAIN_START, symbols=("process", "decision", "output"), extra=["DryDays ← DryDays + Rain", "Rain > 0?"], scene="rain",
+         RAIN, "The question is Rain = 0? On the Yes path, add 1 to DryDays. Both paths go on to Day ← Day + 1.", [([2, 0, 3, 0], [5, 2]), ([0, 0, 0, 0], [0, 4]), ([1, 4, 2, 3], [10, 0])], start=RAIN_START, symbols=("process", "decision", "output"), extra=["DryDays ← DryDays + Rain", "Rain > 0?"], scene="rainfall",
          done="Your program does two jobs in one loop."),
     remember(1, "You can now add up values and count them in the same loop.")]},
 
