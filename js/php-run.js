@@ -521,8 +521,9 @@
         return { line: line, html: "The apostrophe in the text ends the text too early. Put the text in double quotes: " + chip("\"It's\"") + "." };
       }
     }
-    var long = all.filter(function (k) { return k.t === "str" && (!k.closed || k.last > k.line); })[0];
-    var inText = sig.filter(function (k) { return k.t === "str" && k.v[0] === "\"" && k.last >= line && k.line <= line && (/\$\w+(\[[^\]"]*\])?\["$/.test(k.v) || /string content/.test(msg) && /(^|[^{])\$\w+\['/.test(k.v)); })[0];
+    var long = all.filter(function (k) { return k.t === "str" && (!k.closed || k.last > k.line) &&
+      !(k.closed && SQL_START.test(k.v.slice(1)) && !/;[ \t]*\n|\$\w+\s*(->|=[^=])/.test(k.v)); })[0];   // SQL over two or more lines is fine, if no PHP line is in it
+    var inText = sig.filter(function (k) { return k.t === "str" && !(SQL_START.test(k.v.slice(1)) && /;[ \t]*\n/.test(k.v)) && k.v[0] === "\"" && k.last >= line && k.line <= line && (/\$\w+(\[[^\]"]*\])?\["$/.test(k.v) || /string content/.test(msg) && /(^|[^{])\$\w+\['/.test(k.v)); })[0];
     if (inText) {   // "$g["name"]" or "$g['name']"
       return { line: inText.line, html: "A key in quote marks does not work here, inside the text. Put the value in a variable first, such as " + chip("$name = $game[\"name\"];") + " and use " + chip("$name") + " in the text." };
     }
@@ -691,6 +692,27 @@
       (at = here.filter(function (k, i) { return k.t === "var" && (here[i + 1] || {}).v === "[" && !gives(sig, k.v, 0, sig.length); })[0])) {
       return say("The variable " + chip(at.v) + " has no row in it yet. First take one from the result: " + chip(at.v + " = $result->fetch();"));
     }
+    function filled(v, method) {   // does the code have $games = ...->fetchAll()?
+      return sig.some(function (k, i) {
+        if (k.v !== v || (sig[i + 1] || {}).v !== "=") { return false; }
+        for (var j = i + 2; j < sig.length && sig[j].v !== ";"; j++) { if (sig[j].v === method && sig[j - 1].v === "->") { return true; } }
+        return false;
+      });
+    }
+    // Lists of rows (Section 2). loop: the first variable in the foreach (...) on this line or above it
+    var loop = sig.filter(function (k, i) { return i > 1 && k.t === "var" && k.line <= line && isWord(sig[i - 2], /^foreach$/i) && sig[i - 1].v === "("; }).pop();
+    if (/Undefined array key "\w+"/.test(text) && (at = here.filter(function (k, i) { return k.t === "var" && (here[i + 1] || {}).v === "[" && (here[i + 2] || {}).t === "str" && filled(k.v, "fetchAll"); })[0])) {
+      return say(chip(at.v) + " is the whole list, not one row. In a " + chip("foreach") + " loop, read the value from the row: " + chip("$game[\"title\"]") + ".");
+    }
+    if (loop && /array offset on (int|float|string)|offset of type string on string|Illegal string offset/.test(text) && filled(loop.v, "fetch")) {
+      return say(chip(loop.v) + " holds only one row, because " + chip("fetch()") + " takes one. For a list, use " + chip("fetchAll()") + ".");
+    }
+    if (loop && loop.line === line && !gives(sig, loop.v, 0, sig.length) && /Undefined variable|null given/.test(text) && sig.some(function (k, i) { return k.v === "query" && (sig[i - 1] || {}).v === "->"; })) {
+      at = here.filter(function (k, i) { return k.t === "var" && isWord(here[i - 1], /^as$/i) && filled(k.v, "fetchAll"); })[0];
+      if (at) { return say("The two names are the wrong way round. First the list, then one row: " + chip("foreach (" + at.v + " as " + loop.v + ") {") + "."); }
+      return say("The list " + chip(loop.v) + " has no rows yet. Above the loop, write " + chip(loop.v + " = $result->fetchAll();") + ".");
+    }
+    if (/count\(\).*PDOStatement given/.test(text)) { return say(chip("count()") + " cannot count a result. First take the rows: " + chip("$games = $result->fetchAll();") + " Then count the array."); }
     if (/array offset on false/.test(text) && sig.some(function (k) { return k.v === "fetch"; })) { return say("There is no row here. The query found nothing, or " + chip("fetch()") + " has already given you the last row."); }
     if ((m = /Undefined array key "(\w+)"/.exec(text)) && sig.some(function (k) { return /^fetch(All)?$/.test(k.v); }) && !here.some(function (k) { return /^\$_/.test(k.v); })) {
       at = here.filter(function (k, i) { return k.t === "str" && k.v.slice(1, -1) === m[1] && (here[i - 1] || {}).v === "["; })[0];
@@ -853,8 +875,8 @@
   }
   // The help to show for a run: one sentence for each line with an error, three at most. files: the job's files. db: the databases after the run
   function help(errors, files, db) {
-    var list = [], seen = {};
-    errors.slice().reverse().forEach(function (e) {   // include gives two warnings, and the second one is clearer
+    var list = [], seen = {}, noRow = errors.some(function (e) { return /array offset on false/.test(e.message); });
+    errors.filter(function (e) { return !(noRow && /Passing null to parameter/.test(e.message)); }).reverse().forEach(function (e) {   // include gives two warnings, and the second one is clearer
       var h = explain(e, (files || {})[e.file] || "", files, db), key = h.file + ":" + h.line;
       if (!seen[key]) { seen[key] = true; list.unshift(h); }
     });
@@ -970,6 +992,16 @@
     });
     list = list.concat(functionTips(code, files), files ? formTips(code, files, html, visit) : []);
     if ((m = db && emptyFile(codeOf(code), db))) { list.unshift(m); }
+    var code2 = toks.filter(function (k) { return k.t !== "com" && k.t !== "html"; }), empty = {};   // a result that fetchAll() has already emptied
+    code2.forEach(function (k, i) {
+      if (k.t !== "var") { return; }
+      var next = (code2[i + 1] || {}).v, all = next === "->" && (code2[i + 2] || {}).v === "fetchAll";
+      if (next === "=") { empty[k.v] = false; return; }
+      if (empty[k.v] && (all || i > 1 && isWord(code2[i - 2], /^foreach$/i))) {
+        list.push({ line: k.line, html: chip("fetchAll()") + " has already taken all the rows out of " + chip(k.v) + ". Use the array that you made with it." });
+        empty[k.v] = false;
+      } else if (all) { empty[k.v] = true; }
+    });
     if (!list.length && html !== undefined && hasPhp && !html.trim()) { list.push({ line: 0, html: "Your code ran, but it sent nothing. Use " + chip("echo") + " to send something to the page." }); }
     return list;
   }
@@ -1258,6 +1290,7 @@
        var: { name: "$total", is }: the value at the end of the page
        call: { fn, args: [...], expect }: what the learner's function gives back (with "file", only that file runs, so a mistake in index.php does not matter)
        with: { set: { "$age": 12 }, get, post, checks: [...] }: run again with other values, then every inner check must pass
+         or with: { open: "game.php?id=3", checks: [...] }: opens this address, so it can test another page of the site
        submit: { fill: { game: "Maze" }, open: "index.php?x=1" (optional), checks: [...] }: opens the page, fills in the learner's own form by
          the names of its boxes, sends it with its own method and action, then every inner check must pass on the answer page
          first: [{ who: "Ana" }] (optional): sends the form with these values before that. Files that the page saves stay between the sends
@@ -1324,7 +1357,8 @@
       case "with":
         var f = {};
         f[main] = swap(String(job.files[main] || ""), c.set || {});
-        var next = { files: files(f), main: main, get: c.get, post: c.post, method: c.post ? "POST" : "GET" };
+        var to = c.open ? address(c.open) : null, next = to ? { files: files(f), main: to.file, query: to.query } : { files: files(f), main: main, get: c.get, post: c.post, method: c.post ? "POST" : "GET" };
+        if (to && !has(job.files, to.file)) { done(false); return; }
         again(next, function (d) { G.PhpRun.mark(c.checks, next, d, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); }); });
         return;
       case "submit":

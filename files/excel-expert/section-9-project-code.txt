@@ -1,0 +1,60 @@
+' Red Kite Couriers: the finished macros
+' Paste this into a module: Alt + F11, then Insert > Module.
+' ComputeLounge, Excel Expert, Section 9 (computelounge.com)
+
+' Parts 2 and 6
+Sub FormatReport()
+'
+' FormatReport Macro
+'
+' Keyboard Shortcut: Ctrl+Shift+Q
+'
+    Range("A1:F1").Select
+    Selection.Font.Bold = True
+    With Selection.Interior
+        .Pattern = xlSolid
+        .PatternColorIndex = xlAutomatic
+        .Color = RGB(169, 208, 142)
+        .TintAndShade = 0
+        .PatternTintAndShade = 0
+    End With
+    Columns("D:D").Select
+    Selection.NumberFormat = "0.00"
+    Columns("A:F").Select
+    Columns("A:F").EntireColumn.AutoFit
+    Range("A1").Select
+End Sub
+
+
+' Parts 4 and 6
+Sub AddSignOff()
+'
+' AddSignOff Macro
+'
+    ActiveCell.FormulaR1C1 = "Checked by"
+    ActiveCell.Offset(1, 0).Range("A1").Select
+    ActiveCell.FormulaR1C1 = "Night manager"
+    ActiveCell.Offset(1, 0).Range("A1").Select
+End Sub
+
+
+' Parts 7 to 9: the limit is 40 now
+Sub MarkLateJobs()
+    Dim i As Long
+    Dim lastRow As Long
+    Dim lateCount As Long
+
+    lastRow = Cells(Rows.Count, 1).End(xlUp).Row
+    lateCount = 0
+
+    For i = 2 To lastRow
+        If Cells(i, 5).Value > 40 Then
+            Cells(i, 6).Value = "Late"
+            lateCount = lateCount + 1
+        Else
+            Cells(i, 6).Value = "On time"
+        End If
+    Next i
+
+    MsgBox lateCount & " late jobs"
+End Sub

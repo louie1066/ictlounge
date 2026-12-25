@@ -1,0 +1,2740 @@
+{
+ "lessons": [
+  {
+   "id": "all-the-rows",
+   "title": "All the Rows: fetchAll and foreach",
+   "summary": "Take every row of a result with fetchAll(), and show the rows one by one with a foreach loop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Take all the rows",
+     "html": "<p>One <code>fetch()</code> takes one row. For 40 games, you would need 40 of them.</p><p>The method <strong><code>fetchAll()</code></strong> takes all the rows with one call.</p><!--term--><p>It gives you an array of rows. Keep it in <strong><code>$games</code></strong>. The first game has the number 0, as in every PHP array.</p><!--term-->",
+     "terms": [
+      {
+       "word": "fetchAll()",
+       "say": "Takes all the rows that are left in the result.",
+       "eg": "$result->fetchAll()",
+       "mark": "fetchAll()"
+      },
+      {
+       "word": "$games",
+       "say": "An array of rows. Each item is one game.",
+       "eg": "$games[0][\"title\"]",
+       "mark": "$games[0]"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-fetch-all.svg",
+      "alt": "A result with three rows: Space Racer, Drum Planet and Frost Dash. fetchAll() takes them all and puts them in the array $games. Item 0 is Space Racer, item 1 is Drum Planet and item 2 is Frost Dash.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "echo $games[0][\"title\"];",
+      "echo \", \";",
+      "echo $games[2][\"title\"];"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows the first and the third game.</li><li>Line 7 takes all the rows. The query found three.</li><li>Read <code>$games[2][\"title\"]</code> in two parts: row number 2, then the column <code>title</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "$games = $result->fetchAll();",
+       "say": "Takes all the rows and keeps them in an array."
+      },
+      {
+       "code": "$games[0][\"title\"]",
+       "say": "The title in the first row."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does fetchAll() give you?",
+     "options": [
+      "An array with all the rows that are left",
+      "The first row only",
+      "One long text with every title",
+      "The number of rows"
+     ],
+     "answer": 0,
+     "explain": "fetchAll() takes every row that is left in the result and puts them in one array.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "One row at a time",
+     "html": "<p>You know <code>foreach</code> from PHP Basic. It repeats a block, once for each item in an array.</p><p>Here, each item is a row. In each round, <strong><code>$game</code></strong> holds the next game.</p><!--term--><p>So you write the HTML for one game, and the loop makes it for all of them.</p>",
+     "terms": [
+      {
+       "word": "$game",
+       "say": "One row, while the loop is working on it.",
+       "eg": "foreach ($games as $game)",
+       "mark": "$game)"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-loop-rows.svg",
+      "alt": "The array $games has three rows. foreach takes them one by one. In round 1, $game is Space Racer. In round 2, $game is Drum Planet. In round 3, $game is Frost Dash. Each round sends one list item.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<ul>",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = $game[\"title\"];",
+      "  echo \"<li>$t</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "after": "<ul><li>Try it and press Run. The page has a list with three games.</li><li>Line 9 starts the loop. Line 10 takes the title from the row, and line 11 sends one list item.</li><li>Change <code>LIMIT 3</code> to <code>LIMIT 10</code>. You do not have to change the loop.</li></ul>",
+     "cheat": [
+      {
+       "code": "foreach ($games as $game) { }",
+       "say": "Repeats the block, once for each row."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Hi! three times",
+      "Hi! one time",
+      "Three titles",
+      "Hi! 40 times"
+     ],
+     "answer": 0,
+     "explain": "The query finds three rows, so the loop runs three times. The block does not use $game, so no title is shown.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  echo \"Hi! \";",
+      "}"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "How many rows?",
+     "html": "<p><strong><code>count()</code></strong> tells you how many items an array has. For an array of rows, that is the number of rows.</p><!--term--><p>Be careful: <code>fetchAll()</code> empties the result. If you call it again, there is nothing left. So call it once, keep the array and use the array as often as you like.</p>",
+     "terms": [
+      {
+       "word": "count()",
+       "say": "Tells you how many rows are in the array.",
+       "eg": "count($games)",
+       "mark": "count"
+      }
+     ],
+     "code": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = 'Sport'\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "$n = count($games);",
+      "echo \"<p>$n sport games</p>\";",
+      "foreach ($games as $game) {",
+      "  $t = $game[\"title\"];",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The page uses <code>$games</code> two times: for the number and for the list.</li><li>Change <code>Sport</code> to <code>Racing</code>. The number and the list both change.</li></ul>",
+     "cheat": [
+      {
+       "code": "$n = count($games);",
+       "say": "The number of rows in the array."
+      }
+     ],
+     "remember": [
+      "<code>fetch()</code> takes one row. <code>fetchAll()</code> takes all the rows that are left.",
+      "Use the plural name for the list and the singular name for one row: <code>$games</code>, <code>$game</code>.",
+      "Call <code>fetchAll()</code> once and keep the array. A second call gives an empty array."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The code calls fetchAll() two times on the same result. What does the second call give?",
+     "options": [
+      "An empty array",
+      "The same rows again",
+      "The last row",
+      "A fatal error"
+     ],
+     "answer": 0,
+     "explain": "The first call has already taken all the rows. Keep the first array and use it again.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the loop. It shows the title of every game.",
+     "code": [
+      "$games = $result->[[fetchAll]]();",
+      "foreach ([[$games]] as [[$game]]) {",
+      "  echo $game[\"title\"];",
+      "}"
+     ],
+     "extra": [
+      "fetch",
+      "$result",
+      "count"
+     ],
+     "explain": "fetchAll() gives the list, $games. In each round, $game is one row of the list."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: list or row?",
+     "html": "<p>This page should show three titles. Press <strong>Run</strong> and read the yellow box. Then change one line in the loop.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  echo $games[\"title\"];",
+      "  echo \"<br>\";",
+      "}"
+     ],
+     "hint": "$games is the whole list. In the loop, one row is called $game, with no s.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\$game\\s*\\[\\s*[\\\"']title[\\\"']\\s*\\]",
+       "min": 1,
+       "label": "The loop reads the title from $game",
+       "fail": "Write <code>$game[\"title\"]</code> in the <code>echo</code> line."
+      },
+      {
+       "type": "shows",
+       "texts": [
+        "Space Racer",
+        "Drum Planet",
+        "Frost Dash"
+       ],
+       "label": "The page shows the three titles",
+       "fail": "The page must show Space Racer, Drum Planet and Frost Dash."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  echo $game[\"title\"];",
+      "  echo \"<br>\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the customer list",
+     "html": "<p>The boss wants a list of all the customers. The database is open, and the list tags are ready. Write the PHP between them:</p><ul><li>Ask for every row of the table <code>customers</code>, and take all the rows.</li><li>Send one <code>&lt;li&gt;</code> for each customer, with the <code>first_name</code> in it.</li></ul><p>Then, under the list, send a paragraph with the number of customers, such as <code>25 customers</code>. Let PHP count.</p>",
+     "starter": [
+      "<ul>",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "",
+      "?>",
+      "</ul>",
+      "<?php",
+      "",
+      "?>"
+     ],
+     "hint": "Good names are $rows for the list and $row for one row. Under the list, write $n = count($rows);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "->\\s*fetchAll\\s*\\(",
+       "min": 1,
+       "label": "The code takes all the rows with fetchAll()",
+       "fail": "Write <code>$rows = $result->fetchAll();</code> under the query."
+      },
+      {
+       "type": "code_has",
+       "pattern": "foreach\\s*\\(",
+       "min": 1,
+       "label": "A foreach loop goes through the rows",
+       "fail": "Use <code>foreach ($rows as $row) { }</code>."
+      },
+      {
+       "type": "count",
+       "selector": "ul li",
+       "min": 25,
+       "max": 25,
+       "label": "The list has 25 items",
+       "fail": "Send one <code><li></code> in each round of the loop."
+      },
+      {
+       "type": "from_php",
+       "selector": "li",
+       "text": "Amira",
+       "label": "PHP sends the first names",
+       "fail": "Read <code>$row[\"first_name\"]</code> in the loop."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "25 customers",
+       "label": "A paragraph shows the number of customers",
+       "fail": "Send a paragraph with the number and the word <code>customers</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bcount\\s*\\(",
+       "min": 1,
+       "label": "PHP counts the rows",
+       "fail": "Use <code>count($rows)</code>. Do not type the number."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<ul>",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT *",
+      "  FROM customers\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $f = $row[\"first_name\"];",
+      "  echo \"<li>$f</li>\";",
+      "}",
+      "?>",
+      "</ul>",
+      "<?php",
+      "$n = count($rows);",
+      "echo \"<p>$n customers</p>\";",
+      "?>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-table-of-games",
+   "title": "A Table of Games",
+   "summary": "Put the rows of a query in an HTML table, sort them in the database and show neat prices.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before, in and after the loop",
+     "html": "<p>A database table has rows and columns. An HTML table does too, so they fit together well.</p><p>The <strong>heading row</strong> says what is in each column. You need it only once, so write it before the loop.</p><!--term--><p>Each game needs its own <strong>data row</strong>. So it goes inside the loop.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Heading row",
+       "say": "The first row of a table. Write it once, before the loop.",
+       "eg": "<tr><th>Game</th></tr>",
+       "mark": "<th>Game</th>"
+      },
+      {
+       "word": "Data row",
+       "say": "One row of the table for one record. Write it inside the loop.",
+       "eg": "<tr><td>$t</td></tr>",
+       "mark": "<td>$t</td>"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-table-parts.svg",
+      "alt": "Three parts of the code for a table. Before the loop, one time: the table tag and the heading row. In the loop, once for each game: one data row. After the loop, one time: the end tag of the table.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<table>",
+      "<tr><th>Game</th>",
+      "<th>Genre</th></tr>",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = $game[\"title\"];",
+      "  $g = $game[\"genre\"];",
+      "  echo \"<tr><td>$t</td>\";",
+      "  echo \"<td>$g</td></tr>\\n\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "after": "<ul><li>Try it and press Run. Then open <strong>HTML sent</strong>. There is one <code>&lt;tr&gt;</code> for the heading, and one for each game.</li><li><code>\\n</code> starts a new line in the HTML, so it is easier to read.</li><li>Delete the words <code>LIMIT 3</code>, but keep the quote mark and the semicolon. Now you see all 40 games.</li></ul>",
+     "cheat": [
+      {
+       "code": "echo \"<tr><td>$t</td></tr>\";",
+       "say": "Sends one row of an HTML table."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "By mistake, the heading row is inside the loop. What does the page show for 3 games?",
+     "options": [
+      "The heading row three times",
+      "No heading row",
+      "The heading row one time, at the end",
+      "Only the heading row"
+     ],
+     "answer": 0,
+     "explain": "Everything inside the loop is repeated, once for each game.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Let the database sort",
+     "html": "<p>Visitors find a game faster when the list is sorted. <strong><code>ORDER BY</code></strong> does this in the SQL.</p><!--term--><p>PHP gets the rows in the right order, and the loop stays the same.</p>",
+     "terms": [
+      {
+       "word": "ORDER BY",
+       "say": "Sorts the rows in the database, before PHP gets them.",
+       "eg": "ORDER BY title",
+       "mark": "ORDER BY"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-order-by.svg",
+      "alt": "The database sorts, and PHP shows. On the left, the games table has the order Space Racer, Drum Planet, Frost Dash. The words ORDER BY title sort the rows. On the right, PHP gets Drum Planet, Frost Dash, Space Racer.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY title",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = $game[\"title\"];",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. These are the first three titles from A to Z.</li><li>Change <code>ORDER BY title</code> to <code>ORDER BY title DESC</code>. Now the list starts at the end of the alphabet.</li></ul>",
+     "cheat": [
+      {
+       "code": "ORDER BY title",
+       "say": "SQL. Sorts the rows by title, from A to Z."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If you want another order, you must change the foreach loop.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Change ORDER BY in the SQL. The loop shows the rows in the order in which they come."
+    },
+    {
+     "type": "learn",
+     "title": "Neat prices",
+     "html": "<p>A price needs two decimal places. But PHP does not show a zero at the end of a number. It writes 199.9, not 199.90.</p><p>You know the answer from PHP Basic: <code>number_format($p, 2)</code>. Do the sums first, and use it last.</p>",
+     "code": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $p = $game[\"price\"] * 10;",
+      "  $n = number_format($p, 2);",
+      "  echo \"<p>$p or $n</p>\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows the price of 10 copies in two ways. Which one looks better?</li><li>Line 9 does the sum. Line 10 gives the number two decimal places.</li></ul>",
+     "cheat": [
+      {
+       "code": "number_format($price, 2)",
+       "say": "Shows a number with two decimal places."
+      }
+     ],
+     "remember": [
+      "<code>&lt;table&gt;</code> and the heading row go before the loop. <code>&lt;/table&gt;</code> goes after it.",
+      "One record makes one <code>&lt;tr&gt;</code>. One value makes one <code>&lt;td&gt;</code>.",
+      "Let SQL sort the rows. Let PHP show them.",
+      "Use <code>number_format($price, 2)</code>, so that every price has two decimal places."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A table shows the title, the genre and the price of 12 games. How many <td> tags does the loop send?",
+     "options": [
+      "36",
+      "12",
+      "3",
+      "15"
+     ],
+     "answer": 0,
+     "explain": "Each game has three values, so each row has three cells: 12 times 3 is 36.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Put the tags in the right place.",
+     "code": [
+      "<table>",
+      "[[<tr>]]<th>Game</th></tr>",
+      "<?php",
+      "foreach ($games as $game) {",
+      "  $t = $game[\"title\"];",
+      "  echo \"<tr>[[<td>]]$t</td>\";",
+      "  echo \"</tr>\";",
+      "}",
+      "?>",
+      "[[</table>]]"
+     ],
+     "extra": [
+      "<th>",
+      "</tr>",
+      "<ul>"
+     ],
+     "explain": "The heading row and </table> are outside the loop. A data cell is a <td>."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too many headings",
+     "html": "<p>The heading should be there only once. Press <strong>Run</strong> and look at the page. Then move one line.</p>",
+     "starter": [
+      "<table>",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "$h = \"<th>Game</th>\";",
+      "foreach ($games as $game) {",
+      "  echo \"<tr>$h</tr>\";",
+      "  $t = $game[\"title\"];",
+      "  echo \"<tr><td>$t</td>\";",
+      "  echo \"</tr>\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "hint": "Cut the line echo \"<tr>$h</tr>\"; and put it above the line with foreach.",
+     "checks": [
+      {
+       "type": "count",
+       "selector": "th",
+       "min": 1,
+       "max": 1,
+       "label": "The heading is there one time",
+       "fail": "Move the line <code>echo \"<tr>$h</tr>\";</code> above <code>foreach</code>."
+      },
+      {
+       "type": "count",
+       "selector": "td",
+       "min": 3,
+       "max": 3,
+       "label": "The table still has three games",
+       "fail": "Keep the line with <code><td></code> inside the loop."
+      },
+      {
+       "type": "shows",
+       "texts": [
+        "Game",
+        "Space Racer"
+       ],
+       "label": "The heading comes first",
+       "fail": "The heading row must be above the loop, not under it."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<table>",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "$h = \"<th>Game</th>\";",
+      "echo \"<tr>$h</tr>\";",
+      "foreach ($games as $game) {",
+      "  $t = $game[\"title\"];",
+      "  echo \"<tr><td>$t</td>\";",
+      "  echo \"</tr>\";",
+      "}",
+      "?>",
+      "</table>"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: puzzle prices",
+     "html": "<p>Make a table of all the <strong>puzzle</strong> games:</p><ul><li>Two columns, with the headings <code>Game</code> and <code>Price</code>.</li><li>Only games with the genre <code>Puzzle</code>, sorted by title.</li><li>Prices with a dollar sign and two decimal places, such as <code>$7.99</code>.</li></ul>",
+     "starter": [
+      "<table>",
+      "",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "",
+      "?>",
+      "</table>"
+     ],
+     "hint": "In the SQL, WHERE genre = 'Puzzle' comes before ORDER BY title. For the dollar sign, join two texts: echo \"<td>$\" . $p;",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "th",
+       "text": "Game",
+       "label": "One heading says Game",
+       "fail": "Write <code><th>Game</th></code> before the loop."
+      },
+      {
+       "type": "has",
+       "selector": "th",
+       "text": "Price",
+       "label": "One heading says Price",
+       "fail": "Write <code><th>Price</th></code> before the loop."
+      },
+      {
+       "type": "count",
+       "selector": "table tr",
+       "min": 7,
+       "max": 7,
+       "label": "The table has a heading row and six games",
+       "fail": "Use <code>WHERE genre = 'Puzzle'</code>. Send one <code><tr></code> for each game."
+      },
+      {
+       "type": "shows",
+       "texts": [
+        "Bubble Tower",
+        "Crystal Bakery",
+        "Frost Bakery",
+        "Lava Maze",
+        "Ocean Maze",
+        "Rocket Maze"
+       ],
+       "label": "The titles go from A to Z",
+       "fail": "Add <code>ORDER BY title</code> at the end of the SQL."
+      },
+      {
+       "type": "from_php",
+       "selector": "td",
+       "text": "$7.99",
+       "label": "A cell shows the price $7.99",
+       "fail": "Send a dollar sign and then the price in a <code><td></code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "number_format\\s*\\(|printf\\s*\\(",
+       "min": 1,
+       "label": "The prices get two decimal places",
+       "fail": "Use <code>number_format($p, 2)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<table>",
+      "<tr><th>Game</th>",
+      "<th>Price</th></tr>",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = 'Puzzle'",
+      "  ORDER BY title\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = $game[\"title\"];",
+      "  $p = $game[\"price\"];",
+      "  $p = number_format($p, 2);",
+      "  echo \"<tr><td>$t</td>\";",
+      "  echo \"<td>$\" . $p;",
+      "  echo \"</td></tr>\\n\";",
+      "}",
+      "?>",
+      "</table>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "show-data-safely",
+   "title": "Show Data Safely with e()",
+   "summary": "See what happens when a title in the database has HTML in it, and make every text safe with e().",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who typed that?",
+     "html": "<p>The text in a database was typed by a person. In a real shop, that can be the staff, a customer or a stranger. It is <strong>untrusted text</strong>.</p><!--term--><p>The shop has only clean titles. So this example uses a ready file, <code>test-game.php</code>. It adds one practice game, number 41, with HTML tags in its title.</p>",
+     "terms": [
+      {
+       "word": "Untrusted text",
+       "say": "Text that somebody else typed. It may have HTML in it.",
+       "eg": "<b>Dogs</b>",
+       "mark": [
+        "<b>",
+        "</b>"
+       ]
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-escape.svg",
+      "alt": "The same title shown in two ways. The title is Cats and b tag Dogs end b tag. Without e(), the browser reads the tags as HTML, and Dogs is bold. With e(), the browser shows every sign as text.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "require \"test-game.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 41\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "files": {
+      "test-game.php": [
+       "<?php",
+       "$sql = \"INSERT INTO games",
+       "  VALUES (41,",
+       "  'Cats & <b>Dogs</b>',",
+       "  'Puzzle', 'PC', 9.99, 5,",
+       "  '2026-12-01')\";",
+       "$db->query($sql);"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The word <code>Dogs</code> is bold. The browser thought that <code>&lt;b&gt;</code> was part of your page.</li><li>Bold text is harmless. But a stranger could also type a <code>&lt;script&gt;</code> tag. On a real site, that code would run for every visitor.</li><li>The practice game is gone after the run. You always start with a fresh copy.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is a title with <b> in it a problem?",
+     "options": [
+      "The browser reads it as a tag, not as text",
+      "The database cannot keep it",
+      "PHP stops with an error",
+      "The title is too long for the page"
+     ],
+     "answer": 0,
+     "explain": "The database keeps any text. The problem starts when the text is put in a page: the browser cannot know that it is not your HTML.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Make it safe",
+     "html": "<p>To <strong>escape</strong> text means to change its HTML signs into codes. The browser shows the codes as signs, and does not use them as tags.</p><!--term--><p>In PHP Basic, you made a short function for this: <strong><code>e()</code></strong>. It uses <code>htmlspecialchars</code>.</p><!--term--><p>Every page needs it, so it is in the file <strong><code>tools.php</code></strong>. One line, <code>require \"tools.php\";</code>, gives a page all its functions.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Escape",
+       "say": "Change HTML signs, so that the browser shows them as text.",
+       "eg": "< becomes &lt;",
+       "mark": "&lt;"
+      },
+      {
+       "word": "e()",
+       "say": "Our short function for htmlspecialchars.",
+       "eg": "e($game[\"title\"])",
+       "mark": "e("
+      },
+      {
+       "word": "tools.php",
+       "say": "A file that holds functions for all your pages.",
+       "eg": "require \"tools.php\";",
+       "mark": "tools.php"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "require \"test-game.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 41\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo e($game[\"title\"]);"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ],
+      "test-game.php": [
+       "<?php",
+       "$sql = \"INSERT INTO games",
+       "  VALUES (41,",
+       "  'Cats & <b>Dogs</b>',",
+       "  'Puzzle', 'PC', 9.99, 5,",
+       "  '2026-12-01')\";",
+       "$db->query($sql);"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. Now the page shows the title just as it was typed, with all its signs.</li><li>Open <strong>HTML sent</strong> and find the code <code>&amp;lt;</code>. It stands for the sign &lt;.</li><li>Open the file <code>tools.php</code> above the code to see the function.</li></ul>",
+     "cheat": [
+      {
+       "code": "require \"tools.php\";",
+       "say": "Loads your functions, such as e()."
+      },
+      {
+       "code": "e($game[\"title\"])",
+       "say": "The title, safe to show on a page."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the visitor sees on the page. Choose your answer, then run the code to check.",
+     "options": [
+      "The text <h1>Sale</h1>, with its tags",
+      "A big heading: Sale",
+      "The word Sale, with no tags",
+      "An empty page"
+     ],
+     "answer": 0,
+     "explain": "e() does not delete the tags. It changes their signs, so the browser shows them as text.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$t = \"<h1>Sale</h1>\";",
+      "echo e($t);"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Where does e() go?",
+     "html": "<p>Use <code>e()</code> at the last moment: when the text goes on the page.</p><p>Do not use it when you save. Then the database would hold <code>&amp;lt;</code> in place of &lt;, and a search would not find the title.</p><p>In a loop, make the value safe when you take it from the row. Then you cannot forget it later.</p>",
+     "image": {
+      "src": "php-course-2/php2-where-e.svg",
+      "alt": "The way of a title in three steps. 1: somebody types a title. 2: the database keeps it as it is. 3: PHP uses e() just before the title goes on the page.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "require \"test-game.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY release_date DESC",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ],
+      "test-game.php": [
+       "<?php",
+       "$sql = \"INSERT INTO games",
+       "  VALUES (41,",
+       "  'Cats & <b>Dogs</b>',",
+       "  'Puzzle', 'PC', 9.99, 5,",
+       "  '2026-12-01')\";",
+       "$db->query($sql);"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The three newest games are all shown as text.</li><li><code>e()</code> does not change <code>Lava Maze</code>, because it has no HTML signs.</li></ul>",
+     "cheat": [
+      {
+       "code": "$t = e($game[\"title\"]);",
+       "say": "Makes the title safe as soon as it leaves the row."
+      }
+     ],
+     "remember": [
+      "Text in a database was typed by somebody. Do not trust it.",
+      "Use <code>e()</code> when you show the text, not when you save it.",
+      "Use <code>e()</code> on every text column, even if the data looks safe today."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? All 40 titles in the shop look clean, so you do not need e().",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Tomorrow, somebody can add a new game with any title. Use e() on every text column, every time."
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you use e()?",
+     "options": [
+      "When the text goes on the page",
+      "When the text is saved in the database",
+      "Before the SQL is sent",
+      "Only after somebody attacks the site"
+     ],
+     "answer": 0,
+     "explain": "Keep the text in the database just as it was typed. Make it safe when you show it.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Make the title safe before it is shown.",
+     "code": [
+      "<?php",
+      "[[require]] \"tools.php\";",
+      "$t = \"Cats & Dogs\";",
+      "$t = [[e]]($t);",
+      "echo \"<p>[[$t]]</p>\";"
+     ],
+     "extra": [
+      "echo",
+      "h",
+      "tools"
+     ],
+     "explain": "require loads the function. e() gives back the safe text, and the page shows it."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: PHP does not know e()",
+     "html": "<p>The code uses <code>e()</code>, but the page stops with an error. Press <strong>Run</strong> and read the yellow box. Add the missing line at the top.</p>",
+     "starter": [
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "require \"test-game.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 41\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo e($game[\"title\"]);"
+     ],
+     "hint": "The function is in the file tools.php. Load it with require \"tools.php\";",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "(require|include)(_once)?\\s*\\(?\\s*[\\\"'](\\./)?tools\\.php[\\\"']",
+       "min": 1,
+       "label": "The page loads tools.php",
+       "fail": "Write <code>require \"tools.php\";</code> under <code><?php</code>."
+      },
+      {
+       "type": "shows",
+       "text": "Cats & <b>Dogs</b>",
+       "label": "The title is shown with all its signs",
+       "fail": "The page must show <code>Cats & <b>Dogs</b></code>. Check the spelling."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "require \"test-game.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = 41\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo e($game[\"title\"]);"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ],
+      "test-game.php": [
+       "<?php",
+       "$sql = \"INSERT INTO games",
+       "  VALUES (41,",
+       "  'Cats & <b>Dogs</b>',",
+       "  'Puzzle', 'PC', 9.99, 5,",
+       "  '2026-12-01')\";",
+       "$db->query($sql);"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a safe table",
+     "html": "<p>This page shows the three newest games, but it trusts every text. Make it safe:</p><ul><li>Load <code>tools.php</code>.</li><li>Use <code>e()</code> for the title <strong>and</strong> for the genre.</li></ul>",
+     "starter": [
+      "<table>",
+      "<?php",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "require \"test-game.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY release_date DESC",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = $game[\"title\"];",
+      "  $g = $game[\"genre\"];",
+      "  echo \"<tr><td>$t</td>\";",
+      "  echo \"<td>$g</td></tr>\\n\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "hint": "Put e( and ) round $game[\"title\"], and do the same for the genre.",
+     "checks": [
+      {
+       "type": "from_php",
+       "selector": "td",
+       "text": "Cats & <b>Dogs</b>",
+       "label": "The first title is shown as text",
+       "fail": "Write <code>$t = e($game[\"title\"]);</code>"
+      },
+      {
+       "type": "count",
+       "selector": "td b",
+       "min": 0,
+       "max": 0,
+       "label": "No word in the table is bold",
+       "fail": "The tags in the title still work as HTML. Use <code>e()</code> for the title."
+      },
+      {
+       "type": "count",
+       "selector": "tr",
+       "min": 3,
+       "max": 3,
+       "label": "The table still has three games",
+       "fail": "Keep the loop as it is. Change only the two lines that read the row."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\be\\s*\\(",
+       "min": 2,
+       "label": "Both texts go through e()",
+       "fail": "Use <code>e()</code> two times: for the title and for the genre."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<table>",
+      "<?php",
+      "require \"tools.php\";",
+      "$dsn = \"sqlite:shop.db\";",
+      "$db = new PDO($dsn);",
+      "require \"test-game.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY release_date DESC",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  $g = e($game[\"genre\"]);",
+      "  echo \"<tr><td>$t</td>\";",
+      "  echo \"<td>$g</td></tr>\\n\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ],
+      "test-game.php": [
+       "<?php",
+       "$sql = \"INSERT INTO games",
+       "  VALUES (41,",
+       "  'Cats & <b>Dogs</b>',",
+       "  'Puzzle', 'PC', 9.99, 5,",
+       "  '2026-12-01')\";",
+       "$db->query($sql);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "one-game-one-page",
+   "title": "One Game on Its Own Page",
+   "summary": "Build one page that can show any game. The ID in the address says which one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Forty games, one file",
+     "html": "<p>A visitor presses a title and wants to see more about that game. A page that shows one record is a <strong>detail page</strong>.</p><!--term--><p>Do you need 40 files? No. One file, <code>game.php</code>, can show every game. It only needs to know which one.</p><p>A <strong>link with an ID</strong> tells it. The ID is in the query string, after the question mark.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Detail page",
+       "say": "A page that shows one record.",
+       "eg": "game.php?id=3",
+       "mark": "game.php"
+      },
+      {
+       "word": "Link with an ID",
+       "say": "Tells the next page which record to show.",
+       "eg": "<a href=\"game.php?id=3\">",
+       "mark": "?id=3"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-detail-page.svg",
+      "alt": "Two pages. index.php has a list of three games. Each title is a link with its own ID. The link of Frost Dash is game.php?id=3. It opens the page game.php, which shows only Frost Dash, its price and its stock.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<h1>Games</h1>",
+      "<p><a href=\"game.php?id=3\">",
+      "Frost Dash</a></p>",
+      "<p><a href=\"game.php?id=14\">",
+      "Lava Maze</a></p>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ],
+      "game.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? 0;",
+       "$id = (int) $id;",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = $id\";",
+       "$result = $db->query($sql);",
+       "$game = $result->fetch();",
+       "$t = e($game[\"title\"]);",
+       "$p = money($game[\"price\"]);",
+       "?>",
+       "<h1><?= $t ?></h1>",
+       "<p>Price: <?= $p ?></p>",
+       "<p><a href=\"index.php\">",
+       "All games</a></p>"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Then press a link in the page.</li><li>Look at the address bar. The file is the same for both games, but the ID is not.</li><li>The page <code>game.php</code> is ready. You learn how it works in the next step.</li></ul>",
+     "cheat": [
+      {
+       "code": "<a href=\"game.php?id=3\">",
+       "say": "A link that opens game.php and sends the ID 3."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the address game.php?id=14, what does 14 tell PHP?",
+     "options": [
+      "Which game to show",
+      "How many games to show",
+      "How many copies are left",
+      "Which file to open"
+     ],
+     "answer": 0,
+     "explain": "14 is the ID of one game. The file is game.php, for every game.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Read the ID",
+     "html": "<p>The value is in <code>$_GET[\"id\"]</code>. Each game has its own number in the column <strong><code>game_id</code></strong>. So <code>WHERE game_id = $id</code> finds one row.</p><!--term--><p>But anyone can change the address. So first use <strong><code>(int)</code></strong>. It turns the value into a whole number, whatever the visitor typed.</p><!--term--><p>Both pages of the site open the same database. So the two lines that open it are now in a ready file, <code>db.php</code>.</p>",
+     "terms": [
+      {
+       "word": "game_id",
+       "say": "The number that belongs to only one game.",
+       "eg": "WHERE game_id = 3",
+       "mark": "game_id"
+      },
+      {
+       "word": "(int)",
+       "say": "Turns a value into a whole number.",
+       "eg": "(int) \"3\"",
+       "mark": "(int)"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-int.svg",
+      "alt": "What (int) makes from the value in the address. 3 becomes 3. 14 becomes 14. abc becomes 0. 3abc becomes 3. No value becomes 0. After (int), the value is always a whole number.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? 0;",
+      "$id = (int) $id;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = $id\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo e($game[\"title\"]);"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=3",
+     "after": "<ul><li>Try it and press Run. This example has its code in <code>index.php</code>, so the address is <code>index.php?id=3</code>.</li><li>Change 3 to 14 in the address and press <strong>Go</strong>.</li><li>Try <code>id=3abc</code>. <code>(int)</code> reads the number at the start, so you see game 3 again.</li><li>Line 4 gives <code>0</code> if there is no ID. No game has the number 0.</li></ul>",
+     "cheat": [
+      {
+       "code": "$id = (int) $id;",
+       "say": "Turns the ID into a whole number."
+      },
+      {
+       "code": "require \"db.php\";",
+       "say": "Runs the lines that open the database."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "8",
+      "7 games1",
+      "71",
+      "7 games + 1"
+     ],
+     "answer": 0,
+     "explain": "(int) reads the 7 at the start and leaves out the rest. Then 7 + 1 is 8.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$id = \"7 games\";",
+      "$id = (int) $id;",
+      "echo $id + 1;"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Make the links in a loop",
+     "html": "<p>Do not type 40 links. The loop has the row, and the row has the ID.</p><p>Build the address first, and keep it in a variable. Then put it in the link.</p>",
+     "code": [
+      "<h1>Games</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $a = \"game.php?id=$id\";",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p><a href='$a'>\";",
+      "  echo \"$t</a></p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ],
+      "game.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? 0;",
+       "$id = (int) $id;",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = $id\";",
+       "$result = $db->query($sql);",
+       "$game = $result->fetch();",
+       "$t = e($game[\"title\"]);",
+       "$p = money($game[\"price\"]);",
+       "?>",
+       "<h1><?= $t ?></h1>",
+       "<p>Price: <?= $p ?></p>",
+       "<p><a href=\"index.php\">",
+       "All games</a></p>"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Press each link, and use <code>All games</code> to come back.</li><li>Line 10 reads the ID, and line 11 builds the address.</li><li>The link has single quotes, because the text already has double quotes round it.</li></ul>",
+     "cheat": [
+      {
+       "code": "$a = \"game.php?id=$id\";",
+       "say": "Builds the address of the page for one game."
+      }
+     ],
+     "remember": [
+      "One file, <code>game.php</code>, can show all 40 games. Only the ID changes.",
+      "Anyone can change the ID in the address bar.",
+      "Use <code>(int)</code> before the ID goes into the SQL. Then it can only be a whole number.",
+      "<code>(int)</code> is only for numbers. Section 3 shows the safe way for text."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you use (int) on the ID?",
+     "options": [
+      "A visitor can type anything in the address",
+      "The database has only text",
+      "It makes the page faster",
+      "It checks that the game exists"
+     ],
+     "answer": 0,
+     "explain": "The address bar belongs to the visitor. After (int), the value can only be a whole number. It can still be the number of a game that does not exist.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If the shop gets ten new games, you must make ten new files.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "game.php works for every ID. The new games get their pages with no new code."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the detail page.",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$id = [[$_GET]][\"id\"] ?? 3;",
+      "$id = ([[int]]) $id;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE [[game_id]] = $id\";",
+      "$result = $db->query($sql);",
+      "$game = $result->[[fetch]]();",
+      "echo $game[\"title\"];"
+     ],
+     "extra": [
+      "$_POST",
+      "string",
+      "title"
+     ],
+     "explain": "The ID comes from the address, so it is in $_GET. (int) makes it a whole number, and fetch() takes the one row."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: always the same game",
+     "html": "<p>Press <strong>Run</strong> and press the three links. Each one opens the same game. Fix the line that builds the address.</p>",
+     "starter": [
+      "<h1>Games</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $a = \"game.php?id=3\";",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p><a href='$a'>\";",
+      "  echo \"$t</a></p>\";",
+      "}"
+     ],
+     "hint": "The address must have the ID of this row. It is in $id.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[href='game.php?id=1']",
+       "text": "Space Racer",
+       "label": "The link Space Racer has the ID 1",
+       "fail": "Write <code>$a = \"game.php?id=$id\";</code>"
+      },
+      {
+       "type": "has",
+       "selector": "a[href='game.php?id=2']",
+       "text": "Drum Planet",
+       "label": "The link Drum Planet has the ID 2",
+       "fail": "Write <code>$a = \"game.php?id=$id\";</code>"
+      },
+      {
+       "type": "has",
+       "selector": "a[href='game.php?id=3']",
+       "text": "Frost Dash",
+       "label": "The link Frost Dash has the ID 3",
+       "fail": "Use the variable <code>$id</code>, not the number 3."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<h1>Games</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $a = \"game.php?id=$id\";",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p><a href='$a'>\";",
+      "  echo \"$t</a></p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ],
+      "game.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? 0;",
+       "$id = (int) $id;",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = $id\";",
+       "$result = $db->query($sql);",
+       "$game = $result->fetch();",
+       "$t = e($game[\"title\"]);",
+       "$p = money($game[\"price\"]);",
+       "?>",
+       "<h1><?= $t ?></h1>",
+       "<p>Price: <?= $p ?></p>",
+       "<p><a href=\"index.php\">",
+       "All games</a></p>"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a page for each customer",
+     "html": "<p>Build a detail page for the staff. The address <code>index.php?id=4</code> must show customer number 4. The first lines are ready.</p><ul><li>Read the ID from the address, and turn it into a whole number.</li><li>Take the row from the table <code>customers</code> where <code>customer_id</code> is this number.</li><li>Show the <code>first_name</code> in an <code>h1</code>.</li><li>Show the date in a paragraph, such as <code>Joined: 2021-05-23</code>. The column is <code>joined</code>.</li><li>Use <code>e()</code> for both values.</li></ul><p>Test your page with other numbers in the address bar.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";"
+     ],
+     "hint": "Start with $id = $_GET[\"id\"] ?? 0; and $id = (int) $id; Then write the SQL with WHERE customer_id = $id",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\(\\s*int\\s*\\)|\\bintval\\s*\\(",
+       "min": 1,
+       "label": "The ID becomes a whole number",
+       "fail": "Write <code>$id = (int) $id;</code> before the SQL."
+      },
+      {
+       "type": "with",
+       "get": {
+        "id": "4"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "h1",
+         "text": "Amira",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Joined: 2021-05-23",
+         "label": "The page shows: Joined: 2021-05-23",
+         "fail": "The page must show <code>Joined: 2021-05-23</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "id=4 shows Amira and her date",
+       "fail": "Show <code>first_name</code> in an <code>h1</code>, and <code>Joined:</code> with the date in a paragraph."
+      },
+      {
+       "type": "with",
+       "get": {
+        "id": "12"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "h1",
+         "text": "Iris",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Joined: 2022-03-06",
+         "label": "The page shows: Joined: 2022-03-06",
+         "fail": "The page must show <code>Joined: 2022-03-06</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "id=12 shows Iris and her date",
+       "fail": "Use <code>$id</code> in the SQL, not a number that you typed."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\be\\s*\\(",
+       "min": 2,
+       "label": "Both texts go through e()",
+       "fail": "Use <code>e()</code> two times: for the name and for the date."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? 0;",
+      "$id = (int) $id;",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  WHERE customer_id = $id\";",
+      "$result = $db->query($sql);",
+      "$row = $result->fetch();",
+      "$f = e($row[\"first_name\"]);",
+      "$j = e($row[\"joined\"]);",
+      "echo \"<h1>$f</h1>\";",
+      "echo \"<p>Joined: $j</p>\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=4"
+    }
+   ]
+  },
+  {
+   "id": "no-rows-found",
+   "title": "No Rows Found",
+   "summary": "Find out when a query gives no rows, and show a clear message in place of a warning or an empty page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "There is no game 99",
+     "html": "<p>The shop has 40 games. What happens if a visitor asks for number 99?</p><p>The SQL is right, and the database looks for the game. It finds nothing. This is an <strong>empty result</strong>, not a database error.</p><!--term--><p>But now <code>fetch()</code> gives <code>false</code>. There is no row, so your code cannot read a title from it.</p>",
+     "terms": [
+      {
+       "word": "Empty result",
+       "say": "The query worked, but no rows match. It is not an error.",
+       "eg": "WHERE game_id = 99",
+       "mark": "99"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-empty-result.svg",
+      "alt": "A query that finds no rows. With fetch(), you get false, so check for three equals signs and false. With fetchAll(), you get an empty array, so check for three equals signs and empty square brackets.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? 0;",
+      "$id = (int) $id;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = $id\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=99",
+     "after": "<ul><li>Try it and press Run. PHP shows a warning, because <code>$game</code> is <code>false</code> and not a row.</li><li>Change 99 to 9 in the address and press Go. The same code works.</li><li>Visitors must never see such a warning. Next, you learn to check first.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A query asks for game 99. It does not exist. What does the database do?",
+     "options": [
+      "It gives a result with no rows",
+      "It stops with a PDOException",
+      "It gives the last game",
+      "It makes a new game with the number 99"
+     ],
+     "answer": 0,
+     "explain": "The query is right, so there is no database error. The result just has no rows.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Check for false",
+     "html": "<p>Ask this question before you read the row: is <code>$game</code> the same as <code>false</code>? In PHP, you write <strong><code>=== false</code></strong>.</p><!--term--><p>If it is, show a <strong>not-found message</strong>. If not, show the game.</p><!--term-->",
+     "terms": [
+      {
+       "word": "=== false",
+       "say": "Asks if fetch() found no row.",
+       "eg": "if ($game === false)",
+       "mark": "=== false"
+      },
+      {
+       "word": "Not-found message",
+       "say": "Tells the visitor that there is nothing to show.",
+       "eg": "Game not found."
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? 0;",
+      "$id = (int) $id;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = $id\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "if ($game === false) {",
+      "  echo \"Game not found.\";",
+      "} else {",
+      "  echo e($game[\"title\"]);",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=99",
+     "after": "<ul><li>Try it and press Run. Now the visitor gets a clear answer.</li><li>Test <code>id=9</code>, <code>id=0</code> and <code>id=abc</code> in the address. Then delete the question mark and everything after it.</li></ul>",
+     "cheat": [
+      {
+       "code": "if ($game === false) { }",
+       "say": "Runs the block if fetch() found no row."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Nothing",
+      "Found",
+      "A warning",
+      "false"
+     ],
+     "answer": 0,
+     "explain": "The cheapest game costs 4.99, so no row has a price below 1. fetch() gives false, and the first block runs.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE price < 1\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "if ($game === false) {",
+      "  echo \"Nothing\";",
+      "} else {",
+      "  echo \"Found\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Check a list",
+     "html": "<p>A list can be empty too. With no rows, <code>fetchAll()</code> gives an empty array. The loop then runs zero times. There is no warning, but the visitor sees an empty page.</p><p>So compare the array with an empty one: <strong><code>=== []</code></strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "=== []",
+       "say": "Asks if fetchAll() found no rows.",
+       "eg": "if ($games === [])",
+       "mark": "=== []"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = 'Chess'\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "if ($games === []) {",
+      "  echo \"<p>No games.</p>\";",
+      "}",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The shop has no chess games.</li><li>Change <code>Chess</code> to <code>Music</code>. The message is gone, and the loop shows a game.</li></ul>",
+     "cheat": [
+      {
+       "code": "if ($games === []) { }",
+       "say": "Runs the block if fetchAll() found no rows."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "COUNT is different",
+     "html": "<p>There is one surprise. A query with <code>COUNT(*)</code> always gives one row. If nothing matches, the number in that row is 0.</p><p>So do not check for <code>false</code> here. Read the number.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"SELECT COUNT(*) AS n",
+      "  FROM games",
+      "  WHERE genre = 'Chess'\";",
+      "$result = $db->query($sql);",
+      "$row = $result->fetch();",
+      "echo $row[\"n\"] . \" games\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The page shows <code>0 games</code>, with no warning.</li></ul>",
+     "remember": [
+      "With no rows, <code>fetch()</code> gives <code>false</code> and <code>fetchAll()</code> gives an empty array.",
+      "Check for no rows before you read a column.",
+      "Give a clear message and a link back, not an empty page.",
+      "<code>COUNT(*)</code> always gives one row, even when the count is 0."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You use fetchAll(), and the query finds nothing. Which check is right?",
+     "options": [
+      "if ($games === [])",
+      "if ($games === false)",
+      "if ($games === \"\")",
+      "if ($games === 0)"
+     ],
+     "answer": 0,
+     "explain": "fetchAll() always gives an array. With no rows, the array is empty. Only fetch() gives false.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the check for one game.",
+     "code": [
+      "$game = $result->fetch();",
+      "if ($game [[===]] [[false]]) {",
+      "  echo \"Game not found.\";",
+      "} [[else]] {",
+      "  echo $game[\"title\"];",
+      "}"
+     ],
+     "extra": [
+      "=",
+      "[]",
+      "foreach"
+     ],
+     "explain": "Three equals signs compare. One equals sign would store a new value in $game."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: an empty page",
+     "html": "<p>The shop has no chess games, so the page should say <code>No games.</code> But it stays empty. Press <strong>Run</strong>, and then fix the check.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = 'Chess'\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "if ($games === false) {",
+      "  echo \"<p>No games.</p>\";",
+      "}",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "hint": "fetchAll() never gives false. With no rows, it gives an empty array: []",
+     "checks": [
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "No games.",
+       "label": "The page says: No games.",
+       "fail": "Compare <code>$games</code> with an empty array: <code>=== []</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\$games\\s*={2,3}\\s*false",
+       "label": "The list is not compared with false",
+       "fail": "Change <code>false</code> to <code>[]</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = 'Chess'\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "if ($games === []) {",
+      "  echo \"<p>No games.</p>\";",
+      "}",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a page that is never empty",
+     "html": "<p>This detail page works for real games, but game 99 gives a warning. Make it ready for every visitor:</p><ul><li>If there is no such game, show <code>Game not found.</code> in a paragraph.</li><li>If there is one, show its title in an <code>h1</code>, as now.</li><li>In both cases, show a link to <code>index.php</code> with the words <code>All games</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? 0;",
+      "$id = (int) $id;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = $id\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "$t = e($game[\"title\"]);",
+      "echo \"<h1>$t</h1>\";",
+      "?>"
+     ],
+     "hint": "Put the two lines for the title in the else block. Write the link as HTML under ?>, so it is always sent.",
+     "checks": [
+      {
+       "type": "with",
+       "get": {
+        "id": "99"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Game not found.",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "count",
+         "selector": "h1",
+         "min": 0,
+         "max": 0,
+         "label": "No h1",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "id=99 shows: Game not found.",
+       "fail": "Check <code>if ($game === false)</code> before you read the title, and send the message in a paragraph."
+      },
+      {
+       "type": "with",
+       "get": {
+        "id": "14"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "h1",
+         "text": "Lava Maze",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "not found",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "id=14 shows Lava Maze, and no message",
+       "fail": "Show the title in the <code>else</code> block."
+      },
+      {
+       "type": "with",
+       "get": {
+        "id": "99"
+       },
+       "checks": [
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "All games",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "id=99 has the link All games",
+       "fail": "Write <code><a href=\"index.php\">All games</a></code> under <code>?></code>, outside the <code>if</code>."
+      },
+      {
+       "type": "with",
+       "get": {
+        "id": "14"
+       },
+       "checks": [
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "All games",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "id=14 has the link All games",
+       "fail": "Write <code><a href=\"index.php\">All games</a></code> under <code>?></code>, outside the <code>if</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? 0;",
+      "$id = (int) $id;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = $id\";",
+      "$result = $db->query($sql);",
+      "$game = $result->fetch();",
+      "if ($game === false) {",
+      "  $m = \"Game not found.\";",
+      "  echo \"<p>$m</p>\";",
+      "} else {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<h1>$t</h1>\";",
+      "}",
+      "?>",
+      "<p><a href=\"index.php\">",
+      "All games</a></p>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=99"
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Check what you know about lists, tables, safe text and detail pages. Then build a catalogue for all 40 games, with a page for each game.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 2 review",
+     "html": "<p>Most sites with a database have two kinds of page:</p><ul><li>A <strong>list page</strong> shows many rows. It uses <code>fetchAll()</code> and a loop.</li><li>A <strong>detail page</strong> shows one row. It reads an ID from the address and uses <code>fetch()</code>.</li></ul><p>Links join the two pages. In the project, you build both.</p>",
+     "image": {
+      "src": "php-course-2/php2-catalogue-plan.svg",
+      "alt": "The plan of the Game catalogue. index.php shows all games in a table, and each title is a link. game.php shows one game, or the words Game not found. Its link All games goes back. Both pages use the ready files db.php and tools.php.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Many rows: <code>fetchAll()</code> and <code>foreach</code>. One row: <code>fetch()</code> and a check for <code>false</code>.",
+      "Put <code>(int)</code> on the ID that comes in. Put <code>e()</code> on the text that goes out."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line gives you a list of all the games?",
+     "options": [
+      "$games = $result->fetchAll();",
+      "$games = $result->fetch();",
+      "$games = $db->fetchAll();",
+      "$games = count($result);"
+     ],
+     "answer": 0,
+     "explain": "fetchAll() belongs to the result, and it gives an array with all the rows.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does </table> go?",
+     "options": [
+      "After the loop",
+      "Inside the loop, at the end",
+      "Before the loop",
+      "Inside the last <tr>"
+     ],
+     "answer": 0,
+     "explain": "The table ends one time, when all the rows are there.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "1",
+      "40",
+      "3",
+      "Tiny Dash"
+     ],
+     "answer": 0,
+     "explain": "The game with the most copies has 40, but the code does not show it. It counts the rows, and LIMIT 1 leaves only one.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY stock DESC",
+      "  LIMIT 1\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "echo count($games);"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does e() do with the text <b>Dogs</b>?",
+     "options": [
+      "It changes the signs, so the page shows the tags as text",
+      "It deletes the tags",
+      "It makes the word bold",
+      "It deletes the whole text"
+     ],
+     "answer": 0,
+     "explain": "Nothing is deleted. The browser shows the text just as it was typed.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor opens game.php?id=abc. What is in $id after (int)?",
+     "options": [
+      "0",
+      "abc",
+      "false",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The text has no number at the start, so (int) gives 0. No game has the ID 0, so the page says that the game is not found.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? When fetch() finds no row, PHP stops with a PDOException.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "fetch() gives false, and the page goes on. Your code must check for it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which text belongs in the link to the page of one game?",
+     "options": [
+      "game.php?id=$id",
+      "game.php=$id",
+      "$id.php",
+      "game.php?$id"
+     ],
+     "answer": 0,
+     "explain": "First the file, then a question mark, the name id, an equals sign and the number.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the loop of the list page.",
+     "code": [
+      "[[foreach]] ($games as $game) {",
+      "  $id = $game[\"[[game_id]]\"];",
+      "  $a = \"game.php[[?]]id=$id\";",
+      "  $t = [[e]]($game[\"title\"]);",
+      "  echo \"<a href='$a'>$t</a>\";",
+      "}"
+     ],
+     "extra": [
+      "=",
+      "while",
+      "title"
+     ],
+     "explain": "The loop takes one game at a time. The link has its ID, and e() makes the title safe."
+    },
+    {
+     "type": "code",
+     "title": "Project: Game catalogue",
+     "html": "<p>Build a catalogue for Pixel Games Shop. It has two pages, and you write both. The files <code>db.php</code> and <code>tools.php</code> are ready. In <code>tools.php</code>, there is <code>e()</code> for text and <code>money()</code> for prices: <code>money(4.5)</code> gives <code>$4.50</code>.</p><p><strong>Page 1: <code>index.php</code></strong></p><ol><li>Get all the games, sorted by title.</li><li>Show the number in a paragraph: <code>40 games</code>.</li><li>Show the games in a table with the headings <code>Game</code>, <code>Genre</code> and <code>Price</code>.</li><li>Make each title a link, such as <code>game.php?id=14</code>.</li></ol><p><strong>Page 2: <code>game.php</code></strong> (press its name above the code to open it)</p><ol><li>Read the ID, and turn it into a whole number.</li><li>Show the title in an <code>h1</code>. Under it, show two paragraphs, such as <code>Price: $24.99</code> and <code>In stock: 27</code>.</li><li>If there is no such game, show <code>Game not found.</code></li><li>Always show a link to <code>index.php</code> with the words <code>All games</code>.</li></ol><p>Finish page 1 first and run it. Then write page 2, and test it with the links. <strong>Extra challenge:</strong> show <code>Sold out</code> if the stock is 0. No game is sold out now, so test your code with a number that you type.</p>",
+     "starter": [
+      "<h1>Game catalogue</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "",
+      "?>"
+     ],
+     "hint": "Page 1 is Lesson 2 with the links from Lesson 4. Page 2 is the last task of Lesson 5 with two more paragraphs. For a price, write $p = money($game[\"price\"]);",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "40 games",
+       "label": "index.php shows: 40 games",
+       "fail": "Use <code>count($games)</code>, and send the number and the word <code>games</code> in a paragraph."
+      },
+      {
+       "type": "has",
+       "selector": "th",
+       "text": "Game",
+       "label": "A heading says Game",
+       "fail": "Write <code><th>Game</th></code> before the loop."
+      },
+      {
+       "type": "has",
+       "selector": "th",
+       "text": "Genre",
+       "label": "A heading says Genre",
+       "fail": "Write <code><th>Genre</th></code> before the loop."
+      },
+      {
+       "type": "has",
+       "selector": "th",
+       "text": "Price",
+       "label": "A heading says Price",
+       "fail": "Write <code><th>Price</th></code> before the loop."
+      },
+      {
+       "type": "count",
+       "selector": "table tr",
+       "min": 41,
+       "max": 41,
+       "label": "The table has a heading row and 40 games",
+       "fail": "Send one <code><tr></code> for each game. The heading row is outside the loop."
+      },
+      {
+       "type": "shows",
+       "texts": [
+        "Bubble Dash",
+        "Bubble Tactics",
+        "Lava Maze",
+        "Tiny Quest",
+        "Turbo Club"
+       ],
+       "label": "The titles go from A to Z",
+       "fail": "Add <code>ORDER BY title</code> to the SQL."
+      },
+      {
+       "type": "from_php",
+       "selector": "td",
+       "text": "$14.99",
+       "label": "The prices look like $14.99",
+       "fail": "Use <code>money($game[\"price\"])</code> in a <code><td></code>."
+      },
+      {
+       "type": "count",
+       "selector": "td a[href*='game.php?id=']",
+       "min": 40,
+       "max": 40,
+       "label": "Every title is a link to game.php",
+       "fail": "Build the address in the loop: <code>$a = \"game.php?id=$id\";</code>"
+      },
+      {
+       "type": "has",
+       "selector": "a[href$='game.php?id=14']",
+       "text": "Lava Maze",
+       "label": "The link Lava Maze has the ID 14",
+       "fail": "Take the ID from the row: <code>$game[\"game_id\"]</code>"
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=14",
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "h1",
+         "text": "Lava Maze",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Price: $24.99",
+         "label": "The page shows: Price: $24.99",
+         "fail": "The page must show <code>Price: $24.99</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "In stock: 27",
+         "label": "The page shows: In stock: 27",
+         "fail": "The page must show <code>In stock: 27</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "not found",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "game.php?id=14 shows Lava Maze, its price and its stock",
+       "fail": "In game.php, show the title in an <code>h1</code>, then <code>Price: $24.99</code> and <code>In stock: 27</code>."
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=3",
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "h1",
+         "text": "Frost Dash",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Price: $12.99",
+         "label": "The page shows: Price: $12.99",
+         "fail": "The page must show <code>Price: $12.99</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "In stock: 38",
+         "label": "The page shows: In stock: 38",
+         "fail": "The page must show <code>In stock: 38</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "game.php?id=3 shows Frost Dash",
+       "fail": "Use the ID from the address in your SQL."
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=99",
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Game not found.",
+         "label": "The page shows: Game not found.",
+         "fail": "The page must show <code>Game not found.</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "h1",
+         "min": 0,
+         "max": 0,
+         "label": "No h1",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "game.php?id=99 shows: Game not found.",
+       "fail": "Check <code>if ($game === false)</code> before you read the row."
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=abc",
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Game not found.",
+         "label": "The page shows: Game not found.",
+         "fail": "The page must show <code>Game not found.</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "h1",
+         "min": 0,
+         "max": 0,
+         "label": "No h1",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "game.php?id=abc shows: Game not found.",
+       "fail": "Turn the ID into a whole number with <code>(int)</code>."
+      },
+      {
+       "type": "with",
+       "open": "game.php",
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Game not found.",
+         "label": "The page shows: Game not found.",
+         "fail": "The page must show <code>Game not found.</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "h1",
+         "min": 0,
+         "max": 0,
+         "label": "No h1",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "game.php with no ID shows: Game not found.",
+       "fail": "Use <code>$_GET[\"id\"] ?? 0</code>."
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=3",
+       "checks": [
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "All games",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "game.php has the link All games",
+       "fail": "Write <code><a href=\"index.php\">All games</a></code> under <code>?></code>."
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=99",
+       "checks": [
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "All games",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "The link All games is there for a missing game too",
+       "fail": "Put the link outside the <code>if</code> and <code>else</code> blocks."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\(\\s*int\\s*\\)|\\bintval\\s*\\(",
+       "min": 1,
+       "label": "game.php turns the ID into a whole number",
+       "fail": "Write <code>$id = (int) $id;</code> before the SQL.",
+       "file": "game.php"
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\be\\s*\\(",
+       "min": 2,
+       "label": "index.php uses e() for the title and the genre",
+       "fail": "Use <code>e()</code> two times in the loop."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\be\\s*\\(",
+       "min": 1,
+       "label": "game.php uses e() for the title",
+       "fail": "Write <code>$t = e($game[\"title\"]);</code>",
+       "file": "game.php"
+      }
+     ],
+     "solution": [
+      "<h1>Game catalogue</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY title\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "$n = count($games);",
+      "echo \"<p>$n games</p>\";",
+      "?>",
+      "<table>",
+      "<tr>",
+      "  <th>Game</th>",
+      "  <th>Genre</th>",
+      "  <th>Price</th>",
+      "</tr>",
+      "<?php",
+      "foreach ($games as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $a = \"game.php?id=$id\";",
+      "  $t = e($game[\"title\"]);",
+      "  $g = e($game[\"genre\"]);",
+      "  $p = money($game[\"price\"]);",
+      "  echo \"<tr><td>\";",
+      "  echo \"<a href='$a'>$t</a>\";",
+      "  echo \"</td><td>$g</td>\";",
+      "  echo \"<td>$p</td></tr>\\n\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "files": {
+      "game.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "",
+       "?>"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "solution_files": {
+      "game.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? 0;",
+       "$id = (int) $id;",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = $id\";",
+       "$result = $db->query($sql);",
+       "$game = $result->fetch();",
+       "if ($game === false) {",
+       "  $m = \"Game not found.\";",
+       "  echo \"<p>$m</p>\";",
+       "} else {",
+       "  $t = e($game[\"title\"]);",
+       "  $p = money($game[\"price\"]);",
+       "  $s = $game[\"stock\"];",
+       "  echo \"<h1>$t</h1>\";",
+       "  echo \"<p>Price: $p</p>\";",
+       "  echo \"<p>In stock: $s</p>\";",
+       "}",
+       "?>",
+       "<p><a href=\"index.php\">",
+       "All games</a></p>"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "project": true
+    }
+   ]
+  }
+ ]
+}

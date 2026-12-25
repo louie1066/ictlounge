@@ -1,0 +1,46 @@
+/* Tests js/excel-vba.js: code as the recorder and learners really write it. Run: node scripts/test_excel_vba.js */
+"use strict";
+const path = require("path"), V = require(path.join(__dirname, "..", "js", "excel-vba.js"));
+const L = JSON.parse(require("fs").readFileSync(path.join(__dirname, "..", "content", "excel-expert", "section-9.json"), "utf8")).lessons;
+const task = (id, title) => L.find((l) => l.id === id).steps.find((s) => s.type === "code" && s.title.startsWith(title));
+let n = 0, bad = 0;
+function ok(name, got, want) { n++; if (JSON.stringify(got) !== JSON.stringify(want)) { bad++; console.log("FAIL", name, "got", got, "want", want); } }
+const pass = (t, code) => V.mark(t.checks, code).every((m) => m.ok), why = (t, code) => V.mark(t.checks, code).filter((m) => !m.ok).map((m) => m.message).join(" | ");
+const tidy = task("record-a-macro", "In Excel: check your macro"), T = tidy.solution.join("\n");
+ok("Windows line ends", pass(tidy, tidy.solution.join("\r\n") + "\r\n"), true);
+ok("small letters", pass(tidy, T.toLowerCase()), true);
+ok("a colour from the top of the list", pass(tidy, T.replace(".Color = 65535", ".ThemeColor = xlThemeColorAccent4")), true);
+ok("Bold set in Format Cells", pass(tidy, T.replace("Selection.Font.Bold = True", 'With Selection.Font\n        .Name = "Aptos Narrow"\n        .Bold = True\n    End With')), true);
+ok("a second macro in the module", pass(tidy, "Option Explicit\n\nSub Test()\nEnd Sub\n" + T), true);
+ok("Public Sub", pass(tidy, T.replace("Sub Tidy", "Public Sub Tidy")), true);
+ok("no fill", why(tidy, T.replace(/ {4}With[\s\S]*End With\n/, "")).includes("no fill colour"), true);
+ok("bold only in a comment", why(tidy, T.replace("Selection.Font.Bold = True", "' Selection.Font.Bold = True")).includes("bold"), true);
+ok("bold only in another macro", pass(tidy, T.replace("    Selection.Font.Bold = True\n", "") + "\nSub Other()\nSelection.Font.Bold = True\nEnd Sub"), false);
+ok("wrong cells", why(tidy, T.replace(/A1:D1/g, "A1:C1")).includes("A1:D1"), true);
+ok("wrong name", why(tidy, T.replace("Sub TidyHeadings", "Sub Macro1")).includes("no macro with the name TidyHeadings"), true);
+ok("empty", why(tidy, "  \n").startsWith("The box is empty."), true);
+const here = task("absolute-or-relative-recording", "In Excel: check NoteHere"), H = here.solution.join("\n");
+ok("NoteHere with End + arrow keys", pass(here, H.replace("Sub NoteHere()\n", "Sub NoteHere()\n    ActiveCell.Select\n")), true);
+ok("NoteHere, absolute", why(here, 'Sub NoteHere()\nActiveCell.FormulaR1C1 = "Counted by"\nRange("A10").Select\nActiveCell.FormulaR1C1 = "Sam"\nRange("A11").Select\nEnd Sub').includes("Use Relative References"), true);
+const rep = task("red-kite-couriers", "Project, part 2"), F = rep.solution.join("\n");
+ok("number format with a comma", pass(rep, F.replace('"0.00"', '"#,##0.00"')), true);
+ok("only the fees of Monday", why(rep, F.replace('Columns("D:D").Select', 'Range("D2:D13").Select')).includes("Click the letter D"), true);
+const both = task("red-kite-couriers", "Project, part 6"), B = both.solution.join("\n");
+ok("the other way round", pass(both, B.split("\n\n").reverse().join("\n\n")), true);
+ok("the old name stays", pass(both, B + '\nSub X()\nActiveCell.Value = "Depot manager"\nEnd Sub'), false);
+const p = (c, name) => V.problem(c, name);
+ok("quote", p('Sub A()\nMsgBox "Hi\nEnd Sub').startsWith("A double quote is missing"), true);
+ok("a ' inside quotes", p("Sub A()\nMsgBox \"It's done\"\nEnd Sub", "A"), "");
+ok("curly quotes", p("Sub A()\nMsgBox \u201cHi\u201d\nEnd Sub").includes("curly"), true);
+ok("no Next", p("Sub A()\nFor i = 1 To 3\nx = i\nEnd Sub"), "End Sub comes too early. The For before it has no Next.");
+ok("no End If", p("Sub A()\nFor i = 1 To 3\nIf i > 1 Then\nx = i\nNext i\nEnd Sub"), "Next i comes too early. The If before it has no End If.");
+ok("If on one line", p("Sub A()\nIf x > 1 Then y = 2\nEnd Sub", "A"), "");
+ok("no Then", p("Sub A()\nIf x > 1\ny = 2\nEnd If\nEnd Sub").startsWith("This line needs Then"), true);
+ok("no End Sub", p("Sub A()\nx = 1"), "There is a Sub with no End Sub.");
+ok("a name with a space", p("Sub My Macro()\nEnd Sub").includes("is not right"), true);
+ok("no Sub line", p("x = 1").startsWith("This line is not inside a macro"), true);
+ok("a line that goes on", V.tidy('Range("A1") _\n   .Select'), 'Range("A1") .Select');
+ok("colours are safe HTML", V.colour('If a < 1 Then \' <b>'), '<span class="ce-kw">If</span> a &lt; <span class="ce-num">1</span> <span class="ce-kw">Then</span> <span class="ce-com">\' &lt;b&gt;</span>');
+for (const l of L) { for (const s of l.steps) { if (s.vbacode && /^Sub/.test(s.vbacode[0])) { ok("example in " + l.id, p(s.vbacode.join("\n")), ""); } for (const line of s.vbacode || []) { if (line.length > 72) { ok("line length", line, ""); } } } }
+console.log(n + " tests, " + bad + " failed");
+process.exit(bad ? 1 : 0);

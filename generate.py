@@ -20,6 +20,7 @@ import importlib
 import json
 import random
 import math
+import posixpath
 import re
 import shutil
 import subprocess
@@ -47,6 +48,10 @@ CATEGORIES = {
     "igcse-ict": ("IGCSE ICT", "IGCSE Information Communication Technology: theory notes and practical guides"),
     "igcse-cs": ("IGCSE Computer Science", "Cambridge IGCSE Computer Science 0478: the syllabus topics, one at a time"),
 }
+# Courses hidden from visitors while Mark checks them. Their pages still build, so the direct address works (with noindex),
+# but no menu, home page link, search, site map or Blast Off Quiz points to them. Empty the set to show them again.
+HIDDEN_COURSES = {"igcse-cs"}
+SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
 # A topic links to its first built lesson, or to its heading on the course page until the lesson exists.
 MENU = {
@@ -470,11 +475,38 @@ def add_silent_count(path, text):
     return text
 
 
+@lru_cache(maxsize=None)
+def hidden_lesson_pages():
+    """The addresses of the lesson pages of hidden courses."""
+    return frozenset(f"lessons/{i['id']}.html" for i in load_lessons() if i["course_key"] in HIDDEN_COURSES)
+
+
+def is_hidden(href):
+    """True for the address (from the site root) of a page that belongs to a hidden course."""
+    href = href.split("#")[0]
+    return href.split("/")[0] in HIDDEN_COURSES or href in hidden_lesson_pages()
+
+
+def drop_hidden_links(path, text):
+    """On pages that stay visible, remove links to hidden pages: a list item that starts with one goes (and its list and
+    "Learn how it works" heading, if nothing is left); a link inside a sentence stays as plain words."""
+    page = path.relative_to(OUT_DIR).as_posix()
+    if not HIDDEN_COURSES or is_hidden(page):
+        return text
+
+    def hidden(href):
+        return ":" not in href and not href.startswith("#") and is_hidden(posixpath.normpath(posixpath.join(posixpath.dirname(page), href)))
+
+    text = re.sub(r'<li><a href="([^"]*)"[^>]*>(?:(?!</li>).)*</li>\s*', lambda m: "" if hidden(m[1]) else m[0], text, flags=re.S)
+    text = re.sub(r'(?:<h2>Learn how it works</h2>\s*)?(?:<p>These lessons explain[^<]*</p>\s*)?<ul>\s*</ul>\s*', "", text)
+    return re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', lambda m: m[2] if hidden(m[1]) else m[0], text, flags=re.S)
+
+
 def write(path, text):
     """Create the folder if needed, then write the file as UTF-8."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".html":
-        text = folder_links(add_explore_row(path, add_silent_count(path, text)))
+        text = folder_links(drop_hidden_links(path, add_explore_row(path, add_silent_count(path, text))))
     path.write_text(text, encoding="utf-8")
 
 
@@ -799,7 +831,7 @@ def courses_nav_group(root, nav_active):
     Each topic is a card with its unit icon and the number of built lessons."""
     current = " is-current" if nav_active in CATEGORIES else ""
     items = []
-    for key in CATEGORIES:
+    for key in SHOWN_COURSES:
         course = CATEGORIES[key][0].replace("Computer Science", "CS")   # short in the section headings
         sections = []
         for heading, topics in MENU.get(key, []):
@@ -814,13 +846,13 @@ def courses_nav_group(root, nav_active):
                     f'<span class="nav-tool-blurb">{blurb}</span></span></a>')
             sections.append(f'<div class="nav-tool-group"><p class="nav-tool-heading">{esc(course)} · {esc(heading)}</p>{"".join(cards)}</div>')
         items.append((f"nav-course-{key}", CATEGORIES[key][0], nav_active == key, "".join(sections)))
-    foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in CATEGORIES)
+    foot = "".join(nav_chip(f"{root}{key}/index.html", f"All {CATEGORIES[key][0]}", nav_active == key) for key in SHOWN_COURSES)
     return (f'<div class="nav-group nav-group--wide">'
             f'<button class="nav-chip nav-group-btn{current}" type="button" aria-expanded="false" '
             f'aria-controls="nav-group-courses"><span>Courses</span>{CHEVRON}</button>'
             + split_panel("nav-group-courses", "nav-group-panel--mega nav-group-panel--split", items,
                           foot=f'<div class="nav-mega-foot">{foot}</div>',
-                          hrefs={f"nav-course-{key}": f"{root}{key}/index.html" for key in CATEGORIES})
+                          hrefs={f"nav-course-{key}": f"{root}{key}/index.html" for key in SHOWN_COURSES})
             + '</div>')
 
 
@@ -1017,7 +1049,7 @@ def drawer_group(root, key, nav_active):
 
 def courses_drawer_group(root, nav_active):
     """The Courses entry in the phone menu: one group holding KS3, IGCSE ICT and IGCSE Computer Science, as the header does on tablets."""
-    return drawer_main("courses", "Courses", "".join(drawer_group(root, key, nav_active) for key in CATEGORIES))
+    return drawer_main("courses", "Courses", "".join(drawer_group(root, key, nav_active) for key in SHOWN_COURSES))
 
 
 # The CSS and JavaScript links in the layout get "?v=<fingerprint>" added. The fingerprint changes
@@ -1286,6 +1318,8 @@ def render_page(template, *, root, title, description, nav_active, content, path
         description += " A free, step-by-step lesson on Compute Lounge."
     image = image or share_image()
     head = extra_head
+    if nav_active in HIDDEN_COURSES:
+        head = '<meta name="robots" content="noindex">\n  ' + head
     if path is not None:
         head = f'<link rel="canonical" href="{SITE_URL}/{path}">\n  ' + breadcrumb_json_ld(content, path) + head
         # Link-preview tags (Open Graph and Twitter), so shared links show a title and picture.
@@ -2289,6 +2323,7 @@ def explore_groups(here="", inside="", root="../"):
     """The FOOTER_EXPLORE links as <details> groups. The arguments are those of explore_card()."""
     groups = []
     for heading, links in FOOTER_EXPLORE:
+        links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES]
         rows = "".join(
             f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
             else f'<li><a href="{root}{href}">{esc(label)}</a></li>' for label, href in links)
@@ -2509,7 +2544,7 @@ def home_bits():
             f'<div><dt>Denary</dt><dd data-bits-den>{HOME_BIT_START}</dd></div>'
             f'<div><dt>Hexadecimal</dt><dd data-bits-hex>{HOME_BIT_START:02X}</dd></div>'
             f'<div><dt>Character</dt><dd data-bits-chr>{chr(HOME_BIT_START)}</dd></div></dl>'
-            '<p class="bits-more"><a href="lessons/binary-and-denary.html">See how binary works</a></p></div>'
+            + ('' if "igcse-cs" in HIDDEN_COURSES else '<p class="bits-more"><a href="lessons/binary-and-denary.html">See how binary works</a></p>') + '</div>'
             f'<script src="js/home-bits.js?v={asset_version()}" defer></script>')
 
 
@@ -2556,8 +2591,8 @@ def home_content(lessons=(), news=()):
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
     labels.update({key: plural(sum(len(s["puzzles"]) for s in course["sections"]), "puzzle") for key, course in puzzles.items() if course})
-    lesson_total = len(built) + sum(count.values())
-    course_total = len(CATEGORIES) + len(labels)
+    lesson_total = sum(by_course[k] for k in SHOWN_COURSES) + sum(count.values())
+    course_total = len(SHOWN_COURSES) + len(labels)
     tool_count = len(TOOLS)
     course_label = lambda n: plural(n, "lesson") if n else "Coming soon"
 
@@ -2567,15 +2602,16 @@ def home_content(lessons=(), news=()):
         '<p class="lx-lead">Free lessons for Cambridge IGCSE ICT and Computer Science, written by a teacher, plus coding courses for ages 4 to adult. '
         'Every unit has diagrams, a short summary and a quick test.</p>'
         '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">Start IGCSE ICT</a>'
-        '<a class="lx-btn" href="igcse-cs/index.html">Start Computer Science</a></div>'
+        + ('' if "igcse-cs" in HIDDEN_COURSES else '<a class="lx-btn" href="igcse-cs/index.html">Start Computer Science</a>') + '</div>'
         f'<p class="home-count"><strong>{lesson_total}</strong> lessons, <strong>{course_total}</strong> courses, <strong>{tool_count}</strong> tools '
         f'and <strong>{tests}</strong> unit tests. All free, with no account.</p></div>{home_bits()}</div></section>')
 
     school = (
         home_photo_tile("igcse-ict/index.html", 1, "IGCSE ICT", course_label(by_course["igcse-ict"]),
                         "All ten theory units of the Cambridge 0417 syllabus, from types of computers right through to networks and online safety.", "photo-tile--wide")
-        + home_photo_tile("igcse-cs/index.html", 2, "IGCSE Computer Science", course_label(by_course["igcse-cs"]),
-                          "Binary and hexadecimal, then how computers store text, sound and pictures, with interactive tables to click.")
+        + ('' if "igcse-cs" in HIDDEN_COURSES else
+           home_photo_tile("igcse-cs/index.html", 2, "IGCSE Computer Science", course_label(by_course["igcse-cs"]),
+                           "Binary and hexadecimal, then how computers store text, sound and pictures, with interactive tables to click."))
         + home_photo_tile("ks3-ict/index.html", 0, "Key Stage 3 ICT", course_label(by_course["ks3-ict"]),
                           "Years 7 to 9 projects such as spreadsheet modelling, web design and databases.")
         + home_photo_tile("igcse-ict/index.html", 3, "Revision and unit tests", f"{plural(tests, 'test')}, {summaries} summaries",
@@ -2635,7 +2671,8 @@ def home_content(lessons=(), news=()):
         f'<div class="method">{method_html}</div></div></section>'
         f'<section class="lx-sec" aria-labelledby="home-faq"><div class="lx-in home-faq"><h2 id="home-faq">Common questions</h2><div>{faq_html}</div></div></section>'
         '<section class="lx-band home-final" aria-labelledby="home-final"><div class="lx-in"><h2 id="home-final">Pick a course and open the first lesson</h2>'
-        '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">IGCSE ICT</a><a class="lx-btn" href="igcse-cs/index.html">IGCSE Computer Science</a>'
+        '<div class="lx-cta"><a class="lx-btn lx-btn--main" href="igcse-ict/index.html">IGCSE ICT</a>'
+        + ('' if "igcse-cs" in HIDDEN_COURSES else '<a class="lx-btn" href="igcse-cs/index.html">IGCSE Computer Science</a>') +
         '<a class="lx-btn" href="python-course/index.html">Python Basic</a></div></div></section></div>'
     )
 
@@ -2921,6 +2958,8 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
     )
     sections = []
     for key, (name, _) in CATEGORIES.items():
+        if key in HIDDEN_COURSES:
+            continue
         # Sections and units follow the menu order, as on the course page. Under each unit come
         # its overview page (when built) and then its built lessons, in lesson order.
         groups = []
@@ -3311,7 +3350,7 @@ def not_found_content():
     links = [("IGCSE ICT lessons", "igcse-ict/index.html"), ("IGCSE Computer Science lessons", "igcse-cs/index.html"),
              ("Key Stage 3 ICT", "ks3-ict/index.html"), ("Python Basic course", "python-course/index.html"),
              ("Free online tools", "tools/index.html"), ("Site map", "sitemap.html")]
-    items = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in links)
+    items = "".join(f'<li><a href="{href}">{esc(label)}</a></li>' for label, href in links if href.split("/")[0] not in HIDDEN_COURSES)
     return ('<div class="lesson-layout">\n<article class="lesson">\n<section class="lesson-card">\n<h1>Page not found</h1>\n'
             '<p class="lead">Sorry, that page does not exist. It may have moved, or the address may have a typo.</p>\n'
             f'<h2 class="section-title">Try one of these</h2>\n<ul>{items}</ul>\n'
@@ -6495,7 +6534,7 @@ def write_blast_off(template_dir):
     A part is listed on the page as soon as it has questions, so KS3 ICT appears with its first unit test."""
     write(OUT_DIR / "play" / "index.html", (template_dir / "index.html").read_text(encoding="utf-8").replace("{{version}}", asset_version()))
     groups = [("School courses", [(key, label, lambda key=key: quiz_set_tests(key) + (quiz_set_cs_lessons() if key == "igcse-cs" else []))
-                                  for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT"))])]
+                                  for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT")) if key not in HIDDEN_COURSES])]
     groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
     groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys]))
     options = ""
@@ -6826,6 +6865,8 @@ SHEET_ADV_CHECKS = {"uses_ref", "uses_sheet", "values", "shown", "frozen", "note
                     "scenario", "scenario_shown", "scenario_gone", "scenario_summary", "data_table"}   # Excel Expert, Section 6: see js/excel-whatif.js
 SHEET_ADV_OPTIONS = {"f4", "freeze", "notes", "protect", "book", "input", "dates", "rules", "import", "split", "dups", "pvals", "replace", "hide", "outline", "subt", "pivot", "slicer", "drill", "charts", "expcharts", "goalseek", "tables", "series", "flash", "codes", "manage", "links", "calc", "ranges", "consol", "arrays", "functions", "clock", "trace", "steps", "errors", "watch", "loops", "scen", "dtable"}   # Excel Advanced: see js/excel-advanced.js, js/excel-pivot.js and js/excel-charts.js
 SHEET_CHECK_TYPES |= SHEET_ADV_CHECKS
+VBA_CHECK_TYPES = {"vba_whole", "vba_has", "vba_lacks"}   # Excel Expert, Section 9: a task with "vba" (a code box) in place of "sheet", see js/excel-vba.js
+SHEET_CHECK_TYPES |= VBA_CHECK_TYPES
 SHEET_FILTER_OPS = {"=", "<>", ">", ">=", "<", "<=", "begins", "ends", "has", "hasnot"}
 SHEET_CHART_TYPES = {"column", "bar", "line", "pie"}
 SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "wrap", "merge", "number", "decimals", "border", "symbol"}
@@ -7265,6 +7306,9 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a chart check's title, x and y are true or text; legend and labels are true or false")
                         if not (step.get("sheet") or {}).get("charts"):
                             sys.exit(f"{where}: a chart check needs a sheet with \"charts\": true")
+                    elif check["type"] in VBA_CHECK_TYPES:
+                        if not step.get("vba") or not (check.get("name") if check["type"] == "vba_whole" else check.get("re") or check.get("any")):
+                            sys.exit(f"{where}: a VBA check needs a task with \"vba\", and \"name\" (vba_whole) or \"re\" / \"any\"")
                     elif course["lang"] == "sheet" and check["type"] in ("page", "layout", "readable", "printed"):
                         if not (step.get("sheet") or {}).get("page") or (check["type"] in ("page", "layout") and not check.get("is")) or (check["type"] == "printed" and check.get("mode") not in ("values", "formulas", "selection")):
                             sys.exit(f"{where}: a {check['type']} check needs a sheet with \"page\": true, \"is\" (page, layout) or \"mode\" (printed)")
@@ -7462,7 +7506,7 @@ def load_pycourse(slug):
                         if key in step and not (isinstance(step[key], dict) and isinstance(step[key].get("cells", {}), dict)
                                                 and all(re.fullmatch(r"[A-Z]{1,2}[1-9]\d?", k) and isinstance(v, str) for k, v in step[key].get("cells", {}).items())):
                             sys.exit(f"{where}: \"sheet\" needs \"cells\" like {{\"A1\": \"Item\"}} (capital cell names, text values)")
-                    if step["type"] == "code" and not (step.get("sheet") and step.get("checks") and step.get("solution")):
+                    if step["type"] == "code" and not ((step.get("sheet") or step.get("vba")) and step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a sheet task needs \"sheet\", \"checks\" and \"solution\" (lines like \"B6: =SUM(B2:B5)\")")
                     if step.get("excel") and not (isinstance(step["excel"], dict) and (step["excel"].get("path") or step["excel"].get("win") or step["excel"].get("mouse") or (step["excel"].get("exam") and step["excel"].get("note")))):
                         sys.exit(f"{where}: an \"excel\" box needs a ribbon \"path\", a Windows shortcut \"win\" or a \"mouse\" line (an \"exam\" tip box needs a \"note\")")
@@ -7601,6 +7645,26 @@ def pc_pseudo(lines, label="Cambridge pseudocode"):
     code = "\n".join(pc_pseudo_line(l) for l in lines)
     return (f'<div class="pc-pseudo"><p class="pc-pair-label pc-pair-label--pseudo">{esc(label)}</p>'
             f'<pre class="pc-code pc-pseudocode" tabindex="0"><code>{code}</code></pre></div>\n')
+
+
+# VBA (Excel Expert, Section 9): "vbacode" on a step shows a macro. Its colours are added here, as for pseudocode, so nothing on the page has to know VBA.
+# The words are the same as WORDS in js/excel-vba.js. A name after a dot, such as .Select, is not a keyword.
+PC_VBA_WORDS = ("Sub|End|Function|Dim|As|Long|String|Integer|Double|Boolean|If|Then|Else|ElseIf|For|To|Step|Next|Each|In|With|Do|While|Until|Loop|Select|Case|Set|"
+                "And|Or|Not|True|False|Option|Explicit|Exit|Public|Private|Const|Nothing")
+PC_VBA_TOKEN = re.compile(r"""(?P<com>'.*)|(?P<str>"[^"]*")|(?P<num>\b\d+(?:\.\d+)?\b)|(?P<dot>\.\w+)|(?P<kw>\b(?:""" + PC_VBA_WORDS + r""")\b)""")
+
+
+def pc_vba(lines, copy=False):
+    """A box of VBA code. copy: js/excel-vba.js adds a Copy code button."""
+    def line(t):
+        out, pos = [], 0
+        for m in PC_VBA_TOKEN.finditer(t):
+            out.append(esc(t[pos:m.start()]))
+            out.append(esc(m.group()) if m.lastgroup == "dot" else f'<span class="{PC_PSEUDO_CLASS[m.lastgroup]}">{esc(m.group())}</span>')
+            pos = m.end()
+        return "".join(out) + esc(t[pos:])
+    return (f'<div class="ce pc-pseudo vba-example"{" data-vba-copy" if copy else ""}><p class="pc-pair-label vba-tag">VBA code</p>'
+            f'<pre class="pc-code pc-pseudocode pc-vba" tabindex="0"><code>{chr(10).join(line(t) for t in lines)}</code></pre></div>\n') if lines else ""
 
 
 def pc_pair(code_lines, pseudo_lines, tryit=False, later=False, lang="Python", vfiles=None, numbered=False):
@@ -8465,6 +8529,7 @@ def pc_practice_set(pr, intro):
     text = (f'<p>Download the practice file and open it in {"Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel"}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
     more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Picture" if d.endswith(".png") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
+    more += f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["code"])}" download>VBA code (.txt)</a>' if pr.get("code") else ""   # Excel Expert, Section 9: the macros as text, because Windows blocks macros in downloaded files
     pack = pr.get("pack") if intro else None   # a free lesson pack with more practice (Excel Advanced, Section 6): {"file", "title", "text"}
     if pack and not (ROOT / "files" / pack["file"]).exists():
         sys.exit(f'practice pack: files/{pack["file"]} does not exist')
@@ -8533,6 +8598,7 @@ def pc_step_html(lesson, number, step):
         in_after = "<!--term-->" in step.get("after", "") and "<!--term-->" not in step.get("html", "")
         body += pc_with_terms(step.get("html", ""), [] if in_after else step.get("terms", []))
         body += pc_figure(step)
+        body += pc_vba(step.get("vbacode"), step.get("copy"))   # Excel Expert: a macro to read
         body += pc_sheet(step["sheet"]) if step.get("sheet") else ""   # Excel Basic: a spreadsheet to try
         body += pc_doc(step["doc"]) if step.get("doc") else ""   # Word Basic: a page to type on
         body += ppt_file_html(step.get("file"))   # PowerPoint for IGCSE ICT: a text file to look at
@@ -8553,6 +8619,7 @@ def pc_step_html(lesson, number, step):
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)
+        body += pc_vba(step.get("vbacode"))
         body += pc_sheet_table(step["sheet"], "Spreadsheet for this question") if step.get("sheet") else ""   # Excel Basic: the sheet the question is about
         body += pc_doc_static(step["doc"], "Page for this question") if step.get("doc") else ""   # Word Basic
         body += ppt_file_html(step.get("file"))
@@ -8591,7 +8658,7 @@ def pc_step_html(lesson, number, step):
                  f'<p class="pc-tiles-label">Words to use:</p><ul class="pc-tiles">{tile_html}</ul></div>\n'
                  f'<div class="pc-feedback" data-pc-feedback hidden><p data-pc-verdict></p><p>{esc(step["explain"])}</p></div>\n')
     elif kind == "trace":
-        body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step)
+        body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n' + step.get("html", "") + pc_figure(step) + pc_vba(step.get("vbacode"))
         body += f'<div class="fa-tracestep">{pc_flowart(step)}<div>' if step.get("chart") else ""   # Flowcharts: the flowchart to trace, beside its table
         body += pc_pair(step.get("code"), step.get("pseudo"), lang=PC_LANG_LABEL.get(lesson.get("lang"), "Python"), numbered=bool(step.get("lines")))
         body += pc_trace_table(sid, step)
@@ -8653,6 +8720,8 @@ def pc_step_html(lesson, number, step):
             task["vfiles"] = pc_vfiles_text(step["vfiles"])
         if step.get("sheet"):   # Excel Basic: the starting cells; the learner's changes are saved as JSON (js/excel-course.js)
             task["sheet"], task["starter"] = step["sheet"], ""
+        if step.get("vba"):   # Excel Expert, Section 9: a box for VBA code (js/excel-vba.js)
+            task["vba"], task["starter"] = step["vba"], ""
         if step.get("doc"):   # Word Basic: the starting page; the learner's work is saved as JSON (js/word-course.js)
             task["doc"], task["starter"] = step["doc"], ""
         if step.get("deck"):   # PowerPoint Basic: the starting slides; the learner's work is saved as JSON (js/powerpoint-course.js)
@@ -8681,11 +8750,11 @@ def pc_step_html(lesson, number, step):
                     t["vfiles"] = pc_vfiles_text(t["vfiles"]) if t["vfiles"] and isinstance(next(iter(t["vfiles"].values())), list) else t["vfiles"]
         hint = (f'<details class="pc-hint"><summary>Click to show a hint</summary><p>{esc(step["hint"])}</p></details>\n'
                 if step.get("hint") else "")
-        body += (f'{step.get("html", "")}{pc_circuit(step.get("circuit"))}{pc_flowart(step)}{pc_figure(step)}{pc_in_excel(step.get("excel"))}{pc_in_word(step.get("word"))}{pc_in_powerpoint(step.get("powerpoint"))}{pc_in_access(step.get("access"))}{ppt_file_html(step.get("file"))}'
+        body += (f'{step.get("html", "")}{pc_vba(step.get("vbacode"), step.get("copy"))}{pc_circuit(step.get("circuit"))}{pc_flowart(step)}{pc_figure(step)}{pc_in_excel(step.get("excel"))}{pc_in_word(step.get("word"))}{pc_in_powerpoint(step.get("powerpoint"))}{pc_in_access(step.get("access"))}{ppt_file_html(step.get("file"))}'
                  + (pc_pseudo(step["pseudo"]) if step.get("pseudo") else "") +
                  f'<div class="pc-task" data-pc-task="{sid}" data-task="{esc(json.dumps(task))}">'
                  f'{test_box}'
-                 + (f'<p class="pc-checks-title">Submit checks that your {PC_TASK_NOUN.get(lesson.get("lang"), "program")}:</p>'
+                 + (f'<p class="pc-checks-title">Submit checks that your {"code" if step.get("vba") else PC_TASK_NOUN.get(lesson.get("lang"), "program")}:</p>'
                     f'<ul class="pc-checks">{checks}</ul>' if step_checks else "")
                  + (pc_tests_table(tests) if tests else "") +
                  f'{loose}'
@@ -8971,7 +9040,7 @@ def pc_notes_concept(section, concept, number):
         out.append(pc_flowart(concept))   # Flowcharts: "chart", "grow" or "watch" under the pictures
     ex = concept.get("example")
     if ex and section["course"]["lang"] == "sheet":   # Excel Basic: the worked example is a spreadsheet to try
-        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_sheet(ex["sheet"])}{pc_in_excel(ex.get("excel"))}')
+        out.append(f'<h3 class="section-divider">Worked example: {esc(ex["title"])}</h3>{ex.get("intro", "")}{pc_vba(ex["vba"]) if "vba" in ex else pc_sheet(ex["sheet"])}{pc_in_excel(ex.get("excel"))}')
         out.append('<ul class="pc-points">' + "".join(f"<li>{p}</li>" for p in ex["explain"]) + "</ul>")
         ex = None
     if ex and section["course"]["lang"] == "word":   # Word Basic: the worked example is a page to type on
@@ -9017,10 +9086,10 @@ def pc_notes_concept(section, concept, number):
         tasks = "".join(
             f'<div class="pc-practice pc-practice--{PC_LEVELS[t["level"]]}">'
             f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}'
-            f'<p class="pc-tiles-label">Try it here:</p>{pc_sheet(t["starter"])}'
+            f'{pc_vba(t["starter"]["vba"]) if "vba" in t["starter"] else """<p class="pc-tiles-label">Try it here:</p>""" + pc_sheet(t["starter"])}'
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-            f'{pc_sheet_solution(t["solution"])}{t.get("explain", "")}</details></div>' for t in concept["practice"])
-        out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Each task has its own small spreadsheet. '
+            f'{pc_vba(t["solution"]["vba"]) if "vba" in t["solution"] else pc_sheet_solution(t["solution"])}{t.get("explain", "")}</details></div>' for t in concept["practice"])
+        out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">' + ("" if any("vba" in t["starter"] for t in concept["practice"]) else "Each task has its own small spreadsheet. ") +
                    'Try it yourself before you look at the solution.</p>' + tasks)
     elif concept.get("practice") and section["course"]["lang"] == "word":   # Word Basic: each task starts on a page; the solution is a finished page
         tasks = "".join(
@@ -9134,6 +9203,8 @@ def pycourse_notes_content(section):
             'and its solution is hidden until you click to show it.' if section["course"]["lang"] in ("js", "sql", "basic") else
             'Click <strong>Try it</strong> to open an example in an editor with a live preview. Each practice task has starter code to open the same way, '
             'and its solution is hidden until you click to show it.') if section["course"]["lang"] in ("html", "md", "logo", "js", "php", "sql", "basic") else
+           'Some examples are small spreadsheets that you can type in, and some are VBA code to read. The solution of each practice task is hidden until you click to show it.'
+           if section["course"]["lang"] == "sheet" and any("vba" in (c.get("example") or {}) for c in section["notes_data"]["concepts"]) else
            'Each example is a small spreadsheet you can type in. Each practice task starts in a spreadsheet here on the page, '
            'and its solution is hidden until you click to show it.' if section["course"]["lang"] == "sheet" else
            'Each example is a small page you can type on. Each practice task starts on a page here in your browser, '
@@ -9201,7 +9272,7 @@ def pc_scripts(course, start=False):
               ('<script src="../js/sql-run.js" defer></script>\n  ' if course["slug"] == "php-course-2" else "") + '<script src="../js/php-run.js" defer></script>\n  ' if course["lang"] == "php" else   # PHP Basic: PHP in a worker
               '<link rel="stylesheet" href="../css/basic-course.css">\n  <script src="../js/basic-run.js" defer></script>\n  <script src="../js/basic-screen.js" defer></script>\n  ' if course["lang"] == "basic" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
-              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
+              '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  <script src="../js/excel-vba.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
               '<script src="../js/logic-expression.js" defer></script>\n  <script src="../js/logic-scenes.js" defer></script>\n  ' if course["lang"] == "logic" else
               "".join(f'<script src="../js/flowchart-{name}.js" defer></script>\n  ' for name in ("core", "scenes", "board")) if course["lang"] == "flow" else
               '<script src="../js/word-course.js" defer></script>\n  ' + ('<script src="../js/powerpoint-igcse.js" defer></script>\n  ' if course["slug"] == "powerpoint-igcse" else "") if course["lang"] == "slides" else "")   # SQL Basic: SQLite in a worker
@@ -9633,7 +9704,7 @@ def main():
 
     # Search index, loaded by js/search.js. Written as a script file so it also works when opened from disk.
     write(OUT_DIR / "js" / "search-index.js",
-          "window.FIXWISE_SEARCH = " + json.dumps(search_records(guides, lessons, preview, news), ensure_ascii=False, separators=(",", ":")) + ";\n")
+          "window.FIXWISE_SEARCH = " + json.dumps([r for r in search_records(guides, lessons, preview, news) if not is_hidden(r["href"])], ensure_ascii=False, separators=(",", ":")) + ";\n")
     # 404 page (GitHub Pages shows it for any missing address). noindex keeps it out of search; <base> makes the
     # relative links and styles work from any folder depth. It is not in the sitemap.
     write(OUT_DIR / "404.html", render_page(
@@ -9643,7 +9714,7 @@ def main():
         extra_head=f'<base href="{SITE_URL}/">\n  <meta name="robots" content="noindex">\n  ',
     ))
     add_git_lastmod(paths)   # dates for the pages that have none yet, from git history (see add_git_lastmod)
-    write(OUT_DIR / "sitemap.xml", sitemap_xml(paths, page_images))
+    write(OUT_DIR / "sitemap.xml", sitemap_xml([p for p in paths if not is_hidden(p)], page_images))
     # Tells search engines they may crawl everything, and where the sitemap is.
     write(OUT_DIR / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 

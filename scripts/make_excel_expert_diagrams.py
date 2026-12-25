@@ -1823,6 +1823,180 @@ def section_8b():
     write("chart-title-and-finding.svg", svg(alt, parts + banner("A clear title and one sentence")))
 
 
+def codebox(x, y, w, rows, size=21, lh=32, hot=None, title=""):
+    """A window with VBA code. rows: lines, each a string or (string, colour). hot: the number of a line with a yellow band."""
+    top = 40 if title else 0
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{len(rows) * lh + 22 + top}" rx="6" fill="#ffffff" stroke="{INK}" stroke-width="2"/>']
+    if title:
+        out += [f'<path d="M{x} {y + top}v-{top - 6}q0 -6 6 -6h{w - 12}q6 0 6 6v{top - 6}z" fill="#107c41" stroke="{INK}" stroke-width="2"/>', text(x + 14, y + 27, title, size=20, bold=True, anchor="start", fill="#ffffff")]
+    for k, r in enumerate(rows):
+        t, col = r if isinstance(r, tuple) else (r, INK)
+        ty = y + top + 11 + k * lh
+        if k == hot:
+            out.append(f'<rect x="{x + 5}" y="{ty}" width="{w - 10}" height="{lh}" fill="#ffff00"/>')
+        pad = len(t) - len(t.lstrip(" "))
+        out.append(text(x + 14 + pad * size * 0.6, ty + lh / 2 + size * 0.35, t.strip(), size=size, mono=True, anchor="start", fill=col))
+    return out
+
+
+KW, NOTE_C, STR_C = "#1d4ed8", "#15803d", "#9a3412"
+
+
+def pill(x, y, w, t, col=GREY_BOX, h=44, size=21, bold=True):
+    return [box(x, y, w, h, col, rx=6, sw=2), text(x + w / 2, y + h / 2 + size * 0.35, t, size=size, bold=bold)]
+
+
+def bar_(x, y, w, h, fill, title, words, button):
+    return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="{INK}" stroke-width="2"/>', text(x + 14, y + 34, title, size=21, bold=True, anchor="start"), text(x + 14, y + 66, words, size=20, anchor="start"), *pill(x + w - 194, y + 22, 180, button, WHITE_BOX, h=46)]
+
+
+def section_9():
+    # Course page picture
+    alt = "A plain list, a key press and the same list with coloured headings and a late job marked. Under them is a line of VBA code"
+    rows = [["Job", "Min"], ["501", "32"], ["503", "47"], ["504", "45"]]
+    parts = [text(240, 34, "One key press does it all", size=25, bold=True), *tbl(14, 74, [66, 66], rows, h=40, size=21, plain=True), *pill(162, 122, 104, "Ctrl+Shift", h=42, size=18), *pill(190, 170, 48, "Q", h=42), arrow("M160 236H262", width=6),
+             *tbl(282, 74, [58, 58, 70], [["Job", "Min", ""], ["501", "32", "OK"], ["503", "47", "Late"], ["504", "45", "OK"]], h=40, size=21, arrows=False, hot=[(2, 2)]), *codebox(14, 262, 452, [("If minutes > 45 Then", KW)], size=24, lh=40)]
+    write("section-9-macros-and-vba.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. A macro repeats steps
+    alt = "On the left, three steps by hand: bold, colour, widths. On the right, one key press does all three"
+    parts = [text(160, 44, "By hand, every week", size=25, bold=True), text(480, 44, "With a macro", size=25, bold=True)]
+    for k, t in enumerate(("1. Make it bold", "2. Add a colour", "3. Fix the widths")):
+        parts += pill(30, 72 + k * 96, 260, t, AMBER, h=62, size=24)
+        if k:
+            parts.append(arrow(f"M160 {134 + (k - 1) * 96}V{164 + (k - 1) * 96}", width=5))
+    parts += [*pill(370, 72, 220, "Ctrl+Shift+Q", BLUE, h=62, size=25), arrow("M480 134V164", width=5), *tbl(370, 172, [112, 108], [["Item", "Sold"], ["Tea pot", "24"], ["Scones", "31"], ["Soup", "12"]], h=39, size=21, arrows=False)]
+    write("macro-repeats-steps.svg", svg(alt, parts + banner("Excel remembers the steps for you")))
+
+    # L1, 2. File types
+    alt = "Two files. Sales.xlsx keeps cells, formulas and charts but no macros. Sales.xlsm keeps all of them and macros too"
+    parts = [text(320, 40, "Look at the last letter", size=26, bold=True)]
+    for x, n, m, col in ((20, "Sales.xlsx", "\u2717 Macros", BLUE), (330, "Sales.xlsm", "\u2713 Macros", GREEN)):
+        parts += [box(x, 60, 290, 322, WHITE_BOX, rx=10, sw=2), box(x, 60, 290, 62, col, rx=10, sw=2), text(x + 145, 101, n, size=28, bold=True)]
+        parts += [text(x + 40, 168 + k * 46, t, size=24, anchor="start") for k, t in enumerate(("\u2713 Cells", "\u2713 Formulas", "\u2713 Charts"))]
+        parts += [box(x + 24, 296, 242, 62, RED if x == 20 else GREEN, rx=8, sw=2), text(x + 145, 336, m, size=27, bold=True)]
+    write("xlsx-or-xlsm.svg", svg(alt, parts + banner("m is for macro")))
+
+    # L1, 3. Two bars
+    alt = "Two bars. SECURITY WARNING has the button Enable Content: you decide. SECURITY RISK has only Learn More: the macros stay blocked"
+    parts = [text(320, 40, "Which bar do you see?", size=26, bold=True), *bar_(20, 66, 600, 90, "#fff2cc", "SECURITY WARNING", "Macros have been disabled.", "Enable Content"), text(320, 190, "You decide. Do you know who made the file?", size=23),
+             *bar_(20, 232, 600, 90, "#f8d7da", "SECURITY RISK", "Microsoft has blocked macros.", "Learn More"), text(320, 356, "The file came from the internet.", size=23)]
+    write("two-warning-bars.svg", svg(alt, parts + banner("Not sure? Do not enable it", col=RED)))
+
+    # L2, 1. Developer tab
+    alt = "The Developer tab. The Code group has five buttons: Visual Basic, Macros, Record Macro, Use Relative References and Macro Security"
+    tabs = [("Data", 80), ("Review", 100), ("View", 80), ("Developer", 140), ("Help", 80)]
+    parts, x = [text(320, 40, "The Developer tab", size=26, bold=True), f'<rect x="20" y="64" width="600" height="300" fill="#f3f4f6" stroke="{INK}" stroke-width="2"/>'], 40
+    for t, w in tabs:
+        on = t == "Developer"
+        parts.append(text(x + w / 2, 98, t, size=22, bold=on, fill="#107c41" if on else INK))
+        if on:
+            parts.append(f'<rect x="{x + 8}" y="108" width="{w - 16}" height="5" fill="#107c41"/>')
+        x += w + 12
+    parts += [f'<rect x="36" y="126" width="568" height="222" rx="8" fill="#ffffff" stroke="{LINE}" stroke-width="1.5"/>', *pill(52, 144, 120, "Visual", BLUE, h=140), *pill(184, 144, 116, "Macros", AMBER, h=140, size=23), text(320, 332, "Code", size=22, bold=True)]
+    parts[-3:-3] = []
+    parts += [f'<rect x="60" y="196" width="104" height="60" fill="{BLUE[0]}"/>', text(112, 206, "Visual", size=23, bold=True), text(112, 236, "Basic", size=23, bold=True)]
+    for k, (t, c) in enumerate((("Record Macro", RED), ("Use Relative References", GREY_BOX), ("Macro Security", GREY_BOX))):
+        parts += pill(312, 144 + k * 48, 280, t, c, h=42, size=21, bold=k == 0)
+    write("developer-tab.svg", svg(alt, parts + banner("Tick Developer in File > Options > Customize Ribbon", size=22)))
+
+    # L2, 2. The Record Macro box
+    alt = "The Record Macro box: Macro name TidyHeadings, Shortcut key Ctrl+Shift+Q, Store macro in This Workbook, and a description"
+    parts = [f'<rect x="60" y="20" width="520" height="440" rx="8" fill="#f3f4f6" stroke="{INK}" stroke-width="2"/>', text(84, 56, "Record Macro", size=25, bold=True, anchor="start")]
+    for k, (t, v, hot) in enumerate((("Macro name:", "TidyHeadings", True), ("Shortcut key:", "Ctrl+Shift+ Q", True), ("Store macro in:", "This Workbook", True), ("Description:", "Bold, colour, widths", False))):
+        y = 76 + k * 78
+        parts += [text(84, y + 22, t, size=22, anchor="start", bold=True), f'<rect x="84" y="{y + 32}" width="472" height="38" fill="{"#fde68a" if hot else "#ffffff"}" stroke="{INK}" stroke-width="1.5"/>', text(98, y + 59, v, size=23, anchor="start")]
+    parts += [*pill(300, 402, 120, "OK", GREEN, h=44, size=23), *pill(436, 402, 120, "Cancel", WHITE_BOX, h=44, size=23)]
+    write("record-macro-box.svg", svg(alt, parts))
+
+    # L3. Absolute or relative
+    alt = "The macro runs with C5 selected. The absolute macro goes to A9. The relative macro writes in C5 and then one cell down, in C6"
+    parts = [text(320, 36, "C5 is selected. You run the macro.", size=25, bold=True)]
+    for x, t, col, marks in ((20, "Absolute", BLUE, {("A", 9): "Note"}), (330, "Relative", GREEN, {("C", 5): "Note", ("C", 6): "Sam"})):
+        parts += pill(x, 52, 290, t, col, h=44, size=24)
+        for c, L in enumerate("ABC"):
+            parts.append(text(x + 40 + c * 84 + 41, 120, L, size=20, bold=True))
+        for r in range(4, 11):
+            y = 128 + (r - 4) * 38
+            parts.append(text(x + 30, y + 26, str(r), size=20, bold=True, anchor="end"))
+            for c, L in enumerate("ABC"):
+                v = marks.get((L, r), "")
+                parts.append(f'<rect x="{x + 40 + c * 84}" y="{y}" width="84" height="38" fill="{"#fde68a" if v else "#ffffff"}" stroke="{EDGE}" stroke-width="1.5"/>')
+                if v:
+                    parts.append(text(x + 82 + c * 84, y + 26, v, size=21, bold=True))
+        parts.append(f'<rect x="{x + 208}" y="166" width="84" height="38" fill="none" stroke="#107c41" stroke-width="4"/>')
+    write("absolute-or-relative.svg", svg(alt, parts + banner("Fixed cells, or from where you are")))
+
+    # L4, 1. The editor
+    alt = "The Visual Basic Editor. On the left, the workbook CopperKettle.xlsm with Module1. On the right, the code of the macro TidyHeadings"
+    parts = [text(320, 38, "Alt + F11 opens the editor", size=26, bold=True), f'<rect x="14" y="56" width="612" height="332" fill="#e5e7eb" stroke="{INK}" stroke-width="2"/>', f'<rect x="24" y="66" width="222" height="312" fill="#ffffff" stroke="{INK}" stroke-width="1.5"/>', text(36, 94, "Project", size=21, bold=True, anchor="start"),
+             *[text(36 + d * 20, 128 + k * 34, t, size=18, anchor="start", bold=b) for k, (d, t, b) in enumerate(((0, "CopperKettle.xlsm", True), (1, "Microsoft Excel...", False), (2, "Saturday", False), (2, "Sunday", False), (1, "Modules", False)))], f'<rect x="66" y="278" width="110" height="34" rx="4" fill="#fde68a" stroke="{INK}" stroke-width="1.5"/>', text(121, 302, "Module1", size=20, bold=True),
+             *codebox(256, 66, 360, [("Sub TidyHeadings()", KW), ("  ' Bold", NOTE_C), '  Range("A1:D1") _', "    .Font.Bold = True", ("End Sub", KW)], size=20, lh=38), f'<rect x="256" y="278" width="360" height="100" fill="#ffffff" stroke="{INK}" stroke-width="1.5"/>', text(436, 336, "Your code is here", size=23, bold=True), arrow("M180 295H250", width=5)]
+    write("visual-basic-editor.svg", svg(alt, parts + banner("Double-click a module to see its code")))
+
+    # L4, 2. Object, property, method
+    alt = "Two lines of code in parts. Range A1 to D1, Font, Bold = True: object, property and value. Columns A to D, AutoFit: object and method"
+    parts = [text(320, 40, "Read around the dot", size=26, bold=True)]
+    for y, bits in ((84, ((20, 270, 'Range("A1:D1")', BLUE, "Object"), (300, 200, ".Font.Bold", AMBER, "Property"), (510, 110, "= True", WHITE_BOX, "New value"))), (244, ((20, 270, 'Columns("A:D")', BLUE, "Object"), (300, 200, ".AutoFit", GREEN, "Method")))):
+        for x, w, t, col, n in bits:
+            parts += [box(x, y, w, 62, col, rx=8, sw=2), text(x + w / 2, y + 40, t, size=25, bold=True, mono=True), text(x + w / 2, y + 96, n, size=23, bold=True)]
+    parts += [text(560, 270, "An action:", size=21), text(560, 298, "no = sign", size=21, bold=True)]
+    write("object-property-method.svg", svg(alt, parts + banner("Thing . what you change or do")))
+
+    # L4, 3. Recorded or short
+    alt = "Recorded code: Range A1 to D1 Select, then Selection Font Bold = True. Short code: Range A1 to D1 Font Bold = True. Both do the same"
+    parts = [text(320, 44, "Recorded: two lines", size=25, bold=True), *codebox(40, 62, 560, ['Range("A1:D1").Select', "Selection.Font.Bold = True"], size=26, lh=46), arrow("M320 180V220", width=6), text(320, 262, "Short: one line", size=25, bold=True), *codebox(40, 280, 560, ['Range("A1:D1").Font.Bold = True'], size=26, lh=50)]
+    write("recorded-or-short.svg", svg(alt, parts + banner("The result is the same")))
+
+    # L5, 1. RGB
+    alt = "Six colours with their numbers: red 255, 0, 0; green 0, 176, 80; blue 0, 112, 192; yellow 255, 255, 0; white 255, 255, 255; black 0, 0, 0"
+    parts = [text(320, 40, "RGB(red, green, blue)", size=28, bold=True, mono=True)]
+    for k, (n, rgb, ink) in enumerate((("Red", (255, 0, 0), "#ffffff"), ("Green", (0, 176, 80), "#000000"), ("Blue", (0, 112, 192), "#ffffff"), ("Yellow", (255, 255, 0), "#000000"), ("White", (255, 255, 255), "#000000"), ("Black", (0, 0, 0), "#ffffff"))):
+        x, y = 20 + k % 3 * 204, 64 + k // 3 * 166
+        parts += [f'<rect x="{x}" y="{y}" width="192" height="100" rx="8" fill="rgb{rgb}" stroke="{INK}" stroke-width="2"/>', text(x + 96, y + 60, n, size=27, bold=True, fill=ink), text(x + 96, y + 130, ", ".join(map(str, rgb)), size=24, bold=True)]
+    write("rgb-colours.svg", svg(alt, parts + banner("0 is nothing, 255 is the most")))
+
+    # L5, 2. Debug
+    alt = "Code with one yellow line, Range A1 to D1 Font Bald = True. The word should be Bold. Debug shows the line where the macro stopped"
+    parts = [text(320, 40, "The macro stopped here", size=26, bold=True), *codebox(20, 60, 600, [("Sub TidyHeadings()", KW), ("  ' Make the headings stand out", NOTE_C), '  Range("A1:D1").Font.Bald = True', '  Columns("A:D").AutoFit', ("End Sub", KW)], size=25, lh=46, hot=2), arrow("M420 322V208", width=5), box(250, 324, 330, 56, AMBER, rx=8, sw=2), text(415, 360, "Bald? It must be Bold!", size=24, bold=True)]
+    write("debug-yellow-line.svg", svg(alt, parts + banner("Correct the line, then Run > Reset")))
+
+    # L6, 1. If
+    alt = "A question, Is the stock less than 10? Yes goes to Order. No goes to OK. Both paths meet at End If"
+    parts = [box(150, 24, 340, 74, AMBER, rx=37, sw=2), text(320, 70, "Is the stock < 10?", size=27, bold=True), arrow("M210 98L160 176", width=6), arrow("M430 98L480 176", width=6), text(140, 140, "Yes", size=25, bold=True), text(498, 140, "No", size=25, bold=True),
+             box(40, 184, 240, 70, GREEN, rx=8, sw=2), text(160, 228, "Order", size=28, bold=True), box(360, 184, 240, 70, BLUE, rx=8, sw=2), text(480, 228, "OK", size=28, bold=True), text(160, 284, "Then", size=24, bold=True, mono=True), text(480, 284, "Else", size=24, bold=True, mono=True), arrow("M190 296L262 336", width=6), arrow("M450 296L378 336", width=6), *pill(240, 336, 160, "End If", GREY_BOX, h=50, size=25)]
+    write("if-then-else-paths.svg", svg(alt, parts + banner("Only one of the two paths runs")))
+
+    # L6, 2. Loop
+    alt = "A list with rows 2 to 5. The variable i points to row 2, then 3, then 4, then 5. After Next i, the loop goes back to For"
+    parts = [text(320, 40, "i goes down the list", size=26, bold=True), *tbl(300, 70, [150, 90], [["Item", "Stock"], ["Tea bags", "42"], ["Scones", "8"], ["Soup", "12"], ["Bread", "6"]], h=56, size=24, arrows=False)]
+    parts.append(text(282, 107, "1", size=22, bold=True, anchor="end"))
+    for k in range(4):
+        parts += [*pill(140, 132 + k * 56, 96, f"i = {k + 2}", AMBER, h=44, size=24), arrow(f"M240 {154 + k * 56}H290", width=5)]
+    parts += [f'<path d="M136 322H78V154" fill="none" stroke="{INK}" stroke-width="5"/>', arrow("M78 154H132", width=5), text(66, 246, "Next", size=23, bold=True, anchor="end")]
+    write("loop-down-the-rows.svg", svg(alt, parts + banner("The same lines run again for each row")))
+
+    # L6, 3. Last row
+    alt = "Column A with a list that ends in row 11. An arrow goes up from the bottom of the sheet and stops at row 11, the last filled cell"
+    parts = [text(320, 36, "Start at the bottom and go up", size=26, bold=True)]
+    for k, (r, v) in enumerate((("9", "Coffee"), ("10", "Butter"), ("11", "Jam"), ("12", ""), ("13", ""), ("...", ""), ("1048576", ""))):
+        y = 56 + k * 48
+        parts += [text(228, y + 32, r, size=22, bold=True, anchor="end"), f'<rect x="240" y="{y}" width="160" height="48" fill="{"#fde68a" if r == "11" else "#ffffff"}" stroke="{EDGE}" stroke-width="1.5"/>', text(320, y + 32, v, size=24, bold=r == "11")]
+    parts += [arrow("M440 366V188", width=7), text(462, 270, "End(xlUp)", size=25, bold=True, mono=True, anchor="start"), text(420, 168, "\u2190 row 11", size=24, bold=True, anchor="start")]
+    write("find-the-last-row.svg", svg(alt, parts + banner("It works for 10 rows or 10,000")))
+
+    # L7. Copy a module
+    alt = "Project Explorer with two workbooks. Module2 is dragged from CopperKettle.xlsm to RiverShop.xlsm, and a copy of Module2 is there"
+    parts = [text(320, 38, "Drag the module to the other workbook", size=25, bold=True)]
+    for x, n, mods in ((20, "CopperKettle.xlsm", ("Module1", "Module2")), (340, "RiverShop.xlsm", ("Module2",))):
+        parts += [f'<rect x="{x}" y="60" width="280" height="320" rx="8" fill="#ffffff" stroke="{INK}" stroke-width="2"/>', *pill(x, 60, 280, n, BLUE, h=52, size=24), text(x + 24, 150, "Sheets", size=22, anchor="start"), text(x + 24, 192, "Modules", size=22, anchor="start", bold=True)]
+        for k, m in enumerate(mods):
+            hot = m == "Module2"
+            parts += pill(x + 60, 212 + (k if x == 20 else 1) * 66, 170, m, AMBER if hot else GREY_BOX, h=50, size=24)
+    parts.append(arrow("M254 303H392", width=7))
+    write("copy-a-module.svg", svg(alt, parts + banner("Now each workbook has its own copy")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -1837,3 +2011,4 @@ if __name__ == "__main__":
     section_7b()
     section_8()
     section_8b()
+    section_9()

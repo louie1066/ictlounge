@@ -334,7 +334,7 @@ with sync_playwright() as p:
         ok("finished" in g.inner_text("[data-pc-section-progress]"), "the course page counts the finished lessons", g.inner_text("[data-pc-section-progress]"))
 
     # 2. The animation with movement on, saved work, Reset and the help ladder
-    if not ONLY and not ADV:
+    if not ONLY and not ADV and LESSONS:
         les = next(x for x in LESSONS if x["id"] == "do-it-again")
         k = next(i for i, s in enumerate(les["steps"]) if s.get("watch"))
         g = page(390, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}, still=False)
@@ -393,7 +393,7 @@ with sync_playwright() as p:
 
     # 3. The notes page and its worksheet
     for s in [] if ONLY else SECTIONS:
-        notes, q = (json.loads((DIR / f"{x}-{s['number']}.json").read_text(encoding="utf-8")) for x in ("notes", "worksheet"))
+        notes, q = (json.loads((DIR / f"{x}-{s['number']}.json").read_text(encoding="utf-8")) if s.get(x) else None for x in ("notes", "worksheet"))      # Section 6 of Flowcharts Advanced has no worksheet
         tasks = [t for c in notes["concepts"] for t in c["practice"]]
         for w in (390, 768, 1280):
             g = page(w); press = presser(g, w); L = f"notes {s['number']} at {w}: "
@@ -406,6 +406,7 @@ with sync_playwright() as p:
                 box = f"#task-{i} "
                 if "flow" not in t["starter"]:      # a structure diagram or parts to sort
                     right = g.locator(box + "[data-pc-feedback].is-right")
+                    if t["starter"].get("stages"): write_stages(g, w, box, t["starter"]["stages"], L + t["title"], lambda: right.count() == 1); continue
                     parts(g, w, box, t["starter"], L + t["title"], lambda: right.count() == 1)
                     continue
                 press(box + ".pc-submit"); ok(g.locator(box + ".pc-result.is-fail").count() == 1, L + t["title"] + ": the start fails")
@@ -428,6 +429,7 @@ with sync_playwright() as p:
                 T = g.locator("[data-pc-notes-trace]").nth(i)
                 for j, v in enumerate(json.loads(T.locator("[data-pc-trace]").get_attribute("data-answers"))): T.locator("[data-pc-cell]").nth(j).fill(v)
                 press(T.locator("[data-pc-action]")); ok("is-right" in T.locator("[data-pc-feedback]").get_attribute("class"), L + t["ask"])
+            if not q: ok(not g.errs, L + "no script errors", g.errs); continue
             # the worksheet
             total = len(q["symbols"]) + 1 + len(q["follow"]["asks"]) + len(q["words"]) + 1 + len(q["draw"]) + 1 + bool(q.get("tree"))
             check, result = "#worksheet button:has-text('Check my answers')", "#worksheet > .lb-sheet > .pc-result"

@@ -125,4 +125,28 @@ for k in range(6):
     p.text(342 + (k % 3) * 45, 253 + (k // 3) * 46, "1", 20, True, fill="#ffffff")
 c.add(5, "section-5-exam-skills.svg", p)
 
+# 6 Faster Methods: a binary search in seven boxes, and two pairs that merge
+p = Pic("Above, a binary search: seven boxes with 12, 19, 25, 34, 41, 56 and 63. The first four are grey and crossed out, and a magnifying glass is on 56, the new middle. Below, the sorted pairs 2, 5 and 1, 8 merge into 1, 2, 5, 8")
+p.text(16, 32, "Binary search", 21, True, anchor="start", fill=BLUE[1])
+for k, v in enumerate((12, 19, 25, 34, 41, 56, 63)):
+    gone = k < 4
+    p.rect(16 + k * 64, 46, 64, 60, GREY if gone else YELLOW if v == 56 else WHITE, 3)
+    p.text(48 + k * 64, 84, str(v), 24, not gone, fill=LINE if gone else INK)
+    if gone:
+        p.path(f"M{28 + k * 64} 96L{68 + k * 64} 56", stroke="#64748b")
+p.raw('<circle cx="368" cy="76" r="35" fill="none" stroke="#1e293b" stroke-width="6"/><path d="M393 101L422 132" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>')
+p.text(16, 134, "Throw away half", 19, True, anchor="start")
+p.path("M16 154H464", stroke="#94a3b8", dash="8 8")
+p.text(16, 186, "Merge sort", 21, True, anchor="start", fill=GREEN[1])
+for x, pair, colour in ((66, (2, 5), SKY), (286, (1, 8), LILAC)):
+    for k, v in enumerate(pair):
+        p.rect(x + k * 64, 198, 64, 50, colour, 3)
+        p.text(x + 32 + k * 64, 232, str(v), 25, True)
+p.line("M130 250L176 278")
+p.line("M350 250L304 278")
+for k, v in enumerate((1, 2, 5, 8)):
+    p.rect(112 + k * 64, 282, 64, 50, GREEN, 3)
+    p.text(144 + k * 64, 316, str(v), 25, True)
+c.add(6, "section-6-faster-methods.svg", p)
+
 c.patch()
