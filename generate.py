@@ -50,7 +50,10 @@ CATEGORIES = {
 }
 # Courses hidden from visitors while Mark checks them. Their pages still build, so the direct address works (with noindex),
 # but no menu, home page link, search, site map or Blast Off Quiz points to them. Empty the set to show them again.
-HIDDEN_COURSES = {"igcse-cs"}
+HIDDEN_COURSES = {"igcse-cs",
+                  # Non-basic coding courses (25 Dec 2026)
+                  "logo-course-2", "html-course-2", "sql-course-2", "sql-course-3", "php-course-2", "python-course-2",
+                  "logic-course-2", "flowchart-course-2"}
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
 # A topic links to its first built lesson, or to its heading on the course page until the lesson exists.
@@ -499,6 +502,8 @@ def drop_hidden_links(path, text):
 
     text = re.sub(r'<li><a href="([^"]*)"[^>]*>(?:(?!</li>).)*</li>\s*', lambda m: "" if hidden(m[1]) else m[0], text, flags=re.S)
     text = re.sub(r'(?:<h2>Learn how it works</h2>\s*)?(?:<p>These lessons explain[^<]*</p>\s*)?<ul>\s*</ul>\s*', "", text)
+    # A "Next course" button to a hidden course goes altogether (its class comes before its href).
+    text = re.sub(r'<a class="quiz-button[^"]*" href="([^"]*)"[^>]*>(?:(?!</a>).)*</a>', lambda m: "" if hidden(m[1]) else m[0], text, flags=re.S)
     return re.sub(r'<a href="([^"]*)"[^>]*>(.*?)</a>', lambda m: m[2] if hidden(m[1]) else m[0], text, flags=re.S)
 
 
@@ -911,7 +916,7 @@ PYTHON_CARDS = [
 def python_courses():
     built = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE, "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
              "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
-    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key)]
+    return [(key, label, blurb, icon) for key, label, blurb, icon in PYTHON_CARDS if built.get(key) and key not in HIDDEN_COURSES]
 
 
 # The Coding Courses menu is split into three headings, each with its two courses.
@@ -3015,7 +3020,7 @@ def sitemap_content(guides, lessons=(), preview=False, news=()):
             categories += f'<li><a href="{timeline_url(tl)}">{tl["title"]}</a><ul>{steps}</ul></li>'
         sections.append(f'<li><a href="blog/index.html">Blog</a><ul>{categories}</ul></li>')
     for course in PYCOURSES:
-        if not course:
+        if not course or course["slug"] in HIDDEN_COURSES:
             continue
         groups = "".join(
             f'<li>Section {sec["number"]}: {esc(sec["title"])}<ul>'
