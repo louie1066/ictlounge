@@ -237,4 +237,33 @@ const grid = (x, y, w, heads, rows, mark = () => "#ffffff", h = 46, size = 26) =
   const rows = [["Is anything there?", "Presence", COLOURS.io], ["Is it the right kind?", "Type", COLOURS.terminator], ["Too big or too small?", "Range", COLOURS.process], ["How many characters?", "Length", COLOURS.decision], ["Does it fit the pattern?", "Format", COLOURS.subroutine], ["Is a digit wrong?", "Check digit", ["#ffedd5", ORANGE]]];
   save("which-check", rows.map(([q, a, c], k) => { const y = 14 + k * 83; return rect(14, y, 612, 74, c, { rx: 10 }) + text(32, y + 47, q, { size: 29, plain: true }) + text(610, y + 47, a, { size: 31, fill: c[1], at: "end" }); }).join(""), 520);
 }
+// ---------- Section 5 (alt text in make_flowchart2_section5.py) ----------
+{
+  const rows = [["1", "Read", "Mark the inputs and outputs", COLOURS.io], ["2", "Plan", "Choose the method", COLOURS.decision], ["3", "Draw", "One symbol at a time", COLOURS.process], ["4", "Test", "Use the numbers given", COLOURS.terminator]], H = 100, G = 38;
+  save("plan-an-answer", rows.map(([n, a, b, c], k) => { const y = 14 + k * (H + G); return rect(20, y, 470, H, c, { rx: 12 }) + `<circle cx="72" cy="${y + H / 2}" r="29" fill="${c[1]}"/>` + mid(72, y + H / 2 + 12, n, { size: 34, fill: "#ffffff" }) + text(120, y + 44, a, { size: 33 }) + text(120, y + 80, b, { size: 27, plain: true }) + (k < 3 ? down(255, y + H, y + H + G) : ""); }).join("") +
+    wire("M490 478H524V340H506", ORANGE, 5) + tip(492, 340, "left", ORANGE) + ["Wrong?", "Correct", "it"].map((t, k) => text(532, 386 + k * 32, t, { size: 26, fill: ORANGE })).join(""), 560);
+}
+{
+  const rows = [["\u201cType the pancakes", "for each table.\u201d", "Input", COLOURS.io], ["\u201cType 0 to stop.\u201d", "", "Loop", COLOURS.decision], ["\u201cShow the total.\u201d", "", "Totalling", COLOURS.process], ["\u201cShow how many tables", "ordered more than 5.\u201d", "Counting", COLOURS.terminator]];
+  save("read-the-problem", rows.map(([a, b, t, c], k) => { const y = 14 + k * 112; return rect(14, y, 612, 100, c, { rx: 10 }) + text(32, y + (b ? 44 : 60), a, { size: 29, plain: true }) + (b ? text(32, y + 80, b, { size: 29, plain: true }) : "") + text(610, y + 60, t, { size: 31, fill: c[1], at: "end" }); }).join(""), 470);
+}
+{
+  const row = (y, title, body) => rect(14, y, 612, 132, ["#f8fafc", "#64748b"], { rx: 10 }) + text(32, y + 42, title, { size: 30 }) + body;
+  const box = (x, y, w, t, c, o = {}) => rect(x, y, w, 56, c, { rx: 4, ...o }) + mid(x + w / 2, y + 38, t, { size: 27, mono: true });
+  save("three-ways-to-amend", row(14, "Change a value", box(40, 78, 206, "Count <= 3?", COLOURS.decision) + across(256, 316, 106, ORANGE) + box(326, 78, 284, "Count <= People?", COLOURS.decision)) + row(158, "Add an input", text(40, 262, "The user types it:", { size: 27, plain: true }) + box(326, 222, 284, "INPUT People", COLOURS.io)) + row(302, "Add a decision", text(40, 406, "There is a new rule:", { size: 27, plain: true }) + box(326, 366, 284, "Total > 12?", COLOURS.decision)), 450);
+}
+const marked = (items) => items.map(([a, c], k) => { const y = 14 + k * 80; return rect(14, y, 520, 68, c, { rx: 8 }) + text(34, y + 44, a, { size: 27 }) + `<circle cx="584" cy="${y + 34}" r="30" fill="${GREEN}"/>` + mid(584, y + 45, "1", { size: 32, fill: "#ffffff" }); }).join("") + text(34, 526, "Together", { size: 31 }) + text(614, 526, "6 marks", { size: 33, fill: GREEN, at: "end" });
+save("marks-in-an-answer", marked([["Total \u2190 0", COLOURS.process], ["A loop for 3 days", COLOURS.decision], ["INPUT Minutes in the loop", COLOURS.io], ["Add Minutes to Total", COLOURS.process], ["Total / 3 after the loop", COLOURS.process], ["Average >= 30? and 2 messages", COLOURS.decision]]), 540);
+save("jobs-and-marks", marked([["The bus begins with 0 people", COLOURS.process], ["Repeat for 3 stops", COLOURS.decision], ["2 inputs in the loop: on and off", COLOURS.io], ["Add on, take away off", COLOURS.process], ["Show the number after the loop", COLOURS.io], ["20 or more? and 2 messages", COLOURS.decision]]), 540);
+{
+  const small = (x, y, w, t, c, mono = true) => rect(x, y, w, 60, c, { rx: 4 }) + mid(x + w / 2, y + 40, t, { size: 26, mono });
+  save("wrong-and-right", mid(172, 46, "Loses the mark", { size: 31, fill: RED }) + mid(478, 46, "Gets the mark", { size: 31, fill: GREEN }) + [0, 1, 2, 3].map((k) => rect(14, 66 + k * 106, 300, 96, ["#fef2f2", RED], { rx: 8 }) + rect(326, 66 + k * 106, 300, 96, ["#f0fdf4", GREEN], { rx: 8 })).join("") +
+    mid(164, 106, "Average is", { size: 28, mono: true }) + mid(164, 140, "over 30", { size: 28, mono: true }) + mid(476, 124, "Average > 30", { size: 30, mono: true }) +
+    [[164, 0], [476, 1]].map(([x, good]) => `<path d="M${x - 40} 185l36 28l-36 28l-36 -28z" fill="${COLOURS.decision[0]}" stroke="${COLOURS.decision[1]}" stroke-width="3"/>` + mid(x - 40, 223, "?", { size: 28 }) + across(x - 4, x + 62, 213) + (good ? text(x + 70, 222, "No", { size: 28 }) + text(x - 124, 252, "Yes", { size: 26 }) : "") + wire(`M${x - 40} 241V256`)).join("") +
+    mid(164, 334, "Nothing", { size: 29, plain: true }) + small(366, 296, 220, "Total \u2190 0", COLOURS.process) + small(64, 402, 200, "INPUT Age", COLOURS.process) + `<path d="M388 402h204l-24 60h-204z" fill="${COLOURS.io[0]}" stroke="${COLOURS.io[1]}" stroke-width="3"/>` + mid(478, 441, "INPUT Age", { size: 26, mono: true }), 500);
+}
+{
+  const rows = [["State", "One clear answer", COLOURS.io], ["Describe", "The main points", COLOURS.process], ["Explain", "How, or why", COLOURS.decision], ["Identify", "Find it and name it", COLOURS.subroutine], ["Suggest", "A good idea that fits", COLOURS.terminator]];
+  save("command-words", rows.map(([a, b, c], k) => { const y = 14 + k * 92; return rect(14, y, 612, 82, c, { rx: 10 }) + text(34, y + 52, a, { size: 34, fill: c[1] }) + text(250, y + 52, b, { size: 30, plain: true }); }).join(""), 480);
+}
 console.log("Pictures drawn in images/flowchart-course-2/");

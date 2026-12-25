@@ -155,6 +155,9 @@ with sync_playwright() as p:
         words_ = [s["text"] for s in laid(flow["answer"])["shapes"]]
         if ADV and ((flow.get("sub") or {}).get("name") == "Swap" or len(set(words_)) < len(words_) or "Deepest ← 0" in str(flow.get("start"))): build_ids(g, w, box, flow, where); return
         if flow.get("sub"): build_sub(g, w, box, flow, where); return
+        if ADV and isinstance(flow.get("start"), str) and any("in" in c for c in flow["cases"]):      # a symbol to add and other words to change: change the words, do not delete the symbol
+            first = [s["text"] for s in laid(flow["start"])["shapes"]]
+            if len(first) < len(words_) and set(first) - set(words_): build_ids(g, w, box, flow, where); return
         press, want, begin = presser(g, w), laid(flow["answer"]), flow.get("start")
         begin = laid(begin) if isinstance(begin, str) else begin or {"shapes": [], "lines": []}
         prog = any("in" in c for c in flow["cases"])
