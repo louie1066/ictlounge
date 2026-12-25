@@ -742,6 +742,91 @@
       end: find !== undefined ? searchWords(m, list, function (at) { return "You are number " + at + "!"; }, "No runner has this time.") : n < 5 ? "The lowest time wins." : done ? (good ? (facts ? "Fastest " + short(low, 5) + ", slowest " + short(high, 5) + ", average " + short(mean(was), 5) + "." : "Gold, silver and bronze!") : "Oh no! It should show " + right.map(function (v) { return short(v, 5); }).join(", ") + ".") : now.length > 1 ? "Compare these two." : facts ? "All the runners are home." : "Sort the times." };
   });
 
+  // Flowcharts Advanced, Section 4: checks. A light says if the picture itself would accept the data, so a wrong check is easy to see
+  function lamp(x, y, good) { return dot(x, y, 13, good === null ? "#e2e8f0" : good ? "#22c55e" : "#ef4444") + (good === null ? "" : line(good ? "M" + (x - 6) + " " + y + "l4 5l8 -10" : "M" + (x - 5) + " " + (y - 5) + "l10 10m0 -10l-10 10", "#ffffff", 3)); }
+  function inside(v, low, high) { return isNum(v) && v >= low && v <= high; }
+  // A program that asks again until the value is good: what the picture says. test(v) is the right check
+  function asksAgain(m, v, test, ask, no, yes, end) {
+    return finished(m) ? (test(v) ? end : "Oh no! " + no(v) + " But the program accepts it.") : v === undefined ? ask : test(v) ? yes : no(v) + " Ask again.";
+  }
+  SCENES.tank = scene(sky("#fef9c3", "#a16207") + rect(20, 22, 190, 96, "#bae6fd", 'rx="4" ' + EDGE) + rect(20, 108, 190, 10, "#fcd34d", "") + line("M40 108q-8 -20 2 -36q6 18 -2 36M190 108q8 -16 -2 -30q-6 14 2 30", "#15803d", 2, "#4ade80") + slot("fish") + slot("words"), function (m) {      // Lesson 1: 22 to 28 degrees
+    const v = m.v("Temp"), good = v === undefined ? null : inside(v, 22, 28), hot = isNum(v) && v > 28, one = function (x, y, c) { return line("M" + (x - 16) + " " + y + "q14 -16 30 0q-16 16 -30 0z", INK, 2, c) + line("M" + (x - 14) + " " + y + "l-10 -8v16z", INK, 2, c) + dot(x + 6, y - 3, 2, INK, "") + (good === false ? line("M" + (x + 7) + " " + (y + 5) + "q3 -3 5 0", INK, 1.5) : line("M" + (x + 6) + " " + (y + 3) + "q3 3 6 0", INK, 1.5)); };
+    return { slots: { fish: (hot ? line("M60 40q6 -8 0 -16M110 40q6 -8 0 -16M160 40q6 -8 0 -16", "#dc2626", 3) : "") + one(82, 62, good === false ? (hot ? "#fca5a5" : "#c7d2fe") : "#fb923c") + one(148, 86, good === false ? (hot ? "#fca5a5" : "#c7d2fe") : "#facc15"), words: word(264, 38, "22 to 28", 18) + word(264, 74, isNum(v) ? short(v, 5) + "\u00b0" : "", 26, good ? "#15803d" : "#b91c1c") + lamp(264, 100, good) }, say: isNum(v) ? "You typed " + short(v, 5) + "." : "The fish like 22 to 28 degrees.",
+      end: asksAgain(m, v, function (t) { return inside(t, 22, 28); }, "Type a temperature.", function (t) { return isNum(t) ? "That is too " + (t > 28 ? "hot" : "cold") + " for the fish." : "That is not a number."; }, "That is good for the fish.", "The fish are happy at " + short(v, 5) + " degrees!") };
+  });
+  SCENES.nickname = scene(sky("#ede9fe", "#7c3aed") + slot("who") + slot("boxes"), function (m) {      // Lesson 1: 3 to 8 characters
+    const v = m.v("Nick"), t = v === undefined ? "" : String(v), fits = function (x) { const n = String(x).length; return n >= 3 && n <= 8; }, good = v === undefined ? null : fits(v);
+    let s = "";
+    for (let k = 0; k < Math.max(8, Math.min(10, t.length)); k++) { s += rect(10 + k * 30, 42, 28, 34, k >= 8 ? "#fecaca" : k < t.length ? (good ? "#bbf7d0" : "#fecaca") : "#ffffff", 'rx="3" ' + EDGE) + (t[k] ? word(24 + k * 30, 66, esc(t[k]), 19) : "") + word(24 + k * 30, 94, String(k + 1), 13, k === 2 || k === 7 ? "#6d28d9" : "#64748b"); }
+    return { slots: { who: "", boxes: s + word(120, 26, "3 to 8 characters", 17) + (v === undefined ? "" : lamp(296, 22, good)) }, say: v === undefined ? "" : short(t, 12) + " has " + plural(t.length, "character.", "characters."),
+      end: asksAgain(m, v, fits, "Choose a nickname for the game.", function (x) { return "That is too " + (String(x).length < 3 ? "short." : "long."); }, "That fits.", "Hi " + short(t, 9) + "! The game begins.") };
+  });
+  SCENES.boat = scene(sky("#e0f2fe") + rect(0, 104, 320, 36, "#38bdf8", "") + slot("boat") + slot("words"), function (m) {      // Lesson 1, the task: 1 to 5 people
+    const v = m.v("People"), good = v === undefined ? null : inside(v, 1, 5), n = isNum(v) ? num(v, 0, 8) : 0, low = isNum(v) && v > 5 ? 14 : 0;
+    let s = "";
+    for (let k = 0; k < n; k++) { s += person(48 + k * (n > 5 ? 20 : 30), 100 + low, 44, ["#ef4444", "#22c55e", "#a855f7", "#f59e0b", "#3b82f6"][k % 5], finished(m) && good ? true : undefined); }
+    return { slots: { boat: s + line("M14 " + (88 + low) + "h196l-22 30h-152z", INK, 2, "#b45309") + (low ? line("M0 116q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0", "#0284c7", 4) : ""), words: word(264, 34, "1 to 5", 20) + word(264, 66, isNum(v) ? short(v, 5) : "", 26, good ? "#15803d" : "#b91c1c") + lamp(264, 88, good) }, say: isNum(v) ? plural(v, "person", "people") + "." : "The boat is empty.",
+      end: asksAgain(m, v, function (t) { return inside(t, 1, 5); }, "How many people?", function (t) { return t > 5 ? "That is too many for this boat." : "Somebody must row."; }, "That is fine.", "The boat goes out on the lake!") };
+  });
+  SCENES.parcel = scene(sky("#fef3c7", "#92400e") + rect(18, 20, 150, 98, "#d6a368", 'rx="3" ' + EDGE) + rect(82, 20, 22, 98, "#c08a4e", "") + rect(32, 46, 122, 46, "#ffffff", 'rx="3" ' + EDGE) + slot("label") + slot("words"), function (m, out) {      // Lesson 2: a name (presence), a weight (type) and a code (format)
+    const all = [["Name", "The name", function (t) { return t !== ""; }], ["Weight", "The weight", function (t) { return /^[0-9]+$/.test(t); }], ["Code", "The code", function (t) { return /^PK[0-9]{3}$/.test(t); }]], c = all.find(function (x) { return m.v(x[0]) !== undefined; }) || all.find(function (x) { return x[0] === "Name"; });
+    const v = m.v(c[0]), t = v === undefined ? "" : String(v), i = m.v("Index"), right = v === undefined ? null : c[2](t), flag = m.v("Good"), said = out === null ? null : /^(true|false)$/i.test(out) ? /true/i.test(out) : true;
+    return { slots: { label: word(93, 78, t === "" ? (v === undefined ? "?" : "(empty)") : short(t, 9), t === "" ? 18 : 25), words: word(244, 36, v === undefined ? "" : c[0] === "Code" ? "PK + 3 digits" : c[0] === "Weight" ? "Only digits" : "Not empty", 17) + (flag === undefined ? "" : word(244, 66, "Good: " + (flag ? "TRUE" : "FALSE"), 18, flag ? "#15803d" : "#b91c1c")) + (out === null ? "" : lamp(244, 94, said)) },
+      say: v === undefined ? "A parcel is on the desk." : t === "" ? "The box is empty." : c[1] + " is " + short(t, 9) + ".",
+      end: out !== null ? (said === right ? (right ? "This parcel can go." : "This parcel must wait.") : right ? "Oh no! This is good, but the program rejects it." : "Oh no! This is wrong, but the program accepts it.") : v === undefined ? "What do you type?" : c[0] === "Name" ? (right ? "There is a name." : "Nobody will get this parcel. Ask again.") : isNum(i) && t[i - 1] ? "Look at character " + i + ": " + short(t[i - 1], 2) + "." : "Now check it." };
+  });
+  SCENES.seatcode = scene(rect(0, 0, 320, 140, "#7f1d1d", "") + rect(0, 0, 320, 18, "#dc2626", "") + [0, 1, 2, 3].map(function (k) { return rect(18 + k * 42, 74, 36, 34, "#ef4444", 'rx="7" ' + EDGE) + word(36 + k * 42, 97, "A" + (k + 1), 13, "#ffffff"); }).join("") + rect(24, 28, 144, 38, "#fef9c3", 'rx="5" ' + EDGE) + slot("code") + slot("words"), function (m, out) {      // Lesson 2, the task: 3 characters, and the first is A
+    const v = m.v("Seat"), t = v === undefined ? "" : String(v), right = v === undefined ? null : t.length === 3 && t[0].toUpperCase() === "A", said = out === null ? null : /^\s*valid/i.test(out);
+    return { slots: { code: word(96, 55, t === "" ? "Ticket" : short(t, 9), 22), words: word(250, 48, "A + 2 more", 17, "#ffffff") + (out === null ? "" : lamp(250, 80, said)) }, say: t === "" ? "Somebody comes to row A." : "The ticket says " + short(t, 8) + ".",
+      end: out !== null ? (said === right ? (right ? "Please sit down!" : "This is not a seat in row A.") : "Oh no! " + short(t, 8) + " is " + (right ? "valid." : "not valid.")) : t === "" ? "Check the seat code." : t.length !== 3 ? "It has " + plural(t.length, "character.", "characters.") : "It has 3 characters. Does it begin with A?" };
+  });
+  // Digits that are typed one at a time, their weights (n, ..., 1) and the check digit
+  function digitRow(m, n) {
+    const all = typed(m).slice(0, n), sum = all.reduce(function (a, v, k) { return a + (isNum(v) ? v * (n - k) : 0); }, 0), t = m.v("Total"), c = m.v("Check"), ready = all.length === n;
+    let s = "";
+    for (let k = 0; k < n; k++) { s += rect(18 + k * 40, 44, 34, 40, all[k] === undefined ? "#ffffff" : "#fef9c3", 'rx="4" ' + EDGE) + word(35 + k * 40, 73, all[k] === undefined ? "" : short(all[k], 2), 24) + word(35 + k * 40, 104, "x " + (n - k), 16); }
+    s += rect(26 + n * 40, 44, 34, 40, "#ccfbf1", 'rx="4" stroke="#0f766e" stroke-width="3"') + word(43 + n * 40, 73, c === undefined ? (m.last !== null && isFinite(Number(m.last)) ? short(m.last, 2) : "?") : short(c, 2), 24, "#0f766e");
+    return { art: s, all: all, right: sum % 10, ready: ready, total: isNum(t) ? word(276, 62, "Total", 14) + word(276, 86, short(t, 4), 22) : "", check: c };
+  }
+  function digitEnd(m, out, d, yes, no) {
+    const said = out === null ? null : isFinite(Number(out)) ? Number(out) : /^\s*valid/i.test(out), right = d.check === undefined ? d.right : d.check === d.right;
+    return out !== null ? (said === right ? (typeof said === "number" ? "The check digit is " + said + "." : said ? yes : no) : typeof right === "number" ? "Oh no! The check digit should be " + right + "." : "Oh no! This card is " + (right ? "valid." : "not valid.")) : !d.all.length ? "Type the first digit." : !d.ready ? "Type digit " + (d.all.length + 1) + "." : d.check === undefined ? "Now find the remainder." : "Is it the same as the check digit?";
+  }
+  SCENES.gymcard = scene(sky("#dcfce7", "#15803d") + rect(6, 10, 238, 104, "#ffffff", 'rx="10" ' + EDGE) + rect(6, 10, 238, 22, "#16a34a", 'rx="10" ' + EDGE) + word(125, 27, "GYM CARD", 15, "#ffffff") + slot("row"), function (m, out) {      // Lesson 3: 3, 2, 1
+    const d = digitRow(m, 3);
+    return { slots: { row: d.art + d.total }, say: d.all.length ? "" : "A gym card has 3 digits and a check digit.", end: digitEnd(m, out, d, "The card is valid. The gate opens!", "Not valid. Look for a typing mistake.") };
+  });
+  SCENES.ticket = scene(sky("#fae8ff", "#86198f") + slot("row"), function (m, out) {      // The project: 4 digits with 4, 3, 2, 1, or a number of tickets from 1 to 6
+    const n = m.v("Tickets"), many = n !== undefined || m.now.indexOf("Tickets") >= 0;
+    if (many) {
+      let s = "";
+      for (let k = 0; k < (isNum(n) ? num(n, 0, 8) : 0); k++) { s += rect(20 + (k % 4) * 52, 28 + Math.floor(k / 4) * 42, 44, 32, k > 5 ? "#fecaca" : "#fde047", 'rx="4" ' + EDGE) + word(42 + (k % 4) * 52, 50 + Math.floor(k / 4) * 42, "SHOW", 12); }
+      return { slots: { row: s + word(276, 46, "1 to 6", 18) + lamp(276, 74, n === undefined ? null : inside(n, 1, 6)) }, say: isNum(n) ? plural(n, "ticket.", "tickets.") : "The show is tonight.",
+        end: asksAgain(m, n, function (t) { return inside(t, 1, 6); }, "How many tickets?", function (t) { return t > 6 ? "That is too many." : "That is not enough."; }, "That is fine.", "You buy " + plural(n, "ticket.", "tickets.")) };
+    }
+    const d = digitRow(m, 4);
+    return { slots: { row: rect(6, 16, 240, 98, "#fef08a", 'rx="8" ' + EDGE) + word(120, 36, "SCHOOL SHOW", 15) + d.art + d.total }, say: d.all.length ? "" : "A ticket has 4 digits and a check digit.", end: digitEnd(m, out, d, "The ticket is valid. Enjoy the show!", "Not valid. Look for a typing mistake.").replace("This card", "This ticket") };
+  });
+  SCENES.pettag = scene(sky("#cffafe", "#0e7490") + dog(20, 112) + slot("tags"), function (m) {      // Lesson 4: the name is typed twice
+    const a = m.v("First"), n = m.ins.filter(function (x) { return x.name === "Second"; }).length, half = m.ins.length > 2 * n, b = half ? undefined : m.v("Second"), two = a !== undefined && b !== undefined, equal = two && String(a) === String(b), box = function (y, t, v) { return word(134, y + 21, t, 14, INK) + rect(174, y, 132, 30, "#ffffff", 'rx="15" ' + EDGE) + word(240, y + 21, v === undefined ? "" : short(v, 11), 17); };
+    return { slots: { tags: box(18, "First", a) + box(60, "Second", b) + (two ? lamp(134, 104, equal) : "") }, say: a === undefined ? "A dog needs a name tag." : "", end: a === undefined ? "Type the name." : finished(m) || m.last !== null ? (equal ? "The tag says " + short(a, 10) + "." : "Oh no! The two names are different.") : !two ? "Type the same name again." : equal ? "They are the same." : "They are different. Type both again." };
+  });
+  SCENES.snack = scene(sky("#ffedd5", "#9a3412") + rect(96, 10, 214, 100, "#0f172a", 'rx="8" ' + EDGE) + slot("who") + slot("screen"), function (m) {      // Lesson 4, the task: a person looks at the order
+    const s = m.v("Snack"), shown = m.outs.length > 0, asked = m.ins.length && m.ins[m.ins.length - 1].name === "Correct", c = asked ? String(m.v("Correct")).toUpperCase() : "", end = finished(m), was = m.last === null ? "" : String(m.last).replace(/^ordered\s*/i, "");
+    return { slots: { who: person(46, 118, 82, "#ea580c", c === "Y" ? true : c === "N" ? false : undefined), screen: shown ? word(203, 50, short(was, 12), 24, "#fde047") + word(203, 88, end ? "Ordered" : "Right?  Y / N" , 17, "#ffffff") : word(203, 66, "Your order?", 19, "#ffffff") }, say: s === undefined ? "You are at the caf\u00e9." : "You typed " + short(s, 10) + ".",
+      end: end ? (c === "Y" ? "Here is your " + short(s, 10).toLowerCase() + "!" : "Oh no! You did not say yes.") : s === undefined ? "What do you want to eat?" : c === "N" ? "It is wrong, so order again." : c === "Y" ? "It is right." : shown ? "Look at the screen. Is it right?" : "Now show it on the screen." };
+  });
+  // A number line with the good values in green. The picture shows where the test value is
+  function numberLine(name, low, high, from, to, words) {
+    return scene(sky("#f8fafc") + slot("line"), function (m, out) {
+      const v = m.v(name), X = function (n) { return 22 + (num(n, from, to) - from) / (to - from) * 276; }, a = X(low - 0.5), b = X(high + 0.5), right = isNum(v) ? inside(v, low, high) : null, said = out === null ? null : /accept/i.test(out);
+      return { slots: { line: rect(12, 66, 296, 24, "#fecaca", 'rx="4" ' + EDGE) + rect(a, 66, b - a, 24, "#86efac", EDGE) + word(X(low), 112, String(low), 18) + word(X(high), 112, String(high), 18) + word((a + b) / 2, 132, "Accept", 15, "#15803d") + (isNum(v) ? line("M" + X(v) + " 88V44", INK, 3) + rect(num(X(v), 26, 294) - 22, 14, 44, 30, "#fef9c3", 'rx="6" ' + EDGE) + word(num(X(v), 26, 294), 36, short(v, 4), 19) : "") + (out === null ? "" : lamp(X(v) > 160 ? 40 : 280, 30, said)) }, say: isNum(v) ? words[0] + " " + short(v, 5) + "." : words[1],
+        end: out !== null ? (said === right ? "The program " + (said ? "accepts" : "rejects") + " it. That is right." : "Oh no! The program must " + (right ? "accept " : "reject ") + short(v, 5) + ".") : isNum(v) ? "Accept or reject?" : "Type some test data." };
+    });
+  }
+  SCENES.marks = numberLine("Score", 0, 20, -6, 30, ["The mark is", "Marks go from 0 to 20."]);      // Lesson 5
+  SCENES.swim = numberLine("Age", 7, 17, 0, 28, ["The age is", "The club takes ages 7 to 17."]);      // Lesson 5, the task
+
   function look(chart, vars, list, outs, now, waiting) {
     const m = { ins: [], did: [], answers: {}, outs: outs, last: outs.length ? outs[outs.length - 1] : null, now: now ? now.text : "", went: null, waiting: waiting, v: function (n) { return vars[n.toLowerCase()]; } };
     list.forEach(function (x) {

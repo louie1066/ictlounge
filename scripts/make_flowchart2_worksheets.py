@@ -9,7 +9,7 @@ from make_flowchart_worksheets import numbered, page, repeats, sheet_html, sums
 from playwright.sync_api import sync_playwright
 
 FILES = ROOT / "files" / "flowchart-course-2"
-TITLES = {1: "Plan the Solution", 2: "Read, Trace and Fix", 3: "Standard Methods"}
+TITLES = {1: "Plan the Solution", 2: "Read, Trace and Fix", 3: "Standard Methods", 4: "Check the Data"}
 SHEETS = {1: {
     "symbols": ["subroutine", "decision", "io"],
     "order": {"text": "A school wants a program for its canteen. Which job is first? Write a number for each job.",
@@ -68,7 +68,26 @@ SHEETS = {1: {
     "draw": [sums("Three judges give a diver a score. Type the three scores: A, B and C. Show the average.", ["INPUT A", "INPUT B", "INPUT C", "Average ← (A + B + C) / 3", "OUTPUT Average"], [([6, 7, 8], [7]), ([10, 10, 4], [8]), ([1, 1, 1], [1])], "Average ← A + B + C / 3"),
              repeats("Type how many ice creams each customer buys. Type 0 to stop. Show the total.", ["Total ← 0", "INPUT Sold", "WHILE Sold <> 0? DO", "Total ← Total + Sold", "INPUT Sold", "ENDWHILE", "OUTPUT Total"], [([5, 3, 0], [8]), ([12, 0], [12]), ([0], [0])], "Total ← Total + 1")],
     "mistake": {"text": "Finn wants to swap A and B. A is 5 and B is 2. He writes \u201cA ← B\u201d and then \u201cB ← A\u201d. At the end, both variables are 2. What is wrong?",
-                "options": ["The 5 is lost in the first step. He must keep it in Temp before he changes A.", "The two steps are in the wrong order. He must write B ← A first.", "He must use a loop. Then the two values change places.", "Nothing is wrong. A swap always makes the two values equal."]}}}
+                "options": ["The 5 is lost in the first step. He must keep it in Temp before he changes A.", "The two steps are in the wrong order. He must write B ← A first.", "He must use a loop. Then the two values change places.", "Nothing is wrong. A swap always makes the two values equal."]}},
+ 4: {
+    "symbols": ["io", "terminator", "process"],
+    "order": {"text": "You test a range check. Which job is first? Write a number for each job.",
+              "steps": ["Find the two limits", "Choose your test data", "Write the expected results", "Run it and compare the results"],
+              "shown": ["Write the expected results", "Run it and compare the results", "Find the two limits", "Choose your test data"]},
+    "follow": {**chart("From a total to a check digit", "INPUT Total", "OUTPUT MOD(Total, 10)"),
+               "asks": [["Total is 26. What does the screen show?", ["6", "2", "16"]],
+                        ["Total is 40. What does the screen show?", ["0", "4", "10"]],
+                        ["Total is 7. What does the screen show?", ["7", "0", "3"]]]},
+    "words": [["Typing data twice is a double", "check.", ["entry", "range", "digit"]],
+              ["A check that a box is not empty is a", "check.", ["presence", "length", "visual"]],
+              ["The largest accepted value is", "data.", ["extreme", "abnormal", "normal"]],
+              ["Validation checks if data is", ".", ["sensible", "true", "typed twice"]]],
+    "gaps": {**numbered("Choose a table", [*until("Table >= 1 AND Table <= 12?", "INPUT Table"), "OUTPUT Table"]), "text": "A café has tables 1 to 12. The program asks for a table until the number is good. Then it shows the table. Which words go in each symbol?",
+             "right": ["INPUT Table", "Table >= 1 AND Table <= 12?", "OUTPUT Table"], "extra": []},
+    "draw": [sums("A paddle boat takes 2 to 4 people. Type the number of people. Show: Go, or: Stop.", ["INPUT People", *choose("People >= 2 AND People <= 4?", out("Go"), out("Stop"))], [([1], ["Stop"]), ([2], ["Go"]), ([4], ["Go"]), ([5], ["Stop"])], "People >= 2 OR People <= 4?", symbols=ASK, checks=["decision"]),
+             repeats("Type a password twice. Ask for both again until they are the same. Then show: Saved.", [*until("First = Second?", "INPUT First", "INPUT Second"), *out("Saved")], [(["moon", "mooon", "moon", "moon"], ["Saved"]), (["sun", "sun"], ["Saved"]), (["a", "b", "c", "d", "e", "e"], ["Saved"])], "First <> Second?")],
+    "mistake": {"text": "Omar tests a program that accepts ages from 5 to 12. He writes: “My boundary data is 5 and 12.” He gets no marks for it. What is wrong?",
+                "options": ["5 and 12 are extreme data. Boundary data is a pair at one limit, such as 12 and 13.", "He must use numbers in the middle, such as 8 and 9. They are more sensible.", "Boundary data is always the wrong type. He must write a word, not a number.", "Nothing is wrong. Boundary data is the lowest and the highest accepted value."]}}}
 
 if __name__ == "__main__":
     FILES.mkdir(parents=True, exist_ok=True)

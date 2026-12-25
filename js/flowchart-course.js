@@ -478,7 +478,7 @@
 
   // Programs. Extra words before an input (OUTPUT "Type a number") are welcome, so they are left out before the output is compared
   function outputProblem(chart, c) {
-    const label = c.in.length ? "For " + c.in.map(F.showValue).join(", ") + ": " : "", first = F.test(chart, [Object.assign({}, c, { out: null })]).results[0];
+    const label = c.in.length ? "For " + c.in.map(function (v) { return v === "" ? "nothing" : F.showValue(v); }).join(", ") + ": " : "", first = F.test(chart, [Object.assign({}, c, { out: null })]).results[0];
     if (!first.pass) { return label + (/^(It|A) /.test(first.why) && label ? first.why.charAt(0).toLowerCase() + first.why.slice(1) : first.why); }
     if (!c.out) { return ""; }
     const r = F.finish(chart, c.in, c.ask), want = c.out.map(plain), got = [];
