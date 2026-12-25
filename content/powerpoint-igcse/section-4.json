@@ -1,0 +1,1866 @@
+{
+ "lessons": [
+  {
+   "id": "bar-column-stacked-or-pie",
+   "title": "Bar, Column, Stacked or Pie?",
+   "summary": "Learn the exam's names for charts, and choose the right kind in PowerPoint.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two names for one chart",
+     "html": "<p>The exam and PowerPoint do not use the same name for the most common chart. This can cost you marks.</p><!--term--><!--term--><p>So a <strong>vertical bar chart</strong> in the exam is a <strong>column chart</strong> in PowerPoint. Its bars go up.</p>",
+     "terms": [
+      {
+       "word": "Vertical bar chart",
+       "say": "The exam's name for a column chart."
+      },
+      {
+       "word": "Bar chart",
+       "say": "Sideways bars, good for long labels."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/chart-types-exam.svg",
+      "alt": "Four charts with the same numbers for Saturday and Sunday. Clustered Column has upright bars side by side: the exam calls it a vertical bar chart. Clustered Bar has sideways bars. Stacked Column puts the parts on top of each other, so that they make a total. Pie shows the parts of one whole",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Chart > Column",
+      "note": "The first chart in the list is <strong>Clustered Column</strong>. <strong>Stacked Column</strong> is next to it. Sideways bars have their own name in the list: <strong>Bar</strong>. Do you have the wrong chart already? Use <strong>Chart Design</strong> &gt; <strong>Change Chart Type</strong>."
+     },
+     "after": "<p>Is it your first chart in PowerPoint? Look at <a href=\"../powerpoint-course/make-a-column-chart.html\">Make a Column Chart</a> in PowerPoint Basic.</p>",
+     "cheat": [
+      {
+       "code": "Vertical bar chart",
+       "say": "In PowerPoint: Insert > Chart > Column"
+      },
+      {
+       "code": "Chart Design > Change Chart Type",
+       "say": "Choose another kind of chart"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A task says: Create a vertical bar chart. What do you choose in PowerPoint?",
+     "options": [
+      "Column",
+      "Bar",
+      "Pie",
+      "Line"
+     ],
+     "answer": 0,
+     "explain": "Vertical means up and down. PowerPoint calls upright bars Column. Bar makes sideways bars.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Side by side, or one on top of the other",
+     "html": "<p>This chart has two series: school days and weekend. There are two good ways to show them.</p><!--term--><!--term--><p>Try it:</p><ol><li>Click the chart. Then click <strong>Change Chart Type</strong>.</li><li>Choose <strong>Stacked Column</strong>. Now you see all the listeners of each show together.</li><li>Choose <strong>Clustered Bar</strong>. The bars are sideways.</li><li>Go back to <strong>Clustered Column</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Comparative chart",
+       "say": "A chart that shows two or more series side by side. PowerPoint calls it Clustered."
+      },
+      {
+       "word": "Stacked chart",
+       "say": "A chart that puts the series on top of each other, so that you also see the total."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who listens to us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Show",
+            "School days",
+            "Weekend"
+           ],
+           [
+            "Music",
+            "45",
+            "30"
+           ],
+           [
+            "News",
+            "25",
+            "20"
+           ],
+           [
+            "Sport",
+            "35",
+            "50"
+           ]
+          ],
+          "title": "Listeners for each show"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts"
+      ],
+      "at": 1
+     },
+     "after": "<p>In a bar chart, the first category is at the bottom. PowerPoint does that too.</p>",
+     "cheat": [
+      {
+       "code": "Clustered Column",
+       "say": "Series side by side: easy to compare"
+      },
+      {
+       "code": "Stacked Column",
+       "say": "Series on top of each other: shows the total"
+      }
+     ],
+     "remember": [
+      "If the exam says vertical bar chart, choose Column.",
+      "Choose Bar only for sideways bars."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "In this stacked chart, Sport has 35 listeners on school days and 50 at the weekend. What does the full height of the Sport column show?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who listens to us?",
+        "pics": [
+         {
+          "chart": "stack",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Show",
+            "School days",
+            "Weekend"
+           ],
+           [
+            "Music",
+            "45",
+            "30"
+           ],
+           [
+            "News",
+            "25",
+            "20"
+           ],
+           [
+            "Sport",
+            "35",
+            "50"
+           ]
+          ],
+          "title": "Listeners for each show"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "85 listeners in total",
+      "50 listeners at the weekend",
+      "35 listeners on school days",
+      "15 more listeners at the weekend"
+     ],
+     "answer": 0,
+     "explain": "The parts are on top of each other, so the full column is the total: 35 + 50 = 85.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which task needs a pie chart?",
+     "options": [
+      "Show how one hour of radio is shared between music, news and adverts",
+      "Compare the listeners of two shows in each month",
+      "Show the total of two series for each day",
+      "Compare the number of songs in five shows"
+     ],
+     "answer": 0,
+     "explain": "One hour is one whole, and the slices are its parts. The other tasks compare amounts, so columns are better.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about chart types.",
+     "code": [
+      "Vertical bar chart: choose",
+      "[[Column]].",
+      "Series side by side:",
+      "a [[clustered]] chart.",
+      "Series on top of each other:",
+      "a [[stacked]] chart."
+     ],
+     "extra": [
+      "Bar",
+      "pie"
+     ],
+     "explain": "The exam also says comparative for a chart with series side by side."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: bars that lie down",
+     "html": "<p>The task was: create a <strong>vertical bar chart</strong> to compare school days and weekend for each show.</p><p>Someone clicked <strong>Bar</strong>. Put it right. Do not change the numbers or the title.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Radio Wave 6",
+        "subtitle": "The school radio station"
+       },
+       {
+        "layout": "only",
+        "title": "Who listens to us?",
+        "pics": [
+         {
+          "chart": "bar",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Show",
+            "School days",
+            "Weekend"
+           ],
+           [
+            "Music",
+            "45",
+            "30"
+           ],
+           [
+            "News",
+            "25",
+            "20"
+           ],
+           [
+            "Sport",
+            "35",
+            "50"
+           ]
+          ],
+          "title": "Listeners for each show"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts"
+      ],
+      "at": 2
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: vertical bar chart",
+      "note": "The exam writes <strong>vertical bar chart</strong>, because its bars go up. In PowerPoint, that is a <strong>column</strong> chart. A chart with sideways bars is not what the task asks for."
+     },
+     "hint": "Click the chart, then Change Chart Type. Vertical bars are called Column. The two series must be side by side, so choose Clustered.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "It is a vertical bar chart with the series side by side",
+       "fail": "{got}.",
+       "slide": 2,
+       "kind": "column"
+      },
+      {
+       "type": "plot",
+       "label": "The numbers and the title are the same",
+       "fail": "{got}.",
+       "slide": 2,
+       "cells": [
+        [
+         "Show",
+         "School days",
+         "Weekend"
+        ],
+        [
+         "Music",
+         "45",
+         "30"
+        ],
+        [
+         "News",
+         "25",
+         "20"
+        ],
+        [
+         "Sport",
+         "35",
+         "50"
+        ]
+       ],
+       "title": "Listeners for each show"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Radio Wave 6",
+      "Subtitle: The school radio station",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Who listens to us?",
+      "[Change Chart 1, slide 2: Type Clustered Column]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two charts to change",
+     "html": "<p>Both charts have the right numbers but the wrong type.</p><ol><li>Slide 2: the chart must show the <strong>total</strong> listeners of each show, with school days and weekend as the parts of each upright column.</li><li>Slide 3: the task says “create a <strong>vertical bar chart</strong> of the hours of each presenter”.</li><li>Save the file as <strong>radio</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Radio Wave 6",
+        "subtitle": "The school radio station"
+       },
+       {
+        "layout": "only",
+        "title": "All our listeners",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Show",
+            "School days",
+            "Weekend"
+           ],
+           [
+            "Music",
+            "45",
+            "30"
+           ],
+           [
+            "News",
+            "25",
+            "20"
+           ],
+           [
+            "Sport",
+            "35",
+            "50"
+           ]
+          ],
+          "title": "Listeners for each show"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Hours on air",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Presenter",
+            "Hours"
+           ],
+           [
+            "Ana",
+            "12"
+           ],
+           [
+            "Bo",
+            "18"
+           ],
+           [
+            "Carla",
+            "9"
+           ]
+          ],
+          "title": "Hours on air this month"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 2
+     },
+     "hint": "Slide 2: parts on top of each other are called Stacked, and upright bars are called Column. Slide 3: a vertical bar chart is a Clustered Column chart.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "Slide 2: a stacked column chart",
+       "fail": "{got}.",
+       "slide": 2,
+       "kind": "stack",
+       "cells": [
+        [
+         "Show",
+         "School days",
+         "Weekend"
+        ],
+        [
+         "Music",
+         "45",
+         "30"
+        ],
+        [
+         "News",
+         "25",
+         "20"
+        ],
+        [
+         "Sport",
+         "35",
+         "50"
+        ]
+       ]
+      },
+      {
+       "type": "plot",
+       "label": "Slide 3: a vertical bar chart",
+       "fail": "{got}.",
+       "slide": 3,
+       "kind": "column",
+       "cells": [
+        [
+         "Presenter",
+         "Hours"
+        ],
+        [
+         "Ana",
+         "12"
+        ],
+        [
+         "Bo",
+         "18"
+        ],
+        [
+         "Carla",
+         "9"
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as radio in the Paper 2 folder",
+       "fail": "Save the presentation as radio in the Paper 2 folder. Now the file {got}.",
+       "name": "radio",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Radio Wave 6",
+      "Subtitle: The school radio station",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: All our listeners",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Hours on air",
+      "[Change Chart 1, slide 2: Type Stacked Column]",
+      "[Change Chart 1, slide 3: Type Clustered Column]",
+      "[Save as radio in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose-the-right-data",
+   "title": "Choose the Right Data",
+   "summary": "Take only the rows and columns that the task asks for, and paste them into your chart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More data than you need",
+     "html": "<p>In the exam you do not type the numbers of a chart. You get them in a file.</p><!--term--><p>The file often has more columns than the task needs. That is a test: can you find the right ones?</p><!--term-->",
+     "terms": [
+      {
+       "word": "Data file",
+       "say": "A file with the numbers for your chart. Its name often ends in .csv."
+      },
+      {
+       "word": "Data range",
+       "say": "The cells a chart is drawn from, headings included."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/data-file-to-chart.svg",
+      "alt": "A data file with the columns Month, Cars, Visitors and Lorries. The task asks for the cars and the lorries for each month. So columns A, B and D are selected and column C, Visitors, is left out. Under it is the chart, with only cars and lorries for each month",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "mouse": "open the .csv file in Excel, copy the cells, then paste them in the grid of the chart.",
+      "note": "Select the first column with its heading. Hold <kbd>Ctrl</kbd> and select the next one. Copy them. In PowerPoint, click the first cell of the grid and paste. Then delete the sample rows and columns that are left. You can also make the chart in Excel and copy it to the slide."
+     },
+     "cheat": [
+      {
+       "code": ".csv",
+       "say": "A data file. Open it in Excel"
+      },
+      {
+       "code": "Ctrl + click and drag",
+       "say": "In Excel: select cells that are not next to each other"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A file has these columns: A Month, B Cars, C Buses, D Visitors, E Lorries. The task: show the cars and the lorries for each month. Which columns do you copy?",
+     "options": [
+      "A, B and E",
+      "B and E",
+      "A, B, C and E",
+      "A and B"
+     ],
+     "answer": 0,
+     "explain": "You need the names of the months too. Without column A, the chart does not know what each column shows.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Pick, copy, paste",
+     "html": "<p>Cells for a chart can be in one block or in separate blocks. The syllabus has a word for each.</p><!--term--><!--term--><p>Try it. Show the <strong>cars</strong> and the <strong>lorries</strong> for each month:</p><ol><li>Click <strong>Chart</strong>, then <strong>Clustered Column</strong>.</li><li>Under the grid, click <strong>Open data file</strong>. Click the letters <strong>A</strong>, <strong>B</strong> and <strong>E</strong>.</li><li>Click <strong>Copy</strong>, then <strong>Paste in A1</strong>.</li><li>Series 3 is still there from the sample. Click a cell in its column, then <strong>Delete Column</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Contiguous data",
+       "say": "Cells that are next to each other, in one block."
+      },
+      {
+       "word": "Non-contiguous data",
+       "say": "Cells that are not next to each other. Hold Ctrl to select them together."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the ferry",
+        "pics": []
+       }
+      ],
+      "tools": [
+       "charts"
+      ],
+      "sheets": [
+       {
+        "name": "ferry.csv",
+        "rows": [
+         [
+          "Month",
+          "Cars",
+          "Buses",
+          "Visitors",
+          "Lorries"
+         ],
+         [
+          "May",
+          "120",
+          "14",
+          "2400",
+          "30"
+         ],
+         [
+          "June",
+          "180",
+          "22",
+          "3900",
+          "34"
+         ],
+         [
+          "July",
+          "260",
+          "31",
+          "6100",
+          "41"
+         ],
+         [
+          "August",
+          "310",
+          "35",
+          "7200",
+          "38"
+         ]
+        ]
+       }
+      ],
+      "at": 1
+     },
+     "after": "<p>Here you click the letters one after the other. In Excel, hold <kbd>Ctrl</kbd> for the second block. Does the task ask for some of the rows? Click a row number to leave that row out.</p>",
+     "cheat": [
+      {
+       "code": "Copy, then paste in the first cell",
+       "say": "Put the data into the grid of the chart"
+      },
+      {
+       "code": "Delete Row, Delete Column",
+       "say": "Take away the sample numbers that are left"
+      }
+     ],
+     "remember": [
+      "Read which rows and columns the task asks for.",
+      "Use only those, and include their headings."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Yusuf pasted his two columns over the sample. Then he closed the grid. What must he still do?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "On the ferry",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Cars",
+            "Buses",
+            "Series 3"
+           ],
+           [
+            "May",
+            "120",
+            "14",
+            "2"
+           ],
+           [
+            "June",
+            "180",
+            "22",
+            "2"
+           ],
+           [
+            "July",
+            "260",
+            "31",
+            "3"
+           ],
+           [
+            "August",
+            "310",
+            "35",
+            "5"
+           ]
+          ],
+          "title": "Cars and buses"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Delete the column Series 3",
+      "Delete the row August",
+      "Paste the numbers again",
+      "Change the chart to a pie"
+     ],
+     "answer": 0,
+     "explain": "Series 3 comes from the sample. It has nothing to do with the ferry, so the chart is not correct yet.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about the data for a chart.",
+     "code": [
+      "Copy the [[headings]] too.",
+      "Cells in one block are",
+      "[[contiguous]].",
+      "In Excel, hold [[Ctrl]] to",
+      "select separate blocks."
+     ],
+     "extra": [
+      "Shift",
+      "totals"
+     ],
+     "explain": "The headings become the names in the legend."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: tiny columns",
+     "html": "<p>The task was: show <strong>only the cars and the lorries</strong> for each month. This chart has one series too many. Its numbers are so big that you cannot see the others well.</p><p>Take the wrong series away.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Green Island Ferry",
+        "subtitle": "What we carry in summer"
+       },
+       {
+        "layout": "only",
+        "title": "On the ferry",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Cars",
+            "Visitors",
+            "Lorries"
+           ],
+           [
+            "May",
+            "120",
+            "2400",
+            "30"
+           ],
+           [
+            "June",
+            "180",
+            "3900",
+            "34"
+           ],
+           [
+            "July",
+            "260",
+            "6100",
+            "41"
+           ],
+           [
+            "August",
+            "310",
+            "7200",
+            "38"
+           ]
+          ],
+          "title": "Cars and lorries on the ferry"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts"
+      ],
+      "sheets": [
+       {
+        "name": "ferry.csv",
+        "rows": [
+         [
+          "Month",
+          "Cars",
+          "Buses",
+          "Visitors",
+          "Lorries"
+         ],
+         [
+          "May",
+          "120",
+          "14",
+          "2400",
+          "30"
+         ],
+         [
+          "June",
+          "180",
+          "22",
+          "3900",
+          "34"
+         ],
+         [
+          "July",
+          "260",
+          "31",
+          "6100",
+          "41"
+         ],
+         [
+          "August",
+          "310",
+          "35",
+          "7200",
+          "38"
+         ]
+        ]
+       }
+      ],
+      "at": 2
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: the word only",
+      "note": "Look for the word <strong>only</strong> in the task. One column too many, or one row too many, can lose the mark for the chart."
+     },
+     "hint": "Look at the legend: which name is not in the task? Click the chart, then Edit Data. Click a cell in that column, then Delete Column.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "The chart has only the cars and the lorries for each month",
+       "fail": "{got}.",
+       "slide": 2,
+       "cells": [
+        [
+         "Month",
+         "Cars",
+         "Lorries"
+        ],
+        [
+         "May",
+         "120",
+         "30"
+        ],
+        [
+         "June",
+         "180",
+         "34"
+        ],
+        [
+         "July",
+         "260",
+         "41"
+        ],
+        [
+         "August",
+         "310",
+         "38"
+        ]
+       ]
+      },
+      {
+       "type": "plot",
+       "label": "It is still a vertical bar chart",
+       "fail": "{got}.",
+       "slide": 2,
+       "kind": "column"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Green Island Ferry",
+      "Subtitle: What we carry in summer",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: On the ferry",
+      "[Change Chart 1, slide 2: Delete column C]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only the summer",
+     "html": "<p>Use the data in <strong>ferry.csv</strong>.</p><ol><li>Slide 2: create a <strong>vertical bar chart</strong> that compares the <strong>cars</strong> and the <strong>buses</strong>. Use <strong>only June, July and August</strong>.</li><li>Save the file as <strong>ferry</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Green Island Ferry",
+        "subtitle": "What we carry in summer"
+       },
+       {
+        "layout": "only",
+        "title": "Cars and buses in summer",
+        "pics": []
+       }
+      ],
+      "tools": [
+       "charts"
+      ],
+      "sheets": [
+       {
+        "name": "ferry.csv",
+        "rows": [
+         [
+          "Month",
+          "Cars",
+          "Buses",
+          "Visitors",
+          "Lorries"
+         ],
+         [
+          "May",
+          "120",
+          "14",
+          "2400",
+          "30"
+         ],
+         [
+          "June",
+          "180",
+          "22",
+          "3900",
+          "34"
+         ],
+         [
+          "July",
+          "260",
+          "31",
+          "6100",
+          "41"
+         ],
+         [
+          "August",
+          "310",
+          "35",
+          "7200",
+          "38"
+         ]
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 2
+     },
+     "hint": "Click Chart, then Clustered Column. Open the data file: click A, B and C, and click the number 2 to leave out May. Copy and paste. Then delete the row and the column that are left from the sample.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "It is a vertical bar chart",
+       "fail": "{got}.",
+       "slide": 2,
+       "kind": "column"
+      },
+      {
+       "type": "plot",
+       "label": "It has only the cars and the buses, for June, July and August",
+       "fail": "{got}.",
+       "slide": 2,
+       "cells": [
+        [
+         "Month",
+         "Cars",
+         "Buses"
+        ],
+        [
+         "June",
+         "180",
+         "22"
+        ],
+        [
+         "July",
+         "260",
+         "31"
+        ],
+        [
+         "August",
+         "310",
+         "35"
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as ferry in the Paper 2 folder",
+       "fail": "Save the presentation as ferry in the Paper 2 folder. Now the file {got}.",
+       "name": "ferry",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Green Island Ferry",
+      "Subtitle: What we carry in summer",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Cars and buses in summer",
+      "[Insert Clustered Column Chart on slide 2]",
+      "[Data file ferry.csv: copy columns A, B and C, rows 1, 3, 4 and 5]",
+      "[Fill in Chart 1, slide 2: Month | Cars | Buses / June | 180 | 22 / July | 260 | 31 / August | 310 | 35]",
+      "[Save as ferry in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chart-title-and-axis-titles",
+   "title": "Chart Title and Axis Titles",
+   "summary": "Give a chart its title and a title for each axis, typed exactly as in the task.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Names on one side, numbers on the other",
+     "html": "<p>A column chart has two lines that everything stands on.</p><!--term--><!--term--><!--term--><p>In a column chart, the names are at the bottom and the numbers are at the side.</p>",
+     "terms": [
+      {
+       "word": "Axis",
+       "say": "The line along the side or the bottom, with a scale or labels."
+      },
+      {
+       "word": "Category axis",
+       "say": "The axis with the names, such as days or places."
+      },
+      {
+       "word": "Value axis",
+       "say": "The axis with the numbers."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/chart-parts-exam.svg",
+      "alt": "A column chart with its parts. The chart title at the top is Library loans in spring. The value axis at the side has the numbers, and its title is Number of Loans. The category axis at the bottom has the names January, February and March, and its title is Month",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>A pie chart has no axes. So it can have a chart title, but no axis titles.</p>",
+     "cheat": [
+      {
+       "code": "Category axis",
+       "say": "The names, such as days or places"
+      },
+      {
+       "code": "Value axis",
+       "say": "The numbers"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A column chart shows the number of books that people borrowed in each month. Which axis gets the title Number of Books?",
+     "options": [
+      "The value axis",
+      "The category axis",
+      "Both axes",
+      "No axis: it goes in the legend"
+     ],
+     "answer": 0,
+     "explain": "The numbers are on the value axis. The months are on the category axis.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Three titles to type",
+     "html": "<p>A task can ask for three titles: one for the chart and one for each axis.</p><!--term--><!--term--><p>Try it:</p><ol><li>Click the chart. Then click <strong>Chart Title</strong>, type <strong>Books in spring</strong> and click <strong>OK</strong>.</li><li>Click <strong>Axis Titles</strong>. Under the chart are the months, so type <strong>Month</strong> in the first box.</li><li>Beside the chart are the numbers, so type <strong>Books</strong> in the second box. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Axis title",
+       "say": "A label that says what an axis means."
+      },
+      {
+       "word": "Chart Elements",
+       "say": "The + button beside a chart, used to add titles, labels and the legend."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What people borrow",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Loans"
+           ],
+           [
+            "January",
+            "64"
+           ],
+           [
+            "February",
+            "52"
+           ],
+           [
+            "March",
+            "71"
+           ]
+          ],
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles"
+      ],
+      "at": 1
+     },
+     "powerpoint": {
+      "path": "Chart Design > Add Chart Element > Axis Titles",
+      "note": "Choose <strong>Primary Horizontal</strong> or <strong>Primary Vertical</strong>. Then click the title on the chart and type. <strong>Axis Titles</strong> is also in the <strong>+</strong> button beside the chart. On the slides here, it has its own button."
+     },
+     "cheat": [
+      {
+       "code": "Add Chart Element > Axis Titles",
+       "say": "Primary Horizontal is under the chart, Primary Vertical is beside it"
+      }
+     ],
+     "remember": [
+      "Type each title exactly as it is in the task, with the same capital letters.",
+      "Then check which axis it is on."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This is a bar chart, so its bars are sideways. Where is the category axis now?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What people borrow",
+        "pics": [
+         {
+          "chart": "bar",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Loans"
+           ],
+           [
+            "January",
+            "64"
+           ],
+           [
+            "February",
+            "52"
+           ],
+           [
+            "March",
+            "71"
+           ]
+          ],
+          "leg": false,
+          "title": "Books in spring"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "On the left side",
+      "At the bottom",
+      "At the top",
+      "It is gone"
+     ],
+     "answer": 0,
+     "explain": "The names January, February and March are on the left. The numbers are at the bottom. So read the task: it says category or value, not left or bottom.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about titles.",
+     "code": [
+      "The names are on the",
+      "[[category]] axis.",
+      "The numbers are on the",
+      "[[value]] axis.",
+      "Copy every capital",
+      "[[letter]] of a title."
+     ],
+     "extra": [
+      "legend",
+      "number"
+     ],
+     "explain": "Look at the names and the numbers on the chart before you type an axis title."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: two titles changed places",
+     "html": "<p>The task was:</p><ul><li>Chart title: <strong>Library loans in spring</strong></li><li>Category axis title: <strong>Month</strong></li><li>Value axis title: <strong>Number of Loans</strong></li></ul><p>The two axis titles are on the wrong axes, and one letter in the chart title is wrong. Put it right.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Mill Road Library",
+        "subtitle": "What people borrow"
+       },
+       {
+        "layout": "only",
+        "title": "What people borrow",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Month",
+            "Loans"
+           ],
+           [
+            "January",
+            "64"
+           ],
+           [
+            "February",
+            "52"
+           ],
+           [
+            "March",
+            "71"
+           ]
+          ],
+          "leg": false,
+          "title": "Library loans in Spring",
+          "ct": "Number of Loans",
+          "vt": "Month"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles"
+      ],
+      "at": 2
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: 100% accurate",
+      "note": "Mark schemes often say that a title must be <strong>100% accurate</strong>. Check the spelling, the spaces and every capital letter."
+     },
+     "hint": "Click the chart, then Axis Titles. The months are under the chart, so Month goes in the first box. Then click Chart Title and compare each letter with the task.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "The axis titles are on the right axes, and they are exact",
+       "fail": "{got}.",
+       "slide": 2,
+       "cat": "Month",
+       "val": "Number of Loans"
+      },
+      {
+       "type": "plot",
+       "label": "The chart title is exact",
+       "fail": "{got}.",
+       "slide": 2,
+       "title": "Library loans in spring"
+      },
+      {
+       "type": "plot",
+       "label": "The numbers are the same",
+       "fail": "{got}.",
+       "slide": 2,
+       "kind": "column",
+       "cells": [
+        [
+         "Month",
+         "Loans"
+        ],
+        [
+         "January",
+         "64"
+        ],
+        [
+         "February",
+         "52"
+        ],
+        [
+         "March",
+         "71"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Mill Road Library",
+      "Subtitle: What people borrow",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: What people borrow",
+      "[Change Chart 1, slide 2: Title Library loans in spring, Category axis title Month, Value axis title Number of Loans]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: name everything",
+     "html": "<p>Work on the chart on slide 2.</p><ol><li>Chart title: <strong>Visitors to the Reading Room</strong></li><li>Category axis title: <strong>Day of the Week</strong></li><li>Value axis title: <strong>Visitors</strong></li><li>Save the file as <strong>library</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Mill Road Library",
+        "subtitle": "What people borrow"
+       },
+       {
+        "layout": "only",
+        "title": "Our quiet room",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Visitors"
+           ],
+           [
+            "Monday",
+            "18"
+           ],
+           [
+            "Wednesday",
+            "31"
+           ],
+           [
+            "Friday",
+            "24"
+           ]
+          ],
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 2
+     },
+     "hint": "Click the chart. Use Chart Title for the first one and Axis Titles for the other two. The names of the days are under the chart.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "The chart title is exact",
+       "fail": "{got}.",
+       "slide": 2,
+       "title": "Visitors to the Reading Room"
+      },
+      {
+       "type": "plot",
+       "label": "The title of the category axis is exact",
+       "fail": "{got}.",
+       "slide": 2,
+       "cat": "Day of the Week"
+      },
+      {
+       "type": "plot",
+       "label": "The title of the value axis is exact",
+       "fail": "{got}.",
+       "slide": 2,
+       "val": "Visitors"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as library in the Paper 2 folder",
+       "fail": "Save the presentation as library in the Paper 2 folder. Now the file {got}.",
+       "name": "library",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Mill Road Library",
+      "Subtitle: What people borrow",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Our quiet room",
+      "[Change Chart 1, slide 2: Title Visitors to the Reading Room, Category axis title Day of the Week, Value axis title Visitors]",
+      "[Save as library in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "axis-scale",
+   "title": "Axis Scale: Minimum, Maximum and Increments",
+   "summary": "Set where the value axis starts, where it ends, and the steps between its numbers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "You choose the numbers",
+     "html": "<p>PowerPoint chooses the numbers on the value axis for you. But the exam can ask for other ones.</p><!--term--><p>Three numbers decide the whole scale:</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Scale",
+       "say": "The numbers along an axis, from the lowest to the highest."
+      },
+      {
+       "word": "Axis minimum",
+       "say": "The number where the axis starts."
+      },
+      {
+       "word": "Axis maximum",
+       "say": "The number where the axis ends."
+      },
+      {
+       "word": "Increment",
+       "say": "The gap between the numbers on an axis. PowerPoint calls it the Major unit."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/axis-scale-exam.svg",
+      "alt": "A column chart with the numbers 0, 15, 30, 45 and 60 on its value axis. The axis minimum is 0, where the axis starts. The axis maximum is 60, where the axis ends. The increment is 15, the gap from one number to the next. PowerPoint calls these Minimum, Maximum and Major unit",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Minimum, Maximum",
+       "say": "Where the axis starts and ends"
+      },
+      {
+       "code": "Major unit",
+       "say": "The increment: the gap between the numbers"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "An axis has the minimum 0, the maximum 80 and increments of 20. Which numbers do you see on it?",
+     "options": [
+      "0, 20, 40, 60, 80",
+      "20, 40, 60, 80, 100",
+      "0, 80",
+      "0, 10, 20, 30, 40"
+     ],
+     "answer": 0,
+     "explain": "Start at 0 and add 20 each time, until you are at 80.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Format the axis",
+     "html": "<p>Try it:</p><ol><li>Click the chart. Then click <strong>Format Axis</strong>.</li><li>Type Minimum <strong>0</strong>, Maximum <strong>60</strong> and Major unit <strong>15</strong>. Click <strong>OK</strong>.</li><li>Open <strong>Format Axis</strong> again. Type the Minimum <strong>25</strong>. What happens to the Friday columns?</li><li>Open it once more and click <strong>Reset</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three busy days",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Skates",
+            "Helmets"
+           ],
+           [
+            "Friday",
+            "28",
+            "20"
+           ],
+           [
+            "Saturday",
+            "46",
+            "41"
+           ],
+           [
+            "Sunday",
+            "39",
+            "30"
+           ]
+          ],
+          "title": "What we hired out"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale"
+      ],
+      "at": 1
+     },
+     "powerpoint": {
+      "mouse": "right-click the numbers of the value axis, then click <strong>Format Axis</strong>.",
+      "note": "Open <strong>Axis Options</strong>. Type the <strong>Minimum</strong> and the <strong>Maximum</strong>, then the <strong>Major</strong> unit. <strong>Reset</strong> beside a number makes it automatic again. On the slides here, <strong>Format Axis</strong> is a button."
+     },
+     "after": "<p>With a minimum of 25, Saturday looks many times busier than Friday. That is not true. A scale that does not start at 0 makes small differences look big. In the exam, type the numbers that the task gives you.</p><p>A chart can also have a second value axis, on the right. You can learn that in <a href=\"../excel-advanced/combination-charts-and-secondary-axis.html\">Excel Advanced</a>.</p>",
+     "cheat": [
+      {
+       "code": "Right-click the value axis > Format Axis",
+       "say": "Type the minimum, the maximum and the major unit"
+      }
+     ],
+     "remember": [
+      "Type the minimum, the maximum and the Major unit.",
+      "The maximum must not be lower than your biggest number."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Why is there no column for the helmets on Friday?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three busy days",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Skates",
+            "Helmets"
+           ],
+           [
+            "Friday",
+            "28",
+            "20"
+           ],
+           [
+            "Saturday",
+            "46",
+            "41"
+           ],
+           [
+            "Sunday",
+            "39",
+            "30"
+           ]
+          ],
+          "title": "What we hired out",
+          "mn": 20,
+          "mx": 50,
+          "mu": 10
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Its number is 20, and the axis starts at 20",
+      "Nobody typed a number for it",
+      "The axis ends too low",
+      "The legend covers it"
+     ],
+     "answer": 0,
+     "explain": "A column starts at the minimum. The number is 20 and the minimum is 20 too, so the column has no height.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about the scale.",
+     "code": [
+      "The axis starts at the",
+      "[[minimum]].",
+      "It ends at the [[maximum]].",
+      "The exam says increments.",
+      "PowerPoint says",
+      "[[Major unit]]."
+     ],
+     "extra": [
+      "legend",
+      "Series"
+     ],
+     "explain": "The maximum must not be lower than the biggest number in your data."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: columns without a top",
+     "html": "<p>On Saturday, people hired 46 pairs of skates and 41 helmets. But this chart stops at 40, so the tops of both columns are cut off.</p><p>The task was: minimum <strong>0</strong>, maximum <strong>50</strong>, increments of <strong>10</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Rink Street Skate Hire",
+        "subtitle": "Our busiest days"
+       },
+       {
+        "layout": "only",
+        "title": "Three busy days",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Skates",
+            "Helmets"
+           ],
+           [
+            "Friday",
+            "28",
+            "20"
+           ],
+           [
+            "Saturday",
+            "46",
+            "41"
+           ],
+           [
+            "Sunday",
+            "39",
+            "30"
+           ]
+          ],
+          "title": "What we hired out",
+          "mn": 0,
+          "mx": 40,
+          "mu": 10
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale"
+      ],
+      "at": 2
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: type all three numbers",
+      "note": "PowerPoint chooses a scale by itself, and it can look nearly right. Open the box and type the minimum, the maximum and the increment that the task gives you."
+     },
+     "hint": "Click the chart, then Format Axis. Change the Maximum to 50. The other two numbers are right.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "The value axis goes from 0 to 50",
+       "fail": "{got}.",
+       "slide": 2,
+       "min": 0,
+       "max": 50
+      },
+      {
+       "type": "plot",
+       "label": "It goes up in steps of 10",
+       "fail": "{got}.",
+       "slide": 2,
+       "unit": 10
+      },
+      {
+       "type": "plot",
+       "label": "The chart and its numbers are the same",
+       "fail": "{got}.",
+       "slide": 2,
+       "kind": "column",
+       "cells": [
+        [
+         "Day",
+         "Skates",
+         "Helmets"
+        ],
+        [
+         "Friday",
+         "28",
+         "20"
+        ],
+        [
+         "Saturday",
+         "46",
+         "41"
+        ],
+        [
+         "Sunday",
+         "39",
+         "30"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Rink Street Skate Hire",
+      "Subtitle: Our busiest days",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Three busy days",
+      "[Change Chart 1, slide 2: Scale 0 to 50 in steps of 10]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: titles and scale",
+     "html": "<p>Work on the chart on slide 2.</p><ol><li>Chart title: <strong>Skate hire in one weekend</strong></li><li>Category axis title: <strong>Day</strong></li><li>Value axis title: <strong>Number of Hires</strong></li><li>Value axis: minimum <strong>0</strong>, maximum <strong>54</strong>, increments of <strong>9</strong>.</li><li>Save the file as <strong>skate-hire</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Rink Street Skate Hire",
+        "subtitle": "Our busiest days"
+       },
+       {
+        "layout": "only",
+        "title": "Three busy days",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "Day",
+            "Skates",
+            "Helmets"
+           ],
+           [
+            "Friday",
+            "28",
+            "20"
+           ],
+           [
+            "Saturday",
+            "46",
+            "41"
+           ],
+           [
+            "Sunday",
+            "39",
+            "30"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "charts",
+       "ctitles",
+       "cscale"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 2
+     },
+     "hint": "Click the chart. Use Chart Title, then Axis Titles, then Format Axis. In Format Axis, type all three numbers. Save at the end.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "The chart title is exact",
+       "fail": "{got}.",
+       "slide": 2,
+       "title": "Skate hire in one weekend"
+      },
+      {
+       "type": "plot",
+       "label": "Both axis titles are exact, and on the right axes",
+       "fail": "{got}.",
+       "slide": 2,
+       "cat": "Day",
+       "val": "Number of Hires"
+      },
+      {
+       "type": "plot",
+       "label": "The value axis goes from 0 to 54",
+       "fail": "{got}.",
+       "slide": 2,
+       "min": 0,
+       "max": 54
+      },
+      {
+       "type": "plot",
+       "label": "The increments are 9",
+       "fail": "{got}.",
+       "slide": 2,
+       "unit": 9
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as skate-hire in the Paper 2 folder",
+       "fail": "Save the presentation as skate-hire in the Paper 2 folder. Now the file {got}.",
+       "name": "skate-hire",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Rink Street Skate Hire",
+      "Subtitle: Our busiest days",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Three busy days",
+      "[Change Chart 1, slide 2: Title Skate hire in one weekend, Category axis title Day, Value axis title Number of Hires, Scale 0 to 54 in steps of 9]",
+      "[Save as skate-hire in Paper 2]"
+     ]
+    }
+   ]
+  }
+ ]
+}

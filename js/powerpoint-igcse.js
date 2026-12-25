@@ -40,7 +40,16 @@
    Solution lines: "[Insert Rectangular Callout on slide 1: Hello]", "[Insert Arrow on slide 1]", "[Shape Arrow 2, slide 1: Outline Dark Red, Weight 3 pt, 6 cm wide, Arrowhead at the start, Flip Horizontal]",
      "[Shape Rectangular Callout 1, slide 1: Tip 9 cm from the left and 7 cm from the top]" (after its size and place), "[Change Table 1, slide 1: Shading row 1 Pale Yellow, Align Middle table]", "[Alt text Arrow 2, slide 1: ...]"
      and "[Symbol \u00b0 (00B0), slide 2]", which only tells the learner what to do. The symbol itself is in the words.
-   Checks: exact, points, tidy, alttext and cells, see CHECKS. */
+   Checks: exact, points, tidy, alttext and cells, see CHECKS.
+
+   4. Charts (Section 4)
+   More kinds of chart in "pics": column (its name here is Clustered Column), stack, bar, sbar and pie. More keys of a chart: ct and vt, the titles of the category axis and the value axis, and mn, mx and mu, the Minimum,
+   Maximum and Major unit that the learner typed. A plain column chart is still drawn by js/powerpoint-course.js, so the charts of PowerPoint Basic do not change.
+   Tools, beside "chart", "cdata", "ctype" and "celems" ("charts" is all four): "ctitles" Axis Titles and "cscale" Format Axis. "sheets" in the deck are data files that open under the grid of the chart:
+     "sheets": [{"name": "ferry.csv", "rows": [["Day", "Cars"], ["Monday", "120"]]}]   up to 8 columns and 10 rows, all text
+   Solution lines: "[Insert Clustered Column Chart on slide 1]", "[Change Chart 1, slide 1: Type Stacked Bar, Category axis title Day, Value axis title Number of Cars, Scale 0 to 48 in steps of 8]" ("title off" takes it away)
+     and "[Data file ferry.csv: copy columns A and C]", which only tells the learner what to do.
+   Check: plot, see CHECKS. */
 (function () {
   "use strict";
 
@@ -382,7 +391,7 @@
   // The new kinds of shape, as in SHAPES of js/powerpoint-course.js: the name, the size it starts with (cm) and the part that holds the words. generate.py has the same list (PPT_MORE_SHAPES)
   var SHAPES = { line: ["Line", 8, 0, [0, 0, 1, 1]], arrow: ["Arrow", 8, 0, [0, 0, 1, 1]], crect: ["Rectangular Callout", 8, 4, [0, 0, 1, 1]], cround: ["Rounded Callout", 8, 4, [0.03, 0.03, 0.97, 0.97]], coval: ["Oval Callout", 8, 5, [0.146, 0.146, 0.854, 0.854]] };
   var TIP = [0.292, 1.125], HEADS = { "": "No arrowhead", start: "Arrowhead at the start", end: "Arrowhead at the end" };   // TIP: where the tip of a new callout is, as part of its width and height
-  var TOOLS = ["exact", "arrows", "tshade", "tvalign"];
+  var TOOLS = ["exact", "arrows", "tshade", "tvalign", "ctitles", "cscale"];
   function cm2(n) { return Math.round(n * 100) / 100; }
   function isLine(o) { return !!o && (o.shape === "line" || o.shape === "arrow"); }
   function isCall(o) { return !!o && /^c(rect|round|oval)$/.test(o.shape || ""); }
@@ -416,7 +425,8 @@
   }
   function extra(p) {   // the same things from a lesson or from saved work, or null
     var out = {}, any = false;
-    ["lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "sh", "va"].forEach(function (k) { if (p[k] !== undefined && !(p.pic && (k === "alt" || k === "deco")) && !p.chart) { out[k] = p[k]; any = true; } });
+    if (p.chart) { keepChart(out, p); return Object.keys(out).length ? out : null; }
+    ["lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "sh", "va"].forEach(function (k) { if (p[k] !== undefined && !(p.pic && (k === "alt" || k === "deco"))) { out[k] = p[k]; any = true; } });
     if (p.table && out.sh === undefined && out.va === undefined && !out.alt && out.lk === undefined && !out.deco) { any = false; }
     return any ? out : null;
   }
@@ -618,6 +628,210 @@
     return { el: el, toggle: toggle, sync: sync };
   }
 
+  /* ---------- 4. Charts ---------- */
+  // The kinds of chart, as CHARTS in js/powerpoint-course.js. PowerPoint Basic has only column and pie, and calls the first one Column. generate.py has the same list (PPT_MORE_CHARTS)
+  var CHARTS = { column: "Clustered Column", stack: "Stacked Column", bar: "Clustered Bar", sbar: "Stacked Bar", pie: "Pie" };
+  var CHART_PICS = {   // the small pictures of the new kinds in the Insert Chart list
+    stack: '<path class="ppt-c1" d="M7 24V13h6v11zM18 24V9h6v15zM29 24V15h6v9z"/><path class="ppt-c2" d="M7 13V7h6v6zM18 9V2h6v7zM29 15V9h6v6z"/><path class="ppt-gridline is-axis" d="M3 23.5H39"/>',
+    bar: '<path class="ppt-c1" d="M4 2h22v5H4zM4 14h15v5H4z"/><path class="ppt-c2" d="M4 7h14v4H4zM4 19h28v4H4z"/><path class="ppt-gridline is-axis" d="M3.5 0V24"/>',
+    sbar: '<path class="ppt-c1" d="M4 3h14v7H4zM4 14h19v7H4z"/><path class="ppt-c2" d="M18 3h9v7h-9zM23 14h13v7H23z"/><path class="ppt-gridline is-axis" d="M3.5 0V24"/>' };
+  var MAX_MARKS = 50, ROOM = [6, 3];   // ROOM: the most categories and series of a chart, as MAX_CATS and MAX_SERIES in js/powerpoint-course.js
+  function sideways(o) { return o.chart === "bar" || o.chart === "sbar"; }
+  function piled(o) { return o.chart === "stack" || o.chart === "sbar"; }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function isPlot(o) { return o.chart !== "pie" && (o.chart !== "column" || !!o.ct || !!o.vt || isNum(o.mn) || isNum(o.mx) || isNum(o.mu)); }   // a chart that js/powerpoint-course.js cannot draw by itself
+  function keepChart(o, q) {   // as keep(), for a chart. ct and vt: the titles of the category axis and the value axis. mn, mx and mu: Minimum, Maximum and Major unit, when the learner typed them
+    if (q.lk === true) { o.lk = true; }
+    ["ct", "vt"].forEach(function (k) { var t = typeof q[k] === "string" ? q[k].replace(/\s+/g, " ").trim().slice(0, 60) : ""; if (t) { o[k] = t; } });
+    ["mn", "mx", "mu"].forEach(function (k) { if (isNum(q[k]) && q[k] >= 0 && (k !== "mu" || q[k] > 0)) { o[k] = q[k]; } });
+    return o;
+  }
+  function numsOf(o) { return o.data.slice(1).map(function (r) { return r.slice(1).map(ppt().numOf); }); }
+  function nice(n) { var p = Math.pow(10, Math.floor(Math.log10(n) + 1e-9)), f = n / p; return (f <= 1.0001 ? 1 : f <= 2.0001 ? 2 : f <= 5.0001 ? 5 : 10) * p; }   // 1, 2, 5 or 10 times a power of ten
+  function axisOf(o, nums) {   // the scale: {lo, hi, step, marks}. What the learner did not type is chosen here, as js/powerpoint-course.js does it. ppt_axis() in generate.py is the same
+    var most = 0, lo = isNum(o.mn) ? o.mn : 0, hi, step, marks = [], k;
+    (nums || numsOf(o)).forEach(function (r) { var l = r.filter(function (n) { return n !== null; }); most = Math.max(most, piled(o) ? l.reduce(function (a, b) { return a + b; }, 0) : Math.max.apply(null, [0].concat(l))); });
+    hi = isNum(o.mx) && o.mx > lo ? o.mx : 0;
+    step = o.mu || nice(Math.max((hi || Math.max(most, lo)) - lo, 1e-6) / 5 || 1);
+    if (!hi) { hi = lo + Math.max(1, Math.ceil((most - lo) / step - 1e-9)) * step; }
+    for (k = 0; lo + k * step <= hi + 1e-9 && k <= MAX_MARKS; k++) { marks.push(Math.round((lo + k * step) * 100) / 100); }
+    return { lo: lo, hi: hi, step: step, marks: marks };
+  }
+  /* The axes, the bars and the axis titles of a chart, in cm. The chart title and the legend are drawn already. k: {o, out, txt, nums, rows, names, top, end, cut, wide, em}: what chartInside() in
+     js/powerpoint-course.js has at that moment. ppt_plot() in generate.py is the same */
+  function plot(k) {
+    var o = k.o, w = o.w, side = sideways(o), pile = piled(o), A = axisOf(o, k.nums), marks = A.marks.map(String), n = k.names.length, top = k.top, end = k.end, em = k.em, low = side ? o.vt : o.ct, tall = side ? o.ct : o.vt, x0 = tall ? 0.95 : 0.25, x1 = w - 0.2, lowY = end - 0.12, x, y;
+    var wide = function (l) { return Math.max.apply(null, l.map(function (t) { return k.wide(t, em); })); }, cut1 = function (v) { return Math.max(A.lo, Math.min(A.hi, v)); };
+    var put = function (cls, d) { k.out.push('<path class="' + cls + '" d="' + d + '"/>'); };
+    var rect = function (j, a, b, c, d) { if (c > 0.004 && d > 0.004) { k.out.push('<rect class="ppt-c' + (j + 1) + '" x="' + N(a) + '" y="' + N(b) + '" width="' + N(c) + '" height="' + N(d) + '"/>'); } };
+    var inLab = function (a, b, v) { k.out.push('<text class="ppt-inlab" x="' + N(a) + '" y="' + N(b) + '" font-size="' + N(em) + '" text-anchor="middle">' + N(v) + "</text>"); };
+    if (low) { end -= 0.85; }
+    if (side) {
+      var room = Math.min(w * 0.38, wide(k.rows.map(function (r) { return r[0].trim(); }))), cats = k.rows.map(function (r) { return k.cut(r[0].trim(), room + 0.01, em); });
+      x0 += room + 0.15;
+      x1 -= o.lab && !pile ? wide(k.nums.reduce(function (l, r) { return l.concat(r.map(function (v) { return v === null ? "" : N(v); })); }, [])) + 0.2 : k.wide(marks[marks.length - 1], em) / 2;
+      end -= 0.86;
+      top += 0.2;
+      var along = function (v) { return x0 + (cut1(v) - A.lo) / (A.hi - A.lo) * (x1 - x0); }, band = (end - top) / k.rows.length, thick = band * 0.66 / (pile ? 1 : n);
+      A.marks.forEach(function (v, i) { put("ppt-gridline" + (i ? "" : " is-axis"), "M" + N(along(v)) + " " + N(top) + "V" + N(end)); k.txt(along(v), end + 0.72, marks[i], "middle"); });
+      k.nums.forEach(function (r, i) {   // the first category is at the bottom, as in PowerPoint
+        var foot = end - band * (i + 0.17), sum = 0;
+        r.forEach(function (v, j) {
+          if (v === null) { return; }
+          var a = along(pile ? sum : A.lo), b = along(pile ? sum + v : v), y1 = foot - thick * (pile ? 1 : j + 1);
+          sum += v;
+          rect(j, a, y1, b - a, thick * (pile || n === 1 ? 1 : 0.92));
+          if (o.lab && !pile) { k.txt(b + 0.15, y1 + thick / 2 + em * 0.36, N(v), "start"); } else if (o.lab && b - a > k.wide(N(v), em)) { inLab((a + b) / 2, y1 + thick / 2 + em * 0.36, v); }
+        });
+        k.txt(x0 - 0.15, end - band * (i + 0.5) + em * 0.36, cats[i], "end");
+      });
+    } else {
+      x0 += wide(marks) + 0.15;
+      var band2 = (x1 - x0) / k.rows.length, bar = band2 * 0.66 / (pile ? 1 : n), under = k.under(band2);
+      end -= Math.max.apply(null, under.map(function (l) { return l.length; })) * 0.76 + 0.1;
+      top += o.lab && !pile ? 0.85 : 0.35;
+      var up = function (v) { return end - (cut1(v) - A.lo) / (A.hi - A.lo) * (end - top); };
+      A.marks.forEach(function (v, i) { put("ppt-gridline" + (i ? "" : " is-axis"), "M" + N(x0) + " " + N(up(v)) + "H" + N(x1)); k.txt(x0 - 0.15, up(v) + em * 0.36, marks[i], "end"); });
+      k.nums.forEach(function (r, i) {
+        var sum = 0;
+        r.forEach(function (v, j) {
+          if (v === null) { return; }
+          var a = up(pile ? sum : A.lo), b = up(pile ? sum + v : v), left = x0 + band2 * (i + 0.17) + (pile ? 0 : bar * j);
+          sum += v;
+          rect(j, left, b, bar * (pile || n === 1 ? 1 : 0.92), a - b);
+          if (o.lab && !pile) { k.txt(left + bar / 2, b - 0.2, N(v), "middle"); } else if (o.lab && a - b > em) { inLab(left + bar / 2, (a + b) / 2 + em * 0.36, v); }
+        });
+        under[i].forEach(function (t, j) { k.txt(x0 + band2 * (i + 0.5), end + 0.72 + j * 0.76, t, "middle"); });
+      });
+    }
+    if (low) { k.txt((x0 + x1) / 2, lowY, k.cut(low, x1 - x0, em), "middle"); }
+    if (tall) { x = 0.75; y = (top + end) / 2; k.out.push('<text x="' + N(x) + '" y="' + N(y) + '" font-size="' + N(em) + '" text-anchor="middle" transform="rotate(-90 ' + N(x) + " " + N(y) + ')">' + esc(k.cut(tall, end - top + 1.2, em)) + "</text>"); }
+  }
+  function axisWords(o) {   // for people who cannot see the chart
+    if (!isPlot(o)) { return ""; }
+    var A = axisOf(o);
+    return (o.ct ? "; title of the category axis: " + o.ct : "") + (o.vt ? "; title of the value axis: " + o.vt : "") + (isNum(o.mn) || isNum(o.mx) || isNum(o.mu) ? "; value axis from " + N(A.lo) + " to " + N(A.hi) + " in steps of " + N(A.step) : "");
+  }
+  function chartWord(o, w) {   // a word of a solution line -> what changes in the chart, or null
+    var t = /^Type (.+)$/.exec(w), k = t && Object.keys(CHARTS).filter(function (x) { return CHARTS[x] === t[1]; })[0], a = /^(Category|Value) axis title (.+)$/.exec(w), s = /^Scale ([\d.]+) to ([\d.]+) in steps of ([\d.]+)$/.exec(w), out = {};
+    if (k) { return { chart: k }; }
+    if (a) { out[a[1] === "Value" ? "vt" : "ct"] = a[2] === "off" ? "" : a[2]; return out; }
+    return s ? { mn: Number(s[1]), mx: Number(s[2]), mu: Number(s[3]) } : null;
+  }
+
+  /* The buttons Axis Titles and Format Axis. kit: has(tool), add(key, class, label, title, fn), chart(): the selected chart, put(chart, words), with(chart, changes), elx, button, open(title), close(), box, back(), say, small() */
+  function chartTools(kit) {
+    var elx = kit.elx;
+    function openIt(key, title, fields, note, ok, more) {   // a box with fields: [[key, label, value, is a number]]
+      var c = kit.chart(), F = {}, row = elx("p", "wd-savebox-buttons"), go, was = !kit.box.hidden && kit.box.getAttribute("aria-label") === title;
+      kit.close();
+      if (was) { kit.back(); return; }
+      if (!c) { kit.say("Click the chart first.", true); return; }
+      if (c.chart === "pie") { kit.say("A pie chart has no axes, so it has no " + (key === "ctitles" ? "axis titles." : "scale."), true); return; }
+      kit.open(title);
+      kit.button4[key].setAttribute("aria-expanded", "true");
+      fields(c).forEach(function (f) {
+        var l = elx("label", "wd-field ppt-axisfield" + (f[3] ? " is-num" : "")), i = elx("input");
+        l.appendChild(elx("span", null, f[1]));
+        i.type = "text"; i.autocomplete = "off"; i.maxLength = f[3] ? 8 : 60; i.value = f[2];
+        if (f[3]) { i.inputMode = "decimal"; }
+        i.setAttribute("data-ax", f[0]);
+        i.addEventListener("focus", function () { i.select(); });
+        i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go.click(); } });
+        l.appendChild(i);
+        kit.box.appendChild(l);
+        F[f[0]] = i;
+      });
+      kit.box.appendChild(elx("p", "ppt-pane-note", note));
+      go = kit.button("quiz-button ppt-axis-ok", "OK", function () { var r = ok(kit.chart() || c, F); if (typeof r === "string") { kit.say(r, true); return; } kit.close(); kit.put(kit["with"](kit.chart() || c, r.set), r.words); kit.back(); });
+      row.appendChild(go);
+      if (more) { row.appendChild(kit.button("quiz-button pdf-secondary ppt-axis-auto", more[0], function () { kit.close(); kit.put(kit["with"](kit.chart() || c, more[1]), more[2]); kit.back(); })); }
+      row.appendChild(kit.button("quiz-button pdf-secondary", "Cancel", function () { kit.close(); kit.back(); }));
+      kit.box.appendChild(row);
+      kit.box.querySelector("input").focus({ preventScroll: !kit.small() });
+    }
+    kit.button4 = {};
+    function tool(key, label, title, fn) { if (kit.has(key)) { kit.button4[key] = kit.add(key, "wd-rb-menu ppt-pb-" + key, label, title, fn); kit.button4[key].setAttribute("aria-expanded", "false"); } }
+    tool("ctitles", "Axis Titles", "Axis Titles: type the title of each axis", function () {
+      openIt("ctitles", "Axis Titles", function (c) { return [[sideways(c) ? "vt" : "ct", "Primary Horizontal (under the chart)", (sideways(c) ? c.vt : c.ct) || ""], [sideways(c) ? "ct" : "vt", "Primary Vertical (beside the chart)", (sideways(c) ? c.ct : c.vt) || ""]]; },
+        "An empty box means no title.", function (c, F) { return { set: { ct: F.ct.value, vt: F.vt.value }, words: "The axis titles are ready." }; });
+    });
+    tool("cscale", "Format Axis", "Format Axis: the minimum, the maximum and the major unit of the value axis", function () {
+      openIt("cscale", "Format Axis: the value axis", function (c) { var A = axisOf(c); return [["mn", "Minimum", N(A.lo), true], ["mx", "Maximum", N(A.hi), true], ["mu", "Major unit", N(A.step), true]]; },
+        "Major unit: the gap between two numbers on the axis.", function (c, F) {
+          var A = axisOf(c), now = { mn: N(A.lo), mx: N(A.hi), mu: N(A.step) }, v = {}, set = {};
+          if (Object.keys(F).some(function (k) { var t = F[k].value.trim().replace(/,(?=\d{3}(\D|$))/g, "").replace(",", "."); v[k] = Number(t); return !/^\d+(\.\d+)?$/.test(t); })) { return "Type a number in each box, such as 0 or 25."; }
+          if (v.mx <= v.mn) { return "The maximum must be higher than the minimum."; }
+          if (!v.mu) { return "The major unit must be more than 0."; }
+          if ((v.mx - v.mn) / v.mu > MAX_MARKS) { return "That major unit is too small. The axis would have more than " + MAX_MARKS + " numbers."; }
+          Object.keys(v).forEach(function (k) { set[k] = isNum(c[k]) || N(v[k]) !== now[k] ? v[k] : undefined; });
+          return { set: set, words: "The value axis goes from " + N(v.mn) + " to " + N(v.mx) + " in steps of " + N(v.mu) + "." };
+        }, ["Reset", { mn: undefined, mx: undefined, mu: undefined }, "The scale is automatic again."]);
+    });
+  }
+
+  /* A data file under the grid of a chart, like a small Excel window. The learner clicks column letters and row numbers, then Copy, then Paste. files: "sheets" of the deck: [{name, rows: [[text]]}].
+     kit: elx, button, say, files, chart(), put(chart, words), with(chart, changes) */
+  function pasted(o, rows) {   // the copied cells go into the grid from cell A1, over what is there. -> the data, or a sentence that says why not
+    var high = Math.max(o.data.length, rows.length), across = Math.max(o.data[0].length, rows[0].length);
+    if (rows.length > ROOM[0] + 1 || rows[0].length > ROOM[1] + 1) { return "Those are too many cells for this chart. Choose only the rows and columns that you need."; }
+    return Array.apply(null, Array(high)).map(function (x, r) { return Array.apply(null, Array(across)).map(function (y, c) { return rows[r] && rows[r][c] !== undefined ? rows[r][c] : (o.data[r] || [])[c] || ""; }); });
+  }
+  function dataFile(kit) {
+    var elx = kit.elx, el = elx("div", "ppt-datafile"), head = elx("p", "ppt-panel-head"), names = elx("div", "wd-menu ppt-choices"), box = elx("div", "ppt-dfbox"), row = elx("p", "wd-savebox-buttons"), at = 0, cols = [], rows = [], clip = null, open, paste;
+    var AZ = "ABCDEFGH";
+    open = kit.button("quiz-button pdf-secondary ppt-df-open", "Open data file", function () { el.hidden = !el.hidden; open.setAttribute("aria-expanded", String(!el.hidden)); if (!el.hidden) { el.scrollIntoView({ block: "nearest" }); } });
+    open.setAttribute("aria-expanded", "false");
+    paste = kit.button("quiz-button ppt-df-paste", "Paste in A1", function () {
+      var c = kit.chart(), d = c && pasted(c, clip), left;
+      if (!c) { kit.say("Click the chart first.", true); return; }
+      if (typeof d === "string") { kit.say(d, true); return; }
+      left = d.length > clip.length || d[0].length > clip[0].length;
+      kit.put(kit["with"](c, { data: d }), left ? "Pasted. The grid still has old rows or columns beside your data. Delete the ones that you do not need." : "Pasted. The chart shows your data now.");
+    });
+    paste.disabled = true;
+    el.hidden = true;
+    el.setAttribute("role", "group");
+    el.setAttribute("aria-label", "Data file");
+    function choose(k) { at = k; cols = []; rows = kit.files[k].rows.map(function (x, i) { return i; }); draw(); }
+    function flip(l, k) { var i = l.indexOf(k); if (i < 0) { l.push(k); l.sort(function (a, b) { return a - b; }); } else { l.splice(i, 1); } mark(); }
+    function draw() {
+      var f = kit.files[at], t = elx("table", "ppt-dftable"), tr = elx("tr");
+      head.textContent = "";
+      head.appendChild(elx("span", null, f.name));
+      Array.prototype.forEach.call(names.children, function (b, i) { b.setAttribute("aria-pressed", String(i === at)); });
+      tr.appendChild(elx("td"));
+      f.rows[0].forEach(function (x, c) { var h = elx("th"); h.appendChild(pick("col", c, AZ.charAt(c), "Column " + AZ.charAt(c) + ", " + x)); tr.appendChild(h); });
+      t.appendChild(tr);
+      f.rows.forEach(function (r, i) {
+        var q = elx("tr"), h = elx("th");
+        h.appendChild(pick("row", i, String(i + 1), "Row " + (i + 1) + ", " + r[0]));
+        q.appendChild(h);
+        r.forEach(function (x, c) { var d = elx("td", c && i ? "is-num" : "", x); d.setAttribute("data-cell", i + "," + c); q.appendChild(d); });
+        t.appendChild(q);
+      });
+      box.textContent = "";
+      box.appendChild(t);
+      mark();
+    }
+    function pick(what, k, label, said) { var b = kit.button("ppt-dfpick", label, function () { flip(what === "col" ? cols : rows, k); }); b.setAttribute("aria-label", said); b.setAttribute("data-" + what, k); return b; }
+    function mark() {
+      Array.prototype.forEach.call(box.querySelectorAll("[data-col], [data-row]"), function (b) { b.setAttribute("aria-pressed", String(b.hasAttribute("data-col") ? cols.indexOf(Number(b.getAttribute("data-col"))) >= 0 : rows.indexOf(Number(b.getAttribute("data-row"))) >= 0)); });
+      Array.prototype.forEach.call(box.querySelectorAll("[data-cell]"), function (d) { var p = d.getAttribute("data-cell").split(","); d.classList.toggle("is-in", rows.indexOf(Number(p[0])) >= 0 && cols.indexOf(Number(p[1])) >= 0); });
+    }
+    kit.files.forEach(function (f, k) { names.appendChild(kit.button("wd-opt ppt-df-name", f.name, function () { choose(k); })); names.lastChild.setAttribute("data-file", f.name); });
+    names.hidden = kit.files.length < 2;
+    row.appendChild(kit.button("quiz-button ppt-df-copy", "Copy", function () {
+      if (!cols.length || !rows.length) { kit.say("Click the letters of the columns that you need first.", true); return; }
+      clip = rows.map(function (r) { return cols.map(function (c) { return kit.files[at].rows[r][c]; }); });
+      paste.disabled = false;
+      kit.say("Copied: " + cols.length + (cols.length === 1 ? " column" : " columns") + " and " + rows.length + (rows.length === 1 ? " row" : " rows") + ". Now click Paste in A1.");
+    }));
+    [head, names, elx("p", "ppt-pane-note", "Click a letter to select its column. All rows are selected: click a number to leave out that row."), box, row].forEach(function (x) { el.appendChild(x); });
+    choose(0);
+    return { el: el, open: open, paste: paste };
+  }
+
   /* Checks. t: helpers of js/powerpoint-course.js. -> "" when all is well, or what is wrong */
   function objWord(p, v) { return p === "c" ? wordFor("c", v) : p === "n" ? "the picture " + ppt().PICS[v][0] : v / 100 + (p === "wt" ? " pt" : MEASURES[p]); }
   function onTop(p, q) { return p.x + 0.05 < q.x + q.w && q.x + 0.05 < p.x + p.w && p.y + 0.05 < q.y + q.h && q.y + 0.05 < p.y + p.h; }
@@ -627,7 +841,30 @@
     var s = st.slides[c.slide - 1], l = t.find(s, c.of).map(function (i) { return fn(s.pics[i]); });
     return !l.length ? "is not on slide " + c.slide + " yet" : l.indexOf("") >= 0 ? "" : l[l.length - 1];
   }
+  function exactly(have, want, what) {   // "" when the words are the same, with the same capital letters. Or: the first word that is not right
+    have = String(have || "").replace(/\s+/g, " ").trim();
+    if (have === want) { return ""; }
+    if (!have) { return what + " is not there yet"; }
+    var a = have.split(" "), b = want.split(" "), i = 0, q = function (x) { return "\u201c" + x + "\u201d"; };
+    while (a[i] === b[i]) { i++; }
+    return what + (a[i] && b[i] && a[i].toLowerCase() === b[i].toLowerCase() ? " has " + q(a[i]) + ". Look at the capital letters: it should be " + q(b[i]) : a.length === b.length ? " has " + q(a[i]) + ", and the task has " + q(b[i]) : " is " + q(have) + ", and the task has other words");
+  }
   var CHECKS = {
+    /* Section 4. "plot": one of the charts on slide "slide" is of the kind "kind", has the grid "cells", the title "title", the axis titles "cat" and "val" (all with the same capital letters; "" is none) and the scale "min", "max", "unit" */
+    plot: function (c, st, t) {
+      return best(Object.assign({ of: { kind: "chart" } }, c), st, t, function (o) {
+        var bad, A;
+        if (c.kind && o.chart !== c.kind) { return "The chart is a " + CHARTS[o.chart] + " chart"; }
+        if (c.cells && (bad = t.chart(o, st.slides[c.slide - 1], { cells: c.cells }))) { return "The chart " + bad; }
+        if ("title" in c && (bad = exactly(ppt().chartTitle(o), c.title, "The chart title"))) { return bad; }
+        if ("cat" in c && (bad = o.ct && o.vt && c.val && c.cat !== c.val && o.ct.toLowerCase() === c.val.toLowerCase() && o.vt.toLowerCase() === (c.cat || "").toLowerCase() ? "The two axis titles are on the wrong axes" : c.cat === "" ? o.ct ? "The category axis still has a title" : "" : exactly(o.ct, c.cat, "The title of the category axis"))) { return bad; }
+        if ("val" in c && (bad = c.val === "" ? o.vt ? "The value axis still has a title" : "" : exactly(o.vt, c.val, "The title of the value axis"))) { return bad; }
+        if (!("min" in c || "max" in c || "unit" in c)) { return ""; }
+        if (o.chart === "pie") { return "A pie chart has no axes"; }
+        A = axisOf(o);
+        return "min" in c && Math.abs(A.lo - c.min) > 1e-6 ? "The value axis starts at " + N(A.lo) : "max" in c && Math.abs(A.hi - c.max) > 1e-6 ? "The value axis ends at " + N(A.hi) : "unit" in c && Math.abs(A.step - c.unit) > 1e-6 ? "The value axis goes up in steps of " + N(A.step) : "";
+      }).replace(/^is not on slide/, "The chart is not on slide");
+    },
     /* Section 3. "exact": one of the objects "of" (see findObjs) has the size and the position "w", "h", "x", "y" (in cm, right to 0.05), the words "says", the "fill", the "line" (a list is fine) and the weight "wt" */
     exact: function (c, st, t) {
       return best(c, st, t, function (o) {
@@ -770,7 +1007,8 @@
   if (typeof document !== "undefined") { document.addEventListener("DOMContentLoaded", showMasters); }   // this file is a "defer" script, so it runs before that
 
   var api = { SHAPES: SHAPES, TOOLS: TOOLS, HEADS: HEADS, TIP: TIP, isLine: isLine, isCall: isCall, tipOf: tipOf, endsOf: endsOf, headOf: headOf, lockOf: lockOf, keep: keep, extra: extra, fresh: fresh, span: span, outline: outline, inside: inside, said: said, cellStyle: cellStyle, movedCells: movedCells, inScope: inScope, setCells: setCells, pulled: pulled, flipped: flipped, dress: dress,
-    shapeWord: shapeWord, tableWord: tableWord, symbolBox: symbolBox, formatPane: formatPane, SYMBOLS: SYMBOLS, charOf: charOf, masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$|^\[Symbol . \([0-9A-F]{4}\), slide \d+\]$/.test(l); } };
+    CHARTS: CHARTS, CHART_PICS: CHART_PICS, isPlot: isPlot, keepChart: keepChart, axisOf: axisOf, plot: plot, axisWords: axisWords, chartWord: chartWord, chartTools: chartTools, dataFile: dataFile,
+    shapeWord: shapeWord, tableWord: tableWord, symbolBox: symbolBox, formatPane: formatPane, SYMBOLS: SYMBOLS, charOf: charOf, masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$|^\[Symbol . \([0-9A-F]{4}\), slide \d+\]$|^\[Data file [a-z0-9-]+\.csv: .+\]$/.test(l); } };
   ROOT.PowerPointMore = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

@@ -9709,6 +9709,15 @@ span.vba-status { margin: 0 0 0 10px; }
 .ppt-dcell { box-sizing: border-box; min-width: 0; width: 100%; min-height: 36px; margin: 0; padding: 4px 6px; font-family: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 1rem; color: #1f1f1f; background: #ffffff; border: 1px solid #aab2bd; border-radius: 0; }
 .ppt-dcell.is-in { background: #eaf2fb; } .ppt-dcell.is-in.is-head { font-weight: 700; background: #d6e6f7; } .ppt-dcell.is-num { text-align: right; } .ppt-dcell.is-spare { color: #595959; background: #eceff3; } .ppt-dcell.is-bad { color: #b91c1c; border: 2px solid #b91c1c; }
 .ppt-dcell:focus { outline: 3px solid var(--focus); outline-offset: -1px; } .is-small .ppt-dcell { min-height: 44px; }
+/* PowerPoint for IGCSE ICT, Section 4: numbers inside stacked bars, the boxes Axis Titles and Format Axis, and the data file under the grid of a chart */
+.ppt-chart text.ppt-inlab { fill: #ffffff; } :is(.ppt-th-plain-3, .ppt-th-plain-4, .ppt-th-harbour-3, .ppt-th-harbour-4, .ppt-th-meadow-3, .ppt-th-meadow-4, .ppt-th-sunset-3, .ppt-th-sunset-4) .ppt-chart text.ppt-inlab { fill: #1f1f1f; }
+.ppt-axisfield { max-width: 24rem; } .ppt-axisfield.is-num { max-width: 9rem; }
+.ppt-datafile { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--wd-line); } .ppt-datafile[hidden], .ppt-datafile [hidden] { display: none; }
+.ppt-dfbox { overflow-x: auto; padding: 3px; } .lesson .ppt-dftable, .ppt-dftable { display: table; width: auto; min-width: min(100%, 22rem); margin: 0 0 10px; border-collapse: collapse; font-size: 0.98rem; }
+.lesson .ppt-dftable :is(th, td), .ppt-dftable :is(th, td) { padding: 0; text-align: left; font-weight: 400; color: #1f1f1f; background: #ffffff; border: 1px solid #aab2bd; } .lesson .ppt-dftable td[data-cell], .ppt-dftable td[data-cell] { padding: 6px 10px; } .lesson .ppt-dftable td.is-num, .ppt-dftable td.is-num { text-align: right; }
+.lesson .ppt-dftable td.is-in, .ppt-dftable td.is-in { background: #cfe8d5; font-weight: 600; }
+.ppt-dfpick { width: 100%; min-width: 40px; min-height: 40px; margin: 0; padding: 4px 8px; font: inherit; font-weight: 700; text-align: center; color: var(--text); background: var(--table-head); border: 0; border-radius: 0; cursor: pointer; } .is-small .ppt-dfpick { min-height: 44px; }
+.ppt-dfpick[aria-pressed="true"] { color: #ffffff; background: #14532d; } .ppt-dfpick:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 .ppt-pane { margin-top: 10px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--wd-line); border-radius: 6px; } .ppt-pane[hidden] { display: none; }
 .lesson .ppt-pane-title, .ppt-pane-title { margin: 0 0 6px; font-weight: 700; color: var(--title); } .lesson .ppt-pane-note, .ppt-pane-note { margin: 6px 0 0; font-size: 0.92rem; color: var(--text); }
 .ppt-pane-row { display: flex; gap: 6px; margin: 0 0 4px; }

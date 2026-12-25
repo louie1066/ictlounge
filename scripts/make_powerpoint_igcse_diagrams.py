@@ -322,9 +322,94 @@ def section_3():
     write("three-checks", "Three checks for every slide. 1, overlap: does an object cover any words? The picture shows a yellow box on top of a bullet. 2, edges: is any part off the slide? The picture shows an apple that hangs over the edge. 3, alt text: can a screen reader say what it shows? The picture shows a dog with the words A brown dog on the grass", p)
 
 
+C1, C2, C3, C4 = "#156082", "#c2570c", "#2e7d32", "#7b3fa0"   # the colours of the charts on the slides
+
+
+def plot(x, y, w, h, rows, top, kind="column", names=True, size=17, gap=0.3, cols=(C1, C2)):   # a small chart. (x, y): the top left corner of its axes. top: the highest number on the axis
+    out, n = [], len(rows)
+    band = (h if kind in ("bar", "sbar") else w) / n
+    for i, (name, *vals) in enumerate(rows):
+        done, wide = 0, band * (1 - gap) / (1 if kind in ("stack", "sbar") else len(vals))
+        for j, v in enumerate(vals):
+            if kind in ("bar", "sbar"):
+                b, low = v / top * w, y + h - band * (i + gap / 2) - wide * (1 if kind == "sbar" else j + 1)
+                out.append(f'<rect x="{x + done if kind == "sbar" else x:.1f}" y="{low:.1f}" width="{b:.1f}" height="{wide:.1f}" fill="{cols[j]}"/>')
+                done += b
+            else:
+                b, left_ = v / top * h, x + band * (i + gap / 2) + (0 if kind == "stack" else wide * j)
+                out.append(f'<rect x="{left_:.1f}" y="{y + h - (done if kind == "stack" else 0) - b:.1f}" width="{wide:.1f}" height="{b:.1f}" fill="{cols[j]}"/>')
+                done += b
+        if names:
+            out.append(text(x - 8, round(y + h - band * (i + 0.5) + 6), name, size=size, anchor="end") if kind in ("bar", "sbar") else text(round(x + band * (i + 0.5)), y + h + size + 3, name, size=size))
+    return out + [f'<path d="M{x} {y}V{y + h}H{x + w}" fill="none" stroke="{INK}" stroke-width="3"/>']
+
+
+def pie(cx, cy, r, parts, pull=None, by=0.16):   # parts: numbers, from the top and to the right. pull: the number of the sector that is pulled out
+    out, a, total = [], 0, sum(parts)
+    for i, v in enumerate(parts):
+        z = a + v / total * 2 * math.pi
+        m, d = (a + z) / 2, r * by if i == pull else 0
+        ox, oy = cx + d * math.sin(m), cy - d * math.cos(m)
+        out.append(f'<path d="M{ox:.1f} {oy:.1f}L{ox + r * math.sin(a):.1f} {oy - r * math.cos(a):.1f}A{r} {r} 0 {int(z - a > math.pi)} 1 {ox + r * math.sin(z):.1f} {oy - r * math.cos(z):.1f}Z" fill="{(C1, C2, C3, C4)[i]}" stroke="#ffffff" stroke-width="2.5"/>')
+        a = z
+    return out
+
+
+def turned(x, y, s, size=20, **kw):   # words that go up the side of a chart
+    return text(x, y, s, size=size, **kw).replace("<text ", f'<text transform="rotate(-90 {x} {y})" ', 1)
+
+
+def section_4():   # the picture of the section, and lessons 1 to 4
+    write("section-4-charts-for-the-exam", "One slide with a column chart on the left, three bullets on the right, and a small pie chart with one sector pulled out", [
+        rect(14, 14, 452, 312, line=PP, sw=5), left(34, 54, "When we fly", 27, bold=True), *plot(50, 86, 224, 184, [["Fri", 24, 20], ["Sat", 42, 35], ["Sun", 38, 27]], 46, size=22), left(296, 100, "\u2022 At sunrise", 22), left(296, 134, "\u2022 In the evening", 22), *pie(366, 236, 66, [40, 25, 35], 0)], h=340, w=480)
+
+    # 1. The four kinds
+    two = [["Sat", 30, 20], ["Sun", 20, 25]]
+    p = [text(320, 32, "The same numbers, four charts", size=26, bold=True)]
+    for k, (name, exam, kind, col) in enumerate((("Clustered Column", "Exam: vertical bar chart", "column", GREEN), ("Clustered Bar", "Sideways bars", "bar", AMBER), ("Stacked Column", "The parts make a total", "stack", BLUE), ("Pie", "The parts of one whole", "pie", RED))):
+        x, y = 14 + k % 2 * 316, 48 + k // 2 * 212
+        p += [box(x, y, 296, 202, col, rx=10), rect(x + 14, y + 12, 268, 120, "#ffffff", LINE, 2)]
+        p += pie(x + 148, y + 72, 50, [30, 20]) + [left(x + 214, y + 66, "Sat", 19), text(x + 82, y + 66, "Sun", size=19, anchor="end")] if kind == "pie" else plot(x + (66 if kind == "bar" else 40), y + 22, 200 if kind == "bar" else 216, 100 if kind == "bar" else 82, two, 52, kind, size=19)
+        p += [text(x + 148, y + 160, name, size=22, bold=True), text(x + 148, y + 188, exam, size=20)]
+    write("chart-types-exam", "Four charts with the same numbers for Saturday and Sunday. Clustered Column has upright bars side by side: the exam calls it a vertical bar chart. Clustered Bar has sideways bars. Stacked Column puts the parts on top of each other, so that they make a total. Pie shows the parts of one whole", p)
+
+    # 2. From a data file to a chart
+    data = [["Month", "Cars", "Visitors", "Lorries"], ["May", "120", "2400", "30"], ["June", "180", "3900", "34"], ["July", "260", "6100", "41"]]
+    p = [text(320, 34, "Take only what the task asks for", size=26, bold=True), box(14, 50, 612, 48, BLUE, rx=10), text(320, 81, "Task: show the cars and the lorries for each month", size=21, bold=True)]
+    ws = (100, 80, 110, 100)
+    for r, row in enumerate([["A", "B", "C", "D"], *data]):
+        x = 126
+        for c, t in enumerate(row):
+            on = c != 2
+            p += [rect(x, 110 + r * 32, ws[c], 32, "#14532d" if on and not r else "#e2e8f0" if not r else "#cfe8d5" if on else "#ffffff", "#64748b", 2, 0), text(x + ws[c] / 2, 133 + r * 32, t, size=19, bold=r < 2, fill="#ffffff" if on and not r else INK)]
+            x += ws[c]
+    p += [arrow("M320 274V304", width=4), rect(60, 310, 520, 156, sw=3), *plot(120, 326, 290, 104, [["May", 120, 30], ["June", 180, 34], ["July", 260, 41]], 270, size=19), rect(440, 346, 18, 18, C1, C1, 1, 0), left(466, 362, "Cars", 19), rect(440, 378, 18, 18, C2, C2, 1, 0), left(466, 394, "Lorries", 19)]
+    write("data-file-to-chart", "A data file with the columns Month, Cars, Visitors and Lorries. The task asks for the cars and the lorries for each month. So columns A, B and D are selected and column C, Visitors, is left out. Under it is the chart, with only cars and lorries for each month", p)
+
+    # 3. The parts of a chart
+    p = [rect(14, 14, 612, 452, sw=3), text(350, 56, "Library loans in spring", size=26, bold=True), text(560, 88, "Chart title", size=20, bold=True, fill=PP), arrow("M508 80L480 66", color=PP, head=False, width=3)]
+    p += plot(170, 104, 400, 212, [["January", 64], ["February", 52], ["March", 71]], 80, size=21, gap=0.45)
+    p += [text(160, 316 - v * 212 // 80 + 7, str(v), size=20, anchor="end") for v in (0, 20, 40, 60, 80)]
+    p += [turned(116, 210, "Number of Loans", 22, bold=True), text(370, 374, "Month", size=22, bold=True),
+          box(28, 396, 284, 58, BLUE, rx=10), text(170, 420, "Value axis: the numbers", size=20, bold=True), text(170, 444, "Its title: Number of Loans", size=19), box(328, 396, 284, 58, GREEN, rx=10), text(470, 420, "Category axis: the names", size=20, bold=True), text(470, 444, "Its title: Month", size=19)]
+    write("chart-parts-exam", "A column chart with its parts. The chart title at the top is Library loans in spring. The value axis at the side has the numbers, and its title is Number of Loans. The category axis at the bottom has the names January, February and March, and its title is Month", p)
+
+    # 4. The scale
+    p = [text(320, 34, "Three numbers make the scale", size=26, bold=True), rect(14, 50, 612, 320, sw=3)]
+    p += plot(120, 80, 230, 240, [["Fri", 28], ["Sat", 46], ["Sun", 39]], 60, size=21, gap=0.4)
+    for v in (0, 15, 30, 45, 60):
+        y = 320 - v * 4
+        p += [f'<path d="M112 {y}H120" stroke="{INK}" stroke-width="3"/>', text(104, y + 7, str(v), size=22, anchor="end", bold=True)]
+    p += [arrow("M396 80H360", color=PP, head=False, width=4), left(404, 76, "Axis maximum: 60", 21, bold=True), left(404, 102, "where the axis ends", 19), f'<path d="M360 144h16v52h-16" fill="none" stroke="{PP}" stroke-width="4"/>', left(404, 164, "Increment: 15", 21, bold=True), left(404, 190, "from one number", 19), left(404, 214, "to the next", 19),
+          arrow("M396 320H360", color=PP, head=False, width=4), left(404, 310, "Axis minimum: 0", 21, bold=True), left(404, 336, "where the axis starts", 19),
+          box(14, 384, 612, 82, BLUE, rx=10), text(320, 418, "PowerPoint: Minimum 0, Maximum 60, Major unit 15", size=21, bold=True), text(320, 448, "The exam says increments of 15.", size=20)]
+    write("axis-scale-exam", "A column chart with the numbers 0, 15, 30, 45 and 60 on its value axis. The axis minimum is 0, where the axis starts. The axis maximum is 60, where the axis ends. The increment is 15, the gap from one number to the next. PowerPoint calls these Minimum, Maximum and Major unit", p)
+
+
 section_1()
 section_2()
 section_2b()
 section_3()
+section_4()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)
