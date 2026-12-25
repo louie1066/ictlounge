@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two paragraphs with their spacing. Before is the space above a paragraph, After is the space below it, and line spacing is the space between the lines inside it. Multiple 1 is single, 1.5 is one and a half lines, 2 is double</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three kinds of space</text>
+  <rect x="40" y="62" width="330" height="270" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <rect x="56" y="76" width="298" height="28" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="205" y="97" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before: 12 pt</text>
+  <path d="M60 124L350 124" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M60 148L350 148" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M60 172L350 172" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M60 196L263.0 196" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="56" y="210" width="298" height="22" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+  <text x="205" y="227" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After: 6 pt</text>
+  <path d="M60 254L350 254" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M60 278L350 278" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M60 302L205.0 302" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M392 124L392 148" stroke="#185abd" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="408" y="143" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">line spacing</text>
+  <text x="408" y="226" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">between</text>
+  <text x="408" y="250" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">paragraphs</text>
+  <rect x="24" y="356" width="188" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="118" y="396" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Multiple 1</text>
+  <text x="118" y="430" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">single</text>
+  <rect x="226" y="356" width="188" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="396" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Multiple 1.5</text>
+  <text x="320" y="430" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">one and a half</text>
+  <rect x="428" y="356" width="188" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="522" y="396" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Multiple 2</text>
+  <text x="522" y="430" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">double</text>
+</svg>

@@ -55,6 +55,15 @@ JOBS = {1: [("the-document-task", 6, ["sel:The small room", "c:bold", *rep("cloc
             ("automatic-file-name-date-and-time", 6, ["c:hfh", "b:Edit", "at:0", "c:info", "b:File Name", "at:2", "c:date", "f:f=TIME", "x:auto", "B:OK", "c:go", "at:1", "c:date", "x:auto", "B:OK", "c:codes", "c:snip"]),
             ("page-x-of-y", 6, ["c:hff", "b:Edit", *FOOT, *SHUT]),
             ("section-1-quiz-and-exam-task", 9, ["c:open", "b:cave", *save("CAVE GUIDE"), *margins(2, 2, 2.5, 2.5), *rep("leader", "guide"), "b:Close", "sel:o@16", "js:0", "sel:oC", "k:Shift+ArrowLeft", "c:sup", "c:hfh", "b:Edit", "hf:0=Sam Reed", "hf:1=ZZ999", "hf:2=0001", "c:go", *FOOT, *SHUT, "c:save"])]}
+def new(name, **v): return ["c:newstyle", f"f:name={name}", "f:base=normal", *[f"f:{k}={x}" for k, x in v.items()]]
+def style(name): return ["c:stylelist", f"B:{name}"]
+def mod(name, *a): return ["c:modstyle", f"B:{name}", *a]
+JOBS[2] = [("what-a-house-style-is", 6, ["p:0", *style("LC-Title"), "p:1", *style("LC-Subhead"), "p:3", *style("LC-Subhead"), "p:2", *style("LC-Body"), "p:4", *style("LC-Body")]),
+           ("create-a-style", 6, ["p:0", *new("TR-Head", font="times", size=18), "x:b", "B:OK", "p:1", *new("TR-Text", font="calibri", size=11), "B:OK"]),
+           ("modify-a-style", 6, [*mod("LC-Title", "f:font=georgia", "x:b", "x:i", "f:al=center", "f:ls=1", "B:OK"), *mod("LC-Body", "f:size=11", "x:i", "f:al=justify", "f:ls=1.25", "B:OK")]),
+           ("show-your-styles", 6, ["p:1", *new("LC-Table", font="calibri", size=10, ls=1, sb=0, sa=0), "B:OK", *mod("LC-Table", "c:snip", "B:Cancel"), "c:stylelist", "c:snip"]),
+           ("section-2-quiz-and-exam-task", 9, ["p:0", *new("TH-Title", font="times", size=26, al="center", ls=1, sa=18), "x:b", "B:OK", "p:1", *new("TH-Text", font="calibri", size=11, al="justify", ls=1.2, sa=7), "B:OK", *[x for k in (3, 5, 7) for x in (f"p:{k}", *style("TH-Text"))],
+             *mod("TH-Head", "f:font=arial", "f:size=15", "x:b", "x:i", "x:u", "f:c=auto", "f:al=left", "f:ls=1", "f:sb=10", "f:sa=4", "B:OK"), "p:6", *style("TH-Head"), *mod("TH-Text", "c:snip", "B:Cancel"), *save("TREEHOUSE")])]
 async def main():
     bad = n = 0
     async with async_playwright() as p:

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Normal is at the top with Aptos, 12 pt and 8 pt after. LC-Body is based on it. It takes every setting from Normal, until you change it: the font is now Calibri and the size 11, but 8 pt after is still there</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Based on Normal</text>
+  <rect x="150" y="60" width="340" height="92" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="94" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal</text>
+  <text x="320" y="128" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Aptos, 12 pt, 8 pt after</text>
+  <path d="M320 156V196" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="338" y="184" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">LC-Body starts with all of this</text>
+  <rect x="90" y="206" width="460" height="152" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="240" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">LC-Body</text>
+  <text x="116" y="274" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Calibri, 11 pt</text>
+  <text x="330" y="274" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">you changed this</text>
+  <text x="116" y="310" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">8 pt after</text>
+  <text x="330" y="310" font-size="20" text-anchor="start" fill="#b91c1c" xml:space="preserve">still from Normal!</text>
+  <text x="116" y="344" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Check every setting, also the ones you did not touch.</text>
+  <text x="320" y="400" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">If the table says 6 pt after, you must type 6.</text>
+  <text x="320" y="434" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">If it says no enhancement, turn Bold off.</text>
+</svg>

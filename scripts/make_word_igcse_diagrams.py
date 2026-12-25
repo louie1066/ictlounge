@@ -102,6 +102,48 @@ def section_1():
         text(320, 414, "Click where the number should go first.", 21, bold=True), text(320, 444, "Then choose Current Position.", 21)])
 
 
+SERIF = "Georgia, 'Times New Roman', Times, serif"
+
+
+def ser(x, y, s, size=20, anchor="start", **kw):
+    return text(x, y, s, size=size, anchor=anchor, **kw).replace("<text ", f'<text font-family="{SERIF}" ', 1)
+
+
+def section_2():
+    pic("section-2-house-styles", "Three pages with the same dark blue heading and the same body text, beside a list with the styles LC-Title and LC-Body", [
+        *[q for x, y in ((190, 20), (170, 44), (150, 68)) for q in (sheet(20 + x - 150, y, 190, 240, x == 150), *([left(36 + x - 150, y + 36, "Clocks", 24, bold=True, fill="#002060")] if x == 150 else []), *rows(36 + x - 150, y + 60, 158, 9, 18))],
+        box(276, 110, 190, 150, BLUE), left(292, 144, "LC-Title", 22, bold=True), left(292, 180, "LC-Subhead", 22), left(292, 214, "LC-Body", 22), left(292, 246, "LC-Table", 22)])
+    p = [head("One house style, every document")]
+    for k, (n, w) in enumerate([("Guide", "clock.docx"), ("Letter", "letter.docx"), ("Poster", "poster.docx")]):
+        x = 24 + k * 202
+        p += [sheet(x, 62, 188, 210, True), left(x + 16, 100, n, 27, bold=True, fill="#002060"), *rows(x + 16, 126, 156, 7, 19)]
+    p += [text(320, 304, "Same fonts, same sizes, same spacing", 21, bold=True), *card(24, 322, 288, 134, GREEN, "For the reader", "It looks professional.", "It is easy to read.", "You know who wrote it."), *card(328, 322, 288, 134, BLUE, "For the company", "Everybody works", "in the same way.", "It saves time.")]
+    write("house-style-documents", "A guide, a letter and a poster with the same heading color, fonts and spacing. For the reader: it looks professional, it is easy to read, and you know who wrote it. For the company: everybody works in the same way, and it saves time", p)
+    p = [head("Read a style table"), box(24, 58, 288, 130, BLUE), ser(168, 128, "Clock", 58, "middle", bold=True), text(168, 172, "serif: small feet", 20), box(328, 58, 288, 130, GREEN), text(472, 128, "Clock", 58, bold=True), text(472, 172, "sans serif: no feet", 20)]
+    for k, (a, b) in enumerate([("24 pt", "the font size is 24"), ("enhancement: bold", "bold on, italic and underline off"), ("enhancement: none", "bold, italic and underline all off"), ("line spacing: 1.5", "Multiple, at 1.5"), ("space after: 6 pt", "After: 6 pt")]):
+        y = 204 + k * 53
+        p += [rect(24, y, 592, 46, "#f8fafc"), left(40, y + 31, a, 20, bold=True), arrow(f"M262 {y + 24}H290", width=4), left(304, y + 31, b, 20)]
+    write("read-a-style-table", "Serif letters have small feet and sans serif letters do not. Below, words from a style table and their meaning. 24 pt: the font size is 24. Enhancement bold: bold on, italic and underline off. Enhancement none: all three off. Line spacing 1.5: Multiple at 1.5. Space after 6 pt: After 6 pt", p)
+    write("new-style-box", "The box Create New Style from Formatting. 1, Name: LC-Title. 2, Style based on: Normal. 3, the font, the size and the letters B, I and U. 4, the Format button, which opens Paragraph", [
+        rect(40, 20, 560, 440, "#f8fafc", WB, 4, 8), f'<path d="M42 58V28a8 8 0 0 1 8-8h540a8 8 0 0 1 8 8v30z" fill="{WB}"/>', left(58, 46, "Create New Style from Formatting", 21, bold=True, fill="#ffffff"),
+        left(60, 100, "Name", 20), rect(250, 74, 290, 38, line=WB, sw=3), left(264, 100, "LC-Title", 21, bold=True), left(60, 152, "Style based on", 20), rect(250, 126, 290, 38), left(264, 152, "Normal", 21),
+        rect(60, 188, 210, 40), left(74, 215, "Georgia", 21), rect(282, 188, 66, 40), text(315, 215, "24", 21), *[q for k, c in enumerate("BIU") for q in (rect(362 + k * 48, 188, 42, 40, "#dbeafe" if c == "B" else "#ffffff"), text(383 + k * 48, 216, c, 22, bold=c == "B", italic=c == "I"))],
+        rect(60, 250, 480, 130), ser(300, 330, "Sample Text", 46, "middle", bold=True), rect(60, 402, 130, 42, "#dbeafe", WB, 3), left(76, 430, "Format", 21, bold=True), rect(440, 402, 100, 42, WB, WB), text(490, 430, "OK", 21, bold=True, fill="#ffffff"), left(206, 430, "opens Paragraph", 19),
+        *num(568, 94, 1), *num(568, 146, 2), *num(568, 208, 3), *num(40, 424, 4)])
+    write("line-spacing-in-points", "Two paragraphs with their spacing. Before is the space above a paragraph, After is the space below it, and line spacing is the space between the lines inside it. Multiple 1 is single, 1.5 is one and a half lines, 2 is double", [
+        head("Three kinds of space"), sheet(40, 62, 330, 270, True), rect(56, 76, 298, 28, AMBER[0], AMBER[1], 1), text(205, 97, "Before: 12 pt", 18, bold=True), *rows(60, 124, 290, 4, 24, 0.7), rect(56, 210, 298, 22, GREEN[0], GREEN[1], 1), text(205, 227, "After: 6 pt", 18, bold=True), *rows(60, 254, 290, 3, 24, 0.5),
+        line(392, 124, 392, 148, WB, 4), left(408, 143, "line spacing", 20, bold=True), left(408, 226, "between", 19), left(408, 250, "paragraphs", 19),
+        *[q for k, (a, b) in enumerate([("Multiple 1", "single"), ("Multiple 1.5", "one and a half"), ("Multiple 2", "double")]) for q in (box(24 + k * 202, 356, 188, 100, BLUE), text(118 + k * 202, 396, a, 22, bold=True), text(118 + k * 202, 430, b, 20))]])
+    write("based-on-normal", "Normal is at the top with Aptos, 12 pt and 8 pt after. LC-Body is based on it. It takes every setting from Normal, until you change it: the font is now Calibri and the size 11, but 8 pt after is still there", [
+        head("Based on Normal"), box(150, 60, 340, 92, BLUE), text(320, 94, "Normal", 24, bold=True), text(320, 128, "Aptos, 12 pt, 8 pt after", 21), arrow("M320 156V196", width=5), left(338, 184, "LC-Body starts with all of this", 19),
+        box(90, 206, 460, 152, GREEN), text(320, 240, "LC-Body", 24, bold=True), left(116, 274, "Calibri, 11 pt", 21, bold=True), left(330, 274, "you changed this", 20), left(116, 310, "8 pt after", 21, bold=True, fill=RED[1]), left(330, 310, "still from Normal!", 20, fill=RED[1]), left(116, 344, "Check every setting, also the ones you did not touch.", 17),
+        text(320, 400, "If the table says 6 pt after, you must type 6.", 21, bold=True), text(320, 434, "If it says no enhancement, turn Bold off.", 21)])
+    write("style-or-by-hand", "Two paragraphs that look the same. The first has the style LC-Subhead. The second is Normal text that somebody made bold by hand. After the style changes to dark red, only the first one changes", [
+        head("They look the same, but ..."), text(170, 80, "Before", 21, bold=True), text(480, 80, "After the style changes", 21, bold=True), sheet(24, 94, 290, 170), sheet(326, 94, 290, 170, True),
+        left(40, 134, "The long hall", 25, bold=True), *rows(40, 158, 258, 2), left(40, 214, "The workshop", 25, bold=True), *rows(40, 238, 258, 2), left(342, 134, "The long hall", 25, bold=True, fill=RED[1]), *rows(342, 158, 258, 2), left(342, 214, "The workshop", 25, bold=True), *rows(342, 238, 258, 2),
+        *card(24, 286, 592, 78, GREEN, "The long hall has the style LC-Subhead", "It changes with the style."), *card(24, 378, 592, 78, RED, "The workshop is Normal text, made bold by hand", "The style cannot change it. It earns no marks.")])
+
+
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_")]:
         f()

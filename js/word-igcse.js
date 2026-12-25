@@ -8,6 +8,7 @@
    3. The paper: sheets, headers and footers in three parts, zoom, small pages, print box (pageTools)
    4. The tools: boxes with fields, menus, files, Save As with a file type, Screenshot (tools)
    5. Checks for Submit
+   6. Styles with your own names: "styles" in tools gives the list of styles, New Style and Modify Style
 
    Content format (content/word-igcse/section-N.json), more than in js/word-course.js:
      "page": {"flow": true, ...}   the pages of this file. Its header and footer are one text with tabs between the left, center and right part, and with fields:
@@ -824,6 +825,126 @@
     });
   }
   TOOLS.push({ init: function () { if (typeof document === "undefined") { return; } if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", views); } else { setTimeout(views, 0); } } });
+
+  /* ---------- 6. Styles with your own names (Section 2) ---------- */
+
+  function styleList(paras) { return ["normal", "h1", "h2", "title"].concat(Object.keys(paras.styles || {}).filter(function (k) { return /^x-/.test(k); }).sort(function (a, b) { return STYLES[a].name < STYLES[b].name ? -1 : 1; })); }
+  function styleFields(paras, look, para, base, name) {   // the fields of the New Style and Modify Style boxes
+    var f = W.formatOf(look), l = K.readLook(look), o = W.readPara(para), pick = function (list, fn) { return Object.keys(list).map(function (k) { return [k, fn(list[k])]; }); };
+    return [{ k: "name", label: "Name", type: "text", v: name }, { k: "base", label: "Style based on", type: "pick", v: base || "normal", opts: styleList(paras).filter(function (k) { return STYLES[k].name !== name; }).map(function (k) { return [k, STYLES[k].name]; }) },
+      { k: "font", label: "Font", type: "pick", v: Object.keys(K.FONTS).filter(function (k) { return K.FONTS[k] === f.font; })[0] || "aptos", opts: pick(K.FONTS, function (x) { return x; }), sub: "Font" }, { k: "size", label: "Size", type: "num", v: f.size, unit: "pt", min: 6, max: 72 },
+      { k: "b", label: "Bold", type: "tick", v: l.b }, { k: "i", label: "Italic", type: "tick", v: l.i }, { k: "u", label: "Underline", type: "tick", v: l.u }, { k: "ac", label: "All caps", type: "tick", v: l.ac },
+      { k: "c", label: "Color", type: "pick", v: l.c || "auto", opts: pick(K.COLOURS, function (x) { return x[0]; }).filter(function (x) { return x[0] !== "white" && x[0] !== "teal" || l.c === x[0]; }) },
+      { k: "al", label: "Alignment", type: "pick", v: o.al, opts: [["left", "Left"], ["center", "Centered"], ["right", "Right"], ["justify", "Justified"]], sub: "Paragraph" }, { k: "ls", label: "Line spacing: Multiple", type: "num", v: o.ls, min: 0.5, max: 6, step: 0.05 },
+      { k: "sb", label: "Before", type: "num", v: o.sb, unit: "pt", max: 200 }, { k: "sa", label: "After", type: "num", v: o.sa, unit: "pt", max: 200 },
+      { k: "li", label: "Bullet", type: "pick", v: o.li === "bullet" ? o.bu || "disc" : "", opts: [["", "None"]].concat(Object.keys(BULLETS).map(function (k) { return [k, BULLETS[k] + " " + k]; })) }];
+  }
+  function styleFrom(v, old) {   // the values of the box -> {l, f, base}. old: a paragraph format that keeps its other settings
+    var o = W.readPara(old || "");
+    o.st = ""; o.al = v.al; o.ls = v.ls; o.sb = v.sb; o.sa = v.sa; o.li = v.li ? "bullet" : o.li === "number" ? "number" : ""; o.bu = v.li && v.li !== "disc" ? v.li : "";
+    return { l: K.writeLook({ b: v.b, i: v.i, u: v.u, ac: v.ac, f: v.font, s: v.size, c: v.c, h: "none", v: "" }), f: K.writePara(o), base: v.base };
+  }
+  function changeStyle(paras, key, def) {   // changes a style, and the styles that are based on it get what they had from it
+    var old = W.k.styleDef(paras, key), out = W.changeStyle(paras, key, def), was = K.readLook(old.l), now = K.readLook(def.l), a = W.readPara(old.f), b = W.readPara(def.f);
+    Object.keys(paras.styles || {}).forEach(function (k) {
+      var d = paras.styles[k], l, o;
+      if (k === key || (d.base || "normal") !== key || !/^x-/.test(k)) { return; }
+      l = K.readLook(d.l); o = W.readPara(d.f);
+      ["b", "i", "u", "f", "s", "c", "ac"].forEach(function (x) { if ((l[x] || "") === (was[x] || "")) { if (now[x]) { l[x] = now[x]; } else { delete l[x]; } } });
+      Object.keys(b).forEach(function (x) { if (x !== "st" && o[x] === a[x]) { o[x] = b[x]; } });
+      out = changeStyle(out, k, { l: K.writeLook(l), f: K.writePara(o), base: d.base });
+    });
+    return out;
+  }
+  TOOLS.push(function (env, ui, bars) {
+    if (!env.has("styles")) { return null; }
+    var row = ui.group("Styles"), B = {};
+    function modify(key) {
+      var d = K.styleDef(env.paras, key), name = STYLES[key].name;
+      ui.form("Modify Style: " + name, styleFields(env.paras, d.l, d.f, d.base, name).map(function (f) { if (f.k === "name") { f.disabled = true; } return f; }), function (v) {
+        var next = changeStyle(env.paras, key, styleFrom(v, d.f));
+        next.styled = true;
+        if (!env.swapKeep(next)) { env.say("The style " + name + " is the same as before."); return; }
+        env.showSel();
+        var n = next.filter(function (p) { return W.styleOf(p) === key && p.t.trim(); }).length;
+        env.say("The style " + name + " has changed. " + n + (n === 1 ? " paragraph uses" : " paragraphs use") + " it.");
+      }, { note: name === "Normal" ? "Styles that are based on Normal change too." : "" });
+    }
+    B.list = ui.menu(row, "stylelist", "Styles", "Styles", function () {
+      return styleList(env.paras).map(function (k) { return { label: STYLES[k].name, on: env.touched().length > 0 && env.touched().every(function (p) { return W.styleOf(p) === k; }), go: function () {
+        env.ready();
+        var list = env.touched();
+        if (!list.length) { env.say("That text is locked.", true); return; }
+        env.swapKeep(K.restyleAll(env.paras, list, k)); env.showSel();
+        env.say((list.length > 1 ? list.length + " paragraphs have" : "The paragraph has") + " the style " + STYLES[k].name + ".");
+      } }; });
+    });
+    ui.button(row, "newstyle", "New Style", "Create New Style from Formatting", function () {
+      if (env.focused()) { env.readSel(); }
+      var p = env.herePara(), used = W.styleOf(p);
+      ui.form("Create New Style from Formatting", styleFields(env.paras, W.unpack(p)[0] || K.styleDef(env.paras, used).l, p.f || "", used, "Style1"), function (v) {
+        var key = styleKey(v.name), d = styleFrom(v, ""), styles = Object.assign({}, env.paras.styles || {}), next;
+        own(key);
+        styles[key] = d;
+        next = K.withStyles(K.copy(env.paras), styles);
+        next.styled = true;
+        var i = env.paras.indexOf(p), out = p.k || !p.t.trim() ? next : K.restyleAll(next, [next[i]], key);
+        out.styled = true;
+        env.swapKeep(out); env.showSel();
+        env.say("There is a new style: " + STYLES[key].name + "." + (p.k || !p.t.trim() ? "" : " The paragraph with your cursor has it."));
+      }, { check: function (v) { return !v.name.trim() ? "Type a name for the style." : keyByName(env.paras, v.name.trim()) ? "There is a style with this name already. Use Modify Style to change it." : ""; }, note: "The box starts with the look of the paragraph where your cursor is." });
+    });
+    ui.menu(row, "modstyle", "Modify Style", "Modify Style", function () { return styleList(env.paras).map(function (k) { return { label: STYLES[k].name, stay: true, go: function () { modify(k); } }; }); });
+    bars.appendChild(row);
+    return function () { var l = env.touched().map(W.styleOf), one = l.length && l.every(function (x) { return x === l[0]; }) ? STYLES[l[0]].name : "Styles"; B.list.firstChild.textContent = "Style: " + one; B.list.setAttribute("aria-label", "Styles. Now: " + one); };
+  });
+  TOOLS.push({ init: function () {   // every font size from 6 to 72 points, and All caps
+    if (typeof document === "undefined") { return; }
+    var css = ".wd-ac{text-transform:uppercase}", s = document.createElement("style");
+    for (var n = 6; n <= 72; n++) { css += ".wd-s-" + n + "{font-size:" + Math.round(n / 12 * 1000) / 1000 + "em}"; }
+    s.textContent = css;
+    document.head.appendChild(s);
+  } });
+  function badLook(look, para, is) {   // what is wrong with a style, or with a paragraph, in words. is: as in the box
+    var f = W.formatOf(look), l = K.readLook(look), o = W.readPara(para), out = "", yes = function (w, v) { return v ? "is " + w : "is not " + w; };
+    Object.keys(is).some(function (k) {
+      var v = is[k];
+      if (k === "font" && f.font !== v) { out = "has the font " + f.font; }
+      else if (k === "size" && f.size !== v) { out = "has the size " + f.size + " pt"; }
+      else if (k === "bold" && f.bold !== v) { out = yes("bold", f.bold); } else if (k === "italic" && f.italic !== v) { out = yes("italic", f.italic); } else if (k === "underline" && f.underline !== v) { out = yes("underlined", f.underline); }
+      else if (k === "caps" && !!l.ac !== v) { out = yes("in all caps", !!l.ac); }
+      else if (k === "colour" && f.colour !== v) { out = "has the color " + f.colour; }
+      else if (k === "align" && o.al !== v) { out = "is " + K.ALIGN[o.al][1]; }
+      else if (k === "line" && o.ls !== v) { out = "has the line spacing " + o.ls; }
+      else if (k === "before" && o.sb !== v) { out = "has " + o.sb + " pt before"; }
+      else if (k === "after" && o.sa !== v) { out = "has " + o.sa + " pt after"; }
+      else if (k === "bullet" && (o.li === "bullet" ? o.bu || "disc" : "") !== v) { out = o.li === "bullet" ? "has the bullet " + (o.bu || "disc") : "has no bullet"; }
+      return !!out;
+    });
+    return out;
+  }
+  MORE.checks.style_def = function (c, paras) {   // the style with exactly this name has every setting in "is". "base": the name of the style it is based on
+    var key = keyByName(paras, c.style), d = key && K.styleDef(paras, key), near = Object.keys(paras.styles || {}).filter(function (k) { return STYLES[k] && STYLES[k].name.toLowerCase().replace(/[^a-z0-9]/g, "") === c.style.toLowerCase().replace(/[^a-z0-9]/g, ""); })[0];
+    if (!key) { return near ? "is called " + STYLES[near].name + ", which is not exactly the same" : "is not there yet"; }
+    return badLook(d.l, d.f, c.is) || (c.base && STYLES[d.base || "normal"].name !== c.base ? "is based on " + STYLES[d.base].name : "");
+  };
+  MORE.checks.style_used = function (c, paras) {   // the paragraphs that start with these words ("on") have the style, and no look of their own. "only": no other paragraph has it
+    var key = keyByName(paras, c.style), bad = "", d = key && K.styleDef(paras, key), mine = [];
+    if (!key) { return "The style " + c.style + " is not there yet"; }
+    c.on.some(function (w) {
+      var p = paras.filter(function (q) { return K.loose(q.t).indexOf(K.loose(w)) === 0; })[0], o;
+      if (!p) { bad = "\u201c" + w + "\u201d is missing"; return true; }
+      mine.push(p);
+      if (W.styleOf(p) !== key) { bad = "\u201c" + K.short(p.t) + "\u201d has the style " + STYLES[W.styleOf(p)].name; }
+      else {
+        o = W.readPara(p.f); o.st = "";
+        if (!c.free && (K.writePara(o) !== K.writePara(W.readPara(d.f)) || K.lettersIn({ p: p, a: 0, b: p.t.length }).some(function (y) { var l = K.readLook(y.look), e = K.readLook(d.l); return ["f", "s", "b", "i", "u", "c", "ac"].some(function (x) { return (l[x] || "") !== (e[x] || ""); }); }))) { bad = "\u201c" + K.short(p.t) + "\u201d has the style, but also a look of its own"; }
+      }
+      return !!bad;
+    });
+    if (!bad && c.only) { paras.some(function (p) { if (p.t.trim() && W.styleOf(p) === key && mine.indexOf(p) < 0) { bad = "\u201c" + K.short(p.t) + "\u201d has the style too, but it should not"; } return !!bad; }); }
+    return bad;
+  };
 
   MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS;
   if (typeof window !== "undefined") { window.WordMore = MORE; } else if (typeof globalThis !== "undefined") { globalThis.WordMore = MORE; }

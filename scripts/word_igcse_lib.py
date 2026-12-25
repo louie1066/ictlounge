@@ -295,6 +295,44 @@ def SNIP(box, label=None):
     return chk("evidence", label or f"A screenshot shows the box {box}", "Your evidence {got}. Open the box, then click Screenshot before you click OK.", has=box)
 
 
+FONT_NAMES = {"aptos": "Aptos", "arial": "Arial", "calibri": "Calibri", "comic": "Comic Sans MS", "georgia": "Georgia", "impact": "Impact", "times": "Times New Roman", "verdana": "Verdana"}
+
+
+def style_is(style):
+    """The settings of a style (name, look, format), as in a style_def check."""
+    l, f = ({w.partition(":")[0]: w.partition(":")[2] for w in x.split()} for x in style[1:3])
+    return {"font": FONT_NAMES[l.get("f", "aptos")], "size": float(l.get("s", 12)) if "." in l.get("s", "") else int(l.get("s", 12)), "bold": "b" in l, "italic": "i" in l, "underline": "u" in l, "caps": "ac" in l, "align": f.get("al", "left"),
+            "line": float(f.get("ls", 1.15)), "before": float(f.get("sb", 0)), "after": float(f.get("sa", 8))}
+
+
+def style_steps(style):
+    """The same settings, in words."""
+    v = style_is(style)
+    on = [w for w, k in (("Bold", "bold"), ("Italic", "italic"), ("Underline", "underline"), ("All caps", "caps")) if v[k]]
+    return f"{v['font']}, {v['size']} pt, {' and '.join(on) if on else 'no enhancement'}, {v['align'] if v['align'] != 'justify' else 'justified'}, line spacing {v['line']:g}, {v['before']:g} pt before, {v['after']:g} pt after"
+
+
+def DEF(style, **more):
+    return chk("style_def", f"The style {style[0]} matches the table", f"The style {style[0]} {{got}}. Use Modify Style and compare every setting with the table.", style=style[0], is_=style_is(style), **more)
+
+
+def USED(style, label, *on, **more):
+    return chk("style_used", label, "{got}. Click the paragraph and choose the right style.", style=style[0], on=list(on), **more)
+
+
+def style_table(*styles, serif=None):
+    """A style table as in an exam task, as HTML."""
+    fonts = {"georgia": "serif (Georgia)", "times": "serif (Times New Roman)"}
+    rows = ""
+    for s in styles:
+        v, key = style_is(s), next((w[2:] for w in s[1].split() if w.startswith("f:")), "aptos")
+        on = [w for w, k in (("bold", "bold"), ("italic", "italic"), ("underline", "underline"), ("all caps", "caps")) if v[k]]
+        cells = [s[0], fonts.get(key, f"sans serif ({v['font']})"), f"{v['size']} pt", {"justify": "justified", "center": "centered"}.get(v["align"], v["align"]), ", ".join(on) or "none", f"{v['line']:g}", f"{v['before']:g} pt", f"{v['after']:g} pt"]
+        rows += "<tr>" + "".join(f"<th scope=\"row\">{c}</th>" if k == 0 else f"<td>{c}</td>" for k, c in enumerate(cells)) + "</tr>"
+    head = "".join(f'<th scope="col">{c}</th>' for c in ("Style name", "Font", "Size", "Alignment", "Enhancement", "Line spacing", "Space before", "Space after"))
+    return f'<div class="table-wrap"><table class="lesson-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
 NO_BLANK = chk("no_blank_lines", "There are no empty lines between the paragraphs", "Your page has {got} empty line(s). Click on the empty line and press Backspace.")
 
 

@@ -1,0 +1,2891 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-house-style-is",
+   "title": "What a House Style Is",
+   "summary": "Find out why companies use one look for everything, and how styles make it easy.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One look for everything",
+     "html": "<p>Look at two letters from your school, or two leaflets from a shop. The fonts, the colors and the spacing are probably the same. That is no accident.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "House style",
+       "say": "A set of rules for how all the documents of a company look."
+      },
+      {
+       "word": "Consistent",
+       "say": "The same everywhere, so that the parts of a document match."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/house-style-documents.svg",
+      "alt": "A guide, a letter and a poster with the same heading color, fonts and spacing. For the reader: it looks professional, it is easy to read, and you know who wrote it. For the company: everybody works in the same way, and it saves time",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The Larkmere Clock Museum has a house style too. All its style names start with <strong>LC</strong>: LC-Title, LC-Subhead and LC-Body.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does a company use a house style?",
+     "options": [
+      "All its documents look the same",
+      "Its documents have more pages",
+      "Nobody else can open its files",
+      "It makes the text shorter"
+     ],
+     "answer": 0,
+     "explain": "A house style keeps documents consistent, and it saves time."
+    },
+    {
+     "type": "learn",
+     "title": "Styles do the work",
+     "html": "<p>This page uses the museum's styles.</p><ol><li>Click in <strong>The long hall</strong>. The button <strong>Style</strong> shows its name.</li><li>Click <strong>Modify Style</strong> &gt; <strong>LC-Subhead</strong>. Change the color to <strong>Dark Red</strong> and click <strong>OK</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "after": "<p>Both subheadings changed at once. In a document with fifty subheadings, it would be just as fast.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: know the reasons",
+      "note": "Theory papers can ask why companies use a house style. Good answers: documents look consistent, people recognize the company, it saves time, and mistakes in the layout are less likely."
+     },
+     "cheat": [
+      {
+       "code": "House style",
+       "say": "The rules for how a company's documents look"
+      }
+     ],
+     "remember": [
+      "A house style makes every document of a company look the same.",
+      "Use styles, not formatting by hand."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The text The long hall has the style LC-Subhead. You change LC-Subhead to 16 pt. What happens?",
+     "options": [
+      "All text with that style is 16 pt",
+      "Only The long hall is 16 pt",
+      "Nothing changes on the page",
+      "All the text on the page is 16 pt"
+     ],
+     "answer": 0,
+     "explain": "A style changes every paragraph that uses it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A [[house style]] is a set",
+      "of rules for the look.",
+      "It keeps documents",
+      "[[consistent]]."
+     ],
+     "extra": [
+      "font size",
+      "longer"
+     ],
+     "explain": "Styles make it easy to follow the rules."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one heading is different",
+     "html": "<p>Two subheadings follow the house style. Somebody formatted the third one by hand, and it does not match.</p><p>Give it the style <strong>LC-Subhead</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The garden",
+        "look": "b u s:18 c:green"
+       },
+       {
+        "t": "The garden has a sundial, and entry is free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "hint": "Click in The garden. Open Styles and choose LC-Subhead.",
+     "checks": [
+      {
+       "type": "style_used",
+       "label": "All three subheadings have the style LC-Subhead",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Subhead",
+       "on": [
+        "The long hall",
+        "The workshop",
+        "The garden"
+       ],
+       "only": true
+      }
+     ],
+     "solution": [
+      "Click in “The garden”. Choose the style LC-Subhead."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The garden",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The garden has a sundial, and entry is free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: follow the house style",
+     "html": "<p>The styles are ready. Use them on this page.</p><ul><li>First line: <strong>LC-Title</strong></li><li>The two short lines: <strong>LC-Subhead</strong></li><li>The two long paragraphs: <strong>LC-Body</strong></li></ul>",
+     "doc": {
+      "paras": [
+       "Winter Opening",
+       "When we open",
+       "In winter the museum opens at eleven, because the river road is dark in the morning.",
+       "How to find us",
+       "Follow the river from the bridge. The old station is the building with the green clock."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "hint": "Click in a paragraph, open Styles and choose. You can select two paragraphs at once.",
+     "checks": [
+      {
+       "type": "style_used",
+       "label": "The title has LC-Title",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Title",
+       "on": [
+        "Winter Opening"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "Both subheadings have LC-Subhead",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Subhead",
+       "on": [
+        "When we open",
+        "How to find us"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "Both paragraphs have LC-Body",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Body",
+       "on": [
+        "In winter",
+        "Follow the river"
+       ],
+       "only": true
+      }
+     ],
+     "solution": [
+      "Click in “Winter Opening”. Choose the style LC-Title.",
+      "Click in “When we open”, “How to find us”. Choose the style LC-Subhead.",
+      "Click in “In winter”, “Follow the river”. Choose the style LC-Body."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Winter Opening",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "When we open",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In winter the museum opens at eleven, because the river road is dark in the morning.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "How to find us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Follow the river from the bridge. The old station is the building with the green clock.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "read-a-style-table",
+   "title": "Read a Style Table",
+   "summary": "Turn the words in a style table into settings in Word.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every column is a setting",
+     "html": "<p>An exam task gives you the house style in a table. Here is the one for the museum:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">LC-Title</th><td>serif (Georgia)</td><td>24 pt</td><td>centered</td><td>bold</td><td>1</td><td>0 pt</td><td>12 pt</td></tr><tr><th scope=\"row\">LC-Subhead</th><td>sans serif (Arial)</td><td>14 pt</td><td>left</td><td>bold, italic</td><td>1</td><td>12 pt</td><td>6 pt</td></tr><tr><th scope=\"row\">LC-Body</th><td>sans serif (Calibri)</td><td>11 pt</td><td>justified</td><td>none</td><td>1.5</td><td>0 pt</td><td>6 pt</td></tr></tbody></table></div><!--term--><p>Read it one row at a time. Each row is one style, and each column is one setting.</p>",
+     "terms": [
+      {
+       "word": "Style specification",
+       "say": "The list of settings that a style must have, such as its font and size."
+      }
+     ],
+     "after": "<p>LC-Title, for example, is Georgia, 24 pt, centered and bold, with single line spacing and 12 pt after it.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: every setting counts",
+      "note": "One wrong setting can cost the mark for the style. Go through the table from left to right, and check the box again before you click OK."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at a row that says: sans serif, 14 pt, left, bold and italic. Which setting is off?",
+     "options": [
+      "Underline",
+      "Bold",
+      "Italic",
+      "The font size"
+     ],
+     "answer": 0,
+     "explain": "The table does not name underline, so it must be off."
+    },
+    {
+     "type": "learn",
+     "title": "Serif, sans serif and none",
+     "html": "<p>Some tasks do not name the font. They say <strong>serif</strong> or <strong>sans serif</strong>, and you choose.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Serif font",
+       "say": "A font with small feet at the ends of its letters, such as Times New Roman."
+      },
+      {
+       "word": "Enhancement",
+       "say": "A change that makes text stand out, such as bold, italic or underline."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/read-a-style-table.svg",
+      "alt": "Serif letters have small feet and sans serif letters do not. Below, words from a style table and their meaning. 24 pt: the font size is 24. Enhancement bold: bold on, italic and underline off. Enhancement none: all three off. Line spacing 1.5: Multiple at 1.5. Space after 6 pt: After 6 pt",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Georgia is a serif font.",
+        "look": "f:georgia s:16"
+       },
+       {
+        "t": "Times New Roman is a serif font too.",
+        "look": "f:times s:16"
+       },
+       {
+        "t": "Arial is a sans serif font.",
+        "look": "f:arial s:16"
+       },
+       {
+        "t": "Calibri is a sans serif font.",
+        "look": "f:calibri s:16"
+       }
+      ],
+      "tools": [
+       "select",
+       "font",
+       "biu"
+      ]
+     },
+     "after": "<p>Safe choices: <strong>Times New Roman</strong> or <strong>Georgia</strong> for serif, <strong>Arial</strong> or <strong>Calibri</strong> for sans serif.</p>",
+     "cheat": [
+      {
+       "code": "Serif",
+       "say": "Small feet: Times New Roman, Georgia"
+      },
+      {
+       "code": "Sans serif",
+       "say": "No feet: Arial, Calibri"
+      },
+      {
+       "code": "Enhancement: none",
+       "say": "Bold, italic and underline are off"
+      }
+     ],
+     "remember": [
+      "Read every column of the style table.",
+      "The word none means that you must turn bold, italic and underline off."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The table says: serif, 12 pt, justified, no enhancement. Which of these is right?",
+     "options": [
+      "Georgia, 12 pt, justified",
+      "Arial, 12 pt, justified",
+      "Georgia, 12 pt, bold, justified",
+      "Georgia, 12 pt, centered"
+     ],
+     "answer": 0,
+     "explain": "Georgia is a serif font. No enhancement means no bold, no italic and no underline."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Times New Roman is a",
+      "[[serif]] font.",
+      "Bold is an [[enhancement]]."
+     ],
+     "extra": [
+      "sans serif",
+      "alignment"
+     ],
+     "explain": "Arial is a sans serif font."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: check against the table",
+     "html": "<p>The style for this line should be: <strong>serif (Georgia), 20 pt, enhancement: italic</strong>. Three settings are wrong.</p><p>Select the line and correct it.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The Clock Keeper's Diary",
+        "look": "b f:arial s:18"
+       }
+      ],
+      "tools": [
+       "select",
+       "font",
+       "biu"
+      ]
+     },
+     "hint": "Look at the font, the size, and at both B and I.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "The font is Georgia",
+       "fail": "The text is {got}.",
+       "para": 1,
+       "is": {
+        "font": "Georgia"
+       }
+      },
+      {
+       "type": "format",
+       "label": "The size is 20 pt",
+       "fail": "The text is {got}.",
+       "para": 1,
+       "is": {
+        "size": 20
+       }
+      },
+      {
+       "type": "format",
+       "label": "Italic is on, bold and underline are off",
+       "fail": "The text is {got}.",
+       "para": 1,
+       "is": {
+        "italic": true,
+        "bold": false,
+        "underline": false
+       }
+      }
+     ],
+     "solution": [
+      "Select the line. Choose Georgia and 20.",
+      "Click B to turn bold off. Click I to turn italic on."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The Clock Keeper's Diary",
+        "look": "i f:georgia s:20"
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: format from a table",
+     "html": "<p>Format these two lines by hand, to practise reading the table. In the next lesson you will do it with styles.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">Line 1</th><td>serif (Times New Roman)</td><td>22 pt</td><td>centered</td><td>bold, underline</td><td>leave it</td><td>leave it</td><td>leave it</td></tr><tr><th scope=\"row\">Line 2</th><td>sans serif (Arial)</td><td>12 pt</td><td>right</td><td>none</td><td>leave it</td><td>leave it</td><td>leave it</td></tr></tbody></table></div>",
+     "doc": {
+      "paras": [
+       "Night at the Museum",
+       {
+        "t": "One Friday every month, from seven to ten",
+        "look": "b"
+       }
+      ],
+      "tools": [
+       "select",
+       "font",
+       "biu",
+       "align"
+      ]
+     },
+     "hint": "Line 2 starts bold, but its row in the table says none. So turn Bold off.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "Line 1 is Times New Roman, 22 pt, bold and underlined",
+       "fail": "Line 1 is {got}.",
+       "para": 1,
+       "is": {
+        "font": "Times New Roman",
+        "size": 22,
+        "bold": true,
+        "underline": true,
+        "italic": false
+       }
+      },
+      {
+       "type": "paragraph",
+       "label": "Line 1 is centered",
+       "fail": "Line 1 is {got}.",
+       "para": 1,
+       "is": {
+        "align": "center"
+       }
+      },
+      {
+       "type": "format",
+       "label": "Line 2 is Arial with no enhancement",
+       "fail": "Line 2 is {got}.",
+       "para": 2,
+       "is": {
+        "font": "Arial",
+        "bold": false,
+        "italic": false,
+        "underline": false
+       }
+      },
+      {
+       "type": "paragraph",
+       "label": "Line 2 is on the right",
+       "fail": "Line 2 is {got}.",
+       "para": 2,
+       "is": {
+        "align": "right"
+       }
+      }
+     ],
+     "solution": [
+      "Select line 1: Times New Roman, 22, B, U, Center.",
+      "Select line 2: Arial, turn B off, Align Right."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Night at the Museum",
+        "look": "b u f:times s:22",
+        "f": "al:center"
+       },
+       {
+        "t": "One Friday every month, from seven to ten",
+        "look": "f:arial",
+        "f": "al:right"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "create-a-style",
+   "title": "Create a Style Based on Normal",
+   "summary": "Make a new style with the exact name and the settings from the table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The New Style box",
+     "html": "<p>Word does not have a style called LC-Title. You make it.</p><!--term--><!--term--><ol><li>Click in the first line and click <strong>New Style</strong>.</li><li>Type the name <strong>LC-Title</strong>.</li><li>Leave <strong>Style based on</strong> at <strong>Normal</strong>.</li><li>Choose <strong>Georgia</strong>, <strong>24</strong> and <strong>Bold</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "New Style",
+       "say": "The button that makes a style with a name of your own."
+      },
+      {
+       "word": "Style based on",
+       "say": "The style that a new style gets its first settings from."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/new-style-box.svg",
+      "alt": "The box Create New Style from Formatting. 1, Name: LC-Title. 2, Style based on: Normal. 3, the font, the size and the letters B, I and U. 4, the Format button, which opens Paragraph",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Larkmere Clock Museum",
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ]
+     },
+     "after": "<p>The title has the new style now, and the name LC-Title is in the list of styles.</p>",
+     "word": {
+      "path": "Home > Styles (small arrow) > New Style",
+      "win": "Ctrl + Shift + Alt + S (opens the Styles pane)",
+      "note": "The <strong>New Style</strong> button is at the bottom of the Styles pane. Type the name, then set <strong>Style based on</strong> to <strong>Normal</strong>. On a Mac, use <strong>Home</strong> &gt; <strong>Styles Pane</strong> &gt; <strong>New Style</strong>."
+     },
+     "cheat": [
+      {
+       "code": "New Style",
+       "say": "Makes a style with a name of your own"
+      },
+      {
+       "code": "Style based on: Normal",
+       "say": "Starts from the plain look"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: create a style called LC-Body. Which name is right?",
+     "options": [
+      "LC-Body",
+      "LC Body",
+      "Lc-body",
+      "LCBody"
+     ],
+     "answer": 0,
+     "explain": "The name must be the same letter by letter, with the capital letters and the hyphen."
+    },
+    {
+     "type": "learn",
+     "title": "What comes from Normal",
+     "html": "<p>A new style starts with every setting of the style it is based on. What you do not change, stays.</p><ol><li>Click <strong>Modify Style</strong> &gt; <strong>Normal</strong> and change the color to <strong>Blue</strong>. Click <strong>OK</strong>.</li><li>Look at the paragraph. It has the style LC-Body, and LC-Body is based on Normal.</li></ol>",
+     "image": {
+      "src": "word-igcse/based-on-normal.svg",
+      "alt": "Normal is at the top with Aptos, 12 pt and 8 pt after. LC-Body is based on it. It takes every setting from Normal, until you change it: the font is now Calibri and the size 11, but 8 pt after is still there",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      }
+     },
+     "after": "<p>LC-Body took the new color from Normal, but it kept its own font and size.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: click in Normal text first",
+      "note": "Before you make a new style, put your cursor in normal text. Then the box does not start with the look of a heading."
+     },
+     "remember": [
+      "Base the new style on Normal, and type its name exactly.",
+      "Then set everything in the table, one column at a time."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Normal has 8 pt after. You make a style based on Normal and change only the font. How much space does it have after it?",
+     "options": [
+      "8 pt",
+      "0 pt",
+      "6 pt",
+      "12 pt"
+     ],
+     "answer": 0,
+     "explain": "The spacing comes from Normal, because you did not change it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To make your own style, click",
+      "[[New Style]].",
+      "Set Style based on to",
+      "[[Normal]]."
+     ],
+     "extra": [
+      "Heading 1",
+      "Replace"
+     ],
+     "explain": "Type the name exactly as the task shows it."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong name",
+     "html": "<p>The task asked for a style called <strong>LC-Subhead</strong>: Arial, 14 pt, bold and italic. Somebody made <strong>Lc subhead</strong>.</p><p>Make a style with the right name and settings, and use it for both subheadings.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-Lc_subhead"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "st:x-Lc_subhead"
+       },
+       "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-Lc_subhead": {
+        "l": "b i f:arial s:14",
+        "f": ""
+       }
+      }
+     },
+     "hint": "Click in The long hall first. Then the New Style box starts with the right look, and you only have to correct the name. Set Style based on to Normal.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "There is a style LC-Subhead with the right look",
+       "fail": "The style LC-Subhead {got}.",
+       "style": "LC-Subhead",
+       "is": {
+        "font": "Arial",
+        "size": 14,
+        "bold": true,
+        "italic": true,
+        "underline": false
+       },
+       "base": "Normal"
+      },
+      {
+       "type": "style_used",
+       "label": "Both subheadings have the style LC-Subhead",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Subhead",
+       "on": [
+        "The long hall",
+        "The workshop"
+       ]
+      }
+     ],
+     "solution": [
+      "Click in The long hall. Click New Style.",
+      "Name: LC-Subhead. Style based on: Normal. Check: Arial, 14, Bold, Italic. Click OK.",
+      "Click in “The long hall”, “The workshop”. Choose the style LC-Subhead."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead"
+       },
+       "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup."
+      ],
+      "styles": {
+       "x-Lc_subhead": {
+        "l": "b i f:arial s:14",
+        "f": ""
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": ""
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two new styles",
+     "html": "<p>Create these two styles. Base both on <strong>Normal</strong>.</p><ul><li><strong>TR-Head</strong>: Times New Roman, 18 pt, bold</li><li><strong>TR-Text</strong>: Calibri, 11 pt, no enhancement</li></ul><p>Use <strong>TR-Head</strong> for the first line and <strong>TR-Text</strong> for the paragraph.</p>",
+     "doc": {
+      "paras": [
+       "The river tram",
+       "An electric tram ran beside the river until 1951. One of its bells is now in the museum."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ]
+     },
+     "hint": "Click in the first line, then New Style. Then click in the paragraph and make the second style.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "TR-Head is Times New Roman, 18 pt, bold",
+       "fail": "The style TR-Head {got}.",
+       "style": "TR-Head",
+       "is": {
+        "font": "Times New Roman",
+        "size": 18,
+        "bold": true,
+        "italic": false,
+        "underline": false
+       },
+       "base": "Normal"
+      },
+      {
+       "type": "style_def",
+       "label": "TR-Text is Calibri, 11 pt, no enhancement",
+       "fail": "The style TR-Text {got}.",
+       "style": "TR-Text",
+       "is": {
+        "font": "Calibri",
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "underline": false
+       },
+       "base": "Normal"
+      },
+      {
+       "type": "style_used",
+       "label": "The first line has TR-Head",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "TR-Head",
+       "on": [
+        "The river tram"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "The paragraph has TR-Text",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "TR-Text",
+       "on": [
+        "An electric tram"
+       ],
+       "only": true
+      }
+     ],
+     "solution": [
+      "Click in the first line. New Style: TR-Head, based on Normal, Times New Roman, 18, Bold.",
+      "Click in the paragraph. New Style: TR-Text, based on Normal, Calibri, 11."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The river tram",
+        "look": "b f:times s:18",
+        "f": "st:x-TR-Head"
+       },
+       {
+        "t": "An electric tram ran beside the river until 1951. One of its bells is now in the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-TR-Text"
+       }
+      ],
+      "styles": {
+       "x-TR-Head": {
+        "l": "b f:times s:18",
+        "f": ""
+       },
+       "x-TR-Text": {
+        "l": "f:calibri s:11",
+        "f": ""
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "alignment-and-spacing-in-a-style",
+   "title": "Alignment and Spacing in a Style",
+   "summary": "Put the paragraph settings into the style, with exact numbers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More than fonts",
+     "html": "<p>A style also knows where the text goes and how much space it has.</p><!--term--><!--term--><ol><li>Click <strong>Modify Style</strong> &gt; <strong>LC-Body</strong>.</li><li>Set <strong>Alignment</strong> to <strong>Justified</strong>, <strong>Line spacing</strong> to <strong>1.5</strong> and <strong>After</strong> to <strong>6</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Paragraph box",
+       "say": "The box with exact alignment, indents and spacing. In a style, open it with Format &gt; Paragraph."
+      },
+      {
+       "word": "Multiple",
+       "say": "A kind of line spacing where you type the number yourself, such as 1.5 or 1.25."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/line-spacing-in-points.svg",
+      "alt": "Two paragraphs with their spacing. Before is the space above a paragraph, After is the space below it, and line spacing is the space between the lines inside it. Multiple 1 is single, 1.5 is one and a half lines, 2 is double",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": ""
+       }
+      }
+     },
+     "after": "<p>Both paragraphs changed. You did not have to select anything.</p>",
+     "word": {
+      "path": "Modify Style > Format > Paragraph",
+      "note": "Set <strong>Line spacing</strong> to <strong>Multiple</strong> and type the number at <strong>At</strong>. Our page shows the same settings in one box."
+     },
+     "cheat": [
+      {
+       "code": "Format > Paragraph",
+       "say": "Alignment and spacing inside a style"
+      },
+      {
+       "code": "Multiple 1.5",
+       "say": "One and a half lines"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The table says: single line spacing. Which number is that?",
+     "options": [
+      "1",
+      "0",
+      "1.15",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "Single is 1. Word's Normal style often has another number, such as 1.15 or 1.16, so you have to change it."
+    },
+    {
+     "type": "learn",
+     "title": "Before and after",
+     "html": "<p>The space <strong>before</strong> a subheading is often bigger than the space <strong>after</strong> it. Then the subheading stays close to its own text.</p><ol><li>Click <strong>Modify Style</strong> &gt; <strong>LC-Subhead</strong>.</li><li>Set <strong>Before</strong> to <strong>12</strong> and <strong>After</strong> to <strong>6</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead sa:12"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead sa:12"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "sa:12"
+       }
+      }
+     },
+     "after": "<p>Now it is easy to see which text belongs to which subheading.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: every setting counts",
+      "note": "One wrong setting can cost the mark for the style. Go through the table from left to right, and check the box again before you click OK."
+     },
+     "remember": [
+      "Set alignment and spacing inside the style, with Format &gt; Paragraph.",
+      "Type the numbers from the table. Do not choose the nearest one in the list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A style has 0 pt before and 0 pt after. You press Enter between two paragraphs. How much space is between them?",
+     "options": [
+      "No extra space",
+      "One empty line",
+      "8 pt",
+      "One and a half lines"
+     ],
+     "answer": 0,
+     "explain": "Enter starts a new paragraph. The space between paragraphs comes only from Before and After."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "In a style, open Format and",
+      "then [[Paragraph]].",
+      "Double line spacing is",
+      "Multiple [[2]]."
+     ],
+     "extra": [
+      "Border",
+      "1"
+     ],
+     "explain": "Single is 1, and one and a half is 1.5."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: spacing by hand",
+     "html": "<p>LC-Body should have <strong>6 pt after</strong> and line spacing <strong>1.5</strong>. Somebody pressed <kbd>Enter</kbd> to make gaps instead.</p><ol><li>Change the style <strong>LC-Body</strong>.</li><li>Delete the empty lines.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body ls:1 sa:0"
+       },
+       {
+        "t": "",
+        "f": "st:x-LC-Body ls:1 sa:0"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body ls:1 sa:0"
+       },
+       {
+        "t": "",
+        "f": "st:x-LC-Body ls:1 sa:0"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body ls:1 sa:0"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "ls:1 sa:0"
+       }
+      },
+      "marks": true
+     },
+     "hint": "Click Modify Style, LC-Body. Then click on each empty line and press Backspace.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "LC-Body has line spacing 1.5 and 6 pt after",
+       "fail": "The style LC-Body {got}.",
+       "style": "LC-Body",
+       "is": {
+        "line": 1.5,
+        "after": 6,
+        "before": 0
+       }
+      },
+      {
+       "type": "no_blank_lines",
+       "label": "There are no empty lines between the paragraphs",
+       "fail": "Your page has {got} empty line(s). Click on the empty line and press Backspace."
+      }
+     ],
+     "solution": [
+      "Click Modify Style, LC-Body. Line spacing 1.5, After 6. Click OK.",
+      "Click on each empty line and press Backspace."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body ls:1.5 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body ls:1.5 sa:6"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "ls:1.5 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish three styles",
+     "html": "<p>The fonts are right already. Add the paragraph settings from the table to the three styles.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">LC-Title</th><td>serif (Georgia)</td><td>24 pt</td><td>centered</td><td>bold</td><td>1</td><td>0 pt</td><td>12 pt</td></tr><tr><th scope=\"row\">LC-Subhead</th><td>sans serif (Arial)</td><td>14 pt</td><td>left</td><td>bold, italic</td><td>1</td><td>12 pt</td><td>6 pt</td></tr><tr><th scope=\"row\">LC-Body</th><td>sans serif (Calibri)</td><td>11 pt</td><td>justified</td><td>none</td><td>1.5</td><td>0 pt</td><td>6 pt</td></tr></tbody></table></div>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body"
+       },
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": ""
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": ""
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": ""
+       }
+      }
+     },
+     "hint": "Click Modify Style and choose the first style. Go through the table from left to right. Then do the next style.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "The style LC-Title matches the table",
+       "fail": "The style LC-Title {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LC-Title",
+       "is": {
+        "font": "Georgia",
+        "size": 24,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "center",
+        "line": 1.0,
+        "before": 0.0,
+        "after": 12.0
+       }
+      },
+      {
+       "type": "style_def",
+       "label": "The style LC-Subhead matches the table",
+       "fail": "The style LC-Subhead {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LC-Subhead",
+       "is": {
+        "font": "Arial",
+        "size": 14,
+        "bold": true,
+        "italic": true,
+        "underline": false,
+        "caps": false,
+        "align": "left",
+        "line": 1.0,
+        "before": 12.0,
+        "after": 6.0
+       }
+      },
+      {
+       "type": "style_def",
+       "label": "The style LC-Body matches the table",
+       "fail": "The style LC-Body {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LC-Body",
+       "is": {
+        "font": "Calibri",
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "justify",
+        "line": 1.5,
+        "before": 0.0,
+        "after": 6.0
+       }
+      }
+     ],
+     "solution": [
+      "Modify Style, LC-Title: Centered, line spacing 1, After 12.",
+      "Modify Style, LC-Subhead: Left, line spacing 1, Before 12, After 6.",
+      "Modify Style, LC-Body: Justified, line spacing 1.5, After 6."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "modify-a-style",
+   "title": "Modify a Style to Match the Table",
+   "summary": "Change a style so that it has everything in the table, and nothing more.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Change the style, not the text",
+     "html": "<p>Sometimes the document has a style already, but its settings are wrong. Do not touch the text. Change the style.</p><!--term--><ol><li>Click <strong>Modify Style</strong> &gt; <strong>HS-Head</strong>.</li><li>The table says: 16 pt, bold, left. Turn off <strong>Underline</strong>, set the color to <strong>Automatic</strong> and the alignment to <strong>Left</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Modify Style",
+       "say": "The box that changes a style. All text with that style changes too."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Tickets",
+        "look": "b u f:times s:16 c:red",
+        "f": "st:x-HS-Head al:right sa:0"
+       },
+       "Adults pay six pounds.",
+       {
+        "t": "Food",
+        "look": "b u f:times s:16 c:red",
+        "f": "st:x-HS-Head al:right sa:0"
+       },
+       "The station cafe opens at noon."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-HS-Head": {
+        "l": "b u f:times s:16 c:red",
+        "f": "al:right sa:0"
+       }
+      }
+     },
+     "after": "<p>Both headings changed together, because they have the same style.</p>",
+     "word": {
+      "mouse": "Right-click the style in the Styles gallery, then click <strong>Modify</strong>",
+      "note": "For All caps, choose <strong>Format</strong> &gt; <strong>Font</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Right-click a style > Modify",
+       "say": "Changes the style everywhere"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The table does not say anything about color. The style is red. What do you do?",
+     "options": [
+      "Set the color to Automatic",
+      "Leave it red",
+      "Make the text bold",
+      "Delete the style"
+     ],
+     "answer": 0,
+     "explain": "The style should have only what the table says. If the task does not name a color, use Automatic (black)."
+    },
+    {
+     "type": "learn",
+     "title": "All caps is a setting",
+     "html": "<p>Some tables ask for <strong>all capitals</strong>. Do not type the text again.</p><!--term--><ol><li>Click <strong>Modify Style</strong> &gt; <strong>HS-Head</strong> and tick <strong>All caps</strong>.</li><li>Click <strong>OK</strong>. Then open the box again and take the tick away.</li></ol>",
+     "terms": [
+      {
+       "word": "All caps",
+       "say": "Shows every letter as a capital letter, and keeps the words you typed."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Tickets",
+        "look": "b f:times s:16",
+        "f": "st:x-HS-Head sa:6"
+       },
+       "Adults pay six pounds."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-HS-Head": {
+        "l": "b f:times s:16",
+        "f": "sa:6"
+       }
+      }
+     },
+     "after": "<p>The word was always <strong>Tickets</strong>. Only its look changed, so nothing can be typed wrong.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: compare before you click OK",
+      "note": "Put the task beside the box. Read the table and the box together, setting by setting, and look for something extra."
+     },
+     "cheat": [
+      {
+       "code": "Format > Font > All caps",
+       "say": "Capital letters as part of the style"
+      }
+     ],
+     "remember": [
+      "Modify the style, not the text.",
+      "Take away every setting that is not in the table."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A style is bold and italic. The table says: enhancement bold. What must you change?",
+     "options": [
+      "Turn italic off",
+      "Turn bold off",
+      "Turn underline on",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Bold is right. Italic is not in the table, so it has to go."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[Modify]] the style, not the text.",
+      "A setting that is not in the",
+      "table must be [[off]]."
+     ],
+     "extra": [
+      "Copy",
+      "red"
+     ],
+     "explain": "Check the enhancement and the color every time."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too many settings",
+     "html": "<p>Correct the style <strong>HS-Head</strong>, so that it matches this row exactly:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">HS-Head</th><td>serif (Times New Roman)</td><td>16 pt</td><td>left</td><td>bold, all caps</td><td>1.15</td><td>0 pt</td><td>6 pt</td></tr></tbody></table></div>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tickets",
+        "look": "b u f:times s:16 c:red",
+        "f": "st:x-HS-Head al:right sa:0"
+       },
+       "Adults pay six pounds.",
+       {
+        "t": "Opening times",
+        "look": "b u f:times s:16 c:red",
+        "f": "st:x-HS-Head al:right sa:0"
+       },
+       "The museum opens at ten."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-HS-Head": {
+        "l": "b u f:times s:16 c:red",
+        "f": "al:right sa:0"
+       }
+      }
+     },
+     "hint": "Five settings are wrong: underline, all caps, the color, the alignment and the space after.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "The style HS-Head matches the table",
+       "fail": "The style HS-Head {got}. Use Modify Style and compare every setting with the table.",
+       "style": "HS-Head",
+       "is": {
+        "font": "Times New Roman",
+        "size": 16,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "caps": true,
+        "align": "left",
+        "line": 1.15,
+        "before": 0.0,
+        "after": 6.0
+       }
+      },
+      {
+       "type": "style_def",
+       "label": "The color is Automatic",
+       "fail": "The style HS-Head {got}.",
+       "style": "HS-Head",
+       "is": {
+        "colour": "Automatic"
+       }
+      },
+      {
+       "type": "style_used",
+       "label": "Both headings still have the style",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "HS-Head",
+       "on": [
+        "Tickets",
+        "Opening times"
+       ]
+      }
+     ],
+     "solution": [
+      "Modify Style, HS-Head. Underline off, All caps on, Color Automatic, Alignment Left, After 6. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Tickets",
+        "look": "b ac f:times s:16",
+        "f": "st:x-HS-Head sa:6"
+       },
+       "Adults pay six pounds.",
+       {
+        "t": "Opening times",
+        "look": "b ac f:times s:16",
+        "f": "st:x-HS-Head sa:6"
+       },
+       "The museum opens at ten."
+      ],
+      "styles": {
+       "x-HS-Head": {
+        "l": "b ac f:times s:16",
+        "f": "sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two styles to correct",
+     "html": "<p>Change the two styles so that they match the table. Do not format any text by hand.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">LC-Title</th><td>serif (Georgia)</td><td>24 pt</td><td>centered</td><td>bold</td><td>1</td><td>0 pt</td><td>12 pt</td></tr><tr><th scope=\"row\">LC-Body</th><td>sans serif (Calibri)</td><td>11 pt</td><td>justified</td><td>none</td><td>1.25</td><td>0 pt</td><td>6 pt</td></tr></tbody></table></div>",
+     "doc": {
+      "paras": [
+       {
+        "t": "A Day at the Museum",
+        "look": "i f:arial s:24",
+        "f": "st:x-LC-Title sa:12"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "i f:calibri s:12",
+        "f": "st:x-LC-Body al:center ls:1 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "i f:calibri s:12",
+        "f": "st:x-LC-Body al:center ls:1 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "i f:arial s:24",
+        "f": "sa:12"
+       },
+       "x-LC-Body": {
+        "l": "i f:calibri s:12",
+        "f": "al:center ls:1 sa:6"
+       }
+      }
+     },
+     "hint": "Multiple can have two decimals: type 1.25.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "The style LC-Title matches the table",
+       "fail": "The style LC-Title {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LC-Title",
+       "is": {
+        "font": "Georgia",
+        "size": 24,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "center",
+        "line": 1.0,
+        "before": 0.0,
+        "after": 12.0
+       }
+      },
+      {
+       "type": "style_def",
+       "label": "The style LC-Body matches the table",
+       "fail": "The style LC-Body {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LC-Body",
+       "is": {
+        "font": "Calibri",
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "justify",
+        "line": 1.25,
+        "before": 0.0,
+        "after": 6.0
+       }
+      },
+      {
+       "type": "style_used",
+       "label": "The title still has LC-Title",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Title",
+       "on": [
+        "A Day"
+       ]
+      }
+     ],
+     "solution": [
+      "Modify Style, LC-Title: Georgia, Bold on, Italic off, Centered, line spacing 1.",
+      "Modify Style, LC-Body: size 11, Italic off, Justified, line spacing 1.25."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "A Day at the Museum",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.25 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.25 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.25 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "apply-styles",
+   "title": "Apply Styles and Find the Wrong Ones",
+   "summary": "Give every paragraph its style, and find text that only looks right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Click, then choose",
+     "html": "<p>The styles are ready. Now every paragraph needs the right one.</p><!--term--><ol><li>Click in the title. Click <strong>Styles</strong> &gt; <strong>LC-Title</strong>.</li><li>Do the same for the rest: <strong>LC-Subhead</strong> for the short line, <strong>LC-Body</strong> for the paragraphs.</li></ol>",
+     "terms": [
+      {
+       "word": "Apply a style",
+       "say": "To give a style to a paragraph."
+      }
+     ],
+     "doc": {
+      "paras": [
+       "Larkmere Clock Museum",
+       "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+       "The long hall",
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "after": "<p>You do not have to select the whole paragraph. One click in it is enough.</p>",
+     "word": {
+      "path": "Home > Styles",
+      "note": "Click anywhere in the paragraph first. You do not have to select all of it."
+     },
+     "cheat": [
+      {
+       "code": "Click, then choose a style",
+       "say": "The whole paragraph gets it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How much text do you have to select before you apply a paragraph style?",
+     "options": [
+      "Nothing: click in the paragraph",
+      "The first word",
+      "Every line of the paragraph",
+      "The whole document"
+     ],
+     "answer": 0,
+     "explain": "A paragraph style always works on the whole paragraph."
+    },
+    {
+     "type": "learn",
+     "title": "It only looks right",
+     "html": "<p>Two headings can look the same, although only one has the style.</p><!--term--><ol><li>Click in <strong>The long hall</strong> and read the button <strong>Style</strong>.</li><li>Click in <strong>The workshop</strong>. What does the button say now?</li></ol>",
+     "terms": [
+      {
+       "word": "Formatting by hand",
+       "say": "A look that you give to text yourself, without changing its style."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/style-or-by-hand.svg",
+      "alt": "Two paragraphs that look the same. The first has the style LC-Subhead. The second is Normal text that somebody made bold by hand. After the style changes to dark red, only the first one changes",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "sb:12 sa:6 ls:1"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "after": "<p>The workshop is <strong>Normal</strong>. If the style changes later, this heading stays as it was.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: check at the end",
+      "note": "Click in each heading and each paragraph, and read the style name on the Home tab. One missed paragraph can cost the mark."
+     },
+     "remember": [
+      "Click in the paragraph, then choose the style.",
+      "Check every heading and every paragraph from the first page to the last."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A heading was made bold and 14 pt by hand. LC-Subhead changes from 14 pt to 16 pt. What size is the heading?",
+     "options": [
+      "14 pt",
+      "16 pt",
+      "12 pt",
+      "30 pt"
+     ],
+     "answer": 0,
+     "explain": "It does not have the style, so the style cannot change it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To see the style, click in the",
+      "paragraph and look at the",
+      "[[Home]] tab.",
+      "Text made bold by hand is still",
+      "[[Normal]]."
+     ],
+     "extra": [
+      "Insert",
+      "LC-Title"
+     ],
+     "explain": "Check every paragraph, not only the first page."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: wrong styles",
+     "html": "<p>Three paragraphs have the wrong style, or no style at all. Find them and correct them.</p><p>Subheadings: <strong>LC-Subhead</strong>. Long paragraphs: <strong>LC-Body</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "sb:12 sa:6 ls:1"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       "The garden",
+       "The garden has a sundial. On a clear day it is only four minutes wrong."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "hint": "Click in each line and look at the button Style. The workshop looks right, but is it?",
+     "checks": [
+      {
+       "type": "style_used",
+       "label": "Only the title has LC-Title",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Title",
+       "on": [
+        "Larkmere Clock Museum"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "All three subheadings have LC-Subhead",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Subhead",
+       "on": [
+        "The long hall",
+        "The workshop",
+        "The garden"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "All four paragraphs have LC-Body",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Body",
+       "on": [
+        "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "The garden has"
+       ],
+       "only": true
+      }
+     ],
+     "solution": [
+      "Click in “The workshop”, “The garden”. Choose the style LC-Subhead.",
+      "Click in the last paragraph. Choose the style LC-Body."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The workshop",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In the workshop you can watch Imani Bello repair clocks that are older than the station. She keeps the smallest wheels in a tea cup.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "The garden",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "The garden has a sundial. On a clear day it is only four minutes wrong.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: style the whole page",
+     "html": "<p>Apply the styles to every paragraph.</p><ul><li>Title: <strong>LC-Title</strong></li><li>Three subheadings: <strong>LC-Subhead</strong></li><li>All other text: <strong>LC-Body</strong></li></ul>",
+     "doc": {
+      "paras": [
+       "Clock Repair Day",
+       "Bring your clock",
+       "You can bring one clock or watch. Please do not bring clocks that are taller than you are.",
+       "What it costs",
+       "Looking at your clock is free. If we repair it, you pay only for the new parts.",
+       "Where to go",
+       "Go to the blue door behind the station. There is a bell, and it works."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "hint": "Tip: press Ctrl + A, give everything LC-Body, and then change the four short lines.",
+     "checks": [
+      {
+       "type": "style_used",
+       "label": "The title has LC-Title",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Title",
+       "on": [
+        "Clock Repair Day"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "The subheadings have LC-Subhead",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Subhead",
+       "on": [
+        "Bring your clock",
+        "What it costs",
+        "Where to go"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "The paragraphs have LC-Body",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LC-Body",
+       "on": [
+        "You can bring",
+        "Looking at",
+        "Go to the blue"
+       ],
+       "only": true
+      }
+     ],
+     "solution": [
+      "Click in “You can bring”, “Looking at”, “Go to the blue”. Choose the style LC-Body.",
+      "Click in “Bring your clock”, “What it costs”, “Where to go”. Choose the style LC-Subhead.",
+      "Click in “Clock Repair Day”. Choose the style LC-Title."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock Repair Day",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Bring your clock",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "You can bring one clock or watch. Please do not bring clocks that are taller than you are.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "What it costs",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Looking at your clock is free. If we repair it, you pay only for the new parts.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "Where to go",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Go to the blue door behind the station. There is a bell, and it works.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "show-your-styles",
+   "title": "Evidence: Show Your Styles",
+   "summary": "Take the screenshots that prove your styles are there and are right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The list of styles",
+     "html": "<p>The examiner cannot click in your document. So the task can ask you to show your styles in a <strong>list</strong>, or to show the <strong>settings</strong> of one style.</p><!--term--><ol><li>Click the button <strong>Style</strong> to open the list. Do not choose anything.</li><li>Click <strong>Screenshot</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Styles pane",
+       "say": "The list of styles at the side of the Word window."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select",
+       "snip"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "after": "<p>In Word, open the Styles pane with the small arrow in the corner of the Styles group.</p>",
+     "word": {
+      "path": "Home > Styles (small arrow)",
+      "win": "Ctrl + Shift + Alt + S",
+      "note": "Then take the screenshot with <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> and paste it into your Evidence Document."
+     },
+     "cheat": [
+      {
+       "code": "Styles pane",
+       "say": "Shows the names of all your styles"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a screenshot of the Styles pane prove?",
+     "options": [
+      "The styles are there, with the right names",
+      "The text has no spelling mistakes",
+      "The file was saved as .docx",
+      "The page has two columns"
+     ],
+     "answer": 0,
+     "explain": "It shows the names. To prove the settings, show the Modify Style box."
+    },
+    {
+     "type": "learn",
+     "title": "The settings of one style",
+     "html": "<p>To prove the settings, open the box of the style.</p><!--term--><ol><li>Click <strong>Modify Style</strong> &gt; <strong>LC-Title</strong>.</li><li>Click <strong>Screenshot</strong> while the box is open.</li><li>Click <strong>Cancel</strong>, because you do not want to change anything.</li></ol>",
+     "terms": [
+      {
+       "word": "Manage Styles",
+       "say": "The box that shows every setting of a style. It is good for evidence."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Larkmere Clock Museum",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "The museum is in an old station by the river. It has more than three hundred clocks, and most of them still work.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select",
+       "snip"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "after": "<p>Some tasks tell you to show the <strong>Manage Styles</strong> box. It has all the settings in one text.</p>",
+     "word": {
+      "path": "Styles pane > Manage Styles > Edit",
+      "note": "Choose the style in the list. The box shows all its settings in words."
+     },
+     "cheat": [
+      {
+       "code": "Manage Styles",
+       "say": "Shows all the settings of a style"
+      }
+     ],
+     "remember": [
+      "Open the box first, then take the screenshot.",
+      "The name and the settings of the style must be easy to read."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You close the Modify Style box and then take the screenshot. What is missing?",
+     "options": [
+      "The settings of the style",
+      "The text of the document",
+      "The name of the file",
+      "The page number"
+     ],
+     "answer": 0,
+     "explain": "The box must be open. Otherwise the screenshot shows only the page."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Open the [[box]] first, then take",
+      "the [[screenshot]].",
+      "Paste it into your Evidence",
+      "Document."
+     ],
+     "extra": [
+      "file",
+      "margin"
+     ],
+     "explain": "Put a short label under each screenshot."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: evidence too early",
+     "html": "<p>The screenshot was taken before the style was finished: <strong>LC-Subhead</strong> is not italic yet.</p><ol><li>Change <strong>LC-Subhead</strong>: Arial, 14 pt, bold <strong>and italic</strong>.</li><li>Then open its box again and take a <strong>Screenshot</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The long hall",
+        "look": "b f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "tools": [
+       "styles",
+       "select",
+       "snip"
+      ],
+      "styles": {
+       "x-LC-Subhead": {
+        "l": "b f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       }
+      }
+     },
+     "hint": "Click OK to keep the change. Then open Modify Style once more for the screenshot.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "The style LC-Subhead matches the table",
+       "fail": "The style LC-Subhead {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LC-Subhead",
+       "is": {
+        "font": "Arial",
+        "size": 14,
+        "bold": true,
+        "italic": true,
+        "underline": false,
+        "caps": false,
+        "align": "left",
+        "line": 1.0,
+        "before": 12.0,
+        "after": 6.0
+       }
+      },
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the box of LC-Subhead",
+       "fail": "Your evidence {got}. Open the box, then click Screenshot before you click OK.",
+       "has": "Modify Style: LC-Subhead"
+      }
+     ],
+     "solution": [
+      "Modify Style, LC-Subhead: turn Italic on. Click OK.",
+      "Open Modify Style, LC-Subhead again. Click Screenshot, then Cancel."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The long hall",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       "Forty tall clocks stand in two rows in the long hall. At twelve every day they strike together, and visitors stop to listen."
+      ],
+      "styles": {
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       }
+      },
+      "jobs": {
+       "snips": [
+        "Modify Style: LC-Subhead"
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make it and prove it",
+     "html": "<ol><li>Create the style <strong>LC-Table</strong>, based on <strong>Normal</strong>: Calibri, 10 pt, left, no enhancement, line spacing 1, 0 pt before and 0 pt after.</li><li>Take a screenshot of its settings: open <strong>Modify Style</strong> &gt; <strong>LC-Table</strong>.</li><li>Take a screenshot of the list <strong>Styles</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Ticket prices",
+       "Adult 6.00",
+       "Child free"
+      ],
+      "tools": [
+       "styles",
+       "select",
+       "snip"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "hint": "Click in the line Adult 6.00 and make the style. The space after is 8 in Normal, so type 0.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "The style LC-Table matches the table",
+       "fail": "The style LC-Table {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LC-Table",
+       "is": {
+        "font": "Calibri",
+        "size": 10,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "left",
+        "line": 1.0,
+        "before": 0.0,
+        "after": 0.0
+       },
+       "base": "Normal"
+      },
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the settings of LC-Table",
+       "fail": "Your evidence {got}. Open the box, then click Screenshot before you click OK.",
+       "has": "Modify Style: LC-Table"
+      },
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the list Styles",
+       "fail": "Your evidence {got}. Open the box, then click Screenshot before you click OK.",
+       "has": "Styles"
+      }
+     ],
+     "solution": [
+      "New Style: LC-Table, based on Normal, Calibri, 10, Left, line spacing 1, Before 0, After 0.",
+      "Open Modify Style, LC-Table. Click Screenshot, then Cancel.",
+      "Open Styles. Click Screenshot."
+     ],
+     "finish": {
+      "paras": [
+       "Ticket prices",
+       {
+        "t": "Adult 6.00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0"
+       },
+       "Child free"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      },
+      "jobs": {
+       "snips": [
+        "Modify Style: LC-Table",
+        "Styles"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-exam-task",
+   "title": "Section 2 Quiz and Exam Task",
+   "summary": "Check what you know, then set up the house style for Pinewood Treehouses.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first seven lessons. Now you can:</p><ul><li>say why companies use a house style</li><li>read a style table: serif, sans serif, points and enhancement</li><li>create a style based on Normal with the exact name</li><li>modify a style so that it has only what the table says</li><li>find text with the wrong style, and show evidence of your styles</li></ul><p>This lesson has a short quiz and an exam-style task.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a house style?",
+     "options": [
+      "Rules for how a company's documents look",
+      "A drawing of a building",
+      "A font with no feet",
+      "A file type for documents"
+     ],
+     "answer": 0,
+     "explain": "It covers things such as fonts, sizes, colors and spacing."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which font is a serif font?",
+     "options": [
+      "Times New Roman",
+      "Arial",
+      "Calibri",
+      "Verdana"
+     ],
+     "answer": 0,
+     "explain": "Its letters have small feet."
+    },
+    {
+     "type": "quiz",
+     "ask": "If the table says that the enhancement is none, bold must be off.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Italic and underline must be off too."
+    },
+    {
+     "type": "quiz",
+     "ask": "You make a new style and do not change the spacing. Where does the spacing come from?",
+     "options": [
+      "The style it is based on",
+      "The last document you opened",
+      "The printer",
+      "The size of the page"
+     ],
+     "answer": 0,
+     "explain": "That is why you check every setting, also the ones you did not touch."
+    },
+    {
+     "type": "quiz",
+     "ask": "A heading that was made bold by hand changes when you modify the heading style.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Only text that has the style changes."
+    },
+    {
+     "type": "quiz",
+     "ask": "Line spacing one and a half lines is ...",
+     "options": [
+      "Multiple 1.5",
+      "Multiple 1",
+      "Multiple 2",
+      "6 pt after"
+     ],
+     "answer": 0,
+     "explain": "Single is 1 and double is 2."
+    },
+    {
+     "type": "quiz",
+     "ask": "The task wants evidence of the settings of a style. What do you show?",
+     "options": [
+      "The open Modify Style box",
+      "The first page of the document",
+      "The Save As box",
+      "The ruler"
+     ],
+     "answer": 0,
+     "explain": "The box shows the name and the settings together."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Create the style with",
+      "[[New Style]]. Change it later",
+      "with [[Modify]]."
+     ],
+     "extra": [
+      "Replace All",
+      "Print"
+     ],
+     "explain": "Never format the headings by hand."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Pinewood Treehouses",
+     "html": "<p>Pinewood is a small company with five treehouses. Its house style is in this table:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">TH-Title</th><td>serif (Times New Roman)</td><td>26 pt</td><td>centered</td><td>bold</td><td>1</td><td>0 pt</td><td>18 pt</td></tr><tr><th scope=\"row\">TH-Head</th><td>sans serif (Arial)</td><td>15 pt</td><td>left</td><td>italic, underline</td><td>1</td><td>10 pt</td><td>4 pt</td></tr><tr><th scope=\"row\">TH-Text</th><td>sans serif (Calibri)</td><td>11 pt</td><td>justified</td><td>none</td><td>1.2</td><td>0 pt</td><td>7 pt</td></tr></tbody></table></div><ol><li>Create the styles <strong>TH-Title</strong> and <strong>TH-Text</strong>, based on <strong>Normal</strong>. <em>(4 marks)</em></li><li>The style <strong>TH-Head</strong> is in the document already, but it is wrong. Modify it to match the table. <em>(2 marks)</em></li><li>Apply <strong>TH-Title</strong> to the title, <strong>TH-Head</strong> to the three subheadings and <strong>TH-Text</strong> to all other text. <em>(3 marks)</em></li><li>Take a screenshot of the settings of <strong>TH-Text</strong>. <em>(1 mark)</em></li><li>Save the document as <strong>TREEHOUSE</strong>, a <strong>Word Document</strong>, in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li></ol>",
+     "doc": {
+      "paras": [
+       "Sleep in the Trees",
+       "Pinewood has five treehouses in an old forest. Each one is six meters above the ground, and no two are the same.",
+       {
+        "t": "Getting up there",
+        "look": "b f:times s:18 c:green",
+        "f": "st:x-TH-Head al:center sa:0"
+       },
+       "Three houses have stairs, one has a ladder and one has a rope bridge. Tell us if you do not like high places.",
+       {
+        "t": "What to bring",
+        "look": "b f:times s:18 c:green",
+        "f": "st:x-TH-Head al:center sa:0"
+       },
+       "Bring a warm sleeping bag and a torch. We give you lamps, water and a basket with breakfast.",
+       {
+        "t": "Our neighbors",
+        "look": "b s:18"
+       },
+       "Owls, squirrels and one very old badger live near the houses. Please keep food inside, and close your door at night."
+      ],
+      "tools": [
+       "styles",
+       "select",
+       "snip",
+       "save"
+      ],
+      "styles": {
+       "x-TH-Head": {
+        "l": "b f:times s:18 c:green",
+        "f": "al:center sa:0"
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Click in normal text before you click New Style. One subheading only looks like the others: click in each one and read its style. Save last.",
+     "checks": [
+      {
+       "type": "style_def",
+       "label": "The style TH-Title matches the table",
+       "fail": "The style TH-Title {got}. Use Modify Style and compare every setting with the table.",
+       "style": "TH-Title",
+       "is": {
+        "font": "Times New Roman",
+        "size": 26,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "center",
+        "line": 1.0,
+        "before": 0.0,
+        "after": 18.0
+       },
+       "base": "Normal"
+      },
+      {
+       "type": "style_def",
+       "label": "The style TH-Text matches the table",
+       "fail": "The style TH-Text {got}. Use Modify Style and compare every setting with the table.",
+       "style": "TH-Text",
+       "is": {
+        "font": "Calibri",
+        "size": 11,
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "justify",
+        "line": 1.2,
+        "before": 0.0,
+        "after": 7.0
+       },
+       "base": "Normal"
+      },
+      {
+       "type": "style_def",
+       "label": "The style TH-Head matches the table",
+       "fail": "The style TH-Head {got}. Use Modify Style and compare every setting with the table.",
+       "style": "TH-Head",
+       "is": {
+        "font": "Arial",
+        "size": 15,
+        "bold": false,
+        "italic": true,
+        "underline": true,
+        "caps": false,
+        "align": "left",
+        "line": 1.0,
+        "before": 10.0,
+        "after": 4.0
+       }
+      },
+      {
+       "type": "style_def",
+       "label": "TH-Head has the color Automatic",
+       "fail": "The style TH-Head {got}.",
+       "style": "TH-Head",
+       "is": {
+        "colour": "Automatic"
+       }
+      },
+      {
+       "type": "style_used",
+       "label": "The title has TH-Title",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "TH-Title",
+       "on": [
+        "Sleep in the Trees"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "The three subheadings have TH-Head",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "TH-Head",
+       "on": [
+        "Getting up there",
+        "What to bring",
+        "Our neighbors"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "All other text has TH-Text",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "TH-Text",
+       "on": [
+        "Pinewood has five tr",
+        "Three houses have st",
+        "Bring a warm sleepin",
+        "Owls, squirrels and "
+       ],
+       "only": true
+      },
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the settings of TH-Text",
+       "fail": "Your evidence {got}. Open the box, then click Screenshot before you click OK.",
+       "has": "Modify Style: TH-Text"
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as TREEHOUSE.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type TREEHOUSE exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "TREEHOUSE",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Click in the title. New Style: TH-Title, based on Normal. Times New Roman, 26 pt, Bold, center, line spacing 1, 0 pt before, 18 pt after.",
+      "Click in the first paragraph. New Style: TH-Text, based on Normal. Calibri, 11 pt, no enhancement, justified, line spacing 1.2, 0 pt before, 7 pt after. Give the other paragraphs the same style.",
+      "Modify Style, TH-Head: Arial, 15 pt, Italic and Underline, left, line spacing 1, 10 pt before, 4 pt after, color Automatic. Click in Our neighbors and choose TH-Head.",
+      "Open Modify Style, TH-Text. Click Screenshot, then Cancel.",
+      "Click Save As. File name: TREEHOUSE. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Sleep in the Trees",
+        "look": "b f:times s:26",
+        "f": "st:x-TH-Title al:center ls:1 sa:18"
+       },
+       {
+        "t": "Pinewood has five treehouses in an old forest. Each one is six meters above the ground, and no two are the same.",
+        "look": "f:calibri s:11",
+        "f": "st:x-TH-Text al:justify ls:1.2 sa:7"
+       },
+       {
+        "t": "Getting up there",
+        "look": "i u f:arial s:15",
+        "f": "st:x-TH-Head ls:1 sb:10 sa:4"
+       },
+       {
+        "t": "Three houses have stairs, one has a ladder and one has a rope bridge. Tell us if you do not like high places.",
+        "look": "f:calibri s:11",
+        "f": "st:x-TH-Text al:justify ls:1.2 sa:7"
+       },
+       {
+        "t": "What to bring",
+        "look": "i u f:arial s:15",
+        "f": "st:x-TH-Head ls:1 sb:10 sa:4"
+       },
+       {
+        "t": "Bring a warm sleeping bag and a torch. We give you lamps, water and a basket with breakfast.",
+        "look": "f:calibri s:11",
+        "f": "st:x-TH-Text al:justify ls:1.2 sa:7"
+       },
+       {
+        "t": "Our neighbors",
+        "look": "i u f:arial s:15",
+        "f": "st:x-TH-Head ls:1 sb:10 sa:4"
+       },
+       {
+        "t": "Owls, squirrels and one very old badger live near the houses. Please keep food inside, and close your door at night.",
+        "look": "f:calibri s:11",
+        "f": "st:x-TH-Text al:justify ls:1.2 sa:7"
+       }
+      ],
+      "styles": {
+       "x-TH-Head": {
+        "l": "i u f:arial s:15",
+        "f": "ls:1 sb:10 sa:4"
+       },
+       "x-TH-Title": {
+        "l": "b f:times s:26",
+        "f": "al:center ls:1 sa:18"
+       },
+       "x-TH-Text": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:7"
+       }
+      },
+      "saved": {
+       "name": "TREEHOUSE",
+       "folder": "Paper 2",
+       "type": "docx"
+      },
+      "jobs": {
+       "snips": [
+        "Modify Style: TH-Text"
+       ]
+      }
+     },
+     "project": true,
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact names",
+      "note": "File names are checked letter by letter. If the task shows capital letters, type capital letters."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "html": "<p>Do the same task in the real program.</p><ol><li>Download the practice file and open it in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the five steps of the exam task above.</li><li>Open the Styles pane and look for your three styles in the list.</li></ol>",
+     "practice": true,
+     "after": "<p>Compare your document with the model answer. Click in its headings and paragraphs, and look at the styles.</p>"
+    }
+   ]
+  }
+ ]
+}

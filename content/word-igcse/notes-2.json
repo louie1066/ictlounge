@@ -1,0 +1,1386 @@
+{
+ "title": "Section 2 Notes: House Styles",
+ "summary": "Notes for Word for IGCSE ICT Section 2: what a house style is, how to read a style table, create a style based on Normal, set alignment and spacing in a style, modify and apply styles, and show evidence, with pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-house-style-is",
+   "lesson": "what-a-house-style-is",
+   "title": "What a house style is",
+   "intro": "<p>A <strong>house style</strong> is a set of rules for fonts, sizes, colors and spacing. A company uses it for all its documents. In Word, you follow a house style with <strong>styles</strong>.</p><p>Why companies use one:</p><ul><li>documents look consistent and professional</li><li>people recognize the company</li><li>it saves time, because nobody has to choose the look</li></ul>",
+   "terms": [
+    {
+     "term": "House style",
+     "say": "A set of rules for how all the documents of a company look."
+    },
+    {
+     "term": "Consistent",
+     "say": "The same everywhere, so that the parts of a document match."
+    }
+   ],
+   "steps": [
+    "Look at the rules of the house style.",
+    "Make one style for each kind of text.",
+    "Give every paragraph its style.",
+    "Do not format text by hand."
+   ],
+   "word": {
+    "exam": true,
+    "title": "Exam tip: a theory question too",
+    "note": "Learn two reasons why a company uses a house style, and one example of a rule, such as the same font for all headings."
+   },
+   "images": [
+    {
+     "src": "word-igcse/house-style-documents.svg",
+     "alt": "A guide, a letter and a poster with the same heading color, fonts and spacing. For the reader: it looks professional, it is easy to read, and you know who wrote it. For the company: everybody works in the same way, and it saves time",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Styles for a short page",
+    "intro": "<p>Give the first line <strong>LC-Title</strong> and the third line <strong>LC-Subhead</strong>.</p>",
+    "doc": {
+     "paras": [
+      "The museum bus",
+      "A small green bus drives from the bridge to the museum.",
+      "Stops",
+      "It stops at the market and at the school."
+     ],
+     "tools": [
+      "styles",
+      "select"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.5 sa:6"
+      }
+     }
+    },
+    "explain": [
+     "Click in the line.",
+     "Open <strong>Styles</strong> and choose the name.",
+     "The paragraphs get <strong>LC-Body</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making each heading bold by hand",
+     "why": "Sooner or later, one heading is different.",
+     "right": "Use the same style for all of them"
+    },
+    {
+     "wrong": "Using five fonts in one leaflet",
+     "why": "It does not look consistent.",
+     "right": "Follow the house style"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The title",
+     "task": "<p>Give the first line the style <strong>LC-Title</strong>.</p>",
+     "starter": {
+      "paras": [
+       "The museum bus",
+       "A small green bus drives from the bridge to the museum.",
+       "Stops",
+       "It stops at the market and at the school."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       "A small green bus drives from the bridge to the museum.",
+       "Stops",
+       "It stops at the market and at the school."
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in the first line. Choose LC-Title.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "The whole page",
+     "task": "<p>Give every line its style: <strong>LC-Title</strong>, <strong>LC-Subhead</strong> and <strong>LC-Body</strong>.</p>",
+     "starter": {
+      "paras": [
+       "The museum bus",
+       "A small green bus drives from the bridge to the museum.",
+       "Stops",
+       "It stops at the market and at the school."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "Stops",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "It stops at the market and at the school.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>First line: LC-Title.</li><li>Stops: LC-Subhead.</li><li>The two paragraphs: LC-Body.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A house style makes every document of a company look the same.",
+    "Use styles, not formatting by hand."
+   ]
+  },
+  {
+   "id": "read-a-style-table",
+   "lesson": "read-a-style-table",
+   "title": "Read a style table",
+   "intro": "<p>Each <strong>row</strong> of the table is one style. Each <strong>column</strong> is one setting. If the table says <strong>none</strong> or does not name a setting, that setting must be off.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">LC-Title</th><td>serif (Georgia)</td><td>24 pt</td><td>centered</td><td>bold</td><td>1</td><td>0 pt</td><td>12 pt</td></tr><tr><th scope=\"row\">LC-Subhead</th><td>sans serif (Arial)</td><td>14 pt</td><td>left</td><td>bold, italic</td><td>1</td><td>12 pt</td><td>6 pt</td></tr><tr><th scope=\"row\">LC-Body</th><td>sans serif (Calibri)</td><td>11 pt</td><td>justified</td><td>none</td><td>1.5</td><td>0 pt</td><td>6 pt</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Style specification",
+     "say": "The list of settings that a style must have, such as its font and size."
+    },
+    {
+     "term": "Serif font",
+     "say": "A font with small feet at the ends of its letters, such as Times New Roman."
+    },
+    {
+     "term": "Enhancement",
+     "say": "A change that makes text stand out, such as bold, italic or underline."
+    }
+   ],
+   "steps": [
+    "Find the row of the style.",
+    "Read the font: serif (small feet) or sans serif (no feet).",
+    "Read the size in points.",
+    "Read the alignment and the enhancement.",
+    "Read the line spacing, and the space before and after."
+   ],
+   "word": {
+    "exam": true,
+    "title": "Exam tip: every setting counts",
+    "note": "One wrong setting can cost the mark for the style. Go through the table from left to right, and check the box again before you click OK."
+   },
+   "images": [
+    {
+     "src": "word-igcse/read-a-style-table.svg",
+     "alt": "Serif letters have small feet and sans serif letters do not. Below, words from a style table and their meaning. 24 pt: the font size is 24. Enhancement bold: bold on, italic and underline off. Enhancement none: all three off. Line spacing 1.5: Multiple at 1.5. Space after 6 pt: After 6 pt",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From words to settings",
+    "intro": "<p>The table says: <strong>serif, 20 pt, centered, bold</strong>. Format the first line.</p>",
+    "doc": {
+     "paras": [
+      "Lost and Found",
+      "Ask at the desk."
+     ],
+     "tools": [
+      "select",
+      "font",
+      "biu",
+      "align"
+     ]
+    },
+    "explain": [
+     "Serif: choose <strong>Times New Roman</strong> or <strong>Georgia</strong>.",
+     "Choose the size <strong>20</strong>.",
+     "Click <strong>Center</strong> and <strong>B</strong>. Leave italic and underline off."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Choosing Arial for serif",
+     "why": "Arial has no feet. It is a sans serif font.",
+     "right": "Times New Roman or Georgia"
+    },
+    {
+     "wrong": "Leaving bold on when the table says none",
+     "why": "None means bold, italic and underline are off.",
+     "right": "Turn all three off"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Sans serif",
+     "task": "<p>Format the first line: sans serif (<strong>Arial</strong>), <strong>18 pt</strong>, <strong>underlined</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Lost and Found",
+       "Ask at the desk."
+      ],
+      "tools": [
+       "select",
+       "font",
+       "biu",
+       "align"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Lost and Found",
+        "m": [
+         [
+          14,
+          "u f:arial s:18"
+         ]
+        ]
+       },
+       "Ask at the desk."
+      ]
+     },
+     "explain": "<ol><li>Select the line. Arial, 18, U.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Serif and right",
+     "task": "<p>Format the second line: serif (<strong>Georgia</strong>), <strong>14 pt</strong>, <strong>italic</strong>, <strong>right</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Lost and Found",
+       "Ask at the desk."
+      ],
+      "tools": [
+       "select",
+       "font",
+       "biu",
+       "align"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Lost and Found",
+       {
+        "t": "Ask at the desk.",
+        "m": [
+         [
+          16,
+          "i f:georgia s:14"
+         ]
+        ],
+        "f": "al:right"
+       }
+      ]
+     },
+     "explain": "<ol><li>Select the line. Georgia, 14, I.</li><li>Click Align Right.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Read every column of the style table.",
+    "The word none means that you must turn bold, italic and underline off."
+   ]
+  },
+  {
+   "id": "create-a-style",
+   "lesson": "create-a-style",
+   "title": "Create a style based on Normal",
+   "intro": "<p>With <strong>New Style</strong> you make a style with your own name. It starts with all the settings of the style it is based on. <strong>Normal</strong> is the best start, because it is plain.</p>",
+   "terms": [
+    {
+     "term": "New Style",
+     "say": "The button that makes a style with a name of your own."
+    },
+    {
+     "term": "Style based on",
+     "say": "The style that a new style gets its first settings from."
+    }
+   ],
+   "steps": [
+    "Click in the paragraph that should have the style.",
+    "Open the Styles pane and click <strong>New Style</strong>.",
+    "Type the name exactly as in the task.",
+    "Set <strong>Style based on</strong> to <strong>Normal</strong>.",
+    "Set the font, size and enhancement. Click <strong>OK</strong>."
+   ],
+   "word": {
+    "path": "Home > Styles (small arrow) > New Style",
+    "win": "Ctrl + Shift + Alt + S (opens the Styles pane)",
+    "note": "The <strong>New Style</strong> button is at the bottom of the Styles pane. Type the name, then set <strong>Style based on</strong> to <strong>Normal</strong>. On a Mac, use <strong>Home</strong> &gt; <strong>Styles Pane</strong> &gt; <strong>New Style</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/new-style-box.svg",
+     "alt": "The box Create New Style from Formatting. 1, Name: LC-Title. 2, Style based on: Normal. 3, the font, the size and the letters B, I and U. 4, the Format button, which opens Paragraph",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-igcse/based-on-normal.svg",
+     "alt": "Normal is at the top with Aptos, 12 pt and 8 pt after. LC-Body is based on it. It takes every setting from Normal, until you change it: the font is now Calibri and the size 11, but 8 pt after is still there",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A style called MS-Head",
+    "intro": "<p>Make <strong>MS-Head</strong>: Georgia, 20 pt, bold, based on Normal.</p>",
+    "doc": {
+     "paras": [
+      "Museum shop",
+      "The shop sells maps, pens and very small clocks."
+     ],
+     "tools": [
+      "styles",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click in <strong>Museum shop</strong>, then <strong>New Style</strong>.",
+     "Type <strong>MS-Head</strong> and set the three things.",
+     "Click <strong>OK</strong>. The line has the new style."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the name Ms-head",
+     "why": "Capital letters count.",
+     "right": "Copy MS-Head letter by letter"
+    },
+    {
+     "wrong": "Basing a body style on Heading 1",
+     "why": "It brings a color and spacing that you do not want.",
+     "right": "Style based on: Normal"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One new style",
+     "task": "<p>Make the style <strong>MS-Head</strong>, based on Normal: <strong>Arial, 18 pt, bold</strong>. Use it for the first line.</p>",
+     "starter": {
+      "paras": [
+       "Museum shop",
+       "The shop sells maps, pens and very small clocks."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Museum shop",
+        "look": "b f:arial s:18",
+        "f": "st:x-MS-Head"
+       },
+       "The shop sells maps, pens and very small clocks."
+      ],
+      "styles": {
+       "x-MS-Head": {
+        "l": "b f:arial s:18",
+        "f": ""
+       }
+      }
+     },
+     "explain": "<ol><li>Click in the first line. New Style: MS-Head, Normal, Arial, 18, Bold.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "A style for the text",
+     "task": "<p>Make the style <strong>MS-Text</strong>, based on Normal: <strong>Times New Roman, 13 pt, italic</strong>. Use it for the paragraph.</p>",
+     "starter": {
+      "paras": [
+       "Museum shop",
+       "The shop sells maps, pens and very small clocks."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "Museum shop",
+       {
+        "t": "The shop sells maps, pens and very small clocks.",
+        "look": "i f:times s:13",
+        "f": "st:x-MS-Text"
+       }
+      ],
+      "styles": {
+       "x-MS-Text": {
+        "l": "i f:times s:13",
+        "f": ""
+       }
+      }
+     },
+     "explain": "<ol><li>Click in the paragraph. New Style: MS-Text, Normal, Times New Roman, 13, Italic.</li></ol><p>The size 13 is not in the list. You can type it.</p>"
+    }
+   ],
+   "remember": [
+    "Base the new style on Normal, and type its name exactly.",
+    "Then set everything in the table, one column at a time."
+   ]
+  },
+  {
+   "id": "alignment-and-spacing-in-a-style",
+   "lesson": "alignment-and-spacing-in-a-style",
+   "title": "Alignment and spacing in a style",
+   "intro": "<p>Alignment, line spacing and the space before and after are part of the style too. In Word they are in <strong>Format</strong> &gt; <strong>Paragraph</strong>.</p><ul><li>single = <strong>1</strong></li><li>one and a half = <strong>1.5</strong></li><li>double = <strong>2</strong></li></ul>",
+   "terms": [
+    {
+     "term": "Multiple",
+     "say": "A kind of line spacing where you type the number yourself, such as 1.5 or 1.25."
+    },
+    {
+     "term": "Paragraph box",
+     "say": "The box with exact alignment, indents and spacing. In a style, open it with Format &gt; Paragraph."
+    }
+   ],
+   "steps": [
+    "Open <strong>Modify Style</strong>.",
+    "Click <strong>Format</strong> &gt; <strong>Paragraph</strong>.",
+    "Choose the alignment.",
+    "Type the numbers for <strong>Before</strong> and <strong>After</strong>.",
+    "Set <strong>Line spacing</strong> to <strong>Multiple</strong> and type the number."
+   ],
+   "word": {
+    "path": "Modify Style > Format > Paragraph",
+    "note": "Set <strong>Line spacing</strong> to <strong>Multiple</strong> and type the number at <strong>At</strong>. Our page shows the same settings in one box."
+   },
+   "images": [
+    {
+     "src": "word-igcse/line-spacing-in-points.svg",
+     "alt": "Two paragraphs with their spacing. Before is the space above a paragraph, After is the space below it, and line spacing is the space between the lines inside it. Multiple 1 is single, 1.5 is one and a half lines, 2 is double",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "More space between lines",
+    "intro": "<p>Set the line spacing of <strong>MS-Text</strong> to <strong>2</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "A small green bus drives from the bridge to the museum.",
+       "look": "f:calibri s:11",
+       "f": "st:x-MS-Text"
+      },
+      {
+       "t": "It stops at the market and at the school.",
+       "look": "f:calibri s:11",
+       "f": "st:x-MS-Text"
+      }
+     ],
+     "tools": [
+      "styles",
+      "select"
+     ],
+     "styles": {
+      "x-MS-Text": {
+       "l": "f:calibri s:11",
+       "f": ""
+      }
+     }
+    },
+    "explain": [
+     "Click <strong>Modify Style</strong> &gt; <strong>MS-Text</strong>.",
+     "Type <strong>2</strong> at Line spacing and click <strong>OK</strong>.",
+     "Both paragraphs change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing Enter to make space",
+     "why": "The gap is then a whole line, not 6 pt.",
+     "right": "Set the space after in the style"
+    },
+    {
+     "wrong": "Leaving the 8 pt that came from Normal",
+     "why": "The table asks for another number.",
+     "right": "Type the number from the table, also when it is 0"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Space after",
+     "task": "<p>Change <strong>MS-Text</strong>: <strong>12 pt</strong> after.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-MS-Text"
+       },
+       {
+        "t": "It stops at the market and at the school.",
+        "look": "f:calibri s:11",
+        "f": "st:x-MS-Text"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-MS-Text": {
+        "l": "f:calibri s:11",
+        "f": ""
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-MS-Text sa:12"
+       },
+       {
+        "t": "It stops at the market and at the school.",
+        "look": "f:calibri s:11",
+        "f": "st:x-MS-Text sa:12"
+       }
+      ],
+      "styles": {
+       "x-MS-Text": {
+        "l": "f:calibri s:11",
+        "f": "sa:12"
+       }
+      }
+     },
+     "explain": "<ol><li>Modify Style, MS-Text: After 12.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Four settings",
+     "task": "<p>Change <strong>MS-Text</strong>: justified, line spacing <strong>1.5</strong>, <strong>3 pt</strong> before, <strong>9 pt</strong> after.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-MS-Text"
+       },
+       {
+        "t": "It stops at the market and at the school.",
+        "look": "f:calibri s:11",
+        "f": "st:x-MS-Text"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-MS-Text": {
+        "l": "f:calibri s:11",
+        "f": ""
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-MS-Text al:justify ls:1.5 sb:3 sa:9"
+       },
+       {
+        "t": "It stops at the market and at the school.",
+        "look": "f:calibri s:11",
+        "f": "st:x-MS-Text al:justify ls:1.5 sb:3 sa:9"
+       }
+      ],
+      "styles": {
+       "x-MS-Text": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sb:3 sa:9"
+       }
+      }
+     },
+     "explain": "<ol><li>Modify Style, MS-Text: Justified, 1.5, Before 3, After 9.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Set alignment and spacing inside the style, with Format &gt; Paragraph.",
+    "Type the numbers from the table. Do not choose the nearest one in the list."
+   ]
+  },
+  {
+   "id": "modify-a-style",
+   "lesson": "modify-a-style",
+   "title": "Modify a style to match the table",
+   "intro": "<p>When a style has the wrong settings, change the <strong>style</strong>. All the text that uses it changes too. Look for two kinds of mistakes: settings that are wrong, and settings that should not be there.</p>",
+   "terms": [
+    {
+     "term": "Modify Style",
+     "say": "The box that changes a style. All text with that style changes too."
+    },
+    {
+     "term": "All caps",
+     "say": "Shows every letter as a capital letter, and keeps the words you typed."
+    }
+   ],
+   "steps": [
+    "Right-click the style and click <strong>Modify</strong>.",
+    "Compare each setting with the table.",
+    "Turn off what is not in the table: bold, italic, underline, color.",
+    "Click <strong>OK</strong> and look at the text."
+   ],
+   "word": {
+    "mouse": "Right-click the style in the Styles gallery, then click <strong>Modify</strong>",
+    "note": "For All caps, choose <strong>Format</strong> &gt; <strong>Font</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/based-on-normal.svg",
+     "alt": "Normal is at the top with Aptos, 12 pt and 8 pt after. LC-Body is based on it. It takes every setting from Normal, until you change it: the font is now Calibri and the size 11, but 8 pt after is still there",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Take away what is extra",
+    "intro": "<p>The table says: Arial, 16 pt, bold, left. Correct <strong>MS-Head</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "The museum bus",
+       "look": "i u f:arial s:20 c:blue",
+       "f": "st:x-MS-Head al:center"
+      },
+      "A small green bus drives from the bridge to the museum.",
+      {
+       "t": "Stops",
+       "look": "i u f:arial s:20 c:blue",
+       "f": "st:x-MS-Head al:center"
+      },
+      "It stops at the market and at the school."
+     ],
+     "tools": [
+      "styles",
+      "select"
+     ],
+     "styles": {
+      "x-MS-Head": {
+       "l": "i u f:arial s:20 c:blue",
+       "f": "al:center"
+      }
+     }
+    },
+    "explain": [
+     "Click <strong>Modify Style</strong> &gt; <strong>MS-Head</strong>.",
+     "Size <strong>16</strong>, Bold on, Italic and Underline off.",
+     "Color <strong>Automatic</strong>, alignment <strong>Left</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing the text and not the style",
+     "why": "The other headings stay wrong.",
+     "right": "Modify the style"
+    },
+    {
+     "wrong": "Typing the words again in capitals",
+     "why": "It takes time, and you can make typing mistakes.",
+     "right": "Tick All caps"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only the color",
+     "task": "<p>Change the color of <strong>MS-Head</strong> to <strong>Automatic</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "i u f:arial s:20 c:blue",
+        "f": "st:x-MS-Head al:center"
+       },
+       "A small green bus drives from the bridge to the museum.",
+       {
+        "t": "Stops",
+        "look": "i u f:arial s:20 c:blue",
+        "f": "st:x-MS-Head al:center"
+       },
+       "It stops at the market and at the school."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-MS-Head": {
+        "l": "i u f:arial s:20 c:blue",
+        "f": "al:center"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "i u f:arial s:20",
+        "f": "st:x-MS-Head al:center"
+       },
+       "A small green bus drives from the bridge to the museum.",
+       {
+        "t": "Stops",
+        "look": "i u f:arial s:20",
+        "f": "st:x-MS-Head al:center"
+       },
+       "It stops at the market and at the school."
+      ],
+      "styles": {
+       "x-MS-Head": {
+        "l": "i u f:arial s:20",
+        "f": "al:center"
+       }
+      }
+     },
+     "explain": "<ol><li>Modify Style, MS-Head: Color Automatic.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Match the row",
+     "task": "<p>Make <strong>MS-Head</strong> match this row.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">MS-Head</th><td>sans serif (Arial)</td><td>16 pt</td><td>left</td><td>bold</td><td>1.15</td><td>0 pt</td><td>8 pt</td></tr></tbody></table></div>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "i u f:arial s:20 c:blue",
+        "f": "st:x-MS-Head al:center"
+       },
+       "A small green bus drives from the bridge to the museum.",
+       {
+        "t": "Stops",
+        "look": "i u f:arial s:20 c:blue",
+        "f": "st:x-MS-Head al:center"
+       },
+       "It stops at the market and at the school."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-MS-Head": {
+        "l": "i u f:arial s:20 c:blue",
+        "f": "al:center"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:arial s:16",
+        "f": "st:x-MS-Head"
+       },
+       "A small green bus drives from the bridge to the museum.",
+       {
+        "t": "Stops",
+        "look": "b f:arial s:16",
+        "f": "st:x-MS-Head"
+       },
+       "It stops at the market and at the school."
+      ],
+      "styles": {
+       "x-MS-Head": {
+        "l": "b f:arial s:16",
+        "f": ""
+       }
+      }
+     },
+     "explain": "<ol><li>Modify Style, MS-Head: 16 pt, Bold on, Italic and Underline off, Automatic, Left.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Modify the style, not the text.",
+    "Take away every setting that is not in the table."
+   ]
+  },
+  {
+   "id": "apply-styles",
+   "lesson": "apply-styles",
+   "title": "Apply styles and find the wrong ones",
+   "intro": "<p>One click in a paragraph is enough to give it a style. At the end, click through the document and read the style name of each paragraph. Text that was formatted <strong>by hand</strong> can look right and still have the wrong style.</p>",
+   "terms": [
+    {
+     "term": "Apply a style",
+     "say": "To give a style to a paragraph."
+    },
+    {
+     "term": "Formatting by hand",
+     "say": "A look that you give to text yourself, without changing its style."
+    }
+   ],
+   "steps": [
+    "Click in the paragraph.",
+    "Choose the style on the <strong>Home</strong> tab.",
+    "Go to the next paragraph.",
+    "At the end, click in each one again and read its style."
+   ],
+   "word": {
+    "path": "Home > Styles",
+    "note": "Click anywhere in the paragraph first. You do not have to select all of it."
+   },
+   "images": [
+    {
+     "src": "word-igcse/style-or-by-hand.svg",
+     "alt": "Two paragraphs that look the same. The first has the style LC-Subhead. The second is Normal text that somebody made bold by hand. After the style changes to dark red, only the first one changes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Which one is wrong?",
+    "intro": "<p>Click in each line and read the button <strong>Style</strong>. Two lines do not have their style.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "The museum bus",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+      },
+      {
+       "t": "A small green bus drives from the bridge to the museum.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+      },
+      {
+       "t": "Stops",
+       "look": "b i f:arial s:14",
+       "f": "sb:12 sa:6 ls:1"
+      },
+      "It stops at the market and at the school."
+     ],
+     "tools": [
+      "styles",
+      "select"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.5 sa:6"
+      }
+     }
+    },
+    "explain": [
+     "<strong>Stops</strong> looks right, but it is Normal. Give it <strong>LC-Subhead</strong>.",
+     "The last line is Normal too. Give it <strong>LC-Body</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Looking only at the page",
+     "why": "Text formatted by hand looks the same.",
+     "right": "Click in it and read the style name"
+    },
+    {
+     "wrong": "Forgetting the last paragraph",
+     "why": "One paragraph without its style can cost the mark.",
+     "right": "Check to the end of the document"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The heading",
+     "task": "<p>Give <strong>Stops</strong> the style <strong>LC-Subhead</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "Stops",
+        "look": "b i f:arial s:14",
+        "f": "sb:12 sa:6 ls:1"
+       },
+       "It stops at the market and at the school."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "Stops",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       "It stops at the market and at the school."
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in Stops. Choose LC-Subhead.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Both of them",
+     "task": "<p>Correct both lines that do not have their style.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "Stops",
+        "look": "b i f:arial s:14",
+        "f": "sb:12 sa:6 ls:1"
+       },
+       "It stops at the market and at the school."
+      ],
+      "tools": [
+       "styles",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       },
+       {
+        "t": "Stops",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "It stops at the market and at the school.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Stops: LC-Subhead.</li><li>Last line: LC-Body.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Click in the paragraph, then choose the style.",
+    "Check every heading and every paragraph from the first page to the last."
+   ]
+  },
+  {
+   "id": "show-your-styles",
+   "lesson": "show-your-styles",
+   "title": "Evidence: show your styles",
+   "intro": "<p>Two kinds of screenshots prove your styles:</p><ul><li>the <strong>list</strong> of styles, to prove the names</li><li>the <strong>box</strong> of one style, to prove its settings</li></ul>",
+   "terms": [
+    {
+     "term": "Styles pane",
+     "say": "The list of styles at the side of the Word window."
+    },
+    {
+     "term": "Manage Styles",
+     "say": "The box that shows every setting of a style. It is good for evidence."
+    }
+   ],
+   "steps": [
+    "Open the Styles pane, or the box of the style.",
+    "Make sure that nothing important is hidden.",
+    "Take the screenshot while it is open.",
+    "Paste it into your Evidence Document and save."
+   ],
+   "word": {
+    "path": "Styles pane > Manage Styles > Edit",
+    "note": "Choose the style in the list. The box shows all its settings in words. Take the screenshot with <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/new-style-box.svg",
+     "alt": "The box Create New Style from Formatting. 1, Name: LC-Title. 2, Style based on: Normal. 3, the font, the size and the letters B, I and U. 4, the Format button, which opens Paragraph",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A screenshot of one style",
+    "intro": "<p>Show the settings of <strong>LC-Body</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "The museum bus",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+      },
+      {
+       "t": "A small green bus drives from the bridge to the museum.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+      }
+     ],
+     "tools": [
+      "styles",
+      "select",
+      "snip"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.5 sa:6"
+      }
+     }
+    },
+    "explain": [
+     "Click <strong>Modify Style</strong> &gt; <strong>LC-Body</strong>.",
+     "Click <strong>Screenshot</strong> while the box is open.",
+     "Click <strong>Cancel</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Closing the box first",
+     "why": "Then the screenshot shows only the page.",
+     "right": "Take it while the box is open"
+    },
+    {
+     "wrong": "A very small screenshot",
+     "why": "Nobody can read the settings.",
+     "right": "Make it wide enough to read"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The list",
+     "task": "<p>Take a screenshot of the list <strong>Styles</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select",
+       "snip"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      },
+      "jobs": {
+       "snips": [
+        "Styles"
+       ]
+      }
+     },
+     "explain": "<ol><li>Open Styles. Click Screenshot.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Change, then prove",
+     "task": "<p>Change <strong>LC-Title</strong> to <strong>28 pt</strong>. Then take a screenshot of its settings.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "select",
+       "snip"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The museum bus",
+        "look": "b f:georgia s:28",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "A small green bus drives from the bridge to the museum.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.5 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:28",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.5 sa:6"
+       }
+      },
+      "jobs": {
+       "snips": [
+        "Modify Style: LC-Title"
+       ]
+      }
+     },
+     "explain": "<ol><li>Modify Style, LC-Title: size 28. Click OK.</li><li>Open Modify Style, LC-Title again. Click Screenshot, then Cancel.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Open the box first, then take the screenshot.",
+    "The name and the settings of the style must be easy to read."
+   ]
+  }
+ ]
+}
