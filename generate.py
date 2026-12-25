@@ -3442,6 +3442,9 @@ def lesson_activity_script(lesson):
     # The sound sliders (data-soundwave, Representing Sound lesson) load js/soundwave.js.
     if "data-soundwave" in text:
         scripts += f'<script src="../js/soundwave.js?v={asset_version()}" defer></script>'
+    # The pixel grid (data-pixelgrid, Representing Images lesson) loads js/pixelgrid.js.
+    if "data-pixelgrid" in text:
+        scripts += f'<script src="../js/pixelgrid.js?v={asset_version()}" defer></script>'
     # Lessons flagged "calculator" in lessons.json get the floating calculator (see calculator_card).
     if lesson.get("calculator"):
         scripts += '<script src="../js/calculator.js" defer></script>'
