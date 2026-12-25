@@ -10336,11 +10336,22 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .hc-mdviews .hc-filetab { font-family: inherit; white-space: nowrap; }
 .hc-mdhtml { box-sizing: border-box; height: 260px; margin: 0; padding: 10px 12px; overflow: auto; border: 2px solid var(--border); border-radius: 6px; background: var(--ce-bg); color: var(--ce-text);
   font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-.hc-mdhtml[hidden], .hc-md .hc-preview[hidden] { display: none; }
+.hc-mdhtml[hidden], .hc-md .hc-preview[hidden], .hc-php .hc-preview[hidden] { display: none; }
 .hc-mdhtml:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (min-width: 1024px) { .pc-editor--html .hc-mdhtml { height: var(--ce-h); } }
 .hc-full .hc-mdhtml { height: var(--ce-h); }
 .hc-md .hc-help-list code { display: inline-block; max-width: 100%; }   /* a short example such as "- item" stays on one line */
+
+/* PHP Basic (js/html-course.js in PHP mode, .hc-php; js/php-run.js): the colours of PHP code. The Page and HTML sent views share the Markdown styles above */
+.pc-nb { white-space: nowrap; }   /* a short code word, such as the closing tag, stays on one line */
+.ph-tag { color: var(--ce-kw); font-weight: 700; }
+.ph-word { color: var(--ce-kw); }
+.ph-var { color: var(--ce-attr); }
+.ph-num { color: var(--ce-num); }
+.ph-str { color: var(--ce-str); }
+.ph-com { color: var(--ce-com); font-style: italic; }
+.hc-php .hc-colhead .pc-label { flex: none; }
+.hc-php .hc-cover { padding: 0 14px; text-align: center; }
 
 /* Logic Gates courses (js/logic-course.js): the build board. Switches, gates, lamps and wires share the colours of the Logic Gate Simulator (.lg-...). */
 .lb { margin: 14px 0 0; }

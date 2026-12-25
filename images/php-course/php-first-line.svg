@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of a first PHP file: the PHP tag, echo, text and a semicolon</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Your first PHP</text>
+  <rect x="120" y="150" width="400" height="128" rx="12" fill="#0b1220"/>
+  <text x="146.0 166.5 186.9 207.4 227.9" y="200" font-size="34" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">&lt;?php</tspan></text>
+  <text x="146.0 166.5 186.9 207.4 227.9 248.3 268.8 289.3 309.7 330.2 350.7 371.1 391.6" y="254" font-size="34" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo</tspan><tspan fill="#86efac"> "Hello"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <rect x="40" y="66" width="260" height="56" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="170" y="102" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">PHP starts here</text>
+  <path d="M197 122V164" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="20" y="312" width="186" height="84" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="113" y="346" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">echo</text>
+  <text x="113" y="376" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">sends to the page</text>
+  <path d="M177 312V268" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="222" y="312" width="196" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320" y="346" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text</text>
+  <text x="320" y="376" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">in quote marks</text>
+  <path d="M320 312V268" fill="none" stroke="#15803d" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="434" y="312" width="186" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="527" y="346" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Semicolon</text>
+  <text x="527" y="376" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">ends the line</text>
+  <path d="M480 312V292H402V268" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#a)"/>
+  <text x="320" y="446" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The page shows: Hello</text>
+</svg>

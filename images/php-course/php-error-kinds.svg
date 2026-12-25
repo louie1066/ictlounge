@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A parse error stops every line, a fatal error stops PHP at one line, and after a warning PHP carries on</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three kinds of error</text>
+  <text x="38" y="84" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The mistake is on line 2. Which lines run?</text>
+  <text x="286" y="120" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 1</text>
+  <text x="416" y="120" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 2</text>
+  <text x="546" y="120" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 3</text>
+  <rect x="20" y="134" width="600" height="92" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="36" y="176" font-size="22" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Parse error</text>
+  <text x="36" y="204" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">PHP cannot read it</text>
+  <rect x="226" y="154" width="120" height="52" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="286" y="187" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">does not run</text>
+  <rect x="356" y="154" width="120" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="416" y="187" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">mistake</text>
+  <rect x="486" y="154" width="120" height="52" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="546" y="187" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">does not run</text>
+  <rect x="20" y="238" width="600" height="92" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="36" y="280" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Fatal error</text>
+  <text x="36" y="308" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">PHP stops here</text>
+  <rect x="226" y="258" width="120" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="286" y="291" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">runs</text>
+  <rect x="356" y="258" width="120" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="416" y="291" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">stops</text>
+  <rect x="486" y="258" width="120" height="52" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="546" y="291" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">does not run</text>
+  <rect x="20" y="342" width="600" height="92" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="384" font-size="22" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Warning</text>
+  <text x="36" y="412" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">PHP carries on</text>
+  <rect x="226" y="362" width="120" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="286" y="395" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">runs</text>
+  <rect x="356" y="362" width="120" height="52" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="416" y="395" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">warning</text>
+  <rect x="486" y="362" width="120" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="546" y="395" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">runs</text>
+  <text x="320" y="470" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fix one mistake, then run again.</text>
+</svg>

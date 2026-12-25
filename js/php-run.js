@@ -7,7 +7,8 @@
    3. Help: one plain sentence for each error (with "did you mean"), and tips for mistakes that give no error
    4. The preview: shows the HTML in an iframe with sandbox="" (no scripts, no forms, a stranger to the site)
    5. The engine: one worker for the page. load / run / stop, a time limit, and a fresh worker after Stop. The compiled PHP is
-      kept in this page's memory, so a fresh worker starts without a download */
+      kept in this page's memory, so a fresh worker starts without a download
+   6. Marking: the checks of a task (PHP_CHECK_TYPES in generate.py) */
 (function (G) {
   "use strict";
 
@@ -145,6 +146,7 @@
       return { line: +m[2] || line, html: "The bracket " + chip(m[1]) + " on this line is never closed. Add " + chip({ "{": "}", "(": ")", "[": "]" }[m[1]]) + " where its part ends." };
     }
     if ((m = /^Unmatched '(.)'/.exec(msg))) { return { line: line, html: "There is a " + chip(m[1]) + " here with no opening bracket before it. Delete it, or add the opening bracket." }; }
+    if ((m = /^Unterminated comment starting line (\d+)/.exec(msg))) { return { line: +m[1], html: "The comment that starts on this line never ends. Add " + chip("*/") + " at its end." }; }
     m = /unexpected (?:token|variable|identifier|integer|floating-point number|double-quoted string|single-quoted string|string content|fully qualified name) "([\s\S]*?)"(?:, expecting ([\s\S]*))?$/.exec(msg);
     var what = m ? m[1] : /unexpected end of file/.test(msg) ? null : undefined, k = -1;
     if (what === undefined) { return { line: line, html: "PHP cannot read this line. It says: " + esc(msg) + "." }; }
@@ -158,6 +160,9 @@
       }
     }
     var tok = sig[k], prev = sig[k - 1], before = sig[k - 2];
+    if (tok && tok.v === "<" && sig[k + 1] && sig[k + 1].s === tok.e) {   // <p> typed inside PHP
+      return { line: line, html: "This looks like HTML, but PHP is still running. Put " + chip("?>") + " on the line above it, or send it with " + chip("echo") + "." };
+    }
     if (/unexpected (integer|token) "/.test(msg) && prev && prev.v === "$") { return { line: line, html: "A variable name cannot start with a number. Use a letter after the " + chip("$") + "." }; }
     if (tok && prev && /^(=|\+=|-=|\+\+|--|\.=)$/.test(tok.v) && prev.t === "id") { return { line: prev.line, html: "Variable names need a dollar sign. Write " + chip("$" + prev.v) + ", not " + chip(prev.v) + "." }; }
     if (tok && prev && prev.t === "id" && (!before || /^[;{}]$/.test(before.v) || before.t === "tag") && /^(str|var|num|id)$/.test(tok.t)) {
@@ -383,5 +388,123 @@
     flood: "Your code sent far too much and was stopped. Look for a loop that never ends.",
     memory: "Your code used all the memory and was stopped. Look for a loop that never ends, or a function that keeps calling itself.",
     crash: "PHP stopped working on this code. Change it, then press Run again."
+  };
+
+  /* ---------- 6. Marking ---------- */
+
+  // Text to compare: capitals, spaces and most punctuation do not matter. A dot inside a number stays (4.99 is not 499)
+  function loose(text) {
+    return String(text).toLowerCase().replace(/[\u2018\u2019\u201c\u201d]/g, "'").replace(/\.(?!\d)|[,!?;:'"]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function pageOf(html) { return new DOMParser().parseFromString(html, "text/html"); }
+  function wordsOf(html) {   // the text a visitor sees: two blocks side by side stay two words
+    var doc = pageOf(html);
+    doc.querySelectorAll("style, script, title").forEach(function (x) { x.remove(); });
+    doc.querySelectorAll("p, div, li, h1, h2, h3, h4, h5, h6, td, th, br, tr, footer, header").forEach(function (x) { x.after(" "); });
+    return loose(doc.body ? doc.body.textContent : "");
+  }
+  function pick(html, c) {   // the elements a check asks for: selector, and text that the element must hold
+    return Array.prototype.filter.call(pageOf(html).querySelectorAll(c.selector), function (x) {
+      return c.text != null ? loose(x.textContent).indexOf(loose(c.text)) !== -1 : !!x.textContent.trim();
+    }).length;
+  }
+  function same(a, b) {
+    if (typeof a === "number" && typeof b === "number") { return Math.abs(a - b) < 1e-6; }
+    if (a && b && typeof a === "object" && typeof b === "object") {
+      var ka = Object.keys(a), kb = Object.keys(b);
+      return ka.length === kb.length && ka.every(function (k) { return same(a[k], b[k]); });
+    }
+    return a === b;
+  }
+  function literal(v) { return "json_decode('" + JSON.stringify(v).replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "', true)"; }
+  // The code with other start values: { "$age": 12 } changes the first "$age = ...;"
+  function swap(code, set) {
+    var edits = [];
+    Object.keys(set).forEach(function (name) {
+      var toks = scan(code).filter(function (k) { return k.t !== "com"; });
+      for (var i = 0; i < toks.length - 2; i++) {
+        if (toks[i].t !== "var" || toks[i].v !== name || toks[i + 1].v !== "=") { continue; }
+        for (var j = i + 2; j < toks.length && toks[j].v !== ";" && toks[j].v !== "?>"; j++) { /* to the end of the statement */ }
+        edits.push([toks[i + 2].s, toks[j - 1].e, literal(set[name])]);
+        return;
+      }
+    });
+    edits.sort(function (a, b) { return b[0] - a[0]; }).forEach(function (e) { code = code.slice(0, e[0]) + e[2] + code.slice(e[1]); });
+    return code;
+  }
+
+  /* checks: [{ type, label, fail, ... }]. job: { files, main } as for run. r: what run gave back. runChecks: HtmlCourse.runChecks,
+     which reads a finished page. Calls back with [{ ok, message }] in the same order.
+       runs: no error, and the run was not ended
+       shows: { text or texts (in this order) or lacks }: the words on the finished page
+       has, count, attr, style, computed: as in js/html-course.js, on the HTML that was sent
+       from_php: { selector, text (optional), min }: the element, or its text, was sent by PHP and not typed as HTML
+       in_html: { selector, text (optional), after: true (optional: after the last closing tag) }: typed as HTML, outside PHP
+       uses: { word or any: [words], min }: a word, function, variable or sign in the PHP code (comments and text do not count)
+       comment: { kind: "line" or "block" (optional), min, text or pattern (optional) }
+       code_has, code_lacks: { pattern, flags (default "i"), min, comments: true to look in comments too }
+       var: { name: "$total", is }: the value at the end of the page
+       call: { fn, args: [...], expect }: what the learner's function gives back
+       with: { set: { "$age": 12 }, get, post, checks: [...] }: run again with other values, then every inner check must pass
+     Every check that looks at one file takes "file" (default: the main file) */
+  G.PhpRun.mark = function (checks, job, r, runChecks, callback) {
+    var main = job.main || "index.php", out = [], n = 0;
+    function files(extra) { var f = {}; Object.keys(job.files).forEach(function (k) { f[k] = job.files[k]; }); Object.keys(extra).forEach(function (k) { f[k] = extra[k]; }); return f; }
+    function again(j, cb) { if (!G.PhpRun.run(j, cb)) { cb({ html: "", errors: [], ended: "busy" }); } }
+    function ask(code, cb) {   // runs the page without showing it, then sends one value back as JSON
+      again({ files: files({ "cl_check.php": "<?php ob_start(); include '" + main + "'; while (ob_get_level()) { ob_end_clean(); } echo 'CL:' . json_encode(" + code + ");" }), main: "cl_check.php" }, function (d) {
+        var m = /^CL:([\s\S]*)$/.exec(d.html), v;
+        try { v = m ? JSON.parse(m[1]) : undefined; } catch (e) { v = undefined; }
+        cb(v);
+      });
+    }
+    function one(c, done) {
+      var code = String(job.files[c.file || main] || ""), toks = scan(code), typed, k;
+      switch (c.type) {
+      case "runs": done(!r.errors.length && !r.ended); return;
+      case "shows":
+        var page = wordsOf(r.html), at = 0;
+        if (c.lacks != null) { done(page.indexOf(loose(c.lacks)) === -1); return; }
+        done((c.texts || [c.text]).every(function (t) { k = page.indexOf(loose(t), at); at = k + loose(t).length; return k !== -1; }));
+        return;
+      case "from_php":
+        typed = toks.filter(function (x) { return x.t === "html"; }).map(function (x) { return x.v; }).join("");
+        done(pick(r.html, c) - pick(typed, c) >= (c.min || 1));
+        return;
+      case "in_html":
+        if (c.after) { for (k = toks.length - 1; k >= 0 && toks[k].v !== "?>"; k--) { /* the last closing tag */ } toks = k < 0 ? [] : toks.slice(k); }
+        done(pick(toks.filter(function (x) { return x.t === "html"; }).map(function (x) { return x.v; }).join(""), c) >= (c.min || 1));
+        return;
+      case "uses":
+        var words = (c.any || [c.word]).map(function (w) { return w.toLowerCase(); });
+        done(toks.filter(function (x) { return x.t !== "html" && x.t !== "com" && x.t !== "str" && words.indexOf(x.v.toLowerCase()) !== -1; }).length >= (c.min || 1));
+        return;
+      case "comment":
+        done(toks.filter(function (x) {
+          return x.t === "com" && x.closed !== false && (!c.kind || (c.kind === "block") === /^\/\*/.test(x.v)) &&
+            /[a-z0-9]/i.test(x.v) && (c.text == null || loose(x.v).indexOf(loose(c.text)) !== -1) && (!c.pattern || new RegExp(c.pattern, "i").test(x.v));
+        }).length >= (c.min || 1));
+        return;
+      case "code_has": case "code_lacks":
+        if (!c.comments) { toks.slice().reverse().forEach(function (x) { if (x.t === "com") { code = code.slice(0, x.s) + " " + code.slice(x.e); } }); code = code.replace(/<!--[\s\S]*?(-->|$)/g, " "); }
+        k = (code.match(new RegExp(c.pattern, (c.flags == null ? "i" : c.flags).replace("g", "") + "g")) || []).length;
+        done(c.type === "code_has" ? k >= (c.min || 1) : !k);
+        return;
+      case "var": ask("isset(" + c.name + ") ? [" + c.name + "] : []", function (v) { done(!!v && v.length === 1 && same(v[0], c.is)); }); return;
+      case "call": ask("[" + c.fn + "(..." + literal(c.args || []) + ")]", function (v) { done(!!v && same(v[0], c.expect)); }); return;
+      case "with":
+        var f = {};
+        f[main] = swap(String(job.files[main] || ""), c.set || {});
+        var next = { files: files(f), main: main, get: c.get, post: c.post, method: c.post ? "POST" : "GET" };
+        again(next, function (d) { G.PhpRun.mark(c.checks, next, d, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); }); });
+        return;
+      default: runChecks([c], r.html, function (marks) { done(marks[0].ok); });
+      }
+    }
+    (function step() {
+      if (n === checks.length) { callback(out); return; }
+      var c = checks[n++];
+      one(c, function (ok) { out.push({ ok: !!ok, message: ok ? "" : c.fail }); step(); });
+    }());
   };
 }(typeof self !== "undefined" ? self : this));
