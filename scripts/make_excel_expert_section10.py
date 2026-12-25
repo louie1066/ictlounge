@@ -385,7 +385,7 @@ def lesson4():
             {"type": "learn", "title": "What next?",
              "html": "<p>Well done! You have finished the last main section of Excel Expert. Here are some good next steps:</p><ul><li><strong>Do an exam again:</strong> open <a href=\"practice-exam-a.html\">Practice Exam A</a> or <a href=\"practice-exam-b.html\">Practice Exam B</a> in a week, and see how much you still know. You can also do them in real Excel.</li>"
                      "<li><a href=\"../sql-course/index.html\"><strong>SQL Basic</strong></a>: ask questions about data in a database.</li><li><a href=\"../python-course/index.html\"><strong>Python Basic</strong></a>: learn a programming language. It is a good step after macros.</li>"
-                     "<li><strong>Bonus sections:</strong> Power Query, Power Pivot and Python in Excel come to this course later.</li></ul>",
+                     "<li><strong>Bonus section:</strong> <a href=\"what-power-query-does.html\">Power Query</a> cleans and joins lists for you. You need Excel for it. Power Pivot and Python in Excel come to this course later.</li></ul>",
              "after": "<p>Click <strong>Finish lesson</strong> to get your certificate.</p>", "remember": rem(11, 12)},
         ]}
 

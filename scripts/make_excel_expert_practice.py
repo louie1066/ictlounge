@@ -1,11 +1,11 @@
 """Writes the Excel Expert practice files and model answers into files/excel-expert/ (one pair per section).
-Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 8 and 10: pip install openpyxl XlsxWriter; sections 8 and 10 also need node, playwright and Chrome)
+Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 8 and 10: pip install openpyxl XlsxWriter; sections 8 and 10 also need node, playwright and Chrome, section 11 playwright and Chrome)
 Each practice file has the same task as the section's project, so learners can try it in Excel itself. All data is original."""
 import sys
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.formatting.rule import CellIsRule
-from openpyxl.styles import Font, PatternFill
+from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.table import Table, TableFormula, TableStyleInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1084,6 +1084,134 @@ def section_10():
             print("wrote", path)
 
 
+def m_code():
+    """The Power Query (M) code of the finished queries, in the words that Excel's own buttons write. Two lists of (query name, lines): the lessons and the project. scripts/test_power_query_code.js checks that Excel can read it."""
+    def table(name, types):
+        return [f'    Source = Excel.CurrentWorkbook(){{[Name="{name}"]}}[Content],', '    #"Changed Type" = Table.TransformColumnTypes(Source,{' + ", ".join(f'{{"{c}", {"type text" if t == "text" else "Int64.Type"}}}' for c, t in types) + "})"]
+
+    def let(steps, last):
+        return ["let", *steps[:-1], steps[-1], "in", f"    {last}"]
+
+    def tidy(name, types, col, key, blank=True, rename=None):
+        st, prev = table(name, types), '#"Changed Type"'
+        st[-1] += ","
+        if blank:
+            st.append(f'    #"Removed Blank Rows" = Table.SelectRows({prev}, each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {{"", null}}))),')
+            prev = '#"Removed Blank Rows"'
+        st += [f'    #"Trimmed Text" = Table.TransformColumns({prev},{{{{"{col}", Text.Trim, type text}}}}),', f'    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{{{"{col}", Text.Proper, type text}}}}),',
+               f'    #"Removed Duplicates" = Table.Distinct(#"Capitalized Each Word", {{"{key}"}})']
+        if rename:
+            st[-1] += ","
+            st.append(f'    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{{{"{col}", "{rename}"}}}})')
+        return let(st, '#"Renamed Columns"' if rename else '#"Removed Duplicates"')
+
+    def paid(first, second, on, cols, new, n):
+        names = ", ".join(f'"{c}"' for c in cols)
+        return let([f'    Source = Table.NestedJoin({first}, {{"{on}"}}, {second}, {{"{on}"}}, "{second}", JoinKind.LeftOuter),', f'    #"Expanded {second}" = Table.ExpandTableColumn(Source, "{second}", {{{names}}}, {{{names}}}),',
+                    f'    #"Added Custom" = Table.AddColumn(#"Expanded {second}", "{new}", each [{n}] * [Price]),', f'    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{{{"{new}", Int64.Type}}}})'], '#"Changed Type"')
+
+    def rows_(name, keep, heads, names):
+        st = table(name, [(keep, "text"), *[(h, "n") for h in heads]])
+        st[-1] += ","
+        return let([*st, f'    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Changed Type", {{"{keep}"}}, "Attribute", "Value"),', f'    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{{{"Attribute", "{names[0]}"}}, {{"Value", "{names[1]}"}}}})'], '#"Renamed Columns"')
+
+    anti = lambda a, b, on: let([f'    Source = Table.NestedJoin({a}, {{"{on}"}}, {b}, {{"{on}"}}, "{b}", JoinKind.LeftAnti)'], "Source")
+    both = lambda a, b: let([f"    Source = Table.Combine({{{a}, {b}}})"], "Source")
+    text = lambda *c: [(x, "text") for x in c]
+    lessons = [("Prices", let(table("PriceList", [("Product", "text"), ("Price", "n")]), '#"Changed Type"')),
+               ("North", tidy("NorthList", [*text("Order", "Product"), ("Packs", "n")], "Product", "Order")), ("South", tidy("SouthList", [("Order", "text"), ("Packs", "n"), ("Item", "text")], "Item", "Order", blank=False, rename="Product")),
+               ("AllSales", both("North", "South")), ("NoPrice", anti("AllSales", "Prices", "Product")), ("SalesPaid", paid("AllSales", "Prices", "Product", ["Price"], "Paid", "Packs")), ("MonthRows", rows_("MonthlyList", "Shop", ["Jan", "Feb", "Mar"], ("Month", "Sales"))),
+               ("Stall", ["// A short way to join the files. Change the folder in the first step to your own folder.", *let(['    Source = Folder.Files("C:\\Weeks"),', '    #"Opened Files" = Table.AddColumn(Source, "Data", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter=",", Encoding=65001]))),',
+                          '    #"Kept Columns" = Table.SelectColumns(#"Opened Files",{"Name", "Data"}),', '    #"Expanded Data" = Table.ExpandTableColumn(#"Kept Columns", "Data", {"Day", "Product", "Packs"}),', '    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Data",{{"Packs", Int64.Type}})'], '#"Changed Type"')])]
+    project = [("LakesideClean", tidy("LakesideList", [*text("Booking", "Film", "Day"), ("Tickets", "n")], "Film", "Booking")), ("OldTownClean", tidy("OldTownList", [*text("Booking", "Day", "Film"), ("Tickets", "n")], "Film", "Booking")),
+               ("AllBookings", both("LakesideClean", "OldTownClean")), ("Films", let(table("FilmList", [*text("Film", "Kind"), ("Price", "n")]), '#"Changed Type"')), ("NoPrice", anti("AllBookings", "Films", "Film")),
+               ("Takings", paid("AllBookings", "Films", "Film", ["Kind", "Price"], "Takings", "Tickets")), ("TargetRows", rows_("TargetList", "Cinema", ["Thu", "Fri", "Sat"], ("Day", "Target")))]
+    return lessons, project
+
+
+def section_11():
+    """Section 11 (Power Query). Two sets: the lessons (Bramble Stitch Yarn Shop) and the project (Velvet Curtain Cinemas). The lists are Excel tables with names such as NorthList, so that a query can be called North.
+    A script cannot make queries, so the model answer has the finished tables, pictures of the steps and the code as text."""
+    import io
+    import zipfile
+    from openpyxl.drawing.image import Image
+    from playwright.sync_api import sync_playwright
+    import make_excel_expert_section11 as S
+
+    def book(name, sheets, notes=(), pictures=(), look="TableStyleMedium2"):
+        """sheets: (sheet name, table name or None, headings, rows). A row of None is an empty row."""
+        wb = Workbook()
+        wb.remove(wb.active)
+        for title, lines in notes:
+            ws = wb.create_sheet(title)
+            ws.column_dimensions["A"].width = 130
+            for r, line in enumerate(lines, 1):
+                ws.cell(row=r, column=1, value=line).alignment = Alignment(wrap_text=True, vertical="top")
+            ws["A1"].font = BOLD
+        for title, tab, head, data in sheets:
+            ws = wb.create_sheet(title)
+            ws.append(head)
+            for r, row in enumerate(data, 2):
+                for c, v in enumerate(row or (), 1):
+                    ws.cell(row=r, column=c, value=v)
+            for k in range(len(head)):
+                L = "ABCDEFG"[k]
+                ws.column_dimensions[L].width = max(11, *(len(str(row[k])) + 3 for row in data if row))
+            if tab:
+                t = Table(displayName=tab, ref=f"A1:{'ABCDEFG'[len(head) - 1]}{len(data) + 1}")
+                t.tableStyleInfo = TableStyleInfo(name=look, showRowStripes=True)
+                ws.add_table(t)
+        if pictures:
+            ws = wb.create_sheet("Pictures")
+            ws.column_dimensions["A"].width = 60
+            for k, (title, png) in enumerate(pictures):
+                ws.cell(row=1 + k * 20, column=1, value=title).font = BOLD
+                im = Image(io.BytesIO(png))
+                im.width, im.height = 460, 345
+                ws.add_image(im, f"A{2 + k * 20}")
+        wb.active = 0
+        wb.save(OUT / name)
+        print("wrote", name)
+
+    listed = lambda data: (list(data[0]), [list(r.values()) for r in data])
+    book("BrambleStitch.xlsx", [("Price list", "PriceList", ["Product", "Price"], S.PRICES), ("North list", "NorthList", S.NORTH_HEAD, S.NORTH), ("South list", "SouthList", S.SOUTH_HEAD, S.SOUTH), ("Monthly sales", "MonthlyList", ["Shop", *S.MONTHS], S.MONTHLY)])
+    with zipfile.ZipFile(OUT / "BrambleWeeks.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in S.WEEKS.items():
+            info = zipfile.ZipInfo(f"{'Next week' if name == 'Week3' else 'Weeks'}/{name}.csv", (2026, 12, 25, 12, 0, 0))
+            info.external_attr = 0o644 << 16
+            z.writestr(info, "\r\n".join(",".join(map(str, r)) for r in [S.WEEK_HEAD, *data]) + "\r\n")
+    print("wrote BrambleWeeks.zip")
+
+    steps = ["Project: Velvet Curtain Cinemas", "Velvet Curtain has two cinemas. Every week they send lists of bookings that are not clean. Clean the lists, join them and work out the takings. All the data is made up.",
+             "You need Excel with Power Query on a computer. The full steps are in the lesson on the website.",
+             "1. LakesideClean: remove blank rows, trim Film, capitalize each word in Film, keep each Booking once. Load it as a connection only.", "2. OldTownClean: the same steps for the sheet Old Town.", "3. AllBookings: append the two queries as a new query.",
+             "4. Films: a query from the sheet Films. NoPrice: find the film that is not in the list (merge with Left Anti).", f"5. Add {S.BAKERY[0]}, {S.BAKERY[1]}, {S.BAKERY[2]} to the sheet Films and refresh. Takings: merge AllBookings and Films (Left Outer), and bring Kind and Price.",
+             "6. Add the custom column Takings: [Tickets] * [Price].", "7. TargetRows: unpivot the sheet Targets into Cinema, Day and Target.", "8. Paste the rows of New bookings under the list on Old Town, and refresh.", f"9. Add the column Sun to Targets ({S.SUNDAY[0]} and {S.SUNDAY[1]}), and refresh."]
+    book("VelvetCurtain.xlsx", [("Lakeside", "LakesideList", S.LAKE_HEAD, S.LAKESIDE), ("Old Town", "OldTownList", S.TOWN_HEAD, S.OLD_TOWN), ("Films", "FilmList", S.FILM_HEAD, S.FILMS), ("Targets", "TargetList", ["Cinema", *S.DAYS], S.TARGETS), ("New bookings", None, S.TOWN_HEAD, S.NEW_BOOKINGS)], notes=[("Task", steps)])
+
+    t = S.total
+    done = ["Model answer: compare it with your own work.", "The tables show the result after part 9. This file has no queries: their code is in section-11-project-code.txt. The sheet Pictures shows the main ideas.",
+            f"Part 1: {len(S.lake)} rows. Part 2: {len(S.town())} rows.", f"Part 3: {len(S.BOOKINGS)} rows and {t(S.BOOKINGS, 'Tickets')} tickets.", f"Part 4: {S.MISSING[0]['Film']}, {len(S.MISSING)} rows. After part 5, NoPrice has 0 rows.", f"Part 5: {len(S.BOOKINGS)} of {len(S.BOOKINGS)} rows match.",
+            f"Part 6: {t(S.TAKINGS, 'Takings')} in total, and {S.COMEDY} for Comedy.", f"Part 7: {len(S.TARGET_ROWS)} rows, {t(S.TARGET_ROWS, 'Target')} in total.", f"Part 8: {len(S.BOOKINGS2)} rows, {t(S.BOOKINGS2, 'Tickets')} tickets, takings {t(S.TAKINGS2, 'Takings')}.", f"Part 9: {len(S.TARGET_ROWS2)} rows, {t(S.TARGET_ROWS2, 'Target')} in total."]
+    folder, shots = OUT.parent.parent / "images" / "excel-expert", []
+    with sync_playwright() as p:
+        chrome = Path("/usr/bin/google-chrome")
+        b = p.chromium.launch(executable_path=str(chrome) if chrome.exists() else None, args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": 660, "height": 500}, device_scale_factor=1.5)
+        for title, name in (("Parts 1 and 2: Trim and Capitalize Each Word", "trim-and-capitals"), ("Parts 1 and 2: Applied Steps", "applied-steps-list"), ("Part 3: Append", "append-puts-rows-under"), ("Parts 4 and 5: Left Outer or Left Anti", "left-outer-or-left-anti"), ("Part 7: Unpivot Other Columns", "unpivot-other-columns"), ("Parts 8 and 9: Refresh", "refresh-runs-the-steps")):
+            pg.set_content("<style>body{margin:0}svg{display:block}</style>" + (folder / f"{name}.svg").read_text(encoding="utf-8"))
+            shots.append((title, pg.locator("svg").screenshot()))
+        b.close()
+    book("section-11-model-answer.xlsx", [(n, n, *listed(d)) for n, d in (("LakesideClean", S.lake), ("OldTownClean", S.town(S.NEW_BOOKINGS)), ("AllBookings", S.BOOKINGS2), ("Takings", S.TAKINGS2), ("TargetRows", S.TARGET_ROWS2))], notes=[("Results", done)], pictures=shots, look="TableStyleMedium7")
+
+    for name, title, queries in zip(("section-11-lesson-code.txt", "section-11-project-code.txt"), ("Bramble Stitch Yarn Shop: the queries of lessons 1 to 6", "Velvet Curtain Cinemas: the finished queries"), m_code()):
+        out = [f"// {title}", "// To see this code in Excel: open the editor and click Home > Advanced Editor. Make one query for each part, with the name in the line that starts with Query.", "// ComputeLounge, Excel Expert, Section 11 (computelounge.com)", ""]
+        for qname, lines in queries:
+            out += [f"// Query: {qname}", *lines, "", ""]
+        (OUT / name).write_text("\r\n".join(out).rstrip() + "\r\n", encoding="ascii", newline="")
+        print("wrote", name)
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]:
         globals()[f"section_{n}"]()

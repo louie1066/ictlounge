@@ -1,0 +1,68 @@
+// Velvet Curtain Cinemas: the finished queries
+// To see this code in Excel: open the editor and click Home > Advanced Editor. Make one query for each part, with the name in the line that starts with Query.
+// ComputeLounge, Excel Expert, Section 11 (computelounge.com)
+
+// Query: LakesideClean
+let
+    Source = Excel.CurrentWorkbook(){[Name="LakesideList"]}[Content],
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Booking", type text}, {"Film", type text}, {"Day", type text}, {"Tickets", Int64.Type}}),
+    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+    #"Trimmed Text" = Table.TransformColumns(#"Removed Blank Rows",{{"Film", Text.Trim, type text}}),
+    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{"Film", Text.Proper, type text}}),
+    #"Removed Duplicates" = Table.Distinct(#"Capitalized Each Word", {"Booking"})
+in
+    #"Removed Duplicates"
+
+
+// Query: OldTownClean
+let
+    Source = Excel.CurrentWorkbook(){[Name="OldTownList"]}[Content],
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Booking", type text}, {"Day", type text}, {"Film", type text}, {"Tickets", Int64.Type}}),
+    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+    #"Trimmed Text" = Table.TransformColumns(#"Removed Blank Rows",{{"Film", Text.Trim, type text}}),
+    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{"Film", Text.Proper, type text}}),
+    #"Removed Duplicates" = Table.Distinct(#"Capitalized Each Word", {"Booking"})
+in
+    #"Removed Duplicates"
+
+
+// Query: AllBookings
+let
+    Source = Table.Combine({LakesideClean, OldTownClean})
+in
+    Source
+
+
+// Query: Films
+let
+    Source = Excel.CurrentWorkbook(){[Name="FilmList"]}[Content],
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Film", type text}, {"Kind", type text}, {"Price", Int64.Type}})
+in
+    #"Changed Type"
+
+
+// Query: NoPrice
+let
+    Source = Table.NestedJoin(AllBookings, {"Film"}, Films, {"Film"}, "Films", JoinKind.LeftAnti)
+in
+    Source
+
+
+// Query: Takings
+let
+    Source = Table.NestedJoin(AllBookings, {"Film"}, Films, {"Film"}, "Films", JoinKind.LeftOuter),
+    #"Expanded Films" = Table.ExpandTableColumn(Source, "Films", {"Kind", "Price"}, {"Kind", "Price"}),
+    #"Added Custom" = Table.AddColumn(#"Expanded Films", "Takings", each [Tickets] * [Price]),
+    #"Changed Type" = Table.TransformColumnTypes(#"Added Custom",{{"Takings", Int64.Type}})
+in
+    #"Changed Type"
+
+
+// Query: TargetRows
+let
+    Source = Excel.CurrentWorkbook(){[Name="TargetList"]}[Content],
+    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Cinema", type text}, {"Thu", Int64.Type}, {"Fri", Int64.Type}, {"Sat", Int64.Type}}),
+    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Changed Type", {"Cinema"}, "Attribute", "Value"),
+    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{"Attribute", "Day"}, {"Value", "Target"}})
+in
+    #"Renamed Columns"

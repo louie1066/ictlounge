@@ -2052,6 +2052,121 @@ def section_10():
     write("mark-and-come-back.svg", svg(alt, parts + banner("Easy marks first")))
 
 
+def lst_(x, y, ws, rows, h=42, size=21, hot=(), messy=False):
+    """A small list. messy: no table look. Green headings show a table that Power Query made."""
+    t = tbl(x, y, ws, rows, h=h, size=size, arrows=False, plain=messy, hot=hot)
+    return t if messy else [v.replace(HEAD, "#107c41").replace(BAND, "#e2f0d9") for v in t]
+
+
+def section_11():
+    # Course page picture
+    alt = "Two messy lists go into a box with three steps: clean, join, refresh. One clean table comes out"
+    parts = [text(240, 36, "Excel remembers the steps", size=26, bold=True), *lst_(14, 66, [122], [["Product"], ["  red wool"], ["SILK"]], h=38, size=20, messy=True), *lst_(14, 206, [122], [["Product"], ["COTTON"], ["red WOOL"]], h=38, size=20, messy=True),
+             arrow("M139 126L159 140"), arrow("M139 260L159 246")]
+    for k, (t, c) in enumerate((("Clean", BLUE), ("Join", AMBER), ("Refresh", GREEN))):
+        parts += pill(168, 112 + k * 56, 122, t, c, h=46, size=23)
+    parts += [arrow("M296 192H324", width=5), *lst_(332, 102, [136], [["Product"], ["Red Wool"], ["Silk"], ["Cotton"]], h=46, size=21)]
+    write("section-11-power-query.svg", svg(alt, parts, h=340, w=480))
+
+    # L1, 1. A clean copy
+    alt = "Three parts from left to right: a messy list, a query with three steps, and a clean table. The messy list does not change"
+    parts = [text(110, 56, "1. Source", size=25, bold=True), text(320, 56, "2. Query", size=25, bold=True), text(530, 56, "3. Clean copy", size=25, bold=True),
+             *lst_(20, 84, [180], [["Product"], ["  blue wool"], ["Cotton"], ["cotton "], ["RED WOOL"]], h=50, size=23, messy=True), arrow("M204 208H234", width=5)]
+    for k, t in enumerate(("Trim", "Fix capitals", "No repeats")):
+        parts += pill(242, 100 + k * 80, 156, t, AMBER, h=58, size=23)
+    parts += [arrow("M402 208H432", width=5), *lst_(440, 84, [180], [["Product"], ["Blue Wool"], ["Cotton"], ["Red Wool"]], h=50, size=23), text(110, 368, "stays the same", size=22, bold=True)]
+    write("query-makes-a-clean-copy.svg", svg(alt, parts + banner("Next week, the same steps run again")))
+
+    # L1, 2. The editor
+    alt = "The Power Query Editor in parts: the ribbon at the top, the queries on the left, the data in the middle, and the name and the steps on the right"
+    parts = [f'<rect x="14" y="14" width="612" height="370" fill="#ffffff" stroke="{INK}" stroke-width="3"/>', *pill(14, 14, 612, "Ribbon: Home, Transform, Add Column, View", GREEN, h=54, size=22),
+             *pill(26, 82, 128, "Queries", BLUE, h=44, size=22), text(40, 162, "Prices", size=21, bold=True, anchor="start"),
+             *tbl(170, 82, [132, 92], [["Product", "Price"], ["Red Wool", "6"], ["Blue Wool", "6"], ["Cotton", "4"], ["Needles", "3"], ["Buttons", "2"]], h=44, size=20, arrows=False),
+             *pill(412, 82, 202, "Query Settings", BLUE, h=44, size=22), text(424, 158, "Name", size=20, bold=True, anchor="start"), f'<rect x="424" y="168" width="178" height="38" fill="#fde68a" stroke="{INK}" stroke-width="1.5"/>', text(434, 194, "Prices", size=21, anchor="start"),
+             text(424, 240, "Applied Steps", size=20, bold=True, anchor="start"), text(434, 272, "Source", size=20, anchor="start"), text(434, 302, "Changed Type", size=20, anchor="start"), f'<path d="M14 356H626" stroke="{LINE}" stroke-width="1.5"/>', text(28, 377, "2 COLUMNS, 5 ROWS", size=18, anchor="start")]
+    write("power-query-editor.svg", svg(alt, parts + banner("Queries, data, steps", col=BLUE)))
+
+    # L2, 1. Applied Steps
+    alt = "The list Applied Steps with five steps, from Source to Removed Duplicates. The last one has an X beside it"
+    parts = [f'<rect x="130" y="20" width="380" height="366" rx="8" fill="#f3f4f6" stroke="{INK}" stroke-width="2"/>', text(152, 60, "APPLIED STEPS", size=24, bold=True, anchor="start")]
+    for k, t in enumerate(("Source", "Changed Type", "Trimmed Text", "Capitalized Each Word", "Removed Duplicates")):
+        on = k == 4
+        parts += [f'<rect x="146" y="{76 + k * 60}" width="348" height="52" fill="{"#fde68a" if on else "#ffffff"}" stroke="{INK if on else LINE}" stroke-width="{2.5 if on else 1.5}"/>', text(194, 110 + k * 60, t, size=24, bold=on, anchor="start")]
+        if on:
+            parts.append(text(168, 111 + k * 60, "\u2717", size=26, bold=True, fill="#b91c1c"))
+    write("applied-steps-list.svg", svg(alt, parts + banner("Click the X to remove a step", col=AMBER)))
+
+    # L2, 2. Trim and capitals
+    alt = "Three names before and after. Trim takes away the spaces, and Capitalize Each Word fixes the letters: Blue Wool, Red Wool, Cotton"
+    parts = []
+    for x, t in ((112, "Before"), (320, "Trim"), (528, "Each Word")):
+        parts.append(text(x, 54, t, size=25, bold=True))
+    for k, (a, b, c, l, r) in enumerate((("blue wool", "blue wool", "Blue Wool", 2, 0), ("RED WOOL", "RED WOOL", "Red Wool", 0, 0), ("cotton", "cotton", "Cotton", 0, 1))):
+        y = 76 + k * 104
+        parts += [box(20, y, 184, 76, RED, rx=6, sw=2), box(228, y, 184, 76, AMBER, rx=6, sw=2), box(436, y, 184, 76, GREEN, rx=6, sw=2)]
+        w = 22 * l
+        parts += [f'<rect x="{34 + i * 22}" y="{y + 26}" width="17" height="24" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>' for i in range(l)]
+        parts += [text(34 + w, y + 47, a, size=24, anchor="start")]
+        if r:
+            parts.append(f'<rect x="108" y="{y + 26}" width="17" height="24" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>')
+        parts += [text(242, y + 47, b, size=24, anchor="start"), text(450, y + 47, c, size=24, bold=True, anchor="start")]
+    parts.append(text(320, 384, "A red box is an extra space", size=20))
+    write("trim-and-capitals.svg", svg(alt, parts + banner("Now the same product has one name")))
+
+    # L3, 1. Append
+    alt = "The list North has two rows and the list South has two rows. After Append, one list has all four rows"
+    H = ["Order", "Product"]
+    parts = [text(160, 40, "North", size=25, bold=True), *lst_(40, 54, [90, 150], [H, ["N01", "Red Wool"], ["N03", "Cotton"]], h=46, size=22), text(160, 238, "South", size=25, bold=True), *lst_(40, 252, [90, 150], [H, ["S02", "Red Wool"], ["S05", "Needles"]], h=46, size=22),
+             arrow("M288 122L344 160", width=6), arrow("M288 320L344 282", width=6), text(480, 76, "AllSales", size=25, bold=True), *lst_(360, 92, [90, 150], [H, ["N01", "Red Wool"], ["N03", "Cotton"], ["S02", "Red Wool"], ["S05", "Needles"]], h=50, size=22)]
+    write("append-puts-rows-under.svg", svg(alt, parts + banner("2 rows + 2 rows = 4 rows")))
+
+    # L3, 2. Another heading
+    alt = "North has the heading Product and South has the heading Item. After Append there are two columns, and each has null where the other list has names"
+    parts = [text(160, 40, "North", size=25, bold=True), *lst_(40, 54, [90, 150], [H, ["N01", "Red Wool"]], h=48, size=22), text(480, 40, "South", size=25, bold=True), *lst_(360, 54, [90, 150], [["Order", "Item"], ["S05", "Needles"]], h=48, size=22, hot=[(0, 1)]),
+             arrow("M160 156V194", width=6), arrow("M480 156V194", width=6), *lst_(90, 204, [110, 175, 175], [["Order", "Product", "Item"], ["N01", "Red Wool", "null"], ["S05", "null", "Needles"]], h=56, size=24, hot=[(0, 2), (1, 2), (2, 1)])]
+    write("append-other-heading.svg", svg(alt, parts + banner("Other heading = extra column", col=RED)))
+
+    # L4, 1. Merge
+    alt = "The list Sales has Product and Packs. The list Prices has Product and Price. After Merge, Sales has the column Price too"
+    parts = [text(145, 40, "Sales", size=25, bold=True), *lst_(30, 54, [140, 90], [["Product", "Packs"], ["Cotton", "4"], ["Needles", "2"]], h=44, size=22, hot=[(1, 0), (2, 0)]), text(495, 40, "Prices", size=25, bold=True), *lst_(380, 54, [140, 90], [["Product", "Price"], ["Cotton", "4"], ["Needles", "3"]], h=44, size=22, hot=[(1, 0), (2, 0)]),
+             f'<path d="M264 120H376M264 164H376" stroke="#b45309" stroke-width="4" stroke-dasharray="9 7" fill="none"/>', text(320, 106, "match", size=21, bold=True, fill="#b45309"), arrow("M320 190V230", width=6), *lst_(145, 240, [150, 100, 100], [["Product", "Packs", "Price"], ["Cotton", "4", "4"], ["Needles", "2", "3"]], h=48, size=23)]
+    write("merge-adds-a-column.svg", svg(alt, parts + banner("The same rows, and one more column")))
+
+    # L4, 2. Join kinds
+    alt = "Three sales: Cotton, Silk and Buttons. Silk has no price. Left Outer keeps all three rows, with null for Silk. Left Anti keeps only Silk"
+    parts = [text(320, 38, "Silk is not in the price list", size=25, bold=True)]
+    for x, t, col, rows_, hot, note in ((20, "Left Outer", GREEN, [["Product", "Price"], ["Cotton", "4"], ["Silk", "null"], ["Buttons", "2"]], [(2, 0), (2, 1)], "All the sales"), (340, "Left Anti", AMBER, [["Product", "Price"], ["Silk", "null"]], [(1, 0), (1, 1)], "Only what is missing")):
+        parts += [*pill(x, 58, 280, t, col, h=50, size=25), *lst_(x + 15, 124, [140, 110], rows_, h=50, size=23, hot=hot), text(x + 140, 366, note, size=23, bold=True)]
+    write("left-outer-or-left-anti.svg", svg(alt, parts + banner("Use Left Anti to find problems", col=BLUE)))
+
+    # L5, 1. Unpivot
+    alt = "A table with North and South down the side and Jan and Feb across the top. After Unpivot, there is a list with four rows: Shop, Month, Sales"
+    parts = [text(145, 76, "Crosstab", size=25, bold=True), *tbl(20, 92, [100, 75, 75], [["Shop", "Jan", "Feb"], ["North", "40", "35"], ["South", "28", "31"]], h=56, size=23, arrows=False, hot=[(0, 1), (0, 2)]), arrow("M280 176H328", width=6),
+             text(480, 40, "List", size=25, bold=True), *lst_(340, 54, [95, 95, 90], [["Shop", "Month", "Sales"], ["North", "Jan", "40"], ["North", "Feb", "35"], ["South", "Jan", "28"], ["South", "Feb", "31"]], h=62, size=23, hot=[(1, 1), (2, 1), (3, 1), (4, 1)])]
+    write("unpivot-turns-columns-into-rows.svg", svg(alt, parts + banner("One row for each number")))
+
+    # L5, 2. Other columns
+    alt = "The column Shop is selected and stays. Jan, Feb, Mar and the new column Apr all turn into rows"
+    parts = [text(320, 40, "Select what stays", size=26, bold=True), *tbl(60, 120, [140, 95, 95, 95, 95], [["Shop", "Jan", "Feb", "Mar", "Apr"], ["North", "40", "35", "52", "47"], ["South", "28", "31", "30", "33"], ["Online", "15", "22", "26", "29"]], h=48, size=23, arrows=False, hot=[(r, 4) for r in range(4)]),
+             f'<rect x="58" y="118" width="144" height="196" fill="none" stroke="#107c41" stroke-width="6"/>', *pill(60, 60, 140, "stays", GREEN, h=44, size=23), *pill(208, 60, 372, "other columns", BLUE, h=44, size=23), text(130, 348, "Shop", size=23, bold=True), text(532, 348, "new", size=23, bold=True, fill="#b45309"), text(340, 348, "all of these turn into rows", size=22)]
+    write("unpivot-other-columns.svg", svg(alt, parts + banner("Next month is included too")))
+
+    # L6, 1. Refresh
+    alt = "New rows go into the messy list. Refresh runs all the steps again, and the clean table gets the new rows"
+    parts = [text(110, 50, "Source", size=25, bold=True), *lst_(20, 66, [180], [["Product"], ["Cotton"], ["RED WOOL"], ["cotton"], ["red wool"]], h=52, size=23, messy=True, hot=[(3, 0), (4, 0)]), text(110, 358, "2 new rows", size=22, bold=True, fill="#b45309"), arrow("M204 196H230", width=5),
+             box(238, 128, 164, 136, AMBER, rx=14, sw=3), text(320, 182, "Refresh", size=27, bold=True), text(320, 222, "all the steps", size=22), arrow("M406 196H432", width=5),
+             text(530, 50, "Clean table", size=25, bold=True), *lst_(440, 66, [180], [["Product"], ["Cotton"], ["Red Wool"], ["Cotton"], ["Red Wool"]], h=52, size=23, hot=[(3, 0), (4, 0)])]
+    write("refresh-runs-the-steps.svg", svg(alt, parts + banner("One click does all the work")))
+
+    # L6, 2. From Folder
+    alt = "A folder with the files Week1.csv and Week2.csv. An arrow goes to one list with the rows of both files"
+    parts = [f'<path d="M20 96v-26q0 -10 10 -10h80l22 26h118q10 0 10 10v250q0 10 -10 10H30q-10 0 -10 -10z" fill="#fde68a" stroke="{INK}" stroke-width="3"/>', text(140, 126, "Weeks", size=25, bold=True)]
+    for k in range(2):
+        parts += pill(48, 150 + k * 92, 184, f"Week{k + 1}.csv", WHITE_BOX, h=70, size=24)
+    parts += [arrow("M268 226H322", width=7), text(480, 46, "Stall", size=25, bold=True), *lst_(334, 60, [146, 140], [["File", "Product"], ["Week1.csv", "Red Wool"], ["Week1.csv", "Cotton"], ["Week2.csv", "Cotton"], ["Week2.csv", "Needles"], ["...", "..."]], h=53, size=22)]
+    write("one-list-from-a-folder.svg", svg(alt, parts + banner("Add Week3.csv and click Refresh")))
+
+
 if __name__ == "__main__":
     section_1()
     section_1b()
@@ -2068,3 +2183,4 @@ if __name__ == "__main__":
     section_8b()
     section_9()
     section_10()
+    section_11()
