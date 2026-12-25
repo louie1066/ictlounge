@@ -6880,7 +6880,7 @@ PC_SQL_DB = [""]   # set while an SQL Basic section with "db" in course.json is 
 # From Section 5: picture (the picture "pic" of slide "slide", with any of PPT_PIC_KEYS, see badPic in js/powerpoint-course.js) and pictures (how many, and the same keys for all of them).
 # From Section 6: shape (one of the objects "of" on slide "slide" is as asked, with any of PPT_SHAPE_KEYS, see badShape), shapes (how many objects "of", and the same keys for all of them), row (the
 # objects "of" are in a line, "how", with equal "gaps": "across" or "down", and the words in "order") and group (the objects "of" are in one group, or "is": false in none). "of": {"kind", "words", "id", "pic"}, or a list of them.
-SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access", "presenter", "rehearse", "print", "pdf", "source", "master", "follows", "room"}
+SLIDE_CHECK_TYPES = {"slides", "layout", "order", "text", "lines", "titles", "no_empty", "current", "show", "saved", "format", "levels", "min_size", "contrast", "few_words", "spelling", "theme", "background", "clean", "picture", "pictures", "shape", "shapes", "row", "group", "table", "chart", "transition", "animation", "reveal", "clicks", "notes", "number", "footer", "reading", "access", "presenter", "rehearse", "print", "pdf", "source", "master", "follows", "room", "exact", "points", "tidy", "alttext", "cells"}
 PPT_PICS = {"cat": "Cat", "frog": "Frog", "lighthouse": "Lighthouse", "tree": "Tree", "flower": "Flower", "kite": "Kite", "bicycle": "Bicycle", "apple": "Apple", "sun": "Sun",
             "octopus": "Octopus", "giraffe": "Giraffe", "penguin": "Penguin", "dog": "Dog", "owl": "Owl", "waves": "Waves", "sailboat": "Sailing boat", "tap": "Tap"}   # as PICS in js/powerpoint-course.js. The first nine are in images/word-pics
 PPT_PIC_KEYS = {"gone", "whole", "inside", "clear", "min_w", "max_w", "box", "side", "level", "crop", "deco", "alt", "described"}
@@ -6888,6 +6888,10 @@ PPT_SHAPES = {"text": ("Text Box", (0, 0, 1, 1)), "rect": ("Rectangle", (0, 0, 1
               "right": ("Right Arrow", (0, 0.25, 0.85, 0.75)), "down": ("Down Arrow", (0.25, 0, 0.75, 0.85)), "star": ("Star", (0.31, 0.38, 0.69, 0.76)), "bubble": ("Speech Bubble", (0.03, 0.03, 0.97, 0.97))}   # as SHAPES in js/powerpoint-course.js: the name, and the part with the words
 PPT_PAINTS = {"teal": "#156082", "deep": "#0a3041", "white": "#ffffff", "paleyellow": "#fff6cc", "paleblue": "#dbeafe", "palegreen": "#dcfce7", "grey": "#a6a6a6", "yellow": "#ffff00", "red": "#ff0000", "darkred": "#7f1d1d",
               "darkgreen": "#14532d", "darkblue": "#002060", "purple": "#7030a0", "black": "#000000", "orange": "#ffc000", "blue": "#0070c0", "green": "#00b050"}   # as PAINTS there
+# PowerPoint for IGCSE ICT Section 3 (see part 3 at the top of js/powerpoint-igcse.js): more shapes, as SHAPES there, more keys of shapes, pictures and tables, and the keys of its checks
+PPT_MORE_SHAPES = {"line": ("Line", (0, 0, 1, 1)), "arrow": ("Arrow", (0, 0, 1, 1)), "crect": ("Rectangular Callout", (0, 0, 1, 1)), "cround": ("Rounded Callout", (0.03, 0.03, 0.97, 0.97)), "coval": ("Oval Callout", (0.146, 0.146, 0.854, 0.854))}
+PPT_MORE_KEYS = {"lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty"}
+PPT_MORE_CHECKS = {"exact": {"of", "w", "h", "x", "y", "says", "fill", "line", "wt", "whole", "straight"}, "points": {"of", "to", "at", "part", "from"}, "tidy": set(), "alttext": {"of", "is", "min", "deco"}, "cells": {"of", "is", "shade", "valign"}}
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
 PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Table Grid"}   # as TSTYLES there
@@ -7022,12 +7026,13 @@ def ppt_deck_problem(deck):
         if set(s) - {"layout", "lock", "skin", "pics", "mov", *PPT_LAYOUTS[s["layout"]]}:
             return f'slide {n} has a box that its layout does not have: {", ".join(sorted(set(s) - {"layout", "lock", "skin", "pics", *PPT_LAYOUTS[s["layout"]]}))}'
         for p in (p for p in s.get("pics", []) if "shape" in p):   # Section 6
-            if p["shape"] not in PPT_SHAPES or not {"x", "y", "w"} <= set(p) or p["shape"] != "text" and "h" not in p or set(p) - {"shape", "id", "x", "y", "w", "h", "text", "fill", "line", "wt", "ts", "tc", "b", "grp"} \
+            if p["shape"] not in PPT_SHAPES | PPT_MORE_SHAPES or not {"x", "y", "w"} <= set(p) or p["shape"] != "text" and "h" not in p or set(p) - {"shape", "id", "x", "y", "w", "h", "text", "fill", "line", "wt", "ts", "tc", "b", "grp"} - PPT_MORE_KEYS \
                     or any(p.get(k, "") and p[k] not in PPT_PAINTS for k in ("fill", "line", "tc")) or p.get("wt", 3) not in (0.5, 1, 1.5, 2.25, 3, 4.5, 6) or p.get("ts", 18) not in (10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 54, 60):
                 return f"slide {n} has a shape that js/powerpoint-course.js does not know: {p}"
         for p in (p for p in s.get("pics", []) if "table" in p):   # Section 7
             t = p["table"]
-            if not t or not 1 <= len(t) <= 7 or not 1 <= len(t[0]) <= 5 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w"} <= set(p) or set(p) - {"table", "id", "x", "y", "w", "rh", "st", "hr", "al", "ts", "box"} \
+            if not t or not 1 <= len(t) <= 7 or not 1 <= len(t[0]) <= 5 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w"} <= set(p) or set(p) - {"table", "id", "x", "y", "w", "rh", "st", "hr", "al", "ts", "box", "alt", "sh", "va"} \
+                    or any(len(p[k]) != len(t) or any(len(r) != len(t[0]) or any(x and x not in ok for x in r) for r in p[k]) for k, ok in (("sh", PPT_PAINTS), ("va", "mb")) if k in p) \
                     or p.get("st", "medium") not in PPT_TSTYLES or not re.fullmatch(r"[lcr]{%d}" % len(t[0]), p.get("al", "l" * len(t[0]))) or p.get("ts", 18) not in (10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40):
                 return f"slide {n} has a table that js/powerpoint-course.js does not know: {p}"
         for p in (p for p in s.get("pics", []) if "chart" in p):
@@ -7035,7 +7040,7 @@ def ppt_deck_problem(deck):
             if p["chart"] not in PPT_CHARTS or not t or not 2 <= len(t) <= 7 or not 2 <= len(t[0]) <= 4 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w", "h"} <= set(p) \
                     or set(p) - {"chart", "id", "x", "y", "w", "h", "data", "title", "lab", "leg", "alt", "deco", "box", "grp"} or p.get("lab", "") not in ("", "value", "percent") or p.get("lab") == "percent" and p["chart"] != "pie" or p["w"] < 6 or p["h"] < 5:
                 return f"slide {n} has a chart that js/powerpoint-course.js does not know: {p}"
-        if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
+        if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp", "lk"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
             return f'slide {n} has a picture that needs a "pic" from {", ".join(PPT_PICS)}, and "x", "y", "w" and "h" in cm'
         for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
             looks = [look for _, look in line["m"]]
@@ -7127,6 +7132,9 @@ def load_pycourse(slug):
                     if check["type"] in ("master", "follows", "room") and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "want" if check["type"] == "master" else "slides" if check["type"] == "follows" else "type"} or check["type"] == "master" and not (check.get("want") and PPT_MASTER.fullmatch(check["want"]))
                                                                                                 or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message and a \"want\" as a master text, and only js/powerpoint-igcse.js knows it")
+                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] != "tidy" and not check.get("slide") or check["type"] not in ("tidy", "cells") and not check.get("of")
+                                                                                             or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
+                        sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message, \"slide\", \"of\" and only its own keys, and only js/powerpoint-igcse.js knows it")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
                         sys.exit(f"{where}: a chart check needs \"slide\" and some of {', '.join(sorted(PPT_CHART_KEYS))}")
                     if course["lang"] == "word":
@@ -7994,15 +8002,65 @@ def ppt_outline(kind, w, h):
     return "M" + "L".join(f"{n(x)} {n(y)}" for x, y in points) + "Z"
 
 
+def ppt_more_outline(o):
+    """The drawing of a line, an arrow or a callout, in cm, as outline() and linePath() in js/powerpoint-igcse.js."""
+    n = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"
+    kind, w, h = o["shape"], o["w"], o["h"]
+    if kind in ("line", "arrow"):
+        a, b = (w if o.get("fx") else 0, h if o.get("fy") else 0), (0 if o.get("fx") else w, 0 if o.get("fy") else h)
+        hd, wt = o.get("hd", "end" if kind == "arrow" else ""), o.get("wt", 1.5)
+        if not hd:
+            return f"M{n(a[0])} {n(a[1])}L{n(b[0])} {n(b[1])}"
+        at, start = (a, b) if hd == "start" else (b, a)
+        long = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+        ux, uy, pen, s = (at[0] - start[0]) / long, (at[1] - start[1]) / long, wt * 0.0353, min(long, max(wt, 2.25) * 4.5 * 0.0353)
+        p = lambda back, out: f"{n(at[0] - ux * back - uy * out)} {n(at[1] - uy * back + ux * out)}"
+        return f"M{n(start[0])} {n(start[1])}L{p(s, 0)}M{p(pen / 2, 0)}L{p(s, s / 2 - pen / 2)}L{p(s, pen / 2 - s / 2)}Z"
+    tx, ty = o.get("tx", 0.292), o.get("ty", 1.125)
+    dx, dy, tip = (tx - 0.5) * w, (ty - 0.5) * h, f"{n(tx * w)} {n(ty * h)}"
+    if kind == "coval":
+        a = math.atan2(dy * w, dx * h)
+        at = lambda t: f"{n(w / 2 + w / 2 * math.cos(t))} {n(h / 2 + h / 2 * math.sin(t))}"
+        return f"M{at(a + 0.192)}A{n(w / 2)} {n(h / 2)} 0 1 1 {at(a - 0.192)}L{tip}Z"
+    r, flat = min(w, h) / 6 if kind == "cround" else 0, abs(dy) >= abs(dx * h / w)
+    side = (0 if dy < 0 else 2) if flat else 1 if dx > 0 else 3
+    p1, p2 = (7 / 12, 10 / 12) if (dx if flat else dy) > 0 else (2 / 12, 5 / 12)
+    bend = lambda x, y: f"A{n(r)} {n(r)} 0 0 1 {n(x)} {n(y)}" if r else ""
+    return (f"M{n(r)} 0" + (f"L{n(w * p1)} 0L{tip}L{n(w * p2)} 0" if side == 0 else "") + f"L{n(w - r)} 0{bend(w, r)}" + (f"L{n(w)} {n(h * p1)}L{tip}L{n(w)} {n(h * p2)}" if side == 1 else "") + f"L{n(w)} {n(h - r)}{bend(w - r, h)}"
+            + (f"L{n(w * p2)} {n(h)}L{tip}L{n(w * p1)} {n(h)}" if side == 2 else "") + f"L{n(r)} {n(h)}{bend(0, h - r)}" + (f"L0 {n(h * p2)}L{tip}L0 {n(h * p1)}" if side == 3 else "") + f"L0 {n(r)}{bend(r, 0)}Z")
+
+
+def ppt_line_html(o):
+    """A line or an arrow, as inside() in js/powerpoint-igcse.js: its drawing is 1 cm bigger than the line at every side."""
+    n, q = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}", lambda v: f"{math.floor(v / 33.87 * 10000 + 0.5) / 100:g}"
+    d, c = ppt_more_outline(o), PPT_PAINTS[o.get("line", "deep")]
+    said = ' aria-hidden="true"' if o.get("deco") else f' role="img" aria-label="{esc(o.get("alt") or PPT_MORE_SHAPES[o["shape"]][0])}"'
+    return (f'<span class="ppt-pic ppt-shape ppt-sh-{o["shape"]}" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{o["w"] / 33.87 * 100:.2f}%;height:{o["h"] / 19.05 * 100:.2f}%">'
+            f'<svg class="ppt-lineart" viewBox="-1 -1 {n(o["w"] + 2)} {n(o["h"] + 2)}"{said} style="left:{q(-1)}cqw;top:{q(-1)}cqw;width:{q(o["w"] + 2)}cqw;height:{q(o["h"] + 2)}cqw"><path class="ppt-hit" d="{d}"/>'
+            f'<path d="{d}" fill="{c}" stroke="{c}" stroke-width="{o.get("wt", 1.5) * 0.0353:.2f}" stroke-linejoin="round"/></svg></span>')
+
+
+def ppt_cell_style(o, r, c):
+    """The shading and the vertical alignment of a cell, as cellStyle() in js/powerpoint-igcse.js."""
+    back, v = PPT_PAINTS.get(o["sh"][r][c], "") if "sh" in o else "", o["va"][r][c] if "va" in o else ""
+    light = sum(int(back[i:i + 2], 16) * k for i, k in ((1, 0.299), (3, 0.587), (5, 0.114))) >= 140 if back else True
+    style = (f'background:{back};color:{"#1f1f1f" if light else "#ffffff"};' if back else "") + (f'align-content:{"center" if v == "m" else "end"}' if v else "")
+    return f' style="{style}"' if style else ""
+
+
 def ppt_shape_html(o):
     """One shape or text box on a slide, as picHtml() and shapeInside() in js/powerpoint-course.js. What is left out has its usual value."""
+    if o["shape"] in ("line", "arrow"):
+        return ppt_line_html(o)
     kind, text = o["shape"], o["shape"] == "text"
-    name, (left, top, right, bottom) = PPT_SHAPES[kind]
+    name, (left, top, right, bottom) = (PPT_SHAPES | PPT_MORE_SHAPES)[kind]
     fill, line, size, words = o.get("fill", "" if text else "teal"), o.get("line", "" if text else "deep"), o.get("ts", 18), o.get("text", "")
     w, h = o["w"], o.get("h", 1.2)   # a text box is as high as its words: the page script knows how high, and nothing is drawn around it here
     colour = PPT_PAINTS[o["tc"]] if o.get("tc") else "inherit" if text else "#ffffff"
     said = ' aria-hidden="true"' if words.strip() else f' role="img" aria-label="{name}"'
-    drawing = (f'<svg viewBox="0 0 {w:g} {h:g}"{said}><path d="{ppt_outline(kind, w, h)}" fill="{PPT_PAINTS[fill] if fill else "none"}" stroke="{PPT_PAINTS[line] if line else "none"}" '
+    if o.get("deco") or o.get("alt"):
+        said = ' aria-hidden="true"' if o.get("deco") else f' role="img" aria-label="{esc(o["alt"])}"'
+    drawing = (f'<svg viewBox="0 0 {w:g} {h:g}"{said}><path d="{ppt_more_outline(o) if kind in PPT_MORE_SHAPES else ppt_outline(kind, w, h)}" fill="{PPT_PAINTS[fill] if fill else "none"}" stroke="{PPT_PAINTS[line] if line else "none"}" '
                f'stroke-width="{o.get("wt", 1.5) * 0.0353:.2f}" stroke-linejoin="round"/></svg>') if fill or line else ""
     return (f'<span class="ppt-pic ppt-shape ppt-sh-{kind}" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{w / 33.87 * 100:.2f}%;height:{h / 19.05 * 100:.2f}%">{drawing}'
             f'<span class="ppt-otext" style="left:{left * 100:g}%;top:{top * 100:g}%;width:{(right - left) * 100:.4g}%;height:{(bottom - top) * 100:.4g}%;font-size:{size / 9.6:.2f}cqw;font-weight:{700 if o.get("b") else 400};color:{colour}">'
@@ -8039,9 +8097,9 @@ def ppt_table_html(o):
         top = head and not r
         cls = " is-head" if top else "" if (r - (1 if head else 0)) % 2 else " is-band"
         body += f'<span role="row" class="ppt-tr{cls}" style="height:{heights[r] / high * 100:.2f}%">' + "".join(
-            f'<span role="{"columnheader" if top else "cell"}" class="ppt-td is-{al[c]}">{esc(t).replace(chr(10), "<br>")}</span>' for c, t in enumerate(row)) + "</span>"
+            f'<span role="{"columnheader" if top else "cell"}" class="ppt-td is-{al[c]}"{ppt_cell_style(o, r, c)}>{esc(t).replace(chr(10), "<br>")}</span>' for c, t in enumerate(row)) + "</span>"
     return (f'<span class="ppt-pic ppt-table" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{o["w"] / 33.87 * 100:.2f}%;height:{high / 19.05 * 100:.2f}%">'
-            f'<span class="ppt-tgrid ppt-ts-{o.get("st", "medium")}" role="table" aria-label="Table {o["id"]}" style="font-size:{o.get("ts", 18) / 9.6:.2f}cqw">{body}</span></span>')
+            f'<span class="ppt-tgrid ppt-ts-{o.get("st", "medium")}" role="table" aria-label="{esc(o.get("alt") or f"Table {o['id']}")}" style="font-size:{o.get("ts", 18) / 9.6:.2f}cqw">{body}</span></span>')
 
 
 def ppt_text_wide(t, em):
