@@ -1,0 +1,145 @@
+{
+ "order": {
+  "text": "This is a merge sort. Which step is first? Write a number for each step.",
+  "steps": [
+   "Split the list until every item is alone",
+   "Merge the single items in pairs",
+   "Merge the new lists in pairs",
+   "Stop when there is one list"
+  ],
+  "shown": [
+   "Merge the new lists in pairs",
+   "Stop when there is one list",
+   "Split the list until every item is alone",
+   "Merge the single items in pairs"
+  ]
+ },
+ "choose": [
+  [
+   "A school has 1200 student numbers in order. You want to find one number.",
+   [
+    "Binary search",
+    "Linear search",
+    "Merge sort"
+   ]
+  ],
+  [
+   "Socks lie in a messy pile. You look for a green one, one time only.",
+   [
+    "Linear search",
+    "Binary search",
+    "Bubble sort"
+   ]
+  ],
+  [
+   "A museum has 90,000 mixed records and a computer with a lot of memory. Put them in order.",
+   [
+    "Merge sort",
+    "Bubble sort",
+    "Binary search"
+   ]
+  ]
+ ],
+ "wordsText": "Describe a binary search for 40 in this list: 8, 15, 21, 33, 40, 52, 60.",
+ "words": [
+  [
+   "The first middle value is",
+   ".",
+   [
+    "33",
+    "8",
+    "40"
+   ]
+  ],
+  [
+   "40 is larger, so throw away 33 and everything",
+   "it.",
+   [
+    "before",
+    "after",
+    "around"
+   ]
+  ],
+  [
+   "The new middle value is",
+   ".",
+   [
+    "52",
+    "40",
+    "60"
+   ]
+  ],
+  [
+   "40 is smaller, so only",
+   "is left. It is the value.",
+   [
+    "one item",
+    "two items",
+    "no item"
+   ]
+  ]
+ ],
+ "stages": [
+  {
+   "text": "Use an insertion sort. Put 16, 5, 11, 2 in ascending order. Write the whole list after each item is put in place.",
+   "stages": {
+    "method": "insertion",
+    "name": "Numbers",
+    "list": [
+     16,
+     5,
+     11,
+     2
+    ],
+    "task": true
+   }
+  },
+  {
+   "text": "Use a merge sort. Put these 8 numbers in descending order. Write each stage.",
+   "stages": {
+    "method": "merge",
+    "name": "Numbers",
+    "list": [
+     24,
+     51,
+     6,
+     13,
+     70,
+     35,
+     48,
+     19
+    ],
+    "down": true,
+    "task": true
+   }
+  },
+  {
+   "text": "Use a binary search. The list has 8 items, so take the left one of the two in the middle. Find 44. Which values do you check?",
+   "stages": {
+    "method": "binary",
+    "name": "Numbers",
+    "list": [
+     3,
+     10,
+     19,
+     26,
+     37,
+     44,
+     58,
+     65
+    ],
+    "find": 44,
+    "task": true
+   }
+  }
+ ],
+ "mistake": {
+  "text": "Ravi uses a binary search to find 9 in this list: 14, 3, 27, 20, 9, 31, 6. He checks 20, 3 and 27. Then he says that 9 is not in the list. What is wrong?",
+  "options": [
+   "The list is not sorted. He must sort it first, or use a linear search.",
+   "He must begin with the first item. Then he checks 14 before 20.",
+   "He must check the last item too. Then he can stop.",
+   "Nothing is wrong. 9 is not in the list."
+  ]
+ }
+}

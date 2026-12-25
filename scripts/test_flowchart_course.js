@@ -110,8 +110,12 @@ fs.readdirSync(dir).filter((f) => /^notes-\d+\.json$/.test(f)).forEach((f) => JS
 })));
 fs.readdirSync(dir).filter((f) => /^worksheet-\d+\.json$/.test(f)).forEach((f) => {
   const q = JSON.parse(fs.readFileSync(path.join(dir, f)));
-  q.draw.forEach((d) => { tasks++; const t = d.checks.map((type) => ({ type })); ok(passes(C.mark(draw(d.flow.answer), d.flow, t)), f + ": " + d.text); ok(!passes(C.mark(draw("Sit down"), d.flow, t)), f + ": a wrong flowchart fails"); });
+  (q.draw || []).forEach((d) => { tasks++; const t = d.checks.map((type) => ({ type })); ok(passes(C.mark(draw(d.flow.answer), d.flow, t)), f + ": " + d.text); ok(!passes(C.mark(draw("Sit down"), d.flow, t)), f + ": a wrong flowchart fails"); });
   ok(q.order.steps.slice().sort().join() === q.order.shown.slice().sort().join() && q.order.steps.join() !== q.order.shown.join(), f + ": the same steps in another order");
+  if (!q.gaps) {      // Section 6 of Flowcharts Advanced: stages to write, no flowcharts
+    q.stages.forEach((d) => { tasks++; const right = C.stageRows(d.stages), want = d.stages.method === "binary" ? right[0] : right.slice(1).map((r) => [].concat(...r)); ok(!C.stageFault(d.stages, want.map((r) => r.map(String))), f + ": " + d.text); ok(C.stageFault(d.stages, want.map((r) => r.map(() => ""))), f + ": empty boxes fail"); });
+    return;
+  }
   ok((q.gaps.chart || draw(q.gaps.code)).shapes.length - 2 === q.gaps.right.length, f + ": one gap for each symbol");
   ok(!F.check(draw(q.follow.code)).some((x) => !x.tip), f + ": the flowchart to follow has no mistakes");
 });

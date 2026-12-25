@@ -4,7 +4,7 @@
  "intro": "Learn to plan a program before you write it. You break a problem into parts, draw structure diagrams and flowcharts, and write pseudocode. Then you run your flowcharts to test them. This course follows topic 7 of Cambridge IGCSE Computer Science (0478), and it is just as useful for GCSE students and curious adults.",
  "description": "A free course on flowcharts and algorithms for IGCSE and GCSE Computer Science. Draw structure diagrams and flowcharts, write pseudocode and run your designs.",
  "level": "GCSE and IGCSE",
- "teaches": "Algorithm design for GCSE and IGCSE Computer Science: program development life cycle, decomposition, structure diagrams, flowcharts, subroutines, pseudocode, trace tables, correcting errors, validation, verification and test data",
+ "teaches": "Algorithm design for GCSE and IGCSE Computer Science: program development life cycle, decomposition, structure diagrams, flowcharts, subroutines, pseudocode, trace tables, correcting errors, validation, verification, test data, binary search, insertion sort and merge sort",
  "before": "Best after Flowcharts Basic. You should know the symbols, variables, decisions and loops. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
  "how": [
   "<strong>Learn:</strong> each lesson explains one idea with a story, a picture and a worked example.",
@@ -110,9 +110,17 @@
   },
   {
    "number": 6,
+     "picture": {"src": "flowchart-course-2/section-6-faster-methods.svg", "width": 480, "height": 340,
+                 "alt": "Above, a binary search: seven boxes with 12, 19, 25, 34, 41, 56 and 63. The first four are grey and crossed out, and a magnifying glass is on 56, the new middle. Below, the sorted pairs 2, 5 and 1, 8 merge into 1, 2, 5, 8"},
    "title": "Faster Methods (Extra)",
-   "summary": "Extra. For IGCSE exams from 2029, for GCSE, and for anyone who is curious. Exams in 2026 to 2028 do not need it. More lessons soon.",
-   "file": "section-6.json"
+   "summary": "Extra. For IGCSE exams from 2029, for GCSE, and for anyone who is curious. Exams in 2026 to 2028 do not need it.",
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "worksheet": {
+    "online": "worksheet-6.json",
+    "file": "flowchart-course-2/section-6-worksheet.pdf",
+    "answer": "flowchart-course-2/section-6-answers.pdf"
+   }
   }
  ],
  "next_course": {

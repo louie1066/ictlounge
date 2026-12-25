@@ -334,7 +334,7 @@ with sync_playwright() as p:
         ok("finished" in g.inner_text("[data-pc-section-progress]"), "the course page counts the finished lessons", g.inner_text("[data-pc-section-progress]"))
 
     # 2. The animation with movement on, saved work, Reset and the help ladder
-    if not ONLY and not ADV:
+    if not ONLY and not ADV and LESSONS:
         les = next(x for x in LESSONS if x["id"] == "do-it-again")
         k = next(i for i, s in enumerate(les["steps"]) if s.get("watch"))
         g = page(390, state={"done": {}, "reached": {les["id"]: k}, "code": {}, "last": "", "help": {}}, still=False)
@@ -406,6 +406,7 @@ with sync_playwright() as p:
                 box = f"#task-{i} "
                 if "flow" not in t["starter"]:      # a structure diagram or parts to sort
                     right = g.locator(box + "[data-pc-feedback].is-right")
+                    if t["starter"].get("stages"): write_stages(g, w, box, t["starter"]["stages"], L + t["title"], lambda: right.count() == 1); continue
                     parts(g, w, box, t["starter"], L + t["title"], lambda: right.count() == 1)
                     continue
                 press(box + ".pc-submit"); ok(g.locator(box + ".pc-result.is-fail").count() == 1, L + t["title"] + ": the start fails")
@@ -428,22 +429,40 @@ with sync_playwright() as p:
                 T = g.locator("[data-pc-notes-trace]").nth(i)
                 for j, v in enumerate(json.loads(T.locator("[data-pc-trace]").get_attribute("data-answers"))): T.locator("[data-pc-cell]").nth(j).fill(v)
                 press(T.locator("[data-pc-action]")); ok("is-right" in T.locator("[data-pc-feedback]").get_attribute("class"), L + t["ask"])
-            # the worksheet
-            total = len(q["symbols"]) + 1 + len(q["follow"]["asks"]) + len(q["words"]) + 1 + len(q["draw"]) + 1 + bool(q.get("tree"))
+            # the worksheet. A part that is not in the file is not on the page (Section 6 of Flowcharts Advanced has no flowcharts)
+            many = lambda x: len(x) if x else 0
+            total = many(q.get("symbols")) + 1 + many(q.get("follow", {}).get("asks")) + many(q.get("choose")) + len(q["words"]) + ("gaps" in q) + many(q.get("draw")) + many(q.get("stages")) + 1 + ("tree" in q)
             check, result = "#worksheet button:has-text('Check my answers')", "#worksheet > .lb-sheet > .pc-result"
             press(check); ok(f"0 out of {total}" in g.inner_text(result), L + "empty worksheet", g.inner_text(result))
             tick = lambda box, t: g.locator(box + " label").filter(has=g.get_by_text(t, exact=True)).first.click()
-            for k, x in enumerate(q["symbols"]): tick(f"#q1{'abc'[k]}", NAMES[x])
-            for k, x in enumerate(q["order"]["shown"]): g.locator("#q2 select").nth(k).select_option(str(q["order"]["steps"].index(x) + 1))
-            for k, x in enumerate(q["follow"]["asks"]): tick(f"#q3{'abc'[k]}", x[1][0])
-            for k, x in enumerate(q["words"]): g.locator(f"#q4{'abcd'[k]} select").select_option(x[2][0])
-            for k, x in enumerate(q["gaps"]["right"]): g.locator("#q5 select").nth(k).select_option(x)
-            six = 6      # the number of the drawing questions
-            if q.get("tree"):
-                six = 7
-                for k, x in enumerate(q["tree"]["right"]): g.locator("#q6 select").nth(k).select_option(x)
-            for k, x in enumerate(q["draw"]): build(g, w, f"#q{six}{'ab'[k]} ", x["flow"], L + f"question {six}{'ab'[k]}")
-            tick(f"#q{six + 1}", q["mistake"]["options"][0])
+            at = 0      # the number of the part
+            if q.get("symbols"):
+                at += 1
+                for k, x in enumerate(q["symbols"]): tick(f"#q{at}{'abc'[k]}", NAMES[x])
+            at += 1
+            for k, x in enumerate(q["order"]["shown"]): g.locator(f"#q{at} select").nth(k).select_option(str(q["order"]["steps"].index(x) + 1))
+            for asks in (q.get("follow", {}).get("asks"), q.get("choose")):
+                if not asks: continue
+                at += 1
+                for k, x in enumerate(asks): tick(f"#q{at}{'abc'[k]}", x[1][0])
+            at += 1
+            for k, x in enumerate(q["words"]): g.locator(f"#q{at}{'abcd'[k]} select").select_option(x[2][0])
+            for part in ("gaps", "tree"):
+                if part not in q: continue
+                at += 1
+                for k, x in enumerate(q[part]["right"]): g.locator(f"#q{at} select").nth(k).select_option(x)
+            if q.get("draw"):
+                at += 1
+                for k, x in enumerate(q["draw"]): build(g, w, f"#q{at}{'ab'[k]} ", x["flow"], L + f"question {at}{'ab'[k]}")
+            if q.get("stages"):
+                at += 1
+                for k, x in enumerate(q["stages"]):
+                    boxes = g.locator(f"#q{at}{'abc'[k]} .fs-box"); want = [v for row in stage_rows(x["stages"]) for v in row]
+                    boxes.nth(0).fill("99"); press(check); ok("is-wrong" in g.locator(f"#q{at}{'abc'[k]}").get_attribute("class") and "Not quite" in g.inner_text(f"#q{at}{'abc'[k]} .lb-q-note"), L + "a wrong stage")
+                    for i, v in enumerate(want):
+                        if w >= 1000: boxes.nth(i).fill(str(v))
+                        else: press(boxes.nth(i)); press(g.locator(f"#q{at}{'abc'[k]} .fs-tiles .pc-tile").get_by_text(str(v), exact=True))
+            tick(f"#q{at + 1}", q["mistake"]["options"][0])
             press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "all right", g.inner_text(result) + str(g.locator("#worksheet .lb-q.is-wrong").evaluate_all("l=>l.map(x=>x.id+x.innerText.slice(-80))")))
             if SHOTS: g.locator("#worksheet").screenshot(path=str(SHOTS / f"worksheet-{w}.png"))
             g.reload(); g.wait_for_timeout(500); press(check); ok(f"{total} out of {total}" in g.inner_text(result), L + "the answers are saved", g.inner_text(result))
