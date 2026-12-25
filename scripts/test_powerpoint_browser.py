@@ -350,6 +350,19 @@ async def main():
                         if not m[2]: await pick("all")
                         await pick("close")
                     continue
+                m = re.match(r"\[Master, (?:(.+) layout, )?(.+?): (.+)\]$", l)   # PowerPoint for IGCSE ICT, Section 2: the slide master
+                if m:
+                    ma = CUR + ".ppt-master "
+                    if not await pg.is_visible(ma): await press(CUR + ".ppt-rb-master")
+                    await press(ma + f".ppt-master-list >> text='{m[1] + ' layout' if m[1] else 'Slide master'}'")
+                    if m[2] != "background": await press(ma + f".ppt-master-pick >> text='{m[2]}'")
+                    for w in m[3].split(", "):
+                        if w in ("Bold", "Italic", "Underline") or w.startswith("Not "): await press(ma + f"[data-set={w.replace('Not ', '')[0].lower()}]"); continue
+                        k, v = ("s", w) if w.endswith(" pt") else ("al", w.replace("Align ", "")) if w in ("Center", "Align Left", "Align Right") else ("k", w[:-7]) if w.endswith(" bullet") else ("bg", w) if m[2] == "background" else ("f", w) if w in ("Arial", "Times New Roman", "Georgia", "Verdana", "Calibri") else ("c", w)
+                        if k in ("c", "bg"): await press(ma + f"[data-set={k}]"); await press(ma + f".ppt-master-colours >> text='{v}'")
+                        else: await pg.select_option(ma + f"[data-set={k}]", label=v)
+                    await press(ma + ".ppt-master-close")
+                    continue
                 m = re.match(r"\[Notes of slide (\d+): (.+)\]$", l)   # Section 9
                 if m:
                     await go(int(m[1]) - 1); await press(CUR + ".ppt-notes-in"); await pg.keyboard.press("Control+a")

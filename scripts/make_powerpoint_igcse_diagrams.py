@@ -107,6 +107,73 @@ def section_1():
     write("demote-and-promote", "The same slide twice. On the left, Red is best is a bullet at level 1. On the right it is a sub-bullet at level 2: it has moved in and is smaller. Tab demotes a bullet by one level, and Shift plus Tab promotes it by one level", p)
 
 
+DARKBLUE, PALE = "#002060", "#fff6cc"
+SERIF = "'Times New Roman', Times, serif"
+
+
+def words(x, y, s, size=20, fill=INK, bold=False, italic=False, serif=False, anchor="start"):   # like text(), with a serif font for headings of the master
+    t = text(x, y, s, size=size, anchor=anchor, fill=fill, bold=bold, italic=italic)
+    return t.replace("<text ", f'<text font-family="{SERIF}" ', 1) if serif else t
+
+
+def tick(x, y, ok, r=17):   # a green tick or a red cross in a circle
+    col = GREEN[1] if ok else RED[1]
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}"/><path d="{f"M{x - 8} {y}l6 7l10 -13" if ok else f"M{x - 7} {y - 7}l14 14m0 -14l-14 14"}" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def section_2():   # PR 2a: lessons 1 to 4 and the picture of the section
+    def small(x, y, w, h, title, lines, size, line=LINE, sw=3):   # a slide with the look of the master in these pictures
+        return [rect(x, y, w, h, PALE, line, sw), words(x + 12, y + size + 10, title, size + 2, DARKBLUE, True, serif=True), *[words(x + 12, y + size * 2.6 + 6 + k * size * 1.5, "\u25aa " + t, size) for k, t in enumerate(lines)]]
+
+    # Course page picture
+    write("section-2-the-master-slide", "One master slide with arrows to three slides. All three slides have the same background, heading and bullets as the master", [
+        rect(140, 16, 200, 128, PALE, PP, 5), words(156, 54, "Master title", 26, DARKBLUE, True, serif=True), words(156, 90, "\u25aa First level", 20), words(176, 120, "\u2013 Second level", 18, italic=True),
+        arrow("M190 150L92 196", width=5), arrow("M240 150V196", width=5), arrow("M290 150L388 196", width=5),
+        *[q for k, (a, b, c) in enumerate([("Music", "New songs", "Old hits"), ("News", "School news", "Sport"), ("Quiz", "Two teams", "Ten rounds")]) for q in small(12 + k * 157, 206, 142, 116, a, (b, c), 18)]], h=340, w=480)
+
+    # 1. One master, many slides
+    write("one-master-many-slides", "A master slide at the top with arrows to three slides under it. The master has a dark blue heading and a pale yellow background, and so have all three slides. Change the master once, and every slide changes", [
+        text(320, 36, "One master, many slides", size=27, bold=True), rect(196, 56, 248, 152, PALE, PP, 5), words(214, 98, "Master title", 32, DARKBLUE, True, serif=True), words(214, 140, "\u25aa First level", 23), words(238, 178, "\u2013 Second level", 20, italic=True),
+        text(96, 128, "Slide master", size=22, bold=True, fill=PP), arrow("M250 214L122 262", width=5), arrow("M320 214V262", width=5), arrow("M390 214L518 262", width=5),
+        *[q for k, (a, b, c) in enumerate([("What we play", "New songs", "Old hits"), ("The team", "Speakers", "Editors"), ("Join us", "Come to room 4", "Bring ideas")]) for q in [*small(16 + k * 208, 272, 192, 118, a, (b, c), 20), text(112 + k * 208, 414, f"Slide {k + 1}", size=19)]],
+        box(40, 428, 560, 44, GREEN, rx=10), text(320, 457, "Change the master once. Every slide changes.", size=21, bold=True)])
+
+    # 1. The top slide and its layouts
+    p = [rect(12, 12, 616, 456, "#e2e8f0", rx=8), f'<path d="M13 48V20a8 8 0 0 1 8-8h598a8 8 0 0 1 8 8v28z" fill="{PP}"/>', left(30, 37, "Slide Master view", 20, bold=True, fill="#ffffff"),
+         rect(30, 64, 176, 108, PALE, PP, 5), words(44, 98, "Master title", 25, DARKBLUE, True, serif=True), words(44, 128, "\u25aa First level", 18), words(62, 154, "\u2013 Second level", 17, italic=True)]
+    for k, name in enumerate(("Title Slide", "Title and Content", "Two Content")):
+        y = 190 + k * 92
+        p += [f'<path d="M42 {y - 14 if not k else y - 48}V{y + 38}H72" fill="none" stroke="{LINE}" stroke-width="3" stroke-dasharray="5 5"/>', rect(76, y, 130, 78, PALE, LINE, 2), rect(*((94, y + 20, 94, 18) if not k else (88, y + 10, 106, 14)), "#e2e8f0", "#64748b", 1.5),
+              *([rect(106, y + 46, 70, 12, "#e2e8f0", "#64748b", 1.5)] if not k else [rect(88, y + 32, 106, 34, "#e2e8f0", "#64748b", 1.5)] if k == 1 else [rect(88, y + 32, 50, 34, "#e2e8f0", "#64748b", 1.5), rect(144, y + 32, 50, 34, "#e2e8f0", "#64748b", 1.5)])]
+        p.append(left(222, y + 46, name, 19))
+    p += [arrow("M298 118H216", width=5), box(302, 64, 312, 108, GREEN, rx=10), left(318, 96, "The top slide: slide master", 21, bold=True), left(318, 126, "A change here reaches", 20), left(318, 152, "every slide.", 20),
+          f'<path d="M388 194h14v262h-14" fill="none" stroke="{LINE}" stroke-width="4"/>', box(412, 226, 202, 198, AMBER, rx=10), left(426, 260, "Layout masters", 21, bold=True), left(426, 294, "A change here", 20), left(426, 322, "reaches only the", 20), left(426, 350, "slides with that", 20), left(426, 378, "layout.", 20)]
+    write("top-slide-and-its-layouts", "Slide Master view. The large top slide on the left is the slide master: a change here reaches every slide. The smaller slides under it are the layout masters Title Slide, Title and Content, and Two Content: a change here reaches only the slides with that layout", p)
+
+    # 2. Which part of the master changes which words
+    p = [text(320, 36, "Which part changes which words?", size=27, bold=True), text(160, 72, "On the master", size=21, bold=True, fill=PP), text(478, 72, "On your slides", size=21, bold=True)]
+    for y, h, col, m, a, b in ((88, 104, BLUE, "Master title style", "Heading", "Recycling Team"), (206, 104, GREEN, "First level", "Text", "\u2022 Paper goes in blue bins"), (324, 136, AMBER, "Master subtitle style", "Subheading", "We need your help")):
+        p += [box(16, y, 278, h, col, rx=10), text(155, y + h / 2 + 8, m, size=24, bold=True), arrow(f"M302 {y + h / 2}H338", width=5), box(346, y, 278, h, col, rx=10), text(485, y + 38, a, size=22, bold=True), text(485, y + 76, b, size=21)]
+    p[-5] = text(155, 324 + 58, "Master subtitle style", size=24, bold=True)
+    p += [text(155, 324 + 92, "(Title Slide layout)", size=20), text(485, 324 + 108, "(on the title slide)", size=19)]
+    write("parts-of-the-master", "Three parts of the master and the words that they change. Master title style changes the headings, such as Recycling Team. First level changes the text, such as Paper goes in blue bins. Master subtitle style, on the Title Slide layout, changes the subheading on the title slide, such as We need your help", p)
+
+    # 3. Levels and bullets
+    p = [text(320, 36, "Each level has its own look", size=27, bold=True), text(160, 72, "On the master", size=21, bold=True, fill=PP), text(480, 72, "On your slides", size=21, bold=True), rect(16, 84, 288, 226, line=PP, sw=5), rect(336, 84, 288, 226, sw=3)]
+    for x, t, a, b in ((16, "Master title", ("First level",), ("Second level",)), (336, "Learn to play", ("Meet at lunch",), ("In the library", "Bring a friend"))):
+        p += [left(x + 18, 126, t, 28, bold=True), box(x + 12, 146, 264, 42, BLUE, rx=6, sw=2), left(x + 22, 175, "\u25aa " + a[0], 24)]
+        p += [box(x + 12, 196, 264, 42 if len(b) == 1 else 76, AMBER, rx=6, sw=2), *[left(x + 48, 224 + k * 33, "\u2013 " + w, 20, italic=True) for k, w in enumerate(b)]]
+    p += [arrow("M308 190H330", width=5), box(16, 328, 608, 62, BLUE, rx=10), left(36, 367, "Level 1:", 23, bold=True), left(140, 367, "square bullet, bigger text", 21), box(16, 404, 608, 62, AMBER, rx=10), left(36, 443, "Level 2:", 23, bold=True), left(140, 443, "dash, smaller and italic", 21)]
+    write("levels-and-bullets", "A master slide beside a slide that follows it. On the master, the first level has a square bullet and the second level has a dash and smaller, italic text. On the slide, Meet at lunch has a square bullet, and the lines In the library and Bring a friend have dashes and are smaller and italic", p)
+
+    # 4. Easy and hard to read
+    p = [text(320, 36, "Can you read it from the back?", size=27, bold=True)]
+    for x, y, back, ink, a, b, ok in ((16, 56, PALE, DARKBLUE, "Bake Sale", "Dark blue on pale yellow", True), (332, 56, "#002060", "#ffffff", "Bake Sale", "White on dark blue", True), (16, 266, "#002060", "#0b3d91", "Bake Sale", "Blue on dark blue", False), (332, 266, "#ffffff", "#ffe600", "Bake Sale", "Yellow on white", False)):
+        p += [rect(x, y, 292, 156, back, GREEN[1] if ok else RED[1], 5), text(x + 146, y + 70, a, size=40, bold=True, fill=ink), text(x + 146, y + 112, "In the hall at 12", size=24, fill=ink), tick(x + 22, y + 182, ok), left(x + 48, y + 189, b, 20, bold=True)]
+    write("easy-and-hard-backgrounds", "The same slide on four backgrounds. Dark blue words on pale yellow, and white words on dark blue, are easy to read. Blue words on dark blue, and yellow words on white, are hard to read", p)
+
+
 section_1()
+section_2()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

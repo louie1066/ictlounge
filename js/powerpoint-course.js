@@ -133,9 +133,9 @@
       text[b] = rows.map(function (r) { return r.t; }).join("\n");
       fmt[b] = rows.map(function (r) { return [r.look ? [[r.t.length, r.look]] : r.m || 0, r.f || ""]; });
     });
-    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer }));
+    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt, x.skin), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer }));
   }
-  function startSlides(deck) { var l = ((deck && deck.slides) || []).map(readSlide); return l.length ? l : [readSlide({ layout: "title" }, 0)]; }
+  function startSlides(deck) { var l = ((deck && deck.slides) || []).map(deck && deck.master ? function (x, i) { return readSlide(Object.assign({}, x, { skin: ((x.skin || "") + " ma:" + deck.master).trim() }), i); } : readSlide); return l.length ? l : [readSlide({ layout: "title" }, 0)]; }
   function newSlide(like, lay, ex) { lay = lay || (like && like.lay !== "title" ? like.lay : "content"); return makeSlide(lay, blank(lay), [], -1, 0, null, like ? changeSkin(like.skin, { bg: "" }) : "", null, null, ex); }   // after a Title Slide comes Title and Content. It has the same theme
   function blank(lay) { var t = {}; LAYOUTS[lay][1].forEach(function (b) { t[b] = ""; }); return t; }
   function withText(s, box, t, rows) {   // rows: the formats of its lines, or nothing
@@ -195,7 +195,7 @@
       var from = start[x[1]] && !used[x[1]] ? x[1] : -1, text = {};
       if (from >= 0) { used[from] = true; }
       LAYOUTS[x[0]][1].concat(["body", "body2"].filter(function (b) { return b in x[2]; })).forEach(function (b) { text[b] = clean(x[2][b]); });
-      slides.push(makeSlide(x[0], text, from >= 0 ? withLayout(start[from], x[0]).locks : [], from, 0, x[3] && typeof x[3] === "object" ? tidyFmt(x[0], text, x[3]) : {}, changeSkin(x[4], {}), readPics(x[5]), readMov(x[6]), readExtra(x[7])));
+      slides.push(makeSlide(x[0], text, from >= 0 ? withLayout(start[from], x[0]).locks : [], from, 0, x[3] && typeof x[3] === "object" ? tidyFmt(x[0], text, x[3], x[4]) : {}, changeSkin(x[4], {}), readPics(x[5]), readMov(x[6]), readExtra(x[7])));
     }
     if (start.some(function (s, k) { return s.locks.length && !slides.some(function (y) { return y.from === k && keepsLocks(s, y); }); })) { return null; }
     var v = e.sv && typeof e.sv === "object" && e.sv.name ? { name: String(e.sv.name), folder: String(e.sv.folder || ""), text: String(e.sv.text || "") } : null;
@@ -236,29 +236,29 @@
   function toPage(s, b) {   // -> Word's paragraphs: [{t, m, f}]
     var rows = s.fmt[b] || [];
     return s.text[b].split("\n").map(function (t, i) {
-      var x = rows[i] || [0, ""], o = readLine(x[1]), al = o.al || (isMid(s, b) ? "center" : "");
+      var x = rows[i] || [0, ""], o = readLine(x[1]), al = o.al || ownAl(s, b, o.lv).replace("left", "");
       return { t: t, m: swapSizes(x[0], SIZES, STAND_IN), f: W.changePara((al ? "al:" + al : "") + (o.ls !== 1 ? " ls:" + o.ls : "") + (isList(s, b) && !o.none ? " li:bullet" + (o.lv ? " lv:" + o.lv : "") : ""), {}) };
     });
   }
   function fromPage(paras, s, b) {   // -> the formats of the lines, or null when there are none
     var rows = paras.map(function (p) {
       var o = W.readPara(p.f), f = [];
-      if (o.al !== (isMid(s, b) ? "center" : "left")) { f.push("al:" + o.al); }
+      if (o.al !== ownAl(s, b, o.li ? o.lv : 0)) { f.push("al:" + o.al); }
       if (o.ls !== 1.15 && o.ls !== 1) { f.push("ls:" + o.ls); }
       if (isList(s, b)) { if (!o.li) { f.push("li:none"); } else if (o.lv) { f.push("lv:" + o.lv); } }
       return [swapSizes(p.m, STAND_IN, SIZES), f.join(" ")];
     });
     return rows.some(function (x) { return x[0] || x[1]; }) ? rows : null;
   }
-  function tidyFmt(lay, text, fmt) {   // formats from a lesson or from saved work, written the way fromPage() writes them
-    var s = makeSlide(lay, text, [], -1, 0, fmt), out = {};
+  function tidyFmt(lay, text, fmt, skin) {   // formats from a lesson or from saved work, written the way fromPage() writes them
+    var s = makeSlide(lay, text, [], -1, 0, fmt, skin), out = {};
     Object.keys(text).forEach(function (b) { var f = Array.isArray(fmt[b]) && fmt[b].some(function (x) { return x && (x[0] || x[1]); }) ? fromPage(W.startParas({ paras: toPage(s, b) }), s, b) : null; if (f) { out[b] = f; } });
     return out;
   }
   function readLines(v) {   // the words of a box in a lesson: text, a line with formats, or a list of them
     return (Array.isArray(v) ? v : [v]).reduce(function (l, x) { return l.concat(x && typeof x === "object" ? [{ t: clean(x.t), look: x.look, m: x.m, f: x.f }] : clean(x).split("\n").map(function (t) { return { t: t }; })); }, []);
   }
-  function sizeOf(s, b, lv) { return b === "title" ? /^(title|section)$/.test(placeOf(s, b)) ? 60 : 44 : isList(s, b) ? [28, 24, 20][lv || 0] : 24; }   // the size a box gives its text. css/styles.css has the same
+  function sizeOf(s, b, lv) { return Number(ownLook(s, b, lv).s) || (b === "title" ? /^(title|section)$/.test(placeOf(s, b)) ? 60 : 44 : isList(s, b) ? [28, 24, 20][lv || 0] : 24); }   // the size a box gives its text. css/styles.css has the same
   function partsOf(s, b, i) {   // line i in parts: [{t, look}]
     var t = s.text[b].split("\n")[i], m = ((s.fmt[b] || [])[i] || [])[0], at = 0;
     return m ? m.map(function (x) { var p = { t: t.slice(at, at + x[0]), look: x[1] }; at += x[0]; return p; }) : [{ t: t, look: "" }];
@@ -275,8 +275,8 @@
         var bit = p.t.slice(Math.max(0, a - at), Math.max(0, z - at)), size = /(?:^| )s:(\d+)/.exec(p.look);
         at += p.t.length;
         if (!bit.trim()) { return; }
-        var f = W.formatOf(p.look);
-        out.push({ t: t, bold: f.bold, italic: f.italic, underline: f.underline, font: /(^| )f:/.test(p.look) ? f.font : ownFont(s, b), colour: f.colour, hex: /(^| )c:/.test(p.look) ? f.hex : ownHex(s, b), size: size ? Number(size[1]) : sizeOf(s, b, o.lv), align: o.al || (isMid(s, b) ? "center" : "left"), spacing: o.ls });
+        var f = W.formatOf(p.look), own = ownLook(s, b, o.lv);
+        out.push({ t: t, bold: f.bold || !!own.b, italic: f.italic || !!own.i, underline: f.underline || !!own.u, font: /(^| )f:/.test(p.look) ? f.font : ownFont(s, b, o.lv), colour: /(^| )c:/.test(p.look) || !own.c ? f.colour : W.formatOf("c:" + own.c).colour, hex: /(^| )c:/.test(p.look) ? f.hex : ownHex(s, b, o.lv), size: size ? Number(size[1]) : sizeOf(s, b, o.lv), align: o.al || ownAl(s, b, o.lv), spacing: o.ls });
       });
     });
     return out;
@@ -296,32 +296,35 @@
   var BACKS = { white: ["White", "#ffffff"], paleyellow: ["Pale Yellow", "#fff6cc"], paleblue: ["Pale Blue", "#dbeafe"], palegreen: ["Pale Green", "#dcfce7"], grey: ["Grey", "#a6a6a6"], yellow: ["Yellow", "#ffff00"],
     red: ["Red", "#ff0000"], darkred: ["Dark Red", "#7f1d1d"], darkgreen: ["Dark Green", "#14532d"], darkblue: ["Dark Blue", "#002060"], purple: ["Purple", "#7030a0"], black: ["Black", "#000000"] };
   function readSkin(k) {   // "th:harbour v:2" -> {th, v, bg, fo}. bg "": the background of the theme. fo: always filled in
-    var o = { th: "plain", v: 1, bg: "", fo: "" };
+    var o = { th: "plain", v: 1, bg: "", fo: "", ma: "" };   // ma: the master slide, see js/powerpoint-igcse.js
     String(k || "").split(" ").forEach(function (x) {
       var i = x.indexOf(":"), n = x.slice(0, i), v = x.slice(i + 1);
-      if (n === "th" && THEMES[v] || n === "bg" && BACKS[v] || n === "fo" && PAIRS[v]) { o[n] = v; } else if (n === "v" && /^[1-4]$/.test(v)) { o.v = Number(v); }
+      if (n === "th" && THEMES[v] || n === "bg" && BACKS[v] || n === "fo" && PAIRS[v]) { o[n] = v; } else if (n === "ma" && MORE) { o.ma = MORE.tidyMaster(v); } else if (n === "v" && /^[1-4]$/.test(v)) { o.v = Number(v); }
     });
     o.fo = o.fo || THEMES[o.th][1];
     return o;
   }
   function changeSkin(k, set) {   // always written in the same way. A new theme brings its own fonts and starts with variant 1
     var o = readSkin(k);
-    if (set.th) { o.v = 1; o.fo = THEMES[set.th][1]; }
+    if (set.th) { o.v = 1; o.fo = THEMES[set.th][1]; o.ma = ""; }
     Object.keys(set).forEach(function (n) { o[n] = set[n]; });
-    return [o.th !== "plain" ? "th:" + o.th : "", o.v !== 1 ? "v:" + o.v : "", o.bg ? "bg:" + o.bg : "", o.fo !== THEMES[o.th][1] ? "fo:" + o.fo : ""].filter(Boolean).join(" ");
+    return [o.th !== "plain" ? "th:" + o.th : "", o.v !== 1 ? "v:" + o.v : "", o.bg ? "bg:" + o.bg : "", o.fo !== THEMES[o.th][1] ? "fo:" + o.fo : "", o.ma ? "ma:" + o.ma : ""].filter(Boolean).join(" ");
   }
-  function skinClass(k) { var o = readSkin(k); return k ? " is-themed ppt-th-" + o.th + "-" + o.v + (o.bg ? " ppt-bg-" + o.bg : "") + (o.fo !== THEMES[o.th][1] ? " ppt-fo-" + o.fo : "") : ""; }   // for a .ppt-slide. ppt_skin_class() in generate.py is the same
+  function skinClass(k) { var o = readSkin(k); return k ? " is-themed ppt-th-" + o.th + "-" + o.v + (o.bg ? " ppt-bg-" + o.bg : "") + (o.fo !== THEMES[o.th][1] ? " ppt-fo-" + o.fo : "") + (o.ma ? MORE.masterClass(o.ma) : "") : ""; }   // for a .ppt-slide. ppt_skin_class() in generate.py is the same
   function variantOf(s) { var o = readSkin(s.skin); return THEMES[o.th][2][o.v - 1]; }
-  function backOf(s) { var o = readSkin(s.skin); return o.bg ? BACKS[o.bg][1] : variantOf(s)[1]; }
-  function ownHex(s, b) { return variantOf(s)[b === "title" ? 3 : 2]; }   // the colour and the font that a box gives its text ("Automatic")
-  function ownFont(s, b) { return fontName(PAIRS[readSkin(s.skin).fo][b === "title" ? 0 : 1]); }
+  function backKey(s) { var o = readSkin(s.skin); return o.bg || (o.ma ? MORE.masterBack(o.ma) : ""); }   // "": the background of the theme
+  function backOf(s) { var k = backKey(s); return k ? BACKS[k][1] : variantOf(s)[1]; }
+  function ownLook(s, b, lv) { var m = readSkin(s.skin).ma; return m ? MORE.masterLook(m, placeOf(s, b), b, lv || 0) : {}; }   // what the master says about a line: {f, s, c, al, k, b, i, u}
+  function ownAl(s, b, lv) { return ownLook(s, b, lv).al || (isMid(s, b) ? "center" : "left"); }
+  function ownHex(s, b, lv) { var c = ownLook(s, b, lv).c; return c ? W.formatOf("c:" + c).hex : variantOf(s)[b === "title" ? 3 : 2]; }   // the colour and the font that a box gives its text ("Automatic")
+  function ownFont(s, b, lv) { return fontName(ownLook(s, b, lv).f || PAIRS[readSkin(s.skin).fo][b === "title" ? 0 : 1]); }
   function fontName(f) { return W.formatOf("f:" + f).font; }
   function pairName(k) { var p = PAIRS[k]; return fontName(p[0]) + (p[1] === p[0] ? "" : " and " + fontName(p[1])); }
   function keyFor(list, fn, name) { return Object.keys(list).filter(function (k) { return fn(k) === name; })[0]; }
   function resetSlide(s) {   // the Reset button: the boxes have their usual look again. Words, list levels and the background stay
     var fmt = {};
     Object.keys(s.fmt).forEach(function (b) { fmt[b] = s.fmt[b].map(function (x) { return [0, (/lv:\d/.exec(x[1]) || [""])[0]]; }); });
-    return makeSlide(s.lay, s.text, s.locks, s.from, s.id, tidyFmt(s.lay, s.text, fmt), s.skin, s.pics.map(function (p) { return canHold(s.lay, p.box) ? fitObj(p, AREAS[s.lay][p.box]) : p; }), s.mov, s.ex);
+    return makeSlide(s.lay, s.text, s.locks, s.from, s.id, tidyFmt(s.lay, s.text, fmt, s.skin), s.skin, s.pics.map(function (p) { return canHold(s.lay, p.box) ? fitObj(p, AREAS[s.lay][p.box]) : p; }), s.mov, s.ex);
   }
 
   /* ---------- 1d. Pictures ---------- */
@@ -1125,7 +1128,7 @@
 
   function weak(f, s) {   // "dark text on a Dark Blue background"
     var o = readSkin(s.skin);
-    return (f.colour !== "Automatic" ? f.colour : W.contrast(f.hex, "#ffffff") > 4.5 ? "dark" : "light") + " text on a " + (o.bg ? BACKS[o.bg][0] : variantOf(s)[0].toLowerCase()) + " background";
+    return (f.colour !== "Automatic" ? f.colour : W.contrast(f.hex, "#ffffff") > 4.5 ? "dark" : "light") + " text on a " + (backKey(s) ? BACKS[backKey(s)][0] : variantOf(s)[0].toLowerCase()) + " background";
   }
   function slipsIn(slides, words) {   // the marked words, in order: [{i: slide, box, a, b, word}]. Locked boxes are left out
     var out = [];
@@ -1252,7 +1255,7 @@
   }
 
   function parseSolution(lines, start) {   // -> {slides, at, shows, save: {name, folder} or null, ignored}
-    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], ignored = [], pics = [], moves = [], extras = [], did = {}, m;
+    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], masters = [], ignored = [], pics = [], moves = [], extras = [], did = {}, m;
     (Array.isArray(lines) ? lines : String(lines).split("\n")).forEach(function (l) {
       var cur = raw[raw.length - 1];
       if (/^Slide \d+$/.test(l)) { raw.push({}); }
@@ -1283,6 +1286,7 @@
       else if ((m = /^\[(Align (?:Left|Center|Right|Top|Middle|Bottom)|Distribute (?:Horizontally|Vertically)|Group|Ungroup), slide (\d+): (.+)\]$/.exec(l))) { pics.push({ line: l, what: m[1], names: m[3].split(" + "), slide: Number(m[2]) }); }
       else if ((m = /^\[(Notes) of slide (\d+): (.+)\]$/.exec(l) || /^\[(Slide numbers|Footer)(: .+?)(, not on the title slide)?\]$/.exec(l) || /^\[(Reading order) of slide (\d+): (.+)\]$/.exec(l))) { extras.push(m); }
       else if (MORE && MORE.isStep(l)) { return; }   // it only tells the learner what to do
+      else if (MORE && (m = MORE.masterStep(l))) { masters.push(m); }
       else if (l.trim()) { throw new Error("A solution line that is not understood: " + l); }
     });
     var used = {}, find = function (r, i) {   // the slide it was at the start: the one with the same title, or the one in the same place
@@ -1301,7 +1305,7 @@
         var had = old && old.fmt[b] ? old.text[b].split("\n") : [], lv = r.lv && r.lv[b] || [];
         fmt[b] = text[b].split("\n").map(function (t, n) { var x = had.indexOf(t) >= 0 ? old.fmt[b][had.indexOf(t)] : [0, ""]; return [x[0], x[1].replace(/ ?lv:\d/, "") + (lv[n] ? " lv:" + lv[n] : "")]; });
       });
-      before = makeSlide(lay, text, old ? old.locks : [], k, k >= 0 ? start[k].id : 0, tidyFmt(lay, text, fmt), old ? old.skin : before ? changeSkin(before.skin, { bg: "" }) : "", old ? old.pics : [], old ? old.mov : {}, old ? old.ex : {});   // a new slide has the theme of the slide before it
+      before = makeSlide(lay, text, old ? old.locks : [], k, k >= 0 ? start[k].id : 0, tidyFmt(lay, text, fmt, old && old.skin), old ? old.skin : before ? changeSkin(before.skin, { bg: "" }) : "", old ? old.pics : [], old ? old.mov : {}, old ? old.ex : {});   // a new slide has the theme of the slide before it
       return before;
     });
     skins.forEach(function (j) {
@@ -1310,6 +1314,7 @@
       if (n > slides.length || set && Object.keys(set).some(function (k) { return set[k] === undefined; })) { throw new Error("A solution line that is not understood: " + j[0]); }
       slides = slides.map(function (s, i) { return n && n !== i + 1 ? s : set ? withSkin(s, set) : resetSlide(s); });
     });
+    masters.forEach(function (f) { slides = slides.map(function (s) { return withSkin(s, { ma: f(readSkin(s.skin).ma) }); }); });
     jobs.forEach(function (j) {
       var i = Number(j[1]) - 1, one = { text: "body", right: "body2" }[j[2]] || j[2];
       if (!slides[i] || one !== "everything" && !(one in slides[i].text)) { throw new Error("No such box: " + j[0]); }
@@ -1459,6 +1464,8 @@
     }
     var undoBtn = ribbonButton("ppt-rb-undo", "Undo", ICON.undo, "Undo (Ctrl + Z)", function () { step(undo, redo, "undo"); });
     var redoBtn = ribbonButton("ppt-rb-redo", "Redo", ICON.redo, "Redo (Ctrl + Y)", function () { step(redo, undo, "redo"); });
+    var MV = MORE && Array.isArray(cfg.tools) && cfg.tools.indexOf("master") >= 0 ? MORE.masterView({ elx: elx, button: button, sizes: SIZES, backs: BACKS, hex: function (c) { return W.formatOf("c:" + c); }, app: app, slide: here0, html: slideHtml, cls: skinClass, now: function () { return readSkin(here().skin).ma; }, set: function (ma, words) { setSlides(st.slides.map(function (s) { return withSkin(s, { ma: ma }); }), st.at); say(words); }, open: function () { settle(); closeGallery(); closeText(); draw(); }, close: function () { onShow = ""; draw(); toSlide(); say("Normal view. Every slide follows the master now."); } }) : null;
+    if (MV) { ribbonButton("ppt-rb-master", "Slide Master", "", "Slide Master view", function () { MV.toggle(); }).setAttribute("aria-pressed", "false"); }
     if (has("new")) { ribbonButton("ppt-rb-new", "New Slide", ICON.add, "New Slide (Ctrl + M)", function () { addSlide(); }); }
     if (has("new") && has("layout")) { ribbonButton("ppt-rb-newas wd-rb-up wd-rb-menu", "", "", "New Slide: choose a layout", function () { openGallery("new"); }).setAttribute("aria-expanded", "false"); }
     if (has("layout")) { ribbonButton("ppt-rb-layout wd-rb-menu", "Layout", ICON.layout, "Layout: change the layout of this slide", function () { openGallery("layout"); }).setAttribute("aria-expanded", "false"); }
@@ -1541,6 +1548,7 @@
     desk.appendChild(ppane);
     work.appendChild(thumbs);
     work.appendChild(desk);
+    if (MV) { work.appendChild(MV.el); }
     var bar = elx("div", "wd-statusbar"), where = elx("span"), full = elx("span", "ppt-toomuch");
     bar.appendChild(where);
     bar.appendChild(full);
@@ -1555,6 +1563,7 @@
     function did(set) { st.did = readDid(Object.assign({}, st.did, set)); tell(); }   // Section 9: see readDid()
     function say(t, bad) { status.textContent = t || ""; status.classList.toggle("ce-bad", !!bad); }
 
+    function here0(lay, text, fmt, ma) { return makeSlide(lay, text, [], -1, 1, fmt, changeSkin(here().skin, { bg: "", ma: ma })); }   // a sample slide for Slide Master view
     function here() { return st.slides[st.at]; }
     function keyOf(s, box) { return s.id + " " + box; }
     function tell() { if (o.onChange) { o.onChange(writeEdits(st, start, first, at0)); } }
@@ -1693,7 +1702,7 @@
       if (sameSlide(now, here())) { toSlide(); say("This slide has its usual look already."); return; }
       setSlides(st.slides.map(function (s, k) { return k === i ? now : s; }), i);
       toSlide();
-      say("Slide " + (i + 1) + " has the look of its theme again.");
+      say("Slide " + (i + 1) + (readSkin(now.skin).ma ? " follows the slide master again." : " has the look of its theme again."));
     }
     function setView(on) {   // Slide Sorter or Normal view
       if (on === sorting) { return; }
@@ -3462,7 +3471,7 @@
       if (upBtn) { upBtn.disabled = !st.at; downBtn.disabled = st.at === st.slides.length - 1; }
       if (delBtn) { delBtn.disabled = st.slides.length === 1; }
       if (sorterBtn) { normalBtn.setAttribute("aria-pressed", String(!sorting)); sorterBtn.setAttribute("aria-pressed", String(sorting)); }
-      where.textContent = "Slide " + (st.at + 1) + " of " + st.slides.length;
+      where.textContent = MV && MV.isOn() ? "Slide Master" : "Slide " + (st.at + 1) + " of " + st.slides.length;
       var v = st.saved, was = v && v.text === deckText(st.slides);
       fileName.textContent = (v ? v.name + ".pptx" : (cfg.save && cfg.save.name) || "Presentation1") + " - PowerPoint";
       saveState.textContent = !cfg.save ? "" : !v ? "Not saved yet" : isCloud(v.folder) ? "AutoSave: On. Saved to " + v.folder : was ? "Saved to " + v.folder : "Changes not saved";
@@ -3471,6 +3480,7 @@
       showText();
       M.draw();
       E.draw();
+      if (MV) { MV.draw(); }
     }
     var onShow = "";   // which slide and which kind of boxes are drawn now
     function drawSlide(s) {
