@@ -1,0 +1,3262 @@
+{
+ "lessons": [
+  {
+   "id": "a-report-from-a-query",
+   "title": "A Report from a Query",
+   "summary": "Make a report with the right records and the right fields in the right order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Query first, then report",
+     "html": "<p>The task says which records and which fields. The <strong>query</strong> finds the records. The <strong>report</strong> prints them.</p><!--term--><p>In the Report Wizard, choose the query and add the fields one by one, in the order of the task.</p>",
+     "terms": [
+      {
+       "word": "Record source",
+       "say": "The table or query that a report gets its data from."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Record source",
+       "say": "The table or query that a report gets its data from"
+      }
+     ],
+     "remember": [
+      "Make the query first. Then make the report from the query, with the fields in the right order."
+     ],
+     "access": {
+      "path": "Create > Report Wizard",
+      "note": "Choose <strong>Query:</strong> and its name in the first list. Does the wizard ask how to view your data? Choose the option with all the fields in one list."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Your report shows all 12 instruments, but the task wants only the ones you can hire now. What went wrong?",
+     "options": [
+      "You chose the table, not the query",
+      "The title is wrong",
+      "The report has no footer",
+      "The page is portrait"
+     ],
+     "answer": 0,
+     "explain": "The table has all the records. The query has only the ones you want.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you choose the order of the fields?",
+     "options": [
+      "On the first page of the Report Wizard",
+      "In the Navigation Pane",
+      "In the page footer",
+      "In the primary key"
+     ],
+     "answer": 0,
+     "explain": "The fields print in the order in which you add them.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Instruments that you can hire",
+     "html": "<p>The query <strong>Available now</strong> is ready. Make a report from it with the Report Wizard:</p><ul><li>the fields <strong>InstrumentName</strong>, <strong>Daily_Price</strong> and <strong>Family</strong>, in this order;</li><li>no groups, sorted by <strong>InstrumentName</strong>;</li><li>the title <strong>Ready to hire</strong>.</li></ul>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "queries": [
+       {
+        "name": "Available now",
+        "of": "Instruments",
+        "grid": [
+         [
+          "InstrumentName",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "Family"
+         ],
+         [
+          "Weight_kg"
+         ],
+         [
+          "Daily_Price"
+         ],
+         [
+          "Available",
+          {
+           "criteria": "Yes",
+           "show": false
+          }
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     },
+     "hint": "Choose Query: Available now on the first page.",
+     "checks": [
+      {
+       "type": "report_of",
+       "label": "The data comes from the query Available now",
+       "fail": "The data comes from {got}.",
+       "name": "Ready to hire",
+       "is": "Available now"
+      },
+      {
+       "type": "report_fields",
+       "label": "The fields are right, in the right order",
+       "fail": "The report has: {got}.",
+       "name": "Ready to hire",
+       "is": [
+        "InstrumentName",
+        "Daily_Price",
+        "Family"
+       ],
+       "order": true
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by InstrumentName",
+       "fail": "The report is {got}.",
+       "name": "Ready to hire",
+       "by": [
+        [
+         "InstrumentName"
+        ]
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Ready to hire",
+       "fail": "The report is {got}. Save it.",
+       "name": "Ready to hire"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Available now; InstrumentName, Daily_Price, Family; Sort = InstrumentName; Portrait; Ready to hire]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tabular-or-columnar",
+   "title": "Tabular or Columnar",
+   "summary": "Choose the layout that the task asks for.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two ways to lay out a report",
+     "html": "<p>The exam uses these two words. Know them before you start.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Tabular",
+       "say": "A layout like a table: the field names are across the top, and each record is one row."
+      },
+      {
+       "word": "Columnar",
+       "say": "A layout with one field on each line, and the field names on the left."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Tabular",
+       "say": "A layout like a table: the field names are across the top, and each record is one row"
+      },
+      {
+       "code": "Columnar",
+       "say": "A layout with one field on each line, and the field names on the left"
+      }
+     ],
+     "remember": [
+      "Tabular puts each record in a row. Columnar puts each field on its own line."
+     ],
+     "image": {
+      "src": "access-igcse/tabular-and-columnar-reports.svg",
+      "alt": "Tabular: field names Name, Family and Price across the top, with a row for each instrument. Columnar: for each instrument, Name, Family and Price are under each other on the left",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Report Wizard",
+      "note": "The wizard asks for the layout on the page <strong>How would you like to lay out your report?</strong> You see Columnar and Tabular only when there are no groups."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: produce a tabular report. What do you make?",
+     "options": [
+      "Field names across the top, records in rows",
+      "Field names on the left, one field on each line",
+      "A report with no field names",
+      "A report with a chart"
+     ],
+     "answer": 0,
+     "explain": "Tabular looks like a table.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which layout is best for one card for each customer, with six fields?",
+     "options": [
+      "Columnar",
+      "Tabular",
+      "A one-line list",
+      "A table in landscape"
+     ],
+     "answer": 0,
+     "explain": "Each field gets its own line, so there is room for long values.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Customer cards",
+     "html": "<p>Make a <strong>columnar</strong> report from the table <strong>Customers</strong> with <strong>CustomerID</strong>, <strong>First_Name</strong>, <strong>Last_Name</strong> and <strong>Town</strong>. Give it the title <strong>Customer cards</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "queries": [],
+      "open": ""
+     },
+     "hint": "Choose Columnar on the page about the layout.",
+     "checks": [
+      {
+       "type": "report_layout",
+       "label": "The layout is columnar",
+       "fail": "The layout is {got}.",
+       "name": "Customer cards",
+       "is": "columnar"
+      },
+      {
+       "type": "report_fields",
+       "label": "The four fields are there, in this order",
+       "fail": "The report has: {got}.",
+       "name": "Customer cards",
+       "is": [
+        "CustomerID",
+        "First_Name",
+        "Last_Name",
+        "Town"
+       ],
+       "order": true
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Customer cards",
+       "fail": "The report is {got}. Save it.",
+       "name": "Customer cards"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Customers; CustomerID, First_Name, Last_Name, Town; Layout = Columnar; Portrait; Customer cards]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "headers-and-footers",
+   "title": "Report Header, Page Header, Page Footer, Report Footer",
+   "summary": "Know which section prints once and which prints on every page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Five sections",
+     "html": "<p>Open a report in <strong>Design View</strong>. You see a grey bar for each section.</p><!--term--><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Report header",
+       "say": "The section at the start of the report. It prints once."
+      },
+      {
+       "word": "Page header",
+       "say": "The section at the top of every page."
+      },
+      {
+       "word": "Detail",
+       "say": "The section that repeats for each record."
+      },
+      {
+       "word": "Page footer",
+       "say": "The section at the bottom of every page."
+      },
+      {
+       "word": "Report footer",
+       "say": "The section at the end of the report, after the last record. It prints once."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Report header",
+       "say": "The section at the start of the report. It prints once"
+      },
+      {
+       "code": "Page header",
+       "say": "The section at the top of every page"
+      },
+      {
+       "code": "Detail",
+       "say": "The section that repeats for each record"
+      },
+      {
+       "code": "Page footer",
+       "say": "The section at the bottom of every page"
+      },
+      {
+       "code": "Report footer",
+       "say": "The section at the end of the report, after the last record. It prints once"
+      }
+     ],
+     "remember": [
+      "Header or footer? Report means once. Page means on every page."
+     ],
+     "image": {
+      "src": "access-igcse/five-sections-of-a-report.svg",
+      "alt": "A report of two pages. The report header is only on page 1 and the report footer is only at the end of page 2. The page header and page footer are on both pages, and the detail holds the records",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Report Layout Design > View > Design View"
+     },
+     "after": "<p>In Design View, the Report Footer is at the bottom, under the Page Footer. On paper it comes straight after the last record.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Words in a section",
+     "html": "<p>To put your own words in a section, add a <strong>label</strong>.</p><!--term--><p>Try it: click <strong>Label</strong>, choose <strong>Report Footer</strong> and type <strong>End of the list</strong>. Then look at Print Preview.</p>",
+     "terms": [
+      {
+       "word": "Label",
+       "say": "A box with fixed words on a report or form."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Label",
+       "say": "A box with fixed words on a report or form"
+      }
+     ],
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "queries": [
+       {
+        "name": "Hire now",
+        "of": "Instruments",
+        "grid": [
+         [
+          "InstrumentName",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "Family"
+         ],
+         [
+          "Weight_kg"
+         ],
+         [
+          "Daily_Price"
+         ],
+         [
+          "Available",
+          {
+           "criteria": "Yes",
+           "show": false
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "Available now",
+      "reports": [
+       {
+        "name": "Available now",
+        "of": "Hire now",
+        "title": "Available instruments",
+        "columns": [
+         "InstrumentName",
+         "Family",
+         [
+          "Weight_kg",
+          {
+           "width": 12
+          }
+         ],
+         [
+          "Daily_Price",
+          {
+           "width": 12
+          }
+         ]
+        ],
+        "view": "design"
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A report has 5 pages. How many times does the page footer print?",
+     "options": [
+      "5 times",
+      "Once",
+      "Twice",
+      "For every record"
+     ],
+     "answer": 0,
+     "explain": "It prints at the bottom of every page.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which section comes straight after the last record on paper?",
+     "options": [
+      "The report footer",
+      "The page header",
+      "The report header",
+      "The detail"
+     ],
+     "answer": 0,
+     "explain": "Totals go there, because all the records come first.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Two labels",
+     "html": "<p>Open the report <strong>Instrument list</strong> in Design View. Put these labels in it:</p><ul><li><strong>Harbour Lane Instrument Hire</strong> in the section that prints once, at the <strong>start</strong>;</li><li><strong>Please bring your card</strong> in the section that prints at the <strong>bottom of every page</strong>.</li></ul><p>Save the report.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "queries": [],
+      "open": "Instrument list",
+      "reports": [
+       {
+        "name": "Instrument list",
+        "of": "Instruments",
+        "columns": [
+         "InstrumentName",
+         "Family",
+         "Daily_Price"
+        ]
+       }
+      ]
+     },
+     "hint": "Once at the start is the Report Header. Every page, at the bottom, is the Page Footer.",
+     "checks": [
+      {
+       "type": "report_text",
+       "label": "The shop name is in the report header",
+       "fail": "I found: {got}. It should be in the Report Header.",
+       "name": "Instrument list",
+       "has": "Harbour Lane Instrument Hire",
+       "in": "rh"
+      },
+      {
+       "type": "report_text",
+       "label": "The other words are in the page footer",
+       "fail": "I found: {got}. It should be in the Page Footer.",
+       "name": "Instrument list",
+       "has": "Please bring your card",
+       "in": "pf"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Instrument list",
+       "fail": "The report is {got}. Save it.",
+       "name": "Instrument list"
+      }
+     ],
+     "solution": [
+      "[Go to Design View]",
+      "[Label in Report Header: Harbour Lane Instrument Hire]",
+      "[Label in Page Footer: Please bring your card]",
+      "[Save Instrument list]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title-and-your-details",
+   "title": "The Title, and Your Details on Every Page",
+   "summary": "Give the report its exact title, and put your name on every page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Whose report is it?",
+     "html": "<p>The examiner must know whose work it is. The task asks for your <strong>name</strong>, <strong>centre number</strong> and <strong>candidate number</strong> on every page of the report.</p><p>A label in the <strong>report</strong> header prints only on page 1. Use the <strong>page</strong> header or the <strong>page</strong> footer.</p>",
+     "remember": [
+      "Put the title in the report header. Put your name and numbers in the page header or page footer."
+     ],
+     "after": "<p>Copy the title from the task, letter for letter. Check the spelling and the capitals.</p>",
+     "access": {
+      "path": "Report Layout Design > View > Design View",
+      "note": "Click <strong>Label</strong> in the group Controls, draw a box in the section, and type. If the page footer is closed, drag its bottom edge down."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: your details must be on every page. Which section do you use?",
+     "options": [
+      "The page header or page footer",
+      "The report header",
+      "The report footer",
+      "The detail"
+     ],
+     "answer": 0,
+     "explain": "Page sections print on every page.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens if you put your name in the detail section?",
+     "options": [
+      "It prints beside every record",
+      "It prints once",
+      "It does not print",
+      "It prints on page 1 only"
+     ],
+     "answer": 0,
+     "explain": "The detail repeats for each record.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Make it yours",
+     "html": "<p>The report <strong>Winter list</strong> needs a title and your details. In Design View or Layout View:</p><ol><li>Change the title to <strong>Instruments for Winter Concerts</strong>.</li><li>Put a label on <strong>every page</strong> with this name and these numbers: <strong>Kai Moreno ZZ999 0123</strong>.</li><li>Save the report.</li></ol>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "queries": [],
+      "open": "Winter list",
+      "reports": [
+       {
+        "name": "Winter list",
+        "of": "Instruments",
+        "title": "Instruments",
+        "columns": [
+         "InstrumentName",
+         "Family",
+         "Available"
+        ]
+       }
+      ]
+     },
+     "hint": "Click the title in Design View and change its Caption. The label goes in the Page Header or the Page Footer.",
+     "checks": [
+      {
+       "type": "report_title",
+       "label": "The title is Instruments for Winter Concerts",
+       "fail": "The title is {got}.",
+       "name": "Winter list",
+       "is": "Instruments for Winter Concerts"
+      },
+      {
+       "type": "report_text",
+       "label": "The name and the numbers are on every page",
+       "fail": "I found: {got}. Use the Page Header or the Page Footer.",
+       "name": "Winter list",
+       "has": [
+        "Kai Moreno",
+        "ZZ999",
+        "0123"
+       ],
+       "in": [
+        "ph",
+        "pf"
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Winter list",
+       "fail": "The report is {got}. Save it.",
+       "name": "Winter list"
+      }
+     ],
+     "solution": [
+      "[Go to Layout View]",
+      "Report title: Instruments for Winter Concerts",
+      "[Go to Design View]",
+      "[Label in Page Footer: Kai Moreno ZZ999 0123]",
+      "[Save Winter list]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "line-up-the-numbers",
+   "title": "Line Up Numbers and Decimals",
+   "summary": "Right-align numbers, show the same decimals and show the money sign.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Numbers that are easy to compare",
+     "html": "<p>Text lines up on the left. Numbers line up on the right.</p><!--term--><p>That is not enough for decimals. 12 and 4.5 need the <strong>same number of decimal places</strong>, so their points are under each other.</p>",
+     "terms": [
+      {
+       "word": "Right-aligned",
+       "say": "Lined up on the right side, so the digits of the numbers are under each other."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Right-aligned",
+       "say": "Lined up on the right side, so the digits of the numbers are under each other"
+      }
+     ],
+     "remember": [
+      "Right-align numbers and give them all the same number of decimal places."
+     ],
+     "image": {
+      "src": "access-igcse/line-up-the-points.svg",
+      "alt": "On the left, prices 12, 4.5 and 5.25 are hard to compare. On the right, 12.00, 4.50 and 5.25 are right-aligned with two decimals, so the points are under each other",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Report Layout Design > Property Sheet",
+      "note": "Click the column. On the tab <strong>Format</strong>, set <strong>Format</strong>, <strong>Decimal Places</strong> and <strong>Text Align</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The weights 0.5, 10.4 and 3 are right-aligned, but the points are not in one line. What do you change?",
+     "options": [
+      "The number of decimal places",
+      "The title of the report",
+      "The width of the page",
+      "The primary key"
+     ],
+     "answer": 0,
+     "explain": "With 1 decimal place, 3 becomes 3.0 and the points line up.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which column is best aligned on the left?",
+     "options": [
+      "InstrumentName",
+      "Daily_Price",
+      "Weight_kg",
+      "Days"
+     ],
+     "answer": 0,
+     "explain": "It holds text. The others hold numbers.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Tidy the price list",
+     "html": "<p>In the report <strong>Price list</strong>, somebody aligned the numbers badly. In Layout View:</p><ul><li>align <strong>Weight_kg</strong> and <strong>Daily_Price</strong> on the <strong>right</strong>;</li><li>show <strong>Weight_kg</strong> with <strong>1</strong> decimal place;</li><li>show <strong>Daily_Price</strong> as <strong>Currency</strong> with <strong>2</strong> decimal places.</li></ul><p>Save the report.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "queries": [],
+      "open": "Price list",
+      "reports": [
+       {
+        "name": "Price list",
+        "of": "Instruments",
+        "columns": [
+         "InstrumentName",
+         [
+          "Weight_kg",
+          {
+           "width": 12,
+           "align": "left",
+           "format": "General Number"
+          }
+         ],
+         [
+          "Daily_Price",
+          {
+           "width": 13,
+           "align": "center",
+           "format": "General Number"
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "Click a column first. The boxes for Text Align, Format and Decimal Places are under the report. A weight needs the Format Fixed.",
+     "checks": [
+      {
+       "type": "report_align",
+       "label": "Both number columns are right-aligned",
+       "fail": "{got}.",
+       "name": "Price list",
+       "fields": [
+        "Weight_kg",
+        "Daily_Price"
+       ],
+       "is": "right"
+      },
+      {
+       "type": "report_decimals",
+       "label": "Weight_kg shows 1 decimal place",
+       "fail": "One of the weights is {got}. Set the Format to Fixed, and Decimal Places to 1.",
+       "name": "Price list",
+       "field": "Weight_kg",
+       "is": 1
+      },
+      {
+       "type": "report_format",
+       "label": "Daily_Price shows the money sign and 2 decimal places",
+       "fail": "One of the prices is {got}.",
+       "name": "Price list",
+       "field": "Daily_Price",
+       "is": "^[$£€][\\d,]+\\.\\d\\d$"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Price list",
+       "fail": "The report is {got}. Save it.",
+       "name": "Price list"
+      }
+     ],
+     "solution": [
+      "[Go to Layout View]",
+      "Column Weight_kg: Align = Right, Format = Fixed, Decimal Places = 1",
+      "Column Daily_Price: Align = Right, Format = Currency, Decimal Places = 2",
+      "[Save Price list]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sum-average-max-min-count",
+   "title": "Sum, Average, Maximum, Minimum and Count",
+   "summary": "Put a calculation at the end of the report.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One answer for the whole report",
+     "html": "<p>A task may ask for the average price, the biggest weight or the number of records <strong>at the end of the report</strong>.</p><!--term--><!--term--><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">The task says</th><th scope=\"col\">Type in Control Source</th></tr></thead><tbody><tr><td>total</td><td>=Sum([Field])</td></tr><tr><td>average</td><td>=Avg([Field])</td></tr><tr><td>maximum or highest</td><td>=Max([Field])</td></tr><tr><td>minimum or lowest</td><td>=Min([Field])</td></tr><tr><td>number of records</td><td>=Count(*)</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Calculated control",
+       "say": "A text box on a report that works out an answer, such as an average."
+      },
+      {
+       "word": "Control Source",
+       "say": "The property that holds the field or the formula of a text box."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Calculated control",
+       "say": "A text box on a report that works out an answer, such as an average"
+      },
+      {
+       "code": "Control Source",
+       "say": "The property that holds the field or the formula of a text box"
+      }
+     ],
+     "remember": [
+      "Put the calculation in the report footer. It starts with =, such as =Avg([Daily_Price])."
+     ],
+     "image": {
+      "src": "access-igcse/a-control-in-the-report-footer.svg",
+      "alt": "In Design View the report footer has the label Average price and a text box with =Avg([Daily_Price]). In the printed report it shows Average price $6.98",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Report Layout Design > View > Design View",
+      "note": "Click <strong>Text Box</strong> in the group Controls, and click in the Report Footer. Then type the formula in the box. The footer may be closed: drag its bottom edge down."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula gives the average of Days?",
+     "options": [
+      "=Avg([Days])",
+      "=Average([Days])",
+      "Avg([Days])",
+      "=Mean([Days])"
+     ],
+     "answer": 0,
+     "explain": "Access uses the short word Avg, and the formula starts with =.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You put =Sum([Days]) in the page footer and see #Error. Why?",
+     "options": [
+      "A total cannot be in the page footer",
+      "Sum is not spelled in the right way",
+      "Days is a field that holds text",
+      "The report has too many pages"
+     ],
+     "answer": 0,
+     "explain": "Move the text box to the report footer.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula finds the latest date?",
+     "options": [
+      "=Max([Hire_Date])",
+      "=Min([Hire_Date])",
+      "=Sum([Hire_Date])",
+      "=Count([Hire_Date])"
+     ],
+     "answer": 0,
+     "explain": "A later date is a bigger value, so use Max.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "The end of the list",
+     "html": "<p>In the report <strong>Hire list</strong>, add two calculated controls in the <strong>Report Footer</strong>:</p><ul><li>the <strong>maximum</strong> of <strong>Days</strong>, with the label <strong>Longest hire</strong>;</li><li>the <strong>number of records</strong>, with the label <strong>Number of hires</strong>.</li></ul><p>Save the report.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "text"
+         ],
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "Hire_Date",
+          "date"
+         ],
+         [
+          "Collect_Time",
+          "date"
+         ],
+         [
+          "Days",
+          "number"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          "H301",
+          "C03",
+          "HL101",
+          "2027-01-08",
+          "09:30:00",
+          7,
+          true
+         ],
+         [
+          "H302",
+          "C01",
+          "HL105",
+          "2027-01-11",
+          "10:15:00",
+          3,
+          true
+         ],
+         [
+          "H303",
+          "C06",
+          "HL108",
+          "2027-01-15",
+          "14:00:00",
+          14,
+          true
+         ],
+         [
+          "H304",
+          "C02",
+          "HL103",
+          "2027-01-19",
+          "11:45:00",
+          5,
+          true
+         ],
+         [
+          "H305",
+          "C05",
+          "HL102",
+          "2027-01-22",
+          "16:20:00",
+          21,
+          false
+         ],
+         [
+          "H306",
+          "C03",
+          "HL109",
+          "2027-01-25",
+          "09:00:00",
+          2,
+          true
+         ],
+         [
+          "H307",
+          "C04",
+          "HL107",
+          "2027-01-29",
+          "13:10:00",
+          10,
+          true
+         ],
+         [
+          "H308",
+          "C01",
+          "HL104",
+          "2027-02-02",
+          "15:30:00",
+          7,
+          true
+         ],
+         [
+          "H309",
+          "C07",
+          "HL110",
+          "2027-02-05",
+          "10:40:00",
+          4,
+          true
+         ],
+         [
+          "H310",
+          "C05",
+          "HL105",
+          "2027-02-09",
+          "12:00:00",
+          30,
+          false
+         ],
+         [
+          "H311",
+          "C08",
+          "HL111",
+          "2027-02-12",
+          "09:50:00",
+          1,
+          true
+         ],
+         [
+          "H312",
+          "C03",
+          "HL102",
+          "2027-02-16",
+          "14:45:00",
+          6,
+          false
+         ],
+         [
+          "H313",
+          "C06",
+          "HL112",
+          "2027-02-19",
+          "11:20:00",
+          3,
+          false
+         ],
+         [
+          "H314",
+          "C02",
+          "HL108",
+          "2027-02-23",
+          "16:00:00",
+          9,
+          false
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "queries": [],
+      "open": "Hire list",
+      "reports": [
+       {
+        "name": "Hire list",
+        "of": "Hires",
+        "columns": [
+         "HireID",
+         "InstrumentID",
+         "Hire_Date",
+         "Days"
+        ],
+        "view": "design"
+       }
+      ]
+     },
+     "hint": "Click Text Box. Type =Max([Days]) for the first one and =Count(*) for the second one.",
+     "checks": [
+      {
+       "type": "report_calc",
+       "label": "The longest hire is in the report footer, with its label",
+       "fail": "I found: {got}. Look at the formula, the label and the format in Design View.",
+       "name": "Hire list",
+       "how": "Max",
+       "field": "Days",
+       "words": [
+        "Longest hire"
+       ],
+       "shows": "30"
+      },
+      {
+       "type": "report_calc",
+       "label": "The number of hires is in the report footer, with its label",
+       "fail": "I found: {got}. Look at the formula, the label and the format in Design View.",
+       "name": "Hire list",
+       "how": "Count",
+       "field": "",
+       "words": [
+        "Number of hires"
+       ],
+       "shows": "14"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Hire list",
+       "fail": "The report is {got}. Save it.",
+       "name": "Hire list"
+      }
+     ],
+     "solution": [
+      "[Text Box in Report Footer: Longest hire; =Max([Days])]",
+      "[Text Box in Report Footer: Number of hires; =Count(*)]",
+      "[Save Hire list]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-label-and-the-formula",
+   "title": "A Label Beside the Answer, and the Formula",
+   "summary": "Explain the answer with a label, format it, and show the formula.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What does 6.97916 mean?",
+     "html": "<p>A number alone tells nobody anything. Put clear words beside it.</p><!--term--><p>Access starts with a label such as <strong>Text1:</strong>. Change it. Then set the Format of the answer, so that it looks like the other prices.</p>",
+     "terms": [
+      {
+       "word": "Caption",
+       "say": "The words that a label shows."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Caption",
+       "say": "The words that a label shows"
+      }
+     ],
+     "remember": [
+      "Put clear words beside the answer. Then take a screenshot of the formula in Design View."
+     ],
+     "after": "<p>The task often says “show the formula used”. The formula is only in <strong>Design View</strong>. Make the box wide enough, so you can read all of it, and take a screenshot.</p>",
+     "access": {
+      "path": "Report Layout Design > View > Design View",
+      "note": "Click the label once to select it, and again to type in it. For the Format of the answer, click the text box and open the <strong>Property Sheet</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which label is best beside =Avg([Daily_Price])?",
+     "options": [
+      "Average price",
+      "Text27:",
+      "The number",
+      "Answer"
+     ],
+     "answer": 0,
+     "explain": "It says what the number is.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where can the examiner see your formula?",
+     "options": [
+      "In a screenshot of Design View",
+      "In a screenshot of Print Preview",
+      "In the title of the report",
+      "In the PDF file"
+     ],
+     "answer": 0,
+     "explain": "Print Preview shows the answer, not the formula.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes in the footer",
+     "html": "<p>Look at the end of the report <strong>Price report</strong> in Design View. The average has three problems. Correct them:</p><ul><li>the label says Text1:, but it should be <strong>Average price</strong>;</li><li>the formula adds up the prices, but it should work out the <strong>average</strong>;</li><li>the answer should be <strong>Currency</strong> with <strong>2</strong> decimal places.</li></ul><p>Save the report.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "queries": [],
+      "open": "Price report",
+      "reports": [
+       {
+        "name": "Price report",
+        "of": "Instruments",
+        "columns": [
+         "InstrumentName",
+         "Daily_Price"
+        ],
+        "footer": [
+         {
+          "label": "Text1:",
+          "source": "=Sum([Daily_Price])"
+         }
+        ],
+        "view": "design"
+       }
+      ]
+     },
+     "hint": "Click the text box in the Report Footer. Its label, Control Source and Format are under the report.",
+     "checks": [
+      {
+       "type": "report_calc",
+       "label": "The average is right, with its label and its format",
+       "fail": "I found: {got}. Look at the formula, the label and the format in Design View.",
+       "name": "Price report",
+       "how": "Avg",
+       "field": "Daily_Price",
+       "words": [
+        "Average price"
+       ],
+       "shows": [
+        "$6.98"
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Price report",
+       "fail": "The report is {got}. Save it.",
+       "name": "Price report"
+      }
+     ],
+     "solution": [
+      "[Delete text box 1 in Report Footer]",
+      "[Text Box in Report Footer: Average price; =Avg([Daily_Price]); Currency; 2]",
+      "[Save Price report]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-page-wide-and-pdf",
+   "title": "One Page Wide, Nothing Cut Off, Save as PDF",
+   "summary": "Check the pages in Print Preview and save the report as a PDF.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The last check",
+     "html": "<p>Many marks are lost at the end: a heading is cut off, a number shows ####, or one column is on a second page.</p><!--term--><p>Make a column wider when words are cut off. Make other columns narrower, or turn the page to landscape, when the report is too wide.</p>",
+     "terms": [
+      {
+       "word": "Print Preview",
+       "say": "The view that shows the pages as they will look on paper."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Print Preview",
+       "say": "The view that shows the pages as they will look on paper"
+      }
+     ],
+     "remember": [
+      "Look at Print Preview: one page wide, no ####, and no words cut off. Then save the PDF."
+     ],
+     "access": {
+      "path": "External Data > PDF or XPS",
+      "note": "In Print Preview you find <strong>PDF or XPS</strong> too. Check the page setup first: the paper is <strong>A4</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A price shows ####. What does it mean?",
+     "options": [
+      "The column is too narrow",
+      "The price is missing",
+      "The formula is wrong",
+      "The price is too low"
+     ],
+     "answer": 0,
+     "explain": "Make the column wider and the number comes back.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Your report is a little too wide for portrait. What can you do?",
+     "options": [
+      "Turn the page to landscape",
+      "Delete a field that the task asks for",
+      "Print only the first page",
+      "Take away the headings"
+     ],
+     "answer": 0,
+     "explain": "Landscape gives you more room. All the fields must stay.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Ready to hand in",
+     "html": "<p>The report <strong>January bills</strong> has cut-off columns, and it does not fit on one page.</p><ol><li>In Layout View, make every column wide enough for its heading and its data.</li><li>Turn the page to <strong>landscape</strong> if you need more room.</li><li>Save the report.</li><li>Save it as a PDF with the name <strong>january-bills</strong>.</li></ol>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       },
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "text"
+         ],
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "Hire_Date",
+          "date"
+         ],
+         [
+          "Collect_Time",
+          "date"
+         ],
+         [
+          "Days",
+          "number"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          "H301",
+          "C03",
+          "HL101",
+          "2027-01-08",
+          "09:30:00",
+          7,
+          true
+         ],
+         [
+          "H302",
+          "C01",
+          "HL105",
+          "2027-01-11",
+          "10:15:00",
+          3,
+          true
+         ],
+         [
+          "H303",
+          "C06",
+          "HL108",
+          "2027-01-15",
+          "14:00:00",
+          14,
+          true
+         ],
+         [
+          "H304",
+          "C02",
+          "HL103",
+          "2027-01-19",
+          "11:45:00",
+          5,
+          true
+         ],
+         [
+          "H305",
+          "C05",
+          "HL102",
+          "2027-01-22",
+          "16:20:00",
+          21,
+          false
+         ],
+         [
+          "H306",
+          "C03",
+          "HL109",
+          "2027-01-25",
+          "09:00:00",
+          2,
+          true
+         ],
+         [
+          "H307",
+          "C04",
+          "HL107",
+          "2027-01-29",
+          "13:10:00",
+          10,
+          true
+         ],
+         [
+          "H308",
+          "C01",
+          "HL104",
+          "2027-02-02",
+          "15:30:00",
+          7,
+          true
+         ],
+         [
+          "H309",
+          "C07",
+          "HL110",
+          "2027-02-05",
+          "10:40:00",
+          4,
+          true
+         ],
+         [
+          "H310",
+          "C05",
+          "HL105",
+          "2027-02-09",
+          "12:00:00",
+          30,
+          false
+         ],
+         [
+          "H311",
+          "C08",
+          "HL111",
+          "2027-02-12",
+          "09:50:00",
+          1,
+          true
+         ],
+         [
+          "H312",
+          "C03",
+          "HL102",
+          "2027-02-16",
+          "14:45:00",
+          6,
+          false
+         ],
+         [
+          "H313",
+          "C06",
+          "HL112",
+          "2027-02-19",
+          "11:20:00",
+          3,
+          false
+         ],
+         [
+          "H314",
+          "C02",
+          "HL108",
+          "2027-02-23",
+          "16:00:00",
+          9,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "reportMore": true,
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Hires",
+        "CustomerID",
+        true
+       ],
+       [
+        "Instruments",
+        "InstrumentID",
+        "Hires",
+        "InstrumentID",
+        true
+       ]
+      ],
+      "queries": [
+       {
+        "name": "Bills",
+        "of": [
+         "Customers",
+         "Hires",
+         "Instruments"
+        ],
+        "grid": [
+         [
+          "Last_Name"
+         ],
+         [
+          "InstrumentName",
+          {
+           "table": "Instruments"
+          }
+         ],
+         [
+          "Hire_Date",
+          {
+           "table": "Hires",
+           "sort": "Ascending",
+           "criteria": "<#1-Feb-2027#"
+          }
+         ],
+         [
+          "Days",
+          {
+           "table": "Hires"
+          }
+         ],
+         [
+          "Total_Cost",
+          {
+           "calc": "[Days]*[Daily_Price]",
+           "format": "Currency",
+           "decimals": 2
+          }
+         ]
+        ]
+       }
+      ],
+      "open": "January bills",
+      "reports": [
+       {
+        "name": "January bills",
+        "of": "Bills",
+        "columns": [
+         [
+          "Last_Name",
+          {
+           "width": 28
+          }
+         ],
+         [
+          "InstrumentName",
+          {
+           "width": 8
+          }
+         ],
+         [
+          "Hire_Date",
+          {
+           "width": 6
+          }
+         ],
+         [
+          "Days",
+          {
+           "width": 28
+          }
+         ],
+         [
+          "Total_Cost",
+          {
+           "width": 5
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "Click a column and use Wider or Narrower, or drag the edge of its heading. Landscape and PDF are in Print Preview.",
+     "checks": [
+      {
+       "type": "report_size",
+       "label": "Nothing is cut off",
+       "fail": "{got}.",
+       "name": "January bills",
+       "fields": [
+        "Last_Name",
+        "InstrumentName",
+        "Hire_Date",
+        "Days",
+        "Total_Cost"
+       ]
+      },
+      {
+       "type": "report_fits",
+       "label": "The report is one page wide",
+       "fail": "The report is {got}.",
+       "name": "January bills"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as January bills",
+       "fail": "The report is {got}. Save it.",
+       "name": "January bills"
+      },
+      {
+       "type": "report_pdf",
+       "label": "There is a PDF called january-bills",
+       "fail": "I found: {got}. Make the PDF after your last change.",
+       "name": "january-bills",
+       "of": "January bills"
+      }
+     ],
+     "solution": [
+      "[Go to Layout View]",
+      "Column InstrumentName: Width = 16",
+      "Column Hire_Date: Width = 13",
+      "Column Total_Cost: Width = 12",
+      "[Go to Print Preview]",
+      "[Landscape]",
+      "[Save January bills]",
+      "[Publish PDF: january-bills]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "starfield-planetarium",
+   "title": "Quiz and Exam Task: Starfield Planetarium",
+   "summary": "Answer the section quiz, then make a full exam report from two tables.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which section prints once, after the last record?",
+     "options": [
+      "The report footer",
+      "The page footer",
+      "The detail",
+      "The page header"
+     ],
+     "answer": 0,
+     "explain": "Totals and averages go there.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula shows the lowest price?",
+     "options": [
+      "=Min([Price])",
+      "=Low([Price])",
+      "=Max([Price])",
+      "Min([Price])"
+     ],
+     "answer": 0,
+     "explain": "Min gives the smallest value, and the formula starts with =.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What must you do before you make the PDF?",
+     "options": [
+      "Look at Print Preview",
+      "Close the database",
+      "Delete the query",
+      "Sort the table"
+     ],
+     "answer": 0,
+     "explain": "Print Preview shows cut-off words and extra pages.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> work in this order: query, wizard, title, details on every page, formats, calculation, Print Preview, PDF.</p><p>Then read the task again, line by line, and tick each point.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Starfield Planetarium",
+     "html": "<p>A planetarium shows films about space to schools. Using fields from both tables:</p><ol><li>Make a query called <strong>Moon and planets</strong> with <strong>Show_Name</strong>, <strong>School</strong>, <strong>Show_Date</strong>, <strong>Seats</strong>, <strong>Ticket_Price</strong> and a new field <strong>Income</strong>, calculated at run time: <strong>Seats</strong> multiplied by <strong>Ticket_Price</strong>. Find only the shows where <strong>Topic</strong> is <strong>Moon</strong> or <strong>Planets</strong>. Topic does not show.</li><li>Make a <strong>tabular</strong> report from this query, with the fields in the same order. Sort it by <strong>School</strong> and then by <strong>Show_Date</strong>, both ascending. Its title is <strong>Moon and Planet Shows</strong>. Keep this name for the report.</li><li>Show <strong>Ticket_Price</strong> and <strong>Income</strong> in <strong>pounds (£)</strong> with <strong>2</strong> decimal places.</li><li>At the end of the report, show the <strong>average</strong> of <strong>Income</strong>, in the same format, with the label <strong>Average income</strong>.</li><li>Put <strong>Kai Moreno ZZ999 0123</strong> on every page.</li><li>Everything must be easy to read, and the report must be one page wide. Save it, and make a PDF called <strong>moon-and-planets</strong>.</li></ol>",
+     "base": {
+      "file": "planetarium",
+      "tables": [
+       {
+        "name": "Shows",
+        "fields": [
+         [
+          "ShowID",
+          "text"
+         ],
+         [
+          "Show_Name",
+          "text"
+         ],
+         [
+          "Topic",
+          "text"
+         ],
+         [
+          "Minutes",
+          "number"
+         ],
+         [
+          "Ticket_Price",
+          "money"
+         ]
+        ],
+        "key": "ShowID",
+        "rows": [
+         [
+          "SP1",
+          "Rings of Saturn",
+          "Planets",
+          35,
+          7.5
+         ],
+         [
+          "SP2",
+          "First Steps",
+          "Moon",
+          50,
+          9
+         ],
+         [
+          "SP3",
+          "Red Planet",
+          "Planets",
+          45,
+          8.25
+         ],
+         [
+          "SP4",
+          "Winter Sky",
+          "Stars",
+          30,
+          6
+         ],
+         [
+          "SP5",
+          "Dark Side",
+          "Moon",
+          40,
+          8.5
+         ],
+         [
+          "SP6",
+          "Star Birth",
+          "Stars",
+          55,
+          9.75
+         ]
+        ]
+       },
+       {
+        "name": "Visits",
+        "fields": [
+         [
+          "VisitID",
+          "number"
+         ],
+         [
+          "ShowID",
+          "text"
+         ],
+         [
+          "School",
+          "text"
+         ],
+         [
+          "Show_Date",
+          "date"
+         ],
+         [
+          "Seats",
+          "number"
+         ]
+        ],
+        "key": "VisitID",
+        "rows": [
+         [
+          1,
+          "SP3",
+          "Hill School",
+          "2027-02-01",
+          28
+         ],
+         [
+          2,
+          "SP1",
+          "Bay Academy",
+          "2027-02-02",
+          31
+         ],
+         [
+          3,
+          "SP5",
+          "Oak Primary",
+          "2027-02-04",
+          24
+         ],
+         [
+          4,
+          "SP3",
+          "Oak Primary",
+          "2027-02-08",
+          26
+         ],
+         [
+          5,
+          "SP4",
+          "Hill School",
+          "2027-02-10",
+          40
+         ],
+         [
+          6,
+          "SP2",
+          "Bay Academy",
+          "2027-02-15",
+          35
+         ],
+         [
+          7,
+          "SP1",
+          "Lake College",
+          "2027-02-17",
+          18
+         ],
+         [
+          8,
+          "SP6",
+          "Lake College",
+          "2027-02-22",
+          22
+         ],
+         [
+          9,
+          "SP2",
+          "Oak Primary",
+          "2027-02-24",
+          30
+         ],
+         [
+          10,
+          "SP5",
+          "Hill School",
+          "2027-02-26",
+          27
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "calc": true,
+      "report": true,
+      "reportMore": true,
+      "relate": true,
+      "relations": [
+       [
+        "Shows",
+        "ShowID",
+        "Visits",
+        "ShowID",
+        true
+       ]
+      ],
+      "open": ""
+     },
+     "hint": "For pounds, type the format £#,##0.00 in the query, in the Property Sheet of the column. The report uses it too.",
+     "checks": [
+      {
+       "type": "query_calc",
+       "label": "The query has the field Income with the right calculation",
+       "fail": "I found: {got}.",
+       "name": "Moon and planets",
+       "field": "Income",
+       "same": "[Seats]*[Ticket_Price]"
+      },
+      {
+       "type": "query_records",
+       "label": "The query finds only Moon and Planets",
+       "fail": "The query finds {got}.",
+       "name": "Moon and planets",
+       "where": [
+        {
+         "Topic": "\"Moon\""
+        },
+        {
+         "Topic": "\"Planets\""
+        }
+       ]
+      },
+      {
+       "type": "report_of",
+       "label": "The report comes from the query Moon and planets",
+       "fail": "The data comes from {got}.",
+       "name": "Moon and Planet Shows",
+       "is": "Moon and planets"
+      },
+      {
+       "type": "report_layout",
+       "label": "The report is tabular",
+       "fail": "It is {got}.",
+       "name": "Moon and Planet Shows",
+       "is": "tabular"
+      },
+      {
+       "type": "report_fields",
+       "label": "The six fields are in the right order",
+       "fail": "The report has: {got}.",
+       "name": "Moon and Planet Shows",
+       "is": [
+        "Show_Name",
+        "School",
+        "Show_Date",
+        "Seats",
+        "Ticket_Price",
+        "Income"
+       ],
+       "order": true
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by School, then by Show_Date",
+       "fail": "The report is {got}.",
+       "name": "Moon and Planet Shows",
+       "by": [
+        [
+         "School"
+        ],
+        [
+         "Show_Date"
+        ]
+       ]
+      },
+      {
+       "type": "report_title",
+       "label": "The title is exact",
+       "fail": "The title is {got}.",
+       "name": "Moon and Planet Shows",
+       "is": "Moon and Planet Shows"
+      },
+      {
+       "type": "report_format",
+       "label": "Ticket_Price shows £ and 2 decimal places",
+       "fail": "One price is {got}.",
+       "name": "Moon and Planet Shows",
+       "field": "Ticket_Price",
+       "is": "^£[\\d,]+\\.\\d\\d$"
+      },
+      {
+       "type": "report_format",
+       "label": "Income shows £ and 2 decimal places",
+       "fail": "One income is {got}.",
+       "name": "Moon and Planet Shows",
+       "field": "Income",
+       "is": "^£[\\d,]+\\.\\d\\d$"
+      },
+      {
+       "type": "report_calc",
+       "label": "The average income is at the end, with its label and format",
+       "fail": "I found: {got}. Look at the formula, the label and the format in Design View.",
+       "name": "Moon and Planet Shows",
+       "how": "Avg",
+       "field": "Income",
+       "words": [
+        "Average income"
+       ],
+       "shows": "£228.94"
+      },
+      {
+       "type": "report_text",
+       "label": "The name and the numbers are on every page",
+       "fail": "I found: {got}.",
+       "name": "Moon and Planet Shows",
+       "has": [
+        "Kai Moreno",
+        "ZZ999",
+        "0123"
+       ],
+       "in": [
+        "ph",
+        "pf"
+       ]
+      },
+      {
+       "type": "report_size",
+       "label": "Nothing is cut off",
+       "fail": "{got}.",
+       "name": "Moon and Planet Shows",
+       "fields": [
+        "Show_Name",
+        "School",
+        "Show_Date",
+        "Seats",
+        "Ticket_Price",
+        "Income"
+       ]
+      },
+      {
+       "type": "report_fits",
+       "label": "The report is one page wide",
+       "fail": "The report is {got}.",
+       "name": "Moon and Planet Shows"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Moon and Planet Shows",
+       "fail": "The report is {got}. Save it.",
+       "name": "Moon and Planet Shows"
+      },
+      {
+       "type": "report_pdf",
+       "label": "The PDF is made after the last change",
+       "fail": "I found: {got}.",
+       "name": "moon-and-planets",
+       "of": "Moon and Planet Shows"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Shows]",
+      "[Add table Visits]",
+      "[Add field Show_Name from Shows]",
+      "[Add field School from Visits]",
+      "[Add field Show_Date from Visits]",
+      "[Add field Seats from Visits]",
+      "[Add field Ticket_Price from Shows]",
+      "[Add calculated field Income: [Seats]*[Ticket_Price]]",
+      "[Add field Topic from Shows]",
+      "Column Topic: Criteria = Moon, or = Planets, Show = No",
+      "Column Ticket_Price: Format = £#,##0.00",
+      "Column Income: Format = £#,##0.00",
+      "[Run]",
+      "[Save Query1 as Moon and planets]",
+      "[Report Wizard: Moon and planets; Show_Name, School, Show_Date, Seats, Ticket_Price, Income; Sort = School, Show_Date; Layout = Tabular; Landscape; Moon and Planet Shows]",
+      "[Go to Design View]",
+      "[Label in Page Footer: Kai Moreno ZZ999 0123]",
+      "[Text Box in Report Footer: Average income; =Avg([Income]); £#,##0.00]",
+      "[Save Moon and Planet Shows]",
+      "[Go to Print Preview]",
+      "[Publish PDF: moon-and-planets]"
+     ]
+    }
+   ]
+  }
+ ]
+}

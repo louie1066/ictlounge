@@ -1,0 +1,298 @@
+{
+ "title": "Section 6 Notes: Reports the Exam Way",
+ "summary": "Notes for Access for IGCSE ICT Section 6: tabular and columnar reports, headers and footers, alignment, calculated controls, labels and PDF.",
+ "concepts": [
+  {
+   "id": "a-report-from-a-query",
+   "lesson": "a-report-from-a-query",
+   "title": "A report from a query",
+   "intro": "<p>The query finds the records. The report prints them.</p>",
+   "terms": [
+    {
+     "term": "Record source",
+     "say": "The table or query that a report gets its data from."
+    }
+   ],
+   "steps": [
+    "Make and save the query.",
+    "Start the Report Wizard and choose the query.",
+    "Add the fields in the order of the task.",
+    "Choose the sort and the layout.",
+    "Type the title."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "A report made from the table",
+     "why": "It shows all the records, not only the ones in the task.",
+     "right": "A report made from the query"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Make the query first. Then make the report from the query, with the fields in the right order."
+   ]
+  },
+  {
+   "id": "tabular-or-columnar",
+   "lesson": "tabular-or-columnar",
+   "title": "Tabular or columnar",
+   "intro": "<p>Tabular looks like a table. Columnar looks like a card.</p>",
+   "terms": [
+    {
+     "term": "Tabular",
+     "say": "A layout like a table: the field names are across the top, and each record is one row."
+    },
+    {
+     "term": "Columnar",
+     "say": "A layout with one field on each line, and the field names on the left."
+    }
+   ],
+   "steps": [
+    "Find the word tabular or columnar in the task.",
+    "Choose it in the Report Wizard."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/tabular-and-columnar-reports.svg",
+     "alt": "Tabular: field names Name, Family and Price across the top, with a row for each instrument. Columnar: for each instrument, Name, Family and Price are under each other on the left",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A columnar report when the task says tabular",
+     "why": "The layout is worth a mark.",
+     "right": "The layout with the same name as in the task"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Tabular puts each record in a row. Columnar puts each field on its own line."
+   ]
+  },
+  {
+   "id": "headers-and-footers",
+   "lesson": "headers-and-footers",
+   "title": "Headers and footers",
+   "intro": "<p>Each section prints in its own place.</p>",
+   "terms": [
+    {
+     "term": "Report header",
+     "say": "The section at the start of the report. It prints once."
+    },
+    {
+     "term": "Page header",
+     "say": "The section at the top of every page."
+    },
+    {
+     "term": "Detail",
+     "say": "The section that repeats for each record."
+    },
+    {
+     "term": "Page footer",
+     "say": "The section at the bottom of every page."
+    },
+    {
+     "term": "Report footer",
+     "say": "The section at the end of the report, after the last record. It prints once."
+    },
+    {
+     "term": "Label",
+     "say": "A box with fixed words on a report or form."
+    }
+   ],
+   "steps": [
+    "Ask: once, or on every page?",
+    "Once at the start: report header. Once at the end: report footer.",
+    "On every page: page header or page footer.",
+    "Add a label in this section."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/five-sections-of-a-report.svg",
+     "alt": "A report of two pages. The report header is only on page 1 and the report footer is only at the end of page 2. The page header and page footer are on both pages, and the detail holds the records",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A total in the page footer",
+     "why": "Access shows #Error there.",
+     "right": "The total in the report footer"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Header or footer? Report means once. Page means on every page."
+   ]
+  },
+  {
+   "id": "title-and-your-details",
+   "lesson": "title-and-your-details",
+   "title": "The title and your details",
+   "intro": "<p>The title prints once. Your name, centre number and candidate number print on every page.</p>",
+   "terms": [],
+   "steps": [
+    "Copy the title from the task.",
+    "Open Design View.",
+    "Add a label in the page footer.",
+    "Type your name and your numbers.",
+    "Check every page in Print Preview."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Your name in the report header",
+     "why": "It prints only on page 1.",
+     "right": "Your name in the page header or page footer"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Put the title in the report header. Put your name and numbers in the page header or page footer."
+   ]
+  },
+  {
+   "id": "line-up-the-numbers",
+   "lesson": "line-up-the-numbers",
+   "title": "Line up numbers",
+   "intro": "<p>Right-aligned numbers with the same decimals are easy to compare.</p>",
+   "terms": [
+    {
+     "term": "Right-aligned",
+     "say": "Lined up on the right side, so the digits of the numbers are under each other."
+    }
+   ],
+   "steps": [
+    "Click the column.",
+    "Set Text Align to Right.",
+    "Choose a Format and set Decimal Places.",
+    "Check the heading: it lines up with the numbers."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/line-up-the-points.svg",
+     "alt": "On the left, prices 12, 4.5 and 5.25 are hard to compare. On the right, 12.00, 4.50 and 5.25 are right-aligned with two decimals, so the points are under each other",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "12, 4.5 and 5.25 in one column",
+     "why": "The points are not under each other.",
+     "right": "12.00, 4.50 and 5.25"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Right-align numbers and give them all the same number of decimal places."
+   ]
+  },
+  {
+   "id": "sum-average-max-min-count",
+   "lesson": "sum-average-max-min-count",
+   "title": "Calculations at the end",
+   "intro": "<p>A text box in the report footer works out one answer for all the records.</p>",
+   "terms": [
+    {
+     "term": "Calculated control",
+     "say": "A text box on a report that works out an answer, such as an average."
+    },
+    {
+     "term": "Control Source",
+     "say": "The property that holds the field or the formula of a text box."
+    }
+   ],
+   "steps": [
+    "Open Design View.",
+    "Add a text box in the report footer.",
+    "Type the formula, such as =Avg([Daily_Price]).",
+    "Look at the answer in Print Preview."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/a-control-in-the-report-footer.svg",
+     "alt": "In Design View the report footer has the label Average price and a text box with =Avg([Daily_Price]). In the printed report it shows Average price $6.98",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "=Average([Days])",
+     "why": "Access does not know this word.",
+     "right": "=Avg([Days])"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Put the calculation in the report footer. It starts with =, such as =Avg([Daily_Price])."
+   ]
+  },
+  {
+   "id": "a-label-and-the-formula",
+   "lesson": "a-label-and-the-formula",
+   "title": "The label and the formula",
+   "intro": "<p>The label says what the number is. The screenshot of Design View shows the formula.</p>",
+   "terms": [
+    {
+     "term": "Caption",
+     "say": "The words that a label shows."
+    }
+   ],
+   "steps": [
+    "Change the label to clear words.",
+    "Set the Format of the answer.",
+    "Make the box wide enough for the formula.",
+    "Take a screenshot of Design View."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "The label Text27: left as it is",
+     "why": "Nobody knows what the number means.",
+     "right": "A label such as Average price"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Put clear words beside the answer. Then take a screenshot of the formula in Design View."
+   ]
+  },
+  {
+   "id": "one-page-wide-and-pdf",
+   "lesson": "one-page-wide-and-pdf",
+   "title": "One page wide, and a PDF",
+   "intro": "<p>Check the pages before you save the PDF.</p>",
+   "terms": [
+    {
+     "term": "Print Preview",
+     "say": "The view that shows the pages as they will look on paper."
+    }
+   ],
+   "steps": [
+    "Open Print Preview.",
+    "Look for ####, cut-off words and extra pages.",
+    "Change the widths, or choose landscape.",
+    "Save the report.",
+    "Save it as a PDF."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "The PDF made before the last change",
+     "why": "The examiner sees the old report.",
+     "right": "A new PDF after every change"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Look at Print Preview: one page wide, no ####, and no words cut off. Then save the PDF."
+   ]
+  }
+ ]
+}
