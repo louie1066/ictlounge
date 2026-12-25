@@ -584,6 +584,82 @@
       end: two ? (good ? plural(goes, "go", "goes") + ", and " + plural(left, "coin", "coins") + " left." : "Oh no! " + plural(had, "coin", "coins") + " should give " + plural(goes, "go", "goes") + ", and " + plural(left, "coin", "coins") + " left.") : !isNum(c) ? "How many coins?" : out !== null ? "How many coins are left?" : "One go costs 3 coins." };
   });
 
+  // Flowcharts Advanced, Section 3. The values typed are data[], and "right" is the answer that the picture worked out
+  function typed(m) { return m.ins.map(function (i) { return i.value; }); }
+  function add(list) { return list.reduce(function (a, b) { return a + (isNum(b) ? b : 0); }, 0); }
+  function mean(list) { return list.length ? add(list) / list.length : 0; }
+  function same(out, right) { return out !== null && Math.abs(Number(out) - right) < 0.01; }
+  // Two answers, one after the other: the end words when both are right, when the first one is on the screen, and when something is wrong
+  function both(m, one, two, good, then) {
+    const n = m.outs.length;
+    return n < 1 ? null : !same(m.outs[0], one) || n > 1 && !same(m.outs[1], two) ? "Oh no! It should show " + short(one, 7) + ", then " + short(two, 7) + "." : n > 1 ? good : then;
+  }
+  function tag(x, y, t, fill, ink) { return rect(x - 34, y - 14, 68, 20, fill, 'rx="4" ' + EDGE) + word(x, y + 1, t, 13, ink || INK); }
+  function bottle(x, y) { return line("M" + (x - 4) + " " + y + "h8v7q6 4 6 10v17h-20v-17q0 -6 6 -10z", INK, 2, "#5eead4") + rect(x - 5, y - 5, 10, 5, "#0f766e"); }
+  SCENES.bottles = scene(sky("#ecfccb", "#65a30d") + slot("days"), function (m, out) {      // Lesson 1: 5 days, and a good day has 20 or more
+    const all = typed(m).slice(0, 5), good = all.filter(function (v) { return v >= 20; }).length, t = m.v("Total"), g = m.v("GoodDays"), end = both(m, add(all), good, plural(add(all), "bottle", "bottles") + ", and " + plural(good, "good day!", "good days!"), "Now show the good days.");
+    let s = "";
+    for (let k = 0; k < 5; k++) { const x = 36 + k * 62, v = all[k]; s += rect(x - 25, 66, 50, 50, v >= 20 ? "#fde047" : "#ffffff", 'rx="5" ' + EDGE) + word(x, 133, "Day " + (k + 1), 12, "#ffffff") + (v === undefined ? "" : bottle(x, 34) + word(x, 98, short(v, 4), 20)); }
+    return { slots: { days: s + word(90, 20, isNum(t) ? "Total " + short(t, 6) : "", 17) + word(232, 20, isNum(g) ? "Good days " + short(g, 4) : "", 17, "#a16207") }, say: all.length ? "Bottles on day " + all.length + ": " + short(all[all.length - 1], 5) + "." : "The school collects bottles.",
+      end: end || (!all.length ? "A good day has 20 or more." : all[all.length - 1] >= 20 ? "That is a good day." : "That is under 20.") };
+  });
+  SCENES.rain = scene(sky("#e0f2fe", "#4d7c0f") + slot("days"), function (m, out) {      // Lesson 1, the task: 4 days, and a dry day has 0
+    const all = typed(m).slice(0, 4), dry = all.filter(function (v) { return v === 0; }).length, t = m.v("Total"), d = m.v("DryDays"), end = both(m, add(all), dry, "Total rain " + short(add(all), 6) + ", and " + plural(dry, "dry day.", "dry days."), "Now show the dry days.");
+    let s = "";
+    for (let k = 0; k < 4; k++) {
+      const x = 44 + k * 77, v = all[k];
+      s += rect(x - 30, 30, 60, 84, "#ffffff", 'rx="5" ' + EDGE) + word(x, 133, "Day " + (k + 1), 13, "#ffffff") + (v === undefined ? "" : (v === 0 ? dot(x, 58, 14, "#facc15") : dot(x - 9, 56, 10, "#94a3b8", "") + dot(x + 8, 54, 12, "#94a3b8", "") + rect(x - 18, 56, 38, 11, "#94a3b8", 'rx="5"') + line("M" + (x - 9) + " 72l-3 8M" + (x + 2) + " 72l-3 8M" + (x + 13) + " 72l-3 8", "#2563eb", 3)) + word(x, 104, short(v, 5), 19));
+    }
+    return { slots: { days: s + word(90, 20, isNum(t) ? "Total " + short(t, 6) : "", 17) + word(232, 20, isNum(d) ? "Dry days " + short(d, 4) : "", 17, "#a16207") }, say: all.length ? "Rain on day " + all.length + ": " + short(all[all.length - 1], 5) + "." : "You measure the rain.", end: end || (!all.length ? "A dry day has 0." : all[all.length - 1] === 0 ? "That is a dry day." : "Not a dry day.") };
+  });
+  SCENES.marbles = scene(sky("#fae8ff", "#a78bfa") + slot("who"), function (m, out) {      // Lesson 2: four friends share their marbles
+    const all = typed(m).slice(0, 4), right = mean(all), t = m.v("Total"), done = out !== null, good = same(out, right) && all.length === 4;
+    let s = "";
+    for (let k = 0; k < 4; k++) { const x = 44 + k * 77, v = done && good ? right : all[k]; s += person(x - 14, 116, 64, ["#ef4444", "#3b82f6", "#22c55e", "#f59e0b"][k], done ? good : undefined) + (v === undefined ? "" : dot(x + 20, 92, 15, "#c4b5fd") + word(x + 20, 98, short(v, 4), 16)); }
+    return { slots: { who: s + word(160, 30, isNum(t) ? "Total " + short(t, 6) : "", 19) }, say: all.length ? plural(all.length, "friend has", "friends have") + " " + plural(add(all), "marble.", "marbles.") : "Four friends play marbles.",
+      end: done ? (good ? "Now each friend has " + short(right, 5) + ". That is fair!" : "Oh no! " + short(add(all), 6) + " shared by 4 is " + short(right, 5) + ".") : all.length < 4 ? "How many does friend " + (all.length + 1) + " have?" : "Share them equally." };
+  });
+  function star(x, y, fill) { return line("M" + x + " " + (y - 16) + "l5 10l11 2l-8 8l2 12l-10 -6l-10 6l2 -12l-8 -8l11 -2z", INK, 2, fill); }
+  function people(m, stop) { return typed(m).filter(function (v) { return v !== stop; }); }
+  SCENES.film = scene(rect(0, 0, 320, 140, "#450a0a", "") + rect(38, 8, 244, 72, "#ffffff", 'rx="4" ' + EDGE) + slot("stars") + [0, 1, 2, 3, 4, 5, 6].map(function (k) { return dot(40 + k * 40, 122, 14, "#7f1d1d"); }).join(""), function (m, out) {      // Lesson 2: stars from 0 to 5, and -1 to stop
+    const all = people(m, -1), right = mean(all), t = m.v("Total"), c = m.v("Count"), over = m.ins.length > all.length, last = all[all.length - 1], show = out !== null ? right : last;
+    return { slots: { stars: [0, 1, 2, 3, 4].map(function (k) { return star(80 + k * 40, 34, isNum(show) && k + 0.5 <= show ? "#facc15" : "#e2e8f0"); }).join("") + word(160, 72, isNum(t) && isNum(c) ? "Total " + short(t, 5) + "   Count " + short(c, 4) : "", 16) }, say: all.length ? plural(all.length, "person has", "people have") + " voted." : "People vote for a film.",
+      end: out !== null ? (same(out, right) ? (all.length ? "The film gets " + short(right, 5) + " stars." : "Nobody voted, so it shows 0.") : "Oh no! The average is " + short(right, 5) + ".") : over ? "-1 means stop. It is not a vote." : isNum(last) ? "This person gives " + plural(last, "star.", "stars.") : "Type 0 to 5, or -1 to stop." };
+  });
+  function dog(x, y) { return rect(x, y - 30, 42, 18, "#b45309", 'rx="8" ' + EDGE) + line("M" + (x + 7) + " " + (y - 13) + "v13M" + (x + 15) + " " + (y - 13) + "v13M" + (x + 28) + " " + (y - 13) + "v13M" + (x + 36) + " " + (y - 13) + "v13", "#78350f", 5) + line("M" + (x + 2) + " " + (y - 26) + "q-12 -6 -10 -18", "#78350f", 5) + dot(x + 47, y - 37, 11, "#b45309") + line("M" + (x + 40) + " " + (y - 47) + "q-9 3 -6 16q7 -3 6 -16z", INK, 2, "#78350f") + dot(x + 50, y - 39, 2, INK, "") + dot(x + 58, y - 35, 2.6, INK, ""); }
+  SCENES.walk = scene(sky("#e0f2fe", "#65a30d") + slot("dog"), function (m, out) {      // Lesson 2, the task: walks in km, and 0 to stop
+    const all = people(m, 0), right = mean(all), over = m.ins.length > all.length, last = all[all.length - 1], t = m.v("Total"), c = m.v("Count");
+    return { slots: { dog: dog(20 + Math.min(4, all.length) * 52, 120) + word(90, 34, isNum(t) ? "Total " + short(t, 6) + " km" : "", 17) + word(236, 34, isNum(c) ? "Walks " + short(c, 4) : "", 17) }, say: all.length ? plural(all.length, "walk", "walks") + " so far." : "The dog is ready.",
+      end: out !== null ? (same(out, right) ? (all.length ? "The average walk is " + short(right, 5) + " km." : "No walks, so it shows 0.") : "Oh no! The average is " + short(right, 5) + " km.") : over ? "0 means stop. It is not a walk." : isNum(last) ? "This walk was " + short(last, 5) + " km." : "Type the km, or 0 to stop." };
+  });
+  // Four values as columns above and below a zero line, with the highest and the lowest marked
+  SCENES.mountain = scene(sky("#e0f2fe") + line("M0 140L70 60L110 100L200 22L320 140Z", "#94a3b8", 2, "#cbd5e1") + line("M178 42L200 22L221 42L208 50L198 42L188 50Z", "#94a3b8", 1, "#ffffff") + slot("temps"), function (m, out) {      // Lesson 3
+    const all = typed(m).slice(0, 4), h = m.v("Highest"), l = m.v("Lowest"), high = Math.max.apply(null, all), low = Math.min.apply(null, all), two = l !== undefined, size = Math.max(1, Math.abs(high), Math.abs(low)) || 1;
+    let s = line("M10 76h222", INK, 2);
+    all.forEach(function (v, k) { if (!isNum(v)) { return; } const x = 38 + k * 56, t = 34 * v / size; s += rect(x - 16, v >= 0 ? 76 - t : 76, 32, Math.max(2, Math.abs(t)), v >= 0 ? "#f97316" : "#3b82f6") + word(x, v >= 0 ? 68 - t : 92 - t, short(v, 4), 16); });
+    const end = two ? both(m, high, low, "Highest " + short(high, 5) + ", lowest " + short(low, 5) + ".", "Now show the lowest.") : out === null ? null : same(out, high) ? "The highest is " + short(high, 5) + "." : "Oh no! The highest is " + short(high, 5) + ".";
+    return { slots: { temps: s + (h === undefined ? "" : tag(278, 40, "High " + short(h, 4), "#fed7aa")) + (two ? tag(278, 72, "Low " + short(l, 4), "#bfdbfe") : "") }, say: all.length ? "Temperatures so far: " + all.length + "." : "It is cold on the mountain.", end: end || (h === undefined ? "Type the first temperature." : "The highest so far is " + short(h, 5) + ".") };
+  });
+  function helmet(x, y, c) { return line("M" + (x - 20) + " " + y + "q0 -26 20 -26t20 26z", INK, 2, c) + line("M" + (x - 8) + " " + (y - 6) + "v-14M" + x + " " + (y - 6) + "v-17M" + (x + 8) + " " + (y - 6) + "v-14", INK, 2) + line("M" + (x - 14) + " " + y + "q14 16 28 0", INK, 2); }
+  SCENES.helmets = scene(sky("#fef9c3", "#64748b") + slot("shops"), function (m, out) {      // Lesson 3, the task: the lowest of 4 prices, and its shop
+    const all = typed(m).slice(0, 4), low = Math.min.apply(null, all), at = all.indexOf(low) + 1, c = m.v("Cheapest"), s = m.v("Shop"), end = both(m, low, at, "Go to shop " + at + " and pay " + short(low, 5) + "!", "Now show the shop.");
+    let art = "";
+    for (let k = 0; k < 4; k++) { const x = 44 + k * 77, v = all[k]; art += rect(x - 32, 32, 64, 86, "#ffffff", 'rx="4" ' + EDGE) + rect(x - 32, 32, 64, 10, ["#ef4444", "#3b82f6", "#22c55e", "#a855f7"][k], EDGE) + word(x, 133, "Shop " + (k + 1), 13, "#ffffff") + (v === undefined ? "" : helmet(x, 78, ["#fca5a5", "#93c5fd", "#86efac", "#d8b4fe"][k]) + (s === k + 1 ? tag(x, 106, short(v, 5), "#fde047") : word(x, 107, short(v, 5), 16))); }
+    return { slots: { shops: art + word(160, 22, isNum(c) ? "Cheapest " + short(c, 6) : "", 18) }, say: all.length ? "Prices so far: " + all.length + "." : "You need a bike helmet.", end: end || (!all.length ? "Four shops sell it." : isNum(c) ? "The cheapest so far is " + short(c, 5) + "." : "Is it the cheapest?") };
+  });
+  // The elements of an array with 4 places
+  function four(m, name) { return [1, 2, 3, 4].map(function (k) { return m.v(name + "[" + k + "]"); }); }
+  SCENES.lockers = scene(sky("#e2e8f0", "#94a3b8") + slot("doors"), function (m, out) {      // Lesson 4: the index is the number on the door
+    const bags = four(m, "Bag"), n = m.v("Number"), right = isNum(n) && bags[n - 1] !== undefined ? String(bags[n - 1]) : null, full = bags.filter(function (b) { return b !== undefined; }).length, doors = ["#60a5fa", "#60a5fa", "#60a5fa", "#60a5fa"];
+    return { slots: { doors: bags.map(function (b, k) { const x = 10 + k * 77, open = n === k + 1 && out !== null; return rect(x, 14, 68, 104, open ? "#fef9c3" : b === undefined ? "#cbd5e1" : doors[k], 'rx="3" ' + EDGE) + word(x + 34, 40, "[" + (k + 1) + "]", 18) + (b === undefined ? word(x + 34, 84, "empty", 13) : rect(x + 12, 66, 44, 34, "#ffffff", 'rx="7" ' + EDGE) + line("M" + (x + 24) + " 66q10 -16 20 0", INK, 3) + word(x + 34, 88, short(b, 5), 14)); }).join("") }, say: plural(full, "bag is", "bags are") + " in the lockers.",
+      end: out !== null ? (String(out) === right ? "Locker " + n + " holds the " + short(right, 8) + " bag." : "Oh no! That is the wrong bag.") : isNum(n) ? (right === null ? "There is no locker " + short(n, 4) + "!" : "Open locker " + n + ".") : full < 4 ? "Put a bag in locker " + (full + 1) + "." : "Which locker do you open?" };
+  });
+  SCENES.mirror = scene(sky("#ede9fe", "#a78bfa") + rect(166, 8, 146, 104, "#cffafe", 'rx="14" stroke="#a16207" stroke-width="6"') + slot("words"), function (m, out) {      // Lesson 4, the task: 4 words, last one first
+    const all = typed(m).slice(0, 4), want = all.slice().reverse().map(String), n = m.outs.length, ok = m.outs.every(function (o, k) { return String(o) === want[k]; });
+    return { slots: { words: all.map(function (v, k) { return word(76, 30 + k * 24, (k + 1) + ": " + short(v, 9), 17); }).join("") + m.outs.slice(0, 4).map(function (v, k) { return word(239, 34 + k * 23, short(v, 11), 17, "#155e75"); }).join("") }, say: all.length ? plural(all.length, "word is", "words are") + " in the array." : "The mirror is empty.",
+      end: n ? (!ok || n > 4 ? "Oh no! The mirror begins with the last word." : n === 4 ? "The mirror shows them backwards!" : "Read the word before it.") : all.length < 4 ? "Say word " + (all.length + 1) + "." : "Now look in the mirror." };
+  });
+
   function look(chart, vars, list, outs, now, waiting) {
     const m = { ins: [], did: [], answers: {}, outs: outs, last: outs.length ? outs[outs.length - 1] : null, now: now ? now.text : "", went: null, waiting: waiting, v: function (n) { return vars[n.toLowerCase()]; } };
     list.forEach(function (x) {

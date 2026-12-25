@@ -11269,6 +11269,13 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .fa-empty .fa-value { font-weight: 400; font-size: 0.95rem; color: var(--text-muted); }
 .fa-new { border-color: var(--fa-edge); background: var(--fa-fill); }
 .fa-read { border-color: var(--fa-read); box-shadow: 0 0 0 2px var(--fa-read); }
+.fa-array { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; margin: 0 0 8px; }     /* an array: its name, then one box for each element with the index on top */
+.fa-cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+.fa-cells .fa-cell { min-height: 0; padding: 2px; border-radius: 0; }
+.fa-cells .fa-cell + .fa-cell { margin-left: -2px; }
+.fa-cells .fa-cell .fa-was:empty { display: none; }
+.fa-cells :is(.fa-new, .fa-read) { position: relative; z-index: 1; }
+.fa-cells .fa-long .fa-value { font-size: 0.78rem; line-height: 1.7; }
 .fa-screenrow { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; margin: 10px 0 0; }
 .fa-screenrow .fa-label { margin: 0; }
 .fa-screen { height: 2.3rem; overflow: auto; padding: 4px 10px; border: 2px solid var(--fa-grey-edge); border-radius: 6px; background: #0f172a; color: #f8fafc; font: 0.95rem/1.45 Consolas, Menlo, "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
@@ -11322,18 +11329,25 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .fa--trace .fa-now { min-height: 5.6rem; margin-bottom: 6px; }
   .fa--trace .fa-trace :is(th, td) { height: 1.6rem; font-size: 0.95rem; }
   .fa--data .fa-vars { gap: 6px; margin-bottom: 6px; }     /* programs: smaller boxes, so the variables and the screen fit too */
-  .fa--data .fa-var { min-height: 0; padding: 1px 4px; grid-auto-flow: column; grid-template-rows: auto auto; column-gap: 8px; justify-content: center; align-items: baseline; }
-  .fa--data .fa-name { grid-row: 1; grid-column: 1 / -1; }
+  .fa--data .fa-var { min-height: 0; padding: 1px 4px; grid-auto-flow: column; grid-template-rows: auto auto; column-gap: 4px; justify-content: center; align-items: baseline; }
+  .fa--data .fa-name { grid-row: 1; grid-column: 1 / span 2; }     /* span 2: the name goes over the value and "was 5", and never breaks */
   .fa--data .fa-value { grid-row: 2; font-size: 1.05rem; }
+  .fa--data .fa-var:has(> .fa-was:empty) .fa-value { grid-column: 1 / span 2; }
+  .fa--data .fa-vars--4 .fa-name { font-size: 0.82rem; }     /* GoodDays fits on one line */
   .fa--data .fa-was { grid-row: 2; }
   .fa--data .fa-was:empty { display: none; }
   .fa--data .fa-vars { margin-top: 4px; }
   .fa--data .fa-screenrow { margin: 0; }
   .fa--data .fa-side > .fa-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .fa--data .fa-array { margin: 4px 0; }
+  .fa--data .fa-array > .fa-name { grid-column: 1; }
+  .fa--data .fa-cells .fa-cell { padding: 0 2px; }
+  .fa--data .fa-cells .fa-long .fa-value { font-size: 0.8rem; }
   .fa--data .fa-own input { width: 3.2rem; }
   .fa--data .lbs-text { min-height: 2.7em; padding: 2px 10px; }
   .fa--scene.fa--data .lbs svg { max-height: 14svh; }
   .fa--scene.fa--data:not(.fa--wait) .fa-frame { height: clamp(130px, calc(100svh - 560px), 252px); }
+  .fa--array:not(.fa--wait) .fa-frame, .fa--scene.fa--array:not(.fa--wait) .fa-frame { height: clamp(120px, calc(100svh - 610px), 252px); }
 }
 /* The worksheet on a notes page: the .lb-q questions of the Logic Gates worksheet, with flowcharts in them */
 .fa-q { flex-wrap: wrap; }
@@ -11384,6 +11398,7 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .fa-sortrow.is-right legend::after { content: " \2713"; }
 .fa-sortrow.is-wrong legend::after { content: " \2717"; }
 @media (max-width: 420px) { .ft-row > .ft-col { padding-left: 3px; padding-right: 3px; } .ft-box { padding: 6px 4px; font-size: 0.875rem; } .fa-sort .lb-pick { display: grid; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 699.98px) and (max-height: 740px) { .fa--scene.fa--array .lbs svg { display: none; } }     /* a short phone: the row of boxes shows the same as the picture */
 @media print { .fa :is(.fa-picks, .fa-bar, .fa-side) { display: none; } .fa .fa-frame { height: auto; max-height: none; border: 0; } .fa .fa-hide { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) { .fa-shape { transition: none; } }
 

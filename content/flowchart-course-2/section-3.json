@@ -1,0 +1,2330 @@
+{
+ "lessons": [
+  {
+   "id": "totalling-and-counting",
+   "title": "Totalling and Counting",
+   "summary": "Add up values, count the ones that matter, and do both in one loop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two questions about bottles",
+     "html": "<p>A school collects old bottles for 5 days. These are the numbers: 12, 20, 25, 8 and 30.</p><p>The teacher asks two questions:</p><ul><li>How many bottles are there altogether? Add up the numbers. This is <strong>totalling</strong>.</li><li>How many good days are there? A good day has 20 bottles or more. This is <strong>counting</strong>.</li></ul><!--term--><!--term--><p>The answers are 95 bottles and 3 good days.</p>",
+     "terms": [
+      {
+       "word": "Totalling",
+       "say": "Adding each new value to a running total.",
+       "eg": "Total ← Total + Bottles"
+      },
+      {
+       "word": "Counting",
+       "say": "Adding 1 each time something happens.",
+       "eg": "GoodDays ← GoodDays + 1"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Totalling",
+       "say": "Add the value"
+      },
+      {
+       "code": "Counting",
+       "say": "Add 1"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Add the value, or add 1",
+     "html": "<p>The two lines look almost the same. The end of the line is different.</p><ul><li>Total ← Total + <strong>Bottles</strong>. Say: “Take the old total, add the bottles, and store it back.”</li><li>GoodDays ← GoodDays + <strong>1</strong>. Say: “Take the old count, add 1, and store it back.”</li></ul>",
+     "image": {
+      "src": "flowchart-course-2/totalling-or-counting.svg",
+      "alt": "Two cards. Totalling, Total ← Total + Bottles: add the value. 0 + 12 = 12, 12 + 20 = 32, 32 + 25 = 57. Counting, GoodDays ← GoodDays + 1: add 1. 12 is not a good day. 20 is a good day, so 0 + 1 = 1. 25 is a good day, so 1 + 1 = 2.",
+      "width": 640,
+      "height": 470
+     },
+     "cheat": [
+      {
+       "code": "Total ← Total + Bottles",
+       "say": "Totalling"
+      },
+      {
+       "code": "GoodDays ← GoodDays + 1",
+       "say": "Counting"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where does each line go?",
+     "html": "<p>Follow the first three days by hand:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">When</th><th scope=\"col\">Bottles</th><th scope=\"col\">Total</th><th scope=\"col\">GoodDays</th></tr></thead><tbody><tr><td>Before</td><td></td><td>0</td><td>0</td></tr><tr><td>Day 1</td><td>12</td><td>0 + 12 = 12</td><td>0</td></tr><tr><td>Day 2</td><td>20</td><td>12 + 20 = 32</td><td>0 + 1 = 1</td></tr><tr><td>Day 3</td><td>25</td><td>32 + 25 = 57</td><td>1 + 1 = 2</td></tr></tbody></table></div><ul><li><strong>Before the loop:</strong> set both variables to 0.</li><li><strong>In the loop:</strong> do the totalling every time.</li><li><strong>On the Yes path:</strong> do the counting. It happens only on a good day.</li><li><strong>After the loop:</strong> show the answers.</li></ul>",
+     "cheat": [
+      {
+       "code": "Total ← 0",
+       "say": "Before the loop"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Choose a week. Watch Total and GoodDays.</p><!--flow--><p><strong>What to notice:</strong> Total changes when there are bottles. GoodDays changes only when the answer is Yes. In week 2, 19 is not enough, but 20 is.</p>",
+     "watch": {
+      "name": "Bottles in 5 days",
+      "code": "Total ← 0\nGoodDays ← 0\nFOR Day ← 1 TO 5\nINPUT Bottles\nTotal ← Total + Bottles\nIF Bottles >= 20? THEN\nGoodDays ← GoodDays + 1\nENDIF\nNEXT Day\nOUTPUT Total\nOUTPUT GoodDays",
+      "pick": "Choose",
+      "tries": [
+       {
+        "label": "Week 1",
+        "in": [
+         12,
+         20,
+         25,
+         8,
+         30
+        ]
+       },
+       {
+        "label": "Week 2",
+        "in": [
+         19,
+         20,
+         21,
+         0,
+         5
+        ]
+       }
+      ],
+      "scene": "bottles"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The same program in pseudocode",
+     "html": "<p>The program always asks 5 times. So it uses a count-controlled loop: FOR and NEXT.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code>Total ← <span class=\"ce-num\">0</span>\nGoodDays ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">FOR</span> Day ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">5</span>\n    <span class=\"ce-kw\">INPUT</span> Bottles\n    Total ← Total + Bottles\n    <span class=\"ce-kw\">IF</span> Bottles &gt;= <span class=\"ce-num\">20</span>\n      <span class=\"ce-kw\">THEN</span>\n        GoodDays ← GoodDays + <span class=\"ce-num\">1</span>\n    <span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">NEXT</span> Day\n<span class=\"ce-kw\">OUTPUT</span> Total\n<span class=\"ce-kw\">OUTPUT</span> GoodDays</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>total = 0\ngood_days = 0\nfor day in range(1, 6):\n    bottles = int(input())\n    total = total + bottles\n    if bottles &gt;= 20:\n        good_days = good_days + 1\nprint(total)\nprint(good_days)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><p>There are <strong>two</strong> counters here. Do not mix them up:</p><ul><li><strong>Day</strong> counts every day. It controls the loop.</li><li><strong>GoodDays</strong> counts only the good days. It is an answer.</li></ul>",
+     "chart": {
+      "name": "Bottles in 5 days",
+      "code": "Total ← 0\nGoodDays ← 0\nFOR Day ← 1 TO 5\nINPUT Bottles\nTotal ← Total + Bottles\nIF Bottles >= 20? THEN\nGoodDays ← GoodDays + 1\nENDIF\nNEXT Day\nOUTPUT Total\nOUTPUT GoodDays"
+     },
+     "cheat": [
+      {
+       "code": "Day",
+       "say": "Counts every round of the loop"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody changed the last output to OUTPUT Day. The numbers are 12, 20, 25, 8 and 30. What are the two outputs?",
+     "options": [
+      "95 and 6",
+      "95 and 3",
+      "95 and 5",
+      "3 and 95"
+     ],
+     "answer": 0,
+     "explain": "Day is the loop counter. It is 6 when the loop stops, because 6 <= 5 is false. The program must show GoodDays.",
+     "pos": 1,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "Bottles, with an error",
+      "code": "Total ← 0\nGoodDays ← 0\nFOR Day ← 1 TO 5\nINPUT Bottles\nTotal ← Total + Bottles\nIF Bottles >= 20? THEN\nGoodDays ← GoodDays + 1\nENDIF\nNEXT Day\nOUTPUT Total\nOUTPUT Day",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Run",
+        "in": [
+         12,
+         20,
+         25,
+         8,
+         30
+        ]
+       }
+      ],
+      "scene": "bottles",
+      "wait": true,
+      "oops": [
+       "Run"
+      ]
+     }
+    },
+    {
+     "type": "sort",
+     "ask": "Is it totalling or counting?",
+     "sort": {
+      "groups": [
+       "Totalling",
+       "Counting"
+      ],
+      "items": [
+       [
+        "Add up the prices in a basket",
+        "Totalling"
+       ],
+       [
+        "Find how many people wear glasses",
+        "Counting"
+       ],
+       [
+        "Find how many times a dice shows 6",
+        "Counting"
+       ],
+       [
+        "Add up the minutes of all the songs",
+        "Totalling"
+       ]
+      ]
+     },
+     "explain": "“How many times?” and “how many people?” mean add 1. “Add up” means add the value.",
+     "title": "Which one do you need?"
+    },
+    {
+     "type": "trace",
+     "ask": "Here are only 3 days: 25, 10 and 20. Finish the trace table.",
+     "chart": {
+      "name": "Bottles in 3 days",
+      "code": "Total ← 0\nGoodDays ← 0\nFOR Day ← 1 TO 3\nINPUT Bottles\nTotal ← Total + Bottles\nIF Bottles >= 20? THEN\nGoodDays ← GoodDays + 1\nENDIF\nNEXT Day\nOUTPUT Total\nOUTPUT GoodDays"
+     },
+     "columns": [
+      "Bottles",
+      "Total",
+      "GoodDays",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "The total goes 25, 35, 55. Only 25 and 20 are good days, so the count is 2.",
+     "rows": [
+      [
+       null,
+       "0",
+       "0",
+       null
+      ],
+      [
+       "25",
+       "25",
+       "1",
+       ""
+      ],
+      [
+       "10",
+       "35",
+       "",
+       ""
+      ],
+      [
+       "20",
+       "55",
+       "2",
+       "55"
+      ],
+      [
+       "",
+       "",
+       "",
+       "2"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the bottles"
+    },
+    {
+     "type": "quiz",
+     "ask": "Total ← 0 is moved inside the loop. What happens?",
+     "options": [
+      "Total holds only the last value",
+      "Total is always 0",
+      "Nothing changes",
+      "The loop never stops"
+     ],
+     "answer": 0,
+     "explain": "Total goes back to 0 every time round. So all the older values are lost.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: who is late?",
+     "html": "<p><strong>Story:</strong> 4 pupils come to class. You type how many minutes late each one is. The program shows how many pupils are late. 0 means that a pupil is on time.</p><p>We only want to know how many. So we count, but we do not total. Press <strong>Next symbol</strong>.</p>",
+     "grow": {
+      "name": "Late pupils",
+      "code": "Late ← 0\nFOR Count ← 1 TO 4\nINPUT Minutes\nIF Minutes > 0? THEN\nLate ← Late + 1\nENDIF\nNEXT Count\nOUTPUT Late",
+      "why": [
+       "Every flowchart begins with START.",
+       "The count begins at 0, before the loop.",
+       "The loop counter begins at 1.",
+       "There are 4 pupils, so the loop runs 4 times.",
+       "Ask for the minutes of one pupil.",
+       "Is this pupil late? More than 0 minutes means yes.",
+       "Yes: add 1. We do not add the minutes, because we are counting pupils.",
+       "Both paths join here. Go on to the next pupil, back at the question.",
+       "The loop is finished. Show the count.",
+       "The job is finished."
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This program adds up 6 prices, and counts the prices over 50.",
+     "code": [
+      "Total ← [[0]]",
+      "Dear ← 0",
+      "FOR Count ← 1 TO 6",
+      "    INPUT Price",
+      "    Total ← Total + [[Price]]",
+      "    IF Price > 50",
+      "      THEN",
+      "        Dear ← Dear + [[1]]",
+      "    ENDIF",
+      "NEXT Count"
+     ],
+     "extra": [
+      "Count",
+      "50"
+     ],
+     "explain": "The total adds the price. The count adds 1."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rain and dry days",
+     "html": "<p><strong>Story:</strong> You measure the rain on 4 days. The program shows the total rain. Then it shows how many days are <strong>dry</strong>. A dry day has 0 rain.</p><p>The board already has the totalling. There is a gap in the loop. Add the counting:</p><ol><li>Which variable must begin at 0? Put it after Total ← 0.</li><li>Tap <strong>Total ← Total + Rain</strong>. Add the question under it.</li><li>On the Yes path, count the day.</li><li>Join both paths to <strong>Day ← Day + 1</strong>.</li><li>Show the dry days after the total.</li></ol><p>Test it with 2, 0, 3, 0. The answers must be 5 and 2.</p>",
+     "flow": {
+      "answer": "Total ← 0\nDryDays ← 0\nFOR Day ← 1 TO 4\nINPUT Rain\nTotal ← Total + Rain\nIF Rain = 0? THEN\nDryDays ← DryDays + 1\nENDIF\nNEXT Day\nOUTPUT Total\nOUTPUT DryDays",
+      "symbols": [
+       "process",
+       "decision",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         2,
+         0,
+         3,
+         0
+        ],
+        "out": [
+         5,
+         2
+        ]
+       },
+       {
+        "in": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "out": [
+         0,
+         4
+        ]
+       },
+       {
+        "in": [
+         1,
+         4,
+         2,
+         3
+        ],
+        "out": [
+         10,
+         0
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 140,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Total ← 0",
+         "x": 140,
+         "y": 114
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Day ← 1",
+         "x": 140,
+         "y": 298
+        },
+        {
+         "id": 8,
+         "type": "decision",
+         "text": "Day <= 4?",
+         "x": 140,
+         "y": 390
+        },
+        {
+         "id": 10,
+         "type": "io",
+         "text": "INPUT Rain",
+         "x": 140,
+         "y": 512
+        },
+        {
+         "id": 12,
+         "type": "process",
+         "text": "Total ← Total + Rain",
+         "x": 140,
+         "y": 604
+        },
+        {
+         "id": 18,
+         "type": "process",
+         "text": "Day ← Day + 1",
+         "x": 140,
+         "y": 918
+        },
+        {
+         "id": 22,
+         "type": "io",
+         "text": "OUTPUT Total",
+         "x": 140,
+         "y": 1010
+        },
+        {
+         "id": 26,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 140,
+         "y": 1194
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 21,
+         "from": 18,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 23,
+         "from": 8,
+         "fromSide": "right",
+         "to": 22,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 25,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "rain",
+      "extra": [
+       "DryDays ← DryDays + Rain",
+       "Rain > 0?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The question is Rain = 0? On the Yes path, add 1 to DryDays. Both paths go on to Day ← Day + 1.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: DryDays ← 0",
+      "Process: Day ← 1",
+      "Decision: Day <= 4? Yes goes to “INPUT Rain”. No goes to “OUTPUT Total”.",
+      "Input / output: INPUT Rain",
+      "Process: Total ← Total + Rain",
+      "Decision: Rain = 0? Yes goes to “DryDays ← DryDays + 1”. No goes to “Day ← Day + 1”.",
+      "Process: DryDays ← DryDays + 1",
+      "Process: Day ← Day + 1",
+      "Input / output: OUTPUT Total",
+      "Input / output: OUTPUT DryDays",
+      "STOP"
+     ],
+     "done": "Your program does two jobs in one loop."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now add up values and count them in the same loop.</p>",
+     "remember": [
+      "Totalling adds the value. Counting adds 1.",
+      "Set the total and the counter to 0 before the loop."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-the-average",
+   "title": "Find the Average",
+   "summary": "Work out an average from a total and a count, even when you do not know how many values there will be.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Share the marbles",
+     "html": "<p>Four friends have 3, 7, 5 and 9 marbles. They put them all together. Then they share them, so that everyone has the same number.</p><p>How many does each friend get? This number is the <strong>average</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Average",
+       "say": "The total divided by how many values there are.",
+       "eg": "24 / 4 = 6"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/average-is-fair-sharing.svg",
+      "alt": "Four piles of marbles: 3, 7, 5 and 9. 3 + 7 + 5 + 9 = 24, and 24 / 4 = 6. After fair sharing there are four piles of 6 marbles.",
+      "width": 640,
+      "height": 520
+     },
+     "cheat": [
+      {
+       "code": "Average",
+       "say": "Total / how many values"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two numbers that you need",
+     "html": "<p>To find an average, you need two things. You know how to get both of them:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">What</th><th scope=\"col\">How</th><th scope=\"col\">Marbles</th></tr></thead><tbody><tr><td>The total</td><td>Totalling, in the loop</td><td>24</td></tr><tr><td>How many values</td><td>You know it, or you count</td><td>4</td></tr><tr><td>The average</td><td>Total / 4, after the loop</td><td>6</td></tr></tbody></table></div><p>Divide only once, <strong>after</strong> the loop. The total is not finished before that.</p>",
+     "cheat": [
+      {
+       "code": "Average ← Total / 4",
+       "say": "After the loop"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Watch the total grow. Then look at the division.</p><!--flow--><p><strong>What to notice:</strong> 1, 2, 2 and 1 marbles give 1.5. An average can have a decimal point, even when the values do not.</p>",
+     "watch": {
+      "name": "Share the marbles",
+      "code": "Total ← 0\nFOR Count ← 1 TO 4\nINPUT Marbles\nTotal ← Total + Marbles\nNEXT Count\nAverage ← Total / 4\nOUTPUT Average",
+      "pick": "Marbles",
+      "tries": [
+       {
+        "label": "3, 7, 5, 9",
+        "in": [
+         3,
+         7,
+         5,
+         9
+        ]
+       },
+       {
+        "label": "1, 2, 2, 1",
+        "in": [
+         1,
+         2,
+         2,
+         1
+        ]
+       }
+      ],
+      "scene": "marbles"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody wrote Average ← Total / Count. The marbles are 3, 7, 5 and 9. What does the program show?",
+     "options": [
+      "4.8",
+      "6",
+      "8",
+      "24"
+     ],
+     "answer": 0,
+     "explain": "Count is 5 when the loop stops, because 5 <= 4 is false. So it works out 24 / 5. Here, divide by 4.",
+     "pos": 2,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "Marbles, with an error",
+      "code": "Total ← 0\nFOR Count ← 1 TO 4\nINPUT Marbles\nTotal ← Total + Marbles\nNEXT Count\nAverage ← Total / Count\nOUTPUT Average",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Run",
+        "in": [
+         3,
+         7,
+         5,
+         9
+        ]
+       }
+      ],
+      "scene": "marbles",
+      "wait": true,
+      "oops": [
+       "Run"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What if you do not know how many?",
+     "html": "<p>People vote for a film. They give it 0 to 5 stars. Nobody knows how many people will vote.</p><p>So you need a way to say “no more votes”. Type a number that can never be a vote, such as -1. This is a <strong>stop value</strong>.</p><!--term--><p>You also need your own count. Add 1 for each real vote.</p>",
+     "terms": [
+      {
+       "word": "Stop value",
+       "say": "A special value that ends the input. It is not part of the data.",
+       "eg": "Type -1 to stop"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/stop-value.svg",
+      "alt": "Four boxes: 4, 5, 3 and -1. The first three boxes are the data. The total is 12 and the count is 3. The last box, -1, is the stop value: do not add it or count it. 12 / 3 = 4.",
+      "width": 640,
+      "height": 446
+     },
+     "cheat": [
+      {
+       "code": "Stop value",
+       "say": "Ends the input. Do not add it or count it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Ask before the loop, and ask again",
+     "html": "<p>The program must look at a vote <strong>before</strong> it adds it. So use a pre-condition loop with two inputs.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code>Total ← <span class=\"ce-num\">0</span>\nCount ← <span class=\"ce-num\">0</span>\nAverage ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">INPUT</span> Stars\n<span class=\"ce-kw\">WHILE</span> Stars &lt;&gt; -<span class=\"ce-num\">1</span> <span class=\"ce-kw\">DO</span>\n    Total ← Total + Stars\n    Count ← Count + <span class=\"ce-num\">1</span>\n    <span class=\"ce-kw\">INPUT</span> Stars\n<span class=\"ce-kw\">ENDWHILE</span>\n<span class=\"ce-kw\">IF</span> Count &gt; <span class=\"ce-num\">0</span>\n  <span class=\"ce-kw\">THEN</span>\n    Average ← Total / Count\n<span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">OUTPUT</span> Average</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>total = 0\ncount = 0\naverage = 0\nstars = int(input())\nwhile stars != -1:\n    total = total + stars\n    count = count + 1\n    stars = int(input())\nif count &gt; 0:\n    average = total / count\nprint(average)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><ul><li>The first input is before the loop. It gets the first vote.</li><li>The second input is the last step in the loop. It gets the next vote.</li><li>After each input, the question checks for -1.</li></ul><p>So -1 never gets into the total or the count.</p>",
+     "chart": {
+      "name": "Stars for a film",
+      "code": "Total ← 0\nCount ← 0\nAverage ← 0\nINPUT Stars\nWHILE Stars <> -1? DO\nTotal ← Total + Stars\nCount ← Count + 1\nINPUT Stars\nENDWHILE\nIF Count > 0? THEN\nAverage ← Total / Count\nENDIF\nOUTPUT Average"
+     },
+     "cheat": [
+      {
+       "code": "INPUT, WHILE, ..., INPUT",
+       "say": "Ask before the loop, and again at the end of it"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Try all three. What happens when nobody votes?</p><!--flow--><p><strong>What to notice:</strong> 0 stars is a real vote. It adds 0 to the total, but it adds 1 to the count. So 5 and 0 give 2.5.</p>",
+     "watch": {
+      "name": "Stars for a film",
+      "code": "Total ← 0\nCount ← 0\nAverage ← 0\nINPUT Stars\nWHILE Stars <> -1? DO\nTotal ← Total + Stars\nCount ← Count + 1\nINPUT Stars\nENDWHILE\nIF Count > 0? THEN\nAverage ← Total / Count\nENDIF\nOUTPUT Average",
+      "pick": "Votes",
+      "tries": [
+       {
+        "label": "4, 5, 3, -1",
+        "in": [
+         4,
+         5,
+         3,
+         -1
+        ]
+       },
+       {
+        "label": "5, 0, -1",
+        "in": [
+         5,
+         0,
+         -1
+        ]
+       },
+       {
+        "label": "-1",
+        "in": [
+         -1
+        ]
+       }
+      ],
+      "scene": "film"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Never divide by 0",
+     "html": "<p>This program has no question after the loop. The first number is -1, so nobody votes. Count is 0.</p><!--flow--><p>A computer cannot divide by 0, so the program stops with an error. The question <strong>Count &gt; 0?</strong> keeps you safe. If the answer is No, the division does not happen.</p>",
+     "watch": {
+      "name": "Stars, with no check",
+      "code": "Total ← 0\nCount ← 0\nINPUT Stars\nWHILE Stars <> -1? DO\nTotal ← Total + Stars\nCount ← Count + 1\nINPUT Stars\nENDWHILE\nAverage ← Total / Count\nOUTPUT Average",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "-1",
+        "in": [
+         -1
+        ]
+       }
+      ],
+      "stuck": true
+     },
+     "cheat": [
+      {
+       "code": "Count > 0?",
+       "say": "Check before you divide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You add up the ages of people. Which number is a good stop value?",
+     "options": [
+      "-1",
+      "0",
+      "18",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "Nobody is -1 years old. A baby can be 0, and a person can be 18 or 100.",
+     "pos": 0
+    },
+    {
+     "type": "trace",
+     "ask": "You type 5, 2 and then -1. Finish the trace table.",
+     "chart": {
+      "name": "Stars for a film",
+      "code": "Total ← 0\nCount ← 0\nAverage ← 0\nINPUT Stars\nWHILE Stars <> -1? DO\nTotal ← Total + Stars\nCount ← Count + 1\nINPUT Stars\nENDWHILE\nIF Count > 0? THEN\nAverage ← Total / Count\nENDIF\nOUTPUT Average"
+     },
+     "columns": [
+      "Stars",
+      "Total",
+      "Count",
+      "Average",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "The total is 7 and the count is 2. -1 changes nothing. 7 / 2 is 3.5.",
+     "rows": [
+      [
+       null,
+       "0",
+       "0",
+       "0",
+       null
+      ],
+      [
+       "5",
+       "5",
+       "1",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "7",
+       "2",
+       "",
+       ""
+      ],
+      [
+       "-1",
+       "",
+       "",
+       "3.5",
+       "3.5"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the film"
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: draw the film program",
+     "html": "<p>Draw it one symbol at a time. Look for the two inputs.</p><p>Press <strong>Next symbol</strong>.</p>",
+     "grow": {
+      "name": "Stars for a film",
+      "code": "Total ← 0\nCount ← 0\nAverage ← 0\nINPUT Stars\nWHILE Stars <> -1? DO\nTotal ← Total + Stars\nCount ← Count + 1\nINPUT Stars\nENDWHILE\nIF Count > 0? THEN\nAverage ← Total / Count\nENDIF\nOUTPUT Average",
+      "why": [
+       "Every flowchart begins with START.",
+       "The total begins at 0.",
+       "The count begins at 0.",
+       "The average begins at 0 too. We need this value if nobody votes.",
+       "Ask for the first vote, before the loop.",
+       "Is it a real vote? <> means “not equal to”.",
+       "Yes: add the stars to the total.",
+       "Count this vote.",
+       "Ask for the next vote. Then go back to the question, and check it.",
+       "No more votes. Is there anything to divide?",
+       "Yes: work out the average.",
+       "Both paths join. Show the average.",
+       "The job is finished."
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "Average = total / [[count]]",
+      "Divide [[after]] the loop.",
+      "A stop value is not part of the [[data]].",
+      "Never divide by [[0]]."
+     ],
+     "extra": [
+      "before",
+      "1"
+     ],
+     "explain": "Get the total and the count first. Check the count. Then divide."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mend the average",
+     "html": "<p><strong>Story:</strong> A frog makes 3 long jumps. The program shows the average jump.</p><p>The jumps are 10, 20 and 30. The expected result is 20, but the program shows 15.</p><ol><li>Tap <strong>Run</strong> and look at Count. What is it after the loop?</li><li>Correct the division.</li><li>Test it again.</li></ol>",
+     "flow": {
+      "answer": "Total ← 0\nFOR Count ← 1 TO 3\nINPUT Jump\nTotal ← Total + Jump\nNEXT Count\nAverage ← Total / 3\nOUTPUT Average",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         10,
+         20,
+         30
+        ],
+        "out": [
+         20
+        ]
+       },
+       {
+        "in": [
+         5,
+         5,
+         5
+        ],
+        "out": [
+         5
+        ]
+       },
+       {
+        "in": [
+         1,
+         2,
+         6
+        ],
+        "out": [
+         3
+        ]
+       }
+      ],
+      "start": "Total ← 0\nFOR Count ← 1 TO 3\nINPUT Jump\nTotal ← Total + Jump\nNEXT Count\nAverage ← Total / Count\nOUTPUT Average",
+      "extra": [
+       "Average ← Total / 4",
+       "Average ← Total * 3"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "There are 3 jumps, but Count is 4 after the loop.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Count ← 1",
+      "Decision: Count <= 3? Yes goes to “INPUT Jump”. No goes to “Average ← Total / 3”.",
+      "Input / output: INPUT Jump",
+      "Process: Total ← Total + Jump",
+      "Process: Count ← Count + 1",
+      "Process: Average ← Total / 3",
+      "Input / output: OUTPUT Average",
+      "STOP"
+     ],
+     "done": "Count goes one step past the last jump. So divide by 3, the real number of jumps."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: walk the dog",
+     "html": "<p><strong>Story:</strong> You type how many km you walk with your dog each time. <strong>0 means stop.</strong> The program shows the average walk. If there are no walks, it shows 0.</p><p>The board finds the total, but it has no end. Finish the program:</p><ol><li>Add <strong>Count</strong> and <strong>Average</strong> at the top. Both begin at 0.</li><li>Count each walk in the loop.</li><li>Tap <strong>Km &lt;&gt; 0?</strong> and add the next question. Is Count more than 0?</li><li>Only then divide. Both paths go to the output.</li></ol><p>Test it with 4, 8, 0. The answer must be 6. Then test it with only 0.</p>",
+     "flow": {
+      "answer": "Total ← 0\nCount ← 0\nAverage ← 0\nINPUT Km\nWHILE Km <> 0? DO\nTotal ← Total + Km\nCount ← Count + 1\nINPUT Km\nENDWHILE\nIF Count > 0? THEN\nAverage ← Total / Count\nENDIF\nOUTPUT Average",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         4,
+         8,
+         0
+        ],
+        "out": [
+         6
+        ]
+       },
+       {
+        "in": [
+         3,
+         4,
+         0
+        ],
+        "out": [
+         "3.5"
+        ]
+       },
+       {
+        "in": [
+         6,
+         0
+        ],
+        "out": [
+         6
+        ]
+       },
+       {
+        "in": [
+         0
+        ],
+        "out": [
+         0
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 130,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Total ← 0",
+         "x": 130,
+         "y": 114
+        },
+        {
+         "id": 8,
+         "type": "io",
+         "text": "INPUT Km",
+         "x": 130,
+         "y": 390
+        },
+        {
+         "id": 10,
+         "type": "decision",
+         "text": "Km <> 0?",
+         "x": 130,
+         "y": 482
+        },
+        {
+         "id": 12,
+         "type": "process",
+         "text": "Total ← Total + Km",
+         "x": 130,
+         "y": 604
+        },
+        {
+         "id": 16,
+         "type": "io",
+         "text": "INPUT Km",
+         "x": 130,
+         "y": 788
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 15,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 16,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 18,
+         "from": 16,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "walk",
+      "extra": [
+       "Average ← Total / Km",
+       "Count < 0?",
+       "OUTPUT Total"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Put Count ← Count + 1 after Total ← Total + Km. The No path of the loop goes to the question Count > 0?",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Count ← 0",
+      "Process: Average ← 0",
+      "Input / output: INPUT Km",
+      "Decision: Km <> 0? Yes goes to “Total ← Total + Km”. No goes to “Count > 0?”.",
+      "Process: Total ← Total + Km",
+      "Process: Count ← Count + 1",
+      "Input / output: INPUT Km",
+      "Decision: Count > 0? Yes goes to “Average ← Total / Count”. No goes to “OUTPUT Average”.",
+      "Process: Average ← Total / Count",
+      "Input / output: OUTPUT Average",
+      "STOP"
+     ],
+     "done": "Your program works for many walks, for one walk, and for no walks."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now find an average, and you know when not to divide.</p>",
+     "remember": [
+      "Average = total / how many values. Divide after the loop.",
+      "Never divide by 0. Check that the count is more than 0."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maximum-and-minimum",
+   "title": "Maximum and Minimum",
+   "summary": "Find the largest and the smallest value, avoid the trap of starting with 0, and remember where the value was.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "On top of the mountain",
+     "html": "<p>You measure the temperature on a mountain four times: -3, 2, -7 and 1.</p><p>What is the highest temperature? What is the lowest? You can see it at once: 2 and -7.</p><p>The highest value is the <strong>maximum</strong>. The lowest value is the <strong>minimum</strong>.</p><!--term--><!--term--><p>But a computer gets one number at a time. It cannot look at them all together. So how does it know?</p>",
+     "terms": [
+      {
+       "word": "Maximum",
+       "say": "The largest value.",
+       "eg": "-5, -2, -8: the maximum is -2"
+      },
+      {
+       "word": "Minimum",
+       "say": "The smallest value.",
+       "eg": "-5, -2, -8: the minimum is -8"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Maximum",
+       "say": "The largest value"
+      },
+      {
+       "code": "Minimum",
+       "say": "The smallest value"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Remember the best so far",
+     "html": "<p>Use a variable that holds the highest value <strong>so far</strong>. Then ask about each new number: “Is it higher?”</p><ul><li><strong>Yes:</strong> store the new number. It is now the highest so far.</li><li><strong>No:</strong> do nothing. Keep the old one.</li></ul>",
+     "image": {
+      "src": "flowchart-course-2/highest-so-far.svg",
+      "alt": "A table with the columns Temp, Is it higher? and Highest. -3 is the first value, so Highest is -3. 2 > -3 is true, so Highest is 2. -7 > 2 is false, so Highest stays 2. 1 > 2 is false, so Highest stays 2.",
+      "width": 640,
+      "height": 456
+     },
+     "cheat": [
+      {
+       "code": "Temp > Highest?",
+       "say": "Is the new value higher?"
+      },
+      {
+       "code": "Highest ← Temp",
+       "say": "Yes: keep the new value"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>The first number goes straight into Highest. Then the loop asks for the other three.</p><!--flow--><p><strong>What to notice:</strong> the loop counts from 2 to 4, because number 1 is already done.</p>",
+     "watch": {
+      "name": "The highest temperature",
+      "code": "INPUT Highest\nFOR Count ← 2 TO 4\nINPUT Temp\nIF Temp > Highest? THEN\nHighest ← Temp\nENDIF\nNEXT Count\nOUTPUT Highest",
+      "pick": "Try",
+      "tries": [
+       {
+        "label": "-3, 2, -7, 1",
+        "in": [
+         -3,
+         2,
+         -7,
+         1
+        ]
+       },
+       {
+        "label": "-5, -2, -8, -4",
+        "in": [
+         -5,
+         -2,
+         -8,
+         -4
+        ]
+       }
+      ],
+      "scene": "mountain"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The trap: do not start with 0",
+     "html": "<p>This program starts with Highest ← 0. It looks fine. Try both buttons.</p><!--flow--><p><strong>What to notice:</strong> with -5, -2, -8 and -4, it shows 0. But nobody typed 0! No number was higher than 0, so Highest never changed.</p>",
+     "watch": {
+      "name": "The highest, with an error",
+      "code": "Highest ← 0\nFOR Count ← 1 TO 4\nINPUT Temp\nIF Temp > Highest? THEN\nHighest ← Temp\nENDIF\nNEXT Count\nOUTPUT Highest",
+      "pick": "Try",
+      "tries": [
+       {
+        "label": "-3, 2, -7, 1",
+        "in": [
+         -3,
+         2,
+         -7,
+         1
+        ]
+       },
+       {
+        "label": "-5, -2, -8, -4",
+        "in": [
+         -5,
+         -2,
+         -8,
+         -4
+        ]
+       }
+      ],
+      "scene": "mountain",
+      "oops": [
+       "-5, -2, -8, -4"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Start with the first value",
+     "html": "<p>The first value is always a real value. So it is always a safe start.</p><p>The minimum has the same trap. Start with Lowest ← 0, and type 12, 9, 15 and 10. It shows 0, but the lowest is 9.</p>",
+     "image": {
+      "src": "flowchart-course-2/start-with-the-first-value.svg",
+      "alt": "Two trace tables for the temperatures -5, -2, -8 and -4. Start with 0: Highest stays 0 in every row and the program shows 0, but nobody typed 0. Start with the first value: Highest is -5, then -2, and the program shows -2. That is right.",
+      "width": 640,
+      "height": 446
+     },
+     "cheat": [
+      {
+       "code": "INPUT Highest",
+       "say": "Start with the first value, not with 0"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The same program in pseudocode",
+     "html": "<p>Look at the first two lines. The first value is input before the loop. So the loop begins at 2.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Highest\n<span class=\"ce-kw\">FOR</span> Count ← <span class=\"ce-num\">2</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">4</span>\n    <span class=\"ce-kw\">INPUT</span> Temp\n    <span class=\"ce-kw\">IF</span> Temp &gt; Highest\n      <span class=\"ce-kw\">THEN</span>\n        Highest ← Temp\n    <span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">NEXT</span> Count\n<span class=\"ce-kw\">OUTPUT</span> Highest</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>highest = int(input())\nfor count in range(2, 5):\n    temp = int(input())\n    if temp &gt; highest:\n        highest = temp\nprint(highest)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details>",
+     "chart": {
+      "name": "The highest temperature",
+      "code": "INPUT Highest\nFOR Count ← 2 TO 4\nINPUT Temp\nIF Temp > Highest? THEN\nHighest ← Temp\nENDIF\nNEXT Count\nOUTPUT Highest"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Both in one loop",
+     "html": "<p>You can find the maximum and the minimum together. The first number is the highest <strong>and</strong> the lowest so far.</p><!--flow--><p><strong>What to notice:</strong> there are two questions in the loop. For the minimum, the sign turns round: Temp &lt; Lowest?</p>",
+     "watch": {
+      "name": "Highest and lowest",
+      "code": "INPUT Temp\nHighest ← Temp\nLowest ← Temp\nFOR Count ← 2 TO 4\nINPUT Temp\nIF Temp > Highest? THEN\nHighest ← Temp\nENDIF\nIF Temp < Lowest? THEN\nLowest ← Temp\nENDIF\nNEXT Count\nOUTPUT Highest\nOUTPUT Lowest",
+      "pick": "Try",
+      "tries": [
+       {
+        "label": "-3, 2, -7, 1",
+        "in": [
+         -3,
+         2,
+         -7,
+         1
+        ]
+       },
+       {
+        "label": "6, 6, 6, 6",
+        "in": [
+         6,
+         6,
+         6,
+         6
+        ]
+       }
+      ],
+      "scene": "mountain"
+     },
+     "cheat": [
+      {
+       "code": "Temp < Lowest?",
+       "say": "Is the new value lower?"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Highest is 6. The new temperature is also 6. What does the program do at Temp > Highest?",
+     "options": [
+      "It takes the No path",
+      "It takes the Yes path",
+      "It takes both paths",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "6 > 6 is false. So Highest keeps its value, and that is fine: it is still 6.",
+     "pos": 1
+    },
+    {
+     "type": "trace",
+     "ask": "You type 4, 9, -1 and 6. Finish the trace table.",
+     "chart": {
+      "name": "Highest and lowest",
+      "code": "INPUT Temp\nHighest ← Temp\nLowest ← Temp\nFOR Count ← 2 TO 4\nINPUT Temp\nIF Temp > Highest? THEN\nHighest ← Temp\nENDIF\nIF Temp < Lowest? THEN\nLowest ← Temp\nENDIF\nNEXT Count\nOUTPUT Highest\nOUTPUT Lowest"
+     },
+     "columns": [
+      "Temp",
+      "Highest",
+      "Lowest",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "9 > 4, so Highest is 9. -1 < 4, so Lowest is -1. 6 changes nothing. The outputs are 9 and -1.",
+     "rows": [
+      [
+       "4",
+       "4",
+       "4",
+       null
+      ],
+      [
+       "9",
+       "9",
+       "",
+       ""
+      ],
+      [
+       "-1",
+       "",
+       "-1",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       "9"
+      ],
+      [
+       "",
+       "",
+       "",
+       "-1"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace both"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the lowest price. Which condition is right?",
+     "options": [
+      "Price < Lowest",
+      "Price > Lowest",
+      "Lowest < Price",
+      "Price = Lowest"
+     ],
+     "answer": 0,
+     "explain": "A new price is kept only when it is lower than the lowest so far.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: which one was it?",
+     "html": "<p><strong>Story:</strong> You measure 3 sunflowers. The program shows the height of the tallest one, and also its <strong>number</strong>.</p><p>So you must remember two things. When a new plant wins, store both. Press <strong>Next symbol</strong>.</p>",
+     "grow": {
+      "name": "The tallest sunflower",
+      "code": "INPUT Tallest\nPlant ← 1\nFOR Count ← 2 TO 3\nINPUT Height\nIF Height > Tallest? THEN\nTallest ← Height\nPlant ← Count\nENDIF\nNEXT Count\nOUTPUT Tallest\nOUTPUT Plant",
+      "why": [
+       "Every flowchart begins with START.",
+       "The first plant is the tallest so far.",
+       "It is plant number 1. So remember 1.",
+       "The loop begins with plant 2.",
+       "There are 3 plants.",
+       "Measure the next plant.",
+       "Is it taller than the tallest so far?",
+       "Yes: store the new height.",
+       "Store its number too. Count is the number of this plant.",
+       "Both paths join here. Go on to the next plant.",
+       "Show the height.",
+       "Show the number of the plant.",
+       "The job is finished."
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Plant ← Count",
+       "say": "Remember which one it was"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This program finds the lowest of 5 numbers.",
+     "code": [
+      "INPUT [[Lowest]]",
+      "FOR Count ← [[2]] TO 5",
+      "    INPUT Number",
+      "    IF Number [[<]] Lowest",
+      "      THEN",
+      "        Lowest ← [[Number]]",
+      "    ENDIF",
+      "NEXT Count",
+      "OUTPUT Lowest"
+     ],
+     "extra": [
+      ">",
+      "Count"
+     ],
+     "explain": "The first number is the lowest so far. The loop does numbers 2 to 5."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: mend the minimum",
+     "html": "<p><strong>Story:</strong> 4 players finish a game of mini golf. The <strong>lowest</strong> score wins. The program must show it.</p><p>With 12, 9, 15 and 10 the expected result is 9. But the program shows 0, and it asks for only 3 scores.</p><ol><li>Which symbol gives Lowest a bad start?</li><li>Delete it. Then add the right symbol after START.</li></ol>",
+     "flow": {
+      "answer": "INPUT Lowest\nFOR Count ← 2 TO 4\nINPUT Score\nIF Score < Lowest? THEN\nLowest ← Score\nENDIF\nNEXT Count\nOUTPUT Lowest",
+      "symbols": [
+       "input",
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         12,
+         9,
+         15,
+         10
+        ],
+        "out": [
+         9
+        ]
+       },
+       {
+        "in": [
+         -2,
+         3,
+         1,
+         4
+        ],
+        "out": [
+         -2
+        ]
+       },
+       {
+        "in": [
+         8,
+         8,
+         9,
+         7
+        ],
+        "out": [
+         7
+        ]
+       }
+      ],
+      "start": "Lowest ← 0\nFOR Count ← 2 TO 4\nINPUT Score\nIF Score < Lowest? THEN\nLowest ← Score\nENDIF\nNEXT Count\nOUTPUT Lowest",
+      "extra": [
+       "Lowest ← 1"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The first score must go straight into Lowest. Use an input symbol.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Lowest",
+      "Process: Count ← 2",
+      "Decision: Count <= 4? Yes goes to “INPUT Score”. No goes to “OUTPUT Lowest”.",
+      "Input / output: INPUT Score",
+      "Decision: Score < Lowest? Yes goes to “Lowest ← Score”. No goes to “Count ← Count + 1”.",
+      "Process: Lowest ← Score",
+      "Process: Count ← Count + 1",
+      "Input / output: OUTPUT Lowest",
+      "STOP"
+     ],
+     "done": "Now the first score is the lowest so far, and that is always a safe start."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the cheapest helmet",
+     "html": "<p><strong>Story:</strong> 4 shops sell the same bike helmet. The program shows the <strong>cheapest</strong> price. Then it shows the <strong>number of the shop</strong>.</p><p>The board asks for all the prices. There is a gap in the loop, because it does not compare them yet.</p><ol><li>The first price comes from shop 1. Remember this number in Shop.</li><li>Tap <strong>INPUT Price</strong>. Ask if the new price is lower.</li><li>If it is, store the price <strong>and</strong> the number of the shop.</li><li>Join both paths to <strong>Count ← Count + 1</strong>.</li><li>Show the price, then the shop.</li></ol><p>Test it with 19, 17, 22, 18. The answers must be 17 and 2.</p>",
+     "flow": {
+      "answer": "INPUT Cheapest\nShop ← 1\nFOR Count ← 2 TO 4\nINPUT Price\nIF Price < Cheapest? THEN\nCheapest ← Price\nShop ← Count\nENDIF\nNEXT Count\nOUTPUT Cheapest\nOUTPUT Shop",
+      "symbols": [
+       "process",
+       "decision",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         19,
+         17,
+         22,
+         18
+        ],
+        "out": [
+         17,
+         2
+        ]
+       },
+       {
+        "in": [
+         15,
+         18,
+         16,
+         19
+        ],
+        "out": [
+         15,
+         1
+        ]
+       },
+       {
+        "in": [
+         19,
+         18,
+         17,
+         13
+        ],
+        "out": [
+         13,
+         4
+        ]
+       },
+       {
+        "in": [
+         16,
+         16,
+         18,
+         17
+        ],
+        "out": [
+         16,
+         1
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 130,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "io",
+         "text": "INPUT Cheapest",
+         "x": 130,
+         "y": 114
+        },
+        {
+         "id": 6,
+         "type": "process",
+         "text": "Count ← 2",
+         "x": 130,
+         "y": 298
+        },
+        {
+         "id": 8,
+         "type": "decision",
+         "text": "Count <= 4?",
+         "x": 130,
+         "y": 390
+        },
+        {
+         "id": 10,
+         "type": "io",
+         "text": "INPUT Price",
+         "x": 130,
+         "y": 512
+        },
+        {
+         "id": 18,
+         "type": "process",
+         "text": "Count ← Count + 1",
+         "x": 130,
+         "y": 920
+        },
+        {
+         "id": 22,
+         "type": "io",
+         "text": "OUTPUT Cheapest",
+         "x": 130,
+         "y": 1012
+        },
+        {
+         "id": 26,
+         "type": "terminator",
+         "text": "STOP",
+         "x": 130,
+         "y": 1196
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 21,
+         "from": 18,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 23,
+         "from": 8,
+         "fromSide": "right",
+         "to": 22,
+         "toSide": "top",
+         "label": "no"
+        },
+        {
+         "id": 25,
+         "from": 22,
+         "fromSide": "bottom",
+         "to": 26,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "helmets",
+      "extra": [
+       "Price > Cheapest?",
+       "Shop ← Price"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Count is the number of the shop. On the Yes path, do Cheapest ← Price and Shop ← Count.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Cheapest",
+      "Process: Shop ← 1",
+      "Process: Count ← 2",
+      "Decision: Count <= 4? Yes goes to “INPUT Price”. No goes to “OUTPUT Cheapest”.",
+      "Input / output: INPUT Price",
+      "Decision: Price < Cheapest? Yes goes to “Cheapest ← Price”. No goes to “Count ← Count + 1”.",
+      "Process: Cheapest ← Price",
+      "Process: Shop ← Count",
+      "Process: Count ← Count + 1",
+      "Input / output: OUTPUT Cheapest",
+      "Input / output: OUTPUT Shop",
+      "STOP"
+     ],
+     "done": "You found the lowest price, and you know where it is."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now find the largest and the smallest value, and say which one it was.</p>",
+     "remember": [
+      "Start the maximum and the minimum with the first value, not with 0.",
+      "Test with negative numbers."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arrays-in-a-flowchart",
+   "title": "Lists (Arrays) in a Flowchart",
+   "summary": "Store many values under one name, use an index to find each one, and go through the whole list with a loop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One name for many values",
+     "html": "<p>So far, each new number pushed the old one out of its variable. The old numbers were gone.</p><p>What if you need them all again later? You could make Score1, Score2, Score3 and Score4. But what about 100 scores?</p><p>Use a list with <strong>one</strong> name. In the exam, a list like this is called an <strong>array</strong>.</p><!--term--><p>All the values in an array have the same data type. For example, they are all whole numbers, or they are all text.</p>",
+     "terms": [
+      {
+       "word": "Array",
+       "say": "A list of values with one name. All the values have the same data type.",
+       "eg": "Score holds 4, 8, 6, 10"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Array",
+       "say": "Many values, one name"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Element and index",
+     "html": "<p>Think of lockers in a row. Each locker has a number on its door, and something inside.</p><ul><li>The thing inside is an <strong>element</strong>. It is one value.</li><li>The number on the door is the <strong>index</strong>. It shows the position.</li></ul><!--term--><!--term--><p>Write the index in square brackets: Score[2].</p>",
+     "terms": [
+      {
+       "word": "Element",
+       "say": "One value in an array.",
+       "eg": "Score[2] is 8"
+      },
+      {
+       "word": "Index",
+       "say": "The number that shows the position of an element.",
+       "eg": "The 2 in Score[2]"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/array-parts.svg",
+      "alt": "The array Score as a row of four boxes: 4, 8, 6 and 10. Above the boxes are the indexes 1, 2, 3 and 4, with the label: Index, the position. The second box has the label: Element, one value. Score[2] is 8.",
+      "width": 640,
+      "height": 470
+     },
+     "cheat": [
+      {
+       "code": "Score[2]",
+       "say": "Element number 2 of the array Score"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Put values in, take a value out",
+     "html": "<p>Each element works like a normal variable. You can store a value in it, and you can use it.</p><!--flow--><p><strong>What to notice:</strong> each value goes into its own box. The other boxes do not change. The output is 8, not 2. The 2 is only the position.</p>",
+     "watch": {
+      "name": "Three scores",
+      "code": "Score[1] ← 4\nScore[2] ← 8\nScore[3] ← 6\nOUTPUT Score[2]",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Run",
+        "in": []
+       }
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The index can be a variable",
+     "html": "<p>This is the clever part. In the brackets, you can write a variable, or even a sum. The computer works out the index first. Then it goes to that box.</p><p>Score holds 4, 8, 6 and 10. <strong>Index is 2.</strong></p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You write</th><th scope=\"col\">It means</th><th scope=\"col\">Value</th></tr></thead><tbody><tr><td>Score[Index]</td><td>Score[2]</td><td>8</td></tr><tr><td>Score[Index + 1]</td><td>Score[3]</td><td>6</td></tr><tr><td>Score[Index - 1]</td><td>Score[1]</td><td>4</td></tr><tr><td>Score[Index] + 1</td><td>8 + 1</td><td>9</td></tr></tbody></table></div><p>Look at the last row. The + 1 is <strong>outside</strong> the brackets. So it adds 1 to the element, not to the index.</p>",
+     "cheat": [
+      {
+       "code": "Score[Index]",
+       "say": "The box at the position in Index"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch a loop fill the lockers",
+     "html": "<p>Index goes 1, 2, 3, 4. So one input symbol can fill four lockers. Then you choose a locker to open.</p><!--flow--><p><strong>What to notice:</strong> INPUT Bag[Index] is always the same symbol. But each time, the bag goes into the next box.</p>",
+     "watch": {
+      "name": "Four lockers",
+      "code": "FOR Index ← 1 TO 4\nINPUT Bag[Index]\nNEXT Index\nINPUT Number\nOUTPUT Bag[Number]",
+      "pick": "Open",
+      "tries": [
+       {
+        "label": "Locker 3",
+        "in": [
+         "red",
+         "blue",
+         "green",
+         "pink",
+         3
+        ]
+       },
+       {
+        "label": "Locker 1",
+        "in": [
+         "red",
+         "blue",
+         "green",
+         "pink",
+         1
+        ]
+       }
+      ],
+      "scene": "lockers"
+     },
+     "cheat": [
+      {
+       "code": "INPUT Bag[Index]",
+       "say": "In a loop, this fills the whole array"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The same program in pseudocode",
+     "html": "<p>In pseudocode, first tell the computer about the array. This is called <strong>declaring</strong> it.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">DECLARE</span> Bag : ARRAY[<span class=\"ce-num\">1</span>:<span class=\"ce-num\">4</span>] <span class=\"ce-kw\">OF</span> <span class=\"ce-kw\">STRING</span>\n<span class=\"ce-kw\">FOR</span> Index ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">4</span>\n    <span class=\"ce-kw\">INPUT</span> Bag[Index]\n<span class=\"ce-kw\">NEXT</span> Index\n<span class=\"ce-kw\">INPUT</span> Number\n<span class=\"ce-kw\">OUTPUT</span> Bag[Number]</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>bag = [\"\", \"\", \"\", \"\"]\nfor index in range(4):\n    bag[index] = input()\nnumber = int(input())\nprint(bag[number - 1])</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><ul><li><strong>[1:4]</strong> means that the first index is 1 and the last index is 4.</li><li><strong>OF STRING</strong> means that each element is text. For whole numbers, write OF INTEGER.</li></ul><p><strong>Be careful:</strong> in Python, the first index is 0, not 1. In this course, the first index is always 1.</p>",
+     "chart": {
+      "name": "Four lockers",
+      "code": "FOR Index ← 1 TO 4\nINPUT Bag[Index]\nNEXT Index\nINPUT Number\nOUTPUT Bag[Number]"
+     },
+     "cheat": [
+      {
+       "code": "DECLARE Bag : ARRAY[1:4] OF STRING",
+       "say": "Make an array with 4 places for text"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "There is no locker 5",
+     "html": "<p>There are 4 lockers. What happens if you ask for number 5?</p><!--flow--><p>Bag[5] is not there, so the program stops with an error. Always keep the index between the first and the last position.</p>",
+     "watch": {
+      "name": "Four lockers",
+      "code": "FOR Index ← 1 TO 4\nINPUT Bag[Index]\nNEXT Index\nINPUT Number\nOUTPUT Bag[Number]",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Locker 5",
+        "in": [
+         "red",
+         "blue",
+         "green",
+         "pink",
+         5
+        ]
+       }
+      ],
+      "stuck": true
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The array Pet holds “cat”, “dog” and “fish”. The first index is 1. What is Pet[3]?",
+     "options": [
+      "“fish”",
+      "“dog”",
+      "3",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "3 is the index, so look at the third position. The element there is “fish”.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Score holds 4, 8, 6 and 10. Index is 3. What is Score[Index + 1]?",
+     "options": [
+      "10",
+      "7",
+      "6",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "First work out the index: 3 + 1 = 4. Then look at Score[4]. It is 10. 7 is Score[Index] + 1.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Why you need an array",
+     "html": "<p><strong>Question:</strong> how many scores are above the average?</p><p>You know the average only <strong>after</strong> the last score. Then you must look at every score again. Without an array, they are gone!</p><ol><li><strong>First loop:</strong> fill the array and add up the total.</li><li>Work out the average.</li><li><strong>Second loop:</strong> read each element and compare it with the average.</li></ol><!--flow--><p><strong>What to notice:</strong> Index goes back to 1 before the second loop. In the second loop, nothing is typed.</p>",
+     "watch": {
+      "name": "Scores above the average",
+      "code": "Total ← 0\nFOR Index ← 1 TO 4\nINPUT Score[Index]\nTotal ← Total + Score[Index]\nNEXT Index\nAverage ← Total / 4\nAbove ← 0\nFOR Index ← 1 TO 4\nIF Score[Index] > Average? THEN\nAbove ← Above + 1\nENDIF\nNEXT Index\nOUTPUT Above",
+      "pick": "Scores",
+      "tries": [
+       {
+        "label": "4, 8, 6, 10",
+        "in": [
+         4,
+         8,
+         6,
+         10
+        ]
+       },
+       {
+        "label": "5, 5, 5, 5",
+        "in": [
+         5,
+         5,
+         5,
+         5
+        ]
+       }
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Two loops",
+       "say": "Fill the array. Then read it again"
+      }
+     ]
+    },
+    {
+     "type": "trace",
+     "ask": "The array is already full. The program adds up its elements. Finish the trace table.",
+     "chart": {
+      "name": "Total of an array",
+      "code": "Score[1] ← 5\nScore[2] ← 9\nScore[3] ← 2\nTotal ← 0\nFOR Index ← 1 TO 3\nTotal ← Total + Score[Index]\nNEXT Index\nOUTPUT Total"
+     },
+     "columns": [
+      "Index",
+      "Total",
+      "OUTPUT"
+     ],
+     "given": 2,
+     "explain": "Score[1] is 5, Score[2] is 9 and Score[3] is 2. The total goes 5, 14, 16. When Index is 4, the loop stops.",
+     "rows": [
+      [
+       null,
+       "0",
+       null
+      ],
+      [
+       "1",
+       "5",
+       null
+      ],
+      [
+       "2",
+       "14",
+       ""
+      ],
+      [
+       "3",
+       "16",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "16"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first 2 rows are done for you.",
+     "title": "Your turn: trace the array"
+    },
+    {
+     "type": "sort",
+     "ask": "Score holds 4, 8, 6 and 10. Is the number an index or an element?",
+     "sort": {
+      "groups": [
+       "Index",
+       "Element"
+      ],
+      "items": [
+       [
+        "The 1 in Score[1]",
+        "Index"
+       ],
+       [
+        "The 4 in the first box",
+        "Element"
+       ],
+       [
+        "The answer to OUTPUT Score[4]",
+        "Element"
+       ],
+       [
+        "The number on a locker door",
+        "Index"
+       ]
+      ]
+     },
+     "explain": "The index is the position. The element is the value at that position.",
+     "title": "Index or element?"
+    },
+    {
+     "type": "learn",
+     "title": "Worked example: draw the lockers",
+     "html": "<p>Draw the lockers program, one symbol at a time. Press <strong>Next symbol</strong>.</p>",
+     "grow": {
+      "name": "Four lockers",
+      "code": "FOR Index ← 1 TO 4\nINPUT Bag[Index]\nNEXT Index\nINPUT Number\nOUTPUT Bag[Number]",
+      "why": [
+       "Every flowchart begins with START.",
+       "The first locker is number 1, so Index begins at 1.",
+       "The last locker is number 4. Is there another one?",
+       "Yes: put a bag in the locker with this number. The brackets are important.",
+       "Go on to the next locker, and back to the question.",
+       "No: all 4 are full. Which locker do you want to open?",
+       "Use the number as the index. Show what is inside.",
+       "The job is finished."
+      ]
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This program fills an array with the names of 5 pets, and then shows them all.",
+     "code": [
+      "DECLARE Pet : [[ARRAY]][1:5] OF STRING",
+      "FOR Index ← 1 TO [[5]]",
+      "    INPUT [[Pet]][Index]",
+      "NEXT Index",
+      "FOR Index ← 1 TO 5",
+      "    [[OUTPUT]] Pet[Index]",
+      "NEXT Index"
+     ],
+     "extra": [
+      "Index",
+      "4"
+     ],
+     "explain": "The first loop puts the names in. The second loop takes them out. Index is the position in both."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the magic mirror",
+     "html": "<p><strong>Story:</strong> You say 4 words to a magic mirror. The mirror says them back, but the <strong>last word comes first</strong>.</p><p>The board has the first loop. It fills the array, but the program has no end. Add the second loop:</p><ol><li>Tap <strong>Index &lt;= 4?</strong> and add a process. Which index comes first this time?</li><li>Ask if Index is still 1 or more.</li><li>Show the word at this index. Then take 1 away from Index, and go back to the question.</li><li>The No path goes to STOP.</li></ol><p>Test it with “you”, “see”, “I”, “can”. The mirror must say “can I see you”.</p>",
+     "flow": {
+      "answer": "FOR Index ← 1 TO 4\nINPUT Word[Index]\nNEXT Index\nFOR Index ← 4 TO 1 STEP -1\nOUTPUT Word[Index]\nNEXT Index",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "you",
+         "see",
+         "I",
+         "can"
+        ],
+        "out": [
+         "can",
+         "I",
+         "see",
+         "you"
+        ]
+       },
+       {
+        "in": [
+         3,
+         1,
+         4,
+         2
+        ],
+        "out": [
+         2,
+         4,
+         1,
+         3
+        ]
+       },
+       {
+        "in": [
+         7,
+         7,
+         8,
+         9
+        ],
+        "out": [
+         9,
+         8,
+         7,
+         7
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Index ← 1",
+         "x": 150,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "decision",
+         "text": "Index <= 4?",
+         "x": 150,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "io",
+         "text": "INPUT Word[Index]",
+         "x": 150,
+         "y": 328
+        },
+        {
+         "id": 8,
+         "type": "process",
+         "text": "Index ← Index + 1",
+         "x": 150,
+         "y": 420
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 10,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "mirror",
+      "extra": [
+       "Index >= 4?",
+       "OUTPUT Index"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The second loop goes 4, 3, 2, 1. It begins with Index ← 4, and the question is Index >= 1?",
+     "solution": [
+      "START",
+      "Process: Index ← 1",
+      "Decision: Index <= 4? Yes goes to “INPUT Word[Index]”. No goes to “Index ← 4”.",
+      "Input / output: INPUT Word[Index]",
+      "Process: Index ← Index + 1",
+      "Process: Index ← 4",
+      "Decision: Index >= 1? Yes goes to “OUTPUT Word[Index]”. No goes to “STOP”.",
+      "Input / output: OUTPUT Word[Index]",
+      "Process: Index ← Index - 1",
+      "STOP"
+     ],
+     "done": "You filled an array with one loop, and read it backwards with another."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now store a whole list, and use every value in it again.</p>",
+     "remember": [
+      "The index is the position. The element is the value.",
+      "Use a loop variable as the index to go through the whole array."
+     ]
+    }
+   ]
+  }
+ ]
+}

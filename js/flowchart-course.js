@@ -48,12 +48,26 @@
   function show(v) { return typeof v === "string" ? '"' + v + '"' : F.showValue(v); }
   function kindOf(s) { return s.type === "io" ? (/^\s*(input|read|enter)\b/i.test(s.text) ? "input" : "output") : s.type; }
 
+  // Arrays: which element does Score[Index] mean now? Gives ["Score[2]"]. inside() puts the value of each element in its place: 12 + Score[2] becomes 12 + 8
+  function elements(text, values) {
+    const vars = {}, found = [];
+    Object.keys(values).forEach(function (n) { vars[n.toLowerCase()] = { name: n, value: values[n] }; });
+    text.replace(/"[^"]*"|([A-Za-z]\w*)\s*\[([^[\]]+)\]/g, function (all, name, index) {
+      if (name) { try { found.push(name + "[" + F.showValue(F.value(F.parse(index), vars)) + "]"); } catch (e) { /* the run itself says what is wrong */ } }
+      return all;
+    });
+    return found;
+  }
+  function inside(text, values) {
+    return text.replace(/"[^"]*"|[A-Za-z]\w*\[[^[\]]+\]/g, function (w) { const e = w[0] === '"' ? "" : String(elements(w, values)[0]).toLowerCase(), n = Object.keys(values).find(function (k) { return k.toLowerCase() === e; }); return n ? show(values[n]) : w; });
+  }
+
   // One step for each symbol: { shape, via, kind, vars, set: [names], was: {name: old value}, reads: [names], out, screen: [lines], sum: [stages], text }
   function frames(chart, given) {
     const r = F.run(chart), ins = (given.in || []).slice(), asks = (given.ask || []).slice(), list = [];
     let values = {};
     while (list.length < MOST && r.state === "ready") {
-      const logs = r.log.length, rows = r.rows.length, before = r.output.length;
+      const logs = r.log.length, rows = r.rows.length, before = r.output.length, old = values;
       r.step();
       while (r.state === "input" && ins.length) { r.answer(ins.shift()); }
       const asked = r.state === "ask";
@@ -70,22 +84,24 @@
       if (r.output.length > before) { f.out = r.output.slice(before).join("\n"); }
       const used = kind === "process" ? said.replace(/^[^\u2190]*\u2190/, "") : kind === "decision" || kind === "output" ? said : "";
       f.reads = Object.keys(values).filter(function (n) { return new RegExp("(^|[^A-Za-z0-9_\"])" + n.replace(/[[\]]/g, "\\$&") + "(?![A-Za-z0-9_])", "i").test(used.replace(/"[^"]*"/g, "")); });
+      const cells = elements(used, old).map(function (n) { return n.toLowerCase(); });
+      Object.keys(values).forEach(function (n) { if (cells.indexOf(n.toLowerCase()) >= 0) { f.reads.push(n); } });
       const log = r.log.slice(logs).map(function (l) { return l.text; });
       if (r.state === "error") { f.text = r.error.replace(/^(\S+ has no value yet)\. [\s\S]*$/, "$1, so the run stops here."); f.error = true; }
       else if (r.state === "input" || r.state === "ask") { f.text = "This flowchart needs another " + (r.state === "input" ? "value." : "answer."); f.error = true; }
       else if (kind === "terminator") { f.text = r.state === "done" ? "The flowchart has finished." : /the subroutine begins\.$/.test(log[0] || "") ? "The subroutine begins here. Follow the arrow." : "The flowchart begins here. Follow the arrow."; }
-      else if (kind === "input") { f.text = f.set.map(function (n) { return show(values[n]) + " goes into the variable " + n + "."; }).join(" "); }
-      else if (kind === "output") { f.text = "This goes on the screen: " + f.out; }
+      else if (kind === "input") { f.text = f.set.map(function (n) { return show(values[n]) + (/\[/.test(n) ? " goes into " : " goes into the variable ") + n + "."; }).join(" "); }
+      else if (kind === "output") { f.text = "This goes on the screen: " + f.out; if (cells.length) { f.sum = [said].concat(elements(used, old), [f.out]); } }
       else if (kind === "decision") {
         const label = (chart.lines.find(function (l) { return r.go && l.id === r.go.id; }) || {}).label, word = F.word(chart, label);
         const m = / becomes (.*)\. That is /.exec(log[0] || "");
         f.answer = word;
-        f.sum = [said].concat(m ? [m[1] + "?"] : [], [word]);
+        f.sum = [said].concat(m ? [m[1] + "?"] : [], m && inside(m[1], old) !== m[1] ? [inside(m[1], old) + "?"] : [], [word]);
         f.text = "The answer is " + word + ". Take the " + word + " arrow.";
       } else if (kind === "process" && f.set.length) {
         f.text = log.map(function (t) {
           const m = /^(.*) becomes (.*)\. (\S+) is now (.*)\.$/.exec(t);
-          if (m && f.set.length === 1) { f.sum = [said, m[2], m[4]]; }
+          if (m && f.set.length === 1) { f.sum = [said, m[2]].concat(inside(m[2], old) !== m[2] && inside(m[2], old) !== m[4] ? [inside(m[2], old)] : [], [m[4]]); }
           return m ? (f.sum.length || m[2] === m[4] ? "" : m[2] + " = " + m[4] + ". ") + m[3] + " is now " + m[4] + "." : t;
         }).join(" ");
       } else { f.text = kind === "subroutine" ? log.join(" ") : "Do this step: " + said + "."; }
@@ -215,7 +231,7 @@
     words.setAttribute("role", "status");
     const names = [];
     o.tries.forEach(function (t) { const f = frames(chart, t); Object.keys((f[f.length - 1] || {}).vars || {}).forEach(function (n) { if (names.indexOf(n) < 0) { names.push(n); } }); });
-    chart.shapes.forEach(function (x) { const m = /^\s*(?:INPUT\s+([A-Za-z]\w*)|([A-Za-z]\w*)\s*\u2190)/i.exec(x.text), n = m && (m[1] || m[2]); if (n && !names.some(function (y) { return y.toLowerCase() === n.toLowerCase(); })) { names.push(n); } });      // a run that stops at a bug: its variables stay empty
+    chart.shapes.forEach(function (x) { const m = /^\s*(?:INPUT\s+([A-Za-z]\w*)\b(?!\s*\[)|([A-Za-z]\w*)\s*\u2190)/i.exec(x.text), n = m && (m[1] || m[2]); if (n && !names.some(function (y) { return y.toLowerCase() === n.toLowerCase(); })) { names.push(n); } });      // a run that stops at a bug: its variables stay empty
     const boxes = {};
     let table = null, traced = null;
     if (o.trace) {      // a trace table in place of the variable boxes and the screen
@@ -225,14 +241,25 @@
       table = el("table", "fa-trace", null, el("div", "fa-tracebox", null, side));
     }
     if (names.length) {
+      const single = names.filter(function (n) { return !/\[/.test(n); }), arrays = {};
+      names.forEach(function (n) { const m = /^(\w+)\[(-?\d+)\]$/.exec(n); if (m) { (arrays[m[1]] = arrays[m[1]] || []).push(Number(m[2])); } });
       el("p", "fa-label", names.length > 1 ? "Variables" : "Variable", side);
-      const row = el("div", names.length > 3 ? "fa-vars fa-vars--4" : "fa-vars", null, side);
       host.classList.add("fa--data");
-      names.forEach(function (n) {
-        const b = el("div", "fa-var", null, row);
-        el("span", "fa-name", n, b);
-        boxes[n] = { box: b, value: el("span", "fa-value", "", b), was: el("span", "fa-was", "", b) };
+      // An array is one row of boxes, with the index above each value
+      Object.keys(arrays).forEach(function (a) {
+        const line = el("div", "fa-array", null, side), cells = el("div", "fa-cells", null, line);
+        line.insertBefore(el("span", "fa-name", a), cells);
+        cells.style.setProperty("--n", arrays[a].length);
+        host.classList.add("fa--array");
+        arrays[a].sort(function (x, y) { return x - y; }).forEach(function (i) { variable(a + "[" + i + "]", "[" + i + "]", "fa-var fa-cell", cells); });
       });
+      const row = single.length ? el("div", single.length > 3 ? "fa-vars fa-vars--4" : "fa-vars", null, side) : null;
+      single.forEach(function (n) { variable(n, n, "fa-var", row); });
+      function variable(n, label, cls, place) {
+        const b = el("div", cls, null, place);
+        el("span", "fa-name", label, b);
+        boxes[n] = { box: b, value: el("span", "fa-value", "", b), was: el("span", "fa-was", "", b) };
+      }
     }
     let screen = null;
     if (!table && chart.shapes.some(function (s) { return kindOf(s) === "output"; })) { const place = el("div", "fa-screenrow", null, side); el("p", "fa-label", "Screen", place); screen = el("div", "fa-screen", null, place); }
@@ -269,6 +296,7 @@
       names.forEach(function (x) {
         const b = boxes[x], has = !!old && x in old.vars, fresh = !!f && !early && f.set.indexOf(x) >= 0;
         b.value.textContent = has ? show(old.vars[x]) : "empty";
+        b.box.classList.toggle("fa-long", b.value.textContent.length > 4);
         b.box.classList.toggle("fa-empty", !has);
         b.box.classList.toggle("fa-new", fresh);
         b.box.classList.toggle("fa-read", !!f && !fresh && f.reads.indexOf(x) >= 0);

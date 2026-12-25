@@ -531,7 +531,8 @@
     function showData() {
       const box = $("data"), r = runner, names = [];
       if (!box) { return; }
-      chart.shapes.forEach(function (s) { const m = /^\s*(?:INPUT\s+([A-Za-z]\w*)|([A-Za-z]\w*)\s*\u2190)/i.exec(s.text), n = m && (m[1] || m[2]); if (n && !names.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) { names.push(n); } });
+      chart.shapes.forEach(function (s) { const m = /^\s*(?:INPUT\s+([A-Za-z]\w*)\b(?!\s*\[)|([A-Za-z]\w*)\s*\u2190)/i.exec(s.text), n = m && (m[1] || m[2]); if (n && !names.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) { names.push(n); } });
+      if (r) { Object.keys(r.vars).forEach(function (k) { if (/\[/.test(k)) { names.push(r.vars[k].name); } }); }      // an array: a box for each element that has a value
       box.textContent = "";
       const now = r && r.rows.length && r.rows[r.rows.length - 1].shape === r.at ? r.rows[r.rows.length - 1] : null;
       names.forEach(function (n) {
