@@ -392,6 +392,7 @@ lessons.append(lesson("section-9-quiz-and-project", "Final Quiz and Project", "C
           *button_for("bin", "Remove", "bye", "item.remove();"), "  list.append(item);", '  box.value = "";', "}", *on("btn", "click", "add")), css=DONE, optional=True),
   learn("What next?", "<p>Well done! You finished JavaScript Basic. You can now write programs, and you can make a web page react to people.</p><ul>"
         "<li>Go on to <a href=\"../python-course/index.html\">Python Basic</a> to learn a second coding language. You will see many ideas that you already know.</li>"
+        "<li>Try <a href=\"../php-course/index.html\">PHP Basic</a>. PHP runs on the server and builds a page before anyone sees it.</li>"
         "<li>Use the <a href=\"../tools/html-css-js-editor.html\">HTML, CSS and JavaScript Editor</a> to build your own pages.</li></ul>"
         "<p>Press <strong>Finish lesson</strong> to print your certificate.</p>")))
 lessons[-1].update(certificate=True, certificate_text="and built a quiz game with JavaScript.")

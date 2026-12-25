@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two statements, each with a semicolon at the end</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">End every statement with a semicolon</text>
+  <rect x="20" y="84" width="600" height="104" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="40" y="124" width="400" height="52" rx="8" fill="#0b1220"/>
+  <text x="40" y="113" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Statement 1</text>
+  <text x="60.0 76.9 93.7 110.6 127.4 144.3 161.1 178.0 194.8 211.7 228.6 245.4" y="159" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"Open"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <rect x="246" y="132" width="20" height="38" rx="6" fill="none" stroke="#fcd34d" stroke-width="3"/>
+  <text x="534" y="156" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">one instruction</text>
+  <rect x="20" y="208" width="600" height="104" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="40" y="248" width="400" height="52" rx="8" fill="#0b1220"/>
+  <text x="40" y="237" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Statement 2</text>
+  <text x="60.0 76.9 93.7 110.6 127.4 144.3 161.1 178.0 194.8 211.7 228.6 245.4 262.3 279.1 296.0 312.8 329.7 346.6" y="283" font-size="28" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"Until 6 pm"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <rect x="347" y="256" width="20" height="38" rx="6" fill="none" stroke="#fcd34d" stroke-width="3"/>
+  <text x="534" y="280" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">one instruction</text>
+  <rect x="20" y="346" width="600" height="100" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="386" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">; works like a full stop</text>
+  <text x="320" y="422" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It shows PHP where the statement ends.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A browser asks a server for a page, and the server sends it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The browser asks. The server answers.</text>
+  <text x="140" y="94" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Browser</text>
+  <rect x="20" y="110" width="240" height="220" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <path d="M34 152V126a6 6 0 0 1 6-6h160a6 6 0 0 1 6 6V152" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="46" y="144" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Shop</text>
+  <rect x="32" y="160" width="216" height="28" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="48" y="180" font-size="16" text-anchor="start" fill="#475569" xml:space="preserve">/index.php</text>
+  <rect x="28" y="196" width="224" height="126" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="140" y="258" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pixel Games</text>
+  <text x="140" y="288" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shop</text>
+  <text x="530" y="94" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Server</text>
+  <rect x="440" y="110" width="180" height="66" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="464" cy="143" r="7" fill="#15803d"/>
+  <path d="M490 143H600" stroke="#15803d" stroke-width="4"/>
+  <rect x="440" y="186" width="180" height="66" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="464" cy="219" r="7" fill="#15803d"/>
+  <path d="M490 219H600" stroke="#15803d" stroke-width="4"/>
+  <rect x="440" y="262" width="180" height="66" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="464" cy="295" r="7" fill="#15803d"/>
+  <path d="M490 295H600" stroke="#15803d" stroke-width="4"/>
+  <text x="350" y="152" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1  request</text>
+  <path d="M268 166H432" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="350" y="262" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3  response</text>
+  <path d="M432 276H268" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="356" width="600" height="104" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="40" y="388" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1  Please send me /index.php</text>
+  <text x="40" y="417" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2  The server gets the page ready</text>
+  <text x="40" y="446" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3  Here is the HTML of the page</text>
+</svg>

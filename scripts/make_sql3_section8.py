@@ -312,7 +312,7 @@ lesson("section-8-final-quiz", "Final Quiz, Certificate and What Next",
  fill("Complete the running total of orders.",
    L("WITH monthly AS (", "  SELECT", "    strftime('%Y-%m',", "      order_date) AS month,", "    COUNT(*) AS total", "  FROM orders", "  GROUP BY month)", "SELECT month,", "  SUM(total) [[OVER]] (", "    [[ORDER BY]] month)", "FROM monthly;"), ["WHERE", "GROUP BY", "HAVING"], "SUM with ORDER BY inside OVER adds up the rows so far."),
  learn("What next?",
-   "<p>You have finished SQL Advanced, the last of the three SQL courses. Here is where to go next:</p><ul><li><a href=\"../python-course/\">Python Basic</a>: write programs that draw with a turtle.</li><li><a href=\"../js-course/\">JavaScript Basic</a>: make web pages that do things.</li>"
+   "<p>You have finished SQL Advanced, the last of the three SQL courses. Here is where to go next:</p><ul><li><a href=\"../python-course/\">Python Basic</a>: write programs that draw with a turtle.</li><li><a href=\"../php-course/\">PHP Basic</a>: write code that runs on a server and builds web pages.</li><li><a href=\"../js-course/\">JavaScript Basic</a>: make web pages that do things.</li>"
    "<li><a href=\"../excel-course/\">Excel Basic</a>: work with data in a spreadsheet.</li><li><a href=\"../access-course/\">Access Basic</a>: build a database with tables, forms and reports. New lessons are still being added.</li></ul>"
    "<p>Keep practising too. Write a report about something you like, such as music, sport or books.</p>"),
  db=SMALL, certificate=True, certificate_text="and wrote two full shop reports with SQL: named steps, rankings, trends, clean data, triggers and faster queries.")
