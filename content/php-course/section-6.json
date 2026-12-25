@@ -1,0 +1,2777 @@
+{
+ "lessons": [
+  {
+   "id": "lists-and-index-0",
+   "title": "Lists and Index 0",
+   "summary": "Keep many values in one array, and read or change one item by its number.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One name for many values",
+     "html": "<p>The shop sells hundreds of games. Do you need <code>$game1</code>, <code>$game2</code>, <code>$game3</code> and so on? No. One <strong>array</strong> can hold them all.</p><!--term--><p>Write the values in square brackets, with a comma between them. Each value is called an <strong>item</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Array",
+       "say": "One variable that holds a list of values.",
+       "eg": "$games = [\"Maze\", \"Race\"];",
+       "mark": [
+        "[",
+        "]"
+       ]
+      },
+      {
+       "word": "Item",
+       "say": "One value in an array.",
+       "eg": "\"Maze\"",
+       "mark": "\"Maze\""
+      }
+     ],
+     "image": {
+      "src": "php-course/php-array-boxes.svg",
+      "alt": "One array called $games, drawn as three boxes in a row. They hold Maze, Race and Golf. The index numbers under the boxes are 0, 1 and 2. $games[0] is Maze, the first item.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "echo $games[0];"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows the first item.</li><li>Change <code>0</code> to <code>2</code> and run it again. Now you see the last item.</li><li>The comma after the last item is allowed. It makes it easy to add a new line later.</li></ul>",
+     "cheat": [
+      {
+       "code": "$games = [\"Maze\", \"Race\"];",
+       "say": "Makes an array with two items."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Counting starts at 0",
+     "html": "<p>Each item has a number, its <strong>index</strong>. PHP starts at 0, not at 1. So the first item is <code>$games[0]</code>, and the second is <code>$games[1]</code>.</p><!--term--><p>You can also use an item in double quotes. PHP swaps it for its value.</p>",
+     "terms": [
+      {
+       "word": "Index",
+       "say": "The number of an item's place. It starts at 0.",
+       "eg": "$games[0]",
+       "mark": "0"
+      }
+     ],
+     "code": [
+      "<?php",
+      "$scores = [8, 5, 9];",
+      "echo \"First: $scores[0]<br>\";",
+      "echo \"Last: $scores[2]<br>\";",
+      "echo $scores[0] + $scores[1];"
+     ],
+     "after": "<ul><li>Try it and press Run. An array can hold numbers too. Numbers need no quote marks.</li><li>The last line adds the first two items: 8 + 5.</li></ul>",
+     "cheat": [
+      {
+       "code": "$games[0]",
+       "say": "The first item."
+      },
+      {
+       "code": "$games[2]",
+       "say": "The third item."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "$games holds four items. What is the index of the last one?",
+     "options": [
+      "3",
+      "4",
+      "0",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The items have the numbers 0, 1, 2 and 3. The last number is always one less than the number of items.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "An item that is not there",
+     "html": "<p>What happens if you ask for number 3 in a list with three items? There is no such item. PHP shows a warning and carries on.</p><p>You also get a warning if you try to show the whole array with <code>echo</code>. <code>echo</code> can only send one value at a time.</p>",
+     "code": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "echo $games[3];"
+     ],
+     "after": "<ul><li>Try it and press Run. Read the yellow box.</li><li>Change the last line to <code>echo $games;</code> and run it again. The page shows only the word <code>Array</code> and a warning.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Change one item",
+     "html": "<p>An item works like a variable. Put its index in the brackets and give it a new value with <code>=</code>.</p><p>The old value is gone, and the other items stay the same.</p>",
+     "code": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "$games[1] = \"Quiz\";",
+      "echo \"$games[0], $games[1]\";"
+     ],
+     "after": "<ul><li>Try it and press Run. <code>Quiz</code> has taken the place of <code>Race</code>.</li><li>Change <code>[1]</code> to <code>[0]</code> in the line with <code>Quiz</code>. What does the page show now?</li></ul>",
+     "cheat": [
+      {
+       "code": "$games[1] = \"Quiz\";",
+       "say": "Replaces the second item."
+      }
+     ],
+     "remember": [
+      "The first item is number 0, not 1.",
+      "Put square brackets around the list, and a comma between items.",
+      "<code>echo $games</code> shows only the word Array and a warning. Show one item: <code>$games[0]</code>.",
+      "<code>$games[1] = \"Quiz\";</code> replaces the second item."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "blue",
+      "red",
+      "tan",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Index 0 is red, so index 1 is blue.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$c = [\"red\", \"blue\", \"tan\"];",
+      "echo $c[1];"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "12",
+      "6",
+      "17",
+      "10"
+     ],
+     "answer": 0,
+     "explain": "The first item is now 10. 10 + 2 is 12.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = [4, 7, 2];",
+      "$n[0] = 10;",
+      "echo $n[0] + $n[2];"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? $games[1] is the first item of the array.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Counting starts at 0, so $games[1] is the second item."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line makes an array?",
+     "options": [
+      "$pets = [\"cat\", \"dog\"];",
+      "$pets = \"cat\", \"dog\";",
+      "$pets = {\"cat\", \"dog\"};",
+      "$pets = \"[cat, dog]\";"
+     ],
+     "answer": 0,
+     "explain": "An array needs square brackets around the items. The last line is only one text, because the quote marks are outside.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Show the first and the third day.",
+     "code": [
+      "<?php",
+      "$d = [\"Mon\"[[,]] \"Tue\", \"Wed\"];",
+      "$a = [[0]];",
+      "$b = [[2]];",
+      "echo \"$d[$a] $d[$b]\";"
+     ],
+     "extra": [
+      ";",
+      "1",
+      "3"
+     ],
+     "explain": "A comma goes between the items. The first item has index 0, and the third has index 2. The index can be in a variable."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the last game",
+     "html": "<p>The page should show the <strong>last</strong> game, <code>Golf</code>. Press <strong>Run</strong>, read the yellow box and change one number.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "echo \"Last: $games[3]\";"
+     ],
+     "hint": "There are three items. Their numbers are 0, 1 and 2.",
+     "checks": [
+      {
+       "type": "shows",
+       "text": "Last: Golf",
+       "label": "The page shows: Last: Golf",
+       "fail": "The page must show <code>Last: Golf</code>. Check the spelling."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\$games\\s*\\[",
+       "flags": "",
+       "label": "Reads the item from the array",
+       "fail": "Use <code>$games[2]</code> in the <code>echo</code> line."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "echo \"Last: $games[2]\";"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: top three",
+     "html": "<p>Show the three best players of the week.</p><ol><li>Make an array <code>$top</code> with three names: <code>Ana</code>, <code>Ben</code> and <code>Cy</code>.</li><li>Cy was not in the game. Replace the third item with <code>Dev</code>. Use its index.</li><li>Show the first and the third player: <code>1st: Ana, 3rd: Dev</code></li></ol>",
+     "starter": [
+      "<?php",
+      "// Make the array here",
+      ""
+     ],
+     "hint": "Start with $top = [\"Ana\", \"Ben\", \"Cy\"]; The third item has index 2, so write $top[2] = \"Dev\";",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$top",
+       "is": [
+        "Ana",
+        "Ben",
+        "Dev"
+       ],
+       "label": "$top holds Ana, Ben and Dev",
+       "fail": "At the end, <code>$top</code> must hold Ana, Ben and Dev, in this order."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\$top\\s*\\[\\s*2\\s*\\]\\s*=",
+       "flags": "",
+       "label": "Replaces the third item by its index",
+       "fail": "Write <code>$top[2] = \"Dev\";</code> on its own line."
+      },
+      {
+       "type": "code_has",
+       "pattern": "Cy",
+       "flags": "",
+       "label": "The list starts with Cy in it",
+       "fail": "Put all three names in the array first: Ana, Ben and Cy."
+      },
+      {
+       "type": "shows",
+       "text": "1st: Ana, 3rd: Dev",
+       "label": "The page shows: 1st: Ana, 3rd: Dev",
+       "fail": "The page must show <code>1st: Ana, 3rd: Dev</code>. Check the spelling."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\$top\\s*\\[\\s*0",
+       "flags": "",
+       "label": "Reads the names from the array",
+       "fail": "Use <code>$top[0]</code> and <code>$top[2]</code> in the <code>echo</code> line."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$top = [\"Ana\", \"Ben\", \"Cy\"];",
+      "$top[2] = \"Dev\";",
+      "echo \"1st: $top[0], \";",
+      "echo \"3rd: $top[2]\";"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-foreach-loop",
+   "title": "The foreach Loop",
+   "summary": "Do the same job for every item in an array, with no counter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Once for each item",
+     "html": "<p>You want to show every game. You can write one <code>echo</code> line for each index, but what if the shop gets more games?</p><p><strong>foreach</strong> goes through an array from the first item to the last. It runs its block once for each item.</p><!--term--><p>After <strong>as</strong>, you choose a name. In each repeat, this variable holds the next item.</p><!--term-->",
+     "terms": [
+      {
+       "word": "foreach",
+       "say": "Repeats a block, once for each item in an array.",
+       "eg": "foreach ($games as $game) { }",
+       "mark": "foreach"
+      },
+      {
+       "word": "as",
+       "say": "Gives each item a name to use in the block.",
+       "eg": "$games as $game",
+       "mark": " as "
+      }
+     ],
+     "image": {
+      "src": "php-course/php-foreach-path.svg",
+      "alt": "foreach goes through the array $games. In repeat 1, $game holds Maze. In repeat 2, $game holds Race. In repeat 3, $game holds Golf. There are no more items, so the loop stops.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "foreach ($games as $game) {",
+      "  echo \"<p>$game</p>\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. There are three items, so the block runs three times.</li><li>Add <code>\"Quiz\",</code> on a new line under <code>\"Golf\",</code> and run it again. You did not change the loop.</li></ul>",
+     "cheat": [
+      {
+       "code": "foreach ($games as $game) { }",
+       "say": "Runs the block once for each item. $game holds the item."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In foreach ($games as $game), what does $game hold?",
+     "options": [
+      "One item, a new one in each repeat",
+      "The whole list",
+      "The number of items",
+      "The index of the item"
+     ],
+     "answer": 0,
+     "explain": "$games is the whole list. In each repeat, $game holds the next item.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Build a list from an array",
+     "html": "<p>In Section 5 you built HTML lists with a counter. Now the words can come from an array. The rule is the same: <code>&lt;ul&gt;</code> goes before the loop, and <code>&lt;/ul&gt;</code> goes after it.</p><p>Good names help you. Use a word for many things, <code>$pets</code>, for the array, and a word for one thing, <code>$pet</code>, for the item.</p>",
+     "code": [
+      "<?php",
+      "$pets = [",
+      "  \"cat\", \"dog\", \"fish\",",
+      "];",
+      "?>",
+      "<ul>",
+      "<?php",
+      "foreach ($pets as $pet) {",
+      "  echo \"<li>$pet</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "after": "<ul><li>Try it and press Run. Look at <strong>HTML sent</strong> too.</li><li>Change the list so that it holds only <code>\"cat\",</code> and run it again. One item, one repeat.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Ask a question about each item",
+     "html": "<p>You can use everything you know in the block: sums, <code>if</code> and running totals.</p><p>This code looks at each price and counts the cheap games.</p>",
+     "code": [
+      "<?php",
+      "$prices = [20, 8, 15, 5];",
+      "$cheap = 0;",
+      "foreach ($prices as $price) {",
+      "  if ($price < 10) {",
+      "    $cheap++;",
+      "  }",
+      "}",
+      "echo \"$cheap cheap games\";"
+     ],
+     "after": "<ul><li>Try it and press Run. The question is true for 8 and for 5.</li><li>Change 10 to 16 and run it again.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "$game is a copy",
+     "html": "<p>In each repeat, PHP copies the item into <code>$game</code>. You can change <code>$game</code> in the block, but the array stays the same.</p><p>This is safe: you cannot break the list by accident.</p>",
+     "code": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "foreach ($games as $game) {",
+      "  $game = strtoupper($game);",
+      "  echo \"$game \";",
+      "}",
+      "echo \"<br>$games[0]\";"
+     ],
+     "after": "<ul><li>Try it and press Run. The first line has capital letters. The array still holds <code>Maze</code>.</li></ul>",
+     "remember": [
+      "Write the array first, then <code>as</code>, then the name for one item.",
+      "Use <code>$games</code> for the list and <code>$game</code> for one item.",
+      "Do not put a semicolon after the last round bracket. The block would run only once.",
+      "<code>foreach</code> needs no counter. It stops after the last item."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "6 2 4",
+      "2 4 6",
+      "3 1 2",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "foreach keeps the order of the array. It doubles 3, then 1, then 2.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = [3, 1, 2];",
+      "foreach ($n as $x) {",
+      "  echo $x * 2;",
+      "  echo \" \";",
+      "}"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line is right?",
+     "options": [
+      "foreach ($cars as $car) {",
+      "foreach ($car as $cars) {",
+      "foreach ($car in $cars) {",
+      "for ($cars as $car) {"
+     ],
+     "answer": 0,
+     "explain": "The array comes first, then as, then the name for one item. PHP does not use the word in here.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A foreach loop needs a counter such as $i.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "foreach finds the next item by itself and stops after the last one."
+    },
+    {
+     "type": "fill",
+     "ask": "Show every colour in a paragraph.",
+     "code": [
+      "<?php",
+      "$cols = [\"red\", \"blue\"];",
+      "[[foreach]] ($cols [[as]] $col) {",
+      "  echo \"<p>[[$col]]</p>\";",
+      "}"
+     ],
+     "extra": [
+      "for",
+      "in",
+      "$cols"
+     ],
+     "explain": "foreach goes through the array $cols. In the block, use $col, the name for one item."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: only the last game",
+     "html": "<p>The page should show all three games, but it shows only <code>Golf</code>. There is no error message. Press <strong>Run</strong>, read the tip and delete one sign.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "foreach ($games as $game); {",
+      "  echo \"<p>$game</p>\";",
+      "}"
+     ],
+     "hint": "Look between the last round bracket and the curly brace.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "foreach",
+       "min": 1,
+       "label": "Uses a foreach loop",
+       "fail": "Go through the array with <code>foreach (... as ...) { }</code>."
+      },
+      {
+       "type": "shows",
+       "text": "Maze Race Golf",
+       "label": "The page shows Maze, Race and Golf",
+       "fail": "The block must run once for each item. Delete the semicolon after the round brackets."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\becho\\b[\\s\\S]*\\becho\\b",
+       "label": "The loop does the repeating",
+       "fail": "Use only one <code>echo</code> line."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "foreach ($games as $game) {",
+      "  echo \"<p>$game</p>\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: long names",
+     "html": "<p>The names on the new game boxes must be short. Show every name as an item of the list, and count the long names.</p><ol><li>Between the <code>ul</code> tags, use <code>foreach</code> to send one <code>li</code> for each name.</li><li>In the block, add 1 to <code>$long</code> if the name has more than 6 letters. Use <code>strlen</code>.</li><li>Under the list, the page shows the number of long names. This line is ready.</li></ol>",
+     "starter": [
+      "<?php",
+      "$names = [",
+      "  \"Golf\", \"Volcano\", \"Quiz\",",
+      "  \"Dragons\",",
+      "];",
+      "$long = 0;",
+      "?>",
+      "<ul>",
+      "",
+      "</ul>",
+      "<p>Long: <?= $long ?></p>"
+     ],
+     "hint": "Write <?php on a new line under <ul>, then foreach ($names as $name) { In the block: one echo line, and if (strlen($name) > 6) { $long++; }",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "foreach",
+       "min": 1,
+       "label": "Uses a foreach loop",
+       "fail": "Go through the array with <code>foreach (... as ...) { }</code>."
+      },
+      {
+       "type": "count",
+       "selector": "ul > li",
+       "min": 4,
+       "max": 4,
+       "label": "The list has 4 items",
+       "fail": "Send one <code><li></code> for each name, between the <code>ul</code> tags."
+      },
+      {
+       "type": "shows",
+       "texts": [
+        "Golf",
+        "Volcano",
+        "Quiz",
+        "Dragons"
+       ],
+       "label": "The names are in the right order",
+       "fail": "Send <code>$name</code> in each repeat."
+      },
+      {
+       "type": "from_php",
+       "selector": "li",
+       "text": "Volcano",
+       "label": "PHP sends the items",
+       "fail": "Send the items with <code>echo</code>. Do not type the names in the HTML."
+      },
+      {
+       "type": "shows",
+       "text": "Long: 2",
+       "label": "The page shows: Long: 2",
+       "fail": "Volcano and Dragons have 7 letters. Add 1 to <code>$long</code> when <code>strlen</code> is more than 6."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$names": [
+         "Castle",
+         "Moonwalk",
+         "Ice"
+        ]
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "ul > li",
+         "min": 3,
+         "max": 3,
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Castle Moonwalk Ice Long: 1",
+         "label": "The page shows: Castle Moonwalk Ice Long: 1",
+         "fail": "The page must show <code>Castle Moonwalk Ice Long: 1</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for other names",
+       "fail": "Use the array in the loop, and test each name with <code>strlen</code>. A name with exactly 6 letters is not long."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$names = [",
+      "  \"Golf\", \"Volcano\", \"Quiz\",",
+      "  \"Dragons\",",
+      "];",
+      "$long = 0;",
+      "?>",
+      "<ul>",
+      "<?php",
+      "foreach ($names as $name) {",
+      "  echo \"<li>$name</li>\";",
+      "  if (strlen($name) > 6) {",
+      "    $long++;",
+      "  }",
+      "}",
+      "?>",
+      "</ul>",
+      "<p>Long: <?= $long ?></p>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "add-count-and-sort",
+   "title": "Add, Count and Sort",
+   "summary": "Add items to the end of an array, count them, and put them in order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Add to the end",
+     "html": "<p>A new game arrives. Write the array with <strong>empty square brackets</strong>, and PHP adds the value at the end. It chooses the next index for you.</p><!--term--><p><strong>count</strong> tells you how many items there are.</p><!--term-->",
+     "terms": [
+      {
+       "word": "[ ]",
+       "say": "Empty brackets add an item to the end.",
+       "eg": "$games[] = \"Golf\";",
+       "mark": "[]"
+      },
+      {
+       "word": "count",
+       "say": "Tells you how many items there are.",
+       "eg": "count($games)",
+       "mark": "count"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-array-add.svg",
+      "alt": "Adding to an array. Before, $games holds Maze and Race, and count gives 2. The line $games[] = Golf adds a box at the end with index 2. Now count gives 3, and the last index is 2.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$games = [\"Maze\", \"Race\"];",
+      "$games[] = \"Golf\";",
+      "echo count($games);",
+      "echo \": $games[2]\";"
+     ],
+     "after": "<ul><li>Try it and press Run. The new item has index 2.</li><li>Add one more line: <code>$games[] = \"Quiz\";</code> Put it before the <code>echo</code> lines and run the page again.</li></ul>",
+     "cheat": [
+      {
+       "code": "$games[] = \"Golf\";",
+       "say": "Adds an item to the end."
+      },
+      {
+       "code": "count($games)",
+       "say": "Gives the number of items."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "$games holds 5 items. You run $games[] = \"Golf\"; What is the index of Golf?",
+     "options": [
+      "5",
+      "6",
+      "0",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "The old items have the numbers 0 to 4. The next number is 5.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Find the last item",
+     "html": "<p>You often want the last item, but you do not always know how long the list is. Use <code>count</code>.</p><p>With 3 items, the last index is 2. So take away 1.</p>",
+     "code": [
+      "<?php",
+      "$week = [12, 30, 25];",
+      "$week[] = 41;",
+      "$last = count($week) - 1;",
+      "echo \"Last: $week[$last]\";"
+     ],
+     "after": "<ul><li>Try it and press Run. <code>count</code> gives 4, so <code>$last</code> is 3.</li><li>Delete the line <code>$week[] = 41;</code> and run it again. The code still finds the last item.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Fill an empty array",
+     "html": "<p>An array can start empty: <code>$list = [];</code> Then a loop can fill it, item by item.</p><p>This is very useful. You can go through one array and collect what you need in a new one.</p>",
+     "code": [
+      "<?php",
+      "$prices = [20, 8, 15, 5];",
+      "$cheap = [];",
+      "foreach ($prices as $price) {",
+      "  if ($price < 10) {",
+      "    $cheap[] = $price;",
+      "  }",
+      "}",
+      "echo count($cheap);",
+      "echo \": $cheap[0] $cheap[1]\";"
+     ],
+     "after": "<ul><li>Try it and press Run. The new array holds only 8 and 5. The old array has not changed.</li></ul>",
+     "cheat": [
+      {
+       "code": "$list = [];",
+       "say": "Makes an empty array."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Put items in order",
+     "html": "<p><strong>sort</strong> puts numbers from small to large, and text from A to Z. <strong>rsort</strong> does the opposite. The r is for reverse.</p><!--term--><!--term--><p>These functions change the array itself. You do not need <code>=</code>.</p>",
+     "terms": [
+      {
+       "word": "sort",
+       "say": "Puts items in order, smallest first or A to Z.",
+       "eg": "sort($games);",
+       "mark": "sort"
+      },
+      {
+       "word": "rsort",
+       "say": "Sorts the other way, largest first or Z to A.",
+       "eg": "rsort($games);",
+       "mark": "rsort"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-array-sort.svg",
+      "alt": "The array starts as Race, Golf, Maze. After sort it is Golf, Maze, Race, from A to Z. After rsort it is Race, Maze, Golf, from Z to A.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$games = [",
+      "  \"Race\", \"Golf\", \"Maze\",",
+      "];",
+      "sort($games);",
+      "foreach ($games as $game) {",
+      "  echo \"$game \";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The games are in order from A to Z.</li><li>Change <code>sort</code> to <code>rsort</code> and run it again.</li><li>Write <code>maze</code> with a small letter and use <code>sort</code>. It goes to the end, because capital letters come first.</li></ul>",
+     "cheat": [
+      {
+       "code": "sort($games);",
+       "say": "Smallest first, or A to Z."
+      },
+      {
+       "code": "rsort($games);",
+       "say": "Largest first, or Z to A."
+      }
+     ],
+     "remember": [
+      "With 4 items, the last index is 3: <code>count($games) - 1</code>.",
+      "<code>sort</code> changes the array itself. Do not write <code>$games = sort($games);</code>.",
+      "<code>sort</code> puts capital letters before small letters: Zoo comes before apple.",
+      "<code>$games = \"Golf\";</code> replaces the whole list. To add, use <code>$games[]</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "4",
+      "30",
+      "100",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "sort puts the smallest number first: 4, 30, 100.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = [30, 4, 100];",
+      "sort($n);",
+      "echo $n[0];"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "3w",
+      "4w",
+      "3x",
+      "4z"
+     ],
+     "answer": 0,
+     "explain": "[] adds one item, so there are 3. $a[0] = only replaces the first item.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$a = [\"x\", \"y\"];",
+      "$a[] = \"z\";",
+      "$a[0] = \"w\";",
+      "echo count($a) . $a[0];"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line puts the best score first?",
+     "options": [
+      "rsort($scores);",
+      "sort($scores);",
+      "$scores = rsort($scores);",
+      "rsort[$scores];"
+     ],
+     "answer": 0,
+     "explain": "rsort puts the largest number first. It changes the array itself, so do not store what it gives back.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? $games = \"Golf\"; adds Golf to the array $games.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It replaces the whole array with one text. To add an item, write $games[] = \"Golf\";"
+    },
+    {
+     "type": "fill",
+     "ask": "Add a score, sort with the best first, and show how many scores there are.",
+     "code": [
+      "<?php",
+      "$scores = [40, 90];",
+      "[[$scores]][] = 75;",
+      "[[rsort]]($scores);",
+      "echo [[count]]($scores);"
+     ],
+     "extra": [
+      "sort",
+      "sum",
+      "$score"
+     ],
+     "explain": "Empty brackets add an item, rsort puts the largest first, and count gives 3."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the list is gone",
+     "html": "<p>The page should show the games from A to Z: <code>Golf Maze Race</code>. Press <strong>Run</strong> and read the yellow box. Then fix one line.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  \"Race\", \"Golf\", \"Maze\",",
+      "];",
+      "$games = sort($games);",
+      "foreach ($games as $game) {",
+      "  echo \"$game \";",
+      "}"
+     ],
+     "hint": "sort changes the array itself. It needs nothing in front of it.",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "sort",
+       "min": 1,
+       "label": "Uses sort",
+       "fail": "Keep <code>sort($games);</code>"
+      },
+      {
+       "type": "uses",
+       "word": "foreach",
+       "min": 1,
+       "label": "Uses a foreach loop",
+       "fail": "Go through the array with <code>foreach (... as ...) { }</code>."
+      },
+      {
+       "type": "shows",
+       "text": "Golf Maze Race",
+       "label": "The page shows: Golf Maze Race",
+       "fail": "The page must show <code>Golf Maze Race</code>. Check the spelling."
+      },
+      {
+       "type": "var",
+       "name": "$games",
+       "is": [
+        "Golf",
+        "Maze",
+        "Race"
+       ],
+       "label": "$games holds the sorted list",
+       "fail": "Write only <code>sort($games);</code>"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  \"Race\", \"Golf\", \"Maze\",",
+      "];",
+      "sort($games);",
+      "foreach ($games as $game) {",
+      "  echo \"$game \";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: high scores",
+     "html": "<p>Show the high scores of the shop's game night.</p><ol><li>Add the new score, <code>$new</code>, to the end of <code>$scores</code>.</li><li>Sort the scores, with the highest first.</li><li>Show the best score: <code>Best: 95</code></li><li>Show how many scores there are: <code>Scores: 5</code></li></ol>",
+     "starter": [
+      "<?php",
+      "$scores = [60, 85, 40, 70];",
+      "$new = 95;",
+      ""
+     ],
+     "hint": "Write $scores[] = $new; and then rsort($scores); Now the best score is $scores[0]. Put count($scores) in a variable before you show it.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\$scores\\s*\\[\\s*\\]\\s*=|array_push",
+       "flags": "",
+       "label": "Adds the new score",
+       "fail": "Write <code>$scores[] = $new;</code>"
+      },
+      {
+       "type": "var",
+       "name": "$scores",
+       "is": [
+        95,
+        85,
+        70,
+        60,
+        40
+       ],
+       "label": "The scores are in order, highest first",
+       "fail": "Add <code>$new</code> first, and then use <code>rsort($scores);</code>"
+      },
+      {
+       "type": "shows",
+       "text": "Best: 95",
+       "label": "The page shows: Best: 95",
+       "fail": "The page must show <code>Best: 95</code>. Check the spelling."
+      },
+      {
+       "type": "shows",
+       "text": "Scores: 5",
+       "label": "The page shows: Scores: 5",
+       "fail": "The page must show <code>Scores: 5</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$scores": [
+         30,
+         99
+        ],
+        "$new": 50
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Best: 99",
+         "label": "The page shows: Best: 99",
+         "fail": "The page must show <code>Best: 99</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Scores: 3",
+         "label": "The page shows: Scores: 3",
+         "fail": "The page must show <code>Scores: 3</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for other scores",
+       "fail": "Read the best score from the array, and use <code>count</code>. Do not type the numbers."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$scores = [60, 85, 40, 70];",
+      "$new = 95;",
+      "$scores[] = $new;",
+      "rsort($scores);",
+      "$n = count($scores);",
+      "echo \"Best: $scores[0]<br>\";",
+      "echo \"Scores: $n\";"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "named-keys",
+   "title": "Named Keys",
+   "summary": "Use words in place of index numbers, and go through the keys and values together.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Names, not numbers",
+     "html": "<p>Look at this list of prices: <code>[20, 15, 10]</code>. Which game costs 15? You cannot tell.</p><p>You can give each value a name of your own. This name is a <strong>key</strong>.</p><!--term--><p>Write the key, then an arrow <code>=&gt;</code>, then the value. An array with named keys is an <strong>associative array</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Key",
+       "say": "A name for an item, used in place of a number.",
+       "eg": "$price[\"Maze\"]",
+       "mark": "\"Maze\""
+      },
+      {
+       "word": "Associative array",
+       "say": "An array with named keys.",
+       "eg": "[\"Maze\" => 20, \"Race\" => 15]",
+       "mark": "=>"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-named-keys.svg",
+      "alt": "Two arrays with the same prices. The list has the numbers 0, 1 and 2 as its keys, and you must remember which game each number is. The associative array has the names Maze, Race and Golf as its keys, with the values 20, 15 and 10.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$price = [",
+      "  \"Maze\" => 20,",
+      "  \"Race\" => 15,",
+      "];",
+      "echo $price[\"Race\"];"
+     ],
+     "after": "<ul><li>Try it and press Run. The key goes in the square brackets, in quote marks.</li><li>Change <code>\"Race\"</code> in the last line to <code>\"Maze\"</code> and run it again.</li><li>Now try <code>\"maze\"</code>, with a small letter. PHP cannot find it, because capital letters matter.</li></ul>",
+     "cheat": [
+      {
+       "code": "[\"Maze\" => 20]",
+       "say": "An array with the key Maze and the value 20."
+      },
+      {
+       "code": "$price[\"Maze\"]",
+       "say": "The value with the key Maze."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line shows the price of Maze?",
+     "options": [
+      "echo $price[\"Maze\"];",
+      "echo $price[Maze];",
+      "echo $price(\"Maze\");",
+      "echo $price[\"20\"];"
+     ],
+     "answer": 0,
+     "explain": "Put the key in quote marks, inside square brackets.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Add and change",
+     "html": "<p>To add a value, use a new key. To change a value, use a key that is already there.</p><p>Each key can be in the array only once.</p>",
+     "code": [
+      "<?php",
+      "$price = [",
+      "  \"Maze\" => 20,",
+      "  \"Race\" => 15,",
+      "];",
+      "$price[\"Golf\"] = 10;",
+      "$price[\"Maze\"] = 18;",
+      "echo count($price);",
+      "echo \" \" . $price[\"Maze\"];"
+     ],
+     "after": "<ul><li>Try it and press Run. <code>Golf</code> is new, so now there are 3 items. <code>Maze</code> was there already, so only its value changed.</li></ul>",
+     "cheat": [
+      {
+       "code": "$price[\"Golf\"] = 10;",
+       "say": "Adds the key Golf, or changes its value."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Key and value together",
+     "html": "<p><code>foreach</code> can give you the key as well as the value. Write two variables with an arrow between them: <strong>$k =&gt; $v</strong>.</p><!--term--><p>We use <code>$k</code> for key and <code>$v</code> for value. You can choose other names.</p>",
+     "terms": [
+      {
+       "word": "$k => $v",
+       "say": "In foreach, gives you the key and the value.",
+       "eg": "foreach ($cart as $k => $v) { }",
+       "mark": "$k => $v"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-key-value.svg",
+      "alt": "foreach with a key and a value. The array $cart holds Maze with the value 2, and Race with the value 1. In repeat 1, $k is Maze and $v is 2. In repeat 2, $k is Race and $v is 1.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$cart = [",
+      "  \"Maze\" => 2,",
+      "  \"Race\" => 1,",
+      "];",
+      "foreach ($cart as $k => $v) {",
+      "  echo \"<p>$k: $v</p>\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. The page shows what is in the shopping cart.</li><li>Change <code>$k =&gt; $v</code> to only <code>$v</code>, and <code>$k: $v</code> to <code>$v</code>. Now you get the values without the keys.</li></ul>",
+     "cheat": [
+      {
+       "code": "foreach ($cart as $k => $v) { }",
+       "say": "Goes through the keys and the values."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Sort by key",
+     "html": "<p>Be careful: <code>sort</code> gives every item a new number, so your named keys are lost.</p><p>Use <code>ksort</code>. It puts the keys in order from A to Z and keeps each value with its key.</p>",
+     "code": [
+      "<?php",
+      "$cart = [",
+      "  \"Race\" => 1,",
+      "  \"Golf\" => 5,",
+      "];",
+      "ksort($cart);",
+      "foreach ($cart as $k => $v) {",
+      "  echo \"$k: $v \";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. Golf comes first, and it still has the value 5.</li><li>Change <code>ksort</code> to <code>sort</code> and run it again. The names are gone. You see 0 and 1.</li></ul>",
+     "cheat": [
+      {
+       "code": "ksort($cart);",
+       "say": "Sorts by key and keeps the keys."
+      }
+     ],
+     "remember": [
+      "Use <code>=&gt;</code> between a key and its value.",
+      "Put quote marks around a key: <code>$price[\"Maze\"]</code>.",
+      "Capital letters matter: <code>\"maze\"</code> is not <code>\"Maze\"</code>.",
+      "Do not use <code>sort</code> with named keys. It throws the names away. <code>ksort</code> sorts by key and keeps them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "132",
+      "123",
+      "122",
+      "133"
+     ],
+     "answer": 0,
+     "explain": "Ana's value changes from 12 to 13. There are two keys, Ana and Ben. So the page shows 13 and then 2.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$age = [\"Ana\" => 12];",
+      "$age[\"Ben\"] = 14;",
+      "$age[\"Ana\"] = 13;",
+      "echo $age[\"Ana\"];",
+      "echo count($age);"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "3 pens 2 cups",
+      "pens 3 cups 2",
+      "0 3 1 2",
+      "3 2 pens cups"
+     ],
+     "answer": 0,
+     "explain": "$v is the value and $k is the key. The text shows the value first.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = [",
+      "  \"pens\" => 3, \"cups\" => 2,",
+      "];",
+      "foreach ($n as $k => $v) {",
+      "  echo \"$v $k \";",
+      "}"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What goes between a key and its value in an array?",
+     "options": [
+      "=>",
+      "=",
+      ":",
+      "->"
+     ],
+     "answer": 0,
+     "explain": "It is the same arrow as in match. It points from the key to the value.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? $price[\"Maze\"] and $price[\"maze\"] are the same item.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Capital letters matter in a key, so they are two different keys."
+    },
+    {
+     "type": "fill",
+     "ask": "Show the name and the points of each player.",
+     "code": [
+      "<?php",
+      "$pts = [",
+      "  \"Ana\" [[=>]] 9, \"Ben\" => 7,",
+      "];",
+      "foreach ($pts as $k => [[$v]]) {",
+      "  echo \"[[$k]] has $v. \";",
+      "}"
+     ],
+     "extra": [
+      "=",
+      "$pts",
+      "->"
+     ],
+     "explain": "The arrow joins a key and its value. In the loop, $k holds the name and $v holds the points."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no price",
+     "html": "<p>The page should show <code>Golf costs 10</code>. Press <strong>Run</strong>. There are two mistakes. Read the yellow box, fix one, and run it again.</p>",
+     "starter": [
+      "<?php",
+      "$price = [",
+      "  \"Maze\" => 20,",
+      "  \"Golf\" = 10,",
+      "];",
+      "$p = $price[\"golf\"];",
+      "echo \"Golf costs $p\";"
+     ],
+     "hint": "Line 4 needs an arrow. The key in line 6 must be the same as the key in the array.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "var",
+       "name": "$price",
+       "is": {
+        "Maze": 20,
+        "Golf": 10
+       },
+       "label": "$price holds two prices",
+       "fail": "The array needs <code>\"Maze\" => 20</code> and <code>\"Golf\" => 10</code>."
+      },
+      {
+       "type": "shows",
+       "text": "Golf costs 10",
+       "label": "The page shows: Golf costs 10",
+       "fail": "The page must show <code>Golf costs 10</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$price": {
+         "Maze": 20,
+         "Golf": 12
+        }
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Golf costs 12",
+         "label": "The page shows: Golf costs 12",
+         "fail": "The page must show <code>Golf costs 12</code>. Check the spelling."
+        }
+       ],
+       "label": "The price comes from the array",
+       "fail": "Read the price with <code>$price[\"Golf\"]</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$price = [",
+      "  \"Maze\" => 20,",
+      "  \"Golf\" => 10,",
+      "];",
+      "$p = $price[\"Golf\"];",
+      "echo \"Golf costs $p\";"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: stock list",
+     "html": "<p>The shop wants a table of its stock. The array and the heading row are ready.</p><ol><li>At the end of the first PHP part, add the key <code>Quiz</code> with the value <code>4</code> to <code>$stock</code>.</li><li>Under the heading row, use <code>foreach</code> to send one row for each game. The first cell shows the key, and the second shows the value.</li></ol>",
+     "starter": [
+      "<?php",
+      "$stock = [",
+      "  \"Maze\" => 3,",
+      "  \"Race\" => 0,",
+      "];",
+      "",
+      "?>",
+      "<table>",
+      "<tr><th>Game</th>",
+      "<th>Stock</th></tr>",
+      "",
+      "</table>"
+     ],
+     "hint": "Write $stock[\"Quiz\"] = 4; Then use foreach ($stock as $k => $v) { You can write it on three lines. Send <tr><td>$k</td><td>$v</td></tr> in the block.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$stock",
+       "is": {
+        "Maze": 3,
+        "Race": 0,
+        "Quiz": 4
+       },
+       "label": "$stock holds Quiz with the value 4",
+       "fail": "Write <code>$stock[\"Quiz\"] = 4;</code> after the array."
+      },
+      {
+       "type": "uses",
+       "word": "foreach",
+       "min": 1,
+       "label": "Uses a foreach loop",
+       "fail": "Go through the array with <code>foreach (... as ...) { }</code>."
+      },
+      {
+       "type": "count",
+       "selector": "tr",
+       "min": 4,
+       "max": 4,
+       "label": "The table has 4 rows: the headings and 3 more",
+       "fail": "Send one <code><tr></code> for each game. Keep the heading row."
+      },
+      {
+       "type": "shows",
+       "texts": [
+        "Maze 3",
+        "Race 0",
+        "Quiz 4"
+       ],
+       "label": "Each row shows a game and its stock",
+       "fail": "Send <code>$k</code> in the first cell and <code>$v</code> in the second."
+      },
+      {
+       "type": "from_php",
+       "selector": "td",
+       "text": "Maze",
+       "label": "PHP sends the cells",
+       "fail": "Send the cells with <code>echo</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$stock": {
+         "Golf": 7
+        }
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Golf 7 Quiz 4",
+         "label": "The page shows: Golf 7 Quiz 4",
+         "fail": "The page must show <code>Golf 7 Quiz 4</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for other games",
+       "fail": "Use the array in the loop. Do not type the names."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$stock = [",
+      "  \"Maze\" => 3,",
+      "  \"Race\" => 0,",
+      "];",
+      "$stock[\"Quiz\"] = 4;",
+      "?>",
+      "<table>",
+      "<tr><th>Game</th>",
+      "<th>Stock</th></tr>",
+      "<?php",
+      "foreach (",
+      "  $stock as $k => $v",
+      ") {",
+      "  echo \"<tr><td>$k</td>\";",
+      "  echo \"<td>$v</td></tr>\";",
+      "}",
+      "?>",
+      "</table>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-list-of-games",
+   "title": "A List of Games",
+   "summary": "Keep all the facts about each game together, and show the whole shop with one loop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "All the facts about one game",
+     "html": "<p>A game has a name, a price and a number in stock. These facts belong together, so put them in one array with named keys.</p><p>An array that holds all the facts about one thing is a <strong>record</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Record",
+       "say": "All the facts about one thing.",
+       "eg": "[\"name\" => \"Maze\", \"price\" => 20]",
+       "mark": [
+        "\"name\"",
+        "\"price\""
+       ]
+      }
+     ],
+     "image": {
+      "src": "php-course/php-record.svg",
+      "alt": "A game card and the record that holds its facts. The key name has the value Lava Maze, the key price has the value 20, and the key stock has the value 3.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$game = [",
+      "  \"name\" => \"Lava Maze\",",
+      "  \"price\" => 20,",
+      "  \"stock\" => 3,",
+      "];",
+      "$name = $game[\"name\"];",
+      "$price = $game[\"price\"];",
+      "echo \"$name costs $price\";"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Lines 7 and 8 put two values into variables. Then they are easy to use in text.</li><li>Add a line that shows the stock.</li></ul>",
+     "cheat": [
+      {
+       "code": "$game[\"name\"]",
+       "say": "The name in the record $game."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A list of records",
+     "html": "<p>The shop has more than one game. So make a list, and let each item be a record. An array inside another array is a <strong>nested array</strong>.</p><!--term--><p>You need two pairs of brackets to read one value. Read them from left to right: <code>$games[0][\"name\"]</code> means the first game, and then its name.</p>",
+     "terms": [
+      {
+       "word": "Nested array",
+       "say": "An array inside another array.",
+       "eg": "$games[0][\"name\"]",
+       "mark": "[0][\"name\"]"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-nested-array.svg",
+      "alt": "How to read $games[0][\"name\"] from left to right. $games is the whole list with two records. [0] picks the first record: name Lava Maze, price 20. [\"name\"] picks one value from it: Lava Maze.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "echo $games[0][\"name\"];",
+      "echo \", \";",
+      "echo $games[1][\"price\"];"
+     ],
+     "after": "<ul><li>Try it and press Run. Line 8 reads the name of the first game. Line 10 reads the price of the second game.</li><li>Change line 8 to show the name of the second game.</li><li>Each record has its own brackets, and there is a comma after each one.</li></ul>",
+     "cheat": [
+      {
+       "code": "$games[0][\"name\"]",
+       "say": "The name of the first game."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does $games[1][\"price\"] give you?",
+     "options": [
+      "The price of the second game",
+      "The price of the first game",
+      "The second price of a game",
+      "The number of games"
+     ],
+     "answer": 0,
+     "explain": "[1] is the second record, because counting starts at 0. [\"price\"] picks its price.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Show the whole shop",
+     "html": "<p>Go through the list with <code>foreach</code>. In each repeat, <code>$game</code> is one record. Read its values with their keys.</p><p>Why use <code>$name</code> and <code>$price</code>? Inside double quotes, <code>$game[\"name\"]</code> gives an error, because its quote marks end the text too early.</p>",
+     "code": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "foreach ($games as $game) {",
+      "  $name = $game[\"name\"];",
+      "  $price = $game[\"price\"];",
+      "  echo \"<h3>$name</h3>\";",
+      "  echo \"<p>$price coins</p>\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. Two records make two game cards.</li><li>Add a third record above <code>];</code> with a game of your own. You do not need to change the loop.</li></ul>",
+     "cheat": [
+      {
+       "code": "$name = $game[\"name\"];",
+       "say": "In the loop: the name of this game, ready to use in text."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Add or change a record",
+     "html": "<p>Empty brackets add a record to the end of the list, as they do with any item.</p><p>To change one fact, use both pairs of brackets.</p>",
+     "code": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$games[] = [",
+      "  \"name\" => \"Star Golf\",",
+      "  \"price\" => 10,",
+      "];",
+      "$games[0][\"price\"] = 18;",
+      "echo count($games);",
+      "echo \" records<br>\";",
+      "echo $games[0][\"price\"];"
+     ],
+     "after": "<ul><li>Try it and press Run. The list has 3 records now. The first game costs 18, not 20.</li></ul>",
+     "cheat": [
+      {
+       "code": "$games[0][\"price\"] = 18;",
+       "say": "Changes the price of the first game."
+      }
+     ],
+     "remember": [
+      "Read <code>$games[0][\"name\"]</code> from left to right: first game, then its name.",
+      "In the loop, <code>$game</code> is one record. Use <code>$game[\"name\"]</code>.",
+      "Put the value in a variable before you use it in text: <code>$name = $game[\"name\"];</code>",
+      "Put a comma after each record."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Mia",
+      "Rex",
+      "7",
+      "name"
+     ],
+     "answer": 0,
+     "explain": "[1] is the second record, and its name is Mia.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$pets = [",
+      "  [\"name\" => \"Rex\",",
+      "   \"age\" => 4],",
+      "  [\"name\" => \"Mia\",",
+      "   \"age\" => 7],",
+      "];",
+      "echo $pets[1][\"name\"];"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "In foreach ($pets as $pet), how do you read the age of one pet?",
+     "options": [
+      "$pet[\"age\"]",
+      "$pets[\"age\"]",
+      "$pet[0][\"age\"]",
+      "$age"
+     ],
+     "answer": 0,
+     "explain": "$pet is already one record, so it needs only the key. $pets is the whole list.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? count($games) gives the number of facts in each record.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It counts the items of the list, and each item is one record. So it gives the number of games."
+    },
+    {
+     "type": "fill",
+     "ask": "Show the name and the level of each player.",
+     "code": [
+      "<?php",
+      "$all = [",
+      "  [\"name\" => \"Ana\",",
+      "   \"level\" => 6],",
+      "  [\"name\" => \"Ben\",",
+      "   \"level\" => 9],",
+      "];",
+      "foreach ($all as $one) {",
+      "  $n = $one[\"[[name]]\"];",
+      "  $lev = [[$one]][\"level\"];",
+      "  echo \"[[$n]]: $lev<br>\";",
+      "}"
+     ],
+     "extra": [
+      "$all",
+      "0",
+      "$name"
+     ],
+     "explain": "$one is one record. Read each value with its key, and then use the variables in the text."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: names please",
+     "html": "<p>The page should show <code>Lava Maze</code> and <code>Robo Race</code>. Press <strong>Run</strong> and read the yellow box. Then fix the line in the loop.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "foreach ($games as $game) {",
+      "  $name = $games[\"name\"];",
+      "  echo \"<p>$name</p>\";",
+      "}"
+     ],
+     "hint": "Which variable holds one record: $games or $game?",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "uses",
+       "word": "foreach",
+       "min": 1,
+       "label": "Uses a foreach loop",
+       "fail": "Go through the array with <code>foreach (... as ...) { }</code>."
+      },
+      {
+       "type": "count",
+       "selector": "p",
+       "min": 2,
+       "max": 2,
+       "label": "The page has two paragraphs",
+       "fail": "Send one paragraph in each repeat."
+      },
+      {
+       "type": "shows",
+       "texts": [
+        "Lava Maze",
+        "Robo Race"
+       ],
+       "label": "The page shows both names",
+       "fail": "Read the name from one record: <code>$game[\"name\"]</code>."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\becho\\b[\\s\\S]*\\becho\\b",
+       "label": "The loop does the repeating",
+       "fail": "Use only one <code>echo</code> line."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "foreach ($games as $game) {",
+      "  $name = $game[\"name\"];",
+      "  echo \"<p>$name</p>\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sale list",
+     "html": "<p>Everything is 5 coins off today. Show the new prices.</p><ol><li>Add a third record to the end of <code>$games</code>: the name <code>Star Golf</code> and the price <code>10</code>.</li><li>Between the <code>ul</code> tags, use <code>foreach</code> to send one <code>li</code> for each game.</li><li>Each item shows the name and the price minus 5, such as <code>Lava Maze: 15</code></li></ol>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "",
+      "?>",
+      "<ul>",
+      "",
+      "</ul>"
+     ],
+     "hint": "Start the new record with $games[] = [ and end it with ]; In the loop: $name = $game[\"name\"]; and $new = $game[\"price\"] - 5;",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "foreach",
+       "min": 1,
+       "label": "Uses a foreach loop",
+       "fail": "Go through the array with <code>foreach (... as ...) { }</code>."
+      },
+      {
+       "type": "count",
+       "selector": "ul > li",
+       "min": 3,
+       "max": 3,
+       "label": "The list has 3 items",
+       "fail": "Send one <code><li></code> for each record, and add the third record."
+      },
+      {
+       "type": "shows",
+       "text": "Lava Maze: 15",
+       "label": "The page shows: Lava Maze: 15",
+       "fail": "The page must show <code>Lava Maze: 15</code>. Check the spelling."
+      },
+      {
+       "type": "shows",
+       "text": "Robo Race: 10",
+       "label": "The page shows: Robo Race: 10",
+       "fail": "The page must show <code>Robo Race: 10</code>. Check the spelling."
+      },
+      {
+       "type": "shows",
+       "text": "Star Golf: 5",
+       "label": "The page shows: Star Golf: 5",
+       "fail": "The page must show <code>Star Golf: 5</code>. Check the spelling."
+      },
+      {
+       "type": "from_php",
+       "selector": "li",
+       "text": "Star Golf",
+       "label": "PHP sends the items",
+       "fail": "Send the items with <code>echo</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$games": [
+         {
+          "name": "Moon Cafe",
+          "price": 30
+         }
+        ]
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "ul > li",
+         "min": 2,
+         "max": 2,
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Moon Cafe: 25",
+         "label": "The page shows: Moon Cafe: 25",
+         "fail": "The page must show <code>Moon Cafe: 25</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Star Golf: 5",
+         "label": "The page shows: Star Golf: 5",
+         "fail": "The page must show <code>Star Golf: 5</code>. Check the spelling."
+        }
+       ],
+       "label": "It works for other games",
+       "fail": "Read each name and price from the record. Add the third record after the array, with <code>$games[]</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$games[] = [",
+      "  \"name\" => \"Star Golf\",",
+      "  \"price\" => 10,",
+      "];",
+      "?>",
+      "<ul>",
+      "<?php",
+      "foreach ($games as $game) {",
+      "  $n = $game[\"name\"];",
+      "  $new = $game[\"price\"] - 5;",
+      "  echo \"<li>$n: $new</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "search-and-add-up",
+   "title": "Search and Add Up",
+   "summary": "Find out if a value is in an array, add up numbers and work out an average.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Is it in the list?",
+     "html": "<p>A customer asks for a game. You could look at each item with a loop. But PHP has a function for this job: <strong>in_array</strong>.</p><!--term--><p>Give it the value first, and then the array. It gives back <code>true</code> or <code>false</code>, so it fits well in <code>if</code>.</p>",
+     "terms": [
+      {
+       "word": "in_array",
+       "say": "Asks if a value is in an array.",
+       "eg": "in_array(\"Maze\", $games)",
+       "mark": "in_array"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-in-array.svg",
+      "alt": "in_array searches the list Maze, Race, Golf. Is Race in the list? True. Is race, with a small r, in the list? False. Is Rac in the list? False.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "$ask = \"Race\";",
+      "if (in_array($ask, $games)) {",
+      "  echo \"Yes, we have $ask\";",
+      "} else {",
+      "  echo \"Sorry, no $ask\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Change <code>\"Race\"</code> in the line with <code>$ask</code> to <code>\"race\"</code> and run it again. Capital letters matter.</li><li>Try <code>\"Rac\"</code> too. PHP looks for the whole item, not a part of it.</li></ul>",
+     "cheat": [
+      {
+       "code": "in_array(\"Maze\", $games)",
+       "say": "true if Maze is in the array."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which code asks if blue is in $cols?",
+     "options": [
+      "in_array(\"blue\", $cols)",
+      "in_array($cols, \"blue\")",
+      "$cols(\"blue\")",
+      "count(\"blue\", $cols)"
+     ],
+     "answer": 0,
+     "explain": "The value comes first and the array second.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Text or number?",
+     "html": "<p><code>in_array</code> is not as strict as <code>===</code>. It says that the text <code>\"5\"</code> and the number <code>5</code> are the same.</p><p>If you want a strict test, add <code>true</code> as a third value. Then the type must be the same too.</p>",
+     "code": [
+      "<?php",
+      "$a = [5, 8];",
+      "var_dump(in_array(\"5\", $a));",
+      "var_dump(in_array(",
+      "  \"5\", $a, true",
+      "));"
+     ],
+     "after": "<ul><li>Try it and press Run. The first answer is true. The second is false, because <code>\"5\"</code> is text.</li><li>For lists of names you do not need the third value.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Add up and find the average",
+     "html": "<p><strong>array_sum</strong> adds up all the numbers in an array. You do not need a loop.</p><!--term--><p>For the <strong>average</strong>, divide the total by the number of items. You know how to count them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "array_sum",
+       "say": "Adds up all the numbers in an array.",
+       "eg": "array_sum($prices)",
+       "mark": "array_sum"
+      },
+      {
+       "word": "Average",
+       "say": "The total divided by how many there are.",
+       "eg": "$sum / count($scores)",
+       "mark": "/"
+      }
+     ],
+     "image": {
+      "src": "php-course/php-average.svg",
+      "alt": "Three scores: 8, 9 and 10. array_sum adds them and gives 27. count gives 3. The average is 27 divided by 3, which is 9.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$scores = [8, 9, 10];",
+      "$sum = array_sum($scores);",
+      "$avg = $sum / count($scores);",
+      "echo \"Sum: $sum<br>\";",
+      "echo \"Average: $avg\";"
+     ],
+     "after": "<ul><li>Try it and press Run. 27 divided by 3 is 9.</li><li>Add the score 3 and run it again.</li><li>An empty array has 0 items, and you cannot divide by 0. So check <code>count</code> first if a list can be empty.</li></ul>",
+     "cheat": [
+      {
+       "code": "array_sum($prices)",
+       "say": "Adds up all the numbers."
+      },
+      {
+       "code": "$sum / count($scores)",
+       "say": "The average."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Collect first, then search",
+     "html": "<p><code>in_array</code> and <code>array_sum</code> do not look inside records. So first collect the values you need in a new, simple list.</p><p>One loop can fill two lists: one for the names and one for the prices.</p>",
+     "code": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$names = [];",
+      "$prices = [];",
+      "foreach ($games as $game) {",
+      "  $names[] = $game[\"name\"];",
+      "  $prices[] = $game[\"price\"];",
+      "}",
+      "echo array_sum($prices);",
+      "if (in_array(\"Robo Race\",",
+      "    $names)) {",
+      "  echo \" and we have it\";",
+      "}"
+     ],
+     "after": "<ul><li>Try it and press Run. <code>$prices</code> holds 20 and 15, so the total is 35.</li><li>The question in <code>if</code> is on two lines only to fit on a small screen.</li></ul>",
+     "remember": [
+      "In <code>in_array</code>, the value comes first and the array second.",
+      "<code>in_array</code> gives true or false, so use it with <code>if</code>.",
+      "It looks for the whole item, and capital letters matter.",
+      "These functions do not look inside records. Collect the names or prices in a new array first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "20",
+      "12",
+      "4",
+      "2468"
+     ],
+     "answer": 0,
+     "explain": "The list is now 2, 4, 6, 8. The sum is 20.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$n = [2, 4, 6];",
+      "$n[] = 8;",
+      "echo array_sum($n);"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "No",
+      "Yes",
+      "Tea",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "tea with a small t is not the same as Tea.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$a = [\"Tea\", \"Milk\"];",
+      "if (in_array(\"tea\", $a)) {",
+      "  echo \"Yes\";",
+      "} else {",
+      "  echo \"No\";",
+      "}"
+     ],
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "$marks holds 6, 7 and 8. Which code gives the average?",
+     "options": [
+      "array_sum($marks) / count($marks)",
+      "count($marks) / array_sum($marks)",
+      "array_sum($marks) / 2",
+      "$marks / 3"
+     ],
+     "answer": 0,
+     "explain": "The total is 21 and there are 3 marks. 21 / 3 is 7.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? in_array gives back the index of the item.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It gives back only true or false."
+    },
+    {
+     "type": "fill",
+     "ask": "Show the total only if the code is in the list.",
+     "code": [
+      "<?php",
+      "$codes = [\"A5\", \"B7\"];",
+      "$bill = [12, 30];",
+      "if ([[in_array]](\"B7\", [[$codes]])) {",
+      "  echo [[array_sum]]($bill);",
+      "}"
+     ],
+     "extra": [
+      "count",
+      "$bill",
+      "sort"
+     ],
+     "explain": "in_array takes the value first and then the list of codes. array_sum adds 12 and 30."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: it is in the shop",
+     "html": "<p>The shop has <code>Lava Maze</code>, but the page says <code>No</code>. Press <strong>Run</strong> and read the tip. The array <code>$names</code> is ready for you. Change one word.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$ask = \"Lava Maze\";",
+      "$names = [];",
+      "foreach ($games as $game) {",
+      "  $names[] = $game[\"name\"];",
+      "}",
+      "if (in_array($ask, $games)) {",
+      "  echo \"Yes\";",
+      "} else {",
+      "  echo \"No\";",
+      "}"
+     ],
+     "hint": "in_array does not look inside records. Which array holds only the names?",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "in_array",
+       "min": 1,
+       "label": "Uses in_array",
+       "fail": "Keep <code>in_array</code> in the question."
+      },
+      {
+       "type": "shows",
+       "text": "Yes",
+       "label": "The page shows: Yes",
+       "fail": "The page must show <code>Yes</code>. Check the spelling."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$ask": "Moon Cafe"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "No",
+         "label": "The page shows: No",
+         "fail": "The page must show <code>No</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Yes",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "The page says No for a game that is not there",
+       "fail": "Search for <code>$ask</code> in <code>$names</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$ask = \"Lava Maze\";",
+      "$names = [];",
+      "foreach ($games as $game) {",
+      "  $names[] = $game[\"name\"];",
+      "}",
+      "if (in_array($ask, $names)) {",
+      "  echo \"Yes\";",
+      "} else {",
+      "  echo \"No\";",
+      "}"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: test marks",
+     "html": "<p>Write a page about a class test. The marks are in <code>$marks</code>.</p><ol><li>Show the total: <code>Total: 30</code></li><li>Show the average: <code>Average: 7.5</code></li><li>Did somebody get 10? Show <code>Top mark!</code> if 10 is in the array. If not, show <code>No 10 yet</code></li></ol>",
+     "starter": [
+      "<?php",
+      "$marks = [6, 9, 5, 10];",
+      ""
+     ],
+     "hint": "Put array_sum($marks) in $sum. Then $avg = $sum / count($marks); For the last job, use if (in_array(10, $marks)) {",
+     "checks": [
+      {
+       "type": "uses",
+       "word": "array_sum",
+       "min": 1,
+       "label": "Uses array_sum",
+       "fail": "Add up the marks with <code>array_sum($marks)</code>."
+      },
+      {
+       "type": "uses",
+       "word": "in_array",
+       "min": 1,
+       "label": "Uses in_array",
+       "fail": "Look for 10 with <code>in_array(10, $marks)</code>."
+      },
+      {
+       "type": "shows",
+       "text": "Total: 30",
+       "label": "The page shows: Total: 30",
+       "fail": "The page must show <code>Total: 30</code>. Check the spelling."
+      },
+      {
+       "type": "shows",
+       "text": "Average: 7.5",
+       "label": "The page shows: Average: 7.5",
+       "fail": "The page must show <code>Average: 7.5</code>. Check the spelling."
+      },
+      {
+       "type": "shows",
+       "text": "Top mark",
+       "label": "The page shows: Top mark",
+       "fail": "The page must show <code>Top mark</code>. Check the spelling."
+      },
+      {
+       "type": "shows",
+       "lacks": "No 10 yet",
+       "label": "It does not show both messages",
+       "fail": "Use <code>if</code> and <code>else</code>, so that only one message is shown."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$marks": [
+         4,
+         8
+        ]
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Total: 12",
+         "label": "The page shows: Total: 12",
+         "fail": "The page must show <code>Total: 12</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Average: 6",
+         "label": "The page shows: Average: 6",
+         "fail": "The page must show <code>Average: 6</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "No 10 yet",
+         "label": "The page shows: No 10 yet",
+         "fail": "The page must show <code>No 10 yet</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Top mark",
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "It works for other marks",
+       "fail": "Use <code>count($marks)</code> to divide, and an <code>else</code> part for the last message."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$marks = [6, 9, 5, 10];",
+      "$sum = array_sum($marks);",
+      "$avg = $sum / count($marks);",
+      "echo \"<p>Total: $sum</p>\";",
+      "echo \"<p>Average: $avg</p>\";",
+      "if (in_array(10, $marks)) {",
+      "  echo \"<p>Top mark!</p>\";",
+      "} else {",
+      "  echo \"<p>No 10 yet</p>\";",
+      "}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Check what you know about lists, foreach, named keys and records. Then build the game shelf of the shop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 review",
+     "html": "<p>Time to check what you have learned in Section 6.</p><ol><li>Answer eight quiz questions.</li><li>Fill in the gaps in two pieces of code.</li><li>Build the section project: Game shelf.</li></ol><p>Look at the picture. Which kind of array fits a list of your friends and their birthdays?</p>",
+     "image": {
+      "src": "php-course/php-which-array.svg",
+      "alt": "Which kind of array do you need? For many things of the same kind, such as names of games, use a list with index numbers. For the facts about one thing, such as a name, a price and a stock, use named keys. For many things with facts, use a list of records.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Use index numbers for a list, and named keys for the facts about one thing.",
+      "Start an empty list with <code>[]</code> before the loop, and add to it inside the loop."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Mon Fri",
+      "Fri Tue",
+      "Mon Tue",
+      "Tue Fri"
+     ],
+     "answer": 0,
+     "explain": "Index 1 is the second item, so Fri replaces Tue.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$d = [\"Mon\", \"Tue\", \"Wed\"];",
+      "$d[1] = \"Fri\";",
+      "echo \"$d[0] $d[1]\";"
+     ],
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does count($list) - 1 give you?",
+     "options": [
+      "The index of the last item",
+      "The number of items",
+      "The last item",
+      "The list without its last item"
+     ],
+     "answer": 0,
+     "explain": "Counting starts at 0, so the last index is one less than the number of items.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? After sort($n); the array $n itself is in a new order.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "sort changes the array. You do not store what it gives back."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which array is best for the facts about one book?",
+     "options": [
+      "[\"title\" => \"Sky\", \"pages\" => 90]",
+      "[\"Sky\", 90]",
+      "\"Sky, 90\"",
+      "[\"Sky\" => 90 => \"pages\"]"
+     ],
+     "answer": 0,
+     "explain": "Named keys say what each value means: the title and the pages.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "7 y",
+      "7 x",
+      "2 x",
+      "5 y"
+     ],
+     "answer": 0,
+     "explain": "The loop adds 2 and 5. After the loop, $k still holds the last key, y.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$b = [\"x\" => 2, \"y\" => 5];",
+      "$t = 0;",
+      "foreach ($b as $k => $v) {",
+      "  $t += $v;",
+      "}",
+      "echo \"$t $k\";"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "$cars is a list of records. How do you read the colour of the first car?",
+     "options": [
+      "$cars[0][\"colour\"]",
+      "$cars[\"colour\"][0]",
+      "$cars[1][\"colour\"]",
+      "$cars[\"colour\"]"
+     ],
+     "answer": 0,
+     "explain": "First pick the record with its index, 0. Then pick the value with its key.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is wrong with if (in_array($names, \"Ana\"))?",
+     "options": [
+      "The value must come first",
+      "in_array needs no brackets",
+      "Ana needs no quote marks",
+      "in_array works only with numbers"
+     ],
+     "answer": 0,
+     "explain": "Write in_array(\"Ana\", $names): first the value, then the array.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? array_sum adds up the prices in a list of records.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It adds only simple numbers. Collect the prices in a new array first."
+    },
+    {
+     "type": "fill",
+     "ask": "Collect the long words in a new list and count them.",
+     "code": [
+      "<?php",
+      "$w = [\"sun\", \"earth\", \"sky\"];",
+      "$big = [];",
+      "foreach ($w [[as]] $x) {",
+      "  if (strlen($x) > 4) {",
+      "    [[$big]][] = $x;",
+      "  }",
+      "}",
+      "echo [[count]]($big);"
+     ],
+     "extra": [
+      "in",
+      "$w",
+      "sort"
+     ],
+     "explain": "Go through $w, add each long word to $big, and count the new list. The page shows 1."
+    },
+    {
+     "type": "fill",
+     "ask": "Show each country and its capital.",
+     "code": [
+      "<?php",
+      "$caps = [",
+      "  \"Peru\" [[=>]] \"Lima\",",
+      "  \"Mali\" => \"Bamako\",",
+      "];",
+      "foreach ($caps as [[$k]] => $v) {",
+      "  echo \"$k: [[$v]]<br>\";",
+      "}"
+     ],
+     "extra": [
+      "=",
+      "$caps",
+      "->"
+     ],
+     "explain": "The key is the country and the value is the capital."
+    },
+    {
+     "type": "code",
+     "title": "Project: Game shelf",
+     "html": "<p>Build the page that shows every game in the shop. The games are in <code>$games</code>, and the HTML is ready, with gaps.</p><ol><li>Under <code>$ask</code>, add a fourth record to the end of <code>$games</code>: the name <code>Star Golf</code>, the price <code>10</code> and the stock <code>4</code>.</li><li>Show the number of games after <code>Games:</code></li><li>Between the <code>ul</code> tags, use <code>foreach</code> to send one <code>li</code> for each game: the name and the price with two decimal places, such as <code>Lava Maze: $20.00</code></li><li>If the stock is 0, show <code>Sold out</code> and not the price: <code>Frost Jump: Sold out</code></li><li>What are all the games on the shelf worth? In the loop, add price times stock to a list called <code>$worth</code>. Then use <code>array_sum</code>, and show the total with two decimal places after <code>Worth: $</code></li><li>In the loop, collect the names in <code>$names</code>. Then sort them, and show the first name after <code>First:</code></li><li>Is the game in <code>$ask</code> in the shop? Show <code>Yes</code> or <code>No</code> after <code>In the shop:</code></li></ol><p>All the games are worth $149.00. Press Run after each job.</p><p><strong>Extra challenge:</strong> when all the checks pass, add a game of your own. What will the total be?</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20,",
+      "   \"stock\" => 3],",
+      "  [\"name\" => \"Frost Jump\",",
+      "   \"price\" => 15,",
+      "   \"stock\" => 0],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 24.50,",
+      "   \"stock\" => 2],",
+      "];",
+      "$ask = \"Robo Race\";",
+      "",
+      "?>",
+      "<h2>Game shelf</h2>",
+      "<p>Games: </p>",
+      "<ul>",
+      "",
+      "</ul>",
+      "<p>Worth: $</p>",
+      "<p>First: </p>",
+      "<p>In the shop: </p>"
+     ],
+     "hint": "Do one job at a time. Before the loop, make two empty lists: $names = []; and $worth = []; In the loop, read the name, the price and the stock into variables. After the loop, use sort, array_sum and in_array.",
+     "checks": [
+      {
+       "type": "var",
+       "name": "$games",
+       "is": [
+        {
+         "name": "Lava Maze",
+         "price": 20,
+         "stock": 3
+        },
+        {
+         "name": "Frost Jump",
+         "price": 15,
+         "stock": 0
+        },
+        {
+         "name": "Robo Race",
+         "price": 24.5,
+         "stock": 2
+        },
+        {
+         "name": "Star Golf",
+         "price": 10,
+         "stock": 4
+        }
+       ],
+       "label": "$games holds four records",
+       "fail": "Write <code>$games[] = [</code>, then the keys <code>name</code>, <code>price</code> and <code>stock</code> with their values, then <code>];</code>"
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Games: 4",
+       "label": "The page shows: Games: 4",
+       "fail": "Put <code>count($games)</code> after <code>Games:</code>"
+      },
+      {
+       "type": "uses",
+       "word": "foreach",
+       "min": 1,
+       "label": "Uses a foreach loop",
+       "fail": "Go through the array with <code>foreach (... as ...) { }</code>."
+      },
+      {
+       "type": "count",
+       "selector": "ul > li",
+       "min": 4,
+       "max": 4,
+       "label": "The list has 4 items",
+       "fail": "Send one <code><li></code> for each game, between the <code>ul</code> tags."
+      },
+      {
+       "type": "shows",
+       "text": "Lava Maze: $20.00",
+       "label": "The page shows: Lava Maze: $20.00",
+       "fail": "Show the name and <code>number_format</code> of the price, with a <code>$</code> in front."
+      },
+      {
+       "type": "shows",
+       "text": "Robo Race: $24.50",
+       "label": "The page shows: Robo Race: $24.50",
+       "fail": "Use <code>number_format</code> with 2 decimal places."
+      },
+      {
+       "type": "shows",
+       "text": "Frost Jump: Sold out",
+       "label": "The page shows: Frost Jump: Sold out",
+       "fail": "Use <code>if</code> with the stock. When it is 0, show <code>Sold out</code>."
+      },
+      {
+       "type": "uses",
+       "word": "array_sum",
+       "min": 1,
+       "label": "Uses array_sum",
+       "fail": "Add up the list <code>$worth</code> with <code>array_sum</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Worth: $149.00",
+       "label": "The page shows: Worth: $149.00",
+       "fail": "In the loop, add price times stock to <code>$worth</code> with <code>$worth[] = </code>. Add up the list after the loop."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "First: Frost Jump",
+       "label": "The page shows: First: Frost Jump",
+       "fail": "Use <code>sort($names);</code> after the loop, and show <code>$names[0]</code>."
+      },
+      {
+       "type": "uses",
+       "word": "in_array",
+       "min": 1,
+       "label": "Uses in_array",
+       "fail": "Search for <code>$ask</code> with <code>in_array</code>."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "In the shop: Yes",
+       "label": "The page shows: In the shop: Yes",
+       "fail": "Use <code>if (in_array($ask, $names))</code>. Show <code>Yes</code> or <code>No</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$games": [
+         {
+          "name": "Zoo Quest",
+          "price": 8,
+          "stock": 1
+         },
+         {
+          "name": "Ant Race",
+          "price": 12.75,
+          "stock": 2
+         }
+        ],
+        "$ask": "Lava Maze"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Games: 3",
+         "label": "The page shows: Games: 3",
+         "fail": "The page must show <code>Games: 3</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Ant Race: $12.75",
+         "label": "The page shows: Ant Race: $12.75",
+         "fail": "The page must show <code>Ant Race: $12.75</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Worth: $73.50",
+         "label": "The page shows: Worth: $73.50",
+         "fail": "The page must show <code>Worth: $73.50</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "First: Ant Race",
+         "label": "The page shows: First: Ant Race",
+         "fail": "The page must show <code>First: Ant Race</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "In the shop: No",
+         "label": "The page shows: In the shop: No",
+         "fail": "The page must show <code>In the shop: No</code>. Check the spelling."
+        }
+       ],
+       "label": "The page works for another shelf",
+       "fail": "Read every value from the array. Add Star Golf after the array, with <code>$games[]</code>."
+      },
+      {
+       "type": "with",
+       "set": {
+        "$games": [
+         {
+          "name": "Moon Cafe",
+          "price": 30,
+          "stock": 0
+         }
+        ],
+        "$ask": "Moon Cafe"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Moon Cafe: Sold out",
+         "label": "The page shows: Moon Cafe: Sold out",
+         "fail": "The page must show <code>Moon Cafe: Sold out</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Worth: $40.00",
+         "label": "The page shows: Worth: $40.00",
+         "fail": "The page must show <code>Worth: $40.00</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "In the shop: Yes",
+         "label": "The page shows: In the shop: Yes",
+         "fail": "The page must show <code>In the shop: Yes</code>. Check the spelling."
+        }
+       ],
+       "label": "The page works when the only old game is sold out",
+       "fail": "Test the stock of each game with <code>if</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20,",
+      "   \"stock\" => 3],",
+      "  [\"name\" => \"Frost Jump\",",
+      "   \"price\" => 15,",
+      "   \"stock\" => 0],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 24.50,",
+      "   \"stock\" => 2],",
+      "];",
+      "$ask = \"Robo Race\";",
+      "$games[] = [",
+      "  \"name\" => \"Star Golf\",",
+      "  \"price\" => 10,",
+      "  \"stock\" => 4,",
+      "];",
+      "$count = count($games);",
+      "$names = [];",
+      "$worth = [];",
+      "?>",
+      "<h2>Game shelf</h2>",
+      "<p>Games: <?= $count ?></p>",
+      "<ul>",
+      "<?php",
+      "foreach ($games as $game) {",
+      "  $n = $game[\"name\"];",
+      "  $p = $game[\"price\"];",
+      "  $s = $game[\"stock\"];",
+      "  $names[] = $n;",
+      "  $worth[] = $p * $s;",
+      "  $show = \"Sold out\";",
+      "  if ($s > 0) {",
+      "    $show = number_format(",
+      "      $p, 2",
+      "    );",
+      "    $show = \"$\" . $show;",
+      "  }",
+      "  echo \"<li>$n: $show</li>\";",
+      "}",
+      "sort($names);",
+      "$sum = array_sum($worth);",
+      "$sum = number_format(",
+      "  $sum, 2",
+      ");",
+      "$has = \"No\";",
+      "if (in_array($ask, $names)) {",
+      "  $has = \"Yes\";",
+      "}",
+      "?>",
+      "</ul>",
+      "<p>Worth: $<?= $sum ?></p>",
+      "<p>First: <?= $names[0] ?>",
+      "</p>",
+      "<p>In the shop: <?= $has ?>",
+      "</p>"
+     ],
+     "project": true
+    }
+   ]
+  }
+ ]
+}

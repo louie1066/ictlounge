@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Empty square brackets add an item to the end, and count gives the number of items</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Add an item to the end</text>
+  <text x="40" y="88" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <rect x="40" y="100" width="136" height="66" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="108.0" y="142.72" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Maze</text>
+  <text x="108.0" y="196" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="184" y="100" width="136" height="66" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="252.0" y="142.72" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Race</text>
+  <text x="252.0" y="196" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="600" y="142" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">count: 2</text>
+  <rect x="150" y="214" width="340" height="54" rx="8" fill="#0b1220"/>
+  <text x="179.1 194.8 210.4 226.1 241.7 257.4 273.0 288.7 304.3 320.0 335.7 351.3 367.0 382.6 398.3 413.9 429.6 445.2" y="249.84" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$games</tspan><tspan fill="#e2e8f0">[] = </tspan><tspan fill="#86efac">"Golf"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <path d="M396 270V304" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="40" y="306" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <rect x="40" y="318" width="136" height="66" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="108.0" y="360.72" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Maze</text>
+  <text x="108.0" y="414" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <rect x="184" y="318" width="136" height="66" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="252.0" y="360.72" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Race</text>
+  <text x="252.0" y="414" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <rect x="328" y="318" width="136" height="66" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="396.0" y="360.72" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Golf</text>
+  <text x="396.0" y="414" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <text x="600" y="360" font-size="25" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">count: 3</text>
+  <text x="320" y="454" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Last index = count - 1</text>
+</svg>

@@ -55,5 +55,15 @@ for k in range(4):
 p.text(240, 312, "Write it once, repeat it", 24, True, fill=LINE)
 c.add(5, "section-5-loops.svg", p)
 
+# 6 Arrays
+p = Pic("One array with the name $games is a shelf with three game boxes: Maze, Race and Golf. Under the boxes are the numbers 0, 1 and 2.")
+p.rect(16, 40, 126, 42, WHITE, 6); p.text(79, 69, "$games", 24, True, True)
+for k, (name, col) in enumerate((("Maze", AMBER), ("Race", BLUE), ("Golf", GREEN))):
+    p.rect(34 + k * 142, 98, 128, 120, col, 8); p.text(98 + k * 142, 169, name, 30, True)
+    p.text(98 + k * 142, 268, str(k), 30, True, True, fill=PURPLE[1])
+p.path("M16 226H464", LINE, sw=10)
+p.text(240, 314, "Many values in one place", 24, True, fill=LINE)
+c.add(6, "section-6-arrays.svg", p)
+
 if __name__ == "__main__":
     c.patch()
