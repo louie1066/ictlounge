@@ -2849,7 +2849,8 @@
 
   // Tobbo's Game Workshop: js/blocks-game.js (level 4 pages only) adds game puzzles to the class above.
   if (window.BlocksGame) window.BlocksGame.install({ Game: Game, rules: API, el: el, wait: wait, words: words, speak: speak, unlockAudio: unlockAudio, SOUND: SOUND,
-    ART: ART, BLOCK_ICON: BLOCK_ICON, BLOCK_NAME: BLOCK_NAME, BLOCK_HELP: BLOCK_HELP, SRC_NAME: SRC_NAME, sameKind: sameKind, hintChips: hintChips, planWords: planWords });
+    ART: ART, BLOCK_ICON: BLOCK_ICON, BLOCK_NAME: BLOCK_NAME, BLOCK_HELP: BLOCK_HELP, SRC_NAME: SRC_NAME, sameKind: sameKind, hintChips: hintChips, planWords: planWords,
+    save: save, store: function () { return state; } });
 
   // ---------- Start ----------
   function start() {

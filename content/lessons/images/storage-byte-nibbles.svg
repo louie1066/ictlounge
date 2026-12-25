@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">One byte made of two nibbles</title>
+<desc id="d">Eight boxes in a row hold the bits 0, 1, 1, 0, 1, 0, 1 and 1. Together they are one byte. The first four are one nibble and the last four are another nibble.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="400" height="300" fill="#ffffff"/>
+<text x="200" y="44" text-anchor="middle" font-size="21" fill="#1d4ed8" font-weight="bold">1 byte = 8 bits</text>
+<path d="M14 74 V62 H386.0 V74" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<rect x="14.0" y="88" width="46.5" height="58" fill="#dbeafe" stroke="#1f2937" stroke-width="2"/>
+<text x="37.25" y="127" text-anchor="middle" font-size="26" fill="#1f2937" font-weight="bold">0</text>
+<rect x="60.5" y="88" width="46.5" height="58" fill="#dbeafe" stroke="#1f2937" stroke-width="2"/>
+<text x="83.75" y="127" text-anchor="middle" font-size="26" fill="#1f2937" font-weight="bold">1</text>
+<rect x="107.0" y="88" width="46.5" height="58" fill="#dbeafe" stroke="#1f2937" stroke-width="2"/>
+<text x="130.25" y="127" text-anchor="middle" font-size="26" fill="#1f2937" font-weight="bold">1</text>
+<rect x="153.5" y="88" width="46.5" height="58" fill="#dbeafe" stroke="#1f2937" stroke-width="2"/>
+<text x="176.75" y="127" text-anchor="middle" font-size="26" fill="#1f2937" font-weight="bold">0</text>
+<rect x="200.0" y="88" width="46.5" height="58" fill="#dcfce7" stroke="#1f2937" stroke-width="2"/>
+<text x="223.25" y="127" text-anchor="middle" font-size="26" fill="#1f2937" font-weight="bold">1</text>
+<rect x="246.5" y="88" width="46.5" height="58" fill="#dcfce7" stroke="#1f2937" stroke-width="2"/>
+<text x="269.75" y="127" text-anchor="middle" font-size="26" fill="#1f2937" font-weight="bold">0</text>
+<rect x="293.0" y="88" width="46.5" height="58" fill="#dcfce7" stroke="#1f2937" stroke-width="2"/>
+<text x="316.25" y="127" text-anchor="middle" font-size="26" fill="#1f2937" font-weight="bold">1</text>
+<rect x="339.5" y="88" width="46.5" height="58" fill="#dcfce7" stroke="#1f2937" stroke-width="2"/>
+<text x="362.75" y="127" text-anchor="middle" font-size="26" fill="#1f2937" font-weight="bold">1</text>
+<path d="M18.0 160 V172 H196.0 V160" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<text x="107.0" y="198" text-anchor="middle" font-size="20" fill="#1d4ed8" font-weight="bold">1 nibble</text>
+<text x="107.0" y="222" text-anchor="middle" font-size="18" fill="#1f2937">4 bits</text>
+<path d="M204.0 160 V172 H382.0 V160" fill="none" stroke="#15803d" stroke-width="3"/>
+<text x="293.0" y="198" text-anchor="middle" font-size="20" fill="#15803d" font-weight="bold">1 nibble</text>
+<text x="293.0" y="222" text-anchor="middle" font-size="18" fill="#1f2937">4 bits</text>
+<text x="200" y="268" text-anchor="middle" font-size="18" fill="#1f2937">Each box holds 1 bit: a 0 or a 1</text>
+</svg>

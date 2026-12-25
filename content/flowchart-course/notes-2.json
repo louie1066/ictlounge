@@ -1,0 +1,1631 @@
+{
+ "title": "Section 2 Notes: Your First Programs",
+ "summary": "Input, output, variables, sums, the purpose of a flowchart and how to find bugs, with worked examples and programs to draw.",
+ "concepts": [
+  {
+   "id": "programs-input-and-output",
+   "lesson": "input-and-output",
+   "title": "Programs, input and output",
+   "intro": "<p>A <strong>program</strong> is an algorithm that a computer can follow. A flowchart is a good plan for a program.</p><p>Most programs need a value from you. This value is an <strong>input</strong>. The program also shows something on the screen. This is an <strong>output</strong>. Both go in a <strong>parallelogram</strong>.</p><p>After INPUT, write a name for the value. After OUTPUT, write what to show:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You write</th><th scope=\"col\">It shows</th><th scope=\"col\">On the screen</th></tr></thead><tbody><tr><td>OUTPUT \"Hello\"</td><td>The text in the speech marks</td><td>Hello</td></tr><tr><td>OUTPUT Name</td><td>The value of Name</td><td>Ana</td></tr><tr><td>OUTPUT \"Hello \", Name</td><td>The text, then the value</td><td>Hello Ana</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Program",
+     "say": "An algorithm that a computer can follow.",
+     "eg": "A game"
+    },
+    {
+     "term": "Input",
+     "say": "A value that goes into a program.",
+     "eg": "INPUT Name"
+    },
+    {
+     "term": "Output",
+     "say": "What a program shows.",
+     "eg": "OUTPUT \"Hello\""
+    }
+   ],
+   "steps": [
+    "Find what goes in. Draw a parallelogram with INPUT and a name.",
+    "Find what comes out. Draw a parallelogram with OUTPUT.",
+    "Put your own text in speech marks.",
+    "Do not put the name of a value in speech marks.",
+    "If the text and the value touch, add a space inside the speech marks."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/io-symbol.svg",
+     "alt": "Two parallelograms with labels. INPUT Name: a value goes in. OUTPUT Hi: the screen shows it. Arrows join them.",
+     "height": 480
+    },
+    {
+     "src": "flowchart-course/output-parts.svg",
+     "alt": "The parts of OUTPUT \"Hello \", Name. Hello is text in speech marks, so it shows as it is. Name is a variable with no speech marks, so its value shows: Ana. The screen shows Hello Ana.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "say hello",
+    "intro": "<p>Choose a name. Watch the variable box and the screen.</p>",
+    "watch": {
+     "name": "Say hello",
+     "code": "INPUT Name\nOUTPUT \"Hello \", Name",
+     "pick": "Name",
+     "tries": [
+      {
+       "label": "Ana",
+       "in": [
+        "Ana"
+       ]
+      },
+      {
+       "label": "Leo",
+       "in": [
+        "Leo"
+       ]
+      }
+     ],
+     "scene": "hello"
+    },
+    "explain": [
+     "START: begin here.",
+     "INPUT Name: the program waits. You type Ana, and the value goes in.",
+     "OUTPUT: “Hello ” is text, so it shows as it is. Name has no speech marks, so its value shows.",
+     "The screen says Hello Ana. Then the program stops."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "OUTPUT \"Name\"",
+     "why": "The screen shows the word Name, not the value.",
+     "right": "OUTPUT Name"
+    },
+    {
+     "wrong": "OUTPUT Good morning",
+     "why": "The computer looks for a value called Good.",
+     "right": "OUTPUT \"Good morning\""
+    },
+    {
+     "wrong": "OUTPUT \"Hello\", Name",
+     "why": "There is no space, so the screen shows HelloAna.",
+     "right": "OUTPUT \"Hello \", Name"
+    }
+   ],
+   "remember": [
+    "Input and output go in a parallelogram.",
+    "Put text in speech marks. Do not put a variable name in speech marks."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "I like blue",
+     "task": "<p>This program shows the wrong thing: I like Colour. Tap the output, then tap the right words.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Colour\nOUTPUT \"I like \", Colour",
+       "symbols": [
+        "output"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          "blue"
+         ],
+         "out": [
+          "I like blue"
+         ]
+        },
+        {
+         "in": [
+          "red"
+         ],
+         "out": [
+          "I like red"
+         ]
+        },
+        {
+         "in": [
+          "green"
+         ],
+         "out": [
+          "I like green"
+         ]
+        }
+       ],
+       "start": "INPUT Colour\nOUTPUT \"I like Colour\"",
+       "extra": [
+        "OUTPUT \"I like Colour\""
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "I like blue",
+      "code": "INPUT Colour\nOUTPUT \"I like \", Colour"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Colour was in speech marks. Now the value shows.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Welcome",
+     "task": "<p>Draw the whole program. It asks for a city. For Paris, it shows: Welcome to Paris.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT City\nOUTPUT \"Welcome to \", City",
+       "symbols": [
+        "terminator",
+        "input",
+        "output"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          "Paris"
+         ],
+         "out": [
+          "Welcome to Paris"
+         ]
+        },
+        {
+         "in": [
+          "Cairo"
+         ],
+         "out": [
+          "Welcome to Cairo"
+         ]
+        },
+        {
+         "in": [
+          "Lima"
+         ],
+         "out": [
+          "Welcome to Lima"
+         ]
+        }
+       ],
+       "extra": [
+        "OUTPUT \"Welcome to City\""
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Welcome",
+      "code": "INPUT City\nOUTPUT \"Welcome to \", City"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The input comes first. Then the program knows the city.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Match day",
+     "task": "<p>Draw the whole program. It asks for the home team, then the away team. For Reds and Blues, it shows: Reds plays Blues.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Home\nINPUT Away\nOUTPUT Home, \" plays \", Away",
+       "symbols": [
+        "terminator",
+        "input",
+        "output"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          "Reds",
+          "Blues"
+         ],
+         "out": [
+          "Reds plays Blues"
+         ]
+        },
+        {
+         "in": [
+          "Lions",
+          "Bears"
+         ],
+         "out": [
+          "Lions plays Bears"
+         ]
+        },
+        {
+         "in": [
+          "Stars",
+          "Suns"
+         ],
+         "out": [
+          "Stars plays Suns"
+         ]
+        }
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Match day",
+      "code": "INPUT Home\nINPUT Away\nOUTPUT Home, \" plays \", Away"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Two values go in, so there are two inputs.</li><li>One output can show a value, then text, then another value.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "variables-and-assignment",
+   "lesson": "variables",
+   "title": "Variables and assignment",
+   "intro": "<p>A <strong>variable</strong> is a box with a name. It keeps a value, such as a number or text. The value can change while the program runs.</p><p>There are two ways to put a value in a variable:</p><ul><li><strong>INPUT Score:</strong> the user types the value.</li><li><strong>Score ← 10:</strong> the program puts it in. This is an <strong>assignment</strong>. It goes in a rectangle.</li></ul><p>Say the arrow as “put into”: put 10 into Score.</p><p>A box has room for only one value. When a new value goes in, the old one is gone.</p>",
+   "terms": [
+    {
+     "term": "Variable",
+     "say": "A named box that keeps a value. The value can change.",
+     "eg": "Score"
+    },
+    {
+     "term": "Assignment",
+     "say": "Putting a value into a variable.",
+     "eg": "Score ← 10"
+    }
+   ],
+   "steps": [
+    "Choose a name that tells you what is in the box.",
+    "Write the name as one word, with no spaces.",
+    "Draw the arrow so that it points to the name.",
+    "Write the value on the right.",
+    "To change the value, use the same name again."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/variable-box.svg",
+     "alt": "A variable drawn as a box. The name on the box is Score. The value in the box is 10. A variable keeps one value.",
+     "height": 480
+    },
+    {
+     "src": "flowchart-course/assignment-parts.svg",
+     "alt": "The parts of Score ← 10. Score tells you which box. 10 tells you which value. The arrow means: put into. Say: put 10 into Score.",
+     "height": 480
+    },
+    {
+     "src": "flowchart-course/new-value.svg",
+     "alt": "Two boxes with the name Score. Before, the value is 10. After Score ← 15, the value is 15. The new value goes in and the old value is gone.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "a game score",
+    "intro": "<p>Press Play. After each symbol, look at the box called Score.</p>",
+    "watch": {
+     "name": "A game score",
+     "code": "Score ← 10\nOUTPUT Score\nScore ← 15\nOUTPUT Score",
+     "pick": "Input",
+     "tries": [
+      {
+       "label": "Run",
+       "in": []
+      }
+     ],
+     "scene": "score"
+    },
+    "explain": [
+     "Score ← 10: the box was empty, and now it has 10.",
+     "OUTPUT Score: the screen shows 10. The 10 also stays in the box.",
+     "Score ← 15: 15 goes in, and 10 is gone.",
+     "OUTPUT Score: the screen shows 15 under the 10. Old output does not change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "10 ← Score",
+     "why": "The arrow must point to the name of the box.",
+     "right": "Score ← 10"
+    },
+    {
+     "wrong": "High Score ← 10",
+     "why": "A variable name has no spaces.",
+     "right": "HighScore ← 10"
+    },
+    {
+     "wrong": "Score ← 10 in a parallelogram",
+     "why": "Nothing goes in from the user, and nothing shows.",
+     "right": "Score ← 10 in a rectangle"
+    }
+   ],
+   "remember": [
+    "A variable keeps one value at a time.",
+    "A new value replaces the old one."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One goal",
+     "task": "<p>Your team scores, but the program still shows 0. Add the missing process, so that it shows 1.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Goals ← 0\nGoals ← 1\nOUTPUT Goals",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          1
+         ]
+        }
+       ],
+       "start": "Goals ← 0\nOUTPUT Goals",
+       "extra": [
+        "Goals ← 2"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "One goal",
+      "code": "Goals ← 0\nGoals ← 1\nOUTPUT Goals"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The new value goes in before the output.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Too warm too soon",
+     "task": "<p>The heater begins at 20. The program must show 20, but it shows 25. Two boxes have changed places. Tap each wrong symbol and choose Delete. Then add it again in the right place.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Heat ← 20\nOUTPUT Heat\nHeat ← 25",
+       "symbols": [
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          20
+         ]
+        }
+       ],
+       "start": "Heat ← 20\nHeat ← 25\nOUTPUT Heat"
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Too warm too soon",
+      "code": "Heat ← 20\nOUTPUT Heat\nHeat ← 25"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The output must come before the new value.</li><li>Show 20 first. Then change it to 25.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Lend a pen",
+     "task": "<p>Draw the whole program. You have 12 pens. You lend one to a friend, so now you have 11. Show how many pens you have.</p>",
+     "starter": {
+      "flow": {
+       "answer": "Pens ← 12\nPens ← 11\nOUTPUT Pens",
+       "symbols": [
+        "terminator",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [],
+         "out": [
+          11
+         ]
+        }
+       ],
+       "extra": [
+        "OUTPUT \"Pens\""
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Lend a pen",
+      "code": "Pens ← 12\nPens ← 11\nOUTPUT Pens"
+     },
+     "explain": "<ul class=\"pc-points\"><li>It is the same box, so use the same name two times.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "input-process-and-output",
+   "lesson": "work-it-out",
+   "title": "Input, process, output",
+   "intro": "<p>Most programs have three parts. First, values go in. Then the program works with them. Last, it shows the answer.</p><p>The work is often a sum. The sign that tells the computer what to do is an <strong>operator</strong>:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Operator</th><th scope=\"col\">It means</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>+</td><td>add</td><td>9 + 3 is 12</td></tr><tr><td>-</td><td>take away</td><td>9 - 3 is 6</td></tr><tr><td>*</td><td>multiply</td><td>9 * 3 is 27</td></tr><tr><td>/</td><td>divide</td><td>9 / 3 is 3</td></tr></tbody></table></div><p>To read <strong>Answer ← Number * 2</strong>, begin on the right. Work out the sum. Then put the result into the box on the left.</p>",
+   "terms": [
+    {
+     "term": "Operator",
+     "say": "A sign that tells the computer what sum to do.",
+     "eg": "+ - * /"
+    }
+   ],
+   "steps": [
+    "Ask: what goes in? Draw an input for each value.",
+    "Ask: what is the sum? Draw a process and keep the result in a new variable.",
+    "Ask: what comes out? Draw an output with this variable.",
+    "Do the sum by hand for one number. Then run the program and compare."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/input-process-output.svg",
+     "alt": "A flowchart in three parts. Input: INPUT Number, 7 goes in. Process: Answer ← Number * 2, 7 * 2 = 14. Output: OUTPUT Answer, 14 comes out.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "the doubling machine",
+    "intro": "<p>Choose a number, or type your own number and press Go.</p>",
+    "watch": {
+     "name": "The doubling machine",
+     "code": "INPUT Number\nAnswer ← Number * 2\nOUTPUT Answer",
+     "pick": "Number",
+     "tries": [
+      {
+       "label": "7",
+       "in": [
+        7
+       ]
+      },
+      {
+       "label": "25",
+       "in": [
+        25
+       ]
+      }
+     ],
+     "scene": "double",
+     "own": "Number"
+    },
+    "explain": [
+     "INPUT Number: 7 goes into the box called Number.",
+     "The sum is Number * 2. Number is 7, so this is 7 * 2.",
+     "7 * 2 is 14. The 14 goes into Answer.",
+     "OUTPUT Answer: the screen shows 14."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Answer ← Number x 2",
+     "why": "A computer reads x as a name, not as multiply.",
+     "right": "Answer ← Number * 2"
+    },
+    {
+     "wrong": "Number * 2",
+     "why": "The result goes nowhere. No box keeps it.",
+     "right": "Answer ← Number * 2"
+    },
+    {
+     "wrong": "Each ← Friends / Sweets",
+     "why": "The numbers are the wrong way round.",
+     "right": "Each ← Sweets / Friends"
+    }
+   ],
+   "remember": [
+    "Input first, then process, then output.",
+    "Use * to multiply and / to divide."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Spider legs",
+     "task": "<p>One spider has 8 legs. The program has no sum. Add it between the two boxes.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Spiders\nLegs ← Spiders * 8\nOUTPUT Legs",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          8
+         ]
+        },
+        {
+         "in": [
+          3
+         ],
+         "out": [
+          24
+         ]
+        },
+        {
+         "in": [
+          10
+         ],
+         "out": [
+          80
+         ]
+        }
+       ],
+       "start": "INPUT Spiders\nOUTPUT Legs",
+       "extra": [
+        "Legs ← Spiders + 8"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Spider legs",
+      "code": "INPUT Spiders\nLegs ← Spiders * 8\nOUTPUT Legs"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Multiply the number of spiders by 8.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Next birthday",
+     "task": "<p>Draw the whole program. You type your age. It shows how old you will be on your next birthday.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Age\nNextAge ← Age + 1\nOUTPUT NextAge",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          11
+         ],
+         "out": [
+          12
+         ]
+        },
+        {
+         "in": [
+          13
+         ],
+         "out": [
+          14
+         ]
+        },
+        {
+         "in": [
+          40
+         ],
+         "out": [
+          41
+         ]
+        }
+       ],
+       "extra": [
+        "NextAge ← Age * 1"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Next birthday",
+      "code": "INPUT Age\nNextAge ← Age + 1\nOUTPUT NextAge"
+     },
+     "explain": "<ul class=\"pc-points\"><li>You will be one year older, so add 1.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Deal the cards",
+     "task": "<p>Draw the whole program. Type the number of cards, then the number of players. It shows how many cards each player gets. 20 cards and 4 players gives 5.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Cards\nINPUT Players\nEach ← Cards / Players\nOUTPUT Each",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          20,
+          4
+         ],
+         "out": [
+          5
+         ]
+        },
+        {
+         "in": [
+          52,
+          2
+         ],
+         "out": [
+          26
+         ]
+        },
+        {
+         "in": [
+          30,
+          5
+         ],
+         "out": [
+          6
+         ]
+        }
+       ],
+       "extra": [
+        "Each ← Players / Cards"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Deal the cards",
+      "code": "INPUT Cards\nINPUT Players\nEach ← Cards / Players\nOUTPUT Each"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Share means divide. The cards come first.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "the-purpose-of-a-flowchart",
+   "lesson": "what-does-it-do",
+   "title": "The purpose of a flowchart",
+   "intro": "<p>The <strong>purpose</strong> of a flowchart is what it is for. It is the whole job in one sentence.</p><p>Do not list the steps. “It inputs a number and multiplies it by 60” is a list. “It changes minutes into seconds” is the purpose.</p><p>The names of the variables are clues. Real numbers help too. Put them in and see what comes out.</p>",
+   "terms": [
+    {
+     "term": "Purpose",
+     "say": "What a flowchart is for.",
+     "eg": "It works out the area of a rectangle."
+    }
+   ],
+   "steps": [
+    "Look at the inputs. What goes in?",
+    "Look at the processes. What is the sum?",
+    "Look at the outputs. What comes out?",
+    "Try it with real numbers.",
+    "Say the whole job. Begin with “It works out”, “It shows” or “It changes”."
+   ],
+   "example": {
+    "title": "a mystery flowchart",
+    "intro": "<p>What is this flowchart for? Run it, then read the answer.</p>",
+    "watch": {
+     "name": "Another mystery flowchart",
+     "code": "INPUT Minutes\nSeconds ← Minutes * 60\nOUTPUT Seconds",
+     "pick": "Minutes",
+     "tries": [
+      {
+       "label": "2",
+       "in": [
+        2
+       ]
+      },
+      {
+       "label": "5",
+       "in": [
+        5
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "Minutes go in.",
+     "The sum multiplies them by 60. There are 60 seconds in one minute.",
+     "Seconds come out. 2 gives 120.",
+     "So the purpose is: it changes minutes into seconds."
+    ]
+   },
+   "watch": {
+    "name": "Two inputs and one sum",
+    "code": "INPUT Length\nINPUT Width\nArea ← Length * Width\nOUTPUT Area",
+    "pick": "Garden",
+    "tries": [
+     {
+      "label": "5, 3",
+      "in": [
+       5,
+       3
+      ]
+     },
+     {
+      "label": "10, 2",
+      "in": [
+       10,
+       2
+      ]
+     }
+    ],
+    "scene": "area"
+   },
+   "mistakes": [
+    {
+     "wrong": "It multiplies two numbers",
+     "why": "This tells you a step, not the job.",
+     "right": "It works out the area of a rectangle"
+    },
+    {
+     "wrong": "It is a flowchart with 6 symbols",
+     "why": "This tells you what it looks like.",
+     "right": "Say what you can use it for"
+    },
+    {
+     "wrong": "A ← B * C",
+     "why": "These names give no clues.",
+     "right": "Area ← Length * Width"
+    }
+   ],
+   "remember": [
+    "The purpose is the whole job, not a list of the steps.",
+    "Try real numbers to see what a flowchart does."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Weeks and days",
+     "task": "<p>The purpose is to change weeks into days. But the sum is wrong! Tap it, then tap the right words.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Weeks\nDays ← Weeks * 7\nOUTPUT Days",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          7
+         ]
+        },
+        {
+         "in": [
+          2
+         ],
+         "out": [
+          14
+         ]
+        },
+        {
+         "in": [
+          10
+         ],
+         "out": [
+          70
+         ]
+        }
+       ],
+       "start": "INPUT Weeks\nDays ← Weeks / 7\nOUTPUT Days",
+       "extra": [
+        "Days ← Weeks / 7",
+        "Days ← Weeks + 7"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Weeks and days",
+      "code": "INPUT Weeks\nDays ← Weeks * 7\nOUTPUT Days"
+     },
+     "explain": "<ul class=\"pc-points\"><li>One week has 7 days, so multiply by 7.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Seats in a hall",
+     "task": "<p>Draw it from its purpose. It works out how many seats a hall has. Type the number of rows, then the seats in one row. 10 rows of 12 gives 120.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Rows\nINPUT Seats\nTotal ← Rows * Seats\nOUTPUT Total",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          10,
+          12
+         ],
+         "out": [
+          120
+         ]
+        },
+        {
+         "in": [
+          5,
+          5
+         ],
+         "out": [
+          25
+         ]
+        },
+        {
+         "in": [
+          1,
+          8
+         ],
+         "out": [
+          8
+         ]
+        }
+       ],
+       "extra": [
+        "Total ← Rows + Seats"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Seats in a hall",
+      "code": "INPUT Rows\nINPUT Seats\nTotal ← Rows * Seats\nOUTPUT Total"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Every row has the same number of seats, so multiply.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Metres and centimetres",
+     "task": "<p>Draw it from its purpose. It changes metres into centimetres. There are 100 centimetres in one metre.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Metres\nCentimetres ← Metres * 100\nOUTPUT Centimetres",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          100
+         ]
+        },
+        {
+         "in": [
+          3
+         ],
+         "out": [
+          300
+         ]
+        },
+        {
+         "in": [
+          12
+         ],
+         "out": [
+          1200
+         ]
+        }
+       ],
+       "extra": [
+        "Centimetres ← Metres / 100"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Metres and centimetres",
+      "code": "INPUT Metres\nCentimetres ← Metres * 100\nOUTPUT Centimetres"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Metres go in and centimetres come out. Multiply by 100.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "bugs-and-tests",
+   "lesson": "find-the-mistake",
+   "title": "Bugs and tests",
+   "intro": "<p>A <strong>bug</strong> is a mistake in a program. To find one, you <strong>test</strong> the program. You choose an input when you already know the answer, and you compare.</p><p>Look in three places first:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Check</th><th scope=\"col\">Ask</th></tr></thead><tbody><tr><td>Order</td><td>Does every variable have a value before you use it?</td></tr><tr><td>Symbols</td><td>Are input and output in parallelograms? Are sums in rectangles?</td></tr><tr><td>Arrows</td><td>Does every symbol lead on to the next one?</td></tr></tbody></table></div><p>Sometimes the run does not stop, but the answer is wrong. Then look at the sum: is the operator right?</p>",
+   "terms": [
+    {
+     "term": "Bug",
+     "say": "A mistake in a program.",
+     "eg": "OUTPUT in a rectangle"
+    },
+    {
+     "term": "Test",
+     "say": "Running a program to check that the answer is right.",
+     "eg": "Input 7, expect 14"
+    }
+   ],
+   "steps": [
+    "Choose a number. Work out the answer by hand.",
+    "Run the program with this number.",
+    "Compare. If the answers are not the same, there is a bug.",
+    "Check the order, the symbols, the arrows and the sum.",
+    "Put it right. Then test again, with two or three numbers."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/wrong-symbol.svg",
+     "alt": "Two drawings side by side. Wrong: OUTPUT Answer is in a rectangle. Right: OUTPUT Answer is in a parallelogram.",
+     "height": 360
+    }
+   ],
+   "example": {
+    "title": "the sum comes too early",
+    "intro": "<p>Press Play. The run stops at the bug.</p>",
+    "watch": {
+     "name": "The sum comes too early",
+     "code": "Answer ← Number * 2\nINPUT Number\nOUTPUT Answer",
+     "pick": "Input",
+     "tries": [
+      {
+       "label": "7",
+       "in": [
+        7
+       ]
+      }
+     ],
+     "scene": "double",
+     "stuck": true
+    },
+    "explain": [
+     "The first box is a sum with Number.",
+     "Nobody has typed a value yet, so the box called Number is empty.",
+     "The run stops, and the message says which variable has no value.",
+     "Put it right: move INPUT Number above the sum."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Test it one time only",
+     "why": "2 + 2 and 2 * 2 are both 4, so 2 hides the bug.",
+     "right": "Test it with 2, 7 and 25"
+    },
+    {
+     "wrong": "Run it and trust the screen",
+     "why": "You do not know if the answer is right.",
+     "right": "Work out the answer by hand first"
+    },
+    {
+     "wrong": "Change many boxes at once",
+     "why": "You cannot see which change helped.",
+     "right": "Change one thing, then test again"
+    }
+   ],
+   "remember": [
+    "Give a variable a value before you use it.",
+    "Check the order, the symbols and the arrows."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change from the shop",
+     "task": "<p>You have 10 and the price is 3. The program must show 7, but it shows 13. Find the bug and put it right.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Money\nINPUT Price\nLeft ← Money - Price\nOUTPUT Left",
+       "symbols": [
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          10,
+          3
+         ],
+         "out": [
+          7
+         ]
+        },
+        {
+         "in": [
+          5,
+          5
+         ],
+         "out": [
+          0
+         ]
+        },
+        {
+         "in": [
+          20,
+          1
+         ],
+         "out": [
+          19
+         ]
+        }
+       ],
+       "start": "INPUT Money\nINPUT Price\nLeft ← Money + Price\nOUTPUT Left",
+       "extra": [
+        "Left ← Money + Price"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Change from the shop",
+      "code": "INPUT Money\nINPUT Price\nLeft ← Money - Price\nOUTPUT Left"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The operator was +. To find what is left, take away.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A box of eggs",
+     "task": "<p>One symbol has the wrong shape. Tap it and choose Delete. Then tap START and add the right symbol.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Boxes\nEggs ← Boxes * 6\nOUTPUT Eggs",
+       "symbols": [
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          6
+         ]
+        },
+        {
+         "in": [
+          2
+         ],
+         "out": [
+          12
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          30
+         ]
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 150,
+          "y": 26
+         },
+         {
+          "id": 2,
+          "type": "process",
+          "text": "INPUT Boxes",
+          "x": 150,
+          "y": 118
+         },
+         {
+          "id": 3,
+          "type": "process",
+          "text": "Eggs ← Boxes * 6",
+          "x": 150,
+          "y": 210
+         },
+         {
+          "id": 4,
+          "type": "io",
+          "text": "OUTPUT Eggs",
+          "x": 150,
+          "y": 302
+         },
+         {
+          "id": 5,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 150,
+          "y": 394
+         }
+        ],
+        "lines": [
+         {
+          "id": 100,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 101,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 3,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 102,
+          "from": 3,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 103,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 5,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       }
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "A box of eggs",
+      "code": "INPUT Boxes\nEggs ← Boxes * 6\nOUTPUT Eggs"
+     },
+     "explain": "<ul class=\"pc-points\"><li>INPUT Boxes was in a rectangle. It goes in a parallelogram.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Half a number",
+     "task": "<p>Two bugs! The sum comes too early, and it is the wrong sum. Delete the sum. Then add the right one in the right place. For 10, you should see 5.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Number\nHalf ← Number / 2\nOUTPUT Half",
+       "symbols": [
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          10
+         ],
+         "out": [
+          5
+         ]
+        },
+        {
+         "in": [
+          4
+         ],
+         "out": [
+          2
+         ]
+        },
+        {
+         "in": [
+          50
+         ],
+         "out": [
+          25
+         ]
+        }
+       ],
+       "start": "Half ← Number * 2\nINPUT Number\nOUTPUT Half",
+       "extra": [
+        "Half ← Number * 2"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Half a number",
+      "code": "INPUT Number\nHalf ← Number / 2\nOUTPUT Half"
+     },
+     "explain": "<ul class=\"pc-points\"><li>First give Number a value. Then use it.</li><li>Half means divide by 2.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "plan-a-program",
+   "lesson": "pizza-party",
+   "title": "Plan a program",
+   "intro": "<p>Some problems need more than one sum. Do the problem by hand first. Then turn each sum into a process.</p><p><strong>Problem:</strong> You have 3 pizzas and 4 people. Each pizza has 8 slices. How many slices does each person get?</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Question</th><th scope=\"col\">By hand</th><th scope=\"col\">In the flowchart</th></tr></thead><tbody><tr><td>How many slices are there?</td><td>3 * 8 = 24</td><td>Slices ← Pizzas * 8</td></tr><tr><td>How many for each person?</td><td>24 / 4 = 6</td><td>Share ← Slices / People</td></tr></tbody></table></div>",
+   "steps": [
+    "Read the problem to the end.",
+    "Do it by hand with small numbers.",
+    "Write down what goes in and what comes out.",
+    "Turn each sum into a process, in the same order.",
+    "Test it with the numbers that you used."
+   ],
+   "example": {
+    "title": "pizza party",
+    "intro": "<p>Press Next symbol to draw it.</p>",
+    "grow": {
+     "name": "Pizza party",
+     "code": "INPUT Pizzas\nINPUT People\nSlices ← Pizzas * 8\nShare ← Slices / People\nOUTPUT Share",
+     "why": [
+      "Every flowchart begins with START.",
+      "The first value that goes in: how many pizzas?",
+      "The second value: how many people?",
+      "First sum. Each pizza has 8 slices, so multiply by 8.",
+      "Second sum. Share the slices, so divide by the number of people. Slices has a value now, so you can use it.",
+      "Show the answer.",
+      "Test it: 3 pizzas and 4 people give 6."
+     ]
+    },
+    "explain": [
+     "Two values go in, so there are two inputs.",
+     "There are two sums, so there are two processes.",
+     "The second sum uses the result of the first. The order matters.",
+     "One value comes out, so there is one output."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Share ← People / Slices",
+     "why": "This shares the people, not the slices.",
+     "right": "Share ← Slices / People"
+    },
+    {
+     "wrong": "The second sum comes first",
+     "why": "Slices has no value yet, so the run stops.",
+     "right": "Do the sums in order"
+    },
+    {
+     "wrong": "Test it with 1 pizza and 8 people",
+     "why": "8 / 8 is 1 both ways round, so it hides a bug.",
+     "right": "Also test 3 pizzas and 4 people"
+    }
+   ],
+   "remember": [
+    "Test your flowchart with a sum that you can already do."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Cups of juice",
+     "task": "<p>Draw the whole program. One bottle fills 5 cups. Type the number of bottles. It shows the number of cups.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Bottles\nCups ← Bottles * 5\nOUTPUT Cups",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          5
+         ]
+        },
+        {
+         "in": [
+          4
+         ],
+         "out": [
+          20
+         ]
+        },
+        {
+         "in": [
+          10
+         ],
+         "out": [
+          50
+         ]
+        }
+       ],
+       "extra": [
+        "Cups ← Bottles / 5"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Cups of juice",
+      "code": "INPUT Bottles\nCups ← Bottles * 5\nOUTPUT Cups"
+     },
+     "explain": "<ul class=\"pc-points\"><li>One input, one sum and one output.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Museum tickets",
+     "task": "<p>Draw the whole program. An adult pays 10 dollars and a child pays 1 dollar. Type the adults, then the children. 2 adults and 3 children pay 23.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Adults\nINPUT Children\nCost ← Adults * 10\nTotal ← Cost + Children\nOUTPUT Total",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          2,
+          3
+         ],
+         "out": [
+          23
+         ]
+        },
+        {
+         "in": [
+          1,
+          0
+         ],
+         "out": [
+          10
+         ]
+        },
+        {
+         "in": [
+          4,
+          6
+         ],
+         "out": [
+          46
+         ]
+        }
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Museum tickets",
+      "code": "INPUT Adults\nINPUT Children\nCost ← Adults * 10\nTotal ← Cost + Children\nOUTPUT Total"
+     },
+     "explain": "<ul class=\"pc-points\"><li>First work out the cost for the adults.</li><li>Then add 1 dollar for each child. That is the same as adding the number of children.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Beads for bracelets",
+     "task": "<p>Draw the whole program. One bag has 20 beads. Type the bags, then the friends. It shows how many beads each friend gets. 3 bags and 4 friends gives 15.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Bags\nINPUT Friends\nBeads ← Bags * 20\nEach ← Beads / Friends\nOUTPUT Each",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          3,
+          4
+         ],
+         "out": [
+          15
+         ]
+        },
+        {
+         "in": [
+          1,
+          2
+         ],
+         "out": [
+          10
+         ]
+        },
+        {
+         "in": [
+          5,
+          10
+         ],
+         "out": [
+          10
+         ]
+        }
+       ],
+       "extra": [
+        "Each ← Friends / Beads"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Beads for bracelets",
+      "code": "INPUT Bags\nINPUT Friends\nBeads ← Bags * 20\nEach ← Beads / Friends\nOUTPUT Each"
+     },
+     "explain": "<ul class=\"pc-points\"><li>It works like the pizza party: multiply first, then divide.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

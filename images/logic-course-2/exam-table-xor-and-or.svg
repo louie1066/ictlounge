@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The truth table for X = (A XOR B) AND (B OR C), one colour for each column. Column P, A XOR B: 0, 0, 1, 1, 1, 1, 0, 0. Column Q, B OR C: 0, 1, 1, 1, 0, 1, 1, 1. Column X, P AND Q: 0, 0, 1, 1, 0, 1, 0, 0.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fill in one column at a time</text>
+  <rect x="14" y="106" width="47" height="40" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="133.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <rect x="61" y="106" width="47" height="40" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="133.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <rect x="108" y="106" width="47" height="40" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="133.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <rect x="155" y="106" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="133.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">P</text>
+  <rect x="202" y="106" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="133.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Q</text>
+  <rect x="249" y="106" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="133.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
+  <rect x="14" y="146" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="173.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="61" y="146" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="173.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="108" y="146" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="173.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="155" y="146" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="173.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="202" y="146" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="173.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="249" y="146" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="173.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="14" y="186" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="213.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="61" y="186" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="213.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="108" y="186" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="213.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="155" y="186" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="213.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="202" y="186" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="213.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="249" y="186" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="213.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="14" y="226" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="253.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="61" y="226" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="253.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="108" y="226" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="253.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="155" y="226" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="253.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="202" y="226" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="253.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="249" y="226" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="253.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="14" y="266" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="293.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="61" y="266" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="293.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="108" y="266" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="293.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="155" y="266" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="293.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="202" y="266" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="293.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="249" y="266" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="293.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="14" y="306" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="333.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="61" y="306" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="333.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="108" y="306" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="333.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="155" y="306" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="333.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="202" y="306" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="333.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="249" y="306" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="333.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="14" y="346" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="373.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="61" y="346" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="373.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="108" y="346" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="373.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="155" y="346" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="373.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="202" y="346" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="373.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="249" y="346" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="373.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="14" y="386" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="413.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="61" y="386" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="413.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="108" y="386" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="413.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <rect x="155" y="386" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="413.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="202" y="386" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="413.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="249" y="386" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="413.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="14" y="426" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="37.5" y="453.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="61" y="426" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84.5" y="453.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="108" y="426" width="47" height="40" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="131.5" y="453.2" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="155" y="426" width="47" height="40" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <text x="178.5" y="453.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="202" y="426" width="47" height="40" fill="#fef3c7" stroke="#475569" stroke-width="2"/>
+  <text x="225.5" y="453.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="249" y="426" width="47" height="40" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="272.5" y="453.2" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <circle cx="178" cy="82" r="16" fill="#6d28d9"/>
+  <text x="178" y="90" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <rect x="310" y="106" width="316" height="80" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="336" cy="146" r="16" fill="#6d28d9"/>
+  <text x="336" y="154" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="360" y="140" font-size="21" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Column P</text>
+  <text x="360" y="168" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A XOR B</text>
+  <circle cx="226" cy="82" r="16" fill="#b45309"/>
+  <text x="226" y="90" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <rect x="310" y="194" width="316" height="80" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="336" cy="234" r="16" fill="#b45309"/>
+  <text x="336" y="242" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="360" y="228" font-size="21" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Column Q</text>
+  <text x="360" y="256" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">B OR C</text>
+  <circle cx="272" cy="82" r="16" fill="#1d4ed8"/>
+  <text x="272" y="90" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <rect x="310" y="282" width="316" height="80" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="336" cy="322" r="16" fill="#1d4ed8"/>
+  <text x="336" y="330" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="360" y="316" font-size="21" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Column X</text>
+  <text x="360" y="344" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">P AND Q</text>
+</svg>

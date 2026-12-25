@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A value can be missing, empty or filled in</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Missing or empty?</text>
+  <text x="150" y="88" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The address</text>
+  <text x="382" y="88" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">isset</text>
+  <text x="536" y="88" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The value</text>
+  <rect x="16" y="102" width="608" height="100" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="34" y="116" width="240" height="40" rx="20" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="154.0" y="143" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">index.php</text>
+  <text x="382" y="145" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <text x="536" y="145" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">none</text>
+  <text x="34" y="186" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Nothing was sent.</text>
+  <rect x="16" y="214" width="608" height="100" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="34" y="228" width="240" height="40" rx="20" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="154.0" y="255" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">?game=</text>
+  <text x="382" y="257" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <text x="536" y="257" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">""</text>
+  <text x="34" y="298" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">The box was empty.</text>
+  <rect x="16" y="326" width="608" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="34" y="340" width="240" height="40" rx="20" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="154.0" y="367" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">?game=Maze</text>
+  <text x="382" y="369" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <text x="536" y="369" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Maze"</text>
+  <text x="34" y="410" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">The visitor typed Maze.</text>
+  <text x="320" y="462" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With ?? "" the first two are the same: an empty text.</text>
+</svg>

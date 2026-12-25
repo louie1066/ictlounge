@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Slide 4 moves up and becomes slide 2. A number that you typed in a text box still says 4, and that is wrong. A real slide number changes by itself and says 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Slide 4 moves up. What happens to its number?</text>
+  <rect x="16" y="58" width="608" height="196" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="46" cy="90" r="17" fill="#b91c1c"/>
+  <path d="M39 83l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>
+  <text x="76" y="98" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A number in a text box stays the same.</text>
+  <rect x="60" y="120" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="150" y="176" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="222" y="212" font-size="26" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">4</text>
+  <text x="150" y="243" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slide 4 of the talk</text>
+  <rect x="380" y="120" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="470" y="176" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <text x="542" y="212" font-size="26" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">4</text>
+  <text x="470" y="243" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Now it is slide 2</text>
+  <path d="M262 170H360" fill="none" stroke="#1d4ed8" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="16" y="264" width="608" height="196" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="46" cy="296" r="17" fill="#15803d"/>
+  <path d="M38 296l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <text x="76" y="304" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A real slide number changes by itself.</text>
+  <rect x="60" y="326" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="150" y="382" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="222" y="418" font-size="26" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">4</text>
+  <text x="150" y="449" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slide 4 of the talk</text>
+  <rect x="380" y="326" width="180" height="101" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="470" y="382" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After</text>
+  <text x="542" y="418" font-size="26" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">2</text>
+  <text x="470" y="449" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Now it is slide 2</text>
+  <path d="M262 376H360" fill="none" stroke="#1d4ed8" stroke-width="6" marker-end="url(#a)"/>
+</svg>

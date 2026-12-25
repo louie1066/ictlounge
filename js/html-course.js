@@ -1002,10 +1002,16 @@
     // Markdown Basic (data-course="markdown-course", read by js/md-run.js): the code is page.md. Run turns it into a page for the same
     // preview (scripts stay off: sandbox=""). Extra parts: a Page / HTML switch over the preview, a Show spaces button, and long lines wrap.
     var MDC = kit.course === "markdown-course" && !!window.MdRun, MR = window.MdRun;
-    var root = el("div", "ce py pc-editor pc-editor--html" + (MDC ? " hc-md ce--wrap" : "") + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
+    // PHP Basic (data-course="php-course", run by js/php-run.js and js/php-worker.js): the code is index.php. Run sends it through real PHP in
+    // a Web Worker. The preview has two views: Page (how it looks) and HTML sent (what the server sends). A Stop button ends a run, and PHP
+    // (4 MB) downloads once, when the first editor of the page comes into view.
+    // PHP and SQL ("php-course-2") is the same, with a shop database for the code to open and a third view, Database: the tables after the run.
+    var PHPC = /^php-course(-2)?$/.test(kit.course) && !!window.PhpRun, PR = window.PhpRun, DBC = PHPC && kit.course === "php-course-2";
+    if (DBC && !PR.hasShop) { PR.hasShop = true; PR.database({ "shop.db": "../files/sql-course/shop-small.db" + ((/\?.*$/.exec((document.querySelector("script[src*='php-run.js']") || {}).src || "") || [""])[0]) }); }
+    var root = el("div", "ce py pc-editor pc-editor--html" + (MDC ? " hc-md ce--wrap" : "") + (PHPC ? " hc-php" : "") + (DBC ? " hc-db" : "") + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
     // File tabs: opts.files holds the other files of the website ({ "styles.css": "...", "about.html": "..." }); opts.code is the
     // main page. files is null for a page on its own (every HTML Course 1 editor).
-    var mainName = opts.main || (MDC ? "page.md" : SQLC ? "query.sql" : JSC && !PAGEJS ? "script.js" : "index.html");
+    var mainName = opts.main || (MDC ? "page.md" : PHPC ? "index.php" : SQLC ? "query.sql" : JSC && !PAGEJS ? "script.js" : "index.html");
     var files = null, cur = mainName, previewPage = mainName;
     if (opts.files && Object.keys(opts.files).length) {
       files = {};
@@ -1023,6 +1029,7 @@
     }
     function isCss(name) { return /\.css$/i.test(name); }
     function isJs(name) { return /\.js$/i.test(name); }
+    function isPhp(name) { return /\.php$/i.test(name); }
     function storeKey(name) { return name === mainName ? opts.taskId : opts.taskId + "|" + name; }
 
     // Buttons
@@ -1032,7 +1039,7 @@
     runBtn.title = SQLC ? "Run your query and show the result table" : JSC && !PAGEJS ? "Run your code and show its output in the console" : "Show your page in the preview";
     bar.appendChild(runBtn);
     var stopBtn = null;
-    if (JSC) {
+    if (JSC || PHPC) {
       stopBtn = el("button", "quiz-button pdf-secondary hc-stopbtn", "■ Stop");
       stopBtn.type = "button";
       stopBtn.hidden = true;
@@ -1059,7 +1066,7 @@
     picLabel.htmlFor = picInput.id;
     picLabel.title = "Choose a picture from this device to use in your page";
     var PIC_CODE = MDC ? /!\[|<img\b/i : /<img\b/i;
-    var wantsPictures = !!(opts.task && opts.task.pictures) || (!JSC && PIC_CODE.test(opts.code || ""));
+    var wantsPictures = !!(opts.task && opts.task.pictures) || (!JSC && !PHPC && PIC_CODE.test(opts.code || ""));
     picLabel.hidden = !wantsPictures;
     bar.appendChild(picInput);
     bar.appendChild(picLabel);
@@ -1070,14 +1077,14 @@
       submitBtn.type = "button";
       saveBtn = el("button", "quiz-button pdf-secondary", "Save");
       saveBtn.type = "button";
-      saveBtn.title = SQLC ? "Save your query as a .sql file on this device" : JSC ? "Save your code as a .js file on this device" : MDC ? "Save your Markdown as a .md file on this device" : "Save your page as an .html file on this device";
+      saveBtn.title = PHPC ? "Save your code as a .php file on this device" : SQLC ? "Save your query as a .sql file on this device" : JSC ? "Save your code as a .js file on this device" : MDC ? "Save your Markdown as a .md file on this device" : "Save your page as an .html file on this device";
       fileInput = el("input", "visually-hidden py-fileinput");
       fileInput.type = "file";
       fileInput.id = "hc-file-" + n;
-      fileInput.accept = MDC ? ".md,.markdown,.txt,text/markdown,text/plain" : SQLC ? ".sql,.txt,text/plain" : JSC ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain";
+      fileInput.accept = PHPC ? ".php,.txt,text/plain" : MDC ? ".md,.markdown,.txt,text/markdown,text/plain" : SQLC ? ".sql,.txt,text/plain" : JSC ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain";
       var upLabel = el("label", "quiz-button pdf-secondary py-open", "Upload");
       upLabel.htmlFor = fileInput.id;
-      upLabel.title = MDC ? "Open a .md file from this device" : SQLC ? "Open a .sql file from this device" : JSC ? "Open a .js file from this device" : "Open an .html file from this device";
+      upLabel.title = PHPC ? "Open a .php file from this device" : MDC ? "Open a .md file from this device" : SQLC ? "Open a .sql file from this device" : JSC ? "Open a .js file from this device" : "Open an .html file from this device";
       bar.appendChild(submitBtn);
       bar.appendChild(saveBtn);
       bar.appendChild(fileInput);
@@ -1149,7 +1156,7 @@
     var pre = el("pre", "ce-highlight");
     pre.setAttribute("aria-hidden", "true");
     var area = el("textarea", "ce-area");
-    area.setAttribute("aria-label", MDC ? (isTask ? "Your Markdown" : "Example Markdown") : SQLC ? (isTask ? "Your SQL query" : "Example SQL query") : JSC ? (isTask ? "Your JavaScript code" : "Example JavaScript code") : isTask ? "Your HTML code" : "Example HTML code");
+    area.setAttribute("aria-label", PHPC ? (isTask ? "Your PHP code" : "Example PHP code") : MDC ? (isTask ? "Your Markdown" : "Example Markdown") : SQLC ? (isTask ? "Your SQL query" : "Example SQL query") : JSC ? (isTask ? "Your JavaScript code" : "Example JavaScript code") : isTask ? "Your HTML code" : "Example HTML code");
     function labelArea() { if (files) { area.setAttribute("aria-label", (isTask ? "Your code: " : "Example code: ") + cur); } }
     ["spellcheck", "autocomplete", "autocapitalize", "autocorrect"].forEach(function (a) { area.setAttribute(a, a === "spellcheck" ? "false" : "off"); });
     area.setAttribute("wrap", MDC ? "soft" : "off");
@@ -1309,8 +1316,8 @@
     }
     var frameWrap = el("div", "hc-framewrap");
     frameWrap.appendChild(frame);
-    var mdHtml = null;
-    if (MDC) {   // Page | HTML: the finished page, or the HTML the Markdown made
+    var mdHtml = null, dbBox = null;
+    if (MDC || PHPC) {   // Page | HTML: the finished page, or the HTML that the Markdown or the PHP made
       mdHtml = el("pre", "hc-mdhtml");
       mdHtml.id = "hc-mdhtml-" + n;
       mdHtml.tabIndex = 0;
@@ -1320,7 +1327,16 @@
       var viewBar = el("div", "hc-filetabs hc-mdviews");
       viewBar.setAttribute("role", "tablist");
       viewBar.setAttribute("aria-label", "What the preview shows");
-      var views = [["Page", frame], ["See the HTML", mdHtml]].map(function (v, k) {
+      if (DBC) {
+        dbBox = el("div", "hc-mdhtml hc-dbbox");
+        dbBox.id = "hc-dbbox-" + n;
+        dbBox.hidden = true;
+        dbBox.setAttribute("role", "tabpanel");
+        dbBox.setAttribute("aria-labelledby", "hc-mdview-" + n + "-2");
+        dbBox.appendChild(el("p", "hc-sqlnote", "Press Run. Then this shows the tables in the database."));
+        frameWrap.appendChild(dbBox);
+      }
+      var views = [["Page", frame], [PHPC ? "HTML sent" : "See the HTML", mdHtml]].concat(DBC ? [["Database", dbBox]] : []).map(function (v, k) {
         var b = el("button", "hc-filetab", v[0]);
         b.type = "button";
         b.id = "hc-mdview-" + n + "-" + k;
@@ -1337,6 +1353,111 @@
       mdHtml.setAttribute("aria-labelledby", views[1][0].id);
       previewHead.appendChild(viewBar);
     }
+    // PHP Basic, pages with a form: a pretend browser. Its address bar is part of the preview, and Send in the page runs the PHP file that
+    // the form names, with the values (js/php-run.js, part 4). It shows as soon as the code has a form or uses $_GET or $_POST
+    var webBar = null, webAddr = null, webBack = null, webPost = null, webOn = false, webAt = null, webPast = [];
+    if (PHPC) {
+      webBar = el("form", "hc-web");
+      webBar.hidden = true;
+      webBar.setAttribute("aria-label", "Pretend browser");
+      webBack = webButton("←", "Back", function () { if (webPast.length) { openPage(webPast.pop(), true); } });
+      webBack.disabled = true;
+      webButton("↻", "Reload this page", function () { openPage(webAt || webStart(), true); });
+      var webBox = el("label", "hc-web-box");
+      webBox.appendChild(el("span", "visually-hidden", "Address: "));
+      webBox.appendChild(el("span", "hc-web-host", PR.web.host + "/"));
+      webAddr = el("input", "hc-web-addr");
+      webAddr.type = "text";
+      webAddr.autocomplete = "off";
+      webAddr.spellcheck = false;
+      webAddr.setAttribute("autocapitalize", "off");
+      webAddr.setAttribute("autocorrect", "off");
+      webAddr.setAttribute("enterkeyhint", "go");
+      webAddr.value = opts.address || opts.task && opts.task.address || mainName;
+      webBox.appendChild(webAddr);
+      webBar.appendChild(webBox);
+      var webGo = el("button", "hc-web-btn", "Go");
+      webGo.type = "submit";
+      webBar.appendChild(webGo);
+      webBar.addEventListener("submit", function (e) { e.preventDefault(); kit.closeKeyboard(); openPage(PR.web.address(webAddr.value)); });
+      previewBox.appendChild(webBar);
+      webPost = el("p", "hc-web-post");   // goes under the page
+      webPost.hidden = true;
+      wantWeb();
+    }
+    function webButton(sign, name, fn) {
+      var b = el("button", "hc-web-btn", sign);
+      b.type = "button";
+      b.title = name;
+      b.setAttribute("aria-label", name);
+      b.addEventListener("click", fn);
+      webBar.appendChild(b);
+      return b;
+    }
+    function webStart() { return PR.web.address(opts.address || opts.task && opts.task.address || mainName); }
+    function wantWeb() {   // once it shows, it stays
+      var all = files || {};
+      webOn = webOn || !!opts.address || !!(opts.task && opts.task.address) || [opts.code, area && area.value].concat(Object.keys(all).map(function (k) { return all[k]; })).some(function (t) { return /<form\b|\$_(GET|POST|REQUEST)\b/i.test(t || ""); });
+      webBar.hidden = !webOn;
+      root.classList.toggle("hc-has-web", webOn);
+      return webOn;
+    }
+    // Shows where the pretend browser is: the address, Back, and the values that were sent with POST
+    function drawWeb() {
+      webAddr.value = webAt.file + (webAt.query ? "?" + webAt.query : "");
+      webBack.disabled = !webPast.length;
+      webPost.hidden = webAt.method !== "POST";
+      webPost.textContent = "";
+      if (webPost.hidden) { return; }
+      webPost.appendChild(el("strong", null, "Sent with POST: "));
+      var sent = Array.from(new URLSearchParams(webAt.body));
+      if (!sent.length) { webPost.appendChild(document.createTextNode("nothing")); }
+      sent.forEach(function (f, k) {
+        var v = f[1].replace(/\s+/g, " ");
+        webPost.appendChild(document.createTextNode(k ? ", " : ""));
+        webPost.appendChild(el("code", null, f[0] + "=" + (v.length > 30 ? v.slice(0, 28) + "…" : v)));
+      });
+    }
+    // Opens a page of the pretend website, as a link or a form does. stay: Back and Reload do not add to the list of visited pages
+    function openPage(to, stay) {
+      if (phpBusy || !to) { return; }
+      if (to.outside) { say("That address is on another website. The pretend browser opens only the pages of this example.", true); return; }
+      if (!stay && webAt) { webPast.push(webAt); }
+      say("");
+      startPhp(function (r) { phpSaid(r, showHelp()); }, to, true);
+    }
+    // Phones and tablets: scrolls the page so the form starts just under the site header while the visitor types in it. If the box is
+    // further down than the free space, it scrolls on until the box is above the keyboard, with room for the next line.
+    // A keyboard can take a second or more to open, so this waits for the screen to change size, not for a fixed time.
+    var typeAt = null, typeTimer = null;   // typeAt: the lower edge of the box with the cursor, or null
+    function showTyping(bottom) {
+      typeAt = bottom;
+      clearTimeout(typeTimer);
+      if (typeAt !== null) { typeSoon(); }
+    }
+    function typeSoon() {
+      if (typeAt === null) { return; }
+      clearTimeout(typeTimer);
+      typeTimer = setTimeout(function () { if (typeScroll()) { typeTimer = setTimeout(typeScroll, 700); } }, 200);   // the second time: the browser's own scrolling can stop the first
+    }
+    function typeScroll() {
+      if (typeAt === null || !kit.keyboardOpen()) { return false; }
+      var vv = window.visualViewport, header = document.querySelector(".site-header"), box = frame.getBoundingClientRect();
+      var top = Math.max(vv ? vv.offsetTop : 0, header ? header.getBoundingClientRect().bottom : 0) + 6, end = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      var by = Math.max(box.top - top, box.top + Math.min(typeAt + 56, box.height) - end);
+      if (Math.abs(by) > 8) { window.scrollBy({ top: by, behavior: kit.REDUCE ? "auto" : "smooth" }); }
+      return true;
+    }
+    if (PHPC) {
+      window.addEventListener("resize", typeSoon);
+      if (window.visualViewport) { window.visualViewport.addEventListener("resize", typeSoon); }
+    }
+    function heard(d) {   // the visitor pressed Send, clicked a link or started to type in the preview
+      if ("typing" in d) { showTyping(d.typing ? Number(d.bottom) || 0 : null); return; }
+      showTyping(null);
+      openPage(d.form ? PR.web.sending(webAt, String(d.method), String(d.action), d.fields) : PR.web.address(d.href, webAt));
+    }
+
     var cover = el("p", "hc-cover");   // "Press Run" before the first run, then "Loading..." for a moment after each Run
     frameWrap.appendChild(cover);
     var widthRow = null, widthNote = null, shownWidth = 0;
@@ -1357,6 +1478,7 @@
       widthRow.appendChild(widthNote);
     }
     previewBox.appendChild(frameWrap);
+    if (webPost) { previewBox.appendChild(webPost); }
     // CSS Basic: the hover hint (shown while the CSS has a :hover rule) and the Goal preview (a task's finished page, to match)
     var hoverHint = null, hoverOver = "the part you styled";
     if (CSSC) {
@@ -1435,7 +1557,8 @@
       }
     }
     if (!JSC || PAGEJS) {
-      previewBox.appendChild(el("p", "hc-preview-note", MDC ? "This is your Markdown as a finished page. Press ▶ Run to see your latest changes."
+      previewBox.appendChild(el("p", "hc-preview-note", PHPC ? "Page is how it looks in a browser. HTML sent is what the server sends." + (DBC ? " Database shows the tables after your code has run." : "") + (webOn ? " You can fill in the form and send it: nothing leaves this device." : "")
+        : MDC ? "This is your Markdown as a finished page. Press ▶ Run to see your latest changes."
         : "This is how a browser shows your page. Press ▶ Run to see your latest code."));
       if (conBlock) { previewBox.appendChild(conBlock); }
       outWrap.appendChild(previewBox);
@@ -1459,7 +1582,48 @@
       dataBox.setAttribute("aria-live", "polite");
       mount.appendChild(dataBox);
     }
+    // PHP Basic: the download of PHP, above the editor. It shows only while PHP downloads, or when that failed
+    var phpBox = null, phpBusy = false, phpLast = null;
+    if (PHPC) {
+      phpBox = el("div", "hc-sqldata hc-phpdata");
+      phpBox.hidden = true;
+      mount.appendChild(phpBox);
+      PR.watch(drawPhp);
+    }
     mount.appendChild(root);
+    if (PHPC) {   // a lesson with no code on the screen downloads nothing
+      if (window.IntersectionObserver) {
+        var seen = new IntersectionObserver(function (list) { if (list.some(function (x) { return x.isIntersecting; })) { seen.disconnect(); if (PR.state().state === "none") { PR.load(); } } });
+        seen.observe(root);
+      } else { PR.load(); }
+    }
+    function drawPhp(st) {
+      var bad = st.state === "failed", busy = st.state === "loading" && st.total > 0;
+      phpBox.hidden = !bad && !busy;
+      phpBox.classList.toggle("is-err", bad);
+      if (busy) {
+        var bar3 = phpBox.querySelector("progress"), pct = Math.min(100, Math.round(st.loaded / st.total * 100));
+        if (!bar3) {
+          phpBox.textContent = "";
+          phpBox.appendChild(el("p", "hc-sqldata-text"));
+          bar3 = el("progress", "hc-sqldata-bar");
+          bar3.max = 100;
+          bar3.setAttribute("aria-label", "Download progress");
+          phpBox.appendChild(bar3);
+          phpBox.appendChild(el("p", "hc-sqldata-note", "This happens once. Your browser keeps PHP for next time. You can read on while you wait."));
+        }
+        phpBox.firstChild.textContent = "Downloading PHP: " + mb(st.loaded) + " of " + mb(st.total);
+        bar3.value = pct;
+      }
+      if (bad) {
+        phpBox.textContent = "";
+        phpBox.appendChild(el("p", "hc-sqldata-text is-err", st.message));
+        var retry = el("button", "quiz-button hc-sqldata-go", "Try again");
+        retry.type = "button";
+        retry.addEventListener("click", function () { PR.load(); });
+        phpBox.appendChild(retry);
+      }
+    }
     function mb(bytes) { return (bytes / 1048576).toFixed(1) + " MB"; }
     function drawData(st) {
       if (!dataBox) { return; }
@@ -1491,7 +1655,7 @@
     var errorLines = [];
     function paint() {
       if (MDC) { countRows(); }
-      pre.innerHTML = (MDC ? MR.colour(area.value, showSpaces) : SQLC ? SR.colour(area.value) : isCss(cur) ? colourCss(area.value) : isJs(cur) ? colourJs(area.value) : colourHtml(area.value)) + "\n";
+      pre.innerHTML = (isPhp(cur) && PHPC ? PR.colour(area.value, colourHtml) : MDC ? MR.colour(area.value, showSpaces) : SQLC ? SR.colour(area.value) : isCss(cur) ? colourCss(area.value) : isJs(cur) ? colourJs(area.value) : colourHtml(area.value)) + "\n";
       var count = area.value.split("\n").length, nums = [];
       for (var i = 1; i <= count; i++) { nums.push(errorLines.indexOf(i) !== -1 ? "<span class=\"py-errline\">" + i + "</span>" : String(i)); if (rows) { nums[i - 1] += "\n".repeat(rows[i - 1] - 1); } }
       gutter.innerHTML = nums.join("\n");
@@ -1542,6 +1706,7 @@
         var indent = /^[ \t]*/.exec(before)[0];
         var open = /<([a-z][a-z0-9]*)\b[^>]*>\s*$/i.exec(before);
         if (MDC) { open = null; }
+        if (PHPC && isPhp(cur) && /[{([]\s*$/.test(before)) { indent += "  "; }
         if (isJs(cur) || isCss(cur) || SQLC) { open = null; if (/[{([]\s*$/.test(before)) { indent += "  "; } }
         if (open && VOID.indexOf(open[1].toLowerCase()) === -1 && !/\/>\s*$/.test(before) &&
             !new RegExp("</" + open[1] + "\\s*>", "i").test(before)) { indent += "  "; }
@@ -1575,7 +1740,7 @@
       if (hoverHint) { hoverHint.hidden = !/:hover\b/i.test(files ? Object.keys(files).map(function (k) { return files[k]; }).join("\n") : area.value); }
     }
     area.addEventListener("input", function () {
-      if (picLabel.hidden && PIC_CODE.test(area.value)) { picLabel.hidden = false; }
+      if (picLabel.hidden && !PHPC && PIC_CODE.test(area.value)) { picLabel.hidden = false; }
       if (errorLines.length) { errorLines = []; }
       paint();
       runNext(true);
@@ -1664,7 +1829,7 @@
       area.scrollTop = 0;
       labelArea();
       tabBar.querySelectorAll(".hc-filetab").forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-file") === cur ? "true" : "false"); });
-      if (fileInput) { fileInput.accept = isCss(cur) ? ".css,text/css,text/plain" : isJs(cur) ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain"; }
+      if (fileInput) { fileInput.accept = isPhp(cur) ? ".php,.txt,text/plain" : isCss(cur) ? ".css,text/css,text/plain" : isJs(cur) ? ".js,.txt,text/javascript,text/plain" : ".html,.htm,.txt,text/html,text/plain"; }
       applyLock();
       paint();
     }
@@ -1757,6 +1922,7 @@
 
     // Shows the Check your code box (at most 4 problems, the first gets "Show me line N"). Returns the number of problems.
     function showHelp() {
+      if (PHPC) { return showPhpHelp(); }
       if (SQLC) { return showSqlHelp(); }
       if (JSC) { return showJsHelp(); }
       if (MDC) { return showMdHelp(); }
@@ -1802,6 +1968,80 @@
       return fixes.length;
     }
 
+    /* ---------- PHP Basic: running index.php (js/php-run.js) ---------- */
+    // One PHP runs for the whole page, so a second editor waits for its turn. done() is called once the page is showing
+    // to: the page to open in the pretend browser (with no "to", the page in its address bar)
+    // visit: a page opened with Send, a link, Go, Back or Reload. It keeps the files that the site has saved (file_put_contents). Run starts with none
+    function startPhp(done, to, visit) {
+      clearTimeout(runTimer);
+      syncFiles();
+      var site = getSite(), job = { files: site, main: mainName };
+      if (wantWeb()) {
+        to = to || PR.web.address(webAddr.value) || webStart();
+        if (to.outside) { to = webStart(); }
+        webAt = to;
+        drawWeb();
+        job = { files: site, main: to.file, query: to.query, body: to.body, method: to.method, keep: !!visit && PR.disk === root };
+        if (!has(site, to.file)) {   // what a real server answers
+          finished({ html: "<h1>Not Found</h1><p>The server has no file with the name " + escapeHtml(to.file) + ".</p>", errors: [], ended: "", ms: 0, missing: to.file });
+          return;
+        }
+      }
+      var ready = PR.state().state === "ready";
+      if (!ready) { cover.classList.remove("is-loading"); cover.textContent = "Getting PHP ready. Your code runs as soon as it is here."; cover.hidden = false; }
+      function finished(r) {
+        phpBusy = false;
+        phpLast = r;
+        stopBtn.hidden = true;
+        cover.classList.remove("is-loading");
+        if (r.ended === "engine" || r.ended === "stopped" && !hasRun) { cover.textContent = PRESS; cover.hidden = false; } else { cover.hidden = true; }
+        if (r.ended !== "engine") {
+          hasRun = true;
+          runNext(false);
+          PR.show(frame, r.html, webOn ? heard : null);
+          if (r.html) { mdHtml.innerHTML = colourHtml(r.html); } else { mdHtml.textContent = "(nothing was sent)"; }
+          if (dbBox && !r.ended && !r.missing) { PR.showDb(dbBox, r.db); }
+        }
+        done(r);
+      }
+      if (!PR.run(job, finished)) { cover.hidden = true; submitDone(); say("Another example is still running. Wait a moment, then try again.", true); return; }
+      PR.disk = root;   // whose saved files PHP has now: another example's files are never kept
+      phpBusy = true;
+      stopBtn.hidden = false;
+    }
+    function submitDone() { if (submitBtn) { submitBtn.disabled = false; } }
+    // The yellow box for PHP: why the run was ended, or the errors PHP found, or tips for mistakes that give no error (not counted)
+    function showPhpHelp() {
+      var r = phpLast || { errors: [] }, site = getSite(), list = [], tips = false, open = webOn && webAt ? webAt.file : mainName;   // open: the page that ran
+      if (r.ended) { if (r.ended !== "stopped" && r.ended !== "engine") { list = [{ line: 0, html: PR.ENDED[r.ended] }].concat(PR.tips(site[open], undefined, true, site).slice(0, 2)).map(inOpen); } }
+      else if (r.missing) { list = [{ line: 0, html: "This site has no file with the name <code>" + escapeHtml(r.missing) + "</code>. Check the address, or the <code>action</code> of the form." }]; }
+      else if (r.errors.length) { list = PR.help(r.errors, site, r.db); }
+      else { list = PR.tips(site[open], r.html, false, site, webOn && webAt, r.db).slice(0, 3).map(inOpen); tips = true; }
+      function inOpen(p) { p.file = p.file || open; return p; }
+      helpList.textContent = "";
+      errorLines = tips ? [] : list.filter(function (p) { return (p.file || mainName) === cur; }).map(function (p) { return p.line; }).filter(Boolean);
+      paint();
+      help.hidden = !list.length;
+      list.forEach(function (p) {
+        var li = el("li");
+        li.innerHTML = (p.line ? "<strong>" + escapeHtml((files ? (p.file || mainName) + ", line " : "Line ") + p.line) + ":</strong> " : "") + (tips ? "Tip: " : "") + p.html;
+        helpList.appendChild(li);
+      });
+      var first = list.filter(function (p) { return p.line; })[0];
+      gotoBtn.hidden = !first;
+      if (first) {
+        gotoBtn.textContent = "Show me line " + first.line;
+        gotoBtn.setAttribute("data-line", first.line);
+        gotoBtn.setAttribute("data-file", files ? first.file || mainName : "");
+      }
+      return tips ? 0 : list.length;
+    }
+    function phpSaid(r, count) {
+      if (r.ended === "engine") { say(r.message, true); }
+      else if (r.ended) { say(PR.ENDED[r.ended], r.ended !== "stopped"); }
+      else { say(count ? "PHP found " + (count === 1 ? "a mistake" : count + " mistakes") + ". Read the yellow box." : "Your page is showing in the preview.", !!count); }
+    }
+
     /* ---------- JavaScript Basic: running script.js (js/js-run.js) ---------- */
     var jsRun = null, jsLines = [], jsErr = null;
     function jsCode() { syncFiles(); return files ? files["script.js"] || "" : area.value; }
@@ -1812,6 +2052,7 @@
     }
     function buildPage(html) { return buildPreview(html, files, pictures); }
     function stopJs(quiet) {
+      if (PHPC) { if (phpBusy) { PR.stop(); } return; }
       if (SQLC) { if (sqlBusy) { SR.stop(); } stopBtn.hidden = true; return; }
       if (jsRun) { jsRun.stop(); jsRun = null; }
       stopBtn.hidden = true;
@@ -2091,14 +2332,32 @@
     if (stopBtn) {
       stopBtn.addEventListener("click", function () {
         stopJs(false);
+        if (PHPC) { return; }   // the run's own ending has said it
         say("Stopped.");
       });
     }
 
     var RUN_WAIT = 700;   // ms of "Loading..." before the page shows and the screen glides to it
     function run() {
+      if (phpBusy) { return; }
       var typing = kit.keyboardOpen();
       typing = kit.closeKeyboard() || typing;
+      if (PHPC) {
+        clearTimeout(runTimer);
+        cover.textContent = "";
+        cover.appendChild(el("span", "hc-dots", "Loading"));
+        cover.classList.add("is-loading");
+        cover.hidden = false;
+        say("");
+        runTimer = setTimeout(function () {
+          startPhp(function (r) {
+            var count = showHelp();
+            phpSaid(r, count);
+            kit.reveal(count ? help : previewBox, typing);
+          });
+        }, RUN_WAIT);
+        return;
+      }
       if (JSC) {
         stopJs(true);
         clearTimeout(runTimer);
@@ -2137,10 +2396,21 @@
     if (isTask) {
       var checkItems = mount.parentNode.querySelectorAll("[data-pc-check]");
       submitBtn.addEventListener("click", function () {
+        if (phpBusy) { return; }
         var typing = kit.keyboardOpen();
         typing = kit.closeKeyboard() || typing;
         checkItems.forEach(function (li) { li.classList.remove("is-pass", "is-fail"); var m = li.querySelector(".pc-check-msg"); if (m) { m.remove(); } });
         submitBtn.disabled = true;   // a style check draws the page first, which takes a moment
+        if (PHPC) {   // run the page (shown as for Run), then mark the HTML it sent and the code
+          if (webOn) { webPast = []; }
+          startPhp(function (r) {
+            var phpCount = showHelp();
+            if (r.ended === "stopped" || r.ended === "engine") { submitDone(); phpSaid(r, phpCount); return; }
+            result.hidden = true;
+            PR.mark(opts.task.checks || [], { files: getSite(), main: mainName }, r, runChecks, function (marks) { PR.disk = null; showMarks(marks, phpCount, typing); });   // the checks saved files of their own
+          }, wantWeb() ? webStart() : null);
+          return;
+        }
         if (JSC) {   // run the code (shown as for Run), then mark: console checks from that run, page checks on hidden copies of the page
           startJs(function () {
             var jsCount = showHelp(), checks = opts.task.checks || [];
@@ -2179,6 +2449,7 @@
         else { kit.reveal(result, typing); }
       }
       resetBtn.addEventListener("click", function () {
+        if (webOn) { webPast = []; webAt = webStart(); drawWeb(); }
         if (files) {
           beforeReset = getSite();
           var start = {};
@@ -2208,7 +2479,7 @@
       saveBtn.addEventListener("click", function () {
         if (files && Object.keys(getSite()).length > 1) { downloadZip(); return; }   // two or more files: one ZIP folder
         var saveName = files ? cur : opts.fileName;
-        var url = URL.createObjectURL(new Blob([area.value], { type: MDC ? "text/markdown" : SQLC ? "text/plain" : isCss(cur) ? "text/css" : isJs(cur) ? "text/javascript" : "text/html" }));
+        var url = URL.createObjectURL(new Blob([area.value], { type: PHPC ? "text/plain" : MDC ? "text/markdown" : SQLC ? "text/plain" : isCss(cur) ? "text/css" : isJs(cur) ? "text/javascript" : "text/html" }));
         var a = document.createElement("a");
         a.href = url;
         a.download = saveName;
@@ -2216,7 +2487,8 @@
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-        say(MDC ? "Saved as " + opts.fileName + " in your downloads. Open it with any text editor, or with an app that reads Markdown."
+        say(PHPC ? "Saved as " + saveName + " in your downloads. Open it with a code editor. A web server with PHP can run it."
+            : MDC ? "Saved as " + opts.fileName + " in your downloads. Open it with any text editor, or with an app that reads Markdown."
             : SQLC ? "Saved as " + opts.fileName + " in your downloads. Open it with any text editor, or with a database program such as DB Browser for SQLite."
             : JSC ? "Saved as " + opts.fileName + " in your downloads. Open it in a code editor, or paste it into the HTML, CSS and JavaScript Editor tool."
             : "Saved as " + opts.fileName + " in your downloads. Double-click it to open your page in a browser.");
@@ -2225,7 +2497,7 @@
         var file = fileInput.files && fileInput.files[0];
         fileInput.value = "";
         if (!file) { return; }
-        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (MDC ? " .md" : SQLC ? " .sql" : isCss(cur) ? " .css" : isJs(cur) ? " .js" : "n .html") + " file smaller than 500 KB.", true); return; }
+        if (file.size > 500 * 1024) { say("That file is too big. Choose a" + (isPhp(cur) ? " .php" : MDC ? " .md" : SQLC ? " .sql" : isCss(cur) ? " .css" : isJs(cur) ? " .js" : "n .html") + " file smaller than 500 KB.", true); return; }
         var reader = new FileReader();
         reader.onload = function () {
           setCode(String(reader.result).replace(/\r\n?/g, "\n"));
@@ -2384,7 +2656,7 @@
         a.click();
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-        say("Saved my-website.zip in your downloads, with " + entries.length + " files in one folder. Unzip it and double-click " + mainName + " to open your website.");
+        say("Saved my-website.zip in your downloads, with " + entries.length + " files in one folder. " + (PHPC ? "A web server with PHP can run it." : "Unzip it and double-click " + mainName + " to open your website."));
       });
     }
 

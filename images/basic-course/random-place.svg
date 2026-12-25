@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>INT (RND*22) gives a row from 0 to 21, and INT (RND*32) gives a column from 0 to 31. No +1 is needed, because rows and columns start at 0. Beside it, a black screen with stars in random places.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A random place on the screen</text>
+  <rect x="330" y="84" width="290" height="226" rx="10" fill="#1e293b"/>
+  <rect x="338" y="92" width="274" height="210" fill="#cdcdcd"/>
+  <rect x="348" y="102" width="254" height="190" fill="#000000"/>
+  <circle cx="375" cy="147" r="2.6" fill="#ffffff"/>
+  <circle cx="414" cy="122" r="2.6" fill="#ffffff"/>
+  <circle cx="461" cy="163" r="2.6" fill="#ffffff"/>
+  <circle cx="508" cy="139" r="2.6" fill="#ffffff"/>
+  <circle cx="563" cy="180" r="2.6" fill="#ffffff"/>
+  <circle cx="391" cy="204" r="2.6" fill="#ffffff"/>
+  <circle cx="438" cy="229" r="2.6" fill="#ffffff"/>
+  <circle cx="485" cy="213" r="2.6" fill="#ffffff"/>
+  <circle cx="539" cy="245" r="2.6" fill="#ffffff"/>
+  <circle cx="578" cy="221" r="2.6" fill="#ffffff"/>
+  <circle cx="368" cy="262" r="2.6" fill="#ffffff"/>
+  <circle cx="469" cy="270" r="2.6" fill="#ffffff"/>
+  <circle cx="524" cy="196" r="2.6" fill="#ffffff"/>
+  <circle cx="422" cy="180" r="2.6" fill="#ffffff"/>
+  <circle cx="570" cy="122" r="2.6" fill="#ffffff"/>
+  <circle cx="500" cy="254" r="2.6" fill="#ffffff"/>
+  <rect x="20" y="84" width="290" height="106" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="124" font-size="27" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INT (RND*22)</text>
+  <text x="165" y="166" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a row: 0 to 21</text>
+  <rect x="20" y="204" width="290" height="106" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="165" y="244" font-size="27" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INT (RND*32)</text>
+  <text x="165" y="286" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a column: 0 to 31</text>
+  <text x="320" y="368" font-size="26" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Do not add 1 here.</text>
+  <text x="320" y="406" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rows and columns start at 0.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without Shift, dragging a corner can turn a circle into an egg. With the Shift key down, the circle stays a circle</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shift keeps the shape</text>
+  <rect x="20" y="60" width="290" height="330" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="98" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Drag a corner</text>
+  <path transform="translate(120 116)" d="M0 45A45 45 0 0 1 90 45A45 45 0 0 1 0 45Z" fill="#7fa3b3" stroke="#0a3041" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path transform="translate(55.0 252)" d="M0 48A110 48 0 0 1 220 48A110 48 0 0 1 0 48Z" fill="#156082" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="55.0" y="252" width="220" height="96" fill="none" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="55" cy="252" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="165" cy="252" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="275" cy="252" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="275" cy="300" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="275" cy="348" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="165" cy="348" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="55" cy="348" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="55" cy="300" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <rect x="330" y="60" width="290" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="98" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hold Shift and drag</text>
+  <path transform="translate(430 116)" d="M0 45A45 45 0 0 1 90 45A45 45 0 0 1 0 45Z" fill="#7fa3b3" stroke="#0a3041" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <path transform="translate(400.0 226)" d="M0 75A75 75 0 0 1 150 75A75 75 0 0 1 0 75Z" fill="#156082" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="400.0" y="226" width="150" height="150" fill="none" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="400" cy="226" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="475" cy="226" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="550" cy="226" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="550" cy="301" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="550" cy="376" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="475" cy="376" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="400" cy="376" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <circle cx="400" cy="301" r="6" fill="#ffffff" stroke="#3f4a59" stroke-width="2.5"/>
+  <text x="165" y="380" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It can become an egg</text>
+  <rect x="420" y="406" width="110" height="48" rx="8" fill="#b7472a"/>
+  <rect x="420" y="402" width="110" height="48" rx="8" fill="#fde8e1" stroke="#b7472a" stroke-width="2"/>
+  <text x="475.0" y="433.0" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shift</text>
+  <text x="320" y="434" font-size="22" text-anchor="end" fill="#1e293b" xml:space="preserve">A circle stays a circle with</text>
+</svg>

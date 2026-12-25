@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
   <title>One formula in the top cell of a column. A blue line and an arrow show that it fills all five cells</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s361" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.61" markerHeight="3.61" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="480" height="340" fill="#ffffff"/>
   <text x="240" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One formula, many cells</text>
   <rect x="40" y="54" width="400" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
   <text x="240" y="88" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">=B2:B6*C2:C6</text>
-  <path d="M240 108V126" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M240 108V126" fill="none" stroke="#475569" stroke-width="4.5" marker-end="url(#a-s361)"/>
   <rect x="150" y="134" width="180" height="37" fill="#fde68a" stroke="#9db8cb" stroke-width="1.5"/>
   <text x="240.0" y="160.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">36</text>
   <rect x="150" y="171" width="180" height="37" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>

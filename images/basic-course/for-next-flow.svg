@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>FOR n=1 TO 5 sets n to 1. The lines in the middle run. NEXT n adds 1 and goes back while n is 5 or less. After 5, BASIC goes on to the line after NEXT.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How FOR and NEXT work</text>
+  <rect x="30" y="80" width="270" height="190" rx="8" fill="#0b1220"/>
+  <text x="52" y="127.0" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">FOR</tspan><tspan fill="#f8fafc"> n=1 </tspan><tspan fill="#f0abfc">TO</tspan><tspan fill="#f8fafc"> 5</tspan></text>
+  <text x="52" y="163.25" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> n</tspan></text>
+  <text x="52" y="199.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">NEXT</tspan><tspan fill="#f8fafc"> n</tspan></text>
+  <text x="52" y="235.75" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">40</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#86efac">"Done"</tspan></text>
+  <rect x="370" y="76" width="240" height="60" rx="30" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="490" y="114" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Start: n is 1</text>
+  <path d="M490 138V162" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="370" y="172" width="240" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="490" y="210" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Show n</text>
+  <path d="M490 234V258" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="370" y="268" width="240" height="84" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="490" y="302" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Add 1 to n.</text>
+  <text x="490" y="332" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is it 5 or less?</text>
+  <path d="M370 310H336V202H360" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
+  <text x="300" y="300" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <path d="M490 354V390" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="520" y="382" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="370" y="400" width="240" height="54" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="490" y="435" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Show Done</text>
+  <rect x="40" y="330" width="250" height="100" rx="12" fill="#1e293b"/>
+  <rect x="50" y="340" width="230" height="80" rx="4" fill="#ffffff"/>
+  <text x="165" y="372" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1, 2, 3, 4, 5</text>
+  <text x="165" y="408" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">then Done</text>
+</svg>

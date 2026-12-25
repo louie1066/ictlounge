@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>NULL is an empty value. Of three customers, Ava has no city, so her city is NULL. WHERE city IS NULL finds Ava. WHERE city = NULL finds no rows at all</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s406" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.06" markerHeight="4.06" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NULL: an empty value</text>
   <rect x="100" y="56" width="320" height="160" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
@@ -19,18 +19,13 @@
   <path d="M100 136H420" stroke="#cbd5e1" stroke-width="1.5"/>
   <path d="M100 176H420" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="450" y="158" font-size="19" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">nothing stored</text>
-  <path d="M446 152H428" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M446 152H428" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="20" y="236" width="290" height="40" rx="10" fill="#0b1220"/>
-  <text x="34" y="262.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
-  <text x="102.4" y="262.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">city </text>
-  <text x="159.4" y="262.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">IS NULL</text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8 182.2 193.6 205.0 216.4 227.8" y="262.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">WHERE </tspan><tspan fill="#e2e8f0">city </tspan><tspan fill="#93c5fd">IS NULL</tspan></text>
   <rect x="20" y="290" width="290" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="165" y="328" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">finds Ava</text>
   <rect x="330" y="236" width="290" height="40" rx="10" fill="#0b1220"/>
-  <text x="344" y="262.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE </text>
-  <text x="412.4" y="262.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">city </text>
-  <text x="469.4" y="262.0" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= </text>
-  <text x="492.2" y="262.0" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NULL</text>
+  <text x="344.0 355.4 366.8 378.2 389.6 401.0 412.4 423.8 435.2 446.6 458.0 469.4 480.8 492.2 503.6 515.0 526.4" y="262.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">WHERE </tspan><tspan fill="#e2e8f0">city </tspan><tspan fill="#e2e8f0">= </tspan><tspan fill="#93c5fd">NULL</tspan></text>
   <rect x="330" y="290" width="290" height="60" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
   <text x="475" y="328" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">finds no rows</text>
   <rect x="20" y="376" width="600" height="88" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>

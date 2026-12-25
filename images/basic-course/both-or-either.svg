@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table with two tests. When x is 5, x&gt;0 is true and x&lt;30 is true, so AND is true. When x is -1, x&gt;0 is false and x&lt;30 is true, so AND is false. When x is 5, x&lt;0 is false and x&gt;30 is false, so OR is false. When x is -1, x&lt;0 is true and x&gt;30 is false, so OR is true.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND needs both. OR needs one.</text>
+  <rect x="20" y="70" width="600" height="46" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="90" y="102" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">x</text>
+  <text x="230" y="102" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">x&gt;0</text>
+  <text x="390" y="102" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">x&lt;30</text>
+  <text x="540" y="102" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AND</text>
+  <rect x="20" y="116" width="600" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="90" y="154" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <text x="230" y="153" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <text x="390" y="153" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="480" y="123" width="120" height="42" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="540" y="153" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="20" y="172" width="600" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="90" y="210" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-1</text>
+  <text x="230" y="209" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <text x="390" y="209" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="480" y="179" width="120" height="42" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="540" y="209" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="20" y="260" width="600" height="46" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="90" y="292" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">x</text>
+  <text x="230" y="292" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">x&lt;0</text>
+  <text x="390" y="292" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">x&gt;30</text>
+  <text x="540" y="292" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">OR</text>
+  <rect x="20" y="306" width="600" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="90" y="344" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">5</text>
+  <text x="230" y="343" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <text x="390" y="343" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <rect x="480" y="313" width="120" height="42" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="540" y="343" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <rect x="20" y="362" width="600" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="90" y="400" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">-1</text>
+  <text x="230" y="399" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <text x="390" y="399" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <rect x="480" y="369" width="120" height="42" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="540" y="399" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <text x="320" y="454" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The last column is the answer of the whole test.</text>
+</svg>

@@ -659,6 +659,78 @@
       when("L", dot(294, 26, 16, "#fde047", 'stroke="#a16207" stroke-width="2.5"') + word(294, 32, "L", 17)) + when("!L", dot(294, 26, 16, "#ffffff") + word(294, 32, "L", 17, "#64748b")) + tag(294, 100, "J") + tag(48, 128, "M")
   };
 
+  // The pirate's toucan in its cage. A blanket can cover the top half of the cage
+  function sailor(x, y) { return line("M" + (x - 13) + " " + (y + 44) + "V" + (y + 22) + "q0 -8 13 -8t13 8V" + (y + 44) + "Z", INK, 2.5, "#ffffff") + line("M" + (x - 12) + " " + (y + 26) + "h24M" + (x - 12) + " " + (y + 34) + "h24", "#2563eb", 4) + dot(x, y, 14, "#fcd9b6") + line("M" + (x - 15) + " " + (y - 5) + "h30l-3 -12h-24z", INK, 2, "#ffffff") + eyes(x, y + 2, 5) + oval(x, y + 8, 4, 3, INK, NONE); }
+  function toucan(awake) {
+    return line("M150 88L140 108L152 102Z", INK, 2, "#111827") + oval(160, 74, 15, 21, "#111827") + oval(163, 64, 9, 10, "#fef9c3", NONE) + (awake ? line("M166 54q34 -12 40 14q-16 -6 -38 2z", INK, 2, "#f97316") + line("M168 70q14 0 22 8q-16 4 -24 -4z", INK, 2, "#ea580c") + dot(161, 57, 6, "#ffffff") + dot(162, 57, 2.6, INK, NONE) :
+      line("M164 60q28 0 28 26q-14 -14 -30 -14z", INK, 2, "#f97316") + line("M154 59q5 4 10 0", "#38bdf8", 3)) + line("M154 94v8M164 94v8", "#0284c7", 3);
+  }
+  SCENES.toucan = {
+    say: { B: ["The cage has no blanket.", "A blanket is on the cage."], C: ["There is no cat.", "A cat is there."], S: ["There is no sailor.", "A sailor is there."], X: ["SQUAWK! The toucan is awake.", "Zzz. The toucan sleeps."] },
+    art: sky("#bae6fd", "#b45309") + line("M0 116H320M54 116V140M140 116V140M226 116V140", "#78350f", 2) + dot(292, 22, 12, "#facc15", 'stroke="#ca8a04" stroke-width="2"') + line("M160 4V14", INK, 4) + line("M112 114V52Q112 14 160 14T208 52V114Z", INK, 3, "#f8fafc") + line("M118 102H202", "#92400e", 5) +
+      either("X", moves("wobble", toucan(true)), toucan(false)) + line("M128 114V34M144 114V20M176 114V20M192 114V34", "#64748b", 2) + when("B", line("M106 66V50Q108 8 160 8T214 50V66q-9 8 -18 0t-18 0t-18 0t-18 0t-18 0t-18 0Z", INK, 2.5, "#a855f7") + star(136, 40, 6) + star(160, 26, 6) + star(184, 42, 6)) + rect(104, 112, 112, 8, "#475569", 'rx="3" stroke="' + INK + '" stroke-width="2"') +
+      either("X", word(248, 48, "SQUAWK!", 16, "#b91c1c"), word(228, 78, "z", 14) + word(240, 68, "z", 18) + word(254, 56, "Z", 23)) + when("C", blackCat(52, 100)) + when("S", sailor(284, 70)) + tag(92, 24, "B") + tag(20, 128, "C") + tag(302, 128, "S")
+  };
+
+  // Lola the llama. You stand on the left and can wear a silly hat. The two snacks are in front of her
+  SCENES.llama = {
+    say: { A: ["Lola gets no apple.", "Lola gets an apple."], C: ["Lola gets no carrot.", "Lola gets a carrot."], H: ["You wear no hat.", "You wear a silly hat."], X: ["Lola is calm. You stay dry.", "Splat! Lola spits at you."] },
+    art: sky("#e0f2fe", "#65a30d") + line("M0 116L70 70L130 116ZM190 116L262 56L320 104V116Z", "#64748b", 2, "#cbd5e1") + person(64, 64, "#f97316", "#7c2d12") + when("H", line("M44 54H84L76 48L72 22Q64 14 56 22L52 48Z", INK, 2, "#ec4899") + line("M53 44H75", "#facc15", 5) + line("M70 20q12 -18 16 -4", "#22c55e", 4)) + either("X", line("M59 72q5 4 10 0", INK, 2), oval(64, 74, 3, 4, INK)) +
+      line("M236 100V122M250 100V122M276 100V122M290 100V122", INK, 10) + line("M236 100V122M250 100V122M276 100V122M290 100V122", "#fef3c7", 6) + line("M296 78q12 -2 10 12", INK, 8) + line("M296 78q12 -2 10 12", "#fef3c7", 4) + line("M228 104Q222 78 232 72V36q0 -10 12 -10t12 10V68Q300 62 300 84Q302 106 290 106Z", INK, 2.5, "#fef3c7") + line("M236 28l-2 -16l9 13M248 26l3 -15l5 16", INK, 2, "#fef3c7") + oval(230, 42, 14, 10, "#fef3c7") + dot(242, 34, 2.4, INK, NONE) +
+      either("X", line("M218 45q6 4 12 1", INK, 2), line("M236 28l10 3", INK, 3) + oval(220, 46, 4, 4, INK)) + rect(250, 78, 34, 14, "#ef4444", 'rx="3" stroke="' + INK + '" stroke-width="2"') + word(267, 89, "LOLA", 11, "#ffffff") +
+      when("X", moves("wobble", oval(192, 52, 13, 7, "#86efac") + oval(158, 58, 11, 6, "#86efac") + oval(126, 63, 8, 5, "#86efac")) + line("M80 62q12 -6 16 4q-2 12 -14 8q-8 -4 -2 -12z", "#15803d", 2, "#86efac") + word(116, 40, "SPLAT!", 16, "#166534")) +
+      when("A", dot(150, 104, 10, "#ef4444") + line("M150 94q1 -6 5 -8", "#78350f", 3)) + when("C", line("M176 98L206 104L178 110Z", INK, 2, "#f97316") + line("M176 104l-10 -6M176 104h-11M176 104l-9 6", "#16a34a", 3)) + tag(150, 128, "A") + tag(190, 128, "C") + tag(24, 40, "H")
+  };
+
+  // The volcano with its siren. G shakes the ground, L is high lava, S is smoke
+  SCENES.volcano = {
+    say: { G: ["The ground is still.", "The ground shakes."], L: ["The lava is low.", "The lava is high."], S: ["There is no smoke.", "There is smoke."], X: ["The siren is quiet. The goat eats grass.", "WEE-OO! The goat runs away."] },
+    art: sky("#fef3c7", "#4d7c0f") + when("S", oval(150, 18, 26, 13, "#94a3b8") + oval(126, 12, 20, 10, "#cbd5e1") + oval(176, 10, 22, 11, "#cbd5e1")) + line("M56 116L122 38H178L244 116Z", INK, 3, "#78716c") + oval(150, 38, 28, 7, "#292524") +
+      when("L", oval(150, 38, 25, 6, "#f97316") + line("M136 40q-6 20 -14 30M152 42q4 22 0 40M166 40q8 16 16 28", "#ea580c", 7) + line("M136 40q-6 20 -14 30M152 42q4 22 0 40M166 40q8 16 16 28", "#fde047", 2.5)) + when("!L", oval(150, 40, 14, 3, "#b91c1c", NONE)) + when("G", moves("wobble", line("M70 126l14 -6l10 10l14 -10l12 8", INK, 3) + line("M178 128l12 -8l12 10l14 -10l12 6", INK, 3) + line("M48 104l-8 -8M250 104l8 -8", "#b45309", 4))) +
+      line("M286 116V58", INK, 5) + either("X", line("M272 58q0 -18 14 -18t14 18z", INK, 2.5, "#94a3b8"), moves("flash", dot(286, 46, 26, "#ef4444", 'opacity=".35"')) + line("M272 58q0 -18 14 -18t14 18z", INK, 2.5, "#ef4444") + word(268, 24, "WEE-OO!", 15, "#b91c1c")) + rect(268, 57, 36, 6, "#334155") +
+      either("X", goat(30, 98, .8, "#e7e5e4"), moves("wobble", goat(262, 100, .8, "#e7e5e4")) + line("M236 92H222M238 100H220", "#64748b", 3)) + tag(150, 128, "G") + tag(204, 50, "L") + tag(94, 24, "S")
+  };
+
+  // The castle with its drawbridge. The enemy hides on the left, the knight waits at the moat. N turns day into night
+  function rider(x, y, coat, plume, face) {   // a knight on foot, 24 wide, that stands on y
+    return '<g transform="translate(' + x + " " + y + ')">' + line("M-5 -20V0M5 -20V0", INK, 9) + line("M-5 -20V-1M5 -20V-1", "#94a3b8", 5) + line("M-11 -18V-38q0 -8 11 -8t11 8V-18Z", INK, 2, coat) + line("M0 -68q2 -14 16 -8q-6 2 -6 10", INK, 1.8, plume) + line("M-11 -48V-58q0 -11 11 -11t11 11V-48Z", INK, 2.2, face) + rect(-7, -59, 15, 6, INK, 'rx="2"') + "</g>";
+  }
+  SCENES.drawbridge = {
+    say: { E: ["No enemy is near.", "An enemy is near!"], K: ["No knight waits.", "A knight waits."], N: ["It is day.", "It is night."], X: ["The drawbridge stays up.", "Clank! The drawbridge comes down."] },
+    art: either("N", sky("#bae6fd") + dot(72, 20, 12, "#facc15", 'stroke="#ca8a04" stroke-width="2"'), sky("#312e81") + line("M76 8a13 13 0 1 0 8 20a11 11 0 0 1 -8 -20z", "#ca8a04", 1.5, "#fef9c3") + star(150, 16, 5) + star(190, 26, 5) + star(74, 58, 4)) +
+      rect(0, 104, 150, 36, "#4d7c0f", NONE) + rect(150, 112, 66, 28, "#0284c7", NONE) + line("M156 122q8 -5 16 0t16 0t16 0M160 133q8 -5 16 0t16 0t16 0", "#e0f2fe", 2) + line("M150 104V140", "#365314", 3) +
+      line("M216 140V42H224V32H234V42H246V32H256V42H262V18H270V10H280V18H290V10H300V18H310V10H320V140Z", INK, 2.5, "#a8a29e") + line("M226 104V74q0 -14 14 -14t14 14V104Z", INK, 2.5, "#292524") + rect(284, 36, 12, 20, "#292524", 'rx="6"') + line("M291 10V-6", INK, 3) + line("M240 32V14l-16 5l16 5", INK, 2, "#dc2626") +
+      either("X", line("M212 106V46", INK, 11) + line("M212 105V47", "#b45309", 7) + line("M212 48L226 52", "#334155", 2.5), line("M214 106H142", INK, 11) + line("M213 106H143", "#b45309", 7) + line("M148 102L224 62", "#334155", 2.5) + word(184, 48, "CLANK!", 15, "#ffffff") + word(183, 47, "CLANK!", 15, "#b91c1c")) +
+      when("K", rider(112, 105, "#ef4444", "#facc15", "#e2e8f0")) + when("E", rider(34, 105, "#111827", "#7f1d1d", "#64748b") + line("M50 100L64 54M46 88l12 4", INK, 5) + line("M50 100L64 54", "#cbd5e1", 2.5) + word(30, 17, "HA HA!", 13, "#ffffff") + word(29, 16, "HA HA!", 13, "#b91c1c")) + tag(34, 127, "E") + tag(112, 127, "K") + tag(98, 20, "N")
+  };
+
+  // The mummy in its tomb. The door is on the left, the torch on the wall, the gold on a block of stone
+  function wraps(x, y, up) {   // the mummy: asleep in its box, or awake with its arms out
+    return '<g transform="translate(' + x + " " + y + ')">' + (up ? line("M-12 -44H-42M-12 -34H-40", INK, 10) + line("M-12 -44H-42M-12 -34H-40", "#fef3c7", 6) : "") + line("M-7 -18V0M7 -18V0", INK, 13) + line("M-7 -18V-1M7 -18V-1", "#fef3c7", 9) + line("M-14 -16V-46q0 -6 14 -6t14 6V-16Z", INK, 2.5, "#fef3c7") + dot(0, -66, 16, "#fef3c7", 'stroke="' + INK + '" stroke-width="2.5"') +
+      line("M-14 -74L12 -78M-15 -59L14 -56M-13 -42L13 -36M-13 -28L13 -32M-12 -21L12 -20", "#b45309", 1.8) + (up ? dot(-6, -67, 5, "#facc15") + dot(6, -67, 5, "#facc15") + dot(-7, -67, 2, INK, NONE) + dot(5, -67, 2, INK, NONE) + oval(0, -57, 4, 3, INK, NONE) : line("M-10 -67q4 4 7 0M3 -67q4 4 7 0", INK, 2.2)) + "</g>";
+  }
+  SCENES.mummy = {
+    say: { D: ["The tomb door is closed.", "The tomb door is open."], G: ["The gold is still there.", "Someone takes the gold."], T: ["No torch is lit.", "A torch is lit."], X: ["Zzz. The mummy sleeps.", "Grrr! The mummy wakes up."] },
+    art: either("T", sky("#57534e", "#292524"), sky("#fcd34d", "#a16207")) + line("M0 38H320M0 78H320M70 0V38M190 0V38M130 38V78M206 78V116M96 78V116", INK, 1, "none") +
+      rect(12, 26, 54, 92, "#1c1917", 'stroke="' + INK + '" stroke-width="3"') + either("D", rect(14, 28, 50, 88, "#a8a29e") + dot(39, 72, 9, "#78716c") + line("M39 40V56M39 88V104", "#57534e", 3), rect(14, 28, 50, 88, "#7dd3fc", NONE) + line("M14 116V98L36 78L64 104V116Z", INK, 1.5, "#fde68a") + dot(52, 44, 7, "#facc15", NONE) + line("M66 28L84 36V126L66 116Z", INK, 2, "#a8a29e")) +
+      line("M108 84L114 58", INK, 9) + line("M108 83L114 59", "#92400e", 5) + when("T", moves("flash", dot(116, 42, 25, "#fef9c3", 'opacity=".7"')) + line("M106 56q-6 -14 8 -30q0 10 7 12q6 10 0 18z", "#b91c1c", 2, "#f97316") + line("M111 55q-2 -8 4 -14q6 8 2 14z", "#facc15", 1, "#facc15")) +
+      rect(140, 92, 56, 28, "#d6d3d1", 'stroke="' + INK + '" stroke-width="2.5"') + either("G", line("M146 92l5 -11h12l5 11zM168 92l5 -11h12l5 11zM157 81l5 -11h12l5 11z", INK, 2, "#facc15"), line("M157 58l5 -11h12l5 11z", INK, 2, "#facc15") + line("M168 0V30", INK, 17) + line("M168 0V30", "#2563eb", 12) + line("M158 32h20v10q0 6 -5 6h-10q-5 0 -5 -6z", INK, 2, "#fcd9b6") + line("M150 74l-5 -5M186 74l5 -5M168 70v-6", "#facc15", 3)) +
+      line("M226 120V34L240 14H288L302 34V120Z", INK, 3, "#ca8a04") + line("M234 118V38L245 22H283L294 38V118Z", INK, 2, "#1c1917") + either("X", wraps(264, 117, false) + dot(216, 36, 15, "#ffffff") + word(211, 43, "z", 13) + word(221, 38, "Z", 17), moves("wobble", wraps(258, 119, true)) + word(212, 24, "GRRR!", 17, "#ffffff") + word(211, 23, "GRRR!", 17, "#b91c1c")) + tag(38, 128, "D") + tag(168, 128, "G") + tag(106, 98, "T")
+  };
+
+  // The monster disco. Jo is on the left, Kai on the right, and both lamps are one input, L
+  function deck(x, name, colour, who) {
+    return monster(x, 112, colour, either(name, calm(), smile())) + rect(x - 34, 88, 68, 30, "#334155", 'rx="4" stroke="' + INK + '" stroke-width="2.5"') + dot(x - 17, 99, 8, "#0f172a", 'stroke="#94a3b8" stroke-width="2"') + dot(x + 17, 99, 8, "#0f172a", 'stroke="#94a3b8" stroke-width="2"') + word(x, 114, who, 11, "#ffffff") + when(name, '<g class="lbs-note">' + note(x - 34, 34) + note(x + 27, 28) + "</g>");
+  }
+  SCENES.disco = {
+    say: { J: ["DJ Jo rests.", "DJ Jo plays."], K: ["DJ Kai rests.", "DJ Kai plays."], L: ["The lamps are off.", "The lamps are on."], X: ["The disco ball does not spin.", "Party! The disco ball spins."] },
+    art: sky("#c4b5fd", "#4c1d95") + when("L", '<path d="M112 14L84 116H150ZM208 14L170 116H236Z" fill="#fef08a" opacity=".75"/>') + when("X", '<path d="M160 46L96 116H122ZM160 46L148 116H172ZM160 46L198 116H224ZM160 46L20 6V22ZM160 46L300 6V22Z" fill="#f9a8d4" opacity=".85"/>') + line("M160 0V22", INK, 3) +
+      '<g class="lbs-spin">' + dot(160, 44, 22, "#e2e8f0", 'stroke="' + INK + '" stroke-width="2.5"') + line("M139 38H181M139 51H181M160 22V66M150 25q-9 19 0 38M170 25q9 19 0 38", "#475569", 1.8) + rect(150, 38, 10, 13, "#f472b6", NONE) + rect(161, 25, 8, 12, "#38bdf8", NONE) + rect(161, 52, 8, 10, "#facc15", NONE) + "</g>" +
+      [112, 208].map(function (x) { return line("M" + x + " 0V8", INK, 3) + either("L", line("M" + (x - 9) + " 18L" + (x - 5) + " 6h10l4 12z", INK, 2, "#64748b"), line("M" + (x - 9) + " 18L" + (x - 5) + " 6h10l4 12z", INK, 2, "#facc15")); }).join("") +
+      deck(48, "J", "#38bdf8", "DJ Jo") + deck(272, "K", "#f472b6", "DJ Kai") + when("K L", line("M224 92l-8 12h9l-7 13", "#b91c1c", 4) + word(204, 86, "POP!", 15, "#7f1d1d")) +
+      '<g transform="translate(160 122) scale(.72)">' + either("X", monster(0, 0, "#a3e635", calm()), moves("wobble", monster(0, 0, "#a3e635", smile()) + line("M-24 -30L-42 -54M24 -30L42 -54", INK, 7) + line("M-24 -30L-42 -54M24 -30L42 -54", "#a3e635", 3.5))) + "</g>" + tag(48, 129, "J") + tag(272, 129, "K") + tag(140, 12, "L")
+  };
+
   // Makes the picture. set(values, outs) shows a row; outs is { X: 1 }, or { C: 1, S: 0 }. An output is null when it is not known yet. win() adds the stars
   function make(name) {
     var s = SCENES[name], box = document.createElement("div"), text = document.createElement("p");

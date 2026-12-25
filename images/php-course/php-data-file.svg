@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The data file games.php is loaded by the shop page and the order page</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One data file, many pages</text>
+  <rect x="16" y="64" width="608" height="176" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="96" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games.php</text>
+  <rect x="32" y="110" width="184" height="116" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="46" y="122" width="156" height="36" rx="8" fill="#0b1220"/>
+  <text x="86.1 98.7 111.4 124.0 136.6 149.3" y="147.14" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"maze"</tspan></text>
+  <text x="124" y="188" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lava Maze</text>
+  <text x="124" y="214" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">20</text>
+  <rect x="228" y="110" width="184" height="116" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="242" y="122" width="156" height="36" rx="8" fill="#0b1220"/>
+  <text x="282.1 294.7 307.4 320.0 332.6 345.3" y="147.14" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"race"</tspan></text>
+  <text x="320" y="188" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Robo Race</text>
+  <text x="320" y="214" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">24.50</text>
+  <rect x="424" y="110" width="184" height="116" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="438" y="122" width="156" height="36" rx="8" fill="#0b1220"/>
+  <text x="478.1 490.7 503.4 516.0 528.6 541.3" y="147.14" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"jump"</tspan></text>
+  <text x="516" y="188" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Frost Jump</text>
+  <text x="516" y="214" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">15</text>
+  <path d="M170 244V288" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M470 244V288" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="186" y="272" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">require</text>
+  <text x="486" y="272" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">require</text>
+  <rect x="40" y="296" width="260" height="96" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="170" y="336" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shop page</text>
+  <text x="170" y="370" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">shows all the games</text>
+  <rect x="340" y="296" width="260" height="96" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="336" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Order page</text>
+  <text x="470" y="370" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">looks up one game</text>
+  <text x="320" y="440" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change a price once, and both pages have it.</text>
+</svg>

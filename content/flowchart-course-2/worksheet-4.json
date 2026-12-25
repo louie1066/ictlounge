@@ -1,0 +1,312 @@
+{
+ "symbols": [
+  "io",
+  "terminator",
+  "process"
+ ],
+ "order": {
+  "text": "You test a range check. Which job is first? Write a number for each job.",
+  "steps": [
+   "Find the two limits",
+   "Choose your test data",
+   "Write the expected results",
+   "Run it and compare the results"
+  ],
+  "shown": [
+   "Write the expected results",
+   "Run it and compare the results",
+   "Find the two limits",
+   "Choose your test data"
+  ]
+ },
+ "follow": {
+  "name": "From a total to a check digit",
+  "code": "INPUT Total\nOUTPUT MOD(Total, 10)",
+  "asks": [
+   [
+    "Total is 26. What does the screen show?",
+    [
+     "6",
+     "2",
+     "16"
+    ]
+   ],
+   [
+    "Total is 40. What does the screen show?",
+    [
+     "0",
+     "4",
+     "10"
+    ]
+   ],
+   [
+    "Total is 7. What does the screen show?",
+    [
+     "7",
+     "0",
+     "3"
+    ]
+   ]
+  ]
+ },
+ "words": [
+  [
+   "Typing data twice is a double",
+   "check.",
+   [
+    "entry",
+    "range",
+    "digit"
+   ]
+  ],
+  [
+   "A check that a box is not empty is a",
+   "check.",
+   [
+    "presence",
+    "length",
+    "visual"
+   ]
+  ],
+  [
+   "The largest accepted value is",
+   "data.",
+   [
+    "extreme",
+    "abnormal",
+    "normal"
+   ]
+  ],
+  [
+   "Validation checks if data is",
+   ".",
+   [
+    "sensible",
+    "true",
+    "typed twice"
+   ]
+  ]
+ ],
+ "gaps": {
+  "name": "Choose a table",
+  "chart": {
+   "words": [
+    "Yes",
+    "No"
+   ],
+   "shapes": [
+    {
+     "id": 1,
+     "type": "terminator",
+     "text": "START",
+     "x": 170,
+     "y": 30
+    },
+    {
+     "id": 2,
+     "type": "io",
+     "text": "(1)",
+     "x": 170,
+     "y": 114
+    },
+    {
+     "id": 4,
+     "type": "decision",
+     "text": "(2)",
+     "x": 170,
+     "y": 206
+    },
+    {
+     "id": 7,
+     "type": "io",
+     "text": "(3)",
+     "x": 170,
+     "y": 338
+    },
+    {
+     "id": 9,
+     "type": "terminator",
+     "text": "STOP",
+     "x": 170,
+     "y": 430
+    }
+   ],
+   "lines": [
+    {
+     "id": 3,
+     "from": 1,
+     "fromSide": "bottom",
+     "to": 2,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 5,
+     "from": 2,
+     "fromSide": "bottom",
+     "to": 4,
+     "toSide": "top",
+     "label": ""
+    },
+    {
+     "id": 6,
+     "from": 4,
+     "fromSide": "left",
+     "to": 2,
+     "toSide": "top",
+     "label": "no"
+    },
+    {
+     "id": 8,
+     "from": 4,
+     "fromSide": "bottom",
+     "to": 7,
+     "toSide": "top",
+     "label": "yes"
+    },
+    {
+     "id": 10,
+     "from": 7,
+     "fromSide": "bottom",
+     "to": 9,
+     "toSide": "top",
+     "label": ""
+    }
+   ]
+  },
+  "text": "A café has tables 1 to 12. The program asks for a table until the number is good. Then it shows the table. Which words go in each symbol?",
+  "right": [
+   "INPUT Table",
+   "Table >= 1 AND Table <= 12?",
+   "OUTPUT Table"
+  ],
+  "extra": []
+ },
+ "draw": [
+  {
+   "text": "A paddle boat takes 2 to 4 people. Type the number of people. Show: Go, or: Stop.",
+   "flow": {
+    "answer": "INPUT People\nIF People >= 2 AND People <= 4? THEN\nOUTPUT \"Go\"\nELSE\nOUTPUT \"Stop\"\nENDIF",
+    "symbols": [
+     "terminator",
+     "input",
+     "output",
+     "process",
+     "decision"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "in": [
+       1
+      ],
+      "out": [
+       "Stop"
+      ]
+     },
+     {
+      "in": [
+       2
+      ],
+      "out": [
+       "Go"
+      ]
+     },
+     {
+      "in": [
+       4
+      ],
+      "out": [
+       "Go"
+      ]
+     },
+     {
+      "in": [
+       5
+      ],
+      "out": [
+       "Stop"
+      ]
+     }
+    ],
+    "extra": [
+     "People >= 2 OR People <= 4?"
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "decision",
+    "output"
+   ]
+  },
+  {
+   "text": "Type a password twice. Ask for both again until they are the same. Then show: Saved.",
+   "flow": {
+    "answer": "REPEAT\nINPUT First\nINPUT Second\nUNTIL First = Second?\nOUTPUT \"Saved\"",
+    "symbols": [
+     "terminator",
+     "input",
+     "output",
+     "process",
+     "decision"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "in": [
+       "moon",
+       "mooon",
+       "moon",
+       "moon"
+      ],
+      "out": [
+       "Saved"
+      ]
+     },
+     {
+      "in": [
+       "sun",
+       "sun"
+      ],
+      "out": [
+       "Saved"
+      ]
+     },
+     {
+      "in": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e",
+       "e"
+      ],
+      "out": [
+       "Saved"
+      ]
+     }
+    ],
+    "extra": [
+     "First <> Second?"
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "decision",
+    "loop",
+    "output"
+   ]
+  }
+ ],
+ "mistake": {
+  "text": "Omar tests a program that accepts ages from 5 to 12. He writes: “My boundary data is 5 and 12.” He gets no marks for it. What is wrong?",
+  "options": [
+   "5 and 12 are extreme data. Boundary data is a pair at one limit, such as 12 and 13.",
+   "He must use numbers in the middle, such as 8 and 9. They are more sensible.",
+   "Boundary data is always the wrong type. He must write a word, not a number.",
+   "Nothing is wrong. Boundary data is the lowest and the highest accepted value."
+  ]
+ }
+}

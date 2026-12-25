@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three causes of an endless loop: no update, the wrong direction and a jump over the end</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Why does it never stop?</text>
+  <rect x="16" y="62" width="608" height="116" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="96" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1  No update</text>
+  <text x="606" y="96" font-size="20" text-anchor="end" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1, 1, 1, 1 ...</text>
+  <rect x="34" y="112" width="250" height="52" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="159" y="146" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">nothing</text>
+  <path d="M292 138H346" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="356" y="112" width="250" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="481" y="146" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$i++;</text>
+  <rect x="16" y="190" width="608" height="116" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="224" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2  The wrong direction</text>
+  <text x="606" y="224" font-size="20" text-anchor="end" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1, 0, -1, -2 ...</text>
+  <rect x="34" y="240" width="250" height="52" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="159" y="274" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$i--</text>
+  <path d="M292 266H346" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="356" y="240" width="250" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="481" y="274" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$i++</text>
+  <rect x="16" y="318" width="608" height="116" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="352" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3  A jump over the end</text>
+  <text x="606" y="352" font-size="20" text-anchor="end" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">7, 9, 11, 13 ...</text>
+  <rect x="34" y="368" width="250" height="52" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="159" y="402" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$i !== 10</text>
+  <path d="M292 394H346" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="356" y="368" width="250" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="481" y="402" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$i &lt; 10</text>
+  <text x="320" y="466" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Red never ends. Green stops.</text>
+</svg>

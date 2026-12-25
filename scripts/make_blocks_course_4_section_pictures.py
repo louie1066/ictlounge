@@ -137,4 +137,22 @@ for x, y in ((412, 218), (442, 248)):
 p.text(240, 325, "Only one yes, so Tobbo waits", 26, True)
 c.add(5, "section-5-and-or-not.svg", p)
 
+# 6 Build Your Own Game
+p = Pic("A child's own game called My game. On the snow are Tobbo, a seal, a snowman and two fish. Beside it is a list with three steps: snow, parts and name, each with a tick. Under it is a line of real code: score = score + 1")
+p.text(159, 42, "My game", 30, True)
+board(p, 14, 56, 4, 3, S)
+at = lambda k, r: (14 + k * S + S / 2, 56 + r * S + S / 2)
+penguin(p, *at(0, 2)); seal(p, *at(1, 0), 22); fish(p, *at(3, 0)); fish(p, *at(2, 2))
+sx, sy = at(2, 1)
+p.circle(sx, sy + 12, 17, ("#ffffff", "#5b8fc9"), 3); p.circle(sx, sy - 13, 12, ("#ffffff", "#5b8fc9"), 3)
+p.poly([(sx, sy - 14), (sx + 12, sy - 11), (sx, sy - 8)], ("#f97316", "#f97316"), 1)
+for k in (-5, 5):
+    p.circle(sx + k, sy - 17, 1.8, ("#1f2937", "#1f2937"), 1)
+for n, word in enumerate(("Snow", "Parts", "Name")):
+    y = 62 + n * 72
+    p.rect(322, y, 144, 60, ("#dcfce7", "#15803d"), 14)
+    p.text(338, y + 40, word, 28, True, anchor="start"); p.line(f"M426 {y + 31}L436 {y + 42}L453 {y + 18}", stroke="#15803d")
+p.rect(14, 284, 452, 46, ("#0f2a44", "#0f2a44"), 10); p.text(240, 317, "score = score + 1", 30, True, fill="#ffffff")
+c.add(6, "section-6-build-your-own.svg", p)
+
 c.patch()

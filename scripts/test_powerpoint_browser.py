@@ -1,19 +1,21 @@
 """PowerPoint Basic: does every task of the built sections by hand in Chrome (mouse and keyboard at 1280, taps at 390), tests the help ladder, saved work, Reset and
-full screen, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_powerpoint_browser.py [folder for pictures] [section numbers]"""
-import asyncio, functools, http.server, json, re, sys, threading
+full screen, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_powerpoint_browser.py [folder for pictures] [section numbers]
+For PowerPoint for IGCSE ICT: PPT_COURSE=powerpoint-igcse python3 scripts/test_powerpoint_browser.py ..."""
+import asyncio, functools, http.server, json, os, re, sys, threading
 from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+COURSE = os.environ.get("PPT_COURSE", "powerpoint-course")
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "build")))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", "computelounge-powerpointcourse-v1", ".pc-step.is-current "
+B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", "computelounge-powerpointcourse2-v1" if COURSE == "powerpoint-igcse" else "computelounge-powerpointcourse-v1", ".pc-step.is-current "
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
-course = json.loads((ROOT / "content/powerpoint-course/course.json").read_text(encoding="utf-8"))
+course = json.loads((ROOT / f"content/{COURSE}/course.json").read_text(encoding="utf-8"))
 ONLY = [int(x) for x in sys.argv[2:]]   # section numbers, to test only these
-LESSONS = [les for s in course["sections"] if s.get("file") and (not ONLY or s["number"] in ONLY) for les in json.loads((ROOT / "content/powerpoint-course" / s["file"]).read_text(encoding="utf-8"))["lessons"]]
+LESSONS = [les for s in course["sections"] if s.get("file") and (not ONLY or s["number"] in ONLY) for les in json.loads((ROOT / "content" / COURSE / s["file"]).read_text(encoding="utf-8"))["lessons"]]
 PAGES = [les["id"] for les in LESSONS] + [f"section-{s['number']}-notes" for s in course["sections"] if s.get("notes") and (not ONLY or s["number"] in ONLY)] + ["index"]
 PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36"
 bad = n = 0
@@ -35,7 +37,7 @@ async def main():
             pg = await c.new_page()
             pg.errs = []
             pg.on("pageerror", lambda e: pg.errs.append(str(e)))
-            await pg.goto(f"{B}powerpoint-course/{les}.html")
+            await pg.goto(f"{B}{COURSE}/{les}.html")
             await pg.wait_for_timeout(300)
             return pg
         async def submit(pg):
@@ -63,6 +65,13 @@ async def main():
             press = pg.tap if phone else pg.click
             thumb, tools = (lambda i: CUR + f".ppt-thumb >> nth={i}"), st["deck"].get("tools", ["new", "show"])
             title = lambda x: (x.get("title") or [""])[0]
+            for l in [x for x in extra if x.startswith("[Slides from Outline")]:   # PowerPoint for IGCSE ICT: the import. First the wrong slides go
+                extra.remove(l); m = re.match(r"\[Slides from Outline: (.+), after slide (\d+)\]$", l)
+                if st["deck"].get("history"): await press(CUR + ".ppt-rb-undo"); have, locks = have[:len(st["deck"]["history"][-1])], locks[:len(st["deck"]["history"][-1])]
+                if await pg.get_attribute(thumb(int(m[2]) - 1), "aria-current") is None: await press(thumb(int(m[2]) - 1))
+                await press(CUR + ".ppt-rb-newas"); await press(CUR + ".ppt-fromoutline"); await press(CUR + f".ppt-file-pick[data-file='{m[1]}']"); await press(CUR + ".ppt-file-ok"); await pg.wait_for_timeout(50)
+                new = await pg.evaluate("f => PowerPointMore.slidesOf(f)", next(f for f in st["deck"]["files"] if f["name"] == m[1]))
+                have[int(m[2]):int(m[2])] = [{k: plain(v) for k, v in s.items()} for s in new]; locks[int(m[2]):int(m[2])] = [[] for _ in new]
             async def menu(i, word, cls):   # the right-click menu, or the button on a phone
                 if phone: await press(thumb(i)); await press(CUR + cls)
                 else: await pg.click(thumb(i), button="right"); await pg.click(CUR + f".ppt-menu >> text={word}")
@@ -89,11 +98,98 @@ async def main():
                 await press(CUR + f".ppt-thumb >> nth={at - 1}")
                 await press(CUR + ".ppt-rb-new")
                 have.insert(at, {"title": [""], "body": [], "layout": ["content"]}); locks.insert(at, [])
+            # Section 7: tables
+            td = lambda r, c: CUR + f".ppt-slide.is-live .ppt-tr:nth-child({r}) .ppt-td:nth-child({c})"
+            tt = CUR + ".ppt-tabletab "
+            async def cell(r, c):   # the cursor goes into a cell
+                if phone:
+                    if not await pg.locator(CUR + ".ppt-tcell").count(): await pg.locator(CUR + ".ppt-slide.is-live .ppt-table").tap(force=True)
+                    wide = await pg.locator(CUR + ".ppt-slide.is-live .ppt-tr:first-child .ppt-td").count(); await press(CUR + f".ppt-tcell >> nth={(r - 1) * wide + c - 1}"); return
+                await pg.locator(td(r, c)).evaluate("e => e.scrollIntoView({block: 'center', behavior: 'instant'})"); q = await pg.locator(td(r, c)).bounding_box(); await pg.mouse.click(q["x"] + q["width"] / 2, q["y"] + q["height"] / 2)
+            async def put_in(words):
+                await pg.keyboard.press("Control+a"); await (pg.keyboard.type(words) if words else pg.keyboard.press("Delete"))
+            pick7 = lambda t: press(CUR + f".ppt-textbox .wd-opt >> text=/^{re.escape(t)}$/")
+            async def table_line(l):   # True when it was a line about tables
+                m = re.match(r"\[Insert Table on slide (\d+): (\d) columns?, (\d) rows?\]$", l)
+                if m:
+                    i = int(m[1]) - 1
+                    if await pg.get_attribute(thumb(i), "aria-current") is None: await press(thumb(i))
+                    if [x for x in have[i].get("body", []) if x] and "body" not in want[i]: await press(CUR + ".ppt-slide.is-live .ppt-box-body"); await pg.keyboard.press("Control+a"); await pg.keyboard.press("Delete")
+                    await press(CUR + ".ppt-rb-table")
+                    if phone: await pg.fill(CUR + ".ppt-textbox input >> nth=0", m[2]); await pg.fill(CUR + ".ppt-textbox input >> nth=1", m[3]); await press(CUR + ".ppt-table-ok")
+                    else: await pg.click(CUR + f".wd-tsq >> nth={(int(m[3]) - 1) * 5 + int(m[2]) - 1}")
+                    return True
+                m = re.match(r"\[Delete Table \d+ from slide \d+\]$", l)
+                if m: await cell(1, 1); await press(tt + ".ppt-pb-tdel"); await pick7("Delete Table"); return True
+                m = re.match(r"\[Fill in Table \d+, slide \d+: (.+)\]$", l)
+                if m:   # Tab from cell to cell
+                    await cell(1, 1); await pg.keyboard.press("Control+a"); all7 = [x.strip() for r in m[1].split(" / ") for x in r.split("|")]
+                    for k, x in enumerate(all7):
+                        if k: await (press(CUR + ".ppt-panel-tab") if phone else pg.keyboard.press("Tab"))
+                        await put_in(x)
+                    return True
+                m = re.match(r"\[Type in Table \d+, row (\d), column (\d), slide \d+: (.+)\]$", l)
+                if m: await cell(int(m[1]), int(m[2])); await put_in(m[3]); return True
+                m = re.match(r"\[Change Table \d+, slide \d+: (.+)\]$", l)
+                if not m: return False
+                for w in m[1].split(", "):
+                    n = int(re.search(r"\d+|$", w)[0] or 0)
+                    if re.match("(Insert|Delete) (Above |Below )?row", w):
+                        await cell(n, 1)
+                        if w.startswith("Delete"): await press(tt + ".ppt-pb-tdel"); await pick7("Delete Rows")
+                        else: await press(tt + (".ppt-pb-tabove" if "Above" in w else ".ppt-pb-tbelow"))
+                    elif w.startswith("Delete column"): await cell(1, n); await press(tt + ".ppt-pb-tdel"); await pick7("Delete Columns")
+                    elif w.startswith("Align column"): await cell(2, n); await press(tt + {"Left": ".ppt-pb-tl", "Center": ".ppt-pb-tc", "Right": ".ppt-pb-tr"}[w.split()[-1]])
+                    elif w == "Header Row on": await press(tt + ".ppt-pb-thead")
+                    elif w.startswith("Text"): await press(tt + ".ppt-pb-tsize"); await pick7(str(n))
+                    elif w.startswith("Style"): await press(tt + ".ppt-pb-tstyle"); await pick7(w[6:])
+                    else: raise SystemExit("no hands for: " + w)
+                return True
+            # Charts: the grid under the slide
+            t4 = CUR + ".ppt-charttab "
+            async def grid4(i):   # chart 1 of slide i is selected and its grid is open
+                if await pg.get_attribute(thumb(i), "aria-current") is None: await press(thumb(i))
+                if not await pg.locator(CUR + ".ppt-frame.is-chart").count(): await (pg.locator(CUR + ".ppt-slide.is-live .ppt-chart").tap(force=True) if phone else pg.click(CUR + ".ppt-slide.is-live .ppt-chart"))
+            async def open4(i):
+                await grid4(i)
+                if not await pg.is_visible(CUR + ".ppt-sheet"): await press(t4 + ".ppt-pb-cdata")
+            box4 = lambda r, c: press(CUR + f".ppt-dcell >> nth={(r - 1) * 4 + c - 1}")
+            async def cut4(what, k): await box4(*((k, 1) if what == "row" else (1, k))); await press(CUR + (".ppt-delrow" if what == "row" else ".ppt-delcol"))
+            async def chart_line(l):   # True when it was a line about charts
+                m = re.match(r"\[Insert (Column|Pie) Chart on slide (\d+)\]$", l)
+                if m:
+                    if await pg.get_attribute(thumb(int(m[2]) - 1), "aria-current") is None: await press(thumb(int(m[2]) - 1))
+                    await press(CUR + ".ppt-rb-chart"); await press(CUR + f"[data-pick={m[1].lower()}]"); return True
+                m = re.match(r"\[Fill in Chart 1, slide (\d+): (.+)\]$", l)
+                if m:   # type over the sample, a click for each cell, then delete what is left
+                    await open4(int(m[1]) - 1); rows = [[x.strip().replace("(empty)", "") for x in r.split("|")] for r in m[2].split(" / ")]
+                    for r, row in enumerate(rows, 1):
+                        for c, x in enumerate(row, 1):
+                            if x: await box4(r, c); await pg.keyboard.type(x)
+                    for r in range(5, len(rows), -1): await cut4("row", r)
+                    for c in range(4, len(rows[0]), -1): await cut4("column", c)
+                    return True
+                m = re.match(r"\[Type in Chart 1, row (\d), column (\d), slide (\d+): (.+)\]$", l)
+                if m: await open4(int(m[3]) - 1); await box4(int(m[1]), int(m[2])); await pg.keyboard.type(m[4]); return True
+                m = re.match(r"\[Alt text Chart 1, slide (\d+): (.+)\]$", l)
+                if m: await grid4(int(m[1]) - 1); await press(t4 + ".ppt-pb-alt"); await pg.fill(CUR + ".wd-altfield textarea", m[2]); await press(CUR + ".ppt-alt-ok"); return True
+                m = re.match(r"\[Change Chart 1, slide (\d+): (.+)\]$", l)
+                if not m: return False
+                await grid4(int(m[1]) - 1)
+                for w in m[2].split(", "):
+                    if w.startswith("Delete"): await open4(int(m[1]) - 1); await cut4(w.split()[1], int(w[-1]) if w[-1].isdigit() else "ABCD".index(w[-1]) + 1)
+                    elif w.startswith("Type"): await press(t4 + ".ppt-pb-ctype"); await pick7(w[5:])
+                    elif w.startswith("Title"): await press(t4 + ".ppt-pb-ctitle"); await pg.fill(CUR + ".ppt-titlefield input", w[6:]); await press(CUR + ".ppt-title-ok")
+                    elif w.startswith("Data Labels"): await press(t4 + ".ppt-pb-celems"); await pick7(w[12:])
+                    else: raise SystemExit("no hands for: " + w)
+                return True
+            for l in [x for x in extra if x.startswith("[Delete Table")]: await table_line(l); extra.remove(l)   # its box comes back, and words go there
             for i, w in enumerate(want):
-                lay = {"Two Content": "two", "Section Header": "section", "Title Only": "only", "Title and Content": "content"}.get(w.pop("layout", [""])[0])
+                lay = {"Two Content": "two", "Section Header": "section", "Title Only": "only", "Title and Content": "content", "Title Slide": "title"}.get(w.pop("layout", [""])[0])
                 if lay and [lay] != have[i]["layout"]:
                     await press(thumb(i)); await press(CUR + ".ppt-rb-layout"); await press(CUR + f".ppt-gallery [data-lay={lay}]")
                     if "subtitle" in have[i]: have[i]["body"] = have[i].pop("subtitle")[0].split("\n")
+                    elif lay == "title": have[i]["subtitle"] = have[i].pop("body", [])
                 for box, lines in w.items():
                     if [x for x in have[i].get(box, []) if x] == lines: continue
                     if await pg.get_attribute(CUR + f".ppt-thumb >> nth={i}", "aria-current") is None: await press(CUR + f".ppt-thumb >> nth={i}")
@@ -128,7 +224,83 @@ async def main():
                 if await pg.locator(CUR + f".ppt-frame[aria-label^='{name}']").count(): return   # it is selected already
                 key = {"Sailing boat": "sailboat"}.get(name, name.lower())
                 await press(CUR + f".ppt-slide.is-live .ppt-pic:has(img[src$='/{key}.svg'])")
+            # Section 6: shapes. An object is found by its name, as in the Selection Pane
+            KINDS = {"Text Box": "text", "Rectangle": "rect", "Rounded Rectangle": "round", "Oval": "oval", "Triangle": "tri", "Right Arrow": "right", "Down Arrow": "down", "Star": "star", "Speech Bubble": "bubble"}
+            tab = CUR + ".ppt-pictab:not(.is-off) "
+            async def pick_obj(names):   # one or more objects: click, then Shift + click. On a phone: the Selection Pane when it is there
+                if phone and await pg.locator(CUR + ".ppt-rb-pane").count():
+                    if not await pg.is_visible(CUR + ".ppt-pane"): await press(CUR + ".ppt-rb-pane")
+                    for k, nm in enumerate(names):
+                        row = CUR + f".ppt-pane-row:has(strong:text-is('{nm}'))"
+                        if k == 0: await press(row + " .ppt-pane-name")
+                        elif await pg.get_attribute(row + " .ppt-pane-name", "aria-pressed") != "true": await press(row + " .ppt-pane-add")
+                    return
+                if len(names) == 1 and await pg.locator(CUR + f".ppt-frame[aria-label^='{names[0]}, ']").count(): return
+                await pg.click(CUR + ".ppt-slide.is-live", position={"x": 3, "y": 3}) if not phone else None
+                for k, nm in enumerate(names):
+                    el = pg.locator(CUR + f".ppt-slide.is-live .ppt-pic:is([aria-label^='{nm}:'], [aria-label^='{nm},'])") if nm.split(" ")[-1].isdigit() else pg.locator(CUR + f".ppt-slide.is-live .ppt-pic:has(img[src$='/{nm.lower()}.svg'])")
+                    if phone: await el.tap(force=True)
+                    else:
+                        r = await el.bounding_box(); h6 = await el.evaluate("e => { const r = e.getBoundingClientRect(), t = (x, y) => { const q = document.elementsFromPoint(x, y).map(z => z.closest('.ppt-pic')).filter(Boolean)[0]; return q === e; }; for (const [a, b] of [[.5, .5], [.1, .1], [.9, .9], [.5, .1], [.5, .9], [.1, .9]]) if (t(r.left + r.width * a, r.top + r.height * b)) return [r.width * a, r.height * b]; return null; }")
+                        await pg.keyboard.down("Shift") if k else None
+                        await pg.mouse.click(r["x"] + h6[0], r["y"] + h6[1])
+                        await pg.keyboard.up("Shift") if k else None
+            choose6 = lambda t: press(CUR + f".ppt-textbox .wd-opt >> text=/^{re.escape(t)}$/")
+            async def nudge(dx, dy):   # moves what is selected, in cm
+                if phone:
+                    for v, a, z in ((dx, "right", "left"), (dy, "down", "up")):
+                        for _ in range(round(abs(v) * 2)): await press(tab + (f".ppt-pb-{a}" if v > 0 else f".ppt-pb-{z}"))
+                elif abs(dx) + abs(dy) > 0.1:
+                    r, k = await pg.locator(CUR + ".ppt-frame").bounding_box(), await CM(); x, y = r["x"] + r["width"] * 0.3, r["y"] + r["height"] * 0.3
+                    await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x + dx / k / 2, y + dy / k / 2, steps=3); await pg.mouse.move(x + dx / k, y + dy / k, steps=5); await pg.mouse.up(); await pg.wait_for_timeout(40)
+            async def shape_line(l):   # True when it was a line about shapes
+                m = re.match(r"\[Insert (.+?) on slide (\d+)(?:: (.+))?\]$", l)
+                if m and m[1] in KINDS:
+                    await go(int(m[2]) - 1)
+                    if m[1] == "Text Box": await press(CUR + ".ppt-rb-textbox")
+                    else: await press(CUR + ".ppt-rb-shape"); await press(CUR + f".ppt-gallery [data-pick={KINDS[m[1]]}]")
+                    if m[3]:
+                        if phone and m[1] != "Text Box": await press(CUR + ".ppt-panel .ppt-type")
+                        await pg.keyboard.type(m[3])
+                        if not phone: await pg.keyboard.press("Escape")
+                    return True
+                m = re.match(r"\[Delete (.+ \d+) from slide (\d+)\]$", l)
+                if m:
+                    await go(int(m[2]) - 1); await pick_obj([m[1]])
+                    if phone: await press(tab + ".ppt-pb-del")
+                    else: await pg.keyboard.press("Delete")
+                    return True
+                m = re.match(r"\[Words in (.+), slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[2]) - 1); await pick_obj([m[1]])
+                    if phone: await press(CUR + ".ppt-panel .ppt-type")
+                    await pg.keyboard.type(m[3]); return True
+                m = re.match(r"\[(Bring|Send) (.+) to the (?:front|back), slide (\d+)\]$", l)
+                if m: await go(int(m[3]) - 1); await pick_obj([m[2]]); await press(tab + (".ppt-pb-front" if m[1] == "Bring" else ".ppt-pb-back")); return True
+                m = re.match(r"\[(Align|Distribute|Group|Ungroup)( \w+)?, slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[3]) - 1); await pick_obj(m[4].split(" + "))
+                    if m[2]: await press(tab + ".ppt-pb-align"); await choose6(m[1] + m[2])
+                    elif m[1] == "Group" and not phone: await pg.keyboard.press("Control+g")
+                    else: await press(tab + ".ppt-pb-" + m[1].lower())
+                    return True
+                m = re.match(r"\[Move (.+), slide (\d+): ([\d.]+) cm (left|right|up|down)\]$", l)
+                if m: await go(int(m[2]) - 1); await pick_obj([m[1]]); v = float(m[3]) * (-1 if m[4] in ("left", "up") else 1); await nudge(*((v, 0) if m[4] in ("left", "right") else (0, v))); return True
+                m = re.match(r"\[Shape (.+), slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[2]) - 1); await pick_obj([m[1]])
+                    for w in m[3].split(", "):
+                        v = re.match(r"([\d.]+) cm (wide|high|from the left|from the top)$", w)
+                        if v and v[2] in ("wide", "high"): await pg.fill(tab + f".wd-cmbox:has-text('{'Width' if v[2] == 'wide' else 'Height'}') input", v[1]); await pg.keyboard.press("Enter")
+                        elif v: r = await shape_of(".ppt-frame"); await nudge(*((float(v[1]) - r[0], 0) if v[2] == "from the left" else (0, float(v[1]) - r[1])))
+                        elif w.startswith("Fill"): await press(tab + ".ppt-pb-fill"); await choose6(w[5:])
+                        elif w.startswith("Outline"): await press(tab + ".ppt-pb-outline"); await choose6(w[8:])
+                        elif w.startswith("Weight"): await press(tab + ".ppt-pb-outline"); await choose6(w[7:])
+                        elif w.startswith("Text"): await press(tab + ".ppt-pb-look"); await choose6(w[5:].replace(" pt", ""))
+                    return True
+                return False
             for l in extra:
+                if await chart_line(l) or await table_line(l) or await shape_line(l): continue
                 m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
                 if m:
                     i, name = int(m[3]) - 1, m[2]
@@ -178,6 +350,67 @@ async def main():
                         if not m[2]: await pick("all")
                         await pick("close")
                     continue
+                m = re.match(r"\[Master, (?:(.+) layout, )?(.+?): (.+)\]$", l)   # PowerPoint for IGCSE ICT, Section 2: the slide master
+                if m:
+                    ma = CUR + ".ppt-master "
+                    if not await pg.is_visible(ma): await press(CUR + ".ppt-rb-master")
+                    await press(ma + f".ppt-master-list >> text='{m[1] + ' layout' if m[1] else 'Slide master'}'")
+                    if m[2] in ("Line", "Logo", "Slide number box"):   # an object: Insert Line, or Line when it is there already
+                        await press(ma + f".ppt-master-pick >> text=/^(Insert )?{m[2]}$/")
+                        for w in m[3].split(", "):
+                            q = re.match(r"([\d.]+) (pt|cm wide|cm high|cm from the left|cm from the top)$", w)
+                            if q and q[2] == "pt": await pg.select_option(ma + "[data-set=wt]", label=w)
+                            elif q: await pg.fill(ma + f"[data-set={ {'cm wide': 'w', 'cm high': 'h', 'cm from the left': 'x', 'cm from the top': 'y'}[q[2]] }]", q[1]); await pg.keyboard.press("Enter")
+                            elif m[2] == "Line": await press(ma + "[data-set=c]"); await press(ma + f".ppt-master-colours >> text='{w}'")
+                        await press(ma + ".ppt-master-close"); continue
+                    if m[2] != "background": await press(ma + f".ppt-master-pick >> text='{m[2]}'")
+                    for w in m[3].split(", "):
+                        if w in ("Bold", "Italic", "Underline") or w.startswith("Not "): await press(ma + f"[data-set={w.replace('Not ', '')[0].lower()}]"); continue
+                        k, v = ("s", w) if w.endswith(" pt") else ("al", w.replace("Align ", "")) if w in ("Center", "Align Left", "Align Right") else ("k", w[:-7]) if w.endswith(" bullet") else ("bg", w) if m[2] == "background" else ("f", w) if w in ("Arial", "Times New Roman", "Georgia", "Verdana", "Calibri") else ("c", w)
+                        if k in ("c", "bg"): await press(ma + f"[data-set={k}]"); await press(ma + f".ppt-master-colours >> text='{v}'")
+                        else: await pg.select_option(ma + f"[data-set={k}]", label=v)
+                    await press(ma + ".ppt-master-close")
+                    continue
+                m = re.match(r"\[Notes of slide (\d+): (.+)\]$", l)   # Section 9
+                if m:
+                    await go(int(m[1]) - 1); await press(CUR + ".ppt-notes-in"); await pg.keyboard.press("Control+a")
+                    for k, x in enumerate(m[2].split(" / ")):
+                        if k: await pg.keyboard.press("Enter")
+                        await pg.keyboard.type(x)
+                    continue
+                m = re.match(r"\[(Slide numbers|Footer): (.+?)(, not on the title slide)?\]$", l)
+                if m:
+                    tick9 = lambda t: pg.check(CUR + f".ppt-textbox .wd-tick:has-text('{t}') input")
+                    if m[2] == "none": await press(CUR + ".ppt-rb-foot"); await pg.uncheck(CUR + ".ppt-textbox .wd-tick:has-text('Footer') input"); await press(CUR + ".ppt-foot-all"); continue
+                    await press(CUR + (".ppt-rb-foot" if m[1] == "Footer" else ".ppt-rb-number")); await tick9("Footer" if m[1] == "Footer" else "Slide number")
+                    if m[1] == "Footer": await pg.fill(CUR + ".ppt-footwords input", m[2])
+                    if m[3]: await tick9("show on title slide")
+                    await press(CUR + ".ppt-foot-all"); continue
+                m = re.match(r"\[Reading order of slide (\d+): (.+)\]$", l)
+                if m:
+                    await go(int(m[1]) - 1)
+                    if not await pg.is_visible(CUR + ".ppt-rpane"): await press(CUR + ".ppt-rb-reading")
+                    for nm in reversed(m[2].split(" + ")):
+                        while not await pg.is_disabled(CUR + f".ppt-rpane [aria-label='Move Up: {nm}']"): await press(CUR + f".ppt-rpane [aria-label='Move Up: {nm}']")
+                    continue
+                m = re.match(r"\[Transition of (?:slide (\d+)|all slides): (\w+)(?:, ([\d.]+) seconds?)?(?:, (From \w+))?\]$", l)   # Section 8
+                if m:
+                    if m[1]: await go(int(m[1]) - 1)
+                    await press(CUR + ".ppt-mb-trans"); await pick7(m[2])
+                    if m[4]: await press(CUR + ".ppt-mb-topt"); await pick7(m[4])
+                    if m[3] and await pg.locator(CUR + ".ppt-moverow input").count(): await pg.fill(CUR + ".ppt-moverow input", m[3]); await pg.keyboard.press("Enter")
+                    if not m[1]: await press(CUR + ".ppt-mb-tall")
+                    continue
+                m = re.match(r"\[(Animate|Move Earlier|Move Later) (.+?), slide (\d+)(?:: (.+))?\]$", l)
+                if m:
+                    await go(int(m[3]) - 1)
+                    if m[2] in ("title", "text"): await press(CUR + f".ppt-slide.is-live .ppt-box-{ {'text': 'body'}.get(m[2], m[2]) }", position={"x": 12, "y": 12})
+                    else: await press(CUR + ".ppt-slide.is-live .ppt-pic >> nth=" + str(await pg.evaluate("([d, i, name]) => { const P = PowerPointCourse; return P.startSlides(d)[i].pics.map(P.objName).indexOf(name); }", [st["deck"], int(m[3]) - 1, m[2]])), force=True)
+                    if m[1] != "Animate": await press(CUR + (".ppt-mb-early" if m[1].endswith("Earlier") else ".ppt-mb-late")); continue
+                    w = m[4].split(", "); await press(CUR + ".ppt-mb-anim"); await pick7(w[0])
+                    for x in w[1:]:
+                        await press(CUR + ".ppt-mb-aopt"); await pick7(x)
+                    continue
                 m = re.match(r'\[Format slide (\d+), (title|subtitle|text)(?: line (\d+))?(?: "(.+)")?: (.+)\]$', l)
                 if m:
                     i, box = int(m[1]) - 1, {"text": "body"}.get(m[2], m[2])
@@ -198,11 +431,38 @@ async def main():
                         if await pg.inner_text(CUR + ".ppt-textbox strong") == l[8:-1]: await press(CUR + ".ppt-textbox >> text='Ignore All'"); break
                         await press(CUR + ".wd-fix >> nth=0")
                     continue
-                if l.startswith("[Go"): await press(CUR + f".ppt-thumb >> nth={int(l[:-1].split()[-1]) - 1}")
+                if "Presenter view" in l or l.startswith("[Rehearse"):   # Section 9: the show for the speaker, and the timer
+                    nxt = lambda: press(".ppt-show-bar >> text=Next")
+                    if not phone and "from slide 1" in l: await pg.click(CUR + ".ppt-slide.is-live", position={"x": 4, "y": 4}); await pg.keyboard.press("Alt+F5")
+                    else: await press(CUR + (".ppt-rb-rehearse" if l.startswith("[Rehearse") else ".ppt-rb-pv"))
+                    if "black" in l:
+                        for _ in range(2): await (press(".ppt-show-black") if phone else pg.keyboard.press("b"))
+                        await press(".ppt-show-stop")
+                    elif "go to" in l:
+                        to = l[:-1].split()[-1]
+                        if phone: await press(".ppt-show-all"); await press(f".ppt-pv-pick >> nth={int(to) - 1}")
+                        else: await pg.keyboard.type(to); await pg.keyboard.press("Enter")
+                        await press(".ppt-show-stop")
+                    else:
+                        for _ in range(40):
+                            if not await pg.locator(".ppt-show").count() or await pg.is_visible(".ppt-show-end"): break
+                            await nxt()
+                        await nxt()
+                    await pg.wait_for_selector(".ppt-show", state="detached")
+                    if l.startswith("[Rehearse"): await press(CUR + ".ppt-times-no")
+                elif l.startswith("[Print: "):
+                    if not await pg.is_visible(CUR + ".ppt-ppane"): await press(CUR + ".ppt-rb-print")
+                    await press(CUR + f".ppt-ppane .wd-opt:has-text('{l[8:-1]}')"); await press(CUR + ".ppt-print-ok")
+                elif l.startswith("[Save as PDF"):
+                    name, folder = l[13:-1].rsplit(" in ", 1); await press(CUR + ".ppt-rb-pdf")
+                    await pg.fill(CUR + ".wd-savebox input", name); await pg.select_option(CUR + ".wd-savebox select", folder); await press(CUR + ".wd-save-ok")
+                elif l.startswith("[Go"): await press(CUR + f".ppt-thumb >> nth={int(l[:-1].split()[-1]) - 1}")
                 elif l.startswith("[Run"):
                     if phone: await press(CUR + ".ppt-rb-show")
                     else: await pg.click(CUR + ".ppt-slide.is-live", position={"x": 4, "y": 4}); await pg.keyboard.press("F5")
-                    for _ in want: await press(".ppt-show-bar >> text=Next")
+                    for _ in range(40):
+                        if await pg.is_visible(".ppt-show-end"): break
+                        await press(".ppt-show-bar >> text=Next")
                     await press(".ppt-stage")
                     await pg.wait_for_timeout(150)
                 else:
@@ -227,7 +487,7 @@ async def main():
                     await pg2.click(CUR + "[data-help=copy]"); ok(await submit(pg2), tid + ": the copied solution passes"); ok(not pg2.errs, tid + ": ladder errors", pg2.errs)
                     await pg.context.close(); await pg2.context.close()
         # saved work after loading the page again, Reset, Undo reset, F5 outside the slide, full screen with a show in it
-        if not ONLY or 1 in ONLY:
+        if COURSE == "powerpoint-course" and (not ONLY or 1 in ONLY):
             les, i = LESSONS[0], 5
             pg = await page(1280, "light", les["id"], i)
             title = CUR + ".ppt-slide.is-live .ppt-box-title"

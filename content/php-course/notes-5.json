@@ -1,0 +1,765 @@
+{
+ "title": "Section 5 notes: Loops",
+ "summary": "Step-by-step notes for Section 5: for loops, while loops, endless loops, and loops that build lists and tables, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "the-for-loop",
+   "lesson": "the-for-loop",
+   "title": "The for loop",
+   "intro": "<p>A <strong>loop</strong> runs the same code again and again. A <strong>for</strong> loop has a <strong>counter</strong> and three parts in its round brackets: a start, a condition and a <strong>step</strong>. Use it when you know how many repeats you need.</p>",
+   "terms": [
+    {
+     "term": "Loop",
+     "say": "Code that runs again and again.",
+     "eg": "for (...) { }",
+     "mark": "for"
+    },
+    {
+     "term": "for",
+     "say": "Repeats a block, using a start, a condition and a step.",
+     "eg": "for ($i = 1; $i <= 5; $i++) { }",
+     "mark": "for"
+    },
+    {
+     "term": "Counter",
+     "say": "The variable that counts the repeats.",
+     "eg": "$i = 1",
+     "mark": "$i"
+    },
+    {
+     "term": "Step",
+     "say": "The part that changes the counter after each repeat.",
+     "eg": "$i++",
+     "mark": "$i++"
+    }
+   ],
+   "steps": [
+    "Decide on the first number, the last number and the step.",
+    "Write the start: <code>$i = 1;</code>",
+    "Write the condition: <code>$i &lt;= 5;</code> The loop repeats while this is true.",
+    "Write the step: <code>$i++</code>, with no semicolon after it.",
+    "Put the code to repeat in curly braces. Use <code>$i</code> in it.",
+    "Run the page. Check the first and the last number."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-why-loops.svg",
+     "alt": "Two ways to send Level 1 to Level 5. Without a loop there are five echo lines. With a loop there are three lines: for with the counter $i from 1 to 5, one echo line, and a closing curly brace. Both send the same five levels."
+    },
+    {
+     "src": "php-course/php-for-parts.svg",
+     "alt": "The three parts of a for loop, with semicolons between them. Start: $i = 1 runs once. Condition: $i <= 5 is checked before each repeat. Step: $i++ runs after each repeat."
+    },
+    {
+     "src": "php-course/php-for-path.svg",
+     "alt": "The path of a for loop. First the start, $i = 1. Then the question, $i <= 5? If the answer is true, PHP runs the block, then does the step, $i++, and goes back to the question. If it is false, the page carries on after the loop."
+    }
+   ],
+   "example": {
+    "title": "seat numbers",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 6 to 1.</p>",
+    "code": [
+     "<?php",
+     "for ($i = 6; $i <= 9; $i++) {",
+     "  echo \"Seat $i<br>\";",
+     "}"
+    ],
+    "explain": [
+     "The counter does not have to start at 1. This loop counts from 6 to 9.",
+     "The block runs 4 times, for 6, 7, 8 and 9."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for ($i = 1, $i <= 5, $i++) {\n  echo $i;\n}",
+     "why": "The three parts need semicolons between them, not commas.",
+     "right": "for ($i = 1; $i <= 5; $i++) {\n  echo $i;\n}"
+    },
+    {
+     "wrong": "for ($i = 1; $i <= 5; $i++); {\n  echo $i;\n}",
+     "why": "The last semicolon ends the loop. The block runs only once and shows 6.",
+     "right": "for ($i = 1; $i <= 5; $i++) {\n  echo $i;\n}"
+    },
+    {
+     "wrong": "for ($i = 5; $i <= 1; $i--) {\n  echo $i;\n}",
+     "why": "5 is not 1 or less, so the block never runs. To count down, test with >=.",
+     "right": "for ($i = 5; $i >= 1; $i--) {\n  echo $i;\n}"
+    }
+   ],
+   "remember": [
+    "Put semicolons between the three parts: start, condition, step.",
+    "Do not put a semicolon after the last round bracket. The block would run only once.",
+    "<code>$i &lt;= 5</code> includes 5. <code>$i &lt; 5</code> stops at 4.",
+    "To count down, use <code>&gt;=</code> and <code>$i--</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Eight doors",
+     "task": "<p>Use a loop to send <code>Door 1</code> to <code>Door 8</code>, each in its own paragraph.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "for ($i = 1; $i <= 8; $i++) {",
+      "  echo \"<p>Door $i</p>\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The condition uses <code>&lt;=</code>, so 8 counts too.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Down in tens",
+     "task": "<p>Send the numbers <code>50 40 30 20 10</code> with one loop.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "for ($i = 50; $i >= 10; ",
+      "     $i -= 10) {",
+      "  echo \"$i \";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start at 50, test with <code>&gt;=</code> and take away 10 in the step.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Only the threes",
+     "task": "<p>Count from 1 to 9, but send only the numbers that divide by 3 with nothing left. The page must show <code>3 6 9</code>. Hint: use <code>if</code> in the loop.</p>",
+     "starter": [
+      "<?php",
+      "for ($i = 1; $i <= 9; $i++) {",
+      "  echo \"$i \";",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "for ($i = 1; $i <= 9; $i++) {",
+      "  if ($i % 3 === 0) {",
+      "    echo \"$i \";",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>PHP asks the question in <code>if</code> again on every repeat. The answer is true three times.</li><li>You can also start at 3 and use the step <code>$i += 3</code>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "the-while-loop",
+   "lesson": "the-while-loop",
+   "title": "The while loop",
+   "intro": "<p>A <strong>while</strong> loop repeats its block as long as its condition is true. Use it when you do not know the number of repeats before you start. The block needs an <strong>update</strong>: a line that changes the value being tested.</p>",
+   "terms": [
+    {
+     "term": "while",
+     "say": "Repeats a block as long as the condition is true.",
+     "eg": "while ($saved < 60) { }",
+     "mark": "while"
+    },
+    {
+     "term": "Update",
+     "say": "The line in the loop that changes the value being tested.",
+     "eg": "$saved += 15;",
+     "mark": "+="
+    }
+   ],
+   "steps": [
+    "Give the variable a start value, above the loop.",
+    "Ask: when must the loop go on? Write that as the condition.",
+    "Write the block.",
+    "Add the update, such as <code>$saved += 15;</code>",
+    "Test the page with a value that makes the condition false at once."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-while-saving.svg",
+     "alt": "Saving 15 a week for a game that costs 60. After week 1 there is 15, after week 2 there is 30, after week 3 there is 45, and after week 4 there is 60. The condition $saved < 60 is now false, so the loop stops."
+    },
+    {
+     "src": "php-course/php-for-or-while.svg",
+     "alt": "Which loop do you need? Use for when you know how many repeats you need: 10 rows, 5 stars, or 7 days. Use while when you do not know: until there is enough money, until the dice shows 6, or until the stock is 0."
+    }
+   ],
+   "example": {
+    "title": "a growing number of fans",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 1000 to 5000.</p>",
+    "code": [
+     "<?php",
+     "$fans = 100;",
+     "$days = 0;",
+     "while ($fans < 1000) {",
+     "  $fans = $fans * 2;",
+     "  $days++;",
+     "}",
+     "echo \"$days days: $fans\";"
+    ],
+    "explain": [
+     "The fans double every day: 100, 200, 400, 800, 1600.",
+     "800 is less than 1000, so the block runs once more. 1600 is not, so the loop ends."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "while $n < 5 {\n  $n++;\n}",
+     "why": "The condition needs round brackets.",
+     "right": "while ($n < 5) {\n  $n++;\n}"
+    },
+    {
+     "wrong": "while ($n < 5) {\n  $n++;\n}\n$n = 0;",
+     "why": "The start value must come before the loop.",
+     "right": "$n = 0;\nwhile ($n < 5) {\n  $n++;\n}"
+    },
+    {
+     "wrong": "while ($n < 5); {\n  $n++;\n}",
+     "why": "The semicolon ends the loop. The update never runs, so PHP repeats nothing for ever.",
+     "right": "while ($n < 5) {\n  $n++;\n}"
+    }
+   ],
+   "remember": [
+    "Use <code>for</code> when you know how many repeats you need. Use <code>while</code> when you do not.",
+    "Give the variable a start value before the loop.",
+    "If the condition is false at the start, the block never runs."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Eat the pizza",
+     "task": "<p>There are 8 slices. In each repeat, take away 2 and add 1 to <code>$rounds</code>. The page must show <code>4</code>.</p>",
+     "starter": [
+      "<?php",
+      "$slices = 8;",
+      "$rounds = 0;",
+      "",
+      "echo $rounds;"
+     ],
+     "solution": [
+      "<?php",
+      "$slices = 8;",
+      "$rounds = 0;",
+      "while ($slices > 0) {",
+      "  $slices -= 2;",
+      "  $rounds++;",
+      "}",
+      "echo $rounds;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The slices go 8, 6, 4, 2, 0. When there are 0 left, the loop ends.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Charge the phone",
+     "task": "<p>The battery is at 35 percent. It gains 20 every hour. Count the hours until it is 100 or more, and send <code>4 hours</code>.</p>",
+     "starter": [
+      "<?php",
+      "$battery = 35;"
+     ],
+     "solution": [
+      "<?php",
+      "$battery = 35;",
+      "$hours = 0;",
+      "while ($battery < 100) {",
+      "  $battery += 20;",
+      "  $hours++;",
+      "}",
+      "echo \"$hours hours\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The values are 35, 55, 75, 95 and 115. That is 4 repeats.</li><li>A real battery stops at 100. How can you use <code>if</code> to show 100, not 115?</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two sixes",
+     "task": "<p>Roll a dice until you have <strong>two</strong> sixes. Count the rolls and the sixes, and send both numbers. Hint: use <code>if</code> in the loop.</p>",
+     "starter": [
+      "<?php",
+      "$sixes = 0;",
+      "$rolls = 0;"
+     ],
+     "solution": [
+      "<?php",
+      "$sixes = 0;",
+      "$rolls = 0;",
+      "while ($sixes < 2) {",
+      "  $dice = random_int(1, 6);",
+      "  $rolls++;",
+      "  if ($dice === 6) {",
+      "    $sixes++;",
+      "  }",
+      "}",
+      "echo \"$rolls rolls, \";",
+      "echo \"$sixes sixes\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The condition tests the number of sixes, not the dice. The number of rolls changes each time you run the page.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "stopping-an-endless-loop",
+   "lesson": "stopping-an-endless-loop",
+   "title": "Stopping an endless loop",
+   "intro": "<p>An <strong>endless loop</strong> never stops, because its condition never becomes false. Here the course stops it for you. To find the mistake, write a <strong>trace table</strong>: the values, one repeat at a time.</p>",
+   "terms": [
+    {
+     "term": "Endless loop",
+     "say": "A loop that never stops, because its condition never becomes false.",
+     "eg": "while (true) { }",
+     "mark": "true"
+    },
+    {
+     "term": "Trace table",
+     "say": "A table that shows each value, one repeat at a time.",
+     "eg": "$i: 1, 2, 3",
+     "mark": "1, 2, 3"
+    }
+   ],
+   "steps": [
+    "Press <strong>Stop</strong> if the code is still running.",
+    "Find the condition. Which variable does it test?",
+    "Find the line that changes this variable. Is there one, and is it in the loop?",
+    "Trace the first three or four values. Do they move towards the end?",
+    "Can the counter jump over the end? Then use <code>&lt;</code> or <code>&lt;=</code>."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-trace-table.svg",
+     "alt": "A trace table for a loop that starts at 1, adds 2 each time, and has the condition $i <= 5. $i is 1: true, sends 1. $i is 3: true, sends 3. $i is 5: true, sends 5. $i is 7: false, so the loop stops."
+    },
+    {
+     "src": "php-course/php-endless-causes.svg",
+     "alt": "Three causes of an endless loop, and how to fix them. No update: add $i++. The wrong direction, $i-- with $i <= 5: use $i++. The counter jumps over 10, with the condition $i !== 10: use $i < 10."
+    }
+   ],
+   "example": {
+    "title": "a loop that shows its own trace",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Read the values line by line.</p>",
+    "code": [
+     "<?php",
+     "$n = 20;",
+     "while ($n > 1) {",
+     "  echo \"$n<br>\";",
+     "  $n = intdiv($n, 2);",
+     "}",
+     "echo \"End: $n\";"
+    ],
+    "explain": [
+     "An <code>echo</code> in the loop is a quick way to trace a value.",
+     "The numbers move towards 1, so the loop must end."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$i = 1;\nwhile ($i <= 5) {\n  echo $i;\n}\n$i++;",
+     "why": "The update is after the loop, so PHP never gets to it.",
+     "right": "$i = 1;\nwhile ($i <= 5) {\n  echo $i;\n  $i++;\n}"
+    },
+    {
+     "wrong": "for ($i = 1; $i <= 5; $i--) {\n  echo $i;\n}",
+     "why": "The counter goes the wrong way: 1, 0, -1.",
+     "right": "for ($i = 1; $i <= 5; $i++) {\n  echo $i;\n}"
+    },
+    {
+     "wrong": "$i = 1;\nwhile ($i !== 10) {\n  $i += 2;\n}",
+     "why": "The counter goes from 9 to 11. It is never 10.",
+     "right": "$i = 1;\nwhile ($i < 10) {\n  $i += 2;\n}"
+    }
+   ],
+   "remember": [
+    "Something in the loop must change the value being tested.",
+    "Check the direction: <code>$i--</code> never gets up to 5.",
+    "Test with <code>&lt;</code> or <code>&lt;=</code>, not <code>!==</code>. A loop can jump over the exact number.",
+    "If your code does not stop, press the Stop button."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the update",
+     "task": "<p>This loop never ends. Add one line, so that the page shows <code>3 2 1</code>.</p>",
+     "starter": [
+      "<?php",
+      "$n = 3;",
+      "while ($n > 0) {",
+      "  echo \"$n \";",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "$n = 3;",
+      "while ($n > 0) {",
+      "  echo \"$n \";",
+      "  $n--;",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The condition tests <code>$n</code>. Now it goes 3, 2, 1, 0, and the loop ends.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The jump",
+     "task": "<p>This loop never ends. Trace <code>$n</code> on paper. Then change the condition, so that the page shows <code>0 4 8</code>.</p>",
+     "starter": [
+      "<?php",
+      "$n = 0;",
+      "while ($n !== 10) {",
+      "  echo \"$n \";",
+      "  $n += 4;",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "$n = 0;",
+      "while ($n < 10) {",
+      "  echo \"$n \";",
+      "  $n += 4;",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The values are 0, 4, 8, 12. <code>$n</code> jumps over 10, so test with <code>&lt;</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A safety stop",
+     "task": "<p>This player always rolls a 1, so a 6 never comes. Add a counter <code>$tries</code>. The loop must also stop after 10 tries. Send <code>Tries: 10</code>.</p>",
+     "starter": [
+      "<?php",
+      "$dice = 1;",
+      "while ($dice !== 6) {",
+      "  $dice = 1;",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "$dice = 1;",
+      "$tries = 0;",
+      "while ($dice !== 6",
+      "  && $tries < 10) {",
+      "  $dice = 1;",
+      "  $tries++;",
+      "}",
+      "echo \"Tries: $tries\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>With <code>&amp;&amp;</code>, the loop goes on only while both sides are true. After 10 tries the second side is false.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "loops-that-build-a-list",
+   "lesson": "loops-that-build-a-list",
+   "title": "Loops that build a list",
+   "intro": "<p>A loop can <strong>generate</strong> HTML that repeats, such as the items of a list. What you need once goes outside the loop. What repeats goes inside. End each item with <code>\\n</code> to keep the HTML easy to read.</p>",
+   "terms": [
+    {
+     "term": "Generate",
+     "say": "Make HTML with code, not by typing it.",
+     "eg": "echo \"<li>Level $i</li>\";",
+     "mark": "echo"
+    },
+    {
+     "term": "\\n",
+     "say": "Starts a new line in the HTML sent.",
+     "eg": "\"</li>\\n\"",
+     "mark": "\\n"
+    }
+   ],
+   "steps": [
+    "Write the HTML by hand for two items. What is the same, and what changes?",
+    "Put <code>&lt;ul&gt;</code> above the PHP part and <code>&lt;/ul&gt;</code> below it.",
+    "Write the loop between them.",
+    "Send one <code>&lt;li&gt;</code> in the block. Use <code>$i</code> for the part that changes.",
+    "Look at <strong>HTML sent</strong>, and count the items."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-list-inside-outside.svg",
+     "alt": "What goes inside the loop? The opening ul tag is before the loop and is sent once. The li line is inside the loop and is sent three times: Level 1, Level 2, Level 3. The closing ul tag is after the loop and is sent once."
+    }
+   ],
+   "example": {
+    "title": "best players",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change <code>ol</code> to <code>ul</code> in both tags.</p>",
+    "code": [
+     "<ol>",
+     "<?php",
+     "for ($i = 1; $i <= 3; $i++) {",
+     "  $points = 400 - $i * 100;",
+     "  echo \"<li>$points</li>\\n\";",
+     "}",
+     "?>",
+     "</ol>"
+    ],
+    "explain": [
+     "An <code>ol</code> list writes the numbers 1, 2 and 3 for you.",
+     "The sum uses <code>$i</code>, so each item has fewer points than the one before."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "for ($i = 1; $i <= 5; $i++) {\n  echo \"<ul>\";\n  echo \"<li>$i</li>\";\n  echo \"</ul>\";\n}",
+     "why": "This makes five lists with one item each.",
+     "right": "echo \"<ul>\";\nfor ($i = 1; $i <= 5; $i++) {\n  echo \"<li>$i</li>\";\n}\necho \"</ul>\";"
+    },
+    {
+     "wrong": "echo '<li>Level $i</li>';",
+     "why": "Single quotes show the name $i, not its value.",
+     "right": "echo \"<li>Level $i</li>\";"
+    },
+    {
+     "wrong": "echo \"<li class=\"new\">\";",
+     "why": "The second double quote ends the text too early. Use single quotes inside.",
+     "right": "echo \"<li class='new'>\";"
+    }
+   ],
+   "remember": [
+    "Put <code>&lt;ul&gt;</code> before the loop and <code>&lt;/ul&gt;</code> after it. Only <code>&lt;li&gt;</code> goes inside.",
+    "Use double quotes, so that <code>$i</code> becomes its number.",
+    "<code>\\n</code> also needs double quotes. It does not change how the page looks."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ten guests",
+     "task": "<p>Build a list with the items <code>Guest 1</code> to <code>Guest 10</code>.</p>",
+     "starter": [
+      "<ul>",
+      "",
+      "</ul>"
+     ],
+     "solution": [
+      "<ul>",
+      "<?php",
+      "for ($i = 1; $i <= 10; $i++) {",
+      "  echo \"<li>Guest $i</li>\\n\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The <code>ul</code> tags are HTML, outside PHP. The loop sends only the items.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Choose a year",
+     "task": "<p>Fill the drop-down menu with the years 2020 to 2026.</p>",
+     "starter": [
+      "<select>",
+      "",
+      "</select>"
+     ],
+     "solution": [
+      "<select>",
+      "<?php",
+      "$y = 2020;",
+      "while ($y <= 2026) {",
+      "  echo \"<option>$y</option>\";",
+      "  $y++;",
+      "}",
+      "?>",
+      "</select>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>This answer uses <code>while</code>. A <code>for</code> loop that starts at 2020 works too.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Star rating",
+     "task": "<p>The game has 3 of 5 stars. Send 5 signs: <code>*</code> for each star, and <code>-</code> for the rest. The page must show <code>***--</code>.</p>",
+     "starter": [
+      "<?php",
+      "$stars = 3;"
+     ],
+     "solution": [
+      "<?php",
+      "$stars = 3;",
+      "for ($i = 1; $i <= 5; $i++) {",
+      "  if ($i <= $stars) {",
+      "    echo \"*\";",
+      "  } else {",
+      "    echo \"-\";",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The loop always repeats 5 times. The <code>if</code> chooses the sign on each repeat.</li><li>Test 0 and 5 stars too.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "loops-that-build-a-table",
+   "lesson": "loops-that-build-a-table",
+   "title": "Loops that build a table",
+   "intro": "<p>Each repeat of a loop can make one row of a table. <code>&lt;tr&gt;</code> is a row, <code>&lt;td&gt;</code> is a cell and <code>&lt;th&gt;</code> is a heading cell. Do your sums first, and then send the row. A total starts at 0 before the loop.</p>",
+   "terms": [
+    {
+     "term": "<tr>",
+     "say": "One row of a table.",
+     "eg": "echo \"<tr>\";",
+     "mark": "<tr>"
+    },
+    {
+     "term": "<td>",
+     "say": "One cell in a row.",
+     "eg": "echo \"<td>$i</td>\";",
+     "mark": [
+      "<td>",
+      "</td>"
+     ]
+    },
+    {
+     "term": "<th>",
+     "say": "A heading cell.",
+     "eg": "<th>Price</th>",
+     "mark": [
+      "<th>",
+      "</th>"
+     ]
+    }
+   ],
+   "steps": [
+    "Write <code>&lt;table&gt;</code> and the heading row in HTML.",
+    "Open PHP and start the loop.",
+    "Work out the values for this row.",
+    "Send <code>&lt;tr&gt;</code>, then one <code>&lt;td&gt;</code> for each value, then <code>&lt;/tr&gt;</code>.",
+    "Close the loop, stop PHP, and write <code>&lt;/table&gt;</code>.",
+    "Check the first row and the last row."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-table-row.svg",
+     "alt": "One repeat makes one row. The code sends an opening tr tag, a cell with $i, a cell with $cost, and a closing tr tag. In the table, the headings Games and Cost come first. Then the rows are 1 and 20, 2 and 40, 3 and 60."
+    },
+    {
+     "src": "php-course/php-total-in-loop.svg",
+     "alt": "A running total in a loop. $sum starts at 0 before the loop. When $i is 1, $sum is 1. When $i is 2, $sum is 3. When $i is 3, $sum is 6. When $i is 4, $sum is 10. After the loop, the page shows 10."
+    }
+   ],
+   "example": {
+    "title": "savings table",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 12 to another number.</p>",
+    "code": [
+     "<table>",
+     "<tr><th>Week</th>",
+     "<th>Saved</th></tr>",
+     "<?php",
+     "$sum = 0;",
+     "for ($i = 1; $i <= 4; $i++) {",
+     "  $sum += 12;",
+     "  echo \"<tr><td>$i</td>\";",
+     "  echo \"<td>$sum</td></tr>\";",
+     "}",
+     "?>",
+     "</table>"
+    ],
+    "explain": [
+     "<code>$sum</code> is a running total. Each row shows the total up to that week.",
+     "One <code>echo</code> can send a tag and a cell together."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "echo \"<td>$i * 7</td>\";",
+     "why": "In quotes, this is only text. The cell shows 1 * 7.",
+     "right": "$ans = $i * 7;\necho \"<td>$ans</td>\";"
+    },
+    {
+     "wrong": "for ($i = 1; $i <= 5; $i++) {\n  $sum = 0;\n  $sum += $i;\n}",
+     "why": "The total starts again at 0 on every repeat.",
+     "right": "$sum = 0;\nfor ($i = 1; $i <= 5; $i++) {\n  $sum += $i;\n}"
+    },
+    {
+     "wrong": "echo \"<td>$i</td>\";\necho \"<td>$cost</td>\";",
+     "why": "There is no row around the cells, so they are all in one row.",
+     "right": "echo \"<tr><td>$i</td>\";\necho \"<td>$cost</td></tr>\";"
+    }
+   ],
+   "remember": [
+    "Each repeat makes one row: open <code>&lt;tr&gt;</code>, send the cells, close <code>&lt;/tr&gt;</code>.",
+    "Put the heading row before the loop.",
+    "Do the sum first: in quotes, <code>\"$i * 7\"</code> is only text.",
+    "Set a total to 0 before the loop, not inside it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more column",
+     "task": "<p>Add a third cell to each row. It shows three times <code>$i</code>.</p>",
+     "starter": [
+      "<table>",
+      "<?php",
+      "for ($i = 1; $i <= 5; $i++) {",
+      "  $two = $i * 2;",
+      "  echo \"<tr><td>$i</td>\";",
+      "  echo \"<td>$two</td>\";",
+      "  echo \"</tr>\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "solution": [
+      "<table>",
+      "<?php",
+      "for ($i = 1; $i <= 5; $i++) {",
+      "  $two = $i * 2;",
+      "  $three = $i * 3;",
+      "  echo \"<tr><td>$i</td>\";",
+      "  echo \"<td>$two</td>\";",
+      "  echo \"<td>$three</td>\";",
+      "  echo \"</tr>\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Do the sum first, and send the new cell before <code>&lt;/tr&gt;</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Square numbers",
+     "task": "<p>A square number is a number times itself, such as 3 times 3. Build a table with the numbers 1 to 6 and their squares.</p>",
+     "starter": [
+      "<table>",
+      "<tr><th>Number</th>",
+      "<th>Square</th></tr>",
+      "",
+      "</table>"
+     ],
+     "solution": [
+      "<table>",
+      "<tr><th>Number</th>",
+      "<th>Square</th></tr>",
+      "<?php",
+      "for ($i = 1; $i <= 6; $i++) {",
+      "  $sq = $i * $i;",
+      "  echo \"<tr><td>$i</td>\";",
+      "  echo \"<td>$sq</td></tr>\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The last row must show 6 and 36.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Buy more, pay less",
+     "task": "<p>One game costs 20. From 3 games, the whole order is 10 less. Build a table for 1 to 5 games, with the number and the price to pay.</p>",
+     "starter": [
+      "<table>",
+      "<tr><th>Games</th>",
+      "<th>Pay</th></tr>",
+      "",
+      "</table>"
+     ],
+     "solution": [
+      "<table>",
+      "<tr><th>Games</th>",
+      "<th>Pay</th></tr>",
+      "<?php",
+      "for ($i = 1; $i <= 5; $i++) {",
+      "  $pay = $i * 20;",
+      "  if ($i >= 3) {",
+      "    $pay -= 10;",
+      "  }",
+      "  echo \"<tr><td>$i</td>\";",
+      "  echo \"<td>$pay</td></tr>\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The prices are 20, 40, 50, 70 and 90. Work out the price, change it with <code>if</code>, and only then send the row.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

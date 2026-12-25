@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The expression X = (K AND (NOT E)) OR (E NOR N) on two lines, with a line under each pair of brackets. Gate 1 is P = NOT E. Gate 2 is Q = K AND P. Gate 3 is R = E NOR N. Gate 4 is X = Q OR R. The last gate gives X.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What each pair of brackets does</text>
+  <text x="103.4" y="100" font-size="38" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="433" xml:space="preserve">X = (K AND (NOT E))</text>
+  <text x="194.6" y="238" font-size="38" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="274" xml:space="preserve">OR (E NOR N)</text>
+  <path d="M356 114v9H512v-9" fill="none" stroke="#6d28d9" stroke-width="4" stroke-linejoin="round"/>
+  <text x="434" y="146" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
+  <path d="M197 154v9H535v-9" fill="none" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
+  <text x="366" y="186" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Q</text>
+  <path d="M265 252v9H466v-9" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
+  <text x="366" y="284" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">R</text>
+  <path d="M197 252v9H238v-9" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
+  <text x="217" y="284" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Last gate</text>
+  <rect x="16" y="340" width="300" height="56" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="44" cy="368" r="15" fill="#6d28d9"/>
+  <text x="44" y="376" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="70" y="376.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">P = NOT E</text>
+  <rect x="324" y="340" width="300" height="56" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <circle cx="352" cy="368" r="15" fill="#b45309"/>
+  <text x="352" y="376" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="378" y="376.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Q = K AND P</text>
+  <rect x="16" y="404" width="300" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="44" cy="432" r="15" fill="#15803d"/>
+  <text x="44" y="440" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="70" y="440.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">R = E NOR N</text>
+  <rect x="324" y="404" width="300" height="56" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="352" cy="432" r="15" fill="#1d4ed8"/>
+  <text x="352" y="440" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <text x="378" y="440.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">X = Q OR R</text>
+</svg>

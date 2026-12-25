@@ -3,19 +3,21 @@
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
+    </marker><marker id="arr-s583" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.83" markerHeight="5.83" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
     </marker>
   </defs>
   <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
   <text x="200" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2937">Connected vehicle data</text>
   <rect x="8" y="52" width="74" height="86" rx="8" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="2.5"/>
   <text x="45" y="101" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Car</text>
-  <path d="M 86 95 L 112 95" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <path d="M 86 95 L 112 95" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr-s583)"/>
   <rect x="116" y="46" width="150" height="98" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
   <text x="191" y="72" text-anchor="middle" font-size="17" fill="#1f2937">Location</text>
   <text x="191" y="94" text-anchor="middle" font-size="17" fill="#1f2937">Speed</text>
   <text x="191" y="116" text-anchor="middle" font-size="17" fill="#1f2937">Journeys</text>
   <text x="191" y="138" text-anchor="middle" font-size="17" fill="#1f2937">Habits</text>
-  <path d="M 270 95 L 296 95" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <path d="M 270 95 L 296 95" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr-s583)"/>
   <rect x="300" y="64" width="92" height="62" rx="8" fill="#dfe7ef" stroke="#1d5f8a" stroke-width="2.5"/>
   <text x="346" y="101" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2937">Server</text>
   <path d="M 20 164 L 380 164" stroke="#cbd5e1" stroke-width="2"/>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three equals signs compare the value and the type</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=== is strict</text>
+  <rect x="20" y="66" width="600" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="34" y="80" width="282" height="52" rx="8" fill="#0b1220"/>
+  <text x="122.3 137.4 152.4 167.5 182.5 197.6 212.6" y="114.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">5</tspan><tspan fill="#f0abfc"> === </tspan><tspan fill="#fcd34d">5</tspan></text>
+  <text x="332" y="114" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">two numbers</text>
+  <text x="570" y="115" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="20" y="158" width="600" height="80" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="34" y="172" width="282" height="52" rx="8" fill="#0b1220"/>
+  <text x="107.3 122.3 137.4 152.4 167.5 182.5 197.6 212.6 227.7" y="206.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"5"</tspan><tspan fill="#f0abfc"> === </tspan><tspan fill="#fcd34d">5</tspan></text>
+  <text x="332" y="206" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">text and a number</text>
+  <text x="570" y="207" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <rect x="20" y="250" width="600" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="34" y="264" width="282" height="52" rx="8" fill="#0b1220"/>
+  <text x="47.1 62.1 77.2 92.2 107.3 122.3 137.4 152.4 167.5 182.5 197.6 212.6 227.7 242.7 257.8 272.8 287.9" y="298.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"Maze"</tspan><tspan fill="#f0abfc"> === </tspan><tspan fill="#86efac">"Maze"</tspan></text>
+  <text x="332" y="298" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the same letters</text>
+  <text x="570" y="299" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <rect x="20" y="342" width="600" height="80" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="34" y="356" width="282" height="52" rx="8" fill="#0b1220"/>
+  <text x="47.1 62.1 77.2 92.2 107.3 122.3 137.4 152.4 167.5 182.5 197.6 212.6 227.7 242.7 257.8 272.8 287.9" y="390.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"Maze"</tspan><tspan fill="#f0abfc"> === </tspan><tspan fill="#86efac">"maze"</tspan></text>
+  <text x="332" y="390" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">M is not m</text>
+  <text x="570" y="391" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The value and the type must be the same.</text>
+</svg>

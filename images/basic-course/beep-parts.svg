@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of BEEP 0.5,12. The first number, 0.5, is how long the note lasts, in seconds. The second number, 12, is how high the note is.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The two numbers of BEEP</text>
+  <rect x="100" y="84" width="440" height="92" rx="10" fill="#0b1220"/>
+  <text x="140" y="145" font-size="46" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f0abfc" textLength="110">BEEP</text>
+  <text x="278" y="145" font-size="46" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#93c5fd" textLength="83">0.5</text>
+  <text x="361" y="145" font-size="46" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc" textLength="28">,</text>
+  <text x="389" y="145" font-size="46" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#93c5fd" textLength="55">12</text>
+  <path d="M319 180V204H210V232" stroke="#1d4ed8" stroke-width="4" fill="none"/>
+  <rect x="100" y="234" width="220" height="88" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="210" y="270" font-size="25" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">How long</text>
+  <text x="210" y="304" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0.5 seconds</text>
+  <path d="M416 180V204H470V232" stroke="#15803d" stroke-width="4" fill="none"/>
+  <rect x="360" y="234" width="220" height="88" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="470" y="270" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">How high</text>
+  <text x="470" y="304" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">note 12</text>
+  <text x="320" y="384" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A bigger second number gives a higher note.</text>
+  <text x="320" y="424" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">BASIC waits until the note ends.</text>
+</svg>

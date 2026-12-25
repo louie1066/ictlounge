@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The program 10 REM My first game, 20 PRINT "Ready?". BASIC skips line 10, so the screen shows only Ready?</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">BASIC skips a REM line</text>
+  <rect x="20" y="96" width="360" height="123" rx="8" fill="#0b1220"/>
+  <text x="44" y="146.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#94a3b8">REM My first game</tspan><tspan fill="#f8fafc"></tspan></text>
+  <text x="44" y="183.7" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Ready?"</tspan></text>
+  <path d="M470 128H392" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#a)"/>
+  <text x="548" y="122" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">A note</text>
+  <text x="548" y="150" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">for people</text>
+  <path d="M200 236V282" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="80" y="292" width="240" height="130" rx="12" fill="#1e293b"/>
+  <rect x="90" y="302" width="220" height="110" rx="4" fill="#ffffff"/>
+  <text x="102" y="344.0" font-size="32" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ready?</text>
+  <text x="476" y="344" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Only line 20 shows</text>
+  <text x="476" y="374" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">on the screen.</text>
+</svg>

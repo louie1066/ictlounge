@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A box with the label score. The line LET score=0 puts the number 0 in the box. The label is the name of the variable, and 0 is its value.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A variable is like a box with a label</text>
+  <rect x="20" y="190" width="250" height="77" rx="8" fill="#0b1220"/>
+  <text x="42" y="235.0" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#f0abfc">LET</tspan><tspan fill="#f8fafc"> score=0</tspan></text>
+  <path d="M280 226H340" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="350" y="140" width="210" height="170" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4"/>
+  <rect x="394.0" y="118" width="122" height="42" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="455.0" y="148" font-size="26" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">score</text>
+  <text x="455.0" y="259.0" font-size="80" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
+  <text x="598" y="144" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">name</text>
+  <text x="598" y="236" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">value</text>
+  <text x="320" y="384" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">LET puts the value in the box.</text>
+  <text x="320" y="424" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">PRINT score shows what is inside.</text>
+</svg>

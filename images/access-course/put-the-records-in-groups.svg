@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On the left, one long list: Biscuit Dog, Misty Cat, Rolo Dog, Smudge Cat, Bruno Dog. On the right, the same animals in two groups. The group header Cat is above Misty and Smudge, and the group header Dog is above Biscuit, Bruno and Rolo</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One long list, or groups</text>
+  <path d="M16 62H246L268 84V330H16z" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M246 62V84H268" fill="#f6dfe0" stroke="#475569" stroke-width="3"/>
+  <text x="30" y="94" font-size="22" text-anchor="start" fill="#a4373a" font-weight="700" xml:space="preserve">Animals</text>
+  <path d="M30 144H240" stroke="#a4373a" stroke-width="3"/>
+  <text x="36" y="134.6" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <text x="146" y="134.6" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <text x="36" y="168.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <text x="146" y="168.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <text x="36" y="202.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <text x="146" y="202.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat</text>
+  <text x="36" y="236.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo</text>
+  <text x="146" y="236.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <text x="36" y="270.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Smudge</text>
+  <text x="146" y="270.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Cat</text>
+  <text x="36" y="304.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Bruno</text>
+  <text x="146" y="304.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dog</text>
+  <path d="M278 196H330" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M342 62H602L624 84V408H342z" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M602 62V84H624" fill="#f6dfe0" stroke="#475569" stroke-width="3"/>
+  <text x="356" y="94" font-size="22" text-anchor="start" fill="#a4373a" font-weight="700" xml:space="preserve">Animals by species</text>
+  <path d="M356 144H586" stroke="#a4373a" stroke-width="3"/>
+  <text x="362" y="134.6" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Species</text>
+  <text x="472" y="134.6" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="356" y="146" width="230" height="31" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="362" y="168.6" font-size="20" text-anchor="start" fill="#a4373a" font-weight="700" xml:space="preserve">Cat</text>
+  <text x="472" y="202.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <text x="472" y="236.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Smudge</text>
+  <rect x="356" y="248" width="230" height="31" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="362" y="270.6" font-size="20" text-anchor="start" fill="#a4373a" font-weight="700" xml:space="preserve">Dog</text>
+  <text x="472" y="304.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Biscuit</text>
+  <text x="472" y="338.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Bruno</text>
+  <text x="472" y="372.6" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo</text>
+  <rect x="16" y="352" width="300" height="108" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="166" y="388" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Group header</text>
+  <text x="166" y="418" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It says which group</text>
+  <text x="166" y="444" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">comes next.</text>
+</svg>

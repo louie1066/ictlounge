@@ -4,20 +4,17 @@
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The parts of a query</text>
   <rect x="150" y="100" width="340" height="120" rx="10" fill="#0b1220"/>
-  <text x="176" y="148" font-size="34" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT</text>
-  <text x="326" y="148" font-size="34" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">*</text>
-  <text x="176" y="198" font-size="34" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM</text>
-  <text x="286" y="198" font-size="34" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games</text>
-  <text x="388" y="198" font-size="34" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">;</text>
+  <text x="176.0 196.4 216.8 237.2 257.6 278.0 298.4 318.8" y="148" font-size="34" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">SELECT </tspan><tspan fill="#e2e8f0">*</tspan></text>
+  <text x="176.0 196.4 216.8 237.2 257.6 278.0 298.4 318.8 339.2 359.6 380.0" y="198" font-size="34" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">FROM </tspan><tspan fill="#e2e8f0">games</tspan><tspan fill="#e2e8f0">;</tspan></text>
   <path d="M170 136H70V96" fill="none" stroke="#475569" stroke-width="4"/>
   <text x="70" y="86" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">show</text>
-  <path d="M346 128V96H470" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M329 128V96H470" fill="none" stroke="#475569" stroke-width="4"/>
   <text x="476" y="102" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">every column</text>
   <path d="M170 186H70V250" fill="none" stroke="#475569" stroke-width="4"/>
   <text x="70" y="274" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">look in</text>
-  <path d="M336 214V256" fill="none" stroke="#475569" stroke-width="4"/>
-  <text x="336" y="280" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">this table</text>
-  <path d="M406 190H560V250" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M329 214V256" fill="none" stroke="#475569" stroke-width="4"/>
+  <text x="329" y="280" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">this table</text>
+  <path d="M402 190H560V250" fill="none" stroke="#475569" stroke-width="4"/>
   <text x="560" y="274" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">end</text>
   <path d="M320 300V330" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
   <rect x="110" y="340" width="420" height="102" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>

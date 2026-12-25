@@ -1,0 +1,36 @@
+{
+ "title": "PHP and SQL: Pages That Remember",
+ "page_title": "PHP and SQL: Free Course with a Real Database",
+ "intro": "Join PHP to a database, so your pages can remember things. You write real PHP and SQL in your browser and work with the database of Pixel Games Shop: 40 games and 25 customers. First you read games from the database. Later you search safely, save, change and delete, and add a staff login. The last project is a message board for a hotel. New sections are still being added.",
+ "description": "A free PHP and SQL course for ages 12 and up. Open a real SQLite database with PDO, send queries and show the rows on a page. Everything runs in your browser.",
+ "level": "Intermediate",
+ "teaches": "PHP with a database: objects, PDO, SQLite, opening a database, sending a query, fetching rows, showing them in a table, escaping text, detail pages and reading database errors",
+ "before": "You need <a href=\"../php-course/index.html\">PHP Basic</a> and <a href=\"../sql-course/index.html\">SQL Basic</a>. You do not need joins.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor and run it.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what a page will show, spot the bug and fill in the gaps in code as you go.",
+  "<strong>Code:</strong> your code is a page called <strong>index.php</strong>. After Run, <strong>Page</strong> shows how it looks, <strong>HTML sent</strong> shows what a browser gets, and <strong>Database</strong> shows the tables and their rows.",
+  "<strong>Run safely:</strong> PHP and the database run inside your browser, and your code never leaves your device. Each Run starts with a fresh copy of the database, so you cannot break it. The first time, your browser downloads PHP and the database program (about 5 MB) and keeps them. <strong>Submit</strong> checks your code, and the yellow box explains any mistake in plain words.",
+  "<strong>Save:</strong> your progress and your code are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your code as a .php file, and <strong>Reset code</strong> brings back the starter code."
+ ],
+ "sections": [
+  {
+   "number": 1,
+     "picture": {"src": "php-course-2/section-1-php-meets-the-database.svg", "width": 480, "height": 340,
+                 "alt": "A database file, shop.db, is joined to a box with the word PHP. An arrow goes from PHP to a browser page that shows Space Racer."},
+   "title": "PHP Meets the Database",
+   "summary": "Open a database from PHP, send your first query, show a row on the page and read a database error.",
+   "file": "section-1.json",
+   "notes": "notes-1.json"
+  },
+  {
+   "number": 2,
+     "picture": {"src": "php-course-2/section-2-rows-on-a-page.svg", "width": 480, "height": 340,
+                 "alt": "A page with a table of four games and their prices. An arrow goes from the row Frost Dash to a second page that shows only Frost Dash."},
+   "title": "Rows on a Page",
+   "summary": "Take all the rows of a query, show them in a table, make the text safe and give each game its own page.",
+   "file": "section-2.json",
+   "notes": "notes-2.json"
+  }
+ ]
+}

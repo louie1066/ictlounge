@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Text on its own counts as true, so write a full comparison on each side of or</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$g holds "Quiz". Is it Maze or Race?</text>
+  <rect x="20" y="66" width="600" height="174" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="40" y="100" font-size="23" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Wrong</text>
+  <rect x="36" y="112" width="256" height="50" rx="8" fill="#0b1220"/>
+  <text x="74.0 87.8 101.7 115.5 129.4 143.2 157.1 170.9 184.8 198.6 212.5 226.3 240.2" y="144.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$g</tspan><tspan fill="#f0abfc"> === </tspan><tspan fill="#86efac">"Maze"</tspan></text>
+  <text x="320" y="146" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">||</text>
+  <rect x="348" y="112" width="256" height="50" rx="8" fill="#0b1220"/>
+  <text x="434.5 448.3 462.2 476.0 489.8 503.7" y="144.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"Race"</tspan></text>
+  <text x="164" y="190" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">false</text>
+  <text x="476" y="190" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">text counts as true</text>
+  <text x="320" y="224" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">The whole condition: always true</text>
+  <rect x="20" y="254" width="600" height="174" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="288" font-size="23" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Right</text>
+  <rect x="36" y="300" width="256" height="50" rx="8" fill="#0b1220"/>
+  <text x="74.0 87.8 101.7 115.5 129.4 143.2 157.1 170.9 184.8 198.6 212.5 226.3 240.2" y="332.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$g</tspan><tspan fill="#f0abfc"> === </tspan><tspan fill="#86efac">"Maze"</tspan></text>
+  <text x="320" y="334" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">||</text>
+  <rect x="348" y="300" width="256" height="50" rx="8" fill="#0b1220"/>
+  <text x="386.0 399.8 413.7 427.5 441.4 455.2 469.1 482.9 496.8 510.6 524.5 538.3 552.2" y="332.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$g</tspan><tspan fill="#f0abfc"> === </tspan><tspan fill="#86efac">"Race"</tspan></text>
+  <text x="164" y="378" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">false</text>
+  <text x="476" y="378" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">false</text>
+  <text x="320" y="412" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">The whole condition: false</text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Write $g === again on the second side.</text>
+</svg>

@@ -1,0 +1,2174 @@
+{
+ "title": "Section 3 Notes: Programs That Decide",
+ "summary": "Conditions, comparison signs, edge values, ranges, AND and OR, with worked examples and programs to draw.",
+ "concepts": [
+  {
+   "id": "conditions-and-signs",
+   "lesson": "questions-for-a-computer",
+   "title": "Conditions and signs",
+   "intro": "<p>A computer cannot look and guess. It needs an exact question about a value, such as <strong>People &gt; 10</strong>. The answer is true or false. This is a <strong>condition</strong>, and it goes in a diamond.</p><p>The sign in the middle is a <strong>comparison operator</strong>. There are six:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Sign</th><th scope=\"col\">It means</th><th scope=\"col\">True example</th></tr></thead><tbody><tr><td>=</td><td>equal to</td><td>7 = 7</td></tr><tr><td>&lt;&gt;</td><td>not equal to</td><td>7 &lt;&gt; 8</td></tr><tr><td>&gt;</td><td>more than</td><td>8 &gt; 7</td></tr><tr><td>&lt;</td><td>less than</td><td>6 &lt; 7</td></tr><tr><td>&gt;=</td><td>more than or equal to</td><td>7 &gt;= 7</td></tr><tr><td>&lt;=</td><td>less than or equal to</td><td>7 &lt;= 7</td></tr></tbody></table></div><p>True follows the Yes arrow. False follows the No arrow.</p>",
+   "terms": [
+    {
+     "term": "Condition",
+     "say": "A question that is true or false.",
+     "eg": "People > 10"
+    },
+    {
+     "term": "Comparison operator",
+     "say": "A sign that compares two values.",
+     "eg": "= <> < > <= >="
+    }
+   ],
+   "steps": [
+    "Find the variable in the diamond.",
+    "Change it into its value. If People is 11, then People &gt; 10 is 11 &gt; 10.",
+    "Ask: is this true?",
+    "If it is true, follow Yes. If it is false, follow No."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/condition-parts.svg",
+     "alt": "The parts of the condition People > 10. People is the variable. The sign means more than. 10 is the number to compare with. Below: 11 > 10 is true, so follow Yes. 10 > 10 is false, so follow No.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "the lift",
+    "intro": "<p>The lift can hold 10 people. Try 10, then 11.</p>",
+    "watch": {
+     "name": "The lift",
+     "code": "INPUT People\nIF People > 10? THEN\nOUTPUT \"Too full\"\nENDIF",
+     "pick": "People",
+     "tries": [
+      {
+       "label": "11",
+       "in": [
+        11
+       ]
+      },
+      {
+       "label": "10",
+       "in": [
+        10
+       ]
+      }
+     ],
+     "scene": "lift",
+     "own": "People"
+    },
+    "explain": [
+     "INPUT People: 11 goes into the variable.",
+     "People &gt; 10 becomes 11 &gt; 10. This is true.",
+     "The program follows Yes and shows “Too full”.",
+     "For 10, the condition is 10 &gt; 10. This is false, so nothing shows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Is the lift full?",
+     "why": "The computer cannot see the lift. It needs a variable, a sign and a value.",
+     "right": "People > 10?"
+    },
+    {
+     "wrong": "People is more than 10",
+     "why": "This is a sentence for people. A program needs the sign.",
+     "right": "People > 10?"
+    },
+    {
+     "wrong": "People > 10 in a rectangle",
+     "why": "It is a question, not something to do.",
+     "right": "People > 10? in a diamond"
+    }
+   ],
+   "remember": [
+    "A condition goes in a diamond.",
+    "True follows the Yes arrow. False follows the No arrow."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Is it ice?",
+     "task": "<p>Water is ice when it is colder than 0 degrees. This program shows “Ice” on warm days! Tap the diamond, then tap the right condition.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Heat\nIF Heat < 0? THEN\nOUTPUT \"Ice\"\nENDIF",
+       "symbols": [
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          -5
+         ],
+         "out": [
+          "Ice"
+         ]
+        },
+        {
+         "in": [
+          0
+         ],
+         "out": []
+        },
+        {
+         "in": [
+          12
+         ],
+         "out": []
+        }
+       ],
+       "start": "INPUT Heat\nIF Heat > 0? THEN\nOUTPUT \"Ice\"\nENDIF",
+       "extra": [
+        "Heat > 0?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Is it ice?",
+      "code": "INPUT Heat\nIF Heat < 0? THEN\nOUTPUT \"Ice\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Colder than 0 means less than 0.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "No seats left",
+     "task": "<p>Draw the whole program. You type how many seats are free on a bus. If there are 0, it shows: Bus is full. If not, it shows nothing.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Seats\nIF Seats = 0? THEN\nOUTPUT \"Bus is full\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          0
+         ],
+         "out": [
+          "Bus is full"
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": []
+        },
+        {
+         "in": [
+          30
+         ],
+         "out": []
+        }
+       ],
+       "extra": [
+        "Seats > 0?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "No seats left",
+      "code": "INPUT Seats\nIF Seats = 0? THEN\nOUTPUT \"Bus is full\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>No seats means equal to 0.</li><li>The No arrow goes straight to STOP.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Bonus points",
+     "task": "<p>Draw the whole program. A player with 100 points or more sees: Bonus. Other players see nothing.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Points\nIF Points >= 100? THEN\nOUTPUT \"Bonus\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          100
+         ],
+         "out": [
+          "Bonus"
+         ]
+        },
+        {
+         "in": [
+          99
+         ],
+         "out": []
+        },
+        {
+         "in": [
+          250
+         ],
+         "out": [
+          "Bonus"
+         ]
+        }
+       ],
+       "extra": [
+        "Points > 100?",
+        "Points = 100?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Bonus points",
+      "code": "INPUT Points\nIF Points >= 100? THEN\nOUTPUT \"Bonus\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>100 is enough, so use &gt;= and not &gt;.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "two-paths",
+   "lesson": "two-messages",
+   "title": "Two paths",
+   "intro": "<p>Choosing which steps to do is called <strong>selection</strong>. Put one message on the Yes arrow and another message on the No arrow. Then the user always sees an answer.</p><p>The program follows only one path each time. After that, both paths go on to STOP.</p><p>A story has words, not signs. Learn to change them:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Words</th><th scope=\"col\">Condition</th></tr></thead><tbody><tr><td>over 50</td><td>Score &gt; 50</td></tr><tr><td>under 50</td><td>Score &lt; 50</td></tr><tr><td>at least 50</td><td>Score &gt;= 50</td></tr><tr><td>up to 50</td><td>Score &lt;= 50</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Selection",
+     "say": "Choosing which steps to do.",
+     "eg": "Pass or Try again"
+    }
+   ],
+   "steps": [
+    "Find the question in the story. Look for the word “if”.",
+    "Write the condition in a diamond.",
+    "Draw the Yes arrow and its message.",
+    "Go back to the diamond. Draw the No arrow and its message.",
+    "Join both messages to STOP. Then test one number for each path."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/one-path.svg",
+     "alt": "A diamond asks Score >= 50? The Yes arrow goes down to OUTPUT Pass. The No arrow goes right to OUTPUT Try again. Only one of the two outputs is done.",
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "pass or try again",
+    "intro": "<p>You need 50 points to pass.</p>",
+    "watch": {
+     "name": "Pass or try again",
+     "code": "INPUT Score\nIF Score >= 50? THEN\nOUTPUT \"Pass\"\nELSE\nOUTPUT \"Try again\"\nENDIF",
+     "pick": "Score",
+     "tries": [
+      {
+       "label": "80",
+       "in": [
+        80
+       ]
+      },
+      {
+       "label": "20",
+       "in": [
+        20
+       ]
+      }
+     ],
+     "scene": "testscore",
+     "own": "Score"
+    },
+    "explain": [
+     "80 &gt;= 50 is true. The program follows Yes and shows “Pass”.",
+     "20 &gt;= 50 is false. The program follows No and shows “Try again”.",
+     "The output on the other path is not used.",
+     "Both paths lead to STOP."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Two arrows with no labels",
+     "why": "Nobody knows which path is for Yes.",
+     "right": "Label one arrow Yes and one arrow No"
+    },
+    {
+     "wrong": "The No message has no arrow out",
+     "why": "The run gets stuck there. Every path must lead to STOP.",
+     "right": "Join the message to STOP"
+    },
+    {
+     "wrong": "At least 50: Score > 50",
+     "why": "At least 50 means that 50 is enough.",
+     "right": "At least 50: Score >= 50"
+    }
+   ],
+   "remember": [
+    "The program follows only one path each time.",
+    "Test both paths."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Spelling test",
+     "task": "<p>A star is for 8 marks or more. For fewer marks, the program should show: Practise. This message is missing. Add it on the No arrow and join it to STOP.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Marks\nIF Marks >= 8? THEN\nOUTPUT \"Star\"\nELSE\nOUTPUT \"Practise\"\nENDIF",
+       "symbols": [
+        "output"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          9
+         ],
+         "out": [
+          "Star"
+         ]
+        },
+        {
+         "in": [
+          8
+         ],
+         "out": [
+          "Star"
+         ]
+        },
+        {
+         "in": [
+          7
+         ],
+         "out": [
+          "Practise"
+         ]
+        },
+        {
+         "in": [
+          0
+         ],
+         "out": [
+          "Practise"
+         ]
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 120,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "io",
+          "text": "INPUT Marks",
+          "x": 120,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "decision",
+          "text": "Marks >= 8?",
+          "x": 120,
+          "y": 206
+         },
+         {
+          "id": 6,
+          "type": "io",
+          "text": "OUTPUT \"Star\"",
+          "x": 120,
+          "y": 328
+         },
+         {
+          "id": 8,
+          "type": "io",
+          "text": "OUTPUT \"Practise\"",
+          "x": 360,
+          "y": 328
+         },
+         {
+          "id": 10,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 120,
+          "y": 420
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 7,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 6,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 9,
+          "from": 4,
+          "fromSide": "right",
+          "to": 8,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 11,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 10,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 12,
+          "from": 8,
+          "fromSide": "bottom",
+          "to": 10,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       },
+       "extra": [
+        "OUTPUT \"Marks\""
+       ],
+       "without": [
+        "OUTPUT \"Practise\""
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Spelling test",
+      "code": "INPUT Marks\nIF Marks >= 8? THEN\nOUTPUT \"Star\"\nELSE\nOUTPUT \"Practise\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Tap the diamond before you add the message. Then it gets the No arrow.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Step counter",
+     "task": "<p>Draw the whole program. Your goal is 5000 steps or more. The program shows: Goal reached. If you have fewer steps, it shows: Walk more.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Steps\nIF Steps >= 5000? THEN\nOUTPUT \"Goal reached\"\nELSE\nOUTPUT \"Walk more\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          6000
+         ],
+         "out": [
+          "Goal reached"
+         ]
+        },
+        {
+         "in": [
+          5000
+         ],
+         "out": [
+          "Goal reached"
+         ]
+        },
+        {
+         "in": [
+          4999
+         ],
+         "out": [
+          "Walk more"
+         ]
+        }
+       ],
+       "extra": [
+        "Steps < 5000?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Step counter",
+      "code": "INPUT Steps\nIF Steps >= 5000? THEN\nOUTPUT \"Goal reached\"\nELSE\nOUTPUT \"Walk more\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>5000 is enough, so 5000 follows Yes.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Pages in a book",
+     "task": "<p>Draw the whole program. If you read under 6 pages today, it shows: Read some more. If not, it shows: Well done.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Pages\nIF Pages < 6? THEN\nOUTPUT \"Read some more\"\nELSE\nOUTPUT \"Well done\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          2
+         ],
+         "out": [
+          "Read some more"
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          "Read some more"
+         ]
+        },
+        {
+         "in": [
+          6
+         ],
+         "out": [
+          "Well done"
+         ]
+        },
+        {
+         "in": [
+          8
+         ],
+         "out": [
+          "Well done"
+         ]
+        }
+       ],
+       "extra": [
+        "Pages <= 6?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Pages in a book",
+      "code": "INPUT Pages\nIF Pages < 6? THEN\nOUTPUT \"Read some more\"\nELSE\nOUTPUT \"Well done\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Under 6 means less than 6. So 6 follows No.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "edges",
+   "lesson": "edge-values",
+   "title": "Edge values",
+   "intro": "<p>For the condition <strong>Height &gt;= 140</strong>, the answer changes between 139 and 140. These are the <strong>edge values</strong>. Most mistakes with signs are found here.</p><p>Look at the number in the story. Is the number itself a Yes?</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Words</th><th scope=\"col\">Is 140 a Yes?</th><th scope=\"col\">Condition</th></tr></thead><tbody><tr><td>140 or taller</td><td>Yes</td><td>Height &gt;= 140</td></tr><tr><td>over 140</td><td>No</td><td>Height &gt; 140</td></tr><tr><td>140 or shorter</td><td>Yes</td><td>Height &lt;= 140</td></tr><tr><td>under 140</td><td>No</td><td>Height &lt; 140</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Edge value",
+     "say": "A value where the answer changes, or the value next to it.",
+     "eg": "139 and 140"
+    }
+   ],
+   "steps": [
+    "Find the number in the story.",
+    "Ask: is this number a Yes? If it is, the sign needs the = part.",
+    "Find the first number that changes the answer.",
+    "Test it. Then test the number just below it.",
+    "Test one more number that is far away."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/edge-values.svg",
+     "alt": "A number line for Height >= 140. 138 and 139 are red and say No. 140, 141 and 142 are green and say Yes. The answer changes between 139 and 140, so these are the edge values.",
+     "height": 400
+    }
+   ],
+   "example": {
+    "title": "the big wheel",
+    "intro": "<p>The rule is 140 cm or taller. Test both sides of the edge.</p>",
+    "watch": {
+     "name": "The big wheel",
+     "code": "INPUT Height\nIF Height >= 140? THEN\nOUTPUT \"Ride\"\nELSE\nOUTPUT \"Too short\"\nENDIF",
+     "pick": "Height",
+     "tries": [
+      {
+       "label": "139",
+       "in": [
+        139
+       ]
+      },
+      {
+       "label": "140",
+       "in": [
+        140
+       ]
+      }
+     ],
+     "scene": "bigwheel",
+     "own": "Height"
+    },
+    "explain": [
+     "139 &gt;= 140 is false, so 139 is too short.",
+     "140 &gt;= 140 is true, because the two numbers are equal.",
+     "With &gt;, a rider of 140 cm is too short. That is a bug.",
+     "A test with 100 and 200 does not find this bug. Only the edge does."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Test only with 100 and 200",
+     "why": "Both signs give the same answers for these numbers.",
+     "right": "Test with 139 and 140"
+    },
+    {
+     "wrong": "16 or older: Age > 16",
+     "why": "Now a person who is 16 gets No.",
+     "right": "16 or older: Age >= 16"
+    },
+    {
+     "wrong": "Age => 16",
+     "why": "The two parts of the sign are the wrong way round.",
+     "right": "Age >= 16"
+    }
+   ],
+   "remember": [
+    "<strong>&gt;</strong> means more than. <strong>&gt;=</strong> means more than or equal to.",
+    "Test the edge value and the number just below it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A film for 12 and over",
+     "task": "<p>The film is for people aged 12 or older. A child who is 12 sees “Not yet”. Find the bug in the diamond and put it right.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Age\nIF Age >= 12? THEN\nOUTPUT \"Watch\"\nELSE\nOUTPUT \"Not yet\"\nENDIF",
+       "symbols": [
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          12
+         ],
+         "out": [
+          "Watch"
+         ]
+        },
+        {
+         "in": [
+          11
+         ],
+         "out": [
+          "Not yet"
+         ]
+        },
+        {
+         "in": [
+          13
+         ],
+         "out": [
+          "Watch"
+         ]
+        }
+       ],
+       "start": "INPUT Age\nIF Age > 12? THEN\nOUTPUT \"Watch\"\nELSE\nOUTPUT \"Not yet\"\nENDIF",
+       "extra": [
+        "Age > 12?",
+        "Age < 12?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "A film for 12 and over",
+      "code": "INPUT Age\nIF Age >= 12? THEN\nOUTPUT \"Watch\"\nELSE\nOUTPUT \"Not yet\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>12 must be a Yes, so the sign needs the equal part.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Books in a bag",
+     "task": "<p>Draw the whole program. A bag can hold 5 books or fewer. It shows: Fine. For more books, it shows: Too many.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Books\nIF Books <= 5? THEN\nOUTPUT \"Fine\"\nELSE\nOUTPUT \"Too many\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          "Fine"
+         ]
+        },
+        {
+         "in": [
+          6
+         ],
+         "out": [
+          "Too many"
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          "Fine"
+         ]
+        }
+       ],
+       "extra": [
+        "Books < 5?",
+        "Books >= 5?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Books in a bag",
+      "code": "INPUT Books\nIF Books <= 5? THEN\nOUTPUT \"Fine\"\nELSE\nOUTPUT \"Too many\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>5 books are fine. The answer changes at 6.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Two free hours",
+     "task": "<p>Draw the whole program. Parking is free for 2 hours or less. For more than 2 hours, you pay. The program shows: Pay, or: Free.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Hours\nIF Hours > 2? THEN\nOUTPUT \"Pay\"\nELSE\nOUTPUT \"Free\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          2
+         ],
+         "out": [
+          "Free"
+         ]
+        },
+        {
+         "in": [
+          3
+         ],
+         "out": [
+          "Pay"
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          "Free"
+         ]
+        }
+       ],
+       "extra": [
+        "Hours >= 2?",
+        "Hours < 2?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Two free hours",
+      "code": "INPUT Hours\nIF Hours > 2? THEN\nOUTPUT \"Pay\"\nELSE\nOUTPUT \"Free\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>2 hours are free, so 2 follows No.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "more-than-one-question",
+   "lesson": "one-question-after-another",
+   "title": "One question after another",
+   "intro": "<p>One diamond gives two answers. For three answers, put a second diamond on the No arrow of the first one.</p><p>A <strong>range</strong> is all the values from one number to another. At the second diamond, the program already knows part of the range. After No to <strong>Age &lt; 5</strong>, the age is 5 or more. So <strong>Age &lt; 16</strong> finds the range from 5 to 15.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Age</th><th scope=\"col\">Age &lt; 5?</th><th scope=\"col\">Age &lt; 16?</th><th scope=\"col\">Price</th></tr></thead><tbody><tr><td>0 to 4</td><td>Yes</td><td>Not asked</td><td>0</td></tr><tr><td>5 to 15</td><td>No</td><td>Yes</td><td>6</td></tr><tr><td>16 and over</td><td>No</td><td>No</td><td>10</td></tr></tbody></table></div>",
+   "terms": [
+    {
+     "term": "Range",
+     "say": "All the values from one number to another.",
+     "eg": "5 to 15"
+    }
+   ],
+   "steps": [
+    "Write the ranges in order, from low to high.",
+    "Ask about the first range. Put its answer on the Yes arrow.",
+    "Put the next question on the No arrow.",
+    "The last range needs no question. It is the last No.",
+    "Test both edge values of every range."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/ticket-ranges.svg",
+     "alt": "A bar in three parts for age and ticket price. Ages 0 to 4 pay 0. Ages 5 to 15 pay 6. Ages 16 and over pay 10. The edge values are 4, 5, 15 and 16.",
+     "height": 360
+    }
+   ],
+   "example": {
+    "title": "train tickets",
+    "intro": "<p>Under 5: free. From 5 to 15: 6 dollars. 16 and over: 10 dollars.</p>",
+    "watch": {
+     "name": "Train tickets",
+     "code": "INPUT Age\nIF Age < 5? THEN\nPrice ← 0\nELSE\nIF Age < 16? THEN\nPrice ← 6\nELSE\nPrice ← 10\nENDIF\nENDIF\nOUTPUT Price",
+     "pick": "Age",
+     "tries": [
+      {
+       "label": "4",
+       "in": [
+        4
+       ]
+      },
+      {
+       "label": "5",
+       "in": [
+        5
+       ]
+      },
+      {
+       "label": "15",
+       "in": [
+        15
+       ]
+      },
+      {
+       "label": "16",
+       "in": [
+        16
+       ]
+      }
+     ],
+     "scene": "train",
+     "own": "Age"
+    },
+    "explain": [
+     "Age 4: the first answer is Yes. The second question is never asked.",
+     "Age 5 and age 15: No, then Yes. The price is 6.",
+     "Age 16: No, then No. The price is 10.",
+     "All the paths join again at OUTPUT Price."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ask Age < 16 first, then Age < 5",
+     "why": "A child of 4 is also under 16, so the program stops at the wrong price.",
+     "right": "Ask Age < 5 first, then Age < 16"
+    },
+    {
+     "wrong": "Three arrows out of one diamond",
+     "why": "A question has only two answers: Yes and No.",
+     "right": "Use two diamonds"
+    },
+    {
+     "wrong": "Only test age 10",
+     "why": "This tests one path. There are three.",
+     "right": "Test 4, 5, 15 and 16"
+    }
+   ],
+   "remember": [
+    "The program asks the second question only if the first path leads to it.",
+    "The order of the questions matters."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Shoe boxes",
+     "task": "<p>Shoes under size 36 are Small. From 36 to 41 they are Medium. From 42 they are Large. The last message is missing. Add it to the second diamond and join it to STOP.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Size\nIF Size < 36? THEN\nOUTPUT \"Small\"\nELSE\nIF Size < 42? THEN\nOUTPUT \"Medium\"\nELSE\nOUTPUT \"Large\"\nENDIF\nENDIF",
+       "symbols": [
+        "output"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          35
+         ],
+         "out": [
+          "Small"
+         ]
+        },
+        {
+         "in": [
+          36
+         ],
+         "out": [
+          "Medium"
+         ]
+        },
+        {
+         "in": [
+          41
+         ],
+         "out": [
+          "Medium"
+         ]
+        },
+        {
+         "in": [
+          42
+         ],
+         "out": [
+          "Large"
+         ]
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 120,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "io",
+          "text": "INPUT Size",
+          "x": 120,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "decision",
+          "text": "Size < 36?",
+          "x": 120,
+          "y": 206
+         },
+         {
+          "id": 6,
+          "type": "io",
+          "text": "OUTPUT \"Small\"",
+          "x": 120,
+          "y": 328
+         },
+         {
+          "id": 8,
+          "type": "decision",
+          "text": "Size < 42?",
+          "x": 350,
+          "y": 328
+         },
+         {
+          "id": 10,
+          "type": "io",
+          "text": "OUTPUT \"Medium\"",
+          "x": 350,
+          "y": 450
+         },
+         {
+          "id": 12,
+          "type": "io",
+          "text": "OUTPUT \"Large\"",
+          "x": 580,
+          "y": 450
+         },
+         {
+          "id": 14,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 120,
+          "y": 542
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 7,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 6,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 9,
+          "from": 4,
+          "fromSide": "right",
+          "to": 8,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 11,
+          "from": 8,
+          "fromSide": "bottom",
+          "to": 10,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 13,
+          "from": 8,
+          "fromSide": "right",
+          "to": 12,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 15,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 14,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 16,
+          "from": 10,
+          "fromSide": "bottom",
+          "to": 14,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 17,
+          "from": 12,
+          "fromSide": "bottom",
+          "to": 14,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       },
+       "without": [
+        "OUTPUT \"Large\""
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Shoe boxes",
+      "code": "INPUT Size\nIF Size < 36? THEN\nOUTPUT \"Small\"\nELSE\nIF Size < 42? THEN\nOUTPUT \"Medium\"\nELSE\nOUTPUT \"Large\"\nENDIF\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The last range has no question. It is the No of the last diamond.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Send a parcel",
+     "task": "<p>This program knows only the price for a parcel under 1 kg. From 1 kg to under 5 kg, the cost is 4. For 5 kg or more, it is 9. Finish it.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Weight\nIF Weight < 1? THEN\nCost ← 2\nELSE\nIF Weight < 5? THEN\nCost ← 4\nELSE\nCost ← 9\nENDIF\nENDIF\nOUTPUT Cost",
+       "symbols": [
+        "decision",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          0.5
+         ],
+         "out": [
+          2
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          4
+         ]
+        },
+        {
+         "in": [
+          4
+         ],
+         "out": [
+          4
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          9
+         ]
+        }
+       ],
+       "start": {
+        "words": [
+         "Yes",
+         "No"
+        ],
+        "shapes": [
+         {
+          "id": 1,
+          "type": "terminator",
+          "text": "START",
+          "x": 120,
+          "y": 30
+         },
+         {
+          "id": 2,
+          "type": "io",
+          "text": "INPUT Weight",
+          "x": 120,
+          "y": 114
+         },
+         {
+          "id": 4,
+          "type": "decision",
+          "text": "Weight < 1?",
+          "x": 120,
+          "y": 206
+         },
+         {
+          "id": 6,
+          "type": "process",
+          "text": "Cost ← 2",
+          "x": 120,
+          "y": 328
+         },
+         {
+          "id": 8,
+          "type": "decision",
+          "text": "Weight < 5?",
+          "x": 340,
+          "y": 328
+         },
+         {
+          "id": 10,
+          "type": "process",
+          "text": "Cost ← 4",
+          "x": 340,
+          "y": 450
+         },
+         {
+          "id": 12,
+          "type": "process",
+          "text": "Cost ← 9",
+          "x": 540,
+          "y": 450
+         },
+         {
+          "id": 14,
+          "type": "io",
+          "text": "OUTPUT Cost",
+          "x": 120,
+          "y": 542
+         },
+         {
+          "id": 18,
+          "type": "terminator",
+          "text": "STOP",
+          "x": 120,
+          "y": 634
+         }
+        ],
+        "lines": [
+         {
+          "id": 3,
+          "from": 1,
+          "fromSide": "bottom",
+          "to": 2,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 5,
+          "from": 2,
+          "fromSide": "bottom",
+          "to": 4,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 7,
+          "from": 4,
+          "fromSide": "bottom",
+          "to": 6,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 9,
+          "from": 4,
+          "fromSide": "right",
+          "to": 8,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 11,
+          "from": 8,
+          "fromSide": "bottom",
+          "to": 10,
+          "toSide": "top",
+          "label": "yes"
+         },
+         {
+          "id": 13,
+          "from": 8,
+          "fromSide": "right",
+          "to": 12,
+          "toSide": "top",
+          "label": "no"
+         },
+         {
+          "id": 15,
+          "from": 6,
+          "fromSide": "bottom",
+          "to": 14,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 16,
+          "from": 10,
+          "fromSide": "bottom",
+          "to": 14,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 17,
+          "from": 12,
+          "fromSide": "bottom",
+          "to": 14,
+          "toSide": "top",
+          "label": ""
+         },
+         {
+          "id": 19,
+          "from": 14,
+          "fromSide": "bottom",
+          "to": 18,
+          "toSide": "top",
+          "label": ""
+         }
+        ]
+       },
+       "extra": [
+        "Weight > 5?"
+       ],
+       "without": [
+        "Weight < 5?",
+        "Cost ← 4",
+        "Cost ← 9"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Send a parcel",
+      "code": "INPUT Weight\nIF Weight < 1? THEN\nCost ← 2\nELSE\nIF Weight < 5? THEN\nCost ← 4\nELSE\nCost ← 9\nENDIF\nENDIF\nOUTPUT Cost"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The second diamond goes on the No arrow.</li><li>Both new prices join OUTPUT Cost.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Guess my number",
+     "task": "<p>Draw the whole program. The secret number is 7. You type a guess. It shows: Correct, Too low or Too high.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Guess\nIF Guess = 7? THEN\nOUTPUT \"Correct\"\nELSE\nIF Guess < 7? THEN\nOUTPUT \"Too low\"\nELSE\nOUTPUT \"Too high\"\nENDIF\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          7
+         ],
+         "out": [
+          "Correct"
+         ]
+        },
+        {
+         "in": [
+          6
+         ],
+         "out": [
+          "Too low"
+         ]
+        },
+        {
+         "in": [
+          8
+         ],
+         "out": [
+          "Too high"
+         ]
+        },
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          "Too low"
+         ]
+        }
+       ],
+       "extra": [
+        "Guess <> 7?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Guess my number",
+      "code": "INPUT Guess\nIF Guess = 7? THEN\nOUTPUT \"Correct\"\nELSE\nIF Guess < 7? THEN\nOUTPUT \"Too low\"\nELSE\nOUTPUT \"Too high\"\nENDIF\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>First ask if the guess is equal to 7.</li><li>If it is not, ask if it is less than 7.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "and-and-or",
+   "lesson": "and-or",
+   "title": "AND and OR",
+   "intro": "<p>You can join two conditions in one diamond.</p><ul><li><strong>AND:</strong> both must be true. Use it for a range, such as 8 to 12.</li><li><strong>OR:</strong> one true condition is enough. Use it when there are two ways to get a Yes.</li></ul><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">First</th><th scope=\"col\">Second</th><th scope=\"col\">AND</th><th scope=\"col\">OR</th></tr></thead><tbody><tr><td>True</td><td>True</td><td>True</td><td>True</td></tr><tr><td>True</td><td>False</td><td>False</td><td>True</td></tr><tr><td>False</td><td>True</td><td>False</td><td>True</td></tr><tr><td>False</td><td>False</td><td>False</td><td>False</td></tr></tbody></table></div><p>Logic gates use the same rules. See <a href=\"../logic-course/index.html\">Logic Gates Basic</a>.</p>",
+   "terms": [
+    {
+     "term": "AND",
+     "say": "Joins two conditions. Both must be true.",
+     "eg": "Age >= 8 AND Age <= 12"
+    },
+    {
+     "term": "OR",
+     "say": "Joins two conditions. One true condition is enough.",
+     "eg": "Age < 5 OR Age >= 65"
+    }
+   ],
+   "steps": [
+    "Write the two conditions on paper.",
+    "Ask: must both be true, or is one enough?",
+    "Join them with AND or with OR.",
+    "Write the variable name in both conditions.",
+    "Work out each condition on its own. Then join the two answers.",
+    "Test the edge values at both ends."
+   ],
+   "images": [
+    {
+     "src": "flowchart-course/and-range.svg",
+     "alt": "A table of ticks and crosses for ages 7, 8, 12 and 13. Age >= 8 is true for 8, 12 and 13. Age <= 12 is true for 7, 8 and 12. With AND, only 8 and 12 are true.",
+     "height": 420
+    },
+    {
+     "src": "flowchart-course/or-range.svg",
+     "alt": "A table of ticks and crosses for ages 4, 5, 64 and 65. Age < 5 is true only for 4. Age >= 65 is true only for 65. With OR, both 4 and 65 are true.",
+     "height": 420
+    }
+   ],
+   "example": {
+    "title": "the chess club",
+    "intro": "<p>The club is for ages 8 to 12.</p>",
+    "watch": {
+     "name": "The chess club",
+     "code": "INPUT Age\nIF Age >= 8 AND Age <= 12? THEN\nOUTPUT \"Join\"\nELSE\nOUTPUT \"Sorry\"\nENDIF",
+     "pick": "Age",
+     "tries": [
+      {
+       "label": "7",
+       "in": [
+        7
+       ]
+      },
+      {
+       "label": "8",
+       "in": [
+        8
+       ]
+      },
+      {
+       "label": "12",
+       "in": [
+        12
+       ]
+      },
+      {
+       "label": "13",
+       "in": [
+        13
+       ]
+      }
+     ],
+     "scene": "club",
+     "own": "Age"
+    },
+    "explain": [
+     "Age 7: 7 &gt;= 8 is false. One false is enough, so the answer is No.",
+     "Age 8: 8 &gt;= 8 is true and 8 &lt;= 12 is true. The answer is Yes.",
+     "Age 12: both are true again.",
+     "Age 13: 13 &lt;= 12 is false, so the answer is No."
+    ]
+   },
+   "watch": {
+    "name": "The museum",
+    "code": "INPUT Age\nIF Age < 5 OR Age >= 65? THEN\nOUTPUT \"Free\"\nELSE\nOUTPUT \"Pay\"\nENDIF",
+    "pick": "Age",
+    "tries": [
+     {
+      "label": "4",
+      "in": [
+       4
+      ]
+     },
+     {
+      "label": "5",
+      "in": [
+       5
+      ]
+     },
+     {
+      "label": "64",
+      "in": [
+       64
+      ]
+     },
+     {
+      "label": "65",
+      "in": [
+       65
+      ]
+     }
+    ],
+    "scene": "museum",
+    "own": "Age"
+   },
+   "mistakes": [
+    {
+     "wrong": "Age >= 8 AND <= 12",
+     "why": "The second condition has no variable, so the computer cannot read it.",
+     "right": "Age >= 8 AND Age <= 12"
+    },
+    {
+     "wrong": "8 <= Age <= 12",
+     "why": "The computer can compare only two values at a time.",
+     "right": "Age >= 8 AND Age <= 12"
+    },
+    {
+     "wrong": "Age >= 8 OR Age <= 12",
+     "why": "Every number is 8 or more, or 12 or less. So everyone gets Yes.",
+     "right": "Age >= 8 AND Age <= 12"
+    }
+   ],
+   "remember": [
+    "AND needs both. OR needs one or both.",
+    "Write the variable name in both conditions."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Football team",
+     "task": "<p>The team is for ages 11 to 14. But this program lets everyone play! Find the bug in the diamond.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Age\nIF Age >= 11 AND Age <= 14? THEN\nOUTPUT \"Play\"\nELSE\nOUTPUT \"Watch\"\nENDIF",
+       "symbols": [
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          11
+         ],
+         "out": [
+          "Play"
+         ]
+        },
+        {
+         "in": [
+          10
+         ],
+         "out": [
+          "Watch"
+         ]
+        },
+        {
+         "in": [
+          14
+         ],
+         "out": [
+          "Play"
+         ]
+        },
+        {
+         "in": [
+          15
+         ],
+         "out": [
+          "Watch"
+         ]
+        }
+       ],
+       "start": "INPUT Age\nIF Age >= 11 OR Age <= 14? THEN\nOUTPUT \"Play\"\nELSE\nOUTPUT \"Watch\"\nENDIF",
+       "extra": [
+        "Age >= 11 OR Age <= 14?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Football team",
+      "code": "INPUT Age\nIF Age >= 11 AND Age <= 14? THEN\nOUTPUT \"Play\"\nELSE\nOUTPUT \"Watch\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>Both conditions must be true, so use AND.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fish tank",
+     "task": "<p>Draw the whole program. These fish like water from 24 to 27 degrees. It shows: Good for fish, or: Change the heat.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Heat\nIF Heat >= 24 AND Heat <= 27? THEN\nOUTPUT \"Good for fish\"\nELSE\nOUTPUT \"Change the heat\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          24
+         ],
+         "out": [
+          "Good for fish"
+         ]
+        },
+        {
+         "in": [
+          23
+         ],
+         "out": [
+          "Change the heat"
+         ]
+        },
+        {
+         "in": [
+          27
+         ],
+         "out": [
+          "Good for fish"
+         ]
+        },
+        {
+         "in": [
+          28
+         ],
+         "out": [
+          "Change the heat"
+         ]
+        }
+       ],
+       "extra": [
+        "Heat > 24 AND Heat < 27?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Fish tank",
+      "code": "INPUT Heat\nIF Heat >= 24 AND Heat <= 27? THEN\nOUTPUT \"Good for fish\"\nELSE\nOUTPUT \"Change the heat\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>From 24 to 27 is a range, so use AND.</li><li>Both 24 and 27 are fine, so both signs need the equal part.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Roll again",
+     "task": "<p>Draw the whole program. In a game, you roll again if the dice shows 1 or 6. If not, it is the next player. It shows: Roll again, or: Next player.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Dice\nIF Dice = 1 OR Dice = 6? THEN\nOUTPUT \"Roll again\"\nELSE\nOUTPUT \"Next player\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          1
+         ],
+         "out": [
+          "Roll again"
+         ]
+        },
+        {
+         "in": [
+          6
+         ],
+         "out": [
+          "Roll again"
+         ]
+        },
+        {
+         "in": [
+          2
+         ],
+         "out": [
+          "Next player"
+         ]
+        },
+        {
+         "in": [
+          5
+         ],
+         "out": [
+          "Next player"
+         ]
+        }
+       ],
+       "extra": [
+        "Dice = 1 AND Dice = 6?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Roll again",
+      "code": "INPUT Dice\nIF Dice = 1 OR Dice = 6? THEN\nOUTPUT \"Roll again\"\nELSE\nOUTPUT \"Next player\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>One dice cannot be 1 and 6 at the same time. So use OR.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "plan-decisions",
+   "lesson": "theme-park-gate",
+   "title": "Plan a program that decides",
+   "intro": "<p>Some programs have more than one input and more than one question. Write the rules in a table first. Then choose the order of the questions.</p><p><strong>Problem:</strong> The gate of a big wheel must check the height and the age of each rider.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Height</th><th scope=\"col\">Age</th><th scope=\"col\">Message</th></tr></thead><tbody><tr><td>Under 120 cm</td><td>Any age</td><td>Too short</td></tr><tr><td>120 cm or more</td><td>Under 12</td><td>Ride with an adult</td></tr><tr><td>120 cm or more</td><td>12 or older</td><td>Ride alone</td></tr></tbody></table></div><p>Height comes first, because a rider who is too short cannot ride at any age.</p>",
+   "steps": [
+    "Read all the rules. Count the messages.",
+    "Draw an input for each value.",
+    "Ask first about the rule that stops everything else.",
+    "Put the next question on the No arrow.",
+    "Make a list of tests: every path and every edge value.",
+    "Run them all. If one is wrong, look at the sign first."
+   ],
+   "example": {
+    "title": "theme park gate",
+    "intro": "<p>Press Next symbol to draw it.</p>",
+    "grow": {
+     "name": "Theme park gate",
+     "code": "INPUT Height\nINPUT Age\nIF Height < 120? THEN\nOUTPUT \"Too short\"\nELSE\nIF Age < 12? THEN\nOUTPUT \"Ride with an adult\"\nELSE\nOUTPUT \"Ride alone\"\nENDIF\nENDIF",
+     "why": [
+      "Every flowchart begins with START.",
+      "The first value: the height.",
+      "The second value: the age. Now the program knows everything it needs.",
+      "Under 120 means less than 120. A rider of 120 cm is tall enough.",
+      "Yes: the ride is not safe for this rider. No more questions.",
+      "No: the rider is tall enough. Now ask about the age.",
+      "Yes: a child under 12 needs an adult.",
+      "No: this rider is 12 or older.",
+      "All three paths go to STOP. Now test them."
+     ]
+    },
+    "explain": [
+     "There are three messages, so there are two diamonds.",
+     "119 and 15 gives Too short. The age does not help.",
+     "120 and 11 gives Ride with an adult.",
+     "120 and 12 gives Ride alone."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ask about the age first",
+     "why": "A rider of 119 cm who is 8 sees “Ride with an adult”. That is not safe.",
+     "right": "Ask about the height first"
+    },
+    {
+     "wrong": "Height <= 120?",
+     "why": "A rider of 120 cm is tall enough, but this says Too short.",
+     "right": "Height < 120?"
+    },
+    {
+     "wrong": "Test only one rider",
+     "why": "You test one path. The other two can still have bugs.",
+     "right": "Test 119, 120, 11 and 12"
+    }
+   ],
+   "remember": [
+    "Test every path and every edge value."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Rent a bike",
+     "task": "<p>Draw the whole program. If you rent a bike for 7 days or more, it shows: Weekly price. If not, it shows: Daily price.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Days\nIF Days >= 7? THEN\nOUTPUT \"Weekly price\"\nELSE\nOUTPUT \"Daily price\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          7
+         ],
+         "out": [
+          "Weekly price"
+         ]
+        },
+        {
+         "in": [
+          6
+         ],
+         "out": [
+          "Daily price"
+         ]
+        },
+        {
+         "in": [
+          14
+         ],
+         "out": [
+          "Weekly price"
+         ]
+        }
+       ],
+       "extra": [
+        "Days > 7?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Rent a bike",
+      "code": "INPUT Days\nIF Days >= 7? THEN\nOUTPUT \"Weekly price\"\nELSE\nOUTPUT \"Daily price\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The edge values are 6 and 7.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Do I have enough?",
+     "task": "<p>Draw the whole program. Type the price, then your money. First work out what is left. If it is less than 0, show: Not enough. If not, show: You can buy it.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Price\nINPUT Money\nLeft ← Money - Price\nIF Left < 0? THEN\nOUTPUT \"Not enough\"\nELSE\nOUTPUT \"You can buy it\"\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision",
+        "process"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          10,
+          12
+         ],
+         "out": [
+          "You can buy it"
+         ]
+        },
+        {
+         "in": [
+          10,
+          10
+         ],
+         "out": [
+          "You can buy it"
+         ]
+        },
+        {
+         "in": [
+          10,
+          9
+         ],
+         "out": [
+          "Not enough"
+         ]
+        }
+       ],
+       "extra": [
+        "Left <= 0?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Do I have enough?",
+      "code": "INPUT Price\nINPUT Money\nLeft ← Money - Price\nIF Left < 0? THEN\nOUTPUT \"Not enough\"\nELSE\nOUTPUT \"You can buy it\"\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>The sum comes before the question, because the condition uses Left.</li><li>If nothing is left, you still have enough.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Swimming pool",
+     "task": "<p>Draw the whole program. Type how many metres a child can swim, then the age. Under 25 metres: Small pool. If a child can swim 25 metres or more and is under 10: Big pool with an adult. If not: Big pool.</p>",
+     "starter": {
+      "flow": {
+       "answer": "INPUT Length\nINPUT Age\nIF Length < 25? THEN\nOUTPUT \"Small pool\"\nELSE\nIF Age < 10? THEN\nOUTPUT \"Big pool with an adult\"\nELSE\nOUTPUT \"Big pool\"\nENDIF\nENDIF",
+       "symbols": [
+        "terminator",
+        "input",
+        "output",
+        "decision"
+       ],
+       "words": true,
+       "cases": [
+        {
+         "in": [
+          25,
+          10
+         ],
+         "out": [
+          "Big pool"
+         ]
+        },
+        {
+         "in": [
+          24,
+          12
+         ],
+         "out": [
+          "Small pool"
+         ]
+        },
+        {
+         "in": [
+          25,
+          9
+         ],
+         "out": [
+          "Big pool with an adult"
+         ]
+        },
+        {
+         "in": [
+          24,
+          8
+         ],
+         "out": [
+          "Small pool"
+         ]
+        }
+       ],
+       "extra": [
+        "Length <= 25?",
+        "Age <= 10?"
+       ]
+      },
+      "checks": [
+       {
+        "type": "complete"
+       },
+       {
+        "type": "symbols"
+       },
+       {
+        "type": "decision"
+       },
+       {
+        "type": "output"
+       }
+      ]
+     },
+     "solution": {
+      "name": "Swimming pool",
+      "code": "INPUT Length\nINPUT Age\nIF Length < 25? THEN\nOUTPUT \"Small pool\"\nELSE\nIF Age < 10? THEN\nOUTPUT \"Big pool with an adult\"\nELSE\nOUTPUT \"Big pool\"\nENDIF\nENDIF"
+     },
+     "explain": "<ul class=\"pc-points\"><li>It works like the gate: the first question is about safety.</li><li>Then the second question is about the age.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

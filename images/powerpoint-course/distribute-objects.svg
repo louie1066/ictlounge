@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three boxes with the words Mon, Tue and Wed. Before, there is a small gap and a big gap. After Distribute Horizontally, the gaps are equal. The first and the last box stay in their place. You need three or more objects</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Distribute: make the gaps equal</text>
+  <text x="320" y="90" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before: a small gap and a big gap</text>
+  <path transform="translate(40 108)" d="M0 0L120 0L120 70L0 70Z" fill="#156082" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="100.0" y="151.64" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Mon</text>
+  <path transform="translate(170 108)" d="M0 0L120 0L120 70L0 70Z" fill="#14532d" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="230.0" y="151.64" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Tue</text>
+  <path transform="translate(460 108)" d="M0 0L120 0L120 70L0 70Z" fill="#7030a0" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="520.0" y="151.64" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Wed</text>
+  <path d="M163 192v14M167 192v14M163 199H167" stroke="#b7472a" stroke-width="3.5"/>
+  <path d="M293 192v14M457 192v14M293 199H457" stroke="#b7472a" stroke-width="3.5"/>
+  <text x="320" y="270" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Distribute Horizontally: equal gaps</text>
+  <path transform="translate(40 288)" d="M0 0L120 0L120 70L0 70Z" fill="#156082" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="100.0" y="331.64" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Mon</text>
+  <path transform="translate(250 288)" d="M0 0L120 0L120 70L0 70Z" fill="#14532d" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="310.0" y="331.64" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Tue</text>
+  <path transform="translate(460 288)" d="M0 0L120 0L120 70L0 70Z" fill="#7030a0" stroke="#0a3041" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="520.0" y="331.64" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Wed</text>
+  <path d="M163 372v14M247 372v14M163 379H247" stroke="#b7472a" stroke-width="3.5"/>
+  <path d="M373 372v14M457 372v14M373 379H457" stroke="#b7472a" stroke-width="3.5"/>
+  <text x="320" y="414" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The first and the last object stay where they are.</text>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You need three or more objects.</text>
+</svg>

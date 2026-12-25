@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Use a list for many things, named keys for one thing, and a list of records for many things with facts</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which array do you need?</text>
+  <rect x="16" y="62" width="608" height="116" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="98" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Many things of one kind</text>
+  <text x="606" y="98" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">a list</text>
+  <text x="34" y="144" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">names of games</text>
+  <rect x="330" y="116" width="276" height="48" rx="8" fill="#0b1220"/>
+  <text x="405.7 419.5 433.4 447.2 461.1 474.9 488.8 502.6 516.5" y="147.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$games</tspan><tspan fill="#e2e8f0">[0]</tspan></text>
+  <rect x="16" y="190" width="608" height="116" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="34" y="226" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Facts about one thing</text>
+  <text x="606" y="226" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">named keys</text>
+  <text x="34" y="272" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">name, price, stock</text>
+  <rect x="330" y="244" width="276" height="48" rx="8" fill="#0b1220"/>
+  <text x="378.0 391.8 405.7 419.5 433.4 447.2 461.1 474.9 488.8 502.6 516.5 530.3 544.2" y="275.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$game</tspan><tspan fill="#e2e8f0">[</tspan><tspan fill="#86efac">"name"</tspan><tspan fill="#e2e8f0">]</tspan></text>
+  <rect x="16" y="318" width="608" height="116" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="354" font-size="24" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Many things with facts</text>
+  <text x="606" y="354" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">a list of records</text>
+  <text x="34" y="400" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">every game in the shop</text>
+  <rect x="330" y="372" width="276" height="48" rx="8" fill="#0b1220"/>
+  <text x="350.3 364.2 378.0 391.8 405.7 419.5 433.4 447.2 461.1 474.9 488.8 502.6 516.5 530.3 544.2 558.0 571.8" y="403.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$games</tspan><tspan fill="#e2e8f0">[0][</tspan><tspan fill="#86efac">"name"</tspan><tspan fill="#e2e8f0">]</tspan></text>
+  <text x="320" y="466" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lists have numbers. Records have names.</text>
+</svg>

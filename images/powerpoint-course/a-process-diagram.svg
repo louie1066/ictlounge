@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two diagrams with the same steps: Meet, Collect, Sort. The first is a crooked row with different gaps, so people ask where to look next. The second is one straight row with equal gaps, and it is easy to follow</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A process diagram shows steps in order</text>
+  <rect x="16" y="58" width="608" height="196" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="46" cy="90" r="17" fill="#b91c1c"/>
+  <path d="M39 83l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>
+  <text x="76" y="98" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A crooked row with different gaps</text>
+  <rect x="40" y="128" width="146" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="113" y="171" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Meet</text>
+  <rect x="246" y="164" width="146" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="319" y="207" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Collect</text>
+  <rect x="470" y="136" width="146" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="543" y="179" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sort</text>
+  <path d="M192 162l40 14" fill="none" stroke="#b45309" stroke-width="7" marker-end="url(#a)"/>
+  <path d="M404 192l50 -14" fill="none" stroke="#b45309" stroke-width="7" marker-end="url(#a)"/>
+  <text x="132" y="240" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Where do I look next?</text>
+  <rect x="16" y="264" width="608" height="196" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="46" cy="296" r="17" fill="#15803d"/>
+  <path d="M38 296l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <text x="76" y="304" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">One straight row with equal gaps</text>
+  <rect x="40" y="346" width="146" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="113" y="389" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Meet</text>
+  <rect x="246" y="346" width="146" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="319" y="389" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Collect</text>
+  <rect x="452" y="346" width="146" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="525" y="389" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sort</text>
+  <path d="M194 381h38" fill="none" stroke="#b45309" stroke-width="7" marker-end="url(#a)"/>
+  <path d="M400 381h38" fill="none" stroke="#b45309" stroke-width="7" marker-end="url(#a)"/>
+  <text x="320" y="446" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Easy to follow</text>
+</svg>

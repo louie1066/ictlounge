@@ -1,0 +1,945 @@
+{
+ "title": "Section 6 notes: Arrays",
+ "summary": "Step-by-step notes for Section 6: lists, foreach, adding and sorting, named keys, lists of records, searching and averages, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "lists-and-index-0",
+   "lesson": "lists-and-index-0",
+   "title": "Lists and index 0",
+   "intro": "<p>An <strong>array</strong> is one variable that holds many values. Each value is an <strong>item</strong>, and each item has a number, its <strong>index</strong>. The first index is 0.</p>",
+   "terms": [
+    {
+     "term": "Array",
+     "say": "One variable that holds a list of values.",
+     "eg": "$games = [\"Maze\", \"Race\"];",
+     "mark": [
+      "[",
+      "]"
+     ]
+    },
+    {
+     "term": "Item",
+     "say": "One value in an array.",
+     "eg": "\"Maze\"",
+     "mark": "\"Maze\""
+    },
+    {
+     "term": "Index",
+     "say": "The number of an item's place. It starts at 0.",
+     "eg": "$games[0]",
+     "mark": "0"
+    }
+   ],
+   "steps": [
+    "Choose a name for the list, such as <code>$games</code>.",
+    "Write the items in square brackets, with a comma between them.",
+    "To read an item, write the index in square brackets: <code>$games[0]</code>.",
+    "To replace an item, give it a new value: <code>$games[1] = \"Quiz\";</code>",
+    "Check the last index. It is one less than the number of items."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-array-boxes.svg",
+     "alt": "One array called $games, drawn as three boxes in a row. They hold Maze, Race and Golf. The index numbers under the boxes are 0, 1 and 2. $games[0] is Maze, the first item."
+    }
+   ],
+   "example": {
+    "title": "a daily menu",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the lunch.</p>",
+    "code": [
+     "<?php",
+     "$menu = [",
+     "  \"eggs\", \"soup\", \"rice\",",
+     "];",
+     "$menu[2] = \"pasta\";",
+     "echo \"Lunch: $menu[1]<br>\";",
+     "echo \"Dinner: $menu[2]\";"
+    ],
+    "explain": [
+     "Index 1 is the second item, soup.",
+     "The third item was rice. Line 5 replaces it with pasta."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$games = [\"Maze\" \"Race\"];",
+     "why": "There is no comma between the items.",
+     "right": "$games = [\"Maze\", \"Race\"];"
+    },
+    {
+     "wrong": "echo $games;",
+     "why": "echo cannot send a whole array. It shows only the word Array.",
+     "right": "echo $games[0];"
+    },
+    {
+     "wrong": "echo $games(0);",
+     "why": "An index goes in square brackets.",
+     "right": "echo $games[0];"
+    }
+   ],
+   "remember": [
+    "The first item is number 0, not 1.",
+    "Put square brackets around the list, and a comma between items.",
+    "<code>echo $games</code> shows only the word Array and a warning. Show one item: <code>$games[0]</code>.",
+    "<code>$games[1] = \"Quiz\";</code> replaces the second item."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Second colour",
+     "task": "<p>Send the second item of the array.</p>",
+     "starter": [
+      "<?php",
+      "$cols = [\"red\", \"blue\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$cols = [\"red\", \"blue\"];",
+      "echo $cols[1];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second item has index 1.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Swap the winner",
+     "task": "<p>The first runner was too early. Replace the first name with <code>Kai</code>, and then send all three names.</p>",
+     "starter": [
+      "<?php",
+      "$run = [\"Leo\", \"Mia\", \"Zoe\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$run = [\"Leo\", \"Mia\", \"Zoe\"];",
+      "$run[0] = \"Kai\";",
+      "echo \"$run[0] $run[1] \";",
+      "echo $run[2];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only index 0 changes. Mia and Zoe stay in their places.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A random game",
+     "task": "<p>Send one game from the list by chance. Hint: use <code>random_int</code> to choose the index.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];"
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "$i = random_int(0, 2);",
+      "echo $games[$i];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The index numbers go from 0 to 2, so use <code>random_int(0, 2)</code>.</li><li>What happens with <code>random_int(1, 3)</code>? Sometimes there is a warning, and Maze never comes.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "the-foreach-loop",
+   "lesson": "the-foreach-loop",
+   "title": "The foreach loop",
+   "intro": "<p>A <strong>foreach</strong> loop goes through an array from the first item to the last. The name after <strong>as</strong> holds one item in each repeat. You need no counter.</p>",
+   "terms": [
+    {
+     "term": "foreach",
+     "say": "Repeats a block, once for each item in an array.",
+     "eg": "foreach ($games as $game) { }",
+     "mark": "foreach"
+    },
+    {
+     "term": "as",
+     "say": "Gives each item a name to use in the block.",
+     "eg": "$games as $game",
+     "mark": " as "
+    }
+   ],
+   "steps": [
+    "Start with an array.",
+    "Write <code>foreach (</code> and the name of the array.",
+    "Write <code>as</code> and a name for one item: <code>$games as $game</code>.",
+    "Close the round bracket and open a block with a curly brace.",
+    "In the block, use the name for one item.",
+    "Send tags such as <code>&lt;ul&gt;</code> before and after the loop."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-foreach-path.svg",
+     "alt": "foreach goes through the array $games. In repeat 1, $game holds Maze. In repeat 2, $game holds Race. In repeat 3, $game holds Golf. There are no more items, so the loop stops."
+    }
+   ],
+   "example": {
+    "title": "add up a bill",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add one more price to the list.</p>",
+    "code": [
+     "<?php",
+     "$bill = [4, 7, 2];",
+     "$sum = 0;",
+     "foreach ($bill as $price) {",
+     "  $sum += $price;",
+     "  echo \"$price coins<br>\";",
+     "}",
+     "echo \"Total: $sum\";"
+    ],
+    "explain": [
+     "The total starts at 0 before the loop.",
+     "Each repeat adds one price and sends one line.",
+     "The last line is after the loop, so it runs once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "foreach ($game as $games) {\n  echo $game;\n}",
+     "why": "The array must come first.",
+     "right": "foreach ($games as $game) {\n  echo $game;\n}"
+    },
+    {
+     "wrong": "foreach ($games as $game) {\n  echo $games;\n}",
+     "why": "$games is the whole array. Send one item.",
+     "right": "foreach ($games as $game) {\n  echo $game;\n}"
+    },
+    {
+     "wrong": "foreach ($games as $game); {\n  echo $game;\n}",
+     "why": "The semicolon ends the loop. The block runs only once, for the last item.",
+     "right": "foreach ($games as $game) {\n  echo $game;\n}"
+    }
+   ],
+   "remember": [
+    "Write the array first, then <code>as</code>, then the name for one item.",
+    "Use <code>$games</code> for the list and <code>$game</code> for one item.",
+    "Do not put a semicolon after the last round bracket. The block would run only once.",
+    "<code>foreach</code> needs no counter. It stops after the last item."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say hello",
+     "task": "<p>Send <code>Hello Ana! Hello Ben!</code> with one loop.</p>",
+     "starter": [
+      "<?php",
+      "$names = [\"Ana\", \"Ben\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$names = [\"Ana\", \"Ben\"];",
+      "foreach ($names as $name) {",
+      "  echo \"Hello $name! \";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There are two names, so the block runs two times.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A menu of games",
+     "task": "<p>Fill the drop-down menu with the games in the array.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "?>",
+      "<select>",
+      "",
+      "</select>"
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  \"Maze\", \"Race\", \"Golf\",",
+      "];",
+      "?>",
+      "<select>",
+      "<?php",
+      "foreach ($games as $game) {",
+      "  echo \"<option>$game\";",
+      "  echo \"</option>\";",
+      "}",
+      "?>",
+      "</select>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each item becomes one <code>&lt;option&gt;</code>. The <code>select</code> tags stay outside the loop.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The largest number",
+     "task": "<p>Find the largest number in the list with a loop. Hint: start <code>$best</code> at 0, and compare each number with it.</p>",
+     "starter": [
+      "<?php",
+      "$n = [12, 45, 7, 31];",
+      "$best = 0;"
+     ],
+     "solution": [
+      "<?php",
+      "$n = [12, 45, 7, 31];",
+      "$best = 0;",
+      "foreach ($n as $x) {",
+      "  if ($x > $best) {",
+      "    $best = $x;",
+      "  }",
+      "}",
+      "echo $best;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>$best</code> goes 0, 12, 45. After that no number is larger.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "add-count-and-sort",
+   "lesson": "add-count-and-sort",
+   "title": "Add, count and sort",
+   "intro": "<p>Use empty square brackets to add an item to the end of an array. <strong>count</strong> gives the number of items. <strong>sort</strong> and <strong>rsort</strong> put the items in order.</p>",
+   "terms": [
+    {
+     "term": "[ ]",
+     "say": "Empty brackets add an item to the end.",
+     "eg": "$games[] = \"Golf\";",
+     "mark": "[]"
+    },
+    {
+     "term": "count",
+     "say": "Tells you how many items there are.",
+     "eg": "count($games)",
+     "mark": "count"
+    },
+    {
+     "term": "sort",
+     "say": "Puts items in order, smallest first or A to Z.",
+     "eg": "sort($games);",
+     "mark": "sort"
+    },
+    {
+     "term": "rsort",
+     "say": "Sorts the other way, largest first or Z to A.",
+     "eg": "rsort($games);",
+     "mark": "rsort"
+    }
+   ],
+   "steps": [
+    "To start with an empty list, write <code>$list = [];</code>",
+    "Add an item: <code>$list[] = \"Maze\";</code>",
+    "Count the items: <code>count($list)</code>",
+    "Find the last index: <code>count($list) - 1</code>",
+    "Sort the list: <code>sort($list);</code> or <code>rsort($list);</code>",
+    "Now <code>$list[0]</code> is the smallest or the largest item."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-array-add.svg",
+     "alt": "Adding to an array. Before, $games holds Maze and Race, and count gives 2. The line $games[] = Golf adds a box at the end with index 2. Now count gives 3, and the last index is 2."
+    },
+    {
+     "src": "php-course/php-array-sort.svg",
+     "alt": "The array starts as Race, Golf, Maze. After sort it is Golf, Maze, Race, from A to Z. After rsort it is Race, Maze, Golf, from Z to A."
+    }
+   ],
+   "example": {
+    "title": "race times",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then use <code>rsort</code> to find the slowest runner.</p>",
+    "code": [
+     "<?php",
+     "$times = [31, 28, 35];",
+     "$times[] = 27;",
+     "sort($times);",
+     "$n = count($times);",
+     "echo \"$n runners<br>\";",
+     "echo \"Best: $times[0]\";"
+    ],
+    "explain": [
+     "In a race, the best time is the smallest number.",
+     "After <code>sort</code>, the smallest number has index 0."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$games = \"Golf\";",
+     "why": "This replaces the whole list with one text.",
+     "right": "$games[] = \"Golf\";"
+    },
+    {
+     "wrong": "$games = sort($games);",
+     "why": "sort gives back true, so the list is lost.",
+     "right": "sort($games);"
+    },
+    {
+     "wrong": "echo $games[count($games)];",
+     "why": "The last index is one less than the count.",
+     "right": "$last = count($games) - 1;\necho $games[$last];"
+    }
+   ],
+   "remember": [
+    "With 4 items, the last index is 3: <code>count($games) - 1</code>.",
+    "<code>sort</code> changes the array itself. Do not write <code>$games = sort($games);</code>.",
+    "<code>sort</code> puts capital letters before small letters: Zoo comes before apple.",
+    "<code>$games = \"Golf\";</code> replaces the whole list. To add, use <code>$games[]</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more pet",
+     "task": "<p>Add <code>fish</code> to the end of the list. Then send the number of pets.</p>",
+     "starter": [
+      "<?php",
+      "$pets = [\"cat\", \"dog\"];"
+     ],
+     "solution": [
+      "<?php",
+      "$pets = [\"cat\", \"dog\"];",
+      "$pets[] = \"fish\";",
+      "echo count($pets);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page shows 3.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "First and last",
+     "task": "<p>Sort the words from A to Z. Then send the first word and the last word: <code>apple pear</code>.</p>",
+     "starter": [
+      "<?php",
+      "$fruit = [",
+      "  \"pear\", \"fig\", \"apple\",",
+      "];"
+     ],
+     "solution": [
+      "<?php",
+      "$fruit = [",
+      "  \"pear\", \"fig\", \"apple\",",
+      "];",
+      "sort($fruit);",
+      "$last = count($fruit) - 1;",
+      "echo \"$fruit[0] \";",
+      "echo $fruit[$last];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>After <code>sort</code> the order is apple, fig, pear.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Even numbers only",
+     "task": "<p>Collect the even numbers in a new list, <code>$even</code>. Send how many there are and the largest one: <code>3, 18</code>.</p>",
+     "starter": [
+      "<?php",
+      "$n = [5, 8, 18, 3, 2];",
+      "$even = [];"
+     ],
+     "solution": [
+      "<?php",
+      "$n = [5, 8, 18, 3, 2];",
+      "$even = [];",
+      "foreach ($n as $x) {",
+      "  if ($x % 2 === 0) {",
+      "    $even[] = $x;",
+      "  }",
+      "}",
+      "rsort($even);",
+      "echo count($even) . \", \";",
+      "echo $even[0];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A number is even when nothing is left after dividing by 2.</li><li>After <code>rsort</code>, the largest number is first.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "named-keys",
+   "lesson": "named-keys",
+   "title": "Named keys",
+   "intro": "<p>A <strong>key</strong> is a name for an item. It says what the value means. An array with named keys is an <strong>associative array</strong>. With <strong>$k =&gt; $v</strong>, <code>foreach</code> gives you the key and the value.</p>",
+   "terms": [
+    {
+     "term": "Key",
+     "say": "A name for an item, used in place of a number.",
+     "eg": "$price[\"Maze\"]",
+     "mark": "\"Maze\""
+    },
+    {
+     "term": "Associative array",
+     "say": "An array with named keys.",
+     "eg": "[\"Maze\" => 20, \"Race\" => 15]",
+     "mark": "=>"
+    },
+    {
+     "term": "$k => $v",
+     "say": "In foreach, gives you the key and the value.",
+     "eg": "foreach ($cart as $k => $v) { }",
+     "mark": "$k => $v"
+    }
+   ],
+   "steps": [
+    "Write each item as <code>\"key\" =&gt; value</code>, with commas between the items.",
+    "Read a value with its key: <code>$price[\"Maze\"]</code>.",
+    "Use a new key to add a value.",
+    "Use an old key to change a value.",
+    "To go through the array, write <code>foreach ($price as $k =&gt; $v)</code>.",
+    "To sort by key, use <code>ksort</code>."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-named-keys.svg",
+     "alt": "Two arrays with the same prices. The list has the numbers 0, 1 and 2 as its keys, and you must remember which game each number is. The associative array has the names Maze, Race and Golf as its keys, with the values 20, 15 and 10."
+    },
+    {
+     "src": "php-course/php-key-value.svg",
+     "alt": "foreach with a key and a value. The array $cart holds Maze with the value 2, and Race with the value 1. In repeat 1, $k is Maze and $v is 2. In repeat 2, $k is Race and $v is 1."
+    }
+   ],
+   "example": {
+    "title": "opening times",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add a line for Sunday.</p>",
+    "code": [
+     "<?php",
+     "$open = [",
+     "  \"Friday\" => \"10 to 8\",",
+     "  \"Saturday\" => \"9 to 6\",",
+     "];",
+     "foreach ($open as $k => $v) {",
+     "  echo \"$k: $v<br>\";",
+     "}"
+    ],
+    "explain": [
+     "The key is the day and the value is the time.",
+     "The items keep the order in which you wrote them."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$price = [\"Maze\" = 20];",
+     "why": "A key and its value need an arrow.",
+     "right": "$price = [\"Maze\" => 20];"
+    },
+    {
+     "wrong": "echo $price[Maze];",
+     "why": "The key is text, so it needs quote marks.",
+     "right": "echo $price[\"Maze\"];"
+    },
+    {
+     "wrong": "sort($price);",
+     "why": "sort throws the names away. The keys become 0, 1, 2.",
+     "right": "ksort($price);"
+    }
+   ],
+   "remember": [
+    "Use <code>=&gt;</code> between a key and its value.",
+    "Put quote marks around a key: <code>$price[\"Maze\"]</code>.",
+    "Capital letters matter: <code>\"maze\"</code> is not <code>\"Maze\"</code>.",
+    "Do not use <code>sort</code> with named keys. It throws the names away. <code>ksort</code> sorts by key and keeps them."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How old is Ben?",
+     "task": "<p>Send the age of Ben.</p>",
+     "starter": [
+      "<?php",
+      "$age = [",
+      "  \"Ana\" => 12, \"Ben\" => 14,",
+      "];"
+     ],
+     "solution": [
+      "<?php",
+      "$age = [",
+      "  \"Ana\" => 12, \"Ben\" => 14,",
+      "];",
+      "echo $age[\"Ben\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Use the key <code>\"Ben\"</code>, with a capital B.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Who can come in?",
+     "task": "<p>Send the name of everybody who is 12 or older.</p>",
+     "starter": [
+      "<?php",
+      "$age = [",
+      "  \"Ana\" => 12, \"Ben\" => 9,",
+      "  \"Dev\" => 15,",
+      "];"
+     ],
+     "solution": [
+      "<?php",
+      "$age = [",
+      "  \"Ana\" => 12, \"Ben\" => 9,",
+      "  \"Dev\" => 15,",
+      "];",
+      "foreach ($age as $k => $v) {",
+      "  if ($v >= 12) {",
+      "    echo \"$k \";",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Test the value, and send the key. The page shows Ana and Dev.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Count the votes",
+     "task": "<p>Each vote is in the list <code>$votes</code>. Count them in <code>$sum</code>, and send <code>yes: 3, no: 2</code>. Hint: the vote itself is the key.</p>",
+     "starter": [
+      "<?php",
+      "$votes = [",
+      "  \"yes\", \"no\", \"yes\",",
+      "  \"yes\", \"no\",",
+      "];",
+      "$sum = [",
+      "  \"yes\" => 0, \"no\" => 0,",
+      "];"
+     ],
+     "solution": [
+      "<?php",
+      "$votes = [",
+      "  \"yes\", \"no\", \"yes\",",
+      "  \"yes\", \"no\",",
+      "];",
+      "$sum = [",
+      "  \"yes\" => 0, \"no\" => 0,",
+      "];",
+      "foreach ($votes as $vote) {",
+      "  $sum[$vote]++;",
+      "}",
+      "echo \"yes: \" . $sum[\"yes\"];",
+      "echo \", no: \" . $sum[\"no\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>$vote</code> holds yes or no, so <code>$sum[$vote]</code> is the right counter each time.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "a-list-of-games",
+   "lesson": "a-list-of-games",
+   "title": "A list of games",
+   "intro": "<p>A <strong>record</strong> holds all the facts about one thing, with named keys. A list of records is a <strong>nested array</strong>: an array with arrays inside it. Most shops and apps keep their data in this way.</p>",
+   "terms": [
+    {
+     "term": "Record",
+     "say": "All the facts about one thing.",
+     "eg": "[\"name\" => \"Maze\", \"price\" => 20]",
+     "mark": [
+      "\"name\"",
+      "\"price\""
+     ]
+    },
+    {
+     "term": "Nested array",
+     "say": "An array inside another array.",
+     "eg": "$games[0][\"name\"]",
+     "mark": "[0][\"name\"]"
+    }
+   ],
+   "steps": [
+    "Write the list with <code>[</code> and <code>];</code>",
+    "Inside it, write one record for each thing, in its own square brackets.",
+    "Put a comma after each record.",
+    "Go through the list: <code>foreach ($games as $game)</code>.",
+    "In the block, put the values into variables: <code>$name = $game[\"name\"];</code>",
+    "Use the variables in your HTML."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-record.svg",
+     "alt": "A game card and the record that holds its facts. The key name has the value Lava Maze, the key price has the value 20, and the key stock has the value 3."
+    },
+    {
+     "src": "php-course/php-nested-array.svg",
+     "alt": "How to read $games[0][\"name\"] from left to right. $games is the whole list with two records. [0] picks the first record: name Lava Maze, price 20. [\"name\"] picks one value from it: Lava Maze."
+    }
+   ],
+   "example": {
+    "title": "players and levels",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add a third player.</p>",
+    "code": [
+     "<?php",
+     "$all = [",
+     "  [\"name\" => \"Ana\",",
+     "   \"level\" => 6],",
+     "  [\"name\" => \"Ben\",",
+     "   \"level\" => 9],",
+     "];",
+     "foreach ($all as $one) {",
+     "  $n = $one[\"name\"];",
+     "  $lev = $one[\"level\"];",
+     "  echo \"<p>$n: $lev</p>\";",
+     "}"
+    ],
+    "explain": [
+     "<code>$all</code> is the list. <code>$one</code> is one record.",
+     "Every record has the same keys, so one block works for all of them."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "foreach ($games as $game) {\n  echo $games[\"name\"];\n}",
+     "why": "$games is the whole list. One record is $game.",
+     "right": "foreach ($games as $game) {\n  echo $game[\"name\"];\n}"
+    },
+    {
+     "wrong": "echo \"Play $game[\"name\"]\";",
+     "why": "The quote marks around the key end the text too early.",
+     "right": "$name = $game[\"name\"];\necho \"Play $name\";"
+    },
+    {
+     "wrong": "echo $games[\"name\"][0];",
+     "why": "First choose the record, and then the key.",
+     "right": "echo $games[0][\"name\"];"
+    }
+   ],
+   "remember": [
+    "Read <code>$games[0][\"name\"]</code> from left to right: first game, then its name.",
+    "In the loop, <code>$game</code> is one record. Use <code>$game[\"name\"]</code>.",
+    "Put the value in a variable before you use it in text: <code>$name = $game[\"name\"];</code>",
+    "Put a comma after each record."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The second game",
+     "task": "<p>Send the name of the second game.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];"
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "echo $games[1][\"name\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second record has index 1.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Games in a table",
+     "task": "<p>Send one table row for each game, with its name and its price.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "?>",
+      "<table>",
+      "",
+      "</table>"
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "?>",
+      "<table>",
+      "<?php",
+      "foreach ($games as $game) {",
+      "  $n = $game[\"name\"];",
+      "  $p = $game[\"price\"];",
+      "  echo \"<tr><td>$n</td>\";",
+      "  echo \"<td>$p</td></tr>\";",
+      "}",
+      "?>",
+      "</table>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each repeat makes one row with two cells.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The cheapest game",
+     "task": "<p>Send the name of the cheapest game. Hint: start with the first record in <code>$best</code>, and compare the prices.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$best = $games[0];"
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$best = $games[0];",
+      "foreach ($games as $game) {",
+      "  $p = $game[\"price\"];",
+      "  if ($p < $best[\"price\"]) {",
+      "    $best = $game;",
+      "  }",
+      "}",
+      "echo $best[\"name\"];"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>$best</code> holds a whole record, so at the end you can read its name.</li><li>Test it: make Lava Maze the cheapest game.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "search-and-add-up",
+   "lesson": "search-and-add-up",
+   "title": "Search and add up",
+   "intro": "<p><strong>in_array</strong> tells you if a value is in an array. <strong>array_sum</strong> adds up all the numbers. Divide the total by <code>count</code> to get the <strong>average</strong>.</p>",
+   "terms": [
+    {
+     "term": "in_array",
+     "say": "Asks if a value is in an array.",
+     "eg": "in_array(\"Maze\", $games)",
+     "mark": "in_array"
+    },
+    {
+     "term": "array_sum",
+     "say": "Adds up all the numbers in an array.",
+     "eg": "array_sum($prices)",
+     "mark": "array_sum"
+    },
+    {
+     "term": "Average",
+     "say": "The total divided by how many there are.",
+     "eg": "$sum / count($scores)",
+     "mark": "/"
+    }
+   ],
+   "steps": [
+    "To search, write the value first and then the array: <code>in_array(\"Maze\", $games)</code>.",
+    "Use it as the condition of an <code>if</code>.",
+    "To add up, write <code>$sum = array_sum($scores);</code>",
+    "For the average, write <code>$sum / count($scores)</code>.",
+    "Do you have records? First collect the values in a new list with a loop."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-in-array.svg",
+     "alt": "in_array searches the list Maze, Race, Golf. Is Race in the list? True. Is race, with a small r, in the list? False. Is Rac in the list? False."
+    },
+    {
+     "src": "php-course/php-average.svg",
+     "alt": "Three scores: 8, 9 and 10. array_sum adds them and gives 27. count gives 3. The average is 27 divided by 3, which is 9."
+    }
+   ],
+   "example": {
+    "title": "steps in a week",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 7000 to 3000.</p>",
+    "code": [
+     "<?php",
+     "$steps = [4000, 7000, 4000];",
+     "$sum = array_sum($steps);",
+     "$avg = $sum / count($steps);",
+     "echo \"Average: $avg<br>\";",
+     "if (in_array(7000, $steps)) {",
+     "  echo \"A 7000 day!\";",
+     "}"
+    ],
+    "explain": [
+     "The total is 15000, and there are 3 days.",
+     "<code>in_array</code> finds 7000, so the message is sent."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "in_array($games, \"Maze\")",
+     "why": "The value comes first and the array second.",
+     "right": "in_array(\"Maze\", $games)"
+    },
+    {
+     "wrong": "echo in_array(\"Tea\", $all);",
+     "why": "The page shows 1 for true and nothing for false.",
+     "right": "if (in_array(\"Tea\", $all)) {\n  echo \"Yes\";\n}"
+    },
+    {
+     "wrong": "$avg = array_sum($n) / 3;",
+     "why": "This is right only for three items.",
+     "right": "$sum = array_sum($n);\n$avg = $sum / count($n);"
+    }
+   ],
+   "remember": [
+    "In <code>in_array</code>, the value comes first and the array second.",
+    "<code>in_array</code> gives true or false, so use it with <code>if</code>.",
+    "It looks for the whole item, and capital letters matter.",
+    "These functions do not look inside records. Collect the names or prices in a new array first."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Pocket money",
+     "task": "<p>Send the total of the coins.</p>",
+     "starter": [
+      "<?php",
+      "$coins = [5, 10, 2, 20];"
+     ],
+     "solution": [
+      "<?php",
+      "$coins = [5, 10, 2, 20];",
+      "echo array_sum($coins);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>5 + 10 + 2 + 20 is 37.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Is the name free?",
+     "task": "<p>A new player wants the name in <code>$new</code>. Send <code>Taken</code> if it is in the list. If not, add it to the list and send <code>Welcome</code>.</p>",
+     "starter": [
+      "<?php",
+      "$names = [\"ana\", \"ben\"];",
+      "$new = \"dev\";"
+     ],
+     "solution": [
+      "<?php",
+      "$names = [\"ana\", \"ben\"];",
+      "$new = \"dev\";",
+      "if (in_array($new, $names)) {",
+      "  echo \"Taken\";",
+      "} else {",
+      "  $names[] = $new;",
+      "  echo \"Welcome\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Change <code>$new</code> to <code>ben</code> to test the other answer.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Average price",
+     "task": "<p>Send the average price of the games. Hint: collect the prices in a new list first.</p>",
+     "starter": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$prices = [];"
+     ],
+     "solution": [
+      "<?php",
+      "$games = [",
+      "  [\"name\" => \"Lava Maze\",",
+      "   \"price\" => 20],",
+      "  [\"name\" => \"Robo Race\",",
+      "   \"price\" => 15],",
+      "];",
+      "$prices = [];",
+      "foreach ($games as $game) {",
+      "  $prices[] = $game[\"price\"];",
+      "}",
+      "$sum = array_sum($prices);",
+      "echo $sum / count($prices);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The prices are 20 and 15, so the average is 17.5.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

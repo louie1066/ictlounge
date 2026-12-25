@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An error message says what kind of mistake it is, what went wrong, and on which line</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How to read an error message</text>
+  <rect x="20" y="62" width="600" height="136" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="40" y="98" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Parse error:</text>
+  <text x="180" y="98" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">the kind of mistake</text>
+  <text x="40" y="136" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">syntax error, unexpected token "echo"</text>
+  <text x="420" y="136" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">what went wrong</text>
+  <text x="40" y="176" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">on line 3</text>
+  <text x="180" y="176" font-size="19" text-anchor="start" fill="#475569" xml:space="preserve">where PHP noticed it</text>
+  <text x="38" y="262" font-size="20" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
+  <text x="38" y="294" font-size="20" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2</text>
+  <text x="38" y="326" font-size="20" text-anchor="middle" fill="#475569" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3</text>
+  <rect x="56" y="230" width="360" height="110" rx="8" fill="#0b1220"/>
+  <text x="70.0 82.0 94.1 106.1 118.2" y="262" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">&lt;?php</tspan></text>
+  <text x="70.0 82.0 94.1 106.1 118.2 130.2 142.2 154.3 166.3 178.4 190.4 202.4 214.5 226.5 238.6 250.6 262.6 274.7 286.7 298.8 310.8" y="294" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;h1&gt;Games&lt;/h1&gt;"</tspan></text>
+  <text x="70.0 82.0 94.1 106.1 118.2 130.2 142.2 154.3 166.3 178.4 190.4 202.4 214.5 226.5 238.6 250.6 262.6 274.7 286.7" y="326" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#86efac">"&lt;p&gt;Open&lt;/p&gt;"</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <rect x="440" y="226" width="180" height="58" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="530" y="251" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 2: the ;</text>
+  <text x="530" y="274" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">is missing</text>
+  <path d="M438 262L329 280" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="440" y="298" width="180" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="530" y="323" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Line 3: PHP</text>
+  <text x="530" y="346" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">notices it</text>
+  <path d="M438 326H303" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+  <rect x="20" y="380" width="600" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="412" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">If the line in the message looks right,</text>
+  <text x="320" y="440" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">check the line above it.</text>
+</svg>

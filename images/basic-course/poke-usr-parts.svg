@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The parts of POKE USR "a"+1,BIN 01100110. The letter a chooses the picture, +1 chooses the row, and the number after the comma says which pixels are on.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Set one row of a picture</text>
+  <rect x="6" y="76" width="628" height="84" rx="10" fill="#0b1220"/>
+  <text x="22.0" y="130" font-size="37" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f0abfc" xml:space="preserve" textLength="199.8">POKE USR </text>
+  <text x="221.8" y="130" font-size="37" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#86efac" xml:space="preserve" textLength="66.6">&quot;a&quot;</text>
+  <text x="288.4" y="130" font-size="37" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc" xml:space="preserve" textLength="44.4">+1</text>
+  <text x="332.8" y="130" font-size="37" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f8fafc" xml:space="preserve" textLength="22.2">,</text>
+  <text x="355.0" y="130" font-size="37" font-family="Consolas, 'DejaVu Sans Mono', monospace" fill="#f0abfc" xml:space="preserve" textLength="266.4">BIN 01100110</text>
+  <path d="M255 164V194" stroke="#15803d" stroke-width="4"/>
+  <text x="255" y="222" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">which</text>
+  <text x="255" y="248" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">picture</text>
+  <path d="M346 164V194" stroke="#b45309" stroke-width="4"/>
+  <text x="346" y="222" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">which</text>
+  <text x="346" y="248" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">row</text>
+  <path d="M500 164V194" stroke="#6d28d9" stroke-width="4"/>
+  <text x="500" y="222" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">which pixels</text>
+  <text x="500" y="248" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">are on</text>
+  <rect x="230" y="276" width="144" height="144" fill="#ffffff"/>
+  <path d="M248 294h18v18h-18zM266 294h18v18h-18zM320 294h18v18h-18zM338 294h18v18h-18z" fill="#b91c1c"/>
+  <path d="M230 276v144M248 276v144M266 276v144M284 276v144M302 276v144M320 276v144M338 276v144M356 276v144M374 276v144M230 276h144M230 294h144M230 312h144M230 330h144M230 348h144M230 366h144M230 384h144M230 402h144M230 420h144" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <rect x="228" y="294" width="148" height="18" fill="none" stroke="#b45309" stroke-width="4"/>
+  <path d="M170 303H218" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#a)"/>
+  <text x="120" y="310" font-size="26" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"a"+1</text>
+  <text x="400" y="300" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Row 0 is at the top,</text>
+  <text x="400" y="328" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">so row 1 is the</text>
+  <text x="400" y="356" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">second row.</text>
+  <text x="320" y="460" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One POKE USR line sets one row.</text>
+</svg>
