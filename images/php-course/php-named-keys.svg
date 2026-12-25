@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A list has numbers as keys. An associative array has names as keys</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Numbers or names?</text>
+  <rect x="16" y="62" width="298" height="340" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="165" y="98" font-size="25" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">A list</text>
+  <text x="96" y="134" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">key</text>
+  <text x="242" y="134" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">value</text>
+  <rect x="30" y="146" width="132" height="54" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="96" y="182" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <path d="M166 173H192" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="200" y="146" width="98" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="249" y="182" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">20</text>
+  <rect x="30" y="212" width="132" height="54" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="96" y="248" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <path d="M166 239H192" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="200" y="212" width="98" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="249" y="248" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+  <rect x="30" y="278" width="132" height="54" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="96" y="314" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <path d="M166 305H192" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="200" y="278" width="98" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="249" y="314" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <text x="165" y="382" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which game is 1?</text>
+  <rect x="326" y="62" width="298" height="340" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="98" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Named keys</text>
+  <text x="406" y="134" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">key</text>
+  <text x="552" y="134" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">value</text>
+  <rect x="340" y="146" width="132" height="54" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="406" y="182" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Maze</text>
+  <path d="M476 173H502" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="510" y="146" width="98" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="559" y="182" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">20</text>
+  <rect x="340" y="212" width="132" height="54" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="406" y="248" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Race</text>
+  <path d="M476 239H502" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="510" y="212" width="98" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="559" y="248" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+  <rect x="340" y="278" width="132" height="54" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="406" y="314" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Golf</text>
+  <path d="M476 305H502" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="510" y="278" width="98" height="54" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="559" y="314" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <text x="475" y="382" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Easy to read</text>
+  <rect x="130" y="416" width="220" height="50" rx="8" fill="#0b1220"/>
+  <text x="138.9 153.3 167.8 182.2 196.7 211.1 225.6 240.0 254.4 268.9 283.3 297.8 312.2 326.7" y="449.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$price</tspan><tspan fill="#e2e8f0">[</tspan><tspan fill="#86efac">"Race"</tspan><tspan fill="#e2e8f0">]</tspan></text>
+  <path d="M358 441H406" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="442" y="450" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">15</text>
+</svg>

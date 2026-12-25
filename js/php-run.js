@@ -220,6 +220,42 @@
     return null;
   }
 
+  // Mistakes in foreach (...) and in a list in square brackets. k: the token PHP did not expect. Returns { line, html } or null
+  function arrayHelp(sig, k, line) {
+    var tok = sig[k], prev = sig[k - 1], open, head, i, as = false;
+    function say(html, l) { return { line: l || line, html: html }; }
+    if (!tok || !prev) { return null; }
+    if (isWord(prev, /^for$/i) && isWord(tok, /^each$/i)) { return say("Write " + chip("foreach") + " as one word."); }
+    if (isWord(prev, /^foreach$/i) && tok.v !== "(") { return say("Put round brackets after " + chip("foreach") + ": " + chip("foreach ($games as $game) {") + "."); }
+    if (tok.v === "{" && prev.v === "=") { return say("Put a list in square brackets, not curly braces: " + chip("[\"Maze\", \"Race\"]") + "."); }
+    if (tok.v === "{" && prev.t === "var" && sig[k + 2] && sig[k + 2].v === "}") { return say("To read one item, use square brackets: " + chip(prev.v + "[" + sig[k + 1].v + "]") + "."); }
+    if (prev.v === "]" && sig[k - 2] && sig[k - 2].v === "[" && sig[k - 3] && sig[k - 3].t === "var" && ends(tok)) { return say("To add an item, put an equals sign after the empty brackets: " + chip(sig[k - 3].v + "[] = " + short(tok.v) + ";")); }
+    open = opener(sig, k);
+    head = sig[open - 1];
+    if (!sig[open] || !head) { return null; }
+    if (sig[open].v === "(" && head.v === "=" && tok.v === ",") { return say("Put a list in square brackets, not round ones: " + chip("[\"Maze\", \"Race\"]") + "."); }
+    if (sig[open].v === "(" && isWord(tok, /^as$/i)) {
+      if (isWord(head, /^for$/i)) { return say("To go through an array, use " + chip("foreach") + ", not " + chip("for") + "."); }
+      if (head.t === "id" && nearest(head.v, ["foreach"])) { return say("PHP does not know the word " + chip(head.v) + ". Did you mean " + chip("foreach") + "?"); }
+    }
+    if (sig[open].v === "(" && isWord(head, /^foreach$/i)) {
+      for (i = open + 1; i < k; i++) { as = as || isWord(sig[i], /^as$/i); }
+      if (!as && ends(prev) && !isWord(tok, /^as$/i)) { return say("Write " + chip("as") + " between the array and the name for one item: " + chip("foreach ($games as $game) {") + "."); }
+      if (as && tok.v === ")" && prev.t === "id") { return say("The name for one item needs a dollar sign: " + chip("$" + prev.v) + "."); }
+      if (as && /^(=|,|:|->)$/.test(tok.v)) { return say("Put an arrow " + chip("=>") + " between the key and the value: " + chip("foreach ($cart as $k => $v) {") + "."); }
+      return null;
+    }
+    if (sig[open].v !== "[") { return null; }
+    if (tok.v === "=>" && head.v === "]" && head.last < sig[open].line) { return say("This record needs a comma " + chip(",") + " after its closing bracket " + chip("]") + ".", head.last); }
+    if (/^(var|str|id)$/.test(head.t) || /^[)\]]$/.test(head.v)) { return null; }   // $games[0]: an index, not a list
+    if (/^[=:]$/.test(tok.v) || tok.v === "->" || prev.v === "->") { return say("In an array, an arrow " + chip("=>") + " points from the key to its value."); }
+    if (tok.v === ";" && sig[k + 1] && sig[k + 1].line === tok.line && /^(str|num)$/.test(sig[k + 1].t)) { return say("Put a comma between the items of a list, not a semicolon."); }
+    if (ends(prev) && ends(tok) && /^(var|str|num|word)$/.test(tok.t)) {
+      return say(tok.line > prev.last ? "This line needs a comma " + chip(",") + " at the end, because the list goes on." : "Put a comma " + chip(",") + " between " + chip(short(prev.v)) + " and " + chip(short(tok.v)) + ".", prev.last);
+    }
+    return null;
+  }
+
   function parseHelp(msg, line, code) {
     var all = scan(code), sig = all.filter(function (k) { return k.t !== "com" && k.t !== "html"; }), m, i;
     var curly = all.filter(function (k) { return k.t === "id" && /[\u2018\u2019\u201c\u201d]/.test(k.v); })[0];
@@ -230,6 +266,10 @@
       }
     }
     var long = all.filter(function (k) { return k.t === "str" && (!k.closed || k.last > k.line); })[0];
+    var inText = sig.filter(function (k) { return k.t === "str" && k.v[0] === "\"" && k.last >= line && k.line <= line && (/\$\w+(\[[^\]"]*\])?\["$/.test(k.v) || /string content/.test(msg) && /(^|[^{])\$\w+\['/.test(k.v)); })[0];
+    if (inText) {   // "$g["name"]" or "$g['name']"
+      return { line: inText.line, html: "A key in quote marks does not work here, inside the text. Put the value in a variable first, such as " + chip("$name = $game[\"name\"];") + " and use " + chip("$name") + " in the text." };
+    }
     if (long && line >= long.line) { return { line: long.line, html: "The text that starts on this line has no closing quote. Add " + chip(long.v[0]) + " at the end of the text." }; }
     if ((m = /^Unclosed '(.)' does not match '(.)'/.exec(msg)) || (m = /^Unclosed '(.)' on line (\d+) does not match '(.)'/.exec(msg))) {
       return { line: line, html: "The brackets do not match. " + chip(m[1]) + " was opened" + (m[3] ? " on line " + m[2] : "") + ", but " + chip(m[3] || m[2]) + " came before it was closed." };
@@ -253,7 +293,7 @@
     }
     var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], decision = null;
     for (i = 1; tok && i < sig.length && !decision; i++) {   // a for line can hold the same sign many times: look at each one
-      if (sig[i].v === tok.v && sig[i].line === line) { decision = loopHelp(sig, i, line) || isWord(sig[opener(sig, i) - 1], /^for$/i) && decisionHelp(sig, i, line); }
+      if (sig[i].v === tok.v && sig[i].line === line) { decision = arrayHelp(sig, i, line) || loopHelp(sig, i, line) || isWord(sig[opener(sig, i) - 1], /^for$/i) && decisionHelp(sig, i, line); }
     }
     decision = decision || k > 0 && decisionHelp(sig, k, line);
     if (decision) { return decision; }
@@ -312,6 +352,55 @@
   }
   function short(t) { t = t.replace(/\s+/g, " "); return t.length > 24 ? t.slice(0, 22) + "\u2026" : t; }
 
+  // Errors about arrays while the page runs. sig: the tokens. Returns one sentence as HTML, or null
+  function arrayErrors(text, sig, line) {
+    var m, here = [], items = {};
+    sig.forEach(function (k, i) {
+      if (k.line === line) { here.push(i); }
+      if (isWord(k, /^as$/i) && sig[i - 1].t === "var" && sig[i + 1] && sig[i + 1].t === "var") { items[sig[i - 1].v] = sig[i + 1].v; }   // $games as $game
+    });
+    function find(test) { var i = here.filter(test)[0]; return i === undefined ? null : i; }
+    function member(name, i) {   // $games.length, $games->push(), $game.name
+      var v = sig[i - 2].v;
+      if (/^(length|count|size)$/i.test(name)) { return "To count the items, write " + chip("count(" + v + ")") + "."; }
+      if (/^(push|add|append)$/i.test(name)) { return "To add an item, write " + chip(v + "[] = ") + " and then the new item."; }
+      return "To read a named key, write " + chip(v + "[\"" + name + "\"]") + ".";
+    }
+    if ((m = /Undefined constant "(\w+)"|undefined function (\w+)\(\)|property "(\w+)" on array|member function (\w+)\(\) on array/.exec(text))) {
+      var name = m[1] || m[2] || m[3] || m[4], at = find(function (i) { return i > 1 && sig[i].v === name && /^(\.|->)$/.test(sig[i - 1].v) && sig[i - 1].s === sig[i - 2].e && sig[i].s === sig[i - 1].e && sig[i - 2].t === "var"; });
+      if (at !== null) { return member(name, at); }
+      if (m[2] && /^(length|len|size)$/i.test(name)) { return "PHP does not know the function " + chip(name + "()") + ". To count the items of an array, use " + chip("count()") + "."; }
+    }
+    if (/callback must|not callable|Class "[^"]*" not found/.test(text) && (at = find(function (i) { return sig[i].t === "var" && sig[i + 1] && sig[i + 1].v === "("; })) !== null) {   // $count($a) or $a(0)
+      return FUNCS.indexOf(sig[at].v.slice(1)) !== -1 ? "The name of a function has no dollar sign. Write " + chip(sig[at].v.slice(1) + "()") + "." : "To read one item, use square brackets, not round ones: " + chip(sig[at].v + "[0]") + ".";
+    }
+    if (/Attempt to assign property/.test(text) && find(function (i) { return isWord(sig[i], /^foreach$/i); }) !== null) { return "Put an arrow " + chip("=>") + " between the key and the value, not " + chip("->") + "."; }
+    if (/Unsupported operand types: array \+/.test(text)) { return "You cannot add an item with a plus sign. Write " + chip("$games[] = ") + " and then the new item."; }
+    if (/Cannot use \[\] for reading/.test(text)) { return "Empty brackets only add an item. To read one, put its number or key in the brackets: " + chip("$games[0]") + "."; }
+    if (/could not be passed by reference/.test(text)) { return "Put the list in a variable first. Then write that variable in the brackets."; }
+    if ((m = /Addition is not supported on type (\w+)/.exec(text))) { return chip("array_sum()") + " adds only numbers, but this array holds " + (m[1] === "array" ? "other arrays. Collect the numbers in a new array first." : "text too."); }
+    if ((m = /foreach\(\) argument must be of type array\|object, (\w+) given|array offset on (\w+)$/.exec(text))) {
+      if ((m[1] || m[2]) === "true") { return "This variable holds true, not an array. " + chip("sort()") + " changes the array itself, so write only " + chip("sort($games);") + ", with nothing in front of it."; }
+      if (m[2]) { return "The value before the square brackets is not an array. It is " + kind(m[2]) + "."; }
+      return m[1] === "null" ? "This array has no value yet. Write the array first, then " + chip("as") + ", then the name for one item: " + chip("foreach ($games as $game) {") + "." : chip("foreach") + " needs an array, but it got " + kind(m[1]) + ".";
+    }
+    if (/Undefined array key "/.test(text)) {
+      at = find(function (i) { return items[sig[i].v] && sig[i + 1] && sig[i + 1].v === "[" && sig[i + 2] && (sig[i + 2].t === "str" || sig[i + 2].v === items[sig[i].v]); });
+      if (at !== null) {
+        var item = items[sig[at].v];
+        return sig[at + 2].v === item ? chip(item) + " is the item itself, not its number. Write only " + chip(item) + "." : chip(sig[at].v) + " is the whole list. In the loop, one record is " + chip(item) + ", so write " + chip(item + "[" + sig[at + 2].v + "]") + ".";
+      }
+      at = find(function (i) { return sig[i].t === "var" && sig[i + 1] && sig[i + 1].v === "[" && sig[i + 2] && sig[i + 2].t === "str" && (sig[firstList(sig, sig[i].v)] || {}).v === "["; });
+      if (at !== null) { return chip(sig[at].v) + " is a list of records. Say which record first: " + chip(sig[at].v + "[0][" + sig[at + 2].v + "]") + "."; }
+    }
+    if ((m = /Undefined array key (-?\d+)/.exec(text)) && find(function (i) { return sig[i].t === "var" && namedKeys(sig, sig[i].v); }) !== null) { return "This array has named keys, so there is no item " + chip(m[1]) + ". Use a key, such as " + chip("$price[\"Maze\"]") + "."; }
+    if (/Array to string/.test(text) && find(function (i) { return sig[i].t === "str" && /\$\w+\[\w+\]\[/.test(sig[i].v); }) !== null) { return "Two pairs of brackets do not work inside text. Put the value in a variable first, such as " + chip("$name = $games[0][\"name\"];") + "."; }
+    return null;
+  }
+  // Does the first $name = [...] in the code start with a named key? And is it a list of records, [[...], [...]]?
+  function firstList(sig, name) { for (var i = 0; i < sig.length - 4; i++) { if (sig[i].v === name && sig[i + 1].v === "=" && sig[i + 2].v === "[") { return i + 3; } } return -1; }
+  function namedKeys(sig, name) { var i = firstList(sig, name); return i !== -1 && sig[i + 1].v === "=>"; }
+
   // err: one item from readLog. code: the text of the file it is in. Returns { line, file, html }
   function explain(err, code) {
     var msg = err.message, m, line = err.line, out = function (html, l) { return { line: l || line, file: err.file, html: html }; };
@@ -327,6 +416,8 @@
       if (k.t === "word" && /^function$/i.test(k.v) && a[i + 1] && a[i + 1].t === "id") { made.push(a[i + 1].v); }
     });
     var text = msg.replace(/^Uncaught /, "");
+    var array = arrayErrors(text, scan(code).filter(function (k) { return k.t !== "com" && k.t !== "html"; }), line);
+    if (array) { return out(array); }
     if ((m = /^Undefined variable (\$\S+)/.exec(text))) {
       delete vars[m[1]];
       var near = nearest(m[1], Object.keys(vars));
@@ -379,7 +470,7 @@
   }
   function kind(t) {
     t = t.replace(/^\?/, "");
-    return { string: "text", int: "a whole number", float: "a number", array: "an array", bool: "true or false", "null": "nothing (null)", "int|float": "a number" }[t] || "a value of type " + chip(t);
+    return { string: "text", int: "a whole number", float: "a number", array: "an array", bool: "true or false", "null": "nothing (null)", "int|float": "a number", "true": "true", "false": "false" }[t] || "a value of type " + chip(t);
   }
 
   // Mistakes that give no error message. Returns [{ line, html }]
@@ -425,6 +516,23 @@
     return list;
   }
 
+  // Tips for arrays: a semicolon after foreach (...), $a = sort($a), echo in_array(...), in_array on records, $games = "Golf"
+  function arrayTips(toks, k) {
+    var at = toks.indexOf(k), prev = toks[at - 1] || {}, next = toks[at + 1] || {}, end, deep = 0, first;
+    function tip(html, l) { return [{ line: l || k.line, html: html }]; }
+    if (k.v === "=") {
+      first = firstList(toks, prev.v);
+      return prev.t === "var" && first !== -1 && first < at && /^(str|num)$/.test(next.t) && (toks[at + 2] || {}).v === ";" ? tip("This replaces the whole list in " + chip(prev.v) + ". To add an item, write " + chip(prev.v + "[] = " + short(next.v) + ";")) : [];
+    }
+    if (next.v !== "(") { return []; }
+    for (end = at + 1; end < toks.length; end++) { if (toks[end].v === "(") { deep++; } else if (toks[end].v === ")" && !--deep) { break; } }
+    if (/^foreach$/i.test(k.v)) { return toks[end + 1] && toks[end + 1].v === ";" ? tip("The semicolon after the round brackets ends the loop too early, so the block runs only once. Delete the semicolon.", toks[end + 1].line) : []; }
+    if (/sort$/i.test(k.v)) { return /^(=|echo|<\?=)$/i.test(prev.v) ? tip(chip(k.v + "()") + " changes the array itself and gives back only true. Write " + chip(k.v + "(" + ((toks[at + 2] || {}).v || "") + ");") + " on its own line.") : []; }
+    first = firstList(toks, (toks[end - 1] || {}).v);
+    if (first !== -1 && toks[first].v === "[") { return tip(chip("in_array()") + " does not look inside records. Collect the names in a new array first, and search that."); }
+    return /^(echo|<\?=)$/i.test(prev.v) ? tip(chip("in_array()") + " gives true or false. The page shows true as 1 and false as nothing. Use it with " + chip("if") + ".") : [];
+  }
+
   // ended: true when the run was stopped at its limit
   function tips(code, html, ended) {
     var list = [], toks = scan(code), hasPhp = toks.some(function (k) { return k.t === "tag"; }), m;
@@ -450,6 +558,7 @@
         list.push({ line: sign.line, html: chip(sign.v) + " is text, because it has quote marks. PHP counts this text as true. For a Boolean, write " + chip(sign.v.slice(1, -1).toLowerCase()) + "." });
       }
       if (k.t === "word" && /^(for|while)$/i.test(k.v)) { list = list.concat(loopTips(toks.filter(function (x) { return x.t !== "com"; }), toks.slice(0, i).filter(function (x) { return x.t !== "com"; }).length, ended)); }
+      if (k.t !== "html" && k.t !== "com" && /^(foreach|r?sort|ksort|in_array|=)$/i.test(k.v)) { list = list.concat(arrayTips(toks.filter(function (x) { return x.t !== "com"; }), k)); }
       if (k.t === "str" && k.v[0] === "\"" && k.v.indexOf("=") === -1 && (m = /\$\w+ ?\* ?(\$\w+|\d+)/.exec(k.v))) {   // "$i * 7"
         list.push({ line: k.line, html: "In quotes, PHP does not work out " + chip(m[0]) + ". It only shows the sum. Do you need the answer? Store it in a variable first." });
       }

@@ -615,9 +615,128 @@ def section_5():
     write("php-total-in-loop.svg", "The total starts at 0 before the loop and grows on each repeat", parts)
 
 
+def section_6():
+    dark = lambda x, y, w, h, pieces, s: [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0b1220"/>',   # noqa: E731
+                                          line(x + w / 2 - sum(len(t) for t, _ in pieces) * 0.602 * s / 2, y + h / 2 + s * 0.34, pieces, s)]
+    note = lambda y, words, s=21: text(320, y, words, size=s, bold=True)   # noqa: E731
+
+    def cells(x, y, w, h, items, col=WHITE, size=26, last=None, index=True, gap=0):
+        """The items of an array as boxes in a row, with the index under each box. last: another colour for the last box."""
+        out = []
+        for k, item in enumerate(items):
+            cx = x + k * (w + gap)
+            out += [box(cx, y, w, h, last if last and k == len(items) - 1 else col, rx=6), text(cx + w / 2, y + h / 2 + size * 0.36, item, size=size, bold=True)]
+            if index:
+                out.append(text(cx + w / 2, y + h + 30, str(k), size=24, bold=True, mono=True, fill=PURPLE[1]))
+        return out
+
+    # 1. An array as boxes
+    write("php-array-boxes.svg", "An array is one variable with many boxes. The index numbers start at 0", [
+        text(320, 42, "One variable, many values", size=26, bold=True),
+        *dark(40, 64, 560, 54, [("$games", V), (" = [", PUN), ('"Maze"', STR), (", ", PUN), ('"Race"', STR), (", ", PUN), ('"Golf"', STR), ("];", PUN)], 24),
+        text(40, 164, "$games", size=24, bold=True, mono=True, anchor="start"), *cells(40, 180, 180, 84, ["Maze", "Race", "Golf"], AMBER, 32, gap=10),
+        text(320, 332, "The index: it starts at 0", size=22, bold=True, fill=PURPLE[1]),
+        *dark(60, 354, 200, 54, [("$games", V), ("[0]", PUN)], 26), arrow("M268 381H326"), box(336, 354, 244, 54, GREEN, rx=8), text(458, 390, "Maze", size=26, bold=True),
+        note(452, "3 items: the last index is 2")])
+
+    # 2. foreach goes from item to item
+    parts = [text(320, 42, "Once for each item", size=26, bold=True), *dark(70, 62, 500, 54, [("foreach ", PH), ("(", PUN), ("$games", V), (" as ", PH), ("$game", V), (") {", PUN)], 25)]
+    for k, w in enumerate(("Maze", "Race", "Golf")):
+        y = 134 + k * 84
+        parts += [box(20, y, 600, 72, BLUE, rx=10), text(36, y + 44, f"Repeat {k + 1}", size=22, bold=True, anchor="start"), text(262, y + 45, "$game", size=23, bold=True, mono=True, anchor="end"), text(280, y + 44, "holds", size=21, anchor="start"),
+                  box(346, y + 12, 110, 48, AMBER, rx=8), text(401, y + 45, w, size=25, bold=True), arrow(f"M464 {y + 36}H498"), text(558, y + 44, w, size=24, bold=True, fill=GREEN[1])]
+    parts += [box(120, 392, 400, 66, GREY, rx=10), text(320, 433, "No more items: the loop stops", size=23, bold=True)]
+    write("php-foreach-path.svg", "In each repeat, $game holds the next item of $games", parts)
+
+    # 3. Add and count
+    write("php-array-add.svg", "Empty square brackets add an item to the end, and count gives the number of items", [
+        text(320, 42, "Add an item to the end", size=26, bold=True),
+        text(40, 88, "Before", size=22, bold=True, anchor="start"), *cells(40, 100, 136, 66, ["Maze", "Race"], AMBER, 27, gap=8), text(600, 142, "count: 2", size=25, bold=True, anchor="end"),
+        *dark(150, 214, 340, 54, [("$games", V), ("[] = ", PUN), ('"Golf"', STR), (";", PUN)], 26), arrow("M396 270V304"),
+        text(40, 306, "After", size=22, bold=True, anchor="start"), *cells(40, 318, 136, 66, ["Maze", "Race", "Golf"], AMBER, 27, last=GREEN, gap=8), text(600, 360, "count: 3", size=25, bold=True, anchor="end"),
+        note(454, "Last index = count - 1")])
+
+    # 4. sort and rsort
+    parts = [text(320, 42, "Put the items in order", size=26, bold=True)]
+    for y, name, items, col, head in ((66, None, ("Race", "Golf", "Maze"), GREY, "At first"), (196, "sort", ("Golf", "Maze", "Race"), GREEN, "A to Z"), (326, "rsort", ("Race", "Maze", "Golf"), BLUE, "Z to A")):
+        parts += [box(16, y, 608, 118, col, rx=12), text(34, y + 32, head, size=22, bold=True, anchor="start", fill=col[1]), *cells(262, y + 14, 110, 56, items, WHITE, 25, gap=6)]
+        if name:
+            parts += dark(32, y + 48, 210, 50, [(name, PH), ("(", PUN), ("$games", V), (");", PUN)], 20)
+    parts.append(note(470, "Numbers: sort puts the smallest first."))
+    write("php-array-sort.svg", "sort puts the items in order from A to Z, and rsort from Z to A", parts)
+
+    # 5. Index numbers or named keys
+    parts = [text(320, 42, "Numbers or names?", size=26, bold=True)]
+    for x, head, ks, why, col in ((16, "A list", ("0", "1", "2"), "Which game is 1?", GREY), (326, "Named keys", ("Maze", "Race", "Golf"), "Easy to read", GREEN)):
+        parts += [box(x, 62, 298, 340, col, rx=12), text(x + 149, 98, head, size=25, bold=True, fill=col[1]), text(x + 80, 134, "key", size=21), text(x + 226, 134, "value", size=21)]
+        for k, (key, v) in enumerate(zip(ks, (20, 15, 10))):
+            y = 146 + k * 66
+            parts += [box(x + 14, y, 132, 54, PURPLE, rx=8), text(x + 80, y + 36, key, size=25, bold=True), arrow(f"M{x + 150} {y + 27}H{x + 176}"), box(x + 184, y, 98, 54, WHITE, rx=8), text(x + 233, y + 36, str(v), size=26, bold=True)]
+        parts.append(text(x + 149, 382, why, size=22, bold=True))
+    parts += [*dark(130, 416, 220, 50, [("$price", V), ("[", PUN), ('"Race"', STR), ("]", PUN)], 24), arrow("M358 441H406"), text(442, 450, "15", size=30, bold=True)]
+    write("php-named-keys.svg", "A list has numbers as keys. An associative array has names as keys", parts)
+
+    # 6. Key and value in foreach
+    parts = [text(320, 42, "Key and value together", size=26, bold=True), *dark(40, 62, 560, 54, [("foreach ", PH), ("(", PUN), ("$cart", V), (" as ", PH), ("$k", V), (" => ", PUN), ("$v", V), (") {", PUN)], 26)]
+    for k, (a, b) in enumerate((("Maze", 2), ("Race", 1))):
+        y = 136 + k * 134
+        parts += [box(20, y, 600, 120, BLUE, rx=12), text(38, y + 66, f"Repeat {k + 1}", size=23, bold=True, anchor="start"),
+                  text(270, y + 34, "$k", size=25, bold=True, mono=True), box(180, y + 46, 180, 58, PURPLE, rx=8), text(270, y + 85, a, size=29, bold=True), arrow(f"M368 {y + 75}H410"),
+                  text(500, y + 34, "$v", size=25, bold=True, mono=True), box(420, y + 46, 160, 58, WHITE, rx=8), text(500, y + 85, str(b), size=30, bold=True)]
+    parts += [note(436, "k is for key, v is for value.", 23)]
+    write("php-key-value.svg", "In each repeat, $k holds the key and $v holds the value", parts)
+
+    # 7. A record
+    parts = [text(320, 42, "One game, one record", size=26, bold=True), box(20, 74, 220, 310, BLUE, rx=14), box(38, 92, 184, 110, PURPLE, rx=8),
+             f'<path d="M58 180V122H92V154H126V112H162V166H202" fill="none" stroke="{LINE}" stroke-width="6"/>', text(130, 248, "Lava Maze", size=28, bold=True), text(130, 296, "$20", size=30, bold=True), text(130, 346, "3 left", size=26), arrow("M248 229H290"),
+             text(384, 96, "key", size=22, bold=True, fill=PURPLE[1]), text(544, 96, "value", size=22, bold=True)]
+    for k, (a, b) in enumerate((("name", "Lava Maze"), ("price", "20"), ("stock", "3"))):
+        y = 112 + k * 92
+        parts += [box(300, y, 130, 72, PURPLE, rx=8), text(365, y + 45, a, size=25, bold=True, mono=True), box(438, y, 184, 72, WHITE, rx=8), text(530, y + 46, b, size=28, bold=True)]
+    parts.append(note(440, "Named keys say what each value means."))
+    write("php-record.svg", "A game card and a record with the keys name, price and stock", parts)
+
+    # 8. Read a nested array from left to right
+    s, x = 34, 152
+    parts = [text(320, 42, "Read it from left to right", size=26, bold=True), '<rect x="130" y="62" width="380" height="62" rx="10" fill="#0b1220"/>', line(x, 104, [("$games", V), ("[0]", C_TAG), ("[", PUN), ('"name"', STR), ("]", PUN)], s)]
+    for k, (col, name, words) in enumerate(((AMBER, "$games", "the whole list"), (BLUE, "[0]", "the first record"), (GREEN, '["name"]', "one value"))):
+        y = 142 + k * 104
+        parts += [box(16, y, 608, 92, col, rx=12), text(34, y + 38, name, size=24, bold=True, mono=True, anchor="start"), text(34, y + 70, words, size=21, anchor="start")]
+    for k, (n, p) in enumerate((("Lava Maze", 20), ("Robo Race", 15))):
+        parts += [box(238 + k * 192, 152, 184, 72, WHITE, rx=8), text(330 + k * 192, 183, n, size=22, bold=True), text(330 + k * 192, 211, str(p), size=21)]
+    parts += [box(238, 256, 184, 72, WHITE, rx=8), text(330, 287, "Lava Maze", size=22, bold=True), text(330, 315, "20", size=21),
+              box(238, 368, 184, 56, WHITE, rx=8), text(330, 404, "Lava Maze", size=25, bold=True), note(466, "First the record, then its key")]
+    write("php-nested-array.svg", "$games is the list, [0] picks a record and [name] picks a value", parts)
+
+    # 9. in_array
+    parts = [text(320, 42, "Is it in the list?", size=26, bold=True), *cells(74, 66, 160, 66, ["Maze", "Race", "Golf"], AMBER, 28, index=False, gap=6)]
+    for k, (w, why, yes) in enumerate((("Race", "the same word", True), ("race", "a small r", False), ("Rac", "only a part", False))):
+        y, col = 154 + k * 90, GREEN if yes else RED
+        parts += [box(16, y, 608, 78, col, rx=12), *dark(30, y + 14, 316, 50, [("in_array", PH), ("(", PUN), (f'"{w}"', STR), (", ", PUN), ("$games", V), (")", PUN)], 20), text(424, y + 47, why, size=20), text(556, y + 48, "true" if yes else "false", size=26, bold=True, fill=col[1])]
+    parts.append(note(456, "It must be the whole item, letter by letter."))
+    write("php-in-array.svg", "in_array is true for Race, and false for race and Rac", parts)
+
+    # 10. The average
+    parts = [text(320, 42, "Total and average", size=26, bold=True), *cells(74, 64, 160, 66, ["8", "9", "10"], AMBER, 32, index=False, gap=6), arrow("M200 136L164 178"), arrow("M440 136L476 178"),
+             box(20, 186, 290, 112, BLUE, rx=12), text(165, 222, "array_sum", size=24, bold=True, mono=True), text(165, 272, "27", size=38, bold=True, fill=BLUE[1]),
+             box(330, 186, 290, 112, PURPLE, rx=12), text(475, 222, "count", size=24, bold=True, mono=True), text(475, 272, "3", size=38, bold=True, fill=PURPLE[1]),
+             arrow("M164 302L236 344"), arrow("M476 302L404 344"), box(120, 350, 400, 76, GREEN, rx=12), text(320, 400, "27 / 3 = 9", size=36, bold=True, fill=GREEN[1]), note(462, "Average = total / how many")]
+    write("php-average.svg", "array_sum gives 27 and count gives 3, so the average is 9", parts)
+
+    # 11. Which kind of array?
+    parts = [text(320, 42, "Which array do you need?", size=26, bold=True)]
+    for k, (col, head, sub, code) in enumerate(((BLUE, "Many things of one kind", "names of games", [("$games", V), ("[0]", PUN)]), (PURPLE, "Facts about one thing", "name, price, stock", [("$game", V), ("[", PUN), ('"name"', STR), ("]", PUN)]), (GREEN, "Many things with facts", "every game in the shop", [("$games", V), ("[0][", PUN), ('"name"', STR), ("]", PUN)]))):
+        y = 62 + k * 128
+        parts += [box(16, y, 608, 116, col, rx=12), text(34, y + 36, head, size=24, bold=True, anchor="start", fill=col[1]), text(606, y + 36, ("a list", "named keys", "a list of records")[k], size=22, bold=True, anchor="end"),
+                  text(34, y + 82, sub, size=21, anchor="start"), *dark(330, y + 54, 276, 48, code, 23)]
+    parts.append(note(466, "Lists have numbers. Records have names."))
+    write("php-which-array.svg", "Use a list for many things, named keys for one thing, and a list of records for many things with facts", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
     section_5()
+    section_6()
