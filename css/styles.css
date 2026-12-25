@@ -11485,3 +11485,15 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .pixelgrid-note { font-weight: 700; margin: 0 0 10px; }
 .pixelgrid .bits-reset { margin-right: 8px; }
 @media print { .pixelgrid-depths, .pixelgrid .bits-reset { display: none; } }
+
+/* Storage unit converter (js/storageunits.js, Measuring Data Storage lesson). */
+.storageunits { max-width: 640px; margin: 28px 0; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.storageunits-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.storageunits-field { min-width: 0; }
+.storageunits-field label { display: block; margin-bottom: 4px; font-weight: 700; }
+.storageunits-field input, .storageunits-field select { width: 100%; min-height: 44px; padding: 6px 10px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--text-muted); border-radius: 6px; }
+.storageunits-field input:focus-visible, .storageunits-field select:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 1px; }
+.storageunits-out { margin-top: 14px; overflow-wrap: anywhere; }
+.storageunits-out p { margin: 0 0 8px; }
+.storageunits .storageunits-out p.storageunits-answer { margin: 0; font-weight: 700; }
+@media (max-width: 599.98px) { .storageunits-row { grid-template-columns: 1fr; } }
