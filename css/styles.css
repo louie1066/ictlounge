@@ -1924,8 +1924,8 @@ html.js .print-btn {
 }
 
 /* ---------- Previous and Next buttons ----------
-   Two solid buttons of the same size, side by side at every width (Mark, 22 Dec 2026). A clear shadow, no movement.
-   Mouse over, keyboard focus or a press on a touch screen: the shadow goes, the fill turns a clearly lighter slate, and the arrow stretches.
+   Two grey buttons of the same size, side by side at every width (Mark, 22 and 25 Dec 2026). A clear shadow, no movement.
+   Mouse over, keyboard focus or a press on a touch screen: a dark grey border (light grey in dark mode), the shadow stays, and the arrow stretches.
    Long titles are shortened by generate.py (nav_title). */
 
 .guide-nav {
@@ -1936,23 +1936,24 @@ html.js .print-btn {
 }
 
 .guide-nav-link {
-  --nav-fill: #2f4f6f;
-  --nav-fill-on: #41729f;
+  --nav-fill: #334155;
+  --nav-edge: #64748b;
+  --nav-edge-on: #cbd5e1;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   column-gap: 10px;
   align-items: center;
   align-content: start;
-  padding: 10px 12px;
+  padding: 8px 10px;                /* 2px less than before, to allow for the border: same size */
+  border: 2px solid var(--nav-edge);
   border-radius: 8px;
   background: var(--nav-fill);
   text-decoration: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.36), 0 2px 4px rgba(0, 0, 0, 0.26);
-  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.18s ease;
 }
-:root:not([data-theme="light"]) .guide-nav-link { --nav-fill: #2f4f6f; --nav-fill-on: #41729f; }
 
 .guide-nav-next {
   grid-column: 2;                   /* a lone Next button keeps its place on the right */
@@ -1969,7 +1970,7 @@ html.js .print-btn {
   width: 20px;
   height: 20px;
   fill: none;
-  stroke: #fbbf24;
+  stroke: #f1f5f9;
   stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1980,7 +1981,7 @@ html.js .print-btn {
 .guide-nav-next .arrow-stem { transform-origin: 4px 12px; }
 
 /* Colours are set on the text itself, so link colours from other stylesheets cannot override them. */
-.guide-nav-label { font-size: 0.85rem; line-height: 1.35; color: #d3dde7; }
+.guide-nav-label { font-size: 0.85rem; line-height: 1.35; color: #e2e8f0; }
 .guide-nav-title {
   margin-top: 4px;
   min-height: 2.6em;                /* two lines, so the buttons are the same height on every page */
@@ -1996,30 +1997,24 @@ html.js .print-btn {
 }
 
 .guide-nav-link:active,
-.guide-nav-link:focus-visible { background: var(--nav-fill-on); box-shadow: none; }
-.guide-nav-link:is(:active, :focus-visible) .guide-nav-label { color: #fff; }
+.guide-nav-link:focus-visible { border-color: var(--nav-edge-on); }
 .guide-nav-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-@media (hover: hover) {
-  .guide-nav-link:hover { background: var(--nav-fill-on); box-shadow: none; }
-  .guide-nav-link:hover .guide-nav-label { color: #fff; }
-}
+@media (hover: hover) { .guide-nav-link:hover { border-color: var(--nav-edge-on); } }
 
-/* Light mode: a lighter shade of the slate, white text, a brighter and thicker arrow and a strong shadow.
-   Mouse over, focus or press: the whole button, text and arrow fade. */
-:root[data-theme="light"] .guide-nav-link { --nav-fill: #466789; --nav-fill-on: #466789; transition: opacity 0.18s ease; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.36), 0 2px 4px rgba(0, 0, 0, 0.26); }
-:root[data-theme="light"] .guide-nav-label { color: #fff; }
-:root[data-theme="light"] .guide-nav-arrow { stroke: #ffd633; stroke-width: 3; }
-:root[data-theme="light"] .guide-nav-link:is(:active, :focus-visible) { opacity: 0.65; }
-@media (hover: hover) { :root[data-theme="light"] .guide-nav-link:hover { opacity: 0.65; } }
+/* Light mode: light grey with dark text and arrow. */
+:root[data-theme="light"] .guide-nav-link { --nav-fill: #e5e7eb; --nav-edge: #9ca3af; --nav-edge-on: #374151; }
+:root[data-theme="light"] .guide-nav-label { color: #374151; }
+:root[data-theme="light"] .guide-nav-title { color: #111827; }
+:root[data-theme="light"] .guide-nav-arrow { stroke: #1f2937; stroke-width: 3; }
 
 /* Phones: smaller titles, and a third line on the narrowest screens, so shortened titles are never cut off. */
-@media (max-width: 767.98px) { .guide-nav-link { padding-inline: 10px; } .guide-nav-title { font-size: 0.875rem; } }
+@media (max-width: 767.98px) { .guide-nav-link { padding-inline: 8px; } .guide-nav-title { font-size: 0.875rem; } }
 @media (max-width: 359.98px) { .guide-nav-title { min-height: 3.9em; -webkit-line-clamp: 3; } }
 
 /* Tablet and up: the arrow sits beside both lines, and the two buttons share one fixed width. */
 @media (min-width: 768px) {
   .guide-nav { grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: space-between; gap: 16px; }
-  .guide-nav-link { column-gap: 14px; padding: 10px 16px; }
+  .guide-nav-link { column-gap: 14px; padding: 8px 14px; }
   .guide-nav-arrow { grid-row: 1 / span 2; }
   .guide-nav-prev :is(.guide-nav-label, .guide-nav-title) { grid-column: 2; }
   .guide-nav-next :is(.guide-nav-label, .guide-nav-title) { grid-column: 1; }
