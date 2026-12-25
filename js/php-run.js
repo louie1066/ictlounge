@@ -851,8 +851,8 @@
   /* ---------- 4. The preview ---------- */
 
   // The learner's page cannot run scripts, send forms, open windows or load anything from the internet
-  // onSend (the pretend browser): called with { form: true, method, action, data } or { form: false, href } when a visitor sends a form
-  // or clicks a link. The frame then allows scripts, but only the one below: the page's policy names its secret key (nonce), so scripts
+  // onSend (the pretend browser): called with { form: true, method, action, fields } or { form: false, href } when a visitor sends a form
+  // or clicks a link, and with { typing: true, bottom } when a box gets the cursor (bottom: its lower edge in the frame). The frame then allows scripts, but only the one below: the page's policy names its secret key (nonce), so scripts
   // and onclick in the learner's page stay off. The frame is still a stranger to this site (no allow-same-origin).
   function bridge(key) {
     function tell(d) { d.key = key; parent.postMessage(d, "*"); }
@@ -861,6 +861,13 @@
       var f = e.target, b = e.submitter, out = [];
       new FormData(f, b).forEach(function (v, k) { out.push([k, typeof v === "string" ? v : v.name]); });
       tell({ form: true, method: b && b.getAttribute("formmethod") || f.getAttribute("method") || "get", action: b && b.getAttribute("formaction") || f.getAttribute("action") || "", fields: out });
+    });
+    addEventListener("focusin", function (e) {   // a box to type in: the page scrolls it clear of the phone's keyboard
+      var f = e.target;
+      if (!/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) { return; }
+      function where() { if (document.activeElement === f) { tell({ typing: true, bottom: f.getBoundingClientRect().bottom }); } }
+      where();
+      setTimeout(where, 200);   // the browser may have scrolled the page inside the preview
     });
     addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a, area");

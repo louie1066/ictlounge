@@ -1415,7 +1415,23 @@
       say("");
       startPhp(function (r) { phpSaid(r, showHelp()); }, to);
     }
-    function heard(d) {   // the visitor pressed Send or clicked a link in the preview
+    // Phones and tablets: once the keyboard is open, scrolls the page so the form starts just under the site header. If the box is
+    // further down than the free space, it scrolls on until the box is above the keyboard, with room for the next line
+    var typeAt = 0, typeWait = false;
+    function showTyping(bottom) {
+      typeAt = Number(bottom) || 0;
+      if (typeWait) { return; }
+      typeWait = true;
+      kit.waitForSettle(function () {
+        typeWait = false;
+        if (!kit.keyboardOpen()) { return; }
+        var vv = window.visualViewport, header = document.querySelector(".site-header"), box = frame.getBoundingClientRect();
+        var top = Math.max(vv ? vv.offsetTop : 0, header ? header.getBoundingClientRect().bottom : 0) + 6, end = vv ? vv.offsetTop + vv.height : window.innerHeight;
+        window.scrollBy({ top: Math.max(box.top - top, box.top + Math.min(typeAt + 56, box.height) - end), behavior: kit.REDUCE ? "auto" : "smooth" });
+      });
+    }
+    function heard(d) {   // the visitor pressed Send, clicked a link or started to type in the preview
+      if (d.typing) { showTyping(d.bottom); return; }
       openPage(d.form ? PR.web.sending(webAt, String(d.method), String(d.action), d.fields) : PR.web.address(d.href, webAt));
     }
 
