@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="t d">
+<title id="t">How to work out the size of an image</title>
+<desc id="d">A picture made of 8 pixels across and 4 pixels down. Each pixel uses 2 bits. Width times height times colour depth is 8 times 4 times 2, which is 64 bits.</desc>
+<style>text{font-family:Verdana,Arial,sans-serif}</style>
+<rect width="400" height="300" fill="#ffffff"/>
+<text x="200" y="28" text-anchor="middle" font-size="18" fill="#1d4ed8" font-weight="bold">8 pixels wide</text>
+<rect x="88" y="40" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="116" y="40" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="144" y="40" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="172" y="40" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="200" y="40" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="228" y="40" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="256" y="40" width="28" height="28" fill="#fde047" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="284" y="40" width="28" height="28" fill="#fde047" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="88" y="68" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="116" y="68" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="144" y="68" width="28" height="28" fill="#15803d" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="172" y="68" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="200" y="68" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="228" y="68" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="256" y="68" width="28" height="28" fill="#fde047" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="284" y="68" width="28" height="28" fill="#fde047" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="88" y="96" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="116" y="96" width="28" height="28" fill="#15803d" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="144" y="96" width="28" height="28" fill="#15803d" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="172" y="96" width="28" height="28" fill="#15803d" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="200" y="96" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="228" y="96" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="256" y="96" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="284" y="96" width="28" height="28" fill="#bfdbfe" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="88" y="124" width="28" height="28" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="116" y="124" width="28" height="28" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="144" y="124" width="28" height="28" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="172" y="124" width="28" height="28" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="200" y="124" width="28" height="28" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="228" y="124" width="28" height="28" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="256" y="124" width="28" height="28" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+<rect x="284" y="124" width="28" height="28" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+<text x="44" y="84" text-anchor="middle" font-size="18" fill="#15803d" font-weight="bold">4</text>
+<text x="44" y="104" text-anchor="middle" font-size="18" fill="#15803d" font-weight="bold">pixels</text>
+<text x="44" y="124" text-anchor="middle" font-size="18" fill="#15803d" font-weight="bold">high</text>
+<text x="356" y="94" text-anchor="middle" font-size="18" fill="#7e22ce" font-weight="bold">2 bits</text>
+<text x="356" y="114" text-anchor="middle" font-size="18" fill="#7e22ce" font-weight="bold">each</text>
+<text x="70" y="194" text-anchor="middle" font-size="26" fill="#1d4ed8" font-weight="bold">8</text>
+<text x="70" y="218" text-anchor="middle" font-size="17" fill="#1d4ed8">width</text>
+<text x="70" y="238" text-anchor="middle" font-size="17" fill="#1d4ed8"></text>
+<text x="200" y="194" text-anchor="middle" font-size="26" fill="#15803d" font-weight="bold">4</text>
+<text x="200" y="218" text-anchor="middle" font-size="17" fill="#15803d">height</text>
+<text x="200" y="238" text-anchor="middle" font-size="17" fill="#15803d"></text>
+<text x="330" y="194" text-anchor="middle" font-size="26" fill="#7e22ce" font-weight="bold">2</text>
+<text x="330" y="218" text-anchor="middle" font-size="17" fill="#7e22ce">colour</text>
+<text x="330" y="238" text-anchor="middle" font-size="17" fill="#7e22ce">depth</text>
+<text x="135" y="194" text-anchor="middle" font-size="26" fill="#1f2937">×</text>
+<text x="265" y="194" text-anchor="middle" font-size="26" fill="#1f2937">×</text>
+<text x="200" y="280" text-anchor="middle" font-size="24" fill="#1f2937" font-weight="bold">= 64 bits</text>
+</svg>

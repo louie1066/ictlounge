@@ -11498,3 +11498,14 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .storageunits-out p { margin: 0 0 8px; }
 .storageunits .storageunits-out p.storageunits-answer { margin: 0; font-weight: 700; }
 @media (max-width: 599.98px) { .storageunits-row { grid-template-columns: 1fr; } }
+
+/* File size tool (js/filesize.js, Calculating File Sizes lesson). Uses the storage unit converter styles above. */
+.filesize-top { grid-template-columns: repeat(2, 1fr); margin-bottom: 12px; }
+@media (max-width: 599.98px) { .filesize-top { grid-template-columns: 1fr; } }
+
+/* Hidden answer to a "Your turn" task: the summary looks like a button. */
+.task-answer { margin: 16px 0 28px; }
+.task-answer > summary { display: inline-block; padding: 10px 16px; font-weight: 700; color: var(--title); background: var(--panel-purple-bg); border: 1px solid var(--text-muted); border-radius: 6px; cursor: pointer; }
+.task-answer > summary:hover { border-color: var(--text); }
+.task-answer > summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
+.task-answer[open] > summary { margin-bottom: 14px; }

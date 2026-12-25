@@ -3448,6 +3448,9 @@ def lesson_activity_script(lesson):
     # The storage unit converter (data-storageunits, Measuring Data Storage lesson) loads js/storageunits.js.
     if "data-storageunits" in text:
         scripts += f'<script src="../js/storageunits.js?v={asset_version()}" defer></script>'
+    # The file size tool (data-filesize, Calculating File Sizes lesson) loads js/filesize.js.
+    if "data-filesize" in text:
+        scripts += f'<script src="../js/filesize.js?v={asset_version()}" defer></script>'
     # Lessons flagged "calculator" in lessons.json get the floating calculator (see calculator_card).
     if lesson.get("calculator"):
         scripts += '<script src="../js/calculator.js" defer></script>'
