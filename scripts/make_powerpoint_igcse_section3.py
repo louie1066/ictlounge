@@ -197,7 +197,7 @@ def lessons():
              "html": "<p>Try it:</p><ol><li>Click <strong>Shapes</strong>, then <strong>Arrow</strong>. Drag it between the words and the tent.</li><li>Drag one end to make it longer. Hold <kbd>Shift</kbd> to keep it straight.</li><li>Click <strong>Shape Outline</strong>. Choose <strong>Dark Red</strong>. Open it again and choose <strong>4.5 pt</strong>.</li>"
                      "<li>Click <strong>Arrows</strong> and move the arrowhead to the other end. Then click <strong>Undo</strong>.</li></ol>",
              "deck": deck(only("Where you sleep", tent, label), tools=DRAW, shapes=["line", "arrow"], at=1),
-             "after": "<p>Does an arrow point the wrong way? Use <strong>Arrows</strong>, or <strong>Flip</strong> it. In PowerPoint, Flip is in <strong>Shape Format</strong> &gt; <strong>Rotate</strong>.</p>",
+             "after": "<p>Does an arrow point the wrong way? Use <strong>Arrows</strong>, or <strong>Flip</strong> it. In PowerPoint, Flip is in <strong>Shape Format</strong> &gt; <strong>Rotate</strong>. On a phone you have no <kbd>Shift</kbd> key, but here a line that is nearly straight becomes straight by itself.</p>",
              "powerpoint": OUTLINE, "cheat": [{"code": "Shape Outline > Weight", "say": "How thick the line is, in points (pt)"}, {"code": "Shape Outline > Arrows", "say": "Choose the end with the arrowhead"}], "remember": REM[2]},
             {"type": "quiz", "title": "Predict the result", "ask": "Eva clicks this arrow and chooses Flip Horizontal. Where is the arrowhead now?",
              "deck": deck(only("Where you sleep", tent, label, shape("arrow", 3, 9, 10.8, 13, 0, line="darkred", wt=4.5))),
