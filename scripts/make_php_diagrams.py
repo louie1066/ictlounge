@@ -403,7 +403,115 @@ def section_3():
     write("php-random-range.svg", "random_int(1, 6) picks one whole number from 1 to 6", parts)
 
 
+def section_4():
+    dark = lambda x, y, w, h, pieces, s: [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="#0b1220"/>',   # noqa: E731
+                                          line(x + w / 2 - sum(len(t) for t, _ in pieces) * 0.602 * s / 2, y + h / 2 + s * 0.34, pieces, s)]
+    tf = lambda x, y, w, h, yes, s=22: [box(x, y, w, h, GREEN if yes else RED, rx=8), text(x + w / 2, y + h / 2 + s * 0.36, "true" if yes else "false", size=s, bold=True, fill=(GREEN if yes else RED)[1])]   # noqa: E731
+
+    # 1. The signs that compare
+    parts = [text(320, 40, "$age holds 12. Which are true?", size=26, bold=True)]
+    for k, (sign, word, yes) in enumerate(((">", "more than", False), ("<", "less than", False), (">=", "12 or more", True), ("<=", "12 or less", True), ("===", "the same", True), ("!==", "different", False))):
+        y = 60 + k * 68
+        parts += [box(20, y, 600, 60, BLUE if k < 4 else PURPLE, rx=10), *dark(32, y + 8, 220, 44, [("$age ", V), (sign, PH), (" 12", PUN)], 24), text(276, y + 38, word, size=22, bold=True, anchor="start"), *tf(490, y + 10, 116, 40, yes)]
+    write("php-comparison-signs.svg", "Six signs that compare two values, tested with an age of 12", parts)
+
+    # 2. === checks the value and the type
+    parts = [text(320, 42, "=== is strict", size=26, bold=True)]
+    for k, (a, b, note, yes) in enumerate((("5", "5", "two numbers", True), ('"5"', "5", "text and a number", False), ('"Maze"', '"Maze"', "the same letters", True), ('"Maze"', '"maze"', "M is not m", False))):
+        y = 66 + k * 92
+        parts += [box(20, y, 600, 80, GREEN if yes else RED, rx=12), *dark(34, y + 14, 282, 52, [(a, STR if '"' in a else V), (" === ", PH), (b, STR if '"' in b else V)], 25), text(332, y + 48, note, size=20, anchor="start"),
+                  text(570, y + 49, "true" if yes else "false", size=25, bold=True, fill=(GREEN if yes else RED)[1])]
+    parts.append(text(320, 462, "The value and the type must be the same.", size=21, bold=True))
+    write("php-same-and-type.svg", "Three equals signs compare the value and the type", parts)
+
+    # 3. Two paths
+    write("php-if-else-path.svg", "A question splits the path in two: true runs the if block, and false runs the else block", [
+        text(320, 42, "One question, two paths", size=26, bold=True),
+        f'<polygon points="320,66 490,138 320,210 150,138" fill="{AMBER[0]}" stroke="{AMBER[1]}" stroke-width="3"/>', text(320, 147, "$stock > 0 ?", size=25, bold=True, mono=True),
+        arrow("M150 138H120V240"), text(84, 196, "true", size=23, bold=True, fill=GREEN[1]), arrow("M490 138H520V240"), text(560, 196, "false", size=23, bold=True, fill=RED[1]),
+        box(20, 250, 270, 104, GREEN, rx=12), text(155, 282, "if block", size=21, bold=True, fill=GREEN[1]), text(155, 330, "In stock", size=30, bold=True),
+        box(350, 250, 270, 104, RED, rx=12), text(485, 282, "else block", size=21, bold=True, fill=RED[1]), text(485, 330, "Sold out", size=30, bold=True),
+        arrow("M155 356V384H280V408", head=False), arrow("M485 356V384H360V408", head=False),
+        box(170, 408, 300, 54, GREY, rx=10), text(320, 443, "The page carries on", size=22, bold=True)])
+
+    # 4. The parts of if and else
+    s, x, lh = 26, 40, 43
+    rows = [[("if", PH), (" (", PUN), ("$stock", V), (" > 0", PUN), (")", PUN), (" {", PUN)], [("  echo ", PH), ('"In stock"', STR), (";", PUN)], [("} ", PUN), ("else", PH), (" {", PUN)], [("  echo ", PH), ('"Sold out"', STR), (";", PUN)], [("}", PUN)]]
+    parts = [text(320, 42, "The parts of if and else", size=26, bold=True), box(170, 62, 260, 48, AMBER, rx=10), text(300, 94, "Condition: a question", size=21, bold=True), arrow(f"M{at(x, s, 8)} 112V142", color=AMBER[1], width=3),
+             '<rect x="20" y="146" width="376" height="234" rx="12" fill="#0b1220"/>', *[line(x, 186 + k * lh, r, s) for k, r in enumerate(rows)]]
+    for y, col, name, note in ((204, GREEN, "if block", "runs when true"), (290, RED, "else block", "runs when false")):
+        parts += [box(420, y, 200, 74, col, rx=10), text(520, y + 31, name, size=22, bold=True, fill=col[1]), text(520, y + 58, note, size=19), arrow(f"M418 {y + 37}H400", color=col[1], width=3),
+                  f'<rect x="{at(x, s, 2) - 14}" y="{y - 3}" width="318" height="36" rx="6" fill="none" stroke="{"#86efac" if col is GREEN else "#fca5a5"}" stroke-width="2.5"/>']
+    parts += [text(320, 420, "Round brackets for the question,", size=22, bold=True), text(320, 452, "curly braces for the code.", size=22, bold=True)]
+    write("php-if-else-parts.svg", "The condition is in round brackets, and each block is in curly braces", parts)
+
+    # 5. The elseif ladder
+    parts = [text(320, 42, "$t holds 60. PHP reads from the top", size=26, bold=True)]
+    for k, (code, note, note2, col) in enumerate((([("if ", PH), ("($t >= 100)", PUN)], "false", "go on", RED), ([("elseif ", PH), ("($t >= 50)", PUN)], "true", "run it and stop", GREEN), ([("else", PH)], "not read", "PHP is done", GREY))):
+        y = 72 + k * 122
+        parts += [box(20, y, 600, 92, col, rx=12), *dark(36, y + 18, 330, 56, code, 25), text(500, y + 42, note, size=25, bold=True, fill=col[1]), text(500, y + 71, note2, size=20)]
+        if not k:
+            parts.append(arrow(f"M201 {y + 94}V{y + 118}"))
+    parts += [f'<path d="M181 296L221 308M181 308L221 296" stroke="{RED[1]}" stroke-width="5" stroke-linecap="round"/>', text(320, 446, "The page shows: 10% off", size=24, bold=True)]
+    write("php-elseif-ladder.svg", "PHP stops at the first question that is true", parts)
+
+    # 6. Boundaries on a number line
+    px = lambda v: 40 + v * 3.7   # noqa: E731
+    parts = [text(320, 42, "Where does the answer change?", size=26, bold=True)]
+    for a, b, words, col in ((0, 50, "No discount", GREY), (50, 100, "10% off", BLUE), (100, 151, "20% off", GREEN)):
+        parts += [f'<rect x="{px(a):.0f}" y="92" width="{(b - a) * 3.7:.0f}" height="96" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>', text(px((a + b) / 2), 148, words, size=24, bold=True, fill=col[1])]
+    parts += [arrow("M40 214H608"), text(40, 250, "0", size=22, bold=True)]
+    for v in (50, 100):
+        parts += [f'<path d="M{px(v):.0f} 78V228" stroke="{RED[1]}" stroke-width="5"/>', text(px(v), 256, str(v), size=28, bold=True, fill=RED[1])]
+    parts += [text(320, 298, "50 and 100 are boundaries. Test three values:", size=21, bold=True)]
+    for k, (v, words, col) in enumerate((("49", "No discount", GREY), ("50", "10% off", BLUE), ("51", "10% off", BLUE))):
+        parts += [box(20 + k * 204, 318, 192, 96, col, rx=10), text(116 + k * 204, 356, v, size=30, bold=True), text(116 + k * 204, 394, words, size=22, bold=True, fill=col[1])]
+    parts.append(text(320, 454, ">= counts the number itself.", size=21, bold=True))
+    write("php-boundary-line.svg", "The discount changes at 50 and at 100, so test the numbers around them", parts)
+
+    # 7. And, or
+    parts = [text(320, 42, "And needs both. Or needs one.", size=26, bold=True)]
+    for x, sign, name, col, f in ((20, "&&", "and", BLUE, lambda a, b: a and b), (330, "||", "or", PURPLE, lambda a, b: a or b)):
+        parts += [box(x, 64, 290, 344, col, rx=12), text(x + 145, 104, f"{sign}  ({name})", size=28, bold=True, fill=col[1])]
+        for k, (a, b) in enumerate(((True, True), (True, False), (False, True), (False, False))):
+            y = 124 + k * 70
+            parts += [text(x + 42, y + 36, "true" if a else "false", size=20, mono=True), text(x + 93, y + 36, sign, size=20, bold=True, mono=True), text(x + 144, y + 36, "true" if b else "false", size=20, mono=True), arrow(f"M{x + 180} {y + 29}H{x + 196}", width=3), *tf(x + 201, y + 6, 78, 46, f(a, b), 21)]
+    parts.append(text(320, 450, "! turns true into false, and false into true.", size=21, bold=True))
+    write("php-and-or-tables.svg", "And is true only when both sides are true. Or is true when one side is true", parts)
+
+    # 8. A full comparison on each side
+    parts = [text(320, 42, '$g holds "Quiz". Is it Maze or Race?', size=26, bold=True)]
+    for y, col, name, right, notes, out in ((66, RED, "Wrong", [('"Race"', STR)], ("false", "text counts as true"), "always true"), (254, GREEN, "Right", [("$g", V), (" === ", PH), ('"Race"', STR)], ("false", "false"), "false")):
+        parts += [box(20, y, 600, 174, col, rx=12), text(40, y + 34, name, size=23, bold=True, anchor="start", fill=col[1]),
+                  *dark(36, y + 46, 256, 50, [("$g", V), (" === ", PH), ('"Maze"', STR)], 23), text(320, y + 80, "||", size=28, bold=True, mono=True), *dark(348, y + 46, 256, 50, right, 23),
+                  text(164, y + 124, notes[0], size=20), text(476, y + 124, notes[1], size=20), text(320, y + 158, f"The whole condition: {out}", size=22, bold=True, fill=col[1])]
+    parts.append(text(320, 462, "Write $g === again on the second side.", size=21, bold=True))
+    write("php-full-comparison.svg", "Text on its own counts as true, so write a full comparison on each side of or", parts)
+
+    # 9. The parts of match
+    s, x, lh = 25, 40, 44
+    rows = [[("$post", V), (" = ", PUN), ("match", PH), (" (", PUN), ("$area", V), (") {", PUN)], [('  "city"', STR), (" => ", PH), ("3,", PUN)], [('  "island"', STR), (" => ", PH), ("8,", PUN)], [("  default", PH), (" => ", PH), ("5,", PUN)], [("};", PUN)]]
+    y0 = 180
+    parts = [text(320, 42, "The parts of match", size=26, bold=True), box(210, 62, 360, 52, AMBER, rx=10), text(390, 96, '$area holds "island"', size=22, bold=True), arrow(f"M{at(x, s, 17)} 116V142", color=AMBER[1], width=3),
+             '<rect x="20" y="146" width="392" height="232" rx="12" fill="#0b1220"/>', f'<rect x="{x + 20}" y="{y0 + 2 * lh - 27}" width="336" height="38" rx="6" fill="#14532d" stroke="#86efac" stroke-width="2.5"/>', *[line(x, y0 + k * lh, r, s) for k, r in enumerate(rows)]]
+    for k, note, col in ((1, "does not fit", GREY), (2, "fits: gives 8", GREEN), (3, "for all others", GREY)):
+        y = y0 + k * lh - 28
+        parts += [box(446, y, 174, 38, col, rx=8), text(533, y + 26, note, size=20, bold=k == 2), arrow(f"M444 {y + 19}H418", color=col[1], width=3)]
+    parts += [box(120, 400, 400, 56, GREEN, rx=10), text(320, 436, "$post gets 8", size=27, bold=True)]
+    write("php-match-parts.svg", "match finds the line that fits the value and gives back its result", parts)
+
+    # 10. if or match?
+    parts = [text(320, 42, "Which one do you need?", size=26, bold=True)]
+    for x, name, head, rows, col in ((20, "if", "a question", ("50 or more?", "from 12 to 17?", "VIP and big order?"), BLUE), (330, "match", "a list of exact values", ('"city"', '"island"', '"farm"'), GREEN)):
+        parts += [box(x, 66, 290, 342, col, rx=12), text(x + 145, 112, name, size=36, bold=True, mono=True, fill=col[1]), text(x + 145, 146, head, size=22, bold=True)]
+        for k, r in enumerate(rows):
+            parts += [box(x + 20, 170 + k * 76, 250, 60, WHITE, rx=10), text(x + 145, 208 + k * 76, r, size=22)]
+    parts.append(text(320, 454, "You can use both on one page.", size=21, bold=True))
+    write("php-if-or-match.svg", "Use if for questions and match for a list of exact values", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()

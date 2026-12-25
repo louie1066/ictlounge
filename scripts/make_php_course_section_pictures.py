@@ -36,5 +36,14 @@ p.text(366, 194, "$74.70", 38, True)
 p.text(240, 306, "Do the sum, then show the price", 24, True, fill=LINE)
 c.add(3, "section-3-numbers.svg", p)
 
+# 4 Decisions
+p = Pic("A question, total 50 or more, splits into two paths. True leads to a price tag with 10% off. False leads to a tag with full price.")
+p.diamond(240, 88, 150, 62, AMBER); p.text(240, 97, "$total >= 50", 24, True, True)
+p.line("M90 88H74V168"); p.line("M390 88H406V168"); p.text(40, 134, "true", 22, True, fill=GREEN[1]); p.text(444, 134, "false", 22, True, fill=RED[1])
+p.rect(20, 176, 206, 82, GREEN, 12); p.text(123, 228, "10% off", 32, True)
+p.rect(254, 176, 206, 82, GREY, 12); p.text(357, 227, "Full price", 30, True)
+p.text(240, 306, "The page chooses what to show", 24, True, fill=LINE)
+c.add(4, "section-4-decisions.svg", p)
+
 if __name__ == "__main__":
     c.patch()

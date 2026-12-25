@@ -128,6 +128,73 @@
     "array_key_exists array_map array_filter array_merge array_unique range strrev sprintf printf define").split(" ");
   function ends(k) { return !!k && (/^(var|num|str|id)$/.test(k.t) || /^(true|false|null)$/i.test(k.v) || k.v === ")" || k.v === "]" || k.v === "++" || k.v === "--"); }
 
+  var CMP = /^(===|!==|==|!=|<>|<=|>=|<|>)$/;
+  // The bracket that is open at token k, or the one that token k closes: its place in sig, or -1
+  function opener(sig, k) {
+    for (var i = k - 1, deep = 0; i >= 0; i--) {
+      if (/^[)\]}]$/.test(sig[i].v)) { deep++; } else if (/^[(\[{]$/.test(sig[i].v) && !deep--) { return i; }
+    }
+    return -1;
+  }
+  function isWord(k, re) { return !!k && (k.t === "word" || k.t === "id") && re.test(k.v); }
+  // The word before the round brackets that end at token i, such as if or match: its place in sig, or -1
+  function headOf(sig, i) { return sig[i] && sig[i].v === ")" ? opener(sig, i) - 1 : -1; }
+  function isMatch(sig, curly) { return !!sig[curly] && sig[curly].v === "{" && isWord(sig[headOf(sig, curly - 1)], /^match$/i); }
+
+  // Mistakes in a decision (if, elseif, else, match). k: the token PHP did not expect. Returns { line, html } or null
+  function decisionHelp(sig, k, line) {
+    for (var j = k + 1; sig[k] && CMP.test(sig[k].v) && ends(sig[k - 1]) && sig[j] && sig[j].line === line; j++) {   // the same sign twice: take the one with no value before it
+      if (sig[j].v === sig[k].v && !ends(sig[j - 1])) { k = j; }
+    }
+    var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], next = sig[k + 1], open, head;
+    function say(html, l) { return { line: l || line, html: html }; }
+    if (!prev) { return null; }
+    if (isMatch(sig, prev.v === "}" ? opener(sig, k - 1) : -1) && (!tok || tok.line > prev.last)) {   // match (...) { } with no semicolon
+      return say("A " + chip("match") + " gives back a value, so it needs a semicolon after the last curly brace: " + chip("};") + ".", prev.last);
+    }
+    if (!tok) { return null; }
+    if (isWord(prev, /^(if|elseif|while)$/i) && tok.v !== "(") { return say("Put the condition in round brackets: " + chip(prev.v + " (...) {") + "."); }
+    if (isWord(prev, /^match$/i) && tok.v !== "(") { return say("Put the value in round brackets: " + chip("match (" + (tok.t === "var" ? tok.v : "...") + ") {") + "."); }
+    if (tok.v === "{") {
+      if (isWord(prev, /^then$/i)) { return say("PHP does not use the word " + chip(prev.v) + ". Delete it."); }
+      if (prev.t === "id" && (!before || /^[;{}]$/.test(before.v)) && (/^esle$/i.test(prev.v) || nearest(prev.v, ["else"]))) { return say("PHP does not know the word " + chip(prev.v) + ". Did you mean " + chip("else") + "?"); }
+      head = sig[headOf(sig, k - 1)];
+      if (isWord(head, /^else$/i)) { return say(chip("else") + " has no condition. Delete the round brackets, or use " + chip("elseif") + "."); }
+      if (head && head.t === "id" && (/^(elif|elsif|elsefi)$/i.test(head.v) || nearest(head.v, ["if", "elseif", "while", "match"]))) {
+        return say("PHP does not know the word " + chip(head.v) + ". Did you mean " + chip(/^el/i.test(head.v) ? "elseif" : nearest(head.v, ["if", "elseif", "while", "match"])) + "?", head.line);
+      }
+    }
+    if (isWord(tok, /^else(if)?$/i) && !isMatch(sig, opener(sig, k))) {
+      open = prev.v === "}" ? opener(sig, k - 1) : -1;
+      if (open > 0 && isWord(sig[open - 1], /^else$/i)) { return say(chip("else") + " must come last. Move this " + chip(tok.v) + " part above it."); }
+      if (open > 1 && sig[open - 1].v === ";" && isWord(sig[headOf(sig, open - 2)], /^(if|elseif)$/i)) { return say("Delete the semicolon after the condition. It ends the " + chip("if") + " too early.", sig[open - 1].line); }
+      if (open < 0) { return say("There is no finished " + chip("if") + " block before this " + chip(tok.v) + ". Check that the block ends with " + chip("}") + "."); }
+      return say("This " + chip(tok.v) + " does not follow an " + chip("if") + " block.");
+    }
+    open = opener(sig, k);
+    if (isMatch(sig, open)) {
+      if (isWord(tok, /^else$/i)) { return say("In a " + chip("match") + ", use " + chip("default") + ", not " + chip("else") + "."); }
+      if (tok.v === ";") { return say("In a " + chip("match") + ", each line ends with a comma, not a semicolon."); }
+      if (/^[=:]$/.test(tok.v) || prev.v === "->" || tok.v === "->") { return say("In a " + chip("match") + ", an arrow " + chip("=>") + " points from the value to its result."); }
+      if ((ends(prev) || isWord(prev, /^default$/i)) && (ends(tok) || isWord(tok, /^default$/i))) {
+        for (var i = k - 1; i > open && sig[i].v !== "," && sig[i].v !== "=>"; i--) { /* back to the last sign */ }
+        return sig[i].v === "=>" ? say("This line of the " + chip("match") + " needs a comma " + chip(",") + " at the end.", prev.last) :
+          say("In a " + chip("match") + ", an arrow " + chip("=>") + " points from the value to its result.");
+      }
+    }
+    if (sig[open] && sig[open].v === "(" && isWord(sig[open - 1], /^(if|elseif|while)$/i)) {
+      if (tok.v === "=>") { return say("To ask if a value is more than or the same, write " + chip(">=") + ", not " + chip("=>") + "."); }
+      if (prev.v === "=" && /^[<>]$/.test(tok.v)) { return say("The equals sign comes last: write " + chip(tok.v + "=") + ", not " + chip("=" + tok.v) + "."); }
+      if (tok.v === "=" && (/^(=|==|===|!=|!==)$/.test(prev.v) || next && next.v === "=")) { return say("To compare two values, write " + chip("===") + ": three signs, with no spaces between them."); }
+      if (tok.v === "=" && /^[<>!]$/.test(prev.v)) { return say("Write " + chip(prev.v === "!" ? "!==" : prev.v + "=") + " with no space in it."); }
+      if (CMP.test(tok.v) && /^(&&|\|\||and|or)$/i.test(prev.v)) { return say("Write a full comparison on each side of " + chip(prev.v) + ", such as " + chip("$a > 3 " + prev.v + " $a < 9") + "."); }
+      if (CMP.test(tok.v) && (before && CMP.test(before.v) || next && sig[k + 2] && CMP.test(sig[k + 2].v))) {
+        return say("PHP cannot compare three values at once. Write two comparisons and join them, such as " + chip("$a >= 12 && $a <= 17") + ".");
+      }
+    }
+    return null;
+  }
+
   function parseHelp(msg, line, code) {
     var all = scan(code), sig = all.filter(function (k) { return k.t !== "com" && k.t !== "html"; }), m, i;
     var curly = all.filter(function (k) { return k.t === "id" && /[\u2018\u2019\u201c\u201d]/.test(k.v); })[0];
@@ -159,7 +226,8 @@
         }
       }
     }
-    var tok = sig[k], prev = sig[k - 1], before = sig[k - 2];
+    var tok = sig[k], prev = sig[k - 1], before = sig[k - 2], decision = k > 0 && decisionHelp(sig, k, line);
+    if (decision) { return decision; }
     if (tok && tok.v === "<" && sig[k + 1] && sig[k + 1].s === tok.e) {   // <p> typed inside PHP
       return { line: line, html: "This looks like HTML, but PHP is still running. Put " + chip("?>") + " on the line above it, or send it with " + chip("echo") + "." };
     }
@@ -300,10 +368,22 @@
       if (k.v === "=" && k.t === "op" && sign && after && sign.s === k.e && (sign.v === "+" || sign.v === "-" && after.s > sign.e)) {   // $total =+ 5
         list.push({ line: k.line, html: chip("=" + sign.v) + " puts in a new value, and the old one is lost. To " + (sign.v === "+" ? "add to" : "take away from") + " the value, write " + chip(sign.v + "=") + "." });
       }
+      if (/^(&&|\|\|)$/.test(k.v) && sign && after && (sign.t === "str" || sign.t === "num") && /^(\)|;|&&|\|\|)$/.test(after.v)) {   // $g === "Maze" || "Race"
+        list.push({ line: sign.line, html: chip(short(sign.v)) + " on its own is not a question. Write a full comparison on each side of " + chip(k.v) + ", such as " + chip("$a === " + short(sign.v)) + "." });
+      }
+      if (k.v === "=" && sign && after && after.v === ";" && /^(["'])(true|false)\1$/i.test(sign.v)) {   // $open = "false"
+        list.push({ line: sign.line, html: chip(sign.v) + " is text, because it has quote marks. PHP counts this text as true. For a Boolean, write " + chip(sign.v.slice(1, -1).toLowerCase()) + "." });
+      }
       if (k.t === "word" && /^(if|elseif|while)$/i.test(k.v)) {   // if ($a = 5)
         for (var j = i + 1, open = 0; j < toks.length; j++) {
           if (toks[j].v === "(") { open++; } else if (toks[j].v === ")") { if (!--open) { break; } }
-          else if (toks[j].v === "=" && open === 1) { list.push({ line: toks[j].line, html: "One " + chip("=") + " stores a value. To compare two values, use " + chip("===") + "." }); break; }
+          else if (toks[j].v === "=" && open === 1 && !/^[<>=]$/.test((toks[j + 1] || {}).v) && toks[j - 1].v !== "=") { list.push({ line: toks[j].line, html: "One " + chip("=") + " stores a value. To compare two values, use " + chip("===") + "." }); break; }
+        }
+        for (j = i + 1, open = 0; j < toks.length; j++) {   // if (...); { }
+          if (toks[j].v === "(") { open++; } else if (toks[j].v === ")" && !--open) { break; }
+        }
+        if (toks[j + 1] && toks[j + 1].v === ";" && !/^while$/i.test(k.v)) {
+          list.push({ line: toks[j + 1].line, html: "The semicolon after the condition ends the " + chip(k.v) + " too early, so the block always runs. Delete the semicolon." });
         }
       }
     });
