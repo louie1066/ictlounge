@@ -4,7 +4,7 @@
  "intro": "Build bigger reports from smaller steps. You already know joins, GROUP BY and subqueries from SQL Intermediate. Now split a long query into named steps, make your own calendar, and build a report that shows the quiet months as well as the busy ones. You type real queries in the browser, on the same Pixel Games Shop.",
  "description": "A free SQL course for learners who know joins. Break long queries into steps with WITH, count with recursive queries and build reports with no gaps, in your browser.",
  "level": "Advanced",
- "teaches": "SQL with SQLite: common table expressions (WITH), recursive queries, reports with a calendar, self joins, staff trees, window functions (OVER, ROW_NUMBER, RANK, LAG), running totals, moving averages and pivot tables",
+ "teaches": "SQL with SQLite: common table expressions (WITH), recursive queries, reports with a calendar, self joins, staff trees, window functions (OVER, ROW_NUMBER, RANK, LAG), running totals, moving averages, pivot tables, cleaning data, JSON, UPSERT, triggers and query plans",
  "before": "You need GROUP BY, HAVING, INNER JOIN, LEFT JOIN and subqueries. If any of these are new to you, take <a href=\"../sql-course-2/index.html\">SQL Intermediate</a> first.",
  "how": [
   "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor and run it.",
@@ -56,6 +56,11 @@
    "file": "section-7.json",
    "notes": "notes-7.json",
    "db": "shop-large"},
-  {"number": 8, "title": "Final Project: Shop Analyst", "summary": "Plan and write two full reports for the shop, and build a table that looks after itself."}
+  {"number": 8,
+     "picture": {"src": "sql-course-3/section-8-analyst.svg", "width": 480, "height": 340,
+                 "alt": "A report with a small bar chart, a total row and a tick, next to a certificate star"}, "title": "Final Project: Shop Analyst", "summary": "Plan and write two full reports for the shop, and build a table that looks after itself.",
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "db": "shop-large"}
  ]
 }

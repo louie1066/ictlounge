@@ -1,0 +1,2596 @@
+{
+ "lessons": [
+  {
+   "id": "plan-the-report",
+   "title": "Plan the Report",
+   "summary": "Meet your last job, turn a big question into small ones, and check what the data covers.",
+   "db": "shop-large",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "You are the shop analyst",
+     "html": "<p>The owner of the Pixel Games Shop has a meeting, and needs two reports from you.</p><ul><li><strong>Report 1:</strong> how was 2026?</li><li><strong>Report 2:</strong> who buys, and what do they buy?</li></ul><p>Before you type any SQL, write a <strong>report brief</strong>. It keeps you on the right questions.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Report brief",
+       "say": "A short list of the questions a report must answer.",
+       "eg": "How was 2026? Who buys?",
+       "mark": "How was 2026? Who buys?"
+      }
+     ],
+     "code": [
+      "SELECT MIN(order_date),",
+      "  MAX(order_date)",
+      "FROM orders;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The data goes from 1 January 2023 to 30 November 2026.</li><li>So there is no December 2026. Write that in your brief.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "One question, small steps",
+     "html": "<p>\"How was 2026?\" is too big for one query. Break it up: which dates, how much money, compared with what?</p><p>Each part can be a named step. Run a step on its own before you add the next one.</p>",
+     "image": {
+      "src": "sql-course-3/sql3-report-plan.svg",
+      "alt": "From a question to a finding. The report brief asks: how was 2026? Next come the small steps: check the dates, add up the money, and compare. At the end is the finding: sales were 2.5% lower than in the same months of 2025.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT * FROM monthly",
+      "LIMIT 5;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. One row is one month.</li><li>The step works, so you can build on it.</li></ul>",
+     "cheat": [
+      {
+       "code": "WITH monthly AS (...)\nSELECT * FROM monthly\nLIMIT 5;",
+       "say": "Look at a step before you use it."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Say what it means",
+     "html": "<p>The owner does not want a page of numbers. For each table, write a <strong>finding</strong>: one plain sentence.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Finding",
+       "say": "What a number tells you, in one plain sentence.",
+       "eg": "-2.5: sales fell a little",
+       "mark": "sales fell a little"
+      }
+     ],
+     "code": [
+      "SELECT",
+      "  strftime('%Y',",
+      "    order_date) AS year,",
+      "  COUNT(*) AS total",
+      "FROM orders",
+      "GROUP BY year;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. 2026 has 23,316 orders, and 2025 has 25,760.</li><li>A bad finding: \"The shop lost customers.\" The table does not say that.</li><li>A better one: \"2026 has fewer orders so far, but December is missing.\"</li></ul>",
+     "remember": [
+      "Write the questions before you write any SQL.",
+      "Check which dates the data covers.",
+      "Give each step a clear name, and run it before you add the next.",
+      "End with a finding, not only a table."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What should you write first?",
+     "options": [
+      "The questions the report must answer",
+      "The longest query",
+      "The ORDER BY line",
+      "The findings"
+     ],
+     "answer": 0,
+     "explain": "The questions tell you which queries you need."
+    },
+    {
+     "type": "quiz",
+     "ask": "The data for 2026 stops on 30 November. Which finding is fair?",
+     "options": [
+      "2026 has fewer orders so far",
+      "The shop had its worst year",
+      "Nobody buys in December",
+      "The shop lost 2,444 customers"
+     ],
+     "answer": 0,
+     "explain": "One month is missing, so you cannot judge the whole year yet."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your report needs three steps, and the answer looks wrong. What should you do?",
+     "options": [
+      "Run each step on its own",
+      "Add LIMIT 1",
+      "Add more ROUND",
+      "Put the steps in a new order"
+     ],
+     "answer": 0,
+     "explain": "Look at the steps one at a time, and you will see where it goes wrong."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what does one row of this result stand for?",
+     "options": [
+      "One month of one year",
+      "One order",
+      "One customer",
+      "One year"
+     ],
+     "answer": 0,
+     "explain": "The step groups by year and month together, such as 2026-11.",
+     "predict": true,
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT * FROM monthly;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the first and last order dates.",
+     "code": [
+      "SELECT [[MIN]](order_date),",
+      "  [[MAX]](order_date)",
+      "FROM orders;"
+     ],
+     "extra": [
+      "FIRST",
+      "LAST",
+      "COUNT"
+     ],
+     "explain": "Dates with the year first sort in the right order, so MIN is the earliest."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too many months",
+     "html": "<p>How many <strong>different months</strong> of 2026 are in the data? This query shows 23,316. Fix it.</p>",
+     "starter": [
+      "SELECT COUNT(",
+      "  strftime('%m',",
+      "    order_date))",
+      "FROM orders",
+      "WHERE order_date",
+      "  >= '2026-01-01';"
+     ],
+     "hint": "Put DISTINCT inside COUNT.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 11 months",
+       "fail": "Count each month once, with <code>COUNT(DISTINCT ...)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(DISTINCT",
+      "  strftime('%m',",
+      "    order_date))",
+      "FROM orders",
+      "WHERE order_date",
+      "  >= '2026-01-01';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check the dates",
+     "html": "<p>For each <strong>year</strong>, show the year, the date of the <strong>first</strong> order and the date of the <strong>last</strong> order.</p>",
+     "starter": [
+      "-- Dates in each year"
+     ],
+     "hint": "Use strftime('%Y', order_date) AS year, MIN(order_date) and MAX(order_date), then GROUP BY year.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 4 years with their first and last dates",
+       "fail": "Show three columns: the year, the smallest date and the biggest date."
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY",
+       "fail": "Use <code>GROUP BY</code> in your code.",
+       "min": 1,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Dates in each year",
+      "SELECT",
+      "  strftime('%Y',",
+      "    order_date) AS year,",
+      "  MIN(order_date),",
+      "  MAX(order_date)",
+      "FROM orders",
+      "GROUP BY year;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a normal month",
+     "html": "<p>A missing month changes a total, but it does not spoil an <strong>average</strong> for each month.</p><p>The step is ready. Show each <strong>year</strong> and its <strong>average</strong> number of orders in a month. Round to a whole number.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT * FROM monthly;"
+     ],
+     "hint": "SUBSTR(month, 1, 4) gives the year. Then use ROUND(AVG(total)) and GROUP BY year.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the average month of each year",
+       "fail": "Group the months by year, and find <code>ROUND(AVG(total))</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "uses",
+       "label": "Uses AVG",
+       "fail": "Use <code>AVG</code> in your code.",
+       "min": 1,
+       "word": "AVG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT",
+      "  SUBSTR(month, 1, 4)",
+      "    AS year,",
+      "  ROUND(AVG(total))",
+      "    AS average",
+      "FROM monthly",
+      "GROUP BY year;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "report-1-sales-and-trends",
+   "title": "Report 1: How Was 2026?",
+   "summary": "Compare 2026 with 2025 fairly, find the weak months and genres, and finish with a total row.",
+   "db": "shop-large",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Compare the same months",
+     "html": "<p>2025 has 12 months of sales, and 2026 has only 11. So compare January to November with January to November. This is a <strong>like-for-like</strong> comparison.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Like-for-like",
+       "say": "Comparing the same months in each year.",
+       "eg": "Jan to Nov 2025, Jan to Nov 2026",
+       "mark": "Jan to Nov"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-like-for-like.svg",
+      "alt": "A like-for-like comparison. With 12 months of 2025 against 11 months of 2026, sales look 10.6% lower. With January to November of both years, the real change is 2.5% lower.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  strftime('%Y',",
+      "    order_date) AS year,",
+      "  COUNT(*) AS total",
+      "FROM orders",
+      "WHERE strftime('%m',",
+      "  order_date) <= '11'",
+      "GROUP BY year;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Now 2025 has 23,550 orders and 2026 has 23,316.</li><li>The gap is much smaller than before.</li><li>A month from <code>strftime</code> is text with two digits, so write <code>'11'</code> in quotes.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE strftime('%m',\n  order_date) <= '11'",
+       "say": "Keeps January to November of every year."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How big is the change?",
+     "html": "<p>Is a fall of 234 orders a lot? A <strong>percentage change</strong> tells you. Take away the old number, then divide by the <strong>old</strong> number.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Percentage change",
+       "say": "How much a number went up or down, compared with the old number.",
+       "eg": "(new - old) * 100.0 / old",
+       "mark": "/ old"
+      }
+     ],
+     "code": [
+      "SELECT ROUND(",
+      "  (23316 - 23550) * 100.0",
+      "  / 23550, 1) AS percent;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The answer is -1.0, so orders fell by 1%.</li><li>The minus sign means a fall.</li><li>Write 100.0, not 100, so that SQL keeps the decimals.</li></ul>",
+     "cheat": [
+      {
+       "code": "(new - old) * 100.0 / old",
+       "say": "The percentage change."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Finish with a total row",
+     "html": "<p>A good table ends with a <strong>total row</strong>. Make it with <code>UNION ALL</code>: first the genres, then one more row that adds them up.</p><!--term--><p>To keep it last, sort by <code>genre = 'All'</code>. This is 0 for each genre and 1 for the total row, and 0 comes before 1.</p>",
+     "terms": [
+      {
+       "word": "Total row",
+       "say": "A last row that adds up the rows above it.",
+       "eg": "All | 50",
+       "mark": "All"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-total-row.svg",
+      "alt": "A report with a total row. Three genre rows show 10, 25 and 15 copies. The last row says All, and shows 50, which is the sum of the rows above it.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH genres AS (",
+      "  SELECT g.genre,",
+      "    SUM(i.quantity) AS copies",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  GROUP BY g.genre),",
+      "report AS (",
+      "  SELECT * FROM genres",
+      "  UNION ALL",
+      "  SELECT 'All', SUM(copies)",
+      "  FROM genres)",
+      "SELECT * FROM report",
+      "ORDER BY genre = 'All',",
+      "  genre;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The last row is All.</li><li>In SQL Server, write <code>CASE WHEN genre = 'All' THEN 1 ELSE 0 END</code> in ORDER BY.</li></ul>",
+     "cheat": [
+      {
+       "code": "ORDER BY genre = 'All',\n  genre;",
+       "say": "Puts the total row last."
+      }
+     ],
+     "remember": [
+      "Compare the same months in each year.",
+      "Show the change as money and as a percentage.",
+      "The total row must match the total you found before."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which comparison is like-for-like?",
+     "options": [
+      "Jan to Nov 2025 with Jan to Nov 2026",
+      "All of 2025 with Jan to Nov 2026",
+      "Jan 2026 with all of 2025",
+      "Dec 2025 with Nov 2026"
+     ],
+     "answer": 0,
+     "explain": "Both sides must cover the same months."
+    },
+    {
+     "type": "quiz",
+     "ask": "Sales were 200 and now they are 150. What is the percentage change?",
+     "options": [
+      "-25%",
+      "-33.3%",
+      "-50%",
+      "25%"
+     ],
+     "answer": 0,
+     "explain": "150 - 200 = -50, and -50 x 100 / 200 = -25."
+    },
+    {
+     "type": "quiz",
+     "ask": "The genre changes add up to a different number from the change of the whole shop. What does this mean?",
+     "options": [
+      "There is a mistake in one of the queries",
+      "The genres are too small to count",
+      "The total row needs LIMIT",
+      "Nothing, because totals never match"
+     ],
+     "answer": 0,
+     "explain": "The same sales are in both, so the two totals must agree."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: which row comes last?",
+     "options": [
+      "All",
+      "Sport",
+      "Music",
+      "They can be in any order"
+     ],
+     "answer": 0,
+     "explain": "genre = 'All' is 1 only for that row, so it goes last. The others are in A to Z order.",
+     "predict": true,
+     "code": [
+      "WITH t AS (",
+      "  SELECT 'Sport' AS genre",
+      "  UNION ALL SELECT 'All'",
+      "  UNION ALL SELECT 'Music')",
+      "SELECT genre FROM t",
+      "ORDER BY genre = 'All',",
+      "  genre;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the percentage change.",
+     "code": [
+      "SELECT",
+      "  (y2026 - y2025) * 100.0",
+      "    / [[y2025]]",
+      "FROM (SELECT 80 AS y2025,",
+      "  [[100]] AS y2026);"
+     ],
+     "extra": [
+      "y2026",
+      "0",
+      "-25"
+     ],
+     "explain": "Divide by the old year. The change from 80 to 100 is 25%."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong year below the line",
+     "html": "<p>This query should show the percentage change of each year, compared with the year before. But it divides by the <strong>new</strong> number. Fix it.</p><ul><li>The first year has no year before, so it shows NULL.</li></ul>",
+     "starter": [
+      "WITH fair AS (",
+      "  SELECT",
+      "    strftime('%Y',",
+      "      o.order_date) AS year,",
+      "    SUM(g.price * i.quantity)",
+      "      AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE strftime('%m',",
+      "    o.order_date) <= '11'",
+      "  GROUP BY year)",
+      "SELECT year, ROUND(",
+      "  (money - LAG(money) OVER (",
+      "    ORDER BY year)) * 100.0",
+      "  / money, 1) AS percent",
+      "FROM fair;"
+     ],
+     "hint": "Divide by LAG(money) OVER (ORDER BY year).",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the right percentages",
+       "fail": "Divide by the money of the year before: <code>LAG(money) OVER (ORDER BY year)</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LAG 2 times",
+       "fail": "Use <code>LAG</code> in your code 2 times.",
+       "min": 2,
+       "word": "LAG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH fair AS (",
+      "  SELECT",
+      "    strftime('%Y',",
+      "      o.order_date) AS year,",
+      "    SUM(g.price * i.quantity)",
+      "      AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE strftime('%m',",
+      "    o.order_date) <= '11'",
+      "  GROUP BY year)",
+      "SELECT year, ROUND(",
+      "  (money - LAG(money) OVER (",
+      "    ORDER BY year)) * 100.0",
+      "  / LAG(money) OVER (",
+      "    ORDER BY year), 1)",
+      "    AS percent",
+      "FROM fair;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Report 1, question 1 of 5: the first look",
+     "html": "<p>Show each <strong>year</strong>, the number of <strong>months</strong> with sales in it, and the <strong>money</strong> taken in.</p><ul><li>Round the money to 2 decimal places.</li><li>Prices are today's prices.</li></ul>",
+     "starter": [
+      "-- Money in each year"
+     ],
+     "hint": "Join order_items, games and orders. Use COUNT(DISTINCT strftime('%m', o.order_date)) for the months, and GROUP BY year.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 4 years, with 11 months for 2026",
+       "fail": "Show the year, the number of different months, and the money rounded to 2 decimal places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses DISTINCT",
+       "fail": "Use <code>DISTINCT</code> in your code.",
+       "min": 1,
+       "word": "DISTINCT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Money in each year",
+      "SELECT",
+      "  strftime('%Y',",
+      "    o.order_date) AS year,",
+      "  COUNT(DISTINCT",
+      "    strftime('%m',",
+      "    o.order_date)) AS months,",
+      "  ROUND(SUM(",
+      "    g.price * i.quantity), 2)",
+      "    AS money",
+      "FROM order_items AS i",
+      "INNER JOIN games AS g",
+      "ON i.game_id = g.game_id",
+      "INNER JOIN orders AS o",
+      "ON i.order_id = o.order_id",
+      "GROUP BY year;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report 1, question 2 of 5: the fair look",
+     "html": "<p>2026 looks 10.6% lower than 2025, but December is missing. The step <code>fair</code> has only January to November.</p><p>Show each <strong>year</strong>, the <strong>money</strong>, and the <strong>change</strong> in money from the year before. Round both to 2 decimal places.</p>",
+     "starter": [
+      "WITH fair AS (",
+      "  SELECT",
+      "    strftime('%Y',",
+      "      o.order_date) AS year,",
+      "    SUM(g.price * i.quantity)",
+      "      AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE strftime('%m',",
+      "    o.order_date) <= '11'",
+      "  GROUP BY year)",
+      "SELECT * FROM fair;"
+     ],
+     "hint": "ROUND(money - LAG(money) OVER (ORDER BY year), 2).",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the money and the change for 4 years",
+       "fail": "Use <code>LAG(money) OVER (ORDER BY year)</code> to get the year before."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LAG",
+       "fail": "Use <code>LAG</code> in your code.",
+       "min": 1,
+       "word": "LAG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH fair AS (",
+      "  SELECT",
+      "    strftime('%Y',",
+      "      o.order_date) AS year,",
+      "    SUM(g.price * i.quantity)",
+      "      AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE strftime('%m',",
+      "    o.order_date) <= '11'",
+      "  GROUP BY year)",
+      "SELECT year,",
+      "  ROUND(money, 2) AS money,",
+      "  ROUND(money - LAG(money)",
+      "    OVER (ORDER BY year), 2)",
+      "    AS change",
+      "FROM fair;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report 1, question 3 of 5: month by month",
+     "html": "<p>Sales are 48,703.14 lower than last year. When did that happen? The step has the money of each month in both years.</p><p>Show the <strong>month</strong>, the <strong>gap</strong> (2026 minus 2025) and the <strong>running total</strong> of the gap, in month order. Round both to 2 decimal places.</p>",
+     "starter": [
+      "WITH months AS (",
+      "  SELECT",
+      "    strftime('%m',",
+      "      o.order_date) AS month,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        < '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2025,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        >= '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2026",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "      >= '2025-01-01'",
+      "    AND strftime('%m',",
+      "      o.order_date) <= '11'",
+      "  GROUP BY month)",
+      "SELECT * FROM months;"
+     ],
+     "hint": "SUM(y2026 - y2025) OVER (ORDER BY month) gives the running total.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 11 months with the gap and the running gap",
+       "fail": "The last running total should be -48703.14.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses OVER",
+       "fail": "Use <code>OVER</code> in your code.",
+       "min": 1,
+       "word": "OVER"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH months AS (",
+      "  SELECT",
+      "    strftime('%m',",
+      "      o.order_date) AS month,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        < '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2025,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        >= '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2026",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "      >= '2025-01-01'",
+      "    AND strftime('%m',",
+      "      o.order_date) <= '11'",
+      "  GROUP BY month)",
+      "SELECT month,",
+      "  ROUND(y2026 - y2025, 2)",
+      "    AS gap,",
+      "  ROUND(SUM(y2026 - y2025)",
+      "    OVER (ORDER BY month), 2)",
+      "    AS running",
+      "FROM months",
+      "ORDER BY month;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report 1, question 4 of 5: which genres?",
+     "html": "<p>Now look at the genres. The step <code>genres</code> is ready.</p><p>Show the <strong>genre</strong>, the <strong>gap</strong> (rounded to 2 decimal places) and the <strong>percentage change</strong> (rounded to 1 decimal place). Put the biggest fall in <strong>money</strong> first.</p>",
+     "starter": [
+      "WITH genres AS (",
+      "  SELECT",
+      "    g.genre,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        < '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2025,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        >= '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2026",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "      >= '2025-01-01'",
+      "    AND strftime('%m',",
+      "      o.order_date) <= '11'",
+      "  GROUP BY g.genre)",
+      "SELECT * FROM genres;"
+     ],
+     "hint": "ORDER BY y2026 - y2025 puts the biggest fall first, because it is the smallest number.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 7 genres, with Platform first",
+       "fail": "Sort by the gap in money, smallest number first.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses ORDER BY",
+       "fail": "Use <code>ORDER BY</code> in your code.",
+       "min": 1,
+       "word": "ORDER BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH genres AS (",
+      "  SELECT",
+      "    g.genre,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        < '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2025,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        >= '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2026",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "      >= '2025-01-01'",
+      "    AND strftime('%m',",
+      "      o.order_date) <= '11'",
+      "  GROUP BY g.genre)",
+      "SELECT genre,",
+      "  ROUND(y2026 - y2025, 2)",
+      "    AS gap,",
+      "  ROUND((y2026 - y2025)",
+      "    * 100.0 / y2025, 1)",
+      "    AS percent",
+      "FROM genres",
+      "ORDER BY y2026 - y2025;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report 1, question 5 of 5: the final table",
+     "html": "<p>Make the table for the owner. Show the <strong>genre</strong>, the money in <strong>2025</strong> and <strong>2026</strong> (rounded to 2 decimal places) and the <strong>percentage change</strong> (rounded to 1).</p><ul><li>Put the genres in A to Z order.</li><li>Add a total row called <code>All</code>, and keep it last.</li></ul><p>The two steps are ready. The step <code>report</code> has the genres, but not the total row.</p>",
+     "starter": [
+      "WITH genres AS (",
+      "  SELECT",
+      "    g.genre,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        < '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2025,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        >= '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2026",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "      >= '2025-01-01'",
+      "    AND strftime('%m',",
+      "      o.order_date) <= '11'",
+      "  GROUP BY g.genre),",
+      "report AS (",
+      "  SELECT * FROM genres)",
+      "SELECT genre,",
+      "  ROUND(y2025, 2) AS y2025,",
+      "  ROUND(y2026, 2) AS y2026,",
+      "  ROUND((y2026 - y2025)",
+      "    * 100.0 / y2025, 1)",
+      "    AS percent",
+      "FROM report",
+      "ORDER BY genre;"
+     ],
+     "hint": "In the step report, add UNION ALL SELECT 'All', SUM(y2025), SUM(y2026) FROM genres. Then ORDER BY genre = 'All', genre.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 7 genres and a total row, with All last",
+       "fail": "Add the total row with UNION ALL, and sort by <code>genre = 'All'</code> first.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses UNION ALL",
+       "fail": "Use <code>UNION ALL</code> in your code.",
+       "min": 1,
+       "word": "UNION ALL"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH genres AS (",
+      "  SELECT",
+      "    g.genre,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        < '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2025,",
+      "    SUM(CASE",
+      "      WHEN o.order_date",
+      "        >= '2026-01-01'",
+      "      THEN g.price",
+      "        * i.quantity",
+      "      ELSE 0 END) AS y2026",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "      >= '2025-01-01'",
+      "    AND strftime('%m',",
+      "      o.order_date) <= '11'",
+      "  GROUP BY g.genre),",
+      "report AS (",
+      "  SELECT * FROM genres",
+      "  UNION ALL",
+      "  SELECT 'All', SUM(y2025),",
+      "    SUM(y2026) FROM genres)",
+      "SELECT genre,",
+      "  ROUND(y2025, 2) AS y2025,",
+      "  ROUND(y2026, 2) AS y2026,",
+      "  ROUND((y2026 - y2025)",
+      "    * 100.0 / y2025, 1)",
+      "    AS percent",
+      "FROM report",
+      "ORDER BY genre = 'All',",
+      "  genre;"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Report 1: the findings",
+     "html": "<p>Here is what you can tell the owner.</p><ul><li>From January to November, sales were 2.5% lower than in the same months of 2025.</li><li>August was the weakest month next to last year, with 19,774 less. Only September and November were better than last year.</li><li>Platform and Strategy games make up about three quarters of the fall.</li></ul><p>The total row says -2.5% too, so the queries agree. The data does not say <strong>why</strong> sales fell, so your report should not guess. And the money uses today's prices.</p>"
+    }
+   ]
+  },
+  {
+   "id": "report-2-customers-and-top-games",
+   "title": "Report 2: Who Buys, and What?",
+   "summary": "Sort the customers into groups, find who left and who came back, and list the games to buy first.",
+   "db": "shop-large",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Put customers in groups",
+     "html": "<p>The shop has 20,000 customers, but they do not all act in the same way. Put them in <strong>customer groups</strong>.</p><!--term--><ul><li><strong>Active:</strong> ordered in 2026.</li><li><strong>Quiet:</strong> ordered before 2026, but not in 2026.</li><li><strong>Never ordered.</strong></li></ul>",
+     "terms": [
+      {
+       "word": "Customer group",
+       "say": "Customers put together because they act in the same way.",
+       "eg": "Active, Quiet, Never ordered",
+       "mark": "Active"
+      }
+     ],
+     "image": {
+      "src": "sql-course-3/sql3-customer-groups.svg",
+      "alt": "All 20,000 customers split into three customer groups. Active, 13,470, ordered in 2026. Quiet, 4,677, ordered before 2026 but not in 2026. Never ordered, 1,853. The three groups add up to 20,000.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH last_orders AS (",
+      "  SELECT c.customer_id,",
+      "    MAX(o.order_date)",
+      "      AS last_date",
+      "  FROM customers AS c",
+      "  LEFT JOIN orders AS o",
+      "  ON o.customer_id",
+      "    = c.customer_id",
+      "  GROUP BY c.customer_id)",
+      "SELECT * FROM last_orders",
+      "WHERE customer_id",
+      "  BETWEEN 15 AND 20;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. One row is one customer, with the date of their last order.</li><li>LEFT JOIN keeps the customers who never ordered. Look at customers 18 and 19: their last_date is NULL.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Who stayed, and who left?",
+     "html": "<p>Two lists of customers can answer this. <code>INTERSECT</code> finds the people in both lists. <code>EXCEPT</code> finds the people in the first list only.</p>",
+     "code": [
+      "WITH before AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2025-11-01'",
+      "    AND order_date",
+      "      < '2025-12-01'),",
+      "now AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-11-01'",
+      "    AND order_date",
+      "      < '2026-12-01')",
+      "SELECT COUNT(*) FROM (",
+      "  SELECT * FROM before",
+      "  INTERSECT",
+      "  SELECT * FROM now);"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. 197 customers ordered in November 2025 and in November 2026.</li><li>Each customer counts once, because INTERSECT and EXCEPT take out repeated rows.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT COUNT(*) FROM (\n  SELECT * FROM a\n  EXCEPT\n  SELECT * FROM b);",
+       "say": "Counts who is in a but not in b."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Say who you counted",
+     "html": "<p>From January to November 2025, 12,692 customers placed an order. But only 12,687 of them have something in <code>order_items</code>. Do you remember the 35 empty orders?</p><p>Both numbers are right. They answer two different questions. So say what you counted: in this report, a customer who <strong>placed an order</strong>.</p>",
+     "code": [
+      "SELECT COUNT(DISTINCT",
+      "  customer_id)",
+      "FROM orders",
+      "WHERE order_date",
+      "    >= '2025-01-01'",
+      "  AND order_date",
+      "    < '2025-12-01';"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. The answer is 12,692.</li><li>Only the orders table is needed here.</li></ul>",
+     "remember": [
+      "Start from customers with LEFT JOIN to count people who never ordered.",
+      "Every customer must be in one group only.",
+      "Use RANK when a tie should show both rows."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Three groups have 13,470, 4,677 and 1,853 customers. How can you check them?",
+     "options": [
+      "They should add up to 20,000",
+      "They should all be the same size",
+      "The first should be the biggest",
+      "They should all be even numbers"
+     ],
+     "answer": 0,
+     "explain": "Every customer must be in one group only, so the groups add up to all the customers."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which query finds the customers who ordered in 2025 but not in 2026?",
+     "options": [
+      "2025 list EXCEPT 2026 list",
+      "2026 list EXCEPT 2025 list",
+      "2025 list INTERSECT 2026 list",
+      "2025 list UNION 2026 list"
+     ],
+     "answer": 0,
+     "explain": "EXCEPT keeps the rows of the first list that are not in the second."
+    },
+    {
+     "type": "quiz",
+     "ask": "Two games share first place, and the owner wants to see both. Which should you use?",
+     "options": [
+      "RANK() and place = 1",
+      "ROW_NUMBER() and place = 1",
+      "LIMIT 1",
+      "MAX(title)"
+     ],
+     "answer": 0,
+     "explain": "RANK gives both games place 1. ROW_NUMBER gives place 1 to only one of them."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: this customer has never ordered. What will it show?",
+     "options": [
+      "Quiet",
+      "Active",
+      "NULL",
+      "Never ordered"
+     ],
+     "answer": 0,
+     "explain": "A test with NULL is never true, so CASE goes to ELSE. That is why you test for IS NULL first.",
+     "predict": true,
+     "code": [
+      "SELECT CASE",
+      "  WHEN last_date",
+      "    >= '2026-01-01'",
+      "    THEN 'Active'",
+      "  ELSE 'Quiet' END",
+      "FROM (SELECT NULL",
+      "  AS last_date);"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the group for customers with no orders.",
+     "code": [
+      "SELECT CASE",
+      "  WHEN last_date [[IS NULL]]",
+      "    THEN 'Never ordered'",
+      "  [[ELSE]] 'Has ordered' END",
+      "FROM (SELECT NULL",
+      "  AS last_date);"
+     ],
+     "extra": [
+      "= NULL",
+      "WHEN",
+      "END"
+     ],
+     "explain": "Use IS NULL, because nothing is equal to NULL."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong people",
+     "html": "<p>How many customers ordered in <strong>2025</strong>, but <strong>not</strong> in 2026? This query counts the people who ordered in 2026, but not in 2025. Fix it.</p>",
+     "starter": [
+      "WITH y2025 AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2025-01-01'",
+      "    AND order_date",
+      "      < '2026-01-01'),",
+      "y2026 AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-01-01'",
+      "    AND order_date",
+      "      < '2027-01-01')",
+      "SELECT COUNT(*) FROM (",
+      "  SELECT * FROM y2026",
+      "  EXCEPT",
+      "  SELECT * FROM y2025);"
+     ],
+     "hint": "The first list is the one you keep. Change the order of the two lists.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 3,899 customers",
+       "fail": "Start with the 2025 list, and take away the 2026 list."
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXCEPT",
+       "fail": "Use <code>EXCEPT</code> in your code.",
+       "min": 1,
+       "word": "EXCEPT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH y2025 AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2025-01-01'",
+      "    AND order_date",
+      "      < '2026-01-01'),",
+      "y2026 AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-01-01'",
+      "    AND order_date",
+      "      < '2027-01-01')",
+      "SELECT COUNT(*) FROM (",
+      "  SELECT * FROM y2025",
+      "  EXCEPT",
+      "  SELECT * FROM y2026);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Report 2, question 1 of 5: the three groups",
+     "html": "<p>Count the customers in each group. Show the <strong>group</strong> and the <strong>number</strong> of customers, with the biggest group first.</p><ul><li>Use these names: <code>Never ordered</code>, <code>Active</code> (last order on or after 2026-01-01) and <code>Quiet</code>.</li><li>The step gives the last order of every customer.</li></ul>",
+     "starter": [
+      "WITH last_orders AS (",
+      "  SELECT c.customer_id,",
+      "    MAX(o.order_date)",
+      "      AS last_date",
+      "  FROM customers AS c",
+      "  LEFT JOIN orders AS o",
+      "  ON o.customer_id",
+      "    = c.customer_id",
+      "  GROUP BY c.customer_id)",
+      "SELECT * FROM last_orders",
+      "LIMIT 8;"
+     ],
+     "hint": "Use CASE with IS NULL first, then GROUP BY the name you gave it.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows Active, Quiet and Never ordered",
+       "fail": "Test for <code>IS NULL</code> first, then for 2026. Check the spelling of the names.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses CASE",
+       "fail": "Use <code>CASE</code> in your code.",
+       "min": 1,
+       "word": "CASE"
+      },
+      {
+       "type": "uses",
+       "label": "Uses GROUP BY 2 times",
+       "fail": "Use <code>GROUP BY</code> in your code 2 times.",
+       "min": 2,
+       "word": "GROUP BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH last_orders AS (",
+      "  SELECT c.customer_id,",
+      "    MAX(o.order_date)",
+      "      AS last_date",
+      "  FROM customers AS c",
+      "  LEFT JOIN orders AS o",
+      "  ON o.customer_id",
+      "    = c.customer_id",
+      "  GROUP BY c.customer_id)",
+      "SELECT",
+      "  CASE",
+      "    WHEN last_date IS NULL",
+      "      THEN 'Never ordered'",
+      "    WHEN last_date",
+      "      >= '2026-01-01'",
+      "      THEN 'Active'",
+      "    ELSE 'Quiet'",
+      "  END AS status,",
+      "  COUNT(*) AS total",
+      "FROM last_orders",
+      "GROUP BY status",
+      "ORDER BY total DESC;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report 2, question 2 of 5: stayed, left or new?",
+     "html": "<p>Compare January to November of 2025 and 2026. Show three rows, each with a name and a number of customers:</p><ul><li><code>Stayed</code>: ordered in both.</li><li><code>Left</code>: ordered in 2025 only.</li><li><code>New or back</code>: ordered in 2026, but not in those months of 2025.</li></ul><p>The two lists are ready, and so is the first row.</p>",
+     "starter": [
+      "WITH last_year AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2025-01-01'",
+      "    AND order_date",
+      "      < '2025-12-01'),",
+      "this_year AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-01-01'",
+      "    AND order_date",
+      "      < '2026-12-01')",
+      "SELECT 'Stayed' AS status,",
+      "  COUNT(*) AS total FROM (",
+      "  SELECT * FROM last_year",
+      "  INTERSECT",
+      "  SELECT * FROM this_year);"
+     ],
+     "hint": "Add UNION ALL and a second SELECT with EXCEPT. Then do it again, with the two lists the other way round.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the three groups with the right numbers",
+       "fail": "Use last_year EXCEPT this_year for Left, and this_year EXCEPT last_year for New or back."
+      },
+      {
+       "type": "uses",
+       "label": "Uses UNION ALL 2 times",
+       "fail": "Use <code>UNION ALL</code> in your code 2 times.",
+       "min": 2,
+       "word": "UNION ALL"
+      },
+      {
+       "type": "uses",
+       "label": "Uses EXCEPT 2 times",
+       "fail": "Use <code>EXCEPT</code> in your code 2 times.",
+       "min": 2,
+       "word": "EXCEPT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH last_year AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2025-01-01'",
+      "    AND order_date",
+      "      < '2025-12-01'),",
+      "this_year AS (",
+      "  SELECT customer_id",
+      "  FROM orders",
+      "  WHERE order_date",
+      "      >= '2026-01-01'",
+      "    AND order_date",
+      "      < '2026-12-01')",
+      "SELECT 'Stayed' AS status,",
+      "  COUNT(*) AS total FROM (",
+      "  SELECT * FROM last_year",
+      "  INTERSECT",
+      "  SELECT * FROM this_year)",
+      "UNION ALL",
+      "SELECT 'Left', COUNT(*) FROM (",
+      "  SELECT * FROM last_year",
+      "  EXCEPT",
+      "  SELECT * FROM this_year)",
+      "UNION ALL",
+      "SELECT 'New or back',",
+      "  COUNT(*) FROM (",
+      "  SELECT * FROM this_year",
+      "  EXCEPT",
+      "  SELECT * FROM last_year);"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report 2, question 3 of 5: the best customers",
+     "html": "<p>18,147 customers have bought something. What percentage of all the money comes from the <strong>1,000</strong> who spent the most?</p><p>Show one number, rounded to 1 decimal place. The step <code>spent</code> is ready.</p>",
+     "starter": [
+      "WITH spent AS (",
+      "  SELECT o.customer_id,",
+      "    SUM(g.price * i.quantity)",
+      "      AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  GROUP BY o.customer_id)",
+      "SELECT * FROM spent",
+      "LIMIT 5;"
+     ],
+     "hint": "Add a step that numbers the customers with ROW_NUMBER() OVER (ORDER BY money DESC). Then divide the sum of places 1 to 1000 by the sum of all.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 13.8",
+       "fail": "Divide the money of the first 1,000 places by all the money, and multiply by 100."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your code.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH spent AS (",
+      "  SELECT o.customer_id,",
+      "    SUM(g.price * i.quantity)",
+      "      AS money",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  GROUP BY o.customer_id),",
+      "placed AS (",
+      "  SELECT money,",
+      "    ROW_NUMBER() OVER (",
+      "      ORDER BY money DESC)",
+      "      AS place",
+      "  FROM spent)",
+      "SELECT ROUND(SUM(",
+      "  CASE WHEN place <= 1000",
+      "    THEN money ELSE 0 END)",
+      "  * 100.0 / SUM(money), 1)",
+      "    AS percent",
+      "FROM placed;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report 2, question 4 of 5: the best sellers",
+     "html": "<p>Which game sold the most copies in <strong>2026</strong> in each genre, and is there enough in stock?</p><p>Show the <strong>genre</strong>, <strong>title</strong>, copies <strong>sold</strong> and <strong>stock</strong>, in A to Z order of genre. If two games share first place, show them both.</p>",
+     "starter": [
+      "WITH sales AS (",
+      "  SELECT g.title, g.genre,",
+      "    g.stock,",
+      "    SUM(i.quantity) AS sold",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "    >= '2026-01-01'",
+      "  GROUP BY g.game_id)",
+      "SELECT * FROM sales",
+      "LIMIT 5;"
+     ],
+     "hint": "Add a step with RANK() OVER (PARTITION BY genre ORDER BY sold DESC) AS place. Then keep place = 1.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the best seller of each of the 7 genres",
+       "fail": "Rank the games inside each genre, and keep first place.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses RANK",
+       "fail": "Use <code>RANK</code> in your code.",
+       "min": 1,
+       "word": "RANK"
+      },
+      {
+       "type": "uses",
+       "label": "Uses PARTITION BY",
+       "fail": "Use <code>PARTITION BY</code> in your code.",
+       "min": 1,
+       "word": "PARTITION BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH sales AS (",
+      "  SELECT g.title, g.genre,",
+      "    g.stock,",
+      "    SUM(i.quantity) AS sold",
+      "  FROM order_items AS i",
+      "  INNER JOIN games AS g",
+      "  ON i.game_id = g.game_id",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "    >= '2026-01-01'",
+      "  GROUP BY g.game_id),",
+      "ranked AS (",
+      "  SELECT *, RANK() OVER (",
+      "    PARTITION BY genre",
+      "    ORDER BY sold DESC)",
+      "    AS place",
+      "  FROM sales)",
+      "SELECT genre, title,",
+      "  sold, stock",
+      "FROM ranked",
+      "WHERE place = 1",
+      "ORDER BY genre;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Report 2, question 5 of 5: what to buy first",
+     "html": "<p>Some games sold more copies in <strong>November 2026</strong> than the shop has in stock now. If next month is the same, they will run out.</p><p>Show the <strong>title</strong>, the <strong>stock</strong> and the copies <strong>sold</strong> in November for the <strong>10</strong> games that need the most copies.</p><ul><li>Put the biggest difference (sold minus stock) first.</li><li>If the difference is the same, use A to Z order of title.</li></ul>",
+     "starter": [
+      "WITH november AS (",
+      "  SELECT i.game_id,",
+      "    SUM(i.quantity) AS sold",
+      "  FROM order_items AS i",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "    >= '2026-11-01'",
+      "  GROUP BY i.game_id)",
+      "SELECT * FROM november",
+      "LIMIT 5;"
+     ],
+     "hint": "Join november to games. Keep the rows WHERE n.sold > g.stock, then ORDER BY n.sold - g.stock DESC, g.title and LIMIT 10.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 10 games, with Mega Explorers first",
+       "fail": "Sort by <code>sold - stock</code>, biggest first, then by title.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses LIMIT",
+       "fail": "Use <code>LIMIT</code> in your code.",
+       "min": 1,
+       "word": "LIMIT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH november AS (",
+      "  SELECT i.game_id,",
+      "    SUM(i.quantity) AS sold",
+      "  FROM order_items AS i",
+      "  INNER JOIN orders AS o",
+      "  ON i.order_id = o.order_id",
+      "  WHERE o.order_date",
+      "    >= '2026-11-01'",
+      "  GROUP BY i.game_id)",
+      "SELECT g.title, g.stock,",
+      "  n.sold",
+      "FROM november AS n",
+      "INNER JOIN games AS g",
+      "ON n.game_id = g.game_id",
+      "WHERE n.sold > g.stock",
+      "ORDER BY",
+      "  n.sold - g.stock DESC,",
+      "  g.title",
+      "LIMIT 10;"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Report 2: the findings",
+     "html": "<p>Here is what you can tell the owner.</p><ul><li>13,470 customers ordered in 2026. Another 1,853 have never ordered at all.</li><li>3,723 customers left, but 4,501 are new or came back. So the shop has more customers than last year.</li><li>The top 1,000 customers bring in 13.8% of the money. The shop does not depend on a few people.</li><li>119 games sold more in November than there are in stock. Buy Mega Explorers first: it sold 17, and there are none left.</li></ul><p>More customers, but less money? Put the two reports together, and you have a good question for the meeting.</p>"
+    }
+   ]
+  },
+  {
+   "id": "a-table-that-looks-after-itself",
+   "title": "A Table That Looks After Itself",
+   "summary": "Build a table of totals for the owner, and write triggers that keep it right after every sale.",
+   "db": "shop-small",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Keep the totals ready",
+     "html": "<p>The owner looks at the copies sold every few minutes. Your query adds up every sale each time. With millions of sales, that is slow.</p><p>A <strong>summary table</strong> keeps the totals ready. Make it, then fill it with <code>INSERT ... SELECT</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Summary table",
+       "say": "A table that stores totals, so a report does not add them up each time.",
+       "eg": "game_totals (game_id, copies)",
+       "mark": "game_totals"
+      }
+     ],
+     "code": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "SELECT * FROM game_totals",
+      "LIMIT 5;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. Game 1 has sold 3 copies.</li><li>The DROP lines clear away your last try, so you can run the code again.</li><li>A <strong>view</strong> is simpler, and it is always right. Use a summary table only when a view is too slow.</li></ul>",
+     "cheat": [
+      {
+       "code": "INSERT INTO game_totals\nSELECT game_id, SUM(quantity)\nFROM order_items\nGROUP BY game_id;",
+       "say": "Fills a summary table."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three changes, three triggers",
+     "html": "<p>The totals are right now, but what happens after the next sale? Triggers can keep them right. Sales can change in three ways:</p><ul><li>a sale is <strong>added</strong>;</li><li>a sale is <strong>deleted</strong>;</li><li>the quantity of a sale is <strong>changed</strong>.</li></ul>",
+     "image": {
+      "src": "sql-course-3/sql3-summary-table.svg",
+      "alt": "A summary table that looks after itself. Three changes to order_items each start their own trigger: a new sale adds copies, a deleted sale takes copies away, and a changed quantity takes away the old number and adds the new one. All three triggers update the table game_totals.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_added;",
+      "CREATE TRIGGER sale_added",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  INSERT INTO game_totals",
+      "  VALUES (NEW.game_id,",
+      "    NEW.quantity)",
+      "  ON CONFLICT (game_id)",
+      "  DO UPDATE SET",
+      "    copies = copies",
+      "      + excluded.copies;",
+      "END;",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 1, 2);",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 1;"
+     ],
+     "after": "<ul><li>Press <strong>Reset database</strong> first. Then click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>Game 1 goes from 3 copies to 5.</li><li>The trigger uses an UPSERT, because a game that has never been sold is not in the table yet.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Can you trust it?",
+     "html": "<p>A summary table can be wrong, and nobody will see it. So write a <strong>self-check query</strong>. It works out the real totals and compares them with <code>EXCEPT</code>.</p><!--term--><p>In this example, somebody changes a total by hand.</p>",
+     "terms": [
+      {
+       "word": "Self-check query",
+       "say": "A query that shows no rows when two results match.",
+       "eg": "totals EXCEPT real totals",
+       "mark": "EXCEPT"
+      }
+     ],
+     "code": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "UPDATE game_totals",
+      "SET copies = 99",
+      "WHERE game_id = 1;",
+      "WITH real AS (",
+      "  SELECT game_id,",
+      "    SUM(quantity) AS copies",
+      "  FROM order_items",
+      "  GROUP BY game_id)",
+      "SELECT * FROM game_totals",
+      "EXCEPT",
+      "SELECT * FROM real;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>. It shows game 1 with 99 copies. That total is wrong.</li><li>Take out the UPDATE and run it again. Now there are no rows, so every total is right.</li><li>To find totals that are missing, swap the two sides of EXCEPT.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT * FROM game_totals\nEXCEPT\nSELECT * FROM real;",
+       "say": "No rows: the totals match."
+      }
+     ],
+     "remember": [
+      "Fill the summary table once, then let triggers keep it right.",
+      "Adding, changing and deleting each need their own trigger.",
+      "Test with a self-check query. No rows means the totals match."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When is a summary table a better choice than a view?",
+     "options": [
+      "When adding up takes too long each time",
+      "When you have only a few rows",
+      "When the totals do not need to be right",
+      "When you want less work"
+     ],
+     "answer": 0,
+     "explain": "A view is simpler, so use it until it is too slow."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your self-check query shows no rows. What does it tell you?",
+     "options": [
+      "The totals match",
+      "The table is empty",
+      "The trigger did not run",
+      "The query has a mistake"
+     ],
+     "answer": 0,
+     "explain": "EXCEPT found no total that is different from the real one."
+    },
+    {
+     "type": "quiz",
+     "ask": "The quantity of a sale changes from 2 to 5. What should the trigger do to the total?",
+     "options": [
+      "Take away 2 and add 5",
+      "Add 5",
+      "Take away 5 and add 2",
+      "Set it to 5"
+     ],
+     "answer": 0,
+     "explain": "Take away OLD.quantity, then add NEW.quantity."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: there are 40 games, and one of them has never been sold. How many rows will this show?",
+     "options": [
+      "39",
+      "40",
+      "150",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The table is filled from order_items, and a game with no sales is not in it.",
+     "predict": true,
+     "code": [
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "SELECT COUNT(*)",
+      "FROM game_totals;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the trigger for a deleted sale.",
+     "code": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "CREATE TRIGGER sale_removed",
+      "[[AFTER DELETE]] ON",
+      "  order_items",
+      "BEGIN",
+      "  UPDATE game_totals",
+      "  SET copies = copies",
+      "    - [[OLD]].quantity",
+      "  WHERE game_id =",
+      "    OLD.game_id;",
+      "END;"
+     ],
+     "extra": [
+      "NEW",
+      "AFTER INSERT",
+      "BEFORE UPDATE"
+     ],
+     "explain": "The row is gone after DELETE, so its values are in OLD."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: only one row",
+     "html": "<p>This code should put a total for <strong>each game</strong> in the summary table. But the table has only 1 row. Fix the line that is missing.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items;",
+      "SELECT COUNT(*), SUM(copies)",
+      "FROM game_totals;"
+     ],
+     "hint": "Which clause makes one row for each game?",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 39 games and 241 copies",
+       "fail": "Add <code>GROUP BY game_id</code> to the SELECT that fills the table."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "SELECT COUNT(*), SUM(copies)",
+      "FROM game_totals;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Job 1 of 5: make it and fill it",
+     "html": "<p>Build the summary table yourself.</p><ol><li>Create <code>game_totals</code> with <code>game_id</code> (a whole number, the primary key) and <code>copies</code> (a whole number that cannot be empty).</li><li>Fill it with the copies sold of each game.</li><li>Show the <strong>5</strong> rows with the most copies. If two are the same, put the smaller game_id first.</li></ol>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "-- 1: create the table",
+      "",
+      "-- 2: fill it",
+      "",
+      "-- 3: show the top 5"
+     ],
+     "hint": "CREATE TABLE game_totals (...); then INSERT INTO game_totals SELECT game_id, SUM(quantity) FROM order_items GROUP BY game_id;",
+     "checks": [
+      {
+       "type": "table_state",
+       "query": "SELECT game_id, copies FROM game_totals ORDER BY game_id",
+       "order": true,
+       "label": "The table has the right total for every game",
+       "fail": "Fill the columns <code>game_id</code> and <code>copies</code> from <code>order_items</code>, with one row for each game."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the 5 best sellers in order",
+       "fail": "Sort by <code>copies</code>, biggest first, then by <code>game_id</code>.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses CREATE TABLE",
+       "fail": "Use <code>CREATE TABLE</code> in your code.",
+       "min": 1,
+       "word": "CREATE TABLE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "-- 1: create the table",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "-- 2: fill it",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "-- 3: show the top 5",
+      "SELECT * FROM game_totals",
+      "ORDER BY copies DESC,",
+      "  game_id",
+      "LIMIT 5;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Job 2 of 5: a new sale",
+     "html": "<p>Write a trigger that runs <strong>after a sale is added</strong> to <code>order_items</code>, and adds the quantity to the total of that game.</p><ul><li>Lava Builder (game 29) has never been sold, so it is not in the table yet. Your trigger must <strong>add</strong> the game if it is not there.</li><li>Press <strong>Reset database</strong> before each job and before you run your code again.</li></ul><p>The code sells 2 copies, so game 29 should have a total of 2.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "",
+      "-- Your trigger:",
+      "",
+      "-- A sale:",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 29, 2);",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 29;"
+     ],
+     "hint": "In the body, use an UPSERT: INSERT INTO game_totals VALUES (NEW.game_id, NEW.quantity) ON CONFLICT (game_id) DO UPDATE SET copies = copies + excluded.copies;",
+     "checks": [
+      {
+       "type": "trigger_works",
+       "label": "A sale adds to the total, or adds the game",
+       "fail": "Use an UPSERT in the body, with <code>NEW.game_id</code> and <code>NEW.quantity</code>.",
+       "tries": [
+        {
+         "do": "INSERT INTO order_items (order_id, game_id, quantity) VALUES (60, 29, 3); INSERT INTO order_items (order_id, game_id, quantity) VALUES (60, 29, 1)",
+         "see": "SELECT game_id, copies FROM game_totals ORDER BY game_id"
+        },
+        {
+         "do": "INSERT INTO order_items (order_id, game_id, quantity) VALUES (60, 7, 4)",
+         "see": "SELECT game_id, copies FROM game_totals ORDER BY game_id"
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Uses CREATE TRIGGER",
+       "fail": "Use <code>CREATE TRIGGER</code> in your code.",
+       "min": 1,
+       "word": "CREATE TRIGGER"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "",
+      "-- Your trigger:",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_added;",
+      "CREATE TRIGGER sale_added",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  INSERT INTO game_totals",
+      "  VALUES (NEW.game_id,",
+      "    NEW.quantity)",
+      "  ON CONFLICT (game_id)",
+      "  DO UPDATE SET",
+      "    copies = copies",
+      "      + excluded.copies;",
+      "END;",
+      "",
+      "-- A sale:",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 29, 2);",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 29;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Job 3 of 5: a sale is cancelled",
+     "html": "<p>Write a trigger that runs <strong>after a sale is deleted</strong> from <code>order_items</code>, and takes the quantity away from the total of that game.</p><ul><li>Press <strong>Reset database</strong> before each job and before you run your code again.</li></ul><p>The code deletes a sale of 1 copy of game 33, so its total should go from 2 to 1.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "",
+      "-- Your trigger:",
+      "",
+      "-- Cancel a sale:",
+      "DELETE FROM order_items",
+      "WHERE item_id = 150;",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 33;"
+     ],
+     "hint": "AFTER DELETE ON order_items. The deleted row is OLD, so take OLD.quantity from the total of OLD.game_id.",
+     "checks": [
+      {
+       "type": "trigger_works",
+       "label": "A cancelled sale is taken from the total",
+       "fail": "Take <code>OLD.quantity</code> away from the game in <code>OLD.game_id</code>.",
+       "tries": [
+        {
+         "do": "DELETE FROM order_items WHERE item_id IN (2, 4)",
+         "see": "SELECT game_id, copies FROM game_totals ORDER BY game_id"
+        },
+        {
+         "do": "DELETE FROM order_items WHERE order_id = 2",
+         "see": "SELECT game_id, copies FROM game_totals ORDER BY game_id"
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Uses CREATE TRIGGER",
+       "fail": "Use <code>CREATE TRIGGER</code> in your code.",
+       "min": 1,
+       "word": "CREATE TRIGGER"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "",
+      "-- Your trigger:",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_removed;",
+      "CREATE TRIGGER sale_removed",
+      "AFTER DELETE ON order_items",
+      "BEGIN",
+      "  UPDATE game_totals",
+      "  SET copies =",
+      "    copies - OLD.quantity",
+      "  WHERE game_id = OLD.game_id;",
+      "END;",
+      "",
+      "-- Cancel a sale:",
+      "DELETE FROM order_items",
+      "WHERE item_id = 150;",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 33;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Job 4 of 5: the quantity changes",
+     "html": "<p>Write a trigger that runs <strong>after the quantity is updated</strong> in <code>order_items</code>. Take away the old number, and add the new one.</p><ul><li>Press <strong>Reset database</strong> before each job and before you run your code again.</li></ul><p>The code changes a sale of game 14 from 3 copies to 5, so its total should go from 10 to 12.</p>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "",
+      "-- Your trigger:",
+      "",
+      "-- Change a sale:",
+      "UPDATE order_items",
+      "SET quantity = 5",
+      "WHERE item_id = 1;",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 14;"
+     ],
+     "hint": "AFTER UPDATE OF quantity ON order_items. Then SET copies = copies - OLD.quantity + NEW.quantity.",
+     "checks": [
+      {
+       "type": "trigger_works",
+       "label": "The total changes by the right number",
+       "fail": "Take away <code>OLD.quantity</code> and add <code>NEW.quantity</code>.",
+       "tries": [
+        {
+         "do": "UPDATE order_items SET quantity = 6 WHERE item_id = 2",
+         "see": "SELECT game_id, copies FROM game_totals ORDER BY game_id"
+        },
+        {
+         "do": "UPDATE order_items SET quantity = 1 WHERE order_id < 4",
+         "see": "SELECT game_id, copies FROM game_totals ORDER BY game_id"
+        }
+       ]
+      },
+      {
+       "type": "uses",
+       "label": "Uses CREATE TRIGGER",
+       "fail": "Use <code>CREATE TRIGGER</code> in your code.",
+       "min": 1,
+       "word": "CREATE TRIGGER"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "",
+      "-- Your trigger:",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_changed;",
+      "CREATE TRIGGER sale_changed",
+      "AFTER UPDATE OF quantity",
+      "  ON order_items",
+      "BEGIN",
+      "  UPDATE game_totals",
+      "  SET copies = copies",
+      "    - OLD.quantity",
+      "    + NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "",
+      "-- Change a sale:",
+      "UPDATE order_items",
+      "SET quantity = 5",
+      "WHERE item_id = 1;",
+      "SELECT * FROM game_totals",
+      "WHERE game_id = 14;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Job 5 of 5: say no, then check",
+     "html": "<p>The three triggers are ready. One problem is left: a sale of 0 or -2 copies makes the totals wrong.</p><p>Write a trigger that <strong>stops</strong> a new sale if the quantity is <strong>less than 1</strong>. The message is <code>Sell 1 copy or more</code>.</p><p>Then the code makes three changes and runs the self-check in both directions. Both numbers should be 0.</p><ul><li>Press <strong>Reset database</strong> before each job and before you run your code again.</li></ul>",
+     "starter": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_added;",
+      "CREATE TRIGGER sale_added",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  INSERT INTO game_totals",
+      "  VALUES (NEW.game_id,",
+      "    NEW.quantity)",
+      "  ON CONFLICT (game_id)",
+      "  DO UPDATE SET",
+      "    copies = copies",
+      "      + excluded.copies;",
+      "END;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_removed;",
+      "CREATE TRIGGER sale_removed",
+      "AFTER DELETE ON order_items",
+      "BEGIN",
+      "  UPDATE game_totals",
+      "  SET copies =",
+      "    copies - OLD.quantity",
+      "  WHERE game_id = OLD.game_id;",
+      "END;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_changed;",
+      "CREATE TRIGGER sale_changed",
+      "AFTER UPDATE OF quantity",
+      "  ON order_items",
+      "BEGIN",
+      "  UPDATE game_totals",
+      "  SET copies = copies",
+      "    - OLD.quantity",
+      "    + NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "",
+      "-- Your trigger:",
+      "",
+      "-- Three changes:",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 29, 2);",
+      "DELETE FROM order_items",
+      "WHERE item_id = 150;",
+      "UPDATE order_items",
+      "SET quantity = 5",
+      "WHERE item_id = 1;",
+      "",
+      "-- The self-check:",
+      "WITH real AS (",
+      "  SELECT game_id,",
+      "    SUM(quantity) AS copies",
+      "  FROM order_items",
+      "  GROUP BY game_id),",
+      "extra AS (",
+      "  SELECT * FROM game_totals",
+      "  EXCEPT",
+      "  SELECT * FROM real),",
+      "missing AS (",
+      "  SELECT * FROM real",
+      "  EXCEPT",
+      "  SELECT * FROM game_totals)",
+      "SELECT",
+      "  (SELECT COUNT(*)",
+      "    FROM extra) AS extra,",
+      "  (SELECT COUNT(*)",
+      "    FROM missing) AS missing;"
+     ],
+     "hint": "BEFORE INSERT ON order_items, WHEN NEW.quantity < 1, then SELECT RAISE(ABORT, 'Sell 1 copy or more');",
+     "checks": [
+      {
+       "type": "refuses",
+       "label": "Stops a sale of 0 or fewer, and allows a sale of 1",
+       "fail": "Use <code>WHEN NEW.quantity &lt; 1</code> with <code>RAISE</code>, in a BEFORE INSERT trigger.",
+       "refuse": [
+        "INSERT INTO order_items (order_id, game_id, quantity) VALUES (60, 5, 0)",
+        "INSERT INTO order_items (order_id, game_id, quantity) VALUES (60, 5, -2)"
+       ],
+       "allow": [
+        "INSERT INTO order_items (order_id, game_id, quantity) VALUES (60, 5, 1)",
+        "INSERT INTO order_items (order_id, game_id, quantity) VALUES (60, 5, 4)"
+       ]
+      },
+      {
+       "type": "result_equals",
+       "label": "The self-check shows 0 and 0",
+       "fail": "Keep the other triggers and the self-check as they are."
+      },
+      {
+       "type": "uses",
+       "label": "Uses RAISE",
+       "fail": "Use <code>RAISE</code> in your code.",
+       "min": 1,
+       "word": "RAISE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP TABLE IF EXISTS",
+      "  game_totals;",
+      "CREATE TABLE",
+      "  game_totals (",
+      "  game_id",
+      "    INTEGER PRIMARY KEY,",
+      "  copies INTEGER NOT NULL",
+      ");",
+      "INSERT INTO game_totals",
+      "SELECT game_id,",
+      "  SUM(quantity)",
+      "FROM order_items",
+      "GROUP BY game_id;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_added;",
+      "CREATE TRIGGER sale_added",
+      "AFTER INSERT ON order_items",
+      "BEGIN",
+      "  INSERT INTO game_totals",
+      "  VALUES (NEW.game_id,",
+      "    NEW.quantity)",
+      "  ON CONFLICT (game_id)",
+      "  DO UPDATE SET",
+      "    copies = copies",
+      "      + excluded.copies;",
+      "END;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_removed;",
+      "CREATE TRIGGER sale_removed",
+      "AFTER DELETE ON order_items",
+      "BEGIN",
+      "  UPDATE game_totals",
+      "  SET copies =",
+      "    copies - OLD.quantity",
+      "  WHERE game_id = OLD.game_id;",
+      "END;",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_changed;",
+      "CREATE TRIGGER sale_changed",
+      "AFTER UPDATE OF quantity",
+      "  ON order_items",
+      "BEGIN",
+      "  UPDATE game_totals",
+      "  SET copies = copies",
+      "    - OLD.quantity",
+      "    + NEW.quantity",
+      "  WHERE game_id = NEW.game_id;",
+      "END;",
+      "",
+      "-- Your trigger:",
+      "DROP TRIGGER IF EXISTS",
+      "  sale_check;",
+      "CREATE TRIGGER sale_check",
+      "BEFORE INSERT ON order_items",
+      "WHEN NEW.quantity < 1",
+      "BEGIN",
+      "  SELECT RAISE(ABORT,",
+      "    'Sell 1 copy or more');",
+      "END;",
+      "",
+      "-- Three changes:",
+      "INSERT INTO order_items (",
+      "  order_id, game_id, quantity)",
+      "VALUES (60, 29, 2);",
+      "DELETE FROM order_items",
+      "WHERE item_id = 150;",
+      "UPDATE order_items",
+      "SET quantity = 5",
+      "WHERE item_id = 1;",
+      "",
+      "-- The self-check:",
+      "WITH real AS (",
+      "  SELECT game_id,",
+      "    SUM(quantity) AS copies",
+      "  FROM order_items",
+      "  GROUP BY game_id),",
+      "extra AS (",
+      "  SELECT * FROM game_totals",
+      "  EXCEPT",
+      "  SELECT * FROM real),",
+      "missing AS (",
+      "  SELECT * FROM real",
+      "  EXCEPT",
+      "  SELECT * FROM game_totals)",
+      "SELECT",
+      "  (SELECT COUNT(*)",
+      "    FROM extra) AS extra,",
+      "  (SELECT COUNT(*)",
+      "    FROM missing) AS missing;"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "The job is done",
+     "html": "<p>Your table now keeps itself right when a sale is added, deleted or changed, and it says no to a bad sale. You also have a query that proves it.</p><p>One thing to know: if a game's only sale is deleted, its total becomes 0 and the row stays. The self-check shows that row, because the game is not in the real totals. The total is still right.</p>"
+    }
+   ]
+  },
+  {
+   "id": "section-8-final-quiz",
+   "title": "Final Quiz, Certificate and What Next",
+   "summary": "Check what you learned in the whole course, then print your certificate.",
+   "db": "shop-small",
+   "certificate": true,
+   "certificate_text": "and wrote two full shop reports with SQL: named steps, rankings, trends, clean data, triggers and faster queries.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Well done, analyst! You can now:</p><ul><li>build a long query from named steps, and make a calendar with no gaps;</li><li>join a table to itself, and walk down a tree;</li><li>rank rows, and find the top 3 in every group;</li><li>show running totals, changes and moving averages;</li><li>combine lists and clean messy data;</li><li>write an UPSERT and a trigger;</li><li>read a query plan, and make a slow query faster.</li></ul><p>Answer the final quiz, then print your certificate.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does WITH do?",
+     "options": [
+      "Gives a query a name, so you can use it like a table",
+      "Saves a query in the database for ever",
+      "Joins two tables",
+      "Makes a query run faster every time"
+     ],
+     "answer": 0,
+     "explain": "A named step lives only as long as the query. A view is saved in the database."
+    },
+    {
+     "type": "quiz",
+     "ask": "A recursive query never stops. What is missing?",
+     "options": [
+      "A stopping rule in WHERE",
+      "A LEFT JOIN",
+      "A GROUP BY",
+      "An index"
+     ],
+     "answer": 0,
+     "explain": "Without a stopping rule, each round makes one more row."
+    },
+    {
+     "type": "quiz",
+     "ask": "Every row of staff has a manager_id. How do you show each person next to their manager?",
+     "options": [
+      "Join staff to itself, with two short names",
+      "Join staff to orders",
+      "Use UNION on staff",
+      "Use CROSS JOIN with no WHERE"
+     ],
+     "answer": 0,
+     "explain": "A self join uses the same table twice, so each copy needs its own short name."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between GROUP BY genre and OVER (PARTITION BY genre)?",
+     "options": [
+      "OVER keeps every row",
+      "OVER is only for dates",
+      "GROUP BY keeps every row",
+      "There is no difference"
+     ],
+     "answer": 0,
+     "explain": "GROUP BY gives one row for each group. A window adds the result to each row."
+    },
+    {
+     "type": "quiz",
+     "ask": "The scores are 90, 80, 80 and 70. What does RANK give the score 70?",
+     "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The two 80s share place 2, so place 3 is empty. DENSE_RANK gives 3."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which function shows the value from the row before?",
+     "options": [
+      "LAG",
+      "LEAD",
+      "RANK",
+      "SUBSTR"
+     ],
+     "answer": 0,
+     "explain": "LAG looks back, and LEAD looks ahead."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one keeps rows that repeat?",
+     "options": [
+      "UNION ALL",
+      "UNION",
+      "INTERSECT",
+      "EXCEPT"
+     ],
+     "answer": 0,
+     "explain": "The other three take out repeated rows."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which words can a DELETE trigger use?",
+     "options": [
+      "OLD only",
+      "NEW only",
+      "OLD and NEW",
+      "excluded"
+     ],
+     "answer": 0,
+     "explain": "After a DELETE there is no new row."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is WHERE visit_date >= '2026-01-01' often faster than using strftime on visit_date?",
+     "options": [
+      "An index on the date can help",
+      "It is shorter to type",
+      "Dates are smaller than text",
+      "It returns fewer columns"
+     ],
+     "answer": 0,
+     "explain": "With no function around the column, the database can jump to the right place in the index."
+    },
+    {
+     "type": "quiz",
+     "ask": "Sales went from 400 to 380. Which finding is right?",
+     "options": [
+      "Sales fell by 5%",
+      "Sales fell by 20%",
+      "Sales fell by 5.3%",
+      "Sales rose by 5%"
+     ],
+     "answer": 0,
+     "explain": "380 - 400 = -20, and -20 x 100 / 400 = -5."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the 3 dearest games in every genre.",
+     "code": [
+      "WITH ranked AS (",
+      "  SELECT title, genre, price,",
+      "    [[RANK()]] OVER (",
+      "      [[PARTITION BY]] genre",
+      "      ORDER BY price DESC)",
+      "      AS place",
+      "  FROM games)",
+      "SELECT * FROM ranked",
+      "WHERE place <= 3;"
+     ],
+     "extra": [
+      "GROUP BY",
+      "COUNT()",
+      "LAG()"
+     ],
+     "explain": "Rank inside each genre in a step, then filter the step."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the running total of orders.",
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      order_date) AS month,",
+      "    COUNT(*) AS total",
+      "  FROM orders",
+      "  GROUP BY month)",
+      "SELECT month,",
+      "  SUM(total) [[OVER]] (",
+      "    [[ORDER BY]] month)",
+      "FROM monthly;"
+     ],
+     "extra": [
+      "WHERE",
+      "GROUP BY",
+      "HAVING"
+     ],
+     "explain": "SUM with ORDER BY inside OVER adds up the rows so far."
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>You have finished SQL Advanced, the last of the three SQL courses. Here is where to go next:</p><ul><li><a href=\"../python-course/\">Python Basic</a>: write programs that draw with a turtle.</li><li><a href=\"../js-course/\">JavaScript Basic</a>: make web pages that do things.</li><li><a href=\"../excel-course/\">Excel Basic</a>: work with data in a spreadsheet.</li><li><a href=\"../access-course/\">Access Basic</a>: build a database with tables, forms and reports. New lessons are still being added.</li></ul><p>Keep practising too. Write a report about something you like, such as music, sport or books.</p>"
+    }
+   ]
+  }
+ ]
+}
