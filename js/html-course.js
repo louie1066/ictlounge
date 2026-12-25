@@ -1413,7 +1413,7 @@
       if (to.outside) { say("That address is on another website. The pretend browser opens only the pages of this example.", true); return; }
       if (!stay && webAt) { webPast.push(webAt); }
       say("");
-      startPhp(function (r) { phpSaid(r, showHelp()); }, to);
+      startPhp(function (r) { phpSaid(r, showHelp()); }, to, true);
     }
     // Phones and tablets: scrolls the page so the form starts just under the site header while the visitor types in it. If the box is
     // further down than the free space, it scrolls on until the box is above the keyboard, with room for the next line.
@@ -1960,7 +1960,8 @@
     /* ---------- PHP Basic: running index.php (js/php-run.js) ---------- */
     // One PHP runs for the whole page, so a second editor waits for its turn. done() is called once the page is showing
     // to: the page to open in the pretend browser (with no "to", the page in its address bar)
-    function startPhp(done, to) {
+    // visit: a page opened with Send, a link, Go, Back or Reload. It keeps the files that the site has saved (file_put_contents). Run starts with none
+    function startPhp(done, to, visit) {
       clearTimeout(runTimer);
       syncFiles();
       var site = getSite(), job = { files: site, main: mainName };
@@ -1969,7 +1970,7 @@
         if (to.outside) { to = webStart(); }
         webAt = to;
         drawWeb();
-        job = { files: site, main: to.file, query: to.query, body: to.body, method: to.method };
+        job = { files: site, main: to.file, query: to.query, body: to.body, method: to.method, keep: !!visit && PR.disk === root };
         if (!has(site, to.file)) {   // what a real server answers
           finished({ html: "<h1>Not Found</h1><p>The server has no file with the name " + escapeHtml(to.file) + ".</p>", errors: [], ended: "", ms: 0, missing: to.file });
           return;
@@ -1992,6 +1993,7 @@
         done(r);
       }
       if (!PR.run(job, finished)) { cover.hidden = true; submitDone(); say("Another example is still running. Wait a moment, then try again.", true); return; }
+      PR.disk = root;   // whose saved files PHP has now: another example's files are never kept
       phpBusy = true;
       stopBtn.hidden = false;
     }
@@ -2393,7 +2395,7 @@
             var phpCount = showHelp();
             if (r.ended === "stopped" || r.ended === "engine") { submitDone(); phpSaid(r, phpCount); return; }
             result.hidden = true;
-            PR.mark(opts.task.checks || [], { files: getSite(), main: mainName }, r, runChecks, function (marks) { showMarks(marks, phpCount, typing); });
+            PR.mark(opts.task.checks || [], { files: getSite(), main: mainName }, r, runChecks, function (marks) { PR.disk = null; showMarks(marks, phpCount, typing); });   // the checks saved files of their own
           }, wantWeb() ? webStart() : null);
           return;
         }

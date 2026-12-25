@@ -1,7 +1,7 @@
 {
  "title": "PHP Basic: Pages That Build Themselves",
  "page_title": "Learn PHP: Free Beginner Course in Your Browser",
- "intro": "PHP is a language that runs on a server and builds web pages. In this course you write real PHP in your browser. You start with one line of code. Step by step, you build pages for a made-up game shop: prices, lists, decisions and forms. The course ends with an order page that you build yourself. New sections are still being added.",
+ "intro": "PHP is a language that runs on a server and builds web pages. In this course you write real PHP in your browser. You start with one line of code. Step by step, you build pages for a made-up game shop: prices, lists, decisions and forms. The course ends with an order page that you build yourself.",
  "description": "A free PHP course for beginners, ages 12 and up. Write and run real PHP in your browser with nothing to install, and build pages for a game shop.",
  "level": "Beginner",
  "teaches": "PHP: servers and requests, echo, PHP tags, comments, error messages, variables, text, numbers, decisions, loops, arrays, functions, include and forms",
@@ -88,8 +88,12 @@
   },
   {
    "number": 9,
+     "picture": {"src": "php-course/section-9-final-project.svg", "width": 480, "height": 340,
+                 "alt": "An order form with the game Lava Maze, the number 2 and an Order button. An arrow goes to a receipt with a total of $44.50."},
    "title": "Final Project: Pixel Games Order Page",
-   "summary": "Plan and build an order page: the games, the form, the checks and the receipt. Then print your certificate."
+   "summary": "Plan and build an order page: the games, the form, the checks and the receipt. Then print your certificate.",
+   "file": "section-9.json",
+   "notes": "notes-9.json"
   }
  ]
 }

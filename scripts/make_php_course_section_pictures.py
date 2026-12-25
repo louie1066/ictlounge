@@ -86,5 +86,18 @@ top = p.window(270, 50, 192, 190); p.text(366, top + 62, "Yes, we", 28, True); p
 p.text(240, 306, "Ask, check and answer", 24, True, fill=LINE)
 c.add(8, "section-8-forms.svg", p)
 
+# 9 Final project
+p = Pic("An order form with the game Lava Maze, the number 2 and an Order button. An arrow goes to a receipt with a total of $44.50.")
+p.rect(20, 40, 206, 218, BLUE, 12)
+p.rect(36, 58, 174, 46, WHITE, 6); p.text(123, 90, "Lava Maze", 26)
+p.rect(36, 118, 174, 46, WHITE, 6); p.text(123, 150, "2", 26)
+p.rect(56, 186, 134, 50, AMBER, 10); p.text(123, 220, "Order", 28, True)
+p.line("M234 149H270")
+p.path("M282 40H462V262L444 248L426 262L408 248L390 262L372 248L354 262L336 248L318 262L300 248L282 262Z", LINE, "#ffffff", 4)
+p.text(372, 84, "Receipt", 28, True); p.path("M302 108H442M302 134H402", LINE, sw=4)
+p.text(372, 202, "$44.50", 38, True)
+p.text(240, 310, "Your own order page", 24, True, fill=LINE)
+c.add(9, "section-9-final-project.svg", p)
+
 if __name__ == "__main__":
     c.patch()

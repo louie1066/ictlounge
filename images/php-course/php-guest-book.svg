@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A message goes from the form to a file, and from the file to the page</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s406" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.06" markerHeight="4.06" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A page that remembers</text>
+  <rect x="16" y="64" width="608" height="82" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="34" y="113" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">1  The visitor sends</text>
+  <text x="470" y="100" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Ana</text>
+  <text x="470" y="130" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Nice pool</text>
+  <path d="M320 148V166" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
+  <rect x="16" y="174" width="608" height="146" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="34" y="206" font-size="22" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">2  PHP adds a line to book.txt</text>
+  <rect x="110" y="220" width="420" height="86" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="130" y="252" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Kai: Good soup</text>
+  <text x="130" y="288" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ana: Nice pool</text>
+  <path d="M320 322V340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
+  <rect x="16" y="348" width="608" height="106" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="380" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">3  The page shows every line</text>
+  <text x="130" y="410" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">•  Kai: Good soup</text>
+  <text x="130" y="440" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">•  Ana: Nice pool</text>
+</svg>
