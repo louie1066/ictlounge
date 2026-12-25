@@ -1,9 +1,11 @@
 <noscript><p class="tool-noscript">This tool needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript>
 <div class="nt" data-numtool="text" hidden>
 <div class="nt-conv">
+<div class="nt-chips" data-examples><span>Try:</span></div>
 <div class="nt-pair">
 <div><label for="tb-from">From</label>
 <select id="tb-from" class="pdf-text" data-from><option value="text" selected>Text</option><option value="binary">Binary</option><option value="hex">Hexadecimal</option><option value="denary">Denary</option></select></div>
+<div class="nt-swaprow"><button type="button" class="nt-chip" data-swap>&#8645; Swap From and To</button></div>
 <div><label for="tb-to">To</label>
 <select id="tb-to" class="pdf-text" data-to><option value="text">Text</option><option value="binary" selected>Binary</option><option value="hex">Hexadecimal</option><option value="denary">Denary</option></select></div>
 </div>
@@ -11,10 +13,10 @@
 <textarea id="tb-input" class="pdf-text nt-textarea" data-input rows="4" spellcheck="false"></textarea></div>
 <div data-delim-wrap><label for="tb-delim">Separate the codes with</label>
 <select id="tb-delim" class="pdf-text" data-delim><option value="space" selected>Space</option><option value="comma">Comma</option><option value="commaspace">Comma and space</option><option value="line">New line</option><option value="none">Nothing</option></select></div>
-<div class="nt-buttons"><button type="button" class="quiz-button" data-convert>= Convert</button><button type="button" class="quiz-button pdf-secondary" data-reset>&times; Reset</button><button type="button" class="quiz-button pdf-secondary" data-swap>&#8645; Swap</button></div>
 <p class="pdf-status nt-message" data-message role="status" aria-live="polite"></p>
-<div><div class="nt-boxhead"><label for="tb-output" data-output-label>Binary</label><span data-output-copy></span></div>
+<div class="nt-resultbox"><div class="nt-boxhead"><label for="tb-output" data-output-label>Binary</label><span data-output-copy></span></div>
 <textarea id="tb-output" class="pdf-text nt-textarea" data-output rows="4" readonly></textarea></div>
+<div class="nt-buttons"><button type="button" class="quiz-button pdf-secondary" data-reset>&times; Reset</button></div>
 </div>
 <div data-details aria-live="polite"></div>
 </div>
@@ -24,7 +26,8 @@
 <li>Choose <strong>Text</strong> under From and Binary, Hexadecimal or Denary under To.</li>
 <li>Type or paste your text. Each character is looked up in the character set, which gives it a code number.</li>
 <li>The code number is written in the number system you chose. ASCII codes are shown with 8 bits.</li>
-<li>To go the other way, press <strong>Swap</strong>, or choose the codes under From and Text under To.</li>
+<li>To go the other way, press <strong>Swap From and To</strong>, or choose the codes under From and Text under To.</li>
+<li>The <strong>bit picture</strong> shows the first 12 characters as filled and empty squares. <strong>Save .txt</strong> downloads the result.</li>
 </ol>
 <aside class="callout callout-blue"><p>Example: the capital letter G has the ASCII code 71. In binary that is 0100 0111, and in hexadecimal it is 47. The small letter g has code 103, which is 0110 0111.</p></aside>
 

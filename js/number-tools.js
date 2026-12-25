@@ -84,6 +84,88 @@
     return btn;
   }
 
+  // Tap buttons for the first few options of a menu. "More" shows the menu itself for the rest.
+  function chips(select, main) {
+    var options = Array.from(select.options);
+    var group = el("div", "nt-chips");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", select.labels[0].textContent);
+    var open = false;
+    function chip(text, press) {
+      var btn = el("button", "nt-chip", text);
+      btn.type = "button";
+      btn.addEventListener("click", press);
+      group.appendChild(btn);
+      return btn;
+    }
+    var buttons = options.slice(0, main).map(function (o) {
+      return chip(o.textContent, function () {
+        open = false;
+        select.value = o.value;
+        select.dispatchEvent(new Event("change"));
+      });
+    });
+    var more = options.length > main ? chip("More…", function () { open = !open; sync(); if (open) { select.focus(); } }) : null;
+    function sync(close) {
+      if (close === true) { open = false; }
+      var extra = true;
+      buttons.forEach(function (b, i) {
+        var on = select.value === options[i].value;
+        if (on) { extra = false; }
+        b.setAttribute("aria-pressed", String(on));
+      });
+      if (more) { more.setAttribute("aria-pressed", String(extra)); more.setAttribute("aria-expanded", String(open || extra)); }
+      select.hidden = !(more && (open || extra));
+    }
+    select.parentNode.insertBefore(group, select);
+    sync();
+    return sync;
+  }
+
+  // Buttons that fill the tool with a ready-made example.
+  function examples(box, list, use) {
+    list.forEach(function (item) {
+      var btn = el("button", "nt-chip", item[0]);
+      btn.type = "button";
+      btn.addEventListener("click", function () { use(item); });
+      box.appendChild(btn);
+    });
+  }
+
+  // "Test yourself": random questions between binary, denary and hex, with a score.
+  function setUpPractice(root) {
+    var question = root.querySelector("[data-question]");
+    var answer = root.querySelector("[data-answer]");
+    var feedback = root.querySelector("[data-feedback]");
+    var score = root.querySelector("[data-score]");
+    var PAIRS = [[2, 10], [10, 2], [16, 10], [10, 16], [2, 16], [16, 2]];
+    var value, bases, done, right = 0, asked = 0;
+    function show(n, b) { var t = n.toString(b).toUpperCase(); return b === 2 ? group4(pad(t, 8)) : t; }
+    function next() {
+      bases = PAIRS[Math.floor(Math.random() * PAIRS.length)];
+      value = 1 + Math.floor(Math.random() * 255);
+      done = false;
+      question.textContent = "Convert " + show(value, bases[0]) + " from " + baseName(bases[0]) + " into " + baseName(bases[1]) + ".";
+      answer.value = "";
+      feedback.textContent = "";
+    }
+    function check() {
+      var parsed = parseNumber(answer.value, bases[1]);
+      if (parsed.empty || done) { return; }
+      if (parsed.error) { feedback.textContent = parsed.error; return; }
+      var ok = parsed.value === BigInt(value);
+      done = true;
+      asked++;
+      if (ok) { right++; }
+      feedback.textContent = ok ? "Correct!" : "Not quite. The answer is " + show(value, bases[1]) + ".";
+      score.textContent = "Score: " + right + " out of " + asked;
+    }
+    root.querySelector("[data-check]").addEventListener("click", check);
+    root.querySelector("[data-next]").addEventListener("click", function () { next(); answer.focus(); });
+    answer.addEventListener("keydown", function (e) { if (e.key === "Enter") { check(); } });
+    next();
+  }
+
   /* ---------- Number Base Converter ---------- */
 
   var NAMES = { 2: "binary", 8: "octal", 10: "denary", 16: "hexadecimal" };
@@ -152,6 +234,39 @@
     var target = root.querySelector("[data-target]");
     var steps = root.querySelector("[data-steps]");
     var reset = root.querySelector("[data-reset]");
+    var bitsBox = root.querySelector("[data-bits]");
+    var syncFrom = chips(from, 5);
+    var syncTo = chips(to, 5);
+    var shownValue = 0;
+    var places = [128, 64, 32, 16, 8, 4, 2, 1];
+
+    // Eight switches that show the number as a byte. Flipping one changes the number.
+    var switches = places.map(function (place, i) {
+      var cell = el("div", "nt-bitcell" + (i === 4 ? " nt-nibble" : ""));
+      var btn = el("button", "bit-toggle", "0");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        var base = from.value === "custom" ? baseFrom(custom) || 10 : parseInt(from.value, 10);
+        input.value = (shownValue ^ place).toString(base).toUpperCase();
+        update();
+      });
+      cell.appendChild(el("span", "nt-bitlabel", String(place)));
+      cell.appendChild(btn);
+      bitsBox.querySelector("[data-bitrow]").appendChild(cell);
+      return btn;
+    });
+
+    function drawSwitches(value) {
+      bitsBox.hidden = value > 255;
+      shownValue = bitsBox.hidden ? 0 : Number(value);
+      switches.forEach(function (btn, i) {
+        var on = (shownValue & places[i]) !== 0;
+        btn.textContent = on ? "1" : "0";
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-label", "Bit worth " + places[i]);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+    }
 
     function baseFrom(field) {
       var b = parseInt(field.value, 10);
@@ -228,6 +343,9 @@
       var base = from.value === "custom" ? baseFrom(custom) : parseInt(from.value, 10);
       var toBase = to.value === "ascii" ? 0 : parseInt(to.value, 10);
       var extraBase = toBase && !NAMES[toBase] ? toBase : 0;
+      syncFrom();
+      syncTo();
+      drawSwitches(0);
       output.value = "";
       outCopy.innerHTML = "";
       swapButton.disabled = !toBase;
@@ -242,6 +360,7 @@
       if (parsed.error) { message.textContent = parsed.error; message.classList.add("nt-error"); return; }
 
       var value = parsed.value;
+      drawSwitches(value);
       results.innerHTML = "";
       var list = [["Binary", 2], ["Denary", 10], ["Hexadecimal", 16], ["Octal", 8]];
       if (extraBase && !NAMES[extraBase]) { list.push(["Base " + extraBase, extraBase]); }
@@ -296,10 +415,12 @@
       update();
       if (to.value !== "ascii" && to.value !== "10" && !working.hidden) { target.value = to.value; update(); }
     });
-    root.querySelector("[data-convert]").addEventListener("click", function () {
+    examples(root.querySelector("[data-examples]"), [["42"], ["156"], ["255"], ["18537"]], function (item) {
+      from.value = "10";
+      input.value = item[0];
       update();
-      if (output.value) { output.scrollIntoView({ block: "nearest" }); }
     });
+    setUpPractice(root.querySelector("[data-practice]"));
     swapButton.addEventListener("click", function () {
       var oldFrom = from.value === "custom" ? String(baseFrom(custom) || 10) : from.value;
       var answer = output.value;
@@ -317,6 +438,7 @@
       input.value = "";
       from.value = "10";
       to.value = "2";
+      syncTo(true);
       update();
       input.focus();
     });
@@ -562,6 +684,8 @@
     var LABELS = { text: "Text", binary: "Binary", hex: "Hexadecimal", denary: "Denary" };
     var last = { from: from.value, to: to.value };
     var current = [];   // the characters now being converted
+    var syncFrom = chips(from, 4);
+    var syncTo = chips(to, 4);
 
     var VALID = {
       binary: { re: /^[01]{1,24}$/, say: "Binary codes use only 0 and 1.", base: 2 },
@@ -606,6 +730,8 @@
     function note(text) { details.appendChild(el("p", "nt-hint", text)); }
 
     function update() {
+      syncFrom();
+      syncTo();
       inputLabel.textContent = LABELS[from.value];
       outputLabel.textContent = LABELS[to.value];
       delimWrap.hidden = to.value === "text";
@@ -631,6 +757,7 @@
       }
       var copied = to.value === "text" ? plain : output.value;
       outCopy.appendChild(copyButton(function () { return copied; }));
+      outCopy.appendChild(downloadButton(copied));
 
       var uni = chars.some(function (ch) { return ch.codePointAt(0) > 255; });
       var ext = chars.some(function (ch) { return ch.codePointAt(0) > 127; });
@@ -639,6 +766,7 @@
         (uni ? "Some characters are not in ASCII, so this text needs Unicode."
           : ext ? "Some characters are only in extended ASCII, so this text needs " + bytes + " byte" + (bytes === 1 ? "" : "s") + " (" + bytes * 8 + " bits)."
             : "Every character is in ASCII. With 8 bits for each character the text needs " + bytes + " byte" + (bytes === 1 ? "" : "s") + " (" + bytes * 8 + " bits)."));
+      details.appendChild(bitPicture(chars.slice(0, 12)));
       details.appendChild(codesTable(chars.slice(0, SHOW)));
       if (chars.length > SHOW) { note("The table shows the first " + SHOW + " characters. The result box has all of them."); }
     }
@@ -654,9 +782,47 @@
     to.addEventListener("change", function () { pick(to, from, "to"); });
     input.addEventListener("input", update);
     delim.addEventListener("change", update);
-    root.querySelector("[data-convert]").addEventListener("click", function () {
+    function downloadButton(text) {
+      var btn = el("button", "pdf-small", "Save .txt");
+      btn.type = "button";
+      btn.addEventListener("click", function () {
+        var link = el("a");
+        link.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+        link.download = "converted.txt";
+        link.click();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+      });
+      return btn;
+    }
+
+    // Each character drawn as a row of squares: filled for 1, empty for 0.
+    function bitPicture(chars) {
+      var box = el("div", "nt-picture");
+      box.appendChild(el("p", "nt-step-title", "Bit picture (filled = 1)"));
+      chars.forEach(function (ch) {
+        var bits = pad(ch.codePointAt(0).toString(2), 8);
+        var row = el("div", "nt-picrow");
+        row.setAttribute("role", "img");
+        row.setAttribute("aria-label", (ch === " " ? "space" : ch) + " is " + bits);
+        row.appendChild(el("span", "nt-picchar", ch.trim() ? ch : "␣"));
+        bits.split("").forEach(function (b, i) {
+          row.appendChild(el("span", "nt-px" + (b === "1" ? " is-on" : "") + (i && (bits.length - i) % 4 === 0 ? " nt-gap" : "")));
+        });
+        box.appendChild(row);
+      });
+      return box;
+    }
+
+    examples(root.querySelector("[data-examples]"), [
+      ["Hello World", "text", "binary", "Hello World"],
+      ["ICT rocks!", "text", "hex", "ICT rocks!"],
+      ["Secret message", "binary", "text", "01010111 01100101 01101100 01101100 00100000 01100100 01101111 01101110 01100101 00100001"]
+    ], function (item) {
+      from.value = item[1];
+      to.value = item[2];
+      last = { from: item[1], to: item[2] };
+      input.value = item[3];
       update();
-      if (output.value) { output.scrollIntoView({ block: "nearest" }); }
     });
     root.querySelector("[data-swap]").addEventListener("click", function () {
       var next = current.length ? (to.value === "text" ? current.join("") : codesOf(current, to.value, " ")) : input.value;
