@@ -37,8 +37,7 @@
   <text x="184" y="300" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">119.97 + 99.98</text>
   <text x="184" y="328" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">add the line totals</text>
   <rect x="70" y="348" width="500" height="48" rx="10" fill="#0b1220"/>
-  <text x="92" y="379.0" font-size="22" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SUM</text>
-  <text x="131.6" y="379.0" font-size="22" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(g.price * i.quantity)</text>
+  <text x="92.0 105.2 118.4 131.6 144.8 158.0 171.2 184.4 197.6 210.8 224.0 237.2 250.4 263.6 276.8 290.0 303.2 316.4 329.6 342.8 356.0 369.2 382.4 395.6 408.8" y="379.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">SUM</tspan><tspan fill="#e2e8f0">(g.price * i.quantity)</tspan></text>
   <rect x="16" y="414" width="608" height="54" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Multiply each line first, then add them up.</text>
 </svg>

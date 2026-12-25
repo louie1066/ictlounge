@@ -4,24 +4,12 @@
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A report in one row</text>
   <rect x="20" y="56" width="330" height="184" rx="10" fill="#0b1220"/>
-  <text x="34" y="86" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT </text>
-  <text x="113.8" y="86" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT</text>
-  <text x="170.8" y="86" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(*),</text>
-  <text x="34" y="114" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  SUM</text>
-  <text x="91.0" y="114" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(stock),</text>
-  <text x="34" y="142" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  ROUND</text>
-  <text x="113.8" y="142" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(</text>
-  <text x="125.2" y="142" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AVG</text>
-  <text x="159.4" y="142" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(price),</text>
-  <text x="250.60000000000002" y="142" font-size="19" text-anchor="start" fill="#fca5a5" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"> 2</text>
-  <text x="273.40000000000003" y="142" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">)</text>
-  <text x="284.8" y="142" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">,</text>
-  <text x="34" y="170" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  MIN</text>
-  <text x="91.0" y="170" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(price),</text>
-  <text x="34" y="198" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  MAX</text>
-  <text x="91.0" y="198" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(price)</text>
-  <text x="34" y="226" font-size="19" text-anchor="start" fill="#93c5fd" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM </text>
-  <text x="91.0" y="226" font-size="19" text-anchor="start" fill="#e2e8f0" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">games;</text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8 182.2 193.6 205.0" y="86" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">SELECT </tspan><tspan fill="#93c5fd">COUNT</tspan><tspan fill="#e2e8f0">(*),</tspan></text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8" y="114" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">  SUM</tspan><tspan fill="#e2e8f0">(stock),</tspan></text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8 182.2 193.6 205.0 216.4 227.8 239.2 250.6 262.0 273.4 284.8" y="142" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">  ROUND</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#93c5fd">AVG</tspan><tspan fill="#e2e8f0">(price),</tspan><tspan fill="#fca5a5"> 2</tspan><tspan fill="#e2e8f0">)</tspan><tspan fill="#e2e8f0">,</tspan></text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4 170.8" y="170" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">  MIN</tspan><tspan fill="#e2e8f0">(price),</tspan></text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0 159.4" y="198" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">  MAX</tspan><tspan fill="#e2e8f0">(price)</tspan></text>
+  <text x="34.0 45.4 56.8 68.2 79.6 91.0 102.4 113.8 125.2 136.6 148.0" y="226" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">FROM </tspan><tspan fill="#e2e8f0">games;</tspan></text>
   <path d="M180 244V268" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
   <rect x="20" y="274" width="512" height="80" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
   <rect x="21" y="275" width="510" height="39" fill="#f1f5f9"/>
