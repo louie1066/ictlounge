@@ -576,7 +576,7 @@
     if (s.i === "") { p.appendChild(u.el("p", "acc-propnote", s.s === "de" ? "The detail has one line for each record. Click a text box to change it." : "Click Label or Text Box in the ribbon to put something in this section.")); return; }
     if (s.i === "t") { line("Caption", text(r.title, true), "t", function (v) { return set("t", function () { r.title = v.trim(); }, "The title is changed."); }); return; }
     if (col) {
-      if (s.s === "ph") { line("Caption", text(col.l), "t", function (v) { return set("t", function () { col.l = v.trim(); }, "The heading is changed."); }); }
+      if (s.s === "ph") { line("Caption", text(col.l, true), "t", function (v) { return set("t", function () { col.l = v.trim(); }, "The heading is changed."); }); }
       c = t.fields[A.fieldAt(t, col.f)];
       if (s.s === "de" && NAMED[c.t] && c.t !== "yesno") { look(col, c.t); }
       align(col, sideOf(t, col));
@@ -584,7 +584,7 @@
       return;
     }
     if (it.k === "l") { line("Caption", text(it.t, true), "t", function (v) { return v.trim() ? set("t", function () { it.t = v.trim(); }, "The label is changed.") : "Type the words of the label."; }); align(it, it.a); gone("The label", function () { r.m[s.s].splice(k, 1); }); return; }
-    line("Label", text(it.l), "l", function (v) { return set("l", function () { it.l = v.trim(); }, "The label is changed."); });
+    line("Label", text(it.l, true), "l", function (v) { return set("l", function () { it.l = v.trim(); }, "The label is changed."); });
     line("Control Source", text(it.s, true), "s", function (v) { var x = parseControl(v); return x.bad || set("s", function () { it.s = x.text; }, "The formula is " + x.text + " now."); });
     look(it, "number");
     gone("The text box", function () { r.m[s.s].splice(k, 1); });
